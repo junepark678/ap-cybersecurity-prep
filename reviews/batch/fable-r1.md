@@ -155,7 +155,7 @@ Collision rules applied to my matrix:
 | Rule | Result |
 |---|---|
 | Device repeats | None. Five device types, five organisations. |
-| Password-attack variant repeats | None. Five variants. Exams 1 and 4 both draw guesses from a list, and exams 4 and 5 both work offline on a copied file. I examine both pairs under "Pairs judged" once the findings are written. |
+| Password-attack variant repeats | None. Five variants. Exams 1 and 4 both draw guesses from a list, and exams 4 and 5 both work offline on a copied file. Both pairs are ruled on under "Pairs judged". |
 | Second attack repeats | None. |
 | Firewall failure repeats | None. Five different faults: order, source range, direction, port, missing rule. |
 | Permission task repeats | None. Five different tasks. Every Write part is a `chmod`, which P21 expects. |
@@ -196,3 +196,147 @@ I wrote this list before opening any earlier batch report, so that my own readin
 15. Exam 3 set s02 and exam 5 set s03 run the same LOs on a sign-in report.
 16. Password spraying is the subject of exam 1 Q59, exam 3 FRQ B and exam 4 Q37.
 17. Offline guessing that leaves no log trace is used in exam 1 Q28, exam 4 FRQ B(ii) and exam 5 Q32.
+
+## Patterns visible only across the batch
+
+The brief for this stage asks for patterns that earlier stages may have stopped seeing. I counted these from the records. The numbers are in the tools file.
+
+| Pattern | What I found | Ruling |
+|---|---|---|
+| Key letter by position | No question number has the same key in all five exams. Four numbers have the same key in four exams (Q12 A, Q23 A, Q29 A, Q31 C). With 60 positions and four letters, chance alone gives three or four such positions (60 × 15/256 ≈ 3.5). | Not a pattern a student could use. |
+| Key letter by difficulty | Hard items are keyed A 18, B 15, C 19, D 23. Easy items are keyed A 20, B 21, C 19, D 15. | Within chance for 75 hard and 75 easy items. |
+| Key letter by unit | Unit 3 keys D on 25 of 69 items. Unit 5 keys D on 13 of 80. A chi-square test over units and letters gives about 17.4 on 12 degrees of freedom (p about 0.13). | Within chance. Worth watching if Unit 3 items are edited again. |
+| Longest run of one key | 2, 3, 3, 3 and 3. | Within the rule. |
+| Risk-rating LOs | 2.2.C, 3.1.C, 4.1.D and 5.1.C each appear in all five exams, and each cell ends in a likelihood and impact rating. The cells differ in what the student does: write an entry, correct an AI entry, challenge a rating, justify a rating, or compare two assets. | Not "tested the same way in every exam". The LO text itself asks for a risk rating. |
+| An AI under-rates a risk | Exam 1 Q21 (row 4.1.D) and exam 4 Q30 (row 3.1.C) both print an AI entry that says "Low risk" and ask for the corrected entry. | Different rows, different evidence and different results (moderate from an unlikely but disruptive edit, high from an easy and costly outage). No repeat. The frame is shared. |
+| One port on TCP and on UDP | Exam 1 FRQ S3 and S4 (port 631), exam 2 Q54 (port 53), exam 3 FRQ S1 and S5 (port 4700) and exam 5 set s05 (port 8121). | Ruled on below. Four exams now use the device, so no further item should adopt it. |
+| Log and table formats | Four FRQs (exams 1, 3, 4 and 5) show a firewall log in the same line format and a rule table with the same seven columns. | A shared format, not a shared decision. The five firewall faults differ. |
+| Near-identical usernames | Exam 3 uses `asorrel` and exam 4 uses `asorel`. | Different registered names. `apcy registry check` passes. A cosmetic echo only. |
+| EK ids used in three or more exams | 3.3.A.1, 3.5.B.3, 4.1.B.2, 4.1.D.2, 5.1.A.3, 5.2.D.3, 5.5.A.1, 5.5.B.2 (four exams), 5.6.C.2 and 5.6.D.3. | I compared every such group in the P20 table. Each holds different decisions. |
+| EK 3.5.E.1 in three exams | Exam 1 Q24, exam 3 Q51 and exam 4 FRQ A. EK 3.5.E.3 and 3.5.E.6 are never the basis of a 3.5.E cell. | Ruled on below. The spread inside 3.5.E is uneven, but every LO and 88.7% of EK ids are covered, which meets the batch rule. |
+
+## Pairs judged
+
+Each ruling compares the two cells after removing names, numbers, addresses and option order, as P20 requires. My test is whether the step the two cells share settles the scored decision in both. A shared fact that feeds two different decisions is not a repeat.
+
+### Pairs the brief flagged
+
+| Pair | Ruling | Reason |
+|---|---|---|
+| Exam 1 Q22 and exam 5 Q39 (EK 3.1.A.2) | No repeat | Q22 asks which sequence describes the attack, against three other named mechanisms. Q39 states the mechanism in its stem and asks how the capture chance moves and what a captured report holds. The answer to Q39 turns on data in transit against data kept on disk, which Q22 never raises. This is the closest same-EK pair in Unit 3, because Q22's key is the premise of Q39. It stays inside the rule. |
+| Exam 1 Q24 and exam 2 FRQ A(i) | No repeat | Q24 places a transmitter whose look-alike name is given, from signal strength at three known sites. A(i) names jamming from the loss of every link in one zone. Neither the evidence nor the decision is shared now. |
+| Exam 1 Q24 and the other 3.5.E cells | No repeat | Exam 3 Q51 finds the look-alike name in a survey, which Q24 supplies. Exam 2 Q16, exam 4 Q39 and exam 5 Q27 rest on other clauses (MAC flooding counts, a fall in visits, a scan). |
+| Exam 1 Q24 and exam 4 FRQ A | No repeat | Exam 4 A(i) finds an unapproved radio identifier under the correct name. A(ii) finds two identifiers broadcasting at once. A(iii) plans repeat scans. Its scoring rules reject signal strength alone. Both sources print `ssid=` and `signal=` fields, but exam 4 never uses the signal value to decide anything. The shared field names are a log format. |
+| Exam 2 Q54 and exam 1 FRQ D(iii) | No repeat | Both need the fact that a TCP rule does not match UDP on the same port. In Q54 that fact only shows that some UDP packet can pass. The key is then chosen among three UDP packets by the source ranges and the rule order. D(iii) traces two logged requests after an insertion and says which rule decides each. |
+| Exam 2 Q54 and exam 3 FRQ E(iii) | No repeat | E(iii) chooses TCP over ALL for a new deny so that a required UDP service keeps working. Q54 is given the faulty rule and sorts packets through it. The shared fact settles neither. |
+| Exam 1 Q33 and exam 2 Q54 | No repeat | The answer form is the same ("the outbound packet that is allowed"). Q33 matches one host's request by direction, port and protocol in a table with no overlapping rules. Q54 depends on rule order across overlapping ranges and on a rule written for the wrong protocol. |
+| Exam 3 Q40 and exam 2 Q11 | No repeat | Q40 finds the log row that records passive mode, working back from sign-ins that continued. Q11 has no stimulus and states what an inline NIPS can do. They are two sides of one contrast, on different EK ids. |
+| Exam 5 Q08 and exam 2 Q06 (EK 2.4.C.2) | No repeat | Q06 decides from the order of a staff exit and a visitor entry that an escort rule was broken. Q08 picks the clip that falls in the alerted zone and window, sets aside an animal clip, and reads what the person did. |
+| Exam 5 Q08 and exam 1 Q18 or Q49 | No repeat | Q18 names dumpster diving from a stem. Q49 traces which services share one power source. Q08's keyed clip shows power being cut, but Q08 does not ask which services stop. |
+| Exam 3 set s02 and exam 5 set s03 | No repeat | I agree with the withdrawal of batch-opus-r1-09. Both sets run 1.1.C, 1.2.C and 2.1.A in order on a short report, and exam 5 inserts 4.2.B. No item decision repeats: likelihood and impact across two services against the direct loss from a counterfeit page, a late code and a surviving session against an enrollment choice, and pretexting evidence against urgency once scarcity is removed. The sets differ in length, position and stimulus rows, so the layouts do not match under P21. |
+| Exam 5 Q03 and every backup or recovery cell | No repeat | The brief's label does not fit the item. Q03 sits on LO 3.3.A and asks which of two subnet plans (8/8/8 or 4/4/16) leaves fewer other devices reachable in the worst case. It is not a backup or recovery item. I compared it with the backup and recovery cells anyway (exam 2 Q22, exam 2 Q07, exam 4 Q34) and found nothing shared. |
+| Exam 5 Q03 and the segmentation cells | No repeat | The nearest cell is exam 2 FRQ D(ii), which follows one sensor's flood before and after a split. Both count the other devices in a subnet. Q03 compares the largest subnet of two finished plans and has no before and after. I agree that batch-astra-r3-01 is fixed. |
+
+### Pairs I raised myself
+
+| Pair | Ruling | Reason |
+|---|---|---|
+| Exam 2 FRQ E(ii) and exam 4 FRQ D(ii) (row 5.2.C) | No repeat, and the closest pair no earlier report discusses | Both parts are set at a shift handover, and both are settled by giving a person only the access the stated duties need. I verified the two parts, their sources and their scoring rules. They differ in what is scored. Exam 2 asks for the name of the principle and one right out of three for the incoming worker. Exam 4 asks for a four-item access record (subject, object, operations, reason), its answer leaves the incoming worker with nothing, and its scoring rule refuses the label "least privilege" alone. The frozen plan pins different concepts (`least-privilege-bound` and `custody-review-record`). I hold this short of a repeat because the answers, the forms and the deciding evidence differ. A stricter reader could take one point here. See observation 1. |
+| Exam 1 FRQ D(iii) and exam 3 FRQ E(iii) (row 4.3.D) | No repeat | No earlier report compares these two directly. Both put a TCP and a UDP flow on one port and both involve a deny for every protocol. Exam 1 gives the deny and its position and asks which rule decides each of two logged requests. Its UDP flow is unwanted traffic that stays blocked. Exam 3 asks the student to choose the protocol so that a required UDP service is not caught. One traces and the other designs, and the results differ. |
+| Exam 2 Q45 and exam 5 Q59 (EK 5.6.A.2) | No repeat | Both rest on the fact that routine work never opens a decoy. Q45 asks why an alert is worth a look. Q59 asks which of four actions raises the alert, which also needs the student to work out which of two files is the decoy and to tell listing from opening. Q45's key is one premise of Q59, as with Q22 and Q39. |
+| Exam 4 FRQ B and exam 5 FRQ B | No repeat | Both describe a copied file of unsalted digests and count the accounts recovered. B(i) in each turns on when the digests were computed, with opposite answers that the framework treats as two attacks (dictionary and rainbow table). The remaining parts differ: a silent log, a choice of two controls out of four and a verifier's purpose in exam 4, against a reset rule and salted digests in exam 5. Once exams 1 to 3 hold the three online variants, two offline variants must share this skeleton. |
+| Exam 1 FRQ A and exam 4 FRQ B (list-based guessing) | No repeat | Exam 1 decides online against offline from a sign-in burst and ties a recovered list to the account holder. Exam 4 decides how candidates were chosen and when digests were computed. No FRQ uses brute force. |
+| Exam 2 Q29 and exam 5 FRQ A(i) and A(ii) (EK 5.6.E.1) | No repeat | Both show a parts lookup log with SQL words in it. Q29 joins three log lines by request and field order to find which field holds a keyword, and rules out the application's own template. A(i) names the attack and A(ii) cites two marks past the end of a valid part number. The setting is close. The decisions are not. |
+| Exam 1 Q45 and exam 5 Q28 (EK 3.5.C.2) | No repeat | Q45 holds steadiness equal and tests whether a capture is clean and representative. Q28 holds cleanliness equal and tests steadiness against a tolerance. |
+| Digest comparison in exam 1 Q60, exam 2 Q46, exam 3 Q37 and exam 5 Q43 | No repeat | Each has its own deciding step: a rename that leaves a digest unchanged, a required revision among several, the right baseline for one file, and the interval between the last match and the first mismatch. |
+| Screened subnet in exam 1 Q19, exam 3 Q13 and exam 4 Q04 | No repeat | A role from the services hosted, a segment from the connection directions, and a justification of the label. |
+| Password spraying in exam 1 Q59, exam 3 FRQ B and exam 4 Q37 | No repeat | The scope of an alert across four sources, naming the attack and writing a per-source alert, and the accounts still at risk afterwards. |
+| Offline guessing leaves no log trace: exam 1 Q28, exam 4 FRQ B(ii) and exam 5 Q32 | No repeat | Ranking two services' remaining risk, explaining a silent log, and judging what a later successful sign-in can show. |
+| Credential stuffing in exam 2 FRQ C(i) and exam 4 Q14 | No repeat | Exam 2 names the attack from a burst and an exposure list. Exam 4 states the attack and asks which three rows support it by timing and by factory defaults. |
+| Exam 1 FRQ C(iii) and exam 2 Q59 (symbolic `chmod`) | No repeat | One writes a command that removes write from others on a data file. The other picks the command that removes execute from group and others on a script while keeping read. P21 expects `chmod` to recur and bars only a repeated permission task. |
+| Exam 2 Q52 and exam 5 Q51 (EK 4.4.B.1) | No repeat | Q52 tests two detectors against two reserves by arithmetic. Q51 explains from a table why one device was ruled out and why signature matching was suggested. |
+
+## Scores
+
+| Score | Value | Findings that lowered it |
+|---|---:|---|
+| diversity | **100** | none |
+| overall | **100** | Equal to diversity (P19) |
+
+All five exams are covered at the hashes in the header, so both scores are set.
+
+## Findings
+
+No finding this round. Fable owns no earlier batch finding. Batch findings carry no criterion (P19).
+
+### Observations (no deduction)
+
+1. **Two FRQ parts share the shift-handover frame.** Exam 2 FRQ E(ii) (`exams/exam-2/frq.yaml`, S1 row "Shift handover") and exam 4 FRQ D(ii) (`exams/exam-4/frq.yaml`, S3 rows "Custody review" and "Next shift") both settle access at a handover from the stated duties. I rule it short of a repeat for the reasons in "Pairs I raised myself". If either FRQ is reopened for another reason, the cheaper side is exam 2: renaming the S1 row and the phrase "for the shift handover" in the prompt (for example to a delivery check) removes the shared frame without touching a decision, a score or the frozen plan. I do not ask for that edit now, because it would reopen a cleared exam for a surface echo.
+2. **The protocol field on a shared port is used in four exams.** See the pattern table. Each use carries a different decision. A fifth use would start to look like a habit, so future firewall edits should pick another field.
+3. **EK 3.5.E.1 carries three of the 3.5.E cells, and 3.5.E.3 and 3.5.E.6 carry none.** This is a coverage choice inside one LO, within the batch rule. I mention it because exam 1 Q24 moved onto 3.5.E.1 in the last fix.
+4. **The task notes describe exam 5 Q03 as a backup or recovery item.** It is a subnet reach item on LO 3.3.A. I judged it against both kinds of cell.
+5. **Usernames `asorrel` (exam 3) and `asorel` (exam 4)** differ by one letter. No rule is broken.
+
+### Earlier findings: my view of each status
+
+Fable owns none of these. I checked each against the current records through my own P20 table.
+
+| ID | Recorded status | My view | What the records show now |
+|---|---|---|---|
+| batch-astra-r1-01 | fixed | Agree | Exam 1 D(ii) moves a host deny above a general allow. Exam 2 B(ii) narrows a source range. |
+| batch-astra-r1-02 | fixed | Agree | Exam 1 Q24 places a transmitter by signal strength. Exam 2 A(i) and A(ii) diagnose jamming and plan a noise test. |
+| batch-astra-r1-03 | fixed | Agree | Exam 2 Q54 turns on protocol and ordered ranges. Exam 3 Q15 rebuilds a source from disjoint ranges and a default deny. |
+| batch-astra-r1-04 | fixed | Agree | Exam 1 Q34 varies port and direction with TCP fixed. Exam 1's FRQ still shows TCP and UDP on port 631, where the UDP flow is unwanted traffic. I ruled on that pair above. |
+| batch-astra-r1-05 | fixed | Agree | Exam 1 Q59 rejects narrowing an alert to one source. Exam 3 B(ii) writes a per-source alert that ignores one user's retries. |
+| batch-astra-r1-06 | fixed | Agree | Exam 4 B(ii) explains a silent log. Exam 5 Q32 judges what a later success can show. |
+| batch-astra-r1-07 | fixed | Agree | Exam 1 E(i) names ransomware from a payment notice. Exam 3 Q53 separates a logic bomb from a rootkit. |
+| batch-astra-r1-08 | fixed | Agree | Exam 4 Q12 holds impact equal and decides by sensitivity. Exam 1 E(iii) weighs damage, value and review time. |
+| batch-astra-r3-01 | fixed | Agree | Exam 5 Q03 compares the largest subnet in two plans. Exam 2 D(ii) follows one sender before and after a split. |
+| batch-opus-r1-01 | fixed | Agree | Exam 1 Q04 adds two URL parts to find a long request. Exam 5 Q29 judges what a report may claim. |
+| batch-opus-r1-02 | fixed | Agree | Exam 3 Q56 tests a claim about which bid is which. Exam 4 Q10 justifies anomaly detection under a limit. |
+| batch-opus-r1-03 | fixed | Agree | Exam 5 Q32 logs only events after the copy. Exam 4 Q53 excludes an exposure that came after the sign-in. |
+| batch-opus-r1-04 | fixed | Agree | Exam 3 Q35 separates piggybacking from tailgating. Exam 5 Q08 confirms a breach by zone, window and clip content. |
+| batch-opus-r1-05 | fixed | Agree | Same change as batch-astra-r1-02. Only exam 2 A(i) applies the jamming test. |
+| batch-opus-r1-06 | fixed | Agree | A deny under a broader allow is only in exam 1 FRQ D. Exam 2 Q54 has a protocol fault and exam 5 Q30 a redundant deny. |
+| batch-opus-r1-07 | fixed | Agree | Exam 2 Q23 compares a rate with a stated normal. Exam 3 Q25 reads failures paced under a lockout window. |
+| batch-opus-r1-08 | fixed | Agree | Exam 3 Q38 asks whether a check is valid at all. Exam 4 Q57 picks a utility and a file. |
+| batch-opus-r1-09 | withdrawn | Agree with the withdrawal | No item decision repeats and the layouts do not match. The dispute in `disputes.md` is sound. |
+| batch-opus-r1-10 | fixed | Agree | Exam 1 Q22 traces the mechanism with no counts. Exam 2 Q16 infers flooding from per-port counts. |
+| batch-opus-r1-11 | fixed | Agree | Exam 3 Q40 reads one sensor's mode row. Exam 5 Q46 attributes a block among paired alerts. |
+
+## Coverage
+
+- **Read in full, before any earlier batch report:** `docs/drafting/review-brief.md`, the batch rules in `docs/drafting/blueprint-rules.md`, all 300 item records (stem, every option, key, explanation, stimulus and fingerprint), all 25 set stimuli, and all five FRQ records (sources, 70 parts, model responses and scoring rules). I read them through script dumps ordered by LO, then again in a compact form while writing each P20 cell.
+- **Tables saved first.** Commit `226d9db` on this branch holds the P20 table, the P21 matrix and my candidate list. I opened the earlier batch reports only after that commit.
+- **One slip in that order.** Before the tables were saved, I printed the last 40 lines of `reviews/batch/ledger.yaml` to see the entry shape. That showed me the one-line summaries and statuses of batch-opus-r1-02 to r1-11 from Opus round 3. I had opened no report file at that point. Every pair those lines name was already in the brief's list of flagged pairs or in my own notes, but my reading of those rows was not fully blind.
+- **Read after saving:** `reviews/batch/ledger.yaml` in full. `astra-r5.md` and `opus-r3.md` from the FRQ matrix to the end. `disputes.md` in full. The round 2 fix summary in full, and the round 1 fix summary through its findings and distinctness sections. The original text of batch-astra-r1-04 in `astra-r1.md`. The cross-exam passages of each exam's latest Fable report (exam 1 round 6, exam 2 round 2, exam 3 round 4, exam 4 round 3, exam 5 round 5).
+- **Not read in full:** the bodies of `astra-r1.md` to `astra-r4.md`, `opus-r1.md`, `opus-r1-tables.md` and `opus-r2.md`. I searched them for the cells I ruled on (the handover parts, exam 1 D(iii) against exam 3 E(iii), and the decoy items) and took each finding's history from the ledger, which records every round, and from the two latest reports, which restate every finding. I did not read the per-exam Fable reports beyond their cross-exam passages.
+- **Not done:** `make check`, as instructed. I did not solve items again or inspect rendered pages. This is a batch round, each exam's own ledger covers correctness and presentation, and the batch score has no presentation criterion. The render ran and reported 0 failures for all five exams.
+- **ROOM-CLEAN:** I worked only from files in this repository and the two briefs. I did not open `audits/`, `clones/`, `bluebook-refs/`, the course description or any scratchpad discovery file, and every search excluded those folders.
+- **Tool output:** [`fable-r1-tools.txt`](fable-r1-tools.txt). The render, `council status` for each exam, `council check`, `validate`, `verify` (82 script-verified, 218 conceptual), `dupes` (300 items, 70 FRQ parts, 0 failing, 0 waived, 0 reported, 0 leak candidates), `keys check --complete`, `blueprint conform --complete`, `blueprint check` and `registry check` all passed. The two pytest files gave 120 passed. The batch counts come from short scripts over the item records, which the tools file lists with their output.
+
+## Ledger entry
+
+Appended to `reviews/batch/ledger.yaml`:
+
+```yaml
+- stage: fable
+  reviewer_model: claude-fable-5-2
+  date: 2026-12-20
+  exams:
+  - exam: exam-1
+    exam_hash: 7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c
+  - exam: exam-2
+    exam_hash: 14efd829c8ab340603d44d198e555722e78e200bce51474915e997317bf12477
+  - exam: exam-3
+    exam_hash: 2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff
+  - exam: exam-4
+    exam_hash: 544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0
+  - exam: exam-5
+    exam_hash: 381479eba573324f724ea1560853c2ebba14b08b50c6ab2d97d4e7593b1101a3
+  scores:
+    diversity: 100
+    overall: 100
+  findings: []
+  report: reviews/batch/fable-r1.md
+```

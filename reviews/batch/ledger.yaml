@@ -455,3 +455,22 @@ rounds:
     item: exam-3 and exam-5
     summary: Exam 3 Q40 locates one passive sensor's mode row. Exam 5 Q46 attributes a block among paired NIDS and NIPS alerts.
   report: reviews/batch/opus-r3.md
+- stage: fable
+  reviewer_model: claude-fable-5-2
+  date: 2026-12-20
+  exams:
+  - exam: exam-1
+    exam_hash: 7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c
+  - exam: exam-2
+    exam_hash: 14efd829c8ab340603d44d198e555722e78e200bce51474915e997317bf12477
+  - exam: exam-3
+    exam_hash: 2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff
+  - exam: exam-4
+    exam_hash: 544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0
+  - exam: exam-5
+    exam_hash: 381479eba573324f724ea1560853c2ebba14b08b50c6ab2d97d4e7593b1101a3
+  scores:
+    diversity: 100
+    overall: 100
+  findings: []
+  report: reviews/batch/fable-r1.md

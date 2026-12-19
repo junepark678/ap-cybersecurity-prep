@@ -1,0 +1,514 @@
+# Fable batch round 1 raw tool output (issue #53), commit d582fb55bc49fdf8ce63f262f6f9092d10c68992
+# Reviewer scripts (stats.py, load.py, ns.py, p20check.py) are short read-only scripts over exams/exam-N/*.yaml, registry/scenarios.yaml and tools/apcy/drafted.py.
+
+$ git rev-parse HEAD
+d582fb55bc49fdf8ce63f262f6f9092d10c68992
+[exit 0]
+
+$ render (container): sh render-container.sh <worktree> 1 2 3 4 5
+44:render check: 0 failure(s)
+88:render check: 0 failure(s)
+132:render check: 0 failure(s)
+176:render check: 0 failure(s)
+220:render check: 0 failure(s)
+
+$ exam_hash: apcy hash vs build/exam-N/hashes.json vs latest fable round in reviews/exam-N/ledger.yaml
+exam-1 source=7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c build=7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c frq=1eed74a47d20
+   astra: rounds=12 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+   opus: rounds=8 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+   fable: rounds=6 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+exam-2 source=14efd829c8ab340603d44d198e555722e78e200bce51474915e997317bf12477 build=14efd829c8ab340603d44d198e555722e78e200bce51474915e997317bf12477 frq=914727d928bb
+   astra: rounds=7 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+   opus: rounds=5 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+   fable: rounds=2 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+exam-3 source=2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff build=2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff frq=58e39514a8a6
+   astra: rounds=12 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+   opus: rounds=7 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+   fable: rounds=4 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+exam-4 source=544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0 build=544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0 frq=7fc91b8c15c0
+   astra: rounds=7 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+   opus: rounds=4 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+   fable: rounds=3 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+exam-5 source=381479eba573324f724ea1560853c2ebba14b08b50c6ab2d97d4e7593b1101a3 build=381479eba573324f724ea1560853c2ebba14b08b50c6ab2d97d4e7593b1101a3 frq=73d6d47bc6ed
+   astra: rounds=10 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+   opus: rounds=6 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+   fable: rounds=5 latest_hash_match=True scores={'1': 100, '2': 100, '3': 100, '4': 100, '5': 100, '6': 100, '7': 100, '8': 100, '9': 100, 'overall': 100} open=[] date=2026-12-20
+
+$ uv run apcy council status exam-1
+{
+  "exam": "exam-1",
+  "exam_hash": "7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 12,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 8,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 6,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+[exit 0]
+
+$ uv run apcy council status exam-2
+{
+  "exam": "exam-2",
+  "exam_hash": "14efd829c8ab340603d44d198e555722e78e200bce51474915e997317bf12477",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 7,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 5,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 2,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+[exit 0]
+
+$ uv run apcy council status exam-3
+{
+  "exam": "exam-3",
+  "exam_hash": "2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 12,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 7,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 4,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+[exit 0]
+
+$ uv run apcy council status exam-4
+{
+  "exam": "exam-4",
+  "exam_hash": "544ffa83d8a916f76ffaefc28374bff6c98dd377b2336ae4c3712e307d8641d0",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 7,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 4,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 3,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+[exit 0]
+
+$ uv run apcy council status exam-5
+{
+  "exam": "exam-5",
+  "exam_hash": "381479eba573324f724ea1560853c2ebba14b08b50c6ab2d97d4e7593b1101a3",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 10,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 6,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 5,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+[exit 0]
+
+$ uv run apcy council check
+apcy council check: ok (6 ledgers)
+[exit 0]
+
+$ uv run apcy validate exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy validate: ok (5 target(s))
+  exams/exam-1
+  exams/exam-2
+  exams/exam-3
+  exams/exam-4
+  exams/exam-5
+[exit 0]
+
+$ uv run apcy verify exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy verify: ok (82 script-verified, 218 conceptual)
+  exams/exam-1: 21 script-verified, 39 conceptual
+  exams/exam-2: 14 script-verified, 46 conceptual
+  exams/exam-3: 15 script-verified, 45 conceptual
+  exams/exam-4: 11 script-verified, 49 conceptual
+  exams/exam-5: 21 script-verified, 39 conceptual
+conceptual in exam-1 (not script-verified): q01-q03, q05, q06, q09, q11, q13, q15-q22, q24, q27-q29, q31, q37-q48, q51, q54, q56, q58-q60
+conceptual in exam-2 (not script-verified): q01-q05, q07-q15, q17-q22, q27-q36, q38, q40, q42-q45, q47-q51, q53, q55, q57, q58, q60
+conceptual in exam-3 (not script-verified): q01-q12, q16-q18, q22-q26, q29-q31, q35-q38, q40-q43, q45-q49, q52-q60
+conceptual in exam-4 (not script-verified): q02-q04, q06-q10, q12-q16, q19-q33, q35, q37-q46, q48, q49, q51, q53-q59
+conceptual in exam-5 (not script-verified): q02-q06, q09, q10, q13-q15, q17-q25, q27, q29, q31, q32, q34-q39, q42, q47-q49, q52, q53, q56-q58, q60
+[exit 0]
+
+$ uv run apcy dupes exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy dupes: 300 items, 70 FRQ parts; 0 failing, 0 waived, 0 reported, 0 leak candidates (2.0s)
+  report: build/dupes.md, build/leaks.md
+[exit 0]
+
+$ uv run apcy keys check --complete exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy keys check: ok (5 exam(s))
+[exit 0]
+
+$ uv run apcy blueprint conform --complete exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy blueprint conform: ok (5 exam(s))
+[exit 0]
+
+$ uv run apcy blueprint check
+notice: index: specs/framework
+apcy blueprint check: ok (5 blueprint(s))
+[exit 0]
+
+$ uv run python stats.py   (reviewer script; source kept in the report appendix)
+KEY GRIDS
+ exam-1 CDBCDDABAB DAACBCDBBD BCADCDADAA CABDCBBACC AADABADDCB CDBBDCACBC {'A': 15, 'B': 15, 'C': 15, 'D': 15}
+ exam-2 ACAACCBCDA DABACBDDAD CCBBCBBAAD CADCBCABDC DABDBBDADD DCACCABBBD {'A': 15, 'B': 15, 'C': 15, 'D': 15}
+ exam-3 DAACBDDCDA DDABABCCCB CAADADCBAC CBDCBBCADD BDCCACBCDB BDAABDBAAB {'A': 15, 'B': 15, 'C': 15, 'D': 15}
+ exam-4 CABDCCCDCB BABDCBBDCC BAADADBABD CBDAADBDBC BDAACDCACA DDDBACBACA {'A': 15, 'B': 15, 'C': 15, 'D': 15}
+ exam-5 DBCBBCDBBC AADDCADBDC DDABACDCAA ACBDDCAADA CBCCBCDBCA BBAADBCBAD {'A': 15, 'B': 15, 'C': 15, 'D': 15}
+KEY GRID PAIRWISE DIFFERENCES (rule: >= 40 of 60)
+ exam-1 vs exam-2: 46
+ exam-1 vs exam-3: 47
+ exam-1 vs exam-4: 44
+ exam-1 vs exam-5: 46
+ exam-2 vs exam-3: 44
+ exam-2 vs exam-4: 44
+ exam-2 vs exam-5: 46
+ exam-3 vs exam-4: 44
+ exam-3 vs exam-5: 45
+ exam-4 vs exam-5: 51
+LONGEST SAME-KEY RUN / per-position key agreement across all five
+ exam-1 longest run 2
+ exam-2 longest run 3
+ exam-3 longest run 3
+ exam-4 longest run 3
+ exam-5 longest run 3
+ positions where all five exams share a key: []
+ positions where four of five share a key: [(12, 'A'), (23, 'A'), (29, 'A'), (31, 'C')]
+DIFFICULTY (E=1,M=2,H=3; rule: each exam mean within +-0.1 of batch mean)
+ exam-1 {'medium': 29, 'hard': 15, 'easy': 16} mean 1.983
+ exam-2 {'medium': 32, 'easy': 14, 'hard': 14} mean 2.000
+ exam-3 {'medium': 29, 'easy': 16, 'hard': 15} mean 1.983
+ exam-4 {'medium': 31, 'easy': 14, 'hard': 15} mean 2.017
+ exam-5 {'easy': 15, 'medium': 29, 'hard': 16} mean 2.017
+ batch mean 2.000 max dev 0.017
+DIFFICULTY BY POSITION THIRD (Q1-20, Q21-40, Q41-60), mean index
+ exam-1 ['1.90', '2.10', '1.95']
+ exam-2 ['1.85', '2.15', '2.00']
+ exam-3 ['1.95', '1.90', '2.10']
+ exam-4 ['2.10', '2.05', '1.90']
+ exam-5 ['2.05', '2.00', '2.00']
+KEY x DIFFICULTY (all five exams)
+  A {'easy': 20, 'medium': 37, 'hard': 18}
+  B {'easy': 21, 'medium': 39, 'hard': 15}
+  C {'easy': 19, 'medium': 37, 'hard': 19}
+  D {'easy': 15, 'medium': 37, 'hard': 23}
+KEY x UNIT (all five exams)
+  A {'1': 6, '2': 18, '3': 14, '4': 17, '5': 20}
+  B {'1': 5, '2': 10, '3': 14, '4': 22, '5': 24}
+  C {'1': 10, '2': 13, '3': 16, '4': 13, '5': 23}
+  D {'1': 10, '2': 9, '3': 25, '4': 18, '5': 13}
+SKILL COUNTS PER EXAM
+ exam-1 {'1.A': 6, '1.B': 5, '1.C': 3, '1.D': 4, '2.A': 7, '2.B': 6, '2.C': 6, '2.D': 5, '3.A': 5, '3.B': 4, '3.C': 4, '3.D': 5}
+ exam-2 {'1.A': 7, '1.B': 5, '1.C': 4, '1.D': 4, '2.A': 6, '2.B': 4, '2.C': 5, '2.D': 8, '3.A': 4, '3.B': 3, '3.C': 5, '3.D': 5}
+ exam-3 {'1.A': 6, '1.B': 6, '1.C': 3, '1.D': 3, '2.A': 8, '2.B': 4, '2.C': 6, '2.D': 5, '3.A': 8, '3.B': 3, '3.C': 4, '3.D': 4}
+ exam-4 {'1.A': 7, '1.B': 5, '1.C': 3, '1.D': 4, '2.A': 6, '2.B': 4, '2.C': 7, '2.D': 6, '3.A': 5, '3.B': 4, '3.C': 5, '3.D': 4}
+ exam-5 {'1.A': 7, '1.B': 5, '1.C': 4, '1.D': 4, '2.A': 6, '2.B': 4, '2.C': 7, '2.D': 5, '3.A': 6, '3.B': 4, '3.C': 3, '3.D': 5}
+UNIT COUNTS PER EXAM
+ exam-1 {'1': 6, '2': 10, '3': 14, '4': 14, '5': 16}
+ exam-2 {'1': 6, '2': 10, '3': 14, '4': 14, '5': 16}
+ exam-3 {'1': 6, '2': 10, '3': 14, '4': 14, '5': 16}
+ exam-4 {'1': 7, '2': 10, '3': 13, '4': 14, '5': 16}
+ exam-5 {'1': 6, '2': 10, '3': 14, '4': 14, '5': 16}
+SETS PER EXAM (set id: question numbers, LOs)
+  exam-1-s01: Q15-Q17 n=3 los=['1.1.B', '2.1.A', '1.4.B']
+  exam-1-s02: Q24-Q26 n=3 los=['3.5.E', '1.3.B', '3.5.B']
+  exam-1-s03: Q32-Q34 n=3 los=['3.1.B', '3.4.B', '3.4.D']
+  exam-1-s04: Q40-Q43 n=4 los=['2.2.C', '2.3.B', '2.4.A', '2.1.G']
+  exam-1-s05: Q51-Q53 n=3 los=['5.1.A', '5.6.A', '5.6.C']
+  exam-2-s01: Q17-Q19 n=3 los=['2.1.B', '4.3.A', '2.2.B']
+  exam-2-s02: Q23-Q26 n=4 los=['1.2.A', '4.2.D', '4.4.D', '4.4.A']
+  exam-2-s03: Q31-Q33 n=3 los=['1.5.A', '3.2.A', '3.1.B']
+  exam-2-s04: Q39-Q41 n=3 los=['4.1.C', '4.1.D', '4.3.C']
+  exam-2-s05: Q48-Q50 n=3 los=['5.2.A', '5.1.C', '5.6.B']
+  exam-3-s01: Q19-Q21 n=3 los=['5.2.D', '5.1.A', '5.6.B']
+  exam-3-s02: Q27-Q29 n=3 los=['1.1.C', '1.2.C', '2.1.A']
+  exam-3-s03: Q34-Q36 n=3 los=['2.4.C', '2.2.A', '2.3.B']
+  exam-3-s04: Q42-Q45 n=4 los=['1.5.B', '5.5.B', '5.1.B', '5.6.C']
+  exam-3-s05: Q50-Q52 n=3 los=['3.2.B', '3.5.E', '3.1.C']
+  exam-4-s01: Q16-Q18 n=3 los=['5.6.E', '5.1.B', '5.6.A']
+  exam-4-s02: Q25-Q27 n=3 los=['1.4.B', '1.4.A', '2.1.B']
+  exam-4-s03: Q33-Q36 n=4 los=['2.2.B', '2.3.B', '2.1.F', '2.4.B']
+  exam-4-s04: Q44-Q46 n=3 los=['1.3.B', '1.3.C', '3.1.B']
+  exam-4-s05: Q53-Q55 n=3 los=['4.4.D', '4.2.A', '4.3.A']
+  exam-5-s01: Q18-Q20 n=3 los=['1.5.A', '5.1.B', '5.5.A']
+  exam-5-s02: Q26-Q28 n=3 los=['3.1.B', '3.5.E', '3.5.C']
+  exam-5-s03: Q35-Q38 n=4 los=['1.1.C', '1.2.C', '4.2.B', '2.1.A']
+  exam-5-s04: Q43-Q45 n=3 los=['5.6.D', '5.6.C', '5.2.D']
+  exam-5-s05: Q49-Q51 n=3 los=['4.1.A', '4.3.D', '4.4.B']
+LO COVERAGE
+ LOs with MCQ items: 79  min MCQ count: 2  LOs in exactly 2 exams: ['1.1.A', '1.1.B', '1.1.C', '1.2.A', '1.2.B', '1.3.A', '1.3.B', '1.3.C', '2.1.E', '2.1.F', '2.1.G', '2.3.A', '5.2.B']
+ LOs present in all five exams: 29
+ distinct EK ids cited by MCQ keys: 297 of 335 = 88.7%
+ EK ids cited by MCQ items in 3 or more exams: [('3.3.A.1', ['1', '3', '4']), ('3.5.B.3', ['1', '3', '5']), ('4.1.B.2', ['1', '3', '5']), ('4.1.D.2', ['2', '4', '5']), ('5.1.A.3', ['1', '3', '5']), ('5.2.D.3', ['1', '3', '5']), ('5.5.A.1', ['2', '3', '5']), ('5.5.B.2', ['1', '3', '4', '5']), ('5.6.C.2', ['2', '3', '5']), ('5.6.D.3', ['1', '2', '5'])]
+ORGANISATIONS / SCENARIO SLUGS SHARED ACROSS EXAMS
+ scenario slugs used in more than one exam: {}
+ registry top-level keys: ['namespaces']
+
+$ uv run python load.py   (reviewer script calling tools/apcy/drafted.reading_load)
+ exam-1 reading_load=6029 est_seconds=3996 (66.6 min of 80)
+ exam-2 reading_load=6196 est_seconds=3976 (66.3 min of 80)
+ exam-3 reading_load=6218 est_seconds=4007 (66.8 min of 80)
+ exam-4 reading_load=6448 est_seconds=4048 (67.5 min of 80)
+ exam-5 reading_load=6221 est_seconds=4041 (67.3 min of 80)
+ mean=6222.4; range rule 5500-7000; deviation from mean: {1: '-3.1%', 2: '-0.4%', 3: '-0.1%', 4: '+3.6%', 5: '-0.0%'} (rule: within 8%)
+
+$ uv run apcy registry check
+content lint passed
+[exit 0]
+
+$ uv run python -m pytest -q tests/test_exam_plans.py tests/test_blueprint_freeze.py
+........................................................................ [ 60%]
+................................................                         [100%]
+120 passed in 0.76s
+[exit 0]
+
+$ uv run python ns.py   (reviewer script: registry cross-exam tokens, same-LO fingerprint rule, same-EK cross-exam pairs)
+registry namespaces: {'exam-1': ['address_blocks', 'domains', 'file_names', 'hostnames', 'organizations', 'people', 'sectors', 'settings', 'usernames'], 'exam-2': ['address_blocks', 'domains', 'file_names', 'hostnames', 'organizations', 'people', 'sectors', 'settings', 'usernames'], 'exam-3': ['address_blocks', 'domains', 'file_names', 'hostnames', 'organizations', 'people', 'sectors', 'settings', 'usernames'], 'exam-4': ['address_blocks', 'domains', 'file_names', 'hostnames', 'organizations', 'people', 'sectors', 'settings', 'usernames'], 'exam-5': ['address_blocks', 'domains', 'file_names', 'hostnames', 'organizations', 'people', 'sectors', 'settings', 'usernames'], 'study': ['address_blocks', 'domains', 'file_names', 'hostnames', 'organizations', 'people', 'sectors', 'settings', 'usernames'], 'fixtures': ['address_blocks', 'domains', 'file_names', 'hostnames', 'organizations', 'people', 'sectors', 'settings', 'usernames']}
+registered token of exam X found in exam Y records: none
+same-LO MCQ pairs (any two exams) differing in fewer than 2 of task_shape/evidence_kind/direction: none
+cross-exam MCQ pairs sharing an EK id: 100
+  ['1.2.A.2'] 1-q30 locate/log-line/inverse  vs  2-q23 compare/event-sequence/inverse
+  ['1.2.C.3'] 3-q28 evaluate/policy-clause/consequence  vs  5-q36 compare/policy-clause/remedy
+  ['2.1.F.3'] 3-q18 explain/scenario-fact/forward  vs  4-q35 classify/config-setting/forward
+  ['2.2.B.3'] 1-q49 trace/diagram-element/consequence  vs  4-q33 prioritize/table-row/forward
+  ['2.2.C.1'] 1-q40 document/message-body/forward  vs  3-q55 evaluate/diagram-element/consequence
+  ['2.2.C.2'] 1-q40 document/message-body/forward  vs  4-q51 justify/scenario-fact/inverse
+  ['2.2.C.3'] 3-q55 evaluate/diagram-element/consequence  vs  5-q47 compare/table-row/forward
+  ['2.3.B.5'] 2-q15 prioritize/diagram-element/remedy  vs  3-q36 explain/log-line/remedy
+  ['2.4.B.4'] 4-q36 apply-rule/table-row/remedy  vs  5-q16 locate/diagram-element/forward
+  ['2.4.C.2'] 2-q06 infer/alert-detail/forward  vs  5-q08 apply-rule/log-line/inverse
+  ['3.1.A.2'] 1-q22 trace/scenario-fact/forward  vs  5-q39 predict/scenario-fact/consequence
+  ['3.1.C.3'] 1-q31 document/scenario-fact/forward  vs  5-q09 compare/diagram-element/consequence
+  ['3.1.C.4'] 2-q10 evaluate/table-row/forward  vs  4-q30 document/log-line/consequence
+  ['3.1.C.1'] 2-q10 evaluate/table-row/forward  vs  5-q09 compare/diagram-element/consequence
+  ['3.2.B.3'] 1-q38 apply-rule/scenario-fact/remedy  vs  3-q50 compare/config-setting/forward
+  ['3.3.A.1'] 1-q19 classify/diagram-element/forward  vs  3-q13 locate/diagram-element/inverse
+  ['3.3.A.1'] 1-q19 classify/diagram-element/forward  vs  4-q04 compare/scenario-fact/inverse
+  ['3.3.A.1'] 3-q13 locate/diagram-element/inverse  vs  4-q04 compare/scenario-fact/inverse
+  ['3.3.A.2'] 4-q04 compare/scenario-fact/inverse  vs  5-q03 compare/diagram-element/consequence
+  ['3.3.B.2'] 1-q47 choose/diagram-element/remedy  vs  3-q33 predict/scenario-fact/consequence
+  ['3.3.B.3'] 1-q47 choose/diagram-element/remedy  vs  5-q21 compare/scenario-fact/forward
+  ['3.4.A.3'] 1-q13 explain/message-body/forward  vs  4-q19 compare/table-row/consequence
+  ['3.4.B.3'] 1-q33 apply-rule/table-row/forward  vs  3-q15 infer/table-row/inverse
+  ['3.4.B.1'] 1-q33 apply-rule/table-row/forward  vs  5-q30 evaluate/config-setting/forward
+  ['3.4.B.2'] 2-q54 predict/config-setting/consequence  vs  5-q30 evaluate/config-setting/forward
+  ['3.4.C.3'] 2-q60 choose/scenario-fact/remedy  vs  5-q12 locate/diagram-element/forward
+  ['3.4.D.1', '3.4.D.2'] 1-q34 choose/config-setting/remedy  vs  4-q38 justify/config-setting/inverse
+  ['3.5.A.3'] 2-q11 explain/scenario-fact/consequence  vs  5-q46 compare/log-line/consequence
+  ['3.5.A.2'] 3-q40 locate/log-line/inverse  vs  5-q46 compare/log-line/consequence
+  ['3.5.B.3'] 1-q26 evaluate/alert-detail/consequence  vs  3-q23 infer/alert-detail/inverse
+  ['3.5.B.4'] 1-q26 evaluate/alert-detail/consequence  vs  4-q52 choose/alert-detail/remedy
+  ['3.5.B.3'] 1-q26 evaluate/alert-detail/consequence  vs  5-q58 apply-rule/log-line/forward
+  ['3.5.B.2'] 2-q56 explain/alert-detail/forward  vs  3-q23 infer/alert-detail/inverse
+  ['3.5.B.3'] 3-q23 infer/alert-detail/inverse  vs  5-q58 apply-rule/log-line/forward
+  ['3.5.C.2'] 1-q45 evaluate/table-row/remedy  vs  5-q28 apply-rule/log-line/inverse
+  ['3.5.D.3'] 1-q02 predict/scenario-fact/consequence  vs  5-q14 prioritize/table-row/remedy
+  ['3.5.D.1'] 4-q06 infer/scenario-fact/inverse  vs  5-q14 prioritize/table-row/remedy
+  ['3.5.E.1'] 1-q24 infer/log-line/forward  vs  3-q51 locate/table-row/forward
+  ['4.1.B.2'] 1-q01 trace/log-line/forward  vs  3-q53 compare/scenario-fact/forward
+  ['4.1.B.2'] 1-q01 trace/log-line/forward  vs  5-q05 locate/log-line/inverse
+  ['4.1.B.2'] 3-q53 compare/scenario-fact/forward  vs  5-q05 locate/log-line/inverse
+  ['4.1.D.1'] 1-q21 document/table-row/forward  vs  4-q09 infer/log-line/consequence
+  ['4.1.D.3'] 1-q21 document/table-row/forward  vs  5-q17 compare/scenario-fact/consequence
+  ['4.1.D.2'] 2-q40 evaluate/config-setting/forward  vs  4-q09 infer/log-line/consequence
+  ['4.1.D.2'] 2-q40 evaluate/config-setting/forward  vs  5-q17 compare/scenario-fact/consequence
+  ['4.1.D.2'] 4-q09 infer/log-line/consequence  vs  5-q17 compare/scenario-fact/consequence
+  ['4.2.A.4'] 2-q21 choose/crypto-parameter/remedy  vs  4-q54 explain/policy-clause/consequence
+  ['4.2.A.3'] 3-q54 explain/scenario-fact/forward  vs  5-q31 compare/scenario-fact/inverse
+  ['4.2.C.3'] 1-q37 evaluate/scenario-fact/remedy  vs  2-q30 compare/scenario-fact/forward
+  ['4.2.C.1'] 1-q37 evaluate/scenario-fact/remedy  vs  5-q15 predict/scenario-fact/consequence
+  ['4.2.D.2'] 3-q14 evaluate/config-setting/remedy  vs  5-q41 document/scenario-fact/forward
+  ['4.3.B.1'] 1-q54 explain/scenario-fact/forward  vs  3-q22 choose/scenario-fact/remedy
+  ['4.3.B.2'] 3-q22 choose/scenario-fact/remedy  vs  4-q29 infer/scenario-fact/inverse
+  ['4.3.C.2'] 2-q41 choose/config-setting/remedy  vs  4-q40 document/command-output/remedy
+  ['4.3.C.1'] 4-q40 document/command-output/remedy  vs  5-q13 evaluate/log-line/consequence
+  ['4.3.D.4'] 1-q50 apply-rule/config-setting/remedy  vs  5-q50 choose/table-row/remedy
+  ['4.4.A.1'] 1-q03 trace/event-sequence/inverse  vs  4-q03 apply-rule/log-line/forward
+  ['4.4.A.6'] 2-q26 infer/event-sequence/forward  vs  5-q40 infer/log-line/inverse
+  ['4.4.B.2'] 1-q14 choose/scenario-fact/remedy  vs  4-q11 compare/table-row/forward
+  ['4.4.B.1'] 2-q52 evaluate/scenario-fact/forward  vs  5-q51 justify/table-row/inverse
+  ['4.4.C.1'] 1-q12 apply-rule/table-row/consequence  vs  3-q01 evaluate/scenario-fact/forward
+  ['4.4.C.2'] 2-q12 explain/scenario-fact/consequence  vs  5-q54 prioritize/scenario-fact/remedy
+  ['4.4.C.3'] 3-q12 predict/log-line/consequence  vs  4-q22 infer/scenario-fact/inverse
+  ['4.4.D.2'] 2-q25 locate/log-line/inverse  vs  4-q53 explain/message-body/consequence
+  ['5.1.A.3'] 1-q51 evaluate/log-line/consequence  vs  3-q20 trace/permission-bits/consequence
+  ['5.1.A.3'] 1-q51 evaluate/log-line/consequence  vs  5-q06 infer/log-line/forward
+  ['5.1.A.3'] 3-q20 trace/permission-bits/consequence  vs  5-q06 infer/log-line/forward
+  ['5.1.B.6'] 2-q09 infer/log-line/forward  vs  4-q17 evaluate/event-sequence/consequence
+  ['5.1.B.2'] 3-q44 trace/policy-clause/forward  vs  5-q19 infer/message-body/inverse
+  ['5.1.C.1'] 1-q09 evaluate/scenario-fact/forward  vs  4-q23 translate/table-row/forward
+  ['5.1.C.2'] 1-q09 evaluate/scenario-fact/forward  vs  5-q52 justify/scenario-fact/consequence
+  ['5.2.D.2', '5.2.D.3'] 1-q07 infer/permission-bits/forward  vs  3-q19 predict/permission-bits/consequence
+  ['5.2.D.3'] 1-q07 infer/permission-bits/forward  vs  5-q45 compare/command-output/forward
+  ['5.2.D.3'] 3-q19 predict/permission-bits/consequence  vs  5-q45 compare/command-output/forward
+  ['5.3.B.4'] 1-q06 apply-rule/command-output/remedy  vs  4-q59 trace/command-output/forward
+  ['5.4.A.2'] 1-q36 explain/scenario-fact/forward  vs  5-q07 infer/scenario-fact/inverse
+  ['5.4.C.3'] 2-q35 locate/command-output/forward  vs  4-q07 apply-rule/command-output/remedy
+  ['5.5.A.1'] 2-q38 evaluate/scenario-fact/consequence  vs  3-q04 choose/config-setting/remedy
+  ['5.5.A.1'] 2-q38 evaluate/scenario-fact/consequence  vs  5-q20 evaluate/policy-clause/remedy
+  ['5.5.A.1'] 3-q04 choose/config-setting/remedy  vs  5-q20 evaluate/policy-clause/remedy
+  ['5.5.B.2'] 1-q56 explain/scenario-fact/forward  vs  3-q43 evaluate/message-body/remedy
+  ['5.5.B.2'] 1-q56 explain/scenario-fact/forward  vs  4-q41 predict/scenario-fact/consequence
+  ['5.5.B.2'] 1-q56 explain/scenario-fact/forward  vs  5-q57 apply-rule/config-setting/remedy
+  ['5.5.B.2'] 3-q43 evaluate/message-body/remedy  vs  4-q41 predict/scenario-fact/consequence
+  ['5.5.B.2'] 3-q43 evaluate/message-body/remedy  vs  5-q57 apply-rule/config-setting/remedy
+  ['5.5.B.2'] 4-q41 predict/scenario-fact/consequence  vs  5-q57 apply-rule/config-setting/remedy
+  ['5.6.A.1'] 1-q52 locate/log-line/forward  vs  4-q18 trace/event-sequence/inverse
+  ['5.6.A.2'] 2-q45 explain/scenario-fact/forward  vs  5-q59 predict/scenario-fact/consequence
+  ['5.6.B.3'] 1-q58 apply-rule/scenario-fact/remedy  vs  2-q50 choose/policy-clause/remedy
+  ['5.6.B.1'] 3-q21 evaluate/command-output/remedy  vs  5-q55 justify/scenario-fact/inverse
+  ['5.6.B.2'] 4-q12 compare/scenario-fact/forward  vs  5-q55 justify/scenario-fact/inverse
+  ['5.6.C.2'] 2-q58 compare/log-line/forward  vs  3-q45 explain/message-body/consequence
+  ['5.6.C.1'] 2-q58 compare/log-line/forward  vs  4-q05 infer/log-line/inverse
+  ['5.6.C.2'] 2-q58 compare/log-line/forward  vs  5-q44 evaluate/command-output/forward
+  ['5.6.C.2'] 3-q45 explain/message-body/consequence  vs  5-q44 evaluate/command-output/forward
+  ['5.6.D.3'] 1-q60 compare/command-output/forward  vs  2-q46 locate/table-row/forward
+  ['5.6.D.1', '5.6.D.3'] 1-q60 compare/command-output/forward  vs  5-q43 trace/crypto-parameter/forward
+  ['5.6.D.3'] 2-q46 locate/table-row/forward  vs  5-q43 trace/crypto-parameter/forward
+  ['5.6.D.2'] 3-q38 locate/command-output/inverse  vs  4-q57 choose/command-output/remedy
+  ['5.6.E.3'] 1-q04 locate/log-line/forward  vs  5-q29 evaluate/alert-detail/inverse
+fingerprint concept slugs used by more than one item: none
+
+
+$ uv run python p20check.py   (reviewer script: every item and FRQ part of the exam records against the cells of the P20 table)
+LO rows in table: 79  LOs in exam records: 79
+cells that disagree with the exam records: 0
+cells marked absent: 92 of 395
+
+$ git log --oneline -1 226d9db   (tables saved before any earlier batch report was opened)
+226d9db Save Fable batch round 1 tables before reading earlier batch reports (#53)
+
+$ uv run apcy council check   (after appending the Fable round to reviews/batch/ledger.yaml)
+apcy council check: ok (6 ledgers)
+[exit 0]
