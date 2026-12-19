@@ -80,6 +80,15 @@ A deadline takes precedence over an open dialog or a late action. At expiry, kee
 work entered in time, lock the section and enter S6 from Section I or S10 from
 Section II. Time spent on the scheduled break never reduces Section II time.
 
+**Timed expiry (UI-FLOW-05, UI-TIMER-20).** At zero, lock input and change
+phase immediately, before any further command. When a question or review
+frame is on screen, hold that frame inert at 0:00 and announce “Time is up.
+{section} has ended.” Use the section title from DEC-07. Show this notice
+for **600 ms** after Section I and **1500 ms** after Section II, then show
+S6 or S10 automatically. These are practice display timings. The notice
+requires no action, grants no extra time and never shifts the break deadline
+or delays saving. Skip Break and Resume Testing Now still open S8 directly.
+
 | Decision | Requirements | Ruling | Reason |
 |---|---|---|---|
 | DEC-18 | UI-FLOW-36 | **R11 deviation.** S0 lists unfinished attempts above available exams. Each exam has a Choose button. It opens S1 with the exam title, durations, Name field, Practice mode switch, Back to S0 and Begin. Enable Begin for a nonblank name. Omit sign-in, room codes, check-in and start codes. | A student can identify the sitting and start it without a proctor. |
@@ -112,11 +121,11 @@ Ignore repeated break commands after the first transition.
 | Decision | Requirements | Ruling | Reason |
 |---|---|---|---|
 | DEC-32 | UI-QCOL-06, UI-QCOL-07 | Scroll the bar, rule, stem and choices together. Centre the column at the smaller of 664 px and available width minus 32 px each side. Reserve room for the outer Undo control. Let long choices wrap and grow from 49 px. | The entire answer remains readable inside a narrow pane. |
-| DEC-33 | UI-CHOICE-08, UI-CHOICE-11 | Show A–D as a single-select group with at most one answer. Activating another choice replaces the answer. Repeating the selected choice clears it. Click, Enter, Space and choice shortcuts agree. Save even a blank immediately. Ignore fifth-choice keys. | The forms have one key per question and the student can deliberately leave a blank. |
+| DEC-33 | UI-CHOICE-08, UI-CHOICE-11 | Show A–D as a single-select group with at most one answer. Activating another choice replaces the answer. Repeating the selected choice clears it. Click, Enter, Space and choice shortcuts agree. Immediately write every change to the attempt and queue it for saving, including a blank (UI-QBAR-08). Ignore fifth-choice keys. | The forms have one key per question and the student can deliberately leave a blank. |
 | DEC-34 | UI-CHOICE-01, UI-CHOICE-06, UI-CHOICE-07 | A selected choice has a 2 px inside border and filled badge in `#006abd` with a white letter. Keep dimensions and text positions fixed. Use white at rest, `#f5f5f5` on hover and `#eeeeee` while pressed. Preserve border, badge and any strike. Add the DEC-10 ring around the whole focused box. | A heavier edge and filled badge distinguish selection even during hover. |
 | DEC-35 | UI-CHOICE-10, UI-ELM-04, UI-ELM-05 | Selecting a struck choice restores and selects it in one action. Striking the selected answer clears it. Striking any other choice or using Undo leaves the answer unchanged. Permit all four strikes. Shortcuts follow the same transitions. | A choice cannot count as both selected and eliminated. |
 | DEC-36 | UI-QBAR-07, UI-ELM-06, UI-ELM-07 | Start elimination mode off. Keep the toggle for Section I across navigation, review and resume. Turning it off hides outer controls and keeps strikes. An eliminate shortcut turns the mode on before acting. Save strikes on change by attempt and question. End the mode with Section I. | The toggle is reusable while each question keeps its own exclusions. |
-| DEC-37 | UI-QBAR-10, UI-MRK-05 | Record each mark change immediately by attempt, section and question. Update the menu and review regardless of answer status. Retain marks through exit and resume. Never transfer a mark to a new section or attempt. | The review list remains reliable after a student leaves a question. |
+| DEC-37 | UI-QBAR-10, UI-MRK-05 | Immediately record each mark change in the attempt by section and question and queue it for saving. Update the menu and review regardless of answer status. Retain marks through exit and resume. Never transfer a mark to a new section or attempt. | The review list remains reliable after a student leaves a question. |
 | DEC-38 | UI-SPLIT-02, UI-SPLIT-03, UI-SPLIT-06 | For a stimulus, including a shared set, show evidence left and question right in equal halves of the space beside the divider. Centre columns up to 664 px in each. Keep the question bar and its rule entirely on the right. | The bar's controls belong to one question in the set. |
 | DEC-39 | UI-SPLIT-04 | Use a full-height 2 px `#a9a9a9` rule, centred 6 × 36 px grip, 16 px hit area and column-resize cursor. Drag live from 30% to 70% left share. Expose the range and current value. Focused Left and Right move five percentage points, Home and End reach the limits, Enter or double-click resets to 50%. | Pointer and keyboard users can make room for wide evidence. |
 | DEC-40 | UI-SPLIT-05, UI-SPLIT-07 | Scroll the two panes independently within a fixed band. Retain the split through the section. Keep the stimulus and its offsets between questions of a set. A different stimulus and each new question open at the top. | Students can reuse their chosen width and keep reading the same evidence. |
@@ -126,6 +135,21 @@ Ignore repeated break commands after the first transition.
 | DEC-44 | UI-REVIEW-02, UI-REVIEW-03 | Centre “Check Your Work” in 28 px regular interface type. Under it centre “Use your remaining time to check the questions you marked or left blank. Choose a number to return to that question.” On S9 use “Check for any parts you left blank. Choose a letter to return to that part.” | Two sentences explain what to check and how to return. |
 | DEC-45 | UI-REVIEW-04, UI-REVIEW-05 | On S4 centre a white 664 px card with 8 px corners, 24 px padding and soft shadow. Place “Section I Questions” in bold above the full grid, with “No answer” and “Marked” at right. Add “Open now” first in the navigator only. Reuse DEC-42's 29 px cell buttons and states except current. Each opens its question in S3. | The menu and review communicate the same status. |
 | DEC-46 | UI-FOOT-03, UI-REVIEW-07 | The Question N of M pill on S3 takes the focus ring. On both reviews keep the name and Back, omit the centre pill and ignore its shortcut. Back opens the last question from S4 or part E from S9. Review Next follows DEC-25. | The review grid already offers every jump destination. |
+
+### Saving answers and marks
+
+For DEC-33 and DEC-37, update the live state and start saving on each
+change, even if the student stays on the question. The [storage adapter](../../docs/app/storage.md)
+coalesces ordinary writes over **250 ms** from the first pending change.
+Further edits update the pending record without restarting the timer.
+Flush immediately on blur, navigation, any phase change (including a
+section lock), exit or visibility loss. Keep DEC-58's editor flushes.
+
+Under [ADR 0001 §5](../../docs/decisions/0001-exam-app-architecture.md#5-persistence)
+and [ADR 0002 §4](../../docs/decisions/0002-tauri-desktop-shell.md#4-storage),
+report a save only once storage accepts the write. Disk durability also
+depends on the engine's commit delay. A `pagehide` flush is best effort.
+On failure retain work in memory, warn the student and offer retry and export.
 
 ## Reading and annotation
 
@@ -138,6 +162,15 @@ Ignore repeated break commands after the first transition.
 | DEC-51 | UI-ANN-20 | Keep saved highlights, styles and notes with the attempt, restoring them on navigation and resume. Scope each to its content. Share a stimulus's annotations across its set and a source's across its own tab and All Sources. Limit each note to 250 characters and the attempt to 400 annotations per ADR 0001. | The same passage can appear in several views. |
 | DEC-52 | UI-ANN-24 | Only Save commits a draft. CLOSE, Cancel, Escape and switching panels discard a new unsaved highlight or restore the last saved text and styling. | Every dismissal has the same predictable effect. |
 | DEC-53 | UI-FRQ-15, UI-LNR-01, UI-LNR-03, UI-LNR-04 | Enable both tools on Section I reading text and Section II sources and prompts. Exclude response fields and controls. Line Reader starts off. Toggle by shortcut or DEC-16. Dim the active reading pane with 30% black except for a clear band 66 px tall. Start centred, follow the pointer and move 22 px per Up or Down while the reading region has focus. | Three lines give context for wrapped text without dimming the student's response. |
+
+**Keyboard scope for DEC-47–52.** A new annotation requires a pointer or
+platform text selection. The app supplies no keyboard caret for selecting
+reading text. With a valid range, Ctrl+H or the DEC-64 fallback opens the
+sheet. Without one, give the DEC-47 hint. Keep the palette, underline,
+note, Save, Cancel and Close keyboard-operable. Enter or Space on a saved
+highlight reopens it for editing or deletion. Escape discards the draft.
+Keyboard coverage is **partial** because the app cannot initiate the range
+from keys alone.
 
 For DEC-53, keep the mask transparent to clicks. Scroll to follow the band at
 a pane edge. Leave arrow keys to fields, tabs, dividers and other controls that
