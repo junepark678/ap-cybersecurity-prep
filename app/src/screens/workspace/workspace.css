@@ -68,4 +68,5 @@
   .Workspace .SplitPanes__scroll--right { isolation: auto; }
   .PartsColumn .DirectionsLead, .PartSection__prompt { isolation: isolate; }
   .PartSection__response { margin-top: 20px; position: relative; z-index: 1; background: var(--colour-page); }
+  .PartSection__response:has(.ResponseEditor__picker) { z-index: 2; }
 }
