@@ -220,6 +220,20 @@ def member_writer(output=OUTPUT):
     )
 
 
+def class_writer(output=OUTPUT):
+    return printed(
+        terminal(output),
+        "In the listing for budget.txt, the first character shows the file type. Which "
+        "permission classes do the remaining bits authorize to write to the file?",
+        (
+            "The owner class alone",
+            "The group class alone",
+            "The owner and group classes",
+            "The others class alone",
+        ),
+    )
+
+
 SERVICE = "firewall.restrict-service"
 SOURCES = "firewall.restrict-sources"
 OVERLAP = "firewall.overlapping-rules"
@@ -251,6 +265,33 @@ def overlap():
             "Rule 4 decides. Rule 2 also matches.",
             "Rule 2 decides. Rule 4 also matches.",
             "Rule 4 decides. Rule 7 also matches.",
+        ),
+    )
+
+
+def unused(*rows):
+    acl = table(
+        "Bird Club · network access control list (ranges include both endpoints)",
+        "Rule|Action|Direction|Protocol|Port|Source",
+        [
+            ["1", "Allow", "Outbound", "UDP", "67", "192.0.2.6 - 192.0.2.11"],
+            ["2", "Deny", "Inbound", "UDP", "67", "192.0.2.6 - 192.0.2.19"],
+            ["3", "Deny", "Outbound", "UDP", "67", "192.0.2.8"],
+            ["4", "Allow", "Outbound", "UDP", "67", "192.0.2.10 - 192.0.2.19"],
+            ["5", "Allow", "Inbound", "UDP", "68", "192.0.2.6 - 192.0.2.19"],
+        ],
+    )
+    for index, column, value in rows:
+        acl["rows"][index][column] = value
+    return printed(
+        (acl,),
+        "Under first-match order, which rule cannot decide the outcome for any packet, "
+        "and which earlier rule causes this?",
+        (
+            "Rule 4, because rule 1 matches its traffic first.",
+            "Rule 5, because rule 2 matches its traffic first.",
+            "Rule 3, because rule 1 matches its traffic first.",
+            "Rule 2, because rule 1 matches its traffic first.",
         ),
     )
 
@@ -367,9 +408,11 @@ CASES = [
     (DEADLINE, deadline, "C"),
     (WRITER, writer, "A"),
     (WRITER, member_writer, "C"),
+    (WRITER, class_writer, "B"),
     (SERVICE, service, "D"),
     (SOURCES, sources, "C"),
     (OVERLAP, overlap, "C"),
+    (OVERLAP, unused, "C"),
     (RESOURCES, resources, "B"),
 ]
 
@@ -486,6 +529,59 @@ def test_overlapping_rules_require_exactly_two_distinct_matches():
         )
     missing = edit_option(overlap(), 2, "Rule 2 decides. Rule 7 also matches.")
     assert "no option" in runner.check_hook(missing, OVERLAP, "C")
+
+
+def test_unused_rule_is_exact_over_unions_wildcards_and_ports():
+    assert runner.check_hook(unused(), OVERLAP, "C") is None
+    # A rule with ALL protocol and port still covers rule 3 alone.
+    assert runner.check_hook(unused((0, 3, "ALL"), (0, 4, "ALL")), OVERLAP, "C") is None
+    # Rule 4 shrinks into rule 1's range and rule 3 leaves it: rule 4 is now the unused rule.
+    moved = unused((3, 5, "192.0.2.10 - 192.0.2.11"), (2, 5, "192.0.2.12"))
+    assert runner.check_hook(moved, OVERLAP, "A") is None
+    # Rules 1 and 4 together cover rule 3 at .8 - .13, but neither does alone.
+    split = unused((2, 1, "Allow"), (2, 5, "192.0.2.12 - 192.0.2.19"), (3, 1, "Deny"))
+    split.stimulus[0]["rows"][3][5] = "192.0.2.8 - 192.0.2.13"
+    assert "exactly one earlier rule" in runner.check_hook(split, OVERLAP, "C")
+    # One port beyond rule 1 is enough for rule 3 to decide a packet.
+    assert "exactly one rule that decides" in runner.check_hook(
+        unused((0, 4, "60 - 66"), (2, 4, "66 - 67")), OVERLAP, "C"
+    )
+    # Two unused rules make the question ambiguous.
+    assert "exactly one rule that decides" in runner.check_hook(unused((4, 4, "67")), OVERLAP, "C")
+    for bad in (
+        "Rule 3, because rule 3 matches its traffic first.",
+        "Rule 3, because rule 9 matches its traffic first.",
+        "Rule 3 decides. Rule 1 also matches.",
+    ):
+        assert "could not evaluate" in runner.check_hook(
+            edit_option(unused(), 0, bad), OVERLAP, "C"
+        )
+    # The legacy two-match question is unchanged.
+    assert runner.check_hook(overlap(), OVERLAP, "C") is None
+
+
+def test_writer_classes_follow_each_triplet_write_bit():
+    for mode, key in (("-r--rw-r--", "B"), ("-rw-r--r--", "A"), ("-rw-rw-r--", "C")):
+        item = class_writer(OUTPUT.replace("-r--rw-r--", mode))
+        assert runner.check_hook(item, WRITER, key) is None
+    item = class_writer(OUTPUT.replace("-r--rw-r--", "-r--r--rw-"))
+    assert runner.check_hook(item, WRITER, "D") is None
+    assert "no option" in runner.check_hook(
+        class_writer(OUTPUT.replace("-r--rw-r--", "-r--r--r--")), WRITER, "B"
+    )
+    for bad in (
+        "The group and owner classes",
+        "The owner and owner classes",
+        "The owner group class alone",
+    ):
+        assert "could not evaluate" in runner.check_hook(
+            edit_option(class_writer(), 2, bad), WRITER, "B"
+        )
+    other = replace(
+        class_writer(),
+        stem=(paragraph(class_writer().stem_text.replace("budget.txt", "notes.csv")),),
+    )
+    assert "could not evaluate" in runner.check_hook(other, WRITER, "B")
 
 
 def test_paired_rules_require_an_exact_service_set_for_each_source():

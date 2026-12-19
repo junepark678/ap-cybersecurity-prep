@@ -393,9 +393,39 @@ def review_deadline(item: ParsedItem) -> list[bool]:
     return results
 
 
+_CLASS = r"(owner|group|others)"
+
+
+def _writing_classes(item: ParsedItem, file: _Workshop) -> list[bool]:
+    """Each option names one class (`The owner class alone`) or two (`The owner and group
+    classes`); the satisfying option names exactly the classes whose triplet has write."""
+    target = _stem(
+        item,
+        rf"In the listing for ({_FILE}), the first character shows the file type\. Which "
+        r"permission classes do the remaining bits authorize to write to the file\?",
+    )[1]
+    if target != file.staff_file:
+        raise ValueError(f"no permission listing for {target}")
+    choices = _options(item, rf"The {_CLASS} class alone|The {_CLASS} and {_CLASS} classes")
+    order = ("owner", "group", "others")
+    claims = []
+    for choice in choices:
+        named = [name for name in choice.groups() if name]
+        if len(set(named)) != len(named) or named != sorted(named, key=order.index):
+            raise ValueError(f"repeated or unordered classes in {choice[0]!r}")
+        if set(named) in claims:
+            raise ValueError(f"repeated class claim {choice[0]!r}")
+        claims.append(set(named))
+    rights = {"owner": file.mode.owner, "group": file.mode.group, "others": file.mode.others}
+    writers = {name for name in order if rights[name].write}
+    return [claim == writers for claim in claims]
+
+
 @hook("permissions.writer-class")
 def writer_class(item: ParsedItem) -> list[bool]:
     file = _workshop(item)
+    if item.stem_text.startswith("In the listing for"):
+        return _writing_classes(item, file)
     pair = item.stem_text.startswith("Both members")
     if pair:
         group, target = _stem(
