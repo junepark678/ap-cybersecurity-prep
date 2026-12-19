@@ -2,7 +2,9 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures.ts';
 import { questionPackage, resumeFromHome, seedSitting, sittingRecord } from './support/sitting.ts';
 import { inspect, scopes } from './sweep/layout.ts';
-import { targets } from './sweep/plan.ts';
+import { targets, VIEWS } from './sweep/plan.ts';
+
+test.use({ viewport: VIEWS[1] });
 
 // Negative controls in the ordinary fixture suite only. Corrupt just this page after a good reading.
 async function open(page: Page, url: string, number: number) {
@@ -32,6 +34,97 @@ test('sweep catches a content swap with intact badges, overlap, hidden and missi
   expect(errors).toContain('choice C hidden');
   expect(errors).toContain('expected four radios');
 });
+
+test('sweep catches a clipped radio even when its centre is hittable', async ({ page, appUrl }) => {
+  const read = await open(page, appUrl, 1);
+  await page.locator('.Choices').evaluate(group => {
+    group.style.maxHeight = (group.getBoundingClientRect().height - 15) + 'px';
+    group.style.overflow = 'clip';
+  });
+  await expect(page.locator('[data-option=D]')).not.toBeInViewport({ ratio: 1 });
+  expect(await read()).toContain('choice D clipped or obscured');
+});
+
+test('sweep catches a covered edge even with full viewport intersection', async ({ page, appUrl }) => {
+  const read = await open(page, appUrl, 1);
+  const choice = page.locator('[data-option=B]');
+  await choice.evaluate(node => {
+    const cover = document.createElement('div');
+    Object.assign(cover.style, { position: 'absolute', inset: '0 0 auto', height: '10px', background: 'white' });
+    node.after(cover);
+  });
+  await expect(choice).toBeInViewport({ ratio: 1 });
+  expect(await read()).toContain('choice B clipped or obscured');
+});
+
+test('sweep checks each radio after scrolling a tall stack', async ({ page, appUrl }) => {
+  const read = await open(page, appUrl, 35);
+  const first = page.locator('[data-option=A]');
+  await expect(first).not.toBeInViewport({ ratio: 1 });
+  await expect(page.locator('[data-option=D]')).toBeInViewport({ ratio: 1 });
+  await first.evaluate(choice => { choice.parentElement!.style.clipPath = 'inset(0 0 10px)'; });
+  expect(await read()).toContain('choice A clipped or obscured');
+});
+
+test('sweep catches a displaced or transparent badge', async ({ page, appUrl }) => {
+  const read = await open(page, appUrl, 1);
+  await page.locator('.Choice__badge').evaluateAll(([a, b]) => {
+    const dy = b.getBoundingClientRect().top - a.getBoundingClientRect().top;
+    (a as HTMLElement).style.transform = `translateY(${dy}px)`;
+  });
+  expect(await read()).toContain('choice A badge outside radio');
+  await page.locator('.Choice__badge').first().evaluate(badge => {
+    badge.style.transform = '';
+    badge.style.color = 'transparent';
+  });
+  expect(await read()).toContain('choice A badge not painted');
+});
+
+test('sweep catches an intermediate wrapper clipping the stem on either axis', async ({ page, appUrl }) => {
+  const read = await open(page, appUrl, 1);
+  const stem = page.locator('.QuestionPane__stem');
+  await stem.evaluate(node => {
+    const wrapper = document.createElement('div');
+    node.style.width = node.getBoundingClientRect().width + 'px';
+    node.before(wrapper);
+    wrapper.append(node);
+    wrapper.style.overflow = 'hidden';
+    wrapper.style.maxHeight = '5px';
+  });
+  expect((await read()).join('\n')).toContain('.QuestionPane__stem vertically clipped');
+  await stem.evaluate(node => {
+    node.parentElement!.style.maxHeight = '';
+    node.parentElement!.style.maxWidth = '100px';
+  });
+  expect((await read()).join('\n')).toContain('.QuestionPane__stem horizontally clipped');
+});
+
+for (const [number, selector] of [[10, '.Log__rows'], [20, '.Table__scroll'], [30, 'pre.Code']] as const) {
+  test(`sweep allows horizontal scrolling inside ${selector} only`, async ({ page, appUrl }) => {
+    const read = await open(page, appUrl, number);
+    const scroller = page.locator(selector).first();
+    expect(await scroller.evaluate(node => {
+      node.style.maxWidth = '150px';
+      node.scrollLeft = node.scrollWidth;
+      return node.scrollLeft;
+    })).toBeGreaterThan(0);
+    expect(await read()).toEqual([]);
+    await scroller.evaluate(node => { node.style.overflowX = 'hidden'; });
+    expect((await read()).join('\n')).toContain('horizontal overflow');
+  });
+}
+
+for (const [number, selector] of [[5, '.Log__n'], [15, 'tbody .Table__n']] as const) {
+  test(`sweep catches transparent ${selector} numbers with intact content`, async ({ page, appUrl }) => {
+    const read = await open(page, appUrl, number);
+    for (const property of ['color', '-webkit-text-fill-color']) {
+      await page.evaluate(rule => document.styleSheets[0].insertRule(rule),
+        `${selector}::before { ${property}: transparent !important }`);
+      expect((await read()).join('\n'), property).toContain('row number not painted');
+      await page.evaluate(() => document.styleSheets[0].deleteRule(0));
+    }
+  });
+}
 
 test('sweep catches missing, incorrect and unpainted row numbers and a block outside its pane', async ({ page, appUrl }) => {
   const read = await open(page, appUrl, 5);
