@@ -564,7 +564,14 @@ test.describe('the question review', () => {
       const stimulus = page.locator(`.ReviewStimulus[data-stimulus="${ref}"]`);
       await expect(stimulus).toBeVisible();
       await expect(stimulus.locator('.ReviewStimulus__title')).toHaveText(FULL.section1.stimuli.find(item => item.id === ref)!.title);
-      const [left, right] = [await measure(stimulus), await measure(page.locator('.ReviewQuestion__main'))];
+      // A focus scroll can move the viewport between separate Playwright calls.
+      const [left, right] = await stimulus.evaluate(element => {
+        const main = document.querySelector('.ReviewQuestion__main')!;
+        return [element, main].map(node => {
+          const { x, y, width } = node.getBoundingClientRect();
+          return { x, y, width };
+        });
+      });
       expect(left.x + left.width, `question ${question.number}: the stimulus is beside the question`).toBeLessThanOrEqual(right.x);
       expect(Math.abs(left.y - right.y)).toBeLessThan(2);
       if (question.number === 10) await shot('review-set-question');
