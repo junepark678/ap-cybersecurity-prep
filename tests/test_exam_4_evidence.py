@@ -360,3 +360,22 @@ def test_exam_4_rejects_mutations(exam, replay, source, kind, index, before, aft
     assert changed != exam
     with pytest.raises(AssertionError, match=reason):
         replay(changed)
+
+
+def test_method_and_comparison_location_are_scored_separately(exam):
+    method, location = part(exam, "Bi"), part(exam, "Bii")
+    rule = method["earn_rules"][0]["text"]
+    assert "word list" in rule and "computed during the run" in rule
+    assert not re.search(r"copied|stolen|offline|away from|outside|sign-in", rule, re.I)
+    assert "copied digests alone does not establish when" in method["notes"]
+    assert "even if the response calls the guessing online" in method["notes"]
+    assert "away from cairn-kit" in location["earn_rules"][0]["text"]
+    assert "alone scores where the guesses were compared" in location["notes"]
+
+
+def test_upload_diagnosis_does_not_require_port_values(exam):
+    diagnosis = part(exam, "Ei")
+    rule = diagnosis["earn_rules"][0]["text"]
+    assert "rule 2" in rule and "port" in rule and "443" not in rule
+    assert "E(ii) alone scores the port values" in diagnosis["notes"]
+    assert "the response gives the two port numbers in the wrong roles" in diagnosis["notes"]
