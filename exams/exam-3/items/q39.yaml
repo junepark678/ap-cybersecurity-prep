@@ -21,26 +21,26 @@ stimulus:
     - Host
     - Address
     - Role
-    - Path to frame-nas
+    - Path to audio-nas
     rows:
     - - plume-mix
       - 10.53.40.11
       - mixing computer
       - same switch; does not pass the boundary firewall
-    - - tone-desk
+    - - mix-desk
       - 10.53.40.12
       - session engineer's desk
       - same switch; does not pass the boundary firewall
-    - - rig-02
+    - - mix-02
       - 10.53.40.13
       - rack controller (believed compromised)
       - same switch; does not pass the boundary firewall
-    - - frame-nas
+    - - audio-nas
       - 10.53.40.20
       - file server
       - '-'
   - type: table
-    caption: Local ACL on frame-nas (traffic that matches no rule is allowed)
+    caption: Local ACL on audio-nas (traffic that matches no rule is allowed)
     columns:
     - Rule
     - Action
@@ -66,8 +66,8 @@ stimulus:
       - TELNET
 stem:
 - type: paragraph
-  text: Whiteplume must stop rig-02 from reaching frame-nas's file-sharing service (inbound TCP port 445)
-    while tone-desk keeps using it. The change record must name the device whose rules change and the
+  text: Whiteplume must stop mix-02 from reaching audio-nas's file-sharing service (inbound TCP port 445)
+    while mix-desk keeps using it. The change record must name the device whose rules change and the
     rule added. Each proposed rule matches traffic that no existing rule matches. Which entry should the
     change record contain?
 options:
@@ -79,42 +79,38 @@ options:
   B:
   - type: paragraph
     text:
-    - 'tone-desk local ACL: '
+    - 'mix-desk local ACL: '
     - code: Deny 10.53.40.13 10.53.40.20 Inbound 445 SMB
   C:
   - type: paragraph
     text:
-    - 'frame-nas local ACL: '
+    - 'audio-nas local ACL: '
     - code: Deny ANY 10.53.40.20 Inbound 445 SMB
   D:
   - type: paragraph
     text:
-    - 'frame-nas local ACL: '
+    - 'audio-nas local ACL: '
     - code: Deny 10.53.40.13 10.53.40.20 Inbound 445 SMB
 key: D
 option_order: free
 judgment: false
 option_evidence:
-  A: The table shows rig-02 reaches frame-nas through the same switch without passing the boundary firewall,
+  A: The table shows mix-02 reaches audio-nas through the same switch without passing the boundary firewall,
     so a rule there never sees this traffic.
-  B: Traffic from rig-02 to 10.53.40.20 is delivered to frame-nas, not tone-desk, so tone-desk's ACL never
+  B: Traffic from mix-02 to 10.53.40.20 is delivered to audio-nas, not mix-desk, so mix-desk's ACL never
     processes it.
-  C: Source ANY also matches tone-desk (10.53.40.12), which must keep using port 445.
-  D: frame-nas receives the traffic, and the rule matches only rig-02's address on inbound port 445, leaving
-    tone-desk's access in place.
+  C: Source ANY also matches mix-desk (10.53.40.12), which must keep using port 445.
+  D: audio-nas receives the traffic, and the rule matches only mix-02's address on inbound port 445, leaving
+    mix-desk's access in place.
 misconception_tags:
 - perimeter-rule-for-internal-traffic
 - rule-on-wrong-host
 - overbroad-source
 explanation:
 - type: paragraph
-  text: A host firewall applies a local ACL to traffic entering or leaving that one host, which adds protection
-    even inside a compromised segment. rig-02 reaches frame-nas through the same switch, so the restriction
-    belongs on frame-nas, the host receiving the traffic. A rule limited to source 10.53.40.13 and inbound
-    port 445 blocks rig-02 and leaves tone-desk's access alone. D is the correct record.
-- type: paragraph
-  text: A places the rule on the boundary firewall, which this traffic does not pass. B places it on tone-desk,
-    which never handles traffic sent to frame-nas. C uses source ANY, which would also cut off tone-desk.
+  text: A host firewall can filter traffic even when both devices share a switch. The file
+    server audio-nas receives the connections, so its inbound rule can block port 445 for
+    source 10.53.40.13 while preserving access for mix-desk.
 difficulty: hard
 est_seconds: 100
 calibration_anchor: none
@@ -124,7 +120,7 @@ fingerprint:
   concept: local-acl-placement-for-internal-traffic
   evidence_kind: table-row
   direction: forward
-scenario: whiteplume-frame-nas-local-acl
+scenario: whiteplume-audio-nas-local-acl
 artifacts:
 - table
 verification:

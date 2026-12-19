@@ -22,14 +22,13 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      Bricklace Workshops accepts a label of exactly six characters. Each character may be
-      an uppercase letter or a digit. Control characters can change how the layout step
-      behaves. The form rejects entries that fail the check. Which change enforces the rule
-      while preserving valid labels?
+      Bricklace Workshops accepts labels of exactly six characters. Each may be an uppercase
+      letter or a digit. Control characters can alter the layout step. The form rejects
+      entries that fail the check. Which change enforces the rule while keeping valid labels?
 options:
   A:
     - type: paragraph
-      text: "Before layout, accept six characters if the label contains a letter or digit."
+      text: "Before layout, accept six characters that include a letter or digit."
   B:
     - type: paragraph
       text: "Before storage, require six characters, each an uppercase letter or digit."
@@ -38,7 +37,7 @@ options:
       text: "Before layout, require six characters, each an uppercase letter or digit."
   D:
     - type: paragraph
-      text: "Before layout, require six characters including both a letter and a digit."
+      text: "Before layout, require six characters mixing letters and digits."
 key: C
 option_order: free
 judgment: false

@@ -10,12 +10,15 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from decimal import Decimal
+from itertools import groupby
 from pathlib import Path
 from typing import Any
 
 from apcy import blueprint_constants as K
 from apcy.keyrules import distance_violations, grid_violations, make_grid
 from apcy.rulelib import Violation, span
+from apcy.verify.helpers.capacity import COMPACT_COSTS
+from apcy.verify.helpers.firewall import make_packet
 from apcy.yamlio import LoadError, load_yaml
 
 NATURAL_ORDER_HINT = (
@@ -262,6 +265,81 @@ def numeric_value(text: str) -> tuple[Decimal, ...] | None:
     return parse_option_number(text)[0]
 
 
+_CLOCK = r"(?:[01][0-9]|2[0-3]):[0-5][0-9]"
+_POSITIVE = r"[1-9][0-9]*"
+_FILE = r"[a-z][a-z0-9-]*\.[a-z]+"
+_DOLLARS = r"\$(0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:,[0-9]{3})+)"
+
+
+def _clock_minutes(clock: str) -> Decimal:
+    return Decimal(int(clock[:2]) * 60 + int(clock[3:]))
+
+
+def _numeric_order_value(text: str) -> tuple[tuple[Decimal, ...] | None, str, str]:
+    """Read the sort value and the fields that must agree across all four options."""
+    # Recognize the frame first so missing fields cannot turn a packet or pair into one number.
+    if re.match(r"(?:Inbound|Outbound)\s+(?:TCP|UDP|ICMP|\S+\s+(?:port|from))\b", text, re.I):
+        match = re.fullmatch(
+            r"(Inbound|Outbound) (TCP|UDP) port (0|[1-9][0-9]{0,4}) from ([0-9.]+) to ([0-9.]+)",
+            text,
+        )
+        if not match:
+            return None, "", "has an invalid IPv4 packet"
+        try:
+            packet = make_packet(*match.groups())
+        except ValueError as error:
+            return None, "", f"has an invalid IPv4 packet ({error})"
+        # Use the shared fields as the unit, so only the source participates in the ordering.
+        unit = f"{packet.direction} {packet.protocol} port {packet.port} to {packet.destination}"
+        return (Decimal(int(packet.source)),), unit, ""
+
+    if re.match(r"Sample \S+ from\b", text):
+        match = re.fullmatch(rf"Sample ({_POSITIVE}) from ({_CLOCK})", text)
+        if not match:
+            return None, "", "has an invalid sample number or time"
+        return (Decimal(match[1]), _clock_minutes(match[2])), "sample/time", ""
+
+    if re.match(r"After \S+ and by\b", text):
+        match = re.fullmatch(
+            rf"After ({_CLOCK}) and by ({_CLOCK}) — "
+            rf"(?:approved update to|possible tampering with) {_FILE}",
+            text,
+        )
+        if not match:
+            return None, "", "has an invalid interval or interpretation"
+        start, end = map(_clock_minutes, match.groups())
+        if start >= end:
+            return None, "", "has an empty or reversed interval"
+        return (start, end), "start/end", ""
+
+    if re.match(r"The \S+ report is\b", text):
+        match = re.fullmatch(
+            rf"The ({_CLOCK}) report is ({_POSITIVE}) (minutes?) (?:early|late)\.", text
+        )
+        if not match or (match[2] == "1") != (match[3] == "minute"):
+            return None, "", "has an invalid report time or minute count"
+        return (_clock_minutes(match[1]), Decimal(match[2])), "report time/minutes", ""
+
+    # Only the parenthesized pairs get their labels from the stem. Do not mix the two forms.
+    if text.startswith("($") or re.match(r"\(\s*,\s*\$", text):
+        match = COMPACT_COSTS.fullmatch(text)
+        if not match:
+            return None, "", "has an invalid cost comparison"
+        return tuple(Decimal(s[1:].replace(",", "")) for s in match.groups()), "(local/plan)", ""
+    elif re.match(r"Coverage costs \S+ with local checks alone and\b", text):
+        match = re.fullmatch(
+            rf"Coverage costs {_DOLLARS} with local checks alone and {_DOLLARS} with the plan\.",
+            text,
+        )
+        unit = "local/plan"
+    else:
+        return parse_option_number(text)
+    if not match:
+        return None, "", "has an invalid cost comparison"
+    amounts = tuple(Decimal(amount.replace(",", "")) for amount in match.groups())
+    return amounts, unit, ""
+
+
 def option_texts(item: dict[str, Any]) -> dict[str, str]:
     options = item.get("options") if isinstance(item.get("options"), dict) else {}
     return {letter: blocks_text(options.get(letter)).strip() for letter in K.OPTION_LETTERS}
@@ -290,7 +368,7 @@ def natural_order_violations(where: str, item: dict[str, Any], order: str) -> li
             )
         ]
     if order == "natural-numeric":
-        parsed = {letter: parse_option_number(text) for letter, text in texts.items()}
+        parsed = {letter: _numeric_order_value(text) for letter, text in texts.items()}
         problems = [f"option {letter} {p[2]}" for letter, p in parsed.items() if p[2]]
         if problems:
             return [
@@ -298,7 +376,7 @@ def natural_order_violations(where: str, item: dict[str, Any], order: str) -> li
                     "natural order",
                     where,
                     "; ".join(problems),
-                    "one unambiguous number in every option of a natural-numeric item",
+                    "one unambiguous number, supported pair or complete IPv4 packet per option",
                 )
             ]
         units = {p[1] for p in parsed.values()}
@@ -308,7 +386,7 @@ def natural_order_violations(where: str, item: dict[str, Any], order: str) -> li
                     "natural order",
                     where,
                     f"mixed units {sorted(units)}",
-                    "one unit across the options of a natural-numeric item",
+                    "one unit across the options or packets differing only in source address",
                 )
             ]
         ordered = [parsed[letter][0] for letter in K.OPTION_LETTERS]
@@ -433,6 +511,53 @@ def conform(
 
 # -- keys ------------------------------------------------------------------------------------------
 
+_BEST = re.compile(r"\bbest\b", re.IGNORECASE)
+_KEY_RUN_WARNING_MIN = 5
+
+
+def _best_in_stem(stem: Any) -> bool:
+    if not isinstance(stem, list):
+        return False
+    for block in stem:
+        if isinstance(block, dict) and block.get("type") == "figure":
+            # Match the PDF caption fallback without counting hidden alt text.
+            text = inline_text(block.get("caption", block.get("alt")))
+        else:
+            text = block_text(block)
+        if _BEST.search(text):
+            return True
+    return False
+
+
+def _key_run_warnings(exam: DraftedExam, keys: dict[int, str]) -> list[str]:
+    """Find maximal runs within each subsequence, merging only identical question lists."""
+    numbers = sorted(keys)
+    try:
+        best = [n for n in numbers if _best_in_stem(exam.items[n].get("stem"))]
+    except TypeError:
+        # A malformed block (e.g. null table rows) belongs to schema validation.
+        # Skip the entire stem sequence so we don't join runs across an unreadable item.
+        best = []
+    groups = {
+        '"best" stems': best,
+        "judgment items": [n for n in numbers if exam.items[n].get("judgment") is True],
+    }
+    hits: dict[tuple[int, ...], list[str]] = {}
+    for group, members in groups.items():
+        for _, run in groupby(members, key=keys.__getitem__):
+            questions = tuple(run)
+            if len(questions) >= _KEY_RUN_WARNING_MIN:
+                hits.setdefault(questions, []).append(group)
+
+    warnings = []
+    for questions, labels in sorted(hits.items()):
+        key = keys[questions[0]]
+        ids = ", ".join(item_label(exam, n) for n in questions)
+        warnings.append(
+            f"{exam.name}: {len(questions)} consecutive {key} keys in {' and '.join(labels)}: {ids}"
+        )
+    return warnings
+
 
 def keys_check(
     exams: list[tuple[DraftedExam, dict[str, Any]]], complete: bool
@@ -486,6 +611,9 @@ def keys_check(
             warnings.append(
                 f"{exam.name}: {len(keys)} of {K.QUESTIONS} keys drafted; key counts not checked"
             )
+        elif None not in grid and not exam.problems:
+            # Even in draft mode a full form has no gaps that could split a filtered run.
+            warnings += _key_run_warnings(exam, keys)
     if complete:
         found += distance_violations([exam.name for exam, _ in exams], grids)
     return found, warnings

@@ -15,12 +15,12 @@ stimulus:
     - type: figure
       src: "figures/q58-gateway.svg"
       alt: >-
-        The gateway ARP table pairs 10.54.8.12 with MAC address N. The survey tablet uses
-        10.54.8.12 and MAC M. The untrusted device uses 10.54.8.41 and MAC N. Both are on the
-        gateway’s local network.
+        The gateway ARP table pairs 10.54.8.12 with media access control (MAC) address N.
+        The survey tablet uses 10.54.8.12 and MAC M. The untrusted device uses 10.54.8.41
+        and MAC N. Both are on the gateway’s local network.
       caption: >-
-        Cairnpath Survey device inventory and gateway entry. M and N stand for distinct MAC
-        addresses.
+        Cairnpath Survey device inventory and gateway entry. M and N stand for distinct
+        media access control (MAC) addresses.
 stem:
   - type: paragraph
     text: >-

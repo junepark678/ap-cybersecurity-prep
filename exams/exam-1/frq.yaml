@@ -62,7 +62,7 @@ sources:
           - - Confirmed use
             - >-
               Investigators matched the desk program's record of submissions to the
-              account and times recorded by release[864]. They confirmed that the
+              account and times in the sign-in log. They confirmed that the
               program submitted entries from the second list to the service for
               ipike, the account held by Inez Pike.
           - - Current sign-in policy
@@ -206,58 +206,55 @@ parts:
     prompt:
       - type: paragraph
         text: >-
-          Determine the specific password attack behind the repeated failures in S1. Use
-          S1 and S2 to classify how the guesses were chosen and whether they were tested
-          online or offline. Cite the sign-in pattern that supports your conclusion.
+          Determine whether the desk program tested password guesses online or offline.
+          Support your answer with the sign-in pattern in S1 and the finding in S2
+          about what the program did with the list entries.
     points: 1
     skill: 3.D
-    lo: [1.2.B, 4.4.D]
+    lo: [4.4.D]
     evidence_rows:
       - {source: S1, row: 6}
       - {source: S1, row: 7}
       - {source: S1, row: 8}
       - {source: S1, row: 9}
       - {source: S1, row: 10}
-      - {source: S2, row: 1}
       - {source: S2, row: 2}
     model_response:
       - type: paragraph
         text: >-
-          This was an online attack using a tailored dictionary. The release service
-          rejected a series of guesses for the same account (S1 rows 6–10). The program
-          drew those guesses from a list built around that account holder (S2 rows 1–2).
+          This was online dictionary guessing. The program submitted list entries to
+          the release service (S2 row 2). The service rejected five guesses for the
+          same account in eight seconds (S1 rows 6–10).
     earn_rules:
-      - id: online-tailored-list
+      - id: online-dictionary-guessing
         points: 1
         text: >-
-          Classifies the method as online guessing using a list tailored to the account
-          holder. Cites repeated failed checks for one account at the service as evidence
-          for online testing. A description of the method earns credit without a formal
-          attack name.
+          Identifies online guessing and connects the repeated failed checks for one
+          account in S1 to the program's submission of list entries to the service in S2.
     no_earn_rules:
-      - id: incomplete-online-tailored-list
+      - id: incomplete-online-dictionary-guessing
         text: >-
-          A generic label, a common word list, an offline comparison or a classification
-          without the supporting sign-in pattern is insufficient.
+          An offline classification, a bare attack label or an answer missing either
+          the sign-in pattern or the program's action is insufficient.
     earn_examples:
       - >-
-        Someone tried a list built from the user's personal details online. The service
-        logged failure after failure for the same user.
+        The program tried entries from a list directly against the live service.
+        The service logged failure after failure for one user.
       - >-
-        An online, personalized dictionary attack. There were five rejected passwords for
-        ipike in eight seconds.
+        It was online. The program sent list entries to the server, which rejected
+        five attempts for the same account.
     no_earn_examples:
       - >-
-        The repeated failures for one account show someone tested a common word list
-        online.
-      - "It was an online attack with a personalized dictionary."
+        It was an offline dictionary attack because the program and list were both
+        at the dispatch desk.
+      - "It was online because the service logged five failures for one account."
     notes: >-
-      Judge the classification and sign-in pattern independently of A(ii). A precise
-      count, username and process number are optional here. Neither the timing nor the
-      source address establishes what the list contained.
+      Credit the testing method and evidence even if the response names the first
+      list. Score the choice and contents of the list only in A(ii). A formal attack
+      name, exact count, account name and process number are optional here.
     fingerprint:
       task_shape: classify
-      concept: tailored-dictionary-guessing
+      concept: online-password-testing
       evidence_kind: event-sequence
       direction: forward
     verification: {kind: none, hook: none}
@@ -269,8 +266,8 @@ parts:
       - type: paragraph
         text: >-
           Identify which recovered list investigators linked to the repeated failures.
-          Give the account and process number from S1 that tie those entries to the
-          finding in S2. Include one example of the information used to build that list.
+          Give the account and process number from S1 that match the finding in S2.
+          Include one kind of information that ties the list to the account holder.
     points: 1
     skill: 3.D
     lo: [1.2.B, 4.4.D]
@@ -297,9 +294,9 @@ parts:
     no_earn_rules:
       - id: incomplete-linked-finding
         text: >-
-          A list found on the desk alone does not establish use. Omitting the account,
-          process number or a specific type of personal information leaves the finding
-          incomplete.
+          Finding a list at the desk alone does not establish use. Naming the wrong
+          list or omitting the account, process number or a specific type of personal
+          information leaves the link unsupported.
     earn_examples:
       - >-
         The second list, based in part on family names, was used for ipike in process
@@ -309,14 +306,14 @@ parts:
         anniversaries.
     no_earn_examples:
       - "Process 864 checked guesses for ipike from the second list."
-      - "The program used the list based on family names against ipike."
+      - "The program used the first list of common words for ipike in process 864."
     notes: >-
-      Score the link even if A(i) misclassifies the attack. A unique description of the
-      list suffices in place of its number. No actual names or dates from the list are
-      needed.
+      Award this point even if A(i) calls the tests offline or omits the sign-in
+      pattern. A unique description of the list suffices in place of its number.
+      No actual names or dates from the list are needed.
     fingerprint:
       task_shape: justify
-      concept: target-specific-list-corroboration
+      concept: tailored-dictionary-guessing
       evidence_kind: incident-finding
       direction: inverse
     verification: {kind: none, hook: none}
@@ -794,7 +791,7 @@ parts:
           notice that supports your classification.
     points: 1
     skill: 3.D
-    lo: [4.4.A]
+    lo: [4.1.B, 4.4.A]
     evidence_rows:
       - {source: S6, row: 5}
       - {source: S6, row: 7}
@@ -1017,5 +1014,5 @@ parts:
       direction: remedy
     verification: {kind: none, hook: none}
 
-assessed_lo: [1.2.B, 4.2.C, 4.2.D, 4.3.B, 4.3.D, 4.4.A, 4.4.D, 5.2.D, 5.6.B]
+assessed_lo: [1.2.B, 4.1.B, 4.2.C, 4.2.D, 4.3.B, 4.3.D, 4.4.A, 4.4.D, 5.2.D, 5.6.B]
 assessed_skills: [2.A, 2.B, 2.C, 2.D, 3.B, 3.D]

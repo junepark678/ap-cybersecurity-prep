@@ -25,36 +25,33 @@ stem:
 options:
   A:
   - type: paragraph
-    text: It is a confirmed attack, so the analyst can record it as an intrusion
+    text: It is a confirmed attack, so the analyst can log an intrusion
   B:
   - type: paragraph
-    text: The model puts the chance it is malicious at 84%, so it needs checking
+    text: The model rates it 84% likely malicious, so it needs checking
   C:
   - type: paragraph
-    text: 84% of its packets were malicious and the other 16% were normal
+    text: 84% of its packets were malicious and the rest were normal
   D:
   - type: paragraph
-    text: Its score is below the rule's cutoff, so the alert was raised in error
+    text: Its score is below the rule's cutoff, so the alert is an error
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Defeated: the score is a probability estimate, and an alert alone does not confirm an attack.'
-  B: 'Supported: row 2 gives p_malicious=84%, the model''s estimated probability that event 311 is malicious,
+  A: 'An alert signals a need to investigate. It does not confirm an attack.'
+  B: 'Row 2 gives p_malicious=84%, the model''s estimated probability that event 311 is malicious,
     which meets row 1''s 80% cutoff and calls for investigation.'
-  C: 'Defeated: p_malicious is a probability that the event is malicious, not a share of its packets.'
-  D: 'Defeated: row 1 sets the cutoff at 80%, and 84% is above it, so the alert follows the rule.'
+  C: 'The field p_malicious estimates the probability of a malicious event, not the fraction of packets affected.'
+  D: 'Row 1 sets the cutoff at 80%, and 84% is above it, so the alert follows the rule.'
 misconception_tags: [alert-is-confirmation, probability-read-as-proportion, cutoff-comparison-reversed]
 explanation:
 - type: paragraph
-  text: B is correct. AI threat-detection models work with probabilities and report a percentage for how
+  text: AI threat-detection models work with probabilities and report a percentage for how
     likely something is to be malicious. The rule in row 1 raises an alert at 80% or more, and event 311
     scored 84%, so the alert fired as designed. It means the activity is probably malicious and should
     be investigated, not that an attack is confirmed.
-- type: paragraph
-  text: 'A treats the alert as proof. C reads the probability as a proportion of packets. D compares the
-    numbers the wrong way: 84% is above the 80% cutoff.'
 difficulty: easy
 est_seconds: 50
 calibration_anchor: none

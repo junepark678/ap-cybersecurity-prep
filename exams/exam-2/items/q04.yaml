@@ -35,43 +35,42 @@ stimulus:
       - '256'
 stem:
 - type: paragraph
-  text: Arturo Beck of Russetwheel Repair says the three devices encrypt data in blocks of different sizes
-    because their keys differ. Which statement correctly compares the block sizes the three devices use?
+  text: Arturo Beck checks the AES settings in the table. The keys are randomly generated
+    and equally well protected. Which comparison of encryption strength and block size is
+    accurate?
 options:
   A:
   - type: paragraph
-    text: 128 bits on each of the three devices
+    text: Encryption is stronger on rainpost than on repair-tab even though both use 128-bit blocks.
   B:
   - type: paragraph
-    text: 128, 192 and 256 bits, matching each key length
+    text: Encryption is stronger on rainpost than on pedal-04 because its blocks are twice as large.
   C:
   - type: paragraph
-    text: 256 bits on each of the three devices
+    text: Encryption is equally strong on repair-tab and pedal-04 because both use 128-bit blocks.
   D:
   - type: paragraph
-    text: 64, 96 and 128 bits, half of each key length
+    text: Encryption is stronger on pedal-04 than on repair-tab even though both use 128-bit blocks.
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The table shows AES on each device, and AES uses 128-bit blocks whatever its key length.
-  B: This ties block size to the key lengths in the table, but AES block size stays at 128 bits for every
-    key length.
-  C: 256 bits is the longest key length in the table, not the AES block size.
-  D: This halves the key lengths in the table; AES block size does not depend on the key length.
+  A: The 256-bit AES key on rainpost is longer than the 192-bit key on repair-tab. Both use 128-bit blocks.
+  B: The key on rainpost is twice as long as the one on pedal-04. Their AES blocks are the same size.
+  C: The common 128-bit block size does not erase the difference between the 192-bit and 128-bit keys.
+  D: The 128-bit key on pedal-04 is shorter than the 192-bit key on repair-tab, so it gives weaker protection.
 misconception_tags:
 - block-size-tied-to-key
-- largest-key-as-block-size
-- block-size-derived-from-key
+- same-block-same-strength
+- shorter-key-as-stronger-encryption
 explanation:
 - type: paragraph
-  text: AES always encrypts data in 128-bit (16-byte) blocks, regardless of the key size. The table shows
-    AES on all three devices, so each uses 128-bit blocks. The key lengths differ, and a longer key changes
-    the strength of the protection and can add time, but it does not change the block size.
-- type: paragraph
-  text: Options B and D derive the block size from the key length, and option C uses the largest key length
-    as if it were a block size.
+  text: AES uses 128-bit blocks on all three devices. Under the stated conditions, the 256-bit
+    key on rainpost gives stronger protection than the 192-bit key on repair-tab. The extra key
+    bits improve protection without making the blocks larger. The common block size does
+    not make the keys equally strong. The 128-bit key on pedal-04 is the shortest and
+    provides the least protection.
 difficulty: medium
 est_seconds: 60
 calibration_anchor: none
@@ -88,5 +87,5 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: 'Demand: recognition. The table omits block size on purpose; the comparison rests on the
-  fixed AES block.'
+review_note: 'Demand: recognition. The settings distinguish the effect of key length on
+  protection from the fixed block size.'

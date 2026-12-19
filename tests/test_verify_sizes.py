@@ -68,6 +68,18 @@ OPTIONS = {
         "P8 with a 1,530-byte cookie and a 2,850-byte total",
     ),
 }
+FORWARDED = (
+    "The gateway logs each request. It rejects any with a query over 600 bytes or a total "
+    "over 3,000 bytes and forwards the rest. The application accepts cookies up to 1,500 "
+    "bytes. An analyst suspects that a forwarded request targeted the cookie field. "
+    "Which alert and suspected attack fit that conclusion?"
+)
+REPORTS = (
+    "P8 (1,530-byte cookie, 2,850 bytes total) suggests a buffer overflow attempt.",
+    "N6 (1,501-byte cookie, 3,000 bytes total) suggests a cross-site scripting attempt.",
+    "N6 (1,501-byte cookie, 3,000 bytes total) suggests a buffer overflow attempt.",
+    "P8 (1,530-byte cookie, 2,850 bytes total) suggests a cross-site scripting attempt.",
+)
 
 
 def make(hook, *, stem=None, rows=None, options=None):
@@ -153,6 +165,70 @@ def test_query_alone_can_move_the_answer_and_quoted_sizes_must_track_changes():
     options[3] = options[3].replace("1,530", "1500")
     options[0] = options[0].replace("3,001", "3000")
     assert runner.check_hook(make(COOKIE, rows=rows, options=options), COOKIE, "A") is None
+
+
+def test_cookie_reports_require_both_forwarding_and_the_supported_diagnosis():
+    for rows in permutations(ROWS[COOKIE]):
+        for options in permutations(REPORTS):
+            item = make(COOKIE, stem=FORWARDED, rows=rows, options=options)
+            assert runner.check_hook(item, COOKIE, "ABCD"[options.index(REPORTS[2])]) is None
+            # Same alert and exact sizes, unsupported diagnosis.
+            stale = "ABCD"[options.index(REPORTS[1])]
+            assert "wrong key letter" in runner.check_hook(item, COOKIE, stale)
+    rows = list(ROWS[COOKIE])
+    rows[0] = rows[0].replace("query=600", "query=601")
+    rows[1] = rows[1].replace("query=601", "query=600")
+    changed = make(COOKIE, stem=FORWARDED, rows=rows, options=REPORTS)
+    assert "selects A" in runner.check_hook(changed, COOKIE, "C")
+    assert runner.check_hook(changed, COOKIE, "A") is None
+
+
+@pytest.mark.parametrize(
+    "old,new,finding",
+    [
+        ("600", "599", "no option"),
+        ("600", "601", "not unique: options A, C"),
+        ("1,500", "1,501", "no option"),
+        ("3,000", "2,999", "no option"),
+        ("3,000", "3,001", "could not evaluate"),  # C4 now qualifies but is unrepresented.
+        ("1,500", "1,499", "could not evaluate"),  # H1 now qualifies too.
+        ("or a total", "and a total", "could not evaluate"),
+        ("forwarded", "rejected", "could not evaluate"),
+        ("1,500", "1,50", "could not evaluate"),
+    ],
+)
+def test_cookie_reports_recompute_all_limits_and_reject_changed_scope(old, new, finding):
+    item = make(COOKIE, stem=FORWARDED.replace(old, new), options=REPORTS)
+    assert finding in runner.check_hook(item, COOKIE, "C")
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        REPORTS[0],  # Duplicate claim.
+        REPORTS[3].replace("1,530", "1,503"),
+        REPORTS[3].replace("2,850", "2,580"),
+        REPORTS[3].replace("P8", "U9"),
+        REPORTS[3].replace("cross-site scripting", "another"),
+        REPORTS[3].replace("suggests", "proves"),
+        "H1 (1,500-byte cookie, 2,300 bytes total) suggests a cross-site scripting attempt.",
+    ],
+)
+def test_cookie_reports_reject_malformed_or_unpaired_distractors(bad):
+    with pytest.raises(LogError):
+        registry.lookup(COOKIE)(make(COOKIE, stem=FORWARDED, options=(*REPORTS[:3], bad)))
+
+
+def test_cookie_forms_are_disjoint_and_validate_the_whole_log():
+    rows = list(ROWS[COOKIE])
+    rows[3] = rows[3].replace("total=2300", "total=1500")
+    for item in (
+        make(COOKIE, stem=FORWARDED),
+        make(COOKIE, options=REPORTS),
+        make(COOKIE, stem=FORWARDED, rows=rows, options=REPORTS),
+    ):
+        with pytest.raises(LogError):
+            registry.lookup(COOKIE)(item)
 
 
 @pytest.mark.parametrize("index", range(4))

@@ -57,7 +57,7 @@ One vocabulary for stems, stimuli, FRQ sources and prompts, options, explanation
 |---|---|---|
 | `paragraph` | `text` | A paragraph of inline text. |
 | `list` | `style` (`ordered` or `unordered`), `items` | A list; each entry is inline text. |
-| `code` | `text`, optional `variant` (`code` or `terminal`, default `code`), optional `lang` | A preformatted block. The text is shown literally, even when it looks like markup. `terminal` marks a command-line session. |
+| `code` | `text`, optional `variant` (`code`, `terminal` or `map`, default `code`), optional `lang` | A preformatted block. The text is shown literally, even when it looks like markup. `terminal` marks a command-line session. `map` labels a text map whose spacing carries meaning. |
 | `log` | `rows` (each `n`, `text`), optional `caption` | A log with stable row numbers. `n` increases within the block and is unique across the stimulus or source that holds it. |
 | `table` | `columns` (header row), `rows`, optional `caption`, optional `row_numbers`, optional `first_row` | A table with a header row. Every row has as many cells as `columns`. With `row_numbers: true` the rows are numbered `first_row`, `first_row + 1`, ... (default start 1), and those numbers are citable. `first_row` needs `row_numbers`. |
 | `figure` | `src`, `alt`, optional `caption` | A reference to an SVG we draw, `figures/<name>.svg`, relative to the exam directory. `alt` is the non-empty alternative text. The file must exist. |
@@ -328,7 +328,27 @@ The derived stimulus type of an item comes from the blocks of its resolved stimu
 
 ### `apcy keys check <exam-dir>... [--blueprints DIR | --blueprint FILE] [--complete]`
 
-The key rules on drafted items: a question with no slot is reported and its key not used; every key is A to D and equals its slot's `planned_key`; every option of a `natural-numeric` slot holds exactly one unambiguous number (plain, leading-decimal such as `.9`, thousands groups of three, or a dotted address or version compared part by part; two numbers, a sign, a stray comma or mixed units are rejected) and the numbers are strictly ascending from A to D, and those of an `alpha` slot are strictly ascending ignoring case; and the drafted keys obey run length, run count, periodic pattern and set uniform key, with sets taken from every planned slot so that an undrafted member leaves a gap. With `--complete` every question must be drafted, each letter must be the key exactly 15 times, and with several exam directories any two key grids must differ in at least 40 positions.
+The checker reports a question with no slot and skips its key. Every key must be A to D and equal its slot's `planned_key`. An `alpha` slot requires strictly ascending options ignoring case.
+
+A `natural-numeric` slot requires strictly ascending values from A to D. Each option can contain one unambiguous number, with the same unit across all four options. Accepted forms include plain numbers, leading decimals such as `.9`, thousands groups of three and dotted addresses or versions compared part by part. Signs and stray commas fail.
+
+Multiple numbers are allowed only when all four options match the same complete packet or pair format.
+
+For packets such as `Inbound TCP port 443 from 10.53.6.40 to 10.53.7.5`, keep the direction (`Inbound` or `Outbound`), protocol (`TCP` or `UDP`), port and destination identical. Use a decimal port from 0 through 65535 without leading zeros and two dotted-decimal IPv4 addresses. Compare only the sources, numerically from the first octet through the fourth. Repeated sources, missing fields and extra text fail.
+
+For the pairs below, compare the first field numerically, then the second when the first fields tie. Equal pairs fail even if the wording differs.
+
+| Option format | First field | Second field |
+| --- | --- | --- |
+| `Sample N from HH:MM` | Sample number | Sample time |
+| `After HH:MM and by HH:MM — interpretation` | Interval start | Interval end |
+| `The HH:MM report is N minutes early.` or the corresponding late report | Report time | Printed minute count, regardless of direction |
+| `Coverage costs $L with local checks alone and $P with the plan.` | Local cost | Plan cost |
+| `($L, $P)` with the cost order stated in the stem | Local cost | Plan cost |
+
+Times use the 24-hour clock from `00:00` through `23:59`. An interval must end after it starts on the same day. Its interpretation must be `approved update to` or `possible tampering with` followed by a filename matching `[a-z][a-z0-9-]*\.[a-z]+`. Sample numbers and minute counts are positive integers without leading zeros. Use `1 minute` and the plural for larger counts. Costs are nonnegative whole dollars without leading zeros, optionally grouped by thousands.
+
+Drafted keys obey the run length, run count, periodic pattern and set uniform key rules. Sets include every planned slot so that an undrafted member leaves a gap. With `--complete` every question must be drafted, each letter must be the key exactly 15 times, and with several exam directories any two key grids must differ in at least 40 positions.
 
 ## Framework check
 

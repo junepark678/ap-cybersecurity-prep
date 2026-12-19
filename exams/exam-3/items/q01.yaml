@@ -14,47 +14,47 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      In a soundproof mixing room, local playback stutters whenever a new endpoint detector
-      starts analyzing activity. Processor use rises from 55% to 100% during analysis. The same
-      audio plays smoothly between scans, and the computer is disconnected from the network.
-      Which explanation best fits the evidence?
+      In a soundproof mixing room, a technician plays the same passage of a local recording
+      several times. Whenever the endpoint detector starts a scan, processor use rises from
+      55% to 100% and playback stutters. Between scans the passage plays smoothly. Which
+      explanation best fits these observations?
 options:
   A:
     - type: paragraph
-      text: "Network delays interrupt the stream of audio data."
+      text: "The detector interrupts playback to quarantine a recording it flags as unsafe."
   B:
     - type: paragraph
-      text: "An alert makes the player reject the recording."
+      text: "A damaged passage slows playback and makes the detector work harder."
   C:
     - type: paragraph
-      text: "Damage to the recording interrupts the same passages."
+      text: "Playback uses the remaining processor time and delays the detector’s scan."
   D:
     - type: paragraph
-      text: "The detector competes with playback for processor time."
+      text: "The detector uses the remaining processor time and delays audio playback."
 key: D
 option_order: free
 judgment: true
 runner_up:
   option: C
   why: >-
-    A damaged recording could cause stuttering, but the recording plays smoothly when the
-    detector is idle.
+    Full processor use suggests competition, but playback is already running smoothly
+    when the scan starts. The observed delay affects the audio.
 option_evidence:
-  A: "Playback is local on a disconnected computer."
-  B: "No alert or rejection is reported, and playback continues."
-  C: "The same audio plays smoothly between scans."
-  D: "The processor reaches capacity exactly when analysis and playback coincide."
+  A: "The recording remains playable across repeated scans, with no report of quarantine."
+  B: "The very same passage plays smoothly between scans."
+  C: "The scan starts during playback, and the technician hears a delay in the audio."
+  D: "Each scan pushes processor use to capacity just as the audio starts to stutter."
 misconception_tags:
-  - network-delay-for-local-work
-  - slowdown-as-block
+  - slowdown-as-quarantine
   - damaged-source-assumption
+  - reversed-resource-contention
 explanation:
   - type: paragraph
     text: >-
-      The detector uses processor time that playback also needs. At 100% utilization, the
-      player may fall behind. The recording plays smoothly when scanning stops, which argues
-      against damage. Playback uses no network connection, and there is no evidence that an
-      alert caused the player to reject the audio.
+      The player keeps up at 55% processor use. Starting a scan brings the processor to
+      capacity, so the player may have to wait for time to process the audio. A slower scan
+      alone would not explain the stutter. Smooth playback of the same passage between
+      scans makes both damage and quarantine unlikely.
 difficulty: medium
 est_seconds: 62
 calibration_anchor: none

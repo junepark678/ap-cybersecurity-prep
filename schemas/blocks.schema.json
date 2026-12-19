@@ -57,7 +57,7 @@
       "required": ["type", "text"],
       "properties": {
         "type": { "const": "code" },
-        "variant": { "enum": ["code", "terminal"] },
+        "variant": { "enum": ["code", "terminal", "map"] },
         "lang": { "type": "string", "pattern": "^[a-z0-9][a-z0-9+#-]*$" },
         "text": { "type": "string", "minLength": 1 }
       },

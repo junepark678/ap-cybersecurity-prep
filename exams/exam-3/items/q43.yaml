@@ -16,28 +16,28 @@ stimulus:
   ref: exam-3-s04
 stem:
 - type: paragraph
-  text: For bylines containing letters, spaces, hyphens, double quotes and semicolons, which
-    assessment best fits the stated requirements?
+  text: A byline contains letters, spaces, hyphens, double quotes and semicolons. Which
+    response to the AI proposal best meets the byline requirements?
 options:
   A:
   - type: paragraph
-    text: Keep the AI rule because deleting punctuation clears both marks used by the application.
+    text: Keep the proposed rule because it removes both control characters even in hyphenated names.
   B:
   - type: paragraph
-    text: Narrow the rule to double quotes because semicolons inside a byline are ordinary text.
+    text: Preserve hyphens and remove double quotes, treating semicolons inside the byline as text.
   C:
   - type: paragraph
-    text: Narrow the rule to double quotes and semicolons so valid hyphens stay in the byline.
+    text: Preserve hyphens and remove double quotes and semicolons before using the byline.
   D:
   - type: paragraph
-    text: Replace the rule with rejection of bylines containing either mark and request a new
-      entry.
+    text: Preserve hyphens but require a new entry if the byline contains double quotes or semicolons.
 key: C
 option_order: free
 judgment: true
 runner_up:
-  option: A
-  why: The broad rule clears the dangerous marks but also deletes required hyphens.
+  option: B
+  why: This keeps the hyphens and removes the quotation marks, but a remaining semicolon
+    can still split the byline into separate entries.
 option_evidence:
   A: The broad rule clears the dangerous marks but also deletes required hyphens.
   B: The application uses semicolons as separators, so leaving them can affect processing.
@@ -49,10 +49,11 @@ misconception_tags:
 - rejects-instead-of-cleaning
 explanation:
 - type: paragraph
-  text: Double quotes enclose the value and semicolons separate entries. Both can interfere
-    with processing, so removing quotes alone is insufficient. Deleting punctuation also erases
-    legitimate hyphens. Removing just the two interfering marks keeps the byline usable, while
-    rejection would require another submission.
+  text: Sanitizing means cleaning the submitted value and using it. A double quote can
+    end the text early, and a semicolon can separate entries. Removing quotes alone leaves
+    that separator. The proposed rule removes both marks but also erases valid hyphens.
+    Removing just the two control characters keeps the name intact and usable without
+    requiring another submission.
 difficulty: hard
 est_seconds: 84
 calibration_anchor: none

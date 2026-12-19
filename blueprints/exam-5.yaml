@@ -179,7 +179,7 @@ slots:
     set_id: null
     difficulty: hard
     option_order: free
-    planned_key: D
+    planned_key: A
     fingerprint: {task_shape: locate, concept: uncovered-egress-path, evidence_kind: diagram-element, direction: forward}
     calibration_anchor: none
     cluster: A3.5
@@ -209,7 +209,7 @@ slots:
     set_id: null
     difficulty: hard
     option_order: free
-    planned_key: A
+    planned_key: D
     fingerprint: {task_shape: prioritize, concept: alert-workload-reduction, evidence_kind: table-row, direction: remedy}
     calibration_anchor: none
     cluster: A3.5
@@ -345,7 +345,7 @@ slots:
     set_id: null
     difficulty: medium
     option_order: free
-    planned_key: C
+    planned_key: A
     fingerprint: {task_shape: explain, concept: chunk-processing-characteristic, evidence_kind: scenario-fact, direction: inverse}
     calibration_anchor: none
     cluster: A3.8
@@ -420,7 +420,7 @@ slots:
     stimulus_type: log
     set_id: exam-5-s02
     difficulty: medium
-    option_order: free
+    option_order: natural-numeric
     planned_key: C
     fingerprint: {task_shape: apply-rule, concept: baseline-suitability, evidence_kind: log-line, direction: inverse}
     calibration_anchor: none
@@ -647,8 +647,8 @@ slots:
     stimulus_type: command-output
     set_id: exam-5-s04
     difficulty: hard
-    option_order: free
-    planned_key: D
+    option_order: natural-numeric
+    planned_key: C
     fingerprint: {task_shape: trace, concept: change-window-between-last-match-and-first-mismatch, evidence_kind: crypto-parameter, direction: forward}
     calibration_anchor: none
     cluster: A3.11
@@ -662,8 +662,8 @@ slots:
     stimulus_type: command-output
     set_id: exam-5-s04
     difficulty: medium
-    option_order: free
-    planned_key: A
+    option_order: natural-numeric
+    planned_key: C
     fingerprint: {task_shape: evaluate, concept: retrospective-review-limit, evidence_kind: command-output, direction: forward}
     calibration_anchor: none
     cluster: A3.11
@@ -679,7 +679,7 @@ slots:
     difficulty: medium
     option_order: free
     planned_key: B
-    fingerprint: {task_shape: compare, concept: authorized-writer-class, evidence_kind: command-output, direction: inverse}
+    fingerprint: {task_shape: compare, concept: authorized-writer-class, evidence_kind: command-output, direction: forward}
     calibration_anchor: none
     cluster: A3.11
   - number: 46  # recognition
@@ -769,7 +769,7 @@ slots:
     set_id: exam-5-s05
     difficulty: medium
     option_order: free
-    planned_key: A
+    planned_key: B
     fingerprint: {task_shape: justify, concept: limited-local-capacity, evidence_kind: table-row, direction: inverse}
     calibration_anchor: none
     cluster: A3.11
@@ -799,7 +799,7 @@ slots:
     set_id: null
     difficulty: easy
     option_order: free
-    planned_key: B
+    planned_key: A
     fingerprint: {task_shape: explain, concept: chatbot-disclosure-restraint, evidence_kind: scenario-fact, direction: remedy}
     calibration_anchor: none
     cluster: A3.1
@@ -828,8 +828,8 @@ slots:
     stimulus_type: stem-only
     set_id: null
     difficulty: medium
-    option_order: free
-    planned_key: A
+    option_order: natural-numeric
+    planned_key: D
     fingerprint: {task_shape: justify, concept: affordable-integrity-monitoring, evidence_kind: scenario-fact, direction: inverse}
     calibration_anchor: none
     cluster: A3.9
@@ -889,7 +889,7 @@ slots:
     set_id: null
     difficulty: medium
     option_order: free
-    planned_key: C
+    planned_key: A
     fingerprint: {task_shape: predict, concept: which-file-event-triggers-decoy-alert, evidence_kind: scenario-fact, direction: consequence}
     calibration_anchor: none
     cluster: A3.9
@@ -951,7 +951,7 @@ frq:
       sub: i
       verb: Identify
       skill: 3.D
-      lo: [4.4.D, 4.2.B]
+      lo: [4.2.B]
       source_refs: [S3]
       fingerprint: {task_shape: classify, concept: rainbow-table-attack, evidence_kind: crypto-parameter, direction: forward}
     - part: B

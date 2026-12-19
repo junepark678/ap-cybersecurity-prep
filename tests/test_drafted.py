@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import copy
+import re
+import shutil
 from decimal import Decimal
+from itertools import groupby, permutations
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +16,8 @@ from apcy import blueprint_constants as K
 from apcy.blueprint import load_blueprint
 from apcy.blueprint_cli import blueprint_main, keys_command
 from apcy.drafted import (
+    DraftedExam,
+    blocks_text,
     conform,
     derive_stimulus_type,
     keys_check,
@@ -23,6 +28,7 @@ from apcy.drafted import (
     reading_mean_violations,
     timing_seconds,
 )
+from apcy.verify.helpers.firewall import parse_packet
 from apcy.yamlio import load_yaml
 
 FIXTURES = Path("blueprints/fixtures")
@@ -441,6 +447,7 @@ def make_item(options: list[str]) -> dict[str, Any]:
         (["1,024 bytes", "2,048 bytes", "4,096 bytes", "65,536 bytes"], True),
         (["10.0.0.9", "10.0.0.10", "10.0.1.1", "10.1.0.0"], True),
         (["0.5", "0.75", "1", "1.5"], True),
+        ([f"The report is {n} pages long." for n in range(2, 6)], True),
         (["644", "640", "600", "755"], False),
         (["22", "22", "80", "443"], False),
         (["80", "22", "443", "8080"], False),
@@ -453,6 +460,256 @@ def test_natural_numeric_options_must_ascend(options: list[str], ok: bool) -> No
     if not ok:
         assert found[0].rule == "natural order"
         assert "measured" in str(found[0]) and "limit" in str(found[0])
+
+
+def test_exam_3_packet_sources_ascend_in_letter_order() -> None:
+    bp = load_yaml(Path("blueprints/exam-3.yaml"))
+    item = load_yaml(Path("exams/exam-3/items/q15.yaml"))
+    assert slot_where(bp, number=15)["option_order"] == "natural-numeric"
+    assert (item["option_order"], item["key"]) == ("fixed", "A")
+    packets = [parse_packet(blocks_text(item["options"][k]), whole=True) for k in "ABCD"]
+    assert [p.source.packed[-1] for p in packets] == [40, 58, 85, 100]
+
+
+def test_exam_3_keys_check_rejects_swapped_packet_distractors(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    exam = tmp_path / "exam-3"
+    shutil.copytree("exams/exam-3/items", exam / "items")
+    command = ["check", "--complete", str(exam)]
+    assert keys_command(command) == 0
+    capsys.readouterr()
+
+    def swap_distractors(item: dict[str, Any]) -> None:
+        options = item["options"]
+        options["B"], options["C"] = options["C"], options["B"]
+
+    edit_item(exam, 15, swap_distractors)
+    assert keys_command(command) == 1
+    err = capsys.readouterr().err
+    assert "exam-3-q15: natural order:" in err
+    assert "apcy keys check: 1 problem(s)" in err
+
+
+PACKETS = [
+    f"Outbound UDP port 65535 from {address} to 192.0.2.1"
+    for address in ("10.9.9.9", "10.9.9.10", "10.9.10.1", "10.10.0.1")
+]
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        PACKETS,
+        [
+            f"Inbound TCP port 0 from {address} to 192.0.2.1"
+            for address in ("10.255.255.255", "172.16.0.1", "172.16.0.10", "192.0.2.2")
+        ],
+    ],
+)
+def test_packet_sources_compare_all_octets_numerically(options: list[str]) -> None:
+    for order in permutations(options):
+        found = natural_order_violations("q", make_item(list(order)), "natural-numeric")
+        assert (found == []) is (list(order) == options)
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("Outbound", "Inbound"),
+        ("UDP", "TCP"),
+        ("65535", "53"),
+        ("192.0.2.1", "192.0.2.2"),
+        ("10.9.9.9", "10.9.9.10"),
+        ("10.9.9.9", "10.9.9.09"),
+        ("10.9.9.9", "10.9.8.256"),
+        ("10.9.9.9", "10.9.9"),
+        ("10.9.9.9", "10.9.9.9 or 10.9.9.8"),
+        ("10.9.9.9", "2001:db8::1"),
+        (PACKETS[0], "10.9.9.9"),
+        (PACKETS[0], "Sample 1 from 00:00"),
+    ],
+)
+def test_packet_options_must_differ_only_in_source(old: str, new: str) -> None:
+    options = [PACKETS[0].replace(old, new), *PACKETS[1:]]
+    found = natural_order_violations("q", make_item(options), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("192.0.2.1", "192.0.2.256"),
+        ("192.0.2.1", "2001:db8::1"),
+        (" to 192.0.2.1", ""),
+        ("192.0.2.1", "192.0.2.1 via 192.0.2.2"),
+        ("port 65535 ", ""),
+        ("65535", "65536"),
+        ("65535", "053"),
+        ("65535", "+53"),
+        ("UDP", "ALL"),
+        ("Outbound", "Both"),
+    ],
+)
+def test_packet_constants_must_be_valid_even_when_identical(old: str, new: str) -> None:
+    options = [packet.replace(old, new) for packet in PACKETS]
+    found = natural_order_violations("q", make_item(options), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
+
+
+@pytest.mark.parametrize("fields", ["port {} from unknown to unknown", "{} from unknown", "{}"])
+def test_incomplete_packets_cannot_pass_as_single_numbers(fields: str) -> None:
+    options = [f"Inbound TCP {fields.format(n)}" for n in range(1, 5)]
+    found = natural_order_violations("q", make_item(options), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
+
+
+def test_exam_3_keys_check_rejects_the_old_radio_order() -> None:
+    exam = load_drafted(Path("exams/exam-3"))
+    bp = load_yaml(Path("blueprints/exam-3.yaml"))
+    item = exam.items[51]
+    assert slot_where(bp, number=51)["option_order"] == "natural-numeric"
+    assert (item["option_order"], item["key"]) == ("fixed", "B")
+    assert keys_check([(exam, bp)], complete=True) == ([], [])
+
+    # Restore radios 4, 1, 2, 3 without changing the key or the plan.
+    item["options"] = {k: item["options"][old] for k, old in zip("ABCD", "DABC", strict=True)}
+    found, _ = keys_check([(exam, bp)], complete=True)
+    assert [(v.where, v.rule) for v in found] == [("exam-3-q51", "natural order")]
+
+
+@pytest.mark.parametrize("number", [28, 43, 44, 55])
+def test_keys_check_accepts_only_the_numeric_order_of_printed_pairs(number: int) -> None:
+    path = Path("exams/exam-5")
+    item = load_yaml(path / "items" / f"q{number}.yaml")
+    options = item["options"]
+
+    def printed_numbers(letter: str) -> tuple[int, ...]:
+        return tuple(map(int, re.findall(r"[0-9]+", blocks_text(options[letter]))))
+
+    # Derive the ordered copy from the printed fields, independent of the current grid.
+    ordered = tuple(sorted(options, key=printed_numbers))
+    for order in permutations(ordered):
+        remapped = dict(zip(K.OPTION_LETTERS, (options[old] for old in order), strict=True))
+        key = K.OPTION_LETTERS[order.index(item["key"])]
+        draft = {**item, "options": remapped, "key": key, "option_order": "fixed"}
+        exam = DraftedExam(path, items={number: draft})
+        slot = {
+            "number": number,
+            "set_id": item["set_id"],
+            "planned_key": key,
+            "option_order": "natural-numeric",
+        }
+        found, _ = keys_check([(exam, {"slots": [slot]})], complete=False)
+        assert [v.rule for v in found] == ([] if order == ordered else ["natural order"])
+
+
+SAMPLES = [
+    "Sample 9 from 00:00",
+    "Sample 9 from 23:59",
+    "Sample 10 from 01:00",
+    "Sample 100 from 00:01",
+]
+INTERVALS = [
+    "After 00:00 and by 00:01 — possible tampering with file.txt",
+    "After 00:00 and by 23:59 — approved update to notes.csv",
+    "After 00:01 and by 01:00 — approved update to file.txt",
+    "After 12:59 and by 13:00 — possible tampering with notes.csv",
+]
+REPORTS = [
+    "The 00:00 report is 9 minutes early.",
+    "The 00:00 report is 10 minutes early.",
+    "The 00:01 report is 1 minute late.",
+    "The 23:59 report is 2 minutes late.",
+]
+COST_PAIRS = [(9, 9), (9, 10), (10, 0), (10, "1,000")]
+COSTS = [
+    f"Coverage costs ${local} with local checks alone and ${plan} with the plan."
+    for local, plan in COST_PAIRS
+]
+COMPACT_COSTS = [f"(${local}, ${plan})" for local, plan in COST_PAIRS]
+
+
+@pytest.mark.parametrize("options", [SAMPLES, INTERVALS, REPORTS, COSTS, COMPACT_COSTS])
+def test_numeric_pairs_compare_both_fields_as_numbers(options: list[str]) -> None:
+    for order in permutations(options):
+        found = natural_order_violations("q", make_item(list(order)), "natural-numeric")
+        assert (found == []) is (list(order) == options)
+
+
+@pytest.mark.parametrize(
+    ("options", "old", "new"),
+    [
+        (SAMPLES, "9", "0"),
+        (SAMPLES, "9", "09"),
+        (SAMPLES, "9", "+9"),
+        (SAMPLES, "00:00", "0:00"),
+        (SAMPLES, "00:00", "00:60"),
+        (SAMPLES, "00:00", "00:00 UTC"),
+        (INTERVALS, "00:00", "00:01"),
+        (INTERVALS, "00:00", "00:02"),
+        (INTERVALS, "00:01", "24:00"),
+        (INTERVALS, "00:00", "00:60"),
+        (INTERVALS, "possible tampering with", "proven tampering with"),
+        (INTERVALS, "file.txt", "file.txt at 00:03"),
+        (INTERVALS, "file.txt", ""),
+        (REPORTS, "00:00", "24:00"),
+        (REPORTS, "9", "0"),
+        (REPORTS, "9", "1"),
+        (REPORTS, "minutes", "minute"),
+        (REPORTS, "minutes", "hours"),
+        (REPORTS, "early.", "early or late."),
+        (REPORTS, "9 minutes early.", "on time."),
+        (COSTS, "$9", "$-9"),
+        (COSTS, "$9", "$09"),
+        (COSTS, "and $9", "and 9"),
+        (COSTS, "and $9", "and $1,00"),
+        (COSTS, "and $9", "and $9.50"),
+        (COSTS, "plan.", "plan plus $1."),
+        (COMPACT_COSTS, "$9", "$-9"),
+        (COMPACT_COSTS, "$9", "$09"),
+        (COMPACT_COSTS, ", $9", ", 9"),
+        (COMPACT_COSTS, ", $9", ", $1,00"),
+        (COMPACT_COSTS, ", $9", ", $9.50"),
+        (COMPACT_COSTS, ", $9", ", $9, $10"),
+        (COMPACT_COSTS, ", $9", ""),
+        (COMPACT_COSTS, ")", ") per file"),
+    ],
+)
+def test_invalid_numeric_pair_fields_fail(options: list[str], old: str, new: str) -> None:
+    changed = [options[0].replace(old, new, 1), *options[1:]]
+    found = natural_order_violations("q", make_item(changed), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
+    assert "option A" in found[0].measured
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        [SAMPLES[0], SAMPLES[0], *SAMPLES[2:]],
+        [INTERVALS[0], INTERVALS[0].replace("file.txt", "other.txt"), *INTERVALS[2:]],
+        [REPORTS[0], REPORTS[0].replace("early", "late"), *REPORTS[2:]],
+        [*COSTS[:3], COSTS[2]],
+        [*COSTS[:2], COSTS[3], COSTS[3].replace("1,000", "1000")],
+        [*COMPACT_COSTS[:2], COMPACT_COSTS[3], COMPACT_COSTS[3].replace("1,000", "1000")],
+        [COSTS[0], *COMPACT_COSTS[1:]],
+        ["1", *COMPACT_COSTS[1:]],
+        [f"(${n}, )" for n in range(1, 5)],
+        [f"(, ${n})" for n in range(1, 5)],
+        [f"(${n},  $4)" for n in range(1, 5)],
+        [f"(${n}, $4)." for n in range(1, 5)],
+        ["1", *SAMPLES[1:]],
+        [SAMPLES[0], *COSTS[1:]],
+        [INTERVALS[0], *REPORTS[1:]],
+        [f"Sample {n} from unknown" for n in range(1, 5)],
+        [f"Sample {n} from" for n in range(1, 5)],
+        [f"Coverage costs ${n} with local checks alone and" for n in range(1, 5)],
+        [f"{n} and {n + 1} minutes" for n in range(1, 5)],
+    ],
+)
+def test_numeric_pairs_reject_ties_and_mixed_or_ambiguous_forms(options: list[str]) -> None:
+    found = natural_order_violations("q", make_item(options), "natural-numeric")
+    assert [v.rule for v in found] == ["natural order"]
 
 
 def test_numeric_value_reads_the_first_number() -> None:
@@ -546,6 +803,144 @@ def test_keys_check_counts_keys_only_when_complete(
     assert {v.rule for v in violations} >= {"slots filled", "key count"}
     count = next(v for v in violations if v.rule == "key count")
     assert "limit exactly 15" in str(count)
+
+
+@pytest.mark.parametrize("flags", [[], ["--complete"]])
+def test_current_exam_1_and_4_keys_are_clear(
+    flags: list[str], capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert keys_command(["check", *flags, "exams/exam-1", "exams/exam-4"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert captured.out == "apcy keys check: ok (2 exam(s))\n"
+
+
+def test_exam_4_unit_4_key_concentration() -> None:
+    exam = load_drafted(Path("exams/exam-4"))
+
+    def concentration() -> tuple[int, int]:
+        items = [exam.items[n] for n in sorted(exam.items)]
+        topics = [item["key"] for item in items if item["topic"] in {"4.2", "4.4"}]
+        unit = [item["key"] for item in items if item["unit"] == "4"]
+        return topics.count("B"), max(len(list(run)) for _, run in groupby(unit))
+
+    b_count, longest = concentration()
+    assert b_count <= 5
+    assert longest <= 2
+
+    # Restoring the pre-#290 grid should reproduce both concentrations.
+    for number, key in ((14, "B"), (16, "A"), (22, "B"), (57, "D")):
+        exam.items[number]["key"] = key
+    assert concentration() == (7, 6)
+
+
+def old_exam_4_grid() -> tuple[DraftedExam, dict[str, Any]]:
+    """Restore the pre-#276 keys and matching plan in memory."""
+    exam = load_drafted(Path("exams/exam-4"))
+    bp = load_yaml(Path("blueprints/exam-4.yaml"))
+    for number, key in ((42, "C"), (45, "D")):
+        exam.items[number]["key"] = key
+        slot_where(bp, number=number)["planned_key"] = key
+    return exam, bp
+
+
+@pytest.mark.parametrize("flags", [[], ["--complete"]])
+def test_key_run_warning_is_advisory_on_full_forms(
+    flags: list[str], monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # Q37 breaks the five Ds only in the judgment group.
+    exam, bp = old_exam_4_grid()
+    monkeypatch.setattr("apcy.blueprint_cli.load_drafted", lambda path: exam)
+    monkeypatch.setattr("apcy.blueprint_cli.load_blueprint", lambda path: (bp, []))
+    assert keys_command(["check", *flags, "exams/exam-4"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert captured.out.splitlines() == [
+        'warning: exam-4: 5 consecutive D keys in "best" stems: '
+        "exam-4-q36, exam-4-q45, exam-4-q51, exam-4-q52, exam-4-q53",
+        "apcy keys check: ok (1 exam(s))",
+    ]
+
+
+def test_old_exam_1_run_merges_groups_and_keeps_hard_errors() -> None:
+    exam = load_drafted(Path("exams/exam-1"))
+    bp = load_yaml(Path("blueprints/exam-1.yaml"))
+    for number in (29, 31, 34, 37, 39, 40):
+        exam.items[number]["key"] = "C"
+    violations, warnings = keys_check([(exam, bp)], True)
+    assert {"planned key", "key count"} <= {v.rule for v in violations}
+    assert warnings == [
+        'exam-1: 6 consecutive C keys in "best" stems and judgment items: '
+        "exam-1-q29, exam-1-q31, exam-1-q34, exam-1-q37, exam-1-q39, exam-1-q40"
+    ]
+
+
+def test_key_runs_use_printed_stems_and_independent_judgment_flags(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    bp = blueprints[0]
+    exam = load_drafted(write_exam(tmp_path, bp))
+    exam.items = dict(reversed(exam.items.items()))
+    numbers = [n for n in sorted(exam.items) if exam.items[n]["key"] == "A"][:6]
+    for index, number in enumerate(numbers):
+        item = exam.items[number]
+        item["id"] = f"item-{index}"
+        item["judgment"] = index < 4
+        if index < 4:
+            item["stem"] = [{"type": "paragraph", "text": ["Which is ", {"em": "BeSt"}, "?"]}]
+    fifth = exam.items[numbers[4]]
+    fifth["stem"] = [
+        {"type": "paragraph", "text": "A bestseller"},
+        {"type": "figure", "caption": "Map", "alt": "best", "src": "figures/best.svg"},
+    ]
+    fifth["stimulus"] = {"blocks": [{"type": "paragraph", "text": "best"}]}
+    fifth["explanation"] = "best"
+    assert keys_check([(exam, bp)], True) == ([], [])
+
+    fifth["judgment"] = True
+    judgment = "fx-exam-1: 5 consecutive A keys in judgment items: " + ", ".join(
+        f"item-{i}" for i in range(5)
+    )
+    assert keys_check([(exam, bp)], True) == ([], [judgment])
+    exam.items[numbers[5]]["stem"] = [{"type": "figure", "alt": "Best?", "src": "figures/map.svg"}]
+    visible = 'fx-exam-1: 5 consecutive A keys in "best" stems: ' + ", ".join(
+        f"item-{i}" for i in (0, 1, 2, 3, 5)
+    )
+    assert keys_check([(exam, bp)], True) == ([], [judgment, visible])
+
+
+def test_multiple_judgment_runs_survive_an_unreadable_stem(
+    tmp_path: Path, blueprints: list[dict[str, Any]]
+) -> None:
+    bp = blueprints[0]
+    exam = load_drafted(write_exam(tmp_path, bp))
+    exam.items[1]["stem"] = [{"type": "table", "rows": None}]
+    # Two groups of A keys separated by one judgment item with a different key.
+    first, second = (3, 6, 12, 18, 20), (27, 30, 33, 36, 41)
+    for number in (*first, 21, *second):
+        exam.items[number]["judgment"] = True
+    violations, warnings = keys_check([(exam, bp)], True)
+    assert violations == []
+    assert warnings == [
+        "fx-exam-1: 5 consecutive A keys in judgment items: "
+        + ", ".join(exam.items[n]["id"] for n in run)
+        for run in (first, second)
+    ]
+
+
+@pytest.mark.parametrize("invalid_key", [False, True])
+def test_incomplete_key_grid_skips_run_warnings(invalid_key: bool) -> None:
+    exam, bp = old_exam_4_grid()
+    if invalid_key:
+        exam.items[60]["key"] = "E"
+    else:
+        del exam.items[60]
+    violations, warnings = keys_check([(exam, bp)], False)
+    assert [v.rule for v in violations] == (["key letter"] if invalid_key else [])
+    assert warnings == ["exam-4: 59 of 60 keys drafted; key counts not checked"]
+    violations, warnings = keys_check([(exam, bp)], True)
+    assert "slots filled" in {v.rule for v in violations}
+    assert warnings == []
 
 
 def test_keys_check_reports_the_distance_between_exams(

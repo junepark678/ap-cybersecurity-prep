@@ -15,41 +15,44 @@ stimulus:
   ref: exam-2-s05
 stem:
 - type: paragraph
-  text: Which plan best meets the monitoring clause for restricted collections?
+  text: A folder that once held bank statements now holds patient test results. A clerk will
+    read a result and send it to an outside lab with approval. Which plan best meets the
+    monitoring clause for these two events?
 options:
   A:
   - type: paragraph
-    text: Log and immediately flag each person's reads and each external transfer.
+    text: Log the reader's identity and alert staff immediately to both events.
   B:
   - type: paragraph
-    text: Log reads by person and immediately flag external transfers lacking approval.
+    text: Log the reader's identity and send no alert for either event.
   C:
   - type: paragraph
-    text: Log reads by person and flag external transfers during the end-of-shift review.
+    text: Log the total number of reads and alert staff immediately to the transfer.
   D:
   - type: paragraph
-    text: Log reads by person and immediately flag each transfer to an outside recipient.
+    text: Log the reader's identity and alert staff immediately to the transfer.
 key: D
 option_order: free
 judgment: true
 runner_up:
   option: B
-  why: Exempting approved transfers misses a required category even though the timing is right.
+  why: This plan correctly identifies the reader and would suit an approved transfer of a
+    bank statement. Sending the patient result outside requires an alert even with approval.
 option_evidence:
-  A: Flagging routine internal reads would fill the queue with excluded activity.
-  B: Exempting approved transfers misses a required category even though the timing is right.
-  C: A shift-end review leaves external transfers unreported until later.
-  D: This plan keeps a read history and promptly alerts on external transfers regardless of
-    approval.
+  A: The clerk's read belongs in the history, and the clause excludes it from the alert queue.
+  B: The approval exception covers financial records. The result is a health record.
+  C: A count leaves the clerk unidentified in the read history.
+  D: The log identifies the clerk, and sending a health record outside requires an immediate alert.
 misconception_tags:
 - alerts-on-routine-reads
-- authorized-transfer-exception
-- delayed-review
+- prior-data-class-retained
+- read-count-as-reader-history
 explanation:
 - type: paragraph
-  text: The restricted classification calls for a record of reads and a prompt alert whenever
-    data leaves the organization. An approved transfer still needs that alert. Waiting for shift
-    end delays it, while alerting on ordinary reads creates the traffic the clause excludes.
+  text: The monitoring duties follow the data in the folder. An approved transfer of a bank
+    statement would need no alert under the financial rule. A patient test result is a health
+    record, so sending it to the outside lab requires an immediate alert even with approval.
+    The read belongs in the history without an alert. A count cannot identify the clerk.
 difficulty: hard
 est_seconds: 82
 calibration_anchor: none

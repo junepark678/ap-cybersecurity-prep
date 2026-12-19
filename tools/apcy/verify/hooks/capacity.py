@@ -15,14 +15,14 @@ def _stem(item: ParsedItem, *, quotes: bool = False) -> str:
     return " ".join(item.stem_text.split())
 
 
-def _choices[T](item: ParsedItem, read: Callable[[str], T]) -> list[T]:
+def _choices[T](item: ParsedItem, read: Callable[[str], T], *, exact: bool = False) -> list[T]:
     if len(item.options) != 4:
         raise ValueError("print four options")
     choices = []
     for option in item.options:
         if len(option.blocks) != 1 or option.blocks[0].get("type") != "paragraph":
             raise ValueError(f"option {option.label}: expected one paragraph")
-        text = " ".join(option.text.split()).removesuffix(".")
+        text = option.text.strip() if exact else " ".join(option.text.split()).removesuffix(".")
         try:
             choices.append(read(text))
         except ValueError as error:
@@ -39,8 +39,12 @@ def licence_cost(item: ParsedItem) -> list[bool]:
 @hook("capacity.integrity-cost")
 def integrity_cost(item: ParsedItem) -> list[bool]:
     """Check both totals for complete monitoring of the production files."""
-    costs = capacity.integrity_cost(_stem(item))
-    claims = _choices(item, capacity.integrity_claim)
+    stem = _stem(item)
+    costs = capacity.integrity_cost(stem)
+    paired = stem.endswith(capacity.PAIRED_COST_QUESTION)
+    claims = _choices(
+        item, lambda text: capacity.integrity_claim(text, paired=paired), exact=paired
+    )
     if len(set(claims)) != 4:
         raise ValueError("print four distinct cost comparisons")
     return [claim == costs for claim in claims]
@@ -90,13 +94,17 @@ def console_coverage(item: ParsedItem) -> list[bool]:
 
 @hook("capacity.unsent-orders")
 def unsent_orders(item: ParsedItem) -> list[bool]:
-    """Stopping one transfer protects only its unsent orders."""
-    capacity.check_disclosure(_stem(item))
-    transfers = _choices(item, capacity.unsent_orders)
+    """Compare what each proposed action can still protect."""
+    stem = _stem(item)
+    if capacity.local_copies(stem):
+        transfers = _choices(item, capacity.copy_response)
+    else:
+        capacity.check_disclosure(stem)
+        transfers = _choices(item, capacity.unsent_orders)
     seen = set()
     for option, (name, _) in zip(item.options, transfers, strict=True):
         if name in seen:
             raise ValueError(f"option {option.label}: repeated computer {name}")
         seen.add(name)
-    most = max(remaining for _, remaining in transfers)
-    return [remaining == most for _, remaining in transfers]
+    most = max(protected for _, protected in transfers)
+    return [protected == most for _, protected in transfers]

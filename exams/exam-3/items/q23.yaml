@@ -15,22 +15,22 @@ stimulus:
   - type: log
     rows:
     - n: 1
-      text: 10:02:10 model event=5 host=score-ws label=normal p_malicious=4%
+      text: 10:02:10 model event=5 host=cel-01 label=normal p_malicious=4%
     - n: 2
       text: 10:02:11 model event=7 host=rig-02 label=malicious p_malicious=91%
     - n: 3
-      text: 10:02:11 sensor event=7 host=rig-02 link_utilization=91%
+      text: 10:02:11 model event=7 host=rig-02 label=malicious link_utilization=91%
     - n: 4
-      text: 10:02:13 model event=12 host=prop-bay label=malicious p_malicious=91%
+      text: 10:02:13 model event=12 host=cel-02 label=malicious p_malicious=91%
     - n: 5
       text: 10:02:14 sensor host=cel-forge cpu_load=91%
     caption: Output of the AI detection model and network sensors in the Celgrove Studio render suite
 stem:
 - type: paragraph
-  text: 'Celgrove Studio''s morning summary reports: “Event 7 on rig-02 was classified as malicious, with
-    an estimated 91% probability of malicious activity.”'
+  text: Celgrove Studio’s morning summary says the model flagged event 7 on rig-02 as a threat
+    and estimated a 91% chance that it was an attack.
 - type: paragraph
-  text: Which row supports this classification?
+  text: Which row supports both the classification and the estimate?
 options:
   A:
   - type: paragraph
@@ -40,7 +40,7 @@ options:
     text: Row 3, which gives 91% for event 7 on rig-02
   C:
   - type: paragraph
-    text: Row 4, which gives 91% for event 12 on prop-bay
+    text: Row 4, which gives 91% for event 12 on cel-02
   D:
   - type: paragraph
     text: Row 5, which gives 91% for the host cel-forge
@@ -49,21 +49,16 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: 'Supported: row 2 is the model''s output for event 7 on rig-02, with label=malicious and p_malicious=91%.'
-  B: 'Defeated: row 3 concerns event 7, but its 91% is link utilization from a sensor, not a model''s
-    probability of malicious activity.'
-  C: 'Defeated: row 4 has the same label and probability, but for event 12 on prop-bay, not event 7.'
-  D: 'Defeated: row 5''s 91% is processor load on cel-forge, unrelated to a classification.'
+  A: 'Row 2 is the model''s output for event 7 on rig-02, with label=malicious and p_malicious=91%.'
+  B: Row 3 gives the same event and label, but its 91% measures link utilization.
+  C: 'Row 4 has the same label and probability, but for event 12 on cel-02, not event 7.'
+  D: 'Row 5''s 91% is processor load on cel-forge, unrelated to a classification.'
 misconception_tags: [any-91-percent-matches, wrong-event-same-score, load-read-as-probability]
 explanation:
 - type: paragraph
-  text: A is correct. An AI detection model labels each pattern as malicious or normal, and because it
-    works with probabilities it reports a percentage for how likely the activity is to be malicious. Row
-    2 is the model's record for event 7 on rig-02, and it gives both the malicious label and the 91% probability.
-- type: paragraph
-  text: Rows 3 and 5 contain 91% too, but they measure link utilization and processor load, not the likelihood
-    of malicious activity. Row 4 gives the same label and percentage for a different event on a different
-    host.
+  text: The model's probability estimates how likely the activity is to be malicious. Row 2
+    pairs a malicious label with a 91% probability for event 7 on rig-02. To interpret a
+    percentage, check both the event it describes and the quantity being measured.
 difficulty: medium
 est_seconds: 70
 calibration_anchor: none

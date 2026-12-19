@@ -16,38 +16,42 @@ stimulus:
   ref: exam-2-s02
 stem:
 - type: paragraph
-  text: Which account trail shows that someone obtained and then used elevated privileges in the same
-    signed-in session?
+  text: Which statement explains how a log monitor can identify the account that used newly
+    granted administrator rights in these records?
 options:
   A:
   - type: paragraph
-    text: mivo signed in, gained admin rights and changed the policy.
+    text: Counting access entries shows the account that used the grant had more entries than
+      any other account.
   B:
   - type: paragraph
-    text: icorso signed in, gained admin rights and changed the policy.
+    text: Grouping records by session ties a sign-in to a grant and a policy change that required it.
   C:
   - type: paragraph
-    text: icorso signed in, gained admin rights and viewed the schedule.
+    text: Checking the first operation logged after a grant reveals a schedule view that needed
+      those rights.
   D:
   - type: paragraph
-    text: mivo signed in, gained admin rights and viewed the schedule.
+    text: Comparing sign-in times shows that the last session opened before the grant performed
+      the restricted operation.
 key: B
 option_order: free
 judgment: false
 option_evidence:
-  A: The policy change belongs to session 46 while mivo held 47.
-  B: The login, grant and restricted operation share session 46.
-  C: Session 47 viewed the schedule, which was public.
-  D: Session 47 received a denial and then read a public schedule.
+  A: Both icorso and mivo have two access entries, one request and one operation.
+  B: Session 46 links the sign-in in row 8, the grant in row 11 and the restricted change in row 13.
+  C: The next operation in row 12 was a public schedule view by session 47.
+  D: Session 47 opened more recently, but its request was denied in row 10.
 misconception_tags:
-- joins-adjacent-login
-- borrows-public-read
-- denial-as-grant
+- access-count-as-privilege-use
+- next-operation-as-grant-use
+- latest-sign-in-as-actor
 explanation:
 - type: paragraph
-  text: Follow the session numbers across the sign-in and access records. In session 46, icorso
-    gained admin rights and changed a policy that required those rights. Session 47 belongs to
-    mivo. Its request failed, and reading the public schedule did not require elevation.
+  text: Grouping records by session number keeps the accounts separate as their actions alternate.
+    The sign-in ties session 46 to icorso. The grant gave that account administrator rights,
+    and the policy change shows it used them. Session 47 started later and had just as many
+    access entries, but its schedule view was public.
 difficulty: hard
 est_seconds: 88
 calibration_anchor: none

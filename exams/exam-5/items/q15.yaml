@@ -13,37 +13,37 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "Goldfinch Bay Bakery opens a delivery list when both the employee’s identity and the phone’s GPS location pass their checks. The employee is recognized twice. The phone reports a position inside the permitted area for the first request and outside for the second. What happens?"
+    text: "Goldfinch Bay Bakery adds a GPS location factor to face recognition for delivery list access. The delivery zone is the permitted area. An employee’s face matches on two requests. The phone reports a location inside the zone, then outside. What happens?"
 options:
   A:
     - type: paragraph
-      text: "Both requests pass because the identity stays the same."
+      text: "Both pass because the identity is unchanged."
   B:
     - type: paragraph
-      text: "Both requests fail because the phone changes location."
+      text: "Both fail because the phone changes location."
   C:
     - type: paragraph
-      text: "The first passes and the second fails the location check."
+      text: "The first passes. The second fails the location check."
   D:
     - type: paragraph
-      text: "The first fails and the second passes on repeat recognition."
+      text: "The first fails. Repeat recognition lets the second pass."
 key: C
 option_order: free
 judgment: false
 option_evidence:
-  A: "Identity alone is insufficient under the stated rule."
-  B: "A later move does not invalidate the earlier request."
-  C: "The employee passes both identity checks, but the second location falls outside the permitted area."
-  D: "The rule calls for identity and location together, not repeated recognition."
+  A: "Recognition shows who is asking, but the added location factor must also pass at each request."
+  B: "Each request is decided when it is made, and the first came from inside the permitted area."
+  C: "Recognition succeeds both times, and only the second GPS position falls outside the permitted area."
+  D: "Recognizing the same face again adds no evidence about where the phone is."
 misconception_tags:
   - ignores-location
   - retroactive-denial
   - repeat-replaces-location
 explanation:
   - type: paragraph
-    text: "The first request satisfies both checks inside the permitted area. Moving outside the permitted area causes the second request to fail even though the employee is recognized again. The move cannot undo the first decision, and repeat recognition cannot replace the location check."
+    text: "A location factor uses a signal such as GPS to grant or deny access according to where the device is, and once added it is checked alongside recognition at every request. The first request passes both checks. The second is refused because the phone is outside the permitted area, even though the employee is recognized again. The later move cannot undo the first decision, and a repeated face match is evidence of identity that says nothing about location."
 difficulty: medium
-est_seconds: 53
+est_seconds: 52
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -57,3 +57,4 @@ verification:
   kind: none
   hook: none
 bank: exam
+review_note: 'Demand: recognition. Revised under #266 (#44): the stem no longer states that both checks must pass. It describes a GPS location factor added to face recognition, so the student must recall that a location signal grants or denies access by place (4.2.C.5) and that an added factor is checked with identity at each request (4.2.C.1). Identity is held fixed and only location varies; repeat recognition fails because it is identity evidence, not location evidence.'

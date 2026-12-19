@@ -19,16 +19,16 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Luca's grant takes effect without outside approval, and an administrator can override it
+    text: Luca's grant takes effect without outside approval, and an administrator can override it.
   B:
   - type: paragraph
-    text: Luca's grant waits until an outside administrator gives Ana a level that matches the file's
+    text: Luca's grant waits until an outside administrator gives Ana a level that matches the file's.
   C:
   - type: paragraph
-    text: Ana's access comes from her assigned job role, so Luca's choice does not change it
+    text: Ana's access comes from her assigned job role, so Luca's choice does not change it.
   D:
   - type: paragraph
-    text: Ana's access is first checked against a time rule, so Luca's grant applies in set hours
+    text: Ana's access is first checked against a time rule, so Luca's grant applies in set hours.
 key: A
 option_order: free
 judgment: false
@@ -37,7 +37,7 @@ option_evidence:
   A: Under discretionary access control the owner chooses what access others get, and administrators can
     override settings that other subjects establish.
   B: Levels set by an outside administrator describe mandatory access control, not the discretionary model
-    the stem names.
+    Marblebrook Maps uses.
   C: Access drawn from an assigned role describes role-based access control.
   D: Rules checked on each attempt, such as time limits, describe rule-based access control.
 misconception_tags:
@@ -46,12 +46,8 @@ misconception_tags:
 - rule-model-confusion
 explanation:
 - type: paragraph
-  text: Discretionary access control leaves the owner of an object free to decide what access other subjects
-    get. Luca owns passage.pdf, so his grant to Ana takes effect on his say. Administrators, or super
-    users, can still override settings that other subjects have made.
-- type: paragraph
-  text: Option B describes mandatory access control, option C role-based access control, and option D
-    rule-based access control.
+  text: Under discretionary access control, Luca can grant Ana read access because he owns
+    passage.pdf. An administrator can later change that permission.
 difficulty: medium
 est_seconds: 60
 calibration_anchor: none

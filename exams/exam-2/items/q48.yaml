@@ -16,39 +16,40 @@ stimulus:
   ref: exam-2-s05
 stem:
 - type: paragraph
-  text: How does the filing standard help staff protect regulated collections?
+  text: The handling guide lists two levels of storage protection. What do the filing marks
+    tell staff about the two collections?
 options:
   A:
   - type: paragraph
-    text: It links each collection to handling rules suited to its sensitivity.
+    text: The smaller collection requires stronger safeguards than the larger one.
   B:
   - type: paragraph
-    text: It encrypts the collection when a worker applies the sensitivity mark.
+    text: The larger collection requires stronger safeguards than the smaller one.
   C:
   - type: paragraph
-    text: It records which safeguards staff used during each earlier transfer.
+    text: The smaller collection already has stronger safeguards than the larger one.
   D:
   - type: paragraph
-    text: It grants access to staff who know the collection's sensitivity level.
+    text: Both collections require the same safeguards because both are regulated.
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The guide uses the mark to select stronger safeguards for more sensitive records.
-  B: Applying a label guides protection but does not itself encode the records.
-  C: The guide lists requirements rather than a history of completed actions.
-  D: Knowing a classification conveys no authorization to open a collection.
+  A: The smaller collection has the higher sensitivity mark, so it calls for the stronger protection.
+  B: The larger collection has the lower sensitivity mark despite its size.
+  C: The high sensitivity mark gives staff a requirement but provides no evidence of implementation.
+  D: Both collections are regulated, but the standard assigns different sensitivity marks.
 misconception_tags:
-- label-as-encryption
-- label-as-history
-- label-as-permission
+- volume-over-sensitivity
+- label-as-proof-of-protection
+- uniform-safeguards-for-regulated-data
 explanation:
 - type: paragraph
-  text: A classification mark tells staff which storage and transfer safeguards apply. More
-    sensitive collections receive stronger protection. The mark itself neither encrypts data
-    nor grants access, and a list of required practices cannot show which ones staff followed
-    in the past.
+  text: Staff use a collection's sensitivity mark to choose the storage rules that apply.
+    The smaller collection is marked “High,” so it needs stronger safeguards than the larger
+    one marked “Moderate.” Size does not set the protection level. Neither mark shows which
+    safeguards staff have put in place.
 difficulty: medium
 est_seconds: 55
 calibration_anchor: none

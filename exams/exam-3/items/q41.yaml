@@ -14,44 +14,44 @@ stimulus:
   blocks:
     - type: table
       caption: "Independent requests under mandatory access control"
-      columns: ["Request","User level","Read from","Write to"]
+      columns: ["Request", "Old user level", "New user level", "Read from", "Write to"]
       rows:
-        - ["Mix","2","3","2"]
-        - ["Cue","3","2","4"]
-        - ["Track","3","3","2"]
-        - ["Voice","2","3","1"]
+        - ["Mix", "2", "3", "3", "2"]
+        - ["Cue", "2", "3", "3", "4"]
+        - ["Track", "3", "4", "2", "3"]
+        - ["Voice", "3", "4", "3", "4"]
 stem:
   - type: paragraph
-    text: "An administrator assigned these levels, with 4 highest and 1 lowest. Each request needs both operations on the indicated file levels. Under the Bell-LaPadula confidentiality rules alone, which request can proceed, and why?"
+    text: "An administrator changes the users’ levels but leaves the file levels unchanged. Level 4 is highest and level 1 is lowest. Each request requires both a read and a write. Under the Bell-LaPadula confidentiality rules alone, which request was blocked at the old user level and can proceed at the new one?"
 options:
   A:
     - type: paragraph
-      text: "Mix can proceed because it reads up and writes at its own level."
+      text: "Mix"
   B:
     - type: paragraph
-      text: "Cue can proceed because it reads down and writes up."
+      text: "Cue"
   C:
     - type: paragraph
-      text: "Track can proceed because it reads at its own level and writes down."
+      text: "Track"
   D:
     - type: paragraph
-      text: "Voice can proceed because it reads up and writes down."
+      text: "Voice"
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Mix would read at level 3 from level 2, a prohibited read up."
-  B: "At level 3 the user can read level 2 and write level 4."
-  C: "Track would write at level 2 from level 3, a prohibited write down."
-  D: "Voice would both read up and write down."
+  A: "Mix gains the level 3 read but loses the level 2 write."
+  B: "Cue gains the level 3 read and keeps the right to write at level 4."
+  C: "Track could do both at level 3 but loses the level 3 write at level 4."
+  D: "Voice can read level 3 and write level 4 at either user level."
 misconception_tags:
-  - check-write-alone
-  - check-read-alone
-  - reverse-confidentiality-flow
+  - checks-new-read-alone
+  - reverses-change-in-access
+  - ignores-previous-access
 explanation:
   - type: paragraph
-    text: "Compare each file level with the user’s assigned level. Bell-LaPadula bars reading higher and writing lower. Cue satisfies both checks, since 2 is below 3 and 4 is above it. Mix fails the read check despite its permitted write. Track fails the write check despite its permitted read. Voice fails both."
+    text: "A user may read at or below the assigned level and write at or above it. Mix and Cue both need a level 3 read, which becomes possible when their users move from 2 to 3. Mix would then write down to 2, while Cue can still write to 4. Track and Voice could both proceed before the change. Moving to 4 blocks Track’s write to 3 but still permits both operations for Voice."
 difficulty: hard
 est_seconds: 98
 calibration_anchor: none

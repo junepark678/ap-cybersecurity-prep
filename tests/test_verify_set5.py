@@ -154,6 +154,29 @@ def window(output=OUTPUT):
     )
 
 
+FISH_UPDATE = "ac" * 32
+BIRD_UPDATE = "cb" * 32
+UPDATES = OUTPUT.replace(f"fish.txt - {CHANGED}", f"fish.txt - {FISH_UPDATE}").replace(
+    f"birds.txt - {CHANGED}", f"birds.txt - {BIRD_UPDATE}"
+)
+
+
+def change_report(output=UPDATES, *, checked="11:28", approved=BIRD_UPDATE[:8]):
+    return printed(
+        terminal(output),
+        f"A separate check at {checked} confirmed the trusted digest for birds.txt. "
+        "The only change approved during monitoring was the update shown with a digest "
+        f"beginning {approved}. Which report correctly interprets a file’s earliest mismatch "
+        "and gives the narrowest interval for the change that caused it?",
+        (
+            "After 11:20 and by 11:28 — approved update to fish.txt",
+            "After 11:28 and by 11:34 — possible tampering with birds.txt",
+            "After 11:28 and by 11:41 — possible tampering with fish.txt",
+            "After 11:30 and by 11:34 — approved update to birds.txt",
+        ),
+    )
+
+
 def deadline(output=OUTPUT):
     return printed(
         terminal(output),
@@ -197,6 +220,20 @@ def member_writer(output=OUTPUT):
     )
 
 
+def class_writer(output=OUTPUT):
+    return printed(
+        terminal(output),
+        "In the listing for budget.txt, the first character shows the file type. Which "
+        "permission classes do the remaining bits authorize to write to the file?",
+        (
+            "The owner class alone",
+            "The group class alone",
+            "The owner and group classes",
+            "The others class alone",
+        ),
+    )
+
+
 SERVICE = "firewall.restrict-service"
 SOURCES = "firewall.restrict-sources"
 OVERLAP = "firewall.overlapping-rules"
@@ -228,6 +265,33 @@ def overlap():
             "Rule 4 decides. Rule 2 also matches.",
             "Rule 2 decides. Rule 4 also matches.",
             "Rule 4 decides. Rule 7 also matches.",
+        ),
+    )
+
+
+def unused(*rows):
+    acl = table(
+        "Bird Club · network access control list (ranges include both endpoints)",
+        "Rule|Action|Direction|Protocol|Port|Source",
+        [
+            ["1", "Allow", "Outbound", "UDP", "67", "192.0.2.6 - 192.0.2.11"],
+            ["2", "Deny", "Inbound", "UDP", "67", "192.0.2.6 - 192.0.2.19"],
+            ["3", "Deny", "Outbound", "UDP", "67", "192.0.2.8"],
+            ["4", "Allow", "Outbound", "UDP", "67", "192.0.2.10 - 192.0.2.19"],
+            ["5", "Allow", "Inbound", "UDP", "68", "192.0.2.6 - 192.0.2.19"],
+        ],
+    )
+    for index, column, value in rows:
+        acl["rows"][index][column] = value
+    return printed(
+        (acl,),
+        "Under first-match order, which rule cannot decide the outcome for any packet, "
+        "and which earlier rule causes this?",
+        (
+            "Rule 4, because rule 1 matches its traffic first.",
+            "Rule 5, because rule 2 matches its traffic first.",
+            "Rule 3, because rule 1 matches its traffic first.",
+            "Rule 2, because rule 1 matches its traffic first.",
         ),
     )
 
@@ -340,12 +404,15 @@ CASES = [
     (PEER, peer, "B"),
     (BASELINE, baseline, "D"),
     (WINDOW, window, "B"),
+    (WINDOW, change_report, "C"),
     (DEADLINE, deadline, "C"),
     (WRITER, writer, "A"),
     (WRITER, member_writer, "C"),
+    (WRITER, class_writer, "B"),
     (SERVICE, service, "D"),
     (SOURCES, sources, "C"),
     (OVERLAP, overlap, "C"),
+    (OVERLAP, unused, "C"),
     (RESOURCES, resources, "B"),
 ]
 
@@ -464,6 +531,59 @@ def test_overlapping_rules_require_exactly_two_distinct_matches():
     assert "no option" in runner.check_hook(missing, OVERLAP, "C")
 
 
+def test_unused_rule_is_exact_over_unions_wildcards_and_ports():
+    assert runner.check_hook(unused(), OVERLAP, "C") is None
+    # A rule with ALL protocol and port still covers rule 3 alone.
+    assert runner.check_hook(unused((0, 3, "ALL"), (0, 4, "ALL")), OVERLAP, "C") is None
+    # Rule 4 shrinks into rule 1's range and rule 3 leaves it: rule 4 is now the unused rule.
+    moved = unused((3, 5, "192.0.2.10 - 192.0.2.11"), (2, 5, "192.0.2.12"))
+    assert runner.check_hook(moved, OVERLAP, "A") is None
+    # Rules 1 and 4 together cover rule 3 at .8 - .13, but neither does alone.
+    split = unused((2, 1, "Allow"), (2, 5, "192.0.2.12 - 192.0.2.19"), (3, 1, "Deny"))
+    split.stimulus[0]["rows"][3][5] = "192.0.2.8 - 192.0.2.13"
+    assert "exactly one earlier rule" in runner.check_hook(split, OVERLAP, "C")
+    # One port beyond rule 1 is enough for rule 3 to decide a packet.
+    assert "exactly one rule that decides" in runner.check_hook(
+        unused((0, 4, "60 - 66"), (2, 4, "66 - 67")), OVERLAP, "C"
+    )
+    # Two unused rules make the question ambiguous.
+    assert "exactly one rule that decides" in runner.check_hook(unused((4, 4, "67")), OVERLAP, "C")
+    for bad in (
+        "Rule 3, because rule 3 matches its traffic first.",
+        "Rule 3, because rule 9 matches its traffic first.",
+        "Rule 3 decides. Rule 1 also matches.",
+    ):
+        assert "could not evaluate" in runner.check_hook(
+            edit_option(unused(), 0, bad), OVERLAP, "C"
+        )
+    # The legacy two-match question is unchanged.
+    assert runner.check_hook(overlap(), OVERLAP, "C") is None
+
+
+def test_writer_classes_follow_each_triplet_write_bit():
+    for mode, key in (("-r--rw-r--", "B"), ("-rw-r--r--", "A"), ("-rw-rw-r--", "C")):
+        item = class_writer(OUTPUT.replace("-r--rw-r--", mode))
+        assert runner.check_hook(item, WRITER, key) is None
+    item = class_writer(OUTPUT.replace("-r--rw-r--", "-r--r--rw-"))
+    assert runner.check_hook(item, WRITER, "D") is None
+    assert "no option" in runner.check_hook(
+        class_writer(OUTPUT.replace("-r--rw-r--", "-r--r--r--")), WRITER, "B"
+    )
+    for bad in (
+        "The group and owner classes",
+        "The owner and owner classes",
+        "The owner group class alone",
+    ):
+        assert "could not evaluate" in runner.check_hook(
+            edit_option(class_writer(), 2, bad), WRITER, "B"
+        )
+    other = replace(
+        class_writer(),
+        stem=(paragraph(class_writer().stem_text.replace("budget.txt", "notes.csv")),),
+    )
+    assert "could not evaluate" in runner.check_hook(other, WRITER, "B")
+
+
 def test_paired_rules_require_an_exact_service_set_for_each_source():
     # The station still gets status when the desk loses change.
     item = sources()
@@ -546,6 +666,77 @@ def test_invalid_or_ambiguous_sample(item):
 def test_invalid_digest_output(old, new):
     with pytest.raises(ValueError):
         registry.lookup(WINDOW)(window(OUTPUT.replace(old, new)))
+
+
+def test_change_report_uses_the_approval_separately_from_the_two_change_windows():
+    # The same two windows support opposite diagnoses if the other update was approved.
+    repeat = UPDATES.replace(
+        f"11:50  check\nfish.txt - {TRUSTED}", f"11:50  check\nfish.txt - {FISH_UPDATE}"
+    )
+    for output in (UPDATES, repeat):
+        changed = change_report(output, approved=FISH_UPDATE[:8])
+        assert "selects B" in runner.check_hook(changed, WINDOW, "C")
+        assert runner.check_hook(changed, WINDOW, "B") is None
+
+    # Move the fish mismatch to the earlier check. A later separate check then
+    # narrows the bird window enough for the approved update report to be true.
+    early = UPDATES.replace(
+        f"11:28  check\nfish.txt - {TRUSTED}", f"11:28  check\nfish.txt - {FISH_UPDATE}"
+    )
+    assert "no option" in runner.check_hook(change_report(early), WINDOW, "C")
+    revised = change_report(early, checked="11:30")
+    assert "selects D" in runner.check_hook(revised, WINDOW, "C")
+    assert runner.check_hook(revised, WINDOW, "D") is None
+    assert (
+        runner.check_hook(
+            change_report(early, checked="11:30", approved=FISH_UPDATE[:8]), WINDOW, "A"
+        )
+        is None
+    )
+    assert "not unique: options C, D" in runner.check_hook(
+        change_report(checked="11:30"), WINDOW, "C"
+    )
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        change_report(approved="12345678"),  # Absent.
+        change_report(approved=TRUSTED[:8]),  # A trusted value is not an update.
+        change_report(approved=BIRD_UPDATE[:7]),
+        change_report(UPDATES.replace(FISH_UPDATE, BIRD_UPDATE[:8] + FISH_UPDATE[8:])),
+        change_report(UPDATES.replace(FISH_UPDATE, BIRD_UPDATE)),  # Two files, same version.
+        change_report(UPDATES.replace(FISH_UPDATE, TRUSTED)),  # No fish mismatch.
+        change_report(checked="11:19"),
+        change_report(checked="11:34"),
+        change_report(checked="11:64"),
+        edit_option(change_report(), 0, "After 11:28 and by 11:28 — approved update to fish.txt"),
+        edit_option(change_report(), 0, "After 11:20 and by 11:28 — approved update to notes.csv"),
+        edit_option(change_report(), 0, "After 11:20 and by 11:28 — approved update to birds.txt"),
+        edit_option(
+            change_report(), 0, "After 11:20 and by 11:28 — proven tampering with fish.txt"
+        ),
+        edit_option(change_report(), 0, "After 11:20 and by 11:28"),
+    ],
+)
+def test_change_report_rejects_ambiguous_approvals_or_unreadable_claims(item):
+    with pytest.raises(ValueError):
+        registry.lookup(WINDOW)(item)
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        ("birds.txt", "notes.csv"),
+        ("confirmed", "contradicted"),
+        ("only change approved", "only change rejected"),
+        ("earliest", "latest"),
+    ],
+)
+def test_change_report_rejects_changed_scope(old, new):
+    item = change_report()
+    with pytest.raises(ValueError):
+        registry.lookup(WINDOW)(replace(item, stem=(paragraph(item.stem_text.replace(old, new)),)))
 
 
 @pytest.mark.parametrize(

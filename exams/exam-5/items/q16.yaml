@@ -19,49 +19,52 @@ stimulus:
         the lobby. From there both routes pass the lobby window, the locked outer door,
         the parcel window, the locked inner door and the sorting window in order.
       caption: >-
-        Courier sorting hub. Arrows show the way in. The vestibule lies between the
-        locked doors. Each window looks into the section beside it.
+        Courier sorting hub. Arrows show the way in. Both doors are opaque.
+        Each window shows only the section beside it.
 stem:
   - type: paragraph
     text: >-
-      Rivermint Dispatch needs a stationary guard to spot anyone who followed an employee
-      into the access control vestibule. Both doors are opaque. From which post can the
-      guard see inside the vestibule while both doors are closed?
+      At Rivermint Dispatch, each badge scan admits one person. When the outer door
+      shuts, a guard has 5 seconds to spot extra entrants and keep the inner door
+      locked. Walking between windows takes at least 10 seconds. People arrive
+      without warning. Which assignment lets one guard check each opening in time?
 options:
   A:
     - type: paragraph
-      text: "At the parcel window"
+      text: "Stand guard at the parcel window."
   B:
     - type: paragraph
-      text: "At the sorting window"
+      text: "Patrol between the parcel and sorting windows."
   C:
     - type: paragraph
-      text: "At the lobby window"
+      text: "Stand guard at the lobby window."
   D:
     - type: paragraph
-      text: "At the lane window"
+      text: "Patrol between the lobby and parcel windows."
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The parcel window faces the space between the locked doors."
-  B: "The closed inner door blocks the view from sorting."
-  C: "Both routes pass the lobby, but the closed outer door blocks the view from there."
-  D: "The lane window faces one approach before it reaches the lobby."
+  A: "The parcel window gives a stationary guard a view between the doors for the full five seconds."
+  B: "If the outer door shuts while the guard is at the sorting window, the guard cannot get back in time."
+  C: "The lobby shows who approaches, but the closed outer door hides who made it through."
+  D: "The lobby window shows arrivals from both routes, but the walk back to the parcel window takes at least ten seconds."
 misconception_tags:
-  - observation-after-exit
+  - patrol-beyond-inner-door
   - convergence-as-visibility
-  - watches-one-approach
+  - intermittent-chokepoint-coverage
 explanation:
   - type: paragraph
     text: >-
-      The guard needs a continuous view of the space between the two doors. The parcel
-      window opens onto that space. The lobby and sorting windows face the common route
-      on opposite sides of the vestibule, where the closed doors block the view. The
-      lane window overlooks a single approach.
+      Both routes pass through the access control vestibule. A guard at the parcel
+      window can count the people between the locked doors after each scan. From the
+      lobby, the guard can see who approaches but cannot tell who got through once
+      the outer door shuts. Both patrols visit the parcel window. If the door shuts
+      while the guard is at the lobby or sorting window, the walk back takes at
+      least ten seconds. The guard has just five seconds to intervene.
 difficulty: easy
-est_seconds: 46
+est_seconds: 55
 calibration_anchor: none
 novelty: original
 fingerprint:

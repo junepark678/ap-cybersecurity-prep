@@ -18,14 +18,14 @@ stimulus:
         - n: 1
           text: "Oct 11 14:07:10 tone-desk media: Removable drive connected"
         - n: 2
-          text: "Oct 11 14:07:11 tone-desk media: Automatic launch from drive started process 418"
+          text: "Oct 11 14:07:11 tone-desk media: Process 418 started"
         - n: 3
-          text: "Oct 11 14:07:13 tone-desk monitor: Process 418 erased cue.txt"
+          text: "Oct 11 14:07:13 tone-desk monitor: Process 418 erased part.txt"
         - n: 4
           text: "Oct 11 14:07:20 tone-desk desktop: Musician opened drive folder"
 stem:
   - type: paragraph
-    text: "The drive contained malicious software. Which sequence explains how the cue list was lost?"
+    text: "The workstation had autorun enabled for removable media. Which sequence best explains the loss of the cue list stored in part.txt?"
 options:
   A:
     - type: paragraph
@@ -41,19 +41,22 @@ options:
       text: "Connecting the drive launched a program that erased the list."
 key: D
 option_order: free
-judgment: false
+judgment: true
+runner_up:
+  option: A
+  why: "It correctly blames a program for erasing the list, but row 4 shows the folder opened at 14:07:20, seven seconds after row 3 records the erasure, so the opening cannot have started that program."
 option_evidence:
   A: "The folder opened seven seconds after deletion."
   B: "Row 3 records a deletion by a program, not a replacement copy."
   C: "There is no cue file opening before process 418 starts."
-  D: "The automatic launch in row 2 created the process that performed the deletion."
+  D: "Process 418 started one second after connection and erased the file before the musician opened the folder."
 misconception_tags:
   - reverses-chronology
   - assumes-file-replacement
   - assumes-host-document-open
 explanation:
   - type: paragraph
-    text: "The drive connection led to an automatic launch. The same process number, 418, appears on the deletion two seconds later. The musician opened the folder afterward. The log shows neither a replacement copy nor a user opening the cue list to start the program."
+    text: "Autorun can start a program on a removable drive as soon as the drive connects. That explains how process 418 could start and erase part.txt before the musician opened the folder."
 difficulty: medium
 est_seconds: 61
 calibration_anchor: none

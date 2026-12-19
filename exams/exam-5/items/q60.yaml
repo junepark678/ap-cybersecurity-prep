@@ -45,23 +45,22 @@ stimulus:
       - Deny
 stem:
 - type: paragraph
-  text: Benno Yu (byu) is an instructor at Bricklace Workshops. At 19:30 on a Tuesday he asks to edit
-    steps.pdf, the craft classroom's lesson guide, and is refused. Which record of the decision is accurate?
+  text: At 19:30 on a Tuesday, instructor Benno Yu (byu) asks to edit steps.pdf and is refused. Which
+    record of the decision is accurate?
 options:
   A:
   - type: paragraph
-    text: 'Subject: steps.pdf. Object: byu. Operation: edit. Denied: outside rule 1 hours, so rule 3 applies'
+    text: 'Subject: steps.pdf. Object: byu. Operation: edit. Denied by rule 3: outside rule 1 hours'
   B:
   - type: paragraph
-    text: 'Subject: byu. Object: steps.pdf. Operation: read. Denied: outside rule 2 class times, so rule
-      3 applies'
+    text: 'Subject: byu. Object: steps.pdf. Operation: read. Denied by rule 3: outside rule 2 class times'
   C:
   - type: paragraph
-    text: 'Subject: byu. Object: steps.pdf. Operation: edit. Denied: the instructor role has no edit right
-      on it'
+    text: 'Subject: byu. Object: steps.pdf. Operation: edit. Denied: the instructor role lacks the edit
+      right'
   D:
   - type: paragraph
-    text: 'Subject: byu. Object: steps.pdf. Operation: edit. Denied: outside rule 1 hours, so rule 3 applies'
+    text: 'Subject: byu. Object: steps.pdf. Operation: edit. Denied by rule 3: outside rule 1 hours'
 key: D
 option_order: free
 judgment: false
@@ -69,7 +68,7 @@ runner_up: null
 option_evidence:
   A: The subject is the one making the request (byu) and the object is what is acted on (steps.pdf); this
     record swaps them.
-  B: The stem says byu asked to edit, not read, and rule 2 covers students.
+  B: Benno Yu asked to edit, not read, and rule 2 covers students.
   C: Rule 1 gives instructors edit on steps.pdf, so the role has the right; the time condition is what
     fails.
   D: byu requests edit on steps.pdf; 19:30 is outside rule 1's 08:00–18:00, rule 2 does not cover him,
@@ -90,7 +89,7 @@ explanation:
     the role, but rule 1 shows that instructors do hold the edit right; the time condition refused an
     otherwise authorized subject.
 difficulty: medium
-est_seconds: 75
+est_seconds: 71
 calibration_anchor: none
 novelty: original
 fingerprint:

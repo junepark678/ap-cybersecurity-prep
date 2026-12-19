@@ -1,6 +1,7 @@
 """Check publication history, browser exposure, backup power and guard assignments."""
 
 import re
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -59,7 +60,8 @@ class _Journal:
     privileged: str
     saves: dict[Revision, Save] = field(default_factory=dict)
     publications: dict[str, Revision] = field(default_factory=dict)
-    viewers: dict[Revision, set[str]] = field(default_factory=dict)
+    viewers: dict[Revision, Counter[str]] = field(default_factory=dict)
+    view_rows: dict[int, tuple[Revision, str]] = field(default_factory=dict)
     roles: dict[str, str] = field(default_factory=dict)
 
 
@@ -106,7 +108,7 @@ def _journal(item: ParsedItem) -> _Journal:
                     raise ValueError(f"row {n}: repeated revision or submission")
                 submissions.add(save[2])
                 journal.saves[revision] = save[1], clock, save[2]
-                journal.viewers[revision] = set()
+                journal.viewers[revision] = Counter()
             case "publish":
                 publication = _match(_REVISION, message, f"row {n} published notice and revision")
                 revision = publication[1], publication[2]
@@ -124,7 +126,8 @@ def _journal(item: ParsedItem) -> _Journal:
                     raise ValueError(f"row {n}: display needs an earlier save")
                 if journal.roles.setdefault(view[3], view[4]) != view[4]:
                     raise ValueError(f"row {n}: conflicting roles for {view[3]}")
-                journal.viewers[revision].add(view[3])
+                journal.viewers[revision][view[3]] += 1
+                journal.view_rows[n] = revision, view[3]
             case "AI":
                 _match(
                     rf"flag submission={_POS} unexpected script tags in plain text field",
@@ -147,8 +150,99 @@ def _exposure(text: str) -> tuple[int, int]:
     return int(claim[1]), int(claim[3])
 
 
+def _viewer_risk(item: ParsedItem) -> list[bool]:
+    question = _question(
+        item,
+        "log",
+        rf"Suppose an attacker altered the stored text of notice ({_POS}), revision "
+        rf"({_POS})\. Each display of that revision gives the attacker an independent "
+        r"one-in-four chance to act with the viewer's permissions\. Across the "
+        r"logged views, which assessment best describes the chance of at least one success "
+        r"against each viewer and the potential impact on departures\?",
+    )
+    journal = _journal(item)
+    views = journal.viewers.get((question[1], question[2]))
+    if not views or len(views) != 2:
+        raise ValueError("compare the two distinct viewers of the affected revision")
+
+    def assessment(text: str) -> tuple[str | None, int]:
+        claim = _match(
+            rf"Success is (?:more likely against ({_USER})|equally likely against both viewers)\. "
+            r"(One exposed account|Two exposed accounts) can change departures\.",
+            text,
+            "relative likelihood and privileged account count",
+        )
+        if claim[1] is not None and claim[1] not in views:
+            raise ValueError("unknown viewer")
+        return claim[1], 1 if claim[2] == "One exposed account" else 2
+
+    # With equal independent chances per view, more views increase the chance of any success.
+    (first, n), (_, m) = views.most_common()
+    likely = first if n > m else None
+    privileged = sum(journal.roles[user] == journal.privileged for user in views)
+    return [claim == (likely, privileged) for claim in _choices(item, assessment)]
+
+
+def _delivery_risk(item: ParsedItem) -> list[bool]:
+    question = _question(
+        item,
+        "log",
+        r"A separate drill (?:compares|replays only the visits in the log\. It compares) "
+        r"the stored and reflected forms of a web attack on "
+        rf"notice ({_POS}), revision ({_POS})\. Viewers follow the attacker's link in "
+        rf"rows ({_POS}) and ({_POS}) and use the menu otherwise\. Each exposure gives "
+        r"the attacker an independent one-in-four chance to act as the viewer\. Which "
+        r"assessment best describes the chance of at least one compromise and the "
+        r"potential impact on departures\?",
+    )
+    journal = _journal(item)
+    revision = question[1], question[2]
+    stored = journal.viewers.get(revision)
+    if not stored or len(stored) != 2:
+        raise ValueError("compare the two distinct viewers of the affected revision")
+
+    # Type I reaches link visits. Type II also reaches menu visits to the same revision.
+    link_rows = {int(question[3]), int(question[4])}
+    if len(link_rows) != 2:
+        raise ValueError("identify two distinct link visits")
+    reflected = Counter()
+    for n in link_rows:
+        view = journal.view_rows.get(n)
+        if not view or view[0] != revision:
+            raise ValueError(f"row {n}: expected a view of the affected revision")
+        reflected[view[1]] += 1
+
+    label = (
+        r"The (reflected|stored) form"
+        if item.stem_text.startswith("A separate drill replays ")
+        else r"Type (I|II)"
+    )
+
+    def assessment(text: str) -> tuple[str, str, str, int]:
+        claim = _match(
+            rf"{label} is more likely to compromise ({_USER}) than ({_USER})\. "
+            r"(One exposed account|Two exposed accounts) can change departures\.",
+            text,
+            "attack type, viewer comparison and privileged account count",
+        )
+        if {claim[2], claim[3]} != stored.keys():
+            raise ValueError("compare the two viewers of the affected revision")
+        return claim[1], claim[2], claim[3], 1 if claim[4] == "One exposed account" else 2
+
+    results = []
+    for kind, higher, lower, count in _choices(item, assessment):
+        views = reflected if kind in {"I", "reflected"} else stored
+        privileged = sum(journal.roles[user] == journal.privileged for user in views)
+        results.append(views[higher] > views[lower] and privileged == count)
+    return results
+
+
 @hook("logs.notice-exposure")
 def notice_exposure(item: ParsedItem) -> list[bool]:
+    if item.stem_text.startswith("A separate drill "):
+        return _delivery_risk(item)
+    if item.stem_text.startswith("Suppose an attacker "):
+        return _viewer_risk(item)
     question = _question(
         item,
         "log",

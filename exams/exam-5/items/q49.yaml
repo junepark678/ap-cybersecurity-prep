@@ -15,38 +15,42 @@ stimulus:
   ref: exam-5-s05
 stem:
 - type: paragraph
-  text: Which inventory entry is an example of an Internet of Things appliance?
+  text: Any employee may check baking temperatures, but only supervisors may change them.
+    Device 3 accepts requests for both temperature services from any employee. Which entry
+    correctly classifies device 3 and identifies the access that puts a batch at risk?
 options:
   A:
   - type: paragraph
-    text: Device 2, which stores the order records
+    text: Internet of Things appliance. Any employee can read the temperature.
   B:
   - type: paragraph
-    text: Device 1, which staff use for reports
+    text: Personal computer. Any employee can adjust the temperature.
   C:
   - type: paragraph
-    text: Device 3, which regulates the oven
+    text: Internet of Things appliance. Any employee can adjust the temperature.
   D:
   - type: paragraph
-    text: Device 4, which prepares package labels
+    text: Personal computer. Any employee can read the temperature.
 key: C
 option_order: free
 judgment: false
 option_evidence:
-  A: Device 2 is an order server.
-  B: Device 1 is a general-purpose laptop.
-  C: Device 3 combines network access with a controller inside an oven.
-  D: Device 4 is a desktop computer.
+  A: The classification fits, but staff may read the temperature and a reading leaves the setting intact.
+  B: Unauthorized adjustment is the hazard, but the controller is built into an oven.
+  C: A networked oven is an Internet of Things appliance, and unrestricted adjustment lets staff change the heat.
+  D: The controller is part of an appliance, and the bakery permits readings by any employee.
 misconception_tags:
-- server-as-appliance
-- portable-as-embedded
-- desktop-as-peripheral
+- reading-as-control
+- appliance-as-personal-computer
+- permitted-access-as-weakness
 explanation:
 - type: paragraph
-  text: The oven has a networked controller built into an everyday appliance. That makes it an Internet
-    of Things device. The laptop, order server and label desktop are separate computers.
+  text: Device 3 has a networked controller built into an oven. That makes it an Internet of
+    Things appliance. A personal computer serves a user's general computing needs. Reading the
+    temperature is permitted and leaves the heat unchanged. By accepting adjustments from people
+    who are not supervisors, the oven lets them change the heat and spoil a batch.
 difficulty: easy
-est_seconds: 42
+est_seconds: 58
 calibration_anchor: none
 novelty: original
 fingerprint:

@@ -7,6 +7,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from itertools import combinations
 
+_AMOUNT = r"\$(?:0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:,[0-9]{3})+)"
 _NAME = r"[A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)*"
 _POSITIVE = r"[1-9][0-9]*"
 _COUNT = rf"(?:0|{_POSITIVE})"
@@ -14,7 +15,7 @@ _PERCENT = r"(?:100|[1-9]?[0-9])"
 
 
 def _dollars(text: str) -> int:
-    if not re.fullmatch(r"\$(?:0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:,[0-9]{3})+)", text):
+    if not re.fullmatch(_AMOUNT, text):
         raise ValueError(f"expected whole dollars, got {text!r}")
     return int(text[1:].replace(",", ""))
 
@@ -72,6 +73,13 @@ def licence_quote(stem: str) -> LicenceQuote:
     )
 
 
+COMPACT_COSTS = re.compile(rf"\(({_AMOUNT}), ({_AMOUNT})\)")
+PAIRED_COST_QUESTION = (
+    "Which monthly totals (without the plan, then with it) best justify that choice for "
+    "monitoring all files critical to production?"
+)
+
+
 def integrity_cost(stem: str) -> tuple[int, int]:
     """Price the critical files locally and with a plan covering the oven settings."""
     counts = {"two": 2, "three": 3, "four": 4, "five": 5}
@@ -81,8 +89,9 @@ def integrity_cost(stem: str) -> tuple[int, int]:
         r"A (\S+) monthly plan checks only the oven settings and menus for changes\. "
         r"Local digest checks cost (\S+) per file monthly, with or without the plan\. "
         r"With a (\S+) monthly budget, the bakery chose local checks alone\. "
+        rf"(?:{re.escape(PAIRED_COST_QUESTION)}|"
         r"Which cost comparison best justifies that choice for monitoring files "
-        r"critical to production\?",
+        r"critical to production\?)",
         stem,
     )
     if not match:
@@ -96,13 +105,38 @@ def integrity_cost(stem: str) -> tuple[int, int]:
     return local, supplemented
 
 
-def integrity_claim(text: str) -> tuple[int, int]:
-    match = re.fullmatch(
-        r"Coverage costs (\S+) with local checks alone and (\S+) with the plan", text
+def integrity_claim(text: str, *, paired: bool = False) -> tuple[int, int]:
+    match = (
+        COMPACT_COSTS.fullmatch(text)
+        if paired
+        else re.fullmatch(
+            r"Coverage costs (\S+) with local checks alone and (\S+) with the plan", text
+        )
     )
     if not match:
         raise ValueError("give both monthly coverage costs")
     return _dollars(match[1]), _dollars(match[2])
+
+
+def _reserve_claims(text: str) -> dict[str, tuple[bool, bool]]:
+    """Read one (processor, memory) assessment for each detector."""
+    claims = {}
+    for clause in text.split(". "):
+        match = re.fullmatch(
+            r"(Signature matching|Anomaly analysis) meets "
+            r"(?:both reserves|one reserve \((processor|memory)\))",
+            clause,
+        )
+        if not match or match[1].lower() in claims:
+            raise ValueError("name each detector once and state which reserves it meets")
+        claims[match[1].lower()] = {
+            None: (True, True),
+            "processor": (True, False),
+            "memory": (False, True),
+        }[match[2]]
+    if len(claims) != 2:
+        raise ValueError("assess both detectors")
+    return claims
 
 
 @dataclass(frozen=True)
@@ -111,13 +145,18 @@ class Broadcast:
     memory_reserve: int
     free_memory: int
     remaining: dict[str, tuple[int, int]]
+    paired: bool = False
 
     def assessment(self, text: str) -> bool:
-        """Require both reserves, even when a recommendation cites only memory."""
-        fits = {
-            method: cpu >= self.cpu_reserve and mb >= self.memory_reserve
+        """Check each reserve independently, including any implied shortfall."""
+        met = {
+            method: (cpu >= self.cpu_reserve, mb >= self.memory_reserve)
             for method, (cpu, mb) in self.remaining.items()
         }
+        if self.paired:
+            return _reserve_claims(text) == met
+
+        fits = {method: all(reserves) for method, reserves in met.items()}
         if text == "Use either method because each fits in the free capacity":
             return all(fits.values())
         neither = re.fullmatch(
@@ -147,14 +186,16 @@ def broadcast(stem: str) -> Broadcast:
         rf"({_COUNT}) MB of memory free\. Audio needs ({_PERCENT})% of total processor "
         rf"capacity and ({_COUNT}) MB kept in reserve\. A signature detector uses "
         rf"({_PERCENT})% and ({_COUNT}) MB at peak\. An anomaly detector uses "
-        rf"({_PERCENT})% and ({_COUNT}) MB\. Which assessment best preserves both reserves "
-        r"while monitoring locally\?",
+        rf"({_PERCENT})% and ({_COUNT}) MB(?:"
+        r"\. Which assessment best preserves both reserves while monitoring locally\?"
+        r"|(?P<paired> at peak\. Which assessment best identifies the detectors suitable "
+        r"for local monitoring if run one at a time\?))",
         stem,
     )
     if not match:
         raise ValueError("give free capacity, audio reserves and both detectors' CPU and MB use")
     cpu, mb, audio_cpu, audio_mb, sig_cpu, sig_mb, anomaly_cpu, anomaly_mb = map(
-        int, match.groups()
+        int, match.groups()[:-1]
     )
     if audio_cpu > cpu or audio_mb > mb:
         raise ValueError("the audio reserves exceed the free capacity before monitoring")
@@ -162,7 +203,7 @@ def broadcast(stem: str) -> Broadcast:
         "signature matching": (cpu - sig_cpu, mb - sig_mb),
         "anomaly analysis": (cpu - anomaly_cpu, mb - anomaly_mb),
     }
-    return Broadcast(audio_cpu, audio_mb, mb, remaining)
+    return Broadcast(audio_cpu, audio_mb, mb, remaining, paired=match["paired"] is not None)
 
 
 def console_budget(
@@ -275,6 +316,37 @@ def console_groups(text: str) -> frozenset[str]:
     return frozenset({first, second})
 
 
+_COMPUTER = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
+
+
+def local_copies(stem: str) -> bool:
+    match = re.fullmatch(
+        rf"An intruder bypassed network controls at {_NAME}\. Endpoint alerts show the intruder’s "
+        r"four programs copying private orders from local disks to directly attached drives "
+        r"without further input\. The batches do not overlap\. Staff can take one action before "
+        r"the next order is copied\. Which response would prevent the most orders from reaching "
+        r"the drives\?",
+        stem,
+    )
+    return match is not None
+
+
+def copy_response(text: str) -> tuple[str, int]:
+    """A network disconnection leaves an autonomous local copy running."""
+    match = re.fullmatch(
+        rf"(?:Stop the copy program on ({_COMPUTER})|Disconnect ({_COMPUTER}) from the network) "
+        rf"\(({_COUNT}) of ({_POSITIVE}) orders copied\)",
+        text,
+    )
+    if not match:
+        raise ValueError("expected an endpoint response and local copy counts")
+    stop, disconnect, copied, total = match.groups()
+    remaining = int(total) - int(copied)
+    if remaining <= 0:
+        raise ValueError("expected an unfinished copy")
+    return (stop, remaining) if stop else (disconnect, 0)
+
+
 def check_disclosure(stem: str) -> None:
     if not re.fullmatch(
         rf"At {_NAME}, (?:four|4) computers are leaking private orders after an intruder "
@@ -288,7 +360,7 @@ def check_disclosure(stem: str) -> None:
 
 def unsent_orders(text: str) -> tuple[str, int]:
     match = re.fullmatch(
-        rf"Stop ([a-z][a-z0-9]*(?:-[a-z0-9]+)*) with ({_COUNT}) of ({_POSITIVE}) orders sent",
+        rf"Stop ({_COMPUTER}) with ({_COUNT}) of ({_POSITIVE}) orders sent",
         text,
     )
     if not match:

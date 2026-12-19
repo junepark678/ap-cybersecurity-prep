@@ -50,7 +50,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `firewall.packet-allowed` | a rule table; options are packets `Inbound TCP port 22 from 198.51.100.7 [to 192.0.2.10]` (protocol TCP, UDP or ICMP; port 0-65535) | the packet the table lets through |
 | `firewall.packet-denied` | as above | the packet that is blocked (implicit final deny included) |
 | `firewall.matching-rule` | one packet and a rule table. Use `Rule 4`, `4`, `Implicit deny` or `No rule: implicit deny`. An implicit allow is a readable distractor. | first matching rule, or implicit deny when no rule matches |
-| `firewall.overlapping-rules` | a six-column network ACL with inclusive ranges and one TCP or UDP packet, as in [the example](../../tests/test_verify_set5.py). Use `Rule 2 decides. Rule 4 also matches.` | exactly two rules match the packet and the option names both with the deciding rule first |
+| `firewall.overlapping-rules` | a six-column network ACL with inclusive ranges and one TCP or UDP packet, as in [the example](../../tests/test_verify_set5.py). Use `Rule 2 decides. Rule 4 also matches.` | exactly two rules match the packet and the option names both with the deciding rule first. With the stem `Under first-match order, which rule cannot decide the outcome for any packet, and which earlier rule causes this?`, use `Rule 6, because rule 4 matches its traffic first.`: exactly one rule decides no packet, exactly one earlier rule covers it alone, and the option names both |
 | `firewall.uncovered-service` | one terminal listing of listeners, inbound rules and the default | the externally bound service whose port no rule covers and whose traffic the default admits |
 | `firewall.revoke-ftp` | three outbound Allow actions and the FTP and web ports | the edit that removes FTP to the web server and preserves every other connection |
 | `firewall.local-acl` | a host inventory with paths, a local ACL and two clients with different requirements | the device and added rule that stop one client while preserving access for the other |
@@ -86,7 +86,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `logs.camera-clip` | a direction, zone, motion alert time, window and camera log | the camera showing that movement in that zone within the inclusive window |
 | `logs.badge-travel` | two synchronized card scans and the travel time between sites | an attack that can account for both grants |
 | `logs.visitor-escort` | a staff escort rule and a security log with camera observations | the claim supported by the visitor's action and the time staff left |
-| `logs.notice-exposure` | a notice journal, account permissions and an affected revision | the distinct viewers and how many can change departures |
+| `logs.notice-exposure` | a notice journal, account permissions and an affected revision | the distinct viewers or their relative exposure, and how many can change departures |
 | `logs.notice-origin` | a publication time and a notice journal | the account, time and submission that supplied the exact published revision |
 | `logs.visitor-route` | a named coat and a timeline of badge scans, camera sightings and interviews | the entry, two rooms in order and exit seen for that coat |
 | `logs.radio-evidence` | two controller report times, zone counts and the status of a frequency scan | the zone with no connected devices at both times and the need for a scan |
@@ -122,7 +122,7 @@ A recipe is a hook with a fixed convention for what the question prints. Follow 
 | `figures.vestibule-post` | a lane window and three windows along a shared route through two opaque doors | the window between the closed doors |
 | `figures.strip-outage` | two panels, a disconnected outlet strip and the sole power source for each device | both services supplied by devices on the strip |
 | `figures.live-replay` | yesterday's camera feeds, storage duration and four terminal areas | an area whose camera feeds both the live monitor and the recorder |
-| `figures.egress-outage` | two origins with internal firewalls, solid internet routes and dashed backups | the origin and single outage that divert traffic past the other exit’s firewall |
+| `figures.egress-outage` | two origins with internal firewalls, solid internet routes and dashed backups | the origin and outage that bypass filtering, plus firewall placement for work orders |
 
 Some points of each convention catch drafters out, so the hooks refuse to guess:
 
@@ -170,7 +170,7 @@ nondecreasing timestamps. Use whole numbers without leading zeros.
 |---|---|---|
 | `logs.case-queue` | Two successive batches with record totals, normal and malicious pattern counts and case updates | Compare changes in malicious labels and new cases separately. Subtract updates from malicious labels within each batch before comparing cases. |
 | `logs.switch-surge` | Frame totals and distinct sources on two ports a minute apart, followed by new and approved table counts per port | Match the increase in sources and the unapproved entries on the same port. Earlier devices can go quiet, so the increase can be smaller than the new entry count. |
-| `logs.alert-response` | NIDS and NIPS alerts, a source block and the precise delay in seconds | Find the unique alert at that delay before the block of the same source. Either sensor may report it. The NIPS enforces the block. |
+| `logs.alert-response` | NIDS and NIPS alerts, a source block and the precise delay in seconds | For the paired alert-and-blocker prompt, find the unique alert from either sensor at that delay before the block of the same source. Name the alert and the NIPS as the blocker. For the “its own alert” prompt, require exactly one matching NIPS alert. A simultaneous NIDS alert is allowed. Use alert-only choices such as `The NIPS alert in row 3`. |
 | `figures.screened-paths` | One diagram and four segment names. Give three Yes/No values per segment in the alternative text | Require access from the internet and the private network and deny connections initiated back into the private network. |
 | `outages.subnet-services` | A stem giving the subnets of the servers used to create and reprint labels, plus an outage on the checkout subnet | Check each service separately. A permitted request still needs a reachable server. |
 
@@ -267,7 +267,7 @@ consistent wherever they recur. Unsupported wording, extra blocks and duplicate 
 | `logs.baseline-sample` | Select the clean sample with one service and three counts each within the inclusive tolerance around the expected rate. |
 | `hashes.change-window` | For the named file, use the last matching observation before the earliest mismatch and the time of that mismatch. |
 | `hashes.review-deadline` | Find the earliest check after a persistent edit. Compare the report time and signed margin with the deadline. |
-| `permissions.writer-class` | Determine which permission triplet applies to each applicant. Both the claimed class and its write bit must support the approval. |
+| `permissions.writer-class` | Determine which permission triplet applies to each applicant. Both the claimed class and its write bit must support the approval. When the stem asks which classes the bits after the file type authorize to write, each option names one class (`The owner class alone`) or two in owner, group, others order, and the claim must equal the classes whose triplet has write. |
 | `firewall.restrict-service` | Apply each proposed edit and evaluate an inbound packet for each listed service. Exactly the requested service must remain accessible. |
 | `firewall.restrict-sources` | Edit both numbered allowances. Evaluate every listed service separately for each source and compare the resulting access to both requirements. |
 | `capacity.installation-shortfall` | Find the single device below either minimum. Match its number and the complete set of insufficient resources. |
@@ -426,7 +426,7 @@ Give the inclusive normal hours, usual devices and addresses, interval length in
 
 | Hook | Decision from the records |
 |---|---|
-| `logs.guessing-burst` | Compare four consecutive equal intervals for different accounts. Include the lower start time and exclude the upper one. Exactly one failure count must exceed the usual limit. Match the account and start time, such as `lee at 08:11:00`. |
+| `logs.guessing-burst` | Compare four consecutive equal intervals for different accounts. Include the lower start time and exclude the upper one. Exactly one failure count must exceed the usual limit. Match the account and start time, such as `lee at 08:11:00`. For the paired variant, cross two recorded intervals with both explanations. Failed password checks support trying passwords. Using an existing session skips that check. |
 | `policy.password-history` | The rejected count includes the current password. Permit older choices, so the number of prior hashes must be exactly one less. Use whole numbers in ascending order. |
 | `logs.unusual-sign-in` | Match the account and time of the sole success outside the normal window. A late failure does not open a session. Keep hours in the exhibit so the student must recognize the warning sign. |
 | `logs.elevated-session` | Join the sign-in, grant and subsequent operation by session number. Match the owner and operation that required the grant. Even a granted session can perform a public operation without using elevated rights. |
@@ -461,7 +461,15 @@ role. A submission alert records neither a display nor a save.
 For `logs.notice-exposure`, identify the affected notice and revision in the
 stem. Count each account that displayed that pair once, even if the author
 viewed it or someone viewed it twice. The role rule in the introduction
-determines the second count. For `logs.notice-origin`, supply the exact
+determines the second count.
+
+The relative exposure variant requires exactly two distinct viewers. Count every
+display of the affected revision for each viewer. With an independent one-in-four
+chance per display, the viewer with more displays has a higher chance of at
+least one success. Equal counts give equal chances. Count each viewer with
+permission to change departures only once, regardless of repeat displays.
+
+For `logs.notice-origin`, supply the exact
 publication time. Each choice must describe a recorded save. Match both
 revision fields before checking the account, time and submission together.
 
@@ -823,6 +831,11 @@ Quote whole dollars and give four distinct pairs of monthly totals, local checks
 alone first. Local checks alone must fit the budget and cost less than the plan
 with the required additions.
 
+For compact costs, give the order in the question as `(without the plan, then with it)`.
+Write all four choices as pairs such as `($16, $28)`, with one space after the
+comma and no final period. The hook checks the labels and computes the totals.
+The [numeric order check](../contracts.md) checks the sequence of pairs.
+
 For [`capacity.detector-reserves`](../../tests/fixtures/verify/detector-reserves.yaml), express processor use as a percentage of total capacity from 0% to 100% and memory in MB. Give free resources, audio reserves, peak signature detector use and anomaly detector use in that order. The reserves must fit before either detector runs.
 
 Start an individual recommendation with `Use signature matching` or `Use anomaly analysis`. Continue with `because it leaves 13% and 320 MB` or `because it leaves 250 MB for audio`, substituting the amounts left after subtracting detector use from free capacity. Both remaining amounts must meet or exceed their reserves even if the option only cites memory. Every stated amount must be correct for the option to qualify.
@@ -900,9 +913,16 @@ The hooks read text only. **Compare the rendered SVG with the description by han
 Follow the [two-link example](../../tests/fixtures/verify/egress-outage.yaml). Describe
 each two-word origin and its junction, the solid route to its normal link through a
 numbered firewall, and the dashed route to the other link. Say whether that route
-joins before or after the other link’s firewall. Give one choice for each origin
+joins before or after the other link’s firewall. For route-only questions, give one choice for each origin
 and failed link. The junction switches routes only when its own link fails. Draw
 connections and crossings distinctly and check the direction of each arrow.
+
+For work orders the stem selects one format for all four choices. The same origin
+and outage can appear twice if the placements differ. Use the full form
+`Parts counter during a cable outage. Install on the fiber route just after the merge`
+or the compact form `Parts counter (cable outage), just after the fiber merge`.
+A correct order identifies a backup route that bypasses both firewalls and
+places the new firewall on the receiving solid route after the backup joins it.
 
 #### Camera placement
 

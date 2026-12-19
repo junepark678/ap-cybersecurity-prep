@@ -42,28 +42,28 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Rows 2–4, within two seconds"
+      text: "Rows 1, 5 and 9, over four minutes"
   B:
     - type: paragraph
-      text: "Rows 6–8, within two seconds"
+      text: "Rows 2–4, within two seconds"
   C:
     - type: paragraph
-      text: "Rows 1, 5 and 9, over four minutes"
+      text: "Rows 5–7, within two seconds"
   D:
     - type: paragraph
-      text: "Rows 5–7, within two seconds"
-key: B
+      text: "Rows 6–8, within two seconds"
+key: D
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The rapid retries use the tablet owner’s saved password, neither stolen nor a default."
-  B: "One address supplies factory credentials three times within two seconds."
-  C: "The factory attempts from this address are spaced two minutes apart."
-  D: "The three rapid factory attempts include two different addresses."
+  A: "The factory attempts from this address are spaced two minutes apart."
+  B: "The rapid retries use the tablet owner’s saved password, neither stolen nor a default."
+  C: "The three rapid factory attempts include two different addresses."
+  D: "One address supplies factory credentials three times within two seconds."
 misconception_tags:
-  - speed-alone
   - default-without-burst
+  - speed-alone
   - merged-origins
 explanation:
   - type: paragraph

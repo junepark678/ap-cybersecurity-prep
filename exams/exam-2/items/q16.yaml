@@ -24,43 +24,44 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      Sources are distinct media access control (MAC) addresses on Ethernet frames.
+      The switch counts distinct source addresses on Ethernet frames each minute.
       In the second minute some devices stopped sending and a test introduced
-      approved addresses on both ports.
-      The table rows show new addresses learned that minute and how many matched
-      the approved list. Which observation supports a suspected MAC flood beyond the test?
+      approved addresses on both ports. The table rows show how many new addresses
+      the switch learned and how many came from the test.
+      Which attack does the unexplained activity suggest, and what was the net gain
+      in active sources on that port?
 options:
   A:
     - type: paragraph
-      text: "Port 3 had a net gain of 5,900 sources and 6,000 unapproved new entries."
+      text: "Media access control (MAC) flooding with a gain of 5,900 sources"
   B:
     - type: paragraph
-      text: "Port 6 had a net gain of 4,000 sources and 3,500 unapproved new entries."
+      text: "Media access control (MAC) flooding with a gain of 4,000 sources"
   C:
     - type: paragraph
-      text: "Port 6 had a net gain of 4,100 sources and 3,500 unapproved new entries."
+      text: "Address resolution protocol (ARP) poisoning with a gain of 4,000 sources"
   D:
     - type: paragraph
-      text: "Port 3 had a net gain of 6,000 sources and 5,400 unapproved new entries."
+      text: "Address resolution protocol (ARP) poisoning with a gain of 5,900 sources"
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The test accounts for the entire increase on port 3."
-  B: "Port 6 gains 4,102 − 102 = 4,000 sources. Its table shows 4,100 − 600 = 3,500 unapproved entries."
-  C: "The switch learned 4,100 new addresses, but the number of active sources increased by 4,000."
-  D: "The gain on port 3 is 5,900. Subtracting 600 from 6,000 uses the approval count from port 6."
-misconception_tags: ["largest-burst","new-entries-as-net-gain","cross-port-subtraction"]
+  A: "Port 3 gained 5,900 sources, but the test accounts for its 6,000 new addresses."
+  B: "Port 6 gained 4,000 sources in one minute and learned 3,500 addresses outside the test."
+  C: "The gain on port 6 is correct. No change in an IP-to-MAC mapping is shown."
+  D: "Port 3 gained 5,900 sources during the approved test. The switch reports no ARP changes."
+misconception_tags: ["largest-surge","switch-table-as-arp-table","approved-growth-as-poisoning"]
 explanation:
   - type: paragraph
     text: >-
-      Check the sudden increase in distinct frame sources against the address table
-      for the same port. The switch learned 6,000 new addresses on port 3 and
-      the test accounts for each one. On port 6 the active source count rose from
-      102 to 4,102, a gain of 4,000. The 4,100 new entries exceed that gain
-      because some earlier sources went quiet. Just 600 matched the approved list.
-      The other 3,500 arriving in a minute suggest MAC flooding.
+      Port 6 gained 4,102 − 102 = 4,000 distinct sources in one minute.
+      The switch learned 4,100 new addresses there, of which 4,100 − 600 = 3,500
+      fall outside the test. This surge in different source addresses suggests MAC flooding.
+      Port 3 gained even more sources, 6,002 − 102 = 5,900, but the test accounts
+      for its 6,000 new addresses. Some earlier sources went quiet on each port.
+      Neither port shows an altered IP-to-MAC mapping that would suggest ARP poisoning.
 difficulty: hard
 est_seconds: 98
 calibration_anchor: none

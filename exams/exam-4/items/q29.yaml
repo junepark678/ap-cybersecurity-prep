@@ -14,30 +14,31 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      A scheduled antivirus scan at Spindlevale Camping flags a local file before anyone opens
-      it. Which finding would explain a signature-based alert?
+      A scheduled antivirus scan at Spindlevale Camping quarantines a local file before
+      anyone opens it. Which similarity to a known malware sample could explain this
+      signature-based decision?
 options:
   A:
     - type: paragraph
-      text: "The file arrived outside regular office hours."
+      text: "The files arrived at the same time of day."
   B:
     - type: paragraph
-      text: "The file contains a pattern in the malware database."
+      text: "The files contain the same pattern of instructions."
   C:
     - type: paragraph
-      text: "The file occupies more space than its previous copy."
+      text: "The files occupy the same amount of space."
   D:
     - type: paragraph
-      text: "The file came from a rarely used computer."
+      text: "The files came from the same computer."
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Arrival time describes activity, not a match within the file."
-  B: "The scanner can recognize a malware pattern stored in its database."
-  C: "A change in size does not establish a malware signature match."
-  D: "An unusual source alone does not identify a known pattern in the file."
+  A: "Files that arrive at the same hour can have unrelated contents."
+  B: "The scanner can recognize the shared pattern if it appears in the signature database."
+  C: "Equal lengths do not establish a match to the malware's contents."
+  D: "A single computer can send both legitimate and malicious files."
 misconception_tags:
   - time-as-signature
   - size-as-signature
@@ -45,10 +46,10 @@ misconception_tags:
 explanation:
   - type: paragraph
     text: >-
-      During a scan, antivirus software can compare file contents with stored malware
-      signatures. A matching pattern can trigger an alert before the file runs. An unusual
-      arrival time, a size change or an unfamiliar source might merit attention, but each lacks
-      evidence of a signature match.
+      Antivirus software compares local files with a database of malware signatures.
+      Finding a matching pattern in the file can trigger quarantine before the file
+      runs. Files can share an arrival time, size or source without containing the
+      same pattern.
 difficulty: easy
 est_seconds: 39
 calibration_anchor: none

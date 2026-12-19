@@ -13,37 +13,37 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "A network outage stops staff throughout the shared cycle workshop from retrieving jobs. Which finding would support the conclusion that a small desktop acted as the job server?"
+    text: "Staff at every bench in the shared cycle workshop lost access to their repair jobs when one small desktop failed. Which finding would show that the desktop was acting as a server and account for the loss at every bench?"
 options:
   A:
     - type: paragraph
-      text: "It displayed a technician’s personal list of repairs."
+      text: "It requested repair diagrams from another computer."
   B:
     - type: paragraph
-      text: "It kept a large local collection of repair diagrams."
+      text: "It supplied repair diagrams to other computers on request."
   C:
     - type: paragraph
       text: "It supplied the job list to other computers on request."
   D:
     - type: paragraph
-      text: "It requested the latest job list from another computer."
+      text: "It requested the job list from another computer."
 key: C
 option_order: free
 judgment: false
 option_evidence:
-  A: "A local display does not establish a service to other computers."
-  B: "Large storage alone says nothing about network requests."
-  C: "Supplying the list on request explains the shared dependency."
-  D: "Requesting a list is the receiving side of the transaction."
+  A: "Requesting diagrams makes the desktop a client and does not explain the loss of job lists."
+  B: "Providing diagrams is a server role, but the benches lost access to their repair jobs."
+  C: "Other computers obtained the job list from it, so all of them lost the list when it failed."
+  D: "A computer that requests the list depends on another machine, so its failure would leave the other benches working."
 misconception_tags:
-  - local-use-as-service
-  - capacity-defines-server
+  - diagram-client-as-job-server
+  - wrong-shared-resource
   - reverses-client-and-server
 explanation:
   - type: paragraph
-    text: "A computer acts as a server when it provides a service over a network. Supplying the list to other computers explains why they lost access. A personal display or a large collection of files shows local use or capacity. Requesting a list makes the desktop a client for that request."
+    text: "A computer acts as a server when it provides a service to other computers over a network. If the desktop supplied the job list on request, every bench depended on it, so its failure cut off the whole workshop. Serving diagrams would explain a loss of diagrams. Requesting either resource makes the desktop a client for that resource and does not explain why other benches lost their jobs."
 difficulty: easy
-est_seconds: 42
+est_seconds: 48
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -57,3 +57,4 @@ verification:
   kind: none
   hook: none
 bank: exam
+review_note: 'Demand: recognition. Revised under #266 (#44) to follow the pilot Q44 ruling for 4.1.A with 1.A. The failure of the desktop now cuts off every bench, so each finding is judged by whether the other computers depended on the desktop for a network service (4.1.A.1) and so whether it accounts for the shared loss of service. The options cross service direction with resource. Key C is unchanged.'

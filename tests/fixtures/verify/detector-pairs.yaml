@@ -1,0 +1,31 @@
+id: sample-detector-pairs-q01
+number: 1
+stimulus: null
+stem:
+  - type: paragraph
+    text: >-
+      During broadcasts, a computer has 45% of its processor capacity and 700 MB of memory
+      free. Audio needs 15% of total processor capacity and 200 MB kept in reserve. A signature
+      detector uses 30% and 501 MB at peak. An anomaly detector uses 31% and 500 MB at peak.
+      Which assessment best identifies the detectors suitable for local monitoring
+      if run one at a time?
+options:
+  A:
+    - type: paragraph
+      text: >-
+        Anomaly analysis meets one reserve (memory). Signature matching meets
+        one reserve (processor).
+  B:
+    - type: paragraph
+      text: >-
+        Anomaly analysis meets both reserves. Signature matching meets both reserves.
+  C:
+    - type: paragraph
+      text: >-
+        Anomaly analysis meets both reserves. Signature matching meets one reserve (processor).
+  D:
+    - type: paragraph
+      text: >-
+        Anomaly analysis meets one reserve (memory). Signature matching meets both reserves.
+key: A
+verification: {kind: computed, hook: capacity.detector-reserves}

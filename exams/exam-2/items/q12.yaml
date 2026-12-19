@@ -14,16 +14,17 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      An intruder has passed the network defenses at Russetwheel Repair. A workstation detector
-      spots an unauthorized program before it can open customer records. Why is it still useful
-      to stop the program at this point?
+      An intruder has passed the network defenses at Russetwheel Repair and has separate
+      sessions on two workstations. A detector on one workstation spots an unauthorized
+      program before it can open customer records stored only on that workstation.
+      Why is it still useful to stop just that program?
 options:
   A:
     - type: paragraph
       text: "It can prevent disclosure of the customer records."
   B:
     - type: paragraph
-      text: "It can reverse the intruder’s earlier network entry."
+      text: "It can sign the intruder out of the other workstation."
   C:
     - type: paragraph
       text: "It can restore the records from before the intrusion."
@@ -36,19 +37,19 @@ judgment: false
 runner_up: null
 option_evidence:
   A: "The program has yet to open the records, leaving time to protect them."
-  B: "The intruder has already crossed the network boundary."
+  B: "The session on the other workstation is independent of the program being stopped."
   C: "No record damage or restoration action is described."
   D: "Stopping the program makes no change to the network defenses."
 misconception_tags:
-  - retroactive-prevention
+  - local-stop-as-remote-sign-out
   - detection-as-recovery
   - endpoint-as-perimeter-repair
 explanation:
   - type: paragraph
     text: >-
       The program has reached the workstation, but stopping it now can still keep the customer
-      records private. The earlier entry already happened. Halting the program neither restores
-      data nor fixes the network weakness.
+      records private. The intruder’s separate session on the other workstation stays open.
+      Halting a program neither restores data nor fixes the network weakness.
 difficulty: medium
 est_seconds: 51
 calibration_anchor: none

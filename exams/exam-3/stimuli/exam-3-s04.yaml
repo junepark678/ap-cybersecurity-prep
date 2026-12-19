@@ -8,15 +8,15 @@ blocks:
   title: Event desk
   body:
   - type: paragraph
-    text: Within seconds a trained AI marked unusual exports “likely hostile” and routine saves
-      “likely harmless.” Analysts take suspected threats first.
+    text: In a trial, the trained AI labeled sign-in 17 “likely harmless” and sign-in 18
+      “likely hostile.” Thousands more sign-ins await review.
 - type: excerpt
   title: Byline proposal
   body:
   - type: paragraph
-    text: Bylines must retain letters, spaces and hyphens. The application wraps text in double
-      quotes and uses semicolons to separate entries. Use a cleaned value without either of
-      those marks. The AI suggests “Delete punctuation.”
+    text: Sanitize each byline for immediate use, retaining letters, spaces and hyphens.
+      The application wraps text in double quotes and uses semicolons to separate entries.
+      The AI suggests “Delete punctuation.”
 - type: excerpt
   title: Order policy
   body:

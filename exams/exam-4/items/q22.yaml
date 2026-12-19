@@ -15,42 +15,44 @@ stem:
   - type: paragraph
     text: >-
       Blueheath Observatory tests a signature-based detector on a large collection of
-      legitimate files. Which result reflects the detector’s usual false-alarm profile?
+      files, all confirmed to be legitimate. How should staff classify any alerts,
+      and how frequently should they expect them?
 options:
   A:
     - type: paragraph
-      text: "It flags a large share of the files as threats."
+      text: "They are false positives. Such errors are rare with this method."
   B:
     - type: paragraph
-      text: "It flags a small share of the files as threats."
+      text: "They are false positives. Such errors are common with this method."
   C:
     - type: paragraph
-      text: "It reports most of the files as unscannable."
+      text: "They are false negatives. Such errors are common with this method."
   D:
     - type: paragraph
-      text: "It leaves a small share of the files unexamined."
-key: B
+      text: "They are false negatives. Such errors are rare with this method."
+key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Frequent alerts on legitimate files would indicate a high false-positive rate."
-  B: "A signature detector typically flags few legitimate files as threats."
-  C: "Files that cannot be scanned give no measure of false positives."
-  D: "Skipped files measure scan coverage rather than incorrect threat reports."
+  A: "Any alert on a clean file is a false positive. Signature-based detection rarely produces these errors."
+  B: "The alerts on legitimate files are false positives, but this method seldom produces them."
+  C: "A false negative would require a missed threat. The collection contains no malicious files."
+  D: "False alarms should be rare, but an alert on a clean file is a positive result."
 misconception_tags:
   - high-false-positive-expectation
-  - unreadable-as-malicious
-  - skipped-as-false-positive
+  - false-alarm-as-missed-threat
+  - low-alert-rate-as-low-miss-rate
 explanation:
   - type: paragraph
     text: >-
-      A false alarm here means flagging a legitimate file as malicious. Signature matching
-      tends to produce few such alerts, so a small share flagged fits that pattern. A large
-      share would mean frequent false alarms. Unreadable or skipped files tell you about scan
-      coverage instead.
+      An alert is a positive result. Here each alert is false because the file is
+      legitimate. Signature-based detectors rarely produce false positives, so staff
+      should expect alerts on a small fraction of the files. A false negative occurs
+      when a detector misses a threat. A test with clean files alone cannot measure
+      how often that happens.
 difficulty: medium
-est_seconds: 52
+est_seconds: 58
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -64,3 +66,4 @@ verification:
   kind: none
   hook: none
 bank: exam
+review_note: 'Assess both the direction of the error and its usual frequency. The clean collection gives no evidence of missed threats. Keep the scan trigger out of this item.'

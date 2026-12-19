@@ -19,34 +19,37 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Enabled port security on the active east port and disabled the west port.
+    text: Configured port security on the east port and disabled the west port.
   B:
   - type: paragraph
-    text: Enabled port security on both ports and kept both connections active.
+    text: Configured port security on the east port and kept the west port active.
   C:
   - type: paragraph
-    text: Enabled port security on the west port and disabled the east port.
+    text: Restricted switch administration to staff accounts and disabled the west port.
   D:
   - type: paragraph
-    text: Enabled connection logging on the east port and disabled the west port.
+    text: Configured connection logging on the east port and disabled the west port.
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The east bench needs port security and the spare west connection needs shutdown.
-  B: Protecting the west port leaves it active despite its spare designation.
-  C: This reverses the assignments after the move, taking the working bench offline.
-  D: Recording connections does not implement the required security setting at the east bench.
+  A: Port security can restrict the east connection to its assigned computer, and the
+    unused west port is off.
+  B: Leaving the spare west port active violates the shutdown requirement.
+  C: Limiting who can administer the switch does not restrict which devices can connect
+    at the east bench.
+  D: A log can show that another device connected at the east bench without preventing it.
 misconception_tags:
 - spare-still-active
-- old-port-assignment
+- switch-login-as-device-control
 - logging-as-enforcement
 explanation:
 - type: paragraph
-  text: The active east bench needs port security and the spare west port needs to be off. Leaving
-    the west connection active misses the shutdown requirement. Reversing the settings disables
-    the working bench. Connection logs alone do not enforce the port restriction.
+  text: Port security lets the switch admit the assigned computer at the east bench and
+    reject other devices there. Restricting administrator logins controls who can manage
+    the switch. Logging connections records activity without blocking it. The installation
+    also requires shutting down the spare west port.
 difficulty: medium
 est_seconds: 55
 calibration_anchor: none

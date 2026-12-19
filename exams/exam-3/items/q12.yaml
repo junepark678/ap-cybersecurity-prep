@@ -13,61 +13,61 @@ ai_support: none
 stimulus:
   blocks:
     - type: log
-      caption: "Test log for four confirmed malware samples"
+      caption: "Endpoint detector trials"
       rows:
         - n: 1
-          text: "Mar 14 10:00:00 rig-02 scanner: Loaded library 8 with patterns P and Q"
+          text: "Mar 14 10:00:00 rig-02 scanner: Engine K flagged 3 of 100 harmless files"
         - n: 2
-          text: "Mar 14 10:01:00 rig-02 scanner: Scanned sample W"
+          text: "Mar 14 10:01:00 rig-02 scanner: Engine M flagged 5 of 1,000 harmless files"
         - n: 3
-          text: "Mar 14 10:02:00 rig-02 scanner: Scanned sample X"
+          text: "Mar 14 10:02:00 rig-02 scanner: Engine K scanned sample W"
         - n: 4
-          text: "Mar 14 10:03:00 rig-02 scanner: Scanned sample Z"
-        - n: 5
-          text: "Mar 14 10:04:00 rig-02 scanner: Loaded library 9 with patterns P, Q and R"
-        - n: 6
-          text: "Mar 14 10:05:00 rig-02 scanner: Scanned sample Y"
+          text: "Mar 14 10:03:00 rig-02 scanner: Engine M scanned sample Z"
 stem:
   - type: paragraph
     text: >-
-      Each sample was scanned once, using signatures alone. The samples and their complete sets
-      of malware patterns are listed below. Which sample was most likely to escape detection at
-      the time of its scan?
+      One engine uses a signature library and the other uses anomaly detection. Their false
+      alarm rates on harmless files show the usual difference between the methods. W and Z
+      are comparable malware samples. Which sample is more likely to escape detection, and
+      which method scanned it?
 options:
   A:
     - type: paragraph
-      text: "Sample W, containing P and R"
+      text: "Sample W, scanned by anomaly detection"
   B:
     - type: paragraph
-      text: "Sample X, containing Q alone"
+      text: "Sample W, scanned by signature detection"
   C:
     - type: paragraph
-      text: "Sample Y, containing R alone"
+      text: "Sample Z, scanned by anomaly detection"
   D:
     - type: paragraph
-      text: "Sample Z, containing R alone"
+      text: "Sample Z, scanned by signature detection"
 key: D
 option_order: free
 judgment: true
 runner_up:
-  option: C
+  option: B
   why: >-
-    Y also has just R, but it was scanned after R entered the active library.
+    Signature detection is easier to evade. K raised fewer alarms in total, but its
+    higher rate of false alarms identifies it as the anomaly detector.
 option_evidence:
-  A: "W has P, already covered by library 8, even though R is missing from that library."
-  B: "Library 8 includes Q when X is scanned."
-  C: "Y is scanned under library 9, which includes R."
-  D: "Z has no pattern in library 8 and is not scanned again under library 9."
+  A: "K used anomaly detection for W, the method that is generally harder to evade."
+  B: "K flagged 3% of harmless files, a higher rate than M despite the smaller alert count."
+  C: "M scanned Z and had the lower false alarm rate, which points to signature detection."
+  D: "M flagged 0.5% of harmless files and scanned Z using the method easier to evade."
 misconception_tags:
-  - partial-novelty-hides-match
-  - single-pattern-insufficient
-  - ignored-update-time
+  - reversed-evasion-risk
+  - raw-alert-count-as-rate
+  - lower-false-alarm-rate-as-anomaly
 explanation:
   - type: paragraph
     text: >-
-      A signature scanner can miss malware when it has no matching pattern. During the first
-      three scans, P identifies W and Q identifies X. Z has just R, which enters the library
-      after Z's scan. Y also has R, but by then the scanner recognizes it.
+      Each alert on a harmless file is a false alarm. K flagged 3 in 100, or 3%.
+      M raised more alerts but flagged just 5 in 1,000, or 0.5%. Signature detection
+      typically raises fewer false alarms per file, so M used signatures and K used
+      anomaly detection. Malware generally evades signature detection more easily.
+      That makes Z, scanned by M, more likely to go undetected than W, scanned by K.
 difficulty: hard
 est_seconds: 94
 calibration_anchor: none

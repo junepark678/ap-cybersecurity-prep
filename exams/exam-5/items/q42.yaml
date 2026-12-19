@@ -23,20 +23,20 @@ stimulus:
         bench-ap      getfacl
 stem:
   - type: paragraph
-    text: "A technician is looking for a utility that supports symmetric file encryption. Which inventory entry names such a tool?"
+    text: "A technician is looking for a utility that supports symmetric file encryption. Which host in the inventory has such a tool?"
 options:
   A:
     - type: paragraph
-      text: "The utility listed for part-scan"
+      text: "part-scan"
   B:
     - type: paragraph
-      text: "The utility listed for slate-ws"
+      text: "slate-ws"
   C:
     - type: paragraph
-      text: "The utility listed for lace-kiosk"
+      text: "lace-kiosk"
   D:
     - type: paragraph
-      text: "The utility listed for bench-ap"
+      text: "bench-ap"
 key: B
 option_order: free
 judgment: false
@@ -54,7 +54,7 @@ explanation:
   - type: paragraph
     text: "OpenSSL, listed for slate-ws, supports symmetric file encryption. The other entries identify tools for changing permissions (chmod), listing files (ls) and viewing access control lists (getfacl)."
 difficulty: easy
-est_seconds: 43
+est_seconds: 40
 calibration_anchor: none
 novelty: original
 fingerprint:

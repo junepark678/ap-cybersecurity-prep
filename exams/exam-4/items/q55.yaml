@@ -19,49 +19,49 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Dome control passwords are kept in an encrypted password manager that logs each retrieval and
-      restricts access to the four night observers.
+    text: Move the dome passwords into an encrypted password manager, give each of the four night observers
+      a separate sign-in that logs which passwords they view, and shred the card.
   B:
   - type: paragraph
-    text: Dome control passwords stay on the card, now kept in a locked drawer in the night observation
-      post, with the key held by the duty observer.
+    text: Move the dome passwords into a document in a folder that the four night observers' accounts alone
+      can open, have the folder log each opening, and shred the card.
   C:
   - type: paragraph
-    text: Dome control passwords are kept in a secure password manager shared with the whole observatory
-      staff, so that anyone can cover a night shift.
+    text: Move the dome passwords into an encrypted password manager for the four night observers that logs
+      each view, and keep a printed copy locked in the post in case the manager is down.
   D:
   - type: paragraph
-    text: Dome control passwords are typed into a plain spreadsheet on the shared drive. Access is
-      limited to the four night observers, and the card is destroyed.
+    text: Move the dome passwords into an encrypted password manager for the four night observers that logs
+      when a password is changed but not when one is viewed, and shred the card.
 key: A
 option_order: free
 judgment: true
 runner_up:
-  option: D
-  why: D limits access to the four night observers, but a plain spreadsheet is not encrypted storage and
-    keeps no record of each retrieval.
+  option: C
+  why: C keeps the telescope usable if the manager fails, but its printed copy leaves the passwords written
+    down outside encrypted storage, which the second policy change and the password manager are meant
+    to end.
 option_evidence:
-  A: A secure password manager holds passwords encrypted, can be limited to the four night observers and
-    records retrievals, replacing the written card.
-  B: The passwords remain written down and unencrypted, and nothing records each retrieval.
-  C: Sharing with the whole staff breaks the rule that the four night observers alone may retrieve the
-    passwords.
-  D: A plain spreadsheet is not encrypted storage and does not record retrievals.
+  A: An encrypted password manager replaces the written card, each night observer signs in separately,
+    and each view of a password is logged, which meets all three parts of the second policy change.
+  B: The proposal does not require encryption. Logging folder openings also fails to record
+    which passwords each observer viewed.
+  C: The printed copy keeps the passwords written down outside encrypted storage, where anyone who unlocks
+    it can read them without a record.
+  D: Logging only changes leaves a view of a password unrecorded, so retrievals are not recorded as the
+    notice requires.
 misconception_tags:
-- locked-paper-as-encrypted-storage
-- permitted-users-widened
-- file-access-as-encryption
+- access-control-as-encryption
+- written-backup-kept-for-availability
+- change-log-as-retrieval-record
 explanation:
 - type: paragraph
-  text: A is correct. A password policy can recommend a secure password manager in place of written passwords.
-    The manager stores the passwords encrypted, can be shared with just the four night observers and records
-    each retrieval, which meets all three requirements in the notice.
-- type: paragraph
-  text: B is wrong because the passwords stay written on paper. C is wrong because it widens access beyond
-    the four night observers. D is wrong because a plain spreadsheet is neither encrypted storage nor
-    a record of retrievals.
+  text: A password policy can recommend a secure password manager in place of written passwords.
+    Here the manager holds the dome passwords encrypted, each of the four night observers has a separate
+    sign-in, and the manager logs each password viewed, so the revision meets all three requirements
+    in the notice and the card is gone.
 difficulty: hard
-est_seconds: 95
+est_seconds: 100
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -77,4 +77,8 @@ verification:
   hook: none
 bank: exam
 review_note: Demand judgment. Custody and permitted users only; length, dictionary words, expiry and salting
-  are excluded.
+  are excluded. Revised for astra-r1-04. Every option names the four night observers and three use an
+  encrypted password manager, so repeating the notice's features no longer identifies the key.
+  Each distractor fails one requirement in a way the student must check. C is the trade-off that sets
+  the hard rating, since its printed backup serves availability but returns to written passwords, which
+  4.3.A.2 replaces with a secure password manager. est_seconds rises from 95 to 100 for the longer options.

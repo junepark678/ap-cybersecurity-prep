@@ -29,8 +29,12 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      The page at 203.0.113.105 imitates the station’s sign-in page to collect passwords.
-      Which attack redirected the browser?
+      The network terms used here are Address Resolution Protocol (ARP), Domain Name
+      System (DNS) and media access control (MAC).
+  - type: paragraph
+    text: >-
+      Staff entered their passwords on the page the browser opened in row 3.
+      Which attack put those passwords at risk?
 options:
   A:
     - type: paragraph
@@ -50,20 +54,21 @@ judgment: false
 runner_up: null
 option_evidence:
   A: >-
-    ARP poisoning would change an IP-to-MAC association. The changed record here pairs a name
-    with an IP address.
-  B: "The browser reached a working imitation page. The issue is redirection."
+    ARP poisoning changes the local mapping from an IP address to a hardware address.
+    Row 2 pairs a domain name with an IP address.
+  B: "Staff reached a page at an address different from the approved one. Access was redirected."
   C: >-
     The browser used the address supplied by the unauthorized name record in row 2.
-  D: "There is no burst of different Ethernet source addresses."
+  D: "The log shows a changed name record and gives no evidence of a surge in source MAC addresses."
 misconception_tags: ["address-layer-confusion", "redirection-as-outage", "redirection-as-flooding"]
 explanation:
   - type: paragraph
     text: >-
-      Row 2 shows a false address for the station’s name. The browser used that address in row
-      3 and reached a fake sign-in page. This is DNS poisoning. ARP poisoning changes a local
-      hardware address mapping. Denial of service disrupts access, and MAC flooding overwhelms
-      a switch with claimed addresses.
+      The browser in row 3 followed the unauthorized name record in row 2. That sent staff
+      to a page at an address different from the one approved in row 1. The page could
+      collect the passwords they entered. This is DNS poisoning. ARP poisoning changes a
+      local hardware address mapping. Denial of service disrupts access. Media access
+      control (MAC) flooding overwhelms a switch with many different source addresses.
 difficulty: easy
 est_seconds: 48
 calibration_anchor: none

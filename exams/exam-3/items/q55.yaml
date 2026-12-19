@@ -23,48 +23,55 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      At Firline Sports, spectators frequently handle a low-cost display that stores no private
-      data. Local edits take effect immediately, and unauthorized edits are likely.
+      At Firline Sports, spectators frequently handle a low-cost court display with no staff
+      nearby. It stores no private data, and local edits take effect immediately. A changed
+      public schedule would send teams to games at the wrong time. A changed official score
+      would put wrong results in the league standings.
   - type: paragraph
     text: >-
-      Which assessment best describes how far the damage from those edits could spread?
+      Which risk assessment for unauthorized edits made at the display is best supported?
 options:
   A:
     - type: paragraph
-      text: "It stops at the display because remote sign-in protects the board."
+      text: "The display’s remote sign-in makes such edits unlikely, and they could send teams to games at the wrong time."
   B:
     - type: paragraph
-      text: "It extends to the public schedule through the practice board."
+      text: "Frequent unsupervised handling makes such edits likely, and they could send teams to games at the wrong time."
   C:
     - type: paragraph
-      text: "It reaches official scores through the board’s update function."
+      text: "Frequent unsupervised handling makes such edits likely, and they could put wrong results in the league standings."
   D:
     - type: paragraph
-      text: "It exposes player files because local use bypasses sign-in."
+      text: "The display’s remote sign-in makes such edits unlikely, and they could put wrong results in the league standings."
 key: B
 option_order: free
 judgment: true
 runner_up:
   option: C
-  why: "The practice board really can send updates, but posting official scores still requires separate approval. The public schedule has no such check."
+  why: "It judges the likelihood correctly, and the practice board really can send updates. Posting official scores still requires separate approval, while the public schedule has no such check."
 option_evidence:
-  A: "The local controls bypass remote sign-in and permit edits to the practice board."
-  B: "The board can update the public schedule without crossing a remaining check."
-  C: "The score approval check interrupts the route to official scores."
-  D: "The separate staff sign-in blocks access to player files."
+  A: "Local controls skip remote sign-in, so frequent unsupervised handling makes edits likely."
+  B: "Handling is frequent and skips remote sign-in, and the board updates the schedule with no check in between."
+  C: "Edits are likely, but the score approval check interrupts the route to official scores."
+  D: "Local controls skip remote sign-in, and score approval blocks the route to the standings."
 misconception_tags:
   - remote-check-applied-to-local-access
   - assuming-shared-update-rights
-  - bypassing-independent-controls
 explanation:
   - type: paragraph
     text: >-
-      Physical access lets a spectator skip the remote sign-in and edit the practice board.
-      Those edits can change the public schedule, so a cheap display can still cause trouble
-      elsewhere. The effect is limited. Score changes need separate approval, and the player
-      files still require a staff sign-in. Neither check is bypassed by touching the display.
+      Physical access defeats the display’s remote sign-in, because the local controls skip
+      that check. Spectators handle the display often with no staff nearby, so unauthorized
+      edits are likely despite the sign-in.
+  - type: paragraph
+    text: >-
+      The display itself is worth little, but it gives a foothold. Edits reach the practice
+      board, which updates the public schedule with no remaining check, so teams could arrive
+      at the wrong time. Changes from the board to official scores still need separate
+      approval, and player files still require a staff sign-in. Touching the display bypasses
+      neither check, so an edit from the display alone cannot alter the standings.
 difficulty: hard
-est_seconds: 96
+est_seconds: 105
 calibration_anchor: none
 novelty: original
 fingerprint:

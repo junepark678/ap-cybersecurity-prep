@@ -21,16 +21,16 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Someone trips the main breaker in the service corridor.
+    text: The main breaker is tripped in the unlocked corridor.
   B:
   - type: paragraph
-    text: Someone damages the transformer inside the locked enclosure.
+    text: The transformer is vandalized inside its locked enclosure.
   C:
   - type: paragraph
-    text: Someone cuts the cable supplying the parking-lot lights.
+    text: The cable supplying the parking-lot lights is cut.
   D:
   - type: paragraph
-    text: An ice storm brings down the overhead power line.
+    text: The overhead power line is brought down by ice.
 key: D
 option_order: free
 judgment: true
@@ -53,11 +53,6 @@ explanation:
   text: A storm can disable the same equipment as deliberate damage. The line comes down about
     twice a winter and repairs can take two days. Observations can be lost across multiple nights.
     Rain or snow often falls just when the shutter has lost power, putting the mirror at risk too.
-- type: paragraph
-  text: Even a five-minute breaker trip can cost a night's observations because the computer
-    tolerates just two seconds without power. But there was one trip in five winters. A damaged
-    transformer could take longer to repair than the line, yet none has been damaged in 20 years.
-    Cutting the lighting cable leaves the telescope powered.
 difficulty: hard
 est_seconds: 98
 calibration_anchor: none

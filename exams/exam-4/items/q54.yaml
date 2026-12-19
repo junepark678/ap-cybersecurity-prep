@@ -15,46 +15,46 @@ stimulus:
   ref: exam-4-s05
 stem:
 - type: paragraph
-  text: The first policy change retires MD5 and SHA-1. Why do efficient collision methods make these algorithms
-    unsuitable for secure use?
+  text: The first policy change retires MD5 and SHA-1. Which property distinguishes them from
+    hash algorithms still recommended for checking file integrity?
 options:
   A:
   - type: paragraph
-    text: Their digests are longer than those of newer algorithms, so files of stored digests grow too
-      large to keep.
+    text: Each of their digests has a fixed length, so some different inputs end up sharing the same
+      digest.
   B:
   - type: paragraph
-    text: Different inputs can be made to share a digest, so a match no longer reliably shows the expected
-      input.
+    text: Different inputs with the same digest can be produced efficiently, so a digest alone
+      may fail to distinguish two deliberately prepared files.
   C:
   - type: paragraph
-    text: Their digests can be decrypted back to the original password by anyone holding the file.
+    text: Their digest length changes with the input, so the digests of two different inputs cannot be
+      compared fairly.
   D:
   - type: paragraph
-    text: Their digest length changes with the input, so two digests cannot be compared fairly.
+    text: Their digests are longer than those of newer algorithms, so the files that hold stored digests
+      grow too large to keep.
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The retirement concerns collisions, not digest size.
-  B: Efficient collision methods let someone produce different inputs with the same digest, which undermines
-    what a match is supposed to show.
-  C: A hash is not decrypted; it is a one-way digest, and collisions are about shared digests, not reversal.
-  D: A hash algorithm always produces output of a fixed length for that algorithm.
+  A: With a fixed output length, some different inputs must share a digest. That is also true of
+    suitable algorithms, so it cannot explain why these two were retired.
+  B: The important distinction is how readily a collision can be produced, not simply
+    whether two inputs can share a digest.
+  C: A hash algorithm produces output of one fixed length whatever the size of the input.
+  D: Each digest has one small fixed length, so stored digests do not grow with the input, and size is
+    not the reason these algorithms are deprecated.
 misconception_tags:
-- collision-confused-with-size
-- hash-confused-with-encryption
+- unavoidable-collisions-taken-as-flaw
 - variable-length-assumed
+- collision-confused-with-size
 explanation:
 - type: paragraph
-  text: B is correct. MD5 and SHA-1 are deprecated for secure use because efficient methods exist to cause
-    collisions. When two different inputs can be made to produce the same digest, a matching digest can
-    no longer be trusted to mean the input was the expected one.
-- type: paragraph
-  text: A is wrong because the problem is collisions, not length. C is wrong because a hash is a one-way
-    digest rather than something decrypted. D is wrong because each hash algorithm produces a fixed-length
-    digest.
+  text: MD5 and SHA-1 are unsuitable for applications that rely on collision resistance.
+    A collision occurs when different inputs produce the same digest. With these algorithms,
+    such pairs can be produced efficiently.
 difficulty: medium
 est_seconds: 70
 calibration_anchor: none
@@ -71,5 +71,8 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: Demand recognition. Leaves salt, length and the purpose of storing digests to B(iii) and
-  B(iv).
+review_note: Demand recognition. Revised for astra-r1-03. The stem no longer names collisions, so the
+  student must supply from 4.2.A.4 that MD5 and SHA-1 are retired because colliding inputs can be made
+  efficiently. A states the collisions that every fixed-length digest has (4.2.A.2), so only the efficient
+  methods separate A from B. The reservation that Q54 asks why efficient collisions matter is carried
+  by the consequence clause of B. A replaces the earlier decryption distractor. Leaves salt, length and the purpose of storing digests to B(iii) and B(iv).

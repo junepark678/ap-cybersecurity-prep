@@ -21,7 +21,7 @@ stem:
 options:
   A:
   - type: paragraph
-    text: Sample 44 from 08:12
+    text: Sample 41 from 08:03
   B:
   - type: paragraph
     text: Sample 42 from 08:06
@@ -30,22 +30,22 @@ options:
     text: Sample 43 from 08:09
   D:
   - type: paragraph
-    text: Sample 41 from 08:03
+    text: Sample 44 from 08:12
 key: C
-option_order: free
+option_order: fixed
 judgment: true
 runner_up:
   option: B
   why: Its counts fit, but the switch between print and mail makes the traffic type inconsistent.
 option_evidence:
-  A: Sample 44 changes type and reaches 42.
+  A: Sample 41 stays with print but reaches 43.
   B: Sample 42 stays near 30 but changes type.
   C: Sample 43 stays with mail and its counts stay between 28 and 32.
-  D: Sample 41 stays with print but reaches 43.
+  D: Sample 44 changes type and reaches 42.
 misconception_tags:
-- clean-means-steady
-- counts-alone
 - type-alone
+- counts-alone
+- clean-means-steady
 explanation:
 - type: paragraph
   text: A clean baseline also needs consistency. Sample 43 contains mail throughout, with counts of

@@ -1,0 +1,27 @@
+schema_version: 1
+exam: exam-2
+title: Practice Exam 2
+section1:
+  minutes: 80
+  question_count: 60
+  directions:
+    - type: paragraph
+      text: >-
+        You have 80 minutes for 60 questions. Choose the best answer to each
+        question. When several questions share a source, use that source to
+        answer each question independently.
+    - type: paragraph
+      text: >-
+        Check your answers before you finish this section. After the break,
+        you will work on Section II and cannot return to Section I.
+break_minutes: 10
+section2:
+  minutes: 50
+  directions:
+    - type: paragraph
+      text: >-
+        You have 50 minutes to answer one question about an orchard sensor
+        gateway. Read sources S1 through S6 and answer all five parts, A
+        through E. Label each response with its part and subpart, such as
+        B(ii). Use the evidence requested in each prompt. When asked for a
+        command, write it as you would enter it.

@@ -13,36 +13,36 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "A Lowbell Ferry clerk can view the ticket queue, print receipts and reopen sales files. The clerk also receives administrator rights on the shared computer. What additional harm could result if someone takes over the account?"
+    text: "A Lowbell Ferry clerk has administrator rights on a shared ticket computer and ordinary user rights on a separate server. Each clerk has an individual account. How could an intruder who takes over the clerk’s account use those privileges to prevent other clerks from signing in?"
 options:
   A:
     - type: paragraph
-      text: "The intruder could view the clerk’s usual ticket queue."
+      text: "Change the clerk’s personal password on the ticket computer."
   B:
     - type: paragraph
-      text: "The intruder could alter system settings for coworkers."
+      text: "Disable coworkers’ accounts on the ticket computer."
   C:
     - type: paragraph
-      text: "The intruder could print receipts for the clerk’s sales."
+      text: "Disable coworkers’ accounts on the separate server."
   D:
     - type: paragraph
-      text: "The intruder could reopen the clerk’s recent sales files."
+      text: "Remove coworkers’ access to the ticket files."
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Viewing the usual queue is part of the original job."
-  B: "Administrator rights extend control to system settings beyond the clerk’s job."
-  C: "Printing sales receipts is an existing duty."
-  D: "The clerk already has access to recent sales files."
+  A: "The clerk’s password controls access to that individual account."
+  B: "The intruder inherits administrator control over accounts on the ticket computer."
+  C: "The clerk has ordinary user rights on the server, without authority over other accounts."
+  D: "Denying access to files does not prevent users from signing in."
 misconception_tags:
-  - routine-view-as-elevation
-  - routine-print-as-elevation
-  - own-files-as-elevation
+  - personal-password-as-shared-credential
+  - local-privilege-as-server-privilege
+  - file-permission-as-login-control
 explanation:
   - type: paragraph
-    text: "An intruder gains the authority of the account. Administrator rights can extend that authority to settings used by other staff. Viewing the clerk’s queue, printing receipts and reopening the clerk’s files are ordinary account activities, so they do not explain the added harm."
+    text: "The intruder gains the clerk’s administrator rights on the ticket computer. Those rights let the intruder change system settings there, including disabling other accounts so their owners cannot sign in. Ordinary server access gives no such control over coworkers’ accounts. Changing a file permission limits what a user can open after signing in."
 difficulty: easy
 est_seconds: 42
 calibration_anchor: none

@@ -97,6 +97,14 @@ describe('rendered text', () => {
   });
 });
 
+it('preserves alignment and line breaks in a text map', () => {
+  const text = '  North\n+-------+\n|  Shed |\n+-------+';
+  const tree = render([{ type: 'code', variant: 'map', text }]);
+  const map = elements(tree).find(node => node.type === 'pre');
+  expect(map?.props.class).toContain('Code--map');
+  expect(textOf(map)).toBe(text);
+});
+
 describe('untrusted content', () => {
   const hostile = [
     '<script>globalThis.__apcySentinel = "ran"</script>',

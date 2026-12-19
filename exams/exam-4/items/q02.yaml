@@ -17,41 +17,41 @@ stimulus:
       text: |-
         Path          First field of ls -l
         ./stars.txt   -rw-r-----+
-        ./dome.sh     -rwxr-x---
+        ./dome.sh     -rwxr-x---+
         ./ridges.png  -rw-r--r--
         ./arrival.txt -rw-------
 stem:
   - type: paragraph
-    text: "A technician is recording which file needs an access control list check beyond its standard permission bits. Which entry has the indicator for that check?"
+    text: "A technician is reviewing the two .txt files. For a file showing extra permissions, the review log must include the command that displays its access control list. Which entry belongs in the log?"
 options:
   A:
     - type: paragraph
-      text: "Check ./stars.txt"
+      text: "getfacl ./stars.txt"
   B:
     - type: paragraph
-      text: "Check ./dome.sh"
+      text: "getfacl ./arrival.txt"
   C:
     - type: paragraph
-      text: "Check ./ridges.png"
+      text: "ls -l ./stars.txt"
   D:
     - type: paragraph
-      text: "Check ./arrival.txt"
+      text: "ls -l ./arrival.txt"
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The plus follows the nine standard permission positions for stars.txt."
-  B: "The x characters occupy standard execute positions."
-  C: "The last r is a standard read permission for others."
-  D: "Each dash marks a missing standard permission."
+  A: "The plus on stars.txt calls for inspection of its access control list with getfacl."
+  B: "The listing for arrival.txt has no trailing plus."
+  C: "This repeats the long listing for the right file without displaying the list entries."
+  D: "This repeats the listing for a file with no extended permission indicator."
 misconception_tags:
-  - execute-means-extended
-  - other-read-means-extended
-  - dashes-hide-entries
+  - missing-bits-as-extended-permissions
+  - long-listing-as-access-list
+  - wrong-file-and-incomplete-check
 explanation:
   - type: paragraph
-    text: "The plus after the mode on stars.txt signals an access control list to inspect. The x characters on ./dome.sh and the last r on ridges.png describe standard permissions. The dashes on arrival.txt show missing permissions in those same positions."
+    text: "The plus after the permission bits marks an access control list to inspect. Of the two text files, stars.txt has that mark and arrival.txt does not. The script dome.sh also has a plus but falls outside this review. Record getfacl for stars.txt to display its entries. Repeating ls -l would show the indicator again without the entries."
 difficulty: easy
 est_seconds: 43
 calibration_anchor: none

@@ -15,46 +15,48 @@ stimulus:
   ref: exam-2-s03
 stem:
 - type: paragraph
-  text: Which assessment best addresses the AI's claim about the likelihood and possible impact
+  text: Which assessment best addresses the AI's claim about the likelihood and impact
     of unauthorized network access in the workshop?
 options:
   A:
   - type: paragraph
-    text: Access is unlikely because the switch is locked away, though an outage could halt
+    text: Access is unlikely because the switch is locked away, though a disruption could halt
       checkouts.
   B:
   - type: paragraph
-    text: Access is plausible through the jack, which confirms an outage disrupted repair bookings.
+    text: Access is plausible through the jack, and the review shows an outage already halted
+      checkouts.
   C:
   - type: paragraph
-    text: Access is plausible through the jack, but disruption would be confined to that seat.
+    text: Access is unlikely because the switch is locked away, and the review shows an outage
+      already halted checkouts.
   D:
   - type: paragraph
-    text: Access is plausible through the live jack, and a network disruption could halt checkouts.
+    text: Access is plausible through the jack, and a network disruption could halt checkouts.
 key: D
 option_order: free
 judgment: true
 runner_up:
   option: A
-  why: A locked cabinet leaves a live path into the network through the wall, despite the correctly
-    identified harm.
+  why: An outage could halt checkouts, but visitors can use the live wall jack without
+    reaching the locked switch.
 option_evidence:
-  A: A locked cabinet leaves a live path into the network through the wall, despite the correctly
-    identified harm.
-  B: The exposed jack makes entry plausible but supplies no evidence that an outage occurred.
-  C: The connection leads to a network used for repair bookings beyond that seat.
-  D: Frequent proximity to an unrestricted connection creates an opportunity for access and
-    service disruption.
+  A: Visitors cannot reach the locked switch, but the nearby wall jack admits any device.
+  B: The open jack makes entry plausible, but the review says an interruption would halt checkouts,
+    not that one did.
+  C: The wall jack still admits any device, and the review describes a possible interruption
+    rather than one that occurred.
+  D: Frequent proximity to an unrestricted connection creates an opportunity for access, and
+    disruption of the booking network would halt checkouts.
 misconception_tags:
-- cabinet-as-network-boundary
-- reach-proves-disruption
-- local-jack-local-impact
+- switch-lock-as-network-boundary
+- possible-outage-as-observed
 explanation:
 - type: paragraph
   text: Visitors can reach a live connection to the switch even while the switch itself is locked
-    away. Without port security, that connection can give access to the local network. Disruption
-    could extend beyond the seat to checkouts. The review describes a possible outage without
-    establishing that one occurred.
+    away. Without port security, that connection can give access to the local network that carries
+    repair bookings, so a disruption could halt checkouts. The review describes a possible outage
+    without establishing that one occurred.
 difficulty: hard
 est_seconds: 86
 calibration_anchor: none

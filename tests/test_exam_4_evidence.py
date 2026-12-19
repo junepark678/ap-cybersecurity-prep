@@ -109,6 +109,9 @@ def radio(exam):
 
 
 def incident(exam):
+    prompt = blocks_text(part(exam, "Bi")["prompt"])
+    assert "how the candidates were selected" in prompt
+    assert "when the candidate digests were computed relative to the guessing session" in prompt
     (findings,) = blocks(exam, "S4", "table")
     dates, text = zip(*findings["rows"], strict=True)
     copy, storage, policy, candidates, run, outcomes, log, changes = text
@@ -218,6 +221,29 @@ def firewall(exam):
     required = [(host, dst, proto, port) for _, dst, proto, port in services["rows"]]
     upload = required[2]
     assert upload == (host, "203.0.113.146", "TCP", "443"), "upload service"
+    # E(i) asks for the rule meant for the upload and the one field that misses it.
+    misses = {
+        r[0]: [
+            name
+            for name, want, have in zip(
+                ("source", "destination", "protocol", "port"),
+                upload,
+                (r[2], r[3], r[6], r[5]),
+                strict=True,
+            )
+            if have not in ("ALL", want)
+        ]
+        for r in rules
+        if r[1] == "Allow"
+    }
+    near = [number for number, fields in misses.items() if len(fields) == 1]
+    assert near == ["2"] and misses["2"] == ["port"], "intended rule"
+    # The service row, not the blocked packets, says which flow rule 2 was meant for.
+    named = dict(enumerate(services["rows"], services["first_row"]))
+    intent = [n for n, row in named.items() if row[0].startswith("Survey upload")]
+    assert intent == [7] and tuple(named[7][1:]) == upload[1:], "upload evidence"
+    assert cited(exam, "Ei", "S6") == [int(near[0]), int(rules[-1][0]), *intent], "upload evidence"
+    assert "rule 2" in model(exam, "Ei") and "port field" in model(exam, "Ei")
     packets, times = {}, {}
     for n, time, message in events(exam, "S5", "15"):
         verdict, src, dst, proto, port = re.fullmatch(
@@ -308,7 +334,9 @@ def test_exam_4_evidence(exam):
         (firewall, "S5", "log", 4, "BLOCK", "ALLOW", "logged verdict"),
         (firewall, "S5", "log", 6, "PORT=21", "PORT=22", "hook packet"),
         (firewall, "S6", "table", 2, "10.54.20.15", "ALL", "authorized services"),
+        (firewall, "S6", "table", 2, "203.0.113.146", "203.0.113.147", "intended rule"),
         (firewall, "S6", "table", 7, "443", "4443", "upload service"),
+        (firewall, "S6", "table", 7, "Survey upload", "Report upload", "upload evidence"),
         (firewall, "Eii", "model_response", 1, "with 443", "with 4443", "repair"),
         (firewall, "Eii", "earn_examples", 2, "Delete rule 2", "Keep rule 2", "stale permission"),
         (firewall, "Eiii", "prompt", 1, "row 6", "row 8", "unrelated packet"),
@@ -338,3 +366,22 @@ def test_exam_4_rejects_mutations(exam, replay, source, kind, index, before, aft
     assert changed != exam
     with pytest.raises(AssertionError, match=reason):
         replay(changed)
+
+
+def test_method_and_comparison_location_are_scored_separately(exam):
+    method, location = part(exam, "Bi"), part(exam, "Bii")
+    rule = method["earn_rules"][0]["text"]
+    assert "word list" in rule and "computed during the run" in rule
+    assert not re.search(r"copied|stolen|offline|away from|outside|sign-in", rule, re.I)
+    assert "copied digests alone does not establish when" in method["notes"]
+    assert "even if the response calls the guessing online" in method["notes"]
+    assert "away from cairn-kit" in location["earn_rules"][0]["text"]
+    assert "alone scores where the guesses were compared" in location["notes"]
+
+
+def test_upload_diagnosis_does_not_require_port_values(exam):
+    diagnosis = part(exam, "Ei")
+    rule = diagnosis["earn_rules"][0]["text"]
+    assert "rule 2" in rule and "port" in rule and "443" not in rule
+    assert "E(ii) alone scores the port values" in diagnosis["notes"]
+    assert "the response gives the two port numbers in the wrong roles" in diagnosis["notes"]

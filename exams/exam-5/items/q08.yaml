@@ -13,57 +13,63 @@ ai_support: none
 stimulus:
   blocks:
     - type: log
-      caption: "Slatebird Design camera log. Times are synchronized with the motion detectors."
+      caption: >-
+        Slatebird Design camera counts and badge approvals per door opening.
+        All clocks are synchronized with the motion detector.
       rows:
         - n: 1
-          text: "Jul 22 19:07:04 slate-ws camera: shelf, east zone, person enters"
+          text: "Jul 22 19:07:04 slate-ws camera: shelf, east, in=2 out=0 approvals=2"
         - n: 2
-          text: "Jul 22 19:07:08 slate-ws camera: wall, west zone, person enters"
+          text: "Jul 22 19:07:08 slate-ws camera: wall, west, in=2 out=1 approvals=1"
         - n: 3
-          text: "Jul 22 19:07:11 slate-ws camera: door, east zone, person leaves"
-        - n: 4
-          text: "Jul 22 19:07:14 slate-ws camera: ceiling, east zone, person enters"
+          text: "Jul 22 19:07:14 slate-ws camera: ceiling, east, in=2 out=1 approvals=1"
 stem:
   - type: paragraph
     text: >-
-      Security confirmed an unauthorized entry into the east zone of the color sample library.
-      To document the motion alert at 19:07:10, staff need footage of that entry within five
-      seconds before or after the alert. Which camera clip meets the rule?
+      During a drill, a guard reported a breach in the east zone of the color sample
+      library within six seconds of the 19:07:10 motion alert. Each badge approval
+      admits one person. Two seconds before the alert, a fake courier tricked a worker
+      into holding the door. Every other extra entrant followed a badge
+      holder in unnoticed. Which finding supports the report and identifies the attack?
 options:
   A:
     - type: paragraph
-      text: "The clip from the wall camera"
+      text: "The wall clip supports the report and indicates piggybacking."
   B:
     - type: paragraph
-      text: "The clip from the ceiling camera"
+      text: "The ceiling clip supports the report and indicates tailgating."
   C:
     - type: paragraph
-      text: "The clip from the door camera"
+      text: "The ceiling clip supports the report and indicates piggybacking."
   D:
     - type: paragraph
-      text: "The clip from the shelf camera"
+      text: "The shelf clip supports the report and indicates tailgating."
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The wall camera shows an entry within the time window but in the west zone."
-  B: "The ceiling camera shows an east zone entry four seconds after the alert."
-  C: "The door camera shows someone leaving the east zone, not entering it."
-  D: "The shelf camera shows an east zone entry six seconds before the alert."
+  A: "The worker let the fake courier through at 19:07:08, but the wall camera covers the west zone."
+  B: "At 19:07:14 two people entered the east zone on one approval and the second followed unnoticed."
+  C: "The badge holder at 19:07:14 was unaware of the follower. The worker who let in the fake courier did so at 19:07:08."
+  D: "The shelf clip is within the time limit, but two approvals for two entrants give no evidence of a breach."
 misconception_tags:
-  - time-match-wrong-zone
-  - nearest-event-wrong-direction
-  - same-zone-outside-window
+  - closest-time-wrong-zone
+  - unnoticed-entry-as-piggybacking
+  - two-entrants-as-breach
 explanation:
   - type: paragraph
     text: >-
-      Five seconds on either side of 19:07:10 gives a window from 19:07:05 through 19:07:15. The
-      ceiling camera shows an east zone entry at 19:07:14. The shelf camera caught an earlier
-      entry one second outside the window. The wall camera covers the wrong zone, and the door
-      camera shows an exit.
+      A motion alert alone cannot confirm a breach. Check the east zone clips
+      from 19:07:04 through 19:07:16. The shelf camera recorded two entrants with
+      two approvals. At 19:07:14 the ceiling camera recorded two entrants with just
+      one approval. The person leaving changes the head count inside, but both
+      entrants still need approval. The second person followed unnoticed, which
+      makes this tailgating. At 19:07:08 a worker was deceived into helping the
+      fake courier enter. That was piggybacking, and the wall camera places it
+      in the west zone.
 difficulty: medium
-est_seconds: 65
+est_seconds: 75
 calibration_anchor: none
 novelty: original
 fingerprint:

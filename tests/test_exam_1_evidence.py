@@ -13,7 +13,7 @@ from itertools import pairwise, product
 from pathlib import Path
 
 import yaml
-from apcy.drafted import blocks_text, word_count
+from apcy.drafted import blocks_text, inline_text, word_count
 
 
 def check(ok, what):
@@ -89,10 +89,17 @@ def replay(record, say=print):
         "S1/S2 roles",
     )
     # Bind the investigation to an actual run, excluding an isolated failure by a different user.
-    pid, list_id, account = groups(
-        r"release\[(\d+)\].*entries from the (\w+) list to the service for (\w+),", policy[2]
+    list_id, account = groups(
+        r"program submitted entries from the (\w+) list to the service for (\w+),",
+        policy[2],
     )
-    check((pid, list_id, account) == ("864", "second", "ipike"), "S2 attribution")
+    check((list_id, account) == ("second", "ipike"), "S2 attribution")
+    (pid,) = groups(r"release\[(\d+)\]", blocks_text(parts["Aii"]["model_response"]))
+    check(pid == "864", "A(ii) process in the scoring examples")
+    check(
+        not re.search(rf"\b{pid}\b", blocks_text(record["sources"][1]["blocks"])),
+        "S2 supplies the process number requested from S1",
+    )
     check(
         "family names and anniversaries specific to Inez Pike" in policy[1]
         and "held by Inez Pike" in policy[2],
@@ -331,6 +338,10 @@ def self_test(record):
 
     cases = [
         ("S1", "log", 7, "06:40:03", "06:40:04"),
+        ("S1", "log", 7, "release[864]", "release[839]"),
+        ("S2", "table", 2, "sign-in log", "sign-in log for process 864"),
+        ("S2", "table", 1, "Inez Pike", "Finn Amari"),
+        ("S2", "table", 2, "submitted", "never submitted"),
         ("S2", "table", 2, "second", "first"),
         ("S2", "table", 4, "5 minutes", "2 minutes"),
         ("S3", "table", 2, "Allow", "Deny"),
@@ -363,6 +374,40 @@ def test_exam_1_evidence():
     record = read("exams/exam-1/frq.yaml")
     plan_check(record)
     replay(record)
+
+
+def test_exam_1_a_separates_online_testing_from_list_contents():
+    testing, tailoring = read("exams/exam-1/frq.yaml")["parts"][:2]
+    assert testing["lo"] == ["4.4.D"]
+    assert tailoring["lo"] == ["1.2.B", "4.4.D"]
+    for part, findings in ((testing, [2]), (tailoring, [1, 2])):
+        rows = part["evidence_rows"]
+        assert [r["row"] for r in rows if r["source"] == "S1"] == [6, 7, 8, 9, 10]
+        assert [r["row"] for r in rows if r["source"] == "S2"] == findings
+        examples = [inline_text(e) for k in ("earn_examples", "no_earn_examples") for e in part[k]]
+        assert len(examples) == len(set(examples)) == 4
+
+    # Notes may mention the other point's error when explaining independent credit.
+    def requirements(part):
+        return " ".join(
+            [
+                blocks_text(part["prompt"]),
+                blocks_text(part["model_response"]),
+                *(r["text"] for k in ("earn_rules", "no_earn_rules") for r in part[k]),
+                *(inline_text(e) for e in part["earn_examples"]),
+            ]
+        ).lower()
+
+    method = testing["earn_rules"][0]["text"].lower()
+    assert "online" in method and "list entries" in method
+    assert not re.search(
+        r"tailor|personal|second list|family names|anniversar|account holder", requirements(testing)
+    )
+    link = tailoring["earn_rules"][0]["text"].lower()
+    assert "second list" in link and "personal information" in link
+    assert not re.search(r"\b(online|offline)\b", requirements(tailoring))
+    assert any("offline" in inline_text(e) for e in testing["no_earn_examples"])
+    assert any("first list" in inline_text(e) for e in tailoring["no_earn_examples"])
 
 
 def test_exam_1_rejects_inconsistent_evidence():

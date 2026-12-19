@@ -14,44 +14,45 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Before leaving a workstation at Russetwheel Repair, employees put printed estimates
-      bearing customers’ addresses in a locked drawer. Which workstation policy does this
-      practice illustrate?
+      Russetwheel Repair keeps paper and electronic copies of estimates that show customers’
+      home addresses. Which incident illustrates the risk that a clean desk policy at the
+      service counter directly reduces?
 options:
   A:
     - type: paragraph
-      text: "Clean desk policy"
+      text: "A customer glances at a printout left by the keyboard while the clerk is away."
   B:
     - type: paragraph
-      text: "Device locking policy"
+      text: "A customer opens a misaddressed envelope containing someone else’s estimate."
   C:
     - type: paragraph
-      text: "Screen privacy policy"
+      text: "A customer reads a saved estimate on a computer left unlocked during a break."
   D:
     - type: paragraph
-      text: "Surge protection policy"
+      text: "A customer standing beside the clerk reads an estimate on the monitor."
 key: A
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Putting away printed estimates keeps customer details off an unattended desk."
-  B: "The drawer contains paper estimates. The action does not lock a device."
-  C: "A screen filter limits viewing of a display and leaves loose papers visible."
-  D: "Putting paper away has no effect on voltage changes."
+  A: "Putting the estimate away before leaving keeps the sheet out of a customer’s reach and view."
+  B: "The estimate reaches the wrong recipient because of the address on the envelope."
+  C: "An unattended session lets the customer open a saved estimate. Locking the device addresses that risk."
+  D: "The customer sees a display in use. Screen privacy measures limit that view."
 misconception_tags:
-  - drawer-lock-as-device-lock
-  - screen-filter-for-paper
-  - power-control-for-privacy
+  - clean-desk-as-mailing-check
+  - clean-desk-as-device-locking
+  - clean-desk-as-screen-privacy
 explanation:
   - type: paragraph
     text: >-
-      A clean desk policy keeps sensitive papers out of sight when employees step away. Here the
-      locked drawer protects printed addresses. Device locking limits use of an unattended
-      device, screen privacy limits what others see on the display, and surge protection
-      addresses electrical damage.
+      A clean desk policy calls for putting sensitive papers away before stepping out.
+      Storing the estimate in a drawer keeps someone at the counter from reading the
+      address on it. A mailing error calls for checking the recipient. Locking the
+      computer protects an unattended session, and a privacy filter limits what a
+      customer can see from the side of the screen.
 difficulty: easy
-est_seconds: 36
+est_seconds: 45
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -63,3 +64,7 @@ scenario: repair-estimate-storage
 artifacts: []
 verification: {kind: none, hook: none}
 bank: exam
+review_note: >-
+  Recognition with the pilot Q27 standard for 2.A (#263). Identify the exposure reduced by
+  clearing papers away. Two incidents involve paper and two involve a computer, so identifying
+  the medium alone cannot select the incident.

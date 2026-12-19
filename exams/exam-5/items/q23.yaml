@@ -13,38 +13,47 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "A design team describes the cipher in a file protection system as a block cipher. Which observation about the cipher itself supports that description?"
+    text: >-
+      Designers conclude their tool uses a block cipher and keeps copied drawings private.
+      A tester without the key copies an encrypted drawing. Which test results explain both
+      conclusions?
 options:
   A:
     - type: paragraph
-      text: "It transforms each incoming bit as soon as the bit arrives."
+      text: "Fixed-size groups of bits are encrypted. The tester cannot read the copy."
   B:
     - type: paragraph
-      text: "It uses a single secret for both protecting and recovering data."
+      text: "Fixed-size groups of bits are encrypted. Editing the copy triggers alerts."
   C:
     - type: paragraph
-      text: "It converts fixed-size input groups into corresponding output groups."
+      text: "Each bit is encrypted as it arrives. The tester cannot read the copy."
   D:
     - type: paragraph
-      text: "It treats each complete file as one input unit regardless of file size."
-key: C
+      text: "Each bit is encrypted as it arrives. Editing the copy triggers alerts."
+key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Handling bits successively as they arrive describes a stream cipher."
-  B: "Using one secret identifies symmetric encryption without specifying its processing unit."
-  C: "A block cipher transforms data in groups of a defined size."
-  D: "Files vary in length, so an arbitrary file is not the fixed unit of this cipher."
+  A: "Fixed-size groups identify a block cipher. The unreadable copy supports the privacy claim."
+  B: "The groups fit a block cipher, but a change alert says nothing about who can read the drawing."
+  C: "The copy stays private, but processing each bit as it arrives points to a stream cipher."
+  D: "The tool processes a stream of bits, and the alert shows change detection without establishing privacy."
 misconception_tags:
+  - encryption-as-change-detection
   - stream-as-block
-  - shared-key-defines-block
-  - whole-file-as-block
+  - stream-and-change-detection
 explanation:
   - type: paragraph
-    text: "A block cipher works on a fixed amount of input at a time and produces a corresponding block of output. Processing bits as they arrive describes a stream cipher. The number of keys concerns a different distinction. A program can accept a whole file, but that does not make a file of any length one cipher block."
+    text: >-
+      A block cipher transforms each fixed-size group of bits into an output block.
+      Encrypting bits as they arrive would indicate a stream cipher. Either type
+      could keep the tester from reading the drawing without the key, so the
+      unreadable copy explains the privacy claim but cannot identify the cipher
+      by itself. A change alert tells the team that someone edited the file.
+      It does not show whether the tester could read it.
 difficulty: medium
-est_seconds: 55
+est_seconds: 53
 calibration_anchor: none
 novelty: original
 fingerprint:

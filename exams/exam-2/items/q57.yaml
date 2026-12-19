@@ -31,30 +31,30 @@ options:
       text: "A virus attached to a repair file on disk"
   B:
     - type: paragraph
-      text: "Fileless malware using an existing utility"
+      text: "Fileless malware running through the utility"
   C:
     - type: paragraph
       text: "A worm copying itself to nearby computers"
   D:
     - type: paragraph
-      text: "A trojan posing as a new maintenance program"
+      text: "A trojan hidden in an update to the utility"
 key: B
 option_order: free
 judgment: false
 option_evidence:
   A: "The report finds no malicious file on disk to host the virus."
-  B: "Active instructions in RAM and a built-in utility fit fileless activity."
+  B: "Instructions active in RAM through a program the device already had, with no malicious file stored, fit fileless activity."
   C: "The report shows a local change and no propagation."
-  D: "The utility is already part of the device, with no disguised new program reported."
+  D: "The report identifies a running utility but gives no evidence of an update carrying a trojan."
 misconception_tags:
   - assumes-infected-file
   - infers-spread-from-damage
-  - mistakes-builtin-for-impostor
+  - assumes-trojanized-update
 explanation:
   - type: paragraph
-    text: "Fileless malware can run in memory through software the device already has. That fits the active instructions in RAM and the built-in utility. The report supplies no infected file, no copying to other hosts and no newly installed impostor program."
+    text: "Fileless malware can run in memory through software the device already has. The malicious instructions are active in RAM while the built-in utility runs, and no malicious file was found on disk. The report identifies no infected repair file, update carrying a trojan or copying to other computers. It describes execution on this device without establishing how the threat arrived."
 difficulty: medium
-est_seconds: 58
+est_seconds: 62
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -68,3 +68,4 @@ verification:
   kind: none
   hook: none
 bank: exam
+review_note: 'Demand: recognition. Revised under #266 (#44): B and D now both refer to the utility, so the repeated noun and the built-in versus new contrast no longer single out the key. With the RAM and disk lines covered, B and D cannot be separated. RAM activity through the installed utility and the lack of a malicious disk file support fileless execution (4.1.B.3). The report identifies no infected repair file, update or copying.'

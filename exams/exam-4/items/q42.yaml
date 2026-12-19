@@ -13,35 +13,42 @@ ai_support: none
 stimulus: null
 stem:
   - type: paragraph
-    text: "At the night observation post, a computer requires a password for local accounts. Anyone at the keyboard can change its UEFI settings, including which recovery options are available. What risk does this create for stored observations?"
+    text: >-
+      At the night observation post, a computer requires a password for local accounts.
+      Anyone at the keyboard can change the UEFI settings, set a password for those
+      settings or enable recovery options. What risk does this create for stored observations?
 options:
   A:
     - type: paragraph
-      text: "A change to the startup settings could reveal the account password on screen."
+      text: "A recovery option could display an observer's current account password on screen."
   B:
     - type: paragraph
       text: "A change to the startup settings could grant a remote observer a local session."
   C:
     - type: paragraph
-      text: "A privileged recovery option could weaken the account check protecting the files."
+      text: "A visitor could set a UEFI password and use it to sign in to an observer's account."
   D:
     - type: paragraph
-      text: "A privileged recovery option could cause the computer to publish its files online."
-key: C
+      text: "A privileged recovery option could weaken the account check protecting the files."
+key: D
 option_order: free
 judgment: false
 option_evidence:
   A: "Access to settings does not disclose the password itself."
   B: "The described access requires a person at the keyboard."
-  C: "UEFI settings govern privileged startup choices that can undermine normal account checks."
-  D: "No setting for publishing or sharing data is described."
+  C: "The new password would control access to UEFI settings. It would not replace the observer's account password."
+  D: "UEFI settings govern privileged startup choices that can undermine normal account checks."
 misconception_tags:
   - equates-bypass-with-disclosure
   - assumes-remote-control
-  - assumes-automatic-publication
+  - firmware-password-as-account-password
 explanation:
   - type: paragraph
-    text: "Unprotected UEFI settings can put privileged recovery choices within reach of someone at the computer. Those choices can undermine the local account protections on saved work. The settings do not by themselves display a password, start a remote session or publish observations."
+    text: >-
+      Someone at the keyboard could enable a privileged recovery option that bypasses
+      the usual account check on saved work. Setting a password for UEFI protects the
+      startup settings and leaves the local account password unchanged. Access to the
+      settings by itself neither reveals that password nor starts a remote session.
 difficulty: medium
 est_seconds: 58
 calibration_anchor: none

@@ -26,9 +26,9 @@ stimulus:
 stem:
   - type: paragraph
     text: >-
-      An intruder wanted a copy of the design in colors.png and already controlled the
-      receiving computer. Investigators traced both the transfer and the history edit to
-      that intruder. What does the sequence indicate?
+      An intruder who already controlled the receiving computer wanted a copy of the design in
+      colors.png. Investigators traced the transfer and the history edit to the intruder.
+      What does the sequence indicate?
 options:
   A:
     - type: paragraph

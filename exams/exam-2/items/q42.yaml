@@ -15,40 +15,37 @@ ai_support: none
 stimulus: null
 stem:
 - type: paragraph
-  text: "Reedmarsh Storage keeps 40,000 scanned client files on reed-store. Its risk record rated outside access to reed-store as moderate. Reedmarsh then added account lockout and a second sign-in factor, and the record now rates the risk as low. If an intruder still got in, the same 40,000 files would be exposed. Reedmarsh's owners have stated that they will tolerate a risk rated low. Which statement best describes what the change accomplished?"
+  text: "Reedmarsh Storage keeps 40,000 scanned client files on reed-store. Its risk record rated outside access to reed-store as moderate. Reedmarsh then added account lockout and a second sign-in factor, and the record now rates the risk as low. A successful intruder could still read all 40,000 files. Reedmarsh's owners have stated that they will tolerate a risk rated low. Which statement best describes what the change accomplished?"
 options:
   A:
   - type: paragraph
-    text: Likelihood fell and impact stayed the same; the low rating left is residual risk Reedmarsh accepts
+    text: Likelihood fell and impact was unchanged; Reedmarsh accepts the residual risk
   B:
   - type: paragraph
-    text: Likelihood and impact both fell; the low rating left is residual risk Reedmarsh accepts
+    text: Likelihood and impact both fell; Reedmarsh accepts the residual risk
   C:
   - type: paragraph
-    text: Likelihood fell and impact stayed the same; no exposure is left for Reedmarsh to accept
+    text: Likelihood fell and impact was unchanged; the controls eliminated the risk
   D:
   - type: paragraph
-    text: Likelihood fell and impact stayed the same; the low rating left is transferred to the control vendor
+    text: Likelihood and impact both fell; the controls eliminated the risk
 key: A
 option_order: free
 judgment: true
 runner_up:
   option: B
-  why: "B correctly calls the remaining low rating residual risk that Reedmarsh accepts, but the stem says a successful intruder would still reach the same 40,000 files, so the controls lowered likelihood without lowering impact."
+  why: "B correctly calls the remaining low rating residual risk that Reedmarsh accepts, but the stem says a successful intruder would still reach all 40,000 files, so the controls lowered likelihood without lowering impact."
 option_evidence:
-  A: "Lockout and a second factor make getting in harder (likelihood down); the stem keeps the same 40,000 files exposed after entry (impact unchanged); the low rating matches the level the owners tolerate."
-  B: "The stem states the same 40,000 files would be exposed if an intruder got in, so impact did not fall."
-  C: "The record still rates the risk low, not absent; controls reduce risk but cannot remove it, so exposure remains."
-  D: "Nothing in the stem moves the burden of a breach to another party; the controls were deployed by Reedmarsh to lower likelihood, which is mitigation, and the owners keep what remains."
+  A: The added sign-in checks make entry less likely. The same files remain exposed after entry, and the owners accept the remaining low risk.
+  B: A successful intruder can still read all 40,000 files, so the potential damage has not fallen.
+  C: The low rating means some risk remains after the controls are in place.
+  D: The controls leave the same files within reach of a successful intruder and still leave a low risk of disclosure.
 misconception_tags:
 - mitigation-always-lowers-impact
 - controls-remove-all-risk
-- mitigation-confused-with-transfer
 explanation:
 - type: paragraph
-  text: "Mitigation deploys security controls to lower a risk's likelihood or its impact. Account lockout and a second sign-in factor make it harder for an outsider to get into reed-store, so likelihood fell. The stem says a successful intruder would still reach the same 40,000 files, so impact did not change. Security can never be perfect, so some risk remains after mitigation. That remaining risk is residual risk, and here it sits at low, the level the owners have said they will tolerate, so Reedmarsh is accepting it (A)."
-- type: paragraph
-  text: "B claims impact fell, which the stem contradicts. C treats the controls as removing all exposure, but the record still rates a low risk and no control gives absolute security. D calls the remainder transferred, but no other party, such as an insurer, has taken on the burden of a breach; Reedmarsh still bears it."
+  text: Account lockout and a second sign-in factor reduce the chance of outside access to reed-store. They leave the impact of a successful intrusion unchanged. The risk left after mitigation is residual risk. Reedmarsh accepts it because the new rating falls within the owners' tolerance.
 difficulty: hard
 est_seconds: 100
 calibration_anchor: none
@@ -64,4 +61,4 @@ verification:
   kind: none
   hook: none
 bank: exam
-review_note: "Hard: each distractor shares two of three clauses with the key, so the student must check likelihood, impact and the name of what remains separately. 2.1.E.4 likelihood-or-impact; 2.1.E.5 residual risk equals tolerated level."
+review_note: "Hard: the options cross impact (unchanged or fell) with what remains (accepted residual risk or no exposure) in a full two-by-two, so no clause repeats more often than its alternative and the key cannot be assembled from the most repeated wording (#262). Likelihood falls in every option. The student must check impact and what remains separately. 2.1.E.4 likelihood-or-impact; 2.1.E.5 residual risk equals tolerated level."

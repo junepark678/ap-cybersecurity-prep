@@ -16,39 +16,42 @@ stimulus:
   ref: exam-2-s01
 stem:
 - type: paragraph
-  text: What could the lack of supervision have exposed, even with the printed sheets still
-    in place?
+  text: After the guests left, an editor typed a title and used a keyboard shortcut to paste
+    a script from an email. The recorder was attached during both actions. What could the
+    unattended sheets and the recorded keystrokes have exposed?
 options:
   A:
   - type: paragraph
-    text: Copies of contact details and text typed after the device was attached
+    text: Copies of the contacts and the title the editor typed
   B:
   - type: paragraph
-    text: New keystrokes but no contacts unless the original sheets went missing
+    text: The typed title but no contacts unless the sheets were taken
   C:
   - type: paragraph
-    text: Contact details read by the device and interviews played on the computer
+    text: Copies of the contacts and the full script pasted by shortcut
   D:
   - type: paragraph
-    text: Copies of the contacts and text typed before the device was attached
+    text: Copies of the contacts and text typed before attachment
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: An unattended visitor could copy the sheets, and the device could record later typing.
-  B: Someone could duplicate the details without taking the paper.
-  C: A keystroke recorder senses typing rather than paper or playback.
+  A: A guest could copy the sheets in place, and the recorder could capture the title as
+    the editor typed it.
+  B: The sheets could stay in the booth even if a guest copied the contacts.
+  C: The recorder could capture the shortcut keys. Those keys do not contain the script.
   D: The recorder could capture new keystrokes but cannot reach back to earlier typing.
 misconception_tags:
 - missing-original-required
-- keylogger-reads-paper
+- paste-shortcut-as-pasted-text
 - past-input-recovery
 explanation:
 - type: paragraph
-  text: Someone with access to the booth could copy the contacts and leave the sheets behind.
-    The unfamiliar device could capture later typing. Recording keystrokes does not read nearby
-    pages, listen to playback or recover typing from before the device was present.
+  text: Guests could copy the contacts without removing the sheets. The keylogger could
+    record the letters of the title as the editor typed them. For the script, the editor
+    pressed just the shortcut keys, so the keystrokes would not reveal the pasted text.
+    Typing from before the keylogger was attached would also be missing.
 difficulty: medium
 est_seconds: 65
 calibration_anchor: none
