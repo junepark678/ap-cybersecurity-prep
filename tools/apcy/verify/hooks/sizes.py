@@ -32,9 +32,15 @@ _PART_ROW = re.compile(rf"id={_ID} part=(?P<part>[12]) bytes=(?P<bytes>{_INTEGER
 _COOKIE_STEM = re.compile(
     r"An analyst flags a possible buffer overflow attempt because the cookie exceeded "
     r"its limit while the query and total stayed within theirs\. "
-    rf"The service allows up to ({_BYTES}) bytes for the query, ({_BYTES}) for the "
-    rf"cookie and ({_BYTES}) for the whole request\. "
+    rf"The service allows up to (?P<query>{_BYTES}) bytes for the query, "
+    rf"(?P<cookie>{_BYTES}) for the cookie and (?P<total>{_BYTES}) for the whole request\. "
     r"Which alert supports the analyst[’']s specific claim\?"
+)
+_FORWARDED_STEM = re.compile(
+    rf"The gateway logs each request\. It rejects any with a query over (?P<query>{_BYTES}) "
+    rf"bytes or a total over (?P<total>{_BYTES}) bytes and forwards the rest\. The application "
+    rf"accepts cookies up to (?P<cookie>{_BYTES}) bytes\. An analyst suspects that a forwarded "
+    r"request targeted the cookie field\. Which alert and suspected attack fit that conclusion\?"
 )
 _COOKIE_CAPTION = re.compile(r"Large request alerts with sizes in bytes")
 _COOKIE_ROW = re.compile(
@@ -43,6 +49,10 @@ _COOKIE_ROW = re.compile(
 )
 _COOKIE_OPTION = re.compile(
     rf"{_ID} with a (?P<cookie>{_BYTES})-byte cookie and a (?P<total>{_BYTES})-byte total\.?"
+)
+_COOKIE_REPORT = re.compile(
+    rf"{_ID} \((?P<cookie>{_BYTES})-byte cookie, (?P<total>{_BYTES}) bytes total\) "
+    r"suggests a (?P<attack>buffer overflow|cross-site scripting) attempt\."
 )
 
 
@@ -91,29 +101,35 @@ def _requests(
     return requests
 
 
-def _in_option_order(
+def _request_choices(
     item: ParsedItem, requests: dict[str, dict[str, int]], pattern: re.Pattern[str]
-) -> list[dict[str, int]]:
-    """Require one option per ID and check every quoted count, even on distractors."""
+) -> list[tuple[str, str | None]]:
+    """Check every quoted count, even on distractors, and reject repeated claims."""
     if len(item.options) != len(requests):
-        raise lg.LogError("give each request exactly one option")
-    ordered = []
-    seen = set()
+        raise lg.LogError("print four request options")
+    choices = []
     for option in item.options:
         match = pattern.fullmatch(option.text)
         if not match or len(option.blocks) != 1 or option.blocks[0]["type"] != "paragraph":
             raise lg.LogError(f"option {option.label}: expected one complete request description")
         fields = match.groupdict()
         label = fields.pop("id")
-        if label not in requests or label in seen:
-            raise lg.LogError(f"option {option.label}: unknown or repeated request ID {label}")
-        seen.add(label)
+        choice = (label, fields.pop("attack", None))
+        if label not in requests or choice in choices:
+            raise lg.LogError(f"option {option.label}: unknown or repeated request claim {label}")
         row = requests[label]
         for name, value in fields.items():
             if _byte_count(value) != row[name]:
                 raise lg.LogError(f"option {option.label}: {name} size disagrees with row {label}")
-        ordered.append(row)
-    return ordered
+        choices.append(choice)
+    return choices
+
+
+def _in_option_order(
+    item: ParsedItem, requests: dict[str, dict[str, int]], pattern: re.Pattern[str]
+) -> list[dict[str, int]]:
+    """For descriptions without a diagnosis, require one option per ID."""
+    return [requests[label] for label, _ in _request_choices(item, requests, pattern)]
 
 
 @hook("logs.url-limit")
@@ -149,16 +165,25 @@ def url_parts(item: ParsedItem) -> list[bool]:
 
 @hook("logs.cookie-only")
 def cookie_only(item: ParsedItem) -> list[bool]:
-    """The cookie must exceed its limit and both other measurements must be within theirs."""
-    stem = _COOKIE_STEM.fullmatch(item.stem_text)
+    """An oversized cookie in a forwarded request can suggest an overflow attempt."""
+    forwarded = _FORWARDED_STEM.fullmatch(item.stem_text)
+    stem = forwarded or _COOKIE_STEM.fullmatch(item.stem_text)
     if not stem or len(item.stem) != 1 or item.stem[0]["type"] != "paragraph":
-        raise lg.LogError("give all three inclusive limits and ask for only the cookie to exceed")
-    query, cookie, total = map(_byte_count, stem.groups())
+        raise lg.LogError("state three inclusive limits and ask about the cookie alert")
+    query, cookie, total = map(_byte_count, stem.group("query", "cookie", "total"))
     requests = _requests(item, _COOKIE_CAPTION, _COOKIE_ROW)
+    suspects = set()
     for label, row in requests.items():
         if row["total"] < row["query"] + row["cookie"]:
             raise lg.LogError(f"request {label}: total is smaller than query plus cookie")
-    return [
-        row["cookie"] > cookie and row["query"] <= query and row["total"] <= total
-        for row in _in_option_order(item, requests, _COOKIE_OPTION)
-    ]
+        if row["query"] <= query and row["total"] <= total and row["cookie"] > cookie:
+            suspects.add(label)
+    if not forwarded:
+        return [label in suspects for label, _ in _request_choices(item, requests, _COOKIE_OPTION)]
+
+    choices = _request_choices(item, requests, _COOKIE_REPORT)
+    named = {label for label, _ in choices}
+    if len(named) != 2 or not suspects <= named:
+        raise lg.LogError("pair both diagnoses with two requests covering the suspect alerts")
+    # A byte count can indicate excess input. It reveals no script content.
+    return [label in suspects and attack == "buffer overflow" for label, attack in choices]

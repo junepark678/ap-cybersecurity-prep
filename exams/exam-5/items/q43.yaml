@@ -16,38 +16,42 @@ stimulus:
   ref: exam-5-s04
 stem:
 - type: paragraph
-  text: What is the narrowest interval supported by the digest history for the change that produced
-    the earliest observed mismatch in orders.csv?
+  text: A separate check at 08:20 confirmed the trusted digest for binmap.txt.
+    The only change approved during monitoring was the update shown with a digest
+    beginning 5c8ecbbe. Which report correctly interprets a file’s earliest mismatch
+    and gives the narrowest interval for the change that caused it?
 options:
   A:
   - type: paragraph
-    text: After 08:00 and by 08:20
+    text: After 08:00 and by 08:20 — approved update to binmap.txt
   B:
   - type: paragraph
-    text: After 08:20 and by 08:30
+    text: After 08:20 and by 08:30 — possible tampering with binmap.txt
   C:
   - type: paragraph
-    text: After 08:45 and by 09:00
+    text: After 08:45 and by 09:00 — approved update to orders.csv
   D:
   - type: paragraph
-    text: After 08:20 and by 08:45
+    text: After 08:20 and by 08:45 — possible tampering with orders.csv
 key: D
 option_order: free
 judgment: false
 option_evidence:
-  A: The 08:20 digest still agrees with the starting copy.
-  B: The 08:30 comparison covers binmap.txt.
-  C: The digest had changed by 08:45 and repeated at 09:00.
-  D: The last matching reading for orders.csv occurs at 08:20 and the earliest different one at 08:45.
+  A: The separate check still found the trusted digest for binmap.txt at 08:20.
+  B: The interval fits binmap.txt, but its new digest matches the approved update.
+  C: The changed digest for orders.csv already appears at 08:45 and the approval covers a different file.
+  D: The digest for orders.csv matches at 08:20 and differs by 08:45. No approval covers that change.
 misconception_tags:
-- initial-as-last-match
-- mixes-filenames
+- overlooks-separate-check
+- treats-approved-change-as-tampering
 - uses-two-altered-readings
 explanation:
 - type: paragraph
-  text: Follow orders.csv alone. Its digest still matches at 08:20. The 08:30 reading belongs to binmap.txt,
-    so it cannot narrow the interval. The new digest appears at 08:45 and again at 09:00. The
-    transition to the first mismatch falls after 08:20 and no later than 08:45.
+  text: Both files still matched their trusted digests at 08:20. At 08:30 the digest for
+    binmap.txt begins with 5c8ecbbe, identifying the approved update. The digest for orders.csv
+    first differs at 08:45 and repeats at 09:00. That puts the change after 08:20 and by
+    08:45. The missing approval suggests tampering, though the digest cannot establish
+    who changed the file or why.
 difficulty: hard
 est_seconds: 94
 calibration_anchor: none
