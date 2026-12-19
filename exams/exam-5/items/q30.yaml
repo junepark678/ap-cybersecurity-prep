@@ -18,7 +18,7 @@ stimulus:
       rows:
         - ["1","Deny","Inbound","UDP","443","10.55.3.38"]
         - ["2","Allow","Outbound","TCP","443","10.55.3.38 - 10.55.3.57"]
-        - ["3","Deny","Both","TCP","443","10.55.3.18 - 10.55.3.37"]
+        - ["3","Deny","Outbound","TCP","443","10.55.3.18 - 10.55.3.37"]
         - ["4","Allow","Inbound","TCP","443","10.55.3.38 - 10.55.3.57"]
         - ["5","Deny","Inbound","TCP","443","10.55.3.39 - 10.55.3.67"]
         - ["6","Deny","Outbound","TCP","443","10.55.3.20 - 10.55.3.30"]
@@ -46,7 +46,7 @@ option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Rule 3 applies in both directions, so it denies outbound TCP 443 from .20 through .30 before rule 6 is reached."
+  A: "Rule 3 denies outbound TCP 443 from .18 through .37, which contains rule 6's .20 through .30. Rules 1 and 2 match none of those packets."
   B: "Rule 4 ends at .57, so rule 5 still decides inbound TCP 443 from .58 through .67."
   C: "Rule 4 covers port 443, so rule 7 still decides inbound TCP 8443 from its range."
   D: "Rule 2 matches outbound traffic, so rule 4 still decides inbound TCP 443 from .38 through .57."
@@ -54,9 +54,10 @@ misconception_tags: ["range-end-overrun","port-ignored","outbound-rule-covers-in
 explanation:
   - type: paragraph
     text: >-
-      Rule 6 matches outbound TCP 443 from .20 through .30. Rule 3 denies TCP 443 from .18
-      through .37 in both directions, so it reaches each of those packets first. Rule 6
-      never takes effect, and removing it would change no outcome. Rule 5 still decides
+      Rule 6 matches outbound TCP 443 from .20 through .30. Rules 1 and 2 match none of
+      those packets. Rule 3 denies outbound TCP 443 from .18 through .37, which contains
+      rule 6's whole range, so rule 3 is the first match for each packet. Rule 6 never takes
+      effect, and removing it would change no outcome. Rule 5 still decides
       .58 through .67 and rule 7 decides port 8443. Rule 2 covers only outbound traffic,
       so rule 4 still decides inbound packets.
 difficulty: hard
@@ -65,7 +66,7 @@ calibration_anchor: none
 novelty: original
 fingerprint:
   task_shape: evaluate
-  concept: redundant-rule-under-two-way-deny
+  concept: redundant-rule-under-wider-deny
   evidence_kind: config-setting
   direction: forward
 scenario: bakery-acl-decision

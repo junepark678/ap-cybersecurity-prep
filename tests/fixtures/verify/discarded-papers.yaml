@@ -1,0 +1,77 @@
+schema_version: 1
+id: exam-5-q08
+exam: exam-5
+number: 8
+set_id: null
+unit: "2"
+topic: "2.4"
+lo: 2.4.C
+ek: [2.4.C.2]
+skill_category: 3
+skill: 3.D
+ai_support: none
+stimulus:
+  blocks:
+    - type: log
+      caption: "Slatebird Design camera log. Times are synchronized with the motion detectors."
+      rows:
+        - n: 1
+          text: "Jul 22 19:07:04 slate-ws camera: lamp, yard zone, animal crosses"
+        - n: 2
+          text: "Jul 22 19:07:08 slate-ws camera: gate, lot zone, person watches a door code being entered"
+        - n: 3
+          text: "Jul 22 19:07:14 slate-ws camera: bins, yard zone, person searches discarded papers"
+stem:
+  - type: paragraph
+    text: >-
+      A motion detector in the yard zone of the color sample library alerted at 19:07:10.
+      The zone is closed to everyone at that hour. Staff check the clips within six seconds
+      of the alert. Which clip confirms a genuine breach, and what attack does it show?
+options:
+  A:
+    - type: paragraph
+      text: "The gate clip confirms a breach and shows shoulder surfing."
+  B:
+    - type: paragraph
+      text: "The bins clip confirms a breach and shows dumpster diving."
+  C:
+    - type: paragraph
+      text: "The bins clip confirms a breach and shows shoulder surfing."
+  D:
+    - type: paragraph
+      text: "The lamp clip confirms a breach and shows dumpster diving."
+key: B
+option_order: free
+judgment: false
+runner_up: null
+option_evidence:
+  A: "The gate clip is within the time limit and shows someone watching a code being entered, but it covers the lot zone, not the yard."
+  B: "At 19:07:14 a person in the closed yard searched discarded papers, which is dumpster diving."
+  C: "The bins clip confirms the breach, but searching discarded papers is dumpster diving. Nobody is watching a code being entered."
+  D: "The lamp clip is in the yard and within the time limit, but an animal moving does not show a person breaking in."
+misconception_tags:
+  - closest-time-wrong-zone
+  - discarded-paper-search-as-shoulder-surfing
+  - any-motion-as-breach
+explanation:
+  - type: paragraph
+    text: >-
+      A motion alert alone cannot confirm a breach. Check the yard clips from 19:07:04
+      through 19:07:16. At 19:07:04 the lamp camera recorded an animal, which can set off a
+      detector without anyone breaking in. At 19:07:14 the bins camera recorded a person
+      searching discarded papers in the closed yard. That confirms the breach, and going
+      through discarded material is dumpster diving. The gate clip shows shoulder surfing,
+      but in the lot zone rather than the yard.
+difficulty: medium
+est_seconds: 65
+calibration_anchor: none
+novelty: original
+fingerprint:
+  task_shape: apply-rule
+  concept: closed-zone-motion-confirmation
+  evidence_kind: log-line
+  direction: inverse
+scenario: library-yard-motion
+artifacts: [log]
+verification: {kind: computed, hook: logs.camera-clip}
+bank: exam

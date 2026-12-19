@@ -73,3 +73,17 @@ choices on Section I 3, Q29 and Q30 share page 11, and Q32 keeps its log,
 the AI assessment and all four choices on page 12. Inspection at 60 dpi
 found no overflow or clipping. Current page hashes are in
 `build/exam-5/pdf/pages.json`.
+
+## Later change (Astra round 8 fixes)
+
+On 2026-12-20, issue #53 revised Q08, Q29, Q30 and Q32 for the Astra
+round 8 findings. The container render of `eb2cf81` passed all render
+checks with no overfull boxes. Page counts are unchanged: Section I 21 and
+explanations 16. Compared with the page inventory of the Astra round 8
+review, the changed pages are Section I 3–6 and 11 and explanations 3 and
+9. Q08's camera log no longer wraps a row, so Q09 now fits on page 3 and
+the breaks on pages 4–6 move. Q10–11, Q12–13 and Q14–15 now share pages
+4, 5 and 6, and page 7 onward is unchanged. No question or exhibit is split
+across pages. Q29 and Q30 still share page 11. Inspection at 60 dpi found
+no overflow or clipping. Current page hashes are in
+`build/exam-5/pdf/pages.json`.

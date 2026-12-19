@@ -169,6 +169,9 @@ _CLOSED_ZONE = re.compile(
 _CLIP_ATTACKS = {
     "person searches discarded papers": "dumpster diving",
     "person watches a door code being entered": "shoulder surfing",
+    # Tampering with breakers cuts electricity. Smashing equipment destroys hardware.
+    "person switches off panel breakers": "power disruption",
+    "person smashes a ticket machine": "physical destruction",
 }
 _CLIP_EVENT = re.compile(
     rf"({_NAME}), ({_NAME}) zone, (animal crosses|"
