@@ -4,7 +4,7 @@ import re
 from ipaddress import IPv4Address
 
 from apcy.verify.helpers import firewall as fw
-from apcy.verify.items import ParsedItem
+from apcy.verify.items import LogBlock, ParsedItem, block_text
 from apcy.verify.registry import hook
 
 
@@ -199,16 +199,12 @@ def outbound_request(item: ParsedItem) -> list[bool]:
     ]
 
 
-@hook("logs.image-move")
-def image_move(item: ParsedItem) -> list[bool]:
-    logs = item.logs()
-    if len(logs) != 1 or item.stem_text != (
-        "Which account does the audit log associate with the move operation on the image?"
-    ):
-        raise ValueError("expected one image move audit log")
+def _image_accounts(log: LogBlock) -> tuple[str, set[str]]:
+    """Return the sole mover and the accounts with recorded activity on the image."""
     images = set()
-    actors = set()
-    for _, line in logs[0].rows:
+    accounts = set()
+    movers = set()
+    for _, line in log.rows:
         if re.fullmatch(r"\w{3} +\d+ \d\d:\d\d:\d\d [\w.-]+ batch: .+", line):
             continue
         audit = re.fullmatch(
@@ -232,10 +228,48 @@ def image_move(item: ParsedItem) -> list[bool]:
         if not filename.lower().endswith((".png", ".jpg", ".jpeg", ".gif")):
             raise ValueError("unsupported audit file type")
         images.add(filename)
+        accounts.add(user)
         if operation == "move":
-            actors.add(user)
-    if len(images) != 1 or len(actors) != 1:
+            movers.add(user)
+    if len(images) != 1 or len(movers) != 1:
         raise ValueError("expected one image and one account moving it")
-    if any(not re.fullmatch(r"[\w.-]+", option.text) for option in item.options):
-        raise ValueError("expected account names")
-    return [option.text in actors for option in item.options]
+    return movers.pop(), accounts
+
+
+@hook("logs.image-move")
+def image_move(item: ParsedItem) -> list[bool]:
+    logs = item.logs()
+    if len(logs) != 1:
+        raise ValueError("expected one image move audit log")
+    mover, accounts = _image_accounts(logs[0])
+    if item.stem_text == (
+        "Which account does the audit log associate with the move operation on the image?"
+    ):
+        if any(not re.fullmatch(r"[\w.-]+", option.text) for option in item.options):
+            raise ValueError("expected account names")
+        return [option.text == mover for option in item.options]
+
+    if item.stem_text != (
+        "The original image must stay in its folder. "
+        "Which account broke this rule, and how can staff tell?"
+    ):
+        raise ValueError("expected a rule against relocating the original image")
+    if tuple(b["type"] for b in item.stimulus) != ("paragraph", "log"):
+        raise ValueError("expected the monitoring description followed by the file log")
+    if not block_text(item.stimulus[0]).endswith(
+        "The remote file service logs staff actions. A separate monitor alerts when the "
+        "digest of an original file differs from its approved value."
+    ):
+        raise ValueError("expected file activity logging and a separate digest check")
+
+    claims = []
+    for option in item.options:
+        claim = re.fullmatch(
+            r"The file (activity log|digest check) identifies ([\w.-]+)\.", option.text
+        )
+        if not claim or claim[2] not in accounts:
+            raise ValueError("expected a monitoring method and an account from the image records")
+        claims.append(claim.groups())
+    if len(set(claims)) != 4 or len({account for _, account in claims}) != 2:
+        raise ValueError("pair each of two accounts with both monitoring methods")
+    return [claim == ("activity log", mover) for claim in claims]

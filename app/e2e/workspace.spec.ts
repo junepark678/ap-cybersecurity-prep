@@ -270,6 +270,98 @@ test.describe('the Section II workspace (#92, S8)', () => {
     });
   });
 
+  test('a scrolled log shares highlights but keeps separate offsets across tabs and review', {
+    tag: ['@DEC-41', '@UI-FRQ-17', '@DEC-51', '@DEC-53', '@DEC-55'],
+  }, async ({ page, appUrl, shot }) => {
+    const v = await open(page, appUrl, { width: 1280, height: 800 }, {
+      commands: [{ type: 'setPref', key: 'lineReader', value: true }],
+    });
+    await divideAt(v, 30);
+    await v.next.click();
+    await page.keyboard.type('ac');
+    await page.keyboard.press('ArrowLeft');
+    await v.tab(SOURCES[0].name).click();
+    const log = v.left.locator('.Log__rows');
+    const rows = log.locator('.Log__text');
+    const [first, second] = await rows.allTextContents();
+    const number = log.locator('.Log__n').first();
+    await v.left.press('Tab');
+    await expect(log).toBeFocused();
+    const before = await measure(number);
+    const initial = await measure(rows.first());
+    const x = await log.evaluate(node => { node.scrollLeft = node.scrollWidth; return node.scrollLeft; });
+    await checkRequirement('UI-FRQ-17', async () => {
+      expect(x).toBeGreaterThan(0);
+      close(initial.x - (await measure(rows.first())).x, x, 'first row moves with the log');
+      expect(await measure(number)).toEqual(before);
+      await expect(number).toBeInViewport({ ratio: 1 });
+      expect(await v.left.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+      await expectNoHorizontalOverflow(page);
+    });
+
+    // Drag across rows from a word that was offscreen. The browser's own copy goes into the note.
+    const word = 'placeholder';
+    const point = (row: Locator, end: boolean) => row.evaluate((el, { word, end }) => {
+      const node = el.firstChild as Text;
+      const at = node.data.indexOf(word);
+      const range = document.createRange();
+      range.setStart(node, at);
+      range.setEnd(node, at + word.length);
+      const rect = range.getBoundingClientRect();
+      return { x: end ? rect.right - 2 : rect.left + 2, y: rect.top + rect.height / 2 };
+    }, { word, end });
+    const start = await point(rows.first(), false), end = await point(rows.nth(1), true);
+    const pieces = [first.slice(first.indexOf(word)), second.slice(0, second.indexOf(word) + word.length)];
+    const note = page.getByRole('textbox', { name: text.note });
+    await checkRequirement('DEC-53', async () => {
+      await page.mouse.move(start.x, start.y);
+      const band = v.leftPane.locator('.LineReader__band');
+      await expect.poll(async () => Math.abs((await measure(band)).y + 33 - start.y)).toBeLessThanOrEqual(1);
+      expect((await measure(band)).y).toBeLessThanOrEqual(before.y);
+      expect(bottom(await measure(band))).toBeGreaterThanOrEqual(bottom(before));
+    });
+    await checkRequirement('DEC-41', async () => {
+      await page.mouse.down();
+      await page.mouse.move(end.x, end.y, { steps: 8 });
+      await page.mouse.up();
+      await expect.poll(() => page.evaluate(() => getSelection()!.toString().trim().split(/\n+/))).toEqual(pieces);
+      await page.keyboard.press('Control+c');
+      await page.locator('.ExamFrame__tool--annotate button').click();
+      await expect(note).toBeFocused();
+      await page.keyboard.press('Control+v');
+      expect((await note.inputValue()).trim().split(/\n+/)).toEqual(pieces);
+      await page.getByRole('button', { name: text.save, exact: true }).click();
+      await expect(log.locator('.Log__n mark')).toHaveCount(0);
+      await expect(rows.locator('mark')).toHaveText(pieces);
+      expect((await scrollOf(log)).left).toBe(x);
+    });
+    await shot('s8-log-highlight-scrolled', 'viewport');
+    await v.tab(SOURCES[1].name).click();
+    await v.tab(text.allSources).click();
+    await checkRequirement('DEC-51', async () => {
+      await expect(rows.locator('mark')).toHaveText(pieces);
+      expect((await scrollOf(log)).left).toBe(0);
+    });
+    await checkRequirement('DEC-55', async () => {
+      await log.evaluate(node => { node.scrollLeft = 80; });
+      await setScroll(v.left, 40);
+      await v.tab(SOURCES[0].name).click();
+      expect((await scrollOf(log)).left).toBe(x);
+      await v.pill.click();
+      await v.menu.getByRole('button', { name: text.goToReview }).click();
+      await v.reviewCell('B').click();
+      await expect(v.box('B')).toBeFocused();
+      await page.keyboard.type('b');
+      await expect(v.box('B')).toHaveText('abc');
+      await expect(v.tab(SOURCES[0].name)).toHaveAttribute('aria-selected', 'true');
+      expect((await scrollOf(log)).left).toBe(x);
+      await expect(rows.locator('mark')).toHaveText(pieces);
+      await v.tab(text.allSources).click();
+      expect((await scrollOf(v.left)).top).toBe(40);
+      expect((await scrollOf(log)).left).toBe(80);
+    });
+  });
+
   test('source and prompt highlights persist separately across tabs and Resume', {
     tag: ['@DEC-51', '@UI-FRQ-15'],
   }, async ({ page, appUrl, shot }) => {
@@ -330,7 +422,7 @@ test.describe('the Section II workspace (#92, S8)', () => {
     test.setTimeout(120_000);
     const v = await open(page, appUrl);
     // The log (S1) and the nine-column table (S2), each in its own tab and under All Sources.
-    const cases = [[SOURCES[0].name, '.Log', '.Log__n'], [SOURCES[1].name, '.Table__scroll', '.Table__n[data-n]'],
+    const cases = [[SOURCES[0].name, '.Log__rows', '.Log__n'], [SOURCES[1].name, '.Table__scroll', '.Table__n[data-n]'],
       [text.allSources, '.Table__scroll', '.Table__n[data-n]']] as const;
     for (const viewport of VIEWPORTS) {
       await page.setViewportSize(viewport);
@@ -338,24 +430,30 @@ test.describe('the Section II workspace (#92, S8)', () => {
         await divideAt(v, percent);
         for (const [tab, wrapper, numbers] of cases) {
           await v.tab(tab).click();
-          // Scroll a wide table to its far right: the numbers stay pinned at its left edge (DEC-41). The number cells
+          // Scroll each block to its far right: the numbers stay pinned at its left edge (DEC-41). The number cells
           // must lie inside both the pane and their own box, and read 1, 2, 3 ... in order.
           const found = await v.left.evaluate((pane, [wrap, cell]) => {
             const holder = pane.querySelector<HTMLElement>(wrap)!;
+            holder.scrollLeft = 0;
+            const start = holder.querySelector(cell)!.getBoundingClientRect().left;
             holder.scrollLeft = holder.scrollWidth;
             holder.scrollIntoView({ block: 'nearest' });
             const [area, box] = [pane.getBoundingClientRect(), holder.getBoundingClientRect()];
             const inner = { left: Math.max(area.left, box.left), right: Math.min(area.left + pane.clientWidth, box.right) };
-            return [...holder.querySelectorAll<HTMLElement>(cell)].map(element => {
+            const cells = [...holder.querySelectorAll<HTMLElement>(cell)].map(element => {
               const own = element.getBoundingClientRect();
               return { left: own.left, right: own.right, width: own.width, inner, digits: getComputedStyle(element, '::before').content };
             });
+            return { cells, start, travel: holder.scrollLeft, overflow: holder.scrollWidth - holder.clientWidth };
           }, [wrapper, numbers] as const);
           await checkRequirement('DEC-41', async () => {
-            expect(found.length, `${tab} row numbers`).toBeGreaterThan(0);
-            found.forEach((cell, i) => {
+            expect(found.cells.length, `${tab} row numbers`).toBeGreaterThan(0);
+            if (percent === 30) expect(found.travel, `${tab} at ${name(viewport)}`).toBeGreaterThan(0);
+            close(found.travel, found.overflow, 'full horizontal travel');
+            found.cells.forEach((cell, i) => {
               const where = `${tab} row ${i + 1} at ${percent}% in ${name(viewport)}`;
               expect(cell.width, where).toBeGreaterThan(0);
+              close(cell.left, found.start, where);
               expect(cell.left, where).toBeGreaterThanOrEqual(cell.inner.left - SLACK);
               expect(cell.right, where).toBeLessThanOrEqual(cell.inner.right + SLACK);
               expect(cell.digits, where).toBe(`"${i + 1}"`);
@@ -622,6 +720,109 @@ test.describe('the Section II workspace (#92, S8)', () => {
     });
   });
 
+  test('one Section II question accepts and saves a separate typed response for every part', {
+    tag: ['@UI-FRQ-01'],
+  }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl);
+    await checkRequirement('UI-FRQ-01', async () => {
+      await expect(page.locator('.Workspace')).toHaveCount(1);
+      await expect(v.partsColumn).toHaveCount(1);
+      await expect(v.partsColumn.locator('.PartSection__heading')).toHaveText(LETTERS.map(part => t('partHeading', { part })));
+      await expect(v.partsColumn.getByRole('textbox')).toHaveCount(LETTERS.length);
+      for (const letter of LETTERS) {
+        const box = v.part(letter).getByRole('textbox', { name: t('partResponse', { part: letter }) });
+        await expect(box).toBeEditable();
+        await box.click();
+        await page.keyboard.type(`response ${letter}`);
+        await expect(box).toHaveText(`response ${letter}`);
+      }
+      await expect.poll(async () => {
+        const { responses } = (await stored(page)).attempt!;
+        return LETTERS.map(letter => plain(responses[letter]));
+      }).toEqual(LETTERS.map(letter => `response ${letter}`));
+    });
+  });
+
+  test('the next response does not cover the Part B picker labels', { tag: ['@UI-FRQ-08'] }, async ({ page, appUrl, shot }) => {
+    const v = await open(page, appUrl, { width: 1366, height: 768 });
+    await v.next.click();
+    await v.editor('B').getByRole('button', { name: text.toolSymbols }).click();
+    const picker = v.editor('B').getByRole('dialog', { name: text.symbolsTitle });
+    await picker.getByRole('button', { name: 'Rightwards arrow', exact: true }).hover();
+    await checkRequirement('UI-FRQ-08', async () => {
+      for (const label of ['Rightwards arrow', 'U+2192']) {
+        const span = picker.getByRole('status').getByText(label, { exact: true });
+        await expect(span).toBeInViewport({ ratio: 1 });
+        expect(await span.evaluate(node => {
+          const rect = node.getBoundingClientRect();
+          return node.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+        })).toBe(true);
+      }
+    });
+    await shot('s8-part-b-picker', 'viewport');
+  });
+
+  test('tabbing back to a saved mark clears the sticky log gutter', {
+    tag: ['@UI-FOCUS-01', '@DEC-10'],
+  }, async ({ page, appUrl }) => {
+    const v = await open(page, appUrl, { width: 960, height: 540 });
+    await divideAt(v, 30);
+    await v.tab(SOURCES[0].name).click();
+    const log = v.left.locator('.Log__rows');
+    const range = await log.locator('.Log__text').first().evaluate(row => {
+      const selection = document.createRange();
+      selection.setStart(row.firstChild!, 1);
+      selection.setEnd(row.firstChild!, 6);
+      const rect = selection.getBoundingClientRect();
+      return { left: rect.left + 1, right: rect.right - 1, y: rect.y + rect.height / 2, words: selection.toString() };
+    });
+    await page.mouse.move(range.left, range.y);
+    await page.mouse.down();
+    await page.mouse.move(range.right, range.y, { steps: 8 });
+    await page.mouse.up();
+    await page.keyboard.press('Control+h');
+    await page.getByRole('button', { name: text.save, exact: true }).click();
+    const mark = log.locator('mark').first();
+    await expect(mark).toHaveText(range.words);
+    await log.focus();
+    await log.evaluate(node => { node.scrollLeft = node.scrollWidth; });
+    await expect(mark).not.toBeInViewport();
+    await page.keyboard.press('Tab');
+    await checkRequirement('UI-FOCUS-01', async () => {
+      await expect(mark).toBeFocused();
+      const gutter = await measure(log.locator('.Log__n').first());
+      await expect.poll(async () => (await measure(mark)).x - gutter.x - gutter.width).toBeGreaterThanOrEqual(3);
+    });
+  });
+
+  test('the special-character picker inserts into part A in the Section II workspace', {
+    tag: ['@UI-FRQ-08'],
+  }, async ({ page, appUrl, shot }) => {
+    const v = await open(page, appUrl);
+    await checkRequirement('UI-FRQ-08', async () => {
+      await v.box('A').click();
+      await page.keyboard.type('AB');
+      await page.keyboard.press('ArrowLeft');
+      await v.editor('A').getByRole('button', { name: text.toolSymbols }).click();
+      const picker = v.editor('A').getByRole('dialog', { name: text.symbolsTitle });
+      const category = picker.getByRole('combobox');
+      const arrow = picker.getByRole('button', { name: 'Rightwards arrow', exact: true });
+      for (const group of ['all', 'arrows']) {
+        if (group === 'arrows') await category.selectOption(group);
+        await expect(category).toHaveValue(group);
+        await arrow.hover();
+        await expect(picker.getByRole('status')).toContainText('Rightwards arrow');
+        await expect(picker.getByRole('status')).toContainText('U+2192');
+        await expect(picker).toBeInViewport({ ratio: 1 });
+        await shot(`s8-special-characters-${group}`, 'viewport');
+      }
+      await arrow.click();
+      await expect(picker).toHaveCount(0);
+      await expect(v.box('A')).toBeFocused();
+      await savedText(page, 'A').toBe('A→B');
+    });
+  });
+
   test('nothing from the answers data is loaded or drawn during Section II', { tag: ['@UI-FRQ-01', '@DEC-54'] }, async ({ page, appUrl }) => {
     const requested: string[] = [];
     page.on('request', request => requested.push(request.url()));
@@ -643,7 +844,8 @@ test.describe('the Section II workspace (#92, S8)', () => {
       const html = await page.evaluate(() => document.documentElement.outerHTML);
       for (const value of strings) expect(html.includes(value), `answer text in the DOM: ${value}`).toBe(false);
     };
-    await checkRequirement('UI-FRQ-01', check);
+    // Keep this negative check in the UI-FRQ-01 selection. Only the typing test records that requirement.
+    await check();
     await v.pill.click();
     await v.menu.getByRole('button', { name: text.goToReview }).click();
     await expect(v.review).toBeVisible();
@@ -1126,7 +1328,7 @@ test.describe('the Section II review page (#92, S9)', () => {
   });
 
   test('S9 Next opens the early-end confirmation; End Section after the acknowledgment ends the exam', {
-    tag: ['@DEC-25', '@DEC-60', '@UI-DLG-09'],
+    tag: ['@DEC-25', '@DEC-60', '@UI-DLG-09', '@UI-DEV-02', '@R10'],
   }, async ({ page, appUrl, shot }) => {
     const v = await open(page, appUrl);
     await v.box('A').click();
@@ -1146,17 +1348,28 @@ test.describe('the Section II review page (#92, S9)', () => {
       await expect(v.next).toBeFocused();
       expect((await stored(page)).phase).toEqual({ kind: 'review', section: 'II' });
     });
-    await v.next.click();
-    await shot('s9-early-end', 'viewport');
-    await checkRequirement('UI-DLG-09', async () => {
-      await dialog.getByRole('checkbox').check();
-      await end.click();
-      await expect.poll(async () => (await stored(page)).phase.kind).toBe('finished');
-      const record = await stored(page);
-      expect(record.attempt!.sections.II).toMatchObject({ status: 'ended', endedBy: 'student' });
-      expect(plain(record.attempt!.responses.A)).toBe('kept at the end');
-      await expect(page.locator('.Completion__heading')).toBeFocused();
-      await expect(page.locator('#completion-status')).toHaveText(text.completionSaved);
+    await checkRequirement('UI-DEV-02', async () => {
+      expect((await stored(page)).attempt!.options.allowEarlyEnd).toBe(true);
+      await expect(v.review).toBeVisible();
+      await v.next.click();
+      await checkRequirement('R10', async () => {
+        await expect(dialog).toContainText(t('earlyEndTitle', { section: text.sectionII }));
+        await expect(dialog.getByRole('checkbox')).not.toBeChecked();
+        await expect(end).toBeDisabled();
+        await shot('s9-early-end', 'viewport');
+        await dialog.getByRole('checkbox').check();
+        await expect(end).toBeEnabled();
+        expect((await stored(page)).phase).toEqual({ kind: 'review', section: 'II' });
+      });
+      await checkRequirement('UI-DLG-09', async () => {
+        await end.click();
+        await expect.poll(async () => (await stored(page)).phase.kind).toBe('finished');
+        const record = await stored(page);
+        expect(record.attempt!.sections.II).toMatchObject({ status: 'ended', endedBy: 'student' });
+        expect(plain(record.attempt!.responses.A)).toBe('kept at the end');
+        await expect(page.locator('.Completion__heading')).toBeFocused();
+        await expect(page.locator('#completion-status')).toHaveText(text.completionSaved);
+      });
     });
     await shot('completion-early-end', 'viewport');
   });

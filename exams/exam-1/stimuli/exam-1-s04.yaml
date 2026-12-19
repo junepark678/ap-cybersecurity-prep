@@ -22,8 +22,9 @@ blocks:
   title: Delivery report
   body:
   - type: paragraph
-    text: Someone on patrol saw a visitor lifting a wrapped volume and stepped in before it
-      left the vault.
+    text: At 10:12, a visitor was stopped while slipping a volume into a bag in an aisle
+      outside the camera’s view. At 10:14, the archivist arrived through a side door,
+      triggering the first motion alert.
 - type: excerpt
   title: Digital copy policy
   body:

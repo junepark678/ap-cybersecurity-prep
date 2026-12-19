@@ -116,6 +116,37 @@ def _option_refs(item: ParsedItem) -> list[ky.KeyRef | None]:
     return refs
 
 
+def _encryption_with_reason(item: ParsedItem, text: str) -> list[bool]:
+    """Check both the proposed encryption key and the claimed decryption key."""
+    flow = re.fullmatch(
+        r"([A-Z][a-z]+) [A-Z][a-z]+ and ([A-Z][a-z]+) [A-Z][a-z]+ have separate key pairs\. "
+        r"Each keeps the private key secret\. "
+        r"(?P<sender>[A-Z][a-z]+) sends a confidential lab note to ([A-Z][a-z]+)\. "
+        r"Which key should (?P=sender) use to encrypt the note, and why\?",
+        text,
+    )
+    if item.stimulus or not flow:
+        raise ky.KeyFlowError("expected a confidential note between two private key holders")
+    first, second, sender, receiver = flow.groups()
+    if sender == receiver or {first, second} != {sender, receiver}:
+        raise ky.KeyFlowError("the sender and receiver must be the two distinct key holders")
+
+    encrypt = ky.asymmetric_key("confidentiality", "encrypt", sender, receiver)
+    decrypt = ky.asymmetric_key("confidentiality", "decrypt", sender, receiver)
+    key = r"([a-z]+'s (?:public|private)[ -]key)"
+    flags = []
+    for option in item.options:
+        pair = re.fullmatch(
+            rf"{key}, because {key} can decrypt the note\.",
+            ky.clean_text(option.text),
+            re.IGNORECASE,
+        )
+        if not pair:
+            raise ky.KeyFlowError(f"option {option.label} needs a key and decryption reason")
+        flags.append((ky.parse_key_ref(pair[1]), ky.parse_key_ref(pair[2])) == (encrypt, decrypt))
+    return flags
+
+
 @hook("keys.which-key")
 def which_key(item: ParsedItem) -> list[bool]:
     """The stem describes the flow and asks one `Which key encrypts/decrypts/signs/verifies ...?`.
@@ -133,10 +164,13 @@ def which_key(item: ParsedItem) -> list[bool]:
     Wording of both kinds (a hybrid session-key stem) is a finding, singular or plural. Asymmetric
     flow: the stem says `<Sender> sends ... to <Receiver>`. Each option names a key as
     `Bob's public key` (any letter case), `Alice's private key` or `the shared secret key`; an
-    option that mentions a kind of key but cannot be read as one is a finding.
+    option that mentions a kind of key but cannot be read as one is a finding. A question adding
+    "and why?" requires a complete encryption choice and decryption reason in each option.
     """
     text = ky.clean_text(item.stem_text)
     operations, clause, setup = _operations(text)
+    if re.search(r"\bwhy\b", clause, re.IGNORECASE):
+        return _encryption_with_reason(item, text)
     symmetric, asymmetric = _SYMMETRIC.search(text), _ASYMMETRIC.search(text)
     hybrid = _HYBRID.search(text)
     if hybrid and not (symmetric and asymmetric):

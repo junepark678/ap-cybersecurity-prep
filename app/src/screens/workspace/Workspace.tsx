@@ -30,7 +30,7 @@ const tabId = (id: string) => `source-tab-${id}`;
 
 const scrollerOf = (root: HTMLElement | null, side: 'left' | 'right') =>
   root?.querySelector<HTMLElement>(`.SplitPanes__scroll--${side}`) ?? null;
-const wideBlocks = (scroller: HTMLElement) => [...scroller.querySelectorAll<HTMLElement>('.Table__scroll')];
+const wideBlocks = (scroller: HTMLElement) => [...scroller.querySelectorAll<HTMLElement>('.Blocks__scroll')];
 
 /**
  * The tab strip fixed above the left scroll region (DEC-55): All Sources, then one tab per source. Exactly one tab is
@@ -153,7 +153,7 @@ export function Workspace({ questions, view, lead, lineReader, flush, saveStatus
     if (index >= 0 && phase.kind === 'question' && phase.section === 'II' && phase.index !== index) dispatch({ type: 'goToQuestion', index });
   };
 
-  // The left pane: each view opens where it was left (DEC-55), the pane and every wide table in it.
+  // The left pane: each view opens where it was left (DEC-55), the pane and every wide block in it.
   useLayoutEffect(() => {
     const scroller = scrollerOf(root.current, 'left');
     if (!scroller) return undefined;

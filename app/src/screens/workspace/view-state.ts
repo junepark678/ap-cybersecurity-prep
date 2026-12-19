@@ -1,7 +1,7 @@
 import type { ResponsePosition } from '../../shell/hooks/response-editor';
 import { ALL_SOURCES } from './model';
 
-/** Where one view of the left pane was scrolled: the pane itself and each wide table inside it, in order. */
+/** Where one view of the left pane was scrolled: the pane itself and each wide block inside it, in order. */
 export interface PaneOffsets { top: number; left: number; wide: number[] }
 
 /**

@@ -4,7 +4,7 @@ import { DOMSerializer } from 'prosemirror-model';
 import { h, render } from 'preact';
 import type { ResponseDoc } from '../contracts/session';
 import { harness } from '../testing/session-support';
-import { clipboardParser, parsePlainText, splitLines } from './clipboard';
+import { clipboardParser, clipboardSerializer, parsePlainText, splitLines } from './clipboard';
 import { createResponseEditor, EDITOR_SHORTCUT_EVENT, SHORTCUTS, type ResponseEditorHandle } from './controller';
 import { emptyResponse, fromResponseDoc, responseLength, responseText, toResponseDoc } from './convert';
 import { ResponseView } from './ResponseView';
@@ -129,6 +129,19 @@ describe('paste keeps only text, the five marks and paragraphs', () => {
     expect(box.querySelector('strong em u')?.textContent).toBe(' SSH');
     expect(box.querySelectorAll('[style]')).toHaveLength(0);
     expect(parseHtml(new XMLSerializer().serializeToString(box).replace(/^<div[^>]*>|<\/div>$/g, ''), true)).toEqual(formatted);
+  });
+
+  it('protects ordinary spaces from WebKit clipboard normalization on every copied paragraph', () => {
+    const doc = fromResponseDoc({ v: 1, paragraphs: [
+      { indent: 0, runs: [{ text: 'A  B', marks: [] }] },
+      { indent: 2, runs: [{ text: 'C   D', marks: ['bold'] }] }
+    ] });
+    const copy = clipboardSerializer.serializeFragment(doc.content, { document });
+    expect(Array.from(copy.querySelectorAll('p'), p => [p.style.whiteSpace, p.textContent])).toEqual([
+      ['pre-wrap', 'A  B'], ['pre-wrap', 'C   D']
+    ]);
+    expect(copy.querySelector('p[data-indent="2"] strong')?.textContent).toBe('C   D');
+    expect(DOMSerializer.fromSchema(schema).serializeFragment(doc.content, { document }).querySelector('[style]')).toBeNull();
   });
 });
 
@@ -284,6 +297,41 @@ describe('the editable box', () => {
     press({ key: 'F10', code: 'F10', keyCode: 121, altKey: true });
     expect(requests).toEqual(['symbols', 'toolbar']);
     expect(Object.keys(SHORTCUTS)).toEqual(['bold', 'italic', 'underline', 'superscript', 'subscript', 'undo', 'redo', 'symbols', 'toolbar']);
+  });
+
+  it.each([
+    ['+', 'Equal', 'superscript'], ['=', 'Equal', 'superscript'],
+    ['_', 'Minus', 'subscript'], ['-', 'Minus', 'subscript']
+  ] as const)('formats with Ctrl+Shift+%s without bubbling the keydown to host zoom (UI-KEY-15)', (key, code, mark) => {
+    mount({ v: 1, paragraphs: [{ indent: 0, runs: [{ text: 'Alpha', marks: [] }] }] }, { selection: { anchor: 1, head: 6 } });
+    const bubbled = vi.fn();
+    const held: string[] = [];
+    host.addEventListener('keydown', bubbled);
+    host.addEventListener(EDITOR_SHORTCUT_EVENT, event => held.push((event as CustomEvent<string>).detail));
+    const event = new KeyboardEvent('keydown', { key, code, ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true });
+    editor.dom.dispatchEvent(event);
+    expect(changes.map(doc => doc.paragraphs[0].runs)).toEqual([[{ text: 'Alpha', marks: [mark] }]]);
+    expect(event.defaultPrevented).toBe(true);
+    expect(bubbled).not.toHaveBeenCalled();
+    expect(held).toEqual([code]);
+  });
+
+  it('leaves ordinary zoom and unhandled script chords to the host (UI-KEY-12)', () => {
+    mount();
+    const seen: string[] = [];
+    host.addEventListener('keydown', event => seen.push(event.key));
+    const press = (key: string, code: string, shiftKey = false) => {
+      const event = new KeyboardEvent('keydown', { key, code, ctrlKey: true, shiftKey, bubbles: true, cancelable: true });
+      expect(editor.dom.dispatchEvent(event)).toBe(true);
+    };
+    press('=', 'Equal');
+    press('+', 'NumpadAdd');
+    press('-', 'Minus');
+    press('0', 'Digit0');
+    editor.setEditable(false);
+    press('+', 'Equal', true);
+    press('-', 'Minus', true);
+    expect(seen).toEqual(['=', '+', '-', '0', '+', '-']);
   });
 
   it('reports the actual key of an editor shortcut while leaving native clipboard defaults and ordinary repeats alone', () => {

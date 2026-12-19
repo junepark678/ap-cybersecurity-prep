@@ -376,7 +376,7 @@ test('the divider drags live within 30–70%, answers the keyboard and keeps its
 });
 
 test('at 1280×800 both panes stay usable: the choice column is at least 420 px wide and nothing scrolls the page', {
-  tag: ['@DEC-38', '@DEC-32'],
+  tag: ['@DEC-38', '@DEC-32', '@DEC-40'],
 }, async ({ page, appUrl }) => {
   const viewport = { width: 1280, height: 800 };
   const v = await openSplit(page, appUrl, viewport);
@@ -390,10 +390,20 @@ test('at 1280×800 both panes stay usable: the choice column is at least 420 px 
   await checkRequirement('DEC-32', async () => {
     expect(await page.evaluate(() => document.scrollingElement!.scrollHeight <= window.innerHeight)).toBe(true);
     await expectNoHorizontalOverflow(page);
-    // Long log rows wrap or scroll inside the stimulus pane, never across the divider.
+    // Long log rows scroll inside the stimulus pane, never across the divider.
     const [leftPane, divider] = await Promise.all([measure(v.leftPane), measure(v.divider)]);
     expect(await v.left.evaluate(element => element.scrollWidth <= element.clientWidth + 0.5)).toBe(true);
     expect(right(leftPane)).toBeLessThanOrEqual(divider.x + 0.5);
+  });
+  await v.divider.press('Home');
+  const log = v.left.locator('.Log__rows');
+  await checkRequirement('DEC-40', async () => {
+    const x = await log.evaluate(element => { element.scrollLeft = element.scrollWidth; return element.scrollLeft; });
+    expect(x).toBeGreaterThan(0);
+    await v.next.click();
+    await expect(v.number).toHaveText('11');
+    expect(await log.evaluate(element => element.scrollLeft)).toBe(x);
+    await expectNoHorizontalOverflow(page);
   });
 });
 

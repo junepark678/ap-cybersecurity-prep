@@ -52,23 +52,24 @@ function ListBlock({ block }: RendererProps<'list'>) {
     : <ul class="Blocks__list Blocks__list--unordered" {...blockAttributes(block)}>{items}</ul>;
 }
 
-/** Code and terminal output: preformatted in the code face, wrapping inside the pane (DEC-06, DEC-41). */
+/** Code and terminal output keep their line breaks and scroll inside the pane (DEC-06, DEC-41). */
 function CodeBlock({ block }: RendererProps<'code'>) {
-  return <pre class={`Code Code--${block.variant}`} data-lang={block.lang} {...blockAttributes(block)}>
+  return <pre class={`Code Code--${block.variant} Blocks__scroll`} data-lang={block.lang} {...blockAttributes(block)}
+    role="region" tabIndex={0} aria-label={text.blockCode}>
     <code class="Code__text" {...runProps(block.text)} />
   </pre>;
 }
 
 /**
  * A log: one row per line, the row number in a gutter on the left. The number is drawn by CSS from `data-n`, so it
- * is never selected, copied or counted, and it sits on the first visual line however the text wraps (DEC-41).
+ * is never selected, copied or counted. All rows scroll together below the caption (DEC-41).
  */
 function LogBlock({ block, context }: RendererProps<'log'>) {
   const captionId = block.caption ? elementId(context, block, 'caption') : undefined;
   const gutter = { '--blocks-digits': String(block.digits) } satisfies CSSProperties;
   return <figure class="Log" {...blockAttributes(block)}>
     <Caption runs={block.caption} id={captionId} />
-    <div class="Log__rows" role="list" style={gutter} aria-labelledby={captionId} aria-label={captionId ? undefined : text.blockLog}>
+    <div class="Log__rows Blocks__scroll" role="list" tabIndex={0} style={gutter} aria-labelledby={captionId} aria-label={captionId ? undefined : text.blockLog}>
       {block.rows.map((row) => <div class="Log__row" role="listitem" key={row.text.start}>
         <span class="Log__n" data-n={row.n} />
         <code class="Log__text" {...runProps(row.text)} />
@@ -86,7 +87,7 @@ function TableBlock({ block, context }: RendererProps<'table'>) {
   const gutter = { '--blocks-digits': String(block.digits) } satisfies CSSProperties;
   return <figure class="Table" {...blockAttributes(block)}>
     <Caption runs={block.caption} id={captionId} />
-    <div class="Table__scroll" role="region" tabIndex={0} aria-labelledby={captionId} aria-label={captionId ? undefined : text.blockTable}>
+    <div class="Table__scroll Blocks__scroll" role="region" tabIndex={0} aria-labelledby={captionId} aria-label={captionId ? undefined : text.blockTable}>
       <table class={`Table__table${block.numbered ? ' Table__table--numbered' : ''}`} style={gutter} aria-labelledby={captionId}>
         <thead><tr>
           {block.numbered ? <th class="Table__n" scope={COLUMN_HEADER} aria-label={text.blockRowNumber} /> : null}

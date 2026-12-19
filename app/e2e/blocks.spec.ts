@@ -94,11 +94,12 @@ const readScopes = (page: Page) => page.evaluate(() => Array.from(document.query
 
 /**
  * The overflow check on every block: each block lies inside its scope, each scope inside its column, nothing inside a
- * block reaches past the block's edges unless it is inside a table's own scroll box, and no block is wider inside
- * than out. Returns the number of blocks checked and every problem found.
+ * block reaches past the block's edges except within the scrollable area of a wide block (DEC-41).
+ * Returns the number of blocks checked and every problem found.
  */
 const overflowReport = (page: Page) => page.locator('#pane').evaluate(pane => {
   const problems: string[] = [];
+  const wide = '.Table__scroll, .Log__rows, pre.Code';
   let blocks = 0, elements = 0;
   const describe = (element: Element) => `${element.closest('[data-apcy-scope]')?.getAttribute('data-apcy-scope')} block ${element.closest('[data-apcy-block]')?.getAttribute('data-apcy-block')} <${element.tagName.toLowerCase()} class="${element.getAttribute('class') ?? ''}">`;
   for (const block of Array.from(pane.querySelectorAll('[data-apcy-block]'))) {
@@ -109,12 +110,16 @@ const overflowReport = (page: Page) => page.locator('#pane').evaluate(pane => {
     const scopeBox = root.getBoundingClientRect();
     if (scopeBox.left < column.left - 0.5 || scopeBox.right > column.right + 0.5) problems.push(`${describe(block)}: scope ${scopeBox.left}–${scopeBox.right} outside column ${column.left}–${column.right}`);
     if (box.left < scopeBox.left - 0.5 || box.right > scopeBox.right + 0.5) problems.push(`${describe(block)}: ${box.left}–${box.right} outside scope ${scopeBox.left}–${scopeBox.right}`);
-    if (block.scrollWidth > block.clientWidth + 1) problems.push(`${describe(block)}: scrollWidth ${block.scrollWidth} > clientWidth ${block.clientWidth}`);
-    for (const inner of Array.from(block.querySelectorAll('*'))) {
-      if (inner.closest('.Table__scroll') && !inner.classList.contains('Table__scroll')) continue; // clipped by the table's own scroll box
+    for (const inner of [block, ...block.querySelectorAll('*')]) {
       elements += 1;
+      if ((inner === block || inner.matches(wide)) && inner.scrollWidth > inner.clientWidth + 1 &&
+          !(inner.matches(wide) && getComputedStyle(inner).overflowX === 'auto'))
+        problems.push(`${describe(inner)}: scrollWidth ${inner.scrollWidth} > clientWidth ${inner.clientWidth}`);
+      const scroller = inner.parentElement?.closest(wide);
+      const left = scroller ? scroller.getBoundingClientRect().left + scroller.clientLeft - scroller.scrollLeft : box.left;
+      const right = scroller ? left + scroller.scrollWidth : box.right;
       const rect = inner.getBoundingClientRect();
-      if (rect.width && (rect.left < box.left - 0.5 || rect.right > box.right + 0.5)) problems.push(`${describe(inner)}: ${rect.left}–${rect.right} outside block ${box.left}–${box.right}`);
+      if (rect.width && (rect.left < left - 0.5 || rect.right > right + 0.5)) problems.push(`${describe(inner)}: ${rect.left}–${rect.right} outside block ${left}–${right}`);
     }
   }
   return { blocks, elements, problems };
@@ -193,7 +198,7 @@ test.describe('content blocks', () => {
     });
   }
 
-  test('the narrow frame wraps everything too, and fx-mini renders cleanly at every width', { tag: ['@DEC-41', '@UI-SPLIT-08'] }, async ({ page, appUrl, shot }) => {
+  test('the narrow frame contains every block, and fx-mini renders cleanly at every width', { tag: ['@DEC-41', '@UI-SPLIT-08'] }, async ({ page, appUrl, shot }) => {
     const errors = collectErrors(page);
     for (const [content, width] of [['fx-full', 'narrow'], ['fx-mini', 'column'], ['fx-mini', 'half'], ['fx-mini', 'narrow']] as const) {
       await openBlocks(page, appUrl, { viewport: LAPTOP, content, width });
@@ -209,7 +214,7 @@ test.describe('content blocks', () => {
   });
 
   for (const width of ['column', 'half'] as const) for (const viewport of [FULL, LAPTOP]) {
-    test(`a 200-character log line wraps with its row number on the first line, ${width} at ${viewport.width}×${viewport.height}`, { tag: ['@DEC-41', '@UI-FRQ-17', '@UI-QCOL-01', '@DEC-38'] }, async ({ page, appUrl, shot }) => {
+    test(`a 200-character log line scrolls with all row numbers pinned, ${width} at ${viewport.width}×${viewport.height}`, { tag: ['@DEC-41', '@UI-SPLIT-08', '@UI-FRQ-17', '@UI-QCOL-01', '@DEC-38'] }, async ({ page, appUrl, shot }) => {
       await openBlocks(page, appUrl, { viewport, width });
       const log = scope(page, 'fx-full--q5-stimulus');
       const row = log.locator('.Log__row').filter({ has: page.locator('.Log__n[data-n="2"]') });
@@ -217,7 +222,8 @@ test.describe('content blocks', () => {
       expect(await row.locator('.Log__text').textContent()).toHaveLength(200);
       if (width === 'column') await expectBox(card(page, 'fx-full--q5-stimulus'), 'UI-QCOL-01');
       else await checkRequirement('DEC-38', async () => expect((await measure(card(page, 'fx-full--q5-stimulus'))).width).toBeLessThan(664 + 0.5));
-      const rows = await log.locator('.Log__row').evaluateAll(all => all.map(element => {
+      const box = log.locator('.Log__rows');
+      const readRows = () => box.locator('.Log__row').evaluateAll(all => all.map(element => {
         const number = element.querySelector('.Log__n')!, text = element.querySelector('.Log__text')!;
         const style = (node: Element) => getComputedStyle(node);
         const contentTop = (node: Element) => node.getBoundingClientRect().top + parseFloat(style(node).paddingTop);
@@ -232,21 +238,36 @@ test.describe('content blocks', () => {
           n: number.getAttribute('data-n'), numberTop: contentTop(number), textTop: contentTop(text), numberPad: parseFloat(style(number).paddingTop),
           numberLine: parseFloat(style(number).lineHeight), textLine: parseFloat(style(text).lineHeight),
           lines: Math.round(contentHeight(text) / parseFloat(style(text).lineHeight)),
+          numberX: number.getBoundingClientRect().x, firstX: first.x, lastRight: last.right,
           firstTop: first.top, lastTop: last.top, numberFamily: style(number).fontFamily, select: style(number).userSelect || style(number).webkitUserSelect,
         };
       }));
+      const before = await readRows();
+      const travel = await box.evaluate(element => { element.scrollLeft = element.scrollWidth; return element.scrollLeft; });
+      const rows = await readRows();
+      const long = rows.find(measured => measured.n === '2')!;
+      await checkRequirement('UI-SPLIT-08', async () => {
+        expect(travel).toBeGreaterThan(0);
+        const bounds = await measure(box);
+        expect(long.lastRight).toBeLessThanOrEqual(bounds.x + bounds.width);
+        expect(long.lastRight).toBeGreaterThan(bounds.x + bounds.width / 2);
+        for (const [i, measured] of rows.entries()) {
+          expect(measured.numberX).toBeCloseTo(before[i].numberX, 0);
+          expect(before[i].firstX - measured.firstX).toBeCloseTo(travel, 0);
+          expect(measured.firstTop).toBeCloseTo(before[i].firstTop, 0);
+        }
+      });
       await checkRequirement('DEC-41', async () => {
         for (const measured of rows) {
+          expect(measured.lines).toBe(1);
+          expect(measured.lastTop).toBeCloseTo(measured.firstTop, 0);
           expect(Math.abs(measured.numberTop - measured.textTop), `row ${measured.n} number and text share a first line`).toBeLessThanOrEqual(0.5);
           expect(measured.numberLine).toBe(measured.textLine);
           expect(measured.firstTop - measured.textTop, `row ${measured.n} first glyph on the first line`).toBeLessThan(measured.textLine);
           expect(measured.numberFamily).toMatch(/^"?Roboto Mono"?,/);
           expect(measured.select).toBe('none');
         }
-        const long = rows.find(measured => measured.n === '2')!;
-        expect(long.lines, 'the 200-character row wraps').toBeGreaterThanOrEqual(2);
-        expect(long.lastTop, 'its last glyph is on a later line').toBeGreaterThan(long.firstTop + long.textLine / 2);
-        // Pixels: the gutter of row 2 holds its number in the first line band only, so it is not repeated or centred.
+        // Pixels: the gutter still paints row 2's number above the scrolled text.
         const gutter = row.locator('.Log__n');
         const image = decodePng(readFileSync(await shot(`log-200-gutter-row2-${width}-${viewport.width}x${viewport.height}`, gutter)));
         // Derive the scale from the captured gutter and its layout height.
@@ -259,7 +280,7 @@ test.describe('content blocks', () => {
       });
       await checkRequirement('UI-FRQ-17', async () => expect(await log.locator('.Log__n').count()).toBe(packageOf('fx-full').section1.questions[4].stimulus.blocks[0].rows.length));
       await expectNoHorizontalOverflow(page);
-      await shot(`log-200-wrap-${width}-${viewport.width}x${viewport.height}`, card(page, 'fx-full--q5-stimulus'));
+      await shot(`log-200-scrolled-${width}-${viewport.width}x${viewport.height}`, card(page, 'fx-full--q5-stimulus'));
     });
   }
 
@@ -297,6 +318,20 @@ test.describe('content blocks', () => {
       expect(scrolled, 'at least the narrow frame makes both tables scroll').toBeGreaterThanOrEqual(2);
     });
   }
+
+  test('wide code scrolls by keyboard inside a narrow pane', { tag: ['@DEC-41', '@UI-SPLIT-08'] }, async ({ page, appUrl }) => {
+    await openBlocks(page, appUrl, { viewport: LAPTOP, width: 'narrow' });
+    const block = scope(page, 'fx-full--q45-stem').locator('pre.Code');
+    await checkRequirement('DEC-41', async () => {
+      await expect(block).toHaveAttribute('tabindex', '0');
+      const code = block.locator('code');
+      const before = await measure(code);
+      await block.press('ArrowRight');
+      await expect.poll(() => block.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+      expect((await measure(code)).x).toBeLessThan(before.x);
+    });
+    await checkRequirement('UI-SPLIT-08', () => expectNoHorizontalOverflow(page));
+  });
 
   test('inline code with spaces wraps inside an unpadded pane', async ({ page, appUrl }) => {
     await openBlocks(page, appUrl, { content: 'fx-mini' });
@@ -358,8 +393,8 @@ test.describe('content blocks', () => {
         expect(await css(table.locator('th.Table__head').first(), 'background-color')).toBe('rgb(238, 238, 238)');
         expect(await css(table.locator('td').first(), 'border-right-width')).toBe('1px');
         expect(await css(table.locator('tbody .Table__n').first(), 'position')).toBe('sticky');
-        expect(await css(page.locator('#pane pre.Code').first(), 'white-space')).toBe('pre-wrap');
-        expect(await css(page.locator('#pane .Log__text').first(), 'white-space')).toBe('pre-wrap');
+        expect(await css(page.locator('#pane pre.Code').first(), 'white-space')).toBe('pre');
+        expect(await css(page.locator('#pane .Log__text').first(), 'white-space')).toBe('pre');
       });
       await shot(`type-roles-${viewport.width}x${viewport.height}`, card(page, 'fx-full--q35-stem'));
       // Inline code chips: fx-mini's first stem holds one inside reading text.

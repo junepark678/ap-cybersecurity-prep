@@ -5,6 +5,7 @@ ambiguous or unreadable option is silently ignored."""
 from __future__ import annotations
 
 import hashlib
+from itertools import permutations
 from typing import Any
 
 import pytest
@@ -246,6 +247,81 @@ def test_parse_key_ref_reads_one_key_or_refuses() -> None:
     ):
         with pytest.raises(ky.KeyFlowError, match="more than one key"):
             ky.parse_key_ref(text)
+
+
+def note(sender: str = "Alice", receiver: str = "Bob") -> str:
+    return (
+        "Alice West and Bob North have separate key pairs. Each keeps the private key secret. "
+        f"{sender} sends a confidential lab note to {receiver}. "
+        f"Which key should {sender} use to encrypt the note, and why?"
+    )
+
+
+REASONS = [
+    "Alice's public key, because Bob's private key can decrypt the note.",
+    "Bob’s public key, because Bob’s private key can decrypt the note.",
+    "Bob's public key, because Alice's private key can decrypt the note.",
+    "Alice's public key, because Alice's private key can decrypt the note.",
+]
+
+
+@pytest.mark.parametrize("stem,answer", [(note(), REASONS[1]), (note("Bob", "Alice"), REASONS[3])])
+def test_encryption_reason_follows_the_recipient_and_rejects_stale_keys(
+    stem: str, answer: str
+) -> None:
+    for order in permutations(REASONS):
+        item = make(stem, list(order))
+        for letter, option in zip("ABCD", order, strict=True):
+            message = finding("keys.which-key", item, letter)
+            if option == answer:
+                assert message is None
+            else:
+                assert "wrong key letter" in (message or "")
+
+
+@pytest.mark.parametrize(
+    "wrong",
+    [REASONS[2], REASONS[1].replace("private", "public"), REASONS[1].replace("public", "private")],
+)
+def test_both_key_kinds_and_owners_must_match(wrong: str) -> None:
+    options = REASONS.copy()
+    options[1] = wrong
+    assert "no option satisfies" in (finding("keys.which-key", make(note(), options), "B") or "")
+
+
+def test_duplicate_correct_explanations_are_not_unique() -> None:
+    options = REASONS.copy()
+    options[2] = REASONS[1].replace("’", "'")
+    assert "not unique" in (finding("keys.which-key", make(note(), options), "B") or "")
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        "Alice's public key",
+        REASONS[0].replace("can decrypt", "cannot decrypt"),
+        REASONS[0] + " Or use Bob's public key.",
+    ],
+)
+def test_incomplete_or_unreadable_decryption_reason_is_a_finding(broken: str) -> None:
+    item = make(note(), [broken, *REASONS[1:]])
+    with pytest.raises(ky.KeyFlowError, match="option A"):
+        run("keys.which-key", item)
+
+
+@pytest.mark.parametrize(
+    "stem",
+    [
+        note("Bob", "Bob"),
+        note("Alice", "Carol"),
+        note().replace("should Alice", "should Bob"),
+        note().replace("keeps the private key secret", "shares the private key"),
+        note().replace(", and why", ""),
+    ],
+)
+def test_decryption_reasons_require_a_matching_flow_and_question(stem: str) -> None:
+    with pytest.raises(ky.KeyFlowError):
+        run("keys.which-key", make(stem, REASONS))
 
 
 # ---------------------------------------------------------------------------

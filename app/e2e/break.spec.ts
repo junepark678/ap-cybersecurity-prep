@@ -149,6 +149,18 @@ async function expectSectionIIFrom(page: Page, start: number, skipped: boolean) 
   expect(saved.attempt!.sections.I.status).toBe('ended');
 }
 
+/** Both S6 controls must go straight to an editable part A without advancing the paused clock. */
+async function enterSectionII(page: Page, control: 'skip' | 'resume', start: number) {
+  const u = ui(page);
+  await checkRequirement('R17', async () => {
+    await u[control].click();
+    await checkRequirement('UI-BRK-08', () => expectSectionIIFrom(page, start, control === 'skip'));
+    await expect(page.locator('.Workspace #part-A-box')).toBeEditable();
+    await expect(u.timer).toHaveText(II_FULL);
+    expect(await pageNow(page)).toBe(start);
+  });
+}
+
 /** The break screen against UI-BRK-01 to UI-BRK-04 and the measured countdown box, at the reference viewport. */
 async function expectBreakLayout(page: Page) {
   const u = ui(page);
@@ -295,7 +307,7 @@ test.describe('Section I ends', () => {
   });
 
   test('by default review Next opens the early-end dialog; End Section stays disabled until the box is ticked', {
-    tag: ['@DEC-25', '@UI-DEV-02', '@UI-FLOW-15', '@UI-DLG-02', '@UI-DLG-03', '@UI-DLG-04', '@UI-DLG-05', '@UI-DLG-06', '@UI-DLG-07', '@UI-DLG-08', '@UI-DLG-09', '@UI-DLG-12', '@UI-DLG-14', '@UI-FLOW-06', '@UI-FLOW-16', '@UI-BRK-07', '@UI-BRK-08', '@UI-FLOW-17', '@UI-DEV-01'],
+    tag: ['@DEC-25', '@R10', '@UI-DEV-02', '@UI-FLOW-15', '@UI-DLG-02', '@UI-DLG-03', '@UI-DLG-04', '@UI-DLG-05', '@UI-DLG-06', '@UI-DLG-07', '@UI-DLG-08', '@UI-DLG-09', '@UI-DLG-12', '@UI-DLG-14', '@UI-FLOW-06', '@UI-FLOW-16', '@UI-BRK-07', '@UI-BRK-08', '@UI-FLOW-17', '@UI-DEV-01', '@R17'],
   }, async ({ page, appUrl, shot }) => {
     const u = await openAt(page, appUrl, record('review'), EPOCH, EPOCH + 4_000);
     await expect(u.review).toBeVisible();
@@ -369,23 +381,34 @@ test.describe('Section I ends', () => {
       expect(saved.attempt!.sections.I.status).toBe('running');
     });
 
-    await checkRequirement('UI-DLG-14', async () => {
-      await page.keyboard.press('Space');
-      await expect(u.checkbox).toBeChecked();
-      await expect(u.endSection).not.toHaveAttribute('aria-disabled', /.*/);
+    await checkRequirement('R10', async () => {
+      await expect(u.dialog).toBeVisible();
+      await expect(u.checkbox).not.toBeChecked();
+      await expect(u.endSection).toBeDisabled();
+      await checkRequirement('UI-DLG-14', async () => {
+        await page.keyboard.press('Space');
+        await expect(u.checkbox).toBeChecked();
+        await expect(u.endSection).not.toHaveAttribute('aria-disabled', /.*/);
+      });
+      await expect(u.endSection).toBeEnabled();
+      expect((await storedRecord(page, ID))!.phase).toEqual({ kind: 'review', section: 'I' });
     });
     await shot('early-end-dialog-checked', 'viewport');
 
     // Confirming ends Section I at this instant and opens the break at its full length, Skip Break already present.
     const ended = await pageNow(page);
-    await u.endSection.click();
-    await checkRequirement('UI-FLOW-15', async () => {
-      await expect(u.dialog).toHaveCount(0);
-      await expect(u.screen).toBeVisible();
-      await flush(page, 0);
-      const saved = (await storedRecord(page, ID))!;
-      expect(saved.phase).toEqual({ kind: 'break', ended: false });
-      expect(saved.attempt!.sections.I).toMatchObject({ status: 'ended', endedBy: 'student' });
+    await checkRequirement('UI-DEV-02', async () => {
+      expect((await storedRecord(page, ID))!.attempt!.options.allowEarlyEnd).toBe(true);
+      await expect(u.checkbox).toBeChecked();
+      await u.endSection.click();
+      await checkRequirement('UI-FLOW-15', async () => {
+        await expect(u.dialog).toHaveCount(0);
+        await expect(u.screen).toBeVisible();
+        await flush(page, 0);
+        const saved = (await storedRecord(page, ID))!;
+        expect(saved.phase).toEqual({ kind: 'break', ended: false });
+        expect(saved.attempt!.sections.I).toMatchObject({ status: 'ended', endedBy: 'student' });
+      });
     });
     await checkRequirement('UI-FLOW-06', async () => {
       await expect(u.digits).toHaveText('10:00');
@@ -402,13 +425,15 @@ test.describe('Section I ends', () => {
     await shot('break-start-skip', 'viewport');
 
     // One press at the first instant: Section II at part A at once, with its full time and no screen between.
-    await u.skip.click();
-    await checkRequirement('UI-BRK-08', () => expectSectionIIFrom(page, ended, true));
+    await checkRequirement('UI-DEV-01', async () => {
+      await expect(u.digits).toHaveText('10:00');
+      await enterSectionII(page, 'skip', ended);
+      await expect(u.title).toHaveText(text.sectionII);
+    });
     await checkRequirement('UI-FLOW-17', async () => {
       await expect(u.timer).toHaveText(II_FULL);
       await expect(page.locator('[role="dialog"]')).toHaveCount(0);
     });
-    await checkRequirement('UI-DEV-01', () => expect(u.title).toHaveText(text.sectionII));
     await shot('section-ii-after-skip', 'viewport');
   });
 
@@ -484,7 +509,7 @@ test.describe('Section I ends', () => {
 
 test.describe('the break', () => {
   test('at 0:00 Resume Testing Now replaces Skip Break, and Section II waits until it is pressed', {
-    tag: ['@UI-BRK-05', '@UI-BRK-09', '@UI-FLOW-07', '@UI-UBK-12', '@DEC-26', '@UI-BRK-08'],
+    tag: ['@UI-BRK-05', '@UI-BRK-09', '@UI-FLOW-07', '@UI-UBK-12', '@DEC-26', '@UI-BRK-08', '@R17'],
   }, async ({ page, appUrl, shot }) => {
     const u = await openAt(page, appUrl, record('break'), EPOCH, EPOCH + 4_000);
     await expect(u.digits).toHaveText('9:56');
@@ -516,9 +541,7 @@ test.describe('the break', () => {
     await page.mouse.move(FLOW.width - 4, 4);
     await shot('break-ended-resume', 'viewport');
     const pressed = await pageNow(page);
-    await u.resume.click();
-    await checkRequirement('UI-BRK-08', () => expectSectionIIFrom(page, pressed, false));
-    await expect(u.timer).toHaveText(II_FULL);
+    await enterSectionII(page, 'resume', pressed);
   });
 
   test('pressing Skip twice starts Section II once, with the full section time', { tag: ['@DEC-26', '@UI-BRK-07'] }, async ({ page, appUrl }) => {

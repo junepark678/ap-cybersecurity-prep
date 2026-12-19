@@ -170,7 +170,7 @@ test.describe('response editor', () => {
     });
   }
 
-  test('each toolbar function works by click and by its shortcut', { tag: ['@UI-KEY-14', '@UI-KEY-15', '@UI-KEY-16', '@UI-KEY-17', '@UI-KEY-18', '@DEC-62', '@DEC-63', '@UI-FRQ-04'] },
+  test('each toolbar function works by click and by its shortcut', { tag: ['@UI-KEY-14', '@UI-KEY-15', '@UI-KEY-16', '@UI-KEY-17', '@UI-KEY-18', '@UI-KEY-21', '@DEC-62', '@DEC-63', '@UI-FRQ-04'] },
     async ({ page, appUrl, context, browserName }) => {
       if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
       await openLab(page, appUrl);
@@ -265,8 +265,8 @@ test.describe('response editor', () => {
         for (const type of ['copy', 'cut', 'paste'] as const) document.addEventListener(type, () => { counts[type] += 1; }, true);
       });
       const clipboardEvents = () => page.evaluate(() => ({ ...(window as unknown as { __clipboardEvents: Record<string, number> }).__clipboardEvents }));
-      for (const via of ['shortcut', 'click'] as const) {
-        await checkRequirement('DEC-63', async () => {
+      const checkClipboard = (via: 'shortcut' | 'click') =>
+        checkRequirement('DEC-63', async () => {
           await reset();
           await page.keyboard.type('alpha');
           await page.keyboard.press('Shift+Home');
@@ -298,7 +298,8 @@ test.describe('response editor', () => {
             expect((await clipboardEvents()).cut - beforeCut.cut, 'one cut event by click').toBe(1);
           }
         });
-      }
+      await checkRequirement('UI-KEY-21', () => checkClipboard('shortcut'));
+      await checkClipboard('click');
     });
 
   test('the DEC-64 fallback sequences reach the same functions', { tag: ['@DEC-64'] }, async ({ page, appUrl }) => {
@@ -364,6 +365,65 @@ test.describe('response editor', () => {
       await expect(tool(page, 'redo')).toHaveAttribute('aria-disabled', 'true');
     });
   });
+
+  test('cutting and pasting a whole answer keeps the first indent, spaces and marks',
+    { tag: ['@DEC-63', '@DEC-57', '@DEC-58'] }, async ({ page, appUrl, context, browserName }) => {
+      if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+      await openLab(page, appUrl);
+      const writing = box(page);
+      await writing.click();
+      await page.keyboard.type('A  B');
+      await tool(page, 'indent').click();
+      const expected: Paragraph[] = [{ indent: 1, runs: [{ text: 'A  B', marks: [] }] }];
+      const empty = [{ indent: 0, runs: [] }];
+      const roundTrip = async (via: 'keyboard' | 'toolbar') => {
+        expect(await readRuns(writing)).toEqual(expected);
+        await page.keyboard.press('Control+a');
+        await page.keyboard.press('Control+x');
+        await expect.poll(() => readRuns(stored(page))).toEqual(empty);
+        if (via === 'toolbar') await tool(page, 'paste').click();
+        else await page.keyboard.press('Control+v');
+        await expect.poll(() => readRuns(stored(page))).toEqual(expected);
+        // Even back-to-back, Cut and Paste must form separate history steps.
+        for (const key of ['Control+z', 'Control+y']) {
+          await page.keyboard.press(key);
+          await expect.poll(() => readRuns(stored(page))).toEqual(empty);
+          await page.keyboard.press(key);
+          await expect.poll(() => readRuns(stored(page))).toEqual(expected);
+        }
+      };
+      await checkRequirement('DEC-63', () => roundTrip('keyboard'));
+      await page.keyboard.press('Enter');
+      await tool(page, 'indent').click();
+      await tool(page, 'bold').click();
+      await page.keyboard.type('C   D');
+      expected.push({ indent: 2, runs: [{ text: 'C   D', marks: ['bold'] }] });
+      // Playwright WebKit refuses asynchronous clipboard access, as covered by the toolbar test.
+      await checkRequirement('DEC-57', () => roundTrip(browserName === 'chromium' ? 'toolbar' : 'keyboard'));
+      await checkRequirement('DEC-58', async () => {
+        await expect.poll(async () => (await storedRecord(page)).attempt.responses.A.paragraphs).toEqual(expected);
+        await page.reload();
+        await expect(writing).toBeVisible();
+        expect(await readRuns(writing)).toEqual(expected);
+      });
+    });
+
+  test('pasting into a paragraph keeps the surrounding text and destination indent',
+    { tag: ['@DEC-63'] }, async ({ page, appUrl }) => {
+      await openLab(page, appUrl);
+      const writing = box(page);
+      await writing.click();
+      await page.keyboard.type('AXZ');
+      await tool(page, 'indent').click();
+      await page.keyboard.press('ArrowLeft');
+      await page.keyboard.press('Shift+ArrowLeft');
+      await checkRequirement('DEC-63', async () => {
+        await scriptedPaste(writing, { 'text/html': '<p data-indent="3" data-pm-slice="0 0 []"><b>B  C</b></p>' });
+        await expect.poll(() => readRuns(stored(page))).toEqual([{ indent: 1, runs: [
+          { text: 'A', marks: [] }, { text: 'B  C', marks: ['bold'] }, { text: 'Z', marks: [] }
+        ] }]);
+      });
+    });
 
   test('pasting formatted content keeps only text, the allowed marks and paragraphs', { tag: ['@DEC-63', '@DEC-57'] }, async ({ page, appUrl, context, browserName }) => {
     // Formatting as another page puts it on the clipboard: headings, colours, fonts, links, an image, a list, a table.

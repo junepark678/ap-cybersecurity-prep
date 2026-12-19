@@ -77,7 +77,7 @@ async function selectOffsets(page: Page, id: string, start: number, end: number)
   await expect(page.locator('#selection-readout')).toHaveAttribute('data-end', String(end));
 }
 
-test('mouse selection across log rows survives rewrap and a remount at 200% zoom', {
+test('mouse selection across log rows survives sideways scrolling and a remount at 200% zoom', {
   tag: ['@DEC-02', '@DEC-41', '@DEC-51', '@UI-SPLIT-09', '@UI-ANN-20', '@UI-ANN-23'],
 }, async ({ page, appUrl, shot }) => {
   await open(page, appUrl);
@@ -115,10 +115,13 @@ test('mouse selection across log rows survives rewrap and a remount at 200% zoom
   const height = (await longRow.boundingBox())!.height;
   await page.locator('#width-toggle [data-value="narrow"]').click();
   await checkRequirement('DEC-51', async () => {
-    expect((await longRow.boundingBox())!.height).toBeGreaterThan(height);
+    const box = log.locator('.Log__rows');
+    expect(await box.evaluate(node => { node.scrollLeft = node.scrollWidth; return node.scrollLeft; })).toBeGreaterThan(0);
+    expect((await longRow.boundingBox())!.height).toBe(height);
+    await expect(log.locator('.Log__n mark')).toHaveCount(0);
     expect(await painted(log)).toBe(expected);
   });
-  await shot('log-narrow', longRow);
+  await shot('log-narrow', log);
   await page.setViewportSize(zoomed);
   await page.locator('#width-toggle [data-value="column"]').click();
   await switchExam(page, 'fx-mini');

@@ -15,38 +15,38 @@ stimulus:
   ref: exam-1-s04
 stem:
 - type: paragraph
-  text: What explains how the attempted removal in the delivery report was detected and interrupted?
+  text: Which sequence could explain the intervention described in the delivery report?
 options:
   A:
   - type: paragraph
-    text: A guard recognized a suspicious act and stepped in at once.
+    text: A nearby guard saw the attempt and challenged the visitor.
   B:
   - type: paragraph
-    text: A motion sensor distinguished the wrapped volume from a visitor.
+    text: A motion sensor alerted a guard who intercepted the visitor.
   C:
   - type: paragraph
-    text: A later review of recorded images revealed the missing volume.
+    text: A camera operator saw the attempt and directed a guard to the visitor.
   D:
   - type: paragraph
-    text: A check of entry records revealed what the visitor was carrying.
+    text: The archivist saw the attempt on arrival and called a guard over.
 key: A
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The person on patrol saw the lifting and acted before the volume left.
-  B: The report describes a person observing the handling, with no sensor identification.
-  C: The volume was stopped during the event, before a later review could help.
-  D: An entry record would describe access and would not show the object being carried.
+  A: A guard at the scene could see the attempt directly and act at 10:12.
+  B: The first motion alert at 10:14 came two minutes after the intervention.
+  C: The attempt took place outside the camera’s field of view.
+  D: The archivist arrived at 10:14, after the visitor had been stopped.
 misconception_tags:
-- movement-as-intent
-- later-footage-as-response
-- credential-as-observation
+- later-alert-as-trigger
+- assumes-camera-coverage
+- late-arrival-as-witness
 explanation:
 - type: paragraph
-  text: The guard saw the visitor lifting the volume and could act immediately. Movement alone
-    would not identify the object, and entry records would not show what the visitor held. A
-    review after the delivery would come too late to explain the intervention.
+  text: A guard nearby could see the visitor hiding the volume and respond immediately.
+    The camera missed the attempt. The motion alert and the archivist’s arrival both came
+    at 10:14, two minutes too late to prompt the intervention.
 difficulty: easy
 est_seconds: 38
 calibration_anchor: none

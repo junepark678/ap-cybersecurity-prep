@@ -27,24 +27,24 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Displaying routes and showing the time"
+      text: "Sending radio calls and issuing tickets"
   B:
     - type: paragraph
       text: "Showing the time and sending radio calls"
   C:
     - type: paragraph
-      text: "Sending radio calls and issuing tickets"
+      text: "Displaying routes and showing the time"
   D:
     - type: paragraph
       text: "Issuing tickets and displaying routes"
-key: A
+key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The display and clock both draw their power through the disconnected strip."
+  A: "The radio and ticket terminal each receive power without the strip."
   B: "The clock loses power, but the radio has its own branch from the west panel."
-  C: "The radio and ticket terminal each receive power without the strip."
+  C: "The display and clock both draw their power through the disconnected strip."
   D: "The route display loses power, but the ticket terminal runs from the east panel."
 misconception_tags:
   - upstream-outage

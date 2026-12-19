@@ -20,24 +20,59 @@ function ringShown(element: Element): boolean {
  * A pointer focus moves only the frame, and leaves a pane alone under the pointer. Above the floor the frame does not
  * scroll.
  */
-function revealFocus(event: FocusEvent) {
-  const frame = event.currentTarget as HTMLElement;
-  if (!(event.target instanceof Element)) return;
-  if (ringShown(event.target)) { revealWithRing(event.target, frame); return; }
+function revealFocus(frame: HTMLElement, target: Element) {
+  if (ringShown(target)) { revealWithRing(target, frame); return; }
   if (frame.scrollWidth <= frame.clientWidth && frame.scrollHeight <= frame.clientHeight) return;
-  revealIn(frame, event.target.getBoundingClientRect());
+  revealIn(frame, target.getBoundingClientRect());
+}
+
+function onFocusIn(event: FocusEvent) {
+  if (event.target instanceof Element) revealFocus(event.currentTarget as HTMLElement, event.target);
 }
 
 /**
- * When the window changes size (the host zooms in, DEC-02, or the window shrinks below the floor), the control that
- * has keyboard focus is brought back into view with its ring, as if it had just taken focus. A ref callback, the same
- * function on every render, so the frame stays free of hooks and state; its cleanup ends the observer with the frame.
+ * Attach once when the notice opens (including on restore), before the line reader measures the panes.
+ * Reserve the live region's height including both gaps. Only follow focus that was already in view, since
+ * the student may have scrolled away from the response to read another part.
+ */
+function reserveNotice(body: HTMLDivElement | null) {
+  const live = body?.querySelector<HTMLElement>('.Timer__live');
+  if (!body || !live) return undefined;
+  const focused = body.ownerDocument.activeElement;
+  const pane = focused?.closest<HTMLElement>('.SplitPanes__scroll, .ExamFrame__content');
+  const selection = body.ownerDocument.getSelection();
+  const range = focused?.matches('[contenteditable="true"]') && selection?.rangeCount && focused.contains(selection.focusNode)
+    ? selection.getRangeAt(0).cloneRange() : null;
+  const view = pane?.getBoundingClientRect();
+  const target = (range ?? focused)?.getBoundingClientRect();
+  body.style.setProperty('--timer-notice-space', `${live.offsetHeight}px`);
+  if (focused && pane && body.contains(pane) && view && target && target.top < view.bottom && target.bottom > view.top) {
+    if (range && target.height) {
+      // For a selection longer than the pane, keep its moving end visible without changing the actual selection.
+      if (target.height > pane.clientHeight && selection?.focusNode) {
+        range.setStart(selection.focusNode, selection.focusOffset);
+        range.collapse(true);
+      }
+      revealIn(pane, range.getBoundingClientRect(), { x: false, y: true });
+    } else if (ringShown(focused)) revealWithRing(focused, body);
+  }
+  return () => { body.style.removeProperty('--timer-notice-space'); };
+}
+
+/**
+ * Host zoom can leave a clicked button focused without a ring. Apply the same scroll rules as on focusin
+ * to the current control on each resize, without changing focus. The ref cleanup ends the observer with the frame.
  */
 function watchResize(frame: HTMLDivElement | null): (() => void) | undefined {
   if (!frame || typeof ResizeObserver === 'undefined') return undefined;
   const observer = new ResizeObserver(() => {
     const focused = document.activeElement;
-    if (focused && focused !== frame && frame.contains(focused) && ringShown(focused)) revealWithRing(focused, frame);
+    if (!focused || focused === frame || !frame.contains(focused)) return;
+    const { scrollLeft, scrollTop } = frame;
+    revealFocus(frame, focused);
+    // At fractional native zoom WebKitGTK can move less than the requested whole CSS pixels.
+    // Check the resulting bounds once so a fraction of the ring isn't left behind a scrollbar.
+    if (frame.scrollLeft !== scrollLeft || frame.scrollTop !== scrollTop) revealFocus(frame, focused);
   });
   observer.observe(frame);
   return () => observer.disconnect();
@@ -133,12 +168,12 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
     } : undefined,
   });
   const content = blocked(directionsOpen || modalOpen || (navigatorOpen && model.section === 'II'));
-  return <div class={sheetOpen ? 'ExamFrame ExamFrame--sheet' : 'ExamFrame'} ref={watchResize} data-section={model.section} onFocusIn={revealFocus}>
+  return <div class={sheetOpen ? 'ExamFrame ExamFrame--sheet' : 'ExamFrame'} ref={watchResize} data-section={model.section} onFocusIn={onFocusIn}>
     {onDismissWindowNotice && <div {...blocked(modalOpen)} class="ExamFrame__notice">
       {text.smallWindow}
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>
     </div>}
-    <div class="ExamFrame__body">
+    <div class="ExamFrame__body" ref={model.timer?.noticeOpen ? reserveNotice : undefined}>
     <header {...blocked(modalOpen)} class="ExamFrame__header" aria-label={text.examHeader} {...region('header')}>
       <div class="ExamFrame__head">
         <div class="ExamFrame__zone ExamFrame__zone--left">

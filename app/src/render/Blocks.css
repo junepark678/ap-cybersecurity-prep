@@ -1,8 +1,8 @@
 /*
  * Content blocks (#77). Reading face for prose (UI-TYPE-02, DEC-05), code face for code, terminal output and logs
- * (UI-TYPE-03, DEC-06), interface face for tables, captions and header names (DEC-41). Long lines wrap inside the
- * pane; only a table too wide for it scrolls, inside its own box. Row numbers are drawn from data-n by CSS, so they
- * are never selected, copied or counted as text (DEC-41).
+ * (UI-TYPE-03, DEC-06), interface face for tables, captions and header names (DEC-41). Prose wraps inside the pane.
+ * Wide tables, logs and code scroll inside their own boxes. CSS draws row numbers from data-n to keep them out of
+ * selections, copies and text offsets (DEC-41).
  */
 @layer components {
   .Blocks {
@@ -19,7 +19,7 @@
 
   /* Inline runs. */
   .Blocks__em { font-style: italic; }
-  /* DEC-48/49. Inset edges keep line boxes unchanged, including wrapped log rows. */
+  /* DEC-48/49. Inset edges keep line boxes unchanged. */
   .Blocks__mark {
     --mark-edge: var(--colour-highlight-yellow-edge);
     padding: 0;
@@ -64,33 +64,43 @@
     line-height: 20px;
   }
 
-  /* Code and terminal output: preformatted, wrapping at the pane edge. */
+  .Blocks__scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-wrap: normal;
+  }
+
+  /* Code and terminal output. */
   .Code {
     padding: var(--block-pad);
     background: var(--colour-chip);
     font-family: var(--font-code);
     font-size: var(--type-code);
     line-height: var(--line-code);
-    white-space: pre-wrap;
+    white-space: pre;
     tab-size: 4;
   }
   .Code--terminal { border-left: 3px solid var(--colour-ink); }
   .Code__text { font: inherit; }
 
-  /* Logs: a gutter of row numbers, then the row text; a wrapped row keeps its number on its first line. */
+  /* The shared track stretches even short rows to the longest line, so their sticky numbers never run out of row. */
   .Log__rows {
+    --log-gutter: calc(var(--blocks-digits, 1) * 1ch + var(--block-pad) + var(--gutter-gap));
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr);
+    scroll-padding-left: calc(var(--log-gutter) + var(--focus-width));
     border: 1px solid var(--colour-rule);
     font-family: var(--font-code);
     font-size: var(--type-code);
     line-height: var(--line-code);
   }
-  .Log__row {
-    display: grid;
-    grid-template-columns: calc(var(--blocks-digits, 1) * 1ch + var(--block-pad) + var(--gutter-gap)) minmax(0, 1fr);
-    align-items: start;
-  }
+  .Log__row { display: flex; }
   .Log__n {
-    align-self: stretch;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    flex: none;
+    width: var(--log-gutter);
     padding: 0 var(--gutter-gap) 0 var(--block-pad);
     background: var(--colour-chip);
     color: var(--colour-gutter);
@@ -100,16 +110,12 @@
     user-select: none;
   }
   .Log__n::before { content: attr(data-n); }
-  .Log__text { padding: 0 var(--block-pad) 0 var(--gutter-gap); font: inherit; white-space: pre-wrap; }
+  .Log__text { padding: 0 var(--block-pad) 0 var(--gutter-gap); font: inherit; white-space: pre; }
   .Log__row:first-child > * { padding-top: 6px; }
   .Log__row:last-child > * { padding-bottom: 6px; }
 
   /* Tables: a bordered grid with a styled header row; a wide table scrolls inside its own box. */
-  .Table__scroll {
-    max-width: 100%;
-    overflow-x: auto;
-    border: 1px solid var(--colour-rule);
-  }
+  .Table__scroll { border: 1px solid var(--colour-rule); }
   .Table__table {
     width: max-content;
     min-width: 100%;
