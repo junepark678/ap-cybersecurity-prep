@@ -122,6 +122,10 @@ export interface Curve {
 
 /** 0.618...: the golden ratio's smaller part, a fraction no whole number of oscillations lines up with. */
 const GOLDEN = (Math.sqrt(5) - 1) / 2;
+/** Halvings over which the step between the ends of a closing bracket must stay level to be a jump on a slope. */
+const LEVEL_HALVINGS = 6;
+/** Bracket widths outside it at which a jump on a slope must still be at its two levels: far enough that rounding noise, which repeats from one double to the next, has changed. */
+const LEVEL_REACH = [1, 2, 4, 16, 256, 4096, 65536] as const;
 /** 0.707...: with its complement, two more fractions that are neither dyadic nor the golden ones, for what the others cannot rule out. */
 const SQRT_HALF = Math.SQRT1_2;
 
@@ -409,7 +413,11 @@ export function* sampleFunction(
     const startWidth = b.x - a.x;
     /** The step is still about what it was when the search started, taking the bracket's narrowing into account: a pole or a jump. */
     const persists = (): boolean => Math.abs(high.y - low.y) > start * ((high.x - low.x) / startWidth) ** 0.2;
+    /** Both ends are under the root bar: the step alone cannot tell a small jump from the rounding noise of a root. */
+    const tiny = (): boolean => Math.max(Math.abs(low.y), Math.abs(high.y)) <= rootBar;
     let adjacent = false;
+    /** The step between the ends after each halving: a jump leaves it level, a root on a slope halves it each time. */
+    const steps: number[] = [];
     for (let probe = 0; probe < SAMPLING.rootProbes; probe += 1) {
       const width = high.x - low.x;
       // The bracket is closed once it is narrow enough and |f| at both ends is small: a steep root closes only at the ends' residual.
@@ -417,7 +425,7 @@ export function* sampleFunction(
       // After 14 halvings a continuous curve's step has shrunk with the bracket; one that is still as big six halvings
       // later is a jump or a pole, and need not be bisected to the end.
       if (probe === 14) settled = Math.abs(high.y - low.y);
-      if (probe === 20 && Math.abs(high.y - low.y) > 0.5 * settled && persists()) break;
+      if (probe === 20 && Math.abs(high.y - low.y) > 0.5 * settled && persists() && !tiny()) break;
       const x = low.x + width / 2;
       if (x === low.x || x === high.x) { adjacent = true; break; }
       const y = yield* evaluate(x);
@@ -425,6 +433,7 @@ export function* sampleFunction(
       const here = { x, y };
       if ((y < 0) === (low.y < 0)) low = here;
       else high = here;
+      steps.push(Math.abs(high.y - low.y));
     }
     const at = low.x + (high.x - low.x) / 2;
     const closed = (high.x - low.x <= target && Math.max(Math.abs(low.y), Math.abs(high.y)) <= rootBar) || adjacent;
@@ -432,9 +441,37 @@ export function* sampleFunction(
     // least as the fifth root of the bracket (a vertical tangent falls as the cube root).
     // The test is against the step the search started with: a bracket that closed in a few probes (adjacent doubles, in a deep
     // zoom) has no earlier step of its own to be compared with.
-    if (persists()) return { kind: 'break', low, high, at };
+    if (persists() && (!tiny() || (yield* twoLevels(a, b, low, high)))) return { kind: 'break', low, high, at };
+    // A step that fell from the start (a slope) and then stopped falling is a jump on a slope (x - 0.3 + 0.002 floor(x - 0.3)
+    // + 0.001: the slope gives the start step, the jump is what stays): a break, though it is smaller than the start-referenced
+    // test allows for. It must stay level (within a factor of two) over the last six halvings, be more than rounding leaves
+    // over near a zero (the touch allowance), and the values just outside the bracket must stay at its two levels (`twoLevels`):
+    // the rounding noise of a root (x^3 - 9x^2 + 27x - 27 near 3, whose terms are 81) can stay level for a few halvings, but wanders.
+    if (steps.length >= LEVEL_HALVINGS) {
+      const last = steps.slice(-LEVEL_HALVINGS);
+      const smallest = Math.min(...last);
+      if (smallest > SAMPLING.touchEpsilons * Number.EPSILON * Math.max(1, Math.abs(a.y), Math.abs(b.y)) && Math.max(...last) <= 2 * smallest && (yield* twoLevels(a, b, low, high, LEVEL_REACH))) return { kind: 'break', low, high, at };
+    }
     if (closed && Math.max(Math.abs(low.y), Math.abs(high.y)) <= rootBar) return { kind: 'root', x: Math.abs(low.y) <= Math.abs(high.y) ? low.x : high.x };
     return { kind: 'unresolved', low, high, at };
+  }
+
+  /**
+   * Whether a closed bracket whose ends are both under the root bar holds a jump: the step is more than rounding leaves over
+   * near a zero (the touch allowance), and the values just outside the bracket stay at its two levels. Rounding noise around a
+   * root (x^5 - 5x^4 + ... - 1 near 1) is under the allowance or wanders by as much as the step.
+   */
+  function* twoLevels(a: Point, b: Point, low: Point, high: Point, multiples: readonly number[] = [1, 2, 4]): Generator<void, boolean> {
+    const width = high.x - low.x;
+    const step = Math.abs(high.y - low.y);
+    if (step <= SAMPLING.touchEpsilons * Number.EPSILON * Math.max(1, Math.abs(a.y), Math.abs(b.y))) return false;
+    for (const k of multiples) {
+      const left = yield* evaluate(low.x - k * width);
+      const right = yield* evaluate(high.x + k * width);
+      if (left === undefined || right === undefined) return true;
+      if (Math.abs(left - low.y) > step / 4 || Math.abs(right - high.y) > step / 4) return false;
+    }
+    return true;
   }
 
   /** Whether a lone zero sample between values of opposite sign is a crossing: the values beside it must fall away to it. */
@@ -457,6 +494,7 @@ export function* sampleFunction(
     const fc = yield* evaluate(c);
     const fd = yield* evaluate(d);
     if (fc === undefined || fd === undefined) return undefined;
+    const seen: Point[] = [{ x: c, y: fc }, { x: d, y: fd }];
     let valueC = Math.abs(fc);
     let valueD = Math.abs(fd);
     let best: Point = valueC <= valueD ? { x: c, y: fc } : { x: d, y: fd };
@@ -468,6 +506,7 @@ export function* sampleFunction(
         c = b - ratio * (b - a);
         const y = yield* evaluate(c);
         if (y === undefined) return undefined;
+        seen.push({ x: c, y });
         valueC = Math.abs(y);
         if (valueC < Math.abs(best.y)) best = { x: c, y };
       } else {
@@ -475,10 +514,25 @@ export function* sampleFunction(
         d = a + ratio * (b - a);
         const y = yield* evaluate(d);
         if (y === undefined) return undefined;
+        seen.push({ x: d, y });
         valueD = Math.abs(y);
         if (valueD < Math.abs(best.y)) best = { x: d, y };
       }
       if (Math.abs(best.y) <= 0) break;
+    }
+    // A corner (3 |x - 9|) can sit exactly between the last two doubles the search reached, which tie: the double between them is
+    // the corner. When the two best samples tie to within the touch allowance and have a double between them, it is looked at.
+    if (best.y !== 0) {
+      let second: Point | undefined;
+      for (const point of seen) if (point.x !== best.x && (second === undefined || Math.abs(point.y) < Math.abs(second.y))) second = point;
+      if (second !== undefined) {
+        const allowance = SAMPLING.touchEpsilons * Number.EPSILON * Math.max(1, Math.abs(best.y), Math.abs(second.y));
+        const middle = best.x + (second.x - best.x) / 2;
+        if (Math.abs(Math.abs(second.y) - Math.abs(best.y)) <= allowance && middle !== best.x && middle !== second.x) {
+          const y = yield* evaluate(middle);
+          if (y !== undefined && Math.abs(y) < Math.abs(best.y)) best = { x: middle, y };
+        }
+      }
     }
     return best;
   }
