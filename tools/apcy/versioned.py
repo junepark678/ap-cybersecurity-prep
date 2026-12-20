@@ -19,6 +19,11 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSET_KINDS = ("questions", "answers", "route-keys")
 SCRIPT_PREFIX = "(function(r){r["
 SCRIPT_SUFFIX = ");})(self.APCY_DATA=self.APCY_DATA||{});\n"
+# ECMAScript WhiteSpace and LineTerminator, including every Unicode Zs code point.
+JS_TRIM_CHARS = (
+    "\u0009\u000b\u000c\u0020\u00a0\u1680\u2000\u2001\u2002\u2003\u2004"
+    "\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000\ufeff\u000a\u000d\u2028\u2029"
+)
 SUMMARY_FIELDS = ("id", "kind", "pretest", "subject")
 
 Diagnostic = tuple[str, str, str]
@@ -210,7 +215,13 @@ def _validate_semantics(plan: dict, profile: dict) -> list[Diagnostic]:
                     f"modules.{source['id']}.items",
                     "route source cannot contain typed or paper items",
                 )
-            if not 1 <= slot["rule"]["threshold"] <= sum(map(_scorable, source["items"])):
+            scorable = sum(map(_scorable, source["items"]))
+            expected_scorable = profile.get("route_scorable")
+            if expected_scorable is not None and scorable != expected_scorable.get(slot["source"]):
+                report(
+                    "route.scorable", f"{path}.source", "source scorable count differs from profile"
+                )
+            if not 1 <= slot["rule"]["threshold"] <= scorable:
                 report(
                     "route.threshold",
                     f"{path}.rule.threshold",
@@ -279,8 +290,17 @@ def _module_answers(source: Path, module: dict, profile: dict) -> dict:
         if _scorable(item):
             if (
                 key is None
-                or not key.strip(" \t\n\r\f\v")
-                or (item["kind"] == "choice" and (len(key) != 1 or key not in choice_keys))
+                or (
+                    item["kind"] == "choice"
+                    and (not isinstance(key, str) or len(key) != 1 or key not in choice_keys)
+                )
+                or (
+                    item["kind"] == "numeric"
+                    and any(
+                        not form or form != form.strip(JS_TRIM_CHARS)
+                        for form in ([key] if isinstance(key, str) else key)
+                    )
+                )
             ):
                 raise ValueError(f"keys.mismatch keys.{mid}.{iid}: missing or invalid key")
         elif key is not None:
@@ -297,6 +317,11 @@ def _package(source: Path) -> tuple[dict, dict]:
     except (LoadError, ValueError) as error:
         raise ValueError(f"profile.invalid profile: {error}") from error
     _require_valid(_validate_semantics(plan, profile))
+    rules = profile.get("route_rules")
+    if rules is not None:
+        routes = {slot["source"]: slot["rule"] for slot in plan["slots"] if slot["type"] == "route"}
+        if routes != rules:
+            raise ValueError("route.profile: plan routes must match profile rules")
     module_ids = {module["id"] for module in plan["modules"]}
     for path in sorted((source / "keys").glob("*.json")):
         if path.stem not in module_ids:

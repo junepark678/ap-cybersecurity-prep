@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -49,7 +50,7 @@ describe('compiled classic-script versioned packages', () => {
 
   beforeAll(() => {
     work = mkdtempSync(join(tmpdir(), 'apcy-versioned-'));
-    for (const form of ['fx-branch', 'fx-paper4']) {
+    for (const form of ['fx-branch', 'fx-paper4', 'fx-sat-routing']) {
       execFileSync('uv', ['run', '--offline', '--locked', 'apcy', 'compile-plan', `exams/fixtures/${form}`, '-o', join(work, form)], {
         cwd: repoRoot, stdio: 'pipe'
       });
@@ -60,11 +61,21 @@ describe('compiled classic-script versioned packages', () => {
     if (work) rmSync(work, { recursive: true, force: true });
   });
 
-  function fixture(form = 'fx-branch', change?: (file: string, envelope: Envelope) => void) {
-    const id = `cyber/1/${form}`;
+  function fixture(form = 'fx-branch', change?: (file: string, envelope: Envelope) => void,
+    reseal?: (manifest: Envelope['payload']) => void) {
+    const id = `${form === 'fx-sat-routing' ? 'sat' : 'cyber'}/1/${form}`;
     const directory = join(work, form);
     const metadata: Record<string, Envelope> = {};
     runInNewContext(readFileSync(join(directory, 'plan.js'), 'utf8'), { self: { APCY_DATA: metadata } });
+    const manifest = metadata[`${id}/plan`].payload;
+    if (reseal) {
+      reseal(manifest);
+      const { manifest_hash: _, ...body } = manifest;
+      const canonical = JSON.stringify(body, (_key, value: unknown) =>
+        value && typeof value === 'object' && !Array.isArray(value)
+          ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) : value);
+      manifest.manifest_hash = createHash('sha256').update(canonical).digest('hex');
+    }
     const entry: VersionedCatalogueEntry = {
       id, directory,
       hash: form === 'fx-branch' ? BRANCH_HASH : metadata[`${id}/plan`].exam_hash,
@@ -74,10 +85,35 @@ describe('compiled classic-script versioned packages', () => {
       runInNewContext(readFileSync(path, 'utf8'), { self: { APCY_DATA: registry } });
       const file = path.slice(directory.length + 1);
       const key = `${id}/${file.replace(/\.js$/, '')}`;
+      if (reseal && file === 'plan.js') (registry[key] as Envelope).payload = structuredClone(manifest);
       change?.(file, registry[key] as Envelope);
     });
     return { entry, environment, loader: createVersionedDataLoader(scriptSource(environment)) };
   }
+
+  it('rejects malformed listed keys with ECMAScript whitespace', async () => {
+    const cases: { character: string; whitespace: boolean }[] =
+      JSON.parse(readFileSync(join(repoRoot, 'tests/fixtures/plans/route-key-whitespace.json'), 'utf8'));
+    for (const { character, whitespace } of cases) {
+      for (const form of [character, `${character}1/2`, `1/2${character}`]) {
+        const { loader, entry } = fixture('fx-sat-routing', (file, envelope) => {
+          if (file === 'route-keys/m1.js') envelope.payload.keys['fx-sat-routing-m1-q01'] = [form];
+        });
+        const exam = await loader.open(entry);
+        // The fixture digest still covers the original bytes. Valid forms reach the digest check.
+        await expect(exam.routeKeys('m1')).rejects.toMatchObject({
+          code: whitespace ? 'route.keys-mismatch' : 'asset.hash'
+        });
+      }
+    }
+  });
+
+  it.each([['r1', 25], ['m1', 20]] as const)('rejects reduced scorable count for %s in a rehashed SAT manifest', async (mid, number) => {
+    const { loader, entry } = fixture('fx-sat-routing', undefined, manifest => {
+      manifest.plan.modules.find((module: { id: string }) => module.id === mid).items[number - 1].pretest = true;
+    });
+    await expect(loader.open(entry)).rejects.toMatchObject({ code: 'route.scorable' });
+  });
 
   it('opens metadata and loads only the requested route, question and answer files', async () => {
     const { loader, entry, environment } = fixture();
