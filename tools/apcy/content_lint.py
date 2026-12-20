@@ -410,7 +410,7 @@ def scenario_content(
         for path in guide_files(guides):
             try:
                 segments = list(guide_artifacts(path))
-            except (OSError, UnicodeError, yaml.YAMLError, ValueError) as exc:
+            except (LoadError, OSError, UnicodeError, yaml.YAMLError, ValueError) as exc:
                 errors.append(f"{posix(path, root)}: {exc}")
                 continue
             yield ContentFile("study", guides, "guide", path), segments

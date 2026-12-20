@@ -18,6 +18,7 @@ from typing import Any
 
 import yaml
 from yaml.constructor import ConstructorError
+from yaml.events import AliasEvent
 
 _BOOL = re.compile(r"^(?:true|false)$")
 _INT = re.compile(r"^-?(?:0|[1-9][0-9]*)$")
@@ -45,45 +46,80 @@ class LoadError(Exception):
         super().__init__(f"{where}: {message}")
 
 
-class StrictLoader(yaml.SafeLoader):
-    """SafeLoader with duplicate-key detection and conservative scalar typing."""
+class DiagnosticLoader(yaml.SafeLoader):
+    """SafeLoader with bounded aliases and source-aware constructor diagnostics."""
+
+    def __init__(self, stream: Any) -> None:
+        super().__init__(stream)
+        self.alias_edges: set[tuple[int, int]] = set()
+
+    def compose_node(self, parent: yaml.Node | None, index: Any) -> yaml.Node:
+        alias = self.check_event(AliasEvent)
+        node = super().compose_node(parent, index)
+        if alias and parent is not None:
+            self.alias_edges.add((id(parent), id(node)))
+        return node
+
+    def construct_object(self, node: yaml.Node, deep: bool = False) -> Any:
+        try:
+            return super().construct_object(node, deep=deep)
+        except _ConstructorFailure:
+            raise
+        except Exception as error:
+            frame = error.__traceback__
+            while frame is not None and frame.tb_next is not None:
+                frame = frame.tb_next
+            if frame is not None and frame.tb_frame.f_code.co_filename == __file__:
+                raise
+            raise _ConstructorFailure(node.start_mark, error) from error
 
     def get_single_data(self) -> Any:
         node = self.get_single_node()
         if node is None:
             return None
-        _check_expansion_limits(node)
+        _check_expansion_limits(node, self.alias_edges)
         return self.construct_document(node)
 
 
-def _check_expansion_limits(root: yaml.Node) -> None:
+class StrictLoader(DiagnosticLoader):
+    """Strict loader with duplicate-key detection and conservative scalar typing."""
+
+
+class _ConstructorFailure(Exception):
+    def __init__(self, mark: yaml.Mark, error: Exception) -> None:
+        self.mark = mark
+        self.error = error
+        super().__init__(str(error))
+
+
+def _check_expansion_limits(
+    root: yaml.Node, alias_edges: set[tuple[int, int]]
+) -> None:
     """Bound the fully expanded node walk before constructors allocate objects."""
-    seen: set[int] = set()
     active: set[int] = set()
-    stack: list[tuple[yaml.Node, int, bool]] = [(root, 0, False)]
+    stack: list[tuple[yaml.Node, int, bool, int | None]] = [(root, 0, False, None)]
     expanded = 0
     while stack:
-        node, alias_depth, leaving = stack.pop()
+        node, alias_depth, leaving, parent_id = stack.pop()
         identity = id(node)
         if leaving:
             active.remove(identity)
             continue
         if identity in active:
             _expansion_error(node, f"alias depth exceeds {MAX_ALIAS_DEPTH}")
-        alias_depth += int(identity in seen)
+        alias_depth += int(parent_id is not None and (parent_id, identity) in alias_edges)
         if alias_depth > MAX_ALIAS_DEPTH:
             _expansion_error(node, f"alias depth exceeds {MAX_ALIAS_DEPTH}")
         expanded += 1
         if expanded > MAX_EXPANDED_NODES:
             _expansion_error(node, f"expanded node count exceeds {MAX_EXPANDED_NODES}")
-        seen.add(identity)
         active.add(identity)
-        stack.append((node, alias_depth, True))
+        stack.append((node, alias_depth, True, None))
         children = node.value if isinstance(node, yaml.SequenceNode) else (
             [child for pair in node.value for child in pair]
             if isinstance(node, yaml.MappingNode) else []
         )
-        stack.extend((child, alias_depth, False) for child in reversed(children))
+        stack.extend((child, alias_depth, False, identity) for child in reversed(children))
 
 
 def _expansion_error(node: yaml.Node, message: str) -> None:
@@ -149,12 +185,26 @@ StrictLoader.add_constructor("tag:yaml.org,2002:bool", _construct_bool)
 StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_mapping)
 
 
-def load_yaml_text(text: str, path: Path | str = "<string>") -> Any:
+def _load_yaml_text(
+    text: str, path: Path | str, loader: type[DiagnosticLoader], line_offset: int
+) -> Any:
     try:
-        return yaml.load(text, Loader=StrictLoader)  # noqa: S506 - StrictLoader is a SafeLoader
+        return yaml.load(text, Loader=loader)  # noqa: S506 - loader derives from SafeLoader
+    except _ConstructorFailure as error:
+        line = line_offset + error.mark.line + 1
+        raise LoadError(
+            path, f"YAML error: cannot construct a value ({error.error})", line
+        ) from error.error
     except yaml.YAMLError as error:
         mark = getattr(error, "problem_mark", None)
-        line = mark.line + 1 if mark is not None else None
+        position = getattr(error, "position", None)
+        line = (
+            line_offset + mark.line + 1
+            if mark is not None
+            else line_offset + text[:position].count("\n") + 1
+            if isinstance(position, int)
+            else None
+        )
         problem = getattr(error, "problem", None) or str(error)
         raise LoadError(path, f"YAML error: {problem}", line) from error
     except Exception as error:
@@ -165,7 +215,26 @@ def load_yaml_text(text: str, path: Path | str = "<string>") -> Any:
             frame = frame.tb_next
         if frame is not None and frame.tb_frame.f_code.co_filename == __file__:
             raise
-        raise LoadError(path, f"YAML error: cannot construct a value ({error})", 1) from error
+        raise LoadError(
+            path, f"YAML error: cannot construct a value ({error})", line_offset + 1
+        ) from error
+
+
+def load_yaml_text(
+    text: str, path: Path | str = "<string>", *, line_offset: int = 0
+) -> Any:
+    return _load_yaml_text(text, path, StrictLoader, line_offset)
+
+
+def load_safe_yaml_text(
+    text: str, path: Path | str = "<string>", *, line_offset: int = 0
+) -> Any:
+    """Load legacy SafeLoader data through the shared diagnostics and expansion limits."""
+    return _load_yaml_text(text, path, DiagnosticLoader, line_offset)
+
+
+def load_safe_yaml(path: Path) -> Any:
+    return load_safe_yaml_text(_read(path), path)
 
 
 def load_yaml(path: Path) -> Any:
@@ -212,6 +281,11 @@ def load_any(path: Path) -> Any:
 
 def _read(path: Path) -> str:
     try:
-        return path.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as error:
+        raw = path.read_bytes()
+    except OSError as error:
         raise LoadError(path, f"cannot read file: {error}") from error
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError as error:
+        line = raw[: error.start].count(b"\n") + 1
+        raise LoadError(path, f"cannot decode UTF-8 at byte offset {error.start}", line) from error

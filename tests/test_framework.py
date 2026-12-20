@@ -14,7 +14,7 @@ from apcy import framework_constants as K
 from apcy.framework import check_framework
 from apcy.framework import main as framework_main
 from apcy.validate import Report, validate_samples
-from apcy.yamlio import LoadError, load_json_text, load_yaml_text
+from apcy.yamlio import LoadError, load_json_text, load_yaml, load_yaml_text
 from helpers import build_index, run_validate
 
 SAMPLES = Path("schemas/samples")
@@ -225,14 +225,29 @@ def test_scalars_are_conservative() -> None:
     [
         'x: !!float ""',
         "x: !!timestamp abc",
+        "x: !!timestamp bad",
         "x: !!int abc",
         "x: !!binary !!!",
         "x: !unknown value",
     ],
 )
 def test_yaml_constructor_failures_are_located_load_errors(source: str) -> None:
-    with pytest.raises(LoadError, match=r"<string>:(?:1:)? YAML error:"):
-        load_yaml_text(source)
+    multiline = f"first: okay\nsecond: okay\n{source}"
+    with pytest.raises(LoadError, match=r"<string>:3: YAML error:"):
+        load_yaml_text(multiline)
+
+
+@pytest.mark.parametrize(
+    "payload, line",
+    [(b"first: ok\nsecond: \xff", 2), (b"first: ok\nsecond: \x00", 2)],
+)
+def test_yaml_file_encoding_and_nul_errors_are_located(
+    tmp_path: Path, payload: bytes, line: int
+) -> None:
+    path = tmp_path / "bad.yaml"
+    path.write_bytes(payload)
+    with pytest.raises(LoadError, match=rf"{path}:{line}:"):
+        load_yaml(path)
 
 
 def test_yaml_alias_expansion_is_bounded() -> None:
@@ -249,6 +264,18 @@ def test_yaml_alias_expansion_is_bounded() -> None:
     nested += "expanded: *a101\n"
     with pytest.raises(LoadError, match=r"<string>:\d+: YAML error: alias depth exceeds"):
         load_yaml_text(nested)
+
+
+def test_one_alias_does_not_count_nested_literal_collections_as_alias_depth() -> None:
+    nested = "leaf"
+    expected: object = "leaf"
+    for _ in range(110):
+        nested = f"[{nested}]"
+        expected = [expected]
+    assert load_yaml_text(f"anchor: &anchor {nested}\ncopy: *anchor\n") == {
+        "anchor": expected,
+        "copy": expected,
+    }
 
 
 def test_yaml_cli_errors_keep_content_and_hash_exit_codes(tmp_path: Path) -> None:

@@ -18,7 +18,7 @@ from apcy.pdf import default_output, render
 from apcy.study import main as study_main
 from apcy.validate import main as validate_main
 from apcy.verify import main as verify_main
-from apcy.versioned import compile_main as compile_plan_main
+from apcy.versioned import compile_plan_command
 
 
 def main() -> None:
@@ -105,9 +105,7 @@ def main() -> None:
             compile_args.append("--check")
         raise SystemExit(assemble_main(compile_args))
     if arguments.command == "compile-plan":
-        raise SystemExit(
-            compile_plan_main([str(arguments.plan_dir), "-o", str(arguments.output)])
-        )
+        raise SystemExit(compile_plan_command(arguments.plan_dir, arguments.output))
     if arguments.command == "hash":
         raise SystemExit(hash_main(arguments.args))
     if arguments.command == "validate":

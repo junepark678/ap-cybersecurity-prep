@@ -36,11 +36,11 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug
+from apcy.yamlio import load_safe_yaml
 
 GUIDES = Path("study/guides")
 FRAMEWORK = Path("specs/framework")
@@ -344,10 +344,7 @@ def framework_terms(root: Path) -> dict[str, list[str]]:
         match = _UNIT_FILE.fullmatch(path.name)
         if not match:
             continue
-        try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
-        except (yaml.YAMLError, ValueError) as exc:
-            raise ValueError(f"{path}: cannot read framework YAML: {exc}") from exc
+        data = load_safe_yaml(path)
         terms: list[str] = []
 
         def visit(value: object) -> None:

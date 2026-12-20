@@ -20,12 +20,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import unquote
 
-import yaml
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 from apcy.content_text import CODE, Segment, scan_text
 from apcy.example_grammar import validate_argv
+from apcy.yamlio import LoadError, load_safe_yaml, load_safe_yaml_text
 
 STUDY_PATHS = (Path("study/guides"), Path("study/reference"))
 TAG = re.compile(r"\[coverage:\s*([^\]]+)\]")
@@ -172,8 +172,10 @@ def parse_guide(path: Path) -> Guide:
         front = match.group("body")
         body = text[match.end() :]
         try:
-            metadata = yaml.safe_load(front)
-        except (yaml.YAMLError, ValueError) as exc:  # e.g. date: 2026-02-31
+            metadata = load_safe_yaml_text(
+                front, path, line_offset=text[: match.start("body")].count("\n")
+            )
+        except LoadError as exc:  # e.g. date: 2026-02-31
             front_error = f"invalid YAML front matter: {exc}"
     elif _FRONT_START.match(text):
         front_error = "unterminated YAML front matter"
@@ -279,8 +281,8 @@ def framework_ids(root: Path) -> tuple[set[str], set[str]]:
     for path in sorted((root / "specs/framework").rglob("*")):
         if path.is_file() and path.suffix.lower() in {".yaml", ".yml"}:
             try:
-                visit(yaml.safe_load(path.read_text(encoding="utf-8")))
-            except (yaml.YAMLError, ValueError) as exc:  # includes UnicodeDecodeError
+                visit(load_safe_yaml(path))
+            except LoadError as exc:
                 raise FrameworkError(f"{path}: cannot read framework YAML: {exc}") from exc
     return los, eks
 
@@ -298,9 +300,12 @@ def guide_artifacts(path: Path) -> Iterator[Segment]:
     front = _FRONT.match(text)
     offset = 0
     if front:
+        yaml_line_offset = text[: front.start("body")].count("\n")
         offset = text[: front.end()].count("\n")
         text = text[front.end() :]
-        metadata = yaml.safe_load(front.group("body"))
+        metadata = load_safe_yaml_text(
+            front.group("body"), path, line_offset=yaml_line_offset
+        )
         if isinstance(metadata, dict) and isinstance(metadata.get("title"), str):
             yield Segment("line 1", metadata["title"])
     for token in _MD.parse(text):
@@ -419,8 +424,17 @@ def run_examples(path: Path) -> list[str]:
     errors: list[str] = []
     for guide_path in guide_files(path):
         guide = parse_guide(guide_path)
-        if guide.errors or guide.pairing_malformed:
-            errors.append(f"{guide_path}: malformed runnable/expected-output blocks")
+        if (
+            (guide.front_matter_error and guide.front_matter_error.startswith("invalid YAML"))
+            or guide.errors
+            or guide.pairing_malformed
+        ):
+            issue = (
+                guide.front_matter_error
+                if guide.front_matter_error and guide.front_matter_error.startswith("invalid YAML")
+                else "malformed runnable/expected-output blocks"
+            )
+            errors.append(f"{guide_path}: {issue}")
             continue
         for index, (block, expected) in enumerate(guide.pairs, 1):
             with tempfile.TemporaryDirectory(prefix="apcy-example-") as directory:

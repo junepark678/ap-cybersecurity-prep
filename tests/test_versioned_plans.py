@@ -86,6 +86,18 @@ def test_compile_plan_cli_accepts_option_before_or_after_source(tmp_path: Path) 
     assert all((output / "plan.js").is_file() for output in outputs)
 
 
+def test_compile_plan_cli_preserves_dot_slash_output_path(tmp_path: Path) -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "apcy.cli", "compile-plan", str(BRANCH), "-o", "./-output"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert (tmp_path / "-output/plan.js").is_file()
+
+
 def test_compile_plan_cli_unknown_option_is_usage_error(tmp_path: Path) -> None:
     output = tmp_path / "unused-output"
     result = subprocess.run(

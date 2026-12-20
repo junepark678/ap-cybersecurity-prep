@@ -7,6 +7,7 @@ from apcy.study import (
     FrameworkError,
     coverage,
     framework_ids,
+    guide_artifacts,
     main,
     normalize_output,
     run_examples,
@@ -559,6 +560,53 @@ def test_malformed_framework_yaml_fails_cli_with_filename(
     monkeypatch.chdir(root)
     assert main(["lint", str(root / "study/guides")]) == 1
     assert "bad.yaml" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("action", ["coverage", "lint"])
+def test_constructor_failure_in_framework_yaml_has_line_and_cli_exit(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, action: str
+) -> None:
+    root = _framework_root(
+        tmp_path, {"bad.yaml": "los:\n  - id: LO-1\n  - id: !!float \"\"\n"}
+    )
+    monkeypatch.chdir(root)
+    args = [action, str(root / "study/guides")]
+    if action == "coverage":
+        args.extend(["--root", str(root)])
+    assert main(args) == 1
+    diagnostic = capsys.readouterr().err
+    assert f"{root / 'specs/framework/bad.yaml'}:3:" in diagnostic
+    assert "Traceback" not in diagnostic
+
+
+@pytest.mark.parametrize("action", ["coverage", "lint", "run-examples"])
+def test_bad_front_matter_constructor_has_line_and_cli_exit(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], action: str
+) -> None:
+    root = _framework_root(tmp_path, {"unit-1.yaml": "los:\n  - id: LO-1\n"})
+    guide = root / "study/guides/g.md"
+    guide.write_text(
+        "---\nunit: 1\ntitle: okay\nvalue: !!timestamp abc\n---\n# T [coverage: LO-1]\n",
+        encoding="utf-8",
+    )
+    path = root / "study/guides"
+    if action == "coverage":
+        result = main([action, str(path), "--root", str(root)])
+    else:
+        result = main([action, str(path)])
+    assert result == 1
+    diagnostic = capsys.readouterr().err
+    assert f"{guide}:4:" in diagnostic
+    assert "Traceback" not in diagnostic
+
+
+def test_guide_artifacts_constructor_failure_keeps_source_line(tmp_path: Path) -> None:
+    from apcy.yamlio import LoadError
+
+    guide = tmp_path / "g.md"
+    guide.write_text("---\ntitle: okay\nvalue: !!timestamp bad\n---\n# Heading\n", encoding="utf-8")
+    with pytest.raises(LoadError, match=rf"{guide}:3: YAML error:"):
+        list(guide_artifacts(guide))
 
 
 def test_require_full_fails_on_empty_framework_index(tmp_path: Path) -> None:

@@ -12,6 +12,7 @@ import yaml
 from apcy import council
 from apcy.assemble import main as compile_exam
 from apcy.study import coverage, parse_guide
+from apcy.study import main as study_main
 from apcy.study_index import generate_index
 from apcy.yamlio import load_yaml
 from helpers import FIXTURES, edit_yaml
@@ -214,6 +215,18 @@ def test_failed_replacement_restores_existing_files_and_removes_new_ones(repo: P
     monkeypatch.setattr(Path, "replace", fail_third)
     assert "cannot publish glossary" in generate_index(repo)[0]
     assert _snapshot(repo) == before
+
+
+def test_study_index_reports_framework_constructor_line_and_exit(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = repo / "specs/framework/unit-1.yaml"
+    path.write_text('unit: 1\ntopics: []\nterms: [!!timestamp bad]\n', encoding="utf-8")
+    monkeypatch.chdir(repo)
+    assert study_main(["index", "--check"]) == 1
+    diagnostic = capsys.readouterr().err
+    assert f"{path}:3: YAML error:" in diagnostic
+    assert "Traceback" not in diagnostic
 
 
 def _compile_fixture(root: Path, exam: str) -> Path:

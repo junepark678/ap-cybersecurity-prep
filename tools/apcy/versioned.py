@@ -400,15 +400,19 @@ def compile_plan(source: Path, output: Path) -> str:
     return manifest["plan_hash"]
 
 
-def compile_main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="apcy compile-plan")
-    parser.add_argument("plan_dir", type=Path)
-    parser.add_argument("-o", "--output", type=Path, required=True)
-    args = parser.parse_args(argv)
+def compile_plan_command(plan_dir: Path, output: Path) -> int:
     try:
-        digest = compile_plan(args.plan_dir, args.output)
+        digest = compile_plan(plan_dir, output)
     except (OSError, ValueError, LoadError) as error:
         print(str(error))
         return 1
     print(digest)
     return 0
+
+
+def compile_main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="apcy compile-plan")
+    parser.add_argument("plan_dir", type=Path)
+    parser.add_argument("-o", "--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    return compile_plan_command(args.plan_dir, args.output)
