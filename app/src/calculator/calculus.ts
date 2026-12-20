@@ -2,12 +2,14 @@ import { CalcFailure } from './errors';
 import type { Span } from './types';
 
 /**
- * Numerical derivatives and definite integrals (ADR 0004 sections 3 and 4, issue #359). The tolerance and
- * precision rules are written down in docs/calculator-numerics.md; this file is their implementation.
+ * Numerical derivatives and definite integrals (ADR 0004 sections 3 and 4, issue #359). The reliability
+ * contract, tolerances and limitations are written down in docs/app/calculator-numerics.md; this file is their
+ * implementation. Nothing here is symbolic and nothing depends on the shape of the expression: the expression is a
+ * black box that is sampled.
  *
  * Both operations are generators: every sample of the expression is a cooperative evaluator walk (so it
  * yields between steps and can be cancelled), and the arithmetic between two samples is a bounded constant
- * (a table of at most 10 entries per level, or a scan of at most `MAX_LEAVES` intervals).
+ * (five rows of a small table, or one Gauss-Kronrod rule and a scan of at most 300 leaves).
  */
 
 /** One evaluation of the expression at `x`. It throws a `CalcFailure` when the expression fails there. */
@@ -26,181 +28,221 @@ export const isUndefinedSample = (error: unknown): error is CalcFailure =>
 const EPSILON = Number.EPSILON;
 
 // ---------------------------------------------------------------------------------------------------------------
-// Derivatives: Ridders extrapolation, checked against one-sided estimates.
+// Binary64 helpers: exact powers of two, so that scaling never rounds.
+// ---------------------------------------------------------------------------------------------------------------
+
+const bits = new DataView(new ArrayBuffer(8));
+
+/** floor(log2(|value|)) of a finite, non-zero number, subnormals included. */
+function exponentOf(value: number): number {
+  bits.setFloat64(0, Math.abs(value));
+  const field = (bits.getUint32(0) >>> 20) & 0x7ff;
+  if (field !== 0) return field - 1023;
+  // Subnormal: the exponent of value * 2^54 less 54.
+  bits.setFloat64(0, Math.abs(value) * 2 ** 54);
+  return ((bits.getUint32(0) >>> 20) & 0x7ff) - 1023 - 54;
+}
+
+/** 2 ** exponent, exactly, for an exponent in the normal range [-1022, 1023]. */
+function pow2(exponent: number): number {
+  bits.setUint32(0, (exponent + 1023) << 20);
+  bits.setUint32(4, 0);
+  return bits.getFloat64(0);
+}
+
+/** value * 2 ** exponent for any integer exponent, without an overflowing or underflowing power on the way. */
+function scalb(value: number, exponent: number): number {
+  if (value === 0 || !Number.isFinite(value)) return value;
+  let result = value;
+  let rest = exponent;
+  while (rest > 1000) {
+    result *= pow2(1000);
+    rest -= 1000;
+    if (!Number.isFinite(result)) return result;
+  }
+  while (rest < -1000) {
+    result *= pow2(-1000);
+    rest += 1000;
+    if (result === 0) return result;
+  }
+  return result * pow2(rest);
+}
+
+/** The position of a finite double in the ordering of all doubles (+0 and -0 are the same position). */
+function ordinal(value: number): bigint {
+  bits.setFloat64(0, value);
+  const raw = bits.getBigInt64(0);
+  return raw >= 0n ? raw : -(raw & 0x7fffffffffffffffn);
+}
+
+/** The double at ordering position `position`. */
+function fromOrdinal(position: bigint): number {
+  bits.setBigInt64(0, position >= 0n ? position : BigInt.asIntN(64, -position | 0x8000000000000000n));
+  return bits.getFloat64(0);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Derivatives: Richardson extrapolation on a dyadic ladder of shrinking steps.
 // ---------------------------------------------------------------------------------------------------------------
 
 /** Relative tolerance of a derivative (ADR 0004). */
 const DERIVATIVE_TOLERANCE = 1e-8;
-/** Ridders' step ratio, and the number of levels of its table. */
-const STEP_RATIO = 1.4;
-const TABLE_LEVELS = 10;
-/** The table stops when its best estimate gets this many times worse than before: roundoff has taken over. */
-const ERROR_GROWTH = 2;
-/** Each start step is `base * 8 ** power`: the usual scale and smaller first, then larger ones for large offsets. */
-const START_POWERS = [0, -1, -2, -3, -4, -5, -6, 1, 2, 3, 4, 5] as const;
-const START_RATIO = 8;
-/** Levels of the one-sided check: steps `start / 2 ** level`. */
-const ONE_SIDED_LEVELS = 5;
-/** Two estimates, or a central and a one-sided one, closer than this (relative) agree. */
-const AGREEMENT = 1e-6;
+/** Each one-sided estimate must itself converge, and agree with the central one, to this fraction of the local slope scale. */
+const SIDE_TOLERANCE = 1e-6;
+/** A derivative that is zero is certified when its error is below this (absolute) and no larger than the estimate. */
+const ZERO_ERROR = 1e-10;
+/** A completely flat stencil is believed only when rounding of the samples could hide no slope above this. */
+const FLAT_RESOLUTION = 1e-8;
+/** Rows of the ladder: steps S/16, S/32 ... S * 2^-31, S the power of two at or below max(1, |x|). */
+const LADDER_ROWS = 28;
+const FIRST_SHIFT = 4;
+/** Rows needed for a fourth-order estimate (columns 1 to 4 of the extrapolation table). */
+const WINDOW = 5;
+/** The independent local pair that guards apparent flatness: S * epsilon^(1/3), where truncation and rounding balance. */
+const PILOT_FACTOR = EPSILON ** (1 / 3);
 
-interface Estimate {
-  readonly value: number;
-  /** The table's own error estimate for `value`: how far it is from its neighbours, plus the rounding it lets in. */
-  readonly error: number;
-  /** The step of the level that produced `value`. */
-  readonly step: number;
-  /** The largest slope `|f(x +- h) - f(x)| / h` the samples showed: the size of f's change near x. */
-  readonly slope: number;
-  /** Rounding noise of one sample: epsilon times the largest |f| sampled. */
-  readonly noise: number;
-}
+/** One row of the three extrapolation tables: entry j has had j extrapolations applied. */
+interface Row { readonly central: number[]; readonly right: number[]; readonly left: number[] }
 
 /**
- * The derivative of `fn` at `x`. Steps start at the scale of `x` (not at the tiny step that only suits
- * well-scaled functions) and shrink; estimates are chosen by the table's independent error measure, and the
- * table stops when that error grows. A result needs two consecutive start steps to agree, and then central
- * and one-sided estimates to agree, so cusps and jumps are reported rather than averaged away.
+ * The derivative of `fn` at `x`. The steps only shrink, from S/16 by halving, so a step never reaches across a gap
+ * in the domain and a value is never carried over from a remote step. The central difference and each one-sided
+ * difference are extrapolated separately (exact ratios 4^j centrally, 2^j on each side, four columns); a row
+ * counts only when the central estimate meets the tolerance by its own error estimate and both one-sided
+ * estimates converge on their own and agree with it. Two adjacent rows must agree, so a cusp, a corner or a jump
+ * (whose side slopes differ, or diverge) fails with `notConverged`, as does rounding that hides the derivative.
  */
 export function* derivative(fn: Sample, x: number, span: Span): Generator<void, number> {
   const center = yield* fn(x);
-  const base = Math.max(1, Math.abs(x));
-  let previous: Estimate | null = null;
-  let undefinedFailure: CalcFailure | null = null;
-  let completed = 0;
-  for (const power of START_POWERS) {
-    let estimate: Estimate | null;
+  const base = 2 ** exponentOf(Math.max(1, Math.abs(x)));
+  let firstMiss: CalcFailure | null = null;
+
+  // The pilot pair: a local pair that is independent of the ladder, so that a function which is flat only because
+  // everything near x has rounded alike cannot pass for a constant.
+  let pilotFlat = false;
+  const pilotStep = base * PILOT_FACTOR;
+  try {
+    pilotFlat = (yield* fn(x + pilotStep)) === center && (yield* fn(x - pilotStep)) === center;
+  } catch (error) {
+    if (!isUndefinedSample(error)) throw error;
+    firstMiss ??= error;
+  }
+
+  // Samples are scaled by a power of two when f is far from 1, so that slopes neither overflow nor underflow.
+  const peak = Math.abs(center);
+  const scaleExponent = peak > 2 ** 500 || (peak > 0 && peak < 2 ** -500) ? -exponentOf(peak) : 0;
+  const scale = scalb(1, scaleExponent);
+  const scaled = (value: number): number => scalb(value, scaleExponent);
+  const center0 = scaled(center);
+
+  let previous: Row | null = null;
+  let run = 0; // rows in the current unbroken run
+  let equalRun = 0; // rows in the run whose two samples both equal f(x)
+  let flatWindows = 0;
+  let candidate: { readonly value: number; readonly zero: boolean } | null = null;
+  let anyRow = false;
+  let sidesDisagree = false;
+
+  for (let index = 0; index < LADDER_ROWS; index += 1) {
+    const step = base * 2 ** -(FIRST_SHIFT + index);
+    const plus = x + step;
+    const minus = x - step;
+    // The ladder stops where the point would collapse onto x (or leave the finite doubles).
+    if (!(plus > x && minus < x && Number.isFinite(plus) && Number.isFinite(minus))) break;
+    let right: number;
+    let left: number;
     try {
-      estimate = yield* rideTable(fn, x, center, base * START_RATIO ** power);
+      right = yield* fn(plus);
+      left = yield* fn(minus);
     } catch (error) {
-      // A step that reaches outside the function's domain says nothing about the derivative: try a smaller one.
       if (!isUndefinedSample(error)) throw error;
-      undefinedFailure ??= error;
+      firstMiss ??= error;
+      // A miss discards the row and the history: nothing is bridged across the gap.
+      previous = null; run = 0; equalRun = 0; flatWindows = 0; candidate = null;
       continue;
     }
-    completed += 1;
-    if (!estimate || !isResolved(estimate) || !(yield* isNotJustFlat(fn, x, center, base, estimate))) continue;
-    if (previous && Math.abs(estimate.value - previous.value) <= AGREEMENT * Math.max(reference(estimate), reference(previous))) {
-      const best = estimate.error <= previous.error ? estimate : previous;
-      return yield* confirmed(fn, x, center, best, span);
+    anyRow = true;
+    const stepRight = plus - x; // the steps really taken (x + step is rounded)
+    const stepLeft = x - minus;
+    const rightScaled = scaled(right);
+    const leftScaled = scaled(left);
+    const row: Row = {
+      central: [(rightScaled - leftScaled) / (stepRight + stepLeft)],
+      right: [(rightScaled - center0) / stepRight],
+      left: [(center0 - leftScaled) / stepLeft]
+    };
+    for (let order = 1; order <= Math.min(run, WINDOW - 1); order += 1) {
+      const centralRatio = 4 ** order - 1;
+      const sideRatio = 2 ** order - 1;
+      const finer = row.central[order - 1]!;
+      row.central.push(finer + (finer - previous!.central[order - 1]!) / centralRatio);
+      row.right.push(row.right[order - 1]! + (row.right[order - 1]! - previous!.right[order - 1]!) / sideRatio);
+      row.left.push(row.left[order - 1]! + (row.left[order - 1]! - previous!.left[order - 1]!) / sideRatio);
     }
-    previous = estimate;
-  }
-  // Every step reached outside the domain: report that failure, as there is no derivative to speak of.
-  if (undefinedFailure && completed === 0) throw undefinedFailure;
-  throw new CalcFailure('notConverged', span, 'The derivative did not converge: the function may have a cusp, a jump or a singularity here.');
-}
-
-/** What an estimate's tolerance is measured against: the derivative itself or, near zero, f's change nearby. */
-const reference = (estimate: Estimate): number => Math.max(Math.abs(estimate.value), estimate.slope);
-
-/**
- * Whether an estimate meets the tolerance by its own error measure, which already counts the rounding noise
- * a step of that size lets in. A function that did not change on any sample has the derivative 0 exactly.
- */
-function isResolved(estimate: Estimate): boolean {
-  return reference(estimate) === 0 || estimate.error <= DERIVATIVE_TOLERANCE * reference(estimate);
-}
-
-/**
- * A function that looks constant near `x` is only believed to be constant if it is also unchanged much
- * further away: rounding alone makes `1e15 + sin(x)` look flat at every small step.
- */
-function* isNotJustFlat(fn: Sample, x: number, center: number, base: number, estimate: Estimate): Generator<void, boolean> {
-  if (reference(estimate) !== 0) return true;
-  const far = base * START_RATIO ** START_POWERS[START_POWERS.length - 1]!;
-  try {
-    return (yield* fn(x + far)) === center && (yield* fn(x - far)) === center;
-  } catch (error) {
-    if (isUndefinedSample(error)) return false;
-    throw error;
-  }
-}
-
-/** One Ridders table (Numerical Recipes' `dfridr`) starting at step `start`; null when it found no estimate. */
-function* rideTable(fn: Sample, x: number, center: number, start: number): Generator<void, Estimate | null> {
-  const table: number[][] = [];
-  let value = NaN;
-  let error = Infinity;
-  let bestStep = start;
-  let slope = 0;
-  let noise = EPSILON * Math.abs(center);
-  let step = start;
-  for (let level = 0; level < TABLE_LEVELS; level += 1) {
-    if (level > 0) step /= STEP_RATIO;
-    if (!Number.isFinite(x + step) || !Number.isFinite(x - step)) return null;
-    const right = yield* fn(x + step);
-    const left = yield* fn(x - step);
-    noise = Math.max(noise, EPSILON * Math.abs(right), EPSILON * Math.abs(left));
-    slope = Math.max(slope, Math.abs(right - center) / step, Math.abs(center - left) / step);
-    // Entry `order` of a row removes the error terms of that order from the central difference of its level.
-    const row = [(right - left) / (2 * step)];
-    let factor = STEP_RATIO * STEP_RATIO;
-    for (let order = 1; order <= level; order += 1) {
-      const above = table[level - 1]!;
-      const candidate = (row[order - 1]! * factor - above[order - 1]!) / (factor - 1);
-      factor *= STEP_RATIO * STEP_RATIO;
-      row.push(candidate);
-      // The error of a candidate is how far it is from its two neighbours (which does not depend on the answer)
-      // plus the rounding noise of samples this close together, which grows as the step shrinks.
-      const spread = Math.max(Math.abs(candidate - row[order - 1]!), Math.abs(candidate - above[order - 1]!));
-      const uncertainty = spread + 4 * noise / step;
-      if (uncertainty <= error) {
-        error = uncertainty;
-        value = candidate;
-        bestStep = step;
-      }
+    const finite = row.central.every(Number.isFinite) && row.right.every(Number.isFinite) && row.left.every(Number.isFinite);
+    if (!finite) {
+      previous = null; run = 0; equalRun = 0; flatWindows = 0; candidate = null;
+      continue;
     }
-    table.push(row);
-    if (level > 0 && Math.abs(row[level]! - table[level - 1]![level - 1]!) >= ERROR_GROWTH * error) break;
-    yield;
+    const equal = right === center && left === center;
+    equalRun = equal ? equalRun + 1 : 0;
+    const window = run >= WINDOW - 1;
+    const prior = previous;
+    previous = row;
+    run += 1;
+    if (!window) continue;
+
+    // Rounding of the samples, as slope: the smallest slope that the last bit of f could hide at this step.
+    const noise = 4 * EPSILON * Math.max(Math.abs(rightScaled), Math.abs(leftScaled), Math.abs(center0)) / ((stepRight + stepLeft) / 2);
+
+    // A stencil in which every sample, the pilot pair included, equals f(x) is constant only if the rounding
+    // of those samples is too fine to hide a slope: that has to hold on two windows in a row.
+    if (equalRun >= WINDOW) {
+      if (pilotFlat && noise <= FLAT_RESOLUTION * scale) {
+        flatWindows += 1;
+        if (flatWindows >= 2) return 0;
+      } else flatWindows = 0;
+      candidate = null;
+      continue;
+    }
+    flatWindows = 0;
+
+    const order = WINDOW - 1;
+    // The error of an estimate: its distance to the two estimates of the previous column that it was built from.
+    const spread = (table: 'central' | 'right' | 'left'): number =>
+      Math.max(Math.abs(row[table][order]! - row[table][order - 1]!), Math.abs(row[table][order]! - prior![table][order - 1]!));
+    const value = row.central[order]!;
+    const centralError = spread('central') + noise;
+    const rightValue = row.right[order]!;
+    const leftValue = row.left[order]!;
+    const rightError = spread('right') + 4 * noise;
+    const leftError = spread('left') + 4 * noise;
+    const slopeScale = Math.max(Math.abs(value), Math.abs(row.right[0]!), Math.abs(row.left[0]!));
+    const bound = SIDE_TOLERANCE * slopeScale;
+    const rightResolved = rightError <= bound && Math.abs(rightValue - value) <= bound;
+    const leftResolved = leftError <= bound && Math.abs(leftValue - value) <= bound;
+    if (rightError <= bound && leftError <= bound && Math.abs(rightValue - leftValue) > bound) sidesDisagree = true;
+
+    let current: { readonly value: number; readonly zero: boolean } | null = null;
+    if (rightResolved && leftResolved) {
+      if (Math.abs(value) <= centralError && centralError <= ZERO_ERROR * scale) current = { value: 0, zero: true };
+      else if (centralError <= DERIVATIVE_TOLERANCE * Math.abs(value)) current = { value, zero: false };
+    }
+    if (current && candidate && agree(candidate, current)) return current.zero ? 0 : scalb(current.value, -scaleExponent);
+    candidate = current;
   }
-  return Number.isFinite(value) ? { value, error, step: bestStep, slope, noise } : null;
+  if (!anyRow && firstMiss) throw firstMiss;
+  throw new CalcFailure('notConverged', span, sidesDisagree
+    ? 'The derivative did not converge: the slopes on the two sides of this point disagree (a corner, cusp or jump).'
+    : 'The derivative did not converge: the function may have a cusp, a jump, a singularity here, or too large an offset for its derivative to be resolved.');
 }
 
-/**
- * The central estimate is only trusted when the slope from each side, extrapolated the same way, agrees with
- * it. A cusp or a jump gives two different one-sided slopes whatever the step; the steps here come from the
- * estimate itself, so the check is as coarse as the estimate (it still sees `1e9 + abs(x)`, whose two
- * sides differ by 2 at any step the rounding of 1e9 allows).
- */
-function* confirmed(fn: Sample, x: number, center: number, best: Estimate, span: Span): Generator<void, number> {
-  const bound = AGREEMENT * reference(best);
-  for (const direction of [1, -1] as const) {
-    const side = yield* oneSided(fn, x, center, direction, best.step);
-    if (Math.abs(side.value - best.value) > bound + 8 * side.error + best.error) {
-      throw new CalcFailure('notConverged', span, 'The derivative did not converge: the slopes on the two sides of this point disagree (a cusp or a jump).');
-    }
-  }
-  // A result no larger than its own error is indistinguishable from zero.
-  return Math.abs(best.value) <= best.error ? 0 : best.value;
-}
-
-/** A Romberg estimate of the one-sided slope at `x` from steps `start / 2 ** level`, and its error. */
-function* oneSided(fn: Sample, x: number, center: number, direction: 1 | -1, start: number): Generator<void, { value: number; error: number }> {
-  const table: number[][] = [];
-  let noise = EPSILON * Math.abs(center);
-  let smallest = start;
-  for (let level = 0; level < ONE_SIDED_LEVELS; level += 1) {
-    smallest = start / 2 ** level;
-    const sample = yield* fn(x + direction * smallest);
-    noise = Math.max(noise, EPSILON * Math.abs(sample));
-    const row = [(sample - center) / (direction * smallest)];
-    for (let order = 1; order <= level; order += 1) {
-      const weight = 2 ** order;
-      row.push((weight * row[order - 1]! - table[level - 1]![order - 1]!) / (weight - 1));
-    }
-    table.push(row);
-    yield;
-  }
-  const last = ONE_SIDED_LEVELS - 1;
-  const value = table[last]![last]!;
-  const truncation = Math.abs(value - table[last - 1]![last - 1]!);
-  return { value, error: truncation + 16 * noise / smallest };
-}
+/** Two adjacent qualifying rows agree when both are certified zeros, or both are non-zero and within the tolerance. */
+const agree = (a: { readonly value: number; readonly zero: boolean }, b: { readonly value: number; readonly zero: boolean }): boolean =>
+  a.zero || b.zero ? a.zero && b.zero : Math.abs(a.value - b.value) <= DERIVATIVE_TOLERANCE * Math.max(Math.abs(a.value), Math.abs(b.value));
 
 // ---------------------------------------------------------------------------------------------------------------
-// Integrals: adaptive Gauss-Kronrod (7, 15).
+// Integrals: adaptive Gauss-Kronrod (7, 15) on a smoothstep change of variables.
 // ---------------------------------------------------------------------------------------------------------------
 
 /**
@@ -243,80 +285,211 @@ const GAUSS_WEIGHTS = [
   0.417959183673469387755102040816327
 ] as const;
 
-/** An integral is accepted when its estimated error is at most this fraction of the integral of |f|. */
+/** Convergence: the summed error must be at most this fraction of min(A, max(1, |I|)), and the diagnostic's of its own mass. */
 const INTEGRAL_TOLERANCE = 1e-9;
-/** The integral of |f| must be resolved to this fraction of itself: the guard against divergent integrals. */
-const ABSOLUTE_TOLERANCE = 1e-2;
-/** The error of a piece is never taken below this many units of the rounding error of its own estimate. */
+/** The error of a leaf is never taken below this many units of the rounding error of its own estimate (QUADPACK). */
 const ROUNDOFF_UNITS = 50;
-/** An endpoint value this many times the largest interior sample says the piece may be missing something. */
-const ENDPOINT_RATIO = 2;
+/** The summed error is allowed this many units: twice the floor of the leaves, which adds exactly that. */
+const TOTAL_ROUNDOFF_UNITS = 100;
 const MAX_LEAVES = 300;
 const MAX_DEPTH = 50;
+/** A leaf that spans no more than this many adjacent doubles is scanned point by point before it is given up. */
+const TERMINAL_SCAN = 128;
 
-/** One interval of the subdivision, with the Gauss-Kronrod estimates of f and of |f| over it. */
-interface Leaf {
+const NODE_COUNT = NODES.length;
+const CENTRE = NODE_COUNT - 1;
+
+/** The panel between two neighbouring limits (the outer limits and the safe midpoint), with its width as m * 2^e. */
+interface Panel {
   readonly lo: number;
   readonly hi: number;
-  readonly depth: number;
-  /** f at the endpoints; NaN where the expression is undefined there (an improper integral). */
-  readonly fLo: number;
-  readonly fHi: number;
+  readonly width: number;
+  /** width = mantissa * 2 ** exponent with 1 <= mantissa < 2: lets leaf arithmetic stay in range for any width. */
+  readonly mantissa: number;
+  readonly exponent: number;
+}
+
+/** What one leaf contributes for one integrand, in units of 2 ** leaf.exponent. */
+interface Channel {
   readonly integral: number;
   readonly absolute: number;
   readonly error: number;
-  readonly absoluteError: number;
 }
 
 /**
- * The integral of `fn` from `a` to `b`. Intervals are bisected, worst first, until the summed error of the
- * integral is within `INTEGRAL_TOLERANCE` of the integral of |f| and the integral of |f| itself is resolved.
+ * One piece of a panel in the parameter s of the smoothstep map x = lo + width * s^2 (3 - 2 s), s in [0, 1].
+ * A panel starts as one `whole` leaf, whose nodes are placed symmetrically; its halves are `near-lo` leaves
+ * (s counted from lo) and `near-hi` leaves (s counted from hi, so that x = hi - width * S(s)), each holding
+ * s in [first, last] within [0, 1/2]. Bisection is always in s, on the same map, and always measured from the
+ * nearer end of the panel: nothing is ever computed as a difference of two numbers near 1.
+ */
+interface Leaf {
+  readonly panel: Panel;
+  readonly kind: 'whole' | 'near-lo' | 'near-hi';
+  readonly first: number;
+  readonly last: number;
+  readonly depth: number;
+  /** Everything below is in units of 2 ** exponent (the sample scale plus the width scale of the panel). */
+  readonly exponent: number;
+  /** The integrand itself, and (the diagnostic) the integrand less its value at the safe midpoint. */
+  readonly main: Channel;
+  readonly diagnostic: Channel;
+}
+
+/** The smoothstep S(s) = s^2 (3 - 2 s). */
+const smoothstep = (s: number): number => s * s * (3 - 2 * s);
+
+/**
+ * The integral of `fn` from `a` to `b` (an ordinary integral, or an improper one whose limits at an end are
+ * convergent). The interval is split at a safe midpoint, each half is mapped by the smoothstep and bisected, worst
+ * leaf first, until the summed error estimates of both the integrand and the same integrand less its value at the
+ * midpoint (a diagnostic that a constant offset cannot mask) are within tolerance. The outer limits are never
+ * sampled: an isolated value at a limit has no measure, and a limit where the integrand is undefined needs no
+ * special case. Nothing returns a partial sum.
  */
 export function* integrate(fn: Sample, a: number, b: number, span: Span): Generator<void, number> {
   if (a === b) return 0;
   const sign = a < b ? 1 : -1;
   const lo = Math.min(a, b);
   const hi = Math.max(a, b);
-  const first = yield* evaluateLeaf(fn, lo, hi, 0, yield* endpointSample(fn, lo), yield* endpointSample(fn, hi), span);
-  const leaves: Leaf[] = [first];
+  const middle = (lo < 0) !== (hi < 0) ? lo / 2 + hi / 2 : lo + (hi - lo) / 2;
+  if (!(lo < middle && middle < hi)) throw illConditioned(span, 'the interval has no resolvable interior');
+  const centre = yield* interiorSample(fn, middle, span);
+  const context: Context = { fn, lo, hi, centre, span };
+  const leaves: Leaf[] = [];
+  for (const panel of [makePanel(lo, middle), makePanel(middle, hi)]) {
+    leaves.push(yield* evaluateLeaf(context, panel, 'whole', 0, 1, 0));
+  }
   for (;;) {
-    let integral = 0;
-    let absolute = 0;
-    let error = 0;
-    let absoluteError = 0;
-    for (const leaf of leaves) {
-      integral += leaf.integral;
-      absolute += leaf.absolute;
-      error += leaf.error;
-      absoluteError += leaf.absoluteError;
-    }
-    if (!Number.isFinite(integral) || !Number.isFinite(absolute)) throw overflow(span);
-    if (error <= INTEGRAL_TOLERANCE * absolute && absoluteError <= ABSOLUTE_TOLERANCE * absolute) {
+    const total = totals(leaves);
+    const mainTarget = Math.max(
+      TOTAL_ROUNDOFF_UNITS * EPSILON * total.absolute,
+      INTEGRAL_TOLERANCE * Math.min(total.absolute, Math.max(scalb(1, -total.exponent), Math.abs(total.integral)))
+    );
+    const diagnosticTarget = INTEGRAL_TOLERANCE * total.diagnosticAbsolute;
+    const mainExcess = excess(total.error, mainTarget);
+    const diagnosticExcess = excess(total.diagnosticError, diagnosticTarget);
+    if (mainExcess <= 1 && diagnosticExcess <= 1) {
       // A result no larger than the rounding error of the estimate is indistinguishable from zero.
-      return sign * (Math.abs(integral) <= ROUNDOFF_UNITS * EPSILON * absolute ? 0 : integral);
+      const snapped = Math.abs(total.integral) <= ROUNDOFF_UNITS * EPSILON * total.absolute ? 0 : total.integral;
+      const result = scalb(snapped, total.exponent);
+      if (!Number.isFinite(result)) throw new CalcFailure('overflow', span, 'The result is too large to represent.');
+      if (snapped !== 0 && result === 0) throw illConditioned(span, 'the result is smaller than the smallest representable number');
+      return sign * result;
     }
-    if (leaves.length >= MAX_LEAVES) throw notConverged(span, 'it needed more than ' + MAX_LEAVES + ' intervals');
-    const index = worst(leaves);
+    const channel = diagnosticExcess > mainExcess ? 'diagnostic' : 'main';
+    const index = worst(leaves, channel, total.exponent);
     const leaf = leaves[index]!;
-    const middle = leaf.lo / 2 + leaf.hi / 2;
-    if (leaf.depth >= MAX_DEPTH || !(leaf.lo < middle && middle < leaf.hi)) throw notConverged(span, 'the interval around a singular point cannot be made smaller');
-    const fMiddle = yield* endpointSample(fn, middle);
-    const left = yield* evaluateLeaf(fn, leaf.lo, middle, leaf.depth + 1, leaf.fLo, fMiddle, span);
-    const right = yield* evaluateLeaf(fn, middle, leaf.hi, leaf.depth + 1, fMiddle, leaf.fHi, span);
-    leaves.splice(index, 1, left, right);
+    // A leaf that has run out of representable numbers is scanned point by point: a pole that sits exactly on a
+    // double is then found and reported as undefined, not as a failure to converge.
+    const [low, high] = leafRange(leaf);
+    if (ordinal(high) - ordinal(low) <= BigInt(TERMINAL_SCAN)) yield* terminalScan(context, low, high);
+    if (leaves.length >= MAX_LEAVES) throw notConverged(span, `it needed more than ${MAX_LEAVES} intervals`);
+    if (leaf.depth >= MAX_DEPTH) throw notConverged(span, `the integrand near x = ${String(low)} cannot be resolved`);
+    const children = leaf.kind === 'whole'
+      ? [bisectWhole(context, leaf, 'near-lo'), bisectWhole(context, leaf, 'near-hi')]
+      : [bisectPart(context, leaf, false), bisectPart(context, leaf, true)];
+    const [first, second] = [yield* children[0]!, yield* children[1]!];
+    leaves.splice(index, 1, first, second);
     yield;
   }
 }
 
-/** The index of the interval that is furthest from its share of the tolerance. */
-function worst(leaves: readonly Leaf[]): number {
+interface Context {
+  readonly fn: Sample;
+  readonly lo: number;
+  readonly hi: number;
+  /** The integrand at the safe midpoint, the reference of the diagnostic. */
+  readonly centre: number;
+  readonly span: Span;
+}
+
+function makePanel(lo: number, hi: number): Panel {
+  const width = hi - lo;
+  const exponent = width === 0 ? 0 : exponentOf(width);
+  return { lo, hi, width, mantissa: scalb(width, -exponent), exponent };
+}
+
+/** How far over its target an error is, as a ratio (infinite when the target is zero and the error is not). */
+const excess = (error: number, target: number): number => (target > 0 ? error / target : error > 0 ? Infinity : 0);
+
+function* bisectWhole(context: Context, leaf: Leaf, kind: 'near-lo' | 'near-hi'): Generator<void, Leaf> {
+  return yield* evaluateLeaf(context, leaf.panel, kind, 0, 0.5, 1);
+}
+
+function* bisectPart(context: Context, leaf: Leaf, upper: boolean): Generator<void, Leaf> {
+  const middle = (leaf.first + leaf.last) / 2;
+  if (!(leaf.first < middle && middle < leaf.last)) throw notConverged(context.span, 'the integrand cannot be resolved any finer');
+  return yield* evaluateLeaf(context, leaf.panel, leaf.kind, upper ? middle : leaf.first, upper ? leaf.last : middle, leaf.depth + 1);
+}
+
+/** The x range a leaf covers, ascending. */
+function leafRange(leaf: Leaf): [number, number] {
+  const { panel } = leaf;
+  if (leaf.kind === 'whole') return [panel.lo, panel.hi];
+  const a = nodeCoordinate(panel, leaf.kind === 'near-hi', leaf.first);
+  const b = nodeCoordinate(panel, leaf.kind === 'near-hi', leaf.last);
+  return a < b ? [a, b] : [b, a];
+}
+
+/** The abscissa of parameter `s` (counted from the near end), measured from `hi` when `fromHigh`. */
+function nodeCoordinate(panel: Panel, fromHigh: boolean, s: number): number {
+  const offset = panel.width * smoothstep(s);
+  return fromHigh ? panel.hi - offset : panel.lo + offset;
+}
+
+/** Sums the leaves in the units of the largest of them; the result's `exponent` says what the unit is. */
+function totals(leaves: readonly Leaf[]): {
+  exponent: number; integral: number; absolute: number; error: number; diagnosticAbsolute: number; diagnosticError: number;
+} {
+  let exponent = -Infinity;
+  for (const leaf of leaves) {
+    const size = Math.max(leaf.main.absolute, leaf.main.error, leaf.diagnostic.absolute, leaf.diagnostic.error);
+    if (size > 0) exponent = Math.max(exponent, leaf.exponent + exponentOf(size));
+  }
+  if (exponent === -Infinity) exponent = 0;
+  const sums = { integral: new Sum(), absolute: new Sum(), error: new Sum(), diagnosticAbsolute: new Sum(), diagnosticError: new Sum() };
+  for (const leaf of leaves) {
+    const shift = leaf.exponent - exponent;
+    sums.integral.add(scalb(leaf.main.integral, shift));
+    sums.absolute.add(scalb(leaf.main.absolute, shift));
+    sums.error.add(scalb(leaf.main.error, shift));
+    sums.diagnosticAbsolute.add(scalb(leaf.diagnostic.absolute, shift));
+    sums.diagnosticError.add(scalb(leaf.diagnostic.error, shift));
+  }
+  return {
+    exponent,
+    integral: sums.integral.value,
+    absolute: sums.absolute.value,
+    error: sums.error.value,
+    diagnosticAbsolute: sums.diagnosticAbsolute.value,
+    diagnosticError: sums.diagnosticError.value
+  };
+}
+
+/** Neumaier's compensated sum. */
+class Sum {
+  private sum = 0;
+  private compensation = 0;
+  add(term: number): void {
+    const next = this.sum + term;
+    this.compensation += Math.abs(this.sum) >= Math.abs(term) ? this.sum - next + term : term - next + this.sum;
+    this.sum = next;
+  }
+  get value(): number {
+    return this.sum + this.compensation;
+  }
+}
+
+/** The index of the leaf with the largest error in `channel`, compared in common units. */
+function worst(leaves: readonly Leaf[], channel: 'main' | 'diagnostic', exponent: number): number {
   let result = 0;
   let largest = -1;
   for (let index = 0; index < leaves.length; index += 1) {
     const leaf = leaves[index]!;
-    const badness = Math.max(leaf.error / INTEGRAL_TOLERANCE, leaf.absoluteError / ABSOLUTE_TOLERANCE);
-    if (badness > largest) {
-      largest = badness;
+    const error = scalb(leaf[channel].error, leaf.exponent - exponent);
+    if (error > largest) {
+      largest = error;
       result = index;
     }
   }
@@ -324,45 +497,119 @@ function worst(leaves: readonly Leaf[]): number {
 }
 
 /**
- * Applies the 7-point Gauss and 15-point Kronrod rules to [lo, hi]. The centre and half-width are computed
- * from the halves of the limits, so that limits near the largest double do not overflow; every weighted
- * term is formed before it is added, so that a sum is not the first thing to overflow.
+ * Applies the 7-point Gauss and 15-point Kronrod rules to one leaf, in the leaf's parameter s. Every sample is a
+ * strict interior point of the original interval. All ordinates are first divided by a common power of two and the
+ * panel width is carried as a mantissa and an exponent, so that nothing overflows or underflows on the way to a
+ * representable result (a huge ordinate over a subnormal width, limits near the largest double).
  */
 function* evaluateLeaf(
-  fn: Sample, lo: number, hi: number, depth: number, fLo: number, fHi: number, span: Span
+  context: Context, panel: Panel, kind: Leaf['kind'], first: number, last: number, depth: number
 ): Generator<void, Leaf> {
-  const middle = lo / 2 + hi / 2;
-  const half = hi / 2 - lo / 2;
+  const half = (last - first) / 2;
+  const mid = (first + last) / 2;
+  // Parameters and sides of the nodes: `minus` nodes come first along the parameter, `plus` nodes after the centre.
+  const parameterMinus: number[] = [];
+  const parameterPlus: number[] = [];
+  const xMinus: number[] = [];
+  const xPlus: number[] = [];
+  const outsideCentre = kind === 'near-hi';
+  for (let index = 0; index < NODE_COUNT; index += 1) {
+    const xi = NODES[index]!;
+    if (kind === 'whole') {
+      const s = (1 - xi) / 2;
+      parameterMinus.push(s);
+      parameterPlus.push(s);
+      xMinus.push(nodeCoordinate(panel, false, s));
+      xPlus.push(nodeCoordinate(panel, true, s));
+    } else {
+      parameterMinus.push(mid - half * xi);
+      parameterPlus.push(mid + half * xi);
+      xMinus.push(nodeCoordinate(panel, outsideCentre, mid - half * xi));
+      xPlus.push(nodeCoordinate(panel, outsideCentre, mid + half * xi));
+    }
+  }
+  const root = depth === 0 && kind === 'whole';
+  // Nodes must be strictly inside the panel (and, if rounding has put one on an outer limit, the integral cannot
+  // be resolved at the precision of the abscissa).
+  for (let index = 0; index < NODE_COUNT; index += 1) {
+    for (const x of [xMinus[index]!, xPlus[index]!]) {
+      if (x <= context.lo || x >= context.hi) {
+        throw root
+          ? illConditioned(context.span, 'the interval is too narrow for its position to be sampled')
+          : notConverged(context.span, 'the integrand is unresolved at a limit');
+      }
+    }
+  }
+  if (root) {
+    const ascending = [...xMinus.slice(0, CENTRE), xMinus[CENTRE]!, ...xPlus.slice(0, CENTRE).reverse()];
+    for (let index = 0; index < ascending.length; index += 1) {
+      const lower = index === 0 ? panel.lo : ascending[index - 1]!;
+      if (!(ascending[index]! > lower) || !(ascending[index]! < panel.hi)) {
+        throw illConditioned(context.span, 'the interval is too narrow for its position to be sampled');
+      }
+    }
+  }
+  const valuesMinus: number[] = [];
+  const valuesPlus: number[] = [];
+  for (let index = 0; index < NODE_COUNT; index += 1) {
+    valuesMinus.push(yield* interiorSample(context.fn, xMinus[index]!, context.span));
+    valuesPlus.push(index === CENTRE ? valuesMinus[index]! : yield* interiorSample(context.fn, xPlus[index]!, context.span));
+  }
+  let peak = Math.abs(context.centre);
+  for (const value of [...valuesMinus, ...valuesPlus]) peak = Math.max(peak, Math.abs(value));
+  const sampleExponent = peak === 0 ? 0 : exponentOf(peak);
+  const centre = scalb(context.centre, -sampleExponent);
+  const jacobian = (s: number): number => panel.mantissa * 6 * s * (1 - s);
+  const main: number[][] = [[], []];
+  const diagnostic: number[][] = [[], []];
+  for (let index = 0; index < NODE_COUNT; index += 1) {
+    for (const [side, values, parameters] of [[0, valuesMinus, parameterMinus], [1, valuesPlus, parameterPlus]] as const) {
+      const j = jacobian(parameters[index]!);
+      const f = scalb(values[index]!, -sampleExponent);
+      main[side]!.push(f * j);
+      diagnostic[side]!.push((f - centre) * j);
+    }
+  }
+  const exponent = sampleExponent + panel.exponent;
+  return {
+    panel, kind, first, last, depth, exponent,
+    main: channel(main[0]!, main[1]!, half),
+    diagnostic: channel(diagnostic[0]!, diagnostic[1]!, half)
+  };
+}
+
+/** Kronrod and Gauss sums, QUADPACK's error estimate, and the antisymmetric null rule, for one channel of one leaf. */
+function channel(minus: readonly number[], plus: readonly number[], half: number): Channel {
   let kronrod = 0;
   let gauss = 0;
-  let absoluteKronrod = 0;
-  let absoluteGauss = 0;
-  let peak = 0;
-  for (let index = 0; index < NODES.length; index += 1) {
-    const offset = half * NODES[index]!;
-    const points = index === NODES.length - 1 ? [middle] : [middle - offset, middle + offset];
-    for (const point of points) {
-      // A coordinate is always inside the interval: rounding must not push a sample outside the limits.
-      const value = yield* interiorSample(fn, Math.min(hi, Math.max(lo, point)), span);
-      const kronrodTerm = half * KRONROD_WEIGHTS[index]!;
-      const gaussTerm = half * GAUSS_WEIGHTS[index]!;
-      kronrod += kronrodTerm * value;
-      gauss += gaussTerm * value;
-      absoluteKronrod += kronrodTerm * Math.abs(value);
-      absoluteGauss += gaussTerm * Math.abs(value);
-      peak = Math.max(peak, Math.abs(value));
-    }
-    yield;
+  let absolute = 0;
+  let antisymmetric = 0;
+  for (let index = 0; index < NODE_COUNT; index += 1) {
+    const isCentre = index === CENTRE;
+    const m = minus[index]!;
+    const p = isCentre ? 0 : plus[index]!;
+    const sum = isCentre ? m : m + p;
+    kronrod += KRONROD_WEIGHTS[index]! * sum;
+    gauss += GAUSS_WEIGHTS[index]! * sum;
+    absolute += KRONROD_WEIGHTS[index]! * (isCentre ? Math.abs(m) : Math.abs(m) + Math.abs(p));
+    // The symmetric null rule cannot see an integrand that is odd about the centre of the leaf; this one only does.
+    if (!isCentre) antisymmetric += (KRONROD_WEIGHTS[index]! - GAUSS_WEIGHTS[index]!) * NODES[index]! * (p - m);
   }
-  if (![kronrod, gauss, absoluteKronrod, absoluteGauss].every(Number.isFinite)) throw overflow(span);
-  const roundoff = ROUNDOFF_UNITS * EPSILON * absoluteKronrod;
-  let error = Math.max(Math.abs(kronrod - gauss), roundoff);
-  const absoluteError = Math.max(Math.abs(absoluteKronrod - absoluteGauss), roundoff);
-  // The rules never look at the endpoints. An endpoint value far above everything sampled inside means the
-  // interval may hold something the samples missed (a spike at its end), so it is not yet trustworthy.
-  const endpoint = Math.max(Math.abs(fLo) || 0, Math.abs(fHi) || 0);
-  if (endpoint > ENDPOINT_RATIO * peak) error = Math.max(error, (endpoint - peak) * half);
-  return { lo, hi, depth, fLo, fHi, integral: kronrod, absolute: absoluteKronrod, error, absoluteError };
+  const mean = kronrod / 2;
+  let deviation = 0;
+  for (let index = 0; index < NODE_COUNT; index += 1) {
+    const isCentre = index === CENTRE;
+    deviation += KRONROD_WEIGHTS[index]! * (isCentre ? Math.abs(minus[index]! - mean) : Math.abs(minus[index]! - mean) + Math.abs(plus[index]! - mean));
+  }
+  // The two null rules (symmetric: K15 - G7; antisymmetric) measure the same discrepancy from different symmetry
+  // classes, so the larger of them goes through QUADPACK's rescaling.
+  let error = Math.max(Math.abs(kronrod - gauss), Math.abs(antisymmetric)) * half;
+  deviation *= half;
+  if (deviation !== 0 && error !== 0) error = deviation * Math.min(1, (200 * error / deviation) ** 1.5);
+  const integral = kronrod * half;
+  const mass = absolute * half;
+  error = Math.max(ROUNDOFF_UNITS * EPSILON * mass, error);
+  return { integral, absolute: mass, error };
 }
 
 /** A sample strictly inside the interval: an undefined value there means the integrand is undefined in it. */
@@ -373,24 +620,26 @@ function* interiorSample(fn: Sample, x: number, span: Span): Generator<void, num
   } catch (error) {
     if (!isUndefinedSample(error)) throw error;
   }
-  throw new CalcFailure('undefinedInInterval', span, 'The integrand is undefined in this interval.');
+  throw new CalcFailure('undefinedInInterval', span, `The integrand is undefined at x = ${String(x)}, inside this interval.`);
 }
 
 /**
- * A sample at an interval's end. The integral may be improper there (`ln(x)` from 0), so a point where the
- * expression is undefined gives NaN, which is ignored; other failures still end the calculation.
+ * The last resort for a leaf that has shrunk to a handful of doubles: samples every double in it that is strictly
+ * inside the limits, in order. An undefined one is a pole the quadrature could not land on, and is reported as such;
+ * if all are finite the integral is simply unresolved there.
  */
-function* endpointSample(fn: Sample, x: number): Generator<void, number> {
-  try {
-    const value = yield* fn(x);
-    return Number.isFinite(value) ? value : NaN;
-  } catch (error) {
-    if (isUndefinedSample(error)) return NaN;
-    throw error;
+function* terminalScan(context: Context, low: number, high: number): Generator<void, never> {
+  for (let position = ordinal(low); position <= ordinal(high); position += 1n) {
+    const x = fromOrdinal(position);
+    if (x <= context.lo || x >= context.hi) continue;
+    yield* interiorSample(context.fn, x, context.span);
+    yield;
   }
+  throw notConverged(context.span, `the integrand near x = ${String(low)} cannot be resolved`);
 }
-
-const overflow = (span: Span): CalcFailure => new CalcFailure('overflow', span, 'The result is too large to represent.');
 
 const notConverged = (span: Span, reason: string): CalcFailure =>
   new CalcFailure('notConverged', span, `The integral did not converge: ${reason}.`);
+
+const illConditioned = (span: Span, reason: string): CalcFailure =>
+  new CalcFailure('illConditioned', span, `The integral is ill-conditioned: ${reason}.`);

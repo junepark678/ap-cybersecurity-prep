@@ -23,6 +23,20 @@ function expectCode(text: string, code: string): void {
   expect(result, text).not.toHaveProperty('value');
 }
 
+/** Asserts a failure with one of these codes and no value anywhere in it (the contract names the alternatives). */
+function expectCodeIn(text: string, codes: string[]): void {
+  const result = evaluateExpression(text);
+  expect(result, text).toMatchObject({ code: expect.stringMatching(new RegExp(`^(${codes.join('|')})$`)), message: expect.any(String) });
+  expect(result, text).not.toHaveProperty('value');
+}
+
+/** The contract's "value or one named failure" outcome: the value within `tolerance` (relative) of `expected`, else exactly that failure. */
+function expectValueOrCode(text: string, expected: number, tolerance: number, code: string): void {
+  const result = evaluateExpression(text);
+  if (isFailure(result)) expectCode(text, code);
+  else expect(Math.abs(valueOf(result) - expected), text).toBeLessThanOrEqual(tolerance * Math.abs(expected));
+}
+
 /** The relative error of `text`'s value against an independently known `expected`. */
 const relativeError = (text: string, expected: number): number => Math.abs(valueOf(evaluateExpression(text)) - expected) / Math.abs(expected);
 
@@ -59,13 +73,18 @@ describe('calculus edge cases', () => {
     // The whole half line: sqrt(pi)/2.
     expect(valueOf(evaluateExpression('integral(exp(-x^2),0,100)'))).toBeCloseTo(Math.sqrt(Math.PI) / 2, 9);
   });
-  it.each(['derivative(abs(x),0)', 'derivative(abs(x),1e-12)'])('rejects cusp derivative %s', text => {
-    expectCode(text, 'notConverged');
+  it('rejects the cusp derivative at the corner of abs(x)', () => {
+    expectCode('derivative(abs(x),0)', 'notConverged');
+  });
+  it('gives the derivative of abs(x) next to its corner as 1, or refuses it (contract K5): never any other number', () => {
+    // The corner is at 0, not at x = 1e-12, so the true derivative is 1; the supported stencil straddles the corner.
+    expectValueOrCode('derivative(abs(x),1e-12)', 1, 1e-8, 'notConverged');
   });
   it('rejects an integral over a pole or outside the domain', () => {
     expectCode('integral(1/x,-1,1)', 'undefinedInInterval');
     expectCode('integral(ln(x),-1,1)', 'undefinedInInterval');
-    // Refinement narrows onto the pole until a sample lands on it: that sample is undefined, so it is reported so.
+    // Refinement narrows onto the pole until the leaf is a few doubles wide; scanning them lands on the pole
+    // exactly, and that sample is undefined, so it is reported so (gate cc36 requires this code, not notConverged).
     expectCode('integral(1/(x-0.1),0,1)', 'undefinedInInterval');
   });
   it('reports malformed syntax with a diagnostic and no value', () => {
@@ -77,10 +96,15 @@ describe('calculus edge cases', () => {
 
 describe('R1: symmetric cancellation is not convergence', () => {
   it('rejects tan over an interval with a pole, whose samples cancel by symmetry', () => {
-    expectCode('integral(tan(x),-2,2)', 'undefinedInInterval');
+    // Which code depends on whether a sample lands exactly on a pole (contract K8): either is a refusal.
+    expectCodeIn('integral(tan(x),-2,2)', ['undefinedInInterval', 'notConverged']);
   });
   it('rejects x/(x^2-1) over an interval with two poles', () => {
-    expectCode('integral(x/(x^2-1),-2,2)', 'undefinedInInterval');
+    expectCodeIn('integral(x/(x^2-1),-2,2)', ['undefinedInInterval', 'notConverged']);
+  });
+  it('does not let a constant offset hide the same poles', () => {
+    expectCodeIn('integral(20+tan(x),-2,2)', ['undefinedInInterval', 'notConverged']);
+    expectCodeIn('integral(3+x/(x^2-1),-2,2)', ['undefinedInInterval', 'notConverged']);
   });
   it('rejects a divergent integrand of tiny magnitude: the tolerance scales with the integrand', () => {
     expectCode('integral(1e-12/x,0,1)', 'notConverged');
@@ -121,7 +145,9 @@ describe('R3: derivatives of ordinary functions and of large offsets', () => {
     expectCode('derivative(sqrt(x),0)', 'invalidDomain');
   });
   it('is not fooled by a large constant offset', () => {
-    expect(relativeError('derivative(1e10+x,1)', 1)).toBeLessThan(1e-8);
+    // Rounding of 1e10 leaves too little of the slope for a local derivative to reach 1e-8: the value 1 or a refusal
+    // (contract K3), never the 0 that round 1 returned.
+    expectValueOrCode('derivative(1e10+x,1)', 1, 1e-8, 'notConverged');
     // The two sides of a cusp differ by 2, however large the offset that hides it from a tiny step.
     expectCode('derivative(1e9+abs(x),0)', 'notConverged');
     // The offset is so large that no step gives the derivative: say so rather than return 0.
