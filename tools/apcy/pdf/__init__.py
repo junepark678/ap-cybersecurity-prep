@@ -163,6 +163,27 @@ def _renderer_hashes() -> dict[str, str]:
     return {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in paths.items()}
 
 
+def _plan_inventory(books: dict[str, plan.PlanDocument]) -> list[str]:
+    return sorted([
+        "print-plan.json", "render-check.json", "pages.json",
+        *(name + ext for name in books for ext in (".pdf", ".log")),
+    ])
+
+
+def _check_plan_inventory(proof: Path, expected: list[str]) -> None:
+    actual = set()
+    for path in proof.iterdir():
+        if path.name == "images" and path.is_dir() and not path.is_symlink():
+            continue
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"unexpected proof path {path.name}")
+        actual.add(path.name)
+    if extra := actual - set(expected):
+        raise ValueError(f"unexpected proof files: {', '.join(sorted(extra))}")
+    if missing := set(expected) - actual:
+        raise ValueError(f"missing proof files: {', '.join(sorted(missing))}")
+
+
 def _run(
     root: Path,
     proof: Path,
@@ -175,7 +196,11 @@ def _run(
     if versioned:
         manifest, books = versioned
         figures = set()
-        data = {**manifest, "renderer_hashes": _renderer_hashes()}
+        inventory = _plan_inventory(books)
+        if check:
+            with report.check("inventory", str(proof)):
+                _check_plan_inventory(proof, inventory)
+        data = {**manifest, "renderer_hashes": _renderer_hashes(), "inventory": inventory}
         canonical = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
         evidence = proof / "print-plan.json"
     elif sources:

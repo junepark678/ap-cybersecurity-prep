@@ -176,3 +176,24 @@ def test_check_rejects_changed_renderer_inputs(tmp_path, monkeypatch, renderer_i
     with path.open("ab") as handle:
         handle.write(b"\nchanged\n")
     assert pdf.render(source, proof, "a4", check=True) == 1
+
+
+@pytest.mark.parametrize("fault", ["extra-pdf", "missing-report", "qualification-images"])
+def test_plan_check_verifies_published_inventory(tmp_path, fault):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    import shutil
+
+    from apcy.pdf import render
+
+    proof = tmp_path / "proof"
+    shutil.copytree(Path(os.environ["APCY_PDF_PROOFS"]) / "fx-math/pdf", proof)
+    if fault == "extra-pdf":
+        (proof / "booklet-stale.pdf").touch()
+    elif fault == "missing-report":
+        (proof / "render-check.json").unlink()
+    else:
+        (proof / "images").mkdir(exist_ok=True)
+        (proof / "images/page.png").touch()
+    result = render(ROOT / "exams/fixtures/fx-math", proof, "a4", check=True)
+    assert result == (0 if fault == "qualification-images" else 1)

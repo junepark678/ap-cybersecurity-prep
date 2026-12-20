@@ -808,3 +808,10 @@ The print renderer uses ADR 0005's math subset, the existing LuaLaTeX pipeline
 and TeX Live's Latin Modern Math. It handles text, math, tables and flow diagrams
 from v2. Plots and multi-panel artwork use the existing local SVG rendering for
 legacy exam and study records. Versioned figure blocks come with #448.
+
+Versioned `print-plan.json` also records the renderer inputs and expected proof
+inventory. `--check` verifies both. The qualification image's `images/`
+directory is reserved for raster inspection and is exempt from the inventory.
+
+Without MathML layout, the visible linear fallback retains `∈` and inserts a
+space after commas, following ADR 0005.
