@@ -1,0 +1,474 @@
+$ sh ~/.cache/apcy-briefs-0603694/render-container.sh "$PWD" 1 2 3 4 5
+Rendering exams/exam-1 (a4) in build/exam-1/pdf
+PASS typeset section-i.pdf
+PASS typeset section-ii.pdf
+PASS typeset answer-sheet.pdf
+PASS typeset answer-key.pdf
+PASS typeset explanations.pdf
+PASS typeset scoring-guidelines.pdf
+PASS typeset score-worksheet.pdf
+PASS canonical key.csv
+PASS latex section-i.pdf
+PASS metadata section-i.pdf
+PASS fonts section-i.pdf
+PASS text section-i.pdf
+PASS leak section-i.pdf
+PASS latex section-ii.pdf
+PASS metadata section-ii.pdf
+PASS fonts section-ii.pdf
+PASS text section-ii.pdf
+PASS leak section-ii.pdf
+PASS latex answer-sheet.pdf
+PASS metadata answer-sheet.pdf
+PASS fonts answer-sheet.pdf
+PASS text answer-sheet.pdf
+PASS leak answer-sheet.pdf
+PASS sheet answer-sheet.pdf
+PASS latex answer-key.pdf
+PASS metadata answer-key.pdf
+PASS fonts answer-key.pdf
+PASS text answer-key.pdf
+PASS key answer-key.pdf
+PASS latex explanations.pdf
+PASS metadata explanations.pdf
+PASS fonts explanations.pdf
+PASS text explanations.pdf
+PASS latex scoring-guidelines.pdf
+PASS metadata scoring-guidelines.pdf
+PASS fonts scoring-guidelines.pdf
+PASS text scoring-guidelines.pdf
+PASS latex score-worksheet.pdf
+PASS metadata score-worksheet.pdf
+PASS fonts score-worksheet.pdf
+PASS text score-worksheet.pdf
+PASS worksheet score-worksheet.pdf
+render check: 0 failure(s)
+Rendering exams/exam-2 (a4) in build/exam-2/pdf
+PASS typeset section-i.pdf
+PASS typeset section-ii.pdf
+PASS typeset answer-sheet.pdf
+PASS typeset answer-key.pdf
+PASS typeset explanations.pdf
+PASS typeset scoring-guidelines.pdf
+PASS typeset score-worksheet.pdf
+PASS canonical key.csv
+PASS latex section-i.pdf
+PASS metadata section-i.pdf
+PASS fonts section-i.pdf
+PASS text section-i.pdf
+PASS leak section-i.pdf
+PASS latex section-ii.pdf
+PASS metadata section-ii.pdf
+PASS fonts section-ii.pdf
+PASS text section-ii.pdf
+PASS leak section-ii.pdf
+PASS latex answer-sheet.pdf
+PASS metadata answer-sheet.pdf
+PASS fonts answer-sheet.pdf
+PASS text answer-sheet.pdf
+PASS leak answer-sheet.pdf
+PASS sheet answer-sheet.pdf
+PASS latex answer-key.pdf
+PASS metadata answer-key.pdf
+PASS fonts answer-key.pdf
+PASS text answer-key.pdf
+PASS key answer-key.pdf
+PASS latex explanations.pdf
+PASS metadata explanations.pdf
+PASS fonts explanations.pdf
+PASS text explanations.pdf
+PASS latex scoring-guidelines.pdf
+PASS metadata scoring-guidelines.pdf
+PASS fonts scoring-guidelines.pdf
+PASS text scoring-guidelines.pdf
+PASS latex score-worksheet.pdf
+PASS metadata score-worksheet.pdf
+PASS fonts score-worksheet.pdf
+PASS text score-worksheet.pdf
+PASS worksheet score-worksheet.pdf
+render check: 0 failure(s)
+Rendering exams/exam-3 (a4) in build/exam-3/pdf
+PASS typeset section-i.pdf
+PASS typeset section-ii.pdf
+PASS typeset answer-sheet.pdf
+PASS typeset answer-key.pdf
+PASS typeset explanations.pdf
+PASS typeset scoring-guidelines.pdf
+PASS typeset score-worksheet.pdf
+PASS canonical key.csv
+PASS latex section-i.pdf
+PASS metadata section-i.pdf
+PASS fonts section-i.pdf
+PASS text section-i.pdf
+PASS leak section-i.pdf
+PASS latex section-ii.pdf
+PASS metadata section-ii.pdf
+PASS fonts section-ii.pdf
+PASS text section-ii.pdf
+PASS leak section-ii.pdf
+PASS latex answer-sheet.pdf
+PASS metadata answer-sheet.pdf
+PASS fonts answer-sheet.pdf
+PASS text answer-sheet.pdf
+PASS leak answer-sheet.pdf
+PASS sheet answer-sheet.pdf
+PASS latex answer-key.pdf
+PASS metadata answer-key.pdf
+PASS fonts answer-key.pdf
+PASS text answer-key.pdf
+PASS key answer-key.pdf
+PASS latex explanations.pdf
+PASS metadata explanations.pdf
+PASS fonts explanations.pdf
+PASS text explanations.pdf
+PASS latex scoring-guidelines.pdf
+PASS metadata scoring-guidelines.pdf
+PASS fonts scoring-guidelines.pdf
+PASS text scoring-guidelines.pdf
+PASS latex score-worksheet.pdf
+PASS metadata score-worksheet.pdf
+PASS fonts score-worksheet.pdf
+PASS text score-worksheet.pdf
+PASS worksheet score-worksheet.pdf
+render check: 0 failure(s)
+Rendering exams/exam-4 (a4) in build/exam-4/pdf
+PASS typeset section-i.pdf
+PASS typeset section-ii.pdf
+PASS typeset answer-sheet.pdf
+PASS typeset answer-key.pdf
+PASS typeset explanations.pdf
+PASS typeset scoring-guidelines.pdf
+PASS typeset score-worksheet.pdf
+PASS canonical key.csv
+PASS latex section-i.pdf
+PASS metadata section-i.pdf
+PASS fonts section-i.pdf
+PASS text section-i.pdf
+PASS leak section-i.pdf
+PASS latex section-ii.pdf
+PASS metadata section-ii.pdf
+PASS fonts section-ii.pdf
+PASS text section-ii.pdf
+PASS leak section-ii.pdf
+PASS latex answer-sheet.pdf
+PASS metadata answer-sheet.pdf
+PASS fonts answer-sheet.pdf
+PASS text answer-sheet.pdf
+PASS leak answer-sheet.pdf
+PASS sheet answer-sheet.pdf
+PASS latex answer-key.pdf
+PASS metadata answer-key.pdf
+PASS fonts answer-key.pdf
+PASS text answer-key.pdf
+PASS key answer-key.pdf
+PASS latex explanations.pdf
+PASS metadata explanations.pdf
+PASS fonts explanations.pdf
+PASS text explanations.pdf
+PASS latex scoring-guidelines.pdf
+PASS metadata scoring-guidelines.pdf
+PASS fonts scoring-guidelines.pdf
+PASS text scoring-guidelines.pdf
+PASS latex score-worksheet.pdf
+PASS metadata score-worksheet.pdf
+PASS fonts score-worksheet.pdf
+PASS text score-worksheet.pdf
+PASS worksheet score-worksheet.pdf
+render check: 0 failure(s)
+Rendering exams/exam-5 (a4) in build/exam-5/pdf
+PASS typeset section-i.pdf
+PASS typeset section-ii.pdf
+PASS typeset answer-sheet.pdf
+PASS typeset answer-key.pdf
+PASS typeset explanations.pdf
+PASS typeset scoring-guidelines.pdf
+PASS typeset score-worksheet.pdf
+PASS canonical key.csv
+PASS latex section-i.pdf
+PASS metadata section-i.pdf
+PASS fonts section-i.pdf
+PASS text section-i.pdf
+PASS leak section-i.pdf
+PASS latex section-ii.pdf
+PASS metadata section-ii.pdf
+PASS fonts section-ii.pdf
+PASS text section-ii.pdf
+PASS leak section-ii.pdf
+PASS latex answer-sheet.pdf
+PASS metadata answer-sheet.pdf
+PASS fonts answer-sheet.pdf
+PASS text answer-sheet.pdf
+PASS leak answer-sheet.pdf
+PASS sheet answer-sheet.pdf
+PASS latex answer-key.pdf
+PASS metadata answer-key.pdf
+PASS fonts answer-key.pdf
+PASS text answer-key.pdf
+PASS key answer-key.pdf
+PASS latex explanations.pdf
+PASS metadata explanations.pdf
+PASS fonts explanations.pdf
+PASS text explanations.pdf
+PASS latex scoring-guidelines.pdf
+PASS metadata scoring-guidelines.pdf
+PASS fonts scoring-guidelines.pdf
+PASS text scoring-guidelines.pdf
+PASS latex score-worksheet.pdf
+PASS metadata score-worksheet.pdf
+PASS fonts score-worksheet.pdf
+PASS text score-worksheet.pdf
+PASS worksheet score-worksheet.pdf
+render check: 0 failure(s)
+$ uv run apcy council status exam-1
+{
+  "exam": "exam-1",
+  "exam_hash": "7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 12,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 8,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 6,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+$ uv run apcy council status exam-2
+{
+  "exam": "exam-2",
+  "exam_hash": "7a8652e3a47de270aa307ef5c37484657221608a725375422848aed698353732",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 10,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 7,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 3,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+$ uv run apcy council status exam-3
+{
+  "exam": "exam-3",
+  "exam_hash": "2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 12,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 7,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 4,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+$ uv run apcy council status exam-4
+{
+  "exam": "exam-4",
+  "exam_hash": "1f57bd8fce6127d9e5de47a42ba27c1c85c1068b5984568c308a523efcbcec80",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 10,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 6,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 5,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+$ uv run apcy council status exam-5
+{
+  "exam": "exam-5",
+  "exam_hash": "e683eb07d2098a3f76c09fdbafbe8b0c5de8297910b533cc6a9efb7754045e0f",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 13,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 8,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 6,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+Compiled hash equals last ledger hash for each stage
+exam-1 7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c astra opus fable
+exam-2 7a8652e3a47de270aa307ef5c37484657221608a725375422848aed698353732 astra opus fable
+exam-3 2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff astra opus fable
+exam-4 1f57bd8fce6127d9e5de47a42ba27c1c85c1068b5984568c308a523efcbcec80 astra opus fable
+exam-5 e683eb07d2098a3f76c09fdbafbe8b0c5de8297910b533cc6a9efb7754045e0f astra opus fable
+$ uv run apcy validate exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy validate: ok (5 target(s))
+  exams/exam-1
+  exams/exam-2
+  exams/exam-3
+  exams/exam-4
+  exams/exam-5
+$ uv run apcy verify exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy verify: ok (82 script-verified, 218 conceptual)
+  exams/exam-1: 21 script-verified, 39 conceptual
+  exams/exam-2: 14 script-verified, 46 conceptual
+  exams/exam-3: 15 script-verified, 45 conceptual
+  exams/exam-4: 11 script-verified, 49 conceptual
+  exams/exam-5: 21 script-verified, 39 conceptual
+conceptual in exam-1 (not script-verified): q01-q03, q05, q06, q09, q11, q13, q15-q22, q24, q27-q29, q31, q37-q48, q51, q54, q56, q58-q60
+conceptual in exam-2 (not script-verified): q01-q05, q07-q15, q17-q22, q27-q36, q38, q40, q42-q45, q47-q51, q53, q55, q57, q58, q60
+conceptual in exam-3 (not script-verified): q01-q12, q16-q18, q22-q26, q29-q31, q35-q38, q40-q43, q45-q49, q52-q60
+conceptual in exam-4 (not script-verified): q02-q04, q06-q10, q12-q16, q19-q33, q35, q37-q46, q48, q49, q51, q53-q59
+conceptual in exam-5 (not script-verified): q02-q06, q09, q10, q13-q15, q17-q25, q27, q29, q31, q32, q34-q39, q42, q47-q49, q52, q53, q56-q58, q60
+$ uv run apcy dupes exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy dupes: 300 items, 70 FRQ parts; 0 failing, 0 waived, 0 reported, 0 leak candidates (2.3s)
+  report: build/dupes.md, build/leaks.md
+$ uv run apcy keys check exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5 --complete
+apcy keys check: ok (5 exam(s))
+$ uv run apcy blueprint conform exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5 --complete
+apcy blueprint conform: ok (5 exam(s))
+$ uv run apcy council check
+apcy council check: ok (6 ledgers)
+$ uv run python -m pytest -q tests/test_exam_plans.py tests/test_blueprint_freeze.py
+........................................................................ [ 60%]
+................................................                         [100%]
+120 passed in 0.74s
+Record-derived counts, set ranges, keys, registry intersections and fingerprint comparison
+P20 79 LOs 370 unique decisions 382 placements
+P21 5 forms
+1 6029 1.9833333333333334 [(15, 17), (24, 26), (32, 34), (40, 43), (51, 53)] CDBCDDABABDAACBCDBBDBCADCDADAACABDCBBACCAADABADDCBCDBBDCACBC
+2 6301 2 [(17, 19), (23, 26), (31, 33), (39, 41), (48, 50)] ACAACCBCDADABACBDDADCCBBCBBAADCADCBCABDCDABDBBDADDDCACCABBBD
+3 6218 1.9833333333333334 [(19, 21), (27, 29), (34, 36), (42, 45), (50, 52)] DAACBDDCDADDABABCCCBCAADADCBACCBDCBBCADDBDCCACBCDBBDAABDBAAB
+4 6448 2.0166666666666666 [(16, 18), (25, 27), (33, 36), (44, 46), (53, 55)] CABDCCCDCBBABDCBBDCCBAADADBABDCBDAADBDBCBDAACDCACADDDBACBACA
+5 6221 2.0166666666666666 [(18, 20), (26, 28), (35, 38), (43, 45), (49, 51)] DBCBBCDBBCAADDCADBDCDDABACDCAAACBDDCAADACBCCBCDBCABBAADBCBAD
+Means 6243.4 2.0
+Relative word deltas [-3.434, 0.923, -0.407, 3.277, -0.359] Difficulty deltas [-0.0167, 0.0, -0.0167, 0.0167, 0.0167]
+1 2 key distance 46
+1 3 key distance 47
+1 4 key distance 44
+1 5 key distance 46
+2 3 key distance 44
+2 4 key distance 44
+2 5 key distance 46
+3 4 key distance 44
+3 5 key distance 45
+4 5 key distance 51
+Pairwise namespace and address intersections empty, set layouts distinct
+Scenario overlaps []
+Same LO pairs with <2 changes []
+$ uv run apcy council check
+apcy council check: ok (6 ledgers)

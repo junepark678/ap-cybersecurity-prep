@@ -16,7 +16,7 @@ topics:
         essential_knowledge:
           - id: "3.1.A.1"
             source_page: 76
-            paraphrase: "On-path (man-in-the-middle) attacks put an adversary inside the data stream between two parties, who each assume they are talking directly to the other while the adversary captures, copies or alters what passes. ARP poisoning is the named example: a default gateway keeps an address resolution protocol (ARP) table pairing IP addresses with MAC (media access control) addresses, and forged ARP packets alter that table so that the adversary's MAC address becomes the one listed for the target's IP address, which sends traffic meant for the target to the adversary's device. Pretending to hold someone else's MAC address is MAC spoofing."
+            paraphrase: "ARP poisoning is the named example of an on-path (man-in-the-middle) attack. A default gateway's address resolution protocol (ARP) table records which MAC (media access control) address belongs to each IP address. Forged ARP packets rewrite that table so the target's IP address points to the adversary's MAC address, and traffic meant for the target reaches the adversary's device instead. Claiming another device's MAC address this way is MAC spoofing. In every on-path attack, two parties believe they are talking directly, while the adversary sits in the data stream between them and can capture, copy or alter what passes."
             terms: ["address resolution protocol (ARP)", "ARP poisoning", "default gateway", "IP address", "media access control (MAC) address", "MAC address", "MAC spoofing", "on-path attack", "man-in-the-middle"]
             commands: []
             depth: taught
@@ -30,14 +30,14 @@ topics:
             classification: "MAC flooding is the named example of eavesdropping (sniffing)."
           - id: "3.1.A.3"
             source_page: 77
-            paraphrase: "Credential harvesting relies on a counterfeit login site that resembles a real one: users type genuine credentials, which the adversary captures and reuses. DNS poisoning is the named example. Impersonating an authoritative name server (NS), the adversary inserts a bogus record into a DNS server so that browsers are steered to a malicious site built to steal credentials."
+            paraphrase: "A user can type the right site name and still hand real credentials to an adversary. Browsers trust the answers they get from the domain name system (DNS), so when a DNS server holds a false DNS record for that name, the browser is sent to a malicious imitation of the genuine login page, and whatever is typed there is collected for reuse. The false record gets in when the adversary impersonates an authoritative name server (NS). The course gives this attack, DNS poisoning, as its example of credential harvesting."
             terms: ["domain name system (DNS)", "DNS poisoning", "authoritative name server (NS)", "DNS record", "credential harvesting"]
             commands: []
             depth: taught
             classification: "DNS poisoning is the named example of credential harvesting."
           - id: "3.1.A.4"
             source_page: 77
-            paraphrase: "A smurf attack is one kind of denial of service (DoS), built from ICMP (Internet Control Message Protocol) traffic. The adversary stamps the victim's address on many requests aimed at the network's broadcast address; the gateway passes them to every device, each device answers the victim, and the flood of replies can crowd out legitimate messages. A DoS leaves a resource unavailable to authorized users, and when many devices hit one target at once the attack is a DDoS, a distributed denial of service."
+            paraphrase: "In a smurf attack the victim is buried under ICMP (Internet Control Message Protocol) replies it never asked for. The adversary forges the victim's address as the sender of ICMP requests and sends them to a broadcast address; the gateway hands each request on to every device on that network, and each device answers the victim. One forged request thus comes back as many replies, enough to crowd out the victim's legitimate messages. Any attack that leaves a resource unavailable to its authorized users is a denial of service (DoS), and when many devices strike one target together it is a distributed denial of service (DDoS)."
             terms: ["smurf attack", "Internet Control Message Protocol (ICMP)", "broadcast address", "denial of service (DoS)", "distributed denial of service (DDoS)"]
             commands: []
             depth: taught
@@ -66,7 +66,7 @@ topics:
             depth: taught
           - id: "3.1.B.4"
             source_page: 78
-            paraphrase: "A wireless access point whose signal extends beyond the secured space lets outside adversaries receive its signals and beacon frames, learn about the wireless network, and try eavesdropping or cryptographic attacks on it."
+            paraphrase: "Adversaries outside the secured space can attempt eavesdropping or cryptographic attacks on a wireless network, and learn about it from its beacon frames and other signals, whenever the access point's coverage reaches past that space."
             terms: ["beacon frame", "wireless access point", "eavesdropping", "cryptographic attack"]
             commands: []
             depth: taught
@@ -100,7 +100,7 @@ topics:
             depth: taught
           - id: "3.1.C.2"
             source_page: 78
-            paraphrase: "A typical scanner report lists each vulnerability detected, its severity and recommended mitigations; vulnerability scanners are automated tools that inspect networks, devices and applications for already-known weaknesses."
+            paraphrase: "Vulnerability scanners are automated tools that look for weaknesses already documented elsewhere, whether in a device, an application or a network. Their reports typically give, for every vulnerability found, recommended mitigations and a severity."
             terms: ["vulnerability scanner", "known vulnerability", "severity", "mitigation recommendation"]
             commands: []
             depth: taught
@@ -113,7 +113,7 @@ topics:
             depth: taught
           - id: "3.1.C.4"
             source_page: 79
-            paraphrase: "High network risk means significant damage is easy to inflict: by capturing traffic, spoofing a legitimate device or launching a DoS attack."
+            paraphrase: "What makes a network high risk is little effort paired with significant damage: an adversary could do real harm without much difficulty. Capturing traffic as it passes is one such route. Others go after availability, such as knocking a service offline with a DoS attack, or after trust, such as spoofing a legitimate device so the adversary is accepted in its place."
             terms: ["high risk", "capture traffic", "spoofing", "DoS"]
             commands: []
             depth: taught
@@ -144,27 +144,27 @@ topics:
         essential_knowledge:
           - id: "3.2.A.1"
             source_page: 80
-            paraphrase: "The minimum configuration standard for routers is set by a router security policy. Candidate requirements: prohibit local user accounts, so every login goes through an approved authentication server; disable services that are not needed (Telnet, for example); and require a firewall, which may be a separate device."
+            paraphrase: "A router security policy states the minimum configuration every router must meet. Requirements might include accepting configuration changes only from a management network, recording each change in a central log and keeping firmware on a supported release."
             terms: ["router security policy", "local user account", "authentication server", "Telnet", "firewall"]
             commands: []
             depth: taught
             classification: "Telnet is the named example of an unnecessary service to disable."
           - id: "3.2.A.2"
             source_page: 80
-            paraphrase: "A switch security policy defines the baseline every switch must meet. It may prohibit local user accounts (logins go through an approved authentication server), mandate port security, and call for MAC filtering."
+            paraphrase: "Every switch must meet the baseline in the switch security policy. That baseline might call for shutting down unused ports, assigning each port to its intended segment and allowing management only over encrypted sessions."
             terms: ["switch security policy", "local user account", "port security", "MAC filtering", "authentication server"]
             commands: []
             depth: taught
           - id: "3.2.A.3"
             source_page: 80
-            paraphrase: "Employees who reach the internal network over a virtual private network (VPN) are subject to the minimum security requirements in a VPN policy. It may specify which organizational roles may use the VPN, how users authenticate (for instance with public/private keys or MFA), and ban split tunneling, which goes by the alternate name dual tunneling."
+            paraphrase: "A VPN policy sets minimum security requirements for employees who connect to the internal network from elsewhere through a virtual private network (VPN), including the authentication requirement users must meet. It might also admit only devices with current updates, end idle sessions after a set time and remove a person's access on their last working day."
             terms: ["VPN policy", "authentication requirement", "public/private key", "multifactor authentication (MFA)", "split tunneling", "dual tunneling"]
             commands: []
             depth: taught
             classification: "Split tunneling is only named, as something a VPN policy forbids; it is not explained, so a question should stay at recognition level."
           - id: "3.2.A.4"
             source_page: 81
-            paraphrase: "An organization's wireless networks are governed by a wireless security policy that may require: users authenticating through the extensible authentication protocol (EAP) tied to an approved authentication server, AES encryption of all wireless traffic with at least a stated key length, and beacon frames switched off on access points."
+            paraphrase: "A wireless security policy covers all of an organization's wireless networks. It might keep visitor traffic apart from staff devices, give each staff member an individual sign-in checked through the extensible authentication protocol (EAP) by an approved authentication server, and limit radio power so the signal stays inside the building."
             terms: ["wireless security policy", "extensible authentication protocol (EAP)", "authentication server", "AES", "key length", "beacon frame"]
             commands: []
             depth: taught
@@ -244,7 +244,7 @@ topics:
             depth: taught
           - id: "3.3.B.3"
             source_page: 83
-            paraphrase: "Segments can be given different security policies and controls, which produces zones of higher and lower security."
+            paraphrase: "Zones of higher and lower security arise when segments receive different security policies and controls."
             terms: ["security policy", "higher security zone", "lower security zone"]
             commands: []
             depth: taught
@@ -283,7 +283,7 @@ topics:
             depth: taught
           - id: "3.4.A.4"
             source_page: 85
-            paraphrase: "Beyond the baseline abilities of stateless and stateful filtering, a next-generation firewall (NGFW) adds application-type filtering, deep packet inspection and intrusion prevention."
+            paraphrase: "A next-generation firewall (NGFW) keeps stateless and stateful filtering and adds abilities of two kinds. Some widen what it can see: deep packet inspection looks past the basic headers, and filtering can go by application type. Another changes what it can do, since intrusion prevention lets it act against an attack."
             terms: ["next-generation firewall (NGFW)", "intrusion prevention", "deep packet inspection", "application filtering"]
             commands: []
             depth: taught
@@ -294,7 +294,7 @@ topics:
         essential_knowledge:
           - id: "3.4.B.1"
             source_page: 85
-            paraphrase: "A firewall's decisions on inbound and outbound traffic come from an access control list (ACL), the rule set that network administrators write."
+            paraphrase: "Whether a firewall permits or denies an inbound or outbound packet comes down to its access control list (ACL): the rules in that list decide, and network administrators are the ones who write them."
             terms: ["access control list (ACL)", "rule", "inbound", "outbound", "permit", "deny"]
             commands: []
             depth: taught
@@ -351,8 +351,8 @@ topics:
             paraphrase: "A rule can permit or block incoming or outgoing traffic, matching on address, port, service, protocol or application at either end. In the course's notation a rule names the action, the direction, the protocol and the port, and then a source; ALL means any source, and a slash suffix on an address denotes a block of consecutive addresses. Port 22 is the standard port for SSH; a /24 source spans the 256 addresses that share the first three octets (x.x.x.0 to x.x.x.255); and the port in such a rule is matched as the destination port."
             terms: ["rule notation", "ALL", "/24", "source address range", "TCP", "port 22", "port 80", "SSH"]
             commands:
-              - "Allow inbound TCP port 22 from ALL;"
-              - "Deny inbound TCP port 80 from 192.168.1.0/24;"
+              - "Deny inbound TCP port 22 from 10.42.77.0/24;"
+              - "Allow inbound TCP port 80 from 172.25.4.0/24;"
             depth: taught
             hands_on: "Read and write rules in this notation, including reading a slash-suffixed source as a block of addresses."
           - id: "3.4.D.3"
@@ -360,8 +360,8 @@ topics:
             paraphrase: "Rules take effect in sequence, so reordering a rule set can change whether given traffic is allowed or denied; the order has to reflect which filtering priority should win. A specific rule placed after a broader one that overlaps it may never get to apply."
             terms: ["rule order", "precedence", "filtering priority", "deny all"]
             commands:
-              - "ALLOW inbound TCP port 22 from ALL;"
-              - "DENY inbound TCP ALL from ALL;"
+              - "Deny inbound TCP ALL from 172.25.0.0/16;"
+              - "Allow inbound TCP port 443 from 172.25.8.0/24;"
             depth: taught
             classification: "Order matters: a broad deny ahead of a specific allow overrides it."
             hands_on: "Reorder rules to produce a required outcome and predict the effect of a swap."
@@ -389,7 +389,7 @@ topics:
             classification: "A NIDS only alerts and does not itself stop an attack."
           - id: "3.5.A.3"
             source_page: 89
-            paraphrase: "A NIPS (network intrusion prevention system) does an IDS's analysis but can also act: it can halt or reduce an attack by shutting ports, blocking particular IP and MAC addresses, or rejecting particular protocols."
+            paraphrase: "When its analysis of network traffic points to an attack, a NIPS (network intrusion prevention system) does something about it, halting the attack or reducing its effect. It might shut the port an attack is using, refuse a protocol outright, or cut off traffic from one particular IP address or MAC address."
             terms: ["network intrusion prevention system (NIPS)", "close port", "block IP address", "block MAC address", "reject protocol"]
             commands: []
             depth: taught
@@ -402,7 +402,7 @@ topics:
             depth: taught
       - id: "3.5.B"
         source_page: 90
-        paraphrase: "Explain how organizations can use AI to detect and respond to threats."
+        paraphrase: "Describe how AI can help an organization notice threats and act on them."
         essential_knowledge:
           - id: "3.5.B.1"
             source_page: 90
@@ -487,7 +487,7 @@ topics:
             classification: "False positives: signature-based lowest; anomaly-based and hybrid higher."
           - id: "3.5.D.4"
             source_page: 92
-            paraphrase: "Evasion is easiest against signature-based systems and harder against anomaly-based or hybrid ones; each such miss is a false negative, and false negatives can let adversaries cause loss, harm, disruption or destruction of data and systems."
+            paraphrase: "A missed attack is a false negative, and false negatives can let adversaries disrupt or destroy data and systems or otherwise cause loss and harm. Hybrid and anomaly-based systems are harder to slip past than signature-based ones, which are the easiest to evade."
             terms: ["false negative", "evasion", "bypass"]
             commands: []
             depth: taught

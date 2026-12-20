@@ -2,17 +2,17 @@
 
 ## Question 1 • C
 
-<p>A buffer reserves a finite region of memory. If the program keeps writing after that region fills, the extra data can overwrite neighboring memory. This is a buffer overflow and can crash the program.</p>
+<p>A buffer is the memory reserved for the caption. Copying past the end of that space can overwrite neighboring memory and cause the crash.</p>
 
-<p>Look at which boundary the input crosses. Directory traversal reaches outside an allowed folder. Injection changes a database query, and stored cross-site scripting runs saved code in a visitor’s browser.</p>
+<p>Shortening the caption to fit or rejecting it before copying avoids writing beyond the buffer. Using the last byte still keeps the write within the reserved space.</p>
 
-<p><strong>A.</strong> Database instructions supplied through input describe injection.</p>
+<p><strong>A.</strong> Shortening the caption before copying it into the reserved space keeps the write within bounds.</p>
 
-<p><strong>B.</strong> A stored script runs in the browser, without requiring a memory overwrite.</p>
+<p><strong>B.</strong> Rejecting the caption before copying it avoids the write.</p>
 
-<p><strong>C.</strong> The buffer sets a boundary that the write exceeds.</p>
+<p><strong>C.</strong> Copying beyond the reserved space can overwrite neighboring memory and crash the program.</p>
 
-<p><strong>D.</strong> A request outside a folder concerns file paths.</p>
+<p><strong>D.</strong> The last byte of the space is still inside the buffer.</p>
 
 ## Question 2 • A
 

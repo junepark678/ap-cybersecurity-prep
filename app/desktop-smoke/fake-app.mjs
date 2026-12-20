@@ -5,29 +5,13 @@
 // the assertion guarding that property fails. The stand-in is deliberately small: it does
 // not model WebDriver, only what the checks ask of `ctx`.
 
-import { deflateSync } from 'node:zlib';
+import { pngFromScanlines } from './png-writer.mjs';
 
 const ORIGIN = 'tauri://localhost';
 const ENTRY = `${ORIGIN}/`;
 const SENTINEL = 'http://127.0.0.1:41000/';
 const UUID = /^blob:tauri:\/\/localhost\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-function crc32(buffer) {
-  let crc = ~0;
-  for (const byte of buffer) {
-    crc ^= byte;
-    for (let bit = 0; bit < 8; bit += 1) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
-  }
-  return ~crc >>> 0;
-}
-function chunk(type, data) {
-  const head = Buffer.alloc(8);
-  head.writeUInt32BE(data.length, 0);
-  head.write(type, 4, 'latin1');
-  const crc = Buffer.alloc(4);
-  crc.writeUInt32BE(crc32(Buffer.concat([head.subarray(4), data])));
-  return Buffer.concat([head, data, crc]);
-}
 /** An RGBA picture: blank, or text-like marks on white. */
 export function fakePng({ blank, width = 64, height = 48 }) {
   const rows = [];
@@ -36,12 +20,7 @@ export function fakePng({ blank, width = 64, height = 48 }) {
     if (!blank && y % 8 < 3) for (let x = 4; x < 40; x += 1) row.writeUInt32BE(((x * 37 + y * 11) & 0xffffff) << 8 | 0xff, x * 4);
     rows.push(Buffer.from([0]), row);
   }
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(width, 0);
-  ihdr.writeUInt32BE(height, 4);
-  ihdr[8] = 8;
-  ihdr[9] = 6;
-  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(Buffer.concat(rows))), chunk('IEND', Buffer.alloc(0))]);
+  return pngFromScanlines(width, height, 4, Buffer.concat(rows));
 }
 
 const deepMerge = (base, patch) => {

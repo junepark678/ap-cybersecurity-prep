@@ -14,7 +14,7 @@ stimulus:
   blocks:
     - type: code
       text: |-
-        openssl enc -aes-128-cbc -e -in index.txt -out lessons.bin
+        openssl enc -aes-128-cbc -e -in soundclip -out sealedclip
 stem:
   - type: paragraph
     text: >-
@@ -23,16 +23,16 @@ stem:
 options:
   A:
     - type: paragraph
-      text: "Decrypted index.txt and saved the result in lessons.bin"
+      text: "Decrypted soundclip and saved the result in sealedclip"
   B:
     - type: paragraph
-      text: "Encrypted lessons.bin and saved the result in index.txt"
+      text: "Encrypted sealedclip and saved the result in soundclip"
   C:
     - type: paragraph
-      text: "Encrypted index.txt and saved the result in lessons.bin"
+      text: "Encrypted soundclip and saved the result in sealedclip"
   D:
     - type: paragraph
-      text: "Decrypted lessons.bin and saved the result in index.txt"
+      text: "Decrypted sealedclip and saved the result in soundclip"
 key: C
 option_order: free
 judgment: false
@@ -46,8 +46,8 @@ misconception_tags: [operation-reversed, files-reversed, both-reversed]
 explanation:
   - type: paragraph
     text: >-
-      Read the command in three parts. The -e flag selects encryption, -in names index.txt as
-      the source and -out names lessons.bin as the destination. The password supplies the
+      Read the command in three parts. The -e flag selects encryption, -in names soundclip as
+      the source and -out names sealedclip as the destination. The password supplies the
       information OpenSSL uses to derive the AES key.
   - type: paragraph
     text: >-
@@ -62,7 +62,7 @@ fingerprint:
   concept: file-encryption-record
   evidence_kind: config-setting
   direction: forward
-scenario: encrypted-lesson-input
+scenario: encrypted-sound-clip-input
 artifacts: [code]
 verification:
   kind: none

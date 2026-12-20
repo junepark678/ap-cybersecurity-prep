@@ -188,7 +188,7 @@ def test_every_definition_opens_without_leaning_on_the_previous_sentence() -> No
             "**Health Insurance Portability and Accountability Act of 1996**",
             "protected health information",
         ),
-        ("`../../../etc/passwd`", "`/var/www/images/`"),
+        ("`../../../../opt/loans/loans.csv`", "`/srv/catalog/static/covers/`"),
     ],
 )
 def test_glossary_explains_examples_without_the_guide(term: str, context: str) -> None:

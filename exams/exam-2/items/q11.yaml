@@ -43,7 +43,8 @@ misconception_tags: ["reporting-without-enforcement","blocking-without-detection
 explanation:
   - type: paragraph
     text: >-
-      A NIPS analyzes network traffic for signs of an attack. In the path to the server,
+      Packets bound for the workshop server pass through the NIPS, which can recognize the
+      attack in them on its own. In the path to the server,
       it can discard packets from the identified address as they arrive. It needs
       neither a separate detector to identify the attack nor a firewall to enforce the block.
 difficulty: easy

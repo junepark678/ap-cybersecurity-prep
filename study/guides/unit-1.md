@@ -513,12 +513,14 @@ whether to trust that provider with the information it can observe.
 
 ### When a familiar voice asks for something unexpected [coverage: LO-1.4.A, EK-1.4.A.1, EK-1.4.A.2]
 
-Mira’s aunt is coming to the recording booth to tell stories about her first
-job. A short video arrives before the session. Mira recognizes the speaker’s
-voice, her face and even the way she pauses before a joke. The speaker says
-she needs help paying an unexpected fee.
+Leah Neri, a close friend, has co-produced Mira’s oral history interviews
+for two years. Late one evening Mira receives a short clip of Leah talking
+to the camera, with her usual habit of tapping the microphone before she
+starts. Leah says the library drive has failed and asks Mira to upload
+tonight’s unreleased interviews to a new storage link right away.
 
-How much does a familiar voice tell you about who sent the video?
+The face, the voice and the habit all match. What do they prove about who
+is asking?
 
 Artificial intelligence (AI) tools can learn patterns from examples. Some
 can generate new sound or images that resemble a real person. A digital
@@ -530,7 +532,7 @@ or reveal private information.
 The listener can also be a machine. Some services use features of a voice
 to check who is signing in. A convincing imitation may fool a service that
 relies on voice alone. The risk here is that a person could gain account
-access even if nobody in the family sees the video.
+access even if no friend or relative ever sees the clip.
 
 Written messages pose a related problem. Phishing uses deceptive messages
 to trick people into actions such as giving up their passwords. A large
@@ -556,34 +558,38 @@ tool starts with and what could go wrong.
 
 **Common confusion — private facts coming out versus false claims going in.**
 Suppose an assistant reveals a real, unpublished interview detail. The harm
-is disclosure. Now suppose it announces a fee that the library never set.
+is disclosure. Now suppose it reports a drive outage that never happened.
 The harm is misinformation. To conclude that someone deliberately influenced
 training, you’d need evidence that the false claim was planted and entered
 the training material. A wrong answer by itself leaves the cause open.
 
 ### Worked example · Check the speaker and the claim separately [coverage: LO-1.4.B, EK-1.4.B.1, EK-1.4.B.2]
 
-Mira writes down what she has before responding to the video.
+Before she opens the link, Mira lists what the clip actually gives her.
 
 | Evidence | What it helps establish | What still needs checking |
 | --- | --- | --- |
-| The face and voice resemble her aunt’s. | The recording is convincing. | Did her aunt make the request? |
-| The speaker knows the recording date. | The speaker has a correct detail. | Was the date private? It also appears on the library’s public calendar. |
-| An assistant’s answer mentions a booth fee. | The assistant produced the same claim. | Does the library actually charge this fee? |
+| A chatbot Mira consults says the library drive is offline this week. | One more source repeats the story. | Have library staff reported any outage? |
+| The clip names tonight’s interview session. | The sender knows one accurate detail. | Was that private? Session times are listed on the library’s public events page. |
+| Leah’s face, voice and microphone habit all look right. | Whoever made the clip had good samples of Leah. | Did Leah herself send it? |
 
-**Check the speaker.** Mira calls her aunt using the number already saved in
-her contacts. Earlier, the two agreed in private on a secret word for times
-when one of them urgently needs help. Mira asks her aunt to give the word
-without saying it first. Her aunt gives it and says she never requested
-money. They keep the word private. A detail from a public calendar would
-make a poor substitute.
+**Check the claim.** Mira reads the drive status notice that library staff
+maintain, then asks the evening desk. Nothing is wrong with the drive, so
+the reason given for the new link is false.
 
-**Check the claim.** Mira looks at the current fee schedule written by library
-staff and confirms it at the desk. There is no booth fee. She now has two
-independent reasons to set the request aside and report it. She can explain
-her decision even if she never learns how the video was made.
+**Check the speaker.** Mira does not answer inside the message thread. She
+phones Leah on the number she has had saved for years. When the two began
+recording sensitive interviews, they chose a secret word together, never
+wrote it down and never used it in front of anyone. Mira waits for Leah
+to say it first. Leah does, and says she sent no clip and knows nothing
+about a new link. The word stays between them. A session time copied from
+the events page could never do that job.
 
-For this exercise the video was generated. Try changing that one fact. If
+Each check came from a source independent of the clip. Mira declines the
+upload and reports the message. Her decision holds up even if nobody ever
+learns how the clip was made.
+
+For this exercise the clip was generated. Try changing that one fact. If
 someone reused a genuine old recording with a misleading caption, the same
 two checks would still help. An effective safety decision can survive a
 change in your theory about the technology.
@@ -592,8 +598,8 @@ change in your theory about the technology.
 each other. For an account that checks a voice, turn on MFA so the service
 also requires independent evidence, such as approval on a registered device.
 Even a successful voice imitation then leaves another check to pass. Only
-approve a sign-in you started. Keep sign-in codes separate from any family
-arrangement.
+approve a sign-in you started. Keep sign-in codes separate from any secret
+word you share with a friend.
 
 ### Keep private material out and verify what comes back [coverage: LO-1.4.B, EK-1.4.B.3, EK-1.4.B.4]
 
@@ -601,7 +607,7 @@ Mira also wants help organizing her interview notes. Some chatbots and
 virtual assistants use conversations for continued training. Information in
 a request might be retained and later exposed. She keeps personal information
 and sensitive material out of these tools, including recordings, contact
-details and the family secret. Even a transcript with names removed could
+details and the secret word she shares with Leah. Even a transcript with names removed could
 identify a person through a distinctive story.
 
 She can still ask for useful help. Compare a request that includes the private

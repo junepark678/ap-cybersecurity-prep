@@ -18,51 +18,60 @@ stimulus:
     variant: terminal
     text: |-
       pumptech@pond-fs:~$ ls -l pump.sh
-      -rwxr-xr-x 1 pumptech pondshift 412 Apr 14 06:20 pump.sh
+      -rwxrwxrwx 1 pumptech pondshift 412 Apr 14 06:20 pump.sh
+      pumptech@pond-fs:~$ chmod go-x pump.sh
 stem:
 - type: paragraph
-  text: After an audit, the owner alone should retain execute permission on the file pump.sh. The group and others
-    must keep read access. Which symbolic command does this without changing any other permissions?
+  text: An audit requires that the owner alone can run or change the file pump.sh, while the group and
+    others keep read access. The technician listed the file and then ran the chmod command shown without
+    listing the file again. Which follow-up entry should the technician record to complete the requirement?
 options:
   A:
   - type: paragraph
-    text:
-    - code: chmod a-x pump.sh
+    text: Group and others can still run the file; remove their execute permission.
   B:
   - type: paragraph
-    text:
-    - code: chmod go-x pump.sh
+    text: Group and others can still change the file; remove their write permission.
   C:
   - type: paragraph
-    text:
-    - code: chmod go-rx pump.sh
+    text: The group can still change the file; remove the group's write permission.
   D:
   - type: paragraph
-    text:
-    - code: chmod o-x pump.sh
+    text: The owner can no longer run the file; restore the owner's execute permission.
 key: B
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: The class selector a includes the owner, so pumptech would also lose execute permission.
-  B: The selector go targets the group and others. Removing only execute permission leaves both classes able to read the file.
-  C: The change -rx takes away read permission as well as execute permission from the group and others.
-  D: The selector o targets only others, so the group pondshift could still execute the file.
+  A: The command go-x already removed execute permission from the group and others, so neither class
+    can still run the file.
+  B: After go-x the mode is rwxrw-rw-. The group and others keep write permission, and removing it leaves
+    rwxr--r--, which meets the requirement.
+  C: The others triplet also keeps write permission after go-x, so removing write from the group alone
+    leaves others able to change the file.
+  D: The selector o means others, not the owner, so go-x left the owner's execute permission in place.
 misconception_tags:
-- all-class-removal
-- extra-permission-removed
+- applied-change-ignored
 - class-left-out
+- others-read-as-owner
 explanation:
 - type: paragraph
   text:
-  - "The listing shows that all three classes can execute the file. The command "
+  - "The listing shows "
+  - code: "-rwxrwxrwx"
+  - ", so every class could read, change and run pump.sh. The command "
   - code: chmod go-x pump.sh
-  - " removes execute permission from the group and others while preserving the owner's permissions. The resulting mode is "
+  - " removes execute permission from the group (g) and others (o) and leaves the owner (u) alone. The
+    file is now "
+  - code: "-rwxrw-rw-"
+  - ". The group and others can still change it, so the follow-up is to remove their write permission,
+    which gives "
   - code: "-rwxr--r--"
-  - "."
+  - ". They can no longer run it, so execute needs no further change, and the owner still has execute
+    because o does not stand for owner. Removing write from the group alone would leave others able
+    to change the script."
 difficulty: medium
-est_seconds: 70
+est_seconds: 75
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -70,12 +79,13 @@ fingerprint:
   concept: symbolic-execute-removal
   evidence_kind: permission-bits
   direction: remedy
-scenario: spiralfin-pump-script-execute-removal
+scenario: spiralfin-pump-script-follow-up
 artifacts:
 - terminal
 verification:
   kind: computed
-  hook: permissions.owner-execute
+  hook: permissions.remaining-change
 bank: exam
-review_note: 'Demand: application. The prompt names symbolic form, so numeric equivalents are not offered.
-  Recomputed by hand: 755 with go-x gives 744 (-rwxr--r--).'
+review_note: 'Demand: application. The terminal shows a symbolic change already run, and the student applies
+  it to the listing before choosing the remaining fix. No option is a command. Recomputed by hand: 777 with
+  go-x gives 766 (-rwxrw-rw-); go-w then gives 744 (-rwxr--r--).'

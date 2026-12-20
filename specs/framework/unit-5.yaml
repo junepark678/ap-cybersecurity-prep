@@ -48,8 +48,8 @@ topics:
         essential_knowledge:
           - id: 5.1.B.1
             source_page: 127
-            paraphrase: Applications are executable data. Some run on the user's own machine, while web applications
-              run on servers and are reached over a network.
+            paraphrase: Web applications live on servers that users reach across a network, whereas other applications
+              run on the user's own machine. Either way, an application is executable data.
             terms:
               - application
             commands: []
@@ -121,11 +121,11 @@ topics:
             depth: taught
           - id: 5.1.B.10
             source_page: 129
-            paraphrase: "In directory traversal the adversary alters a URL or GET request so that it reaches sensitive files on a server, such as ones holding usernames and passwords. The `..` path component means one directory level up, so a request that starts in the site's image directory and stacks three of them climbs to the root, from where a path such as ../../../etc/passwd points at the file listing the device's authorized usernames."
-            terms: ["directory traversal", "/var/www/images/", "../../../etc/passwd", "root directory"]
+            paraphrase: "Each `..` component in a path climbs one directory level, so enough of them, counted from the folder a site serves, reach the root directory, and the rest of the path can then name any file on the server. Directory traversal exploits this: by tampering with a URL or GET request, the adversary reaches sensitive server files, such as those holding usernames and passwords."
+            terms: ["directory traversal", "root directory"]
             commands: []
             depth: taught
-            hands_on: "Work out where a path such as ../../../etc/passwd lands when a request for an image under /var/www/images/ is altered to use it."
+            hands_on: "Given the folder an application serves and a relative path containing parent steps, count the steps that leave the folder and say where the path lands."
       - id: 5.1.C
         source_page: 129
         paraphrase: Assess what risks arise from weaknesses in applications or data, then document your
@@ -148,7 +148,7 @@ topics:
               - high risk
             commands: []
             depth: taught
-            classification: "High: highly sensitive data, such as data governed by law or regulation, exposed to a highly likely exploit. The framework's example is unencrypted storage of sensitive technical specifications for a military aircraft engine."
+            classification: "High: highly sensitive data, such as data governed by law or regulation, exposed to a highly likely exploit."
           - id: 5.1.C.3
             source_page: 130
             paraphrase: Sensitive data may rate as moderate risk when encryption is weak or access restrictions
@@ -157,7 +157,7 @@ topics:
               - moderate risk
             commands: []
             depth: taught
-            classification: "Moderate: sensitive data protected by encryption that is too weak or by access rules that are too lax. The framework's example is a customer PII spreadsheet encrypted with a small key."
+            classification: "Moderate: sensitive data protected by encryption that is too weak or by access rules that are too lax."
           - id: 5.1.C.4
             source_page: 130
             paraphrase: Less sensitive data may rate as low risk when keys are short or permissions are too
@@ -166,7 +166,7 @@ topics:
               - low risk
             commands: []
             depth: taught
-            classification: "Low: usually less sensitive data, with shorter keys or looser access controls. Sensitivity is one factor alongside key length and access controls, not a deciding one; the framework's example is an executive's private memos on an unencrypted share with no access controls."
+            classification: "Low: usually less sensitive data, with shorter keys or looser access controls. Sensitivity is one factor alongside key length and access controls, not a deciding one."
   - id: '5.2'
     title: 'Protecting Applications and Data: Managerial Controls and Access Controls'
     suggested_skills:
@@ -242,7 +242,8 @@ topics:
             depth: taught
       - id: 5.2.C
         source_page: 133
-        paraphrase: Determine which access control model suits an application or data protection requirement.
+        paraphrase: Given a requirement for protecting an application or its data, choose the access control model
+          that meets it.
         essential_knowledge:
           - id: 5.2.C.1
             source_page: 133
@@ -262,13 +263,13 @@ topics:
             depth: taught
           - id: 5.2.C.3
             source_page: 133
-            paraphrase: "Rule-based access control (RuBAC) evaluates a set of rules on each attempt and allows or denies the type of access accordingly. It usually sits on top of another model, so a rule such as a working-hours limit can refuse a subject who would otherwise be authorized."
+            paraphrase: "Rule-based access control (RuBAC) can refuse a subject that the underlying model would let in: a rule that accepts requests only from devices on the company network, for instance, turns away an authorized user signing in from home. This works because RuBAC is usually layered over another model and checks its set of rules on every access attempt, granting or refusing the requested type of access."
             terms: ["RuBAC", "rule-based access control"]
             commands: []
             depth: taught
           - id: 5.2.C.4
             source_page: 134
-            paraphrase: "Discretionary access control (DAC) leaves the owner of an object free to choose what access other subjects get to it. Administrators, or super users, can override the access settings that other subjects have established."
+            paraphrase: "Administrators, also called super users, can override the access settings other subjects establish. Under discretionary access control (DAC) those settings come from each object's owner, who is free to decide what access other subjects receive."
             terms: ["DAC", "discretionary access control", "administrator", "super user"]
             commands: []
             depth: taught
@@ -353,9 +354,9 @@ topics:
             terms: ["numeric method"]
             commands:
               - 'chmod ### filename'
-              - chmod 750 test
-              - chmod 543 test
-              - chmod 777 test
+              - chmod 711 sorter
+              - chmod 770 sorter
+              - chmod 466 sorter
             depth: taught
             hands_on: Write a numeric chmod command.
           - id: 5.2.D.7
@@ -369,7 +370,7 @@ topics:
               - x = execute
             commands:
               - chmod <entity><+|-><permission> filename
-              - chmod ug+rx testfile
+              - chmod go-w sorter
             depth: taught
             hands_on: Write a symbolic chmod command.
   - id: '5.3'
@@ -384,7 +385,7 @@ topics:
         essential_knowledge:
           - id: 5.3.A.1
             source_page: 139
-            paraphrase: "Cryptography exists to hide information. Encryption is the hiding step, turning readable information into ciphertext; decryption is the reverse step that recovers the original information. A cryptographic algorithm defines the process for both."
+            paraphrase: "A cryptographic algorithm defines two processes. Decryption recovers the original information from ciphertext; encryption is the opposite process, which turns readable information into ciphertext and so serves cryptography's purpose of hiding information."
             terms: ["plaintext", "ciphertext", "encryption", "decryption"]
             commands: []
             depth: taught
@@ -462,8 +463,8 @@ topics:
             terms:
               - AES-128-CBC
             commands:
-              - openssl enc -aes-128-cbc -e -in test -k password -out test.enc
-              - openssl enc -aes-128-cbc -d -in test.enc -k password -out text
+              - openssl enc -aes-128-cbc -e -in soundclip -k PracticeOnly5 -out sealedclip
+              - openssl enc -aes-128-cbc -d -in sealedclip -k PracticeOnly5 -out checkclip
             depth: taught
             hands_on: Read or write AES file encryption and decryption commands.
   - id: '5.4'
@@ -479,7 +480,7 @@ topics:
         essential_knowledge:
           - id: 5.4.A.1
             source_page: 142
-            paraphrase: "Public-key encryption lets two parties communicate securely without first arranging a shared secret key between them."
+            paraphrase: "Two parties who have never agreed on a shared secret key can still exchange information securely by using public-key encryption."
             terms:
               - asymmetric encryption
             commands: []
@@ -497,8 +498,9 @@ topics:
             depth: taught
           - id: 5.4.A.3
             source_page: 142
-            paraphrase: The recipient publishes the public key and safeguards the private key. Exposure, theft,
-              damage or other compromise of the private key requires discarding and regenerating the pair.
+            paraphrase: If the private key is stolen, exposed, damaged or otherwise compromised, the whole pair must
+              be discarded and a new one generated. Until then the recipient keeps the private key safe and
+              publishes the public key.
             terms:
               - private key
             commands: []
@@ -540,8 +542,9 @@ topics:
             depth: taught
           - id: 5.4.B.4
             source_page: 143
-            paraphrase: Faster and more efficient computers shorten guessing time. Recommendations for both
-              symmetric and asymmetric key sizes rise periodically in response.
+            paraphrase: Published key-size recommendations go up from time to time, for shared-key ciphers and
+              public-key systems alike, because faster and more efficient computers cut the time a guessing
+              search needs.
             terms:
               - key length
             commands: []
@@ -582,16 +585,16 @@ topics:
             depth: named-only
           - id: 5.4.C.3
             source_page: 144
-            paraphrase: The example creates a 2048-bit RSA pair in rsa.pem and exports the public portion to
-              public.pem. Encryption uses that public key and decryption uses the original private key.
+            paraphrase: The example creates a 2048-bit RSA pair in deskpair.pem and exports the public portion to
+              deskshare.pem. Encryption uses that public key and decryption uses the original private key.
             terms:
               - PEM
               - RSA
             commands:
-              - openssl genrsa -out rsa.pem 2048
-              - openssl rsa -pubout -in rsa.pem -outform PEM -out public.pem
-              - openssl pkeyutl -encrypt -pubin -inkey public.pem -in test -out test.enc
-              - openssl pkeyutl -decrypt -inkey rsa.pem -in test.enc -out test
+              - openssl genrsa -out deskpair.pem 2048
+              - openssl rsa -pubout -in deskpair.pem -outform PEM -out deskshare.pem
+              - openssl pkeyutl -encrypt -pubin -inkey deskshare.pem -in pickup -out wrapped
+              - openssl pkeyutl -decrypt -inkey deskpair.pem -in wrapped -out unwrapped
             depth: taught
             hands_on: Read or write the RSA file operation commands.
   - id: '5.5'
@@ -634,7 +637,7 @@ topics:
         essential_knowledge:
           - id: 5.5.B.1
             source_page: 147
-            paraphrase: "When an application processes user input, it normally wraps that input in special characters, and those wrapping characters are called control characters; single quotes, double quotes and semicolons are examples. Typed text that contains them can interfere with how the application processes the input."
+            paraphrase: "Typing certain characters into an input field can break the way an application handles that input. These are control characters: special characters the application itself normally puts around user input while processing it, so when they arrive inside the input, the processing can go wrong. Quote marks, single or double, are the classic case, and a semicolon can do the same."
             terms:
               - control character
               - single quote
@@ -714,8 +717,7 @@ topics:
             depth: taught
           - id: 5.6.B.3
             source_page: 149
-            paraphrase: Private, educational, healthcare and financial data can carry different legal or regulatory
-              monitoring requirements.
+            paraphrase: "Which monitoring a law or regulation demands depends on what kind of data is involved: patient charts kept by a clinic, for example, can fall under different monitoring requirements from the card payments a shop processes."
             terms:
               - data classification
             commands: []
@@ -735,9 +737,7 @@ topics:
             depth: taught
           - id: 5.6.C.2
             source_page: 149
-            paraphrase: Some DLP tools, decoys and automated log analysis alert defenders during an attack,
-              when intervention can limit harm. Retrospective log review and digest checks reveal evidence
-              after the event.
+            paraphrase: "Defenders can limit harm only if they learn of an attack while it is still under way. Watching live activity, automated log analysis and some DLP tools can raise such an alert, and so can a decoy the moment someone interacts with it. Checking digests and reviewing logs after the fact are retrospective: whatever they find, they find only once the event is over."
             terms:
               - real-time detection
               - retrospective analysis
@@ -771,9 +771,9 @@ topics:
               - Bash
               - Zsh
             commands:
-              - Get-FileHash testfile -Algorithm SHA256
-              - sha256sum testfile
-              - shasum -a 256 testfile
+              - Get-FileHash soundclip -Algorithm SHA256
+              - sha256sum soundclip
+              - shasum -a 256 soundclip
             depth: taught
             hands_on: Select and run a hash command for the given shell.
           - id: 5.6.D.3

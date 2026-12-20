@@ -1,7 +1,8 @@
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { crc32, deflateSync } from 'node:zlib';
+import { deflateSync } from 'node:zlib';
+import { pngFromScanlines } from '../desktop-smoke/png-writer.mjs';
 import type { JSONReportSpec } from '@playwright/test/reporter';
 import { describe, expect, it } from 'vitest';
 import type { ExamPackage } from '../src/content/types.ts';
@@ -66,21 +67,7 @@ describe('sweep inputs', () => {
 });
 
 function png(width: number, height: number, compressed = deflateSync(Buffer.alloc(height * (1 + 3 * width)))) {
-  const chunk = (type: string, body: Buffer) => {
-    const bytes = Buffer.alloc(12 + body.length);
-    bytes.writeUInt32BE(body.length);
-    bytes.write(type, 4);
-    body.copy(bytes, 8);
-    bytes.writeUInt32BE(crc32(bytes.subarray(4, -4)), bytes.length - 4);
-    return bytes;
-  };
-  const header = Buffer.alloc(13);
-  header.writeUInt32BE(width);
-  header.writeUInt32BE(height, 4);
-  header[8] = 8;
-  header[9] = 2;
-  return Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), chunk('IHDR', header),
-    chunk('IDAT', compressed), chunk('IEND', Buffer.alloc(0))]);
+  return pngFromScanlines(width, height, 3, compressed, { compressed: true });
 }
 
 const plan: Plan = { runId: 'test', development: true, commit: 'local', candidates: null, forms: SLOTS.map(n => formPlan(n, pack)) };

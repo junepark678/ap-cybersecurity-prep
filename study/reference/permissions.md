@@ -80,8 +80,8 @@ Two checks keep a symbolic change narrow.
 
 1. Only the named classes change. In `g+w`, the group moves from `r--` to
    `rw-` on the draft. The owner and others keep their triplets.
-2. Only the named permissions change. In `ug+rx`, the owner and group gain
-   any missing read and execute bits. Each keeps its previous write setting.
+2. Only the named permissions change. In `go+x`, the group and others each
+   gain execute. Each keeps its existing read and write settings.
 
 ## Ten before-and-after checks [coverage: LO-5.2.D]
 
@@ -108,22 +108,23 @@ stat -c %a draft
 600
 ```
 
-**2. Check an unusual mode.** The last digit, 3, grants others write (2)
-and execute (1) without read. Use this mode only as a conversion exercise
-on the empty file.
+**2. Check an unusual mode.** The middle digit, 1, grants the group execute
+alone, while the last digit, 5, gives others read (4) and execute (1), more
+than the group gets. Use this mode only as a conversion exercise on the
+empty file.
 
 ```sh runnable
 touch sample
 chmod 640 sample
 stat -c %A sample
-chmod 543 sample
+chmod 615 sample
 stat -c %A sample
 stat -c %a sample
 ```
 ```text expected-output
 -rw-r-----
--r-xr---wx
-543
+-rw---xr-x
+615
 ```
 
 **3. Close editing on a shared proof.** Both owner and group keep read access.
@@ -224,21 +225,22 @@ stat -c %a roster
 600
 ```
 
-**9. Enable a reviewed binary for two classes.** The group gains read and
-execute. The owner already has read, gains execute and keeps write.
+**9. Let two more classes run a reviewed binary.** The group and others can
+already read it. Each gains execute and keeps its read bit, and the owner's
+triplet stays as it is.
 
 ```sh runnable
 touch binder
-chmod 600 binder
+chmod 744 binder
 stat -c %A binder
-chmod ug+rx binder
+chmod go+x binder
 stat -c %A binder
 stat -c %a binder
 ```
 ```text expected-output
--rw-------
--rwxr-x---
-750
+-rwxr--r--
+-rwxr-xr-x
+755
 ```
 
 **10. Clear stray execute bits on a data file.** Check all three classes.

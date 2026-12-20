@@ -474,3 +474,140 @@ rounds:
     overall: 100
   findings: []
   report: reviews/batch/fable-r1.md
+- stage: astra
+  reviewer_model: gpt-6.3-astra
+  date: 2026-12-20
+  exams:
+  - exam: exam-1
+    exam_hash: 7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c
+  - exam: exam-2
+    exam_hash: 7a8652e3a47de270aa307ef5c37484657221608a725375422848aed698353732
+  - exam: exam-3
+    exam_hash: 2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff
+  - exam: exam-4
+    exam_hash: 1f57bd8fce6127d9e5de47a42ba27c1c85c1068b5984568c308a523efcbcec80
+  - exam: exam-5
+    exam_hash: e683eb07d2098a3f76c09fdbafbe8b0c5de8297910b533cc6a9efb7754045e0f
+  scores:
+    diversity: 100
+    overall: 100
+  findings:
+  - id: batch-astra-r1-01
+    status: fixed
+    item: exam-1 and exam-2
+    summary: E1 D(ii) reorders a host denial. E2 B(ii) narrows a source range.
+  - id: batch-astra-r1-02
+    status: fixed
+    item: 3.5.E
+    summary: E1 Q24 locates a known transmitter by strength. E2 A diagnoses total loss and places a noise test.
+  - id: batch-astra-r1-03
+    status: fixed
+    item: exam-2 and exam-3
+    summary: E2 Q54 uses protocol and overlapping ranges. E3 Q15 infers an interior source from disjoint ranges.
+  - id: batch-astra-r1-04
+    status: fixed
+    item: exam-1 and exam-3
+    summary: E1 Q34 fixes TCP across options and varies port and direction. E3 E(iii) requires the same-port UDP contrast.
+  - id: batch-astra-r1-05
+    status: fixed
+    item: 4.4.D
+    summary: E1 Q59 retains a distributed alert. E3 B(ii) builds a per-source test excluding single-account retries.
+  - id: batch-astra-r1-06
+    status: fixed
+    item: 4.4.D
+    summary: E4 B(ii) explains missing events. E5 Q32 limits attribution of an observed success.
+  - id: batch-astra-r1-07
+    status: fixed
+    item: 4.1.B
+    summary: E1 E(i) links payment to locked files. E3 Q53 uses a date trigger and concealed control.
+  - id: batch-astra-r1-08
+    status: fixed
+    item: 5.6.B
+    summary: E4 Q12 holds operational effects equal. E1 E(iii) combines observed damage, sensitivity and a time budget.
+  - id: batch-astra-r3-01
+    status: fixed
+    item: exam-2 and exam-5
+    summary: E2 D(ii) traces one sender before and after separation. E5 Q03 compares worst-case reach across two already separated plans.
+  report: reviews/batch/astra-r6.md
+- stage: opus
+  reviewer_model: claude-opus-5-5
+  date: 2026-12-20
+  exams:
+  - exam: exam-1
+    exam_hash: 7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c
+  - exam: exam-2
+    exam_hash: 7a8652e3a47de270aa307ef5c37484657221608a725375422848aed698353732
+  - exam: exam-3
+    exam_hash: 2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff
+  - exam: exam-4
+    exam_hash: 1f57bd8fce6127d9e5de47a42ba27c1c85c1068b5984568c308a523efcbcec80
+  - exam: exam-5
+    exam_hash: e683eb07d2098a3f76c09fdbafbe8b0c5de8297910b533cc6a9efb7754045e0f
+  scores:
+    diversity: 100
+    overall: 100
+  findings:
+  - id: batch-opus-r1-01
+    status: fixed
+    item: exam-1 and exam-5
+    summary: Exam 5 Q29 judges what a report may claim about an oversized cookie. Exam 1 Q04 still locates the long URL.
+  - id: batch-opus-r1-02
+    status: fixed
+    item: exam-3 and exam-4
+    summary: Exam 3 Q56 judges a bid-labelling claim with no budget cut. Exam 4 Q10 justifies anomaly detection under a cap.
+  - id: batch-opus-r1-03
+    status: fixed
+    item: exam-4 and exam-5
+    summary: Exam 5 Q32 logs only post-copy events, so no option falls to the before-or-after timing test of exam 4 Q53.
+  - id: batch-opus-r1-04
+    status: fixed
+    item: exam-3 and exam-5
+    summary: Exam 5 Q08 confirms a closed-zone motion alert by zone, window and clip content, with no piggybacking or tailgating pair.
+  - id: batch-opus-r1-05
+    status: fixed
+    item: 3.5.E
+    summary: Exam 1 Q24 locates a named look-alike transmitter from relative signal strength (3.5.E.1). Exam 2 A(i) alone applies the jamming test.
+  - id: batch-opus-r1-06
+    status: fixed
+    item: exam-1, exam-2 and exam-5
+    summary: The narrow deny under a broad allow is only in exam 1 FRQ D. Exam 2 Q54 uses a protocol defect, exam 5 Q30 a same-action redundancy and exam 4 E a wrong-port allow.
+  - id: batch-opus-r1-07
+    status: fixed
+    item: exam-2 and exam-3
+    summary: Exam 3 Q25 turns on failures paced under the lockout window. Exam 2 Q23 flags a rate against a stated normal.
+  - id: batch-opus-r1-08
+    status: fixed
+    item: exam-3 and exam-4
+    summary: Exam 3 Q38 asks whether a SHA-1 default output is comparable to a SHA-256 baseline. Exam 4 Q57 still picks utility and file.
+  - id: batch-opus-r1-09
+    status: withdrawn
+    item: exam-3 and exam-5
+    summary: Dispute upheld on substance in round 2. Neither set changed, no item decision repeats, and a shared ordered LO run is not a matching layout.
+  - id: batch-opus-r1-10
+    status: fixed
+    item: exam-1 and exam-2
+    summary: Exam 1 Q22 asks for the flooding mechanism with no counts. Exam 2 Q16 detects flooding from per-port counts.
+  - id: batch-opus-r1-11
+    status: fixed
+    item: exam-3 and exam-5
+    summary: Exam 3 Q40 locates one passive sensor's mode row. Exam 5 Q46 attributes a block among paired NIDS and NIPS alerts.
+  report: reviews/batch/opus-r4.md
+- stage: fable
+  reviewer_model: claude-fable-5-2
+  date: 2026-12-20
+  exams:
+  - exam: exam-1
+    exam_hash: 7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c
+  - exam: exam-2
+    exam_hash: 7a8652e3a47de270aa307ef5c37484657221608a725375422848aed698353732
+  - exam: exam-3
+    exam_hash: 2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff
+  - exam: exam-4
+    exam_hash: 1f57bd8fce6127d9e5de47a42ba27c1c85c1068b5984568c308a523efcbcec80
+  - exam: exam-5
+    exam_hash: e683eb07d2098a3f76c09fdbafbe8b0c5de8297910b533cc6a9efb7754045e0f
+  scores:
+    diversity: 100
+    overall: 100
+  findings: []
+  report: reviews/batch/fable-r2.md

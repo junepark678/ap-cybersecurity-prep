@@ -1016,4 +1016,4 @@ frq:
       skill: 2.C
       lo: [4.3.D]
       source_refs: [S5, S6]
-      fingerprint: {task_shape: predict, concept: unrelated-service-rejection, evidence_kind: table-row, direction: consequence}
+      fingerprint: {task_shape: predict, concept: unlisted-time-server-rejection, evidence_kind: table-row, direction: consequence}

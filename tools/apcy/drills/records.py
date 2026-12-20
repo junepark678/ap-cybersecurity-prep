@@ -86,6 +86,16 @@ WORDS = ("poetry", "maps", "comets", "soil", "birds", "baking", "weaving", "tide
 ROUTES = ("shelf", "search", "index", "catalog", "returns")
 FIELDS = ("term", "section", "code", "label")
 TOKENS = (*WORDS, *indicators.QUOTES, *indicators.KEYWORDS, "<script>")
+EVIDENCE = {
+    "sql": ("SQL injection", "quote and database keyword"),
+    "tag": ("cross-site scripting", "script tag"),
+    "parent": ("directory traversal", "parent step in a GET request"),
+}
+EVIDENCE_TASK = "Name the field and cite the clue that supports suspected {}."
+SIZE_TASK = (
+    "Is the original request below, at or above the oversized cutoff? "
+    "Give the difference in bytes."
+)
 
 
 def request_log(rng: Random) -> str:
@@ -105,15 +115,21 @@ def request_log(rng: Random) -> str:
         size = rng.randint(indicators.OVERSIZED, 24000)
     rng.shuffle(tokens)
     stamp = f"{rng.randrange(1, 29):02}/Jun/2026:{rng.randrange(24):02}:{rng.randrange(60):02}:00"
+    task = SIZE_TASK
+    if shape in EVIDENCE:
+        label, _ = EVIDENCE[shape]
+        task = EVIDENCE_TASK.format(label)
     return (
         f'[{stamp}] "{method} {route} HTTP/1.1" '
         f"{rng.choice((200, 400))} {rng.randrange(120, 800)}\n"
-        f"field={rng.choice(FIELDS)} value=[{', '.join(tokens)}] request_bytes={size}"
+        f"field={rng.choice(FIELDS)} value=[{', '.join(tokens)}] request_bytes={size}\n\n"
+        f"{task}"
     )
 
 
 def classify(text: str) -> Solution:
-    line, info = text.splitlines()
+    body, _, task = text.partition("\n\n")
+    line, info = body.splitlines()
     row = logs.parse_row(line, "web_log_compact")
     path = row.fields["path"]
     method = row.fields["method"]
@@ -125,10 +141,31 @@ def classify(text: str) -> Solution:
     tokens = fields[2].split(", ")
     require(all(token in TOKENS for token in tokens), "only isolated review tokens allowed")
     size = int(fields[3])
-    answer, reason = unique(indicators.request_patterns(row, tokens, size))
+    label, reason = unique(indicators.request_patterns(row, tokens, size))
     # Omit the time, response and precise byte count within each size class.
     identity = f"{method} {path} {sorted(tokens)} {size >= indicators.OVERSIZED}"
-    return Solution(answer, reason, identity)
+    if task == SIZE_TASK:
+        require(
+            label in ("no indicator", "buffer overflow"), "size task needs a size or plain case"
+        )
+        delta = size - indicators.OVERSIZED
+        relation = "at"
+        if delta < 0:
+            relation = "below"
+        elif delta > 0:
+            relation = "above"
+        if label == "buffer overflow":
+            reason = "Check whether the program writes past a buffer when handling that input."
+        return Solution(
+            f"{abs(delta):,} bytes — {relation} the cutoff",
+            f"Compare request_bytes ({size:,}) with {indicators.OVERSIZED:,}. "
+            f"The first line gives response bytes. {reason}",
+            identity,
+        )
+    require(task == EVIDENCE_TASK.format(label), "task does not match the evidence")
+    clue = unique(clue for suspicion, clue in EVIDENCE.values() if suspicion == label)
+    field = "request path" if label == "directory traversal" else f"{fields[1]} value"
+    return Solution(f"{field} — {clue}", reason, identity)
 
 
 # The review format permits a lone tag, separated tokens and truncated paths only.
@@ -172,8 +209,10 @@ RECORDS = {
     ),
     "request-class": Drill(
         "Read a redacted request",
-        "Choose SQL injection, cross-site scripting, directory traversal, buffer overflow "
-        "or no indicator. Report what the evidence suggests. It cannot establish success.\n\n"
+        "Answer the question below each record. For a suspected attempt, cite the field "
+        "and the clue. For a size check, compare the original request with the oversized "
+        "cutoff. The evidence can suggest an attempt. "
+        "Confirming success requires more evidence.\n\n"
         "The first line shows method, redacted path, protocol, response status and response "
         "bytes. The review below it lists separate tokens from a plain-text field and the "
         "original request size. Parent steps end at [omitted]. Ordinary requests here stay "

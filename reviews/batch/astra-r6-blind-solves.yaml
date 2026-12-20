@@ -1,0 +1,18 @@
+stage: astra
+round: 6
+commit: d598909801a5a26adf756d07d6b09a9ea52c7618
+source: Student section PDFs rendered at the review commit, before opening records or keys.
+exam-2:
+  Q2: "C. The browser submitted the form at the replacement address from the impersonator, on a counterfeit sign-in page."
+  Q11: "D. An inline NIPS can detect the attack and drop the packets before delivery."
+  Q34: "C. Two unstaffed days are below four, and all twelve spares cost $72, below $100. Low likelihood and low harm give low overall risk."
+  Q59: "B. Removing execute for group and others leaves both with read and write. Remove write for both, retaining read and the owner's full rights."
+exam-4:
+  E(i): "S5 row 6 passed under S6 rule 130. The destination port is 4443 instead of the authorized 443."
+  E(ii): "Replace port 4443 with 443 in rule 130. Keep all its other printed fields and all other rules unchanged."
+  E(iii): "Yes, the clock can still synchronize. S5 row 3 shows the request to the configured 10.54.0.1 allowed under rule 120. Keep row 9 blocked because 10.54.0.2 is outside the sole authorized time destination in S6."
+exam-5:
+  A(i): "Likely a false alarm. Rows 5–7 look like attempts to enter the same number with a missing leading zero, lowercase letters and a missing hyphen respectively, followed by the corrected entry in row 9."
+  A(ii): "Suspected SQL injection attempt. In row 11 TF-20418 completes the two capitals, hyphen and five digits in S1 row 2. WHERE follows the valid number."
+  A(iii): "Add a stockwatch trigger for a rejected lookup with a database keyword in the suffix, such as WHERE in row 11. S2 says rejected entries stop before a query, so none of the bayops lookups could return the decoy row."
+  A(iv): "The login restricts what queries can change but still permits updates to quantities on existing rows. The format check rejects the entire row 10 input because FROM follows TF-20418, keeping the extra text out of the query. Without the check, unintended query behavior could affect those writable quantities."

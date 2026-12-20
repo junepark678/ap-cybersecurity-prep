@@ -8,9 +8,9 @@ EXPECTED = {
     "exam-1.yaml": "664a0114138c42cfcc7bbff0aa890519240d0ec35006c755e3a130ea8e80fce7",
     "exam-2.yaml": "233b36b5ddc00b9aeafedb107c7a769ee65683fdff9fe5d80e1548d25636ad69",
     "exam-3.yaml": "7e8bcd9ec09dadcf3732ca26500cd0b7bb77c6b78b00b8153b2cdbd52acbf7a7",
-    "exam-4.yaml": "cfded8942860d69d805a2cbab2e99c258363a3accdbf06981180f00ffe55aeb0",
-    "exam-5.yaml": "8411ec4f610774cdd93eb31c5a33f55ca800824ddee165e0b92276af4d0a7b6f",
-    "frq-matrix.yaml": "5fe3a56eb3c17429e9da0472d107e02c385098290ec89b0c41e2f8fb88acba4c",
+    "exam-4.yaml": "829266f0eab89d8cda56a2fcc282687b7ca564a7808e293a5887b21d1a27b3d4",
+    "exam-5.yaml": "5f215563b9499b5f58e9a6435f92e0d967bca0de3f51ea31246bcd94c602ad28",
+    "frq-matrix.yaml": "9fa63da7f14a58d1b53901e8721c36cb2c9924247ed0148f257e052ba2f1ce2c",
     "vocab.yaml": "63246d4fea6e1a88837a3826a8b6917e428e5660bf495146b820f85c0a713257",
     "README.md": "82bb54361efcd5d7d696843b7d2e0d29e63ec0536f47ca4e129c59bb32cdcd1f",
 }

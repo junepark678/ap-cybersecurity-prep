@@ -163,18 +163,18 @@ Sensitive data warrants closer monitoring. Monitoring requirements can differ fo
 Baseline, SHA-256:
 
 ```text log:digests
-testfile - f4ae84cd28dc4cd787d782195f4ce745c24eb333baf4e022315affbace92d867
+soundclip - f4ae84cd28dc4cd787d782195f4ce745c24eb333baf4e022315affbace92d867
 empty - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 ```
 
 Current, SHA-256:
 
 ```text log:digests
-testfile - 924066d62f3a26724f315b2130b8b1eaace9492e2ee455346a46e290559cb1c6
+soundclip - 924066d62f3a26724f315b2130b8b1eaace9492e2ee455346a46e290559cb1c6
 empty - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 ```
 
-- The two `testfile` digests differ. The measured contents changed. For `empty`, SHA-256 detected no difference between the two snapshots.
+- The two `soundclip` digests differ. The measured contents changed. For `empty`, SHA-256 detected no difference between the two snapshots.
 
 **Often confused with.** Approved edits or software updates. Before comparing values, verify the file identity, algorithm and trustworthiness of the baseline.
 
@@ -353,7 +353,7 @@ These checks use traffic, device tables or radio surveys. A sensor may record it
 | Attack | Evidence | Where to look |
 |---|---|---|
 | MAC flooding | Ethernet frames from widely varying MAC addresses arriving in a sudden surge | Compare switch table entries and traffic with the usual device count |
-| Smurf attack | A sudden surge of ICMP requests sent to the network's broadcast address | Check for a corresponding flood of replies toward one victim |
+| Smurf attack | A burst of ICMP echo requests addressed to the broadcast address, each forged to carry one victim's address as its source | Check for a corresponding flood of replies toward one victim |
 | DNS poisoning | Website traffic drops suddenly for no clear reason. Otherwise hard to detect | Compare DNS records with approved changes |
 | Evil twin | A broadcast network name (SSID) that looks like the organization's own, or just seems off | Repeated scans of the network names broadcast around the premises. Triangulate the signal to find the rogue access point |
 | Jamming | Every wireless device in one area fails to connect | Scan for electromagnetic noise. Interference alone cannot establish intent |

@@ -140,8 +140,17 @@ def test_setup_file_and_printed_digests_agree() -> None:
     assert TEST_FILE.decode().strip() in CRYPTO.read_text(encoding="utf-8")
 
 
-@pytest.mark.parametrize("operation", ["enc", "pkeyutl"], ids=["AES", "RSA"])
-def test_every_round_trip_restores_its_input(operation: str, tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "operation, plain, cipher, recovered",
+    [
+        ("enc", "soundclip", "sealedclip", "checkclip"),
+        ("pkeyutl", "pickup", "wrapped", "unwrapped"),
+    ],
+    ids=["AES", "RSA"],
+)
+def test_every_round_trip_restores_its_input(
+    operation: str, plain: str, cipher: str, recovered: str, tmp_path: Path
+) -> None:
     trips = [
         block
         for block, _ in parse_guide(CRYPTO).pairs
@@ -163,9 +172,9 @@ def test_every_round_trip_restores_its_input(operation: str, tmp_path: Path) -> 
             check=True,
             timeout=5,
         )
-    assert (tmp_path / "test").read_bytes() == TEST_FILE
-    assert (tmp_path / "test.enc").read_bytes() not in (b"", TEST_FILE)
-    assert (tmp_path / "text").read_bytes() == TEST_FILE
+    assert (tmp_path / plain).read_bytes() == TEST_FILE
+    assert (tmp_path / cipher).read_bytes() not in (b"", TEST_FILE)
+    assert (tmp_path / recovered).read_bytes() == TEST_FILE
 
 
 def test_every_taught_command_is_printed_with_each_argument_explained() -> None:
@@ -202,7 +211,7 @@ def _arguments(command: str) -> list[str]:
 
 def test_hash_on_three_shells_prints_one_digest() -> None:
     section = _section(CRYPTO, "Hash a file on each of three shells")
-    digests = re.findall(r"\b([0-9A-Fa-f]{64})\b.*testfile$", section, re.M)
+    digests = re.findall(r"\b([0-9A-Fa-f]{64})\b.*soundclip$", section, re.M)
     assert len(digests) == 3  # sha256sum, shasum -a 256, Get-FileHash
     assert all(hs.digests_equal(d, hs.digest("sha256", TEST_FILE)) for d in digests)
     assert any(d.isupper() for d in digests)  # PowerShell prints capitals
@@ -239,7 +248,7 @@ def test_commands_are_labelled_and_carry_no_real_secret() -> None:
     assert text.count("(exam syntax)") >= 2
     lines = [line for fence in parse_guide(CRYPTO).fences for line in fence.content.splitlines()]
     passwords = {m for line in lines for m in re.findall(r"(?:-k |pass:)(\S+)", line)}
-    assert passwords == {"password", "practice-only"}
+    assert passwords == {"PracticeOnly5"}
     keys = {m for line in lines for m in re.findall(r"-K (\S+)", line)}
     assert keys == {"000102030405060708090a0b0c0d0e0f"}  # the published demonstration key
 
@@ -356,8 +365,8 @@ def test_annotated_numbers_match_the_excerpts() -> None:
         hs.parse_digest_rows(_rows(fence)) for family, fence in _log_fences() if family == "digests"
     ]
     empty = hs.digest("sha256", b"")
-    assert baseline == {"testfile": hs.digest("sha256", TEST_FILE), "empty": empty}
-    assert current == {"testfile": hs.digest("sha256", CHANGED_FILE), "empty": baseline["empty"]}
+    assert baseline == {"soundclip": hs.digest("sha256", TEST_FILE), "empty": empty}
+    assert current == {"soundclip": hs.digest("sha256", CHANGED_FILE), "empty": baseline["empty"]}
 
 
 def test_excerpts_use_only_study_scenario_artifacts() -> None:
