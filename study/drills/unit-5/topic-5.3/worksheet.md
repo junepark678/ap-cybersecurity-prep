@@ -17,18 +17,18 @@ Choose one answer for each question.
 ## Question 2
 
 ~~~text
-openssl enc -aes-128-cbc -e -in index.txt -out lessons.bin
+openssl enc -aes-128-cbc -e -in soundclip -out sealedclip
 ~~~
 
 <p>The operator supplied a password when prompted and the command succeeded. Which entry accurately records the operation in the file protection log?</p>
 
-<p><strong>A.</strong> Decrypted index.txt and saved the result in lessons.bin</p>
+<p><strong>A.</strong> Decrypted soundclip and saved the result in sealedclip</p>
 
-<p><strong>B.</strong> Encrypted lessons.bin and saved the result in index.txt</p>
+<p><strong>B.</strong> Encrypted sealedclip and saved the result in soundclip</p>
 
-<p><strong>C.</strong> Encrypted index.txt and saved the result in lessons.bin</p>
+<p><strong>C.</strong> Encrypted soundclip and saved the result in sealedclip</p>
 
-<p><strong>D.</strong> Decrypted lessons.bin and saved the result in index.txt</p>
+<p><strong>D.</strong> Decrypted sealedclip and saved the result in soundclip</p>
 
 ## Question 3
 

@@ -353,7 +353,7 @@ These checks use traffic, device tables or radio surveys. A sensor may record it
 | Attack | Evidence | Where to look |
 |---|---|---|
 | MAC flooding | Ethernet frames from widely varying MAC addresses arriving in a sudden surge | Compare switch table entries and traffic with the usual device count |
-| Smurf attack | A sudden surge of ICMP requests sent to the network's broadcast address | Check for a corresponding flood of replies toward one victim |
+| Smurf attack | A burst of ICMP echo requests addressed to the broadcast address, each forged to carry one victim's address as its source | Check for a corresponding flood of replies toward one victim |
 | DNS poisoning | Website traffic drops suddenly for no clear reason. Otherwise hard to detect | Compare DNS records with approved changes |
 | Evil twin | A broadcast network name (SSID) that looks like the organization's own, or just seems off | Repeated scans of the network names broadcast around the premises. Triangulate the signal to find the rogue access point |
 | Jamming | Every wireless device in one area fails to connect | Scan for electromagnetic noise. Interference alone cannot establish intent |

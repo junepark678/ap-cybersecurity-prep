@@ -99,7 +99,7 @@ Complete the sentence “A ___ could take advantage of ___ and harm ___.” If y
 
 **Key terms for judging likelihood and impact**
 
-- **Likelihood** estimates the chance of a compromise. The **value of the target** is its appeal to the adversary. **Adversary motivation** measures willingness to pursue a target. **Adversary capability** means the skills and resources an adversary has available to pursue a target. More of any of these generally raises likelihood.
+- **Likelihood** estimates the chance of a compromise. An adversary sizes up the **value of the target** by asking what a successful attack on that resource would win them. **Adversary motivation** measures willingness to pursue a target. **Adversary capability** means the skills and resources an adversary has available to pursue a target. More of any of these generally raises likelihood.
 - **Difficulty** describes how hard exploitation is. The **skill required** is the expertise needed to succeed. Harder tasks usually narrow the field, though a capable, determined actor may still succeed. A **well-documented exploit** is a widely explained way to use a weakness, which lowers the expertise needed.
 - **Severity** measures how bad the harm would be. **Operational impact** is the effect on daily work. **Reputational impact** is the change in public confidence. **Financial cost** expresses damage in money, including estimates for lost work and lost support where defensible.
 - **Likelihood and impact** pair chance with harm. A **qualitative** assessment uses ordered descriptions such as low, moderate and high for likelihood, impact or an overall result. A **quantitative** assessment uses numbers. A **numeric scale** defines a range of possible scores. **Annual risk** expresses exposure over one year, for example as expected dollars lost.
@@ -150,7 +150,7 @@ Pinecross also lends 40 laptops worth $400 each. Anyone can take one from an ope
 **Key terms for the trade-off**
 
 - **Residual risk** is exposure left after avoidance, transfer and mitigation. **Absolute security** would rule out every loss, an unattainable guarantee.
-- **Expected loss** is the average harm anticipated over a period. A **cost-effective** safeguard costs less to install and maintain than the expected loss from the attack it guards against over the same period. If it prevents only part of the loss, also check whether that saving justifies the expense.
+- **Expected loss** is the average harm anticipated over a period. To test whether a safeguard is **cost-effective**, total what it will cost to buy and run over a period and set that against the loss the attack would be expected to cause in the same period; the safeguard pays its way only if its total is the lower figure. When a safeguard would stop only some of the loss, weigh the part it saves against its total instead.
 
 **Course rule.** There are four responses. Acceptance can be the original decision or the decision to live with the residual risk after other measures bring it within tolerance. Transferring a cost can lower the library's own bill while leaving the underlying disruption just as likely.
 
@@ -456,7 +456,7 @@ Pinecross has a public lobby, a staff corridor and a rarely visited room for com
 **Key terms for the four detection methods**
 
 - A **camera** captures a view of a place. **Monitoring** means watching a camera feed as events happen. **Recording** saves images for later use. An **after-incident investigation** reconstructs what happened once a problem comes to light.
-- A **security guard** observes an assigned area and can respond to suspicious activity.
+- A **security guard** is a person posted to watch over a space who can step in, by questioning someone, blocking a door or calling for help, when something looks wrong.
 - A **motion sensor** signals movement in its detection area. Its alert tells staff when and where to look.
 - An **employee** is a member of the workforce. Someone familiar with a work area may be the first to notice an **unauthorized person**, someone without permission to be there, and can notify security.
 
