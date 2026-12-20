@@ -1,4 +1,4 @@
-"""Command line for `apcy blueprint bc ...`: check, conform, keys, matrix and ledger.
+"""Command line for `apcy blueprint bc ...`: check, conform, keys, matrix, ledger, ledger-init.
 
 Exit status: 0 when every rule holds, 1 for rule violations, 2 for bad usage (an unknown command or
 form, a missing directory). Diagnostics are printed in sorted order so a run is reproducible.
@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from apcy import bc_blueprint_constants as K
 from apcy.bc_blueprint import (
     BC_DIR,
@@ -23,12 +25,13 @@ from apcy.bc_blueprint import (
     check_batch,
     check_form,
     completeness_violations,
+    file_sha256,
     load_batch,
     matrix_violations,
     run_check,
 )
 from apcy.bc_conform import conform, keys_check, keys_distance, load_projection
-from apcy.bc_ledger import load_hashes, run_ledger_check
+from apcy.bc_ledger import load_hashes, run_ledger_check, skeleton_ledger
 from apcy.rulelib import Violation
 
 KEY_RULES = (
@@ -41,7 +44,7 @@ KEY_RULES = (
     "option order",
     "answer check",
 )
-USAGE = "usage: apcy blueprint bc {check|conform|keys|matrix|ledger} ..."
+USAGE = "usage: apcy blueprint bc {check|conform|keys|matrix|ledger|ledger-init} ..."
 
 
 class UsageError(Exception):
@@ -265,12 +268,39 @@ def ledger_command(argv: list[str]) -> int:
     return _report("apcy blueprint bc ledger", problems, f" ({rows} row(s))")
 
 
+def ledger_init_command(argv: list[str]) -> int:
+    """Print the skeleton of the check ledger of a form (inventory and hashes, no check yet)."""
+    parser = _parser("ledger-init")
+    parser.add_argument("form", help="bc-1 to bc-5")
+    arguments = parser.parse_args(argv)
+    root = _root(arguments.root)
+    if not re.fullmatch(K.FORM_ID_PATTERN, arguments.form):
+        raise UsageError(f"form: expected one form from bc-1 to bc-5, got {arguments.form!r}")
+    names = (arguments.form,)
+    batch = load_batch(root, names)
+    problems = [str(v) for v in batch.problems]
+    form = batch.forms.get(names[0])
+    if problems or form is None or not batch.strands:
+        return _report("apcy blueprint bc ledger-init", problems, "")
+    blueprint_hash = file_sha256(root / f"{names[0]}.yaml")
+    sys.stdout.write(
+        yaml.safe_dump(
+            skeleton_ledger(form, batch.strands, blueprint_hash),
+            sort_keys=False,
+            default_flow_style=False,
+            width=100,
+        )
+    )
+    return 0
+
+
 COMMANDS = {
     "check": check_command,
     "conform": conform_command,
     "keys": keys_command,
     "matrix": matrix_command,
     "ledger": ledger_command,
+    "ledger-init": ledger_init_command,
 }
 
 

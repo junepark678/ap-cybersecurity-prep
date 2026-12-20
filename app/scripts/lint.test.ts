@@ -83,7 +83,13 @@ it.each([
   ['screens/home/seed.tsx', 'import "../../shell/dispatcher"'],
   ['shell/seed.ts', 'import "../screens/home/internal"'],
   ['shell/seed.ts', 'import "../testing/fixtures"'],
-  ['text/seed.ts', 'import "../content/types"']
+  ['text/seed.ts', 'import "../content/types"'],
+  ['calculator/seed.ts', 'import "preact/hooks"'],
+  ['calculator/seed.ts', 'import "../components"'],
+  ['calculator/seed.ts', 'import "./ui"'],
+  ['calculator/ui/seed.tsx', 'import "../../engine"'],
+  ['calculator/ui/seed.tsx', 'import "../../screens/frame"'],
+  ['screens/frame/seed.tsx', 'import "../../calculator/ui"']
 ])('rejects forbidden dependency in %s via %s', async (path, code) => {
   expect(await failures(code, path)).toContain('local/module-boundaries');
 });
@@ -95,7 +101,9 @@ it.each([
   ['editor/seed.ts', 'import "prosemirror-state"'],
   ['shell/seed.ts', 'import "../screens/home"'],
   ['screens/home/seed.tsx', 'import "./details"; import "../../shell/hooks"'],
-  ['components/seed.test.ts', 'import "../testing/fixtures"']
+  ['components/seed.test.ts', 'import "../testing/fixtures"'],
+  ['calculator/ui/seed.tsx', 'import "preact/hooks"; import "../session"; import "../../components"; import "../../text/calculator"'],
+  ['shell/seed.tsx', 'import "../calculator/ui"']
 ])('permits declared dependency in %s via %s', async (path, code) => {
   expect(await failures(code, path)).toEqual([]);
 });
