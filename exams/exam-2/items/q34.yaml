@@ -14,48 +14,54 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Cinderbay Kilns records the risk of theft by visitors to its barrel store. Staff rate
-      likelihood by how often visitors can reach an item unsupervised. They rate harm by
-      replacement cost and the sensitivity of the information exposed.
+      Cinderbay Kilns keeps a box of 12 spare kiln stilts on an open shelf in its barrel store.
+      Each stilt costs $6 to replace. During firing, each kiln load rests on stilts and is worth about $900.
+      A guide leads a visitor tour past the shelf every Friday and stays with the group. On two
+      open studio days a year, about 60 visitors a day walk through the store with no staff
+      present.
   - type: paragraph
     text: >-
-      Which entry belongs in the low-risk section of the register?
+      The risk register rates the likelihood of theft by visitors as low when they can reach an
+      item without staff present on fewer than four days a year. It rates harm as low when
+      replacing everything that could be taken costs less than $100. An entry is low risk when
+      both ratings are low. Which entry should staff record for the stilts?
 options:
   A:
     - type: paragraph
-      text: "A cheap binder of public product photos at a counter where visitors wait alone daily"
+      text: "Likelihood high, since tours pass the shelf weekly. Harm low, since replacing the box costs $72."
   B:
     - type: paragraph
-      text: "Order sheets with private customer addresses on a shelf shown on rare guided tours"
+      text: "Likelihood low, since visitors are alone there two days a year. Harm high, since a kiln load is worth about $900."
   C:
     - type: paragraph
-      text: "Public price cards worth pennies in an aisle open to visitors on rare escorted tours"
+      text: "Likelihood low, since visitors are alone there two days a year. Harm low, since replacing the box costs $72."
   D:
     - type: paragraph
-      text: "A costly handheld scanner on a shelf within reach of visitors on escorted tours"
+      text: "Likelihood high, since about 120 visitors a year reach it alone. Harm high, since a kiln load is worth about $900."
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The binder has little value, but visitors have daily opportunities to take it unobserved."
-  B: "A guide limits the opportunity for theft, but the order sheets contain private addresses."
-  C: "Rare escorted visits limit the opportunity for theft, and the cards are cheap and public."
-  D: "Escorts limit the opportunity for theft, but replacing the scanner would be expensive."
+  A: "The weekly tours have a guide present, so they do not count toward unsupervised days."
+  B: "The rule measures harm by the cost of replacing what could be taken, not the value of a kiln load."
+  C: "Visitors are unsupervised on two days, fewer than four, and the 12 stilts cost $72, under $100."
+  D: "The rule counts days, not visitors, and harm depends on the stilts' replacement cost."
 misconception_tags:
-  - low-value-without-low-likelihood
-  - overlooking-sensitive-content
-  - overlooking-replacement-cost
+  - supervised-visits-counted
+  - harm-from-dependent-asset
+  - visitor-count-for-days
 explanation:
   - type: paragraph
     text: >-
-      A low rating requires both an unlikely theft and little harm if it happens. Visitors
-      rarely enter the aisle and have an escort there. Replacing a card costs pennies and
-      its prices are public. The binder also has little value, but visitors spend time
-      alone with it daily. Losing the order sheets would expose private addresses, and
-      replacing the scanner would be expensive.
+      Only the open studio days count toward likelihood, because a guide stays with each Friday
+      tour. Two days a year is fewer than four, so likelihood is low. The 60 visitors on each of
+      those days do not change the count, because the rule counts days. Harm depends on the cost
+      of replacing what could be taken: 12 stilts at $6 each is $72, less than $100, so harm is
+      low. The kiln load, worth about $900, is not taken, so its value does not set the rating. With both
+      ratings low, the stilts are a low-risk entry.
 difficulty: medium
-est_seconds: 66
+est_seconds: 78
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -63,7 +69,11 @@ fingerprint:
   concept: unlikely-low-value-loss
   evidence_kind: scenario-fact
   direction: forward
-scenario: barrel-store-placards
+scenario: barrel-store-spare-stilts
 artifacts: []
 verification: {kind: none, hook: none}
 bank: exam
+review_note: >-
+  Demand: application. One asset with four recorded rating pairs replaces the earlier choice among
+  four assets. The options cover all four combinations of the two ratings, so the key depends on
+  applying the register's day count and replacement-cost thresholds.
