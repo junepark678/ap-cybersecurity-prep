@@ -598,37 +598,42 @@ test.describe('formulas in schema-v2 content', () => {
       const { gap } = await points(page);
       const numerator = (await label(page, 'B').locator('mfrac > :first-child').boundingBox())!;
       await doubleClickReleasedAt(page, { x: Math.round(numerator.x + numerator.width / 2), y: Math.round(numerator.y + numerator.height / 2) }, gap);
-      expect(await selectionReaches(label(page, 'B')), 'the double click selected text in B').toBe(true);
       await expectState(page, 'C');
+      expect(await selectionReaches(label(page, 'B')), 'the double click selected text in B').toBe(true);
       await expectAfterReopening(page, 'C');
     });
 
-    test('a 1 px drag across a character or a Shift-click that extends a selection (R20)', async ({ page, appUrl }) => {
+    test('a 1 px drag across a character (R20)', async ({ page, appUrl }) => {
       await chosenC(page, appUrl);
       await onePixelDrag(page, letterOf(page, 'B'), 0);
+      await expectState(page, 'C');
       expect(await selectedText(page), 'the letter').toBe('B');
-      await expectState(page, 'C');
-      // A drag from B's letter over its formula, then a Shift-click past the formula, inside the label.
-      const { letter } = await points(page);
-      const formula = (await label(page, 'B').locator('mfrac').boundingBox())!;
-      await drag(page, { x: letter.x - 3, y: letter.y }, { x: Math.round(formula.x + formula.width / 2), y: letter.y });
-      const dragged = await selectedText(page);
-      await shiftClick(page, { x: Math.round(formula.x + formula.width + 30), y: letter.y });
-      expect((await selectedText(page)).length, 'the Shift-click extended the selection').toBeGreaterThan(dragged.length);
-      expect(await selectionReaches(label(page, 'B'))).toBe(true);
-      await expectState(page, 'C');
       await expectAfterReopening(page, 'C');
       // A single click still chooses at once.
       await label(page, 'B').locator('mfrac > :first-child').click();
       await expect(radio(page, 'B'), 'no wait for a second click').toBeChecked({ timeout: 250 });
     });
 
+    test('a Shift-click that extends a selection in the choice (R20)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      // A drag from B's letter over its formula, then a Shift-click past the formula, inside the label.
+      const { letter } = await points(page);
+      const formula = (await label(page, 'B').locator('mfrac').boundingBox())!;
+      await drag(page, { x: letter.x - 3, y: letter.y }, { x: Math.round(formula.x + formula.width / 2), y: letter.y });
+      const dragged = await selectedText(page);
+      await shiftClick(page, { x: Math.round(formula.x + formula.width + 30), y: letter.y });
+      await expectState(page, 'C');
+      expect((await selectedText(page)).length, 'the Shift-click extended the selection').toBeGreaterThan(dragged.length);
+      expect(await selectionReaches(label(page, 'B'))).toBe(true);
+      await expectAfterReopening(page, 'C');
+    });
+
     test('assistive technology chooses even after a drag left text selected in the choice (R22)', async ({ page, appUrl }) => {
       await chosenC(page, appUrl);
       const { letter, gap } = await points(page);
       await drag(page, { x: letter.x - 3, y: letter.y }, gap);
-      expect(await selectionReaches(label(page, 'B'))).toBe(true);
       await expectState(page, 'C');
+      expect(await selectionReaches(label(page, 'B'))).toBe(true);
       await assistiveClick(label(page, 'B'));
       await expectState(page, 'B');
       await expectAfterReopening(page, 'B');

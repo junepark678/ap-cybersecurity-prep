@@ -371,8 +371,8 @@ test.describe('option eliminator at the 1909×951 shell reference viewport', () 
       // The first click restores and selects B (DEC-35); the second selects a word and is dragged into the gap, so the
       // click that ends the gesture lands on the group around the choices.
       await doubleClickReleasedAt(page, text, gap);
-      expect(await selectionReaches(v.choice('B')), 'the double click selected text in B').toBe(true);
       await expectState(page, v, 'C', ['B']);
+      expect(await selectionReaches(v.choice('B')), 'the double click selected text in B').toBe(true);
       await expectAfterReload(page, v, 'C', ['B']);
       // A double click released on the choice still puts everything back, and a single click still chooses at once.
       await v.run('B').dblclick();
@@ -383,35 +383,41 @@ test.describe('option eliminator at the 1909×951 shell reference viewport', () 
       await expectState(page, v, 'B', []);
     });
 
-    test('a 1 px drag across a character or a Shift-click that extends a selection, after a reload too (R20)', async ({ page, appUrl, browserName }) => {
+    test('a 1 px drag across a character in a struck choice, after a reload too (R20)', async ({ page, appUrl }) => {
       const v = await struckB(page, appUrl);
       // A 1 px drag across the middle of a character selects just that character.
       await onePixelDrag(page, v.run('B'), 3);
+      await expectState(page, v, 'C', ['B']);
       expect(await selectedText(page), 'one character').toHaveLength(1);
       expect(await selectionReaches(v.choice('B'))).toBe(true);
-      await expectState(page, v, 'C', ['B']);
-      // A Shift-click that extends a selection already in B.
+      await expectAfterReload(page, v, 'C', ['B']);
+      // A plain click still chooses at once while text a drag selected in the choice is highlighted.
+      await onePixelDrag(page, v.run('B'), 3);
+      await v.run('B').click({ position: { x: 4, y: 4 } });
+      await expect(v.choice('B'), 'no wait for a second click').toHaveAttribute('aria-checked', 'true', { timeout: 250 });
+      await expectState(page, v, 'B', []);
+    });
+
+    test('a Shift-click that extends a selection into a struck choice, after a reload too (R20)', async ({ page, appUrl, browserName }) => {
+      const v = await struckB(page, appUrl);
+      // A drag over a few characters of B, then a Shift-click further along extends that selection.
       const [from, to, further] = await Promise.all([1, 4, 10].map(index => characterMiddle(v.run('B'), index)));
       await drag(page, { x: Math.round(from.x), y: from.y }, { x: Math.round(to.x), y: to.y });
       const dragged = await selectedText(page);
       await shiftClick(page, { x: Math.round(further.x), y: further.y });
+      await expectState(page, v, 'C', ['B']);
       expect((await selectedText(page)).length, 'the Shift-click extended the selection').toBeGreaterThan(dragged.length);
       expect(await selectionReaches(v.choice('B'))).toBe(true);
-      await expectState(page, v, 'C', ['B']);
       if (browserName === 'chromium') {
         // Chromium also extends a selection in the stem into the choice. WebKit collapses it instead, so there the
         // Shift-click is a plain click.
         const stem = await measure(page.locator('.QuestionPane__stem'));
         await drag(page, { x: Math.round(stem.x + 10), y: Math.round(stem.y + 8) }, { x: Math.round(stem.x + 80), y: Math.round(stem.y + 8) });
         await shiftClick(page, { x: Math.round(further.x), y: further.y });
-        expect(await selectionReaches(v.choice('B')), 'the Shift-click extended the stem selection into B').toBe(true);
         await expectState(page, v, 'C', ['B']);
+        expect(await selectionReaches(v.choice('B')), 'the Shift-click extended the stem selection into B').toBe(true);
       }
       await expectAfterReload(page, v, 'C', ['B']);
-      // A plain click still chooses at once while text a drag selected in the choice is highlighted.
-      await onePixelDrag(page, v.run('B'), 3);
-      await v.run('B').click({ position: { x: 4, y: 4 } });
-      await expectState(page, v, 'B', []);
     });
 
     test('assistive technology chooses even after a drag left text selected in the choice, after a reload too (R22)', async ({ page, appUrl }) => {
@@ -419,21 +425,27 @@ test.describe('option eliminator at the 1909×951 shell reference viewport', () 
       const { text, gap } = await points(page, v);
       // A drag from B's text into the gap selects text in B; its click lands outside B and chooses nothing.
       await drag(page, text, gap);
-      expect(await selectionReaches(v.choice('B'))).toBe(true);
       await expectState(page, v, 'C', ['B']);
+      expect(await selectionReaches(v.choice('B'))).toBe(true);
       // Assistive technology activates B with that text still selected: a click with no count. It restores and selects
       // B in one action (DEC-35).
       await assistiveClick(v.choice('B'));
       await expectState(page, v, 'B', []);
-      // An activation while a press is held chooses too, and that press's release chooses nothing after it.
+      await expectAfterReload(page, v, 'B', []);
+    });
+
+    test('assistive technology chooses while a press that selects text is held, and that press then chooses nothing (R22)', async ({ page, appUrl }) => {
+      const v = await struckB(page, appUrl);
       const d = await characterMiddle(v.run('D'), 2);
       await page.mouse.move(Math.round(d.x), d.y);
       await page.mouse.down();
       await page.mouse.move(Math.round(d.x) + 40, d.y, { steps: 4 });
       await assistiveClick(v.choice('A'));
+      await expect(v.choice('A')).toHaveAttribute('aria-checked', 'true');
+      // The release on D ends a press the activation overtook: its click neither chooses D nor puts C back.
       await page.mouse.up();
-      await expectState(page, v, 'A', []);
-      await expectAfterReload(page, v, 'A', []);
+      await expectState(page, v, 'A', ['B']);
+      await expectAfterReload(page, v, 'A', ['B']);
     });
   });
 

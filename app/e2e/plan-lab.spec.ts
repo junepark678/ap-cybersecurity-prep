@@ -240,14 +240,14 @@ test.describe('a gesture that selects text in a choice changes nothing (#447, AD
   test('a double or triple click, with the second press released on the choice or in the gap below it, after a reload too (R19)', async ({ page, appUrl }) => {
     await chosenC(page, appUrl);
     await words(page, 'B').dblclick();
-    expect(await selectionReaches(choice(page, 'B')), 'the double click selected B\'s text').toBe(true);
     await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B')), 'the double click selected B\'s text').toBe(true);
     await words(page, 'B').click({ clickCount: 3 });
     await expectState(page, 'C');
     const { text, gap } = await points(page);
     await doubleClickReleasedAt(page, text, gap);
-    expect(await selectionReaches(choice(page, 'B'))).toBe(true);
     await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B'))).toBe(true);
     await expectAfterReload(page, 'C');
     // A single click still chooses at once, and so does the keyboard.
     await words(page, 'B').click();
@@ -258,21 +258,25 @@ test.describe('a gesture that selects text in a choice changes nothing (#447, AD
     await expectState(page, 'D');
   });
 
-  test('a 1 px drag across a character or a Shift-click that extends a selection, after a reload too (R20)', async ({ page, appUrl }) => {
+  test('a 1 px drag across a character, after a reload too (R20)', async ({ page, appUrl }) => {
     await chosenC(page, appUrl);
     await onePixelDrag(page, words(page, 'B'), 0);
-    expect(await selectedText(page), 'the one character').toBe('B');
     await expectState(page, 'C');
+    expect(await selectedText(page), 'the one character').toBe('B');
+    await expectAfterReload(page, 'C');
+  });
+
+  test('a Shift-click that extends a selection in the chosen choice does not clear it, after a reload too (R20)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
     // B chosen by a plain click, which leaves the caret before its letter; a Shift-click past the letter extends the
     // selection over it and must not clear B (DEC-33).
     const middle = await characterMiddle(words(page, 'B'), 0);
     const box = (await words(page, 'B').boundingBox())!;
-    await page.evaluate(() => document.getSelection()!.removeAllRanges());
     await page.mouse.click(Math.round(box.x + 1), middle.y);
     await expectState(page, 'B');
     await shiftClick(page, { x: Math.round(middle.x) + 3, y: middle.y });
-    expect(await selectedText(page), 'the Shift-click selected the letter').toBe('B');
     await expectState(page, 'B');
+    expect(await selectedText(page), 'the Shift-click selected the letter').toBe('B');
     await expectAfterReload(page, 'B');
   });
 
@@ -280,8 +284,8 @@ test.describe('a gesture that selects text in a choice changes nothing (#447, AD
     await chosenC(page, appUrl);
     const { text, gap } = await points(page);
     await drag(page, { x: text.x - 3, y: text.y }, gap);
-    expect(await selectionReaches(choice(page, 'B'))).toBe(true);
     await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B'))).toBe(true);
     await assistiveClick(choice(page, 'B'));
     await expectState(page, 'B');
     await expectAfterReload(page, 'B');
