@@ -88,19 +88,18 @@ def load_guides(bank: Bank, roots: list[Path] | None, masks: RegistryMasks | Non
         return
     seen: set[Path] = set()
     for root in roots or [DEFAULT_ROOT]:
-        if not root.exists():
+        if not root.match(PATTERN) and not root.exists():
             bank.errors.append(f"{root}: no such file or directory")
             continue
-        if root.is_dir():
+        if root.match(PATTERN):
+            paths = [root]
+        elif root.is_dir():
             paths = sorted(root.glob(PATTERN))
         else:
-            paths = [root] if root.match(PATTERN) else []
+            paths = []
         if not paths and (roots is not None or not root.is_dir()):
             bank.errors.append(f"{root}: expected a {PATTERN} file or directory containing one")
         for path in paths:
-            if not path.is_file():
-                bank.errors.append(f"{path}: expected a readable Markdown file")
-                continue
             try:
                 key = path.resolve()
                 if key in seen:

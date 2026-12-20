@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import re
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -35,10 +36,21 @@ MAX_EXPANDED_NODES = 1_000_000
 MAX_ALIAS_DEPTH = 100
 
 
-class LoadError(Exception):
-    """A file could not be parsed into data."""
+class LoadErrorKind(StrEnum):
+    OS = "os"
+    DECODE = "decode"
+    YAML = "yaml"
+    JSON = "json"
+    LIMIT = "limit"
 
-    def __init__(self, path: Path | str, message: str, line: int | None = None) -> None:
+
+class LoadError(Exception):
+    """A source could not be read, decoded, or parsed."""
+
+    def __init__(
+        self, path: Path | str, message: str, line: int | None = None, *, kind: LoadErrorKind
+    ) -> None:
+        self.kind = kind
         self.path = str(path)
         self.line = line
         self.message = message
@@ -137,8 +149,12 @@ def _check_expansion_limits(
         stack.extend((child, alias_depth, False, identity) for child in reversed(children))
 
 
+class _ExpansionLimit(ConstructorError):
+    pass
+
+
 def _expansion_error(node: yaml.Node, message: str) -> None:
-    raise ConstructorError(
+    raise _ExpansionLimit(
         "while checking YAML alias expansion", node.start_mark, message, node.start_mark
     )
 
@@ -212,8 +228,11 @@ def _load_yaml_text(
             active_loader.dispose()
     except _ConstructorFailure as error:
         line = line_offset + error.mark.line + 1
+        kind = (
+            LoadErrorKind.LIMIT if isinstance(error.error, RecursionError) else LoadErrorKind.YAML
+        )
         raise LoadError(
-            path, f"YAML error: cannot construct a value ({error.error})", line
+            path, f"YAML error: cannot construct a value ({error.error})", line, kind=kind
         ) from error.error
     except yaml.YAMLError as error:
         mark = getattr(error, "problem_mark", None)
@@ -226,7 +245,8 @@ def _load_yaml_text(
             else None
         )
         problem = getattr(error, "problem", None) or str(error)
-        raise LoadError(path, f"YAML error: {problem}", line) from error
+        kind = LoadErrorKind.LIMIT if isinstance(error, _ExpansionLimit) else LoadErrorKind.YAML
+        raise LoadError(path, f"YAML error: {problem}", line, kind=kind) from error
     except RecursionError as error:
         mark = (
             active_loader.deepest_mark or active_loader.outermost_mark
@@ -235,7 +255,10 @@ def _load_yaml_text(
         )
         line = line_offset + mark.line + 1 if mark is not None else line_offset + 1
         raise LoadError(
-            path, "YAML error: nesting exceeds the loader recursion limit", line
+            path,
+            "YAML error: nesting exceeds the loader recursion limit",
+            line,
+            kind=LoadErrorKind.LIMIT,
         ) from error
     except Exception as error:
         # PyYAML constructors have raised several unrelated built-in exceptions.
@@ -246,7 +269,10 @@ def _load_yaml_text(
         if frame is not None and frame.tb_frame.f_code.co_filename == __file__:
             raise
         raise LoadError(
-            path, f"YAML error: cannot construct a value ({error})", line_offset + 1
+            path,
+            f"YAML error: cannot construct a value ({error})",
+            line_offset + 1,
+            kind=LoadErrorKind.YAML,
         ) from error
 
 
@@ -276,7 +302,7 @@ def _json_pairs(path: Path | str):
         result: dict[str, Any] = {}
         for key, value in pairs:
             if key in result:
-                raise LoadError(path, f"JSON error: repeated key {key!r}")
+                raise LoadError(path, f"JSON error: repeated key {key!r}", kind=LoadErrorKind.JSON)
             result[key] = value
         return result
 
@@ -285,7 +311,7 @@ def _json_pairs(path: Path | str):
 
 def _reject_constant(path: Path | str):
     def hook(name: str) -> Any:
-        raise LoadError(path, f"JSON error: {name} is not allowed")
+        raise LoadError(path, f"JSON error: {name} is not allowed", kind=LoadErrorKind.JSON)
 
     return hook
 
@@ -296,7 +322,9 @@ def load_json_text(text: str, path: Path | str = "<string>") -> Any:
             text, object_pairs_hook=_json_pairs(path), parse_constant=_reject_constant(path)
         )
     except json.JSONDecodeError as error:
-        raise LoadError(path, f"JSON error: {error.msg}", error.lineno) from error
+        raise LoadError(
+            path, f"JSON error: {error.msg}", error.lineno, kind=LoadErrorKind.JSON
+        ) from error
 
 
 def load_json(path: Path) -> Any:
@@ -314,7 +342,7 @@ def read_utf8_text(path: Path) -> str:
     try:
         raw = path.read_bytes()
     except OSError as error:
-        raise LoadError(path, f"cannot read file: {error}") from error
+        raise LoadError(path, f"cannot read file: {error}", kind=LoadErrorKind.OS) from error
     return decode_utf8_bytes(raw, path)
 
 
@@ -324,7 +352,12 @@ def decode_utf8_bytes(raw: bytes, path: Path | str) -> str:
         return raw.decode("utf-8")
     except UnicodeDecodeError as error:
         line = raw[: error.start].count(b"\n") + 1
-        raise LoadError(path, f"cannot decode UTF-8 at byte offset {error.start}", line) from error
+        raise LoadError(
+            path,
+            f"cannot decode UTF-8 at byte offset {error.start}",
+            line,
+            kind=LoadErrorKind.DECODE,
+        ) from error
 
 
 def _read(path: Path) -> str:

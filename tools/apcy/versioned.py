@@ -582,7 +582,12 @@ def _package(source: Path) -> tuple[dict, dict]:
             return True, load_json(path)
         except LoadError as error:
             load_failures.append(
-                LoadError(error.path, f"document.invalid {location}: {error.message}", error.line)
+                LoadError(
+                    error.path,
+                    f"document.invalid {location}: {error.message}",
+                    error.line,
+                    kind=error.kind,
+                )
             )
             errors.append(("document.invalid", location, str(error)))
             return False, None

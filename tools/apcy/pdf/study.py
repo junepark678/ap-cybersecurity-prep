@@ -254,15 +254,15 @@ class StudyDocument(Document):
 
 def documents(root: Path, books: dict[str, tuple[Path, ...]]) -> dict[str, StudyDocument]:
     names = {source: name for name, paths in books.items() for source in paths}
-    files = {path.relative_to(root) for path in guide_files(root)}
-    if files != names.keys():
-        raise ValueError(f"missing or unpaired study pages: {sorted(files ^ names.keys())}")
     result = {}
     for name, paths in books.items():
         doc = StudyDocument(name, paths, names)
         for path in paths:
             doc.append(path, read_utf8_text(root / path))
         result[name] = doc
+    files = {path.relative_to(root) for path in guide_files(root)}
+    if files != names.keys():
+        raise ValueError(f"missing or unpaired study pages: {sorted(files ^ names.keys())}")
     for name, doc in result.items():
         for target, anchor in doc.links:
             if anchor not in result[target].anchors:

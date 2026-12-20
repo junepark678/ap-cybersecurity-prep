@@ -40,7 +40,7 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug
-from apcy.yamlio import load_safe_yaml, read_utf8_text
+from apcy.yamlio import LoadError, LoadErrorKind, load_safe_yaml, read_utf8_text
 
 GUIDES = Path("study/guides")
 FRAMEWORK = Path("specs/framework")
@@ -376,10 +376,16 @@ def collect(root: Path) -> tuple[dict[str, Entry], dict[str, list[str]]]:
     problems: list[str] = []
     for unit in sorted(units, key=int):
         path = root / GUIDES / f"unit-{unit}.md"
-        if not path.is_file():
-            problems.append(f"{path}: missing study guide for unit {unit}")
+        try:
+            found = guide_occurrences(path, unit)
+        except LoadError as error:
+            if error.kind != LoadErrorKind.OS:
+                raise
+            if isinstance(error.__cause__, FileNotFoundError):
+                problems.append(f"{path}: missing study guide for unit {unit}: {error}")
+            else:
+                problems.append(str(error))
             continue
-        found = guide_occurrences(path, unit)
         names = set()
         for occurrence in found:
             key = normalize(occurrence.text)

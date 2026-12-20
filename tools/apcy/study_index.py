@@ -64,7 +64,7 @@ def _sections(path: Path) -> dict[str, str]:
     sections = {}
     guide = parse_guide(path)
     if guide.front_matter_error:
-        raise ValueError(f"{path}: {guide.front_matter_error}")
+        raise ValueError(f"{path}: {guide.front_matter_error.message}")
     for heading in sorted(guide.headings, key=lambda h: -h.level):
         if heading.level > 1:
             for tag in TAG.finditer(heading.text):
