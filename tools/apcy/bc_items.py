@@ -358,14 +358,18 @@ def _dependent_option_rules(item: dict[str, Any]) -> list[Violation]:
     if values is None:
         return []
     places = max(_decimals(plain_option(t)) for t in item["options"].values())
-    slack = Fraction(1, 10**places) if places else Fraction(0)
+    unit = Fraction(1, 10**places)
+    # "Within display precision": half a unit of the last written place for a half or a double
+    # (one rounded value), a whole unit for a sum or a difference (two rounded values).
+    half_slack = unit / 2 if places else Fraction(0)
+    slack = unit if places else Fraction(0)
     found: list[Violation] = []
     for letter, value in values.items():
         others = {k: v for k, v in values.items() if k != letter}
         for first, other in others.items():
-            if abs(value - 2 * other) <= slack:
+            if abs(value - 2 * other) <= half_slack:
                 found.append(_dependent(item, letter, f"double of {first}"))
-            if abs(value - other / 2) <= slack:
+            if abs(value - other / 2) <= half_slack:
                 found.append(_dependent(item, letter, f"half of {first}"))
         for (a, x), (b, y) in itertools.combinations(others.items(), 2):
             if abs(value - (x + y)) <= slack:

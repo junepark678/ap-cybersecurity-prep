@@ -7,7 +7,10 @@ known in closed form, so a helper that drifts cannot make two methods agree on a
 
 from __future__ import annotations
 
+import copy
 import math
+import re
+from collections.abc import Callable
 from pathlib import Path
 
 import bc_machine_bc1 as machine
@@ -76,7 +79,7 @@ def test_a_wrong_key_makes_the_check_fail(monkeypatch: pytest.MonkeyPatch) -> No
     def wrong(item: str) -> dict:
         data = original(item)
         if item == "bc-1-mcq-a-q23":
-            data["options"] = {**data["options"], "A": "8", "B": "7"}
+            data["options"] = {**data["options"], "A": "\\(8\\)", "B": "\\(7\\)"}
         return data
 
     monkeypatch.setattr(machine, "load", wrong)
@@ -98,6 +101,125 @@ def test_a_figure_that_disagrees_with_the_options_makes_the_slope_check_fail(
     monkeypatch.setattr(machine, "load", wrong)
     with pytest.raises(machine.CheckFailure):
         machine.check_q07()
+
+
+# -- decision D3: the checks read the record's params and the stem and figure they came from ------
+
+
+def mutate(monkeypatch: pytest.MonkeyPatch, item_id: str, change: Callable[[dict], None]) -> None:
+    """Make `machine.load` return the item with `change` applied to a copy of its record."""
+    original = machine.load
+
+    def mutated(item: str) -> dict:
+        data = copy.deepcopy(original(item))
+        if item == item_id:
+            change(data)
+        return data
+
+    monkeypatch.setattr(machine, "load", mutated)
+
+
+def test_a_stem_coefficient_changed_alone_fails_the_machine_check(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """q18: the stem's 2x + 1 becomes 8x + 1 and nothing else changes. Not the hash pin: the check
+    itself, which rebuilds the series from the params and finds a stem number that is no param."""
+
+    def change(data: dict) -> None:
+        text = data["stem"][0]["text"]
+        assert "(2x + 1)^n" in text
+        data["stem"][0]["text"] = text.replace("(2x + 1)^n", "(8x + 1)^n")
+
+    mutate(monkeypatch, "bc-1-mcq-a-q18", change)
+    with pytest.raises(machine.CheckFailure, match="8 is written in the stem and is no param"):
+        machine.check_q18()
+
+
+def test_a_param_changed_alone_fails_the_machine_check(monkeypatch: pytest.MonkeyPatch) -> None:
+    mutate(monkeypatch, "bc-1-mcq-a-q18", lambda data: data["params"].update(coefficient=8))
+    with pytest.raises(machine.CheckFailure, match="no param|written in neither"):
+        machine.check_q18()
+
+
+def test_a_stem_and_param_changed_together_fail_on_the_options(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The stem and the params agree on 8x + 1, so the numbers are consistent; the recomputed
+    interval has end points that the options do not show."""
+
+    def change(data: dict) -> None:
+        data["params"]["coefficient"] = 8
+        data["stem"][0]["text"] = data["stem"][0]["text"].replace("(2x + 1)^n", "(8x + 1)^n")
+
+    mutate(monkeypatch, "bc-1-mcq-a-q18", change)
+    with pytest.raises(machine.CheckFailure):
+        machine.check_q18()
+
+
+def test_a_figure_function_that_differs_from_the_params_fails(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    original = machine.spec_of
+
+    def other(item: dict) -> dict:
+        spec = copy.deepcopy(original(item))
+        if item["id"] == "bc-1-mcq-a-q05":
+            spec["curves"][0]["expr"] = "-x*(x-3)*(x-5)^2/12"
+        return spec
+
+    monkeypatch.setattr(machine, "spec_of", other)
+    with pytest.raises(machine.CheckFailure):
+        machine.check_q05()
+
+
+def first_number_replaced(data: dict) -> None:
+    """Replace the first number of the first paragraph (an interval end, a speed) by 99."""
+    block = next(b for b in data["stem"] if b["type"] == "paragraph")
+    block["text"] = re.sub(r"(?<![\w.])\d+(\.\d+)?", "99", block["text"], count=1)
+
+
+@pytest.mark.parametrize(
+    ("item_id", "check"),
+    [
+        ("bc-1-mcq-a-q05", "check_q05"),
+        ("bc-1-mcq-a-q10", "check_q10"),
+        ("bc-1-mcq-a-q18", "check_q18"),
+        ("bc-1-mcq-a-q23", "check_q23"),
+        ("bc-1-mcq-b-q04", "check_b_q04"),
+        ("bc-1-mcq-b-q09", "check_b_q09"),
+        ("bc-1-mcq-b-q11", "check_b_q11"),
+    ],
+)
+def test_every_check_fails_when_a_stem_number_is_changed(
+    monkeypatch: pytest.MonkeyPatch, item_id: str, check: str
+) -> None:
+    mutate(monkeypatch, item_id, first_number_replaced)
+    with pytest.raises(machine.CheckFailure):
+        getattr(machine, check)()
+
+
+def test_q07_fails_when_the_figure_field_is_not_the_param(monkeypatch: pytest.MonkeyPatch) -> None:
+    original = machine.spec_of
+
+    def other(item: dict) -> dict:
+        spec = copy.deepcopy(original(item))
+        spec["field"]["expr"] = "x*(y-3)"
+        return spec
+
+    monkeypatch.setattr(machine, "spec_of", other)
+    with pytest.raises(machine.CheckFailure):
+        machine.check_q07()
+
+
+def test_the_calculator_path_is_rebuilt_from_the_params(monkeypatch: pytest.MonkeyPatch) -> None:
+    """b-q11: a typed integrand with another amplitude is not the one the params give."""
+
+    def change(data: dict) -> None:
+        data["calculator_path"][1]["expr"] = "(2+4*cos(x))^2"
+
+    mutate(monkeypatch, "bc-1-mcq-b-q11", change)
+    with pytest.raises(machine.CheckFailure, match="calculator path"):
+        machine.check_b_q11()
 
 
 def test_the_script_prints_the_ledger_records(capsys: pytest.CaptureFixture[str]) -> None:

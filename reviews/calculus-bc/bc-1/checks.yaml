@@ -187,15 +187,16 @@ events:
 rows:
 - item: bc-1-mcq-a-q05
   response_format: choice-4
-  item_hash: c111555d9897982dfd12f3c9a0cb01ef7f2b4bed02fe10041f8eb2d2f12d3d4b
+  item_hash: dbffb563fd7d200a146fa7de658c8b50adafe0c3cb7045b4ae2ae88eda5132f4
   author:
     model: claude-sonnet-5-5
     family: claude
   key: C
+  key_value: '3'
   solves: []
   machine:
     kind: exact
-    reference: '1'
+    reference: '3'
     methods:
     - sign-chart-exact
     - antiderivative-grid-scan
@@ -208,13 +209,13 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items found no pair at or above the report limit (0.50);
-        the normalised stem and options are distinct.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: No option repeats a stem phrase; the key is not the longest or the middle option; the three
-        marked zeros are each the answer to a different misreading, so the figure points to no single
-        option.
+      detail: Options are plain numbers in ascending order, so position carries no information; three
+        are marked zeros of the graph and one is its highest point, each the answer to a different misreading,
+        so the figure points to no single option.
     figure:
       result: clear
       detail: 'The SVG is generated from its spec and read back by the figure checker: every marked point
@@ -250,8 +251,8 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items found no pair at or above the report limit (0.50);
-        the normalised stem and options are distinct.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
       detail: Four equations of similar length and shape; no option names a feature of the drawing, and
@@ -270,7 +271,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-a-q10
   response_format: choice-4
-  item_hash: e11ad1c61141bb4a9a4f81af931135aa1e6685c272ec56e40b112638c31a1aba
+  item_hash: 5f3aff66f8905b5ca98dc92fb2491835118a9a6b08fe08e25b4b240c2cace6b0
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -289,12 +290,13 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items found no pair at or above the report limit (0.50);
-        the normalised stem and options are distinct.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: The key is not the longest statement and shares no distinctive word with the stem; each
-        wrong statement is as specific as the key and carries a plausible reason.
+      detail: Every option names a convergence type and a reason in terms of the absolute values of the
+        terms; the key is the longest by a few words only, and each wrong reason is as specific as the
+        key, so length and wording single out no option.
     figure:
       result: n/a
       detail: no figure
@@ -308,7 +310,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-a-q18
   response_format: choice-4
-  item_hash: 6ae02de3aaffdc81d4e747580023655d25df75134071d8b9edf02a8aaaae168a
+  item_hash: 554cd6b0f72f200933aedaac4d0ff3af6e214395706e96bdb7da32237fd9d8cf
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -329,8 +331,8 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items found no pair at or above the report limit (0.50);
-        the normalised stem and options are distinct.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
       detail: All four options are intervals of the same form; the two endpoint brackets and the two interval
@@ -348,18 +350,19 @@ rows:
   adjudication: null
 - item: bc-1-mcq-a-q23
   response_format: choice-4
-  item_hash: 8b7c9b69135e4663446d82a86dc16972739965d2d07bb752947d6ddf744354cc
+  item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
   author:
     model: claude-sonnet-5-5
     family: claude
   key: A
+  key_value: '2.2'
   solves: []
   machine:
     kind: exact
-    reference: '7'
+    reference: '2.2'
     methods:
-    - implicit-differentiation
-    - area-as-function-of-x
+    - two-stage-implicit-differentiation
+    - separation-as-a-function-of-t
     agreement: '0'
     rounded: null
     truncated: null
@@ -369,12 +372,12 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items found no pair at or above the report limit (0.50);
-        the normalised stem and options are distinct.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: The key is neither the smallest nor the largest value and is not a number printed in the
-        stem; each distractor comes from a named slip, none from a number in the stem.
+      detail: Options are plain numbers in ascending order, as the slot requires, so position carries
+        no information; none is a number printed in the stem and each distractor comes from a named slip.
     figure:
       result: n/a
       detail: no figure
@@ -388,7 +391,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q04
   response_format: choice-4
-  item_hash: bce070aa313d73d5665b0eb5e4544f2c2898220334cbbed0e10740d6c5212065
+  item_hash: 68fe6b82ab776c2b2ceb6520f5ff177da79ee7091e6f0ce34c548a6bef97fd2a
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -407,12 +410,13 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items found no pair at or above the report limit (0.50);
-        the normalised stem and options are distinct.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: The four statements are about the same length; the key does not reuse a word from the stem
-        that the others lack, and the two wrong "because" clauses are as plausible as the key.
+      detail: The four statements have one shape and one length, differing only in "at least" or "exactly"
+        and in the count; no option reuses a word of the stem that the others lack, and the pairs "at
+        least" and "exactly" are each a named misreading.
     figure:
       result: n/a
       detail: no figure
@@ -426,7 +430,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q09
   response_format: choice-4
-  item_hash: 0df47ad1816b0ce0fe5135987170ee1ef533c0232e40ea5b62e408bc873d6028
+  item_hash: dc8817a2f34967425efca01d7a6d3931e3e3d784c6668bdd21fc9e087fd1eafb
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -448,8 +452,8 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items found no pair at or above the report limit (0.50);
-        the normalised stem and options are distinct.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
       detail: Options are plain numbers in ascending order, so position carries no information; the key
@@ -468,7 +472,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q11
   response_format: choice-4
-  item_hash: f51b56732f4e3720e0e37c1e6c6c5728afc196ad0eea7dd60eeb4150ed35774a
+  item_hash: 93d30c8c39ce843409543c14e613c8968f168d43453220514720e72ad4efdf30
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -490,12 +494,12 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: apcy dupes over the eight pilot items found no pair at or above the report limit (0.50);
-        the normalised stem and options are distinct.
+      detail: apcy dupes over the eight pilot items (stems, options, figure text and solutions loaded
+        from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: Options are plain numbers in ascending order; the key is not the first or last value, and
-        its nearest neighbour, 26.704, is a named error and not a rounding variant of the key.
+      detail: 'Options are plain numbers in ascending order; the key is not the first or last value, and
+        no other option is a rounding variant of the key: each is a named error.'
     figure:
       result: clear
       detail: 'The SVG is generated from its spec and read back by the figure checker: every marked point

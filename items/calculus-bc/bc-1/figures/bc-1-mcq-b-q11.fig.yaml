@@ -3,7 +3,7 @@ id: bc-1-mcq-b-q11
 kind: polar-curve
 title: Graph of a polar curve
 window:
-  x: [-2, 6]
+  x: [-2, 7]
   y: [-4, 4]
 grid:
   step: 1
@@ -13,7 +13,7 @@ polar:
   theta: ["0", "2*pi"]
   label:
     text: r = 2 + 3 cos θ
-    x: "-1.8"
+    x: "4.1"
     y: "3.5"
 points:
   - {theta: "0", r: 5, mark: filled}

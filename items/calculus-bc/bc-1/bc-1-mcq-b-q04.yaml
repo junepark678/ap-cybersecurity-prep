@@ -27,20 +27,18 @@ stem:
   - type: paragraph
     text: >-
       The function \(f\) is continuous on the closed interval \([0, 8]\). Selected values of \(f\)
-      are given in the table below.
+      are given in the table below. Which of the following is the strongest statement about the
+      number of distinct solutions of \(f(x) = 0\) in \((0, 8)\) that must be true?
   - type: table
-    columns: ['\(x\)', '0', '2', '4', '6', '8']
+    columns: ['\(x\)', '\(0\)', '\(2\)', '\(4\)', '\(6\)', '\(8\)']
     rows:
-      - ['\(f(x)\)', '-3', '5', '1', '-2', '4']
+      - ['\(f(x)\)', '\(-3\)', '\(5\)', '\(1\)', '\(-2\)', '\(4\)']
     alt: Values of f at x = 0, 2, 4, 6 and 8.
-  - type: paragraph
-    text: >-
-      Which of the following statements must be true?
 options:
-  A: 'At least 3 solutions of \(f(x) = 0\) lie in \((0, 8)\), because \(f\) changes sign on three of the four subintervals.'
-  B: 'At least 4 solutions of \(f(x) = 0\) lie in \((0, 8)\), because \(f\) is continuous on each of the four subintervals.'
-  C: 'Exactly 2 solutions of \(f(x) = 0\) lie in \((0, 8)\), because \(f\) changes from negative to positive twice.'
-  D: 'No number of solutions of \(f(x) = 0\) can be guaranteed, because the table gives only five values of \(f\).'
+  A: There are at least three distinct solutions.
+  B: There are exactly three distinct solutions.
+  C: There are at least four distinct solutions.
+  D: There are exactly four distinct solutions.
 key: A
 solution:
   - type: paragraph
@@ -49,31 +47,47 @@ solution:
       values at the endpoints have opposite signs. Here \(f(0) < 0 < f(2)\), \(f(4) > 0 > f(6)\)
       and \(f(6) < 0 < f(8)\), so \(f(x) = 0\) has a solution in each of \((0, 2)\), \((4, 6)\)
       and \((6, 8)\). These intervals do not overlap, so the solutions are different, and there
-      are at least 3.
+      are at least three.
   - type: paragraph
     text: >-
-      On \([2, 4]\) both values are positive, so the table guarantees nothing there. The table
-      cannot rule out further solutions, so the number is not exactly 2 or 3, and a fourth is not
-      guaranteed.
+      Three is the largest number the table guarantees. Joining the points of the table by
+      straight segments gives a continuous function with exactly three solutions, so a fourth
+      solution is not guaranteed. A continuous function that dips below the axis between 2 and 4
+      also fits the table and has five solutions, so exactly three is not guaranteed either, and
+      neither is exactly four.
 methods:
   - name: ivt-on-each-subinterval
     summary: >-
       List the sign of f at each tabulated x, mark every subinterval where the sign changes, and
-      apply the Intermediate Value Theorem to each of them.
+      apply the Intermediate Value Theorem to each of them; then test the stronger statements with
+      a function that has fewer or more solutions than the table forces.
 distractors:
   - option: B
-    error: counted-every-subinterval
+    error: lower-bound-read-as-exact-count
     note: >-
-      Counted all four subintervals, although the Intermediate Value Theorem needs a sign change
-      and the values on [2, 4] are both positive.
+      Counted the three sign changes correctly but read the number the theorem guarantees as the
+      exact number of solutions.
   - option: C
-    error: counted-one-direction-of-sign-change
+    error: counted-the-subinterval-without-a-sign-change
     note: >-
-      Counted only the changes from negative to positive and treated the count as exact, although
-      a change from positive to negative also forces a solution and the theorem never gives an
-      exact count.
+      Counted all four subintervals as forcing a solution, although both values on the interval
+      from 2 to 4 are positive and the theorem needs opposite signs.
   - option: D
-    error: table-cannot-support-the-theorem
+    error: counted-every-subinterval-as-exactly-one
     note: >-
-      Believed that a table is too little information for the theorem, although continuity and the
-      signs at the endpoints are enough.
+      Took every one of the four subintervals to hold exactly one solution, combining the
+      missing sign change with the reading of a lower bound as an exact count.
+skeleton: >-
+  Count the subintervals of a table where a continuous function changes sign, state the
+  guaranteed minimum number of solutions, and refute stronger claims by interpolation.
+params:
+  x_0: 0
+  x_1: 2
+  x_2: 4
+  x_3: 6
+  x_4: 8
+  f_0: -3
+  f_1: 5
+  f_2: 1
+  f_3: -2
+  f_4: 4

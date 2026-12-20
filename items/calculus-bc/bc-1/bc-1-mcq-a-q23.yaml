@@ -26,50 +26,67 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      A 10-foot metal rod in a theater's moving set piece has its top end sliding down a vertical
-      track on the back wall while its bottom end slides along the stage floor, away from the
-      wall, at a constant 4 feet per second. At the instant when the bottom end is 6 feet from the
-      wall, how fast is the area of the right triangle formed by the rod, the wall and the floor
-      changing, in square feet per second?
+      On a film set, a camera dolly rolls along a straight horizontal track, moving away from the
+      foot of a vertical mast at 7 feet per second. A spotlight slides up and down the mast. At
+      one instant the dolly is 9 feet from the foot of the mast and the spotlight is 12 feet above
+      it. A steel cable joins the spotlight to a fixed anchor on the track, 16 feet from the foot
+      of the mast, and the length of the cable is decreasing at 1.5 feet per second. At that
+      instant, at what rate, in feet per second, is the distance between the dolly and the
+      spotlight increasing?
 options:
-  A: "7"
-  B: "14"
-  C: "16"
-  D: "25"
+  A: '\(2.2\)'
+  B: '\(3.0\)'
+  C: '\(4.2\)'
+  D: '\(6.2\)'
 key: A
 solution:
   - type: paragraph
     text: >-
-      Let \(x\) be the distance of the bottom end from the wall and \(y\) the height of the top
-      end, so \(x^2 + y^2 = 100\). When \(x = 6\), \(y = 8\), and \(\frac{dx}{dt} = 4\).
-      Differentiating, \(2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0\), so \(\frac{dy}{dt} = -\frac{6
-      \cdot 4}{8} = -3\).
+      Let \(y\) be the height of the spotlight and \(L\) the length of the cable, so \(L^2 = 16^2 +
+      y^2\). When \(y = 12\), \(L = 20\). Differentiating, \(2L\frac{dL}{dt} = 2y\frac{dy}{dt}\),
+      so \(\frac{dy}{dt} = \frac{L}{y}\frac{dL}{dt} = \frac{20}{12}(-1.5) = -2.5\): the spotlight
+      is moving down.
   - type: paragraph
     text: >-
-      The area is \(A = \frac{1}{2}xy\), so \(\frac{dA}{dt} = \frac{1}{2}\left(\frac{dx}{dt}\,y +
-      x\,\frac{dy}{dt}\right) = \frac{1}{2}(4 \cdot 8 + 6 \cdot (-3)) = 7\) square feet per
-      second.
+      Let \(x\) be the distance of the dolly from the foot of the mast and \(s\) the distance
+      between the dolly and the spotlight, so \(s^2 = x^2 + y^2\). When \(x = 9\) and \(y = 12\),
+      \(s = 15\). Then \(\frac{ds}{dt} = \frac{x\frac{dx}{dt} + y\frac{dy}{dt}}{s} = \frac{9(7) +
+      12(-2.5)}{15} = 2.2\) feet per second.
 methods:
-  - name: implicit-differentiation-then-product-rule
+  - name: two-stage-implicit-differentiation
     summary: >-
-      Differentiate x^2 + y^2 = 100 to get dy/dt = -3, then apply the product rule to A = xy/2.
-  - name: area-as-a-function-of-x
+      Differentiate L^2 = 16^2 + y^2 to get dy/dt = -2.5, then differentiate s^2 = x^2 + y^2 and
+      substitute.
+  - name: velocity-component-along-the-separation
     summary: >-
-      Write A = (1/2) x sqrt(100 - x^2), differentiate with respect to x to get dA/dx = 7/4 at x =
-      6, and multiply by dx/dt = 4.
+      Find the velocity of the spotlight from the cable as above, then project the relative
+      velocity of the dolly and the spotlight on the line between them, whose direction cosines
+      are 9/15 and 12/15.
 distractors:
   - option: B
-    error: omitted-the-factor-one-half
+    error: cable-rate-used-as-the-height-rate
     note: >-
-      Used A = xy instead of A = xy/2, which doubles the rate.
+      Used the rate at which the cable shortens, 1.5 feet per second, as the rate at which the
+      spotlight descends, and did not convert it with the factor L/y.
   - option: C
-    error: held-the-height-constant
+    error: ignored-the-spotlight-motion
     note: >-
-      Differentiated A = xy/2 as if y did not change, giving (1/2)(8)(4).
+      Held the height of the spotlight constant, which gives the part of the rate that comes from
+      the dolly alone.
   - option: D
     error: dropped-the-sign-of-the-falling-height
     note: >-
-      Used dy/dt = +3 instead of -3, so the term x(dy/dt) was added instead of subtracted.
+      Found the speed of the spotlight correctly but treated its height as increasing, so its
+      contribution was added instead of subtracted.
+skeleton: >-
+  Find one leg's rate from an auxiliary fixed-offset cable, then differentiate the hypotenuse
+  relation of two legs that both change.
+params:
+  dolly_speed: 7
+  dolly_distance: 9
+  height: 12
+  anchor_distance: 16
+  cable_rate: "1.5"
 scenario:
-  setting: theater stage with a moving set piece
-  objects: [metal rod, vertical track, stage floor]
+  setting: film set lighting rig
+  objects: [camera dolly, spotlight, vertical mast, steel cable, horizontal track]

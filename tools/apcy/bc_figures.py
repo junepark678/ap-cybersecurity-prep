@@ -428,10 +428,13 @@ def _polar(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
         f'x2="{_text(frame.px(frame.xmax))}" y2="{_text(frame.py(0))}"/>'
     )
     add("</g>")
-    add(f'<g class="radial-labels" fill="{INK}" text-anchor="middle">')
-    for ring in _steps(step, frame.xmax, step):
+    # A label sits just right of and below its ring's crossing of the polar axis, so a curve that
+    # meets the axis there (a vertical tangent, as at r = 5) and the mark on it never cover it.
+    add(f'<g class="radial-labels" fill="{INK}" text-anchor="start">')
+    for ring in _steps(step, frame.xmax - 0.5, step):
         add(
-            f'<text x="{_text(frame.px(ring))}" y="{_text(frame.py(0) + 19)}">{_label(ring)}</text>'
+            f'<text x="{_text(frame.px(ring) + 7)}" y="{_text(frame.py(0) + 17)}">'
+            f"{_label(ring)}</text>"
         )
     add("</g>")
     low, high = (_const(end) for end in spec["polar"]["theta"])

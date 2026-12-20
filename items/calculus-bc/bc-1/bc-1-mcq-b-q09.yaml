@@ -37,17 +37,18 @@ figure:
     Region R shaded between a rising curve and a falling line, with a dashed horizontal line
     below it.
   long_description: >-
-    Both graphs are plotted for x from −1 to 4 in a window with y from −3 to 7. The line y = 6 −
-    x falls from (−1, 7) to (4, 2). The curve y = e^(x/2) rises from about (−1, 0.6) through the
-    marked point (0, 1) to about (3.6, 6). The shaded region R has its left edge on the y-axis,
-    from the marked point (0, 1) up to the marked point (0, 6), its upper edge along the line
-    and its lower edge along the curve; the line and the curve meet at the right end of the
-    region, a little past x = 2.5. A dashed horizontal line y = −2 lies below the region.
+    The line y = 6 − x is drawn for x from −1 to 4, falling from the marked end point (−1, 7) to
+    the marked end point (4, 2). The curve y = e^(x/2) is drawn for x from −1 to 3.6, rising
+    from the marked end point (−1, 0.6) through the marked point (0, 1) to the marked end point
+    (3.6, 6.05). The shaded region R has its left edge on the y-axis, from the marked point
+    (0, 1) up to the marked point (0, 6), its upper edge along the line and its lower edge along
+    the curve; the line and the curve meet at the right end of the region, a little past x =
+    2.5. A dashed horizontal line y = −2 lies below the region.
 options:
-  A: "75.723"
-  B: "146.166"
-  C: "232.802"
-  D: "358.289"
+  A: '\(75.723\)'
+  B: '\(146.166\)'
+  C: '\(232.802\)'
+  D: '\(358.289\)'
 key: C
 solution:
   - type: paragraph
@@ -87,3 +88,10 @@ calculator_path:
     expr: "pi*((8-x)^2-(exp(x/2)+2)^2)"
     from: "0"
     to: "2.5035159"
+skeleton: >-
+  Set up washers for a region revolved about a horizontal line below it, measuring both radii
+  from the line, and integrate to the intersection of the two curves.
+params:
+  exp_divisor: 2
+  line_intercept: 6
+  axis_offset: -2

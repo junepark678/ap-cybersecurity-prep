@@ -45,17 +45,18 @@ figure:
     the marked point (0, −2) (θ = 3π/2) and returns to the marked point 5. The small loop lies
     inside the large loop.
 options:
-  A: "0.441"
-  B: "13.131"
-  C: "26.263"
-  D: "26.704"
+  A: '\(6.837\)'
+  B: '\(13.352\)'
+  C: '\(26.263\)'
+  D: '\(53.407\)'
 key: C
 solution:
   - type: paragraph
     text: >-
       The curve passes through the pole where \(2 + 3\cos\theta = 0\), at \(\theta = c \approx
-      2.3005\). The large loop is traced for \(-c \le \theta \le c\), where \(r > 0\). By symmetry
-      about the polar axis its area is twice the area for \(0 \le \theta \le c\).
+      2.3005\). On the closed interval \(-c \le \theta \le c\) we have \(r \ge 0\), and this
+      interval traces the large loop once. By symmetry about the polar axis its area is twice the
+      area for \(0 \le \theta \le c\).
   - type: math-display
     tex: 'A = 2 \cdot \frac{1}{2}\int_0^{c} (2 + 3\cos\theta)^2\, d\theta \approx 26.263'
 methods:
@@ -68,20 +69,20 @@ methods:
       Integrate one half of r squared from -c to c without using symmetry.
 distractors:
   - option: A
-    error: used-the-small-loop
+    error: integrated-r-instead-of-r-squared
     note: >-
-      Integrated over the interval where r is negative (the small loop), which gives the area of
-      the small loop only.
+      Used the formula for a length, integrating r from 0 to c, instead of one half of r squared
+      over the whole loop.
   - option: B
-    error: stopped-at-the-half-loop
+    error: integrated-over-half-the-period
     note: >-
-      Integrated one half of r squared from 0 to c and did not double it for the part below the
-      polar axis.
+      Integrated one half of r squared from 0 to pi, which takes in part of the small loop and
+      stops at the polar axis instead of at the pole.
   - option: D
-    error: integrated-the-whole-interval
+    error: omitted-the-factor-one-half
     note: >-
-      Integrated one half of r squared over the whole interval from 0 to 2 pi, which counts the
-      small loop as well as the large one.
+      Integrated r squared from 0 to 2 pi without the factor 1/2, which also counts the small
+      loop and doubles the area.
 calculator_path:
   - op: root
     expr: "2+3*cos(x)"
@@ -91,3 +92,11 @@ calculator_path:
     expr: "(2+3*cos(x))^2"
     from: "0"
     to: "2.300524"
+skeleton: >-
+  Find where a limaçon passes through the pole, then integrate one half of the square of the
+  radius over the interval that traces the outer loop once.
+params:
+  base: 2
+  amplitude: 3
+  theta_start: 0
+  periods: 2

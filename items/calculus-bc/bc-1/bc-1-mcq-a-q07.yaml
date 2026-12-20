@@ -85,3 +85,8 @@ distractors:
     note: >-
       Added the factors instead of multiplying them, which puts the flat segments on the line y =
       1 - x rather than on two perpendicular lines.
+skeleton: >-
+  Match a slope field to an equation by the places where its segments are flat and by the sign
+  of the slope at a few other points.
+params:
+  shift: 1

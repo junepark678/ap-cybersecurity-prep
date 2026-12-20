@@ -3,12 +3,14 @@ letters or the way a quotient or a natural log is written are one question."""
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 from typing import Any
 
 import pytest
+import yaml
 from apcy.dupes.bank import load_bank
-from apcy.dupes.checks import compare
+from apcy.dupes.checks import compare, find_leaks
 from apcy.dupes.normalize import normalize, normalize_formula
 from test_dupes import item, write_pack
 
@@ -148,3 +150,57 @@ def test_two_questions_about_different_functions_do_not_collide(tmp_path: Path) 
         ["4", "8", "12", "16"],
     )
     assert scan(tmp_path, first, second) == []
+
+
+# -- the Calculus BC records (Astra J7): `form` and `solution`, not `exam` and `explanation` ------
+
+BC_ITEMS = Path("items/calculus-bc/bc-1")
+
+
+def bc_bank(root: Path = BC_ITEMS) -> Any:
+    bank = load_bank([root], [], None, False)
+    assert bank.errors == []
+    return bank
+
+
+def test_the_loader_reads_every_bc_field_of_the_pilot_records() -> None:
+    bank = bc_bank()
+    assert len(bank.units) == 8
+    for unit in bank.units:
+        assert unit.exam == "bc-1", unit.id
+        assert unit.body and len(unit.options) == 4, unit.id
+        assert unit.explanation, f"{unit.id} was loaded without its solution"
+        assert unit.key_text, unit.id
+    with_figure = {unit.id: unit for unit in bank.units if unit.context}
+    assert sorted(with_figure) == [
+        "bc-1-mcq-a-q05",
+        "bc-1-mcq-a-q07",
+        "bc-1-mcq-b-q09",
+        "bc-1-mcq-b-q11",
+    ]
+    # The alt text and the long description both reach the comparison and the leak search.
+    q07 = with_figure["bc-1-mcq-a-q07"]
+    assert " short segment of equal length " in q07.fields["stimulus"]  # the alt text
+    assert " rising to the right " in q07.fields["stimulus"]  # the long description
+
+
+def test_an_explanation_that_reaches_another_bc_stem_is_reported(tmp_path: Path) -> None:
+    root = tmp_path / "bc-1"
+    shutil.copytree(BC_ITEMS, root)
+    assert find_leaks(bc_bank(root)) == []
+    # The solution of q18 states a distinctive run of words; put it in the stem of q23.
+    q18 = yaml.safe_load((root / "bc-1-mcq-a-q18.yaml").read_text(encoding="utf-8"))
+    q23_path = root / "bc-1-mcq-a-q23.yaml"
+    q23 = yaml.safe_load(q23_path.read_text(encoding="utf-8"))
+    leaked = q18["solution"][1]["text"]
+    q23["stem"][0]["text"] += " " + leaked
+    q23_path.write_text(yaml.safe_dump(q23, sort_keys=False, width=100), encoding="utf-8")
+    leaks = find_leaks(bc_bank(root))
+    assert leaks, "an explanation copied into another stem was not found"
+    assert {(x.exam, x.source, x.what, x.target, x.where) for x in leaks} >= {
+        ("bc-1", "bc-1-mcq-a-q18", "explanation", "bc-1-mcq-a-q23", "stem")
+    }
+
+
+def test_the_pilot_records_have_no_duplicate_pair() -> None:
+    assert compare(bc_bank().units) == []

@@ -34,3 +34,7 @@ axis:
 points:
   - {curve: upper, x: 0, y: 6, mark: filled}
   - {curve: lower, x: 0, y: 1, mark: filled}
+  - {curve: upper, x: -1, y: 7, mark: filled}
+  - {curve: upper, x: 4, y: 2, mark: filled}
+  - {curve: lower, x: -1, y: "0.6065306597", mark: filled}
+  - {curve: lower, x: "3.6", y: "6.0496474644", mark: filled}

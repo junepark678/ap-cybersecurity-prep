@@ -26,47 +26,58 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      Consider the series \(\sum_{n=1}^{\infty} (-1)^{n+1} \frac{n}{n^2 + 4}\). Which of the
-      following statements is true?
+      Which of the following statements describes the series \(\sum_{n=1}^{\infty} (-1)^{n+1}
+      \frac{n}{n^2 + 4}\)?
 options:
-  A: 'The series diverges, because the terms do not decrease from \(n = 1\) on.'
-  B: 'The series converges absolutely, because the terms alternate and approach 0.'
-  C: 'The series diverges, because the series of absolute values diverges.'
-  D: 'The series converges, because the terms eventually decrease and approach 0.'
+  A: The series converges absolutely, since the absolute values of its terms approach 0 and eventually decrease.
+  B: The series diverges, since the absolute values of its terms increase from the first term to the second.
+  C: The series diverges, since the series of the absolute values of its terms behaves like a divergent harmonic series.
+  D: The series converges conditionally, since the alternating series test applies but the series of absolute values diverges.
 key: D
 solution:
   - type: paragraph
     text: >-
-      Let \(a_n = \frac{n}{n^2 + 4}\). Then \(a_n\) approaches 0. Also \(a_{n+1} \le a_n\) exactly
-      when \(n^2 + n - 4 \ge 0\), which holds for every \(n \ge 2\), so the terms decrease from
-      the second term on, even though \(a_1 < a_2\). The Alternating Series Test only needs the
-      terms to decrease eventually, so the series converges.
+      Let \(a_n = \frac{n}{n^2 + 4}\), the absolute value of the \(n\)th term. Then \(a_n \to 0\).
+      The derivative of \(g(x) = \frac{x}{x^2 + 4}\) is \(\frac{4 - x^2}{(x^2 + 4)^2}\), which is
+      negative for \(x > 2\), so \(a_n\) decreases for \(n \ge 2\). A change in the first term
+      does not affect convergence, so the Alternating Series Test shows that the series converges.
   - type: paragraph
     text: >-
-      The series of absolute values is compared with \(\sum \frac{1}{n}\): the ratio of terms
-      approaches 1, so it diverges. The series therefore converges conditionally, not absolutely.
+      For absolute convergence, \(\lim_{n \to \infty} \frac{a_n}{1/n} = 1\), so by the Limit
+      Comparison Test with the harmonic series \(\sum a_n\) diverges. The series converges, but
+      not absolutely: it converges conditionally.
 methods:
-  - name: alternating-series-test-by-inequality
+  - name: derivative-test-for-eventual-decrease
     summary: >-
-      Show a_{n+1} <= a_n for n >= 2 by clearing denominators, note a_n -> 0, and apply the
-      Alternating Series Test.
-  - name: alternating-series-test-by-derivative
+      Show that the absolute values of the terms approach 0 and decrease from n = 2 on by the sign
+      of the derivative of x/(x^2 + 4), then apply the Alternating Series Test; compare with the
+      harmonic series by the Limit Comparison Test.
+  - name: difference-of-consecutive-terms
     summary: >-
-      Show that x/(x^2 + 4) has derivative (4 - x^2)/(x^2 + 4)^2, which is negative for x > 2, so
-      the terms decrease from n = 2 on, then apply the Alternating Series Test.
+      Show that the difference of two consecutive absolute values is positive from n = 2 on,
+      apply the Alternating Series Test, and compare the absolute values with 1/(2n) by the
+      Direct Comparison Test.
 distractors:
   - option: A
-    error: decrease-required-from-the-first-term
+    error: terms-test-taken-as-absolute-convergence
     note: >-
-      Asked for the terms to decrease from n = 1, but the test needs them to decrease only
-      eventually, and the series converges.
+      Took the fact that the absolute values of the terms decrease to 0 as enough for absolute
+      convergence, which only gives convergence of the alternating series.
   - option: B
-    error: alternating-test-gives-absolute-convergence
+    error: monotonicity-required-from-the-first-term
     note: >-
-      Took the alternating-series conditions as proof of absolute convergence, which they never
-      give; the series of absolute values diverges.
+      Required the absolute values of the terms to decrease from n = 1, although a finite number
+      of early terms does not change convergence.
   - option: C
-    error: divergent-absolute-series-means-divergence
+    error: absolute-divergence-taken-as-divergence
     note: >-
-      Concluded that the series diverges because the series of absolute values does, which ignores
-      conditional convergence.
+      Concluded divergence from the divergence of the series of absolute values, which says
+      nothing about the signed series.
+skeleton: >-
+  Check the alternating series test on a rational term whose absolute values decrease only
+  eventually, then test absolute convergence against the harmonic series.
+params:
+  start: 1
+  sign_offset: 1
+  power: 2
+  shift: 4
