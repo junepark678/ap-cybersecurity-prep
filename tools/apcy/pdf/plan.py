@@ -6,7 +6,7 @@ import re
 import string
 from itertools import batched
 
-from apcy.mathtex import MathProblem, check_tex, split_math
+from apcy.mathtex import MathProblem, check_tex, explicit_prime_scripts, split_math
 from apcy.pdf.blocks import Document, Record, text
 
 _TEXT = re.compile(r"\\text\{([^}]*)\}")
@@ -16,12 +16,23 @@ _ESCAPE = str.maketrans({
 })
 
 
+def _literal_math_text(value: str) -> str:
+    # Keep arbitrary authored Unicode legible even if the text face lacks a glyph.
+    return "".join(
+        char.translate(_ESCAPE) if ord(char) < 128 else
+        rf"\iffontchar\font{ord(char)} {char}\else [U+{ord(char):04X}]\fi"
+        for char in value
+    )
+
+
 def formula(tex: str, display: bool = False) -> list[Record]:
     if problem := check_tex(tex):
         raise ValueError(f"{problem.code} at {problem.at}: {problem.detail}")
+    tex = explicit_prime_scripts(re.sub(r"[\t\r\n]+", " ", tex))
     # The subset allows these characters literally inside text. TeX does not.
-    tex = _TEXT.sub(lambda match: r"\text{" + match[1].translate(_ESCAPE) + "}", tex)
+    tex = _TEXT.sub(lambda match: r"\text{" + _literal_math_text(match[1]) + "}", tex)
     tex = re.sub(r"\\(lt|gt)(?![A-Za-z])", lambda m: {"lt": "<", "gt": ">"}[m[1]], tex)
+    tex = re.sub(r"\\setminus(?![A-Za-z])", r"\\smallsetminus", tex)
     if display:
         return [
             {"t": "RawInline", "c": ["latex", r"\printformula{"]},

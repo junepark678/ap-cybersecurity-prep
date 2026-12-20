@@ -61,3 +61,42 @@ def test_rubric_eligibility_in_key_and_tally(case):
     _key(doc, [item], {item["id"]: answer}, worked=True)
     assert ("Points available:" in str(doc.inlines)) == case["rubric"]
     assert _points(item, answer) == case["total"]
+
+
+def test_entire_notation_corpus_prints(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from apcy.mathtex import MathProblem, split_math
+
+    shared = ROOT / "app/src/content"
+    corpus = json.loads((shared / "math-corpus.json").read_text())
+    doc = PlanDocument("Practice", "Notation corpus", "Accepted and rejected notation")
+    for group in corpus.values():
+        if not isinstance(group, list):
+            continue
+        for row in group:
+            if "text" in row:
+                parts = split_math(row["text"])
+                if row.get("code") and isinstance(parts, MathProblem):
+                    continue
+                expressions = [tex for _, tex, _ in parts]
+            else:
+                expressions = [row["tex"]]
+            for tex in expressions:
+                if row.get("code"):
+                    with pytest.raises(ValueError, match=r"math\."):
+                        formula(tex)
+                else:
+                    doc.line(formula(tex, display=True))
+    for row in json.loads((shared / "math-print-corpus.json").read_text()):
+        doc.line(formula(row["tex"], display=True))
+    for tex in (r"A\setminus B", "y'_1^2", "x +\n\n y"):
+        doc.line(formula(tex, display=True))
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    typeset("all-notation", doc, work, tmp_path, "a4", version)
+    assert "Missing character" not in (tmp_path / "all-notation.log").read_text()
+    report = Report()
+    inspect(tmp_path / "all-notation.pdf", "a4", doc, report)
+    assert not report.failures, report.json()
