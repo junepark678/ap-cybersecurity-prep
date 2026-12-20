@@ -136,3 +136,69 @@ Severity reflects the type and extent of overlap. No complete copied knowledge s
 | astra-rc2-A11 | note | mixed term and connective | F3:40 | 77 | 5 → 6 words after filtering | A prepositional phrase and the next article meet across punctuation. The surrounding definition is reordered and the remaining process has a natural sequence. No separate rewrite indicated. |
 
 Accepted rc-1 findings remain outside this review. No reference image or code was reproduced.
+
+## Re-check after #331 (8de68421)
+
+**Astra · ROOM-DIRTY-AUDIT · #102 · #317 follow-up**
+
+Base `f107890fff8b1a79e1012980b99afcabff5f6a7d` → candidate `8de6842180f1c2b44d8ac81a1e2027fd522d8ada`. HEAD matched the candidate before and after comparison. The scope is the eight changed paths in `specs/framework`, `study/reference` and `study/checklist.md`. The PDF hash, physical page numbering, reference streams, location key and measurement rules above apply unchanged.
+
+**0 blocking, 5 should-review, 0 notes.** Of 37 resulting lines, 11 are resolved, seven partly resolved, one not resolved and 18 new. “New” means no A01–A11 finding on that line, including lines previously assessed as clear. Only one of those 18 has a new finding, F4:598. The five grouped findings below cover nine lines. They describe similarities for owner review.
+
+**No new run of six or more words.** I replayed both sides of the diff using complete values and paragraphs, the two Poppler orders and the layout extraction, with both hyphen treatments and the 55-token cap. The earlier maxima agree with the item tables above. Across 25 prose values the seven retained six-plus occurrences fall to zero. The sole raw six is the same expanded name with article at F3:40. Two of the 12 separately checked fenced lines retain identical six-token command prefixes. Thus all three raw sixes predate #331 and all are excluded. A shorter maximum can come from another page.
+
+**New structural tracking is present.** Relative to the immediate base, F1:103, F1:285 and F4:598 return to statement progressions previously flagged at rc-1. F5:640 restores the order of all three illustrations and F5:740 restores the order of both groups. These last two are selection and order findings only. The other remaining concerns persist from rc-2. I counted grammatical roles, clause progression and illustrative choices separately. A required name, a natural process or a shared classification alone did not determine the verdict.
+
+Each row covers one resulting line. Run is the longest raw shared word count before → after. PDF pages identify the structural or example comparator. A dash in the prior column means no rc-2 finding. Wrapped base values are measured as a whole. The one pure deletion, base F4:220 (p. 106), has no resulting text or structure to score. Its removal is counted with A07 at F4:213.
+
+| Location | PDF p. | Prior | Run | Verdict | Structure and selection |
+|---|---|---|---|---|---|
+| F1:103 | 42 | A09 | 5 → 4 | not resolved | Both stages realign. All three pattern components precede the personal details again. The added date illustrations leave that progression intact. A12. |
+| F1:242 | 47 | A09 | 4 → 4 | partly resolved | The two-stage account adds a rationale, but the same 3/3 uses rotate into a single use and a pair. A16. |
+| F1:258 | 47 | A01 | 3 → 4 | resolved | The risk now motivates a general rule before the login is explained. The three-step directive frame is gone. The remaining dependency follows the authentication process. |
+| F1:281 | 48 | — | 2 → 2 | new | One protective aim governs two means. The three objects no longer have equal grammatical roles. No tracking. |
+| F1:285 | 48 | A09 | 6 → 4 | partly resolved | Two concrete settings replace the labels, but the pair is inserted at the same point in the tool's two actions, followed by the reviewer condition. A13. |
+| F2:228 | 59 | A02 | 4 → 3 | resolved | The qualification now opens the explanation. The three treatments also change internal order. Neither progression stays aligned. |
+| F2:250 | 60 | — | 4 → 4 | new | The three category names follow the same order, but a paired comparison and a separate contrast replace parallel definitions. The example bundles remain absent. No tracking. |
+| F2:546 | 69 | A03 | 5 → 4 | partly resolved | A two-period comparison moves reconstruction first. Both conditional links and all three uses survive, including the same four-word transition into the breach case. A14. |
+| F3:33 | 77 | A04 | 8 → 5 | resolved | The user's outcome leads. The record's origin and the classification move to the end. Only a technical name with article reaches five. |
+| F3:40 | 77 | A11 | 6 → 6 | resolved | Two sixes become one. The mixed span disappears. The response leads and both classifications move to the end. The remaining chronology follows delivery. |
+| F3:116 | 79 | A09 | 4 → 4 | partly resolved | The harm categories add explanation, but 3/3 illustrations remain with the final pair exchanged against the comparator. A16. |
+| F3:286 | 85 | A08 | 5 → 5 | resolved | All three technical capabilities remain. The ordered trio is broken by a two-versus-one distinction with a separate explanation of each role. |
+| F3:297 | 85 | A05 | 9 → 4 | resolved | A packet decision leads and authorship moves last. The inserted naming clause is gone. Four words are the expanded term and acronym. |
+| F3:392 | 89 | A06 | 7 → 4 | partly resolved | The opening comparison and shared bridge disappear. The intervention still leads into the same 3/3 actions with two exchanged. A16. |
+| F4:40 | 102 | A09 | 2 → 3 | resolved | 0/3 specific devices repeat. One broader device category overlaps. The portability criterion now leads. |
+| F4:213 | 106 | A07 | 10 → 4 | resolved | The output leads into the naming explanation. Five of six names remain in a different order, grouped by family, status and use. Neither the full set nor the naming frame survives. |
+| F4:552 | 116 | — | 4 → 3 | new | The distinction between where traffic goes and what it carries organizes the match fields. Both groups change internal order. No tracking beyond the field names. |
+| F4:598 | 117 | — | 3 → 3 | new | The evidence locations again precede the anomalies. The retained process, service and installation cases now all follow their relative source order. A15. |
+| F5:266 | 133 | A10 | 5 → 5 | resolved | 0/1 prior illustrative conditions remain. The new case leads into an explanation of layering. The maximum is the technical name and acronym. |
+| F5:640 | 147 | A09 | 3 → 3 | partly resolved | The consequence leads, but the final examples return to 3/3 in order, even with two grouped together. A16. |
+| F5:720 | 149 | A09 | 3 → 3 | resolved | Two concrete record types replace the four-category enumeration. The comparison is now between settings. |
+| F5:740 | 149 | A09 | 3 → 3 | partly resolved | The purpose moves first. Both time groups realign and retain all 3 + 2 illustrations with changes inside the groups. A16. |
+| K:26 | 48 | — | 2 → 2 | new | Normalized objective equals F1:281. Same aim and means structure, no independent addition. |
+| C:216 | 106 | A07 | 6 → 4 | resolved | The two names are separated. Usage in the sheet, tool and download context now organizes the aliases. No shared naming bridge. |
+| C:243 | 140,150 | — | 6 → 6 | new | First output operand replaced. Unchanged syntax accounts for all six. No new tracking. |
+| C:244 | 150 | — | 2 → 1 | new | First measurement uses the new operand. Only the utility name matches. |
+| C:245 | 136,150 | — | 1 → 0 | new | Timestamp step uses the new operand. No matching token or new step. |
+| C:246 | 136,150,184 | — | 2 → 2 | new | Mode step uses the new operand. Only the command and mode match. |
+| C:247 | 150 | — | 2 → 1 | new | Second measurement uses the new operand. Only the utility name matches. |
+| C:248 | 140,150 | — | 6 → 6 | new | Second output operand replaced. Same six syntax tokens as C:243. No new tracking. |
+| C:249 | 150 | — | 2 → 1 | new | Third measurement uses the new operand. Only the utility name matches. |
+| C:253 | 150 | — | 1 → 0 | new | First result relabeled. No shared token or change in order. |
+| C:254 | 150 | — | 1 → 0 | new | Repeated result relabeled. No shared token or change in order. |
+| C:255 | 150 | — | 1 → 0 | new | Final result relabeled. No shared token or change in order. |
+| R:166 | 150 | — | 1 → 0 | new | Baseline label agrees with C:253. No shared token or new structure. |
+| R:173 | 150 | — | 1 → 0 | new | Current label agrees with C:255. No shared token or new structure. |
+| R:177 | 106,150 | — | 2 → 2 | new | Interpretation retains its two observations. Only the label changes. No new tracking. |
+
+All 13 rename lines differ only by the operand substitution after normalization. The old name appears on PDF pp. 136 and 150. The new name has zero occurrences across the reference streams. I compared the text only.
+
+### Findings on the revised lines
+
+| ID | Severity | Class | Our location | PDF p. | Measurement | Sanitized description |
+|---|---|---|---|---|---|---|
+| astra-rc2-A12 | should-review | renewed structure | F1:103 | 42 | 4 words, 2/2 stages | Review the progression from a constructed pattern to personal details. The additional examples leave both the outer order and the inner sequence intact. |
+| astra-rc2-A13 | should-review | renewed structure | F1:285 | 48 | 4 words, 2 roles, 2 inserted examples | Review where the examples interrupt the tool's actions and where the human decision appears. The examples are more concrete but the sentence organization has realigned. |
+| astra-rc2-A14 | should-review | residual structure | F2:546 | 69 | 4 words, 2/2 links | Review the relationship between each camera use and its trigger. Moving one use forward preserves both conditional constructions. |
+| astra-rc2-A15 | should-review | renewed structure | F4:598 | 117 | 3 words, 2 stages, 3 retained cases in order | Review how evidence locations introduce the anomaly examples. Both the outer sequence and the relative order of the retained cases have returned. |
+| astra-rc2-A16 | should-review | retained selection | F1:242, F3:116,392, F5:640,740 | 47,79,89,147,149 | 4,4,4,3,3 words respectively | Each passage keeps its complete illustrative set. The first three regroup or permute it. The last two also restore example or group order. Separate required terminology from discretionary examples when reviewing these choices. |
