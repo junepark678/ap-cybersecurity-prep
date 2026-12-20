@@ -320,7 +320,8 @@ test.describe('totals while a judgment is still being saved', () => {
         await release(page);
       }
       await expect(figure(page, 'summary-pending')).toHaveCount(0);
-      await expect(figure(page, 'saving')).toHaveText('');
+      // Accepted: the one live region says where the marking stands, where it said it was saving.
+      await expect(figure(page, 'saving')).toHaveText(choice === 'Unjudged' ? '15/16 criteria judged overall.' : '16/16 criteria judged overall. Every criterion is judged.');
       await page.getByRole('tab', { name: 'Summary' }).click();
       if (after === 'withheld') await expect(figure(page, 'composite-withheld')).toBeVisible();
       else await expect(figure(page, 'composite')).toHaveText(after);
@@ -328,6 +329,40 @@ test.describe('totals while a judgment is still being saved', () => {
       expect(saved['point-a']).toBe(choice === 'Unjudged' ? undefined : 0);
     });
   }
+});
+
+test.describe('the live region says where the marking stands once a judgment is saved', () => {
+  const COMPLETE = '16/16 criteria judged overall. Every criterion is judged.';
+  const oneLeft = () => {
+    const decisions = judgedAll(1);
+    delete decisions[WRITTEN[5].id]['point-b'];
+    return decisions;
+  };
+  const status = (page: Page) => figure(page, 'saving');
+
+  test('the final judgment announces completion in the one status region, which was empty before', async ({ page, appUrl }) => {
+    await open(page, appUrl);
+    await importAttempt(page, finishedAttempt('last', (_, key) => key, oneLeft()));
+    await resume(page);
+    await markTab(page).click();
+    await questionTab(page, 4, 4).click();
+    await expect(status(page)).toHaveText('');
+    await expect(status(page)).toHaveAttribute('role', 'status');
+    await judge(page, 'point-b', 'Earned');
+    await expect(status(page)).toHaveText(COMPLETE);
+    // It is the region's text, not a second live region: the figures beside it do not announce.
+    await expect(page.getByRole('status').filter({ hasText: COMPLETE })).toHaveCount(1);
+    await expect(figure(page, 'mark-progress')).toHaveText(`16/16 criteria judged overall Every criterion is judged.`);
+  });
+
+  test('a judgment that leaves criteria unjudged announces the count and not completion', async ({ page, appUrl }) => {
+    await open(page, appUrl);
+    await importAttempt(page, finishedAttempt('some', (_, key) => key, judgedAll(1)));
+    await resume(page);
+    await markTab(page).click();
+    await judge(page, 'point-a', 'Unjudged');
+    await expect(status(page)).toHaveText('15/16 criteria judged overall.');
+  });
 });
 
 test.describe('keyboard and layout', () => {

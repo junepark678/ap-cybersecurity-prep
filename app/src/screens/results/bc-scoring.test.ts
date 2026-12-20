@@ -513,9 +513,115 @@ describe('the totals while a judgment is still being saved', () => {
     await settle();
     await paint();
     await settle();
-    expect(figure('saving')).toBe('');
+    // The save was accepted: the region now says where the marking stands, rather than that it was saving.
+    expect(figure('saving')).toBe(next === 'not' ? `${t('planMarkProgress', { decided: 16, total: 16 })}. ${text.planMarkDone}` : `${t('planMarkProgress', { decided: 15, total: 16 })}.`);
     expect(marked().subtotal).toBe(next === 'not' ? 'Question points: 3/4' : t('planMarkQuestionProgress', { decided: 2, total: 3 }));
     expect(marked().progress).toContain(next === 'not' ? '16/16 criteria judged overall' : '15/16 criteria judged overall');
+  });
+
+  describe('the live region after a judgment settles', () => {
+    const live = () => figure('saving');
+    const COMPLETE = `${t('planMarkProgress', { decided: 16, total: 16 })}. ${text.planMarkDone}`;
+    /** A sitting with every criterion judged earned but F's last one, left unjudged, so that one judgment completes it. */
+    async function oneLeft() {
+      const session = start(exam(), createPlanAttempts(snapshotValidation, local()));
+      await sit(session, everyKey);
+      await load(session);
+      await judgeAll(session, (id, criterion) => (id === F && criterion === 'point-b' ? 0 : 1) as 0 | 1);
+      expect(await judge(session, F, 'point-b', null)).toBe(true);
+      return session;
+    }
+
+    it('says every criterion is judged when the final judgment is accepted, in the region that said it was saving', async () => {
+      const session = await oneLeft();
+      const { held, paint } = await show(session);
+      await act(() => { tab('Mark').click(); });
+      await act(() => { tab('Part 4, question 4').click(); });
+      expect(live()).toBe('');
+      await choose(F, 'point-b', 'earned');
+      expect(live()).toBe(text.planResultsPending);
+      // The session has the judgment before the promise settles, as the sitting screen's state does.
+      const done = await held[0].run();
+      await paint();
+      held[0].resolve(done);
+      await settle();
+      expect(live()).toBe(COMPLETE);
+      expect(host!.querySelector('[data-figure="saving"]')!.getAttribute('role')).toBe('status');
+      // The question's own subtotal stays silent: only the one region is live.
+      expect(host!.querySelector('[data-figure="question-points"]')!.getAttribute('role')).toBeNull();
+      expect(host!.querySelector('[data-figure="mark-progress"]')!.getAttribute('role')).toBeNull();
+    });
+
+    it('says how many are judged when an accepted judgment leaves some unjudged, and does not say it is complete', async () => {
+      const session = await fullyEarned();
+      const { held, paint } = await show(session);
+      await act(() => { tab('Mark').click(); });
+      await choose(A, 'point-a', 'unjudged');
+      const done = await held[0].run();
+      await paint();
+      held[0].resolve(done);
+      await settle();
+      expect(live()).toBe(`${t('planMarkProgress', { decided: 15, total: 16 })}.`);
+      expect(live()).not.toContain(text.planMarkDone);
+    });
+
+    it('announces nothing when the session refuses the edit, and claims no completion beside the reverted radio', async () => {
+      const session = await oneLeft();
+      const { held, paint } = await show(session);
+      await act(() => { tab('Mark').click(); });
+      await act(() => { tab('Part 4, question 4').click(); });
+      await choose(F, 'point-b', 'earned');
+      expect(live()).toBe(text.planResultsPending);
+      held[0].resolve(false);
+      await settle();
+      await paint();
+      await settle();
+      expect(live()).toBe('');
+      expect(host!.textContent).not.toContain(text.planMarkDone);
+      expect(session.getState().decisions[F]['point-b']).toBeUndefined();
+    });
+
+    it('announces nothing when the judgment is kept in memory but could not be saved', async () => {
+      const open = exam();
+      const store = createPlanAttempts(snapshotValidation, local());
+      const real = store.start(open, header(open, 'first'));
+      let failing = false;
+      const persistence = { ...real, save: (next: Parameters<typeof real.save>[0]) => { if (failing) throw new Error('The disk is full'); return real.save(next); } };
+      const session = createPlanSession({ exam: open, id: 'first', options, clock, persistence });
+      await sit(session, everyKey);
+      await load(session);
+      await judgeAll(session, (id, criterion) => (id === F && criterion === 'point-b' ? 0 : 1) as 0 | 1);
+      expect(await judge(session, F, 'point-b', null)).toBe(true);
+      const { held, paint } = await show(session);
+      await act(() => { tab('Mark').click(); });
+      await act(() => { tab('Part 4, question 4').click(); });
+      failing = true;
+      await choose(F, 'point-b', 'earned');
+      const done = await held[0].run().catch(() => false);
+      await paint();
+      held[0].resolve(done);
+      await settle();
+      await paint();
+      expect(session.getState().saveFailed).toBe(true);
+      expect(live()).toBe('');
+    });
+
+    it('announces nothing when one of several judgments is refused, though another was accepted', async () => {
+      const session = await oneLeft();
+      const { held, paint } = await show(session);
+      await act(() => { tab('Mark').click(); });
+      await act(() => { tab('Part 4, question 4').click(); });
+      await choose(F, 'point-b', 'earned');
+      await choose(F, 'point-a', 'not');
+      expect(held).toHaveLength(2);
+      held[0].resolve(await held[0].run());
+      await paint();
+      held[1].resolve(false);
+      await settle();
+      await paint();
+      await settle();
+      expect(live()).toBe('');
+    });
   });
 
   it('keeps the totals hidden until every outstanding judgment has settled, and shows the old ones again if one is refused', async () => {

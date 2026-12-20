@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Disclosure, Segmented, Tabs, tabIds, tabPanel } from '../../components';
 import type { VersionedAnswers, VersionedQuestions } from '../../content/types';
 import type { PlanSession, PlanState } from '../../engine/plan-session';
@@ -38,6 +38,13 @@ function Response({ frq }: { frq: FrqView }) {
   const written = response && typeof response === 'object'
     ? response.paragraphs.map(paragraph => paragraph.runs.map(run => run.text).join('')).join('\n') : typeof response === 'string' ? response : '';
   return written.trim() ? <p class="PlanMark__written">{written}</p> : <p>{text.planMarkNoResponse}</p>;
+}
+
+/** What the judgments so far add up to, from the accepted state: every criterion of every written question. */
+function progressOf(frqs: readonly FrqView[]) {
+  const total = frqs.reduce((sum, frq) => sum + (frq.criteria?.length ?? 0), 0);
+  const decided = frqs.reduce((sum, frq) => sum + frq.decided, 0);
+  return { decided, total, done: total > 0 && decided === total && frqs.every(frq => frq.criteria !== null) };
 }
 
 function Question({ frq, prompt, exam, onJudge, shown, saving }: {
@@ -93,10 +100,10 @@ function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, sh
   frqs: FrqView[]; questions: Loaded['questions']; exam: string; state: PlanState; selected: string; onSelect: (id: string) => void;
   onJudge: Judge; shown: Shown; saving: boolean; onSummary: () => void;
 }) {
-  const criteria = frqs.reduce((sum, frq) => sum + (frq.criteria?.length ?? 0), 0);
-  const decided = frqs.reduce((sum, frq) => sum + frq.decided, 0);
+  const progress = progressOf(frqs);
+  const { decided, total: criteria } = progress;
   // What is judged is what the session has accepted: while a save is outstanding none of it is claimed.
-  const done = !saving && criteria > 0 && decided === criteria && frqs.every(frq => frq.criteria !== null);
+  const done = !saving && progress.done;
   const promptOf = (frq: FrqView) => questions.get(frq.module)?.items.find(item => item.id === frq.item.id);
   return <div class="PlanMarking" data-judged={String(Object.keys(state.decisions).length)}>
     <div class="PlanMarking__progress">
@@ -133,11 +140,25 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
   // save settles, which is also how a refused one reverts.
   const [chosen, setChosen] = useState<Record<string, { value: 0 | 1 | null; count: number }>>({});
   const pending = Object.keys(chosen).length > 0;
+  // When every outstanding judgment has been accepted the live region says where the marking stands, so completion is
+  // announced to someone whose focus stays on the radio. A refusal or a failed save announces nothing: the sitting's own
+  // messages say so, and no success is claimed for what was not kept.
+  const [settled, setSettled] = useState(false);
+  const episode = useRef({ outstanding: 0, refused: false });
   const judge: Judge = async (id, criterion, value) => {
     const key = pendingKey(id, criterion);
+    const now = episode.current;
+    now.outstanding++;
+    setSettled(false);
     setChosen(current => ({ ...current, [key]: { value, count: (current[key]?.count ?? 0) + 1 } }));
-    try { return await onJudge(id, criterion, value); }
+    let accepted = false;
+    try { return accepted = await onJudge(id, criterion, value); }
     finally {
+      if (!accepted) now.refused = true;
+      if (--now.outstanding === 0) {
+        setSettled(!now.refused);
+        now.refused = false;
+      }
       setChosen(current => {
         const { [key]: entry, ...rest } = current;
         return entry && entry.count > 1 ? { ...current, [key]: { ...entry, count: entry.count - 1 } } : rest;
@@ -172,6 +193,8 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
   if (results === null) return <p role="status">{text.planResultsLoading}</p>;
   if (results === 'failed') return <p role="alert">{text.planResultsError}</p>;
   const { model, breakdown, questions } = results;
+  const progress = progressOf(model.frqs);
+  const announcement = `${t('planMarkProgress', { decided: progress.decided, total: progress.total })}.${progress.done ? ` ${text.planMarkDone}` : ''}`;
   const choose = (id: string) => {
     setView(id);
     document.getElementById(tabIds(VIEWS, id).tab)?.focus();
@@ -179,7 +202,7 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
   return <section class="PlanResults" aria-labelledby="plan-results-title" {...data('results', 'plan')}>
     <h2 id="plan-results-title">{text.planResultsTitle}</h2>
     {/* One live region for both views, always present so a change in it is announced wherever the student is. */}
-    <p class="PlanResults__saving" role="status" {...data('figure', 'saving')}>{pending ? text.planResultsPending : ''}</p>
+    <p class="PlanResults__saving" role="status" {...data('figure', 'saving')}>{pending ? text.planResultsPending : settled && !state.saveFailed ? announcement : ''}</p>
     <Tabs label={text.resultsViews} prefix={VIEWS} selected={view} onSelect={setView}
       tabs={model.frqs.length ? [{ id: SUMMARY, label: text.resultsTabSummary }, { id: MARK, label: text.planResultsTabMark }]
         : [{ id: SUMMARY, label: text.resultsTabSummary }]} />
