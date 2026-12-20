@@ -86,6 +86,9 @@ PINNED = {
     "integral(sin(x),-pi,pi)": ("zero", None, None),
     "integral(abs(x-1),0,3)": ("value", None, None),
     "integral(floor(x),0,2.5)": ("value", None, None),
+    "integral(floor(3*x),0,2.5)": ("value", None, None),
+    "integral(floor(x+0.749),0,1)": ("value", None, None),
+    "integral(floor(x+0.749)+x,0,1)": ("value", None, None),
     "integral(exp(-x^2),-1000,1000)": ("value", None, None),
     "integral(1/(x-1)^2,0,3)": ("failure", BOTH, "K8"),
     "integral(exp(x),0,1000)": ("failure", UII, None),
@@ -117,6 +120,9 @@ INTEGRAL_TOLERANCE = {
     "integral(sin(x)/x,0,pi)": ("absolute", "1.9e-9"),
     "integral(abs(x-1),0,3)": ("absolute", "2.5e-8"),
     "integral(floor(x),0,2.5)": ("absolute", "2e-8"),
+    "integral(floor(3*x),0,2.5)": ("relative", "1e-8"),
+    "integral(floor(x+0.749),0,1)": ("relative", "1e-8"),
+    "integral(floor(x+0.749)+x,0,1)": ("relative", "1e-8"),
     "integral(exp(-x^2),-1000,1000)": ("absolute", "1.8e-9"),
     "integral(1/sqrt(1-x^2),0,1)": ("absolute", "1.6e-8"),
 }
@@ -137,7 +143,7 @@ def test_union_covers_both_authors_gate_lists():
     )
     assert len(fable) == 60
     assert {f"fable-428#{name}" for name in fable} <= sources
-    assert len(rows) == 74  # 72 gates and 2 documented limitations
+    assert len(rows) == 77  # 75 gates and 2 documented limitations
 
 
 def test_every_row_is_pinned_and_nothing_is_loosened():
@@ -195,7 +201,7 @@ def test_expected_values_match_the_independent_oracle():
         scale = max(abs(derived), D("1e-300"))
         assert abs(derived - stored) <= scale * D("1e-27"), (row["id"], str(derived))
         checked += 1
-    assert checked == 47
+    assert checked == 50
 
 
 def test_oracle_closed_forms_against_known_constants():

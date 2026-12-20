@@ -87,8 +87,8 @@ const judged = rows.filter(row => row.gate);
 
 describe('calculus contract corpus', () => {
   it('has the frozen shape', () => {
-    expect(rows).toHaveLength(74);
-    expect(judged).toHaveLength(72);
+    expect(rows).toHaveLength(77);
+    expect(judged).toHaveLength(75);
     expect(rows.filter(row => !row.gate).map(row => row.outcome)).toEqual(['limitation', 'limitation']);
   });
 

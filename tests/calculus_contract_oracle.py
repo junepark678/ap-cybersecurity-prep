@@ -127,6 +127,11 @@ def oracle_table() -> dict[str, Callable[[], D]]:
         "sine-integral-pi": sine_integral_pi,
         "sqrt-pi": lambda: p.sqrt(),
         "half-pi": lambda: p / 2,
+        # floor(3x) on [0, 5/2]: (0+1+2+3+4+5+6)/3 on [0, 7/3), then 7 on [7/3, 5/2].
+        "floor-3x-on-two-and-a-half": lambda: D(21) / 3 + 7 * (D(5) / 2 - D(7) / 3),
+        # floor(x + c) is 1 on [1 - c, 1], 0 below: the integral over [0, 1] is c.
+        "jump-0.749": lambda: _double("0.749"),
+        "jump-0.749-plus-half": lambda: _double("0.749") + D(1) / 2,
     }
 
 

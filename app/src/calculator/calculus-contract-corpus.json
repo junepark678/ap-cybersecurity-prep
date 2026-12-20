@@ -1407,5 +1407,56 @@
   "gate": true,
   "class": "parameter scope",
   "derivation": "4 * integral of x on [0,1] = 2, whatever a global t holds"
+ },
+ {
+  "id": "cc75",
+  "expression": "integral(floor(3*x),0,2.5)",
+  "sources": [
+   "astra-428-impl-r1#R1"
+  ],
+  "outcome": "value",
+  "oracle": "floor-3x-on-two-and-a-half",
+  "expected": "8.16666666666666666666666666667",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "jumps inside, one in a leaf's end gap",
+  "derivation": "(0+1+2+3+4+5+6)/3 + 7 * (5/2 - 7/3) = 49/6; the jump at 1/3 lies between a node and a leaf edge"
+ },
+ {
+  "id": "cc76",
+  "expression": "integral(floor(x+0.749),0,1)",
+  "sources": [
+   "astra-428-impl-r1#R1"
+  ],
+  "outcome": "value",
+  "oracle": "jump-0.749",
+  "expected": "0.748999999999999999111821580300",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "single jump near a leaf edge",
+  "derivation": "floor(x + c) is 1 on [1 - c, 1]: the integral is c"
+ },
+ {
+  "id": "cc77",
+  "expression": "integral(floor(x+0.749)+x,0,1)",
+  "sources": [
+   "astra-428-impl-r1#R1"
+  ],
+  "outcome": "value",
+  "oracle": "jump-0.749-plus-half",
+  "expected": "1.24899999999999999911182158030",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "single jump plus a smooth term",
+  "derivation": "c + 1/2"
  }
 ]

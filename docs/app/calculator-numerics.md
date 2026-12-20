@@ -23,7 +23,7 @@ outcome is exactly one of these:
   (`derivative(1e10+x, 1)` is 1 or `notConverged`), and never any other number.
 
 A number that is wrong for an input of a class the contract names is a defect. The classes, and the probes that
-pin them, are the frozen corpus `app/src/calculator/calculus-contract-corpus.json` (74 rows: 72 gates and 2 documented
+pin them, are the frozen corpus `app/src/calculator/calculus-contract-corpus.json` (77 rows: 75 gates and 2 documented
 limitations). Its expected values were derived independently, from closed forms and series evaluated with
 `decimal` (`tests/calculus_contract_oracle.py`), never from running the calculator, and
 `tests/test_calculus_contract_corpus.py` checks them. Inputs outside the corpus are covered only by the
@@ -34,7 +34,7 @@ documented limitations below; for them a plausible wrong number is possible.
 | `notConverged` | A derivative whose estimates do not settle, whose one-sided slopes disagree or diverge (corner, cusp, jump, vertical tangent), or whose function sits on an offset too large to resolve it. An integral that does not converge: an unresolved or divergent endpoint, a pole that no sample lands on, more than 300 intervals, or a node that rounds onto a limit. |
 | `undefinedInInterval` | A sample strictly inside the integration interval has no value: the expression is undefined there (`invalidDomain`, `divisionByZero` or `overflow` at that sample), including an exactly representable pole found when a leaf has shrunk to a few doubles. |
 | `illConditioned` | The interval has too little binary64 resolution for its position (no distinct interior samples, as for a subnormal width), a nonzero result is lost in final scaling, or the evaluator reports a trigonometric argument too large to be meaningful. |
-| `overflow` | The integral itself is too large to represent. No infinity is ever published. |
+| `overflow` | The integral or the derivative itself is too large to represent (the scaled calculation can succeed where its result does not fit). No infinity is ever published. |
 | `limitExceeded` | More than `LIMITS.maxCalculusDepth` (4) derivatives and integrals active at once, through user functions too. |
 | `budgetExceeded` | The job ran out of evaluation steps (ADR 0004: 100,000 per job, shared by every nested sample). |
 
@@ -51,12 +51,14 @@ outside the function's domain (`derivative(sqrt(x),0)`) reports that sample's ow
   |f|. These are acceptance tests, written down separately from the internal error estimates, which only decide
   when to stop and never certify an answer.
 * **Convergence of an integral** (what the implementation checks): the summed error estimate of the integrand `E`
-  is at most `max(100 ε A, 1e-9 min(A, max(1, |I|)))`, where `A` is the integral of `|f|` and `I` the integral;
+  is at most `max(100 ε A, 1e-9 min(A, max(1, |I|)))` (the `100 ε A` floor is twice the `50 ε A` floor of each
+  leaf, which is what summing the floors of two leaves adds up to), where `A` is the integral of `|f|` and `I` the integral;
   **and** the same samples, taken as the integrand less its value at the midpoint of the interval, have their own
   summed error at most 1e-9 of their own mass. The second test is what stops a constant offset (`20 + tan(x)`)
   from buying an allowance for an unresolved pole: the offset cancels in it.
-* **Exact zero.** A result no larger than `50 ε A` is within the rounding error of its own estimate and is shown
-  as exactly 0 (`integral(1e15*(3*x^2-1), 0, 1)`, `integral(sin(x), -pi, pi)`). Equal limits give 0 without
+* **Exact zero.** A result no larger than `50 ε A` (fifty units of the rounding error of the estimate; `ε` is the
+  machine epsilon 2^-52 and `A` the integral of `|f|`, not fifty ulps of the result) is within the rounding error
+  of its own estimate and is shown as exactly 0 (`integral(1e15*(3*x^2-1), 0, 1)`, `integral(sin(x), -pi, pi)`). Equal limits give 0 without
   sampling. Reversed limits negate the result.
 * **Scaling.** Ordinates are divided by a common power of two and widths carried as a mantissa and an exponent
   before anything is differenced or summed, so a huge integrand over a subnormal width, or limits near the
@@ -80,20 +82,31 @@ Richardson extrapolation of central differences (Ridders' method) on a ladder of
   rounding allowance `4ε·max(|R|,|L|,|f|)/h` (four times as much on a side).
 * **A row qualifies** when the central estimate `d` has error at most `1e-8 |d|` **and** each one-sided estimate
   converges on its own (its error) and agrees with `d` to within 1e-6 of the local slope scale
-  `max(|d|, |right slope|, |left slope|)`. A cusp, a corner or a jump fails because one side diverges or the two
-  sides settle on different values.
+  `max(|d|, |right slope|, |left slope|)`; **and** the two extrapolated one-sided slopes agree with each other to
+  1e-6 of their own (extrapolated) size plus their two error estimates. The second test is separate because strong
+  smooth curvature inflates the raw slopes the first one is measured in (`1e9*x^2 + abs(x) + 10*x` at 0 has
+  one-sided slopes 9 and 11 under raw slopes of millions) and must not hide a corner. A cusp, a corner or a jump
+  fails because one side diverges or the two sides settle on different values.
 * **Result.** Two adjacent qualifying rows must agree to 1e-8; the finer one is returned. A derivative whose
   estimate is no larger than its own error, with that error at most 1e-10 (absolute), is certified as exactly 0
-  (`derivative(sin(x), pi/2)`); it needs both side tests too. Rows are reset by every miss.
+  (`derivative(sin(x), pi/2)`); it needs both side tests too, and is never certified from subnormal ordinates
+  (below about 2.2e-308 a double has fewer than 53 bits, and the rounding allowance carries the absolute spacing
+  2^-1074 as its floor, so `derivative(1e-320*x, 0)` is `notConverged`, not a slope with a 20% error). Rows are
+  reset by every miss. The scaled result is converted back to the caller's units and must still be finite:
+  `derivative(1e308*(1+2*x), 0)` is `overflow`, never an infinity.
 * **Flat stencils.** A stencil whose samples all equal `f(x)` (the pilot pair included) is believed constant only
-  if rounding of the samples could hide no slope above 1e-8, on two windows in a row: `floor(x)` at 0.5 and
-  `max(x,0)` at -1 are 0, `derivative(5,1)` is 0, while `1e15 + sin(x)` (rounding hides the whole function) and a
-  pilot that differs from the centre are not flat.
+  if **every row of the unbroken run so far was flat** (variation seen on a coarser row is not forgotten) and
+  rounding of the samples could hide no slope above 1e-8, on two windows in a row: `floor(x)` at 0.5 and
+  `max(x,0)` at -1 are 0, `derivative(5,1)` is 0, while `1e15 + sin(x)` (rounding hides the whole function), a
+  pilot that differs from the centre, and `(1e12 + 1.1*x) - 1e12` or `(1e14 + x) - 1e14` at 1 (steps that become
+  flat only after coarse rows saw the staircase) are not flat. A function that is constant only from some step on
+  (`floor(x)` at 0.99) is therefore `notConverged`, not 0.
 * **An offset that rounding cannot resolve** (`1e10 + x`, `1e15 + sin(x)`) fails with `notConverged`, never with a
   plausible 0. For `1e10 + x` the value 1 would need samples hundreds of units away, and stepping outward is what
   produced the zeros of round 1, so the contract accepts 1 *or* `notConverged`. Offsets of order 1e4 relative to
   the slope scale still resolve; from about 1e5 the result is `notConverged`.
-* At most `1 + 2 + 2·28 = 59` samples; typically 40 to 120.
+* At most `1 + 2 + 2·28 = 59` samples (the centre, the pilot pair and 28 rows of two); smooth functions settle
+  much sooner (14 samples for `exp(x)` at 1, 30 for `x^1000` at 1).
 
 ## Integrals
 
@@ -121,14 +134,31 @@ Adaptive Gauss-Kronrod (7, 15) with the standard QUADPACK QK15 nodes and weights
   is unresolved there: `notConverged`. A divergent endpoint (`1/x` on [0, 1], `1/(1-x)` on [0, 1]) never
   converges, and a node that rounds onto a limit is a failure to resolve, never an endpoint value to integrate
   (`notConverged`). Principal values are never assigned: `1/x` on [-1, 1] is `undefinedInInterval`, not 0.
+* **Edge guard.** The outermost node of a leaf is a fraction of a percent of its width inside the leaf's end
+  (0.43% for a whole panel's leaf), so a jump in that gap is seen by neither rule, and a leaf that looks smooth
+  would be accepted with a wrong value (`floor(x + 0.749)` on [0, 1] was 0.75 for 0.749). Before an answer is
+  accepted, every leaf is therefore checked once at each of its interior edges (not the outer limits, which are
+  never sampled): a sample is taken 2^-30 of the edge-to-node gap inside the edge (the neighbouring double if
+  rounding would put it on the edge), and compared with the nearest node. A difference above 16 times the
+  variation between the two nearest nodes plus 8ε of the largest ordinate is taken to hide a step, and its
+  area (that difference times the gap, in the same scaled units) is added to both error channels of the leaf, so
+  the ordinary worst-first refinement resumes and narrows the gap until the step is seen by a node. Each leaf is
+  checked once, so a smooth integral costs at most two more samples per leaf. The 300-leaf and 100,000-step limits
+  are unchanged. This is pinned by a sweep of 999 single jumps, `floor(x + k/1000)` for k = 1 to 999 on [0, 1], all
+  within 1e-8 of k/1000 (`calculus-guards.test.ts`), and by corpus rows cc75 to cc77.
 * **Resolution.** If the starting grid has repeated or endpoint-rounded nodes (a subnormal width, an interval
   narrower than the spacing of its own position) the result is `illConditioned`:
-  `integral(1e300, 0, 1e-320)` is a correct value or `illConditioned`, never a corrupted number.
-* **Cost.** A smooth integral takes 31 samples (30 for the two panels, one for `m`) up to a few hundred; the worst
-  case is `1 + 2·15 + 298·30` = 8,971 samples plus at most 129 for a terminal scan. That is 36,000 evaluator
-  steps for a four-node body, so a body of more than about ten nodes, or a nested calculation, reaches the shared
-  100,000-step budget first and returns `budgetExceeded`. `sin(100*x)` on [0, 10] (159 periods) takes 8,341
-  samples, 279 leaves; ten times the frequency needs more than 300 and returns `notConverged`.
+  `integral(1e300, 0, 1e-320)` is a correct value or `illConditioned`, never a corrupted number. The check also
+  covers the final conversion: the scaled result, converted back to the caller's binary64 and then to the working
+  scale again, must agree with the unrounded one to 1e-9, or the result is `illConditioned`. A result that
+  rounds onto the sparse subnormals loses more than that (`integral(1e-10, 0, 3e-314)*1e308` would be 4.9e-16 for
+  3e-16).
+* **Cost.** A smooth integral takes 31 samples (30 for the two panels, one for `m`) up to a few hundred, plus at
+  most two edge-guard samples per leaf; the worst case is `1 + 2·15 + 298·30` = 8,971 samples, at most 1,196 guard
+  samples and at most 129 for a terminal scan. That is about 41,000 evaluator steps for a four-node body, so a body
+  of more than about ten nodes, or a nested calculation, reaches the shared 100,000-step budget first and returns
+  `budgetExceeded`. `sin(100*x)` on [0, 10] (159 periods) takes about 8,900 samples (280 leaves, about 54,000
+  evaluator steps); ten times the frequency needs more than 300 leaves and returns `notConverged`.
 
 ## Documented limitations
 
@@ -141,10 +171,6 @@ cannot detect.
   symmetry on every tested panel, a removable hole, or near-coincident corners. `integral(exp(-(x-300)^2), -1000, 1000)`
   returns 0 although the integral is √π, and `integral(exp(x-1e9), 0, 1e9)` returns 0 although it is 1. **Split
   the interval at a known narrow feature.**
-* **A jump or corner at the edge of a leaf's blind gap.** The first and last node of a leaf are 0.43% of its width
-  from its ends, and a jump inside that gap, at a leaf boundary reached by bisection, is invisible to both rules.
-  It is rare and costs at most that fraction of one leaf (`integral(floor(3*x), 0, 2.5)` is 8.1666654 for 8.1666667).
-  Splitting the interval at the jump removes it.
 * **Weak singularities and weak poles.** A pole whose contribution is far below the tolerance on a much larger
   smooth term (`5 + 1e-12/x` on [0, 1]) may be reported as the smooth term's integral or as `notConverged`.
   Slowly converging improper endpoints (`1/x^0.9` on [0, 1]) report `notConverged` rather than a number.
@@ -168,10 +194,13 @@ Every sample of the expression is a cooperative evaluator walk, and the work bet
 constant: five rows of a small table, or one pair of Gauss-Kronrod rules and a scan of at most 300 leaves. So the
 scheduler's slice limit and cancellation bound of ADR 0004 (8 ms, 50 ms) hold for calculus the same as for
 arithmetic: a new request or `cancel` stops the job at its next step, and nothing it computed is published or
-cached. Measured with the real clock after the final algorithm (Node 24, warmed): the longest stretch between two
-yields was 0.27 ms (1.2 ms on a cold start) and the longest slice 7.995 ms, for the 8,341-sample `sin(100*x)`
-integral, the 300-leaf failures (`sin(10000*x)`, `floor(7*x)`), the pole scans (`1/(x-0.1)`, `tan(x)`), and an
-over-budget nested integral. A single step cannot be interrupted, so a slice can end one step past the limit.
+cached. Measured with the real clock after the edge guard (Node, one job at a time, cold then warm): the 280-leaf
+`sin(100*x)` integral took 53,877 steps, the longest stretch between two yields was 0.98 ms cold and 0.17 ms
+warm, and the longest slice 8.01 ms cold and 7.86 ms warm; `floor(3*x)` on [0, 2.5] (191 leaves, 36,760 steps)
+0.19 ms and 7.90 ms; the over-budget nested integral (150,748 steps) 0.60 ms and 7.90 ms cold, and once 1.9 ms and
+8.08 ms warm (a single slow step, probably a garbage collection); across the 999 single-jump integrals the longest
+slice was 5.3 ms. A single step cannot be interrupted, so a slice can end one step past the limit (8.01 to 8.08 ms
+above), and a wall-clock ceiling is therefore the slice limit plus one step, not a guarantee.
 Nesting is bounded (`LIMITS.maxCalculusDepth`) because each nested calculus call is one more generator on the call
 stack. No worker is used.
 

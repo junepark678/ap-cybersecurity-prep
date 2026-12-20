@@ -134,10 +134,14 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
   const scale = scalb(1, scaleExponent);
   const scaled = (value: number): number => scalb(value, scaleExponent);
   const center0 = scaled(center);
+  // The absolute spacing of binary64 near zero, in the scaled units: ordinates below ~1e-308 have fewer than 53 bits.
+  const spacing = scalb(Number.MIN_VALUE, scaleExponent);
+  const isSubnormal = (value: number): boolean => value !== 0 && Math.abs(value) < 2 ** -1022;
 
   let previous: Row | null = null;
   let run = 0; // rows in the current unbroken run
   let equalRun = 0; // rows in the run whose two samples both equal f(x)
+  let subnormalRun = false; // a sample of the run is a subnormal number: its slope is resolved to far fewer bits
   let flatWindows = 0;
   let candidate: { readonly value: number; readonly zero: boolean } | null = null;
   let anyRow = false;
@@ -158,7 +162,7 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
       if (!isUndefinedSample(error)) throw error;
       firstMiss ??= error;
       // A miss discards the row and the history: nothing is bridged across the gap.
-      previous = null; run = 0; equalRun = 0; flatWindows = 0; candidate = null;
+      previous = null; run = 0; equalRun = 0; flatWindows = 0; candidate = null; subnormalRun = false;
       continue;
     }
     anyRow = true;
@@ -181,11 +185,13 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
     }
     const finite = row.central.every(Number.isFinite) && row.right.every(Number.isFinite) && row.left.every(Number.isFinite);
     if (!finite) {
-      previous = null; run = 0; equalRun = 0; flatWindows = 0; candidate = null;
+      previous = null; run = 0; equalRun = 0; flatWindows = 0; candidate = null; subnormalRun = false;
       continue;
     }
+    if (isSubnormal(right) || isSubnormal(left) || isSubnormal(center)) subnormalRun = true;
     const equal = right === center && left === center;
-    equalRun = equal ? equalRun + 1 : 0;
+    // A flat stencil is believed only if the whole unbroken run was flat: variation seen on a coarser row is not forgotten.
+    equalRun = equal && equalRun === run ? equalRun + 1 : 0;
     const window = run >= WINDOW - 1;
     const prior = previous;
     previous = row;
@@ -193,7 +199,7 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
     if (!window) continue;
 
     // Rounding of the samples, as slope: the smallest slope that the last bit of f could hide at this step.
-    const noise = 4 * EPSILON * Math.max(Math.abs(rightScaled), Math.abs(leftScaled), Math.abs(center0)) / ((stepRight + stepLeft) / 2);
+    const noise = 4 * Math.max(EPSILON * Math.max(Math.abs(rightScaled), Math.abs(leftScaled), Math.abs(center0)), spacing) / ((stepRight + stepLeft) / 2);
 
     // A stencil in which every sample, the pilot pair included, equals f(x) is constant only if the rounding
     // of those samples is too fine to hide a slope: that has to hold on two windows in a row.
@@ -221,14 +227,26 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
     const bound = SIDE_TOLERANCE * slopeScale;
     const rightResolved = rightError <= bound && Math.abs(rightValue - value) <= bound;
     const leftResolved = leftError <= bound && Math.abs(leftValue - value) <= bound;
-    if (rightError <= bound && leftError <= bound && Math.abs(rightValue - leftValue) > bound) sidesDisagree = true;
+    // The extrapolated sides must also agree with each other, by their own (extrapolated) size and error: strong
+    // smooth curvature inflates the raw slopes that `bound` is measured in, and must not hide a corner.
+    const sideGap = Math.abs(rightValue - leftValue);
+    const sideAllowance = SIDE_TOLERANCE * Math.max(Math.abs(value), Math.abs(rightValue), Math.abs(leftValue)) + rightError + leftError;
+    const sidesAgree = sideGap <= sideAllowance;
+    if (rightError <= bound && leftError <= bound && (sideGap > bound || !sidesAgree)) sidesDisagree = true;
 
     let current: { readonly value: number; readonly zero: boolean } | null = null;
-    if (rightResolved && leftResolved) {
-      if (Math.abs(value) <= centralError && centralError <= ZERO_ERROR * scale) current = { value: 0, zero: true };
+    if (rightResolved && leftResolved && sidesAgree) {
+      // A zero is certified only from ordinates that have their full precision: below ~1e-308 they have not.
+      if (Math.abs(value) <= centralError && centralError <= ZERO_ERROR * scale) current = subnormalRun ? null : { value: 0, zero: true };
       else if (centralError <= DERIVATIVE_TOLERANCE * Math.abs(value)) current = { value, zero: false };
     }
-    if (current && candidate && agree(candidate, current)) return current.zero ? 0 : scalb(current.value, -scaleExponent);
+    if (current && candidate && agree(candidate, current)) {
+      if (current.zero) return 0;
+      const result = scalb(current.value, -scaleExponent);
+      // The extrapolation is finite in the scaled units; converting back can still overflow.
+      if (!Number.isFinite(result)) throw new CalcFailure('overflow', span, 'The derivative is too large to represent.');
+      return result;
+    }
     candidate = current;
   }
   if (!anyRow && firstMiss) throw firstMiss;
@@ -331,9 +349,16 @@ interface Leaf {
   readonly depth: number;
   /** Everything below is in units of 2 ** exponent (the sample scale plus the width scale of the panel). */
   readonly exponent: number;
+  /** The power of two the ordinates were divided by (exponent less the panel's width exponent). */
+  readonly sampleExponent: number;
+  /** The Kronrod abscissae in ascending order and the integrand there (raw), kept for the edge guard. */
+  readonly xs: readonly number[];
+  readonly fs: readonly number[];
   /** The integrand itself, and (the diagnostic) the integrand less its value at the safe midpoint. */
-  readonly main: Channel;
-  readonly diagnostic: Channel;
+  main: Channel;
+  diagnostic: Channel;
+  /** Whether the edge guard has looked at this leaf's interior edges (it looks once). */
+  guarded: boolean;
 }
 
 /** The smoothstep S(s) = s^2 (3 - 2 s). */
@@ -370,11 +395,21 @@ export function* integrate(fn: Sample, a: number, b: number, span: Span): Genera
     const mainExcess = excess(total.error, mainTarget);
     const diagnosticExcess = excess(total.diagnosticError, diagnosticTarget);
     if (mainExcess <= 1 && diagnosticExcess <= 1) {
+      // The nodes of a leaf stop short of its ends, so a jump in that gap is invisible to both rules. Before the
+      // result is accepted, every leaf is checked once at its interior edges; a suspicious difference there adds
+      // the area it could hide to the leaf's error, and the ordinary worst-first refinement resumes.
+      let raised = false;
+      for (const leaf of leaves) if (!leaf.guarded && (yield* guardEdges(context, leaf))) raised = true;
+      if (raised) continue;
       // A result no larger than the rounding error of the estimate is indistinguishable from zero.
       const snapped = Math.abs(total.integral) <= ROUNDOFF_UNITS * EPSILON * total.absolute ? 0 : total.integral;
       const result = scalb(snapped, total.exponent);
       if (!Number.isFinite(result)) throw new CalcFailure('overflow', span, 'The result is too large to represent.');
-      if (snapped !== 0 && result === 0) throw illConditioned(span, 'the result is smaller than the smallest representable number');
+      // Converting back from the working scale must not itself cost accuracy: a result that rounds onto the sparse
+      // subnormal numbers (or onto zero) has lost more than the tolerance in that conversion alone.
+      if (snapped !== 0 && Math.abs(scalb(result, -total.exponent) - snapped) > INTEGRAL_TOLERANCE * Math.abs(snapped)) {
+        throw illConditioned(span, 'the result is too small to be represented to the required accuracy');
+      }
       return sign * result;
     }
     const channel = diagnosticExcess > mainExcess ? 'diagnostic' : 'main';
@@ -571,11 +606,64 @@ function* evaluateLeaf(
     }
   }
   const exponent = sampleExponent + panel.exponent;
+  const ordered = [...xMinus.map((x, index) => [x, valuesMinus[index]!] as const), ...xPlus.slice(0, CENTRE).map((x, index) => [x, valuesPlus[index]!] as const)]
+    .sort((a, b) => a[0] - b[0]);
   return {
-    panel, kind, first, last, depth, exponent,
+    panel, kind, first, last, depth, exponent, sampleExponent,
+    xs: ordered.map(entry => entry[0]), fs: ordered.map(entry => entry[1]),
     main: channel(main[0]!, main[1]!, half),
-    diagnostic: channel(diagnostic[0]!, diagnostic[1]!, half)
+    diagnostic: channel(diagnostic[0]!, diagnostic[1]!, half),
+    guarded: false
   };
+}
+
+/** An edge difference is suspicious when it exceeds this multiple of the variation between the two nearest nodes. */
+const GUARD_VARIATION_FACTOR = 16;
+/** The guard sample sits this fraction of the edge-to-node gap inside the edge. */
+const GUARD_DISPLACEMENT = 2 ** -30;
+/** Rounding allowance of the guard's comparison, in units of epsilon times the largest ordinate compared. */
+const GUARD_ROUNDOFF_UNITS = 8;
+
+/**
+ * The interior edges of a leaf: the ends that are not an outer limit. The Kronrod nodes stop short of each end (the
+ * outermost is a fraction of a percent of the width inside it), so a jump or a steep step in that gap is seen by
+ * neither rule. A sample just inside the edge is compared with the nearest node: a difference far beyond the
+ * variation between the two nearest nodes (plus rounding) is taken to hide a step, and the area it could hide
+ * (that difference times the gap) is added to both error channels. The check is made once per leaf and its
+ * samples are strict interior points like all the others. Returns whether any error was raised.
+ */
+function* guardEdges(context: Context, leaf: Leaf): Generator<void, boolean> {
+  leaf.guarded = true;
+  const [low, high] = leafRange(leaf);
+  const last = leaf.xs.length - 1;
+  let hidden = 0;
+  for (const upper of [false, true]) {
+    const edge = upper ? high : low;
+    if (upper ? edge >= context.hi : edge <= context.lo) continue; // an outer limit: never sampled
+    const near = upper ? leaf.xs[last]! : leaf.xs[0]!;
+    // Not positive only if rounding has put the nearest node on or past the edge: nothing to check.
+    const edgeToNode = upper ? edge - near : near - edge;
+    if (!(edgeToNode > 0)) continue;
+    let probe = upper ? edge - edgeToNode * GUARD_DISPLACEMENT : edge + edgeToNode * GUARD_DISPLACEMENT;
+    if (upper ? probe >= edge : probe <= edge) probe = fromOrdinal(ordinal(edge) + (upper ? -1n : 1n)); // the representable neighbour
+    if (!(probe > context.lo && probe < context.hi) || (upper ? probe <= near : probe >= near)) continue;
+    const value = yield* interiorSample(context.fn, probe, context.span);
+    const scale = (v: number): number => scalb(v, -leaf.sampleExponent);
+    const nearest = scale(upper ? leaf.fs[last]! : leaf.fs[0]!);
+    const second = scale(upper ? leaf.fs[last - 1]! : leaf.fs[1]!);
+    const probed = scale(value);
+    const difference = Math.abs(probed - nearest);
+    const variation = Math.abs(nearest - second);
+    const allowance = GUARD_ROUNDOFF_UNITS * EPSILON * Math.max(Math.abs(probed), Math.abs(nearest), Math.abs(second));
+    if (difference > GUARD_VARIATION_FACTOR * variation + allowance) {
+      hidden += difference * scalb(edgeToNode, -leaf.panel.exponent);
+    }
+  }
+  if (!(hidden > 0)) return false;
+  const area = Math.min(hidden, 2 ** 1000);
+  leaf.main = { ...leaf.main, error: leaf.main.error + area };
+  leaf.diagnostic = { ...leaf.diagnostic, error: leaf.diagnostic.error + area };
+  return true;
 }
 
 /** Kronrod and Gauss sums, QUADPACK's error estimate, and the antisymmetric null rule, for one channel of one leaf. */
