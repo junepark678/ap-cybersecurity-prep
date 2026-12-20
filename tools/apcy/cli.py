@@ -38,7 +38,7 @@ def main() -> None:
     pdf.add_argument("--paper", choices=["a4", "letter"], default="a4")
     pdf.add_argument("--check", action="store_true", help="only inspect existing output")
     release_archive.configure(
-        subparsers.add_parser("release", help="build or check a release folder and ZIP")
+        subparsers.add_parser("release", help="build and verify release artifacts and records")
     )
     hash_parser = subparsers.add_parser("hash", help="print exam content hashes")
     hash_parser.add_argument("args", nargs=argparse.REMAINDER)

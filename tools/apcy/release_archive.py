@@ -42,6 +42,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
             "--proofs", type=Path, help="proof root (default build for builds and --final)"
         )
         command.add_argument("--final", action="store_true", help="require five approved exams")
+    candidate = commands.add_parser("candidate", help="record or verify a release candidate")
+    candidate.add_argument("--check", action="store_true", help="verify release/CANDIDATE.md")
+    candidate.add_argument("--bundle", type=Path, help="final release ZIP with a sibling folder")
+    candidate.add_argument("--desktop", type=Path, help="desktop-linux.sh evidence intake")
+    candidate.add_argument("--candidates", help="tracker JSON (defaults to APCY_SWEEP_CANDIDATES)")
+    candidate.add_argument("--evidence", type=Path, help="JSON manifest of successful local runs")
+    candidate.add_argument("--appimage", type=Path, help="AppImage to verify with --check")
 
 
 def _commit(root: Path) -> str:
@@ -415,6 +422,11 @@ class Release:
 
 
 def main(args: argparse.Namespace) -> int:
+    if args.action == "candidate":
+        from apcy import release_candidate
+
+        return release_candidate.main(args)
+
     root = Path.cwd()
     try:
         proofs = (args.proofs or Path("build")).absolute()
