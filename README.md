@@ -81,6 +81,8 @@ Use **Import an attempt file** with the same exam version to bring it back.
 
 ## Limitations
 
+- **Platform.** The desktop app runs only on Linux x86-64, as an AppImage.
+  There is no desktop build for any other system.
 - **Limited calibration.** We had a small published sample and no released
   exam forms to draw on. Difficulty and pacing are estimates.
 - **Blueprint assumptions (R6).** Unit weights, skill mix, question grouping,
