@@ -141,8 +141,24 @@ def _differs(item_id: str, field: str, have: Any, want: Any, note: str) -> Viola
     return Violation(f"slot match ({field})", item_id, str(have), str(want), note)
 
 
+def _options_shape(item: dict[str, Any]) -> list[Violation]:
+    """A projected choice item has exactly four substantive (non-blank) options."""
+    options = item["options"]
+    blank = sum(1 for option in options if not str(option.get("text", "")).strip())
+    if len(options) == len(K.OPTION_LETTERS) and not blank:
+        return []
+    return [
+        Violation(
+            "options",
+            item["id"],
+            f"{len(options)} option(s), {blank} blank",
+            f"{len(K.OPTION_LETTERS)} options, none blank",
+        )
+    ]
+
+
 def _match_mcq(item: dict[str, Any], slot: dict[str, Any]) -> list[Violation]:
-    found: list[Violation] = []
+    found: list[Violation] = _options_shape(item)
     item_id = item["id"]
     note = f"slot {slot['number']}"
     if item["number"] != slot["number"]:
@@ -197,7 +213,7 @@ def _match_frq(item: dict[str, Any], question: dict[str, Any]) -> list[Violation
 def option_value(text: str) -> Fraction | None:
     """The number an option states, or None when it is not a plain number."""
     stripped = text.strip()
-    if not NUMBER.match(stripped):
+    if not NUMBER.fullmatch(stripped):
         return None
     try:
         return Fraction(stripped)

@@ -403,3 +403,190 @@ def test_hashes_file_with_invalid_utf8_exits_two(
         blueprint_main(["bc", "ledger", str(ledger), "--root", str(root), "--hashes", str(hashes)])
         == 2
     )
+
+
+# -- round 2: exact-number keys, precision, blank methods, hash anchoring ----------------------
+
+EXACT = "bc-1-mcq-b-q03"  # an active exact-number slot (question 32 of the form)
+
+
+def exact_ledger(
+    base: dict[str, Any], reference: str, key_value: str, agreement: str = "3e-12"
+) -> dict[str, Any]:
+    """The base ledger plus a checked row for the active exact-number slot."""
+    from bc_ledger_base import SOLVER_B, SOLVER_C, machine, screens, sha, solve
+
+    item_hash = sha(f"item-{EXACT}")
+    row = {
+        "item": EXACT,
+        "response_format": "choice-4",
+        "item_hash": item_hash,
+        "author": dict(base["rows"][0]["author"]),
+        "key": "D",
+        "key_value": key_value,
+        "solves": [
+            solve(SOLVER_B, "D", item_hash, seconds=200),
+            solve(SOLVER_C, "D", item_hash, seconds=210),
+        ],
+        "machine": {**machine("numeric", active=True), "reference": reference},
+        "screens": screens(),
+        "status": "agree",
+        "adjudication": None,
+    }
+    row["machine"]["agreement"] = agreement
+    return apply_edits(
+        base,
+        [
+            {"op": "set", "path": f"inventory[id={EXACT}].state", "value": "checked"},
+            {"op": "set", "path": f"rows[{len(base['rows'])}]", "value": row},
+        ],
+    )
+
+
+def exact_rules(
+    data: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> list[tuple[str, str]]:
+    found = judge(data, form, strands, blueprint_sha, current_hashes(data))
+    return [(v.rule, v.where) for v in found]
+
+
+@pytest.mark.parametrize(
+    ("reference", "key_value"),
+    [
+        ("2.000000000", "2"),
+        ("2", "2"),
+        ("0", "0"),
+        ("0.0000000000", "0"),
+        ("-0.0", "0"),
+        ("0.3333333333333", "1/3"),
+        ("-12.5000000000", "-12.5"),
+    ],
+)
+def test_exact_number_key_equal_to_its_reference_passes(
+    reference: str,
+    key_value: str,
+    base: dict[str, Any],
+    form: bp.Form,
+    strands: bp.Strands,
+    blueprint_sha: str,
+) -> None:
+    data = exact_ledger(base, reference, key_value)
+    assert exact_rules(data, form, strands, blueprint_sha) == []
+
+
+@pytest.mark.parametrize(
+    ("reference", "key_value"),
+    [
+        ("2.000000000", "77"),
+        ("0.0000000000", "1"),
+        ("2.000000000", "2.001"),
+        ("2.000000000", "fixture option"),
+        ("2.000000000", ""),
+    ],
+)
+def test_exact_number_key_that_differs_from_its_reference_fails(
+    reference: str,
+    key_value: str,
+    base: dict[str, Any],
+    form: bp.Form,
+    strands: bp.Strands,
+    blueprint_sha: str,
+) -> None:
+    data = exact_ledger(base, reference, key_value)
+    assert exact_rules(data, form, strands, blueprint_sha) == [
+        ("ledger exact key", f"bc-1 {EXACT}")
+    ]
+
+
+def test_significant_digits_stay_required_for_decimal_3(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    for reference in ("0.0000000000", "0", "2.61"):
+        edits = [
+            {"op": "set", "path": f"{HARD}.machine.reference", "value": reference},
+            {"op": "set", "path": f"{HARD}.machine.rounded", "value": "0.000"},
+            {"op": "set", "path": f"{HARD}.machine.truncated", "value": "0.000"},
+            {"op": "set", "path": f"{HARD}.key_value", "value": "0.000"},
+        ]
+        data = apply_edits(base, edits)
+        rules = {v.rule for v in judge(data, form, strands, blueprint_sha, current_hashes(data))}
+        assert "ledger reference" in rules, reference  # too few significant digits
+
+
+def test_agreement_limit_keeps_every_digit_of_the_reference() -> None:
+    from decimal import Decimal
+
+    reference = Decimal("1.2372000000000000000000000000001")
+    assert led.agreement_limit(reference) == Decimal("1.2372000000000000000000000000001e-9")
+    assert led.agreement_limit(Decimal("0.5")) == Decimal("1e-9")
+
+
+def test_agreement_equal_to_a_long_reference_limit_passes(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    edits = [
+        {
+            "op": "set",
+            "path": f"{HARD}.machine.reference",
+            "value": "1.2372000000000000000000000000001",
+        },
+        {
+            "op": "set",
+            "path": f"{HARD}.machine.agreement",
+            "value": "1.2372000000000000000000000000001e-9",
+        },
+        {"op": "set", "path": f"{HARD}.machine.rounded", "value": "1.237"},
+        {"op": "set", "path": f"{HARD}.machine.truncated", "value": "1.237"},
+        {"op": "set", "path": f"{HARD}.key_value", "value": "1.237"},
+    ]
+    data = apply_edits(base, edits)
+    assert judge(data, form, strands, blueprint_sha, current_hashes(data)) == []
+    edits[1]["value"] = "1.2372000000000000000000000000002e-9"
+    data = apply_edits(base, edits)
+    found = judge(data, form, strands, blueprint_sha, current_hashes(data))
+    assert [(v.rule, v.where) for v in found] == [("ledger reference", "bc-1 bc-1-mcq-b-q07")]
+
+
+def test_margin_distance_is_computed_at_high_precision() -> None:
+    from decimal import Decimal
+
+    just_under = Decimal("2.61804999999999999999999999999")
+    assert led.margin_distance(just_under) < Decimal("0.05")
+    assert led.margin_distance(Decimal("2.61805")) == Decimal("0.05")
+
+
+def test_a_sha256_with_a_trailing_newline_is_not_a_hash(
+    base: dict[str, Any], tmp_path: Path
+) -> None:
+    good = base["rows"][0]["item_hash"]
+    changed = apply_edits(base, [{"op": "set", "path": f"{EASY}.item_hash", "value": good + "\n"}])
+    assert schema_violations(Path("checks.yaml"), "bc-checks", changed)
+    assert not schema_violations(Path("checks.yaml"), "bc-checks", base)
+    path = tmp_path / "hashes.yaml"
+    path.write_text(f"bc-1-mcq-a-q01: |\n  {'a' * 64}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="64 lowercase hex"):
+        led.load_hashes(path)
+    path.write_text(f"bc-1-mcq-a-q01: {'a' * 64}\n", encoding="utf-8")
+    assert led.load_hashes(path) == {"bc-1-mcq-a-q01": "a" * 64}
+
+
+def test_a_yaml_construction_error_in_a_ledger_or_hashes_file_is_a_diagnostic(
+    base: dict[str, Any],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    root = tmp_path / "bc"
+    root.mkdir()
+    for name in ("strands.yaml", "profile.yaml", "bc-1.yaml"):
+        (root / name).write_bytes((BC / name).read_bytes())
+    bad = tmp_path / "bad.yaml"
+    bad.write_text("a: !!int abc\n", encoding="utf-8")
+    good = tmp_path / "checks.yaml"
+    good.write_text(yaml.safe_dump(base, sort_keys=False), encoding="utf-8")
+    capsys.readouterr()
+    assert blueprint_main(["bc", "ledger", str(bad), "--root", str(root)]) == 1
+    err = capsys.readouterr().err
+    assert "YAML error" in err and "Traceback" not in err
+    code = blueprint_main(["bc", "ledger", str(good), "--root", str(root), "--hashes", str(bad)])
+    err = capsys.readouterr().err
+    assert code == 2 and "--hashes" in err and "Traceback" not in err

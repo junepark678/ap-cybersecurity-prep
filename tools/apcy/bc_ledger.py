@@ -18,6 +18,7 @@ from decimal import (
     InvalidOperation,
     localcontext,
 )
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,7 @@ from apcy.bc_blueprint import (
     load_strands,
     slot_sha256,
 )
+from apcy.bc_conform import option_value
 from apcy.blueprint import schema_violations
 from apcy.rulelib import Violation
 from apcy.yamlio import LoadError, load_yaml
@@ -39,6 +41,7 @@ ACCEPTED_SCREENS = ("clear", "adjudicated", "n/a")
 DECIMAL_TEXT = re.compile(r"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$")
 SHA256_TEXT = re.compile(r"^[0-9a-f]{64}$")
 MAX_EXPONENT = 60
+EXACT_NUMBER_FORM = "exact-number"
 
 
 def load_ledger(path: Path) -> tuple[dict[str, Any] | None, list[Violation]]:
@@ -55,7 +58,7 @@ def parse_decimal(text: object) -> Decimal | None:
     if not isinstance(text, str):
         return None
     stripped = text.strip()
-    if not DECIMAL_TEXT.match(stripped):
+    if not DECIMAL_TEXT.fullmatch(stripped):
         return None
     try:
         value = Decimal(stripped)
@@ -91,13 +94,24 @@ def truncate_reference(value: Decimal) -> Decimal:
 
 
 def margin_distance(value: Decimal) -> Decimal:
-    """How far 1000 x value lies from the nearest multiple of 0.5 (the stability margin)."""
-    scaled = value * 1000
+    """How far 1000 x value lies from the nearest multiple of 0.5 (the stability margin).
+
+    Every step runs in the high-precision context, so a reference with more digits than the default
+    context keeps its distance (28 digits would round 0.04999... up to 0.05).
+    """
     half = Decimal("0.5")
     with localcontext() as context:
         context.prec = 2 * MAX_EXPONENT + 20
+        scaled = value * 1000
         nearest = (scaled / half).quantize(Decimal(1), rounding=ROUND_HALF_EVEN) * half
         return abs(scaled - nearest)
+
+
+def agreement_limit(reference: Decimal) -> Decimal:
+    """The widest allowed disagreement of the methods: relative to the value, absolute below one."""
+    with localcontext() as context:
+        context.prec = 2 * MAX_EXPONENT + 20
+        return Decimal(K.REFERENCE_AGREEMENT) * max(Decimal(1), abs(reference))
 
 
 def load_hashes(path: Path) -> dict[str, str]:
@@ -111,7 +125,7 @@ def load_hashes(path: Path) -> dict[str, str]:
     for key, value in data.items():
         if not isinstance(key, str):
             raise ValueError(f"{path}: {key!r} is not an item id (a string)")
-        if not isinstance(value, str) or not SHA256_TEXT.match(value):
+        if not isinstance(value, str) or not SHA256_TEXT.fullmatch(value):
             raise ValueError(f"{path}: the hash of {key} is not 64 lowercase hex digits")
     return dict(data)
 
@@ -502,9 +516,10 @@ def _adjudication_rules(where: str, row: dict[str, Any]) -> list[Violation]:
             )
     if outcome == "solver-error":
         dissenting_families = {s["solver"]["family"] for s in dissent}
+        # a family that has any dissenting session is one solver and does not agree
         agreeing = {
             s["solver"]["family"] for s in solves if s["agrees"] and s["solver"]["family"] != author
-        }
+        } - dissenting_families
         if not dissent:
             found.append(
                 Violation(
@@ -565,7 +580,9 @@ def _machine_rules(
         found.append(Violation("ledger machine", where, f"result {machine['result']}", "pass"))
     reference: Decimal | None = None
     if machine["kind"] == "numeric":
-        reference, problems = _numeric_rules(where, machine)
+        reference, problems = _numeric_rules(
+            where, machine, digits=source["answer_form"] == K.DECIMAL_FORM
+        )
         found += problems
     active = source["calculator"]["class"] == "active"
     if active and machine["calc_path"] == "n/a":
@@ -574,11 +591,18 @@ def _machine_rules(
         found.append(Violation("ledger machine", where, f"calc_path {machine['calc_path']}", "n/a"))
     if source["answer_form"] == K.DECIMAL_FORM and machine["kind"] == "numeric":
         found += _rounding_rules(where, row, machine, reference)
+    if source["answer_form"] == EXACT_NUMBER_FORM and machine["kind"] == "numeric" and "key" in row:
+        found += _exact_key_rules(where, row, reference, machine)
     return found
 
 
-def _numeric_rules(where: str, machine: dict[str, Any]) -> tuple[Decimal | None, list[Violation]]:
-    """A numeric reference: finite, ten digits, two distinct methods that agree to tolerance."""
+def _numeric_rules(
+    where: str, machine: dict[str, Any], digits: bool
+) -> tuple[Decimal | None, list[Violation]]:
+    """A numeric reference: finite, two distinct methods that agree to tolerance and, for a
+    `decimal-3` answer (`digits`), ten significant digits. An exact-number reference is compared by
+    value, so an exact integer is written as itself and exact zero as `0` (any spelling of zero is
+    the same value and has no significant digits to count)."""
     found: list[Violation] = []
     reference = parse_decimal(machine["reference"])
     if reference is None:
@@ -590,7 +614,7 @@ def _numeric_rules(where: str, machine: dict[str, Any]) -> tuple[Decimal | None,
                 "a finite decimal number",
             )
         )
-    elif significant_digits(machine["reference"]) < K.REFERENCE_DIGITS:
+    elif digits and significant_digits(machine["reference"]) < K.REFERENCE_DIGITS:
         found.append(
             Violation(
                 "ledger reference",
@@ -600,7 +624,18 @@ def _numeric_rules(where: str, machine: dict[str, Any]) -> tuple[Decimal | None,
                 f"at least {K.REFERENCE_DIGITS} significant digits",
             )
         )
-    methods = {m.strip().lower() for m in machine["methods"]}
+    normalized = [m.strip().lower() for m in machine["methods"]]
+    if any(not m for m in normalized):
+        found.append(
+            Violation(
+                "ledger reference",
+                where,
+                f"{sum(1 for m in normalized if not m)} blank method name(s)",
+                "every method named",
+                "a blank name is not a method",
+            )
+        )
+    methods = {m for m in normalized if m}
     if len(methods) < 2:
         found.append(
             Violation(
@@ -621,7 +656,7 @@ def _numeric_rules(where: str, machine: dict[str, Any]) -> tuple[Decimal | None,
             )
         )
     elif reference is not None:
-        tolerance = Decimal(K.REFERENCE_AGREEMENT) * max(Decimal(1), abs(reference))
+        tolerance = agreement_limit(reference)
         if agreement > tolerance:
             found.append(
                 Violation(
@@ -633,6 +668,36 @@ def _numeric_rules(where: str, machine: dict[str, Any]) -> tuple[Decimal | None,
                 )
             )
     return reference, found
+
+
+def _exact_key_rules(
+    where: str, row: dict[str, Any], reference: Decimal | None, machine: dict[str, Any]
+) -> list[Violation]:
+    """The keyed option of an exact-number multiple-choice row equals the machine reference."""
+    if reference is None:
+        return []
+    keyed = option_value(row.get("key_value") or "")
+    if keyed is None:
+        return [
+            Violation(
+                "ledger exact key",
+                where,
+                f"keyed option {row.get('key_value')!r}",
+                "a plain number (a decimal or a fraction) equal to the reference",
+            )
+        ]
+    limit = Fraction(agreement_limit(reference))
+    if abs(keyed - Fraction(reference)) > limit:
+        return [
+            Violation(
+                "ledger exact key",
+                where,
+                f"keyed option {row.get('key_value')!r}",
+                f"the reference {machine['reference']} (within {float(limit):g})",
+                "an exact-number key is compared with the reference directly",
+            )
+        ]
+    return []
 
 
 def _rounding_rules(

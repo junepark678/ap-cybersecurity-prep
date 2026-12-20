@@ -7,6 +7,7 @@ projection, so conformance holds by construction until a test changes something.
 
 from __future__ import annotations
 
+import copy
 from typing import Any
 
 from apcy import bc_blueprint_constants as K
@@ -34,10 +35,7 @@ def projected_mcq(slot: dict[str, Any], key: str | None = None) -> dict[str, Any
             "option_order",
         )
     }
-    item["calculator"] = {
-        "class": slot["calculator"]["class"],
-        "ops": list(slot["calculator"]["ops"]),
-    }
+    item["calculator"] = copy.deepcopy(slot["calculator"])
     item["key"] = key or slot["planned_key"]
     item["options"] = [{"id": c, "text": t} for c, t in zip("ABCD", texts, strict=True)]
     return item
@@ -55,10 +53,7 @@ def projected_frq(question: dict[str, Any]) -> dict[str, Any]:
             {
                 "part": part["part"],
                 "strand": part["strand"],
-                "calculator": {
-                    "class": part["calculator"]["class"],
-                    "ops": list(part["calculator"]["ops"]),
-                },
+                "calculator": copy.deepcopy(part["calculator"]),
                 "answer_form": part["answer_form"],
                 "check": part["check"],
                 "points": [

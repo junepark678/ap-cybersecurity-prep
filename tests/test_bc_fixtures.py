@@ -360,3 +360,55 @@ def test_a_form_projected_twice_does_not_replace_its_first_grid() -> None:
     ]
     found = conform.keys_distance(twice, forms)  # type: ignore[arg-type]
     assert [(v.rule, v.where) for v in found] == [("projection", "bc-1")]
+
+
+# -- round 2: options of a complete projection, YAML construction errors, calculator features ----
+
+
+def test_complete_conformance_rejects_empty_and_blank_options(bc1: dict[str, Any]) -> None:
+    projection = build_projection(bc1)
+    assert conform.conform(projection, bc1, complete=True)[0] == []
+    first = projection["items"][0]
+    for options in ([], first["options"][:3], [{**o, "text": " "} for o in first["options"]]):
+        changed = apply_edits(
+            projection,
+            [{"op": "set", "path": f"items[id={first['id']}].options", "value": options}],
+        )
+        found, _ = conform.conform(changed, bc1, complete=True)
+        assert [(v.rule, v.where) for v in found] == [("options", first["id"])]
+
+
+@pytest.mark.parametrize("command", ["conform", "keys"])
+@pytest.mark.parametrize(
+    "text",
+    ["a: !!int abc\n", "a: !!float x\n", "a: !!timestamp 2026-99-99\n", "a: !!int ''\n"],
+    ids=["int", "float", "timestamp", "empty-int"],
+)
+def test_a_yaml_construction_error_in_a_projection_is_a_diagnostic(
+    command: str,
+    text: str,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    path = tmp_path / "projection.yaml"
+    path.write_text(text, encoding="utf-8")
+    capsys.readouterr()
+    assert blueprint_main(["bc", command, str(path)]) == 1
+    err = capsys.readouterr().err
+    assert "YAML error" in err and "Traceback" not in err
+
+
+@pytest.mark.parametrize("kind", ["mcq", "frq"])
+def test_projection_builders_keep_calculator_features(kind: str, bc1: dict[str, Any]) -> None:
+    form = copy.deepcopy(bc1)
+    if kind == "mcq":
+        target = next(s for s in form["slots"] if s["calculator"]["class"] == "active")
+    else:
+        target = next(
+            p for q in form["frq"] for p in q["parts"] if p["calculator"]["class"] == "active"
+        )
+    target["calculator"]["features"] = ["user-function"]
+    projection = build_projection(form)
+    assert conform.projection_shape("projection", projection) == []
+    assert conform.conform(projection, form, complete=True)[0] == []
+    assert "user-function" in str(projection)
