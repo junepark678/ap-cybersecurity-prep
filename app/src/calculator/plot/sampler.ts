@@ -83,7 +83,7 @@ export const SAMPLING = {
   maxUnresolved: 32,
   /** Most local minima of |f| searched for a touching root, and function evaluations for each. */
   maxTouches: 24,
-  touchProbes: 60,
+  touchProbes: 160,
   /** Share of the columns that have values (or of those audited) the sampling cannot follow before the function counts as too coarse. */
   coarseShare: 0.5
 } as const;
@@ -122,6 +122,8 @@ export interface Curve {
 
 /** 0.618...: the golden ratio's smaller part, a fraction no whole number of oscillations lines up with. */
 const GOLDEN = (Math.sqrt(5) - 1) / 2;
+/** 0.707...: with its complement, two more fractions that are neither dyadic nor the golden ones, for what the others cannot rule out. */
+const SQRT_HALF = Math.SQRT1_2;
 
 class Abandon extends Error {
   constructor(readonly failure: Failure) { super(failure.message); }
@@ -192,6 +194,11 @@ export function* sampleFunction(
     const last = breaks[breaks.length - 1];
     if (last === undefined || Math.abs(reported - last) > 2 * dx) breaks.push(reported);
   };
+  /**
+   * Places where the function exists but cannot be trusted (`illConditioned`: a trig argument too large to reduce, say), as opposed
+   * to a true domain edge. They are kept apart, because the audit trial forgets what it listed, and joined to `unresolved` at the end.
+   */
+  const illPlaces: number[] = [];
   const unsure = (x: number): void => {
     if (!(x >= view.xMin && x <= view.xMax) || unresolved.length >= SAMPLING.maxUnresolved) return;
     const last = unresolved[unresolved.length - 1];
@@ -202,6 +209,7 @@ export function* sampleFunction(
     const result = yield* fn.evaluate(x, budget);
     if (typeof result === 'number') return result;
     if (result.code === 'budgetExceeded') throw second ? new Exhausted() : sampled ? new Starved() : new Abandon(result);
+    if (result.code === 'illConditioned' && x >= view.xMin && x <= view.xMax) illPlaces.push(x);
     return undefined;
   }
 
@@ -250,7 +258,7 @@ export function* sampleFunction(
    * break; if its chord is far off it is listed as unresolved and nothing is drawn across it. A midpoint with no value
    * splits the interval into its two defined sides, found by bisection, and each side is refined in turn.
    */
-  function* refine(whole: Interval, allow: number, verify = false): Generator<void, boolean> {
+  function* refine(whole: Interval, allow: number, verify = false, edge = false): Generator<void, boolean> {
     let leaves: Leaf[] = [];
     // A binary heap on error, the largest on top: `open` holds the intervals whose midpoint is known and too far from the
     // chord, and the defined sides of an undefined stretch, whose midpoint is not looked at yet (error Infinity, so first).
@@ -348,7 +356,10 @@ export function* sampleFunction(
       for (const leaf of leaves) {
         let tag = leaf.tag;
         if (tag === 'ok' && (verify || holed || leaf.loose)) {
-          for (const t of [1 - GOLDEN, GOLDEN]) {
+          // Next to an undefined or ill-conditioned point (a column that ends in one, or an interval that held one) a leaf is
+          // also looked at where neither the halving nor the first look went: a fast oscillation can match its chord at those.
+          const offsets = edge || holed ? [1 - SQRT_HALF, SQRT_HALF, 1 - GOLDEN, GOLDEN] : [1 - GOLDEN, GOLDEN];
+          for (const t of offsets) {
             const x = leaf.xa + (leaf.xb - leaf.xa) * t;
             if (!(x > leaf.xa && x < leaf.xb)) continue;
             const y = yield* evaluate(x);
@@ -395,7 +406,9 @@ export function* sampleFunction(
     const target = dx * (precise ? SAMPLING.rootBracket : 2 ** -14);
     const start = Math.abs(b.y - a.y);
     let settled = start;
-    let settledWidth = b.x - a.x;
+    const startWidth = b.x - a.x;
+    /** The step is still about what it was when the search started, taking the bracket's narrowing into account: a pole or a jump. */
+    const persists = (): boolean => Math.abs(high.y - low.y) > start * ((high.x - low.x) / startWidth) ** 0.2;
     let adjacent = false;
     for (let probe = 0; probe < SAMPLING.rootProbes; probe += 1) {
       const width = high.x - low.x;
@@ -403,8 +416,8 @@ export function* sampleFunction(
       if (width <= target && Math.max(Math.abs(low.y), Math.abs(high.y)) <= rootBar) break;
       // After 14 halvings a continuous curve's step has shrunk with the bracket; one that is still as big six halvings
       // later is a jump or a pole, and need not be bisected to the end.
-      if (probe === 14) { settled = Math.abs(high.y - low.y); settledWidth = width; }
-      if (probe === 20 && Math.abs(high.y - low.y) > 0.5 * settled) break;
+      if (probe === 14) settled = Math.abs(high.y - low.y);
+      if (probe === 20 && Math.abs(high.y - low.y) > 0.5 * settled && persists()) break;
       const x = low.x + width / 2;
       if (x === low.x || x === high.x) { adjacent = true; break; }
       const y = yield* evaluate(x);
@@ -417,7 +430,9 @@ export function* sampleFunction(
     const closed = (high.x - low.x <= target && Math.max(Math.abs(low.y), Math.abs(high.y)) <= rootBar) || adjacent;
     // A step that did not shrink while the bracket did is a jump or a pole, never a root. A continuous curve's step falls at
     // least as the fifth root of the bracket (a vertical tangent falls as the cube root).
-    if (Math.abs(high.y - low.y) > settled * ((high.x - low.x) / settledWidth) ** 0.2) return { kind: 'break', low, high, at };
+    // The test is against the step the search started with: a bracket that closed in a few probes (adjacent doubles, in a deep
+    // zoom) has no earlier step of its own to be compared with.
+    if (persists()) return { kind: 'break', low, high, at };
     if (closed && Math.max(Math.abs(low.y), Math.abs(high.y)) <= rootBar) return { kind: 'root', x: Math.abs(low.y) <= Math.abs(high.y) ? low.x : high.x };
     return { kind: 'unresolved', low, high, at };
   }
@@ -446,6 +461,8 @@ export function* sampleFunction(
     let valueD = Math.abs(fd);
     let best: Point = valueC <= valueD ? { x: c, y: fc } : { x: d, y: fd };
     for (let probe = 0; probe < SAMPLING.touchProbes; probe += 1) {
+      // The bracket has narrowed to adjacent doubles: nothing is left to search.
+      if (!(a < c && c < d && d < b)) break;
       if (valueC < valueD) {
         b = d; d = c; valueD = valueC;
         c = b - ratio * (b - a);
@@ -582,7 +599,7 @@ export function* sampleFunction(
           const share = shareAt(column);
           if (starved || share < 1) throw new Starved();
           const edge = yield* boundary(xa, ya, xb);
-          if (edge.x > xa && (yield* refine({ xa, ya, xb: edge.x, yb: edge.y }, clamp(share, 0, SAMPLING.columnWork), true))) roughColumns += 1;
+          if (edge.x > xa && (yield* refine({ xa, ya, xb: edge.x, yb: edge.y }, clamp(share, 0, SAMPLING.columnWork), true, true))) roughColumns += 1;
           breakAt(edge.x);
         } else if (yb !== undefined) {
           const share = shareAt(column);
@@ -590,7 +607,7 @@ export function* sampleFunction(
           const edge = yield* boundary(xb, yb, xa);
           breakAt(edge.x);
           emit(edge.x, edge.y);
-          if (edge.x < xb && (yield* refine({ xa: edge.x, ya: edge.y, xb, yb }, clamp(share, 0, SAMPLING.columnWork), true))) roughColumns += 1;
+          if (edge.x < xb && (yield* refine({ xa: edge.x, ya: edge.y, xb, yb }, clamp(share, 0, SAMPLING.columnWork), true, true))) roughColumns += 1;
         }
       } catch (error) {
         if (!(error instanceof Starved)) throw error;
@@ -646,11 +663,13 @@ export function* sampleFunction(
      * 1e8 (x - 1e-11) keeps its root, because f(0) is far from zero. The snap is never further than one column unit.
      */
     function* snap(raw: number, bar: number): Generator<void, number> {
-      const near = Math.round(raw / unit) * unit || 0;
+      // The coordinate that is returned is the one that is checked: after the rounding of `tidy`, f there meets the rule, and
+      // it is no further than a column unit from the root that was found.
+      const near = tidy(Math.round(raw / unit) * unit || 0);
       if (near === raw || Math.abs(near - raw) > unit) return raw;
       try {
         const y = yield* evaluate(near);
-        return y !== undefined && Math.abs(y) <= bar ? tidy(near) : raw;
+        return y !== undefined && Math.abs(y) <= bar ? near : raw;
       } catch (error) {
         if (!(error instanceof Exhausted)) throw error;
         return raw;
@@ -707,6 +726,11 @@ export function* sampleFunction(
                 segments.push(out);
                 out = [px(k), yk];
               }
+            } else if (before !== 0 && after !== 0) {
+              // An isolated zero sample between two values of one sign: the curve touches zero there. It is judged by the touch
+              // allowance, not the crossing tolerance, so it moves (to 0, say) only where f is zero to within rounding there.
+              const limit = SAMPLING.touchEpsilons * Number.EPSILON * Math.max(1, Math.abs(before), Math.abs(after));
+              yield* addRoot(px(k), limit);
             } else {
               yield* addRoot(px(k), rootBar);
             }
@@ -761,6 +785,13 @@ export function* sampleFunction(
     segments = segments.filter(segment => !sliver(segment));
     roots.sort((a, b) => a - b);
     breaks.sort((a, b) => a - b);
+    unresolved.sort((a, b) => a - b);
+    // A place the function cannot be trusted at is unresolved too, one entry for each run of them.
+    let previousIll = -Infinity;
+    for (const place of illPlaces.sort((a, b) => a - b)) {
+      if (place - previousIll > 2 * dx) unsure(place);
+      previousIll = place;
+    }
     unresolved.sort((a, b) => a - b);
     const distinctUnresolved = unresolved.filter((x, index) => index === 0 || x - unresolved[index - 1]! > 2 * dx);
     const distinctBreaks = breaks.filter((x, index) => index === 0 || x - breaks[index - 1]! > 2 * dx);
