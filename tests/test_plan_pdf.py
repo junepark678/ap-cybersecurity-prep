@@ -229,3 +229,19 @@ def test_display_minimum_scale(tmp_path, breakable):
         for start, end in re.findall(r'yMin="([^"]+)" xMax="[^"]+" yMax="([^"]+)">[^<]*𝑥', bbox)
     ]
     assert heights and min(heights) >= 7
+
+
+def test_included_choice_prompts_keep_options_without_response_controls():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    manifest, assets = package_from_plan(ROOT / "exams/fixtures/fx-math")
+    manifest["plan"]["modules"][1]["includes"] = ["m1"]
+    doc = documents(manifest, assets)["booklet-m2"]
+    start = next(i for i, part in enumerate(doc.inlines)
+                 if part["t"] == "RawInline" and "Earlier prompts" in part["c"][1])
+    included = doc.inlines[start:]
+    choices = [node["c"][1] for node in included
+               if node["t"] == "RawInline" and node["c"][1].startswith(r"\choice")]
+    assert choices == [r"\choice{A}", r"\choice{B}", r"\choice{C}", r"\choice{D}"] * 9
+    assert r"\planresponse" not in [part["c"][1] for part in included if part["t"] == "RawInline"]

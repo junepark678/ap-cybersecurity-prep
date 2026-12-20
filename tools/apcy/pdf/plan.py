@@ -163,6 +163,13 @@ def _label(doc: PlanDocument, item: Record) -> None:
     doc.line(r"\question{" + str(item["number"]) + "}", text(item["id"]), r"\par")
 
 
+def _prompt(doc: PlanDocument, item: Record) -> None:
+    _label(doc, item)
+    doc.plan_blocks(item["stem"])
+    for letter, option in zip(string.ascii_uppercase, item.get("options", [])):
+        doc.line(rf"\choice{{{letter}}}", runs(option), r"\par")
+
+
 def _booklet(doc: PlanDocument, module: Record, questions: dict, items: list[Record]) -> None:
     calc = module["tools"]["calculator"]["mode"]
     doc.paragraph(f"{module['minutes']} minutes · Calculator: {calc}")
@@ -171,10 +178,7 @@ def _booklet(doc: PlanDocument, module: Record, questions: dict, items: list[Rec
     for item in items:
         paper = item["kind"] in {"paper", "typed"}
         doc.line(r"\newpage" if paper else r"\begin{unit}")
-        _label(doc, item)
-        doc.plan_blocks(item["stem"])
-        for letter, option in zip(string.ascii_uppercase, item.get("options", [])):
-            doc.line(rf"\choice{{{letter}}}", runs(option), r"\par")
+        _prompt(doc, item)
         if paper:
             doc.line(r"\planresponse")
         else:
@@ -182,8 +186,7 @@ def _booklet(doc: PlanDocument, module: Record, questions: dict, items: list[Rec
     for mid in module["includes"]:
         doc.line(r"\newpage\subhead{Earlier prompts}{Read only}")
         for item in questions[mid]["items"]:
-            _label(doc, item)
-            doc.plan_blocks(item["stem"])
+            _prompt(doc, item)
 
 
 def _sheet(doc: PlanDocument, items: list[Record]) -> None:
