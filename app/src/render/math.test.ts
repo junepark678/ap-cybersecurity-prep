@@ -186,9 +186,16 @@ describe('spoken text', () => {
     // A limit function keeps both of its scripts.
     ['\\lim_{x \\to 0}^{+} g(x)', 'the limit as x approaches 0, with plus above, of g open paren x close paren'],
     ['\\max_{1 \\le i}^{n} a_i', 'the maximum over 1 is less than or equal to i, with n above, of a sub i'],
+    // A limit function with only an upper script reads it as a limit above, as it is drawn, never as a power.
+    ['\\max^{n} a_i', 'the maximum, with n above, of a sub i'],
+    ['\\lim^{+} g', 'the limit, with plus above, of g'],
+    // Text with an operator or slash in it is more than one word, so a subscript of it says where it ends.
+    ['v_{\\text{kg}} + v_{\\text{m/s}} + 1', 'v sub kg plus v sub m/s, end sub plus 1'],
     // Authored condition words are not doubled.
     ['\\begin{cases} 0 & \\text{if } x < 0 \\\\ 1 & \\text{otherwise} \\end{cases}', 'piecewise: 0, if x is less than 0; 1, otherwise; end piecewise'],
     ['\\begin{cases} 1 & \\, \\mathrm{when} \\; x = 0 \\\\ 2 & x \\ne 0 \\end{cases}', 'piecewise: 1, when x equals 0; 2, if x is not equal to 0; end piecewise'],
+    // A condition authored with its own punctuation follows its value directly, with no "if".
+    ['\\begin{cases} 0 & x < 0 \\\\ 1 & \\text{, otherwise} \\end{cases}', 'piecewise: 0, if x is less than 0; 1, otherwise; end piecewise'],
     // Identifiers that name Object.prototype members read as their letters.
     ['\\mathrm{constructor} + \\mathrm{toString}', 'constructor plus toString'],
     ['\\mathrm{hasOwnProperty}', 'hasOwnProperty'],
@@ -263,6 +270,12 @@ describe('linear fallback', () => {
     // Authored condition words are not doubled.
     ['\\begin{cases} 0 & \\text{if } x < 0 \\\\ 1 & \\text{otherwise} \\end{cases}', '{ 0 if x < 0; 1 otherwise }'],
     ['\\begin{cases} 1 & \\mathrm{when} \\; x = 0 \\\\ 2 & x \\ne 0 \\end{cases}', '{ 1 when x = 0; 2 if x != 0 }'],
+    ['\\begin{cases} 0 & x < 0 \\\\ 1 & \\text{, otherwise} \\end{cases}', '{ 0 if x < 0; 1, otherwise }'],
+    // Text is one unit only when it is one word or number; anything else is bracketed like any compound.
+    ['\\frac{1}{\\text{m/s}}', '1/(m/s)'],
+    ['\\frac{1}{\\text{x+y}}', '1/(x+y)'],
+    ['\\frac{\\text{a/b}}{\\text{c/d}}', '(a/b)/(c/d)'],
+    ['\\frac{3}{\\text{kg}} + \\frac{\\text{0.5}}{\\text{m/s}}', '3/kg + 0.5/(m/s)'],
   ];
   for (const [tex, text] of cases) it(`writes ${tex} as ${text}`, () => expect(linear(node(tex))).toBe(text));
 

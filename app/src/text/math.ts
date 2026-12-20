@@ -28,6 +28,7 @@ export const mathSpeech = {
   limitAbove: 'the limit as {sub}, with {sup} above, of',
   limitFunction: 'the {name} over {sub} of',
   limitFunctionAbove: 'the {name} over {sub}, with {sup} above, of',
+  limitFunctionOnlyAbove: 'the {name}, with {sup} above, of',
   absolute: 'the absolute value of {body}, end absolute value',
   norm: 'the norm of {body}, end norm',
   matrix: 'the {rows} by {columns} matrix: {body}; end matrix',
@@ -36,6 +37,8 @@ export const mathSpeech = {
   piecewise: 'piecewise: {body}; end piecewise',
   caseWhen: '{value}, if {condition}',
   caseOtherwise: '{value}, {condition}',
+  /** A condition authored with its own punctuation first (`\text{, otherwise}`) follows its value directly. */
+  caseAttached: '{value}{condition}',
   bar: '{base} bar',
   hat: '{base} hat',
   vector: 'vector {base}',

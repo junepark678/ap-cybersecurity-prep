@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { h, render } from 'preact';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { VersionedBlock } from '../content/versioned';
 import { offsetAt, passageText, pointAt, rangeFor, runsOf, scopeText, type Anchor, type AnnotationLayer } from './dom-contract';
 import { VersionedBlocks, versionedWithSeparateStops } from './VersionedBlocks';
@@ -149,5 +149,55 @@ describe('highlights over formulas', () => {
     const again = draw({ scope: SCOPE, records: [{ anchor, style: { colour: 'blue', underline: true }, order: 4 }] });
     expect(signature(again)).toBe(before);
     expect(again.querySelector('mark.Math')!.className).toBe('Math Math--display Blocks__mark Blocks__mark--blue Blocks__mark--underline');
+  });
+});
+
+describe('scroll boxes', () => {
+  /** A resize observer that records what it watches and never calls back, so only the box's own refresh can measure. */
+  function recordObservers() {
+    const watched = new Set<Element>();
+    vi.stubGlobal('ResizeObserver', class {
+      private targets: Element[] = [];
+      observe(target: Element) { this.targets.push(target); watched.add(target); }
+      unobserve() {}
+      disconnect() { for (const target of this.targets) watched.delete(target); this.targets = []; }
+    });
+    return watched;
+  }
+  const settle = () => new Promise<void>(resolve => { setTimeout(resolve, 0); });
+  const sqrt: Anchor = { scope: SCOPE, start: at('\\sqrt{2}'), end: at('\\sqrt{2}') + '\\sqrt{2}'.length, startBlock: '1', endBlock: '1' };
+  const drawWith = (content: VersionedBlock[], records: AnnotationLayer['records'] = []) =>
+    render(h(VersionedBlocks, { blocks: content, scope: SCOPE, annotations: { scope: SCOPE, records } }), host);
+
+  it('keeps watching the formula a highlight redraws, and measures a wider formula put in its place', async () => {
+    const watched = recordObservers();
+    try {
+      drawWith(blocks);
+      const box = host.querySelectorAll<HTMLElement>('.Math__scroll')[1];
+      // jsdom lays nothing out: the box's content is as wide as its text, in a box 100px wide.
+      Object.defineProperty(box, 'scrollWidth', { get: () => box.textContent!.length * 10 });
+      Object.defineProperty(box, 'clientWidth', { get: () => 100 });
+      const current = () => box.firstElementChild!;
+      expect(watched.has(current())).toBe(true);
+      // Highlight the formula, then remove the highlight: each redraws its run as a new element.
+      for (const records of [[{ anchor: sqrt, style: { colour: 'yellow' as const, underline: false }, order: 1 }], []]) {
+        const before = current();
+        drawWith(blocks, records);
+        await settle();
+        expect(current()).not.toBe(before);
+        expect(watched.has(current()), 'the run drawn now is watched').toBe(true);
+        expect([...watched].every(element => element.isConnected), 'nothing detached is watched').toBe(true);
+      }
+      expect(box.hasAttribute('data-wide')).toBe(false);
+      // The next question puts a wider formula in the same box: it scrolls and takes focus.
+      drawWith(blocks.map((block, index) => (index === 1 ? { type: 'math-display', tex: 'a + b + c + d + e + f + g + h' } as VersionedBlock : block)));
+      await settle();
+      expect(host.querySelectorAll('.Math__scroll')[1]).toBe(box);
+      expect(box.hasAttribute('data-wide')).toBe(true);
+      expect(box.tabIndex).toBe(0);
+      expect(box.getAttribute('role')).toBe('region');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

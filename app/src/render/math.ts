@@ -148,6 +148,11 @@ const functionName = (name: string) => own(mathFunctions, name) ?? name;
 const join = (parts: string[]) => parts.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
 /** A single token is read without "end" markers around it. */
 const simple = (node: MathNode): boolean => node.t === 'mi' || node.t === 'mn' || (node.t === 'row' && node.items.length === 1 && simple(node.items[0]));
+/**
+ * Authored text that is one word or one number (`max`, `kg`, `12`, `0.5`), and so one unit when read or written out.
+ * Text with an operator or a slash in it (`m/s`, `x+y`) is not, though it has no space.
+ */
+const plainWord = (node: MathNode): boolean => node.t === 'mtext' && /^(?:[\p{L}\p{Nd}]+|\p{Nd}*\.\p{Nd}+)$/u.test(node.text.trim());
 
 function speakRow(items: MathNode[], context: Context): string {
   return join(items.map(item => say(item, context)));
@@ -196,8 +201,8 @@ function say(node: MathNode, context: Context): string {
   }
 }
 
-/** A script read without an "end" marker: one token, or one word of text. */
-const oneWord = (node: MathNode): boolean => simple(node) || (node.t === 'mtext' && /^\S+$/.test(node.text.trim()));
+/** A script read without an "end" marker: one token, or one word or number of text. */
+const oneWord = (node: MathNode): boolean => simple(node) || plainWord(node);
 
 /**
  * Each script is spoken exactly once on every path, so nested scripts cost time in proportion to their size: speaking
@@ -215,9 +220,10 @@ function speakScripts({ base, sub, sup }: Extract<MathNode, { t: 'scripts' }>, c
     return sub && sup ? fillMath(mathSpeech.integralFromTo, { name, sub: subText, sup: supText })
       : sub ? fillMath(mathSpeech.integralOver, { name, sub: subText }) : join([fillMath(mathSpeech.integral, { name }), supText]);
   }
-  if (base.t === 'fn' && base.limits && sub) {
-    // A limit function drawn with both scripts reads both: what is under it, then what is over it.
+  if (base.t === 'fn' && base.limits) {
+    // A limit function's scripts are limits, never a power: what is under it, then what is over it (`\max^{n}`).
     const values = { name: functionName(base.name), sub: subText, sup: sup ? say(sup, context) : '' };
+    if (!sub) return fillMath(mathSpeech.limitFunctionOnlyAbove, values);
     if (base.name === 'lim') return fillMath(sup ? mathSpeech.limitAbove : mathSpeech.limit, values);
     return fillMath(sup ? mathSpeech.limitFunctionAbove : mathSpeech.limitFunction, values);
   }
@@ -258,15 +264,18 @@ function leading(node: MathNode): MathNode | undefined {
 }
 
 /**
- * Whether a case's condition opens with its own word, authored as text (`\text{if } x > 0`, `\text{otherwise}`,
- * `\mathrm{when}`), so neither the speech nor the linear form adds an "if" before it. Read from the tree, so both
- * forms decide alike.
+ * How a case's condition follows its value. Authored text that opens with punctuation (`\text{, otherwise}`) follows
+ * the value directly; text that opens with its own word (`\text{if } x > 0`, `\text{otherwise}`, `\mathrm{when}`)
+ * follows after a space. Neither the speech nor the linear form adds an "if" before either; any other condition gets
+ * one. Read from the tree, so both forms decide alike.
  */
-function introducesCondition(condition: MathNode): boolean {
+function conditionLead(condition: MathNode): 'attached' | 'worded' | 'if' {
   const first = leading(condition);
-  if (!first || !(first.t === 'mtext' || (first.t === 'mi' && first.normal))) return false;
-  return mathConditionWords.includes(/^\s*([A-Za-z]+)/.exec(first.text)?.[1]?.toLowerCase() ?? '');
+  if (!first || !(first.t === 'mtext' || (first.t === 'mi' && first.normal))) return 'if';
+  if (/^\s*[,;:.]/.test(first.text)) return 'attached';
+  return mathConditionWords.includes(/^\s*([A-Za-z]+)/.exec(first.text)?.[1]?.toLowerCase() ?? '') ? 'worded' : 'if';
 }
+const CASE_SPEECH = { attached: mathSpeech.caseAttached, worded: mathSpeech.caseOtherwise, if: mathSpeech.caseWhen } as const;
 
 function speakTable(node: Extract<MathNode, { t: 'table' }>, context: Context): string {
   if (node.env === 'cases') {
@@ -274,7 +283,7 @@ function speakTable(node: Extract<MathNode, { t: 'table' }>, context: Context): 
       const valueText = say(value, context);
       if (!condition) return valueText;
       const conditionText = say(condition, context);
-      return fillMath(introducesCondition(condition) ? mathSpeech.caseOtherwise : mathSpeech.caseWhen, { value: valueText, condition: conditionText });
+      return fillMath(CASE_SPEECH[conditionLead(condition)], { value: valueText, condition: conditionText });
     }).join('; ');
     return fillMath(mathSpeech.piecewise, { body });
   }
@@ -298,14 +307,15 @@ const asciiOf = (text: string) => own(ASCII, text) ??
 
 /**
  * Whether a node's linear text is one unit by the tree's structure, never by how its text happens to look: a token
- * (`x`, `12`, `pi`, `sin`), or a form that brackets itself (`sqrt(x)`, `C(n, k)`, `(a + b)`, a matrix). So `\frac{1}{xy}`
- * is `1/(xy)`, apart from `\frac{1}{x}y`.
+ * (`x`, `12`, `pi`, `sin`), text of one word or number (`\text{kg}`), or a form that brackets itself (`sqrt(x)`,
+ * `C(n, k)`, `(a + b)`, a matrix). So `\frac{1}{xy}` is `1/(xy)`, apart from `\frac{1}{x}y`, and `\frac{1}{\text{m/s}}`
+ * is `1/(m/s)`.
  */
 function unit(node: MathNode): boolean {
   switch (node.t) {
     case 'mi': case 'mn': case 'fn': return true;
     case 'mo': return /^\S+$/.test(asciiOf(node.text).trim());
-    case 'mtext': return /^\S+$/.test(node.text.trim());
+    case 'mtext': return plainWord(node);
     case 'row': return node.items.length === 0 || (node.items.length === 1 && unit(node.items[0]));
     case 'sqrt': case 'binom': case 'accent': case 'table': return true;
     case 'fenced': return node.open !== '' && node.close !== '';
@@ -370,8 +380,11 @@ export function linear(node: MathNode): string {
     case 'fenced': return `${asciiOf(node.open)}${linear(node.body)}${asciiOf(node.close)}`;
     case 'table': {
       if (node.env === 'cases') {
-        const rows = node.rows.map(([value, condition]) => !condition ? linear(value).trim()
-          : `${linear(value).trim()} ${introducesCondition(condition) ? '' : 'if '}${linear(condition).trim()}`);
+        const rows = node.rows.map(([value, condition]) => {
+          if (!condition) return linear(value).trim();
+          const lead = conditionLead(condition);
+          return `${linear(value).trim()}${lead === 'attached' ? '' : lead === 'worded' ? ' ' : ' if '}${linear(condition).trim()}`;
+        });
         return `{ ${rows.join('; ')} }`;
       }
       const rows = `[${node.rows.map(row => `[${row.map(linear).join(', ')}]`).join(', ')}]`;

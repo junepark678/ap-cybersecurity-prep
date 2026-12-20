@@ -39,8 +39,10 @@ const scrolls = (element: HTMLElement) => element.scrollWidth > element.clientWi
  * which the style sheet shades: scroll bars are often hidden until used.
  *
  * `wide` measures whether the content is too wide. It runs in a layout effect, before the box is first painted, so
- * the box is already focusable when anything can see it; a resize of the box, of `watched` or of the window, or a
- * scroll, measures again.
+ * the box is already focusable when anything can see it; a resize of the box or of `watched`, or a scroll, measures
+ * again. The box outlives what it holds: a highlight redraws its run as a mark, and the next question can put another
+ * formula in the same place. So any change inside the box finds `watched` afresh, moves the resize observer to the
+ * elements now there, and measures again, before the change is painted.
  */
 function useScrollRegion(box: RefObject<HTMLElement | null>, label: string, wide: (element: HTMLElement) => boolean = scrolls,
   watched: (element: HTMLElement) => (Element | null)[] = () => []) {
@@ -67,12 +69,24 @@ function useScrollRegion(box: RefObject<HTMLElement | null>, label: string, wide
       }
       edges();
     };
-    update();
+    const resizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    let targets: Element[] = [];
+    const watch = () => {
+      const now = [element, ...watched(element)].filter((target): target is Element => target !== null);
+      if (now.length !== targets.length || now.some((target, index) => target !== targets[index])) {
+        resizes?.disconnect();
+        for (const target of now) resizes?.observe(target);
+        targets = now;
+      }
+      update();
+    };
+    watch();
+    const changes = typeof MutationObserver === 'undefined' ? null : new MutationObserver(watch);
+    changes?.observe(element, { childList: true, characterData: true, subtree: true });
     element.addEventListener('scroll', edges, { passive: true });
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
-    for (const target of [element, ...watched(element)]) if (target) observer?.observe(target);
     return () => {
-      observer?.disconnect();
+      resizes?.disconnect();
+      changes?.disconnect();
       element.removeEventListener('scroll', edges);
     };
   }, [label]);

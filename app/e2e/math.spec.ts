@@ -377,7 +377,7 @@ test.describe('formulas in schema-v2 content', () => {
     await openLab(page, appUrl);
     await goTo(page, 8);
     // The paragraph's one-line vector is wider than the column: it scrolls in a box of the line's width.
-    const wide = page.locator('#screen .Blocks__paragraph .Math__inline[data-wide]');
+    const wide = page.locator('#screen .MathLab__stem .Blocks__paragraph .Math__inline[data-wide]');
     await expect(wide).toHaveCount(1);
     await expect(wide).toHaveAttribute('tabindex', '0');
     await expect(wide).toHaveAttribute('role', 'region');
@@ -423,6 +423,40 @@ test.describe('formulas in schema-v2 content', () => {
     await page.setViewportSize(LAB_SIZE);
     await expect(page.locator('#screen .Math__inline[data-wide]')).toHaveCount(0);
     expect(await clipping(page)).toEqual([]);
+  });
+
+  test('a box that held a highlighted formula measures the wider formula the next question puts in its place', async ({ page, appUrl, shot }) => {
+    await page.setViewportSize(NARROW);
+    await openLab(page, appUrl);
+    // Question 8's choice D is a short formula; question 9's choice D, drawn in the same box, is wider than the line.
+    await goTo(page, 7);
+    const choice = '#screen [data-apcy-scope$=":choice:D"]';
+    const box = page.locator(`${choice} .Math__inline`);
+    const source = (await page.locator(`${choice} .Math`).getAttribute('data-apcy-atom'))!;
+    await box.evaluate(element => { (element as HTMLElement & { keep?: boolean }).keep = true; });
+    // Highlight the formula, then take the highlight away: each redraws the run inside the box.
+    await selectBetween(page, `${choice} ${atom(source)} mn`, 0, `${choice} ${atom(source)} mn`, 1);
+    await page.locator('#highlight').click();
+    await expect(page.locator(`${choice} mark.Math`)).toHaveAttribute('data-apcy-mark', '1');
+    await selectBetween(page, `${choice} ${atom(source)} mn`, 0, `${choice} ${atom(source)} mn`, 1);
+    await page.locator('#unhighlight').click();
+    await expect(page.locator('#highlight-count')).toHaveAttribute('data-count', '0');
+    await expect(page.locator(`${choice} mark`)).toHaveCount(0);
+    await expect(box).not.toHaveAttribute('data-wide');
+    await goTo(page, 8);
+    expect(await box.evaluate(element => (element as HTMLElement & { keep?: boolean }).keep), 'the same box holds the wider formula').toBe(true);
+    await expect(box).toHaveAttribute('data-wide', '');
+    await expect(box).toHaveAttribute('tabindex', '0');
+    await expect(box).toHaveAttribute('role', 'region');
+    await expect(box).toHaveAttribute('aria-label', mathText.formulaScroll);
+    await expect(box, 'the hidden end is shaded').toHaveAttribute('data-overflow', 'end');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), 'the page is no wider than the window').toBeLessThanOrEqual(NARROW.width);
+    expect(await layoutProblems(page)).toEqual([]);
+    expect(await clipping(page)).toEqual([]);
+    await shot('narrow-reused-box-wide');
+    await box.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => box.evaluate(element => element.scrollLeft), 'Right scrolls the focused formula').toBeGreaterThan(0);
   });
 
   test('a narrow window scrolls a wide formula in its own box, by keyboard too', async ({ page, appUrl, shot }) => {

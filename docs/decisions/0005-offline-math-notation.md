@@ -20,11 +20,26 @@ script from the network, and works from `file://` and from the AppImage's WebKit
 **Ruling.** Use the engine's MathML Core layout. `app/src/content/math.ts` parses the subset into a small tree, and
 `app/src/render/math.ts` turns that tree into `<math>` elements with Preact's `h`. A token's text is always a child
 string, and every attribute value is one of that file's constants. So no content string can become markup, a style or
-an event handler. The renderer adds 33,521 bytes of minified JavaScript and 3,470 bytes of CSS. This was measured from
-esbuild's metafile at the release targets, over the formula lab's bundle, counting only the bytes of the renderer's own
-files (`content/math.ts`, `render/math.ts`, `render/VersionedBlocks.tsx`, `render/versioned-plan.ts`, `text/math.ts`
-and `render/Math.css`). Of that JavaScript, the parser is 12,623 bytes. It is already in `app.js`, because the
-versioned loader checks formulas. The rest arrives when a screen draws v2 content.
+an event handler. The renderer adds 34,116 bytes of minified JavaScript and 3,470 bytes of CSS. This was measured from
+esbuild's metafile over the formula lab's bundle, built with the options `app/scripts/build-app.mjs` gives every
+bundle, counting only the bytes of the renderer's own files. Of that JavaScript, the parser (`content/math.ts`) is
+12,623 bytes. It is already in `app.js`, because the versioned loader checks formulas. The rest arrives when a screen
+draws v2 content. The figures come from this command, run in `app/` after `node scripts/gen.mjs`; it writes nothing,
+and prints each output's total and its bytes by file:
+
+```sh
+node --input-type=module -e "
+import { build } from 'esbuild';
+const { metafile } = await build({ entryPoints: ['src/gallery/math-lab.tsx'], bundle: true, format: 'iife',
+  target: ['es2020', 'safari16.4', 'chrome111'], minify: true, legalComments: 'none', external: ['fonts/*'],
+  outfile: 'math-size/gallery-math.js', write: false, metafile: true });
+const files = ['src/content/math.ts', 'src/render/math.ts', 'src/render/VersionedBlocks.tsx',
+  'src/render/versioned-plan.ts', 'src/text/math.ts', 'src/render/Math.css'];
+for (const [output, { inputs }] of Object.entries(metafile.outputs)) {
+  const bytes = Object.fromEntries(files.filter(file => inputs[file]).map(file => [file, inputs[file].bytesInOutput]));
+  console.log(output, Object.values(bytes).reduce((sum, n) => sum + n, 0), JSON.stringify(bytes));
+}"
+```
 
 **Reason.**
 
@@ -138,9 +153,15 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   of", "the 2 by 2 matrix: row 1: …; end matrix", "piecewise: …; end piecewise".
   - A compound subscript ends with "end sub", as a compound power ends with "end power": `a_{n+1}` is "a sub n plus
     1, end sub", apart from `a_n+1`.
-  - A limit function with both scripts reads both: "the limit as x approaches 0, with plus above, of".
+  - A limit function with both scripts reads both: "the limit as x approaches 0, with plus above, of". One with only a
+    script above reads it as a limit above, as it is drawn, never as a power: `\max^{n}` is "the maximum, with n
+    above, of".
   - A case whose condition opens with its own word, authored as text (`\text{if } x < 0`, `\text{otherwise}`,
-    `\mathrm{when}`), gets no added "if". The speech and the linear text decide this alike, from the tree.
+    `\mathrm{when}`), gets no added "if". Nor does one whose text opens with punctuation (`\text{, otherwise}`),
+    which follows its value directly: "1, otherwise" and `1, otherwise`. The speech and the linear text decide this
+    alike, from the tree.
+  - Authored text is one word only when it is letters and digits, or a decimal number: `T_{\text{max}}` is "capital T
+    sub max", but `v_{\text{m/s}}` ends with "end sub".
   - Each script is spoken once, so speech takes time in proportion to the formula's size at any nesting depth.
   - Dictionary lookups use only a dictionary's own entries, so `\mathrm{constructor}` reads as its letters.
 - **Tables.** Tables keep `<th scope="col">` headers.
@@ -148,7 +169,9 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   than straight to the next one says where it leads.
 - **Fallback.** Where the engine does not lay MathML out, the formula is drawn as its linear text instead, with the
   same spoken text, for example `x = (-b +- sqrt(b^2 - 4ac))/(2a)`. Parentheses follow the tree, not the look of
-  the text: `\frac{1}{xy}` is `1/(xy)` and `\frac{1}{x}y` is `(1/x)y`. The test is a probe `<mspace>` of fixed size,
+  the text: `\frac{1}{xy}` is `1/(xy)` and `\frac{1}{x}y` is `(1/x)y`. Authored text is one unit by the same rule
+  as a spoken word: `\frac{3}{\text{kg}}` is `3/kg`, but `\frac{1}{\text{m/s}}` is `1/(m/s)` and
+  `\frac{\text{a/b}}{\text{c/d}}` is `(a/b)/(c/d)`. The test is a probe `<mspace>` of fixed size,
   measured once per page. The linear text is printable ASCII except for authored `\text` and rare blackboard letters,
   as ADR 0004 section 5 asks.
 
@@ -189,6 +212,11 @@ These rules live in `app/src/render/dom-contract.ts` (`data-apcy-atom`, `data-ap
   as a region. Its hidden edge is shaded, because scroll bars are often hidden until used.
 - **Measured before paint.** Every box that can scroll is measured in a layout effect, before it is first painted, and
   again when it or its line resizes. So a box that overflows is focusable as soon as it can be seen.
+- **Measured again when its content changes.** A box outlives what it holds: a highlight redraws the run inside it as
+  a mark, and the next question can put another formula in the same box. Any change inside the box moves its resize
+  observer to the elements now there and measures again, before the change is painted. The browser tests highlight a
+  short formula in a choice, take the highlight away, and move to a question whose formula in that choice's box is
+  wider than the line.
 - **Spacing.** The builder sets spacing where an engine's operator dictionary differs from TeX:
   - a thin space after a function name before a bare argument;
   - unary signs set close to what they sign;
