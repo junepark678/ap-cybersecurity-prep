@@ -57,6 +57,30 @@ test('sweep catches a covered edge even with full viewport intersection', async 
   expect(await read()).toContain('choice B clipped or obscured');
 });
 
+test('sweep leaves focus clearance for choice D below a tall stem with a figure', async ({ page, appUrl }) => {
+  const read = await open(page, appUrl, 25);
+  const frame = page.locator('.ExamFrame__content');
+  await expect(frame.locator('.QuestionPane__stimulus img')).toBeVisible();
+  await expect(frame.getByRole('radio')).toHaveCount(4);
+  const gap = () => frame.evaluate(node => {
+    const bandBottom = node.getBoundingClientRect().top + node.clientTop + node.clientHeight;
+    return bandBottom - node.querySelector('[data-option=D]')!.getBoundingClientRect().bottom;
+  });
+
+  await frame.evaluate(node => { node.scrollTop = 0; });
+  // Put D just past a whole-pixel scroll offset, as in the release questions.
+  const extraHeight = (await gap()) + 64.25;
+  await frame.locator('.QuestionPane__stem').evaluate((stem, extra) => {
+    stem.style.minHeight = `${stem.getBoundingClientRect().height + extra}px`;
+  }, extraHeight);
+  expect(await gap()).toBeCloseTo(-64.25, 1);
+
+  expect(await read()).toEqual([]);
+  const clearance = await gap();
+  expect(clearance).toBeGreaterThanOrEqual(3);
+  expect(clearance).toBeLessThan(4);
+});
+
 test('sweep checks each radio after scrolling a tall stack', async ({ page, appUrl }) => {
   const read = await open(page, appUrl, 35);
   const first = page.locator('[data-option=A]');
