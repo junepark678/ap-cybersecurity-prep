@@ -1,0 +1,93 @@
+# Opus batch round 4 (rc-2) blind re-solves, #103.
+# Solved from the rendered student booklets only (build/exam-N/pdf/section-i.pdf
+# and section-ii.pdf at 4ae8a70a), before opening any item record, key,
+# explanation, scoring guideline, sealed folder, ledger, review report or
+# other brief. Committed before the comparison with the keys.
+stage: opus
+round: 4
+commit: 4ae8a70a1b2f6b0102d02e63b53c1beb90e96534
+source: rendered student booklets (section-i.pdf, section-ii.pdf)
+mcq:
+  exam-2:
+    Q2:
+      answer: C
+      reasoning: >-
+        Row 2 shows a spoofed name-server answer pointing staff.oatspire.test
+        at 203.0.113.105; row 3 shows jbenet submitting the sign-in form at
+        that address; row 4 shows a first-try sign-in from an unregistered
+        device. The password went to a counterfeit sign-in page reached
+        through the spoofed address, not via keystroke capture, copied
+        traffic or guessing (first attempt, no failures).
+    Q11:
+      answer: D
+      reasoning: >-
+        An inline NIPS both detects the attack and drops the offending
+        packets before they are delivered; it needs neither a separate
+        detector nor a firewall to do so.
+    Q34:
+      answer: C
+      reasoning: >-
+        Unattended visitor access on 2 days a year is fewer than 4, so
+        likelihood is low. What could be taken is 12 stilts at $6 = $72,
+        under $100, so harm is low (the $900 kiln load is not the replacement
+        cost of what could be taken). Low likelihood and low harm give low
+        overall risk. A gives an inconsistent overall rating; B misreads harm
+        from the kiln load; D misreads likelihood.
+    Q59:
+      answer: B
+      reasoning: >-
+        -rwxrwxrwx with chmod go-x leaves -rwxrw-rw-. The owner keeps rwx;
+        group and others lost execute but still have write, so they can
+        still change the file. Removing write from group and others
+        completes the requirement (owner alone runs or changes; group and
+        others keep read). A is already done; C omits others; D is false.
+frq:
+  exam-4:
+    E(i): >-
+      S5 row 6 (TCP to 203.0.113.146 port 4443, ALLOW) passed although S6
+      authorizes only port 443 to the upload server. Rule 130 (S6 row 3) let
+      it through; its Port field (4443) departs from the required service in
+      S6 row 7 (TCP 443).
+    E(ii): >-
+      Alter rule 130 so its port is 443 instead of 4443, keeping Allow,
+      source 10.54.20.15, destination 203.0.113.146, Outbound and TCP. Keep
+      rules 110, 120 and 190 as printed. The allowed traffic is then exactly
+      DNS (UDP 53) and time (UDP 123) to 10.54.0.1 and upload (TCP 443) to
+      203.0.113.146; everything else hits rule 190.
+    E(iii): >-
+      Yes, the clock can stay synchronized: S5 rows 3 and 10 show UDP 123 to
+      10.54.0.1 allowed by rule 120. The rules should not be changed for row
+      9: 10.54.0.2 is not a listed required service, S6 authorizes only the
+      three services and requires all other outbound traffic to be denied,
+      so the block of the second time server is intended and harmless.
+  exam-5:
+    A(i): >-
+      No. floorlead's rejected entries (S2 rows 5-7: TF-9072, tf-09072,
+      TF09072) are mistyped forms of one valid part number (missing leading
+      zero, lowercase letters, missing hyphen) with no suffix text after a
+      number; the accepted TF-09072 at row 9 a minute later shows an
+      ordinary user correcting typos. The count alert is a false alarm.
+    A(ii): >-
+      SQL injection (probing for it). Row 2: TF-20418 is a complete valid
+      part number (two capitals, hyphen, five digits per S1 row 2); the
+      suffix after it is a single quote, a SQL string delimiter. (Rows 4,
+      10 and 11 add a SQL comment marker "--" and the keywords FROM and
+      WHERE after the same complete number.)
+    A(iii): >-
+      Choose a new stockwatch trigger: alert whenever a rejected lookup has
+      text after a complete part number (a non-empty suffix field, or SQL
+      punctuation/keywords). S2 row 2 (suffix single quote) would trip it.
+      The decoy row would stay silent because every bayops lookup was
+      rejected and, per S2, a rejected entry goes no further, so no query
+      ran and none could return the decoy (and they targeted TF-20418, not
+      an unused number). The existing count trigger also stayed silent
+      because bayops's four rejections were spread 13-14 minutes apart.
+    A(iv): >-
+      The login in S1 row 3 still may update quantities on existing stock
+      rows, so an injected statement could change quantities (for example
+      set every row's quantity to zero or alter a part's count) without
+      touching prices or suppliers. The check in S1 row 2 rejects the whole
+      entry, so for S2 row 2 the single quote after TF-20418 never reaches a
+      query, where it could close the string and let attacker SQL follow.
+      Least privilege limits scope but does not stop misuse of the rights
+      the login keeps; the format check is a separate layer.
