@@ -275,11 +275,13 @@ parts:
   - >-
     Yes. Three rejections in under three minutes show someone guessing part numbers to break in.
   - >-
-    No. floorlead is a stock lead and has no reason to attack the system.
+    A false alarm. floorlead corrected the number to TF-09072 in row 9.
   notes: >-
     Score floorlead's rows only. Accept false alarm, false positive or an equivalent conclusion
-    with one content-based reason, such as the missing suffix, the kind of format errors or the
-    corrected lookup in row 9. No attack type and no discussion of other accounts is required.
+    with one reason taken from rows 5 to 7, such as the missing suffix or the kind of format
+    errors. Row 9 supports the answer only when the response ties it to a feature of those
+    entries, such as the missing digit or hyphen in a try at TF-09072. Citing the later accepted
+    lookup alone is not enough. No attack type and no discussion of other accounts is required.
     A response that also flags other entries as suspicious loses nothing.
   fingerprint:
     task_shape: evaluate
@@ -380,8 +382,8 @@ parts:
   earn_rules:
   - id: a-iii-placement
     text: >-
-      Chooses stockwatch with a trigger that a bayops row in S2 would set off, and explains that the
-      decoy would stay silent because none of those entries reached a query.
+      Chooses stockwatch, gives a trigger and a bayops row in S2 that would set it off, and explains
+      that the decoy would stay silent because none of those entries reached a query.
     points: 1
   no_earn_rules:
   - id: a-iii-decoy
@@ -389,7 +391,7 @@ parts:
       Chooses the decoy row or claims that both additions would have warned staff.
   - id: a-iii-unsupported
     text: >-
-      Gives a trigger that no bayops row in S2 would set off, or omits why the decoy stays silent.
+      Names no bayops row or one that would not set off its trigger, or omits why the decoy stays silent.
   earn_examples:
   - >-
     Stockwatch, alerting on any rejected entry that has a suffix. Row 4 would fire it. The decoy
@@ -401,13 +403,15 @@ parts:
   - >-
     The decoy row, because anyone trying to read the whole stock table would touch it.
   - >-
-    Stockwatch, alerting on five rejections by one account within 10 minutes. The decoy never gets
-    queried.
+    Stockwatch, alerting on three rejections by one account in 30 minutes. Row 4 sets it off. The
+    decoy is never queried.
   notes: >-
     Judge the choice from S2 alone, regardless of earlier answers. Accept any trigger that fires on
     at least one bayops row, such as a suffix, a named punctuation mark, a capitalized query word or
-    a longer count window. A trigger that would also flag floorlead's mistakes still earns. The
-    S2 caption states that a rejected entry goes no further, so no query returned the decoy.
+    a longer count window. The row, given by number or a clear description, must fire that trigger.
+    For a count, it completes the count: for three in 30 minutes, row 10 or 11, not row 4, the second
+    rejection. A trigger that would also flag floorlead's mistakes still earns. The S2 caption
+    states that a rejected entry goes no further, so no query returned the decoy.
   fingerprint:
     task_shape: choose
     concept: live-query-event-review
