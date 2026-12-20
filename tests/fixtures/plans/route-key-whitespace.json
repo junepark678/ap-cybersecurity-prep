@@ -1,0 +1,6 @@
+[
+  { "character": "\u00a0", "whitespace": true },
+  { "character": "\u2003", "whitespace": true },
+  { "character": "\ufeff", "whitespace": true },
+  { "character": "\u0085", "whitespace": false }
+]
