@@ -23,7 +23,7 @@ export async function buildApp({ release, loadExams }) {
 
   // Font files are not bundled: app.css names them by a URL relative to itself, and they are copied below.
   const bundle = (entry, outfile) => build({
-    define, metafile: release,
+    define: { ...define, __APCY_RELEASE__: JSON.stringify(release) }, metafile: release,
     entryPoints: [entry], bundle: true, format: 'iife', target: ['es2020', 'safari16.4', 'chrome111'],
     outfile: resolve(dist, outfile), minify: true, legalComments: 'none', external: ['fonts/*']
   });

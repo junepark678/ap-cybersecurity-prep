@@ -98,10 +98,10 @@ def test_fx_math_compiles_deterministically_with_its_formulas(tmp_path: Path) ->
 @pytest.mark.parametrize(
     ("fixture", "message"),
     [
-        ("math-explanation", r"math\.unsupported keys\.m1\.fx-math-m1-q01\.rationale: \\color"),
+        ("math-explanation", r"math\.unsupported keys\.m1/fx-math-m1-q01/rationale: \\color"),
         (
             "math-rubric",
-            r"math\.unsupported keys\.m2\.fx-math-m2-q01\.criteria\.difference: environment align",
+            r"math\.unsupported keys\.m2/fx-math-m2-q01/scoring/criteria/0/text: environment align",
         ),
     ],
 )
@@ -119,26 +119,28 @@ def test_plan_diagnostics_name_the_field(tmp_path: Path) -> None:
     plan["modules"][0]["items"][7]["stem"][1]["rows"][0][1] = "\\(\\href{x}{y}\\)"
     plan["modules"][1]["directions"][0] = "Use \\[ x"
     assert validate_plan(plan) == [
-        ("math.delimiter", "modules.m2.directions[0]", "\\[ is not closed at offset 4"),
-        (
-            "math.unsupported",
-            "modules.m1.items.fx-math-m1-q08.stem[1].rows[0][1]",
-            "\\href at offset 2",
-        ),
+        ("math.delimiter", "$/modules/1/directions/0", "\\[ is not closed at offset 4"),
+        ("math.unsupported", "$/modules/0/items/7/stem/1/rows/0/1", "\\href at offset 2"),
     ]
 
 
 def test_malformed_unicode_is_a_diagnostic_not_a_crash() -> None:
-    """An escaped lone surrogate in a formula is reported at its UTF-16 offset (#342 review R9)."""
+    """A lone surrogate is one unicode.invalid for its string, formula or not (#342 R9, #438).
+
+    The formula's own math.syntax is folded into it; valid astral text still counts as two
+    UTF-16 units, so the '#' after the emoji sits at offset 9.
+    """
     plan = json.loads((MATH_FORM / "plan.json").read_text(encoding="utf-8"))
     plan["modules"][0]["items"][0]["stem"][0]["text"] = "Lone \\(\\text{a\ud800}\\) here"
     plan["modules"][0]["items"][1]["stem"][1]["tex"] = "\\text{\U0001f60a}#"
     plan["modules"][0]["items"][2]["options"][0] = "Prose only \ud800, outside any formula"
+    surrogate = "string contains an unpaired surrogate"
     assert validate_plan(plan) == [
-        (
-            "math.syntax",
-            "modules.m1.items.fx-math-m1-q01.stem[0].text",
-            "U+D800 is half of a character at offset 14",
-        ),
-        ("math.unsupported", "modules.m1.items.fx-math-m1-q02.stem[1].tex", "'#' at offset 9"),
+        ("math.unsupported", "$/modules/0/items/1/stem/1/tex", "'#' at offset 9"),
+        ("unicode.invalid", "$/modules/0/items/0/stem/0/text", surrogate),
+        ("unicode.invalid", "$/modules/0/items/2/options/0", surrogate),
     ]
+    # The math checker still locates the half character for callers without that guard.
+    problem = check_math_text("Lone \\(\\text{a\ud800}\\) here")
+    assert problem is not None
+    assert (problem.code, problem.at) == ("math.syntax", 14)

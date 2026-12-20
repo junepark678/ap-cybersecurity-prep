@@ -120,7 +120,9 @@ Failures carry these codes:
 - `math.limit`
 
 Each failure gives a UTF-16 offset, for a lone formula as for a content string. The compiler counts code points while
-it parses and converts the whole offset to UTF-16 units once. It is reported at the field's path, for example
+it parses and converts the whole offset to UTF-16 units once. It is reported at the field's path. The compiler
+writes that path as a JSON pointer, for example `$/modules/0/items/7/stem/1/rows/0/1` or
+`keys.m2/<id>/scoring/criteria/0/text`. The app loader names fields by ID, for example
 `modules.m1.items.<id>.stem[1].rows[0][1]` or `keys.m2.<id>.criteria.<criterion>`.
 
 Two rules keep the parsers in step where the input is odd:
@@ -128,8 +130,10 @@ Two rules keep the parsers in step where the input is odd:
 - **Groups keep their kind.** Braces around one item leave that item as it is, and empty braces are an empty row,
   however deep the nesting. So `{\,}^2` is a script on a space and `\begin{matrix}{}\end{matrix}` is an empty
   matrix: both parsers refuse both.
-- **Malformed text.** A formula holding an unpaired surrogate (for example an escaped `\ud800`) is not text. It is
-  refused with `math.syntax` at the surrogate's offset, never passed on or left to fail an encoder.
+- **Malformed text.** A formula holding an unpaired surrogate (for example an escaped `\ud800`) is not text. Both
+  parsers refuse it with `math.syntax` at the surrogate's offset, never passing it on or leaving it to fail an
+  encoder. The plan compiler reports any string holding one as `unicode.invalid` (#438), formula or not, and drops
+  that string's `math.syntax`.
 
 **Build-time rejection.**
 
@@ -189,13 +193,16 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   point inside a formula.
 - **Highlights.** A highlight paints the whole formula as one mark. A quotation reads the formula's spoken text.
 - **Stale anchors.** A stored anchor whose end falls inside a formula is stale and paints nothing.
-- **Choices.** Highlighting never selects a choice, and answers load only with the results. A drag, double click or
-  triple click that selects text inside a choice does not change the answer either. A plain click chooses at once,
-  with no wait to see whether a second click follows, so a double or triple click's first click has already chosen
-  by the time its next click selects words. The click that leaves text selected in the choice puts back the answer,
-  and the choice's strike, from before the gesture's first click. The keyboard chooses at once, as before. The
-  question screen's choices, the plan lab's choices and the formula lab's labelled radios share that rule
-  (`clickChoice` in `app/src/annotations/selection.ts`).
+- **Choices.** Highlighting never selects a choice, and answers load only with the results. The goal is that no
+  gesture that selects text inside a choice changes the answer. A plain click and the keyboard still choose at once,
+  with no wait for a second click.
+  - Built now: a drag that leaves text selected inside a choice does not choose it. A double or triple click that
+    does puts back the answer, and the choice's strike, from before its first click. The question screen's choices,
+    the plan lab's choices and the formula lab's labelled radios share this (`clickChoice` in
+    `app/src/annotations/selection.ts`).
+  - Known gaps, tracked in #447: a second press released outside the choice; very short drags and Shift-click
+    extensions; the live PlanSitting's native labels, until #435 or #447; and a `detail: 0` click blocked by a
+    stale pointer start.
 
 These rules live in `app/src/render/dom-contract.ts` (`data-apcy-atom`, `data-apcy-say`) and
 `app/src/render/highlights.tsx`.
