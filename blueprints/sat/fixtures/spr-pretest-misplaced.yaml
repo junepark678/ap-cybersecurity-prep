@@ -1,0 +1,12 @@
+base: sat-1
+description: "The sole SPR pretest moves from m1 q18 to the choice slot q16 of the same domain, and in both m2 alternatives the pretest at q13 moves onto the SPR slot q18; every count and domain tally is unchanged."
+edits:
+  - {op: replace, path: "/modules/3/slots/17/pretest", value: false}
+  - {op: replace, path: "/modules/3/slots/15/pretest", value: true}
+  - {op: replace, path: "/modules/4/slots/12/pretest", value: false}
+  - {op: replace, path: "/modules/4/slots/17/pretest", value: true}
+  - {op: replace, path: "/modules/5/slots/12/pretest", value: false}
+  - {op: replace, path: "/modules/5/slots/17/pretest", value: true}
+expect:
+  - {rule: "SPR pretest", where: sat-1/m1}
+  - {rule: "SPR pretest", where: sat-1/m2-lower}

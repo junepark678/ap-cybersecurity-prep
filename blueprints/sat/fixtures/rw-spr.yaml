@@ -5,3 +5,6 @@ edits:
 expect:
   - {rule: format, where: sat-1/r1/q01}
   - {rule: "path SPR", where: "sat-1/path ll"}
+  - {rule: "path SPR", where: "sat-1/path lu"}
+  - {rule: "path SPR", where: "sat-1/path ul"}
+  - {rule: "path SPR", where: "sat-1/path uu"}

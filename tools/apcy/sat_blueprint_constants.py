@@ -92,6 +92,17 @@ ROUTES = (("r1", "r2-lower", "r2-upper"), ("m1", "m2-lower", "m2-upper"))
 PATH_IDS = ("ll", "lu", "ul", "uu")
 # DERIVED: modules per path (a stage-1 and a stage-2 module in each section).
 PATH_MODULES = 4
+# PRACTICE (#367 R2): the four ordered module tuples, written out. The validator compares the
+# plan's walk and the recorded paths to this table, not to the function that derives them.
+PATH_TABLE = (
+    ("ll", ("r1", "r2-lower", "m1", "m2-lower")),
+    ("lu", ("r1", "r2-lower", "m1", "m2-upper")),
+    ("ul", ("r1", "r2-upper", "m1", "m2-lower")),
+    ("uu", ("r1", "r2-upper", "m1", "m2-upper")),
+)
+# PRACTICE (#367 R2): how many of the four paths visit each module: a stage-1 module is on every
+# path, an alternative on two. Every item id is covered as often as its module.
+MODULE_COVERAGE = {"r1": 4, "r2-lower": 2, "r2-upper": 2, "m1": 4, "m2-lower": 2, "m2-upper": 2}
 
 # DERIVED: slots in a module, by section.
 SECTION_SLOTS = {"rw": RW_MODULE_SLOTS, "math": MATH_MODULE_SLOTS}
@@ -197,7 +208,9 @@ SKILL_IDS = tuple(skill for skills in DOMAIN_SKILLS.values() for skill in skills
 SECTION_DOMAINS = {"rw": RW_DOMAINS, "math": MATH_DOMAINS}
 
 # PRACTICE (#367 R1): domain counts per module, in domain order (I, C, E, S) and (A, AM, PDA, GT).
-# Stage-1 and stage-2 alternatives share their counts, so every path has the same domain counts.
+# The lower and upper alternatives of a route share their vector. The stage-1 vector differs from
+# the stage-2 vector (r1 against r2, m1 against m2), but the two sum to the same path counts, so
+# every path has the same domain counts.
 MODULE_DOMAINS = {
     "r1": (7, 8, 5, 7),
     "r2-lower": (7, 7, 6, 7),
@@ -206,7 +219,8 @@ MODULE_DOMAINS = {
     "m2-lower": (7, 8, 3, 4),
     "m2-upper": (7, 8, 3, 4),
 }
-# PRACTICE (#367 R1): scored domain counts per path equal the published shares of 50 and 40.
+# PRACTICE (#367 R1): presented domain counts per path: the sum of one stage-1 and one stage-2
+# module vector of each section (54 Reading and Writing, 44 Math items).
 PATH_DOMAINS_PRESENTED = {
     "RW-I": 14,
     "RW-C": 15,
@@ -217,7 +231,9 @@ PATH_DOMAINS_PRESENTED = {
     "M-PDA": 7,
     "M-GT": 7,
 }
-# PRACTICE (#367 R1): scored domain counts per path (one pretest in each domain on every path).
+# PRACTICE (#367 R4): scored domain counts per path: the presented counts less the one pretest in
+# each domain on every path. They equal the approximate published shares of 50 and 40 scored items
+# (DOMAIN_SHARES), which are not quotas.
 PATH_DOMAINS_SCORED = {domain: count - 1 for domain, count in PATH_DOMAINS_PRESENTED.items()}
 # PRACTICE (#367 R1): a skill appears on a path at least once and at most this often.
 PATH_SKILL_MAX = 10
@@ -281,16 +297,25 @@ RW_FORMATS = ("choice-4",)
 M1_SPR_BY_DOMAIN = {"M-A": 2, "M-AM": 2, "M-PDA": 1, "M-GT": 1}
 # PRACTICE (#367 R1): SPR slots in m1 and in each m2 module.
 SPR_PER_MODULE = {"m1": 6, "m2-lower": 5, "m2-upper": 5}
-# FACT specs/sat/responses-and-scoring.md:10-12: about 75% of Math items are multiple choice.
-# PRACTICE (#367 R1): 11 of the 44 presented (25%) and 10 of the 40 scored are SPR on every path.
+# FACT specs/sat/responses-and-scoring.md:10-12: about 75% of Math items are multiple choice, the
+# rest student-produced responses.
+MATH_CHOICE_SHARE_PERCENT = 75
+# PRACTICE (#367 R1): the local allocation behind that approximation: 11 of the 44 presented Math
+# slots (25%) and 10 of the 40 scored are SPR on every path. The spec fixes no exact count.
 PATH_SPR_PRESENTED = 11
-# PRACTICE (#367 R1): scored SPR slots per path (exactly one SPR pretest, in m1).
+# PRACTICE (#367 R4): scored SPR slots per path.
 PATH_SPR_SCORED = 10
+# PRACTICE (#367 R4): SPR pretest slots per module: exactly one, in m1, and none in either m2. A
+# path therefore has one SPR pretest, and the scored SPR count of m2 is its full SPR count.
+SPR_PRETEST_PER_MODULE = {"m1": 1, "m2-lower": 0, "m2-upper": 0}
 # PRACTICE (#367 R1): these skills never take the SPR format.
 SPR_INELIGIBLE = ("M-A-05", "M-PDA-04", "M-PDA-06", "M-PDA-07")
 
-# FACT specs/sat/blueprint.md:26-27: Reading and Writing uses one short text or a related pair.
-# PRACTICE (#367 R1): `notes` is the stimulus kind of RW-E-01 (Rhetorical Synthesis).
+# FACT specs/sat/blueprint.md:26-27: Reading and Writing uses one short text, or a pair of related
+# short texts, for each question.
+RW_CERTIFIED_STIMULI = ("text", "paired-text")
+# PRACTICE (#367 R1): the stimulus kinds a slot record may name: the two certified kinds and
+# `notes`, a local kind for RW-E-01 (Rhetorical Synthesis).
 RW_STIMULUS_KINDS = ("text", "paired-text", "notes")
 # FACT specs/sat/blueprint.md:30: Reading and Writing graphics are tables, bar graphs, line graphs.
 RW_GRAPHICS = ("table", "bar-graph", "line-graph")
@@ -395,6 +420,22 @@ SCREEN_RULES = (
     "internal-clue",
     "manual",
 )
+# PRACTICE (#367 R8): rules that compare two items symmetrically: exactly two distinct ids, sorted.
+SCREEN_PAIR_RULES = (
+    "prompt-similarity",
+    "stimulus-similarity",
+    "option-multiset",
+    "math-template",
+    "fingerprint-match",
+    "stem-identical",
+)
+# PRACTICE (#367 R8): rules that read one item against another: exactly two distinct ids, the
+# source of the clue first, so the order is meaningful and is not sorted.
+SCREEN_DIRECTIONAL_RULES = ("key-leak", "answer-phrase")
+# PRACTICE (#367 R8): rules about one item alone: exactly one id.
+SCREEN_SINGLE_RULES = ("internal-clue",)
+# PRACTICE (#367 R8): a manual concern names one item, or two distinct items in any order.
+SCREEN_MANUAL_RULES = ("manual",)
 # PRACTICE (#367 R6): the review stages of a form record.
 EVIDENCE_SCREEN_STATUS = ("no-content", "clear", "open")
 

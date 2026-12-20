@@ -1,0 +1,8 @@
+base: sat-1
+target: evidence
+history: true
+description: "Round 2 no longer lists F-1, which round 1 left open."
+edits:
+  - {op: remove, path: "/rounds/1/findings/0"}
+expect:
+  - {rule: "finding carry", where: "sat-1/evidence round 2/F-1"}

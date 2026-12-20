@@ -6,3 +6,5 @@ expect:
   - {rule: "twin slot", where: sat-1/m2-upper/q04}
   - {rule: "path SPR", where: "sat-1/path ll"}
   - {rule: "path equality", where: "sat-1/path lu"}
+  - {rule: "path SPR", where: "sat-1/path ul"}
+  - {rule: "path equality", where: "sat-1/path uu"}

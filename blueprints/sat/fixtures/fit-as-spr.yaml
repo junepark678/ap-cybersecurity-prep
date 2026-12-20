@@ -6,3 +6,8 @@ expect:
   - {rule: "SPR eligibility", where: sat-1/m1/q20}
   - {rule: "calculator use", where: sat-1/m1/q20}
   - {rule: "path SPR", where: sat-1/m1}
+  - {rule: "SPR pretest", where: sat-1/m1}
+  - {rule: "path SPR", where: "sat-1/path ll"}
+  - {rule: "path SPR", where: "sat-1/path lu"}
+  - {rule: "path SPR", where: "sat-1/path ul"}
+  - {rule: "path SPR", where: "sat-1/path uu"}

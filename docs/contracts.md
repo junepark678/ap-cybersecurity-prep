@@ -377,11 +377,14 @@ item kind `choice`, `spr` to `numeric`), `stimulus` (its `kind` and its `graphic
 Writing slot has `subject_area` and a Math slot has `calculator_use`; the schema allows neither on
 the other section. The schema is closed at every depth.
 
-### `apcy blueprint sat check [--root DIR] [--reviews DIR] [--no-spec-pin]`
+### `apcy blueprint sat check [--root DIR] [--reviews DIR [--require-freeze]] [--no-spec-pin]`
 
 Checks `sat-1.yaml` to `sat-5.yaml` in `DIR` (default `blueprints/sat`). There is no partial
 success: a missing, extra or unreadable form is a violation. `check` never writes. With `--reviews`
-it also checks the evidence files it finds under that directory (below). Exit 0 when clean, 1 on
+it also checks the evidence files it finds under that directory (below); an empty directory passes
+unless `--require-freeze` is given, which needs `--reviews` and requires `blueprint.yaml` and
+`checks.yaml` for each of `sat-1` to `sat-5` and the batch `screen.yaml` (rule `evidence files`).
+An empty or `null` file is a schema violation, never a pass. Exit 0 when clean, 1 on
 violations and 2 on bad usage. Every failure prints `<where>: <rule>: measured <value>, limit <limit>`,
 grouped by rule in a fixed order and then by location. The rule names are listed in the rules
 document.
@@ -400,8 +403,10 @@ optionally the module's `tools`) and joins each to the slot with its id. A diffe
 `<item id>: <rule>: measured <claimed>, limit <planned>`, with the rules `conform id`, `conform
 annotation`, `conform kind`, `conform scoring`, `conform timing` and `conform policy`. Missing items
 are a notice; with `--complete` they are an error (`conform count`), and `--subject` limits the
-requirement to 81 Reading and Writing or 66 Math items. Conformance stops at the planning view: it
-does not need a v2 plan, a profile or a threshold.
+requirement to 81 Reading and Writing or 66 Math items. An id is authored once per invocation (the
+same record given twice is a `conform id` violation), and an empty or `null` file is a schema
+violation. Conformance stops at the planning view: it does not need a v2 plan, a profile or a
+threshold.
 
 ### SAT review evidence
 
@@ -439,8 +444,18 @@ hash of the sorted `items`, each an `id` and `hash`), `pair_count`, `detector_ve
 `hashes` (aligned with `items`), `evidence`, `score_ppm` (`floor(1,000,000 x score)`, or null),
 `status`, `decision`, `reason`, `reviewer_model`, `date` and `supersedes`. A status of `open` or
 `disputed` goes with the decision `pending` or `rewrite`, `fixed` with `rechecked` and `withdrawn`
-with `false-positive`; a closing row names the row it supersedes. There is no blanket waiving and
-nothing is mirrored into `registry/dupe-waivers.yaml`.
+with `false-positive`; a closing row names the row it supersedes, which is about the same rule and
+items and is open or disputed. Each rule fixes how many distinct ids a row names (two for the
+similarity, option, template, fingerprint and stem rules, in sorted order; two with the source
+first for `key-leak` and `answer-phrase`; one for `internal-clue`; one or two for `manual`). There
+is no blanket waiving and nothing is mirrored into `registry/dupe-waivers.yaml`.
+
+The newest round of `blueprint.yaml` and of `checks.yaml` is bound to the manifest's current
+`blueprint_version` and `blueprint_hash` (and, in `checks.yaml`, to the current `slot_hash` of each
+covered row); earlier rounds are history and are not recomputed against a later revision. A finding
+names a reserved item id, a path id or the form id, and one that is `open` or `disputed` stays in
+every later round until a round lists it as `fixed` or `withdrawn` (rules `finding carry` and
+`finding reference`).
 
 ## Framework check
 

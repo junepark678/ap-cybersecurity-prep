@@ -184,7 +184,7 @@ violations, because the later rules cannot walk it. Locations are `sat-1`, `sat-
 | `spec pin` | The recorded object ids are the certified ones and equal the files in the working tree |
 | `plan shape` | module, route, break, module, route, with sources `r1` and `m1` |
 | `route alternative` | Two different defined stage-2 modules of the source's section with branches lower and upper; the rule is `min-correct` v1 |
-| `module use` | The six modules are defined once, none is extra, and the plan uses each once |
+| `module use` | The six modules are defined once, none is extra, the plan uses each once, and they are listed in the order `r1 r2-lower r2-upper m1 m2-lower m2-upper` |
 | `module shape` | Each module's section, stage and branch |
 | `break` | One break of 10 minutes, skippable |
 | `module size`, `module minutes` | 27 or 22 slots; 32 or 35 minutes |
@@ -196,7 +196,8 @@ violations, because the later rules cannot walk it. Locations are `sat-1`, `sat-
 | `stimulus` | Kinds and graphics by skill as above; seven Math contexts per module |
 | `pretest count`, `pretest position` | Two per module, never first or last |
 | `scorable record`, `totals record`, `mix record` | Recorded values equal the recount |
-| `path enumeration` | The listed paths equal the walk of the plan, in order `ll lu ul uu` |
+| `path enumeration` | The listed paths and the plan's walk both equal the four written-out tuples, in order `ll lu ul uu` (see below) |
+| `path coverage` | `r1` and `m1` are on four paths, each alternative on two; every item id is covered that often; 147 ids in the union and 392 visits |
 | `routing mix`, `routing scored mix` | Stage-1 variety |
 | `branch mix`, `branch gap` | Stage-2 lean and the 0.50 separation, lower below first below upper |
 | `twin slot`, `twin difficulty` | Position-wise twins; upper never below lower |
@@ -206,6 +207,7 @@ violations, because the later rules cannot walk it. Locations are `sat-1`, `sat-
 | `path domain` | Presented and scored domain counts above |
 | `path skill` | All 30 skills, none more than 10 times |
 | `path SPR` | 11 presented and 10 scored, and the per-module counts |
+| `SPR pretest` | Exactly one SPR pretest slot in `m1` and none in either `m2` |
 | `path equality` | The four paths have identical domain, skill and format counts, presented and scored |
 | `SPR eligibility` | No SPR on the four ineligible skills |
 | `calculator use` | `fit` only on M-PDA-04 as choice-4; a `graph` slot in each Math module; a `fit` slot on each path |
@@ -221,6 +223,14 @@ least two forms). A missing form is a violation; there is no partial success.
 
 The validator reads the record and recounts. It never imports the generator's tables, so a bug in
 the generator cannot hide from it, and no rule is a hash comparison against the generator.
+
+The path rules are the one place where generation, validation and evidence once shared a function
+(`derive_paths`), so a wrong derivation agreed with itself. They are now compared to a table
+written out in the constants (`PATH_TABLE`: `ll = r1 r2-lower m1 m2-lower`, `lu = r1 r2-lower m1
+m2-upper`, `ul = r1 r2-upper m1 m2-lower`, `uu = r1 r2-upper m1 m2-upper`) and to the coverage
+`MODULE_COVERAGE`, and `tests/test_sat_blueprint.py` holds the same tuples as literals. A module
+whose declared section is not the one its id belongs to is a `module shape` violation; the checks
+that read section-specific slot fields are skipped for it rather than crashing.
 
 ## Rejection fixtures
 
@@ -244,8 +254,14 @@ cover missing alternatives and modules, scoring tags and twin pretest placement,
 by domain, skill, size and scored count, response mix, the SPR share and ineligible skills,
 timing, tools and calculator mode, reversed and flat difficulty, stimulus and graphic types,
 duplicate and misplaced ids, a threshold, the break, the taxonomy, a duplicate form, and the
-evidence files. A repeated YAML key, a missing form file and a form that does not match its file
-name need a file, so they are tested in `tests/test_sat_cli.py` instead.
+evidence files, the one SPR pretest, a repeated path tuple, a module id that disagrees with its
+section, a swapped module list, an arbitrary or stale checks digest, an open finding that
+disappears or a closed one that reopens, and the one-item, repeated-item and unrelated-predecessor
+screening rows. A mutation that reaches a module of the second stage is on two paths, so a path
+diagnostic is named at every path it reports (a test enforces it). A repeated YAML key, a missing
+form file, an empty file and a form that does not match its file name need a file, and the batch
+totals, parity and routing-coverage rules need several forms that each pass alone, so those are
+tested in `tests/test_sat_cli.py` and `tests/test_sat_blueprint.py` instead.
 
 ## Evidence and screening (`reviews/sat/`)
 
@@ -272,13 +288,76 @@ These paths avoid the legacy `reviews/*/ledger.yaml` lookup of `apcy council`. H
 
 `apcy blueprint sat check --reviews DIR` checks whichever of these files exist under `DIR` against
 the manifests, recomputing every row; it reports a stale slot hash, a missing or extra row, a wrong
-path inventory, a stale blueprint hash, a status that does not fit its decision and so on.
+path inventory, a stale blueprint hash, a status that does not fit its decision and so on. An empty
+`DIR` is not evidence, so the freeze gate adds `--require-freeze`: it needs `--reviews` and demands
+`sat-1` to `sat-5` each with `blueprint.yaml` and `checks.yaml` (`checks.yaml` may hold no round
+before drafting starts) and the batch `screen.yaml`, eleven files in all (rule `evidence files`).
 
-**Screening values.** The two token streams, literal and masked (names, numbers and variable names
-masked), are compared as sets of five-token shingles by Jaccard score. A pair at 0.50 or above is
-reported and one at 0.70 or above blocks. Equal option multisets, identical math templates, matching
-fingerprints and the clue checks below are flagged too. The detector itself belongs to the draft
-stage; PR A holds the thresholds as constants and the ledger and its integrity rules.
+**Rounds and revisions.** The newest round of `blueprint.yaml` or `checks.yaml` is bound to the
+blueprint as it is now: its `revision` is the manifest's `blueprint_version` and its
+`blueprint_hash` is the digest of the manifest; in `checks.yaml` every covered row carries the
+current `slot_hash`. Earlier rounds are history. A slot hash includes the revision, so a later
+revision changes every hash, and an earlier round is never recomputed against the new blueprint; it
+is held to its own order (strictly ascending revisions, dates that never decrease), to real item
+ids, and to the finding rules.
+
+**Findings.** A finding names an item id the blueprint reserves, a path id (`ll`, `lu`, `ul`, `uu`)
+or the form id. A finding that is `open` or `disputed` in one round appears in the next, with any
+status, until a round lists it as `fixed` or `withdrawn`; it cannot just disappear, and a closed id
+is never opened again (a new problem takes a new id). The rules are `finding carry` and `finding
+reference`.
+
+**Screening contract.** The extractor and detector belong to the draft stage (#368 onward); PR A
+holds the contract they must meet, the thresholds and the ledger rules.
+
+- *Scope.* Screen every unordered pair of authored ids: within a form and across forms, both
+  alternatives of a route (they are mutually exclusive on any one path, but the same learner meets
+  both on different paths and a bank reader meets them side by side), pretests and every subject.
+  A study comparison runs separately as study content arrives. For 147 items that is 10,731 pairs
+  and for 735 it is 269,745.
+- *Streams.* Flatten the resolved visible prompt (stimuli, math, captions, units, graphic data) and
+  the accessible text, normalise (NFKC, case-fold, whitespace, one minus sign, keeping operators,
+  decimal points, relations and exponent structure), and compare a literal and a masked stream. The
+  masked stream hides registered names, numeric literals and math variable names. Punctuation
+  stays significant for conventions items. Choice text is sorted for the full view.
+- *Similarity.* Take the largest exact 5-token shingle Jaccard over the stimulus, the stimulus plus
+  stem, and the full view, on each stream. Report at 0.50 or above and block at 0.70 or above.
+  Also flag equal option multisets, identical normalised math templates, three or four equal
+  fingerprint fields on the same skill, and identical stem-only text.
+- *Directional answer leakage.* In both directions, compare the keyed option text and the rationale
+  against the other visible items (captions, labels, options, alternatives): a sequence of six
+  tokens with at least four content words, a distinctive shorter answer phrase of two or more
+  content words repeated verbatim, and matching worked equations or value-with-unit results. A
+  shared bare number is not evidence. These rows are directional: `key-leak` and `answer-phrase`
+  list the source of the clue first and are not sorted.
+- *Rationale sequence.* A rationale that repeats a six-token sequence of another item's stem,
+  options or rationale is reviewed with the same rules, in both directions.
+- *Accessible text.* Alternative text, table text and any text equivalent of a graphic are part of
+  every comparison above and are read for clues of their own: a description that states the
+  answer, a caption that names the key, a data label that gives the result.
+- *Internal clues.* Each item is read once without its key and once with the key and all
+  distractors, for length, grammar, punctuation, units, font, option overlap, a misleading scale
+  and rounding. A finding of this kind names one item (`internal-clue`).
+- *Independence.* An item is answerable from its own stimulus and stem. No item reveals, narrows or
+  contradicts the key of any other item it can meet in a sitting, and the two alternatives of a
+  route are screened against each other and against the stage-1 module on every path through them,
+  not only against the items visited together. Same-skill task lists are read side by side for
+  paraphrase and reasoning clues.
+- *Review.* Independent human review stays mandatory below the similarity threshold. A reviewer is
+  never the author of the item, and an adjudication names the reviewer's model.
+- *Ledger rows.* One row for each detector hit or manual concern. Each rule fixes the ids it names:
+  `prompt-similarity`, `stimulus-similarity`, `option-multiset`, `math-template`,
+  `fingerprint-match` and `stem-identical` name exactly two distinct ids in sorted order (their
+  hashes aligned); `key-leak` and `answer-phrase` name two distinct ids, the source first;
+  `internal-clue` names one; `manual` names one or two distinct ids. `score_ppm` is
+  `floor(1,000,000 x score)` from the exact ratio, null for a finding with no score.
+- *Adjudication.* A documented false positive (a generic stem, a masked table skeleton) needs an
+  independent adjudication and fresh evidence; there is no blanket waiver. A closing row
+  (`fixed` with `rechecked`, `withdrawn` with `false-positive`) is about the same rule and the same
+  items as the row it supersedes, supersedes an open or disputed row, and is the only successor of
+  it; it cites the new hashes and the recheck evidence or independent reasoning. A changed source
+  voids its solve and every decision about its pairs: rescan, rerun the affected routes and
+  proofs, and review blind at the new digest.
 
 ## Conformance
 
@@ -290,7 +369,10 @@ annotation, kind (`choice` against `choice-4`, `numeric` against `spr`), scoring
 and a scored tag that contradicts it), timing (`est_seconds` must equal the slot's seconds) and
 policy (an item may not carry tools that differ from its module's). Missing items are a notice,
 or an error with `--complete`, which wants all 147, or 81 or 66 with `--subject`. It refuses to
-run against a blueprint that fails `check`. The tests use only synthetic records; real binding of
+run against a blueprint that fails `check`, and an empty or null authored file is a schema error,
+not a record with no items. An id is authored once per invocation: giving the same complete record
+twice, or two files that overlap, is a `conform id` violation. `--complete` is judged for each
+file, so one form drafted in two files is checked with the subject of each. The tests use only synthetic records; real binding of
 compiled v2 packages, the `sat/1` profile and the thresholds to the blueprint is #370's.
 
 ## Rules for later stages
@@ -340,5 +422,13 @@ detail was still open, the smallest reasonable choice was made:
   freeze round are required to be present and well formed, but the check does not open the report.
 - The screening ledger carries thresholds and integrity rules in this change; running the detector
   is left to the draft stage.
+- `--require-freeze` needs `--reviews`; without `--reviews` it is a usage error (exit 2), because a
+  gate on files that are never looked for would pass by default.
+- An earlier evidence round is not recomputed against a later blueprint: its slot hashes cannot be
+  reproduced once the revision (part of the hash) has moved, and a changed slot is exactly what a
+  new round exists to re-review.
+- `conform` takes the ids of all files of one invocation together, but `--complete` still asks of
+  each file that it holds every item (of its subject). One form drafted in separate Reading and
+  Writing and Math files is therefore checked with `--subject` for each, in separate runs.
 - The key-balance bounds above are carried over from the base design as the draft-stage target; the
   rulings did not set numbers for them.

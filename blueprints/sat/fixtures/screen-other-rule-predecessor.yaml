@@ -1,0 +1,7 @@
+base: sat-1
+target: screen
+description: "The closing row is about another rule than the row it supersedes."
+edits:
+  - {op: replace, path: "/rounds/0/adjudications/1/rule", value: stimulus-similarity}
+expect:
+  - {rule: "screen integrity", where: "reviews/sat/batch/screen round 1/sat-d-0002"}

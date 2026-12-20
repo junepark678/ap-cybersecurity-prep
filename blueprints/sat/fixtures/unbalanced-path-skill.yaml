@@ -9,3 +9,5 @@ expect:
   - {rule: order, where: sat-1/r2-upper/q22}
   - {rule: "module domain", where: sat-1/r2-upper}
   - {rule: "path domain", where: "sat-1/path ul"}
+  - {rule: "path domain", where: "sat-1/path uu"}
+  - {rule: "path equality", where: "sat-1/path uu"}

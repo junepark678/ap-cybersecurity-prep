@@ -8,3 +8,5 @@ expect:
   - {rule: "path domain", where: "sat-1/path lu"}
   - {rule: "module domain", where: sat-1/m2-upper}
   - {rule: "path equality", where: "sat-1/path lu"}
+  - {rule: "path domain", where: "sat-1/path uu"}
+  - {rule: "path equality", where: "sat-1/path uu"}

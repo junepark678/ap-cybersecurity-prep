@@ -7,3 +7,6 @@ edits:
   - {op: replace, path: "/modules/3/slots/3/format", value: spr}
 expect:
   - {rule: "path SPR", where: "sat-1/path ll"}
+  - {rule: "path SPR", where: "sat-1/path lu"}
+  - {rule: "path SPR", where: "sat-1/path ul"}
+  - {rule: "path SPR", where: "sat-1/path uu"}

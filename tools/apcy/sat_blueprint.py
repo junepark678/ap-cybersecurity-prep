@@ -53,6 +53,7 @@ RULE_ORDER = (
     "totals record",
     "mix record",
     "path enumeration",
+    "path coverage",
     "routing mix",
     "routing scored mix",
     "branch mix",
@@ -65,6 +66,7 @@ RULE_ORDER = (
     "path domain",
     "path skill",
     "path SPR",
+    "SPR pretest",
     "path equality",
     "SPR eligibility",
     "calculator use",
@@ -88,6 +90,9 @@ RULE_ORDER = (
     "evidence slots",
     "evidence paths",
     "evidence content",
+    "evidence files",
+    "finding carry",
+    "finding reference",
     "checks join",
     "screen integrity",
 )
@@ -551,6 +556,16 @@ class _FormCheck:
     def template(self) -> list[tuple[str, dict[str, Any]]]:
         return [(mid, self.modules[mid]) for mid in K.MODULE_IDS if mid in self.modules]
 
+    @staticmethod
+    def fits(module_id: str, module: dict[str, Any]) -> bool:
+        """Whether a module declares the section its id belongs to.
+
+        The schema picks the slot shape by the declared section, the rules pick the section by the
+        module id. When the two disagree the module shape is reported and the checks that read
+        section-specific slot fields are skipped, because those fields may not exist.
+        """
+        return module["section"] == K.MODULE_SECTION[module_id]
+
     def path_slots(self, module_ids: list[str]) -> list[dict[str, Any]]:
         return [
             slot for mid in module_ids if mid in self.modules for slot in self.modules[mid]["slots"]
@@ -666,7 +681,15 @@ class _FormCheck:
 
     def module_use(self, plan: list[dict[str, Any]]) -> None:
         where = f"{self.name}/modules"
-        counts = Counter(module["id"] for module in self.data["modules"])
+        order = [module["id"] for module in self.data["modules"]]
+        if order != list(K.MODULE_IDS):
+            self.add(
+                "module use",
+                where,
+                "modules listed as " + " ".join(order),
+                "modules listed in the order " + " ".join(K.MODULE_IDS),
+            )
+        counts = Counter(order)
         for module_id, count in sorted(counts.items()):
             if count > 1:
                 self.add("module use", where, f"{module_id} defined {count} times", "once")
@@ -921,10 +944,10 @@ class _FormCheck:
                     self.add(
                         "timing", where, f"{slot['seconds']} seconds", f"{low} to {high} seconds"
                     )
-                if section == "math":
+                if section == "math" and self.fits(module_id, module):
                     self.math_slot(where, slot)
             self.order(module_id, section, module["slots"])
-            self.module_content(module_id, section, module)
+            self.module_content(module_id, section, module, fits=self.fits(module_id, module))
 
     def slot_id(
         self, where: str, module_id: str, position: int, slot: dict[str, Any], seen: dict[str, str]
@@ -1055,7 +1078,9 @@ class _FormCheck:
                     "difficulty never decreases inside a skill group",
                 )
 
-    def module_content(self, module_id: str, section: str, module: dict[str, Any]) -> None:
+    def module_content(
+        self, module_id: str, section: str, module: dict[str, Any], *, fits: bool = True
+    ) -> None:
         slots = module["slots"]
         where = self.at(module_id)
         counts = Counter(slot["domain"] for slot in slots)
@@ -1063,7 +1088,9 @@ class _FormCheck:
         for domain, count in expected.items():
             if counts[domain] != count:
                 self.add("module domain", where, f"{counts[domain]} {domain}", f"{count} {domain}")
-        if section == "rw":
+        if not fits:
+            pass  # reported as a module shape violation; the section-specific fields are absent
+        elif section == "rw":
             self.rw_content(module_id, slots)
         else:
             self.math_content(module_id, slots)
@@ -1122,6 +1149,15 @@ class _FormCheck:
         spr = sum(1 for slot in slots if slot["format"] == "spr")
         if module_id in K.SPR_PER_MODULE and spr != K.SPR_PER_MODULE[module_id]:
             self.add("path SPR", where, f"{spr} spr slots", f"{K.SPR_PER_MODULE[module_id]}")
+        spr_pretest = sum(1 for slot in slots if slot["format"] == "spr" and slot["pretest"])
+        wanted = K.SPR_PRETEST_PER_MODULE.get(module_id)
+        if wanted is not None and spr_pretest != wanted:
+            self.add(
+                "SPR pretest",
+                where,
+                f"{spr_pretest} spr pretest slot(s)",
+                f"{wanted} (one spr pretest on a path, in m1 only)",
+            )
 
     # -- records and paths ---------------------------------------------------------------------
 
@@ -1136,6 +1172,7 @@ class _FormCheck:
                 "; ".join(f"{i} {' '.join(m)}" for i, m in expected),
                 "the plan's four paths in order ll, lu, ul, uu",
             )
+        self.path_table(recorded)
         signatures = []
         presented_totals, scored_totals, minute_totals = [], [], []
         for label, visited in self.paths:
@@ -1158,6 +1195,70 @@ class _FormCheck:
                         "domain, skill or format counts differ",
                         f"the counts of path {self.paths[0][0]}",
                     )
+
+    def path_table(self, recorded: list[tuple[str, list[str]]]) -> None:
+        """The four ordered module tuples and their coverage, against the written-out table.
+
+        Nothing here calls ``derive_paths``: the plan's walk and the recorded paths are both
+        compared to ``K.PATH_TABLE``, so a derivation that repeats a path cannot agree with itself.
+        """
+        table = [(label, list(modules)) for label, modules in K.PATH_TABLE]
+        walked = [(label, list(visited)) for label, visited in self.paths]
+        if walked != table:
+            self.add(
+                "path enumeration",
+                f"{self.name}/plan",
+                "; ".join(f"{i} {' '.join(m)}" for i, m in walked),
+                "; ".join(f"{i} {' '.join(m)}" for i, m in table),
+                "the plan must walk to the four fixed module tuples",
+            )
+        if recorded != table:
+            self.add(
+                "path enumeration",
+                f"{self.name}/paths",
+                "; ".join(f"{i} {' '.join(m)}" for i, m in recorded),
+                "; ".join(f"{i} {' '.join(m)}" for i, m in table),
+                "the four fixed module tuples in order ll, lu, ul, uu",
+            )
+        where = f"{self.name}/paths"
+        visits = Counter(module for _label, modules in recorded for module in modules)
+        for module_id in K.MODULE_IDS:
+            if visits[module_id] != K.MODULE_COVERAGE[module_id]:
+                self.add(
+                    "path coverage",
+                    where,
+                    f"{module_id} on {visits[module_id]} path(s)",
+                    f"{module_id} on {K.MODULE_COVERAGE[module_id]} path(s)",
+                )
+        covered: Counter[str] = Counter()
+        for _label, modules in recorded:
+            for module_id in modules:
+                if module_id in self.modules:
+                    covered.update(slot["id"] for slot in self.modules[module_id]["slots"])
+        for module_id in K.MODULE_IDS:
+            module = self.modules.get(module_id)
+            wrong = [
+                slot["id"]
+                for slot in (module["slots"] if module else [])
+                if covered[slot["id"]] != K.MODULE_COVERAGE[module_id]
+            ]
+            if wrong:
+                self.add(
+                    "path coverage",
+                    self.at(module_id),
+                    f"{len(wrong)} item id(s) off the coverage, first {wrong[0]}",
+                    f"every id of {module_id} on {K.MODULE_COVERAGE[module_id]} path(s)",
+                )
+        if len(covered) != K.FORM_ITEMS:
+            self.add("path coverage", where, f"{len(covered)} distinct item ids", f"{K.FORM_ITEMS}")
+        references = sum(covered.values())
+        if references != len(K.PATH_TABLE) * K.PATH_PRESENTED:
+            self.add(
+                "path coverage",
+                where,
+                f"{references} item visits",
+                f"{len(K.PATH_TABLE)} paths x {K.PATH_PRESENTED} items",
+            )
 
     def path_counts(
         self,
@@ -1303,22 +1404,28 @@ def check_form(
 
 
 def _signature(data: dict[str, Any]) -> tuple[Any, ...]:
+    """The slot signature of a form, canonical by module id (the list order does not matter)."""
     return tuple(
-        (
-            module["id"],
-            tuple(
-                (s["skill"], s["difficulty"], s["pretest"], s["format"]) for s in module["slots"]
-            ),
+        sorted(
+            (
+                module["id"],
+                tuple(
+                    (s["skill"], s["difficulty"], s["pretest"], s["format"])
+                    for s in module["slots"]
+                ),
+            )
+            for module in data["modules"]
         )
-        for module in data["modules"]
     )
 
 
 def _pretest_positions(data: dict[str, Any]) -> tuple[Any, ...]:
     return tuple(
-        (module["id"], tuple(i for i, s in enumerate(module["slots"], 1) if s["pretest"]))
-        for module in data["modules"]
-        if module["id"] in ("r1", "r2-lower", "m1", "m2-lower")
+        sorted(
+            (module["id"], tuple(i for i, s in enumerate(module["slots"], 1) if s["pretest"]))
+            for module in data["modules"]
+            if module["id"] in ("r1", "r2-lower", "m1", "m2-lower")
+        )
     )
 
 
@@ -1410,8 +1517,13 @@ def check_batch(forms: dict[str, dict[str, Any]], expected: int = K.FORMS) -> li
     return sort_violations(found)
 
 
-def load_form(path: Path) -> tuple[dict[str, Any] | None, list[Violation]]:
-    """Strictly load one blueprint file; a parse error is reported as the rule `load`."""
+def load_form(path: Path) -> tuple[Any, list[Violation]]:
+    """Strictly load one blueprint file; a parse error is reported as the rule `load`.
+
+    A load failure and a successfully parsed null (an empty file, ``null``, ``~``, only comments)
+    are different things: the first returns a violation, the second returns ``None`` data and no
+    violation, and the caller must still run the schema on it.
+    """
     try:
         return load_yaml(path), []
     except LoadError as error:
@@ -1436,7 +1548,7 @@ def check_root(
             continue
         data, problems = load_form(path)
         violations += problems
-        if data is None:
+        if problems:
             continue
         read += 1
         found = check_form(data, stem=stem, spec_root=spec_root)

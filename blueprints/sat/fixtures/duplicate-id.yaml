@@ -4,3 +4,4 @@ edits:
   - {op: replace, path: "/modules/2/slots/0/id", value: sat-1-r1-q01}
 expect:
   - {rule: "slot ids", where: sat-1/r2-upper/q01}
+  - {rule: "path coverage", where: sat-1/paths}

@@ -197,8 +197,9 @@ def test_schema_is_registered_closed_and_draft_2020_12() -> None:
 MARKER = re.compile(r"^# (FACT (?P<file>\S+?):(?P<first>\d+)(?:-(?P<last>\d+))?:|PRACTICE|DERIVED)")
 
 
-def _constants() -> list[tuple[str, str]]:
-    """Every top-level constant with the first line of the comment block above it."""
+def _constants() -> list[tuple[str, str, list[str]]]:
+    """Every top-level constant: its name, the first line of the comment block above it, and every
+    line of that block that opens with a marker."""
     source = (ROOT / "tools/apcy/sat_blueprint_constants.py").read_text(encoding="utf-8")
     lines = source.splitlines()
     found = []
@@ -209,19 +210,26 @@ def _constants() -> list[tuple[str, str]]:
                 continue
             top = node.lineno - 2
             first = None
+            block = []
             while top >= 0 and lines[top].startswith("#"):
                 first = lines[top]
+                block.append(lines[top])
                 top -= 1
-            found.append((name, first or ""))
+            markers = [line for line in block if MARKER.match(line)]
+            found.append((name, first or "", markers))
     return found
 
 
 def test_every_constant_is_tagged_fact_practice_or_derived() -> None:
     constants = _constants()
     assert len(constants) > 100
-    for name, marker in constants:
+    for name, marker, markers in constants:
         match = MARKER.match(marker)
         assert match, f"{name} has no FACT / PRACTICE / DERIVED marker"
+        assert len(markers) == 1, (
+            f"{name} mixes markers ({len(markers)}): a certified fact and a local choice are "
+            "separate constants"
+        )
         if match["file"]:
             path = ROOT / match["file"]
             assert path.is_file(), f"{name}: {match['file']} does not exist"
@@ -310,3 +318,179 @@ def test_readme_tables_equal_the_generator_output() -> None:
     import sat_blueprint_tables
 
     assert sat_blueprint_tables.main([]) == 0
+
+
+# -- the fixed paths, written out here and not derived (R3) -------------------------------------
+
+# The four ordered module tuples of a sitting and how many paths visit each module. These literals
+# are the contract; neither the generator nor the validator may be the source of them.
+WRITTEN_PATHS = {
+    "ll": ["r1", "r2-lower", "m1", "m2-lower"],
+    "lu": ["r1", "r2-lower", "m1", "m2-upper"],
+    "ul": ["r1", "r2-upper", "m1", "m2-lower"],
+    "uu": ["r1", "r2-upper", "m1", "m2-upper"],
+}
+WRITTEN_VISITS = {"r1": 4, "r2-lower": 2, "r2-upper": 2, "m1": 4, "m2-lower": 2, "m2-upper": 2}
+
+
+def test_the_four_ordered_module_tuples_and_their_coverage(forms: dict[str, dict]) -> None:
+    assert dict(K.PATH_TABLE) == {label: tuple(modules) for label, modules in WRITTEN_PATHS.items()}
+    assert K.MODULE_COVERAGE == WRITTEN_VISITS
+    for name, record in forms.items():
+        assert {p["id"]: p["modules"] for p in record["paths"]} == WRITTEN_PATHS, name
+        assert [p["id"] for p in record["paths"]] == list(WRITTEN_PATHS), "order ll, lu, ul, uu"
+        by_id = {m["id"]: m for m in record["modules"]}
+        covered: Counter[str] = Counter()
+        for modules in WRITTEN_PATHS.values():
+            for module in modules:
+                covered.update(slot["id"] for slot in by_id[module]["slots"])
+        assert len(covered) == 147, "the union of the four inventories"
+        assert sum(covered.values()) == 4 * 98
+        for module, visits in WRITTEN_VISITS.items():
+            assert {covered[s["id"]] for s in by_id[module]["slots"]} == {visits}, (name, module)
+
+
+@pytest.fixture
+def broken_derivation(monkeypatch: pytest.MonkeyPatch):
+    from apcy import sat_evidence
+
+    original = B.derive_paths
+
+    def substitute(plan: list[dict]) -> list[tuple[str, list[str]]]:
+        walked = original(plan)
+        return [*walked[:3], ("uu", list(walked[0][1]))]
+
+    monkeypatch.setattr(B, "derive_paths", substitute)
+    monkeypatch.setattr(sat_evidence, "derive_paths", substitute)
+    return substitute
+
+
+def test_a_derivation_that_repeats_a_path_cannot_agree_with_itself(broken_derivation) -> None:
+    """Generation, the validator and the evidence all share ``derive_paths``. A substitute that
+    repeats ``ll`` under ``uu`` used to pass every one of them; the written table catches it."""
+    from apcy import sat_evidence
+
+    record = B.build_form(1)
+    assert [p["modules"] for p in record["paths"]][3] == WRITTEN_PATHS["ll"], "the substitute ran"
+    found = B.check_form(record, stem="sat-1")
+    assert {"path enumeration", "path coverage"} <= {v.rule for v in found}
+    assert {v.where for v in found if v.rule == "path enumeration"} == {
+        "sat-1/plan",
+        "sat-1/paths",
+    }
+    evidence = sat_evidence.freeze_evidence(
+        record, date="2027-01-04", reviewer_model="synthetic-reviewer", report="reviews/sat/a.md"
+    )
+    assert "evidence paths" in {v.rule for v in sat_evidence.check_evidence(record, evidence)}
+
+
+# -- the batch rules in isolation (R4, R12) -----------------------------------------------------
+
+
+def rules_of(violations) -> set[str]:
+    return {v.rule for v in violations}
+
+
+def renamed(record: dict, name: str) -> dict:
+    text = B.dump_yaml(record).replace(f"{record['form']}-", f"{name}-")
+    return load_yaml_text(text.replace(f"form: {record['form']}", f"form: {name}"))
+
+
+def test_batch_totals_fail_on_a_dropped_slot_and_on_a_repeated_id(forms: dict[str, dict]) -> None:
+    short = {name: json.loads(json.dumps(record)) for name, record in forms.items()}
+    short["sat-3"]["modules"][0]["slots"].pop()
+    found = B.check_batch(short)
+    assert "batch totals" in rules_of(found)
+    assert any("734 slots" in v.measured for v in found)
+    repeated = {name: json.loads(json.dumps(record)) for name, record in forms.items()}
+    repeated["sat-3"]["modules"][0]["slots"][0]["id"] = "sat-1-r1-q01"
+    found = B.check_batch(repeated)
+    assert any(v.rule == "batch totals" and "unique ids" in v.measured for v in found)
+
+
+def test_form_parity_fails_when_module_mixes_differ(forms: dict[str, dict]) -> None:
+    other = {name: json.loads(json.dumps(record)) for name, record in forms.items()}
+    other["sat-4"]["modules"][3]["mix"] = [8, 7, 7]
+    found = B.check_batch(other)
+    assert rules_of(found) == {"form parity"}
+    assert [v.where for v in found] == ["sat-4"]
+
+
+def test_routing_coverage_fails_when_a_skill_leaves_the_stage_one_modules(
+    forms: dict[str, dict],
+) -> None:
+    other = {name: json.loads(json.dumps(record)) for name, record in forms.items()}
+    for name in ("sat-1", "sat-2", "sat-3", "sat-4"):
+        for slot in other[name]["modules"][0]["slots"]:
+            if slot["skill"] == "RW-E-01":
+                slot["skill"] = "RW-E-02"
+    found = B.check_batch(other)
+    assert "routing coverage" in rules_of(found)
+    assert {v.where for v in found if v.rule == "routing coverage"} == {"RW-E-01"}
+
+
+def test_the_form_signature_ignores_the_order_of_the_module_list(forms: dict[str, dict]) -> None:
+    """A copy of a form with its first two module records swapped is still the same form."""
+    copy = renamed(forms["sat-1"], "sat-3")
+    copy["modules"][0], copy["modules"][1] = copy["modules"][1], copy["modules"][0]
+    found = B.check_batch({**forms, "sat-3": copy})
+    assert any(v.rule == "form distinct" and v.where == "sat-1, sat-3" for v in found)
+    assert not any(v.rule == "form distinct" and "same pretest" in v.measured for v in found)
+
+
+def test_the_module_list_must_be_in_contract_order(forms: dict[str, dict]) -> None:
+    record = json.loads(json.dumps(forms["sat-1"]))
+    record["modules"][0], record["modules"][1] = record["modules"][1], record["modules"][0]
+    found = B.check_form(record, stem="sat-1")
+    assert rules_of(found) == {"module use"}
+    assert found[0].where == "sat-1/modules"
+
+
+# -- a module id that disagrees with its declared section (R5) ----------------------------------
+
+
+def test_swapped_module_ids_are_reported_and_never_crash(forms: dict[str, dict]) -> None:
+    ids = list(K.MODULE_IDS)
+    for first in ids:
+        for second in ids:
+            if first >= second:
+                continue
+            record = json.loads(json.dumps(forms["sat-1"]))
+            by_id = {m["id"]: m for m in record["modules"]}
+            by_id[first]["id"], by_id[second]["id"] = second, first
+            found = B.check_form(record, stem="sat-1")  # a KeyError here was the defect
+            assert found, (first, second)
+            if K.MODULE_SECTION[first] != K.MODULE_SECTION[second]:
+                assert "module shape" in rules_of(found), (first, second)
+                assert {v.where for v in found if v.rule == "module shape"} >= {
+                    f"sat-1/{first}",
+                    f"sat-1/{second}",
+                }
+
+
+# -- the one SPR pretest (R2) -------------------------------------------------------------------
+
+
+def test_the_spr_pretest_must_be_in_m1_and_nowhere_else(forms: dict[str, dict]) -> None:
+    record = json.loads(json.dumps(forms["sat-1"]))
+    by_id = {m["id"]: m["slots"] for m in record["modules"]}
+    # Every count the old rules checked stays the same: pretests per module, per domain and per
+    # path, SPR per module and per path.
+    by_id["m1"][17]["pretest"], by_id["m1"][15]["pretest"] = False, True
+    for module in ("m2-lower", "m2-upper"):
+        by_id[module][12]["pretest"], by_id[module][17]["pretest"] = False, True
+    found = B.check_form(record, stem="sat-1")
+    assert rules_of(found) == {"SPR pretest"}
+    assert {v.where for v in found} == {"sat-1/m1", "sat-1/m2-lower", "sat-1/m2-upper"}
+    spr_pretests = {
+        m: sum(1 for s in by_id[m] if s["format"] == "spr" and s["pretest"]) for m in by_id
+    }
+    assert spr_pretests["m1"] == 0 and spr_pretests["m2-lower"] == spr_pretests["m2-upper"] == 1
+
+
+def test_the_constants_name_their_facts_apart_from_the_local_allocation() -> None:
+    assert K.MATH_CHOICE_SHARE_PERCENT == 75
+    assert K.PATH_SPR_PRESENTED * 4 == K.PATH_MATH_PRESENTED  # the local 25% allocation
+    assert K.RW_CERTIFIED_STIMULI == ("text", "paired-text")
+    assert set(K.RW_CERTIFIED_STIMULI) < set(K.RW_STIMULUS_KINDS)
+    assert K.SPR_PRETEST_PER_MODULE == {"m1": 1, "m2-lower": 0, "m2-upper": 0}

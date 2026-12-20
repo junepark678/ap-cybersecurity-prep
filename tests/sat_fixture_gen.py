@@ -7,7 +7,9 @@ output and requires every fixture to fail exactly as named.
 Each case lists its primary expectations by hand: the rule and location the mutation is meant to
 break. The other rules a mutation unavoidably trips are recorded from the validator's output (one
 location per rule) and are then frozen, so a later change in what a fixture reports shows up as a
-test failure.
+test failure. Every path-level diagnostic (``<form>/path <id>``) is recorded at every path it
+names, not only the first: a module of the second stage sits on two paths, and a fixture that
+named one of them would still pass with the diagnostics of the other removed.
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ import sys
 from typing import Any
 
 from apcy import sat_blueprint as B
+from apcy import sat_evidence as E
 from apcy import sat_fixtures as F
 
 OUT = F.FIXTURE_DIR
@@ -82,6 +85,9 @@ ORPHAN = {
 }
 
 P = tuple[str, str]  # (rule, where)
+
+# The slot hash of q01 in the earlier revision, which the history bases' current round must not use.
+EARLIER_SLOT_HASH = E.slot_rows(FORM)[0]["slot_hash"]
 
 # name -> (description, edits, primary expectations)
 BLUEPRINT_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
@@ -432,6 +438,55 @@ BLUEPRINT_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
     ),
 }
 
+BLUEPRINT_CASES.update(
+    {
+        "spr-pretest-misplaced": (
+            "The sole SPR pretest moves from m1 q18 to the choice slot q16 of the same domain, and "
+            "in both m2 alternatives the pretest at q13 moves onto the SPR slot q18; every count "
+            "and domain tally is unchanged.",
+            [
+                replace(f"{slot('m1', 18)}/pretest", False),
+                replace(f"{slot('m1', 16)}/pretest", True),
+            ]
+            + [
+                replace(f"{slot(m, p)}/pretest", flag)
+                for m in ("m2-lower", "m2-upper")
+                for p, flag in ((13, False), (18, True))
+            ],
+            [("SPR pretest", "sat-1/m1"), ("SPR pretest", "sat-1/m2-lower")],
+        ),
+        "paths-repeat-a-tuple": (
+            "paths[3] (uu) repeats the modules of paths[0] (ll).",
+            [replace("/paths/3/modules", FORM["paths"][0]["modules"])],
+            [("path enumeration", "sat-1/paths"), ("path coverage", "sat-1/paths")],
+        ),
+        "module-id-swap": (
+            "The ids r1 and m1 are swapped between the two stage-1 modules, so each module holds "
+            "the other section's slots.",
+            [replace(f"/modules/{mod('r1')}/id", "m1"), replace(f"/modules/{mod('m1')}/id", "r1")],
+            [("module shape", "sat-1/r1"), ("module shape", "sat-1/m1")],
+        ),
+        "module-list-order": (
+            "The first two module records are listed in the other order.",
+            [
+                {
+                    "op": "replace",
+                    "path": "/modules/0",
+                    "from_form": "sat-1",
+                    "from_path": "/modules/1",
+                },
+                {
+                    "op": "replace",
+                    "path": "/modules/1",
+                    "from_form": "sat-1",
+                    "from_path": "/modules/0",
+                },
+            ],
+            [("module use", "sat-1/modules")],
+        ),
+    }
+)
+
 EVIDENCE_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
     "evidence-stale-slot-hash": (
         "A slot row carries a hash of an older slot.",
@@ -478,9 +533,62 @@ EVIDENCE_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
         [add("/rounds/0/waived", True)],
         [("schema", "sat-1/evidence rounds[0]")],
     ),
+    "evidence-finding-unknown-item": (
+        "A finding about an item that no slot reserves.",
+        [
+            add(
+                "/rounds/0/findings/-",
+                {
+                    "id": "F-9",
+                    "item": "sat-1-r1-q99",
+                    "criterion": "plan",
+                    "summary": "Names a reservation that does not exist.",
+                    "status": "open",
+                },
+            )
+        ],
+        [("finding reference", "sat-1/evidence round 1/F-9")],
+    ),
+}
+
+# Evidence over two revisions: round 1 of the earlier blueprint and round 2 of the current one, with
+# one open finding F-1 in both. The unedited base is valid.
+HISTORY_EVIDENCE_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
+    "evidence-dropped-open-finding": (
+        "Round 2 no longer lists F-1, which round 1 left open.",
+        [remove("/rounds/1/findings/0")],
+        [("finding carry", "sat-1/evidence round 2/F-1")],
+    ),
+    "evidence-reopened-finding": (
+        "F-1 is fixed in round 1 and open again in round 2.",
+        [replace("/rounds/0/findings/0/status", "fixed")],
+        [("finding carry", "sat-1/evidence round 2/F-1")],
+    ),
+}
+HISTORY_CHECKS_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
+    "checks-dropped-open-finding": (
+        "Round 2 no longer lists F-1, which round 1 left open.",
+        [remove("/rounds/1/findings/0")],
+        [("finding carry", "sat-1/checks round 2/F-1")],
+    ),
+    "checks-history-stale-current-round": (
+        "The current round carries the slot hash of the earlier revision.",
+        [replace("/rounds/1/covered_items/0/slot_hash", EARLIER_SLOT_HASH)],
+        [("checks join", "sat-1/checks round 2/sat-1-r1-q01")],
+    ),
 }
 
 CHECKS_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
+    "checks-arbitrary-blueprint-hash": (
+        "The round names a digest that is not the blueprint's.",
+        [replace("/rounds/0/blueprint_hash", HEX)],
+        [("checks join", "sat-1/checks round 1")],
+    ),
+    "checks-wrong-revision": (
+        "The round is for another revision than the blueprint's.",
+        [replace("/rounds/0/revision", 2)],
+        [("checks join", "sat-1/checks round 1")],
+    ),
     "checks-unknown-item": (
         "A covered row names an item the blueprint does not reserve.",
         [replace("/rounds/0/covered_items/0/id", "sat-1-r1-q99")],
@@ -529,6 +637,47 @@ SCREEN_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
     ),
 }
 
+_S = F.synthetic_screen()["rounds"][0]
+_IDS = [row["id"] for row in _S["items"]]
+_HASH = [row["hash"] for row in _S["items"]]
+_ROW = "/rounds/0/adjudications"
+_AT = "reviews/sat/batch/screen round 1"
+SCREEN_CASES.update(
+    {
+        "screen-one-item-similarity": (
+            "A prompt-similarity row names one item; the rule compares two.",
+            [replace(f"{_ROW}/0/items", [_IDS[0]]), replace(f"{_ROW}/0/hashes", [_HASH[0]])],
+            [("screen integrity", f"{_AT}/sat-d-0001")],
+        ),
+        "screen-repeated-item": (
+            "A similarity row names the same item twice.",
+            [
+                replace(f"{_ROW}/0/items", [_IDS[0], _IDS[0]]),
+                replace(f"{_ROW}/0/hashes", [_HASH[0], _HASH[0]]),
+            ],
+            [("screen integrity", f"{_AT}/sat-d-0001")],
+        ),
+        "screen-internal-clue-pair": (
+            "An internal-clue row names two items; an internal clue is about one.",
+            [replace(f"{_ROW}/0/rule", "internal-clue"), replace(f"{_ROW}/0/score_ppm", None)],
+            [("screen integrity", f"{_AT}/sat-d-0001")],
+        ),
+        "screen-unrelated-predecessor": (
+            "The closing row is about other items than the row it supersedes.",
+            [
+                replace(f"{_ROW}/1/items", [_IDS[1], _IDS[2]]),
+                replace(f"{_ROW}/1/hashes", [_HASH[1], _HASH[2]]),
+            ],
+            [("screen integrity", f"{_AT}/sat-d-0002")],
+        ),
+        "screen-other-rule-predecessor": (
+            "The closing row is about another rule than the row it supersedes.",
+            [replace(f"{_ROW}/1/rule", "stimulus-similarity")],
+            [("screen integrity", f"{_AT}/sat-d-0002")],
+        ),
+    }
+)
+
 BATCH_CASE = (
     "batch-duplicate-form",
     "Form sat-2 carries the modules of sat-1 under renamed ids.",
@@ -536,39 +685,54 @@ BATCH_CASE = (
     [{"op": "replace", "path": "/modules", "from_form": "sat-1"}],
     [("form distinct", "sat-1, sat-2")],
 )
+SWAPPED_BATCH_CASE = (
+    "batch-swapped-modules",
+    "Form sat-2 is sat-1 under renamed ids with its first two module records swapped, so a "
+    "comparison that follows the list order sees a different form.",
+    {"base": "sat-2", "batch": ["sat-1"]},
+    [
+        {"op": "replace", "path": "/modules", "from_form": "sat-1"},
+        {"op": "replace", "path": "/modules/0", "from_form": "sat-1", "from_path": "/modules/1"},
+        {"op": "replace", "path": "/modules/1", "from_form": "sat-1", "from_path": "/modules/0"},
+    ],
+    [("form distinct", "sat-1, sat-2"), ("module use", "sat-2/modules")],
+)
 
 
 def cases() -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
-    for target, table in (
-        ("blueprint", BLUEPRINT_CASES),
-        ("evidence", EVIDENCE_CASES),
-        ("checks", CHECKS_CASES),
-        ("screen", SCREEN_CASES),
+    for target, history, table in (
+        ("blueprint", False, BLUEPRINT_CASES),
+        ("evidence", False, EVIDENCE_CASES),
+        ("evidence", True, HISTORY_EVIDENCE_CASES),
+        ("checks", False, CHECKS_CASES),
+        ("checks", True, HISTORY_CHECKS_CASES),
+        ("screen", False, SCREEN_CASES),
     ):
         for name, (description, edits, primary) in table.items():
-            out.append(
-                {
-                    "name": name,
-                    "base": "sat-1",
-                    "target": target,
-                    "description": description,
-                    "edits": edits,
-                    "primary": primary,
-                }
-            )
-    name, description, extra, edits, primary = BATCH_CASE
-    out.append(
-        {
-            "name": name,
-            "base": extra["base"],
-            "batch": extra["batch"],
-            "target": "blueprint",
-            "description": description,
-            "edits": edits,
-            "primary": primary,
-        }
-    )
+            case = {
+                "name": name,
+                "base": "sat-1",
+                "target": target,
+                "description": description,
+                "edits": edits,
+                "primary": primary,
+            }
+            if history:
+                case["history"] = True
+            out.append(case)
+    for name, description, extra, edits, primary in (BATCH_CASE, SWAPPED_BATCH_CASE):
+        out.append(
+            {
+                "name": name,
+                "base": extra["base"],
+                "batch": extra["batch"],
+                "target": "blueprint",
+                "description": description,
+                "edits": edits,
+                "primary": primary,
+            }
+        )
     return out
 
 
@@ -579,6 +743,8 @@ def build(case: dict[str, Any]) -> tuple[dict[str, Any], list[Any]]:
         fixture["target"] = case["target"]
     if "batch" in case:
         fixture["batch"] = case["batch"]
+    if case.get("history"):
+        fixture["history"] = True
     fixture["description"] = case["description"]
     fixture["edits"] = case["edits"]
     fixture["expect"] = []
@@ -589,6 +755,11 @@ def build(case: dict[str, Any]) -> tuple[dict[str, Any], list[Any]]:
         if rule not in named:
             first = next(v for v in violations if v.rule == rule)
             expect.append({"rule": rule, "where": first.where})
+    listed = {(entry["rule"], entry["where"]) for entry in expect}
+    for v in violations:  # every path a diagnostic names, not only the first
+        if "/path " in v.where and (v.rule, v.where) not in listed:
+            expect.append({"rule": v.rule, "where": v.where})
+            listed.add((v.rule, v.where))
     fixture["expect"] = expect
     return fixture, violations
 
@@ -599,6 +770,8 @@ def render(fixture: dict[str, Any]) -> str:
         lines.append(f"target: {fixture['target']}")
     if "batch" in fixture:
         lines.append(f"batch: {B._flow(fixture['batch'])}")
+    if fixture.get("history"):
+        lines.append("history: true")
     lines.append(f"description: {B._scalar(fixture['description'])}")
     lines.append("edits:")
     lines += [f"  - {B._flow(edit)}" for edit in fixture["edits"]]

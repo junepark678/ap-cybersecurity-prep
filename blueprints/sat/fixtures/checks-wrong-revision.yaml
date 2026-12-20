@@ -1,0 +1,7 @@
+base: sat-1
+target: checks
+description: "The round is for another revision than the blueprint's."
+edits:
+  - {op: replace, path: "/rounds/0/revision", value: 2}
+expect:
+  - {rule: "checks join", where: "sat-1/checks round 1"}

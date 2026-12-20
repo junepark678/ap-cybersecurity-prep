@@ -7,3 +7,4 @@ expect:
   - {rule: "alternative match", where: sat-1/r2-upper}
   - {rule: "totals record", where: sat-1/totals}
   - {rule: "path count", where: "sat-1/path ul"}
+  - {rule: "path count", where: "sat-1/path uu"}

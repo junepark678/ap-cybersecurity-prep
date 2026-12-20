@@ -6,3 +6,6 @@ expect:
   - {rule: taxonomy, where: sat-1/r1/q01}
   - {rule: "module domain", where: sat-1/r1}
   - {rule: "path domain", where: "sat-1/path ll"}
+  - {rule: "path domain", where: "sat-1/path lu"}
+  - {rule: "path domain", where: "sat-1/path ul"}
+  - {rule: "path domain", where: "sat-1/path uu"}

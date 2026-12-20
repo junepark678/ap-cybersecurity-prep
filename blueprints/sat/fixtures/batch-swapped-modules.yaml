@@ -1,0 +1,10 @@
+base: sat-2
+batch: [sat-1]
+description: "Form sat-2 is sat-1 under renamed ids with its first two module records swapped, so a comparison that follows the list order sees a different form."
+edits:
+  - {op: replace, path: "/modules", from_form: sat-1}
+  - {op: replace, path: "/modules/0", from_form: sat-1, from_path: "/modules/1"}
+  - {op: replace, path: "/modules/1", from_form: sat-1, from_path: "/modules/0"}
+expect:
+  - {rule: "form distinct", where: "sat-1, sat-2"}
+  - {rule: "module use", where: sat-2/modules}

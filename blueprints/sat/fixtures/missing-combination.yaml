@@ -4,3 +4,4 @@ edits:
   - {op: replace, path: "/paths/1/modules", value: [r1, r2-lower, m1, m2-lower]}
 expect:
   - {rule: "path enumeration", where: sat-1/paths}
+  - {rule: "path coverage", where: sat-1/m2-lower}

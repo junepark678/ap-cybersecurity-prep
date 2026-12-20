@@ -8,3 +8,9 @@ expect:
   - {rule: "totals record", where: sat-1/totals}
   - {rule: "path count", where: "sat-1/path ll"}
   - {rule: "path domain", where: "sat-1/path ll"}
+  - {rule: "path count", where: "sat-1/path lu"}
+  - {rule: "path count", where: "sat-1/path ul"}
+  - {rule: "path count", where: "sat-1/path uu"}
+  - {rule: "path domain", where: "sat-1/path lu"}
+  - {rule: "path domain", where: "sat-1/path ul"}
+  - {rule: "path domain", where: "sat-1/path uu"}

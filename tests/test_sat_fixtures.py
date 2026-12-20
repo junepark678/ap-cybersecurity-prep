@@ -12,11 +12,14 @@ from apcy import sat_fixtures as F
 FILES = F.fixture_files()
 ROOT = Path(__file__).resolve().parents[1]
 
-# Rules that no mutation record can express: they need a file, a name or a missing file. They
-# are exercised in tests/test_sat_cli.py.
+# Rules that no mutation record can express: they need a file, a name, a missing file or several
+# forms that each pass alone. Each is exercised by a negative test in tests/test_sat_cli.py (and the
+# batch rules in isolation, with `check_batch`, in tests/test_sat_blueprint.py);
+# test_exempt_rules_are_named_in_a_negative_test keeps that list honest.
 TESTED_ELSEWHERE = {
     "load",
     "form ids",
+    "evidence files",
     "batch totals",
     "form parity",
     "routing coverage",
@@ -43,6 +46,25 @@ def test_fixture_fails_exactly_as_named(path: Path) -> None:
     assert F.evaluate(fixture, violations) == [], "\n".join(str(v) for v in violations)
 
 
+def test_exempt_rules_are_named_in_a_negative_test() -> None:
+    sources = "".join(
+        (ROOT / "tests" / name).read_text(encoding="utf-8")
+        for name in ("test_sat_cli.py", "test_sat_blueprint.py")
+    )
+    for rule in sorted(TESTED_ELSEWHERE):
+        assert f'"{rule}"' in sources, f"no negative test names the rule {rule!r}"
+
+
+@pytest.mark.parametrize("path", FILES, ids=[p.stem for p in FILES])
+def test_path_diagnostics_are_named_at_every_path_they_report(path: Path) -> None:
+    """A module of the second stage is on two paths; naming one would let the other go quiet."""
+    fixture = F.load_fixture(path)
+    named = {(entry["rule"], entry["where"]) for entry in fixture["expect"]}
+    for violation in F.run_fixture(fixture):
+        if "/path " in violation.where:
+            assert (violation.rule, violation.where) in named, str(violation)
+
+
 def test_no_fixture_fails_on_generic_digest_drift() -> None:
     """There is no digest rule: every rule a fixture trips is a semantic or schema rule."""
     assert not [rule for rule in B.RULE_ORDER if "digest" in rule or "drift" in rule]
@@ -64,6 +86,22 @@ def test_every_validator_rule_has_a_rejection_fixture() -> None:
 def test_the_named_fixtures_of_the_issue_exist() -> None:
     names = {path.stem for path in FILES}
     for required in (
+        "spr-pretest-misplaced",
+        "paths-repeat-a-tuple",
+        "module-id-swap",
+        "module-list-order",
+        "batch-swapped-modules",
+        "checks-arbitrary-blueprint-hash",
+        "checks-wrong-revision",
+        "checks-dropped-open-finding",
+        "evidence-dropped-open-finding",
+        "evidence-reopened-finding",
+        "evidence-finding-unknown-item",
+        "screen-one-item-similarity",
+        "screen-repeated-item",
+        "screen-internal-clue-pair",
+        "screen-unrelated-predecessor",
+        "screen-other-rule-predecessor",
         "missing-alternative-key-rw",
         "missing-alternative-module-rw",
         "scoring-tags-count",

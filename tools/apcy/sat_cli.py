@@ -12,6 +12,7 @@ from pathlib import Path
 
 from apcy import sat_blueprint as B
 from apcy import sat_blueprint_constants as K
+from apcy.blueprint import schema_violations
 from apcy.rulelib import Violation
 from apcy.sat_conform import SUBJECTS, conform, load_authored
 from apcy.sat_evidence import check_checks, check_evidence, check_screen
@@ -37,8 +38,38 @@ def _parse(parser: argparse.ArgumentParser, argv: list[str]) -> argparse.Namespa
         return stop.code if isinstance(stop.code, int) else 2
 
 
-def _check_reviews(root: Path, forms: dict[str, dict]) -> list[Violation]:
+def _check_reviews(
+    root: Path, forms: dict[str, dict], *, require_freeze: bool = False
+) -> list[Violation]:
+    """Check the evidence files found under `root`.
+
+    An empty directory is not evidence. With `require_freeze` (the gate of the freeze PR) every
+    form must have ``blueprint.yaml`` and ``checks.yaml`` and the batch must have ``screen.yaml``;
+    a missing file is a violation whether or not its form passed the blueprint check.
+    """
     found: list[Violation] = []
+    if require_freeze:
+        for number in range(1, K.FORMS + 1):
+            for file in ("blueprint.yaml", "checks.yaml"):
+                path = root / f"sat-{number}" / file
+                if not path.is_file():
+                    found.append(
+                        Violation(
+                            "evidence files",
+                            f"sat-{number}/{path.stem}",
+                            f"{file} absent",
+                            f"{root.name}/sat-{number}/{file} for the freeze",
+                        )
+                    )
+        if not (root / "batch" / "screen.yaml").is_file():
+            found.append(
+                Violation(
+                    "evidence files",
+                    "batch/screen",
+                    "screen.yaml absent",
+                    f"{root.name}/batch/screen.yaml for the freeze",
+                )
+            )
     for name, record in sorted(forms.items()):
         for file, check in (("blueprint.yaml", check_evidence), ("checks.yaml", check_checks)):
             path = root / name / file
@@ -68,10 +99,18 @@ def check_command(argv: list[str]) -> int:
     parser.add_argument(
         "--reviews", help="reviews/sat directory: also check the evidence files found there"
     )
+    parser.add_argument(
+        "--require-freeze",
+        action="store_true",
+        help="with --reviews: require all five forms' evidence and the batch screen",
+    )
     parser.add_argument("--no-spec-pin", action="store_true", help="skip the specs/sat file test")
     arguments = _parse(parser, argv)
     if isinstance(arguments, int):
         return arguments
+    if arguments.require_freeze and not arguments.reviews:
+        print("apcy blueprint sat check: --require-freeze needs --reviews", file=sys.stderr)
+        return 2
     root = Path(arguments.root)
     if not root.is_dir():
         print(f"apcy blueprint sat check: {root} is not a directory", file=sys.stderr)
@@ -86,12 +125,11 @@ def check_command(argv: list[str]) -> int:
         for number in range(1, K.FORMS + 1):
             path = root / f"sat-{number}.yaml"
             if path.is_file():
-                try:
-                    forms[f"sat-{number}"] = load_yaml(path)
-                except LoadError:
-                    continue
+                data, load_problems = B.load_form(path)
+                if not load_problems:
+                    forms[f"sat-{number}"] = data
         clean = {n: r for n, r in forms.items() if not B.check_form(r, stem=n, spec_root=None)}
-        problems += _check_reviews(reviews, clean)
+        problems += _check_reviews(reviews, clean, require_freeze=arguments.require_freeze)
     return _report("apcy blueprint sat check", problems, f" ({read} form(s))")
 
 
@@ -128,6 +166,7 @@ def conform_command(argv: list[str]) -> int:
         return 2
     problems: list[Violation] = []
     count = 0
+    claimed: dict[str, str] = {}
     for name in arguments.items:
         path = Path(name)
         if not path.is_file():
@@ -135,9 +174,15 @@ def conform_command(argv: list[str]) -> int:
             return 2
         authored, errors = load_authored(path)
         problems += errors
-        if authored is None:
+        if errors:
             continue
-        form = authored.get("form") if isinstance(authored, dict) else None
+        # A parsed null (empty file, `null`, only comments) is not a load failure: the schema
+        # rejects it here, before any form can be looked up.
+        shape = schema_violations(Path(path.name), "sat-authored", authored)
+        if shape:
+            problems += shape
+            continue
+        form = authored["form"]
         blueprint = root / f"{form}.yaml"
         if not isinstance(form, str) or not blueprint.is_file():
             problems.append(
@@ -159,6 +204,7 @@ def conform_command(argv: list[str]) -> int:
             complete=arguments.complete,
             subject=arguments.subject,
             label=path.name,
+            claimed=claimed,
         )
         for notice in notices:
             print(f"notice: {notice}")

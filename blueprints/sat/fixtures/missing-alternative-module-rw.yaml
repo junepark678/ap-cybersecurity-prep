@@ -7,5 +7,9 @@ expect:
   - {rule: "module use", where: sat-1/modules}
   - {rule: "path count", where: "sat-1/path ul"}
   - {rule: "totals record", where: sat-1/totals}
+  - {rule: "path coverage", where: sat-1/paths}
   - {rule: "path domain", where: "sat-1/path ul"}
   - {rule: "path equality", where: "sat-1/path ul"}
+  - {rule: "path count", where: "sat-1/path uu"}
+  - {rule: "path domain", where: "sat-1/path uu"}
+  - {rule: "path equality", where: "sat-1/path uu"}

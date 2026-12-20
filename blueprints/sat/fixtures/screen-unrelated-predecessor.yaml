@@ -1,0 +1,8 @@
+base: sat-1
+target: screen
+description: "The closing row is about other items than the row it supersedes."
+edits:
+  - {op: replace, path: "/rounds/0/adjudications/1/items", value: [sat-1-r1-q02, sat-2-r1-q01]}
+  - {op: replace, path: "/rounds/0/adjudications/1/hashes", value: ["58878f2bf115973bcac3a5838b87a5718609c4f5f88b13d2119fdc4b2d29ce08", "0354da6445d7a6f2df00c95ef51a265f9f27169aa02e81ff84213ca6e0e728b1"]}
+expect:
+  - {rule: "screen integrity", where: "reviews/sat/batch/screen round 1/sat-d-0002"}

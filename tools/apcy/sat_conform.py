@@ -35,8 +35,15 @@ def conform(
     complete: bool = False,
     subject: str | None = None,
     label: str = "authored",
+    claimed: dict[str, str] | None = None,
 ) -> tuple[list[Violation], list[str]]:
-    """Violations and notices of an authored record against a checked blueprint record."""
+    """Violations and notices of an authored record against a checked blueprint record.
+
+    `claimed` maps an item id to the label of the record that first authored it. The command line
+    passes one mapping for a whole invocation, so an id authored again in a later file (the same
+    complete record given twice, or two files that overlap) is rejected, not just a repeat inside
+    one file.
+    """
     problems = schema_violations(Path(label), "sat-authored", authored)
     if problems:
         return sort_violations(problems), []
@@ -48,11 +55,13 @@ def conform(
         slot["id"]: (module, slot) for module in record["modules"] for slot in module["slots"]
     }
     seen: set[str] = set()
+    elsewhere = claimed if claimed is not None else {}
     for item in authored["items"]:
         name = item["id"]
-        if name in seen:
+        if name in seen or name in elsewhere:
+            where = "" if name in seen else f"first in {elsewhere[name]}"
             found.append(
-                Violation("conform id", name, "authored twice", "one item per reservation")
+                Violation("conform id", name, "authored twice", "one item per reservation", where)
             )
             continue
         seen.add(name)
@@ -66,6 +75,8 @@ def conform(
         for name, (module, _slot) in reserved.items()
         if subject is None or module["section"] == subject
     ]
+    if claimed is not None:
+        claimed.update({name: label for name in seen})
     missing = [name for name in wanted if name not in seen]
     if complete:
         if missing:

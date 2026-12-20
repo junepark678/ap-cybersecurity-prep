@@ -5,6 +5,7 @@ A fixture is a strict-YAML mutation record under blueprints/sat/fixtures/::
     base: sat-1                     # a generated form (or, for evidence, the form it belongs to)
     target: blueprint               # blueprint (default) | evidence | checks | screen
     batch: [sat-1]                  # optional: other forms generated and checked together
+    history: true                   # optional (evidence, checks): a two-revision history base
     description: one line
     edits:                          # JSON Pointer paths, zero-based list indexes
       - {op: replace, path: /plan/1/scorable, value: 24}
@@ -23,12 +24,15 @@ from pathlib import Path
 from typing import Any
 
 from apcy import sat_blueprint as B
+from apcy.package import sha256_hex
 from apcy.rulelib import Violation
 from apcy.sat_evidence import (
+    blueprint_hash,
     check_checks,
     check_evidence,
     check_screen,
     freeze_evidence,
+    freeze_round,
     inventory_hash,
     slot_rows,
 )
@@ -37,9 +41,12 @@ from apcy.yamlio import load_yaml
 FIXTURE_DIR = B.REPO / "blueprints" / "sat" / "fixtures"
 TARGETS = ("blueprint", "evidence", "checks", "screen")
 OPS = ("add", "replace", "remove")
-KEYS = {"base", "target", "batch", "description", "edits", "expect"}
+KEYS = {"base", "target", "batch", "history", "description", "edits", "expect"}
 EVIDENCE_DATE = "2027-01-04"
-HEX = "0123456789abcdef" * 4
+HEX = (
+    "0123456789abcdef" * 4
+)  # a well-formed digest that is no real hash: used only as a stale value
+LATER_DATE = "2027-01-05"
 
 
 class FixtureError(Exception):
@@ -88,8 +95,9 @@ def apply_edits(document: Any, edits: list[dict[str, Any]]) -> Any:
                 value = copy.deepcopy(edit["value"]) if "value" in edit else None
                 if "from_form" in edit:
                     donor = B.build_form(int(edit["from_form"].rsplit("-", 1)[1]))
+                    source = _parts(edit["from_path"]) if "from_path" in edit else parts
                     value = _rename(
-                        _walk(donor, parts), edit["from_form"] + "-", result["form"] + "-"
+                        _walk(donor, source), edit["from_form"] + "-", result["form"] + "-"
                     )
             if isinstance(parent, list):
                 if op == "add":
@@ -129,53 +137,105 @@ def fixture_files(directory: Path = FIXTURE_DIR) -> list[Path]:
     return sorted(directory.glob("*.yaml"))
 
 
-def synthetic_checks(record: dict[str, Any]) -> dict[str, Any]:
-    """A valid draft-stage record covering one item, for the join rules."""
+def synthetic_digest(name: str) -> str:
+    """A genuine SHA-256 digest of a synthetic stand-in for authored content."""
+    return sha256_hex({"synthetic": name})
+
+
+def synthetic_round(
+    record: dict[str, Any],
+    date: str = EVIDENCE_DATE,
+    findings: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """One valid draft-stage round of `record`: its real revision and digest, one covered item."""
     row = slot_rows(record)[0]
     return {
-        "schema_version": 1,
-        "form": record["form"],
-        "rounds": [
+        "revision": record["blueprint_version"],
+        "blueprint_hash": blueprint_hash(record),
+        "date": date,
+        "reviewer_model": "synthetic-reviewer",
+        "report": "reviews/sat/synthetic-checks.md",
+        "covered_items": [
             {
-                "revision": record["blueprint_version"],
-                "blueprint_hash": HEX,
-                "date": EVIDENCE_DATE,
-                "reviewer_model": "synthetic-reviewer",
-                "report": "reviews/sat/synthetic-checks.md",
-                "covered_items": [
-                    {
-                        "id": row["id"],
-                        "hash": HEX,
-                        "full_solve": True,
-                        "slot_hash": row["slot_hash"],
-                        "author": "synthetic-author",
-                        "provenance": "original",
-                        "fingerprint": {
-                            "task_shape": "synthetic-shape",
-                            "concept": "synthetic-concept",
-                            "evidence_kind": "synthetic-evidence",
-                            "direction": "forward",
-                        },
-                        "blind_result_ref": "reviews/sat/synthetic-blind.md",
-                        "elapsed_seconds": 40,
-                        "review_band": "easy",
-                        "answer_ok": True,
-                        "rationale_ok": True,
-                        "independence_ok": True,
-                        "accessibility_ok": True,
-                        "clue_ok": True,
-                    }
-                ],
-                "findings": [],
+                "id": row["id"],
+                "hash": synthetic_digest(row["id"]),
+                "full_solve": True,
+                "slot_hash": row["slot_hash"],
+                "author": "synthetic-author",
+                "provenance": "original",
+                "fingerprint": {
+                    "task_shape": "synthetic-shape",
+                    "concept": "synthetic-concept",
+                    "evidence_kind": "synthetic-evidence",
+                    "direction": "forward",
+                },
+                "blind_result_ref": "reviews/sat/synthetic-blind.md",
+                "elapsed_seconds": 40,
+                "review_band": "easy",
+                "answer_ok": True,
+                "rationale_ok": True,
+                "independence_ok": True,
+                "accessibility_ok": True,
+                "clue_ok": True,
             }
         ],
+        "findings": findings or [],
     }
+
+
+def synthetic_checks(record: dict[str, Any]) -> dict[str, Any]:
+    """A valid draft-stage record covering one item, for the join rules."""
+    return {"schema_version": 1, "form": record["form"], "rounds": [synthetic_round(record)]}
+
+
+def revised(record: dict[str, Any]) -> dict[str, Any]:
+    """The same blueprint one revision later, with one slot changed so its hashes differ."""
+    later = copy.deepcopy(record)
+    later["blueprint_version"] = record["blueprint_version"] + 1
+    later["modules"][0]["slots"][1]["seconds"] += 5
+    return later
+
+
+def open_finding(record: dict[str, Any], criterion: str) -> dict[str, Any]:
+    return {
+        "id": "F-1",
+        "item": f"{record['form']}-r1-q01",
+        "criterion": criterion,
+        "summary": "Synthetic open finding, to be carried until it is closed.",
+        "status": "open",
+    }
+
+
+def synthetic_evidence_history(record: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """(the later blueprint, freeze evidence with two rounds) with one open finding carried."""
+    later = revised(record)
+    first = freeze_round(
+        record, date=EVIDENCE_DATE, reviewer_model="synthetic-reviewer", report="reviews/sat/a.md"
+    )
+    second = freeze_round(
+        later, date=LATER_DATE, reviewer_model="synthetic-reviewer", report="reviews/sat/b.md"
+    )
+    first["findings"] = [open_finding(record, "plan")]
+    second["findings"] = [open_finding(record, "plan")]
+    evidence = {"schema_version": 1, "form": record["form"], "rounds": [first, second]}
+    return later, evidence
+
+
+def synthetic_checks_history(record: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """(the later blueprint, draft checks with two rounds) with one open finding carried."""
+    later = revised(record)
+    first = synthetic_round(record, findings=[open_finding(record, "1")])
+    second = synthetic_round(later, LATER_DATE, findings=[open_finding(record, "1")])
+    return later, {"schema_version": 1, "form": record["form"], "rounds": [first, second]}
+
+
+SCREEN_IDS = ("sat-1-r1-q01", "sat-1-r1-q02", "sat-2-r1-q01")
 
 
 def synthetic_screen() -> dict[str, Any]:
     """A valid screening ledger over three items with one open and one closed row."""
-    ids = ["sat-1-r1-q01", "sat-1-r1-q02", "sat-2-r1-q01"]
-    hashes = ["a" * 64, "b" * 64, "c" * 64]
+    ids = list(SCREEN_IDS)
+    hashes = [synthetic_digest(name) for name in ids]
     items = [{"id": name, "hash": digest} for name, digest in zip(ids, hashes, strict=True)]
     return {
         "schema_version": 1,
@@ -239,7 +299,11 @@ def run_fixture(fixture: dict[str, Any]) -> list[Violation]:
                 forms[other] = B.build_form(int(other.rsplit("-", 1)[1]))
             found = [*found, *B.check_batch(forms, expected=len(forms))]
         return B.sort_violations(found)
+    history = bool(fixture.get("history"))
     if target == "evidence":
+        if history:
+            later, evidence = synthetic_evidence_history(record)
+            return check_evidence(later, apply_edits(evidence, fixture["edits"]))
         evidence = freeze_evidence(
             record,
             date=EVIDENCE_DATE,
@@ -248,6 +312,9 @@ def run_fixture(fixture: dict[str, Any]) -> list[Violation]:
         )
         return check_evidence(record, apply_edits(evidence, fixture["edits"]))
     if target == "checks":
+        if history:
+            later, checks = synthetic_checks_history(record)
+            return check_checks(later, apply_edits(checks, fixture["edits"]))
         return check_checks(record, apply_edits(synthetic_checks(record), fixture["edits"]))
     return check_screen(apply_edits(synthetic_screen(), fixture["edits"]))
 

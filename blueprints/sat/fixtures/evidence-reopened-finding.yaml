@@ -1,0 +1,8 @@
+base: sat-1
+target: evidence
+history: true
+description: "F-1 is fixed in round 1 and open again in round 2."
+edits:
+  - {op: replace, path: "/rounds/0/findings/0/status", value: fixed}
+expect:
+  - {rule: "finding carry", where: "sat-1/evidence round 2/F-1"}

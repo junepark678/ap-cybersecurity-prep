@@ -8,6 +8,10 @@ expect:
   - {rule: "path count", where: "sat-1/path ll"}
   - {rule: "mix record", where: sat-1/m2-lower}
   - {rule: "totals record", where: sat-1/totals}
+  - {rule: "path coverage", where: sat-1/paths}
   - {rule: "module domain", where: sat-1/m2-lower}
   - {rule: "path domain", where: "sat-1/path ll"}
   - {rule: "path equality", where: "sat-1/path lu"}
+  - {rule: "path count", where: "sat-1/path ul"}
+  - {rule: "path domain", where: "sat-1/path ul"}
+  - {rule: "path equality", where: "sat-1/path uu"}
