@@ -62,6 +62,26 @@ describe('the commit queue (#347)', () => {
     expect(commits.size).toBe(0);
   });
 
+  it.each([
+    ['still computing', null],
+    ['already answered', answer('retry')]
+  ])('takes a repeat of a failed commit as a retry, settled in its turn, when the retry is %s (R15)', (_, known) => {
+    const { commits, settled, add } = queue();
+    add('A', 'r1');
+    add('B', 'r1');
+    commits.resolve('B', 'failed');
+    expect(commits.size).toBe(2);
+    add('B', 'r1', known);
+    expect(commits.size).toBe(3);
+    if (!known) {
+      expect(commits.next()?.key).toBe('A');
+      commits.resolve('B', answer('retry'));
+    }
+    commits.resolve('A', answer('a'));
+    expect(settled).toEqual(['r1:A:a', 'r1:B:retry']);
+    expect(commits.size).toBe(0);
+  });
+
   it(`keeps at most ${MAX_WAITING_COMMITS} commits waiting: past that the oldest is dropped, and its inputs are not computed`, () => {
     const { commits, settled, add } = queue();
     for (let index = 0; index <= MAX_WAITING_COMMITS; index += 1) add(`K${index}`, `r${index}`);

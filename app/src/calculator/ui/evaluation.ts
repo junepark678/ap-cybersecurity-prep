@@ -30,8 +30,9 @@ export interface Evaluation {
    * order they were made, whatever order their answers arrive in: one whose inputs are shown is answered with them,
    * and waits for the older commits. A commit whose computation fails (the session refuses its inputs, or a slice of
    * its job throws) is dropped in its turn, unsettled, so it never holds back the ones after it. A repeat of the
-   * newest commit still waiting (the same row, the same inputs) is that commit, and at most `MAX_WAITING_COMMITS`
-   * wait at once (see `CommitQueue`). Unmounting drops them.
+   * newest commit still waiting (the same row, the same inputs) is that commit, unless that one failed: the repeat is
+   * then a retry, with its own answer. At most `MAX_WAITING_COMMITS` wait at once (see `CommitQueue`). Unmounting
+   * drops them.
    */
   readonly commit: (expressions: readonly CalculatorExpression[], angle: Angle, row: string, settle: (outputs: Outputs) => void) => void;
 }
@@ -120,11 +121,13 @@ export class CommitQueue {
    * Adds a commit of `inputs` in `row`. `known` is their answer when it is already known: with nothing older waiting
    * the commit settles at once, and otherwise as soon as the older ones have. A repeat of the newest waiting commit
    * (the same row and inputs, so the same words and History entry) adds nothing: Enter held down, or Enter again on
-   * the same row, queues no more than one.
+   * the same row, queues no more than one. A commit whose computation failed is the exception: a repeat of it is a
+   * retry, never merged into it. That is the only way a new commit can meet one with an outcome: a settled commit has
+   * left the queue, and `unknown` holds only computations still to answer.
    */
   add(inputs: Inputs, row: string, known: Outputs | null, settle: (outputs: Outputs) => void): void {
     const newest = this.tickets[this.tickets.length - 1];
-    if (newest && newest.row === row && newest.computation.inputs.key === inputs.key) return;
+    if (newest && newest.row === row && newest.computation.inputs.key === inputs.key && newest.computation.outcome !== 'failed') return;
     if (known && !this.tickets.length) { settleSafely(settle, known); return; }
     let computation = known ? { inputs, outcome: known, commits: 0 } : this.unknown.get(inputs.key);
     if (!computation) {

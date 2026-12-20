@@ -310,6 +310,43 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
     }
   });
 
+  it.each([
+    ['still computing', false],
+    ['already answered', true]
+  ])('Enter again after a failed commit is a retry, settled in its turn, when the retry is %s at Enter (R15)', (_, answered) => {
+    const listener = (event: ErrorEvent) => { event.preventDefault(); };
+    window.addEventListener('error', listener);
+    const planSteps = RowEngine.prototype.planSteps;
+    let thrown = false;
+    vi.spyOn(RowEngine.prototype, 'planSteps').mockImplementation(function (this: RowEngine, rows, angle) {
+      if (thrown || !rows.some(({ text }) => text === '3+4')) return planSteps.call(this, rows, angle);
+      thrown = true;
+      return (function* () { throw new Error('slice failed'); })() as ReturnType<RowEngine['planSteps']>;
+    });
+    try {
+      const store = mount();
+      type(field(1), '1+1');
+      keydown(field(1), 'Enter');
+      type(field(1), '3+4');
+      keydown(field(1), 'Enter');
+      // The commit of 3+4 fails in its first slice; the commit of 1+1 is still held, so the failed one waits behind it.
+      expect(channels.deliverUntil(() => row(1).dataset.state === 'failed')).toBe(true);
+      expect(store.history).toEqual([]);
+      type(field(1), '3+5');
+      type(field(1), '3+4');
+      if (answered) expect(channels.deliverUntil(() => row(1).dataset.state === 'value')).toBe(true);
+      expect(store.history).toEqual([]);
+      keydown(field(1), 'Enter');
+      channels.deliver();
+      expect(result(1).textContent).toBe('= 7');
+      expect(recorded(store)).toEqual([['3+4', '= 7'], ['1+1', '= 2']]);
+      expect(status()).toBe(ct('announceValue', { number: 1, result: '= 7' }));
+    } finally {
+      window.removeEventListener('error', listener);
+      vi.restoreAllMocks();
+    }
+  });
+
   it('inputs shown that cannot be computed say so on each row with text and in the status region, never as pending or an older result (F6)', () => {
     const listener = (event: ErrorEvent) => { event.preventDefault(); };
     window.addEventListener('error', listener);
