@@ -189,9 +189,13 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   point inside a formula.
 - **Highlights.** A highlight paints the whole formula as one mark. A quotation reads the formula's spoken text.
 - **Stale anchors.** A stored anchor whose end falls inside a formula is stale and paints nothing.
-- **Choices.** Highlighting never selects a choice, and answers load only with the results. A drag or double click
-  that selects text inside a choice does not choose it either. The question screen's choices and the formula lab's
-  labelled radios share that rule (`clickSelectsText` in `app/src/annotations/selection.ts`).
+- **Choices.** Highlighting never selects a choice, and answers load only with the results. A drag, double click or
+  triple click that selects text inside a choice does not change the answer either. A plain click chooses at once,
+  with no wait to see whether a second click follows, so a double or triple click's first click has already chosen
+  by the time its next click selects words. The click that leaves text selected in the choice puts back the answer,
+  and the choice's strike, from before the gesture's first click. The keyboard chooses at once, as before. The
+  question screen's choices, the plan lab's choices and the formula lab's labelled radios share that rule
+  (`clickChoice` in `app/src/annotations/selection.ts`).
 
 These rules live in `app/src/render/dom-contract.ts` (`data-apcy-atom`, `data-apcy-say`) and
 `app/src/render/highlights.tsx`.

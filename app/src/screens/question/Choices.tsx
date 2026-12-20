@@ -1,5 +1,7 @@
 import { useRef, useState } from 'preact/hooks';
-import { annotationScope, annotationsFor, clickSelectsText, type AnnotationStore, type PressStart } from '../../annotations';
+import {
+  annotationScope, annotationsFor, choiceGesture, clickChoice, pressChoice, type AnnotationStore, type ChoiceGesture,
+} from '../../annotations';
 import { Icon } from '../../components';
 import type { OptionId } from '../../engine';
 import { CONTROLS_ATTRIBUTE, START_ATTRIBUTE, blocksWithSeparateStops } from '../../render';
@@ -27,8 +29,12 @@ export interface ChoicesProps {
   readOnly?: boolean;
 }
 
+/** What a click on a choice can change: the answer, and whether that choice is struck (DEC-35). */
+export interface ChoiceBefore { selected: OptionId | null; struck: boolean }
+
 export interface ChoiceGroupProps extends ChoicesProps {
-  press: { current: PressStart | null };
+  /** The pointer gesture on the choices so far, kept by the caller across renders. */
+  gesture: ChoiceGesture<ChoiceBefore>;
   /** The one choice in the Tab order. */
   stop: number;
   /** Focus the choice at an index (arrow keys, Home, End). */
@@ -64,7 +70,7 @@ function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; stru
  * then its text. Keep the buttons after the radio group in the DOM so Tab reaches the selected answer first
  * even when it is B, C or D. The grid aligns each control with its choice regardless of how many lines it wraps.
  */
-export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, readOnly, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
+export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, readOnly, stop, focusChoice, onFocusChoice, onLeave, choiceRef, gesture }: ChoiceGroupProps) {
   const onKeyDown = (index: number, option: OptionId) => (event: KeyboardEvent) => {
     // A nested scrolling table owns its own navigation keys.
     if (event.target !== event.currentTarget) return;
@@ -78,6 +84,14 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
       event.preventDefault();
       if (!event.repeat && !readOnly) onChoose(option);
     }
+  };
+  /**
+   * Put back what a gesture's first click did to `option`: the answer, through the same activation (choosing the
+   * selected choice clears it, DEC-33), then the strike that choosing took off (DEC-35).
+   */
+  const restore = (option: OptionId, before: ChoiceBefore) => {
+    if (selected !== before.selected) onChoose(before.selected ?? option);
+    if (before.struck && !eliminated.includes(option)) onEliminate?.(option, true);
   };
   const rows = letters.map(option => {
     const scope = scopeId(question.number, `option-${option}`);
@@ -102,16 +116,16 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
           tabIndex={index === stop ? 0 : -1} data-option={option}
           onFocus={() => onFocusChoice(index)}
           onKeyDown={onKeyDown(index, option)}
-          onPointerDown={(event: PointerEvent) => { press.current = { x: event.clientX, y: event.clientY }; }}
-          onPointerCancel={() => { press.current = null; }}
+          onPointerDown={(event: PointerEvent) => pressChoice(gesture, event)}
+          onPointerCancel={() => { gesture.start = null; }}
           onClick={(event: MouseEvent) => {
-            const start = press.current;
-            press.current = null;
-            // A drag or double click that selected words for Annotate is not a choice.
-            if (clickSelectsText(start, event, event.currentTarget as HTMLElement)) return;
-            if (readOnly) return;
+            // A drag, double click or triple click that selects words for Annotate is not a choice.
+            const click = clickChoice(gesture, event, event.currentTarget as HTMLElement, { selected, struck });
+            if (readOnly || click.act === 'none') return;
+            // A double or triple click chose with its first click: put back what that click changed.
+            if (click.act === 'restore') restore(option, click.before);
             // Choosing a struck choice restores and selects it in one action (DEC-35); the screen sends one command.
-            onChoose(option);
+            else onChoose(option);
           }}>
           <span class="Choice__badge" id={`${scope}--letter`}>{option}</span>
           <div class="Choice__text" id={`${scope}--text`}>{content}</div>
@@ -141,11 +155,11 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
  * clears it. The outer eliminate and Undo controls (#83) are separate Tab stops in row order (DEC-12).
  */
 export function Choices(props: ChoicesProps) {
-  const press = useRef<PressStart | null>(null);
+  const gesture = useRef(choiceGesture<ChoiceBefore>()).current;
   const elements = useRef<(HTMLDivElement | null)[]>([]);
   const [focused, setFocused] = useState<number | null>(null);
   const selectedIndex = props.selected ? (props.letters ?? OPTION_IDS).indexOf(props.selected) : -1;
-  return <ChoiceGroup {...props} press={press}
+  return <ChoiceGroup {...props} gesture={gesture}
     stop={focused ?? (selectedIndex >= 0 ? selectedIndex : 0)}
     focusChoice={index => elements.current[index]?.focus()}
     onFocusChoice={setFocused}

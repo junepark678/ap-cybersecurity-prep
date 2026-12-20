@@ -465,6 +465,51 @@ test('dragging highlights text and the next click chooses even inside that selec
   await saved(page, 1).toMatchObject({ selected: 'B' });
 });
 
+test('a double or triple click that selects words in a choice leaves the answer as it was, after a reload too', async ({ page, appUrl }) => {
+  const v = await openQuestion(page, appUrl);
+  await v.choice('C').click();
+  await saved(page, 1).toMatchObject({ selected: 'C' });
+  const selected = () => page.evaluate(() => !document.getSelection()!.isCollapsed);
+  // The first click of a double click chooses B at once; the second selects a word, and C comes back.
+  await firstRun(page, 'B').dblclick();
+  expect(await selected(), 'the double click selects a word').toBe(true);
+  await expect(v.choice('C')).toHaveAttribute('aria-checked', 'true');
+  await expect(v.choice('B')).toHaveAttribute('aria-checked', 'false');
+  // So does a triple click, whose second click already selects.
+  await firstRun(page, 'B').click({ clickCount: 3 });
+  expect(await selected(), 'the triple click selects the line').toBe(true);
+  await expect(v.choice('C')).toHaveAttribute('aria-checked', 'true');
+  await expect(v.choice('B')).toHaveAttribute('aria-checked', 'false');
+  // What was saved is C, and C is what a reload reopens.
+  await page.reload();
+  await resumeFromHome(page, 'e2e-question');
+  await expect(v.pane).toBeVisible();
+  expect((await stored(page)).attempt!.questions[1], 'saved').toMatchObject({ selected: 'C' });
+  await expect(v.choice('C')).toHaveAttribute('aria-checked', 'true');
+  // A single click still chooses at once, and so does the keyboard.
+  await firstRun(page, 'B').click();
+  await expect(v.choice('B'), 'no wait for a second click').toHaveAttribute('aria-checked', 'true', { timeout: 250 });
+  await saved(page, 1).toMatchObject({ selected: 'B' });
+  await v.choice('D').focus();
+  await page.keyboard.press('Space');
+  await expect(v.choice('D')).toHaveAttribute('aria-checked', 'true', { timeout: 250 });
+  await saved(page, 1).toMatchObject({ selected: 'D' });
+});
+
+test('a double click that selects words in the selected choice does not clear it', async ({ page, appUrl }) => {
+  const v = await openQuestion(page, appUrl);
+  await v.choice('B').click();
+  await saved(page, 1).toMatchObject({ selected: 'B' });
+  // Its first click would clear B (DEC-33); the second selects a word and B comes back.
+  await firstRun(page, 'B').dblclick();
+  await expect(v.choice('B')).toHaveAttribute('aria-checked', 'true');
+  await page.reload();
+  await resumeFromHome(page, 'e2e-question');
+  await expect(v.pane).toBeVisible();
+  expect((await stored(page)).attempt!.questions[1], 'saved').toMatchObject({ selected: 'B' });
+  await expect(v.choice('B')).toHaveAttribute('aria-checked', 'true');
+});
+
 test('a focusable table inside an option can scroll without moving radio focus', async ({ page, appUrl }) => {
   const v = await openQuestion(page, appUrl);
   await v.choiceText('B').evaluate(container => {

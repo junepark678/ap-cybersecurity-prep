@@ -521,6 +521,42 @@ test.describe('formulas in schema-v2 content', () => {
     await expect(page.locator('#highlight-count')).toHaveAttribute('data-count', '1');
   });
 
+  test('a double or triple click that selects a formula in a choice leaves the answer as it was, after reopening too', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const screen = page.locator('#screen');
+    const radio = (letter: string) => page.locator(`#screen input[type="radio"][value="${letter}"]`);
+    const selected = () => page.evaluate(() => !document.getSelection()!.isCollapsed);
+    await radio('C').check();
+    // Choice B is 4/10: the first click of a double click on the 4 chooses B at once; the second selects the formula,
+    // and C comes back.
+    const numerator = page.locator('#screen label[data-letter="B"] mfrac > :first-child');
+    await numerator.dblclick();
+    expect(await selected(), 'the double click selects the formula').toBe(true);
+    await expect(radio('C')).toBeChecked();
+    await expect(radio('B')).not.toBeChecked();
+    // So does a triple click.
+    await numerator.click({ clickCount: 3 });
+    expect(await selected(), 'the triple click selects the formula').toBe(true);
+    await expect(radio('C')).toBeChecked();
+    // Highlighting the selection, leaving and reopening keep C.
+    await page.locator('#highlight').click();
+    await expect(page.locator('#highlight-count')).toHaveAttribute('data-count', '1');
+    await page.locator('#leave').click();
+    await expect(screen).toHaveCount(0);
+    await page.locator('#leave').click();
+    await expect(radio('C')).toBeChecked();
+    await expect(page.locator('#screen input[type="radio"]:checked')).toHaveCount(1);
+    // A single click still chooses at once, and so does the keyboard.
+    await numerator.click();
+    await expect(radio('B'), 'no wait for a second click').toBeChecked({ timeout: 250 });
+    await radio('B').focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(radio('C')).toBeChecked({ timeout: 250 });
+    await page.locator('#leave').click();
+    await page.locator('#leave').click();
+    await expect(radio('C')).toBeChecked();
+  });
+
   test('answers load only with the results, which draw explanation and rubric formulas', async ({ page, appUrl, shot }) => {
     const requested: string[] = [];
     page.on('request', request => requested.push(new URL(request.url()).pathname));

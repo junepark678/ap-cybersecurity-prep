@@ -57,14 +57,44 @@ export function selectingTextIn(element: Element): boolean {
 }
 
 /**
- * Whether a click on a choice ends a text selection rather than choosing: the pointer moved 2 px or more since the
- * press began, or the click is the second of a double click, and text inside the choice is selected. Browsers can
- * keep highlighted text through the next click, so a plain click still chooses. The question screen's choices and the
- * formula lab's labelled radios (#342) both ask this.
+ * One pointer gesture on a choice whose text can be selected. `start` is where the latest press began; `first` is the
+ * choice the gesture's first click went to, with that choice's state from before the click.
  */
-export function clickSelectsText(start: PressStart | null, event: MouseEvent, element: Element): boolean {
-  const dragged = !!start && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 2;
-  return (dragged || event.detail > 1) && selectingTextIn(element);
+export interface ChoiceGesture<T> { start: PressStart | null; first: { element: Element; before: T } | null }
+
+export const choiceGesture = <T>(): ChoiceGesture<T> => ({ start: null, first: null });
+
+/** Remember where a press on a choice began. */
+export function pressChoice(gesture: ChoiceGesture<unknown>, event: PointerEvent): void {
+  gesture.start = { x: event.clientX, y: event.clientY };
+}
+
+/** What a click on a choice does: choose it, nothing, or put back the state from before its gesture began. */
+export type ChoiceClick<T> = { act: 'choose' } | { act: 'none' } | { act: 'restore'; before: T };
+
+/**
+ * Decide a click on a choice (ADR 0005 section 5). A plain click chooses at once, with no wait, and keys never come
+ * here. A drag that selects text in the choice chooses nothing; browsers can keep the highlighted text through the next
+ * click, so that click still chooses. A double or triple click selects words only at its second press, after its first
+ * click has chosen, so the click that ends with text selected in the choice returns the state from before the first
+ * click, once, for the caller to put back. A double click that selects nothing (on the letter) is two clicks, as
+ * before. `now` is the choice's state as this click finds it. The question screen's choices and the formula lab's
+ * labelled radios both ask this.
+ */
+export function clickChoice<T>(gesture: ChoiceGesture<T>, event: MouseEvent, element: Element, now: T): ChoiceClick<T> {
+  const start = gesture.start;
+  gesture.start = null;
+  const selecting = selectingTextIn(element);
+  // A click that counts no repeat (`detail` 0, as assistive technology may send) is a click of its own.
+  if (!(event.detail > 1)) {
+    const dragged = !!start && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 2;
+    gesture.first = dragged && selecting ? null : { element, before: now };
+    return gesture.first ? { act: 'choose' } : { act: 'none' };
+  }
+  if (!selecting) return { act: 'choose' };
+  const first = gesture.first;
+  gesture.first = null;
+  return first?.element === element ? { act: 'restore', before: first.before } : { act: 'none' };
 }
 
 export function selectionAnchor(selection: Selection | null): Anchor | null {

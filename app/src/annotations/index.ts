@@ -4,7 +4,8 @@ import type { Highlight, HighlightStyle } from '../render/dom-contract';
 import { restoreAnchor, type AnnotationTarget } from './selection';
 export type { Anchor, HighlightStyle } from '../render/dom-contract';
 export {
-  captureSelection, clickSelectsText, restoreAnchor, selectingTextIn, selectionAnchor, type AnnotationTarget, type PressStart,
+  captureSelection, choiceGesture, clickChoice, pressChoice, restoreAnchor, selectingTextIn, selectionAnchor,
+  type AnnotationTarget, type ChoiceClick, type ChoiceGesture, type PressStart,
 } from './selection';
 
 export const annotationScope = {
