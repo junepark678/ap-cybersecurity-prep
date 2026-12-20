@@ -1,23 +1,18 @@
-import { execFileSync } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { repoRoot } from './support/paths';
+import { appRoot } from './support/paths';
 
-let work: string;
+// Refresh each directory with apcy compile-plan exams/fixtures/<form> -o app/e2e/fixtures/plans/<form>.
+const fixtures = join(appRoot, 'e2e', 'fixtures', 'plans');
 const forms = ['fx-branch', 'fx-paper4'] as const;
 const entries: { id: string; directory: string; hash: string; manifestHash: string; title: string }[] = [];
 
 test.beforeAll(async () => {
-  work = await mkdtemp(join(tmpdir(), 'apcy-plan-e2e-'));
   for (const form of forms) {
-    const directory = join(work, form);
-    execFileSync('uv', ['run', '--offline', '--locked', 'apcy', 'compile-plan', `exams/fixtures/${form}`, '-o', directory], {
-      cwd: repoRoot, stdio: 'pipe'
-    });
+    const directory = join(fixtures, form);
     const registry: Record<string, { exam_hash: string; payload: { manifest_hash: string; plan: { title: string } } }> = {};
     runInNewContext(await readFile(join(directory, 'plan.js'), 'utf8'), { self: { APCY_DATA: registry } });
     const id = `cyber/1/${form}`;
@@ -25,8 +20,6 @@ test.beforeAll(async () => {
     entries.push({ id, directory: `exams/${form}`, hash: exam_hash, manifestHash: payload.manifest_hash, title: payload.plan.title });
   }
 });
-
-test.afterAll(async () => { if (work) await rm(work, { recursive: true, force: true }); });
 
 async function open(page: Page, appUrl: string) {
   const requests: string[] = [];
@@ -37,7 +30,7 @@ async function open(page: Page, appUrl: string) {
   await page.route(/\/exams\/fx-(?:branch|paper4)\/.+\.js$/, route => {
     const path = new URL(route.request().url()).pathname.slice('/exams/'.length);
     requests.push(path);
-    return route.fulfill({ contentType: 'application/javascript', path: join(work, path) });
+    return route.fulfill({ contentType: 'application/javascript', path: join(fixtures, path) });
   });
   await page.goto(appUrl);
   await page.getByLabel('Timing').selectOption('untimed');
@@ -70,13 +63,14 @@ test.describe('plan at 200% effective zoom in a narrow window', () => {
     await expect(first).toBeFocused();
     await page.keyboard.press('Space');
     await expect(first).toBeChecked();
+    await page.getByRole('checkbox', { name: 'Mark for review' }).check();
     await page.getByRole('button', { name: 'Next', exact: true }).press('Enter');
     await expect(page.getByRole('heading', { name: 'Question 2' })).toBeFocused();
     await page.getByRole('radio', { name: 'B', exact: true }).press('Space');
     await page.getByRole('button', { name: 'Review', exact: true }).press('Enter');
     await expect(page.getByRole('heading', { name: 'Review' })).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', { name: 'Question 1', exact: true })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Part 1, Question 1, Answered, Marked for review', exact: true })).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(first).toBeChecked();
 
@@ -135,4 +129,43 @@ test('reopening preserves work between independent attempts and includes are rea
   await expect(done).toBeEnabled();
   await expect(done).not.toBeChecked();
   await expect(mark).not.toBeChecked();
+});
+
+test('timing controls, timer announcements and Resume stay consistent while opening another attempt', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  const timing = page.getByLabel('Timing');
+  const early = page.getByRole('checkbox', { name: 'Allow early finish' });
+  await expect(early).toBeChecked();
+  await expect(early).toBeDisabled();
+  await timing.selectOption('standard');
+  await early.uncheck();
+  await timing.selectOption('untimed');
+  await expect(early).toBeChecked();
+  await expect(early).toBeDisabled();
+  await timing.selectOption('standard');
+  await expect(early).not.toBeChecked();
+
+  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Part 1');
+  await startPart(page);
+  const timer = page.getByRole('timer', { name: 'Time remaining' });
+  await expect(timer).toBeVisible();
+  await expect(page.getByRole('status')).toBeEmpty();
+  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+
+  const resume = page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)', exact: true });
+  await expect(resume).toBeEnabled();
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/exams/fx-branch/plan.js', async route => {
+    await pending;
+    await route.fallback();
+  });
+  try {
+    await page.getByRole('button', { name: 'Start Synthetic Branching Plan' }).press('Enter');
+    await expect(resume).toBeDisabled();
+  } finally {
+    release();
+  }
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
 });

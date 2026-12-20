@@ -49,7 +49,7 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
     try {
       const exam = await loader.open(entry);
       const session = createPlanSession({
-        exam, id: crypto.randomUUID(), options: { timing, allowEarlyEnd, clockOnExit: 'runs' }, clock: Date,
+        exam, id: crypto.randomUUID(), options: { timing, allowEarlyEnd: timing === 'untimed' || allowEarlyEnd, clockOnExit: 'runs' }, clock: Date,
         checkpoint: store.routes
       });
       setSessions(previous => [...previous, session]);
@@ -69,7 +69,8 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
           {timings.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </label>
-      <label><input type="checkbox" checked={allowEarlyEnd} onChange={event => setAllowEarlyEnd(event.currentTarget.checked)} />
+      <label><input type="checkbox" checked={timing === 'untimed' || allowEarlyEnd} disabled={timing === 'untimed'}
+        onChange={event => setAllowEarlyEnd(event.currentTarget.checked)} />
         {text.planEarly}</label>
       {entries.map(entry => <button key={entry.id} type="button" disabled={loading} onClick={() => { void start(entry); }}>
         {t('planStart', { title: entry.title })}
@@ -77,7 +78,7 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
       {error && <p role="alert">{text.planOpenError}</p>}
     </main>}
     {!active && <nav class="PlanSitting" aria-label={text.home}>
-      {sessions.map((session, index) => <button key={session.id} type="button" onClick={() => {
+      {sessions.map((session, index) => <button key={session.id} type="button" disabled={loading} onClick={() => {
         void session.dispatch({ type: 'reopen' });
         setActive(session);
       }}>{t('planResume', { title: session.title })} ({index + 1})</button>)}

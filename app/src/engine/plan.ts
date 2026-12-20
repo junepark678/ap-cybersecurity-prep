@@ -71,12 +71,11 @@ export function modulePolicy(
   const items: VisibleItem[] = [...own, ...included];
   // "All" lists every visible prompt. Earlier modules still require explicit inclusion.
   const review = module.review === 'none' ? null : module.review === 'all' ? items : own;
-  const index = position?.kind === 'item' ? items.findIndex(item => item.id === position.id) :
-    position?.kind === 'review' ? items.length : -1;
+  const index = position?.kind === 'item' ? items.findIndex(item => item.id === position.id) : -1;
   const current = position?.kind === 'item' ? items[index] : undefined;
   const next = current ? items[index + 1] : undefined;
   const nextReview = !!current && !next && !!review;
-  const previous = items[index - 1];
+  const previous = position?.kind === 'review' ? review?.[review.length - 1] : items[index - 1];
   return {
     items, review, current, next, nextReview, previous,
     jumps: position?.kind === 'review' ? review ?? [] : current ? items : [],
