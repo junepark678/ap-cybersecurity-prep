@@ -139,34 +139,54 @@ def events(rows, parts):
     assert "Saying only that S4 is unchanged is insufficient" in notes
     assert "host roster independently of the job profile" in notes
     times = timestamps(rows["S2"], "Dec 14")
-    marked, rejected, seen = {}, set(), {}
+    marked, rejected, seen, alerts = {}, set(), {}, {}
+    window = {}
     for n, line in enumerate(rows["S2"], 1):
-        part = re.search(r"part=\[([^\]]+)\]", line)[1]
-        suffix = re.search(r"suffix=\[([^\]]+)\]", line)
         user, src = re.search(r"user=(\w+) src=([\d.]+)$", line).groups()
         assert ip_address(src) in ip_network(rows["S5"][0][2])
         assert seen.setdefault(src, user) == user
+        if " stockwatch[" in line:
+            assert "alert rejected=3 window=10m" in line
+            alerts[n] = user
+            continue
+        part = re.search(r"part=\[([^\]]+)\]", line)[1]
+        suffix = re.search(r"suffix=\[([^\]]+)\]", line)
         valid = bool(re.fullmatch(r"[A-Z]{2}-[0-9]{5}", part)) and not suffix
         assert ("lookup accepted" in line) == valid
         assert ("lookup rejected" in line and "reason=format" in line) == (not valid)
         if not valid:
             rejected.add(n)
+            window.setdefault(user, []).append(times[n - 1])
         if suffix:
             assert part == "TF-20418" and user == "bayops"
             marked[n] = suffix[1]
-    assert marked == {3: "single quote", 4: "two hyphens", 5: "FROM", 6: "WHERE"}
-    assert rejected == {2, 3, 4, 5, 6, 9}
-    assert set(marked) == cited(parts["Ai"], "S2") == cited(parts["Aiii"], "S2")
-    assert set(marked) <= cited(parts["Aii"], "S2")
+    assert marked == {2: "single quote", 4: "two hyphens", 10: "FROM", 11: "WHERE"}
+    assert rejected == {2, 4, 5, 6, 7, 10, 11}
+    # The caption's monitor: three rejections by one account within 10 minutes.
+    fired = {
+        user
+        for user, seen_at in window.items()
+        for a, c in zip(seen_at, seen_at[2:])
+        if (c - a).seconds <= 600
+    }
+    assert fired == set(alerts.values()) == {"floorlead"} and list(alerts) == [8]
+    assert times[7] == times[6], "alert follows the third floorlead rejection"
+    gaps = [(b - a).seconds for a, b in zip(window["bayops"], window["bayops"][1:])]
+    assert min(gaps) > 600, gaps
+    floorlead = [n for n in sorted(rejected) if n not in marked]
+    assert floorlead == [5, 6, 7] and "part=[TF-09072] user=floorlead" in rows["S2"][8]
+    assert cited(parts["Ai"], "S2") == {5, 6, 7, 8, 9}
+    assert set(marked) == cited(parts["Aii"], "S2") == cited(parts["Aiii"], "S2")
+    assert set(marked) == cited(parts["Aiv"], "S2")
+    assert cited(parts["Aii"], "S1") == {2} and cited(parts["Aiv"], "S1") == {2, 3}
     prompt = blocks_text(parts["Aii"]["prompt"]).casefold()
-    assert "database query" not in prompt and "follow complete part numbers" not in prompt
-    assert "where the valid part number ends" in prompt
-    assert any("one digit short" in example for example in parts["Aii"]["no_earn_examples"])
-    assert rejected <= cited(parts["Aiv"], "S2")
-    elapsed = [(times[n - 1] - times[2]).seconds for n in marked]
-    assert elapsed == [0, 84, 287, 485]
-    assert elapsed[1] < 120 and elapsed[2] < 300 < elapsed[3]
-    print("S2 rejected", sorted(rejected), "bayops seconds since first", elapsed)
+    assert "database query" not in prompt and "where its valid part number ends" in prompt
+    (log,) = next(s for s in load_yaml(RECORD)["sources"] if s["id"] == "S2")["blocks"]
+    assert "A rejected entry goes no further." in log["caption"]
+    assert "three rejected lookups within 10 minutes" in log["caption"]
+    assert "decoy stock row" in blocks_text(parts["Aiii"]["prompt"])
+    assert any("TF-9072" in example for example in parts["Aiv"]["no_earn_examples"])
+    print("S2 rejected", sorted(rejected), "alert", alerts, "bayops gaps", gaps)
     facts = [a + " " + b for a, b in rows["S3"]]
     anchors = (
         "November 30 copy",

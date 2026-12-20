@@ -490,14 +490,14 @@ exams:
         skill: 3.D
         lo: [5.6.E]
         source_refs: [S2]
-        fingerprint: {task_shape: infer, concept: sql-injection, evidence_kind: log-line, direction: forward}
+        fingerprint: {task_shape: evaluate, concept: count-alert-on-entry-mistakes, evidence_kind: log-line, direction: forward}
       - part: A
         sub: ii
         verb: Identify
         skill: 3.D
         lo: [5.6.E]
         source_refs: [S1, S2]
-        fingerprint: {task_shape: locate, concept: non-data-query-markers, evidence_kind: cross-source-match, direction: forward}
+        fingerprint: {task_shape: infer, concept: sql-injection, evidence_kind: cross-source-match, direction: forward}
       - part: A
         sub: iii
         verb: Describe

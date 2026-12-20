@@ -61,33 +61,34 @@ sources:
   blocks:
   - type: log
     caption: >-
-      The application logs each stock database lookup request as it checks the part
-      number. Brackets enclose field contents. The log shows any text following a
-      complete number in a separate suffix field. In that field it spells out
-      punctuation marks by name.
+      The application logs each stock database lookup as it checks the part number.
+      A rejected entry goes no further. Brackets enclose field contents. Any text after
+      a complete number appears in a separate suffix field, with punctuation marks
+      spelled out by name. A monitor, stockwatch, reads each line as it is written.
+      It adds an alert line when one account has three rejected lookups within 10 minutes.
     rows:
     - n: 1
       text: 'Dec 14 09:58:02 tally-bay stockapp[2207]: lookup accepted part=[TF-20418] user=stockclerk src=10.55.13.14'
     - n: 2
-      text: 'Dec 14 10:03:15 tally-bay stockapp[2207]: lookup rejected part=[TF-2K418] reason=format user=stockclerk src=10.55.13.14'
+      text: 'Dec 14 10:06:15 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[single quote] reason=format user=bayops src=10.55.13.27'
     - n: 3
-      text: 'Dec 14 10:41:07 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[single quote] reason=format user=bayops src=10.55.13.27'
+      text: 'Dec 14 10:11:40 tally-bay stockapp[2207]: lookup accepted part=[TF-31007] user=floorlead src=10.55.13.19'
     - n: 4
-      text: 'Dec 14 10:42:31 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[two hyphens] reason=format user=bayops src=10.55.13.27'
+      text: 'Dec 14 10:19:40 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[two hyphens] reason=format user=bayops src=10.55.13.27'
     - n: 5
-      text: 'Dec 14 10:45:54 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[FROM] reason=format user=bayops src=10.55.13.27'
+      text: 'Dec 14 10:22:10 tally-bay stockapp[2207]: lookup rejected part=[TF-9072] reason=format user=floorlead src=10.55.13.19'
     - n: 6
-      text: 'Dec 14 10:49:12 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[WHERE] reason=format user=bayops src=10.55.13.27'
+      text: 'Dec 14 10:23:05 tally-bay stockapp[2207]: lookup rejected part=[tf-09072] reason=format user=floorlead src=10.55.13.19'
     - n: 7
-      text: 'Dec 14 10:50:26 tally-bay stockapp[2207]: lookup accepted part=[TF-31007] user=floorlead src=10.55.13.19'
+      text: 'Dec 14 10:24:31 tally-bay stockapp[2207]: lookup rejected part=[TF09072] reason=format user=floorlead src=10.55.13.19'
     - n: 8
-      text: 'Dec 14 10:51:44 tally-bay stockapp[2207]: lookup accepted part=[TF-20418] user=stockclerk src=10.55.13.14'
+      text: 'Dec 14 10:24:31 tally-bay stockwatch[2310]: alert rejected=3 window=10m user=floorlead src=10.55.13.19'
     - n: 9
-      text: 'Dec 14 10:53:12 tally-bay stockapp[2207]: lookup rejected part=[TF-9072] reason=format user=floorlead src=10.55.13.19'
+      text: 'Dec 14 10:25:02 tally-bay stockapp[2207]: lookup accepted part=[TF-09072] user=floorlead src=10.55.13.19'
     - n: 10
-      text: 'Dec 14 10:53:29 tally-bay stockapp[2207]: lookup accepted part=[TF-09072] user=floorlead src=10.55.13.19'
+      text: 'Dec 14 10:33:02 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[FROM] reason=format user=bayops src=10.55.13.27'
     - n: 11
-      text: 'Dec 14 10:55:40 tally-bay stockapp[2207]: lookup accepted part=[IN-09072] user=stockclerk src=10.55.13.14'
+      text: 'Dec 14 10:47:28 tally-bay stockapp[2207]: lookup rejected part=[TF-20418] suffix=[WHERE] reason=format user=bayops src=10.55.13.27'
 - id: S3
   title: Findings from the staff sign-in investigation
   kind: table
@@ -230,53 +231,61 @@ parts:
   prompt:
   - type: paragraph
     text: >-
-      Determine which type of attack the pattern of rejected lookups under the bayops account in S2
-      most strongly suggests.
+      Determine whether the stockwatch alert in S2 row 8 reports an attack on the application.
+      Support your answer with what floorlead's rejected entries contain.
   points: 1
   skill: 3.D
   lo:
   - 5.6.E
   evidence_rows:
-  - {source: S2, row: 3}
-  - {source: S2, row: 4}
   - {source: S2, row: 5}
   - {source: S2, row: 6}
+  - {source: S2, row: 7}
+  - {source: S2, row: 8}
+  - {source: S2, row: 9}
   model_response:
   - type: paragraph
     text: >-
-      The pattern in S2 rows 3 through 6 suggests an attempted SQL injection.
+      It does not. S2 rows 5 to 7 are three mistyped tries at TF-09072, with a digit missing,
+      lowercase letters and then no hyphen. None has a suffix or any mark or query word after the
+      number, and row 9 accepts TF-09072. The alert counted typing mistakes.
   earn_rules:
-  - id: a-i-attack
+  - id: a-i-false-alarm
     text: >-
-      Identifies SQL injection as the suspected attack, by name or by describing an attempt to
-      change a database query through the part number field.
+      Concludes that the alert reflects ordinary entry mistakes rather than an attack and supports
+      this with the content of floorlead's rejected entries.
     points: 1
   no_earn_rules:
-  - id: a-i-format-only
+  - id: a-i-count-as-attack
     text: >-
-      Reports only invalid input or a possible typing mistake without identifying an attack.
-  - id: a-i-wrong-attack
+      Treats the alert as an attack because of the number or speed of the rejections, or names an
+      attack that the entries do not show.
+  - id: a-i-no-content
     text: >-
-      Classifies the pattern as a different attack or claims the log proves a successful
-      compromise.
+      Rejects the alert without using what the entries contain, for example by trusting the account
+      or its job profile.
   earn_examples:
   - >-
-    SQL injection.
+    A false alarm. Rows 5 to 7 have no suffix. They are badly formatted versions of TF-09072,
+    which floorlead then enters correctly in row 9.
   - >-
-    Someone appears to be trying to make part of the lookup text act as instructions in a
-    database query.
+    Not an attack. A short number, lowercase letters and a missing hyphen are typing errors.
+    There is no quote, hyphen pair or query word after a number.
   no_earn_examples:
   - >-
-    The user probably mistyped a number.
+    Yes. Three rejections in under three minutes show someone guessing part numbers to break in.
   - >-
-    This looks like cross-site scripting.
+    A false alarm. floorlead corrected the number to TF-09072 in row 9.
   notes: >-
-    Score the classification alone from S2. Accept SQLi or equivalent wording. No marker or row
-    citation is required here. The pattern suggests an attempt. A lone rejection cannot establish
-    intent.
+    Score floorlead's rows only. Accept false alarm, false positive or an equivalent conclusion
+    with one reason taken from rows 5 to 7, such as the missing suffix or the kind of format
+    errors. Row 9 supports the answer only when the response ties it to a feature of those
+    entries, such as the missing digit or hyphen in a try at TF-09072. Citing the later accepted
+    lookup alone is not enough. No attack type and no discussion of other accounts is required.
+    A response that also flags other entries as suspicious loses nothing.
   fingerprint:
-    task_shape: infer
-    concept: sql-injection
+    task_shape: evaluate
+    concept: count-alert-on-entry-mistakes
     evidence_kind: log-line
     direction: forward
   verification:
@@ -288,8 +297,8 @@ parts:
   prompt:
   - type: paragraph
     text: >-
-      Identify two different suspicious marks or words in rejected S2 entries.
-      Give the row for each and use S1 to show where the valid part number ends.
+      Identify the type of attack that the rejected bayops lookups in S2 suggest. Choose one of
+      those lookups and use S1 to show where its valid part number ends and what comes after it.
   points: 1
   skill: 3.D
   lo:
@@ -297,49 +306,48 @@ parts:
   evidence_rows:
   - {source: S1, row: 2}
   - {source: S2, row: 2}
-  - {source: S2, row: 3}
   - {source: S2, row: 4}
-  - {source: S2, row: 5}
-  - {source: S2, row: 6}
-  - {source: S2, row: 9}
+  - {source: S2, row: 10}
   - {source: S2, row: 11}
   model_response:
   - type: paragraph
     text: >-
-      S1 row 2 ends the number after five digits. S2 row 3 adds a single quote after TF-20418 and
-      S2 row 5 adds FROM there.
+      SQL injection. Under S1 row 2, TF-20418 in S2 row 2 is complete after its fifth digit. A
+      single quote follows it, extra text that could change a database query.
   earn_rules:
-  - id: a-ii-markers
+  - id: a-ii-sqli-boundary
     text: >-
-      Locates two distinct markers in their correct S2 rows and shows that both follow the complete
-      part number, which ends with the fifth digit.
+      Identifies SQL injection and, for one bayops entry, places the extra text after the fifth
+      digit of a complete part number.
     points: 1
   no_earn_rules:
-  - id: a-ii-one-marker
+  - id: a-ii-other-attack
     text: >-
-      Gives fewer than two correct marker and row pairs, or counts the required hyphen inside the
-      part number.
+      Names another attack, or reports only invalid input or a typing mistake.
   - id: a-ii-no-boundary
     text: >-
-      Lists markers without distinguishing the extra material from the valid part number, or counts
-      a permitted prefix.
+      Gives no bayops entry or fails to separate the added text from the valid number, for example
+      by treating the hyphen inside TF-20418 as the extra text.
   earn_examples:
   - >-
-    After the fifth digit, S2 row 4 has two hyphens and S2 row 6 has WHERE.
+    SQL injection. TF-20418 already ends with five digits, so the FROM in S2 row 10 is added after
+    a complete number.
   - >-
-    TF-20418 is already complete under S1. S2 rows 5 and 6 append FROM and WHERE respectively.
+    Someone is trying to slip database instructions into the part field. In row 4 the two hyphens
+    come after 20418, which completes the number.
   no_earn_examples:
   - >-
-    The hyphen in TF-20418 and the single quote after it in S2 row 3.
+    Cross-site scripting. S2 row 2 adds a single quote after TF-20418.
   - >-
-    S2 row 2 has a K in the digits and S2 row 9 is one digit short.
+    SQL injection, shown by the hyphen between TF and 20418.
   notes: >-
-    Use S1 row 2 and S2 regardless of the attack named. Accept any two of single quote (3),
-    double hyphen (4), FROM (5) and WHERE (6). Identifying TF-20418 as complete suffices. IN in
-    S2 row 11 is a permitted prefix. No judgment about intent is needed.
+    Accept SQLi or a description of an attempt to change a database query through the part
+    number field. Accept S2 row 2 (single quote), 4 (two hyphens), 10 (FROM) or 11 (WHERE).
+    Showing that TF-20418 already has two capitals, a hyphen and five digits suffices. The
+    entries suggest an attempt. No claim of success or comparison with other accounts is needed.
   fingerprint:
-    task_shape: locate
-    concept: non-data-query-markers
+    task_shape: infer
+    concept: sql-injection
     evidence_kind: cross-source-match
     direction: forward
   verification:
@@ -351,54 +359,60 @@ parts:
   prompt:
   - type: paragraph
     text: >-
-      Describe how staff could monitor the application events in S2 to receive a warning while the
-      repeated rejections for bayops are still occurring. They currently read the log once a week.
-      Give a trigger and use S2 times to show when it could alert staff before a later rejection.
+      Describe which of two additions would have warned staff about the bayops lookups in S2: a new
+      stockwatch trigger, or a decoy stock row with an unused part number that raises an alert
+      whenever a query returns it. For the addition you choose, state what would make it alert and
+      give an S2 row that would do so. Use S2 to explain why the other addition would have stayed
+      silent.
   points: 1
   skill: 3.B
   lo:
   - 5.6.A
   - 5.6.C
   evidence_rows:
-  - {source: S2, row: 3}
+  - {source: S2, row: 2}
   - {source: S2, row: 4}
-  - {source: S2, row: 5}
-  - {source: S2, row: 6}
+  - {source: S2, row: 10}
+  - {source: S2, row: 11}
   model_response:
   - type: paragraph
     text: >-
-      Alert staff as soon as an account has two rejected lookups within two minutes. The 10:41:07
-      and 10:42:31 events for bayops would trigger a warning well before 10:49:12. Weekly review
-      could miss that opportunity.
+      Add a stockwatch alert on any rejected lookup with a suffix. S2 row 2 at 10:06:15 would set it
+      off. A decoy row needs a query to return it, but every bayops entry was rejected, and a rejected
+      entry goes no further.
   earn_rules:
-  - id: a-iii-live
+  - id: a-iii-placement
     text: >-
-      Describes live review of lookup events with a trigger that occurs during the sequence and
-      uses S2 times to show that a warning could precede another rejection in it.
+      Chooses stockwatch, gives a trigger and a bayops row in S2 that would set it off, and explains
+      that the decoy would stay silent because none of those entries reached a query.
     points: 1
   no_earn_rules:
-  - id: a-iii-too-late
+  - id: a-iii-decoy
     text: >-
-      Proposes a review or trigger that would give no warning until the sequence ended.
-  - id: a-iii-no-timing
+      Chooses the decoy row or claims that both additions would have warned staff.
+  - id: a-iii-unsupported
     text: >-
-      Omits the trigger or gives no timing evidence that it would warn early enough.
+      Names no bayops row or one that would not set off its trigger, or omits why the decoy stays silent.
   earn_examples:
   - >-
-    Watch rejections as they arrive and notify staff on any suffix. That would warn at 10:41,
-    before the 10:42 rejection.
+    Stockwatch, alerting on any rejected entry that has a suffix. Row 4 would fire it. The decoy
+    reacts only when a query returns it, and these lookups were all rejected before any query.
   - >-
-    Send an immediate warning on the third rejection by one user within five minutes. For bayops
-    the third rejection since 10:41:07 is at 10:45:54, with another rejection at 10:49:12.
+    Alert when one account has three rejections within 30 minutes. bayops reaches three at 10:33:02
+    in row 10. The decoy row would see nothing, since rejected lookups go no further.
   no_earn_examples:
   - >-
-    Read the log at 11:00 every day to catch the morning problems.
+    The decoy row, because anyone trying to read the whole stock table would touch it.
   - >-
-    Set an alert for repeated rejections so staff can respond sooner.
+    Stockwatch, alerting on three rejections by one account in 30 minutes. Row 4 sets it off. The
+    decoy is never queried.
   notes: >-
-    Judge the proposed warning against the printed times, independent of any attack or marker
-    answer. Accept rounded times, relative intervals or timed row references and any feasible
-    equivalent live process. Weekly review could come too late. Its exact time is unknown.
+    Judge the choice from S2 alone, regardless of earlier answers. Accept any trigger that fires on
+    at least one bayops row, such as a suffix, a named punctuation mark, a capitalized query word or
+    a longer count window. The row, given by number or a clear description, must fire that trigger.
+    For a count, it completes the count: for three in 30 minutes, row 10 or 11, not row 4, the second
+    rejection. A trigger that would also flag floorlead's mistakes still earns. The S2 caption
+    states that a rejected entry goes no further, so no query returned the decoy.
   fingerprint:
     task_shape: choose
     concept: live-query-event-review
@@ -413,9 +427,10 @@ parts:
   prompt:
   - type: paragraph
     text: >-
-      Explain why Tallyfern pairs the part number check with the database login restrictions in S1.
-      Use one rejected entry from S2 to explain what the check prevents. Give a specific limit that
-      would still apply to a query if the check failed.
+      Explain why removing the part number check in S1 row 2 would leave a weakness, even though a
+      developer argues that the database login in S1 row 3 already limits every query. Identify a
+      change to stock data that the login would still permit. Use one rejected S2 entry with text
+      after its part number to show what the check keeps out of queries.
   points: 1
   skill: 2.B
   lo:
@@ -425,48 +440,48 @@ parts:
   - {source: S1, row: 2}
   - {source: S1, row: 3}
   - {source: S2, row: 2}
-  - {source: S2, row: 3}
   - {source: S2, row: 4}
-  - {source: S2, row: 5}
-  - {source: S2, row: 6}
-  - {source: S2, row: 9}
+  - {source: S2, row: 10}
+  - {source: S2, row: 11}
   model_response:
   - type: paragraph
     text: >-
-      The rejection in S2 row 4 keeps the extra hyphens out of the query. Even if a bad entry got
-      through, the login in S1 row 3 lacks permission to delete stock rows.
+      The login in S1 row 3 can still update quantities on existing stock rows, so an altered query
+      could overwrite counted quantities. Only the check stops that. It rejected S2 row 4, so the
+      two hyphens after TF-20418 never reached a query.
   earn_rules:
-  - id: a-iv-layers
+  - id: a-iv-gap
     text: >-
-      Explains how one actual S2 rejection keeps invalid input out of a query. Also gives a
-      remaining restriction if validation fails, either one specific forbidden operation or the
-      complete set of permitted operations.
+      Identifies quantity updates on existing stock rows as a change the login still permits and
+      uses a rejected S2 entry with a suffix to explain that the check keeps the added text out of
+      queries.
     points: 1
   no_earn_rules:
-  - id: a-iv-missing-check
+  - id: a-iv-forbidden-change
     text: >-
-      Omits a specific S2 rejection or fails to explain how the rejection protects the query.
-  - id: a-iv-wrong-limit
+      Names only a change the login already forbids, such as altering prices, supplier records or
+      deleting rows, or accepts the developer's claim.
+  - id: a-iv-no-entry
     text: >-
-      Gives no specific remaining limit or rules out an operation that the login allows.
+      Gives no S2 entry with added text or does not explain that the check keeps that text out of
+      queries.
   earn_examples:
   - >-
-    The check kept the input in S2 row 6 out of the query. Even if it missed that input, the
-    login could not change a price.
+    The login may still change quantities on existing rows. Without the check, text like the FROM
+    in S2 row 10 could reach a query that the login would let alter those quantities.
   - >-
-    Validation stopped the short number in S2 row 9 from reaching the database. After a missed
-    rejection the login could still only read part numbers and quantities and update existing
-    quantities.
+    Keep the check. It stopped the single quote after TF-20418 in S2 row 2 before any query ran,
+    and S1 row 3 still lets the login update stock quantities.
   no_earn_examples:
   - >-
-    Both layers help. Even if the check fails, the login cannot delete rows.
+    The login cannot change prices, so removing the check is safe. S2 row 2 was rejected anyway.
   - >-
-    The check kept S2 row 3 out of the query. If it failed, the login would still prevent every
-    quantity change.
+    The login can still update quantities, so keep the check. It rejects mistakes like TF-9072 in
+    S2 row 5.
   notes: >-
-    Use S1 and any actual rejection in S2, regardless of earlier identifications or monitoring
-    choices. A single concrete denial suffices for the second layer. A correct exhaustive limit
-    needs no separate denial. Quantity changes could still cause harm.
+    Use S1 rows 2 and 3 and any of S2 rows 2, 4, 10 and 11, regardless of earlier answers.
+    Correcting or changing counts is equivalent to updating quantities. Reading part numbers and
+    quantities changes no data and does not earn alone. No attack name is required.
   fingerprint:
     task_shape: explain
     concept: input-check-and-restricted-role
