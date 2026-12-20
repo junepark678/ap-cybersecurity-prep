@@ -777,6 +777,47 @@ test.describe('formulas in schema-v2 content', () => {
       await expectAttempts(page, { 1: '', 2: '' });
     });
 
+    /** The layout, chosen from the keyboard. */
+    async function chooseLayout(page: Page, layout: 'column' | 'split') {
+      await pressEnterOn(page.locator(`#layout-toggle [data-value="${layout}"]`));
+      await expect(page.locator('#screen .MathLab__split')).toHaveCount(layout === 'split' ? 1 : 0);
+    }
+
+    test('a press held on a choice while the attempt changes chooses nothing in the new attempt, in the split layout (R33)', async ({ page, appUrl }) => {
+      await openLab(page, appUrl);
+      await chooseLayout(page, 'split');
+      await expectState(page, '');
+      const { letter } = await points(page);
+      await page.mouse.move(letter.x, letter.y);
+      await page.mouse.down();
+      await switchAttempt(page, 2);
+      expect(await outside(page, letter, 'label[data-letter="B"]'), 'the release lands on the new attempt\'s B').toBe(false);
+      await page.mouse.up();
+      await expectState(page, '');
+      await expectAttempts(page, { 1: '', 2: '' });
+    });
+
+    for (const layout of ['column', 'split'] as const) {
+      test(`a press held on a choice while Next opens another question chooses nothing there, in the ${layout} layout (R34)`, async ({ page, appUrl }) => {
+        // Questions 4 and 5 draw their choices in the same place in both layouts.
+        await openLab(page, appUrl);
+        await chooseLayout(page, layout);
+        await goTo(page, 3);
+        await expectState(page, '');
+        const { letter } = await points(page);
+        await page.mouse.move(letter.x, letter.y);
+        await page.mouse.down();
+        await pressEnterOn(page.locator('#next'));
+        await expect(page.locator('#screen')).toHaveAttribute('data-item', steps[4].item.id);
+        expect(await outside(page, letter, 'label[data-letter="B"]'), 'the release lands on question 5\'s B').toBe(false);
+        await page.mouse.up();
+        await expectState(page, '');
+        await expectAfterReopening(page, '');
+        await goTo(page, 3);
+        await expectState(page, '');
+      });
+    }
+
     test('a double click whose second press is held while the attempt changes puts nothing into the new attempt (R33)', async ({ page, appUrl }) => {
       await openLab(page, appUrl);
       // Attempt 2 answers B; attempt 1 answers C.

@@ -388,6 +388,32 @@ test.describe('a gesture that selects text in a choice changes nothing (#447, AD
     await expectAfterReload(page, 'C');
   });
 
+  for (const [name, start, control] of [['Next', 1, 'next'], ['Back', 2, 'back']] as const) {
+    test(`a press held on a choice while ${name} opens another prompt chooses nothing there, after a reload too (R34)`, async ({ page, appUrl }) => {
+      const item = (n: number) => page.locator(`.QuestionPane[data-item="fx-branch-r1-q0${n}"]`);
+      const saved = async () => (JSON.parse(await labRecord(page, 'fx-branch') ?? '{}') as { choices?: Record<string, string> }).choices ?? {};
+      /** Nothing chosen on screen, and no prompt saved with an answer. */
+      const expectBlank = async () => {
+        await expect(page.locator('.PlanLab__choices .Choice[aria-checked="true"]'), 'nothing chosen on screen').toHaveCount(0);
+        await expect.poll(saved).toEqual({});
+      };
+      await openLab(page, appUrl, 'form=fx-branch');
+      if (start === 2) await frame(page).next.click();
+      await expect(item(start)).toBeVisible();
+      const { text: point } = await points(page);
+      await page.mouse.move(point.x, point.y);
+      await page.mouse.down();
+      await pressEnterOn(frame(page)[control]);
+      await expect(item(3 - start)).toBeVisible();
+      expect(await outside(page, point, '.Choice[data-option="B"]'), 'the release lands on the other prompt\'s B').toBe(false);
+      await page.mouse.up();
+      await expectBlank();
+      await page.reload();
+      await expect(item(3 - start)).toBeVisible();
+      await expectBlank();
+    });
+  }
+
   test('keeps nothing of a prompt left with a gesture unfinished (R26)', async ({ page, appUrl, browserName }) => {
     await chosenC(page, appUrl);
     await holdWeakly(choice(page, 'B'), 'B');

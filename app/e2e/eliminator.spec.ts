@@ -547,6 +547,94 @@ test.describe('option eliminator at the 1909×951 shell reference viewport', () 
       await expectAfterReload(page, v, 'C', ['B']);
     });
 
+    /** Nothing chosen or struck on screen, and questions 1 and 2 saved without an answer or a strike. */
+    async function expectBlank(page: Page) {
+      await expect(page.locator('.Choice[aria-checked="true"]'), 'nothing chosen on screen').toHaveCount(0);
+      await expect(page.locator('.Choice--eliminated'), 'nothing struck on screen').toHaveCount(0);
+      for (const number of [1, 2]) await savedQuestion(page, number).toMatchObject({ selected: null, eliminated: [] });
+    }
+
+    for (const [name, start, control] of [['Next', 1, 'next'], ['Back', 2, 'back']] as const) {
+      test(`a press held on a choice while ${name} opens another question chooses nothing there, after a reload too (R34)`, async ({ page, appUrl }) => {
+        const v = await openQuestion(page, appUrl, SHELL, { index: start - 1 });
+        await expect(v.number).toHaveText(String(start));
+        const { text: point } = await points(page, v);
+        await page.mouse.move(point.x, point.y);
+        await page.mouse.down();
+        await pressEnterOn(v[control]);
+        await expect(v.number).toHaveText(String(3 - start));
+        expect(await outside(page, point, '.Choice[data-option="B"]'), 'the release lands on the other question\'s B').toBe(false);
+        await page.mouse.up();
+        await expectBlank(page);
+        await page.reload();
+        await resumeFromHome(page, ID);
+        await expect(v.number).toHaveText(String(3 - start));
+        await expectBlank(page);
+      });
+    }
+
+    /** A second window resuming the sitting at the same question, which leaves this one superseded and read-only. */
+    async function takeOver(page: Page, appUrl: string) {
+      const other = await page.context().newPage();
+      await other.goto(appUrl);
+      await resumeFromHome(other, ID);
+      await expect(view(other).number).toHaveText('1');
+      await expect(page.locator('.ReadOnlyNotice')).toContainText(text.readOnlyNotice);
+      return other;
+    }
+    const continueHere = (page: Page) => page.locator('.ReadOnlyNotice').getByRole('button', { name: text.continueHere });
+    /** A press held on B's text where it is drawn now. */
+    async function holdB(page: Page, v: View) {
+      const { text: point } = await points(page, v);
+      await page.mouse.move(point.x, point.y);
+      await page.mouse.down();
+      return point;
+    }
+
+    test('a press held in a superseded window while Continue here takes the attempt back chooses nothing, after a reload too (R35)', async ({ page, appUrl }) => {
+      const v = await openQuestion(page, appUrl);
+      const other = await takeOver(page, appUrl);
+      const point = await holdB(page, v);
+      await pressEnterOn(continueHere(page));
+      await expect(page.locator('.ReadOnlyNotice')).toHaveCount(0);
+      expect(await outside(page, point, '.Choice[data-option="B"]'), 'the release lands on B').toBe(false);
+      await page.mouse.up();
+      await expectState(page, v, null, []);
+      await expectAfterReload(page, v, null, []);
+      await other.close();
+    });
+
+    test('a press held in a superseded window keeps the newer answer Continue here brings back, after a reload too (R35)', async ({ page, appUrl }) => {
+      const v = await openQuestion(page, appUrl);
+      const other = await takeOver(page, appUrl);
+      await view(other).choice('C').click();
+      await savedQuestion(page, 1).toMatchObject({ selected: 'C' });
+      const point = await holdB(page, v);
+      await pressEnterOn(continueHere(page));
+      await expect(page.locator('.ReadOnlyNotice')).toHaveCount(0);
+      await expect(v.choice('C')).toHaveAttribute('aria-checked', 'true');
+      expect(await outside(page, point, '.Choice[data-option="B"]'), 'the release lands on B').toBe(false);
+      await page.mouse.up();
+      await expectState(page, v, 'C', []);
+      await expectAfterReload(page, v, 'C', []);
+      await other.close();
+    });
+
+    test('a press held while another window takes the attempt over chooses nothing, after Continue here and a reload too (R35)', async ({ page, appUrl }) => {
+      const v = await openQuestion(page, appUrl);
+      const point = await holdB(page, v);
+      const other = await takeOver(page, appUrl);
+      expect(await outside(page, point, '.Choice[data-option="B"]'), 'the release lands on B').toBe(false);
+      await page.mouse.up();
+      await expect(v.choice('B')).toHaveAttribute('aria-checked', 'false');
+      await savedQuestion(page, 1).toMatchObject({ selected: null, eliminated: [] });
+      await pressEnterOn(continueHere(page));
+      await expect(page.locator('.ReadOnlyNotice')).toHaveCount(0);
+      await expectState(page, v, null, []);
+      await expectAfterReload(page, v, null, []);
+      await other.close();
+    });
+
     test('keeps nothing of a question left with a gesture unfinished (R26)', async ({ page, appUrl, browserName }) => {
       const v = await openQuestion(page, appUrl);
       await holdWeakly(v.choice('B'), 'B');
