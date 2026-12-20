@@ -91,3 +91,45 @@ study/reference/log-indicators.md
 ```
 
 All requested comparison checks were possible from the records. I did not rerun product builds, CI, the sweep or the council, or independently certify the remaining release-management criteria.
+
+## Re-check of the applied corrections (77b353f8)
+
+**DO NOT CONFIRM**
+
+Twenty corrections are applied. Correction 8 still needs a change to the attribution and two links. This affects the summary only. No blocking audit finding has reopened.
+
+| # | Summary lines at `77b353f8` | Status | Check against the evidence |
+|---|---|---|---|
+| 1 | 3 | Applied | The conditional verdicts refer to `be62f0d5`. |
+| 2 | 22, 286 | Applied | The register has 250 individually keyed blocking findings in seven families. |
+| 3 | 37 | Applied | All four Astra reports give both HEAD checks. The exception for Fable’s questions report is explicit. |
+| 4 | 78, 89 | Applied | The seven notes include A100-08, resolved at four sites under #325. Six remain unchanged. |
+| 5 | 83, 358 | Applied | The writer went from 60 to 14 exact tokens. The probe and encoder peak at 15 and 11. Fable counted 37 pairs. None reached Astra’s 15% threshold. |
+| 6 | 127 | Applied | #325 accounts for three original strings and one generic string. #316 adds the original caption. |
+| 7 | 137, 505 | Applied | Visual rc-1 L73 records the decisions. AS-03 at L36 records the four evidence gaps. The summary flags the #101 ruling’s attribution error. |
+| 8 | 193, 262 | Applied in part | The T2 and T4 descriptions and later changes agree with the reports. L262 still misstates the ruling and links twice to a revision predating the re-check. |
+| 9 | 193, 263–264 | Applied | The #317 rationale remains. W16 is scoring guidance. The later changes to W5, W14 and W16 are explicit. |
+| 10 | 214 | Applied | A09 covers eight retained selections, including the source-order pair at F1:285. |
+| 11 | 221, 361 | Applied | The eight audited paths produced 37 lines. The ninth path was a test outside the audit. |
+| 12 | 239–245 | Applied | The nine row verdicts are seven resolved, one partly resolved and one new note. R.3 supplies the measurements. The #102 ruling’s shorthand and reasons are distinguished. |
+| 13 | 282, 488, 490 | Applied | The 256 changed rows comprise 255 theme only and one none. Exam 5 source 1 adds one unchanged theme-only row. |
+| 14 | 344 | Applied | The joint ruling’s reason remains. R1 covers only the three Part C points. |
+| 15 | 347–348 | Applied | #318 resolved N2/V6. Q02’s five exact tokens occur in the scoring note. The earning examples peak at four. |
+| 16 | 401 | Applied | The sweep counted 161 rows per exam per engine, 322 per exam, 805 per engine and 1,610 overall. The frozen install exception is explicit. |
+| 17 | 407 | Applied | The eight runs belong to `ffd41855`. Its child `26e2ea2f` changed only the record. |
+| 18 | 488 | Applied | The 42-problem sample belongs to Fable. Astra checked all 240 problems and answers and regenerated all 40 files in memory. |
+| 19 | 503 | Applied | The summary qualifies the #100 correction, preserving both MIT entries, the measured chevron similarity and the absence of concerning code pairs or blockers. |
+| 20 | 509 | Applied | R1 has three keys and R2–R8 have one each. R8 flags Q33 alone. The register confirms ten. |
+| 21 | 513 | Applied | The recorded closures of #101–103 and the timing of #104 agree with the original confirmation. |
+
+The earlier qualifications about #318 calling R7 a note and the #103 comment overlooking Q01’s 29 table matches remain accurate at L313 and L510–511. No other edit in the diff misstates an Astra report. The two additional citation suggestions above (visual rc-1 L18 and text rc-1 L33) remain unapplied at L476 and L481. Both statements are accurate.
+
+### Remaining inaccuracy and exact replacement
+
+The [#102 ruling](https://github.com/junepark678/ap-cybersecurity-prep/issues/102#issuecomment-7882564188) mentions standard key sizes and notes generally. It does not name T4. [#317](https://github.com/junepark678/ap-cybersecurity-prep/issues/317) lists both items without giving the size rationale. The linked text report at `a065e9ed` ends at L138. I verified L171 and L179 at `ea135ad3`.
+
+Replace the whole bullet at L262 with the following Markdown.
+
+```markdown
+- **Standard key sizes and the order of the hash-tool examples (Astra T2, T4).** #317 accepted both as is without giving a reason for either. The #102 ruling mentions standard key sizes and refers generally to the notes. Astra’s `rc-1` report says common standard sizes constrain the examples for T2 ([L67](https://github.com/junepark678/ap-cybersecurity-prep/blob/a065e9ed1fee240c9d49707c9c7f79b724c4c985/audits/text/astra-rc1.md#L67)). T4 concerns the order of algorithm names ([L68](https://github.com/junepark678/ap-cybersecurity-prep/blob/a065e9ed1fee240c9d49707c9c7f79b724c4c985/audits/text/astra-rc1.md#L68)). Later work on the hash definition also revised the examples at T4’s locations. Astra rated that work partly resolved at `rc-2` ([L40](https://github.com/junepark678/ap-cybersecurity-prep/blob/a065e9ed1fee240c9d49707c9c7f79b724c4c985/audits/text/astra-rc2.md#L40)) and resolved both locations after #331 ([L171](https://github.com/junepark678/ap-cybersecurity-prep/blob/ea135ad32633ca289d8c02d34635d63b97b0529b/audits/text/astra-rc2.md#L171), [L179](https://github.com/junepark678/ap-cybersecurity-prep/blob/ea135ad32633ca289d8c02d34635d63b97b0529b/audits/text/astra-rc2.md#L179)).
+```
