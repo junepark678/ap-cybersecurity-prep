@@ -800,16 +800,25 @@ test.describe('graph panel: leaving and reopening', () => {
   });
 });
 
-/** Resizes the window until the plot area is `columns` pixel columns wide (the canvas is 78 pixels wider than its plot). */
+/**
+ * Resizes the window until the plot area is `columns` pixel columns wide (the canvas is 78 pixels wider than its plot).
+ * The panel follows the window through a resize observer, so after each resize this waits for the new layout and for the
+ * canvas to be redrawn at that size (its backing store has the width: the device scale here is 1), and only then for the
+ * drawing to finish: a check made before the resize arrived would read the old size (903 px for 928 once, in WebKit).
+ */
 async function fitColumns(page: Page, columns: number): Promise<void> {
+  const wanted = columns + 78;
+  const widthOf = () => canvas(page).evaluate(element => element.clientWidth);
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    const width = await canvas(page).evaluate(element => element.clientWidth);
-    if (width === columns + 78) return;
+    const width = await widthOf();
+    if (width === wanted) break;
     const viewport = page.viewportSize()!;
-    await page.setViewportSize({ width: viewport.width + (columns + 78 - width), height: viewport.height });
-    await settled(page);
+    await page.setViewportSize({ width: viewport.width + (wanted - width), height: viewport.height });
+    await expect.poll(widthOf).not.toBe(width);
   }
-  expect(await canvas(page).evaluate(element => element.clientWidth)).toBe(columns + 78);
+  await expect.poll(widthOf).toBe(wanted);
+  await expect.poll(() => canvas(page).evaluate(element => (element as HTMLCanvasElement).width)).toBe(wanted);
+  await settled(page);
 }
 
 test.describe('graph panel: nothing is claimed that was not settled (round 3 of #348)', () => {
@@ -877,8 +886,18 @@ test.describe('graph panel: nothing is claimed that was not settled (round 3 of 
     await snap(page, 'tall-labels');
   });
 
-  test('keeps five names apart at the right-hand ends of curves that end together, at 320 pixels (A-M8)', async ({ page, appUrl }) => {
+  test('keeps five names apart at the right-hand ends of curves that end together, at 320 pixels: two at the top, three at the bottom, 14 pixels apart (A-M8)', async ({ page, appUrl }) => {
     await page.setViewportSize({ width: 320, height: 900 });
+    // Where the canvas puts each name: every fillText is recorded, and the last drawing of each name is what is on screen.
+    await page.addInitScript(() => {
+      const placed: Record<string, { x: number; y: number }> = {};
+      (window as unknown as { __placed: typeof placed }).__placed = placed;
+      const original = CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText = function (text: string, x: number, y: number, ...rest: [number?]) {
+        if (/^y[1-5]$/.test(text) && x > this.canvas.clientWidth - 40) placed[text] = { x, y };
+        return original.call(this, text, x, y, ...rest);
+      };
+    });
     await openLab(page, appUrl);
     for (const [index, text] of ['9.99', '9.95', '-9.9'].entries()) await rowField(page, index + 1).fill(text);
     await page.getByRole('button', { name: 'Add row', exact: true }).click();
@@ -887,6 +906,19 @@ test.describe('graph panel: nothing is claimed that was not settled (round 3 of 
     await rowField(page, 5).fill('-9.99');
     await settled(page);
     await expect(legend(page)).toHaveCount(5);
+    const placed = await page.evaluate(() => (window as unknown as { __placed: Record<string, { x: number; y: number }> }).__placed);
+    const height = await canvas(page).evaluate(element => element.clientHeight);
+    const names = ['y1', 'y2', 'y3', 'y4', 'y5'];
+    for (const name of names) expect(placed[name], `${name} was drawn at the right-hand edge`).toBeTruthy();
+    const ys = names.map(name => placed[name]!.y);
+    // y1 and y2 end at the top of the plot (9.99, 9.95), y3 to y5 at the bottom (-9.9, -9.95, -9.99).
+    const middle = height / 2;
+    expect(ys[0]!).toBeLessThan(middle);
+    expect(ys[1]!).toBeLessThan(middle);
+    for (const y of ys.slice(2)) expect(y).toBeGreaterThan(middle);
+    const top = [...ys.slice(0, 2)].sort((a, b) => a - b), bottom = [...ys.slice(2)].sort((a, b) => a - b);
+    for (const group of [top, bottom]) for (let index = 1; index < group.length; index += 1) expect(group[index]! - group[index - 1]!).toBeGreaterThanOrEqual(14);
+    for (const y of ys) expect(Number.isInteger(y)).toBe(true);
     await canvas(page).scrollIntoViewIfNeeded();
     await snap(page, 'five-labels-320');
   });
@@ -941,5 +973,47 @@ test.describe('graph panel: nothing is claimed that was not settled (round 3 of 
     await expect(readout(page)).toContainText('y1: x = ');
     const slices = await page.evaluate(() => (window as unknown as { __graphProbe: { slices: number[] } }).__graphProbe.slices);
     for (const reads of slices) expect(reads).toBeLessThanOrEqual(8 / 0.005 + 3);
+  });
+});
+
+test.describe('graph panel: the sampler paths that passed by chance (round 4 of #348)', () => {
+  test('says sin(1/x) is too fine to resolve at 618 columns, and tan(x) over a hundred million units at 646 and 323 (J-EDGE)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const facts = legend(page).nth(0).locator('.Graph__facts');
+    await rowField(page, 1).fill('sin(1/x)');
+    await fitColumns(page, 618);
+    await expect(facts).toContainText('Too fine to resolve near x =');
+    await expect(facts).not.toContainText('Roots at x =');
+    await snap(page, 'sin-1-over-x-618');
+    await rowField(page, 1).fill('tan(x)');
+    await setView(page, { x0: '-1e8', x1: '1e8', y0: '-10', y1: '10' }, 'Showing x from -100000000 to 100000000 and y from -10 to 10.');
+    for (const columns of [646, 323]) {
+      await fitColumns(page, columns);
+      await expect(facts).toContainText(/Too (fine to resolve|coarse to read)/);
+      await expect(facts).not.toContainText('Roots at x =');
+      await expect(facts).not.toContainText('No sign change or touch of zero found in view.');
+    }
+    await fitColumns(page, 646);
+    await snap(page, 'tan-1e8-646');
+  });
+
+  test('reads 1-cos(x) as touching zero at -2pi, 0 and 2pi, with no rounding noise beside the 0 (J-SNAP)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const facts = legend(page).nth(0).locator('.Graph__facts');
+    await rowField(page, 1).fill('1-cos(x)');
+    for (const columns of [618, 646, 850]) {
+      await fitColumns(page, columns);
+      await expect(facts).toHaveText('Appears as one piece at this zoom. Roots at x = -6.28319, 0, 6.28319.');
+    }
+    await snap(page, 'one-minus-cos');
+  });
+
+  test('does not call (x-1)^2 + 0.0001 a touching root on a view a billion tall (J-TOUCH)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const facts = legend(page).nth(0).locator('.Graph__facts');
+    await rowField(page, 1).fill('(x-1)^2+0.0001');
+    await setView(page, { x0: '-10', x1: '10', y0: '-1e9', y1: '1e9' }, 'Showing x from -10 to 10 and y from -1e9 to 1e9.');
+    await expect(facts).toHaveText('Appears as one piece at this zoom. No sign change or touch of zero found in view.');
+    await snap(page, 'no-touch-1e9');
   });
 });
