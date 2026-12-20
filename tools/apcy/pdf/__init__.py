@@ -103,8 +103,10 @@ def typeset(name: str, doc: Document, work: Path, output: Path, paper: str, vers
         if path.exists():
             shutil.copyfile(path, output / path.name)
     if result.returncode:
-        tail = result.stdout.decode(errors="replace").splitlines()[-15:]
-        raise ValueError(f"LuaLaTeX failed for {name}. See {output}/{name}.log\n" + "\n".join(tail))
+        lines = result.stdout.decode(errors="replace").splitlines()
+        error = next((line for line in lines if line.startswith("! ")), "")
+        detail = "\n".join([error, *lines[-15:]])
+        raise ValueError(f"LuaLaTeX failed for {name}. See {output}/{name}.log\n" + detail)
 
 
 def is_study(root: Path) -> bool:

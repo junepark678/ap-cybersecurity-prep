@@ -134,11 +134,13 @@ class StudyDocument(Document):
         action = "/S /GoTo" if name == self.name else f"/S /GoToR /F ({name}.pdf)"
         return [raw(r"\studylink{" + action + f" /D ({anchor})" + "}{"), *label, raw("}")]
 
-    def inlines_for(self, node: Node, *, in_cell: bool = False) -> list[Record]:
+    def inlines_for(
+        self, node: Node, *, in_cell: bool = False, heading: bool = False
+    ) -> list[Record]:
         result = []
         for child in node.children:
             if child.type == "text":
-                result.extend(text(child.content))
+                result.extend(text(TAG.sub("", child.content) if heading else child.content))
             elif child.type == "print_math":
                 self.has_math = True
                 result.extend(formula(child.content, child.meta["display"] and not in_cell))
@@ -148,9 +150,10 @@ class StudyDocument(Document):
                 result.append({"t": "Space" if child.type == "softbreak" else "LineBreak"})
             elif child.type in {"em", "strong"}:
                 kind = "Emph" if child.type == "em" else "Strong"
-                result.append({"t": kind, "c": self.inlines_for(child, in_cell=in_cell)})
+                children = self.inlines_for(child, in_cell=in_cell, heading=heading)
+                result.append({"t": kind, "c": children})
             elif child.type == "link":
-                label = self.inlines_for(child, in_cell=in_cell)
+                label = self.inlines_for(child, in_cell=in_cell, heading=heading)
                 result.extend(self.link(child.attrs["href"], label))
             elif child.type == "image":
                 image = posixpath.normpath(self.source.parent / child.attrs["src"])
@@ -177,7 +180,7 @@ class StudyDocument(Document):
         plain = "".join(parts)
         label = TAG.sub("", plain).strip()
         encoded = "FEFF" + label.encode("utf-16-be").hex().upper()
-        rendered = self.inlines_for(node, in_cell=True)
+        rendered = self.inlines_for(node, in_cell=True, heading=True)
         # ActualText keeps the extracted heading identical to its anchor label.
         return plain, [
             raw(rf"\pdfextension literal direct {{/Span <</ActualText <{encoded}>>> BDC}}"),

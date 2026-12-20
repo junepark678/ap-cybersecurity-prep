@@ -6,7 +6,7 @@ import re
 
 from apcy.mathtex import FUNCTIONS, LARGE, SPACES, check_tex
 
-_TOKEN = re.compile(r"\\[A-Za-z]+|\\.|[0-9]+(?:\.[0-9]+)?|[^\s]", re.DOTALL)
+_TOKEN = re.compile(r"\\[A-Za-z]+|\\.|[^\s]", re.DOTALL)
 _REL = dict(zip(
     "le leq ge geq ne neq lt gt approx equiv sim simeq cong propto in notin subset subseteq "
     "supset supseteq to rightarrow leftarrow Rightarrow Leftarrow Leftrightarrow implies iff "
@@ -47,13 +47,20 @@ class _LinearHeading:
             value, count = self.row({"}"})
             self.take()
             return value, count <= 1
-        return self.atom()
+        return self.atom(bare=True)
 
-    def atom(self) -> tuple[str, bool]:
+    def atom(self, *, bare: bool = False) -> tuple[str, bool]:
         if self.peek() == "{":
             return self.argument()
         token = self.take()
         if not token.startswith("\\"):
+            if not bare and token.isdigit():
+                start = self.tokens[self.at - 1].start()
+                number = re.match(r"[0-9]+(?:\.[0-9]+)?", self.tex[start:])
+                end = start + len(number[0])
+                while self.at < len(self.tokens) and self.tokens[self.at].start() < end:
+                    self.take()
+                return number[0], True
             return token, True
         cmd = token[1:]
         if cmd in {"text", "mathrm", "mathbb"}:
@@ -84,13 +91,17 @@ class _LinearHeading:
             value = self.argument()[0]
             return (f"sqrt({value})" if index is None else f"root({index}, {value})"), True
         if cmd in {"bar", "hat", "vec"}:
-            return f"{cmd}({self.argument()[0]})", True
+            mark = "->" if cmd == "vec" else cmd
+            return f"{mark}({self.argument()[0]})", True
         if cmd == "left":
             left = self.atom()[0]
             body = self.row({r"\right"})[0]
             self.take()
             right = self.atom()[0]
-            return (left if left != "." else "") + body + (right if right != "." else ""), True
+            return (
+                (left if left != "." else "") + body + (right if right != "." else ""),
+                left != "." and right != ".",
+            )
         if cmd == "begin":
             env = self.argument()[0]
             rows = []
@@ -135,6 +146,8 @@ class _LinearHeading:
     def row(self, stop: set[str]) -> tuple[str, int]:
         parts = []
         previous_operand = False
+        previous_governs = False
+        lone_unit = False
         while (token := self.peek()) and token not in stop:
             cmd = token.removeprefix("\\")
             atom = self.atom()
@@ -147,12 +160,19 @@ class _LinearHeading:
                     primes += "'"
                 else:
                     scripts[marker] = self.grouped(self.argument())
+            lone_unit = atom[1] and not (primes or scripts)
             if primes or scripts:
                 written = self.grouped(atom) + primes + "".join(
                     marker + scripts[marker] for marker in ("_", "^") if marker in scripts
                 )
             nxt = self.peek()
             named = cmd in FUNCTIONS or cmd in LARGE
+            if cmd in {"frac", "tfrac", "dfrac"} and (
+                previous_operand and not previous_governs
+                or nxt and (nxt[0].isalnum() or nxt in {"(", "[", "{"})
+            ):
+                written = f"({written})"
+                lone_unit = True
             relation = cmd in _REL or token in {"=", "<", ">", ":"}
             binary = cmd in _BINARY or token in {"+", "-"}
             if relation or binary and previous_operand:
@@ -165,8 +185,10 @@ class _LinearHeading:
                 if nxt not in {"(", "["}:
                     written += " "
             parts.append(written)
+            previous_governs = cmd in LARGE or cmd in {"lim", "max", "min", "sup", "inf"}
             previous_operand = not (relation or binary or token in {"(", "[", ",", ";"})
-        return re.sub(r" {2,}", " ", "".join(parts)).strip(), len(parts)
+        count = len(parts) + (len(parts) == 1 and not lone_unit)
+        return re.sub(r" {2,}", " ", "".join(parts)).strip(), count
 
 
 def heading_linear(tex: str) -> str:

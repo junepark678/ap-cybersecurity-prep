@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+from itertools import groupby
 from pathlib import Path
 
 import pytest
@@ -49,6 +50,9 @@ def test_print_panels_and_shared_math_corpus(tmp_path, monkeypatch):
     normal = re.sub(r"\s", "", extracted).translate(str.maketrans("𝑥𝑦𝑓𝑎𝑏𝑐𝐴𝐵", "xyfabcAB"))
     for row in corpus:
         assert row["print"] in normal
+    assert "Worked comparison of x^2 and 4 - x" in subprocess.check_output(
+        ["pdftotext", tmp_path / "panels.pdf", "-"], text=True
+    )
 
 
 @pytest.mark.parametrize(
@@ -127,10 +131,17 @@ def test_long_prompt_keeps_eight_response_rules(tmp_path):
     _, size, _, pixels = raster.split(b"\n", 3)
     width, height = map(int, size.split())
     center = width // 3
-    assert sum(
+    bbox = subprocess.check_output(
+        ["pdftotext", "-bbox", "-f", str(pages[0]), "-l", str(pages[0]), pdf, "-"], text=True
+    )
+    heading = re.search(r'yMax="([^"]+)">RESPONSE</word>', bbox)
+    assert heading
+    start = int(2 * float(heading[1]))
+    dark_rows = (
         max(pixels[y * width + center : y * width + center * 2]) < 245
-        for y in range(height // 6, height * 9 // 10)
-    ) >= 8
+        for y in range(start, height * 93 // 100)
+    )
+    assert sum(dark for dark, _ in groupby(dark_rows)) >= 8
 
 
 def test_study_heading_validates_math_and_uses_linear_destination():

@@ -16,7 +16,7 @@ The curve rises more rapidly as the input increases.
 The line falls at a constant rate. Compare its slope to the slope of the curve
 at the right edge of panel A.
 
-## Worked comparison
+## Worked comparison of \(x^2\) and \(4-x\)
 
 For the first model, differentiating \(x^2\) gives \(2x\).
 For the second model, differentiating \(4-x\) gives \(-1\).
