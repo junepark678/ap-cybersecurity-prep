@@ -499,6 +499,14 @@ and validates metadata at open and each requested asset as it loads. Opening a p
 only `plan.js`. Engine callers select which module to open and when to request route keys and
 answers. The v1 compiler and legacy hash recipe remain unchanged.
 
+To expose compiled plans in the browser shell, the catalogue script may register
+`APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,
+and `manifestHash`. Use the tuple identity for `id`, an app-relative directory under
+`exams/`, `plan_hash` for `hash`, and `manifest_hash` for `manifestHash`. The shell
+opens plans with their own start and resume controls. During a sitting, only route
+transactions are saved durably. The full versioned snapshot and portable formats
+belong to #340.
+
 ## Review ledger
 
 `reviews/<exam>/ledger.yaml` records the council's review rounds. `reviews/batch/ledger.yaml` records batch diversity rounds. Both use strict YAML with unique keys. The schemas are `review-ledger.schema.json` and `review-batch-ledger.schema.json`. The [review brief](drafting/review-brief.md) gives the rubric, report format and example entries. Only the exam records feed content hashes. Editing reviews leaves all hashes unchanged.

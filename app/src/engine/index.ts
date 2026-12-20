@@ -1,5 +1,6 @@
 import type { AnswersData, Attempt, Command, Dependencies, Engine, EngineEvent, EngineState, RejectReason, Result, SavedAttempt, Snapshot } from './types';
 import { applyCommand } from './commands';
+import { legacyPart } from './plan';
 import { regresses } from './progress';
 import { score } from './scoring';
 import { changePhase, reconcile, type Events } from './time';
@@ -21,12 +22,17 @@ function draft(a: Attempt): Attempt {
 }
 
 function resumePhase(a: Attempt): Snapshot['phase'] {
-  if (a.sections.I.status === 'notStarted') return { kind: 'sectionIntro', section: 'I' };
-  for (const section of ['I', 'II'] as const) {
-    const s = a.sections[section];
-    if (s.status === 'running') return { kind: 'question', section, index: s.index };
+  const { breakMinutes } = a.options;
+  const first = legacyPart(breakMinutes);
+  if (first.kind === 'module' && a.sections[first.module].status === 'notStarted')
+    return { kind: 'sectionIntro', section: 'I' };
+  const afterBreak = legacyPart(breakMinutes, 'break');
+  for (const part of [first, afterBreak]) {
+    if (part.kind !== 'module') continue;
+    const section = a.sections[part.module];
+    if (section.status === 'running') return { kind: 'question', section: part.module, index: section.index };
+    if (section.status === 'notStarted') return { kind: 'break', ended: a.break.ended };
   }
-  if (a.sections.II.status === 'notStarted') return { kind: 'break', ended: a.break.ended };
   return { kind: 'finished' };
 }
 
