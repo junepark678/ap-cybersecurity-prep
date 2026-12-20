@@ -6,7 +6,8 @@ import { Separator, TextButton } from '../components';
 import type { OptionId } from '../engine';
 import { PlanBlocks } from '../render';
 import {
-  DirectionsPanel, DirectionsScrim, ExamFrame, partTitle, partTools, planDirections, ToolPanel, type FrameTool, type FrameView
+  DirectionsPanel, DirectionsScrim, ExamFrame, partTitle, partTools, planDirections, questionPosition, ToolPanel, type FrameTool,
+  type FrameView
 } from '../screens/frame';
 import { NavigatorPopover, ReviewCard, visibleGrid, type GridCell, type VisibleEntry } from '../screens/navigator';
 import { ChoiceGroup, NumericResponse, PaperResponse, TypedPending, type Question } from '../screens/question';
@@ -97,9 +98,12 @@ function visibleItem(form: LabForm, entry: VisibleEntry) {
   return { owner, subjectItem: owner.items.find(item => item.id === entry.id)! };
 }
 
+/** An included prompt's name with its own part, since two earlier parts can both have a prompt 1 (F2). */
+const includedName = (owner: SubjectPart, number: number) => t('planIncludeFrom', { number, section: partTitle(owner) });
+
 /**
  * The open prompt. One of the part's own is answered here, under the earlier parts it includes; an included one
- * (`writable` false in #339's policy) is shown alone, to read, with its answer fixed.
+ * (`writable` false in #339's policy) is shown alone, to read, with its answer fixed and its part named.
  */
 function ItemPane({ form, part, entry, work, update }: {
   form: LabForm; part: SubjectPart; entry: VisibleEntry; work: LabWork; update: (change: (work: LabWork) => LabWork) => void;
@@ -108,14 +112,14 @@ function ItemPane({ form, part, entry, work, update }: {
   const { owner, subjectItem } = visibleItem(form, entry);
   const item = form.items.get(entry.id)!;
   const marked = work.marks[item.id] === true;
-  const name = writable ? t('questionLabel', { number: subjectItem.number }) : t('planInclude', { number: subjectItem.number });
+  const name = writable ? t('questionLabel', { number: subjectItem.number }) : includedName(owner, subjectItem.number);
   return <div class="QuestionColumn PlanLab__column">
     {writable ? <IncludedParts form={form} part={part} /> : null}
     <section class="QuestionPane" aria-label={name} data-question={subjectItem.number} data-item={item.id}
       data-kind={item.kind} data-readonly={writable ? undefined : ''}>
       <div class="QuestionBar">
         <span class="QuestionBar__number" aria-hidden="true">{subjectItem.number}</span>
-        {!writable ? <span class="PlanLab__readOnly">{text.planReadOnly}</span> : owner.marks ? <span class="QuestionBar__mark">
+        {!writable ? <span class="PlanLab__readOnly">{t('includedFrom', { section: partTitle(owner) })}</span> : owner.marks ? <span class="QuestionBar__mark">
           <TextButton icon="bookmark" iconFilled={marked} pressed={marked}
             onClick={() => update(current => ({ ...current, marks: { ...current.marks, [item.id]: !marked } }))}>{text.markForReview}</TextButton>
         </span> : null}
@@ -157,13 +161,16 @@ function Sitting({ form }: { form: LabForm }) {
   };
   const goTo = (id: string) => go({ index: access.items.findIndex(item => item.id === id), review: false });
   const nextPart = at < stack.length - 1 ? stack[at + 1].id : null;
-  const own = part.items.length;
-  const shown = visibleItem(form, current).subjectItem;
+  // The pill counts the part's own prompts; an authored number that is not the prompt's place is kept apart (R14).
+  const own = access.items.filter(entry => entry.writable);
+  const shown = visibleItem(form, current);
   const model: FrameView = {
     section: part.id, title: partTitle(part), timer: null, studentName: planLabText.student,
     position: onReview ? null : {
       number: index + 1, total: access.items.length,
-      label: current.writable ? t('questionPosition', { number: shown.number, total: own }) : t('planInclude', { number: shown.number }),
+      label: current.writable
+        ? questionPosition(shown.subjectItem.number, own.findIndex(entry => entry.id === current.id) + 1, own.length)
+        : includedName(shown.owner, shown.subjectItem.number),
     },
     review: onReview, back: !!access.previous,
     next: onReview ? nextPart !== null : !!access.next || access.nextReview || nextPart !== null, partsMenu: false, tools,

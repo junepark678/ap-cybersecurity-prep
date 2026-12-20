@@ -1,6 +1,6 @@
 // The exam frame (#76): the fixed header and footer every in-exam screen sits in, and the model it draws.
 export { ExamFrame, type ExamFrameProps, type FrameControls } from './ExamFrame';
-export { frameModel, formatClock, partTitle, partTools, type FrameModel, type FrameTool, type FrameView } from './model';
+export { frameModel, formatClock, partTitle, partTools, questionPosition, type FrameModel, type FrameTool, type FrameView } from './model';
 export { ToolPanel, calculatorMode } from './ToolPanel';
 export { Timer, type TimerProps } from './Timer';
 export { shortcutCommand, timerModel, toggleCommand, TIME_UP_MS, WARNING_SECONDS, type TimerModel } from './timer-model';

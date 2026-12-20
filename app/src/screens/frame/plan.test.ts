@@ -4,7 +4,7 @@ import { fixtureSubject } from '../../testing/plan-fixtures';
 import { t, text } from '../../text/catalogue';
 import { full } from '../../testing/session-support';
 import { defaultDirections, planDirections } from './directions';
-import { partTitle, partTools } from './model';
+import { partTitle, partTools, questionPosition } from './model';
 import { calculatorMode } from './ToolPanel';
 
 const paper = fixtureSubject('fx-paper4');
@@ -15,6 +15,12 @@ describe('the frame read from the profile (#341)', () => {
   it('titles a part by its own label', () => {
     expect(partTitle(pathParts(legacySubject(full.pack))[0])).toBe('Section I');
     expect(partTitle(m2)).toBe('Section 2');
+  });
+
+  it('keeps an authored number apart from the question\'s place in its part (R14)', () => {
+    expect(questionPosition(3, 3, 4)).toBe('Question 3 of 4');
+    expect(questionPosition(17, 1, 4)).toBe('Question 17 (1 of 4)');
+    expect(questionPosition(1, 2, 4)).toBe('Question 1 (2 of 4)');
   });
 
   it('offers only the tools the part\'s policy allows: none in a legacy section', () => {

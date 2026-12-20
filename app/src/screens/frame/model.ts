@@ -15,6 +15,14 @@ export function partTools(part: Pick<SubjectPart, 'calculator' | 'reference'>): 
   return tools;
 }
 
+/**
+ * The footer pill's words for a question (#341): "Question 3 of 4" when the authored number is the question's place
+ * in its part, and "Question 17 (1 of 4)" when an authored number differs, so the count is always a real position.
+ */
+export function questionPosition(number: number, ordinal: number, total: number): string {
+  return number === ordinal ? t('questionPosition', { number, total }) : t('questionPositionAuthored', { number, ordinal, total });
+}
+
 /** The full title of a part from its profile label: "Section I" (UI-HEAD-03, DEC-07) or "Section 2". */
 export const partTitle = (part: Pick<SubjectPart, 'label'>) => t('sectionTitle', { label: part.label });
 
@@ -81,7 +89,7 @@ export function frameModel(state: EngineState, questions: QuestionPackage): Fram
   }
   const total = questions.section1.questions.length;
   const number = phase.index + 1;
-  return { ...base, position: { number, total, label: t('questionPosition', { number, total }) }, review: false, back: phase.index > 0, next: true };
+  return { ...base, position: { number, total, label: questionPosition(number, number, total) }, review: false, back: phase.index > 0, next: true };
 }
 
 export { formatClock } from '../../engine/time';

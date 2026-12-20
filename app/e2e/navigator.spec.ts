@@ -39,6 +39,8 @@ const ui = (page: Page) => ({
   close: page.locator('.Navigator__close .IconButton'),
   legend: page.locator('.Navigator__legend'),
   grid: page.locator('.Navigator .QuestionGrid'),
+  // The box that scrolls the grid (with any included parts' grids, #341).
+  scroll: page.locator('.Navigator__grids'),
   cells: page.locator('.Navigator .QuestionCell'),
   cell: (n: number) => page.locator(`.Navigator .QuestionCell[data-index="${n - 1}"]`),
   review: page.locator('.Navigator__foot .Pill'),
@@ -250,7 +252,7 @@ test('popover, cells, gaps and legend conform to the spec at 1909×951', {
       expect(one.width).toBe(popover.width);
     } finally { await context.close(); }
     // At the reference size the whole grid shows: nothing scrolls.
-    expect(await u.grid.evaluate(element => element.scrollHeight <= element.clientHeight)).toBe(true);
+    expect(await u.scroll.evaluate(element => element.scrollHeight <= element.clientHeight)).toBe(true);
   });
 
   // Title row: "Section I Questions" in bold 18 px, centred; an icon-only Close about 10 px wide at the right end.
@@ -597,7 +599,7 @@ test('the popover is a labelled dialog and the grid is keyboard-navigable', { ta
     expect(await css(focused, 'border-radius')).toBe('4px');
     expect(await css(focused, 'background-color'), 'the answered fill stays under the ring').toBe(rgb('#006abd'));
     // The ring is not clipped by the grid's scroll box.
-    const [cell, grid] = [await measure(focused), await measure(u.grid)];
+    const [cell, grid] = [await measure(focused), await measure(u.scroll)];
     expect(cell.x - 3).toBeGreaterThanOrEqual(grid.x);
   });
   await shot('navigator-keyboard-focus', u.popover);
@@ -648,8 +650,8 @@ for (const viewport of LAYOUT_VIEWPORTS) {
       expect(popover.height, 'capped at the band less 16 px').toBeLessThanOrEqual(band - 16 + 0.5);
       expect(popover.y, 'clear of the header').toBeGreaterThanOrEqual(headerRule.y + headerRule.height);
       await checkRequirement('UI-NAV-01', () => near('UI-NAV-01', footerRule.y - (popover.y + popover.height), 'the gap from the popup to the footer rule'));
-      const scrolls = await u.grid.evaluate(element => element.scrollHeight > element.clientHeight);
-      // Six rows fit 1280×768; at 960×540 only the grid scrolls and every other row of the popup stays.
+      const scrolls = await u.scroll.evaluate(element => element.scrollHeight > element.clientHeight);
+      // Six rows fit 1280×768; at 960×540 only the grid's box scrolls and every other row of the popup stays.
       expect(scrolls).toBe(popover.height < 508 - 2);
       for (const fixed of [u.title, u.close, u.legend, u.review]) await expect(fixed).toBeInViewport();
       // The last question stays reachable: the grid scrolls it into view.

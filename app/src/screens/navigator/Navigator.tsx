@@ -112,6 +112,10 @@ export function NavigatorPopover({ model, onClose, onChoose, onReview }: {
     };
   }, [leave]);
 
+  const choose = (cell: GridCell) => {
+    leave(true);
+    onChoose(cell);
+  };
   // The parts menu can cover the last response. Keep Tab on its Close, grid and review controls until dismissed.
   const onKeyDown = (event: KeyboardEvent) => {
     if (!model.parts || !isKey(event, 'Tab') || !root.current) return;
@@ -128,14 +132,11 @@ export function NavigatorPopover({ model, onClose, onChoose, onReview }: {
         <span class="Navigator__close"><IconButton icon="close" size="close" label={text.close} onClick={() => leave(true)} /></span>
       </div>
       <div class="Navigator__legend"><Legend entries={model.parts ? PARTS_LEGEND : NAVIGATOR_LEGEND} parts={model.parts} /></div>
-      <QuestionGrid cells={model.cells} label={model.title} showCurrent autoFocusCurrent onChoose={cell => {
-        leave(true);
-        onChoose(cell);
-      }} />
-      <GridGroups groups={model.groups} showCurrent onChoose={cell => {
-        leave(true);
-        onChoose(cell);
-      }} />
+      {/* One scrolling box for the part's grid and its included parts' grids, so none is squeezed (#341, R12). */}
+      <div class="Navigator__grids">
+        <QuestionGrid cells={model.cells} label={model.title} showCurrent autoFocusCurrent onChoose={choose} />
+        <GridGroups groups={model.groups} showCurrent autoFocusCurrent onChoose={choose} />
+      </div>
       {onReview ? <div class="Navigator__foot">
         <Pill variant="outlined" size="review" onClick={() => {
           leave(false);

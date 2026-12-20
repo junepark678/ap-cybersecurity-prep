@@ -38,14 +38,17 @@ export function NumericResponse({ id, number, value, onInput, readOnly = false }
 export interface PaperResponseProps {
   done: boolean;
   onDone: (done: boolean) => void;
-  /** An earlier part's prompt shown to read: the done mark shows and cannot change. */
+  /**
+   * An earlier part's prompt shown to read: the done mark shows and cannot change, and the guidance says so in place
+   * of asking for the mark.
+   */
   readOnly?: boolean;
 }
 
 export function PaperResponse({ done, onDone, readOnly = false }: PaperResponseProps) {
-  return <div class="Response Response--paper" data-kind={PAPER}>
-    <p class="Response__lead">{text.paperLead}</p>
-    <p class="Response__hint">{text.paperHint}</p>
+  return <div class="Response Response--paper" data-kind={PAPER} data-readonly={readOnly ? '' : undefined}>
+    <p class="Response__lead">{readOnly ? text.paperReadOnlyLead : text.paperLead}</p>
+    <p class="Response__hint">{readOnly ? text.paperReadOnlyHint : text.paperHint}</p>
     <Checkbox checked={done} disabled={readOnly} onChange={onDone}>{text.paperDone}</Checkbox>
   </div>;
 }

@@ -16,6 +16,8 @@ import { t, text } from '../src/text/catalogue.ts';
 test.use({ deviceScaleFactor: 1, viewport: { width: 1280, height: 800 }, timezoneId: 'UTC', locale: 'en-US' });
 
 const section = (label: string) => t('sectionTitle', { label });
+/** An included prompt's name, with the part it comes from (F2). */
+const includedPrompt = (label: string) => t('planIncludeFrom', { number: 1, section: section(label) });
 
 async function openLab(page: Page, appUrl: string, query: string) {
   await page.goto(new URL(`gallery-plan.html?${query}`, appUrl).href);
@@ -229,19 +231,24 @@ test('a five-option profile draws five choices in one column, the fifth under th
   await shot('frame-choice-five', 'viewport');
 });
 
-test('an authored question number is shown as written, and the item is still told apart by its id (R7)', async ({ page, appUrl, shot }) => {
+test('an authored question number is shown as written, apart from its place in the part, and the item is still told apart by its id (R7, R14)', async ({ page, appUrl, shot }) => {
   await serveLab(page, data => { data['fx-branch'].plan.modules[0].items[0].number = 17; });
   await openLab(page, appUrl, 'form=fx-branch');
   const pane = page.getByRole('region', { name: t('questionLabel', { number: 17 }) });
   await expect(pane).toHaveAttribute('data-item', 'fx-branch-r1-q01');
   await expect(pane.locator('.QuestionBar__number')).toHaveText('17');
-  await expect(frame(page).position).toHaveText(t('questionPosition', { number: 17, total: 4 }));
+  // The first of four questions is numbered 17: the pill says both, never "Question 17 of 4" (R14).
+  await expect(frame(page).position).toHaveText(t('questionPositionAuthored', { number: 17, ordinal: 1, total: 4 }));
+  await expect(frame(page).position).toHaveText('Question 17 (1 of 4)');
+  await shot('pill-authored-number', 'viewport');
   await frame(page).position.click();
   const grid = page.getByRole('dialog', { name: t('sectionQuestions', { section: section('1') }) });
   await expect(grid.locator('.QuestionCell__number')).toHaveText(['17', '2', '3', '4']);
   await shot('navigator-authored-number', 'viewport');
   await grid.getByRole('button', { name: new RegExp(`^${t('cellQuestion', { number: 2 })},`) }).click();
   await expect(page.getByRole('region', { name: t('questionLabel', { number: 2 }) })).toHaveAttribute('data-item', 'fx-branch-r1-q02');
+  // Where the authored number is the place, the pill reads plainly.
+  await expect(frame(page).position).toHaveText(t('questionPosition', { number: 2, total: 4 }));
 });
 
 test('review follows the part\'s policy: none has no review page, all lists the included prompts, which open read only (R2)', async ({ page, appUrl, shot }) => {
@@ -264,15 +271,15 @@ test('review follows the part\'s policy: none has no review page, all lists the 
   await nextPart(page, '4');
   // Section 4 has review "all": Next walks its own prompt, then the included ones, read only, then review.
   await ui.next.click();
-  const included = page.getByRole('region', { name: t('planInclude', { number: 1 }) });
+  const included = page.getByRole('region', { name: includedPrompt('1'), exact: true });
   await expect(included).toHaveAttribute('data-item', 'fx-paper4-m1-q01');
   await expect(included).toHaveAttribute('data-readonly', '');
   await expect(included.getByRole('checkbox', { name: text.paperDone })).toBeDisabled();
   await expect(included.getByRole('button', { name: text.markForReview })).toHaveCount(0);
-  await expect(included).toContainText(text.planReadOnly);
+  await expect(included).toContainText(t('includedFrom', { section: section('1') }));
   await shot('included-read-only', 'viewport');
   await ui.next.click();
-  await expect(page.getByRole('region', { name: t('planInclude', { number: 1 }) })).toHaveAttribute('data-item', 'fx-paper4-m2-q01');
+  await expect(page.getByRole('region', { name: includedPrompt('2'), exact: true })).toHaveAttribute('data-item', 'fx-paper4-m2-q01');
   await ui.next.click();
   await expect(page.getByRole('heading', { name: text.reviewTitle })).toBeVisible();
   await expect(page.getByRole('grid', { name: t('sectionQuestions', { section: section('4') }) }).locator('.QuestionCell')).toHaveCount(1);
@@ -282,8 +289,41 @@ test('review follows the part\'s policy: none has no review page, all lists the 
   }
   await shot('review-all-included', 'viewport');
   await page.getByRole('grid', { name: t('includedFrom', { section: section('1') }) }).getByRole('button').click();
-  await expect(page.getByRole('region', { name: t('planInclude', { number: 1 }) })).toHaveAttribute('data-item', 'fx-paper4-m1-q01');
+  await expect(page.getByRole('region', { name: includedPrompt('1'), exact: true })).toHaveAttribute('data-item', 'fx-paper4-m1-q01');
   await expect(page.getByRole('checkbox', { name: text.paperDone })).toBeDisabled();
+});
+
+test('an included prompt is named with the part it comes from and gives read-only guidance in place of the done-mark request (F2, F3)', async ({ page, appUrl, shot }) => {
+  await openLab(page, appUrl, 'form=fx-paper4');
+  // The part's own paper prompt asks for the done mark.
+  const own = page.locator('.Response--paper');
+  await expect(own).toContainText(text.paperLead);
+  await expect(own).toContainText(text.paperHint);
+  for (const label of ['2', '3', '4']) await nextPart(page, label);
+  const ui = frame(page);
+
+  await ui.next.click();
+  const first = page.locator('.QuestionPane[data-item="fx-paper4-m1-q01"]');
+  await expect(first).toHaveAttribute('data-readonly', '');
+  // Read-only guidance, not the request to mark the disabled checkbox (F3).
+  const paper = first.locator('.Response--paper');
+  await expect(paper).toContainText(text.paperReadOnlyLead);
+  await expect(paper).toContainText(text.paperReadOnlyHint);
+  await expect(paper).not.toContainText(text.paperLead);
+  await expect(paper).not.toContainText(text.paperHint);
+  await expect(paper.getByRole('checkbox', { name: text.paperDone })).toBeDisabled();
+  // Both included parts have a prompt 1; each is named with its own part, in the pane, the pill and the bar (F2).
+  await expect(first).toHaveAccessibleName(includedPrompt('1'));
+  await expect(ui.position).toHaveText(includedPrompt('1'));
+  await expect(first.locator('.PlanLab__readOnly')).toHaveText(t('includedFrom', { section: section('1') }));
+  await shot('included-paper-read-only', 'viewport');
+
+  await ui.next.click();
+  const second = page.locator('.QuestionPane[data-item="fx-paper4-m2-q01"]');
+  await expect(second).toHaveAccessibleName(includedPrompt('2'));
+  await expect(ui.position).toHaveText(includedPrompt('2'));
+  await expect(second.locator('.PlanLab__readOnly')).toHaveText(t('includedFrom', { section: section('2') }));
+  expect(includedPrompt('1')).not.toBe(includedPrompt('2'));
 });
 
 test('the tool panel returns focus to its tool button on Escape and Close, and closes when focus leaves it (R4)', async ({ page, appUrl, shot }) => {
@@ -477,3 +517,88 @@ for (const [name, viewport, scale] of [
     });
   });
 }
+
+/**
+ * R12, R13: Section 4 of fx-paper4 includes one, two (as committed) or three earlier parts. At 960×540 the navigator is
+ * capped, so its grids must scroll together in one box with whole rows each, and opening it by keyboard on an included
+ * prompt must put focus on that prompt's cell, scrolled into view with its marker.
+ */
+test.describe('the navigator over included parts at 960×540', () => {
+  test.use({ viewport: { width: 960, height: 540 } });
+  for (const count of [1, 2, 3]) {
+    const included = ['1', '2', '3'].slice(0, count);
+    test(`with ${count} included part${count > 1 ? 's' : ''}, every grid keeps whole rows in one scrolling box, and an included prompt's cell takes focus (R12, R13)`, async ({ page, appUrl, shot }) => {
+      await serveLab(page, data => { data['fx-paper4'].plan.modules[3].includes = included.map(label => `m${label}`); });
+      await openLab(page, appUrl, 'form=fx-paper4');
+      for (const label of ['2', '3', '4']) await nextPart(page, label);
+      const ui = frame(page);
+      const dialog = page.getByRole('dialog', { name: t('sectionQuestions', { section: section('4') }) });
+      const groupGrid = (label: string) => dialog.getByRole('grid', { name: t('includedFrom', { section: section(label) }), exact: true });
+      const groupTitle = (label: string) => dialog.getByRole('heading', { name: t('includedFrom', { section: section(label) }), exact: true });
+
+      await ui.position.focus();
+      await page.keyboard.press('Enter');
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole('grid')).toHaveCount(1 + count);
+      for (const grid of await dialog.getByRole('grid').all()) {
+        const box = await grid.evaluate(element => ({
+          height: element.getBoundingClientRect().height, rows: element.querySelectorAll('[role="row"]').length,
+          scrolls: element.scrollHeight > element.clientHeight,
+        }));
+        expect(box.scrolls, 'no grid scrolls on its own').toBe(false);
+        expect(box.height, 'no grid is squeezed below its rows').toBeGreaterThanOrEqual(box.rows * 53);
+      }
+      const band = await page.evaluate(() => {
+        const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+        return {
+          header: rect('.ExamFrame__header > .Separator').bottom, footer: rect('.ExamFrame__footer > .Separator').top,
+          top: rect('.Navigator__popover').top, bottom: rect('.Navigator__popover').bottom,
+        };
+      });
+      expect(band.top, 'the popover stays under the header').toBeGreaterThanOrEqual(band.header);
+      expect(band.bottom, 'and above the footer').toBeLessThanOrEqual(band.footer);
+      // The part's own cell has focus; Tab visits each included grid, whose cell and title show whole.
+      await expect(dialog.getByRole('grid', { name: t('sectionQuestions', { section: section('4') }), exact: true }).getByRole('button')).toBeFocused();
+      for (const label of included) {
+        await page.keyboard.press('Tab');
+        const cell = groupGrid(label).getByRole('button');
+        await expect(cell).toBeFocused();
+        await expect(cell).toBeInViewport({ ratio: 1 });
+        await expect(groupTitle(label)).toBeInViewport({ ratio: 1 });
+      }
+      await page.keyboard.press('Tab');
+      await expect(dialog.getByRole('button', { name: text.goToReview })).toBeFocused();
+      await shot(`navigator-960x540-included-${count}`, 'viewport');
+      await page.keyboard.press('Escape');
+      await expect(dialog).toHaveCount(0);
+
+      // R13: on the last included prompt, the navigator opened by keyboard focuses that prompt's cell, not Close.
+      for (let step = 0; step < count; step += 1) await ui.next.click();
+      const last = included[count - 1];
+      const prompt = page.locator(`.QuestionPane[data-item="fx-paper4-m${last}-q01"]`);
+      await expect(prompt).toHaveAttribute('data-readonly', '');
+      await ui.position.focus();
+      await page.keyboard.press('Enter');
+      await expect(dialog).toBeVisible();
+      const current = groupGrid(last).getByRole('button');
+      await expect(current).toHaveAttribute('aria-current', 'location');
+      await expect(current).toBeFocused();
+      await expect(current).toBeInViewport({ ratio: 1 });
+      await expect(groupGrid(last).locator('.QuestionGrid__here')).toBeInViewport({ ratio: 1 });
+      await expect(groupTitle(last)).toBeInViewport({ ratio: 1 });
+      // Every grid scrolls in the same box: the nearest scrolling ancestor is one element for them all.
+      const boxes = await dialog.getByRole('grid').evaluateAll(grids => new Set(grids.map(grid => {
+        for (let node: HTMLElement | null = grid as HTMLElement; node; node = node.parentElement)
+          if (/auto|scroll/.test(getComputedStyle(node).overflowY)) return node;
+        return null;
+      })).size);
+      expect(boxes, 'the grids scroll together in one box').toBe(1);
+      await shot(`navigator-960x540-included-${count}-current`, 'viewport');
+      // Enter on it opens that prompt again; the navigator closes and the pill has focus.
+      await page.keyboard.press('Enter');
+      await expect(dialog).toHaveCount(0);
+      await expect(prompt).toBeVisible();
+      await expect(ui.position).toBeFocused();
+    });
+  }
+});

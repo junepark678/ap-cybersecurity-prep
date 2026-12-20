@@ -63,6 +63,9 @@ export const text = {
   annotate: 'Annotate',
   more: 'More',
   questionPosition: 'Question {number} of {total}',
+  // #341: an authored number that is not the question's place in its part keeps the place apart, so the count never
+  // reads as an impossible position.
+  questionPositionAuthored: 'Question {number} ({ordinal} of {total})',
   back: 'Back',
   next: 'Next',
   planHeading: 'Versioned practice exams',
@@ -134,6 +137,10 @@ export const text = {
   paperDone: 'I have finished this question on paper',
   typedPending: 'The response box for this question opens when this form can be sat.',
   includedFrom: 'From {section}, to read only',
+  // An included prompt named with its own part, since two earlier parts can both have a prompt 1 (#341).
+  planIncludeFrom: 'Earlier prompt {number} from {section}',
+  paperReadOnlyLead: 'This question was worked on paper in an earlier section.',
+  paperReadOnlyHint: 'It is shown here to read. Its done mark stays as it was left and cannot be changed here.',
   diagramEdge: '{from} to {to}',
 
   // The split layout (#79): the divider between the panes, and the set label over a shared stimulus (DEC-38, DEC-39).
