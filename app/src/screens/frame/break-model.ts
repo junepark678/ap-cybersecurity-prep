@@ -1,3 +1,4 @@
+import { canFinishEarly } from '../../engine/plan';
 import type { Command, EngineState } from '../../engine';
 import { t, text } from '../../text/catalogue';
 import { formatClock } from './model';
@@ -49,9 +50,8 @@ export interface EarlyEndModel {
 export function earlyEndModel(state: EngineState): EarlyEndModel | null {
   const { phase, attempt } = state;
   if (!attempt || phase.kind !== 'review') return null;
-  const { timing, allowEarlyEnd } = attempt.options;
-  if (timing !== 'untimed' && !allowEarlyEnd) return null;
-  const untimed = timing === 'untimed';
+  if (!canFinishEarly(attempt.options)) return null;
+  const untimed = attempt.options.timing === 'untimed';
   if (phase.section === 'II') {
     const section = text.sectionII;
     return {

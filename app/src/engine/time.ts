@@ -1,3 +1,4 @@
+import { legacyPart } from './plan';
 import type { Attempt, EngineEvent, Phase, PracticeOptions, SectionId, SectionState } from './types';
 
 export const minute = 60_000;
@@ -62,7 +63,8 @@ export function end(a: Attempt, from: Phase & { section: SectionId }, cause: 'co
   s.status = 'ended';
   s.endedBy = cause === 'timeUp' ? 'timeUp' : 'student';
   if (cause === 'timeUp') events.push({ type: 'timeUp', section: id });
-  if (id === 'II') return changePhase(events, from, { kind: 'finished' }, cause);
+  const next = legacyPart(a.options.breakMinutes, id);
+  if (next.kind !== 'break') return changePhase(events, from, { kind: 'finished' }, cause);
 
   if (a.prefs.eliminatorMode) {
     a.prefs.eliminatorMode = false;
@@ -73,7 +75,7 @@ export function end(a: Attempt, from: Phase & { section: SectionId }, cause: 'co
     events.push({ type: 'prefChanged', key: 'dividerRatio' });
   }
   const anchor = cause === 'timeUp' && s.timer.mode === 'deadline' ? s.timer.deadline : a.lastObservedNow;
-  a.break.deadline = anchor + a.options.breakMinutes * minute;
+  a.break.deadline = anchor + next.minutes * minute;
   const phase = changePhase(events, from, { kind: 'break', ended: false }, cause);
   return updateBreak(a, phase, events);
 }
@@ -103,4 +105,10 @@ export function reconcile(a: Attempt, phase: Phase, now: number, events: Events)
   }
   updateSeconds(a, phase.section, events);
   return s.remainingSeconds === 0 ? end(a, phase, 'timeUp', events) : phase;
+}
+
+/** Display an already-reconciled section or break clock. */
+export function formatClock(value: number): string {
+  const whole = Math.max(0, Math.ceil(value));
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
 }

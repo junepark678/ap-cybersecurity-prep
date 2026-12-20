@@ -1,3 +1,5 @@
+import { routeCheckpoints } from './route-checkpoints';
+import type { RouteCheckpointPort } from '../engine/plan-session';
 import type { Dependencies, Snapshot } from '../engine';
 import { migrate, portableRevision } from './snapshot';
 
@@ -15,6 +17,7 @@ type RecordRead = { status: 'ready'; stamp: Stamp; snapshot: Snapshot } |
 
 export interface AttemptStore {
   available: boolean;
+  routes: RouteCheckpointPort;
   list(): string[];
   read(id: string): Snapshot | null;
   inspect(id: string): RecordRead;
@@ -126,6 +129,7 @@ function records(storage: Local | null): AttemptStore {
   rebuild();
   return {
     available: !!storage,
+    routes: routeCheckpoints(storage),
     list() {
       try { return scan(); } catch { return []; }
     },

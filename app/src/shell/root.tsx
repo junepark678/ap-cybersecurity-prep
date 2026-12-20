@@ -28,6 +28,7 @@ import { lineReaderShown } from './reader';
 import { sittingShortcuts } from './sitting-keys';
 import { createWindowSession, type AttemptIdentity, type WindowSession } from './session';
 import { startTicker } from './ticker';
+import { PlanExams, readPlanCatalogue } from '../screens/plan';
 
 /** The context menu (ADR 0002 section 3): suppressed in a sitting except inside a response box (B3.5, docs/app/editor.md). */
 function useContextMenuPolicy() {
@@ -388,7 +389,7 @@ function Results({ session, questions }: { session: WindowSession; questions: Qu
  * The phase-to-screen switch (ADR 0001 section 2). Home and Setup are #90's; Results is #95's; every other phase of an
  * open attempt is the sitting's, which draws the frame or a stand-in for it.
  */
-function Screens({ session }: { session: WindowSession }) {
+function Screens({ session, openPlans }: { session: WindowSession; openPlans?: () => void }) {
   useSessionVersion(session);
   const phase = useEngineState(state => state.phase);
   const examId = useEngineState(state => state.attempt?.examId ?? null);
@@ -396,7 +397,12 @@ function Screens({ session }: { session: WindowSession }) {
   const readOnly = useEngineState(state => state.readOnly);
   const dispatch = useDispatch();
   const questions = examId === null ? undefined : session.questions(examId);
-  if (phase.kind === 'home') return <Home session={session} />;
+  if (phase.kind === 'home') return <>
+    <Home session={session} />
+    {openPlans && <nav class="PlanSitting" aria-label={text.planHeading}>
+      <button type="button" onClick={openPlans}>{text.planHeading}</button>
+    </nav>}
+  </>;
   if (phase.kind === 'setup') return <Setup session={session} examId={phase.examId} />;
   if (phase.kind === 'results' && questions && session.resultsAnswers()) return <Results session={session} questions={questions} />;
   if (questions) {
@@ -411,22 +417,33 @@ function Screens({ session }: { session: WindowSession }) {
 }
 
 /** One window's session for the page's whole life: the engine, the storage binding and the 250 ms ticker. */
-function Window({ exams }: { exams: CatalogueEntry[] }) {
+function Window({ exams, openPlans }: { exams: CatalogueEntry[]; openPlans?: () => void }) {
   const [session] = useState(() => createWindowSession(exams));
   useEffect(() => {
     const stop = startTicker(session.engine, window, commitResponseInput);
     void session.prepare();
     return () => { stop(); session.dispose(); };
   }, [session]);
-  return <EngineContext.Provider value={session.engine}><Screens session={session} /></EngineContext.Provider>;
+  return <EngineContext.Provider value={session.engine}><Screens session={session} openPlans={openPlans} /></EngineContext.Provider>;
 }
 
 /**
  * The page root. A catalogue that cannot be used ends in a sentence on screen; otherwise the window opens on home,
  * and nothing reopens until the student chooses Resume (DEC-29).
  */
-export function Root({ catalogue }: { catalogue: unknown }) {
+export function Root({ catalogue, planCatalogue }: { catalogue: unknown; planCatalogue?: unknown }) {
+  const entries = useMemo(() => readPlanCatalogue(planCatalogue), [planCatalogue]);
+  const [planOpen, setPlanOpen] = useState(false);
   const reading = useMemo(() => catalogue === undefined ? null : readCatalogue(catalogue), [catalogue]);
-  if (!reading?.ok) return <App catalogue={catalogue} />;
-  return <Window exams={reading.exams} />;
+  if (!entries.length) return reading?.ok ? <Window exams={reading.exams} /> : <App catalogue={catalogue} />;
+  const showPlans = planOpen || catalogue === undefined;
+  return <>
+    <div hidden={showPlans}>
+      {reading?.ok ? <Window exams={reading.exams} openPlans={entries.length ? () => setPlanOpen(true) : undefined} /> :
+        <App catalogue={catalogue} />}
+    </div>
+    {entries.length > 0 && <div hidden={!showPlans}>
+      <PlanExams entries={entries} onHome={reading?.ok ? () => setPlanOpen(false) : undefined} />
+    </div>}
+  </>;
 }
