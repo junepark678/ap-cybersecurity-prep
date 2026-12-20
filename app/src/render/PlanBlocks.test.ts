@@ -1,6 +1,6 @@
 import type { VNode } from 'preact';
 import { describe, expect, it } from 'vitest';
-import { fixturePlan } from '../testing/plan-fixtures';
+import { fixturePlan } from '../testing/plan-fixture';
 import { PlanBlocks, type PlanBlock } from './PlanBlocks';
 
 type Json = Record<string, any>;
