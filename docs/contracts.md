@@ -659,13 +659,24 @@ module and item metadata. Questions carry the full prompts, answers carry the an
 and `route-keys` carry the source's scored keys and rule. The SAT profile's `route_rules`
 maps each first-module ID to its local practice rule. Its `route_scorable` pins 25 scored
 Reading and Writing items and 20 scored Math items in their respective first modules.
-The compiler and loader check both the rules and the scorable counts. A numeric `key` can be a list of accepted response
-strings. Keys must be nonblank and have no leading or trailing whitespace. Routing v1
-trims only the response, using ECMAScript `trim()` semantics in the compiler and app.
-These include Unicode space separators such as U+00A0 and U+2003, the ECMAScript line
-terminators, tab, vertical tab, form feed, and U+FEFF. U+0085 is retained.
-The trimmed response is compared against the listed forms. #372 replaces it
-with the shared response grader.
+The compiler and loader check both the rules and the scorable counts. A numeric `key` is an exact
+value, or a list of the values a question accepts: a plain integer, decimal or fraction such as `12`,
+`.5`, `-12.34` or `2/3`, no spaces or signs other than a leading minus, a nonzero denominator and a
+magnitude below 100000, so that the value can be typed in the field. Any other key fails as
+`keys.mismatch`. The author stores the exact value, never its rounded forms.
+
+Routing and results share one response grader (#372, `app/src/contracts/numeric-entry.ts`), which
+follows `specs/sat/responses-and-scoring.md`. The response is kept exactly as typed and graded
+without trimming. An entry may have up to 5 characters, or 6 when it starts with a minus sign, and
+the decimal point, slash and minus count. Whole numbers, decimals and fractions are accepted.
+Spaces of any kind, mixed numbers, commas, percent signs, other symbols, a misplaced minus, an
+unfinished entry such as `3/` or `5.`, a zero denominator and an overlong entry are invalid; an
+invalid entry is not correct. A valid entry is correct when it equals an accepted value exactly
+(so `2/4`, `0.50` and `.5` all match `1/2`) or, for a decimal that fills the field, when it is that
+value cut off or rounded half away from zero at the entry's places (`.6666`, `.6667`, `0.666` and
+`0.667` for `2/3`). A whitespace-only response is blank. The grader uses exact integer arithmetic;
+there is no floating-point tolerance and no expression evaluation. The route rule stays
+`min-correct` v1.
 
 The semantic `plan_hash` is SHA-256 over the existing canonical JSON representation of the plan
 metadata, resolved profile, and all asset payloads. The manifest carries per-asset digests in `asset_hashes` and a

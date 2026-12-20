@@ -240,8 +240,8 @@ describe('route transactions', () => {
     }
   );
 
-  it.each([['  2.0  ', 'upper'], ['2', 'lower'], ['   ', 'lower']] as const)(
-    'stores numeric response %j verbatim and routes to %s with outer whitespace trimmed', async (value, branch) => {
+  it.each([['2', 'upper'], ['2.00', 'upper'], ['4/2', 'upper'], ['  2.0  ', 'lower'], ['2.1', 'lower'], ['   ', 'lower']] as const)(
+    'stores numeric response %j verbatim and routes to %s by the shared response grader', async (value, branch) => {
       const { start, exam, checkpoint } = fixture('fx-branch');
       const source = exam.manifest.plan.modules[0], numeric = source.items[0].id;
       source.items[0].kind = 'numeric';

@@ -6,19 +6,24 @@ import { finishPart, planFixture, readRepoJson } from '../testing/plan-fixture';
 
 afterEach(() => vi.restoreAllMocks());
 
-it('matches only the listed numeric forms and exact choice keys', () => {
-  const whitespaceFixture = readRepoJson('tests/fixtures/plans/route-key-whitespace.json');
-  if (!Array.isArray(whitespaceFixture)) throw new Error('route-key-whitespace fixture must be an array');
-  const cases: { character: string; whitespace: boolean }[] = whitespaceFixture;
-  for (const { character, whitespace } of cases) {
-    expect(plan.routeKeyMatches('numeric', ['1/2'], `${character}1/2${character}`)).toBe(whitespace);
-  }
-  const forms = ['0.5', '.5', '1/2'];
-  for (const form of forms) expect(plan.routeKeyMatches('numeric', forms, ` ${form} `)).toBe(true);
-  // #372 will replace v1 listed-form matching with the shared response grader.
-  expect(plan.routeKeyMatches('numeric', forms, '2/4')).toBe(false);
-  expect(plan.routeKeyMatches('numeric', forms, '  ')).toBe(false);
-  expect(plan.routeKeyMatches('numeric', forms)).toBe(false);
+// The #371 boundary fixtures: the listed forms, each with surrounding spaces, the unlisted equivalent 2/4 that routing v1
+// did not count, white space only, no answer, and 1/2 wrapped in each character of the white-space fixture.
+const whitespaceFixture = readRepoJson('tests/fixtures/plans/route-key-whitespace.json');
+if (!Array.isArray(whitespaceFixture)) throw new Error('route-key-whitespace fixture must be an array');
+const LISTED = ['0.5', '.5', '1/2'];
+const BOUNDARY: [response: string | undefined, correct: boolean][] = [
+  ...LISTED.map(form => [form, true] as [string, boolean]),
+  ...LISTED.map(form => [` ${form} `, false] as [string, boolean]),
+  ['2/4', true], ['0.50', true], ['  ', false], ['', false], [undefined, false],
+  ...(whitespaceFixture as { character: string }[]).map(({ character }) => [`${character}1/2${character}`, false] as [string, boolean]),
+];
+
+it('grades numeric responses with the shared grader and choice keys exactly', () => {
+  for (const [response, correct] of BOUNDARY)
+    expect(plan.routeKeyMatches('numeric', LISTED, response), JSON.stringify(response)).toBe(correct);
+  // A single key value accepts every equal form; the listed forms are no longer the whole of it.
+  expect(plan.routeKeyMatches('numeric', '1/2', '2/4')).toBe(true);
+  expect(plan.routeKeyMatches('numeric', '1/2', '.5')).toBe(true);
   expect(plan.routeKeyMatches('choice', 'A', 'A')).toBe(true);
   expect(plan.routeKeyMatches('choice', 'A', ' A ')).toBe(false);
 });
@@ -48,7 +53,8 @@ it.each([[14, 11], [14, 12], [15, 11], [15, 12], [16, 13]])(
     await session.dispatch({ type: 'begin' });
     await finishPart(session);
     await session.dispatch({ type: 'skipBreak' });
-    await respond(session, 'm1', 12 + (math === 13 ? 1 : 0), math === 11 ? '2/4' : ' 1/2 ');
+    // The grader (#372) counts the unlisted equivalent 2/4 and rejects the spaces routing v1 trimmed away.
+    await respond(session, 'm1', 12 + (math === 13 ? 1 : 0), math === 11 ? ' 1/2 ' : '2/4');
     setTime(35 * minute);
     expect(await session.dispatch({ type: 'tick' })).toBe(true);
     const maths = math >= 12 ? 'upper' : 'lower';

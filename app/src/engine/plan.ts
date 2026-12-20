@@ -1,3 +1,4 @@
+import { gradeEntry } from '../contracts/numeric-entry';
 import type { VersionedAnswers, VersionedManifest, VersionedQuestions, VersionedRouteKeys } from '../content/types';
 import type { SectionId } from './types';
 import { fields } from './validation';
@@ -45,11 +46,14 @@ export function validRouteDecision(
   return counts.correct <= answered;
 }
 
-/** Routing v1 compares against listed forms. #372 replaces it with the shared response grader. */
+/**
+ * Whether a response earns its key, for routing and for results alike. A choice is its letter exactly. A numeric
+ * response is graded as typed by the shared response grader (#372), which replaced routing v1's comparison of the
+ * trimmed text with listed forms.
+ */
 export function routeKeyMatches(kind: string, key: string | string[], response?: string): boolean {
   if (kind === 'choice') return typeof key === 'string' && response === key;
-  const trimmed = response?.trim();
-  return !!trimmed && (Array.isArray(key) ? key.includes(trimmed) : key === trimmed);
+  return gradeEntry(response, key) === 'correct';
 }
 
 export function partAt(slots: readonly Slot[], index: number, decision?: unknown): Part {

@@ -64,14 +64,14 @@ function sat(plan: Plan, routes: PlanResultsData['routes']): Plan {
   return { ...plan, slots: slots as Plan['slots'] };
 }
 
-const text = (response: PlanItemState['response']) => typeof response === 'string' ? response.trim() : '';
-
 function outcome(item: SubjectItem, response: PlanItemState['response'], key: string | string[] | undefined): Outcome {
   if (key === undefined || (typeof key === 'string' && !key.trim()) || (Array.isArray(key) && !key.length)) throw new RangeError(`No key for item ${item.id}`);
-  const given = text(response);
-  if (!given) return 'blank';
-  // Numeric keys use exact text after trimming outer whitespace, as the route rule does. A choice is its letter.
-  return routeKeyMatches(item.kind, typeof key === 'string' ? key.trim() : key, given) ? 'correct' : 'incorrect';
+  const given = typeof response === 'string' ? response : '';
+  // Nothing but white space is no answer, as the route decision counts it (`validRouteDecision`).
+  if (!given.trim()) return 'blank';
+  // The response as typed, through the route rule's own comparison: a choice is its letter, and a numeric response is
+  // graded by the shared response grader (#372). A response the grader finds invalid is wrong, not blank.
+  return routeKeyMatches(item.kind, key, given) ? 'correct' : 'incorrect';
 }
 
 export function planResultsModel(data: PlanResultsData): PlanResultsModel {

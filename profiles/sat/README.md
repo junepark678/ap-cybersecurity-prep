@@ -9,4 +9,4 @@ The `sat/1` profile defines the `min-correct` v1 local practice rule for each se
 
 Each section uses its own first-module responses. Pretest items are excluded. Blank and unanswered items at submission or timeout count as incorrect. Exactly meeting the threshold selects upper.
 
-For Math student-produced responses, routing v1 compares the trimmed response against listed forms. List each accepted form explicitly, such as `0.5`, `.5`, and `1/2`. #372 replaces this comparison with the shared response grader.
+For Math student-produced responses, routing uses the shared response grader (#372) that results also use. Store each accepted value once, exactly, such as `1/2` or `2/3`; the grader accepts equivalent forms such as `.5` and `2/4`, and the cut-off or rounded decimals that fill the field, such as `.6666` and `.6667`. A response is graded as typed, so one with spaces is not correct. See `docs/contracts.md` and `specs/sat/responses-and-scoring.md`.
