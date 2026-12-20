@@ -351,6 +351,33 @@ def test_failed_swap_restores_existing_package(
     assert files(output) == original
 
 
+def test_fx_bc_score_has_six_rubrics_and_a_current_compiled_copy(tmp_path: Path) -> None:
+    # #361: 42 keyed and six written questions; 16 criteria worth 19 points; all synthetic.
+    form = ROOT / "exams/fixtures/fx-bc-score"
+    plan = json.loads((form / "plan.json").read_text())
+    modules = {module["id"]: module for module in plan["modules"]}
+    assert plan["profile"] == "calculus-bc/1"
+    counts = [len(modules[m]["items"]) for m in ("mcq-a", "mcq-b", "frq-a", "frq-b")]
+    assert counts == [29, 13, 2, 4]
+    written = [item["id"] for m in ("frq-a", "frq-b") for item in modules[m]["items"]]
+    criteria: list[int] = []
+    for module in ("frq-a", "frq-b"):
+        answers = json.loads((form / "keys" / f"{module}.json").read_text())
+        assert list(answers) == [item["id"] for item in modules[module]["items"]]
+        for item in answers.values():
+            points = [criterion["points"] for criterion in item["scoring"]["criteria"]]
+            assert item["scoring"]["points"] == sum(points) and item["rationale"]
+            criteria += points
+    assert len(written) == 6 and len(criteria) == 16 and sum(criteria) == 19
+    for module in ("mcq-a", "mcq-b"):
+        keys = json.loads((form / "keys" / f"{module}.json").read_text())
+        assert all(set(key) == {"key"} and key["key"] in "ABCD" for key in keys.values())
+
+    out = tmp_path / "compiled"
+    compile_plan(form, out)
+    assert files(out) == files(ROOT / "app/e2e/fixtures/plans/fx-bc-score")
+
+
 def _plan_with_independent_errors() -> dict:
     plan = json.loads((BRANCH / "plan.json").read_text())
     plan["title"] += "\ud800"

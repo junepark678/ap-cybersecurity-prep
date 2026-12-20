@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import type { OptionId } from '../../engine';
 import { full } from '../../testing/session-support';
 import { t, text } from '../../text/catalogue';
-import { ChoiceGroup, Choices, type ChoiceGroupProps } from './Choices';
+import { choiceGesture } from '../../annotations';
+import { ChoiceGroup, Choices, type ChoiceBefore, type ChoiceGroupProps } from './Choices';
 import { QuestionPane, type QuestionPaneProps } from './QuestionPane';
 
 type Json = Record<string, any>;
@@ -32,7 +33,7 @@ const question = full.pack.section1.questions[0];
 function group(props: Partial<ChoiceGroupProps>) {
   const selected = props.selected ?? null;
   return ChoiceGroup({
-    press: { current: null },
+    gesture: choiceGesture<ChoiceBefore>(),
     question, exam: full.pack.exam, selected, onChoose: () => {}, focusChoice: () => {}, onFocusChoice: () => {}, onLeave: () => {},
     stop: selected ? ['A', 'B', 'C', 'D'].indexOf(selected) : 0, ...props,
   } as ChoiceGroupProps);
@@ -249,6 +250,38 @@ describe('the answer choices (#78)', () => {
     radio.props.onPointerDown({ clientX: 40, clientY: 30 });
     radio.props.onClick({ currentTarget: element, clientX: 40, clientY: 30 } as unknown as MouseEvent);
     expect(chosen).toEqual(['A']);
+  });
+
+  it('put back the answer and the strike when a double click selects words in a choice its first click chose (R18)', () => {
+    const chosen: OptionId[] = [];
+    const struck: [OptionId, boolean][] = [];
+    const gesture = choiceGesture<ChoiceBefore>();
+    const inside = {};
+    let selecting = false;
+    const element = { contains: (node: unknown) => node === inside, ownerDocument: { getSelection: () => (selecting ? { isCollapsed: false, anchorNode: inside } : null) } };
+    const props = { gesture, onChoose: (option: OptionId) => { chosen.push(option); }, onEliminate: (option: OptionId, on: boolean) => { struck.push([option, on]); } };
+    const click = (tree: unknown, detail: number) => radios(tree)[1].props.onClick({ currentTarget: element, clientX: 40, clientY: 30, detail } as unknown as MouseEvent);
+    // C chosen and B struck: the first click restores and selects B (DEC-35); the screen redraws; the second selects a word.
+    click(group({ ...props, selected: 'C', eliminated: ['B'] }), 1);
+    selecting = true;
+    click(group({ ...props, selected: 'B', eliminated: [] }), 2);
+    expect(chosen, 'B, then C back').toEqual(['B', 'C']);
+    expect(struck, 'B struck again').toEqual([['B', true]]);
+    // B chosen: the first click clears it (DEC-33); the second puts it back by choosing it again.
+    chosen.length = 0;
+    selecting = false;
+    click(group({ ...props, selected: 'B' }), 1);
+    selecting = true;
+    click(group({ ...props, selected: null }), 2);
+    click(group({ ...props, selected: 'B' }), 3);
+    expect(chosen, 'cleared, then chosen again, and the third click does nothing').toEqual(['B', 'B']);
+    // Read only: no click chooses or puts anything back.
+    chosen.length = 0;
+    selecting = false;
+    click(group({ ...props, readOnly: true, selected: 'C' }), 1);
+    selecting = true;
+    click(group({ ...props, readOnly: true, selected: 'C' }), 2);
+    expect(chosen).toEqual([]);
   });
 
   it('draw option text as text, never as markup', () => {

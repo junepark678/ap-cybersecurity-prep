@@ -6,12 +6,21 @@
 //
 // Row numbers of logs and tables, message header colons and figure images are not runs: they are drawn by CSS or are
 // not text, so they can be neither selected nor counted (DEC-41).
+import type { MathNode } from '../content/math';
 import type { BlockKind, Code, ContentBlock, FlowBlock, Inline } from '../content/types';
 import type { Highlight } from './dom-contract';
 
-export type RunKind = 'text' | 'em' | 'code';
-/** One piece of selectable text: drawn as one element holding exactly one text node. */
-export interface Run { kind: RunKind; text: string; start: number; breakBefore: boolean; pieces?: RunPiece[] }
+export type RunKind = 'text' | 'em' | 'code' | 'math';
+/**
+ * A formula of a schema-v2 string or block (#342). `node` is null only for a formula the loader would have refused;
+ * it is then shown as its source. `speech` is what a screen reader and a quotation read; `linear` is the ASCII form.
+ */
+export interface MathAtom { node: MathNode | null; display: boolean; speech: string; linear: string }
+/**
+ * One piece of selectable text: drawn as one element holding exactly one text node. A `math` run is atomic instead:
+ * its `text` is the formula's source with any delimiters, it is drawn as MathML, and it is selected and painted whole.
+ */
+export interface Run { kind: RunKind; text: string; start: number; breakBefore: boolean; pieces?: RunPiece[]; math?: MathAtom; spoken?: string }
 export interface HighlightStop { order: number; label: string }
 export interface RunPiece { text: string; start: number; highlights: Highlight[]; editing: boolean; stops: HighlightStop[] }
 

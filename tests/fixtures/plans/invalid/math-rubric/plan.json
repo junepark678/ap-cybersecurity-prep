@@ -1,0 +1,141 @@
+{
+  "schema_version": 2,
+  "program": "cyber",
+  "edition": "1",
+  "form": "fx-math",
+  "profile": "fixture-paper/1",
+  "title": "Synthetic Math Notation",
+  "slots": [
+    {
+      "type": "module",
+      "module": "m1"
+    },
+    {
+      "type": "break",
+      "minutes": 10,
+      "skippable": true
+    },
+    {
+      "type": "module",
+      "module": "m2"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "minutes": 30,
+      "directions": [
+        "Give exact values: write \\(\\sqrt{2}\\) rather than \\(1.414\\).",
+        "Choose one answer for each question."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-math-m1-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Simplify \\(\\frac{3}{4} + \\frac{1}{6}\\). A continued fraction is shown for comparison."
+            },
+            {
+              "type": "math-display",
+              "tex": "\\dfrac{1}{1 + \\dfrac{1}{x}}",
+              "alt": "1 over the quantity 1 plus 1 over x"
+            }
+          ],
+          "options": [
+            "\\(\\frac{11}{12}\\)",
+            "\\(\\frac{4}{10}\\)",
+            "\\(\\frac{2}{5}\\)",
+            "\\(\\frac{1}{8}\\)"
+          ],
+          "subject": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "minutes": 20,
+      "directions": [
+        "Show your reasoning. The fundamental relation \\[\\int_a^b f(x)\\,dx = F(b) - F(a)\\] may help."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-math-m2-q01",
+          "kind": "typed",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Explain why \\(F'(x) = f(x)\\) when \\(F(x) = \\int_0^x f(t)\\,dt\\) and \\(f\\) is continuous."
+            },
+            {
+              "type": "diagram",
+              "kind": "flow",
+              "alt": "Four steps: define F, form the difference quotient, take the limit as h approaches 0, conclude.",
+              "data": {
+                "nodes": [
+                  {
+                    "id": "define",
+                    "label": "Define \\(F\\)"
+                  },
+                  {
+                    "id": "quotient",
+                    "label": "Form \\(\\frac{F(x+h) - F(x)}{h}\\)"
+                  },
+                  {
+                    "id": "limit",
+                    "label": "Take \\(\\lim_{h \\to 0}\\)"
+                  },
+                  {
+                    "id": "conclude",
+                    "label": "Conclude"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "define",
+                    "to": "quotient"
+                  },
+                  {
+                    "from": "quotient",
+                    "to": "limit"
+                  },
+                  {
+                    "from": "limit",
+                    "to": "conclude"
+                  },
+                  {
+                    "from": "limit",
+                    "to": "quotient"
+                  }
+                ]
+              }
+            }
+          ],
+          "subject": "synthetic",
+          "response": "structured"
+        }
+      ]
+    }
+  ]
+}

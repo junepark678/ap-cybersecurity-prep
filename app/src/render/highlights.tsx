@@ -1,5 +1,5 @@
 import { t } from '../text/catalogue';
-import { BREAK_ATTRIBUTE, OFFSET_ATTRIBUTE, START_ATTRIBUTE, passageText, validTextRange, type AnnotationLayer, type OffsetRange } from './dom-contract';
+import { BREAK_ATTRIBUTE, OFFSET_ATTRIBUTE, START_ATTRIBUTE, passageText, validTextRange, type AnnotationLayer, type Highlight, type OffsetRange } from './dom-contract';
 import { visitRuns, type HighlightStop, type PlannedBlock, type Run } from './plan';
 
 /**
@@ -7,19 +7,30 @@ import { visitRuns, type HighlightStop, type PlannedBlock, type Run } from './pl
  * painting anything, so a stale anchor cannot partially colour a different passage.
  */
 export function paintHighlights(plan: PlannedBlock[], layer: AnnotationLayer, separate?: HighlightStop[]): void {
+  const entries: [Run, string][] = [];
+  visitRuns(plan, (run, path) => entries.push([run, path]));
+  paintRuns(entries, layer, separate);
+}
+
+/**
+ * Decorate planned runs, each with its innermost block path, in document order: the shared step of every renderer.
+ * A formula (#342) is atomic, so an anchor with an end inside one is stale and paints nothing.
+ */
+export function paintRuns(entries: readonly (readonly [Run, string])[], layer: AnnotationLayer, separate?: HighlightStop[]): void {
   const bounds = new Map<string, OffsetRange>();
   const runs: Run[] = [];
-  visitRuns(plan, (run, path) => {
+  for (const [run, path] of entries) {
     runs.push(run);
     bounds.set(path, { start: bounds.get(path)?.start ?? run.start, end: run.start + run.text.length });
-  });
+  }
+  const cutsFormula = (offset: number) => runs.some(run => run.kind === 'math' && run.start < offset && offset < run.start + run.text.length);
   const contains = (block: string, offset: number) => {
     const span = bounds.get(block);
     return span && span.start <= offset && offset < span.end;
   };
   const text = runs.map(run => run.text).join('');
   const records = layer.records.filter(({ anchor: a }) =>
-    a.scope === layer.scope && validTextRange(text, a) && contains(a.startBlock, a.start) &&
+    a.scope === layer.scope && validTextRange(text, a) && !cutsFormula(a.start) && !cutsFormula(a.end) && contains(a.startBlock, a.start) &&
     contains(a.endBlock, a.end - 1) && text.slice(a.start, a.end).trim()).sort((a, b) => a.order - b.order);
   for (const run of runs) {
     const end = run.start + run.text.length;
@@ -47,9 +58,15 @@ export function paintHighlights(plan: PlannedBlock[], layer: AnnotationLayer, se
   }
 }
 
-const stopProps = ({ order, label }: HighlightStop) => ({
+export const stopProps = ({ order, label }: HighlightStop) => ({
   tabIndex: 0, role: 'button' as const, 'aria-haspopup': 'dialog' as const, 'aria-label': label, [START_ATTRIBUTE]: order,
 });
+
+/** The classes of a painted piece: the earliest record's colour and underline, and the editing fill (DEC-48 to DEC-50). */
+export function markClass(highlights: readonly Highlight[], editing: boolean): string {
+  const { colour, underline } = highlights[0].style;
+  return 'Blocks__mark Blocks__mark--' + colour + (underline ? ' Blocks__mark--underline' : '') + (editing ? ' Blocks__mark--editing' : '');
+}
 
 /**
  * Preserve the semantic outer element (especially chips, log grid cells and header names).
@@ -64,9 +81,8 @@ export function runProps(run: Run) {
   return {
     children: run.pieces.map(({ start, text, highlights, editing, stops }) => {
       if (!highlights.length) return <span key={start} {...at(start)}>{text}</span>;
-      const { colour, underline } = highlights[0].style;
       const mark = <mark key={start} {...at(start)} {...(stops.length ? stopProps(stops[0]) : {})} data-apcy-mark={highlights.map(item => item.order).join(' ')}
-        class={'Blocks__mark Blocks__mark--' + colour + (underline ? ' Blocks__mark--underline' : '') + (editing ? ' Blocks__mark--editing' : '')}>{text}</mark>;
+        class={markClass(highlights, editing)}>{text}</mark>;
       if (stops.length <= 1) return mark;
       // Extra stops have no text nodes. Selection, copy and the offset contract still see the passage exactly once.
       return <span key={start} class="Blocks__starts">{mark}

@@ -1,0 +1,125 @@
+/*
+ * Formulas and flow diagrams of schema-v2 content (#342, ADR 0005). Formulas are native MathML laid out by the engine
+ * in the vendored Noto Sans Math face, whose OpenType MATH table sizes radicals, fraction rules, large operators and
+ * stretchy fences; Noto Serif follows it for the few accents the math face lacks. Prose inside \text keeps the reading
+ * face. A display formula wider than its pane scrolls sideways inside its own box and is never cut off.
+ */
+@layer components {
+  .Math math { font-family: var(--font-symbols), "Noto Serif", serif; font-size: 1.0625em; }
+  .Math mtext { font-family: var(--font-reading); }
+  .Math__fallback { font-family: var(--font-code); font-size: var(--type-code); white-space: pre-wrap; }
+
+  /*
+   * Inline formulas sit on the text baseline; a tall one makes its line taller rather than overlap the next. The run
+   * stays an inline box around the <math> box. An inline block would size itself to the engine's preferred width,
+   * which WebKit overestimates after a root or a stretched fence, leaving a gap before the next word.
+   */
+  .Math--inline { white-space: nowrap; }
+
+  /*
+   * An inline formula wider than a whole line of its box (measured, VersionedBlocks.tsx) becomes a box of the line's
+   * width that scrolls the formula sideways, as a display formula's box does, instead of running past its column. Only
+   * then is it an inline block, so formulas that fit keep the inline run above.
+   */
+  .Math__inline[data-wide] {
+    --formula-edge: color-mix(in srgb, var(--colour-ink) 45%, transparent);
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px calc(var(--focus-width) + 2px);
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  /*
+   * Display formulas: centred while they fit. `text-align` centres inline content but starts an overflowing line at
+   * its start edge, so a wide formula scrolls from its first character instead of losing its left side.
+   */
+  .Math__scroll {
+    --formula-edge: color-mix(in srgb, var(--colour-ink) 45%, transparent);
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px calc(var(--focus-width) + 2px);
+    text-align: center;
+    overflow-wrap: normal;
+  }
+  .Math__scroll:focus-visible, .Math__inline[data-wide]:focus-visible, .Flow__label[data-wide]:focus-visible {
+    outline-offset: calc(-1 * var(--focus-width)); border-radius: var(--focus-radius);
+  }
+  /* More content past an edge: that edge is shaded, since a scroll bar may stay hidden until it is used. */
+  :is(.Math__scroll, .Math__inline, .Flow__label)[data-overflow="end"] { box-shadow: inset -14px 0 10px -10px var(--formula-edge); }
+  :is(.Math__scroll, .Math__inline, .Flow__label)[data-overflow="start"] { box-shadow: inset 14px 0 10px -10px var(--formula-edge); }
+  :is(.Math__scroll, .Math__inline, .Flow__label)[data-overflow="start end"] {
+    box-shadow: inset 14px 0 10px -10px var(--formula-edge), inset -14px 0 10px -10px var(--formula-edge);
+  }
+  .Math--display { display: inline-block; padding: 0 2px; white-space: nowrap; }
+  .Blocks__paragraph .Math__scroll { margin: 4px 0; }
+
+  /* Matrices and cases: cells spaced apart; cases left-aligned with the condition set off from the value. */
+  .Math mtd { padding: 0.15em 0.4em; }
+  .Math .Math__table--cases > mtr > mtd { text-align: left; padding-left: 0; }
+  .Math .Math__table--cases > mtr > mtd + mtd { padding-left: 1.25em; }
+
+  /*
+   * A highlight over a formula colours its whole box (DEC-48 to DEC-50); the edge is inset, as for text. Over an inline
+   * MathML formula the colour and edge move from the mark, whose box is only a band of the text's height, to the
+   * <math> box inside it, so they cover a fraction or a matrix from top to bottom. A linear fallback is text and keeps
+   * the mark's own band.
+   */
+  mark.Math { color: inherit; }
+  mark.Math--inline {
+    --math-fill: var(--colour-highlight-yellow);
+    --math-edge: inset 0 calc(-1 * var(--highlight-edge)) 0 var(--mark-edge);
+  }
+  mark.Math--inline.Blocks__mark--blue { --math-fill: var(--colour-highlight-blue); }
+  mark.Math--inline.Blocks__mark--pink { --math-fill: var(--colour-highlight-pink); }
+  mark.Math--inline.Blocks__mark--underline { --math-edge: inset 0 calc(-1 * var(--highlight-underline)) 0 var(--colour-ink); }
+  mark.Math--inline.Blocks__mark--editing { --math-fill: var(--colour-highlight-editing); }
+  mark.Math--inline.Math--laid { background: none; box-shadow: none; }
+  mark.Math--inline.Math--laid > math { background-color: var(--math-fill); box-shadow: var(--math-edge); }
+
+  /* Formula blocks. */
+  .Blocks__formula--inline { line-height: var(--line-stem); }
+
+  /* Flow diagrams: numbered steps in authored order, an arrow between steps that lead straight to the next one. */
+  .Flow { font-family: var(--font-ui); font-size: var(--type-table); }
+  .Flow__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .Flow__step { display: flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
+  .Flow__label {
+    --formula-edge: color-mix(in srgb, var(--colour-ink) 45%, transparent);
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--colour-ink);
+    border-radius: 6px;
+    background: var(--colour-page);
+    overflow-x: auto;
+  }
+  .Flow__label::before {
+    content: attr(data-n);
+    display: block;
+    color: var(--colour-ink);
+    font-size: var(--type-caption);
+    font-weight: var(--weight-medium);
+    line-height: 16px;
+  }
+  .Flow__step--chained::after {
+    content: "";
+    display: block;
+    width: 2px;
+    height: 20px;
+    margin-left: 24px;
+    background: var(--colour-ink);
+  }
+  .Flow__links { padding: 4px 0 8px 12px; font-size: var(--type-caption); line-height: 18px; }
+  .Flow__links--hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%);
+    white-space: nowrap; border: 0;
+  }
+  .Flow__step:last-child .Flow__links:not(.Flow__links--hidden) { padding-bottom: 0; }
+}
