@@ -8,10 +8,16 @@ import stat
 import subprocess
 import sys
 import unicodedata
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
-from apcy.versioned import compile_plan, validate_plan
+from apcy.versioned import (
+    compile_plan,
+    enterable_numeric_key,
+    numeric_key_value,
+    validate_plan,
+)
 from apcy.yamlio import LoadError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -534,22 +540,40 @@ def test_sat_compiler_pins_profile_rules_and_listed_forms(tmp_path: Path) -> Non
         compile_plan(plan_file.parent, tmp_path / "rejected")
 
 
-def test_compiler_uses_ecmascript_whitespace_for_listed_route_keys(tmp_path: Path) -> None:
+def test_compiler_rejects_numeric_keys_that_are_not_exact_values(tmp_path: Path) -> None:
+    """A numeric key holds exact values (#372): no white space, and a whole part that fits."""
     source = tmp_path / "sat"
     shutil.copytree(ROOT / "exams/fixtures/fx-sat-routing", source)
     keys_file = source / "keys" / "m1.json"
     keys = json.loads(keys_file.read_text())
     vectors = json.loads((ROOT / "tests/fixtures/plans/route-key-whitespace.json").read_text())
-    for case in vectors:
-        character = case["character"]
-        for form in [character, f"{character}1/2", f"1/2{character}"]:
-            keys["fx-sat-routing-m1-q01"]["key"] = [form]
-            write_json(keys_file, keys)
-            if case["whitespace"]:
-                with pytest.raises(ValueError, match="keys.mismatch"):
-                    compile_plan(source, tmp_path / "compiled")
-            else:
+    rejected = [
+        form
+        for case in vectors
+        for form in [case["character"], f"{case['character']}1/2", f"1/2{case['character']}"]
+    ]
+    rejected += ["", "5.", ".", "-", "1/0", "1.5/2", "1 1/2", "+1", "1,000", "50%", "$5", "\u0663"]
+    rejected += ["100000", "-100000", "200000/2"]
+    accepted = [".5", "0.5", "1/2", "2/4", "-12.34", "2/3", "4.37682", "99999.99", "-99999"]
+    accepted += ["0", "007"]
+    for forms, valid in [([form], False) for form in rejected] + [(accepted, True)]:
+        keys["fx-sat-routing-m1-q01"]["key"] = forms
+        write_json(keys_file, keys)
+        if valid:
+            compile_plan(source, tmp_path / "compiled")
+        else:
+            with pytest.raises(ValueError, match="keys.mismatch"):
                 compile_plan(source, tmp_path / "compiled")
+
+
+def test_numeric_key_values_are_exact() -> None:
+    assert numeric_key_value("2/4") == Fraction(1, 2)
+    assert numeric_key_value(".5") == numeric_key_value("0.50") == Fraction(1, 2)
+    assert numeric_key_value("-12.34") == Fraction(-1234, 100)
+    assert numeric_key_value("4.37682") == Fraction(437682, 100000)
+    assert numeric_key_value("1" + "0" * 5000) == 10**5000
+    assert numeric_key_value("1/" + "0" * 5000) is None
+    assert not enterable_numeric_key("1" + "0" * 5000)
 
 
 @pytest.mark.parametrize("mid,number", [("r1", 25), ("m1", 20)])

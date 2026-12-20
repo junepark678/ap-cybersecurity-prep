@@ -98,6 +98,8 @@ export function createPlanAttempts({ inspect, fits }: {
     if (expected !== null) {
       const previous = decode(expected, id).snapshot.state;
       const next = value.snapshot.state;
+      // The grader an attempt was created under is part of its routes and results (ADR 0003, #372).
+      if (previous.numericGrader !== next.numericGrader) throw new Error('Attempt grader cannot change');
       for (const [module, decision] of Object.entries(previous.routes)) {
         const candidate = next.routes[module];
         if (!candidate || candidate.branch !== decision.branch || candidate.rule.kind !== decision.rule.kind ||

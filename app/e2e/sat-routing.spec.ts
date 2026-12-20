@@ -83,8 +83,8 @@ for (const rw of [14, 15]) {
       await button(page, 'Start').press('Enter');
       await finish(page);
       await button(page, 'Skip Break').press('Enter');
-      // #372 will recognize the unlisted equivalent form through the shared grader.
-      await respond(page, 'm1', 12, math === 12 ? ' 1/2 ' : '2/4');
+      // The shared grader (#372) counts the unlisted equivalent 2/4, and rejects the spaces routing v1 trimmed away.
+      await respond(page, 'm1', 12, math === 12 ? '2/4' : ' 1/2 ');
       await finish(page);
       await expect(heading(page, 'Part 4')).toBeFocused();
 

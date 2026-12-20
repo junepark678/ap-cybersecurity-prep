@@ -10,6 +10,8 @@ import shutil
 import stat
 import sys
 import tempfile
+from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, Iterator
 
@@ -24,14 +26,31 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSET_KINDS = ("questions", "answers", "route-keys")
 SCRIPT_PREFIX = "(function(r){r["
 SCRIPT_SUFFIX = ");})(self.APCY_DATA=self.APCY_DATA||{});\n"
-# ECMAScript WhiteSpace and LineTerminator, including every Unicode Zs code point.
-JS_TRIM_CHARS = (
-    "\u0009\u000b\u000c\u0020\u00a0\u1680\u2000\u2001\u2002\u2003\u2004"
-    "\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000\ufeff\u000a\u000d\u2028\u2029"
-)
+# One accepted value of a numeric key (#372): an optional leading minus, then a fraction of whole
+# numbers, a decimal with a digit after the point, or a whole number, in ASCII digits. The app's
+# grader reads the same grammar (`app/src/contracts/numeric-entry.ts`); its whole part must fit
+# the five-character entry limit.
+NUMERIC_KEY = re.compile(r"-?(?:[0-9]+/[0-9]+|[0-9]*\.[0-9]+|[0-9]+)")
+NUMERIC_KEY_BOUND = 100_000
 SUMMARY_FIELDS = ("id", "kind", "pretest", "subject")
 
 Diagnostic = tuple[str, str, str]
+
+
+def numeric_key_value(text: str) -> Fraction | None:
+    """The exact value of one accepted numeric key, or None when it is not a key numeral."""
+    if not NUMERIC_KEY.fullmatch(text):
+        return None
+    # Decimal reads digit strings of any length exactly; int() would refuse very long ones.
+    numerator, _, denominator = text.partition("/")
+    bottom = Fraction(Decimal(denominator or "1"))
+    return None if bottom == 0 else Fraction(Decimal(numerator)) / bottom
+
+
+def enterable_numeric_key(text: str) -> bool:
+    """A key value some entry can earn: an exact numeral whose whole part fits in five digits."""
+    value = numeric_key_value(text)
+    return value is not None and abs(value) < NUMERIC_KEY_BOUND
 
 
 def _shape(name: str, value: Any) -> list[Diagnostic]:
@@ -615,9 +634,7 @@ def _answer_errors(
                 elif isinstance(key, (str, list)):
                     forms = [key] if isinstance(key, str) else key
                     for index, form in enumerate(forms):
-                        if isinstance(form, str) and (
-                            not form or form != form.strip(JS_TRIM_CHARS)
-                        ):
+                        if isinstance(form, str) and not enterable_numeric_key(form):
                             location = f"{path}/{index}" if isinstance(key, list) else path
                             errors.append(("keys.mismatch", location, message))
             elif kind in ("choice", "numeric", "typed", "paper") and "key" in answer:

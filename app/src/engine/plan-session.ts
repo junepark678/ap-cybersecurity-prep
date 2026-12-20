@@ -1,6 +1,6 @@
 import { validNumericKey } from '../contracts/route-keys';
 import type { ResponseDoc } from '../contracts/session';
-import { isRouteScorable, modulePolicy, partAt, routeKeyMatches, sameRule, validRouteDecision, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
+import { isRouteScorable, LEGACY_NUMERIC_GRADER, modulePolicy, NUMERIC_GRADER, partAt, routeKeyMatches, sameRule, validRouteDecision, type NumericGrader, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
 import { isWritten, usableRubric } from './rubric';
 import { minute, remainingMs, seconds } from './time';
 import { fields, freeze, isBoundedPlanJson, maxPlanStringLength, record, validClock, validResponse } from './validation';
@@ -47,7 +47,16 @@ export interface PlanState {
   routes: Record<string, RouteDecision>;
   /** Judgments are part of the attempt: saved, restored, exported and imported with it. An absent entry is unjudged. */
   decisions: PlanDecisions;
+  /**
+   * The numeric grader the attempt was created under (`NumericGrader`), set once and never changed. An attempt saved
+   * before #372 has none and is graded by routing v1 for life: read it through `numericGraderOf`.
+   */
+  numericGrader?: NumericGrader;
 }
+
+/** The attempt's numeric grader: its own, or routing v1's when it was created before the field existed. */
+export const numericGraderOf = (state: Pick<PlanState, 'numericGrader'>): NumericGrader =>
+  state.numericGrader ?? LEGACY_NUMERIC_GRADER;
 
 export interface CalculatorState {
   v: 1;
@@ -108,8 +117,13 @@ function pendingResponses(value: unknown, source: OpenVersionedExam['manifest'][
   throw new Error('Invalid route checkpoint');
 }
 
-/** Resume a persisted route transaction for a validated attempt, without reopening its source. */
-export async function recoverPlanRoute(exam: OpenVersionedExam, checkpoint: RouteCheckpointPort, identity: RouteIdentity) {
+/**
+ * Resume a persisted route transaction for a validated attempt, without reopening its source. Responses are graded
+ * under the attempt's own numeric grader, the one its results use.
+ */
+export async function recoverPlanRoute(
+  exam: OpenVersionedExam, checkpoint: RouteCheckpointPort, identity: RouteIdentity, grader: NumericGrader
+) {
   const { plan, plan_hash } = exam.manifest;
   const index = plan.slots.findIndex(slot => slot.type === 'route' && slot.source === identity.source);
   const route = plan.slots[index];
@@ -131,7 +145,7 @@ export async function recoverPlanRoute(exam: OpenVersionedExam, checkpoint: Rout
         }))
       throw new Error('Invalid route keys');
     for (const item of scorable) {
-      if (routeKeyMatches(item.kind, keys[item.id], responses[item.id])) correct++;
+      if (routeKeyMatches(item.kind, keys[item.id], responses[item.id], grader)) correct++;
     }
   }
   const decision: RouteDecision = { branch: correct >= route.rule.threshold ? 'upper' : 'lower', rule: route.rule };
@@ -161,7 +175,9 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
   let job: Promise<boolean> | undefined;
   const initial: PlanState = persistence?.initial ?? {
     phase: { kind: 'loading' }, slot: 0, active: null, deadline: null, now: clock.now(), left: false,
-    error: false, frozen: null, tools: {}, visited: [], locked: [], items: {}, routes: {}, decisions: {}
+    error: false, frozen: null, tools: {}, visited: [], locked: [], items: {}, routes: {}, decisions: {},
+    // A new attempt is graded by the shared response grader for life (#372).
+    numericGrader: NUMERIC_GRADER
   };
   let state: PlanState = freeze({ ...initial, decisions: initial.decisions ?? {}, saveFailed: false });
 
@@ -291,10 +307,10 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
           if ('routePending' in decision) throw new Error('Expected a route decision');
           update({ routes: { ...state.routes, [route.source]: decision } });
         })
-      }, identity);
+      }, identity, numericGraderOf(state));
     } else if (checkpoint) {
       if (checkpoint.read(identity) === null) await checkpoint.write(identity, null, pendingFor(route));
-      const decision = await recoverPlanRoute(exam, checkpoint, identity);
+      const decision = await recoverPlanRoute(exam, checkpoint, identity, numericGraderOf(state));
       update({ routes: { ...state.routes, [route.source]: decision } });
     } else throw new Error('Missing route storage');
   }
