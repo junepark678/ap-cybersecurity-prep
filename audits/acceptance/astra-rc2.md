@@ -133,3 +133,9 @@ Replace the whole bullet at L262 with the following Markdown.
 ```markdown
 - **Standard key sizes and the order of the hash-tool examples (Astra T2, T4).** #317 accepted both as is without giving a reason for either. The #102 ruling mentions standard key sizes and refers generally to the notes. Astra’s `rc-1` report says common standard sizes constrain the examples for T2 ([L67](https://github.com/junepark678/ap-cybersecurity-prep/blob/a065e9ed1fee240c9d49707c9c7f79b724c4c985/audits/text/astra-rc1.md#L67)). T4 concerns the order of algorithm names ([L68](https://github.com/junepark678/ap-cybersecurity-prep/blob/a065e9ed1fee240c9d49707c9c7f79b724c4c985/audits/text/astra-rc1.md#L68)). Later work on the hash definition also revised the examples at T4’s locations. Astra rated that work partly resolved at `rc-2` ([L40](https://github.com/junepark678/ap-cybersecurity-prep/blob/a065e9ed1fee240c9d49707c9c7f79b724c4c985/audits/text/astra-rc2.md#L40)) and resolved both locations after #331 ([L171](https://github.com/junepark678/ap-cybersecurity-prep/blob/ea135ad32633ca289d8c02d34635d63b97b0529b/audits/text/astra-rc2.md#L171), [L179](https://github.com/junepark678/ap-cybersecurity-prep/blob/ea135ad32633ca289d8c02d34635d63b97b0529b/audits/text/astra-rc2.md#L179)).
 ```
+
+## Final check (9b6820f9)
+
+**CONFIRM**
+
+Summary line 262 matches the proposed replacement byte for byte, all five links point to the cited findings, and the only other edit clarifies Fable’s S-04 location without changing any claim about Astra’s reports.
