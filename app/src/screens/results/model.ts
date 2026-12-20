@@ -1,4 +1,5 @@
 import { annotationScope, annotationsFor, type AnnotationStore } from '../../annotations';
+import { LEGACY_LETTERS } from '../../content/subject';
 import type { ContentBlock, ExamAnswers } from '../../content/types';
 import {
   criterionId, displayComposite, isAnswered, partLetters,
@@ -14,7 +15,8 @@ import { t, text } from '../../text/catalogue';
  * Plain functions over plain data, so each rule is unit-tested without a page.
  */
 
-export const OPTIONS: readonly OptionId[] = ['A', 'B', 'C', 'D'];
+/** The choice letters, from the legacy lens's profile (`cyber/1`: four options). */
+export const OPTIONS = LEGACY_LETTERS as readonly OptionId[];
 /** An element id or block scope from its parts, joined with hyphens (never shown). */
 export const domId = (...parts: (string | number | null | undefined)[]) => parts.filter(part => part !== null && part !== undefined && part !== '').join('-');
 /** A data attribute, spread into an element, so a fixed value is never mistaken for shown text. */
@@ -56,8 +58,6 @@ export function categoryTitle(category: string): string {
   return known[category] ?? t('skillCategoryOther', { category });
 }
 
-const UNITS = ['1', '2', '3', '4', '5'];
-const CATEGORIES = ['1', '2', '3'];
 const byCode = (a: string, b: string) => a.localeCompare(b, 'en', { numeric: true });
 
 /** Seconds as m:ss, or h:mm:ss for an hour or more. */
@@ -85,9 +85,9 @@ export function summaryModel(attempt: Attempt, results: Results, questions: Ques
   const correct = results.mcq.correct;
   const blank = Object.values(attempt.questions).filter(question => question.selected === null).length;
   const row = (id: string, label: string, tally: Tally | undefined): TallyRow => ({ id, label, correct: tally?.correct ?? 0, total: tally?.total ?? 0 });
-  const units = [...new Set([...UNITS, ...Object.keys(results.byUnit)])].sort(byCode)
+  const units = Object.keys(results.byUnit).sort(byCode)
     .map(id => row(id, t('summaryUnit', { unit: id }), results.byUnit[id]));
-  const categories = [...new Set([...CATEGORIES, ...Object.keys(results.bySkillCategory)])].sort(byCode).map(id => ({
+  const categories = Object.keys(results.bySkillCategory).sort(byCode).map(id => ({
     ...row(id, t('categoryName', { category: id, title: categoryTitle(id) }), results.bySkillCategory[id]),
     skills: Object.keys(results.bySkill).filter(code => code.split('.')[0] === id).sort(byCode)
       .map(code => row(code, t('summarySkill', { skill: code }), results.bySkill[code]))
@@ -181,10 +181,10 @@ export const filterItems = (items: readonly ReviewItem[], filters: ReviewFilters
 export const isFiltered = (filters: ReviewFilters) =>
   filters.result !== 'all' || filters.marked || filters.unit !== null || filters.skill !== null;
 
-/** The unit and skill choices the filters offer: every unit, and each category followed by its assessed codes. */
+/** The unit and skill choices the filters offer: every unit on the form, and each category followed by its assessed codes. */
 export function filterChoices(items: readonly ReviewItem[]) {
-  const units = [...new Set([...UNITS, ...items.map(item => item.unit)])].sort(byCode);
-  const categories = [...new Set([...CATEGORIES, ...items.map(item => item.category)])].sort(byCode).map(category => ({
+  const units = [...new Set(items.map(item => item.unit))].sort(byCode);
+  const categories = [...new Set(items.map(item => item.category))].sort(byCode).map(category => ({
     category, title: categoryTitle(category),
     skills: [...new Set(items.filter(item => item.category === category).map(item => item.skill))].sort(byCode),
   }));

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { ContentBlock } from '../../content/types';
-import type { SectionId } from '../../engine';
 import { Pill, Scrim } from '../../components';
 import { focusables, isKey } from '../../components/focus';
 import { Blocks } from '../../render';
@@ -11,7 +10,8 @@ import './Directions.css';
 const modalOpen = () => Boolean(document.querySelector('[aria-modal="true"]'));
 
 export interface DirectionsPanelProps {
-  section: SectionId;
+  /** The active part's id: a legacy section or a plan module (#341). */
+  section: string;
   title: string;
   exam: string;
   blocks: readonly ContentBlock[];
@@ -91,7 +91,7 @@ export function DirectionsScrim({ onPress }: { onPress: () => void }) {
  * header control and by its chord (UI-KEY-04, which the shell's key dispatcher maps to `toggle`), closed by Close,
  * Escape and a scrim press (DEC-21). The dispatcher handles no chord while a modal dialog is open.
  */
-export function useDirections(section: SectionId | null, onToggle?: () => void) {
+export function useDirections(section: string | null, onToggle?: () => void) {
   const [open, setOpen] = useState(false);
   const toggle = useCallback(() => {
     onToggle?.();

@@ -1,0 +1,12 @@
+/* The plan lab's own layout (development only). The frame, panes and results inside it use their shipped styles. */
+@layer screens {
+  .PlanLab__included { margin: 0 0 24px; padding: 12px 16px 16px; border: 1px dashed var(--colour-rule); border-radius: var(--radius-popup); }
+  .PlanLab__includedTitle { margin: 0 0 8px; font-family: var(--font-ui); font-size: var(--type-control); font-weight: var(--weight-medium);
+    color: var(--colour-disabled-ink); }
+  .PlanLab__included .PlanBlocks + .PlanBlocks { margin-top: var(--block-gap); }
+  .PlanLab__choices { margin-top: var(--block-gap); }
+  /* An included prompt opened to read (#339's modulePolicy): the bar names it read only where Mark for Review sits. */
+  .PlanLab__readOnly { align-self: center; margin-left: 16px; font-family: var(--font-ui); font-size: var(--type-control);
+    font-weight: var(--weight-medium); color: var(--colour-disabled-ink); }
+  .PlanLab__problem { padding: 32px; }
+}
