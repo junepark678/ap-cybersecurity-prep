@@ -19,13 +19,16 @@ function Prompt({ item, value, writable, send, rejectEdit }: {
   item: VersionedQuestions['items'][number]; value: PlanItemState; writable: boolean; send: Send; rejectEdit: () => void;
 }) {
   const respond = (response: PlanItemState['response']) => send({ type: 'respond', id: item.id, value: response });
+  const [draft, setDraft] = useState<{ text: string }>();
   const response = value.response;
   const typed = response && typeof response === 'object'
     ? response.paragraphs.map(paragraph => paragraph.runs.map(run => run.text).join('')).join('\n') : '';
-  function respondToInput(input: HTMLInputElement | HTMLTextAreaElement, next: PlanItemState['response'], previous: string) {
-    const attempted = input.value;
-    void respond(next).then(ok => {
-      if (!ok && input.value === attempted) input.value = previous;
+  function respondToInput(input: HTMLInputElement | HTMLTextAreaElement, next: PlanItemState['response']) {
+    const edit = { text: input.value };
+    setDraft(edit);
+    void respond(next).then(() => {
+      // Only the latest edit can return the field to the session's acknowledged response.
+      setDraft(current => current === edit ? undefined : current);
     });
   }
 
@@ -65,19 +68,19 @@ function Prompt({ item, value, writable, send, rejectEdit }: {
       })}
     </fieldset>}
     {item.kind === 'numeric' && <label>{text.planResponse}
-      <input type="text" inputMode={NUMERIC_INPUT} readOnly={!writable} value={typeof response === 'string' ? response : ''}
+      <input type="text" inputMode={NUMERIC_INPUT} readOnly={!writable} value={draft?.text ?? (typeof response === 'string' ? response : '')}
         aria-describedby="plan-response-limit"
         onPaste={event => checkPaste(event, event.currentTarget, maxPlanStringLength)}
-        onInput={event => respondToInput(event.currentTarget, event.currentTarget.value, typeof response === 'string' ? response : '')} />
+        onInput={event => respondToInput(event.currentTarget, event.currentTarget.value)} />
       <small id="plan-response-limit">{t('planResponseLimit', { limit: maxPlanStringLength.toLocaleString('en-US') })}</small>
     </label>}
     {item.kind === 'typed' && <label>{text.planResponse}
-      <textarea readOnly={!writable} value={typed} aria-describedby="plan-response-limit"
+      <textarea readOnly={!writable} value={draft?.text ?? typed} aria-describedby="plan-response-limit"
         onPaste={event => checkPaste(event, event.currentTarget, maxTypedResponseLength)}
         onInput={event => respondToInput(event.currentTarget, {
           v: 1, paragraphs: event.currentTarget.value.split('\n').map(line =>
             ({ indent: 0, runs: line ? [{ text: line, marks: [] }] : [] }))
-        }, typed)} />
+        })} />
       <small id="plan-response-limit">{t('planResponseLimit', { limit: maxTypedResponseLength.toLocaleString('en-US') })}</small>
     </label>}
     {item.kind === 'paper' && <label>

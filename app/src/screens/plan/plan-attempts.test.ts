@@ -1,11 +1,18 @@
+// @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { h, render } from 'preact';
+import { act } from 'preact/test-utils';
 import { expect, it, vi } from 'vitest';
 import type { OpenVersionedExam } from '../../engine/plan';
 import { createPlanSession, type CalculatorState, type PlanOptions } from '../../engine/plan-session';
+import { fitsPlanSnapshot, inspectPlanSnapshot, planIdentity } from '../../engine/plan-snapshot';
+import { maxTypedResponseLength } from '../../engine/validation';
+import { createPlanAttempts, maxPlanFileBytes, parsePlanFile, readPlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
 import { local } from '../../testing/local-storage';
 import { response } from '../../testing/session-fixtures';
-import { fitsPlanSnapshot, inspectPlanSnapshot, planIdentity } from '../../engine/plan-snapshot';
-import { createPlanAttempts, maxPlanFileBytes, parsePlanFile, readPlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
+import { text } from '../../text/catalogue';
+import { PlanSitting } from './PlanSitting';
 
 const snapshotValidation = { inspect: inspectPlanSnapshot, fits: fitsPlanSnapshot };
 
@@ -25,7 +32,7 @@ function countValues(value: unknown): number {
 
 function fixture(form = 'fx-branch') {
   const plan: OpenVersionedExam['manifest']['plan'] = JSON.parse(readFileSync(
-    new URL(`../../../../exams/fixtures/${form}/plan.json`, import.meta.url), 'utf8'));
+    resolve(import.meta.dirname, `../../../../exams/fixtures/${form}/plan.json`), 'utf8'));
   const exam: OpenVersionedExam = {
     manifest: { plan, plan_hash: form, profile: { option_count: 4 } } as OpenVersionedExam['manifest'],
     questions: vi.fn<OpenVersionedExam['questions']>(async mid => {
@@ -526,4 +533,57 @@ it('budgets the normalized error flag at the import byte boundary', async () => 
   await store.open(exam, snapshot.id);
   const fresh = createPlanAttempts(snapshotValidation, null);
   await expect(fresh.import(exam, parsePlanFile(store.export(exam, snapshot.id)))).resolves.toBeUndefined();
+});
+
+it.each(['Export', 'an oversized paste'])('preserves typing across %s while the edit lock is held', async trigger => {
+  let held: ReturnType<typeof deferred<void>> | undefined;
+  const store = createPlanAttempts(snapshotValidation, local(), operation =>
+    held ? held.promise.then(operation) : operation());
+  const exam = fixture('fx-paper4');
+  const session = start(exam, store);
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+  await finish(session);
+  await session.dispatch({ type: 'begin' });
+  const id = exam.manifest.plan.modules[1].items[0].id;
+  const host = document.createElement('div');
+  const onExport = async () => !!await session.stateAfterEdits();
+  act(() => render(h(PlanSitting, { session, onExport, onLeave: vi.fn() }), host));
+  const input = host.querySelector('textarea')!;
+  const exportButton = Array.from(host.querySelectorAll('button')).find(button => button.textContent === text.exportAttempt)!;
+  const gate = held = deferred<void>();
+  const first = 'First sentence.';
+  const second = ' Second sentence.';
+  function append(value: string) {
+    act(() => {
+      input.value += value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
+
+  try {
+    append(first);
+    if (trigger === 'Export') {
+      act(() => exportButton.click());
+      expect(exportButton.disabled).toBe(true);
+    } else {
+      const paste = new Event('paste', { bubbles: true, cancelable: true });
+      Object.defineProperty(paste, 'clipboardData', { value: { getData: () => 'x'.repeat(maxTypedResponseLength + 1) } });
+      act(() => { input.dispatchEvent(paste); });
+      expect(paste.defaultPrevented).toBe(true);
+      expect(host.querySelector('[role="alert"]')?.textContent).toBe(text.planEditRejected);
+    }
+    append(second);
+    expect(session.getState().items[id].response).toBeNull();
+    held = undefined;
+    gate.resolve();
+    await act(async () => { await session.stateAfterEdits(); });
+    await session.dispatch({ type: 'leave' });
+    const resumed = await restore(exam, store);
+    expect(resumed.getState().items[id].response).toEqual(response(first + second));
+  } finally {
+    held = undefined;
+    gate.resolve();
+    act(() => render(null, host));
+  }
 });

@@ -453,3 +453,45 @@ test('a quota failure does not hide a later typed response rejected by the value
   const exported = await readFile((await (await download).path())!, 'utf8');
   expect(exported).toContain('Held response');
 });
+
+for (const trigger of ['Export', 'an oversized paste']) {
+  test(`preserves typing across ${trigger} while the Web Lock is held`, async ({ page, appUrl }) => {
+    await open(page, appUrl);
+    await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+    await startPart(page);
+    await finish(page);
+    await startPart(page);
+    const response = page.getByRole('textbox');
+    await expect(response).toBeVisible();
+    await page.evaluate(() => new Promise<void>(held => {
+      void navigator.locks.request('apcy:v2:attempts', () => new Promise<void>(release => {
+        window.addEventListener('release-plan-lock', () => release(), { once: true });
+        held();
+      }));
+    }));
+
+    try {
+      await response.fill('First sentence.');
+      if (trigger === 'Export') {
+        const exportButton = page.getByRole('button', { name: 'Export', exact: true });
+        await exportButton.click();
+        await expect(exportButton).toBeDisabled();
+      } else {
+        const prevented = await response.evaluate(field => {
+          const clipboardData = new DataTransfer();
+          clipboardData.setData('text/plain', 'x'.repeat(20_001));
+          return !field.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+        });
+        expect(prevented).toBe(true);
+        await expect(page.getByRole('alert')).toContainText('Check the response length');
+      }
+      await response.press('End');
+      await page.keyboard.insertText(' Second sentence.');
+    } finally {
+      await page.evaluate(() => window.dispatchEvent(new Event('release-plan-lock')));
+    }
+    await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+    await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+    await expect(response).toHaveValue('First sentence. Second sentence.');
+  });
+}
