@@ -517,6 +517,10 @@ def refresh_bundle_record(tree):
                 "T=podman; $T run browser pnpm test",
                 "echo `podman run browser pnpm test`",
                 "podman-remote run browser pnpm test",
+                "env -S 'CI=1\\_docker run --rm browser pnpm test'",
+                "CI=1_podman run --rm browser pnpm test",
+                "podman_ run --rm browser pnpm test",
+                "\u00e9docker run --rm browser pnpm test",
                 # Fail closed: naming a tool needs digests even when nothing launches.
                 "docker --version && pnpm -C app test",
                 "podman run --help && pnpm -C app test",

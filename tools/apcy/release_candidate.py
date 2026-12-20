@@ -34,12 +34,13 @@ RUNS = {
 }
 CONTAINER_RUNS = {"pdf", "release", "desktop-smoke", "desktop-bundle"}
 # Fail closed: naming a container tool anywhere, even as an argument or in quotes, needs
-# digests. Launches hidden inside scripts are out of reach, so CONTAINER_RUNS are by name.
+# digests. Only ASCII letters, digits, "." and "-" join a name; "_" and the rest separate it.
+# Launches hidden inside scripts are out of reach, so CONTAINER_RUNS are by name.
 CONTAINER_TOOL = re.compile(
-    r"(?<![\w.-])(?:"
+    r"(?<![A-Za-z0-9.-])(?:"
     r"docker|docker-compose|podman|podman-remote|podman-compose|nerdctl|buildah|ctr|crictl"
     r"|runc|crun|apptainer|singularity|toolbox|distrobox|systemd-nspawn|kubectl"
-    r")(?![\w.-])"
+    r")(?![A-Za-z0-9.-])"
 )
 TOOLS = ("Python", "uv", "Node", "pnpm", "Rust", "Playwright", "TeX image", "Alpine image")
 DESKTOP_DIGESTS = {
