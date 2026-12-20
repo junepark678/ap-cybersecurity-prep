@@ -41,6 +41,25 @@ describe('variables and one-argument functions across rows', () => {
     expect(valueOf(results.mixed!)).toBeCloseTo(16 + Math.sin(3), 12);
   });
 
+  it('lets a parameter shadow a function of the same name when it is called, not just when it is read', () => {
+    const results = byId(evaluateRows(rows('x(t)=42', 'f(x)=x(3)', 'f(2)')));
+    expect(results.r0).toEqual({ defined: { kind: 'function', name: 'x', parameter: 't' } });
+    // x is the number 2 inside f: calling it is the same mistake as calling a variable, with the same hint.
+    expectFailure(results.r1!, 'unknownName', { start: 5, end: 6 });
+    expectFailure(results.r2!, 'unknownName', { start: 0, end: 4 });
+    expect(results.r1).toMatchObject({ message: expect.stringContaining('x*(...)') });
+    expect(results.r2).toMatchObject({ message: expect.stringContaining('write x*(...) to multiply') });
+  });
+
+  it('a shadowed call is no dependency, and writing the multiplication out works', () => {
+    const results = byId(evaluateRows(rows('x(t)=42', 'g(x)=x*(3)', 'g(2)', 'h(x)=x(x)', 'x=h(1)')));
+    expect(results.r2).toEqual({ value: 6 });
+    expectFailure(results.r3!, 'unknownName', { start: 5, end: 6 });
+    // `x=h(1)` is a variable and `x(t)=42` a function: two definitions of x make the name ambiguous, which is its own failure.
+    expect(results.r4).toMatchObject({ code: 'unknownName' });
+    expect(results.r0).toEqual({ defined: { kind: 'function', name: 'x', parameter: 't' } });
+  });
+
   it('applies the angle mode inside user functions', () => {
     const results = byId(evaluateRows(rows('s(t)=sin(t)', 's(30)'), 'degrees'));
     expect(valueOf(results.r1!)).toBeCloseTo(0.5, 12);

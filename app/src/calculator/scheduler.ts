@@ -15,15 +15,23 @@ export interface DriveOptions<T> {
   readonly onDone: (result: T) => void;
 }
 
+/** Runs a step-wise computation to the end without pausing, and returns its result. For tests, tools and small inputs. */
+export function finish<T>(job: Generator<void, T>): T {
+  for (let step = job.next(); ; step = job.next()) if (step.done) return step.value;
+}
+
 /**
  * Drives a step-wise computation cooperatively on the main thread (ADR 0004 section 1).
  *
- * `job` yields once per evaluation step. A slice runs steps until `LIMITS.sliceMs` have passed on the clock,
- * then hands control back through `schedule`, so no slice runs longer than the budget plus one step. The
- * clock is read after every step, so even a single expensive row is cut into slices. Whether the job is still
- * current is checked after every step too, so a cancelled job stops at its next step (microseconds, far
- * inside the 50 ms bound) and a job that stops is never resumed, never calls `onDone` and publishes nothing.
- * The first slice is scheduled, never run inline, so the caller returns at once.
+ * `job` yields once per step: an evaluation step, or a unit of planning (parsing a row, linking a row).
+ * A slice runs steps until one more step of the longest length seen in this slice would pass
+ * `LIMITS.sliceMs` on the clock, then hands control back through `schedule`. So a slice is at most the
+ * budget when its steps are about the same length, and never longer than the budget plus the amount by
+ * which one step overshoots the longest earlier step of the slice (a slice always runs at least one step,
+ * since a step cannot be split). The clock is read after every step, so even a single expensive row is cut
+ * into slices. Whether the job is still current is checked after every step too, so a cancelled job stops at
+ * its next step (microseconds, far inside the 50 ms bound) and a job that stops is never resumed, never calls
+ * `onDone` and publishes nothing. The first slice is scheduled, never run inline, so the caller returns at once.
  */
 export function drive<T>(job: Generator<void, T>, options: DriveOptions<T>): void {
   const { schedule, now, isCurrent, onDone } = options;
@@ -33,6 +41,8 @@ export function drive<T>(job: Generator<void, T>, options: DriveOptions<T>): voi
       return;
     }
     const started = now();
+    let previous = started;
+    let longestStep = 0;
     for (;;) {
       const step = job.next();
       if (!isCurrent()) {
@@ -43,7 +53,10 @@ export function drive<T>(job: Generator<void, T>, options: DriveOptions<T>): voi
         onDone(step.value);
         return;
       }
-      if (now() - started >= LIMITS.sliceMs) break;
+      const time = now();
+      longestStep = Math.max(longestStep, time - previous);
+      previous = time;
+      if (time - started + longestStep > LIMITS.sliceMs) break;
     }
     schedule(slice);
   };

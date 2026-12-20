@@ -2,6 +2,7 @@ import type { Node, ParsedRow } from './ast';
 import { BUILTINS, CONSTANTS } from './functions';
 import { LIMITS } from './limits';
 import type { ParseOutcome } from './parser';
+import { finish } from './scheduler';
 import type { Failure, RowInput, RowKind, Span } from './types';
 
 /** One use of a name inside a row, in source order. */
@@ -13,6 +14,12 @@ export interface Reference {
   readonly argumentCount: number;
   /** The whole call, for diagnostics about its arguments. */
   readonly callSpan: Span;
+  /**
+   * True for a call written with the enclosing function's own parameter name, such as `x(3)` inside
+   * `f(x)=x(3)`. The parameter shadows every row of that name, so this is a number being "called": it never
+   * depends on a row, and always fails.
+   */
+  readonly shadowed: boolean;
 }
 
 /** What the model knows about one row before anything is evaluated. */
@@ -38,44 +45,95 @@ export interface RowModel {
   readonly rows: readonly AnalyzedRow[];
   /** Names to the indexes of the rows defining them. More than one definer makes the name ambiguous. */
   readonly definers: ReadonlyMap<string, readonly number[]>;
-  /** Row indexes, every row after the rows it depends on; ties and cycle members in row order. */
+  /**
+   * Row indexes, every row after the rows it depends on; ties and cycle members in row order. The rows past
+   * the row limit come last, in row order.
+   */
   readonly order: readonly number[];
-  /** The seeds plus every row that depends on them, directly or through other rows. */
+  /** The seeds (indexes below the row limit) plus every row that depends on them, directly or through other rows. */
   withDependents(seeds: Iterable<number>): Set<number>;
 }
 
 const wholeRow = (text: string): Span => ({ start: 0, end: text.length });
+
+/** Throws `TypeError` when two of the rows the calculator evaluates (the first `LIMITS.maxRows`) share an id. */
+export function assertUniqueIds(inputs: readonly RowInput[]): void {
+  const seen = new Set<string>();
+  for (let index = 0, end = Math.min(inputs.length, LIMITS.maxRows); index < end; index += 1) {
+    const id = inputs[index]!.id;
+    if (seen.has(id)) throw new TypeError(`Duplicate calculator row id '${id}'.`);
+    seen.add(id);
+  }
+}
+
+const NONE: readonly never[] = [];
+
+/**
+ * A row past the row limit. It is only marked: its text is never parsed, hashed or copied, and only its
+ * length is read (the failure covers the whole row), so a huge row costs the same as an empty one.
+ */
+function overflowRow(input: RowInput, index: number): AnalyzedRow {
+  return {
+    index, id: input.id, text: input.text, kind: 'invalid', parsed: null, defines: null, references: NONE,
+    usesAngle: false, dependencies: NONE,
+    staticFailure: { code: 'limitExceeded', span: wholeRow(input.text), message: `A calculator can have at most ${LIMITS.maxRows} rows.` }
+  };
+}
+
+/** Builds the row model in one go (see `planRowModel`). Throws `TypeError` for duplicate row ids. */
+export function buildRowModel(inputs: readonly RowInput[], parse: (text: string) => ParseOutcome): RowModel {
+  assertUniqueIds(inputs);
+  return finish(planRowModel(inputs, parse));
+}
 
 /**
  * Builds the row model of one request: classifies each row, finds the names rows define and use, links
  * rows into a dependency graph, flags cycles and orders the rows so each follows what it depends on.
  * The order of the rows in the request never changes what any row means (row 33 onward is the one
  * exception: ADR 0004 caps the number of rows). `parse` is injected so the caller can cache parses.
+ *
+ * Cooperative: it yields after each unit of work (parsing one row, linking one row, visiting one row of the
+ * ordering, marking one row past the limit), so a scheduler can interleave other work and cancel it. Only the
+ * first `LIMITS.maxRows` rows are parsed and linked; the rest are marked and nothing more. The caller is
+ * responsible for `assertUniqueIds`, which must run before the first step.
  */
-export function buildRowModel(inputs: readonly RowInput[], parse: (text: string) => ParseOutcome): RowModel {
-  const seen = new Set<string>();
-  for (const input of inputs) {
-    if (seen.has(input.id)) throw new TypeError(`Duplicate calculator row id '${input.id}'.`);
-    seen.add(input.id);
+export function* planRowModel(inputs: readonly RowInput[], parse: (text: string) => ParseOutcome): Generator<void, RowModel> {
+  const count = Math.min(inputs.length, LIMITS.maxRows);
+  const drafts: Draft[] = [];
+  for (let index = 0; index < count; index += 1) {
+    drafts.push(draft(inputs[index]!, index, parse));
+    yield;
   }
-
-  const drafts = inputs.map((input, index) => draft(input, index, parse));
   const definers = new Map<string, number[]>();
   for (const row of drafts) {
     if (row.defines) definers.set(row.defines, [...(definers.get(row.defines) ?? []), row.index]);
+    yield;
   }
   for (const row of drafts) {
-    row.dependencies = [...new Set(row.references.flatMap(ref => definers.get(ref.name) ?? []))].sort((a, b) => a - b);
+    // A shadowed call refers to the parameter, not to a row.
+    row.dependencies = [...new Set(row.references.flatMap(ref => ref.shadowed ? [] : definers.get(ref.name) ?? []))].sort((a, b) => a - b);
+    yield;
   }
 
-  const { order, cyclic } = orderRows(drafts);
-  const rows: AnalyzedRow[] = drafts.map(row => {
+  const { order, cyclic } = yield* orderRows(drafts);
+  const rows: AnalyzedRow[] = [];
+  for (const row of drafts) {
     const staticFailure = row.staticFailure ?? cycleFailure(row, cyclic, drafts) ?? resolutionFailure(row, drafts, definers);
-    return { ...row, staticFailure };
-  });
+    rows.push({ ...row, staticFailure });
+    yield;
+  }
 
   const dependents: number[][] = rows.map(() => []);
-  for (const row of rows) for (const dependency of row.dependencies) dependents[dependency]!.push(row.index);
+  for (const row of rows) {
+    for (const dependency of row.dependencies) dependents[dependency]!.push(row.index);
+    yield;
+  }
+
+  for (let index = count; index < inputs.length; index += 1) {
+    rows.push(overflowRow(inputs[index]!, index));
+    order.push(index);
+    yield;
+  }
 
   return {
     rows, definers, order,
@@ -83,7 +141,7 @@ export function buildRowModel(inputs: readonly RowInput[], parse: (text: string)
       const result = new Set<number>(seeds);
       const pending = [...result];
       for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
-        for (const dependent of dependents[next]!) {
+        for (const dependent of dependents[next] ?? NONE) {
           if (!result.has(dependent)) {
             result.add(dependent);
             pending.push(dependent);
@@ -99,12 +157,6 @@ type Draft = { -readonly [K in keyof AnalyzedRow]: AnalyzedRow[K] };
 
 function draft(input: RowInput, index: number, parse: (text: string) => ParseOutcome): Draft {
   const base = { index, id: input.id, text: input.text, defines: null, references: [], usesAngle: false, dependencies: [] };
-  if (index >= LIMITS.maxRows) {
-    return {
-      ...base, kind: 'invalid', parsed: null,
-      staticFailure: { code: 'limitExceeded', span: wholeRow(input.text), message: `A calculator can have at most ${LIMITS.maxRows} rows.` }
-    };
-  }
   const outcome = parse(input.text);
   if (!outcome.ok) return { ...base, kind: 'invalid', parsed: null, staticFailure: outcome.failure };
   const parsed = outcome.row;
@@ -124,7 +176,7 @@ function collectReferences(node: Node, parameter: string | null, into: Reference
     case 'number': break;
     case 'name':
       if (node.name !== parameter && !CONSTANTS.has(node.name)) {
-        into.push({ name: node.name, span: node.span, isCall: false, argumentCount: 0, callSpan: node.span });
+        into.push({ name: node.name, span: node.span, isCall: false, argumentCount: 0, callSpan: node.span, shadowed: false });
       }
       break;
     case 'unary':
@@ -136,7 +188,10 @@ function collectReferences(node: Node, parameter: string | null, into: Reference
       collectReferences(node.right, parameter, into);
       break;
     case 'call':
-      into.push({ name: node.name, span: node.nameSpan, isCall: true, argumentCount: node.args.length, callSpan: node.span });
+      into.push({
+        name: node.name, span: node.nameSpan, isCall: true, argumentCount: node.args.length, callSpan: node.span,
+        shadowed: node.name === parameter
+      });
       for (const arg of node.args) collectReferences(arg, parameter, into);
       break;
   }
@@ -147,7 +202,7 @@ function collectReferences(node: Node, parameter: string | null, into: Reference
  * Tarjan's strongly connected components over "depends on" edges. Components come out dependencies first,
  * which is the evaluation order. A component with several rows, or one row that uses its own name, is a cycle.
  */
-function orderRows(rows: readonly Draft[]): { order: number[]; cyclic: Map<number, number[]> } {
+function* orderRows(rows: readonly Draft[]): Generator<void, { order: number[]; cyclic: Map<number, number[]> }> {
   const order: number[] = [];
   const cyclic = new Map<number, number[]>();
   const indexOf = new Map<number, number>();
@@ -156,15 +211,17 @@ function orderRows(rows: readonly Draft[]): { order: number[]; cyclic: Map<numbe
   const onStack = new Set<number>();
   let counter = 0;
 
-  const visit = (row: number): void => {
+  // Recursive, but never deeper than the number of rows that can depend on one another (at most 32).
+  const visit = function* (row: number): Generator<void> {
     indexOf.set(row, counter);
     lowLink.set(row, counter);
     counter += 1;
     stack.push(row);
     onStack.add(row);
+    yield;
     for (const next of rows[row]!.dependencies) {
       if (!indexOf.has(next)) {
-        visit(next);
+        yield* visit(next);
         lowLink.set(row, Math.min(lowLink.get(row)!, lowLink.get(next)!));
       } else if (onStack.has(next)) {
         lowLink.set(row, Math.min(lowLink.get(row)!, indexOf.get(next)!));
@@ -183,7 +240,7 @@ function orderRows(rows: readonly Draft[]): { order: number[]; cyclic: Map<numbe
       for (const member of component) cyclic.set(member, component);
     }
   };
-  for (const row of rows) if (!indexOf.has(row.index)) visit(row.index);
+  for (const row of rows) if (!indexOf.has(row.index)) yield* visit(row.index);
   return { order, cyclic };
 }
 
@@ -218,6 +275,7 @@ function checkVariable(ref: Reference, rows: readonly Draft[], definers: Readonl
 }
 
 function checkCall(ref: Reference, rows: readonly Draft[], definers: ReadonlyMap<string, readonly number[]>): Failure | null {
+  if (ref.shadowed) return fail('unknownName', ref.span, `'${ref.name}' is a variable, not a function; write ${ref.name}*(...) to multiply.`);
   const builtin = BUILTINS.get(ref.name);
   if (builtin) {
     if (ref.argumentCount >= builtin.minArgs && ref.argumentCount <= builtin.maxArgs) return null;

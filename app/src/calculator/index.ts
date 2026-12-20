@@ -7,12 +7,13 @@
  *   scheduler.ts   cooperative slices                   session.ts     generation tokens, cancel, publish
  */
 import { RowEngine } from './engine';
+import { finish } from './scheduler';
 import type { Angle, RowInput, RowOutput, RowResult } from './types';
 
 export { LIMITS } from './limits';
 export { RowEngine, RecomputeJob, type EngineHooks } from './engine';
 export { CalculatorSession, type SessionOptions, type SessionUpdate } from './session';
-export { drive, type Clock, type Scheduler } from './scheduler';
+export { drive, finish, type Clock, type Scheduler } from './scheduler';
 export { parseRow, type ParseOutcome } from './parser';
 export {
   isDefined, isFailure, isValue,
@@ -22,8 +23,7 @@ export {
 
 /** Evaluates all rows in one go, without scheduling. For tests, tools and small inputs. */
 export function evaluateRows(rows: readonly RowInput[], angle: Angle = 'radians'): readonly RowOutput[] {
-  const job = new RowEngine().plan(rows, angle).run();
-  for (let step = job.next(); ; step = job.next()) if (step.done) return step.value;
+  return finish(new RowEngine().plan(rows, angle).run());
 }
 
 /** Evaluates one stand-alone expression (no other rows to refer to). */

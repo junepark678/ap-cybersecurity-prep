@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import corpus from './corpus.json';
-import { evaluateExpression, isValue, type Angle } from './index';
+import { evaluateExpression, evaluateRows, isValue, type Angle } from './index';
 import { expectClose, expectFailure, valueOf } from './testing';
 
 interface CorpusRecord {
@@ -92,6 +92,22 @@ describe('powers and roots', () => {
     expectClose(valueOf(evaluateExpression('(-8)^(1/3)')), -2);
     expect(evaluateExpression('(-8)^0.3333333333333333')).toMatchObject({ code: 'invalidDomain' });
   });
+
+  it('reads a literal ratio the same way with the sign inside or outside the parentheses', () => {
+    expectClose(valueOf(evaluateExpression('(-8)^(-1/3)')), -0.5);
+    expectClose(valueOf(evaluateExpression('(-8)^-(1/3)')), -0.5);
+    expectClose(valueOf(evaluateExpression('(-8)^(-(1/3))')), -0.5);
+    expectClose(valueOf(evaluateExpression('(-8)^+(1/3)')), -2);
+    expectClose(valueOf(evaluateExpression('(-8)^-(-(1/3))')), -2);
+    expectClose(valueOf(evaluateExpression('(-32)^-(2/5)')), 0.25);
+    expectClose(valueOf(evaluateExpression('(-8)^-2')), 0.015625);
+  });
+
+  it('still rejects a computed exponent, whatever signs surround it', () => {
+    for (const text of ['(-8)^-(1/(1+2))', '(-8)^-(2-1/3)', '(-8)^-(0.5/1.5)', '(-8)^-0.3333333333333333', '(-8)^-(1/3+0)', '(-8)^-(1/2)']) {
+      expect(evaluateExpression(text), text).toMatchObject({ code: 'invalidDomain' });
+    }
+  });
 });
 
 describe('logarithms and exponentials', () => {
@@ -154,6 +170,50 @@ describe('trigonometry and inverse trigonometry', () => {
 
   it.each([['asin(2)'], ['asin(-1.5)'], ['acos(1.0001)']])('%s is an invalid domain in either mode', text => {
     for (const angle of ['degrees', 'radians'] as const) expectFailure(evaluateExpression(text, angle), 'invalidDomain', { start: 0, end: text.length });
+  });
+
+  it.each(['tan(pi/2)', 'tan(-pi/2)', 'tan(3pi/2)', 'tan(-3pi/2)', 'tan(5pi/2)', 'tan(101pi/2)', 'tan(3*pi/2)', 'tan((pi+pi)/4)'])(
+    'radians: %s is a pole, not 1.6e16', text => {
+      expectFailure(evaluateExpression(text, 'radians'), 'invalidDomain', { start: 0, end: text.length });
+    });
+
+  it('radians: finite values next to a pole and at the even multiples stay finite', () => {
+    expectClose(valueOf(evaluateExpression('tan(pi/2-1e-6)')), 1 / Math.tan(1e-6), 1e-9);
+    expectClose(valueOf(evaluateExpression('tan(pi/2+1e-6)')), -1 / Math.tan(1e-6), 1e-9);
+    expectClose(valueOf(evaluateExpression('tan(pi/2-1e-9)')), 1e9, 1e-6);
+    expectClose(valueOf(evaluateExpression('tan(3pi/2+1e-8)')), -1e8, 1e-6);
+    expectClose(valueOf(evaluateExpression('tan(1.5707)')), 10381.327417569786, 1e-9);
+    expect(Math.abs(valueOf(evaluateExpression('tan(pi)')))).toBeLessThan(1e-15);
+    expect(Math.abs(valueOf(evaluateExpression('tan(2pi)')))).toBeLessThan(1e-15);
+    expectClose(valueOf(evaluateExpression('tan(pi/4)')), 1);
+    expectClose(valueOf(evaluateExpression('tan(-1)')), -1.5574077246549023);
+  });
+
+  it('degrees: a tiny argument stays tiny instead of rounding to a whole period', () => {
+    const tiny = 1e-14 * Math.PI / 180;
+    expectClose(valueOf(evaluateExpression('sin(1e-14)', 'degrees')), Math.sin(tiny));
+    expectClose(valueOf(evaluateExpression('tan(1e-14)', 'degrees')), Math.tan(tiny));
+    expectClose(valueOf(evaluateExpression('tan(-1e-14)', 'degrees')), -Math.tan(tiny));
+    expectClose(valueOf(evaluateExpression('sin(-1e-14)', 'degrees')), -Math.sin(tiny));
+    expect(valueOf(evaluateExpression('cos(1e-14)', 'degrees'))).toBe(1);
+    expectClose(valueOf(evaluateExpression('1/sin(1e-14)', 'degrees')), 1 / Math.sin(tiny));
+    expectClose(valueOf(evaluateExpression('1/tan(-1e-14)', 'degrees')), -1 / Math.tan(tiny));
+    // The same smallness one quarter turn away: cos near 90 and sin near 180 are small, not zero.
+    const belowNinety = 90 - (90 - 1e-13); // exact distances between the quarter turn and the double next to it
+    const aboveHalfTurn = 180 + 1e-13 - 180;
+    expectClose(valueOf(evaluateExpression('cos(90-1e-13)', 'degrees')), Math.sin(belowNinety * Math.PI / 180), 1e-9);
+    expectClose(valueOf(evaluateExpression('sin(180+1e-13)', 'degrees')), -Math.sin(aboveHalfTurn * Math.PI / 180), 1e-9);
+  });
+
+  it('degrees: tangent next to a pole is large and finite on the correct side, never the pole itself', () => {
+    const gap = (pole: number, near: number): number => Math.abs(pole - near) * Math.PI / 180; // exact distance, in radians
+    expectClose(valueOf(evaluateExpression('tan(90-1e-14)', 'degrees')), 1 / Math.tan(gap(90, 90 - 1e-14)), 1e-9);
+    expectClose(valueOf(evaluateExpression('tan(90+1e-14)', 'degrees')), -1 / Math.tan(gap(90, 90 + 1e-14)), 1e-9);
+    expectClose(valueOf(evaluateExpression('tan(-90+1e-14)', 'degrees')), -1 / Math.tan(gap(90, 90 - 1e-14)), 1e-9);
+    expectClose(valueOf(evaluateExpression('tan(270-1e-13)', 'degrees')), 1 / Math.tan(gap(270, 270 - 1e-13)), 1e-9);
+    expect(valueOf(evaluateExpression('tan(90-1e-14)', 'degrees'))).toBeGreaterThan(1e15);
+    expect(valueOf(evaluateExpression('tan(90+1e-14)', 'degrees'))).toBeLessThan(-1e15);
+    expectFailure(evaluateExpression('tan(450)', 'degrees'), 'invalidDomain', { start: 0, end: 8 });
   });
 
   it('rejects tan at its poles in degree mode', () => {
@@ -220,5 +280,30 @@ describe('failures carry a code and the span of the offending text', () => {
     const result = evaluateExpression(text);
     expectFailure(result, 'syntax', { start, end });
     expect(result).toMatchObject({ message: expect.stringMatching(message) });
+  });
+});
+
+describe('the deepest legal function nesting', () => {
+  /** f0(x)=x, then f1..f30 each calling the one before followed by 127 "+0" terms: 256 nodes per body, the most allowed. */
+  const deepest = (): { id: string; text: string }[] => [
+    { id: 'f0', text: 'f0(x)=x' },
+    ...Array.from({ length: 30 }, (_, index) => ({ id: `f${index + 1}`, text: `f${index + 1}(x)=f${index}(x)${'+0'.repeat(127)}` })),
+    { id: 'out', text: 'out=f30(1)' }
+  ];
+
+  it('stays within every declared limit and evaluates to a typed value, with no native RangeError', () => {
+    const rows = deepest();
+    expect(rows).toHaveLength(32);
+    const outputs = evaluateRows(rows);
+    for (const output of outputs.slice(0, -1)) expect(output.result, output.id).toMatchObject({ defined: { kind: 'function' } });
+    expect(outputs[outputs.length - 1]!.result).toEqual({ value: 1 });
+  });
+
+  it('reports a failure at the bottom of the nesting as a typed failure at the outermost call, once per level', () => {
+    const rows = deepest();
+    rows[0] = { id: 'f0', text: 'f0(x)=1/(x-1)' };
+    const result = evaluateRows(rows)[31]!.result;
+    expectFailure(result, 'divisionByZero', { start: 4, end: 10 });
+    expect((result as { message: string }).message.match(/In f\d+:/g)).toHaveLength(31); // out calls f30, f30 calls f29, ... f1 calls f0
   });
 });

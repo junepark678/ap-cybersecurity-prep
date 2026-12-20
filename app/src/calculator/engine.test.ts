@@ -130,6 +130,52 @@ describe('incremental recompute', () => {
   });
 });
 
+describe('failures that belong to the job, not the row', () => {
+  /** g0(x)=x, g1(x)=g0(x)+g0(x), ... : g<n> costs about 6*2^n steps, so g15 alone is over the 100,000-step budget. */
+  const ladder = (top: number): [string, string][] => [
+    ['g0', 'g0(x)=x'],
+    ...Array.from({ length: top }, (_, index) => [`g${index + 1}`, `g${index + 1}(x)=g${index}(x)+g${index}(x)`] as [string, string])
+  ];
+  const fresh = (rows: readonly RowInput[]) => JSON.stringify(evaluateRows(rows));
+
+  it('drops a budgetExceeded failure when the row that spent the budget is removed', () => {
+    const { update } = counting();
+    const withOut = make(...ladder(15), ['out', 'out=g15(1)'], ['quick', 'quick=1+1']);
+    const first = update(withOut);
+    expect(results(first.outputs).out).toMatchObject({ code: 'budgetExceeded' });
+    expect(results(first.outputs).quick).toMatchObject({ code: 'budgetExceeded' }); // no budget was left for it
+    const withoutOut = withOut.filter(row => row.id !== 'out');
+    const second = update(withoutOut);
+    expect(results(second.outputs).quick).toEqual({ value: 2 });
+    expect(JSON.stringify(second.outputs)).toBe(fresh(withoutOut));
+    // Nothing is left over: the same request again recomputes nothing, and bringing the row back fails it again.
+    expect(update(withoutOut).recomputed).toEqual([]);
+    expect(results(update(withOut).outputs).out).toMatchObject({ code: 'budgetExceeded' });
+    // That incremental job gave `quick` a fresh budget (the documented exception); the next request settles on
+    // exactly what a from-scratch evaluation gives, and keeps giving it.
+    for (let repeat = 0; repeat < 2; repeat += 1) expect(JSON.stringify(update(withOut).outputs)).toBe(fresh(withOut));
+  });
+
+  it('recomputes the users of a row whose budget failure is gone, and keeps matching a fresh evaluation', () => {
+    const { update } = counting();
+    const rows = (...extra: [string, string][]) => make(...ladder(15), ['out', 'out=g15(1)'], ['quick', 'quick=1+1'], ['after', 'after=quick+1'], ...extra);
+    update(rows());
+    const edited = rows(['note', 'note=7']).filter(row => row.id !== 'out');
+    const { outputs } = update(edited);
+    expect(results(outputs)).toMatchObject({ quick: { value: 2 }, after: { value: 3 }, note: { value: 7 } });
+    expect(JSON.stringify(outputs)).toBe(fresh(edited));
+  });
+
+  it('gives a repeated request the output of a from-scratch one even when a later row ran out of budget', () => {
+    const { update } = counting();
+    const ladder13 = ladder(13);
+    // Each of a, b, c costs about 49,000 steps; two fit in 100,000 and the third does not, however often we ask.
+    const shared = make(...ladder13, ['a', 'a=g13(1)'], ['b', 'b=g13(2)'], ['c', 'c=g13(3)']);
+    expect(results(update(shared).outputs).c).toMatchObject({ code: 'budgetExceeded' });
+    for (let repeat = 0; repeat < 3; repeat += 1) expect(JSON.stringify(update(shared).outputs)).toBe(fresh(shared));
+  });
+});
+
 describe('determinism', () => {
   it('gives byte-identical output for identical input, fresh or repeated', () => {
     const first = JSON.stringify(evaluateRows(base()));

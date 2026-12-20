@@ -1,4 +1,4 @@
-import { RowEngine } from './engine';
+import { RecomputeJob, RowEngine } from './engine';
 import { drive, type Clock, type Scheduler } from './scheduler';
 import type { Angle, RowInput, RowOutput } from './types';
 
@@ -39,17 +39,24 @@ export class CalculatorSession {
 
   /**
    * Starts computing `rows`, abandoning any job still running, and returns this request's token. Work
-   * begins on a later scheduler turn, not inside this call. Throws `TypeError` for duplicate row ids.
+   * begins on a later scheduler turn, not inside this call: parsing, linking and evaluating are all slices of
+   * the one job, so an oversized or cancelled request costs nothing past its next step. Throws `TypeError`
+   * for duplicate ids among the first `LIMITS.maxRows` rows.
    */
   request(rows: readonly RowInput[], angle: Angle = 'radians'): number {
     const generation = this.advance();
-    const job = this.engine.plan(rows, angle);
-    drive(job.run(), {
+    const planning = this.engine.planSteps(rows, angle);
+    let job: RecomputeJob | null = null;
+    const work = function* (): Generator<void, readonly RowOutput[]> {
+      job = yield* planning;
+      return yield* job.run();
+    };
+    drive(work(), {
       schedule: this.options.schedule,
       now: this.options.now,
       isCurrent: () => generation === this.current,
       onDone: output => {
-        job.commit();
+        job!.commit();
         this.options.onResult({ generation, rows: output });
       }
     });

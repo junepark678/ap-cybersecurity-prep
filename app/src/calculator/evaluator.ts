@@ -80,27 +80,106 @@ function spend(ctx: EvalContext, span: Span): void {
 const inherited = (name: string, failure: Failure, span: Span): CalcFailure =>
   new CalcFailure(failure.code, span, `'${name}' has an error: ${failure.message}`);
 
-/** Evaluates a syntax tree. Costs one step per node and yields after each, so callers can pause between steps. */
-function* evaluateNode(node: Node, scope: Scope, ctx: EvalContext): Generator<void, number> {
-  spend(ctx, node.span);
-  yield;
+/**
+ * One pending piece of work of `evaluateNode`. `visit` evaluates a node (its operands first); `apply` combines
+ * the operand values already on the value stack; `leave` marks the end of a user function's body.
+ */
+type Task =
+  | { readonly kind: 'visit'; readonly node: Node; readonly scope: Scope }
+  | { readonly kind: 'apply'; readonly node: Node; readonly scope: Scope }
+  | { readonly kind: 'leave'; readonly call: CallNode };
+
+/**
+ * Evaluates a syntax tree. Costs one step per node and yields after each, so callers can pause between steps.
+ *
+ * The tree is walked with an explicit task stack and value stack, never by recursion: a user function's body
+ * is just more tasks, so nesting (up to 256 nodes deep, in up to 32 functions calling one another) costs heap,
+ * not call-stack frames, and every yield is a single generator resume.
+ */
+function* evaluateNode(root: Node, rootScope: Scope, ctx: EvalContext): Generator<void, number> {
+  const tasks: Task[] = [{ kind: 'visit', node: root, scope: rootScope }];
+  const values: number[] = [];
+  try {
+    for (let task = tasks.pop(); task; task = tasks.pop()) {
+      if (task.kind === 'leave') continue;
+      if (task.kind === 'apply') {
+        apply(task.node, task.scope, tasks, values, ctx);
+        continue;
+      }
+      spend(ctx, task.node.span);
+      yield;
+      visit(task.node, task.scope, tasks, values, ctx);
+    }
+  } catch (error) {
+    if (!(error instanceof CalcFailure)) throw error;
+    // A failure inside a function body is reported where the call is, because that is the text the user is
+    // looking at; one wrapper per enclosing call, innermost first.
+    let failure = error;
+    for (let task = tasks.pop(); task; task = tasks.pop()) {
+      if (task.kind === 'leave') failure = new CalcFailure(failure.code, task.call.span, `In ${task.call.name}: ${failure.message}`);
+    }
+    throw failure;
+  }
+  return values.pop()!;
+}
+
+/** Pushes the value of a leaf, or schedules the operands of an inner node followed by the node's own `apply`. */
+function visit(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: EvalContext): void {
   switch (node.type) {
     case 'number':
-      return finite(node.value, node.span);
+      values.push(finite(node.value, node.span));
+      return;
     case 'name':
-      return lookup(node, scope, ctx);
+      values.push(lookup(node, scope, ctx));
+      return;
+    case 'unary':
+    case 'factorial':
+      tasks.push({ kind: 'apply', node, scope }, { kind: 'visit', node: node.operand, scope });
+      return;
+    case 'binary':
+      tasks.push({ kind: 'apply', node, scope }, { kind: 'visit', node: node.right, scope }, { kind: 'visit', node: node.left, scope });
+      return;
+    case 'call':
+      tasks.push({ kind: 'apply', node, scope });
+      for (let index = node.args.length - 1; index >= 0; index -= 1) tasks.push({ kind: 'visit', node: node.args[index]!, scope });
+      return;
+  }
+}
+
+/** Combines the operand values on top of `values`, pushing the result (or, for a user function, its body's tasks). */
+function apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: EvalContext): void {
+  switch (node.type) {
     case 'unary': {
-      const operand = yield* evaluateNode(node.operand, scope, ctx);
-      return node.op === '-' ? -operand : operand;
+      const operand = values.pop()!;
+      values.push(node.op === '-' ? -operand : operand);
+      return;
     }
     case 'factorial': {
-      const operand = yield* evaluateNode(node.operand, scope, ctx);
-      return guarded(node.span, () => factorial(operand));
+      const operand = values.pop()!;
+      values.push(guarded(node.span, () => factorial(operand)));
+      return;
     }
-    case 'binary':
-      return yield* evaluateBinary(node, scope, ctx);
-    case 'call':
-      return yield* evaluateCall(node, scope, ctx);
+    case 'binary': {
+      const right = values.pop()!;
+      const left = values.pop()!;
+      values.push(applyBinary(node, left, right));
+      return;
+    }
+    case 'call': {
+      const args = values.splice(values.length - node.args.length);
+      const builtin = BUILTINS.get(node.name);
+      if (builtin) {
+        values.push(guarded(node.span, () => builtin.apply(args, ctx.angle)));
+        return;
+      }
+      const binding = ctx.bindingFor(node.name);
+      if (binding?.kind === 'error') throw inherited(node.name, binding.failure, node.span);
+      if (binding?.kind !== 'function') throw new CalcFailure('unknownName', node.nameSpan, `Unknown function '${node.name}'.`);
+      tasks.push({ kind: 'leave', call: node }, { kind: 'visit', node: binding.body, scope: { name: binding.parameter, value: args[0]! } });
+      return;
+    }
+    default:
+      throw new Error(`A ${node.type} node has no operands to combine.`);
   }
 }
 
@@ -115,9 +194,7 @@ function lookup(node: NameNode, scope: Scope, ctx: EvalContext): number {
   throw new CalcFailure('unknownName', node.span, `Unknown name '${node.name}'.`);
 }
 
-function* evaluateBinary(node: BinaryNode, scope: Scope, ctx: EvalContext): Generator<void, number> {
-  const left = yield* evaluateNode(node.left, scope, ctx);
-  const right = yield* evaluateNode(node.right, scope, ctx);
+function applyBinary(node: BinaryNode, left: number, right: number): number {
   switch (node.op) {
     case '+': return finite(left + right, node.span);
     case '-': return finite(left - right, node.span);
@@ -127,24 +204,6 @@ function* evaluateBinary(node: BinaryNode, scope: Scope, ctx: EvalContext): Gene
       return finite(left / right, node.span);
     case '^':
       return guarded(node.span, () => power(left, right, literalRatio(node.right)));
-  }
-}
-
-function* evaluateCall(node: CallNode, scope: Scope, ctx: EvalContext): Generator<void, number> {
-  const args: number[] = [];
-  for (const arg of node.args) args.push(yield* evaluateNode(arg, scope, ctx));
-  const builtin = BUILTINS.get(node.name);
-  if (builtin) return guarded(node.span, () => builtin.apply(args, ctx.angle));
-
-  const binding = ctx.bindingFor(node.name);
-  if (binding?.kind === 'error') throw inherited(node.name, binding.failure, node.span);
-  if (binding?.kind !== 'function') throw new CalcFailure('unknownName', node.nameSpan, `Unknown function '${node.name}'.`);
-  try {
-    return yield* evaluateNode(binding.body, { name: binding.parameter, value: args[0]! }, ctx);
-  } catch (error) {
-    // A failure inside the body is reported where the call is, because that is the text the user is looking at.
-    if (error instanceof CalcFailure) throw new CalcFailure(error.code, node.span, `In ${node.name}: ${error.message}`);
-    throw error;
   }
 }
 
@@ -164,8 +223,15 @@ function finite(value: number, span: Span): number {
   return value;
 }
 
-/** An exponent written as a ratio of integer literals, such as `1/3` or `-2/5`; null for anything else. */
+/**
+ * An exponent written as a ratio of integer literals, such as `1/3`, `-2/5` or `-(1/3)`, with any number of
+ * unary signs in front; null for anything else (a computed exponent has no exact ratio).
+ */
 function literalRatio(node: Node): Rational | null {
+  if (node.type === 'unary') {
+    const inner = literalRatio(node.operand);
+    return inner && node.op === '-' ? { numerator: -inner.numerator, denominator: inner.denominator } : inner;
+  }
   const whole = literalInteger(node);
   if (whole !== null) return { numerator: whole, denominator: 1 };
   if (node.type !== 'binary' || node.op !== '/') return null;
