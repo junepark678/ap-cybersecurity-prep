@@ -1,4 +1,4 @@
-import { modulePolicy, partAt, validRouteDecision, type OpenVersionedExam, type RouteDecision } from './plan';
+import { LEGACY_NUMERIC_GRADER, modulePolicy, NUMERIC_GRADER, partAt, validRouteDecision, type OpenVersionedExam, type RouteDecision } from './plan';
 import { validCalculator, validPlanChoice, validPlanResponse, type PlanOptions, type PlanState } from './plan-session';
 import { criterionName, isWritten } from './rubric';
 import { minute } from './time';
@@ -101,7 +101,10 @@ export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): valu
   if (!record(state)) return false;
   const names = ['phase', 'slot', 'active', 'deadline', 'now', 'left', 'error', 'frozen', 'tools', 'visited', 'locked', 'items', 'routes'];
   const judged = Object.prototype.hasOwnProperty.call(state, 'decisions');
-  if (!fields(state, ...names, ...(judged ? ['decisions'] : []))) return false;
+  // A sitting saved before #372 has no `numericGrader`: it keeps routing v1's numeric grading (`numericGraderOf`).
+  const graded = Object.prototype.hasOwnProperty.call(state, 'numericGrader');
+  if (!fields(state, ...names, ...(judged ? ['decisions'] : []), ...(graded ? ['numericGrader'] : []))) return false;
+  if (graded && state.numericGrader !== LEGACY_NUMERIC_GRADER && state.numericGrader !== NUMERIC_GRADER) return false;
   const { phase, slot, active, deadline, now, left, error, frozen, tools, visited, locked, items, routes } = state;
   if (!record(phase) || !Number.isSafeInteger(slot) || slot < 0 || slot > plan.slots.length ||
       !validClock(now) || (deadline !== null && !validClock(deadline)) || typeof left !== 'boolean' || typeof error !== 'boolean' ||

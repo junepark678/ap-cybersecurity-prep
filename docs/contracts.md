@@ -693,13 +693,66 @@ module and item metadata. Questions carry the full prompts, answers carry the an
 and `route-keys` carry the source's scored keys and rule. The SAT profile's `route_rules`
 maps each first-module ID to its local practice rule. Its `route_scorable` pins 25 scored
 Reading and Writing items and 20 scored Math items in their respective first modules.
-The compiler and loader check both the rules and the scorable counts. A numeric `key` can be a list of accepted response
-strings. Keys must be nonblank and have no leading or trailing whitespace. Routing v1
-trims only the response, using ECMAScript `trim()` semantics in the compiler and app.
-These include Unicode space separators such as U+00A0 and U+2003, the ECMAScript line
-terminators, tab, vertical tab, form feed, and U+FEFF. U+0085 is retained.
-The trimmed response is compared against the listed forms. #372 replaces it
-with the shared response grader.
+The compiler and loader check both the rules and the scorable counts. A numeric `key` is an exact
+value, or a list of the values a question accepts: a plain integer, decimal or fraction such as `12`,
+`.5`, `-12.34` or `2/3`, no spaces or signs other than a leading minus, a nonzero denominator and a
+magnitude below 100000, so that the value can be typed in the field. Any other key fails as
+`keys.mismatch`. The author stores the exact value, never its rounded forms.
+
+Routing and results share one response grader (#372, `app/src/contracts/numeric-entry.ts`), which
+follows `specs/sat/responses-and-scoring.md`. The response is kept exactly as typed and graded
+without trimming. An entry may have up to 5 characters, or 6 when it starts with a minus sign, and
+the decimal point, slash and minus count. Whole numbers, decimals and fractions are accepted.
+Spaces of any kind, mixed numbers, commas, percent signs, other symbols, a misplaced minus, a lone
+minus, an unfinished entry such as `3/` or `5.`, a zero denominator and an overlong entry are
+invalid; an invalid entry is not correct. A whitespace-only response is blank. The grader uses exact
+integer arithmetic; there is no floating-point tolerance and no expression evaluation. The route
+rule stays `min-correct` v1.
+
+A numeric item accepts any value equal to one of its keys, in any form that fits. `2/4`, `0.50`
+and `.5` all match `1/2`, since leading and trailing zeros never change an exact value. A prompt
+cannot ask for one representation, such as a decimal rather than a fraction; such prompts are not
+supported, because the grader accepts every equal form.
+
+A key may also accept approximations. The precision comes from the exact key, never from the entry:
+
+- If the key's exact decimal fits in 5 characters in any written form, only exact values are
+  accepted. Its shortest form leaves out trailing zeros and the single zero before the point of a
+  value below one, so `.4375` fits and `0.437` is not accepted for it. A sign does not count,
+  since a negative entry has 6 characters.
+- Otherwise each written form the key's whole part (cut off toward zero) allows has its own count
+  of places p, the places that fit after the whole part and the point. A value below one has two
+  forms, because the zero before the point is one of the digits that fit: without the zero, p is 4
+  (`.6666`, `.6667` for `2/3`), and with it, p is 3 (`0.666`, `0.667`). With one whole digit p is 3,
+  and it falls to 0 once a point and a digit no longer fit, so `1234` and `1235` are accepted for
+  `1234.56`. For each form, the key's value cut off toward zero and its value rounded half away
+  from zero at that form's p are accepted. For a negative key, cutting off is toward zero: `-.7142`,
+  `-.7143`, `-0.714` for `-5/7`.
+- An approximation is accepted as a value, but only in its own form. A decimal below one written
+  without its zero must equal the approximation of that form, and one written with a zero (or
+  padding zeros) must equal the approximation of that form. Every other entry is checked against
+  every form: a whole number, a fraction, or a decimal with a nonzero whole part. Trailing zeros
+  may be dropped. `.666` is not accepted for `2/3`: it is written without the zero, and that form
+  allows 4 places.
+- When rounding carries into the whole part, the rounded value keeps its value. `9.99996` rounded at
+  3 places is `10.000`, entered as `10.00`. `10` is accepted for `9.99996` because it equals
+  round(v, 3) = `10.000` with its trailing zeros dropped, and so are `10.0` and `20/2`. No value cut
+  off or rounded at fewer places than its form allows is accepted. So `1000` is not accepted for
+  `999.51` (p is 1, which gives `999.5`), and `10.00` is not accepted for `9.996`, whose exact
+  decimal fits.
+- Zero has no sign: `-0` and `0` are equal. For key `0.0001` the exact decimal `.0001` fits, so
+  only it is accepted, and `0.000` and `-0.000` are not. A key such as `-0.00004` fits in neither
+  form and cuts off and rounds to zero in both, so any form of zero is accepted, with or without a
+  minus sign.
+
+Each v2 attempt records the numeric grader it was created under as `state.numericGrader`, which
+never changes. A new attempt has `2`, the shared grader. ADR 0003 makes a route decision durable,
+and an attempt saved before #372 may hold one counted by routing v1. So an attempt without
+`numericGrader` keeps v1's comparison for life: the response trimmed with ECMAScript `trim()`
+and compared as text with the listed key forms (`app/src/engine/legacy-numeric.ts`). It uses that
+comparison in any route it still has to commit and in its results, which therefore count what its
+route counted. Snapshots accept `numericGrader` as absent, `1` or `2`, and a save that would change
+it is refused. Neither the package hash nor the route rule version changes.
 
 The semantic `plan_hash` is SHA-256 over the existing canonical JSON representation of the plan
 metadata, resolved profile, and all asset payloads. The manifest carries per-asset digests in `asset_hashes` and a

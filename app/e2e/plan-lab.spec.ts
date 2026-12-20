@@ -142,9 +142,12 @@ test('a numeric item keeps its answer exactly as typed under its own label', asy
   await nextPart(page, '2');
   await nextPart(page, '3');
   const field = page.getByRole('textbox', { name: t('numericName', { number: 1 }) });
-  await expect(field).toHaveAccessibleDescription(text.numericHint);
+  await expect(field).toHaveAccessibleDescription(`${text.numericHint} ${t('numericCount', { count: 0, limit: 5 })}`);
   await field.fill(' 0.125 ');
   await expect(field).toHaveValue(' 0.125 ');
+  // Kept as typed, and named a format problem (#372): the spaces are not trimmed away.
+  await expect(page.locator('.Response--numeric')).toHaveAttribute('data-state', 'invalid');
+  await expect(page.locator('.Response__status')).toHaveText(text.numericProblemSpace);
   await shot('frame-numeric', 'viewport');
   // Tab leaves the field for the footer, in order.
   await page.keyboard.press('Tab');

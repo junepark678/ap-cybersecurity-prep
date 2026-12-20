@@ -1,23 +1,82 @@
-import { Checkbox } from '../../components';
+import { useState } from 'preact/hooks';
+import { Checkbox, Disclosure, Icon } from '../../components';
+import type { MathNode } from '../../content/math';
+import { readEntry, type EntryCheck, type EntryProblem } from '../../contracts/numeric-entry';
+import { mathElement, mathLayout, speak } from '../../render/math';
+import '../../render/Math.css';
 import { t, text } from '../../text/catalogue';
 
 /**
- * Response placeholders for plan items (#341). A numeric answer is kept exactly as typed: its grammar and checking
- * belong to #372, so nothing here parses, rounds or judges it. A paper item takes no typed answer; the student marks
- * it done so review shows it as answered. A typed item names the response box it will open once the form can be sat.
+ * Responses for plan items. A numeric answer (#372) is kept exactly as typed: the field never trims, rewrites or cuts
+ * it short, and grading happens later, in routing and results, through the shared grader. While the student works, the
+ * field checks only the format, against the certified entry rules (`contracts/numeric-entry.ts`); it never says whether
+ * an answer is right. A paper item takes no typed answer; the student marks it done so review shows it as answered. A
+ * typed item names the response box it will open once the form can be sat.
  */
 
 const TEXT = 'text';
-const DECIMAL = 'decimal';
 const OFF = 'off';
 const NUMERIC = 'numeric';
 const PAPER = 'paper';
 const TYPED = 'typed';
+const POLITE = 'polite';
+const MATH_ROLE = 'math';
+const MINUS = '−';
+
+/** What the numeric field shows: nothing yet, a start still being typed, a format problem, or a readable answer. */
+export type NumericState = 'empty' | 'typing' | 'invalid' | 'valid';
+
+// No message names the character count: the count beside the field stays current, while the live region below it
+// changes only when the problem does, so typing past the limit is announced once and not on every keystroke.
+const PROBLEMS: Record<EntryProblem, keyof typeof text> = {
+  space: 'numericProblemSpace', mixed: 'numericProblemMixed', comma: 'numericProblemComma',
+  percent: 'numericProblemPercent', symbol: 'numericProblemSymbol', minus: 'numericProblemMinus',
+  sign: 'numericProblemSign', unfinished: 'numericProblemUnfinished', room: 'numericProblemRoom',
+  shape: 'numericProblemShape', zero: 'numericProblemZero', long: 'numericProblemLong',
+};
+
+const GUIDE: (keyof typeof text)[] = [
+  'numericGuideOne', 'numericGuideLimit', 'numericGuideFraction', 'numericGuideDecimal', 'numericGuideMixed',
+  'numericGuideSymbols', 'numericGuideScoring',
+];
+
+/**
+ * The field's state. A start that one more digit finishes ("3/", "-", "4.") is only a problem once the field loses
+ * focus, so the student is not told off halfway through typing a fraction. A start with no character left to finish
+ * it ("1234/") is a problem at once.
+ */
+export function numericState(check: EntryCheck, focused: boolean): NumericState {
+  if (check.status === 'blank') return 'empty';
+  if (check.status === 'valid') return 'valid';
+  return (check.problem === 'unfinished' || check.problem === 'sign') && focused ? 'typing' : 'invalid';
+}
+
+/** The answer as it reads: a fraction stacked, with a true minus sign in front of a negative one. */
+function previewNode(check: Extract<EntryCheck, { status: 'valid' }>, raw: string): MathNode {
+  const sign: MathNode[] = check.negative ? [{ t: 'mo', text: MINUS, role: 'ord' }] : [];
+  const body: MathNode = check.form === 'fraction'
+    ? { t: 'frac', num: { t: 'mn', text: check.numerator! }, den: { t: 'mn', text: check.denominator! } }
+    : { t: 'mn', text: check.negative ? raw.slice(1) : raw };
+  return { t: 'row', items: [...sign, body] };
+}
+
+function Preview({ check, raw }: { check: Extract<EntryCheck, { status: 'valid' }>; raw: string }) {
+  const node = previewNode(check, raw);
+  const label = speak(node);
+  const linear = (check.negative ? MINUS : '') + (check.negative ? raw.slice(1) : raw);
+  return <p class="Response__preview">
+    <span class="Response__previewLabel">{text.numericPreview}</span>
+    <span class="Math Math--inline Response__previewValue">
+      {mathLayout() ? mathElement(node, { display: true, label }) : <span class="Math__fallback" role={MATH_ROLE} aria-label={label}>{linear}</span>}
+    </span>
+  </p>;
+}
 
 export interface NumericResponseProps {
-  /** Unique on the page: the field's id and the prefix of its hint's id. */
+  /** Unique on the page: the field's id and the prefix of its hint's, count's, guide's and status's ids. */
   id: string;
   number: number;
+  /** The response exactly as typed. */
   value: string;
   onInput: (value: string) => void;
   /** An earlier part's prompt shown to read (ADR 0003 section 5): the answer shows and cannot change. */
@@ -25,13 +84,46 @@ export interface NumericResponseProps {
 }
 
 export function NumericResponse({ id, number, value, onInput, readOnly = false }: NumericResponseProps) {
+  const [focused, setFocused] = useState(false);
+  const [guide, setGuide] = useState(false);
+  const check = readEntry(value);
+  const state = numericState(check, focused && !readOnly);
   const hint = `${id}--hint`;
-  return <div class="Response Response--numeric" data-kind={NUMERIC}>
+  const count = `${id}--count`;
+  const status = `${id}--status`;
+  const rules = `${id}--guide`;
+  const problem = state === 'invalid' && check.status === 'invalid'
+    ? readOnly ? text.numericGuideScoring : t(PROBLEMS[check.problem], { limit: check.limit })
+    : '';
+  const described = [hint, readOnly ? null : count, problem ? status : null].filter(Boolean).join(' ');
+  return <div class="Response Response--numeric" data-kind={NUMERIC} data-state={state} data-readonly={readOnly ? '' : undefined}>
     <label class="Response__label" for={id}>{t('numericName', { number })}</label>
-    <input class="Response__field" id={id} type={TEXT} inputMode={DECIMAL} autoComplete={OFF} spellcheck={false}
-      aria-describedby={hint} value={value} readOnly={readOnly}
-      onInput={event => onInput((event.currentTarget as HTMLInputElement).value)} />
-    <p class="Response__hint" id={hint}>{text.numericHint}</p>
+    <p class="Response__hint" id={hint}>
+      {readOnly ? (check.status === 'blank' ? text.numericReadOnlyEmpty : text.numericReadOnlyHint) : text.numericHint}
+    </p>
+    {readOnly ? null : <div class="Response__guide">
+      <Disclosure open={guide} onToggle={() => setGuide(open => !open)} controls={rules}>{text.numericGuide}</Disclosure>
+      <ul class="Response__rules" id={rules} hidden={!guide}>
+        {GUIDE.map(key => <li key={key}>{text[key]}</li>)}
+      </ul>
+    </div>}
+    <div class="Response__entry">
+      <input class="Response__field Response__field--numeric" id={id} type={TEXT} autoComplete={OFF} autoCapitalize={OFF}
+        spellcheck={false} aria-describedby={described} aria-invalid={problem ? true : undefined} value={value} readOnly={readOnly}
+        onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+        onInput={event => onInput((event.currentTarget as HTMLInputElement).value)} />
+      {readOnly ? null : <span class="Response__count" id={count} data-over={check.length > check.limit ? '' : undefined}>
+        {t('numericCount', { count: check.length, limit: check.limit })}
+      </span>}
+    </div>
+    {/* One row, kept in place while it is empty, holds the preview of a readable answer or the problem with one that
+        is not, so nothing below moves as the student types. The problem's live region is always there to announce. */}
+    <div class="Response__feedback">
+      {check.status === 'valid' ? <Preview check={check} raw={value} /> : null}
+      <p class="Response__status" id={status} aria-live={readOnly ? undefined : POLITE}>
+        {problem ? <><Icon icon="warning" class="Response__statusIcon" />{problem}</> : null}
+      </p>
+    </div>
   </div>;
 }
 

@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { EXAM_PROFILES } from '../../content/generated/profiles';
 import { readRepoJson } from '../../content/test-support';
 import type { OpenVersionedExam } from '../../engine/plan';
-import { createPlanSession, type PlanOptions } from '../../engine/plan-session';
+import { createPlanSession, numericGraderOf, type PlanOptions } from '../../engine/plan-session';
 import { fitsPlanSnapshot, inspectPlanSnapshot, planIdentity, validPlanSnapshot } from '../../engine/plan-snapshot';
 import { createPlanAttempts, parsePlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
 import { local } from '../../testing/local-storage';
@@ -86,7 +86,8 @@ async function load(session: ReturnType<typeof start>) {
 }
 async function modelOf(session: ReturnType<typeof start>) {
   const { visited, routes, items, decisions } = session.getState();
-  const model = planResultsModel({ manifest: session.manifest, ...(await load(session)), visited, routes, items, decisions });
+  const model = planResultsModel({ manifest: session.manifest, ...(await load(session)), visited, routes, items, decisions,
+    numericGrader: numericGraderOf(session.getState()) });
   return { model, breakdown: planBreakdown(model.input) };
 }
 const card = (breakdown: ScoreBreakdown, id: string) => breakdown.cards.find(entry => entry.id === id)!;
@@ -344,7 +345,7 @@ describe('judgments are part of the attempt', () => {
     const session = start(open, createPlanAttempts(snapshotValidation, local()));
     await sit(session, everyKey);
     const data = { manifest: session.manifest, ...(await load(session)), visited: session.getState().visited,
-      routes: session.getState().routes, items: session.getState().items };
+      routes: session.getState().routes, items: session.getState().items, numericGrader: numericGraderOf(session.getState()) };
     expect(() => planResultsModel({ ...data, decisions: { [A]: { 'point-z': 1 } } })).toThrow(/names a criterion/);
     expect(() => planResultsModel({ ...data, decisions: { [item('mcq-a-q01')]: { 'point-a': 1 } } })).toThrow(/names a criterion/);
     const answers = new Map(data.answers);
@@ -393,7 +394,7 @@ describe('judgments are part of the attempt', () => {
     const session = start(exam(), createPlanAttempts(snapshotValidation, local()));
     await sit(session, everyKey);
     const data = { manifest: session.manifest, ...(await load(session)), visited: session.getState().visited,
-      routes: session.getState().routes, items: session.getState().items, decisions: {} };
+      routes: session.getState().routes, items: session.getState().items, decisions: {}, numericGrader: numericGraderOf(session.getState()) };
     const answers = new Map(data.answers);
     const frqB = structuredClone(answers.get('frq-b')!);
     frqB.items[F].scoring!.points = 99;
