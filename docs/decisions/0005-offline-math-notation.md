@@ -199,45 +199,48 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   - **The whole gesture decides.** `choiceGestures` in `app/src/annotations/choice-gesture.ts` listens on the document,
     in the capture phase, for `pointerdown`, `pointerup` and `click`. It sees every press, release and click before
     any choice does, wherever the release lands.
-    - A press records the choice under it, that choice's answer and strike, the document selection, and the answer
-      epoch.
+    - A press on a choice records the choice, its question's answer and strikes read from the store, and the document
+      selection. A press anywhere else ends any gesture and keeps nothing.
     - The press has selected text if the selection holds text, differs from the selection at the press, and reaches
       into the press's choice. This is judged at the release and again at the click that follows it. Pixel distance
       plays no part, so a 1 px drag across a character boundary and a Shift-click that extends a selection both count.
     - The clicks of a double or triple click are one gesture while they stay on one choice. The click's `detail`
-      counts them. Once any press of the gesture has selected text, none of the gesture's clicks choose. If an
-      earlier click of the gesture went through, the choice is also put back, once, to the answer and strike from
-      before the gesture's first press. A gesture whose first press selects has chosen nothing, so nothing is put
-      back. The rule is the same when the click lands on the choice and when it lands on a common ancestor because
-      the release was elsewhere.
-    - **The answer epoch.** A counter moves on every answer or strike change that is not a gesture's own click:
-      Space or Enter on a choice, an eliminate or Undo control, and every click with `detail` 0 (assistive
-      technology, a script, a key on a native radio). A click with `detail` 0 always chooses. A gesture keeps the
-      epoch of its first press. If a later press selects text after the epoch has moved, the gesture is superseded.
-      Its state from before is out of date, so nothing is put back, and none of its clicks choose from then on. A
-      press held while the epoch moves ends without effect. Its click neither chooses nor puts anything back, and
-      the gesture's later clicks choose nothing.
-    - One click with `detail` 0 is not a change of its own. When a gesture's click goes through on a label, WebKit
-      hands it to the label's radio as a click with `detail` 0, in the same task. Until that task ends, such a click
-      inside the same choice is the same activation and leaves the epoch alone. Chromium hands it on with the
-      click's own count.
-    - `pointercancel`, the window's `blur` and `visibilitychange` forget an unfinished press and gesture. So does a
-      choice's question going away or being replaced by the next one.
+      counts them. The rule is the same when the click lands on the choice and when it lands on a common ancestor
+      because the release was elsewhere.
+    - **Compare and swap.** A gesture keeps two states of its question: `before`, from its first press, and `expect`,
+      what its own clicks left. `expect` starts as `before`, and `choose` reads it from the store the moment a click
+      of the gesture has applied its change. Each later click first reads the store. If it no longer equals
+      `expect`, something else changed the answer or a strike: a key, a shell shortcut, assistive technology, a
+      script, a strike or Undo control. The gesture is superseded. It puts nothing back, and none of its clicks choose
+      from then on. That includes a press held while the change was made. Otherwise a press that selected text closes
+      the gesture, puts the store back to `before` if it differs, and chooses nothing. No source of change is
+      enumerated: anything that changes the store is seen, and anything that changes nothing, such as a toggle or
+      Mark for Review, is not.
+    - A click with `detail` 0 (assistive technology, a script, a key on a native control) always chooses. The one
+      such click that is the gesture's own is the click a real `<label>` hands its native radio after the label's
+      click goes through. WebKit sends it with `detail` 0, Chromium with the click's own count. It is expected once,
+      only on that radio, and only until the task ends. A custom radio has no such click.
+    - `pointercancel`, the window's `blur` and `visibilitychange` forget an unfinished press and gesture. So do the
+      choices going away or showing another question.
     - The keyboard itself never selects text, so it never meets the selection rule. Arrow keys on a choice only move
-      focus. A double click that selects nothing is two clicks as before. Read-only choices choose nothing and put
-      nothing back.
+      focus. A double click that selects nothing is two clicks as before, unless something else changed the answer
+      between them. Read-only choices choose nothing and put nothing back.
   - **Contract for a choice component.** On every render, bind the choice's element with
     `choiceGestures.bind(element, { question, state, restore })`. `question` is a key for the question the choice
-    answers. `state` returns the answer and strike now. `restore(before)` puts them back and leaves a state that
-    already equals `before` alone. In the click handler, choose only when `choiceGestures.chooses(event)`. Call
-    `choiceGestures.noteChange()` before any other change the component makes to the answer or a strike, such as a
-    key or a control beside the choice. Changes made with a click of `detail` 0 need no call. Call
-    `choiceGestures.forget(question)` when the question goes away or the same elements draw another one. A layout
-    effect keyed on the question does this. For a native label or radio inside the choice, the rule also cancels a
-    refused click, so the control does not activate. `ChoiceGroup` binds, checks and notes changes, so every screen
-    that draws it gets the rule: the question screen, the plan lab, and #435's framed sitting. `ChoiceGroup` has no
-    hooks, so whatever draws it calls `useChoiceGestureCleanup(exam, number)`, as `Choices` and the plan lab do. The
-    formula lab's labels bind the same way and forget on each change of question.
+    answers. `state` reads the question's answer and strikes from the store at the moment of the call, never from the
+    last render, as plain data that compares equal when nothing changed. `restore(before, now)` takes the store from
+    `now` back to `before` with the screen's own commands. Every handler that activates a choice applies its change
+    through `choiceGestures.choose(event, apply)`, which runs `apply` unless the gesture refuses the click. Call
+    `choiceGestures.forget(question)` from the component that owns the choice elements, when they go or show another
+    question. A layout effect keyed on the question does this. For a native label or radio inside the choice, the
+    rule also cancels a refused click, so the control does not activate.
+    - `ChoiceGroup` binds and chooses through the rule, so every screen that draws it gets the rule: the question
+      screen, the plan lab, and #435's framed sitting. The screen passes `read`. `ChoiceGroup` has no hooks, so
+      whatever draws it calls `useChoiceGestureCleanup(exam, number)`, as `Choices` and the plan lab do.
+    - The question screen reads the engine, which applies each command at once. The plan lab and the formula lab
+      keep their work in component state, so they update a synchronous copy with every change and read that.
+    - The formula lab's labels bind the same way. Each radio answers through `choose` from its click, the click its
+      label hands on included. `ChoiceOptions` owns the labels and forgets when they go, as on a change of layout.
   - **Transient state.** A plain click must choose at once, so the first click of a double or triple click chooses.
     The choice's `aria-checked` and selected style flip for the length of the gesture, and flip back when a later press
     selects text. No live region on these screens announces an answer, so nothing speaks the intermediate one. A
@@ -253,8 +256,9 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
     - Playwright's WebKit on Linux does not extend a selection from the stem into a choice by Shift-click. It
       collapses the selection, so that Shift-click is a plain click and chooses. Inside one choice it does extend,
       and the rule applies.
-    - The rule sees only changes made through `noteChange` or a click with `detail` 0. A gesture begun before some
-      other change could put back over it. Every path in the app today goes through one of the two.
+    - The comparison is of values, not of writes. If another writer leaves exactly the state the gesture's own clicks
+      left (A to B, then something else to A and back to B), the gesture cannot tell and may put back its `before`.
+      We accept this: the state it overwrites is the one the gesture made.
     - Touch and pen presses go through the same listeners but are untested. The app targets desktop pointers.
 
 These rules live in `app/src/render/dom-contract.ts` (`data-apcy-atom`, `data-apcy-say`) and
