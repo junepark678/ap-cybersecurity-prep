@@ -40,3 +40,8 @@ export interface CatalogueEntry {
 export interface ExamCatalogue { schema_version: number; exams: CatalogueEntry[] }
 
 declare global { interface Window { APCY_DATA?: Record<string, unknown> } }
+
+export type { VersionedManifest } from './generated/versioned-manifest';
+export type { VersionedQuestions } from './generated/versioned-questions';
+export type { VersionedAnswers } from './generated/versioned-answers';
+export type { VersionedRouteKeys } from './generated/versioned-route-keys';

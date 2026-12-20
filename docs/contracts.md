@@ -506,9 +506,17 @@ different programs or editions; the app refuses the catalogue otherwise. Home ch
 edition, then form, and names a form with its program wherever the catalogue holds more than one.
 The app reads every form through a subject view (`app/src/content/subject.ts`): the legacy lens for
 v1 packages, the plan and resolved profile for v2. Its parts, tools, review grid, directions and score
-breakdown come from that view, never from fixed Cybersecurity counts. Until a plan form can be sat
-(#339, #340), the development build's plan lab (`dist/gallery-plan.html`, never in a release) draws the v2
-fixtures through the same frame, review grid, response placeholders and score providers.
+breakdown come from that view, never from fixed Cybersecurity counts. The plan sitting (#339) does not draw
+through these components yet, so the development build's plan lab (`dist/gallery-plan.html`, never in a release)
+draws the v2 fixtures through the same frame, review grid, response placeholders and score providers.
+
+To expose compiled plans in the browser shell, the catalogue script may register
+`APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,
+and `manifestHash`. Use the tuple identity for `id`, an app-relative directory under
+`exams/`, `plan_hash` for `hash`, and `manifest_hash` for `manifestHash`. The shell
+opens plans with their own start and resume controls. During a sitting, only route
+transactions are saved durably. The full versioned snapshot and portable formats
+belong to #340.
 
 ## Review ledger
 

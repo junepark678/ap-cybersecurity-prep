@@ -1,6 +1,7 @@
 /**
  * Strings of the plan lab (dist/gallery-plan.html, development builds only): a test bench that draws the v2 fixture
- * forms through the subject view until a plan form can be sat (#339, #340). Nothing here ships in a release build.
+ * forms through the subject view, since the plan sitting (src/screens/plan, #339) does not draw through the frame yet.
+ * Nothing here ships in a release build.
  */
 export const planLabText = {
   windowTitle: 'Plan lab',

@@ -23,13 +23,17 @@ const exam1 = t('practiceExamTitle', { number: 1 });
 const CYBER_1 = t('qualifiedForm', { program: CYBER, form: exam1 });
 const SECOND_1 = t('qualifiedForm', { program: SECOND, form: exam1 });
 
-/** Serves the two-program catalogue in place of the built one: the built rows with a program and a display number. */
-async function serveTwoPrograms(page: Page) {
+/**
+ * Serves the two-program catalogue in place of the built one: the built rows with a program and a display number. Given
+ * plan rows, it also registers them as the separate versioned plan list (#339) the shell reads beside the catalogue.
+ */
+async function serveTwoPrograms(page: Page, plans?: readonly object[]) {
   const built = readDistCatalogue();
   const full = built.find(entry => entry.id === 'fx-full')!;
   const mini = built.find(entry => entry.id === 'fx-mini')!;
   const exams = [{ ...full, order: 1, number: 1 }, { ...mini, order: 2, program: 'second', program_title: SECOND, number: 1 }];
-  const body = `(function(r){r["catalog"]=JSON.parse(${JSON.stringify(JSON.stringify({ schema_version: 1, exams }))});})(self.APCY_DATA=self.APCY_DATA||{});`;
+  const planList = plans ? `r["planCatalogue"]=JSON.parse(${JSON.stringify(JSON.stringify(plans))});` : '';
+  const body = `(function(r){r["catalog"]=JSON.parse(${JSON.stringify(JSON.stringify({ schema_version: 1, exams }))});${planList}})(self.APCY_DATA=self.APCY_DATA||{});`;
   await page.route('**/exams/catalog.js', route => route.fulfill({ status: 200, contentType: 'text/javascript', body }));
 }
 
@@ -134,6 +138,34 @@ test('each program\'s exam 1 keeps its own Resume, Results and Export, and neith
   await shot('resume-cyber-exam-1', 'viewport');
   expect((await storedText(page))[`apcy:v1:attempt:${DONE}`], 'resuming one program\'s exam leaves the other\'s finished attempt alone')
     .toBe(done);
+});
+
+/** A well-formed row of the plan list. It is never opened here, so its digests are placeholders. */
+const PLAN_ROW = {
+  id: 'cyber/1/fx-branch', title: 'Synthetic Branching Plan', directory: 'exams/fx-branch', hash: 'a'.repeat(64), manifestHash: 'b'.repeat(64),
+};
+
+test('the versioned plan list opens beside the program choice and returns to it unchanged', async ({ page, appUrl, shot }) => {
+  await serveTwoPrograms(page, [PLAN_ROW]);
+  await seed(page);
+  await openHome(page, appUrl);
+  const before = await storedText(page);
+  await programRadio(page, SECOND).check();
+  const plans = page.getByRole('button', { name: text.planHeading, exact: true });
+  await expect(plans).toBeVisible();
+  await expect(chooseButton(page, SECOND_1)).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await shot('catalogue-two-programs-with-plan-list');
+
+  await plans.click();
+  await expect(page.getByRole('heading', { level: 1, name: text.planHeading })).toBeVisible();
+  await expect(page.getByRole('button', { name: t('planStart', { title: PLAN_ROW.title }), exact: true })).toBeVisible();
+  await expect(programRadio(page, SECOND)).toHaveCount(0);
+  await page.getByRole('button', { name: text.home, exact: true }).click();
+
+  await expect(programRadio(page, SECOND)).toBeChecked();
+  await expect(chooseButton(page, SECOND_1)).toBeVisible();
+  expect(await storedText(page)).toEqual(before);
 });
 
 test('the program choice is one Tab stop between the lead and the forms, and arrow keys change it', async ({ page, appUrl }) => {

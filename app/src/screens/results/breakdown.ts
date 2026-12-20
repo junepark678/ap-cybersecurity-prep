@@ -227,7 +227,7 @@ export const PLAN_PROVIDERS: Readonly<Record<Exclude<Scoring, 'cyber-70-30'>, (i
 export function planBreakdown(input: PlanScoreInput): ScoreBreakdown {
   const scoring = input.subject.scoring;
   if (scoring === 'cyber-70-30') {
-    // A plan form on the 70/30 profile has no engine results yet (#339); its keyed and rubric work show as raw tallies.
+    // No plan sitting feeds 70/30 results to this provider yet; its keyed and rubric work show as raw tallies.
     return { ...rawTallies(input), scoring };
   }
   return PLAN_PROVIDERS[scoring](input);

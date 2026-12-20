@@ -8,7 +8,7 @@ import { defaultPath, type PlanItemResult, type PlanScoreInput } from '../screen
 /**
  * The plan lab's data (development builds only): the v2 fixture plans and keys as authored, read through the same
  * plan checks and subject view a compiled package gets. The lab keeps its own work per form; nothing here is an attempt
- * record, and nothing is sat through the engine until #339 and #340 land.
+ * record, and the lab does not run the plan session (#339).
  */
 
 export type LabItem = VersionedQuestions['items'][number];

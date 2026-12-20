@@ -1,0 +1,171 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
+import type { createPlanSession, PlanCommand, PlanItemState } from '../../engine/plan-session';
+import type { VersionedQuestions } from '../../content/generated/versioned-questions';
+import { isAnswered } from '../../engine/validation';
+import { formatClock } from '../../engine/time';
+import { text, t } from '../../text/catalogue';
+import './plan.css';
+
+export type PlanSession = ReturnType<typeof createPlanSession>;
+type Policy = NonNullable<ReturnType<PlanSession['policy']>>;
+type Send = (command: PlanCommand) => void;
+
+const COLUMN_HEADER = 'col';
+const NUMERIC_INPUT = 'decimal';
+
+
+function Prompt({ item, value, writable, send }: {
+  item: VersionedQuestions['items'][number]; value: PlanItemState; writable: boolean; send: Send;
+}) {
+  const respond = (response: PlanItemState['response']) => send({ type: 'respond', id: item.id, value: response });
+  const response = value.response;
+  const typed = response && typeof response === 'object'
+    ? response.paragraphs.map(paragraph => paragraph.runs.map(run => run.text).join('')).join('\n') : '';
+  return <section>
+    {!writable && <p>{text.planReadOnly}</p>}
+    {item.stem.map((block, index) => {
+      switch (block.type) {
+        case 'paragraph': return <p key={index}>{block.text}</p>;
+        case 'math-inline': case 'math-display': return <p key={index}>{block.alt ?? block.tex}</p>;
+        case 'table': return <div class="PlanSitting__table" key={index}>
+          <table aria-label={block.alt}>
+            <thead><tr>{block.columns.map((column, i) => <th scope={COLUMN_HEADER} key={i}>{column}</th>)}</tr></thead>
+            <tbody>{block.rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>)}</tbody>
+          </table>
+        </div>;
+        case 'diagram': return <p key={index}>{block.alt}</p>;
+      }
+    })}
+    {item.kind === 'choice' && <fieldset disabled={!writable}>
+      <legend>{text.planResponse}</legend>
+      {item.options?.map((option, index) => {
+        const choice = String.fromCharCode(65 + index);
+        return <label key={choice}>
+          <input type="radio" name={item.id} checked={response === choice} onChange={() => respond(choice)} />
+          {option}
+        </label>;
+      })}
+    </fieldset>}
+    {item.kind === 'numeric' && <label>{text.planResponse}
+      <input type="text" inputMode={NUMERIC_INPUT} readOnly={!writable} value={typeof response === 'string' ? response : ''}
+        onInput={event => respond(event.currentTarget.value)} />
+    </label>}
+    {item.kind === 'typed' && <label>{text.planResponse}
+      <textarea readOnly={!writable} value={typed} onInput={event => respond({
+        v: 1, paragraphs: event.currentTarget.value.split('\n').map(line =>
+          ({ indent: 0, runs: line ? [{ text: line, marks: [] }] : [] }))
+      })} />
+    </label>}
+    {item.kind === 'paper' && <label>
+      <input type="checkbox" disabled={!writable} checked={response === true} onChange={event => respond(event.currentTarget.checked)} />
+      {text.planPaper}
+    </label>}
+    {writable && <label>
+      <input type="checkbox" checked={value.marked} onChange={event => send({ type: 'mark', id: item.id, marked: event.currentTarget.checked })} />
+      {text.planMark}
+    </label>}
+  </section>;
+}
+
+export function PlanSitting({ session, tools, onLeave }: {
+  session: PlanSession;
+  onLeave: () => void;
+  tools?: (policy: { calculator?: Policy['tools']['calculator']; reference?: true }) => ComponentChildren;
+}) {
+  const [state, setState] = useState(session.getState);
+  const [confirm, setConfirm] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const { phase, left } = state;
+  const policy = session.policy();
+  useLayoutEffect(() => {
+    const sync = () => setState(session.getState());
+    const unsub = session.subscribe(sync);
+    sync();
+    return unsub;
+  }, [session]);
+  useEffect(() => {
+    const tick = () => { void session.dispatch({ type: 'tick' }); };
+    const handle = window.setInterval(tick, 250);
+    window.addEventListener('pageshow', tick);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(handle);
+      window.removeEventListener('pageshow', tick);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [session]);
+
+  const item = phase.kind === 'item' ? session.question(phase.id) : undefined;
+  const screen = left ? 'left' : item?.id ?? phase.kind;
+  useLayoutEffect(() => {
+    setConfirm(false);
+    heading.current?.focus();
+  }, [screen]);
+
+  const send: Send = command => { void session.dispatch(command); };
+  const remaining = session.remaining();
+  const partName = t('planModule', { number: state.visited.length });
+  const title = left ? session.title : item ? t('planQuestion', { number: item.number }) :
+    phase.kind === 'intro' ? partName : phase.kind === 'review' ? text.planReview :
+    phase.kind === 'finished' ? text.planFinished : phase.kind === 'break' ? text.breakHeadingSecond :
+    phase.kind === 'unscheduledBreak' ? text.breakHeading : text.planPreparing;
+  const working = phase.kind === 'item' || phase.kind === 'review';
+  const waiting = phase.kind === 'loading' || phase.kind === 'routePending';
+  const announcement = !left && !working ? title : '';
+  return <main class="PlanSitting">
+    <h1 tabIndex={-1} ref={heading}>{title}</h1>
+    <p class="SittingScreen__announcer" role="status">{announcement}</p>
+    {!left && remaining !== null && <p role="timer" aria-label={text.timeRemaining}>
+      <span aria-hidden="true">{text.timeRemaining} </span>{formatClock(remaining)}
+    </p>}
+    {left ? <button type="button" onClick={() => send({ type: 'reopen' })}>{t('planResume', { title: session.title })}</button> : <>
+      {phase.kind === 'intro' && policy && <>
+        <p>{policy.minutes === null ? text.introUntimed : t('introTime', { time: formatClock(policy.minutes * 60) })}</p>
+        {policy.directions.map(direction => <p key={direction}>{direction}</p>)}
+        <button type="button" onClick={() => send({ type: 'begin' })}>{text.introStart}</button>
+      </>}
+      {working && policy && <>
+        {item && <details><summary>{text.directions}</summary>{policy.directions.map(direction => <p key={direction}>{direction}</p>)}</details>}
+        {tools && (policy.tools.calculator.mode !== 'off' || policy.tools.reference) && tools({
+          calculator: policy.tools.calculator.mode === 'off' ? undefined : policy.tools.calculator,
+          reference: policy.tools.reference ? true : undefined
+        })}
+        {item && <Prompt key={item.id} item={item} value={state.items[item.id]} writable={policy.current?.writable === true} send={send} />}
+        {phase.kind === 'review' && <ol>
+          {policy.review?.map(choice => {
+            const { response, marked } = state.items[choice.id];
+            const answered = typeof response === 'string' ? !!response.trim() :
+              response && typeof response === 'object' ? isAnswered(response) : response === true;
+            const question = t(choice.writable ? 'planQuestion' : 'planInclude', { number: choice.number });
+            const part = t('planModule', { number: state.visited.indexOf(choice.module) + 1 });
+            const label = t('planReviewEntry', {
+              part, question, response: answered ? text.planAnswered : text.planUnanswered,
+              mark: marked ? text.planMarked : text.planUnmarked
+            });
+            return <li key={choice.id}>
+              <button type="button" aria-label={label} onClick={() => send({ type: 'go', id: choice.id })}>{question}</button>
+            </li>;
+          })}
+        </ol>}
+        <nav aria-label={text.examFooter}>
+          {policy.previous && <button type="button" onClick={() => send({ type: 'back' })}>{text.back}</button>}
+          {(policy.next || policy.nextReview) && <button type="button" onClick={() => send({ type: 'next' })}>{text.next}</button>}
+          {item && policy.review && <button type="button" onClick={() => send({ type: 'review' })}>{text.planReview}</button>}
+          {policy.finish && (confirm
+            ? <button type="button" aria-describedby="plan-finish-notice" onClick={() => send({ type: 'finish', confirmed: true })}>{text.planConfirmFinish}</button>
+            : <button type="button" onClick={() => setConfirm(true)}>{text.planFinish}</button>)}
+          <button type="button" onClick={() => send({ type: 'pause' })}>{text.ubkConfirm}</button>
+        </nav>
+        {confirm && <p id="plan-finish-notice" role="status">{text.planFinishNotice}</p>}
+      </>}
+      {phase.kind === 'unscheduledBreak' && <button type="button" onClick={() => send({ type: 'continue' })}>{text.breakResume}</button>}
+      {phase.kind === 'break' && <button type="button" onClick={() => send({ type: remaining === 0 ? 'continue' : 'skipBreak' })}>
+        {remaining === 0 ? text.resumeTestingNow : text.skipBreak}
+      </button>}
+      {state.error && <><p role="alert">{text.planLoadError}</p>
+        <button type="button" onClick={() => send({ type: 'retry' })}>{text.planRetry}</button></>}
+      {(!waiting || state.error) && <button type="button" onClick={() => { void session.dispatch({ type: 'leave' }).then(ok => { if (ok) onLeave(); }); }}>{text.planLeave}</button>}
+    </>}
+  </main>;
+}

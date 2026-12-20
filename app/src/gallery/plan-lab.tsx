@@ -21,7 +21,8 @@ import {
 /**
  * The plan lab (development builds only, dist/gallery-plan.html): a v2 fixture form drawn by the shipped exam frame, the
  * part's policy tools, its directions, the review grid and the response placeholders, then its score breakdown under
- * the profile's provider (#341). It stands in for a plan sitting until the engine can sit one (#339, #340).
+ * the profile's provider (#341). It stands in for a framed plan sitting: the plan session's own screen
+ * (src/screens/plan, #339) does not draw through these components yet.
  *
  * `?form=fx-paper4` (default) or `fx-branch` picks the form; `?view=results` shows the breakdown, and `&judged=1`
  * judges every rubric criterion as earned. Work is kept per form in local storage, so leaving and reopening a form,
