@@ -23,7 +23,7 @@ from apcy import sat_blueprint_constants as K
 from apcy.blueprint import schema_violations
 from apcy.package import sha256_hex
 from apcy.rulelib import Violation
-from apcy.sat_blueprint import derive_paths, sort_violations
+from apcy.sat_blueprint import _flow, derive_paths, sort_violations
 
 KIND_OF_FORMAT = {"choice-4": "choice", "spr": "numeric"}
 PAIRED = {
@@ -123,6 +123,67 @@ def freeze_evidence(
         "form": record["form"],
         "rounds": [freeze_round(record, date=date, reviewer_model=reviewer_model, report=report)],
     }
+
+
+def dump_evidence(evidence: dict[str, Any]) -> str:
+    """The canonical YAML text of a freeze evidence record: one flow line per slot row.
+
+    Deterministic: key order is the order of the record, and every scalar is written as
+    ``dump_yaml`` of the blueprint writes it. A path row is a block mapping whose id list is one
+    flow line. Loading the text gives back the record exactly.
+    """
+    lines = [f"schema_version: {evidence['schema_version']}", f"form: {evidence['form']}"]
+    if not evidence["rounds"]:
+        lines.append("rounds: []")
+    else:
+        lines.append("rounds:")
+    for entry in evidence["rounds"]:
+        first = True
+        for key, value in entry.items():
+            prefix = "  - " if first else "    "
+            first = False
+            if key == "slots":
+                lines.append(f"{prefix}slots:")
+                lines.extend(f"      - {_flow(row)}" for row in value)
+            elif key == "paths":
+                lines.append(f"{prefix}paths:")
+                for row in value:
+                    head = "      - "
+                    for name, item in row.items():
+                        lines.append(f"{head}{name}: {_flow(item)}")
+                        head = "        "
+            elif key == "findings" and value:
+                lines.append(f"{prefix}findings:")
+                lines.extend(f"      - {_flow(row)}" for row in value)
+            else:
+                lines.append(f"{prefix}{key}: {_flow(value)}")
+    return "\n".join(lines) + "\n"
+
+
+def append_freeze(
+    record: dict[str, Any],
+    existing: dict[str, Any] | None,
+    *,
+    date: str,
+    reviewer_model: str,
+    report: str,
+) -> dict[str, Any]:
+    """The evidence record after freezing `record`: a new file, or one more round on `existing`.
+
+    A revision is frozen once. An existing evidence whose newest round already carries the
+    blueprint's revision is refused (``ValueError``): a changed slot needs a bumped
+    ``blueprint_version`` and so a new round, and the earlier rounds stay as history.
+    """
+    fresh = freeze_round(record, date=date, reviewer_model=reviewer_model, report=report)
+    if existing is None:
+        return freeze_evidence(record, date=date, reviewer_model=reviewer_model, report=report)
+    rounds = existing.get("rounds", [])
+    if rounds and rounds[-1]["revision"] >= record["blueprint_version"]:
+        raise ValueError(
+            f"{record['form']}: revision {rounds[-1]['revision']} is already frozen; "
+            "bump blueprint_version for a new round"
+        )
+    return {**existing, "rounds": [*rounds, fresh]}
 
 
 def _ascending(label: str, rounds: list[dict[str, Any]], out: list[Violation]) -> None:
