@@ -43,6 +43,26 @@ describe('the calculator store (#347)', () => {
     expect(store.state.angle).toBe('degrees');
   });
 
+  it('gives every added expression a new id after a stored e999999999, the undo and redo steps included', () => {
+    const { store } = setup({ v: 1, angle: 'radians', mode: 'scientific', viewport: null, tables: [], expressions: [{ id: 'e999999999', text: '1', visible: true }] });
+    const first = store.add('e999999999');
+    const second = store.add(first);
+    expect(ids(store)).toEqual(['e999999999', 'e1000000000', 'e1000000001']);
+    expect(new Set([first, second]).size).toBe(2);
+    // Delete the newest and undo back past both additions: a new expression still takes an id no step holds.
+    store.remove(second!);
+    store.undo();
+    store.undo();
+    store.undo();
+    expect(ids(store)).toEqual(['e999999999']);
+    expect(store.add('e999999999')).toBe('e1000000002');
+    // A redo step holds its ids too: the cleared calculator's new row takes one no undo can bring back.
+    store.undo();
+    expect(store.canRedo).toBe(true);
+    const cleared = store.clearAll();
+    expect(['e999999999', 'e1000000000', 'e1000000001', 'e1000000002']).not.toContain(cleared);
+  });
+
   it('stops at the row limit', () => {
     const { store } = setup();
     for (let index = 1; index < LIMITS.maxRows; index += 1) expect(store.add(null)).not.toBeNull();

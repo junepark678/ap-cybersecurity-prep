@@ -72,6 +72,17 @@ describe('the stored calculator state (ADR 0004 section 5)', () => {
     expect(nextExpressionId([{ id: 'e1', text: '', visible: true }, { id: 'e9', text: '', visible: true }, { id: 'custom', text: '', visible: true }])).toBe('e10');
   });
 
+  it('never proposes an id already in use, however large a stored id is', () => {
+    const rows = (...ids: string[]) => ids.map(id => ({ id, text: '', visible: true }));
+    expect(nextExpressionId(rows('e999999999'))).toBe('e1000000000');
+    expect(nextExpressionId(rows('e999999999', 'e1000000000'))).toBe('e1000000001');
+    expect(nextExpressionId(rows('e999999999999999', 'e1000000000000000'))).toBe('e1000000000000001');
+    expect(nextExpressionId(rows('e1', 'e02', 'e2'))).toBe('e3');
+    expect(nextExpressionId(rows('e1', 'e3', 'e4', 'e2'))).toBe('e5');
+    // An id of more digits than the count reads exactly is not counted, but still never proposed again.
+    expect(nextExpressionId(rows('e1', 'e99999999999999999999'))).toBe('e2');
+  });
+
   it('stops adding at the row limit', () => {
     const at = (count: number): CalculatorState => ({
       ...freshState(['scientific']), expressions: Array.from({ length: count }, (_, index) => ({ id: `e${index + 1}`, text: '', visible: true }))

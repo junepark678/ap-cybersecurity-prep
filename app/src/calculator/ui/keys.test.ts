@@ -42,6 +42,17 @@ describe('the scientific keypad (#347)', () => {
     expect(placed.size).toBe(ALL.length);
   });
 
+  it('stacks the number block under the function block as one twelve-row grid of four columns when the keypad is narrow', () => {
+    const grid = keyGrid('stacked');
+    expect(grid).toHaveLength(12);
+    for (const row of grid) expect(row).toHaveLength(BLOCK_COLUMNS);
+    expect(grid[5]!.map(key => key.id)).toEqual(['min', 'max', 'comma', 'equals']);
+    expect(grid[6]!.map(key => key.id)).toEqual(['open', 'close', 'backspace', 'divide']);
+    expect(grid[7]![0]!.id).toBe('digit-7');
+    expect(grid[11]!.map(key => key.id)).toEqual(['enter', 'enter', 'enter', 'enter']);
+    expect(new Set(grid.flat().map(key => key.id)).size).toBe(ALL.length);
+  });
+
   it('builds a sample calculation from keys alone', () => {
     const byId = (id: string) => ALL.find(key => key.id === id)!.action as EditKey;
     const keys = ['sqrt', 'digit-2', 'right', 'square', 'plus', 'abs', 'minus', 'digit-3', 'right'].map(byId);

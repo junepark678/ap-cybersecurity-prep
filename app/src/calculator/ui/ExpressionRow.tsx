@@ -29,10 +29,8 @@ export interface ExpressionRowProps {
   readonly expression: CalculatorExpression;
   readonly number: number;
   readonly total: number;
-  /** The newest published output for this row, if any. */
+  /** This row's output for the inputs shown now; undefined while they are computing, which draws the row as pending. */
   readonly output: RowOutput | undefined;
-  /** False while a newer request is computing: the output may be stale and is drawn as busy. */
-  readonly current: boolean;
   /** This row is where the keypad types. */
   readonly target: boolean;
   readonly idPrefix: string;
@@ -57,13 +55,12 @@ function Excerpt({ text, failure }: { text: string; failure: Failure }) {
  * field. A failure shows its title and sentence in the result line, an excerpt of the source with the span marked,
  * and a Select control that selects the span in the input for correction (ADR 0004 section 3: `{code, span}`).
  */
-export function ExpressionRow({ expression, number, total, output, current, target, idPrefix, inputRef, handlers }: ExpressionRowProps) {
+export function ExpressionRow({ expression, number, total, output, target, idPrefix, inputRef, handlers }: ExpressionRowProps) {
   const { id, text, visible } = expression;
   const resultId = `${idPrefix}-result-${id}`;
   const inputId = `${idPrefix}-input-${id}`;
   const failure = output && isFailure(output.result) ? output.result : null;
   const showFailure = visible && failure !== null;
-  const busy = !current || !output;
   const state = !visible ? 'hidden' : !output ? 'pending' : failure ? 'error' : output.kind === 'blank' ? 'blank' : 'value';
 
   let result: ComponentChildren = null;
@@ -100,8 +97,8 @@ export function ExpressionRow({ expression, number, total, output, current, targ
         onBlur={event => handlers.onSelection(id, event.currentTarget as HTMLInputElement)}
         onKeyDown={event => handlers.onKeyDown(id, event)}
         onBeforeInput={event => handlers.onBeforeInput(id, event as InputEvent)} />
-      <div class="CalcRow__result" id={resultId} aria-busy={busy && visible ? 'true' : undefined}>{result}</div>
-      {showFailure && current ? <div class="CalcRow__problem">
+      <div class="CalcRow__result" id={resultId} aria-busy={!output && visible ? 'true' : undefined}>{result}</div>
+      {showFailure ? <div class="CalcRow__problem">
         <Excerpt text={text} failure={failure} />
         <button type="button" class="CalcRow__select" data-part={PART.select} aria-label={ct('selectProblem', { number })}
           onClick={() => handlers.onSelectProblem(id, failure)}>{calculatorText.selectProblemShort}</button>

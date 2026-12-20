@@ -72,6 +72,10 @@ export const calculatorText = {
   announceTyped: 'Expression {number} now reads {text}',
   announceEmpty: 'Expression {number} is now empty.',
   announceHistoryAdded: 'Added as expression {number}.',
+  announceHistoryCleared: 'History cleared.',
+  announceCaret: 'Expression {number}: cursor after character {position} of {length}.',
+  announceCaretStart: 'Expression {number}: cursor at the start.',
+  announceCaretEnd: 'Expression {number}: cursor at the end.',
   announceLimit: 'A calculator holds at most {limit} expressions.',
 
   // Keypad.

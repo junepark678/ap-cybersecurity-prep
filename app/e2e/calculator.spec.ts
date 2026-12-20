@@ -1,6 +1,6 @@
 import type { Browser, Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
-import { expectNoHorizontalOverflow, measure } from './harness.ts';
+import { expectNoHorizontalOverflow, measure, pressCode } from './harness.ts';
 import { resumeFromHome, seedSitting, sittingRecord, storedRecord } from './support/sitting.ts';
 import { calculatorText as words, ct } from '../src/text/calculator.ts';
 import { calculatorLabText as lab } from '../src/text/calculator-lab.ts';
@@ -83,6 +83,76 @@ async function zoomedPage(browser: Browser, appUrl: string, query: string) {
   expect(await page.evaluate(() => [window.innerWidth, window.devicePixelRatio])).toEqual([ZOOMED.width, 2]);
   return { page, context };
 }
+
+/** What the held message channels report (see `holdEvaluation`). */
+type Held = { hold: boolean; ran: number; closed: number; readonly held: number; release(): number };
+declare global { interface Window { calculatorHold?: Held } }
+
+/**
+ * Lets a test hold the workspace's evaluation: the workspace runs each slice of a job through a message channel
+ * (calculator/ui/evaluation.ts), and in this page, while `hold` is on, channels keep their messages until `release`
+ * sends them. The page also counts slices that ran and schedulers closed, so a test can see that closing the workspace
+ * stops a queued job at once. Test side only: nothing enters the bundle.
+ */
+async function holdEvaluation(page: Page) {
+  await page.addInitScript(() => {
+    type Handler = ((event: MessageEvent) => void) | null;
+    const Native = window.MessageChannel;
+    const waiting: (() => void)[] = [];
+    const control: Held = {
+      hold: false, ran: 0, closed: 0,
+      get held() { return waiting.length; },
+      release() { control.hold = false; const sends = waiting.splice(0); for (const send of sends) send(); return sends.length; }
+    };
+    window.calculatorHold = control;
+    window.MessageChannel = class {
+      readonly port1: { onmessage: Handler; close(): void };
+      readonly port2: { postMessage(message: unknown): void; close(): void };
+      constructor() {
+        const channel = new Native();
+        let handler: Handler = null;
+        this.port1 = {
+          get onmessage() { return handler; },
+          set onmessage(value: Handler) {
+            handler = value;
+            channel.port1.onmessage = value ? event => { control.ran += 1; value(event); } : null;
+          },
+          close() { control.closed += 1; channel.port1.close(); }
+        };
+        this.port2 = {
+          postMessage(message: unknown) {
+            if (control.hold) waiting.push(() => channel.port2.postMessage(message)); else channel.port2.postMessage(message);
+          },
+          close() { channel.port2.close(); }
+        };
+      }
+    } as unknown as typeof MessageChannel;
+  });
+}
+const hold = (page: Page) => page.evaluate(() => { window.calculatorHold!.hold = true; });
+const release = (page: Page) => page.evaluate(() => window.calculatorHold!.release());
+const held = (page: Page) => page.evaluate(() => window.calculatorHold!.held);
+
+/** How a test takes the workspace away: the lab's Leave, the lab's policy Off, or Escape in the frame's panel. */
+type Removal = 'leave' | 'policy-off' | 'escape';
+
+/**
+ * Removes the workspace while a job is queued and nothing of it has run, then sends every held slice before Preact's
+ * after-paint work can run (Preact renders in a microtask after the event). Returns whether a job was queued, how many
+ * schedulers had closed by then, how many slices ran after the removal, and how many workspaces are left.
+ */
+const removeWhileQueued = (page: Page, removal: Removal) => page.evaluate(async ({ removal, leave }) => {
+  const control = window.calculatorHold!;
+  const before = { ran: control.ran, closed: control.closed, held: control.held };
+  if (removal === 'leave') Array.from(document.querySelectorAll('button')).find(button => button.textContent?.trim() === leave)!.click();
+  else if (removal === 'policy-off') document.querySelector<HTMLInputElement>('input[name="lab-policy"][value="off"]')!.click();
+  else document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+  await Promise.resolve();
+  const closed = control.closed - before.closed;
+  control.release();
+  await new Promise(resolve => setTimeout(resolve, 100));
+  return { queued: before.held > 0, closed, ran: control.ran - before.ran, workspaces: document.querySelectorAll('.Calc').length };
+}, { removal, leave: lab.leave });
 
 test.describe('the calculator workspace (#347)', () => {
   test('adds, edits, reorders, hides and deletes expressions, and stores their source text only', async ({ page, appUrl, shot }) => {
@@ -331,6 +401,29 @@ test.describe('the calculator workspace (#347)', () => {
     await page.keyboard.press(' ');
     await expect(field(calc, 2)).toHaveValue('1*5');
     expect(await calc.locator('.Key[tabindex="0"]').count()).toBe(1);
+    // Caret keys from the keyboard move the field's own caret and say where it is, with focus kept on the key; focus
+    // coming back to the field finds the caret where the keys left it.
+    const caret = () => field(calc, 2).evaluate(element => [(element as HTMLInputElement).selectionStart, (element as HTMLInputElement).selectionEnd]);
+    const moveLeft = key(calc, 'move left');
+    await moveLeft.focus();
+    await page.keyboard.press('Enter');
+    await expect(moveLeft).toBeFocused();
+    await expect(status(calc)).toHaveText(ct('announceCaret', { number: 2, position: 2, length: 3 }));
+    expect(await caret()).toEqual([2, 2]);
+    await page.keyboard.press('Enter');
+    await expect(status(calc)).toHaveText(ct('announceCaret', { number: 2, position: 1, length: 3 }));
+    expect(await caret()).toEqual([1, 1]);
+    await page.keyboard.press('Enter');
+    await expect(status(calc)).toHaveText(ct('announceCaretStart', { number: 2 }));
+    await page.keyboard.press('ArrowRight');
+    await expect(key(calc, 'move right')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(status(calc)).toHaveText(ct('announceCaret', { number: 2, position: 1, length: 3 }));
+    await expect(key(calc, 'move right')).toBeFocused();
+    await field(calc, 2).focus();
+    expect(await caret()).toEqual([1, 1]);
+    await page.keyboard.type('0');
+    await expect(field(calc, 2)).toHaveValue('10*5');
     // The keypad can be folded away.
     await button(calc, words.keypad).click();
     await expect(button(calc, words.keypad)).toHaveAttribute('aria-expanded', 'false');
@@ -358,12 +451,159 @@ test.describe('the calculator workspace (#347)', () => {
     await entries.nth(2).click();
     await expect(texts(calc)).resolves.toEqual(['6*7', '6*7', 'r=2', 'pi r^2', '1/0', '']);
     await expect(status(calc)).toHaveText(ct('announceHistoryAdded', { number: 2 }));
-    await button(calc, words.historyClear).click();
-    await expect(calc.getByRole('button', { name: ct('historyCount', { count: 0 }) })).toBeVisible();
+    // Clear history from the keyboard: the button goes with the entries, so focus moves to the History disclosure.
+    await button(calc, words.historyClear).focus();
+    await page.keyboard.press('Enter');
+    const cleared = calc.getByRole('button', { name: ct('historyCount', { count: 0 }) });
+    await expect(cleared).toBeFocused();
+    await expect(cleared).toHaveAttribute('aria-expanded', 'true');
+    await expect(status(calc)).toHaveText(words.announceHistoryCleared);
     await expect(calc.locator('#lab-A-history')).toContainText(words.historyEmpty);
+    await shot('history-cleared-focus', calc.locator('.CalcHistory'));
     await expect(texts(calc)).resolves.toEqual(['6*7', '6*7', 'r=2', 'pi r^2', '1/0', '']);
     // History never reaches the stored state.
     expect(JSON.stringify(await stored(page))).not.toContain('12.566');
+  });
+
+  test('the e key types the constant: after a number a sign key never turns it into an exponent', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const calc = workspace(page);
+    const input = field(calc, 1);
+    await input.focus();
+    for (const name of ['2', 'e', 'plus', '3']) await key(calc, name).click();
+    await expect(input).toHaveValue('2 e+3');
+    await expect(result(calc, 1)).toHaveText('= 8.43656365692');
+    await input.fill('');
+    for (const name of ['2', 'e', 'minus', '3']) await key(calc, name).click();
+    await expect(input).toHaveValue('2 e-3');
+    await expect(result(calc, 1)).toHaveText('= 2.43656365692');
+    // Typed on the keyboard, 2e+3 and 2e-3 are scientific notation, as the evaluator reads them, and 2e is two times e.
+    await input.fill('2e+3');
+    await expect(result(calc, 1)).toHaveText('= 2000');
+    await input.fill('2e-3');
+    await expect(result(calc, 1)).toHaveText('= 0.002');
+    await input.fill('2e');
+    await expect(result(calc, 1)).toHaveText('= 5.43656365692');
+    // A sign key after a typed 2e keeps the product it showed.
+    await key(calc, 'plus').click();
+    await key(calc, '3').click();
+    await expect(input).toHaveValue('2e +3');
+    await expect(result(calc, 1)).toHaveText('= 8.43656365692');
+  });
+
+  test('a changed expression shows as pending, never beside an older result or error, until its own result arrives', async ({ page, appUrl, shot }) => {
+    await holdEvaluation(page);
+    await openLab(page, appUrl);
+    const calc = workspace(page);
+    await commit(calc, 1, 'a=42');
+    await field(calc, 2).fill('2+*3');
+    await expect(result(calc, 1)).toHaveText('a = 42');
+    await expect(field(calc, 2)).toHaveAttribute('aria-invalid', 'true');
+
+    await hold(page);
+    await field(calc, 1).fill('b=2');
+    await field(calc, 2).fill('2+3');
+    expect(await held(page)).toBeGreaterThan(0);
+    for (const number of [1, 2]) {
+      await expect(row(calc, number)).toHaveAttribute('data-state', 'pending');
+      await expect(result(calc, number)).toHaveText(words.resultPending);
+      await expect(result(calc, number)).toHaveAttribute('aria-busy', 'true');
+    }
+    await expect(calc.locator('.Calc__rows')).not.toContainText('42');
+    await expect(field(calc, 2)).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(row(calc, 2).locator('.CalcRow__problem')).toHaveCount(0);
+    await shot('pending-results', calc.locator('.Calc__rows'));
+
+    await release(page);
+    await expect(result(calc, 1)).toHaveText('b = 2');
+    await expect(result(calc, 2)).toHaveText('= 5');
+    await expect(result(calc, 1)).not.toHaveAttribute('aria-busy', 'true');
+    await expect(field(calc, 1)).toHaveAccessibleDescription('b = 2');
+  });
+
+  test('Enter says and records the committed text with its own result, even when the row changes before it arrives', async ({ page, appUrl }) => {
+    await holdEvaluation(page);
+    await openLab(page, appUrl);
+    const calc = workspace(page);
+    await hold(page);
+    await commit(calc, 1, '3+4');
+    await field(calc, 1).fill('3+5');
+    await expect(row(calc, 1)).toHaveAttribute('data-state', 'pending');
+    await release(page);
+    await expect(result(calc, 1)).toHaveText('= 8');
+    await expect(status(calc)).toHaveText(ct('announceValue', { number: 1, result: '= 7' }));
+    const disclosure = calc.getByRole('button', { name: words.historyCountOne });
+    await disclosure.click();
+    await expect(calc.locator('#lab-A-history').getByRole('button', { name: /^Reuse / })).toHaveAccessibleName(ct('historyReuse', { text: '3+4', result: '= 7' }));
+  });
+
+  test('closing the workspace or losing access stops a queued evaluation at once', async ({ page, appUrl }) => {
+    await holdEvaluation(page);
+    for (const removal of ['leave', 'policy-off'] as const) {
+      await openLab(page, appUrl, '?policy=switchable');
+      const calc = workspace(page);
+      await field(calc, 1).fill('2^10');
+      await expect(result(calc, 1)).toHaveText('= 1024');
+      await hold(page);
+      await field(calc, 1).fill('2^11');
+      // The scheduler closes while Preact unmounts the workspace, so not one held slice runs after it is gone.
+      expect(await removeWhileQueued(page, removal), removal).toEqual({ queued: true, closed: 1, ran: 0, workspaces: 0 });
+    }
+    // The frame's panel: Escape closes it while a job is queued.
+    await openLab(page, appUrl, '?view=frame&policy=scientific');
+    await page.getByRole('button', { name: words.calculator, exact: true }).click();
+    const panel = page.getByRole('dialog', { name: words.calculator });
+    await field(panel, 1).fill('3^3');
+    await expect(result(panel, 1)).toHaveText('= 27');
+    await hold(page);
+    await field(panel, 1).fill('3^4');
+    expect(await removeWhileQueued(page, 'escape')).toEqual({ queued: true, closed: 1, ran: 0, workspaces: 0 });
+  });
+
+  test('arrow keys follow the keypad as drawn: stacked in four columns in a narrow window and in the frame dock', async ({ page, appUrl, shot }) => {
+    const stacked = async (scope: Locator) => {
+      const [functions, numbers] = [await measure(scope.locator('.Keypad__block--functions')), await measure(scope.locator('.Keypad__block--numbers'))];
+      return numbers.y >= functions.y + functions.height - 1 && Math.abs(numbers.x - functions.x) < 1;
+    };
+    const walk = async (scope: Locator, steps: readonly (readonly [string, string])[]) => {
+      for (const [press, name] of steps) {
+        await page.keyboard.press(press);
+        await expect(key(scope, name), `${press} → ${name}`).toBeFocused();
+      }
+    };
+    const columnSteps = [
+      // Down from the function block's last row goes on into the number block under it, and Up comes back.
+      ['ArrowDown', 'open parenthesis'], ['ArrowUp', 'minimum'],
+      ['End', 'equals'], ['ArrowDown', 'divide'], ['ArrowDown', 'times'], ['Home', '7'],
+      // Left at the start of a row stays put: there is no key to its left.
+      ['ArrowLeft', '7'], ['ArrowRight', '8'], ['ArrowDown', '5'], ['ArrowDown', '2'], ['ArrowDown', 'decimal point'], ['ArrowDown', 'next expression']
+    ] as const;
+
+    await openLab(page, appUrl, '', NARROW);
+    const calc = workspace(page);
+    expect(await stacked(calc)).toBe(true);
+    await key(calc, 'minimum').focus();
+    await walk(calc, columnSteps);
+    await key(calc, '7').focus();
+    await walk(calc, [['ArrowUp', 'open parenthesis'], ['ArrowRight', 'close parenthesis'], ['ArrowLeft', 'open parenthesis'], ['ArrowLeft', 'open parenthesis']]);
+    await calc.locator('.Calc__keypadArea').scrollIntoViewIfNeeded();
+    await shot('keypad-narrow-arrow-focus', calc.locator('.Calc__keypadArea'));
+
+    // The 400 px dock of the exam frame stacks the keypad the same way, in a desktop window.
+    await openLab(page, appUrl, '?view=frame&policy=scientific');
+    await page.getByRole('button', { name: words.calculator, exact: true }).click();
+    const panel = page.getByRole('dialog', { name: words.calculator });
+    expect(await stacked(panel)).toBe(true);
+    await key(panel, 'minimum').focus();
+    await walk(panel, columnSteps);
+    await shot('keypad-dock-arrow-focus', panel.locator('.Calc__keypadArea'));
+
+    // A wide workspace keeps the blocks side by side: Right from the function block goes on into the numbers.
+    await openLab(page, appUrl);
+    expect(await stacked(workspace(page))).toBe(false);
+    await key(workspace(page), 'minimum').focus();
+    await walk(workspace(page), [['ArrowDown', 'minimum'], ['ArrowRight', 'maximum'], ['End', 'next expression'], ['ArrowUp', '0'],
+      ['ArrowLeft', '10 to the power'], ['Home', 'absolute value'], ['ArrowLeft', 'absolute value']]);
   });
 
   test('screen-reader names, keyboard focus order and row keys', async ({ page, appUrl }) => {
@@ -537,9 +777,21 @@ test.describe('the Calculator tool in the exam frame (#347)', () => {
     const panel = page.getByRole('dialog', { name: words.calculator });
     await expect(panel).toBeVisible();
     await expect(opener).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('.ExamFrame__toolPanel')).toHaveAttribute('data-region', 'calculator');
     const inside = field(panel, 1);
     await expect(inside).toBeFocused();
+    // F6 and Shift+F6, through the shell's own key dispatcher, visit the panel as a region of its own, between the
+    // content band and the footer; arriving there focuses its first control.
+    const region = () => page.evaluate(() => document.activeElement?.closest('[data-region]')?.getAttribute('data-region') ?? null);
+    const cycle = async (steps: readonly (readonly [string, boolean])[]) => {
+      for (const [name, back] of steps) {
+        await pressCode(page, 'F6', back ? ['Shift'] : []);
+        expect(await region(), `${back ? 'Shift+F6' : 'F6'} → ${name}`).toBe(name);
+      }
+    };
+    await cycle([['footer', false], ['header', false], ['content', false], ['calculator', false],
+      ['content', true], ['header', true], ['footer', true], ['calculator', true]]);
+    await expect(page.getByRole('button', { name: words.closeCalculator })).toBeFocused();
+    await inside.focus();
     await commit(panel, 1, '2^10');
     await expect(result(panel, 1)).toHaveText('= 1024');
     // The content band narrows instead of being covered.
@@ -556,6 +808,9 @@ test.describe('the Calculator tool in the exam frame (#347)', () => {
     await page.getByRole('button', { name: words.closeCalculator }).click();
     await expect(opener).toBeFocused();
     await expect(page.locator('.ExamFrame__toolPanel')).toHaveCount(0);
+    // With the panel gone, the regions are the header, content band and footer again.
+    await cycle([['content', false], ['footer', false], ['header', false], ['footer', true], ['content', true]]);
+    await expect(page.locator('[data-region="calculator"]')).toHaveCount(0);
 
     // 200% zoom: the panel fits beside the header tools and its controls stay usable.
     const zoomed = await zoomedPage(browser, appUrl, '?view=frame&policy=scientific');

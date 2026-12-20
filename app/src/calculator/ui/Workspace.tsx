@@ -4,14 +4,14 @@ import { Disclosure, IconButton, Segmented, TextButton } from '../../components'
 import { calculatorText, ct } from '../../text/calculator';
 import { LIMITS } from '../limits';
 import { isDefined, isFailure, isValue, type Angle, type Failure } from '../types';
-import { applyKey, field } from './editing';
-import { useEvaluation } from './evaluation';
+import { applyKey, field, type Field } from './editing';
+import { useEvaluation, type Outputs } from './evaluation';
 import { ExpressionRow, type RowHandlers, type RowPart } from './ExpressionRow';
 import { describeOutput } from './format';
 import { History } from './History';
 import { Keypad } from './Keypad';
 import type { KeyAction } from './keys';
-import { canAddExpression, type CalculatorMode } from './state';
+import { canAddExpression, type CalculatorExpression, type CalculatorMode } from './state';
 import type { CalculatorStore } from './store';
 import './Workspace.css';
 
@@ -53,6 +53,13 @@ const COMPACT = 'compact';
 const within = (prefix: string, part: string) => `${prefix}-${part}`;
 const plain = (event: KeyboardEvent) => !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
 
+/** Where a keypad caret key left the caret, in words: at the start, at the end, or after a numbered character. */
+function caretWords(number: number, { text, start }: Field): string {
+  if (start === 0) return ct('announceCaretStart', { number });
+  if (start === text.length) return ct('announceCaretEnd', { number });
+  return ct('announceCaret', { number, position: start, length: text.length });
+}
+
 /**
  * The calculator workspace (#347): editable expression rows over one evaluation session, an angle unit, the modes the
  * module allows, undo and redo, clear, the scientific keypad and the history of committed results.
@@ -75,7 +82,8 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
   const [keypadOpen, setKeypadOpen] = useState(true);
   const [historyOpen, setHistoryOpen] = useState(false);
   const focusRequest = useRef<FocusRequest | null>(null);
-  const committed = useRef<string[]>([]);
+  /** An expression whose field's own selection must follow the keypad once this render is in place. */
+  const selectionSync = useRef<string | null>(null);
 
   const target = expressions.find(item => item.id === targetId) ?? expressions[0]!;
   const numberOf = (rowId: string) => expressions.findIndex(item => item.id === rowId) + 1;
@@ -99,6 +107,14 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     }
   });
 
+  // New text in a field resets its selection; put back where the keypad left the caret.
+  useLayoutEffect(() => {
+    const rowId = selectionSync.current;
+    if (!rowId) return;
+    selectionSync.current = null;
+    syncSelection(rowId);
+  });
+
   useEffect(() => {
     if (autoFocus) requestFocusNow(target.id);
     // Once, on mount.
@@ -111,24 +127,26 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     input.setSelectionRange(end, end);
   }
 
-  // Enter announces the row's result and records it in the history once the evaluation answers the current inputs.
-  // Several Enters can come before that (fast typing); each is recorded, and the last one is announced.
-  useEffect(() => {
-    if (!committed.current.length || !evaluation.current) return;
-    const rows = committed.current;
-    committed.current = [];
-    let said = '';
-    for (const rowId of rows) {
-      const row = expressions.find(item => item.id === rowId);
-      const output = evaluation.outputs.get(rowId);
-      if (!row || !output || !row.visible) continue;
-      const description = describeOutput(output, row.text);
-      if (!description) continue;
-      said = ct('announceValue', { number: numberOf(rowId), result: description });
-      if (isValue(output.result) || isDefined(output.result)) store.record(row.text, description);
-    }
-    if (said) announce(said);
-  });
+  /**
+   * Says a committed row's result and records it in the history: the row's text and visibility as they were at Enter,
+   * with the answer to the inputs as they were then (`evaluation.commit`), never the result of text typed since.
+   */
+  function settle(row: CalculatorExpression, number: number, outputs: Outputs) {
+    const output = outputs.get(row.id);
+    if (!output || !row.visible) return;
+    const description = describeOutput(output, row.text);
+    if (!description) return;
+    announce(ct('announceValue', { number, result: description }));
+    if (isValue(output.result) || isDefined(output.result)) store.record(row.text, description);
+  }
+
+  /** Gives an unfocused field the selection the keypad left in it, so focus coming back to the field finds it there. */
+  function syncSelection(rowId: string) {
+    const input = inputs.current.get(rowId);
+    const saved = selections.current.get(rowId);
+    if (!input || !saved || document.activeElement === input) return;
+    if (input.selectionStart !== saved.start || input.selectionEnd !== saved.end) input.setSelectionRange(saved.start, saved.end);
+  }
 
   function remember(rowId: string, input: HTMLInputElement) {
     selections.current.set(rowId, { start: input.selectionStart ?? input.value.length, end: input.selectionEnd ?? input.value.length });
@@ -136,15 +154,18 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
 
   function enter(rowId: string, keepFocus: boolean) {
     store.checkpoint();
-    committed.current = [...committed.current, rowId];
-    const index = expressions.findIndex(item => item.id === rowId);
-    const row = expressions[index];
+    const rows = store.state.expressions;
+    const index = rows.findIndex(item => item.id === rowId);
+    const row = rows[index];
     if (!row) return;
-    let next: string | null = expressions[index + 1]?.id ?? null;
+    let next: string | null = rows[index + 1]?.id ?? null;
     if (!next && row.text.trim()) {
       next = store.add(rowId);
       if (!next) announce(ct('announceLimit', { limit: LIMITS.maxRows }));
     }
+    // The commit is of every row as it stands now, the one Enter added included. Its answer is the one said and
+    // recorded, even when the row is edited again before it is computed. Several Enters can wait at once.
+    evaluation.commit(store.state.expressions, store.state.angle, outputs => settle(row, index + 1, outputs));
     if (!next) return;
     setTargetId(next);
     if (!keepFocus) requestFocus({ id: next, part: 'input' });
@@ -181,19 +202,24 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     const focused = !!input && document.activeElement === input;
     const saved = focused ? { start: input.selectionStart, end: input.selectionEnd } : selections.current.get(rowId);
     const next = applyKey(field(target.text, saved?.start, saved?.end), action);
+    const changed = next.text !== target.text;
     selections.current.set(rowId, { start: next.start, end: next.end });
     store.edit(rowId, next.text);
     if (focused || pointer) {
       requestFocus({ id: rowId, part: 'input', start: next.start, end: next.end });
-      if (next.text === target.text && input) {
+      if (!changed && input) {
         // The text did not change (a caret move), so nothing re-renders: place the caret now.
         input.focus();
         input.setSelectionRange(next.start, next.end);
         focusRequest.current = null;
       }
-    } else if (next.text !== target.text) {
-      announce(next.text ? ct('announceTyped', { number: numberOf(rowId), text: next.text }) : ct('announceEmpty', { number: numberOf(rowId) }));
+      return;
     }
+    // From the keyboard, focus stays on the key. The field's own selection follows the keys (at once for a caret
+    // move; after the render for new text, which resets it), and each press is said, a caret move included.
+    if (changed) selectionSync.current = rowId; else syncSelection(rowId);
+    const number = numberOf(rowId);
+    announce(!changed ? caretWords(number, next) : next.text ? ct('announceTyped', { number, text: next.text }) : ct('announceEmpty', { number }));
   }
 
   function remove(rowId: string, part: RowPart = 'input') {
@@ -352,7 +378,7 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
 
     <ol class="Calc__rows" aria-label={calculatorText.expressions}>
       {expressions.map((expression, index) => <ExpressionRow key={expression.id} expression={expression} number={index + 1}
-        total={expressions.length} output={evaluation.outputs.get(expression.id)} current={evaluation.current}
+        total={expressions.length} output={evaluation.outputs.get(expression.id)}
         target={expression.id === target.id} idPrefix={idPrefix} handlers={handlers}
         inputRef={(rowId, element) => { if (element) inputs.current.set(rowId, element); else inputs.current.delete(rowId); }} />)}
     </ol>
@@ -370,7 +396,8 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     </div>
 
     <History entries={store.history} open={historyOpen} idPrefix={idPrefix} canReuse={canAdd}
-      onToggle={() => setHistoryOpen(open => !open)} onReuse={entry => reuse(entry.text)} onClear={() => store.clearHistory()} />
+      onToggle={() => setHistoryOpen(open => !open)} onReuse={entry => reuse(entry.text)}
+      onClear={() => { store.clearHistory(); announce(calculatorText.announceHistoryCleared); }} />
 
     <div class="Calc__sr" role="status" aria-live="polite">{message}</div>
   </section>;

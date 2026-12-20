@@ -54,16 +54,24 @@ export function freshState(modes: readonly CalculatorMode[]): CalculatorState {
 export const blankExpression = (id: string): CalculatorExpression => ({ id, text: '', visible: true });
 
 /**
- * The next expression id: `e` and one more than the largest number any `e<n>` id already uses. Ids are never reused
- * within a state, so undo can bring a deleted expression back under its own id. Deterministic, so tests can name them.
+ * The next expression id: `e` and one more than the largest number any `e<n>` id already uses, passed over while
+ * another id holds it. Ids are never reused within a state, so undo can bring a deleted expression back under its own
+ * id; `expressions` is every expression the store can still show, the undo and redo steps included. A stored id may be
+ * any short name (`e999999999`, `e1000000000`, `row-1`), so the number is only a start: the id is checked against
+ * every id in use. Deterministic, so tests can name them.
  */
-export function nextExpressionId(expressions: readonly CalculatorExpression[]): string {
+export function nextExpressionId(expressions: Iterable<CalculatorExpression>): string {
+  const taken = new Set<string>();
   let largest = 0;
   for (const { id } of expressions) {
-    const match = /^e(\d{1,9})$/.exec(id);
+    taken.add(id);
+    // Up to 15 digits: the number and the one after it are exact.
+    const match = /^e([0-9]{1,15})$/.exec(id);
     if (match) largest = Math.max(largest, Number(match[1]));
   }
-  return `e${largest + 1}`;
+  let next = largest + 1;
+  while (taken.has(`e${next}`)) next += 1;
+  return `e${next}`;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

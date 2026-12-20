@@ -1,3 +1,4 @@
+import { useRef } from 'preact/hooks';
 import { Disclosure, TextButton } from '../../components';
 import { calculatorText, ct } from '../../text/calculator';
 import type { HistoryEntry } from './store';
@@ -10,6 +11,7 @@ export interface HistoryProps {
   readonly canReuse: boolean;
   readonly onToggle: () => void;
   readonly onReuse: (entry: HistoryEntry) => void;
+  /** Clears the history and says so. Focus moves to the History disclosure, as Clear history goes with the entries. */
   readonly onClear: () => void;
 }
 
@@ -20,7 +22,13 @@ export interface HistoryProps {
  */
 export function History({ entries, open, idPrefix, canReuse, onToggle, onReuse, onClear }: HistoryProps) {
   const panelId = `${idPrefix}-history`;
-  return <section class="CalcHistory" aria-label={calculatorText.history}>
+  const section = useRef<HTMLElement>(null);
+  const clear = () => {
+    // Before the button goes, so focus never falls to the page.
+    section.current?.querySelector<HTMLButtonElement>('.Disclosure')?.focus();
+    onClear();
+  };
+  return <section class="CalcHistory" ref={section} aria-label={calculatorText.history}>
     <Disclosure open={open} onToggle={onToggle} controls={panelId} label={entries.length === 1 ? calculatorText.historyCountOne : ct('historyCount', { count: entries.length })}>
       {calculatorText.history}
       <span class="CalcHistory__count" aria-hidden="true">{entries.length}</span>
@@ -37,7 +45,7 @@ export function History({ entries, open, idPrefix, canReuse, onToggle, onReuse, 
         : <p class="CalcHistory__empty">{calculatorText.historyEmpty}</p>}
       <div class="CalcHistory__foot">
         <p class="CalcHistory__note">{calculatorText.historyNote}</p>
-        {entries.length ? <TextButton variant="link" onClick={onClear}>{calculatorText.historyClear}</TextButton> : null}
+        {entries.length ? <TextButton variant="link" onClick={clear}>{calculatorText.historyClear}</TextButton> : null}
       </div>
     </div>
   </section>;

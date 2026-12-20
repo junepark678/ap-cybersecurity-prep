@@ -8,6 +8,9 @@ import {
 } from '../calculator/ui';
 import { Segmented, TextButton } from '../components';
 import { ExamFrame, type FrameModel } from '../screens/frame';
+import { bindAction, useShortcuts } from '../shell/keys';
+import { cycleRegion, hasRegions } from '../shell/regions';
+import { actsFromFields } from '../shell/sitting-keys';
 import { calculatorLabText as labText } from '../text/calculator-lab';
 
 /**
@@ -58,8 +61,21 @@ function GraphSlot() {
   return <div class="CalcLab__graphSlot">{labText.graphSlot}</div>;
 }
 
+/**
+ * The region keys (F6 and Shift+F6, and their fallbacks) through the shell's own key dispatcher, bound as the sitting
+ * binds them (shell/sitting-keys.ts), so the frame view cycles its regions, the calculator panel among them, as a
+ * sitting does.
+ */
+function useRegionKeys() {
+  const shortcuts = useMemo(() => (['regionNext', 'regionPrevious'] as const).map(id => bindAction(id, {
+    inEditable: actsFromFields(id), available: () => hasRegions(), run: () => { cycleRegion(id === 'regionNext' ? 1 : -1); }
+  })), []);
+  useShortcuts(shortcuts, 'calculator-lab');
+}
+
 function FrameView({ stores, policy, attempt }: { stores: CalculatorStores; policy: CalculatorPolicy; attempt: Attempt }) {
   const tool = useCalculatorTool({ policy, attempt, stores, graphPanel: <GraphSlot /> });
+  useRegionKeys();
   const model: FrameModel = {
     section: 'I', title: labText.frameTitle, studentName: labText.frameStudent, review: false, back: false, next: true,
     timer: { remainingSeconds: 30 * 60, hidden: false, warning: false, noticeOpen: false },

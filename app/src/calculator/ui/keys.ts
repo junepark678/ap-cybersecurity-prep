@@ -91,24 +91,33 @@ export const NUMBER_KEYS: readonly KeyDef[] = [
 export const BLOCK_COLUMNS = 4;
 
 /**
- * The keypad as one grid for arrow-key movement: each key's row and column, with the two blocks side by side (the
- * number block's columns follow the function block's). A spanning key fills every cell it covers.
+ * How the two blocks stand: side by side (eight columns, the number block's columns after the function block's), or
+ * stacked (four columns, the number block's rows under the function block's), as the workspace draws them when it is
+ * narrow (the 400 px dock, a narrow window).
  */
-export function keyGrid(): readonly (readonly KeyDef[])[] {
+export type KeypadLayout = 'side' | 'stacked';
+
+/**
+ * The keypad as one grid for arrow-key movement in `layout`: each key's row and column as drawn. A spanning key fills
+ * every cell it covers.
+ */
+export function keyGrid(layout: KeypadLayout = 'side'): readonly (readonly KeyDef[])[] {
   const rows: KeyDef[][] = [];
-  const place = (keys: readonly KeyDef[], offset: number) => {
-    let row = 0;
+  const place = (keys: readonly KeyDef[], firstRow: number, firstColumn: number): number => {
+    let row = firstRow;
     let column = 0;
     for (const key of keys) {
       const span = key.span ?? 1;
       for (let filled = 0; filled < span; filled += 1) {
-        (rows[row] ??= [])[offset + column] = key;
+        (rows[row] ??= [])[firstColumn + column] = key;
         column += 1;
       }
       if (column >= BLOCK_COLUMNS) { row += 1; column = 0; }
     }
+    return row;
   };
-  place(FUNCTION_KEYS, 0);
-  place(NUMBER_KEYS, BLOCK_COLUMNS);
+  const functionRows = place(FUNCTION_KEYS, 0, 0);
+  if (layout === 'stacked') place(NUMBER_KEYS, functionRows, 0);
+  else place(NUMBER_KEYS, 0, BLOCK_COLUMNS);
   return rows;
 }

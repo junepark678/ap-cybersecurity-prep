@@ -27,18 +27,31 @@ const IDENTIFIER_START = /^[A-Za-z_]/;
 const WORD_START = /^[A-Za-z0-9_]/;
 const WORD_END = /[A-Za-z_]$/;
 const NUMBER_END = /[0-9.]$/;
+/** The exponent letter of scientific notation: `2e3`, `2e+3` and `2e-3` are one number each to the evaluator. */
+const EXPONENT_START = /^[eE]/;
+const SIGN_START = /^[+-]/;
+/** A number, standing as a token of its own, followed by the exponent letter: `2e` is 2 times e until a sign and digit follow. */
+const NUMBER_THEN_E = /(?:^|[^A-Za-z0-9_.])(?:\d+\.?\d*|\.\d+)[eE]$/;
 
 /**
  * A space between `left` and `right` when they would otherwise run together into one longer name or number: `x`
  * then `pi` would read as the unknown name `xpi`, but `x pi` multiplies; `2` then the `10^` key would read as `210^`,
  * but `2 10^` multiplies. A single digit key still joins a number (`1` then `2` is `12`, as typed).
+ *
+ * The constant e is the exponent letter of scientific notation too, so it is kept apart from a number on either side:
+ * `2` then the e key gives `2 e` (two times e), never `2e`, which `+3` would turn into the number 2e+3 = 2000; a sign
+ * key after a typed `2e` gives `2e +`, so the product it showed stays a product; and a number key before an `e`
+ * gives `2 e`. Typed text is never changed: `2e+3` typed on the keyboard is scientific notation, as the evaluator reads it.
  */
 function separated(left: string, insert: string, right: string): string {
   const startsNumber = /^\d/.test(insert);
-  const runsTogether = IDENTIFIER_END.test(left) ? IDENTIFIER_START.test(insert) || startsNumber
-    : NUMBER_END.test(left) && startsNumber && insert.length > 1;
+  const runsTogether = IDENTIFIER_END.test(left)
+    ? IDENTIFIER_START.test(insert) || startsNumber || (SIGN_START.test(insert) && NUMBER_THEN_E.test(left))
+    : NUMBER_END.test(left) && ((startsNumber && insert.length > 1) || EXPONENT_START.test(insert));
   const before = runsTogether ? ' ' : '';
-  const after = WORD_END.test(insert) && WORD_START.test(right) ? ' ' : '';
+  // The insert ends in a number of its own (not digits joining the number before it), and an `e` follows.
+  const startsOwnNumber = runsTogether || !NUMBER_END.test(left);
+  const after = (WORD_END.test(insert) && WORD_START.test(right)) || (startsOwnNumber && NUMBER_END.test(insert) && EXPONENT_START.test(right)) ? ' ' : '';
   return `${before}${insert}${after}`;
 }
 
