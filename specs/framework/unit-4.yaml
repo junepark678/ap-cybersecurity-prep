@@ -37,7 +37,8 @@ topics:
             depth: taught
           - id: 4.1.A.3
             source_page: 102
-            paraphrase: Phones, tablets and devices such as smartwatches are smaller than PCs and run on batteries.
+            paraphrase: Battery power and a smaller size than a PC set mobile devices apart, as with a smartwatch, a
+              tablet or a phone.
             terms:
               - handheld computer
               - mobile computer
@@ -55,9 +56,9 @@ topics:
             depth: taught
           - id: 4.1.A.5
             source_page: 103
-            paraphrase: Everyday equipment with embedded controllers often falls under the Internet of Things.
-              Examples span road, rail and air transport, substation breakers and water pumps, IV and insulin
-              pumps, pacemakers and MRI scanners, and appliances such as washers, coffee makers and thermostats.
+            paraphrase: Much everyday equipment that contains an embedded controller counts as part of the Internet
+              of Things, for example home thermostats and door locks, hospital infusion pumps and pacemakers,
+              water-treatment pumps and traffic signals.
             terms:
               - IoT
             commands: []
@@ -175,30 +176,29 @@ topics:
           - id: 4.1.D.2
             source_page: 105
             paraphrase: Exposure of sensitive information or disruption of essential operations can make a
-              weakness high risk. An email server missing a critical security patch illustrates the tier.
+              weakness high risk.
             terms:
               - high risk
             commands: []
             depth: taught
-            classification: "High: exploitation could compromise sensitive data or critical operations. The framework's example is an email server missing the update that patches a known critical flaw."
+            classification: "High: exploitation could compromise sensitive data or critical operations."
           - id: 4.1.D.3
             source_page: 105
             paraphrase: Weak authentication or a vulnerability with lower odds of exploitation can qualify
-              as moderate risk. One example is a remotely managed water pump that requires a password alone.
+              as moderate risk.
             terms:
               - moderate risk
             commands: []
             depth: taught
-            classification: "Moderate: the authentication requirements are weak, or the vulnerability is less likely to be exploited. The framework's example is a remotely managed water-plant pump protected by a username and password with no multifactor authentication."
+            classification: "Moderate: the authentication requirements are weak, or the vulnerability is less likely to be exploited."
           - id: 4.1.D.4
             source_page: 105
-            paraphrase: A vulnerability typically rates low when exploitation would have little effect. The
-              framework illustrates this with an employee laptop exposing Telnet on port 23.
+            paraphrase: A vulnerability typically rates low when exploitation would have little effect.
             terms:
               - low risk
             commands: []
             depth: taught
-            classification: "Low: little harm would result even if the vulnerability were exploited. The framework's example is an employee laptop with Telnet port 23 open."
+            classification: "Low: little harm would result even if the vulnerability were exploited."
   - id: '4.2'
     title: Authentication
     suggested_skills:
@@ -211,15 +211,15 @@ topics:
         essential_knowledge:
           - id: 4.2.A.1
             source_page: 106
-            paraphrase: "Computing a hash means feeding binary data of any size through a fixed set of steps that yields a binary string of constant length, called the hash, checksum or message digest. The procedure itself is a cryptographic hash function (or message digest function). Well-known examples are MD5, SHA-1, SHA-256, SHA-512, NTHash and RIPEMD-160."
+            paraphrase: "A cryptographic hash function, also called a message digest function, returns a binary string of one constant length for binary input of any size, always by the same fixed steps. That output is the hash, also called the message digest or checksum. Algorithms named in the course include the Secure Hash Algorithm (SHA) members SHA-512 and SHA-256, the legacy password digest NTHash, RIPEMD-160, and the deprecated SHA-1 and MD5."
             terms:
-              - MD5
-              - SHA-1
-              - SHA-256
+              - message digest function
               - SHA-512
+              - SHA-256
               - NTHash
               - RIPEMD-160
-              - message digest function
+              - SHA-1
+              - MD5
               - hash output
               - checksum
               - message digest
@@ -353,9 +353,9 @@ topics:
             depth: taught
           - id: 4.2.C.3
             source_page: 109
-            paraphrase: A possession factor relies on something individually held, such as an access card,
-              bank card, phone or authentication token. Its protection depends on how hard the item is to obtain
-              or copy.
+            paraphrase: How well a possession factor protects an account depends on how hard the item is to copy
+              or get hold of. The factor is something the user personally holds, for example a hardware security
+              key, a phone or a building badge.
             terms:
               - possession factor
             commands: []
@@ -551,8 +551,8 @@ topics:
             hands_on: Read and adjust ordered host firewall rules.
           - id: 4.3.D.4
             source_page: 116
-            paraphrase: Rules can filter by source or destination IP address or port, as well as by service,
-              protocol or application.
+            paraphrase: A rule can match on the application, protocol or service involved, or on the IP address
+              or port at either the source or the destination end.
             terms:
               - IP address
               - port
@@ -598,9 +598,9 @@ topics:
             depth: taught
           - id: 4.4.A.4
             source_page: 117
-            paraphrase: Host-based indicators appear in authentication logs, activity logs and system settings.
-              Examples include unusual files or processes, unexpected services, and unauthorized configuration
-              changes, installs or updates.
+            paraphrase: A program installed without approval, a service that should not be running or an unfamiliar
+              process is a host-based indicator. Such indicators show up in system settings, activity logs and
+              authentication logs.
             terms:
               - host-based IoC
             commands: []
@@ -665,17 +665,17 @@ topics:
             depth: taught
           - id: 4.4.C.2
             source_page: 119
-            paraphrase: Host evidence may surface after physical or network protective, deterrent and detective
-              controls have been bypassed. Stopping the attack at the device may still protect sensitive information
-              and critical services.
+            paraphrase: Halting an attack at the device can still keep sensitive information and critical services
+              safe, even when the first evidence appears on the host after the attack has slipped past physical and
+              network controls meant to protect, deter and detect.
             terms:
               - attack phase
             commands: []
             depth: taught
           - id: 4.4.C.3
             source_page: 119
-            paraphrase: Signature-based detection rarely generates false positives and is easier for attackers
-              to evade.
+            paraphrase: Attackers find signature-based detection comparatively easy to evade, although it seldom
+              raises false positives.
             terms:
               - signature-based detection
               - false positive
@@ -736,9 +736,8 @@ topics:
 open_points:
   - ids:
       - 4.1.D.4
-    note: The framework's own illustration for the low-risk tier involves exposing a legacy plaintext remote-login
-      port, which many practitioners would not call low. Items must follow the framework's tiering and should
-      not make an exposed legacy remote-access service the deciding factor.
+    note: Items must rate devices by the low tier's stated criterion, that exploitation would have little effect,
+      and should not hinge on a single exposed service whose seriousness practitioners might judge differently.
   - ids:
       - 4.2.B.5
       - 4.2.B.4

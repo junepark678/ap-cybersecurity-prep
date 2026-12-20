@@ -100,7 +100,7 @@ topics:
         essential_knowledge:
           - id: "1.2.B.1"
             source_page: 42
-            paraphrase: "Password habits are predictable. A typical recipe is one or two words, then a two-digit number that is often a year, then a symbol on the end. Family and pet names, and dates that mean something to the person, are other common ingredients."
+            paraphrase: "Names of pets and relatives, and dates the owner cares about, turn up in passwords again and again. So does one common pattern: a word or two, followed by a two-digit number that is often a year, with a symbol at the end. These habits make passwords predictable."
             terms: ["password pattern", "special character", "personally significant date"]
             commands: []
             depth: taught
@@ -165,7 +165,7 @@ topics:
             depth: taught
           - id: "1.3.B.2"
             source_page: 45
-            paraphrase: "Jamming is a wireless denial of service (DoS) attack: the adversary blankets the area in strong electromagnetic (EM) interference tuned to the network's frequencies, so legitimate traffic between users and the access point (AP) cannot get through."
+            paraphrase: "When strong electromagnetic (EM) interference on a wireless network's frequencies fills the area, legitimate traffic between users and the access point (AP) cannot get through. An adversary who causes this on purpose is jamming, a form of wireless denial of service (DoS)."
             terms: ["jamming", "electromagnetic (EM) signal", "access point (AP)", "denial of service (DoS)"]
             commands: []
             depth: taught
@@ -239,7 +239,7 @@ topics:
             depth: taught
           - id: "1.4.A.6"
             source_page: 47
-            paraphrase: "AI-powered coding assistants give adversaries three kinds of help: drafting new malware, repurposing existing application code for malicious ends, and hunting for vulnerabilities in very large code bases."
+            paraphrase: "An adversary can ask an AI-powered coding assistant to search a very large code base for vulnerabilities, to bend existing application code toward malicious ends or to draft new malware."
             terms: ["AI-enhanced coding tool", "malware", "vulnerability", "code base"]
             commands: []
             depth: taught
@@ -249,13 +249,13 @@ topics:
         essential_knowledge:
           - id: "1.4.B.1"
             source_page: 47
-            paraphrase: "In high-stakes situations, a prearranged word or phrase that only two people know lets them confirm each other's identity, so set one up with close friends and relatives."
+            paraphrase: "Close friends and relatives should agree in advance on a secret word or phrase that only the two people involved know. When the stakes are high, either one can then ask for it to confirm the other's identity."
             terms: ["shared secret", "secret word", "authenticate identity"]
             commands: []
             depth: taught
           - id: "1.4.B.2"
             source_page: 47
-            paraphrase: "A second authentication factor, supplied through multifactor authentication (MFA), still blocks access when a cloned voice defeats voice-based login, so MFA should be switched on."
+            paraphrase: "Switch on multifactor authentication (MFA). If a cloned voice gets past voice-based login, the adversary still has to supply the second authentication factor that MFA requires."
             terms: ["multifactor authentication (MFA)", "voice authentication", "second authentication factor"]
             commands: []
             depth: taught
@@ -278,18 +278,18 @@ topics:
     learning_objectives:
       - id: "1.5.A"
         source_page: 48
-        paraphrase: "Explain how security teams apply AI tools to guard networks, software and information."
+        paraphrase: "Describe the ways AI tools help defenders protect data, applications and networks."
         essential_knowledge:
           - id: "1.5.A.1"
             source_page: 48
-            paraphrase: "AI tools can inspect current security settings (access controls, firewall rules) and propose safer replacements, but a knowledgeable security technician must vet each proposal before it takes effect."
+            paraphrase: "Before any AI-proposed change to security settings takes effect, a knowledgeable security technician must vet it. The tools' part is to review existing settings, such as firewall rules and access controls, and suggest safer ones."
             terms: ["security configuration", "firewall rules", "access controls", "security technician"]
             commands: []
             depth: taught
             classification: "Human review is a stated condition; for configuration advice the reviewer is a security technician."
           - id: "1.5.A.2"
             source_page: 48
-            paraphrase: "An AI tool can scan application code for flaws and suggest fixes, and a knowledgeable programmer must look over those suggestions before any is applied."
+            paraphrase: "A knowledgeable programmer must review every fix an AI tool suggests before applying it, even though the tool can find flaws in application code and propose those fixes on its own."
             terms: ["application code", "vulnerability", "mitigation", "programmer"]
             commands: []
             depth: taught

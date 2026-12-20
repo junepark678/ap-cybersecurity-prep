@@ -14,7 +14,7 @@
 
 ## Question 2 • C
 
-<p>Read the command in three parts. The -e flag selects encryption, -in names index.txt as the source and -out names lessons.bin as the destination. The password supplies the information OpenSSL uses to derive the AES key.</p>
+<p>Read the command in three parts. The -e flag selects encryption, -in names soundclip as the source and -out names sealedclip as the destination. The password supplies the information OpenSSL uses to derive the AES key.</p>
 
 <p>Check both the operation and the file names. A log entry can name the right operation while reversing the source and destination.</p>
 

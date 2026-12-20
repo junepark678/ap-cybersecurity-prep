@@ -84,7 +84,7 @@ Walk from the street to the desk and look for a missing check at each step.
 
 ### Worked example · Write a risk finding [coverage: LO-3.1.C, EK-3.1.C.1, EK-3.1.C.2, EK-3.1.C.3, EK-3.1.C.4, EK-3.1.C.5, EK-3.1.C.6]
 
-A vulnerability scanner automatically checks networks, devices and applications for known weaknesses. Its severity label gives you a starting point. To judge local risk, add who can reach the weakness, how much skill exploiting it takes and what anyone could gain or damage. Many network attacks take substantial expertise. A particular weakness may be easy to use, especially if the method is widely documented.
+Point a vulnerability scanner at a web application, a single laptop or a whole network, and it searches automatically for weaknesses that have already been documented. The severity label on each finding is where your judgment starts. To judge local risk, add who can reach the weakness, how much skill exploiting it takes and what anyone could gain or damage. Many network attacks take substantial expertise. A particular weakness may be easy to use, especially if the method is widely documented.
 
 Name the harm precisely. Reading a private loan notice breaks confidentiality. Altering its due date in transit breaks integrity. Preventing the desk from retrieving it affects availability. If a compromise spreads, apply the same questions to each newly reachable system.
 
@@ -137,12 +137,12 @@ A written policy is a **managerial control**. It sets the minimum protection the
 
 | Policy | Decision it governs | Example of an enforceable minimum |
 | --- | --- | --- |
-| Router | How the device directing traffic between networks is secured | Use an approved central server for administrator logins, remove local accounts, disable unused services such as Telnet and provide a firewall. |
-| Switch | Who may manage the device and connect to its ports | Require central administrator authentication, prohibit local accounts, enable port security and filter device addresses. |
-| Virtual private network (VPN) | Who may use a protected connection into the organization from elsewhere | Limit access to approved roles, require multifactor authentication and forbid split tunneling. |
-| Wireless | How people and devices join by radio and how data travels | Use EAP with the approved authentication server, require AES with a minimum key length and switch off beacon frames. |
+| Router | How the device directing traffic between networks is secured | Accept configuration changes only from the staff management network, record every change in a central log and keep the firmware on a supported release. |
+| Switch | Who may manage the device and connect to its ports | Shut down unused ports, assign each port to its intended segment and allow management only over encrypted sessions. |
+| Virtual private network (VPN) | Who may use a protected connection into the organization from elsewhere | Admit only laptops with current updates, end idle sessions after 15 minutes and remove a person's access on their last working day. |
+| Wireless | How people and devices join by radio and how data travels | Keep visitor traffic apart from staff devices, give each staff member an individual sign-in checked through EAP by the approved authentication server, and set radio power so the signal stays indoors. |
 
-A separate firewall can satisfy the router policy if it filters the required paths. Central authentication gives the organization one place to revoke a departing administrator's login. A forgotten account stored on the device could otherwise remain usable. Disabling a service removes a way into the device that staff have no business reason to keep.
+Each minimum closes a particular gap. The change log tells a reviewer who altered a router and when. A shut port stops a visitor from plugging a laptop into a spare wall jack. Ending VPN access on someone's last day, like individual wireless sign-ins, lets the library cut off one person without changing a secret that everyone else shares. Policies add other minimums of the same kind. One might forbid split tunneling on the VPN. Another might switch off a service nobody uses, such as Telnet, or send every administrator login to a central authentication server instead of local user accounts. Ask of each one which gap it closes.
 
 For remote work, separate **permission** from **proof of identity**. A library employee can successfully prove who they are and still have a role that lacks VPN access. A policy might specify a public/private key pair for authentication, or require evidence from multiple categories, such as a password and possession of an approved device. Two passwords supply the same kind of evidence.
 
@@ -322,7 +322,7 @@ A **stateless firewall** evaluates each packet independently. A packet can carry
 
 ### Put the firewall on the path [coverage: LO-3.4.C, EK-3.4.C.1, EK-3.4.C.2, EK-3.4.C.3]
 
-Draw a line from each sender to each destination. Mark every place a line enters or leaves a segment. The course calls for a dedicated firewall for each segment, configured for its own services and risks. Place a firewall at every point where traffic crosses between the internal network and the public internet. Trace both the request and the reply to check which rules apply in each direction.
+Draw a line from each sender to each destination. Mark every place a line enters or leaves a segment. The course calls for a dedicated firewall for each segment, configured for its own services and risks. Any link that carries the library's traffic out toward outside networks also needs a firewall on it. Trace both the request and the reply to check which rules apply in each direction.
 
 At the library, the visitors' boundary permits access to public resources. The staff boundary controls requests leaving the desks. The DMZ boundary admits public catalog requests while restricting access to the preview server. The loans boundary accepts only the required staff connections. A packet may need permission at more than one boundary. If the staff firewall allows a preview request and the DMZ firewall denies it, the request stops at the DMZ.
 
@@ -334,7 +334,7 @@ At the library, the visitors' boundary permits access to public resources. The s
 
 ### Read a rule from one side of the boundary [coverage: LO-3.4.B, EK-3.4.B.1, EK-3.4.B.2, EK-3.4.B.3]
 
-Administrators write an ordered set of rules called an access control list (ACL). First name the protected area. The same request is **outbound** as it leaves staff and **inbound** as it enters the DMZ. Now read each row across. All its conditions must fit. A failed condition sends you to the next row. At the first complete match, perform the action and stop.
+A firewall decides by working down a list of rules that administrators have put in order, its access control list (ACL). First name the protected area. The same request is **outbound** as it leaves staff and **inbound** as it enters the DMZ. Now read each row across. All its conditions must fit. A failed condition sends you to the next row. At the first complete match, perform the action and stop.
 
 Here is a simplified policy for the loans zone. Each row describes new connections. Assume a final rule denies all other new connections.
 
@@ -521,7 +521,7 @@ Speed matters because the team cannot respond to a warning until it arrives. So 
 - **Traffic volume** measures how much traffic passes. **Traffic consistency** describes how predictable network traffic is. **Sensitivity** concerns harm from exposure. **Criticality** measures dependence on an asset.
 - **Signature-based detection** looks for known patterns. An **indicator of compromise (IoC)** is a clue to intrusion. A **signature database** stores known indicators for matching.
 - **Anomaly-based detection** flags departures from a **baseline**, the normal pattern recorded on an **uncompromised system**, one free from unauthorized control. A **tolerance range** defines acceptable variation.
-- **Hybrid detection** combines signature matching with anomaly detection. A **novel attack** uses a previously unfamiliar approach.
+- **Hybrid detection** runs both kinds of check together, matching known signatures while also flagging departures from a baseline. A **novel attack** uses a previously unfamiliar approach.
 - **Cost** includes purchase and operation. A **budget** limits available spending. **Hardware** is the physical equipment a detector needs.
 - **Detection speed** describes how quickly activity is recognized. **Response time** measures the delay until action. **Investigation time** is the effort spent checking a case.
 - **Alert volume** counts warnings. A **false positive** flags a benign event. **Alert fatigue** reduces attention after too many warnings.

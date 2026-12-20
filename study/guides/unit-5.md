@@ -102,19 +102,27 @@ editor's file rights. Those rights determine which files could be read,
 changed or destroyed. A long submission alone tells you nothing about
 whether a write occurred.
 
-A browser uses HTTP GET to ask a server for a resource. Sometimes the server
-maps that request to a file. **Directory traversal** occurs when the chosen
-path escapes the directory the application is supposed to serve.
+When a page or picture is needed, the browser sends an HTTP GET request
+naming it. Some applications answer by reading a file from one folder on
+disk. In **directory traversal**, the name supplied in the request steers
+that read outside the folder the application was built to share.
 
-Trace this blocked image lookup from the lower left. A slash separates
-path components. Each parent marker (`..`) moves up one directory.
+The Pinecross catalog keeps book cover thumbnails in
+`/srv/catalog/static/covers/`. Its log shows a refused request for
+`../../../../opt/loans/loans.csv`. Begin at the blue box in the figure.
+Every slash ends one path component, and every `..` component climbs
+exactly one folder.
 
-![Starting at /var/www/images/, three parent steps reach /var/www, /var and the root directory. The remaining components lead to /etc/passwd.](../assets/unit-5/traversal-climb.svg)
+![From /srv/catalog/static/covers/, four parent steps pass /srv/catalog/static, /srv/catalog and /srv and reach the root directory. The remaining names lead down to /opt/loans/loans.csv.](../assets/unit-5/traversal-climb.svg)
 
-The first move already leaves the allowed folder. The final file can list
-local account names. Its name alone does not establish that passwords were
-exposed. Reject lookups that resolve outside the allowed folder, and limit
-what the web service itself can read.
+Count the climbs before you read the destination. The fourth `..` arrives
+at the root directory, and only then does `opt/loans/loans.csv` lead down
+to the patron loan records. Nothing after the first climb belongs to the
+covers folder. The log line shows an attempt. Whether any loan record left
+the server depends on the response. Two safeguards back each other up:
+resolve the requested path and refuse any result outside the covers
+folder, and run the catalog under an account that cannot open the loan
+records at all.
 
 ### Worked example · Write the risk entry [coverage: LO-5.1.C, EK-5.1.C.1, EK-5.1.C.2, EK-5.1.C.3, EK-5.1.C.4]
 
@@ -141,11 +149,13 @@ or regulated records with severe consequences can justify a high rating.
 An equally loose rule on little-used, easily replaced material may leave
 low risk. Record the facts behind each judgment.
 
-One course example may surprise you. The framework rates an executive's
-private memos on an open, unencrypted share **low risk**. Treat that as
-the rating supplied for that example. For a new case, find out what the
-memos reveal, who uses the share and what disclosure could cost. A memo
-listing protected witnesses could change the rating dramatically.
+Try the criteria on a fresh case. A share with no password and no
+encryption holds last season's event flyers, which already hang on the
+library noticeboard. Anyone could copy them, but a copy reveals nothing
+new, so **low risk** is defensible. Now add one file of speakers' home
+addresses to the same share. Exposure is exactly as likely as before, yet
+the harm is now serious, so the entry moves up. Rate what the share
+actually exposes, not its settings alone.
 
 **Key terms**
 
@@ -171,9 +181,11 @@ listing protected witnesses could change the rating dramatically.
 - **Hypertext transfer protocol (HTTP)** sets rules for web requests and
   responses. **HTTP GET** requests a resource.
 - **Directory traversal** lets a file request escape its permitted area.
-  In the traversal example, the relative path `../../../etc/passwd` starts in
-  the web application's image folder `/var/www/images/` and climbs three levels to the **root directory**,
-  the top of the tree, before naming an account file.
+  The **root directory** is the single folder at the top of a file system,
+  where every absolute path begins. In the catalog example, the request
+  `../../../../opt/loans/loans.csv` starts in the cover folder
+  `/srv/catalog/static/covers/` and needs four parent steps to reach the root
+  directory before it descends to the patron loan records.
 - Use **high risk** when the evidence shows serious harm is likely, taking account of the asset and its safeguards. Here it fits highly likely exposure of very sensitive data with
   serious consequences. Use **moderate risk** for meaningful but constrained
   exposure or harm. It can arise here when weak encryption or lax permissions
@@ -347,13 +359,18 @@ have different meanings and fall outside this exercise.
 
 ![In -rwxr-x--- the leading dash marks a regular file. The owner has 7, the group has 5 and others have 0.](../assets/unit-5/permission-string.svg)
 
-Read each row as a separate choice for a practice program.
+A numeric mode replaces all nine positions at once. Apply each row below
+on its own to a compiled practice program named `sorter`. Before you look
+at the last two columns, write the listing yourself.
 
-| Command | Result in a long listing | Who can change the file? |
-| --- | --- | --- |
-| `chmod 750 test` | `-rwxr-x---` | Owner alone |
-| `chmod 543 test` | `-r-xr---wx` | Only others. The owner gets the first triplet, even if the last grants more. |
-| `chmod 777 test` | `-rwxrwxrwx` | All three classes. This gives every user power to change the program. |
+| Command | Long listing | Who can run `sorter`? | Who can write to it? |
+| --- | --- | --- | --- |
+| `chmod 711 sorter` | `-rwx--x--x` | All three classes | The owner alone |
+| `chmod 770 sorter` | `-rwxrwx---` | The owner and group members | The owner and group members |
+| `chmod 466 sorter` | `-r--rw-rw-` | No one | Group members and others, but not the owner. The owner is held to the first triplet even when a later one grants more. |
+
+In the last row the owner can still run `chmod` to restore writing, because
+changing the mode is the owner's privilege rather than a write.
 
 Now inspect a separate copy of the cue card. The trailing plus in
 `ls -l` signals extra access information. Who else can read it?
@@ -398,39 +415,42 @@ stat -c %A cuecard
 -rw-r-----
 ```
 
-Numeric mode sets all three classes in one command. Symbolic mode changes
-selected bits. Use `u` for the owner, `g` for the group, `o` for others
-and `a` for all. Join the selector, sign and letters without spaces.
-Predict the result of adding read and execute to the owner and group of
-a practice program. Start at 640. Which existing right survives the plus?
+Symbolic mode edits only the bits you name and leaves the rest alone.
+Write three parts with no spaces between them. First come the classes:
+`u` (owner), `g` (group), `o` (others) or `a` (all). Then `+` grants or
+`-` revokes. Last come the letters `r`, `w` or `x`. Suppose a copy of
+`sorter` was left at 666, so anyone could overwrite it. Take writing away
+from everyone but the owner, then make the program runnable in two steps.
+Which digits does each command leave unchanged?
 
 ```sh runnable
-touch testfile
-chmod 640 testfile
-chmod ug+rx testfile
-stat -c %A testfile
-chmod a+r testfile
-stat -c %a testfile
-chmod a-x testfile
-stat -c %a testfile
+touch sorter
+chmod 666 sorter
+chmod go-w sorter
+stat -c %A sorter
+chmod u+x sorter
+stat -c %a sorter
+chmod a+x sorter
+stat -c %a sorter
 ```
 
 ```expected-output
--rwxr-x---
-754
-644
+-rw-r--r--
+744
+755
 ```
 
-The owner keeps write permission throughout. The first change gives 750,
-adding read for all changes only the last digit, and removing execute
-subtracts one from each of the first two digits.
+Removing `w` from the group and others turns 666 into 644 and leaves the
+owner's 6 alone. Granting `x` to the owner raises only the first digit.
+Granting it to all classes then adds 1 to the two digits that lacked it.
 
 **Key terms**
 
 - **Compliance** means meeting applicable obligations. **Data classification**
   assigns a handling category. **Data labeling** marks a record with its handling category.
 - **Data at rest** sit in storage. **Data in transit** travel between
-  endpoints. **Data in use** are being examined or processed.
+  endpoints. **Data in use** are values a running program currently holds
+  open to read, change or calculate with.
 - **Personally identifiable information (PII)** can single out a person.
   The **Privacy Act of 1974** addresses federal handling of personal records.
   The **Children’s Online Privacy Protection Act of 1998** protects children
@@ -585,21 +605,20 @@ invented data.
 Trace the course notation on paper. Which file connects the two lines?
 
 ```text
-openssl enc -aes-128-cbc -e -in test -k password -out test-locked
-openssl enc -aes-128-cbc -d -in test-locked -k password -out text
+openssl enc -aes-128-cbc -e -in soundclip -k PracticeOnly5 -out sealedclip
+openssl enc -aes-128-cbc -d -in sealedclip -k PracticeOnly5 -out checkclip
 ```
 
-The encrypted output `test-locked` becomes the input for decryption. The
-recovered file is called `text`, so the original `test` remains available.
-Here `-k password` supplies a dummy password. OpenSSL may warn about the
-legacy method used to derive a key. Changing the password flag alone
-leaves that method unchanged. The practice commands below select a
-different derivation with `-pbkdf2` in both directions.
+The first line writes `sealedclip`, and the second line reads it back.
+Recovery goes to a third name, `checkclip`, so `soundclip` is still there
+to compare against. `-k PracticeOnly5` passes a throwaway password. OpenSSL
+may warn that this form derives the key in an outdated way, and spelling
+the password differently would not change that.
 
-Read the two middle lines aloud. The first takes `soundclip` as
-input and writes `sealedclip`. The second reads that output and writes a
-new file named `checkclip`. Naming the recovered file separately keeps
-the original available for comparison.
+The practice run below keeps the same three file names and the same
+password. It writes the password as `-pass pass:PracticeOnly5` and adds
+`-pbkdf2` in both directions to choose a newer derivation. Its first line
+makes the sample recording.
 
 ```sh runnable
 openssl rand -out soundclip 48
@@ -655,7 +674,8 @@ question of unauthorized modification to a separate integrity check.
   result of encryption. **Encryption** turns plaintext into ciphertext and **decryption** restores the plaintext.
 - An **encryption algorithm** gives the procedure for turning plaintext into ciphertext. A **key** is a value that controls how a cryptographic algorithm transforms data. The **keyspace** contains the possible keys at the
   chosen size.
-- **Symmetric encryption** uses the same secret key to encrypt and decrypt.
+- With **symmetric encryption**, one secret key shared by both sides locks
+  the data and later unlocks it.
   **Asymmetric encryption** uses a related key pair.
 - A **block cipher** transforms fixed-width groups. A **stream cipher**
   processes a succession of small units.
@@ -759,9 +779,10 @@ exponent as “n minus one.” The worst case takes the entire list.
 Four extra bits multiply the count by 2 × 2 × 2 × 2 = 16. The table uses
 tiny numbers to show the calculation. They would make poor real keys.
 At twice the checking speed, the same amount of work would take half as
-long. Faster hardware is one reason recommendations for both symmetric
-and asymmetric key sizes change over time. Longer keys can increase work
-for authorized encryption and decryption too.
+long. As machines speed up, published minimum key sizes are raised from
+time to time, for shared-key ciphers such as AES and for key-pair systems
+such as RSA alike. Longer keys can increase work for authorized encryption
+and decryption too.
 
 **Common confusion.** Compare bit counts within one algorithm. AES-256
 offers a larger keyspace than AES-128. Within RSA, 4,096-bit keys generally
@@ -790,15 +811,15 @@ First trace the course commands on paper. Think of the first, second
 and fourth lines as Mira's work and the third as the speaker's.
 
 ```text
-openssl genrsa -out rsa.pem 2048
-openssl rsa -pubout -in rsa.pem -outform PEM -out public.pem
-openssl pkeyutl -encrypt -pubin -inkey public.pem -in test -out test-locked
-openssl pkeyutl -decrypt -inkey rsa.pem -in test-locked -out test
+openssl genrsa -out deskpair.pem 2048
+openssl rsa -pubout -in deskpair.pem -outform PEM -out deskshare.pem
+openssl pkeyutl -encrypt -pubin -inkey deskshare.pem -in pickup -out wrapped
+openssl pkeyutl -decrypt -inkey deskpair.pem -in wrapped -out unwrapped
 ```
 
-The export asks for PEM explicitly. The practice run uses that default
-and gives the recovered file its own name. In a single folder, using
-`-out test` on the last line above would overwrite the original.
+Mira keeps `deskpair.pem` and hands out `deskshare.pem`. The practice run
+repeats the same four steps with the same names minus the `.pem` endings.
+It also leaves out `-outform PEM`, because PEM is already the default.
 
 ```sh runnable
 openssl rand -out pickup 12
