@@ -397,7 +397,20 @@ All three rounds name the same five exam hashes as section 3.2. The ledger lists
 - **`rc-2` sweep.** Re-run at `04f081f0`, the parent of the `rc-2` candidate, on the five `rc-2` hashes. The candidate `ffd41855` changes only one container test (#334), so the app, the exams and their hashes are the same. The sweep ran locally in Podman with the network off. It passed 1,610 of 1,610 rows on the first run: 322 of 322 per exam in each engine, five sittings per engine matching their scripted scores, and the visible choices of all 600 question rows per engine equal to the compiled package. Visual inspection found no defects; it covered every changed item at both viewports in both engines ([#104 sweep comment](https://github.com/junepark678/ap-cybersecurity-prep/issues/104#issuecomment-7885183958)). This meets the "passed the sweep" condition of #318, #319, #320 and #104 for every changed item.
 - **Other `rc-2` reruns found.** Generated drills and their worksheets were regenerated for #321. Astra confirmed all 40 worksheet and answer files match a fresh regeneration byte for byte ([L86](https://github.com/junepark678/ap-cybersecurity-prep/blob/a065e9ed1fee240c9d49707c9c7f79b724c4c985/audits/questions/astra-rc2.md#L86)).
 
-<!-- ORCH: rc-2 candidate -->
+### 3.5 The `rc-2` candidate
+
+- **First attempt, at `04f081f0`, stopped.** Six of the eight runs passed. `pdf` and `release` failed on one test, which still expected the swap-pair symbol that #324 (#321) had removed from the rule-swap drills. That test runs only in the print container, so the ordinary checks never ran it. No product file changed, no record was written and nothing was tagged. PR [#334](https://github.com/junepark678/ap-cybersecurity-prep/pull/334) fixed the test alone. It now checks each rule-swap PDF for its 12 row moves and no swap pairs.
+- **Candidate.** Tag `rc-2` (annotated) is at `ffd41855178f283d0d18d54303385d3edbce241e`, which is `main` after #334. The record is `release/CANDIDATE.md` in `26e2ea2f7c7d89408073b1c857013eed8c0460c2`, and all eight runs repeated at that commit.
+- **Bundle and AppImage.**
+  - `release.zip`: 163,982,504 bytes, SHA-256 `4057c24b118c73ec92395d199d654bce3549f2f3530a94f7c869b2437a3d4666`.
+  - `Practice_Exam-release-x86_64.AppImage`: SHA-256 `1ae236a7686abb4e63dbdc2504e7655121235218593c9d16a8a2f26f0ea77d0d`. It was rebuilt from a wiped cache. It differs from `rc-1`'s and is byte-identical to the one the first attempt built.
+  - Exam hashes in the record: the five in section 3.2.
+- **Checks, run by the orchestrator at the candidate commit.**
+  - `apcy release candidate --check`, with and without `--bundle` and `--appimage`: `Verified release/CANDIDATE.md`.
+  - `apcy release check release.zip --proofs … --final`: `Verified 191 ZIP members, 190 manifest entries, 5 exam hashes, 35 exam PDFs, 136 study PDFs, 1 combined key, 18 desktop files`.
+  - The no-Python scan inside it: 191 members, 172 PDFs, 0 attachments, 3,937 decoded streams. `apcy council check`: ok (6 ledgers).
+- **Statuses.** Local verification published `verified-content` and `verified-guard` on the candidate commit before `main` moved to it.
+- **What `main` has after the candidate.** Only record paths: `release/CANDIDATE.md`, `reviews/` and `audits/`. #332 lets `apcy release candidate --check` accept later changes under `audits/`, since the read-only audits land after the candidate by design.
 
 ## 4. Environments and what was not verified
 
@@ -418,9 +431,36 @@ From `release/CANDIDATE.md` (record commit `64e7c1ab`). All runs were local. Lin
 
 The `rc-1` release sweep (1,610 of 1,610 rows) and the native launch-and-list check (318 of 318, #96) are in the [#98 closing comment](https://github.com/junepark678/ap-cybersecurity-prep/issues/98#issuecomment-7878489523). The bundle is `release.zip` (163,953,179 bytes) and the AppImage is `Practice_Exam-release-x86_64.AppImage`. Their SHA-256 values are in the record and in the tracker comment.
 
-<!-- ORCH: rc-2 environments -->
+### 4.2 `rc-2` environments
 
-### 4.2 What the audits could not do or did not verify
+From `release/CANDIDATE.md` in `26e2ea2f`. All runs were local, on one Linux x86_64 machine, at `ffd41855`. Hosted GitHub Actions jobs on this account stop before their first step because of a billing block, as ruled on #69.
+
+Tool versions match `rc-1`: Python 3.12.13 on the host and 3.12.16 in the print image, uv 0.11.29, Node 26.15.0, pnpm 12.29.0, Rust 1.100.1 and Playwright 1.66.0. The container images, by digest, are the same as `rc-1`'s: the TeX image `eedff7d4…`, the app image `18600ad7…`, the e2e image `cc16c5a2…`, the Alpine build `93099369…` and the five host images.
+
+| Run | What it ran | Counts in the record |
+|---|---|---|
+| content | `tools/verify_local.py --job content`, then the dupes job | pytest 5,051 passed, 29 skipped, 0 failed; ruff 0 errors; 22 gate commands; dupes 385 items and 70 FRQ parts, 0 failing, 0 leak candidates |
+| guard | `tools/verify_local.py --job guard` | 1 passed, 0 failed |
+| app | `app.yml` steps in a container | vitest 1,561 passed in 64 files; node tests 15 passed; 6 parallel checks; 5 release exams rendered |
+| app-e2e | Playwright, all projects | Chromium over HTTP 609 passed, 5 skipped; WebKit over HTTP 609 passed, 5 skipped; Chromium over `file` 8 passed; 0 failed, 0 flaky; 311 of 314 requirements asserted |
+| pdf (all) | Container TeX build and qualification | 199 PDFs rendered, 0 failed, 918 page images; `test_pdf` 55 and `test_study_pdf` 9 passed |
+| release | Release build and check in fixture and final modes | Final: 191 ZIP members, 190 manifest entries, 35 exam PDFs, 136 study PDFs, 1 combined key, 18 desktop files, 5 exam hashes |
+| desktop-smoke | `tools/desktop-linux.sh smoke` on the Fedora 45 host image | 46 checks passed, 0 failed |
+| desktop-bundle | Alpine AppImage build, the Linux launch matrix and the evidence intake | 14 of 14 matrix runs passed (318 checks, the Plasma host included); 9 relocation checks; 41 Rust tests |
+
+Each product and where it was verified:
+- **Content and study material:** content, guard and pdf runs.
+- **The web app:** app and app-e2e in Chromium and WebKit, plus the `rc-2` sweep ([comment](https://github.com/junepark678/ap-cybersecurity-prep/issues/104#issuecomment-7885183958)).
+- **The desktop AppImage:** the launch matrix on Fedora 45 (plain and Plasma), Debian 12, Ubuntu 22.04 and Alpine 3.25 host images, and the smoke run.
+- **The release bundle:** the release run and the orchestrator's `release check`.
+
+**Not verified at `rc-2`:**
+- Windows and macOS. They are out of scope, because the owner limited the release to Linux AppImages.
+- Any hosted CI run, because of the billing block.
+- Three UI requirements the e2e run does not assert, as at `rc-1`: UI-DLG-13, UI-MORE-10 and UI-FOCUS-02. Decisions DEC-25 and DEC-15 replace or omit the first two. The third, the dimmed focus-ring colour, stays unverified, as recorded for #99 in the tracker's decisions log.
+- No physical display, keyboard or screen reader. The desktop checks ran in containers with a virtual display.
+
+### 4.3 What the audits could not do or did not verify
 
 **#100 code.**
 - Fable `rc-1`: icon libraries that the clones install were not available, so our icons were compared with the clones' own files only; font glyph outlines were not compared (no WOFF2 decoder); the web assets inside the built binary were not unpacked (sources were compared); how the PNG-helper match arose cannot be told from the text; 9,429 matched runs were not each read singly; one reference's folder of PDF files was hashed and not opened; clone histories were not available; screens belong to #101 ([L740](https://github.com/junepark678/ap-cybersecurity-prep/blob/a065e9ed1fee240c9d49707c9c7f79b724c4c985/audits/code/fable-rc1.md#L740), [L2342](https://github.com/junepark678/ap-cybersecurity-prep/blob/a065e9ed1fee240c9d49707c9c7f79b724c4c985/audits/code/fable-rc1.md#L2342)).
@@ -442,11 +482,11 @@ The `rc-1` release sweep (1,610 of 1,610 rows) and the native launch-and-list ch
 - Astra `rc-1`: OCR was a second reading and can miss details ([L28](https://github.com/junepark678/ap-cybersecurity-prep/blob/a065e9ed1fee240c9d49707c9c7f79b724c4c985/audits/questions/astra-rc1.md#L28)); no build or execution of either artifact.
 - `rc-2`: 42 of the 240 regenerated problems were read in full and the rest were classed from the generators and measurements; no rendered PDF was scanned; unchanged material was not re-audited ([L270](https://github.com/junepark678/ap-cybersecurity-prep/blob/a065e9ed1fee240c9d49707c9c7f79b724c4c985/audits/questions/fable-rc2.md#L270)).
 
-**Not verified by any source I read.** A sweep on the `rc-2` hashes (section 3.4); Fable's #331 re-check; the `rc-2` candidate bundle, its checks and its environments (the two placeholders).
+**What the audits did not cover.** The audits compared the product with the references. They did not judge technical accuracy, which the council gates and the clean-room reviews cover. They also did not re-open material unchanged since their audit commit. Section 4.2 lists what was not verified in the product runs.
 
 ## 5. Repository state
 
-Checked at `a065e9ed1fee240c9d49707c9c7f79b724c4c985`:
+Checked at `a065e9ed1fee240c9d49707c9c7f79b724c4c985`, and again by the orchestrator after `rc-2` was tagged, with the same results:
 
 - `gh repo view --json visibility,licenseInfo` returned `{"licenseInfo":null,"visibility":"PRIVATE"}`. The repository is private and GitHub detects no licence.
 - `git ls-files | grep -i -E '^(LICEN[CS]E|COPYING)'` printed nothing and exited with status 1. No tracked path begins with LICENSE, LICENCE or COPYING.
