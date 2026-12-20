@@ -256,3 +256,70 @@ def test_included_choice_prompts_keep_options_without_response_controls():
                if node["t"] == "RawInline" and node["c"][1].startswith(r"\choice")]
     assert choices == [r"\choice{A}", r"\choice{B}", r"\choice{C}", r"\choice{D}"] * 9
     assert r"\planresponse" not in [part["c"][1] for part in included if part["t"] == "RawInline"]
+
+
+def test_print_production_inventory(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from print_productions import productions
+
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    doc = PlanDocument("Practice", "Production inventory", "Canonical math")
+    for name, tex in productions().items():
+        doc.paragraph(name + ":")
+        doc.line(formula(tex, display=True))
+    typeset("productions", doc, work, tmp_path, "a4", version)
+    report = Report()
+    inspect(tmp_path / "productions.pdf", "a4", doc, report)
+    assert not report.failures, report.json()
+    assert "Missing character" not in (tmp_path / "productions.log").read_text()
+
+
+def test_long_grouped_productions_have_no_breaks():
+    from print_productions import unbreakable
+
+    for tex in unbreakable().values():
+        rendered = formula(tex, display=True)
+        assert r"\formulaatom" not in rendered[-1]["c"][1], tex
+
+
+def test_nested_heading_productions():
+    from apcy.pdf.study import destination
+
+    source = Path("proof.md")
+    for heading, expected in [
+        (r"Comparing **\(x^2\)**", "Comparing x^2"),
+        (r"Comparing **\(x^2\)** and \(x^3\)", "Comparing x^2 and x^3"),
+    ]:
+        study = StudyDocument("proof", (source,), {source: "proof"})
+        study.append(source, "# " + heading)
+        assert study.titles[destination(source)] == expected
+        assert any(part["t"] in {"Math", "Strong"} for part in study.inlines)
+    with pytest.raises(ValueError, match="math.unsupported"):
+        StudyDocument("proof", (source,), {source: "proof"}).append(
+            source, r"# Comparing **\(\color{red}{x}\)**"
+        )
+
+
+def test_uncovered_text_glyph_refuses_print():
+    with pytest.raises(ValueError, match=r"U\+901F"):
+        formula(r"\text{速度}")
+
+
+def test_check_rejects_changed_pandoc_projection(tmp_path, monkeypatch):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    import apcy.pdf as pdf
+
+    def altered(doc, slots, denominators):
+        worksheet(doc, slots, {**denominators, "m2": 4})
+
+    source = ROOT / "exams/fixtures/fx-math"
+    proof = tmp_path / "projection"
+    worksheet = pdf.plan._worksheet
+    with monkeypatch.context() as patch:
+        patch.setattr(pdf.plan, "_worksheet", altered)
+        assert pdf.render(source, proof, "a4", check=False) == 0
+    assert pdf.render(source, proof, "a4", check=True) == 1
