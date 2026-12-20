@@ -14,7 +14,7 @@ The design, in the order it runs:
    lock different inodes).
 3. **Every form directory is opened by handle, without following a link,** before anything is read
    or staged. A symbolic link, a non-directory or an unreadable directory is refused. The root, the
-   five directories and the existing destination files must have five distinct
+   five directories and the existing destination files must have distinct
    ``(st_dev, st_ino)`` identities, which catches hard-linked or bind-mounted aliases that a link
    check cannot see.
 4. **Snapshots.** Each destination is read once under the lock, through its directory handle. The
@@ -197,8 +197,8 @@ def _aliases(found: dict[tuple[int, int], list[str]], errors: list[str]) -> None
 def plan_freeze(session: Session, root: Path, date: str, reviewer_model: str, report: str) -> Plan:
     """The complete text of every freeze file, or every reason it cannot be made. Writes nothing.
 
-    Every form directory is opened, and the five destinations are shown to be five distinct things,
-    before any file is read.
+    Every form directory is opened, and the review root, the directories and the destination
+    files are shown to be distinct things, before any file is read.
     """
     plan = Plan()
     seen: dict[tuple[int, int], list[str]] = {}
@@ -374,10 +374,17 @@ def publish(session: Session, plan: Plan) -> None:
         problems = _restore(session, plan, replaced, staging)
         problems += [f"could not remove {entry}" for entry in staging.clean()]
         for name in reversed(created):
+            # Created and opened are two facts: a directory whose open failed has no handle, and
+            # is removed all the same. One failing step never skips the others.
+            descriptor = session.forms.pop(name, None)
+            if descriptor is not None:
+                try:
+                    os.close(descriptor)
+                except OSError as inner:
+                    problems.append(f"could not close the directory {name}: {inner}")
             try:
-                os.close(session.forms.pop(name))
                 os.rmdir(name, dir_fd=session.root)
-            except (KeyError, OSError) as inner:
+            except OSError as inner:
                 problems.append(f"could not remove the directory {name}: {inner}")
         tail = "; ".join(problems) if problems else "every file restored"
         raise FreezeError(f"cannot write: {error}; {tail}") from error

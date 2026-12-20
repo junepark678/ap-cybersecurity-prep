@@ -328,7 +328,7 @@ one-line field).
 The writer (`tools/apcy/sat_freeze.py`) opens the review directory once (a symbolic link in its
 place is refused) and does every later step relative to that handle. Each form directory is opened
 the same way, a link or non-directory is refused, and the review directory, the five form
-directories and any existing destination files must be five distinct `(st_dev, st_ino)` identities,
+directories and any existing destination files must have distinct `(st_dev, st_ino)` identities,
 so aliased directories or hard-linked files cannot publish fewer distinct files than they report.
 It takes one exclusive, non-blocking lock on `reviews/sat/.freeze.lock` for the whole operation. A second freeze does not wait: it fails at once
 and writes nothing, so two runs can never interleave their replacements and leave four of five

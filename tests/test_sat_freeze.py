@@ -681,3 +681,73 @@ def test_a_failed_first_freeze_removes_the_directories_it_created(
     monkeypatch.setattr(os, "replace", real)
     assert status == 1 and "every file restored" in err
     assert tree(reviews) == []
+
+
+# R13: every directory this run created is removed, whether or not its handle was ever opened
+
+
+@needs_user
+def test_a_directory_that_cannot_be_opened_after_creation_is_still_removed(
+    forms, tmp_path, capsys
+) -> None:
+    reviews = tmp_path / "r"
+    reviews.mkdir()
+    before = os.umask(0o777)  # new directories get mode 000: opening them fails
+    try:
+        status, _, err = freeze(capsys, forms, reviews)
+    finally:
+        os.umask(before)
+        for lock in reviews.glob(".freeze.lock"):
+            lock.chmod(0o644)
+    assert status == 1 and "sat-1" in err
+    no_traceback(err)
+    assert tree(reviews) == []
+    assert [p.name for p in reviews.iterdir()] == [".freeze.lock"]
+    assert freeze(capsys, forms, reviews)[0] == 0
+
+
+def test_an_open_failure_right_after_creating_a_directory_removes_every_new_directory(
+    forms, tmp_path, capsys, monkeypatch
+) -> None:
+    from apcy import sat_freeze
+
+    reviews = tmp_path / "r"
+    real = sat_freeze.open_form
+
+    def flaky(session, name):
+        if name == "sat-2" and os.path.lexists(session.reviews / name):
+            raise OSError(5, "Input/output error")
+        return real(session, name)
+
+    monkeypatch.setattr(sat_freeze, "open_form", flaky)
+    status, _, err = freeze(capsys, forms, reviews)
+    monkeypatch.setattr(sat_freeze, "open_form", real)
+    assert status == 1 and "Input/output error" in err and "every file restored" in err
+    no_traceback(err)
+    assert [p.name for p in reviews.iterdir()] == [".freeze.lock"]
+    assert freeze(capsys, forms, reviews)[0] == 0
+
+
+def test_a_failing_directory_removal_does_not_skip_the_others(
+    forms, tmp_path, capsys, monkeypatch
+) -> None:
+    reviews = tmp_path / "r"
+    real, calls = os.rmdir, []
+
+    def flaky_rmdir(path, *args, **kwargs):
+        calls.append(path)
+        if path == "sat-1":
+            raise OSError(16, "Device or resource busy")
+        return real(path, *args, **kwargs)
+
+    def fail_replace(*args, **kwargs):
+        raise OSError(5, "Input/output error")
+
+    monkeypatch.setattr(os, "rmdir", flaky_rmdir)
+    monkeypatch.setattr(os, "replace", fail_replace)
+    status, _, err = freeze(capsys, forms, reviews)
+    monkeypatch.undo()
+    assert status == 1 and "could not remove the directory sat-1" in err
+    no_traceback(err)
+    assert sorted(calls) == FORMS, "each created directory was tried"
+    assert sorted(p.name for p in reviews.iterdir() if p.is_dir()) == ["sat-1"]
