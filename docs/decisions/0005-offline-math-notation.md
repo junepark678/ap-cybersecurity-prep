@@ -20,7 +20,7 @@ script from the network, and works from `file://` and from the AppImage's WebKit
 **Ruling.** Use the engine's MathML Core layout. `app/src/content/math.ts` parses the subset into a small tree, and
 `app/src/render/math.ts` turns that tree into `<math>` elements with Preact's `h`. A token's text is always a child
 string, and every attribute value is one of that file's constants. So no content string can become markup, a style or
-an event handler. The renderer adds 30,499 bytes of minified JavaScript and 2,297 bytes of CSS. This was measured with
+an event handler. The renderer adds 30,528 bytes of minified JavaScript and 2,932 bytes of CSS. This was measured with
 esbuild at the release targets, counting only the new files' bytes in the output. Of that JavaScript, the parser is
 12,325 bytes. It is already in `app.js`, because the versioned loader checks formulas. The rest arrives when a screen
 draws v2 content.
