@@ -146,7 +146,10 @@ def test_all_printed_pages_have_matching_proofs(proofs):
                     assert entry in printed, (pdf.name, entry)
                     printed = printed.split(entry, 1)[1]
         if name.startswith("rule-swap-"):
-            assert output.count("↔".encode()) == 48
+            # Each problem states one row move; the old swap pairs are gone (#321).
+            assert "↔".encode() not in output
+            moves = re.findall(rb"Move\s+rule\s+\d+\s+immediately\s+before\s+rule\s+\d+\.", output)
+            assert len(moves) == 12, pdf.name
         for number, page in enumerate(pages, 1):
             expected.append(
                 {"document": pdf.name, "page": number, "sha256": hashlib.sha256(page).hexdigest()}
