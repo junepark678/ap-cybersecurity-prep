@@ -128,7 +128,7 @@ def _booklet(doc: PlanDocument, module: Record, questions: dict, items: list[Rec
         for letter, option in zip(string.ascii_uppercase, item.get("options", [])):
             doc.line(rf"\choice{{{letter}}}", runs(option), r"\par")
         if paper:
-            doc.line(r"\response")
+            doc.line(r"\planresponse")
         else:
             doc.line(r"\par\end{unit}")
     for mid in module["includes"]:

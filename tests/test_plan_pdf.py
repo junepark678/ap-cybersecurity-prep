@@ -100,3 +100,34 @@ def test_entire_notation_corpus_prints(tmp_path):
     report = Report()
     inspect(tmp_path / "all-notation.pdf", "a4", doc, report)
     assert not report.failures, report.json()
+
+
+def test_long_prompt_keeps_eight_response_rules(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    manifest, assets = package_from_plan(ROOT / "exams/fixtures/fx-math")
+    assets["questions"]["m2"]["items"][0]["stem"] = [
+        {"type": "paragraph", "text": "Explain the next step."}
+    ] * 39
+    doc = documents(manifest, assets)["booklet-m2"]
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    typeset("response", doc, work, tmp_path, "a4", version)
+    pdf = tmp_path / "response.pdf"
+    body = subprocess.check_output(["pdftotext", pdf, "-"], text=True)
+    pages = [page for page, words in enumerate(body.split("\f"), 1) if "RESPONSE" in words]
+    assert len(pages) == 1
+    raster = subprocess.check_output(
+        ["pdftoppm", "-gray", "-r", "144", "-f", str(pages[0]), "-singlefile", pdf]
+    )
+    _, size, _, pixels = raster.split(b"\n", 3)
+    width, height = map(int, size.split())
+    center = width // 3
+    assert sum(
+        max(pixels[y * width + center : y * width + center * 2]) < 245
+        for y in range(height // 6, height * 9 // 10)
+    ) >= 8

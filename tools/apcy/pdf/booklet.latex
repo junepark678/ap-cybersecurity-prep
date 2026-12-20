@@ -106,6 +106,10 @@ $if(planmath)$
 \usepackage{amsmath,unicode-math}
 \setcounter{MaxMatrixCols}{20}
 \setmathfont{latinmodern-math.otf}[Path={}]
+\newcommand{\planresponse}{%
+  \par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<216pt\newpage\fi
+  \response}
 \newsavebox{\formulabox}
 \newcommand{\printformula}[1]{%
   \par\smallskip\sbox{\formulabox}{#1}%
