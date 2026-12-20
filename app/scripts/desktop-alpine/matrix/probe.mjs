@@ -255,7 +255,7 @@ async function userLaunch() {
     await waitFor('a painted page', () => {
       image = display.shot();
       painted = stats(crop(image, window));
-      // The empty release catalogue is two lines of text; the fixtures fill the page.
+      // A release can have a sparse Home screen. The WebDriver phase checks its exact contents.
       return env.CONTENT === 'release' ? painted.colours > 8 && painted.foreground > 0.003 : painted.colours > 50 && painted.foreground > 0.02;
     }, 60_000, 150);
     result.timings.paintedMs = now() - started;
@@ -358,17 +358,14 @@ async function firstSession(client) {
   check('page: secure context', page.secure === true);
   check('page: document title is Practice Exam', page.title === TITLE, page.title);
   if (env.CONTENT === 'release') {
-    if (env.EXPECTED_RELEASE) {
+    try {
+      if (!env.EXPECTED_RELEASE) throw new Error('missing EXPECTED_RELEASE for the release launch');
       const { verifyWindow } = await import('/source/app/scripts/desktop-ci/release.mjs');
       const { expected } = JSON.parse(readFileSync(env.EXPECTED_RELEASE, 'utf8'));
-      try {
-        await verifyWindow(client, 'appimage', OUT, expected);
-        check('page: the packaged release catalogue and rendered content match', true);
-      } catch (error) {
-        check('page: the packaged release catalogue and rendered content match', false, error.message);
-      }
-    } else {
-      check('page: the empty release catalogue is reported', /Available practice exams/.test(page.text) && /could not be loaded/.test(page.text) && !/Fixture exam/.test(page.text), page.text.slice(0, 200));
+      await verifyWindow(client, 'appimage', OUT, expected);
+      check('page: the packaged release catalogue and rendered content match', true);
+    } catch (error) {
+      check('page: the packaged release catalogue and rendered content match', false, error.message);
     }
   } else {
     check('page: both fixture exams are listed', /Fixture exam, mini/.test(page.text) && /Fixture exam, full/.test(page.text));
