@@ -1,0 +1,7 @@
+# A symbolic feature projected onto a no-calculator question.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].calculator", value: {class: none, ops: [], features: [symbolic]}}
+expect:
+  - {rule: "slot match (calculator features)", where: "bc-1-mcq-a-q01"}

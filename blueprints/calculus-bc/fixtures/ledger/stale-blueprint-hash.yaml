@@ -1,0 +1,6 @@
+# The blueprint changed after the ledger was written.
+base: ledger
+edits:
+  - {op: set, path: "blueprint_sha256", value: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+expect:
+  - {rule: "ledger blueprint hash", where: "bc-1 blueprint_sha256"}

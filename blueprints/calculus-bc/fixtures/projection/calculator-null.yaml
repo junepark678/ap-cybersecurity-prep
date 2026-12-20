@@ -1,0 +1,7 @@
+# A null calculator.
+base: projection
+commands: [conform, keys]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].calculator", value: null}
+expect:
+  - {rule: "projection", where: "projection items[0](bc-1-mcq-a-q01).calculator"}

@@ -1,0 +1,6 @@
+# No symbolic algebra (tracker #336).
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=30].calculator.ops", value: [cas-derivative]}
+expect:
+  - {rule: "calculator support", where: "bc-1 slot 30"}

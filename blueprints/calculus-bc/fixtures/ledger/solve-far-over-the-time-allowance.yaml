@@ -1,0 +1,6 @@
+# A 99,999-second solve is a time finding; a clear time screen does not cover it.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-a-q01].solves[0].seconds", value: 99999}
+expect:
+  - {rule: "ledger time", where: "bc-1 bc-1-mcq-a-q01 solve 1"}

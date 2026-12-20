@@ -1,0 +1,213 @@
+# A synthetic projection of seven bc-1 questions: the planning fields of each question and, for
+# multiple choice, four placeholder options and the key. There is no drafted content here; it
+# exercises `apcy blueprint bc conform` and `apcy blueprint bc keys` and is the base the cases in
+# ../projection start from.
+schema_version: 1
+revision: bc-2027-r1
+program: calculus-bc
+edition: may-2027
+form: bc-1
+items:
+- id: bc-1-mcq-a-q01
+  number: 1
+  module: mcq-a
+  unit: 2
+  strand: u2-product-quotient
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: easy
+  option_order: free
+  key: D
+  options:
+  - {id: A, text: Synthetic option A}
+  - {id: B, text: Synthetic option B}
+  - {id: C, text: Synthetic option C}
+  - {id: D, text: Synthetic option D}
+- id: bc-1-mcq-a-q06
+  number: 6
+  module: mcq-a
+  unit: 3
+  strand: u3-chain
+  skill_group: 2.A-2.B
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  option_order: natural-numeric
+  key: C
+  options:
+  - {id: A, text: '-2'}
+  - {id: B, text: '0'}
+  - {id: C, text: 3/2}
+  - {id: D, text: '7'}
+- id: bc-1-mcq-a-q22
+  number: 22
+  module: mcq-a
+  unit: 7
+  strand: u7-separable
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: applied
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  option_order: free
+  key: A
+  options:
+  - {id: A, text: Synthetic option A}
+  - {id: B, text: Synthetic option B}
+  - {id: C, text: Synthetic option C}
+  - {id: D, text: Synthetic option D}
+- id: bc-1-mcq-b-q01
+  number: 30
+  module: mcq-b
+  unit: 2
+  strand: u2-average-vs-instant
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: active
+    ops: [derivative]
+  answer_form: decimal-3
+  check: numeric
+  difficulty: easy
+  option_order: natural-numeric
+  key: A
+  options:
+  - {id: A, text: '0.125'}
+  - {id: B, text: '0.5'}
+  - {id: C, text: '1.25'}
+  - {id: D, text: '3.75'}
+- id: bc-1-mcq-b-q08
+  number: 37
+  module: mcq-b
+  unit: 7
+  strand: u7-logistic
+  skill_group: 2.A-2.B
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: applied
+  calculator:
+    class: neutral
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  option_order: natural-numeric
+  key: A
+  options:
+  - {id: A, text: '1'}
+  - {id: B, text: '2'}
+  - {id: C, text: '4'}
+  - {id: D, text: '8'}
+- id: bc-1-frq-a-q01
+  number: 1
+  module: frq-a
+  scope: ab-common
+  theme: accumulation
+  setting: applied
+  parts:
+  - part: a
+    strand: u8-net-change
+    calculator:
+      class: active
+      ops: [integral]
+    answer_form: decimal-3
+    check: numeric
+    points:
+    - {id: a1, skill_group: 1.C-1.D}
+    - {id: a2, skill_group: 4.A-4.E}
+  - part: b
+    strand: u4-rate-meaning
+    calculator:
+      class: active
+      ops: [evaluate]
+    answer_form: statement
+    check: numeric
+    points:
+    - {id: b1, skill_group: 2.A-2.B}
+    - {id: b2, skill_group: 3.E-3.G}
+  - part: c
+    strand: u5-evt-critical
+    calculator:
+      class: active
+      ops: [root, integral]
+    answer_form: decimal-3
+    check: numeric
+    points:
+    - {id: c1, skill_group: 1.C-1.D}
+    - {id: c2, skill_group: 1.E-1.F}
+    - {id: c3, skill_group: 3.B-3.D}
+  - part: d
+    strand: u2-average-vs-instant
+    calculator:
+      class: active
+      ops: [evaluate]
+    answer_form: decimal-3
+    check: numeric
+    points:
+    - {id: d1, skill_group: 3.E-3.G}
+    - {id: d2, skill_group: 4.A-4.E}
+- id: bc-1-frq-b-q04
+  number: 6
+  module: frq-b
+  scope: bc
+  theme: series
+  setting: none
+  parts:
+  - part: a
+    strand: u10-series-operations
+    calculator:
+      class: none
+      ops: []
+    answer_form: expression
+    check: structural
+    points:
+    - {id: a1, skill_group: 2.C-2.E}
+    - {id: a2, skill_group: 1.E-1.F}
+    - {id: a3, skill_group: 4.A-4.E}
+  - part: b
+    strand: u10-interval
+    calculator:
+      class: none
+      ops: []
+    answer_form: interval
+    check: exact
+    points:
+    - {id: b1, skill_group: 3.B-3.D}
+    - {id: b2, skill_group: 3.B-3.D}
+    - {id: b3, skill_group: 3.B-3.D}
+  - part: c
+    strand: u10-alt-error
+    calculator:
+      class: none
+      ops: []
+    answer_form: exact-number
+    check: exact
+    points:
+    - {id: c1, skill_group: 1.E-1.F}
+    - {id: c2, skill_group: 3.B-3.D}
+    - {id: c3, skill_group: 3.E-3.G}

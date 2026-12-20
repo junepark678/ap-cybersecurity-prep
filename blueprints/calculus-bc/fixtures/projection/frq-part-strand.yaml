@@ -1,0 +1,7 @@
+# A free-response part projected on another strand.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-frq-a-q01].parts[part=a].strand", value: u8-average-value}
+expect:
+  - {rule: "slot match (part a strand)", where: "bc-1-frq-a-q01"}

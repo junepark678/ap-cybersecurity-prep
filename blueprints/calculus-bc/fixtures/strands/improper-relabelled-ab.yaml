@@ -1,0 +1,6 @@
+# Improper integrals relabelled as shared (ab) material; topic 6.13 is BC-only.
+base: strands
+edits:
+  - {op: set, path: "strands[id=u6-improper].scope", value: ab}
+expect:
+  - {rule: "strand index", where: "strands.yaml strand u6-improper"}

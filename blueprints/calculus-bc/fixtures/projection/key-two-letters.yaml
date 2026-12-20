@@ -1,0 +1,7 @@
+# A key of two letters, which a substring test would accept.
+base: projection
+commands: [keys]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].key", value: AB}
+expect:
+  - {rule: "options", where: "bc-1-mcq-a-q01"}

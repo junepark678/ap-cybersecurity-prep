@@ -1,0 +1,7 @@
+# The strand of question 22 is another Unit 7 strand, so a valid unit total hides the change.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q22].strand", value: u7-slope-field}
+expect:
+  - {rule: "slot match (strand)", where: "bc-1-mcq-a-q22"}
