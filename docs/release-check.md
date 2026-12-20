@@ -84,8 +84,10 @@ fields in the JSON evidence manifest.
 Each run has a single-line `command`, an `images` object mapping container names
 to `sha256:<digest>` values (empty for a host run), a `counts` object mapping
 result labels to nonnegative integers, a captured `exit_code` of zero and a
-`log` path relative to `artifact_dir`. The content and guard rows carry the
-`verified-content` and `verified-guard` context names from local verification.
+`log` path relative to `artifact_dir`. Include image digests for every
+container run, including `pdf`, `release`, `desktop-smoke` and `desktop-bundle`.
+The `pdf` digests must include the `TeX image` value. The content and guard rows
+carry the `verified-content` and `verified-guard` context names from local verification.
 
 ```bash
 uv run apcy release candidate --bundle "$ARTIFACTS/release.zip" \
@@ -99,8 +101,12 @@ The writer checks the exam hashes and latest batch ledger round, inspects both
 artifact file lists (using Node and `unsquashfs` for the AppImage), and writes
 `release/CANDIDATE.md`. The sibling file list digest is the SHA-256 of the ZIP's
 verified `MANIFEST.json`. Check mode uses the ledger at the recorded commit and
-allows later changes under `reviews/` and to `release/CANDIDATE.md`. The optional
-artifact paths let check mode also verify the kept bytes.
+allows later changes under `reviews/` and to `release/CANDIDATE.md`. Both modes
+reject untracked product paths and respect repository ignore rules for
+generated outputs. With `--bundle`, check mode verifies the ZIP manifest and
+checks the packaged AppImage, notices, inventory and verification report
+against the record. With `--appimage`, it also verifies the standalone file
+using that same AppImage digest.
 
 ## Read the evidence
 

@@ -227,24 +227,24 @@ def _write_zip(archive: Path, folder: Path, names: set[str]) -> None:
                 shutil.copyfileobj(source, member)
 
 
+def _zip_member_name(info: zipfile.ZipInfo) -> str:
+    name = info.orig_filename
+    _safe_name(name)
+    # Reject links, directories, encrypted members and alternate paths in extra fields.
+    kind = stat.S_IFMT(info.external_attr >> 16)
+    if kind not in (0, stat.S_IFREG) or info.external_attr & 16 or info.flag_bits & 1 or info.extra:
+        raise ValueError(f"unsafe ZIP member metadata: {name}")
+    return name
+
+
 def _check_zip(archive: Path, folder: Path, names: set[str]) -> None:
     _regular(archive)
     with zipfile.ZipFile(archive) as bundle:
         seen = set()
         for info in bundle.infolist():
-            name = info.orig_filename
-            _safe_name(name)
+            name = _zip_member_name(info)
             if name in seen or name not in names:
                 raise ValueError(f"duplicate or unexpected ZIP member: {name}")
-            # Reject links, directories, encrypted members and alternate paths in extra fields.
-            kind = stat.S_IFMT(info.external_attr >> 16)
-            if (
-                kind not in (0, stat.S_IFREG)
-                or info.external_attr & 16
-                or info.flag_bits & 1
-                or info.extra
-            ):
-                raise ValueError(f"unsafe ZIP member metadata: {name}")
             seen.add(name)
             path = folder / name
             if path.stat().st_size != info.file_size:

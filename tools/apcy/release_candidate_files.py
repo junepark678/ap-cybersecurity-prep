@@ -13,21 +13,17 @@ _DIRTY = {
     "discovery",
     "reference",
     "references",
-    "fixture",
-    "fixtures",
-    "attempt",
-    "attempts",
-    "local-attempts",
     "credentials",
     ".aws",
     ".ssh",
 }
 _LOCAL_FILE = re.compile(
-    r"(?:fx[-_]|(?:practice[-_]|local[-_]|apcy[-_])?attempt(?:[._-]|$)|"
-    r"(?:fixtures?|discovery|references?|audits?|scratchpad)(?:[._-]|$)|"
+    r"(?:fx[-_]|(?:discovery|references?|audits?|scratchpad)(?:[._-]|$)|"
     r"(?:ced|ap-cybersecurity-ced)\.pdf$)",
     re.I,
 )
+_FIXTURE_ATTEMPT = re.compile(r"(?:^|[^a-z0-9])(?:fixtures?|attempts?)(?=$|[^a-z0-9])", re.I)
+_CREDENTIAL_PATHS = (".docker/config.json", ".config/gh/hosts.yml")
 _CREDENTIAL_FILE = re.compile(
     r"(?:\.env(?:rc|[._-]|$)|\.(?:netrc|npmrc|pypirc|git-credentials|kube)$|"
     r"(?:credentials?|secrets?|service[-_]account)(?:[._-]|$)|"
@@ -43,10 +39,12 @@ _EXTRACTOR = Path(__file__).resolve().parents[2] / "app/scripts/extract-release-
 
 
 def check_name(name: str) -> None:
+    if any(("/" + name.casefold()).endswith("/" + suffix) for suffix in _CREDENTIAL_PATHS):
+        raise ValueError("credential filename in release artifact")
     for part in name.split("/"):
         if _CREDENTIAL_FILE.match(part) or _CREDENTIAL.search(part.encode()):
             raise ValueError("credential filename in release artifact")
-        if part.casefold() in _DIRTY or _LOCAL_FILE.match(part):
+        if part.casefold() in _DIRTY or _LOCAL_FILE.match(part) or _FIXTURE_ATTEMPT.search(part):
             raise ValueError(f"forbidden release name: {name!r}")
     archive._safe_name(name)
 

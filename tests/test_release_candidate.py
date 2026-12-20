@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import subprocess
+import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -15,7 +16,8 @@ from apcy.release_candidate import LEDGER, RECORD
 from apcy.release_final import CANDIDATES
 from test_release_archive import invoke
 
-FIXTURE = Path(__file__).resolve().parents[1] / "exams/fixtures/fx-mini"
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / "exams/fixtures/fx-mini"
 VERSIONS = {
     "Python": "3.12.13",
     "uv": "0.11.29",
@@ -32,7 +34,9 @@ COMMANDS = {
     "app": "pnpm -C app test",
     "app-e2e": "pnpm -C app exec playwright test | tee e2e.log",
     "pdf": "TARGET=all bash .github/qualify-pdf.sh",
-    "release": "uv run apcy release check release.zip --final",
+    "release": (
+        "MODE=final bash .github/release-render.sh && uv run apcy release check release.zip --final"
+    ),
     "desktop-smoke": "tools/desktop-linux.sh smoke",
     "desktop-bundle": "tools/desktop-linux.sh evidence desktop",
 }
@@ -69,6 +73,7 @@ def tree(tmp_path, monkeypatch):
     git(root, "init", "-q", "-b", "main")
     git(root, "config", "user.name", "Synthetic")
     git(root, "config", "user.email", "synthetic@example.invalid")
+    shutil.copyfile(ROOT / ".gitignore", root / ".gitignore")
     write_json(root / "exams/released.yaml", {"exams": FORMS})
     for exam in FORMS:
         for row in sorted(FIXTURE.rglob("*")):
@@ -145,9 +150,11 @@ def tree(tmp_path, monkeypatch):
         (private / log).parent.mkdir(exist_ok=True)
         (private / log).write_text(f"Synthetic {job} successful run at {head}\n")
         images = {}
-        if job == "pdf":
+        if job in {"pdf", "release"}:
             images["tex"] = VERSIONS["TeX image"]
         if job.startswith("desktop-"):
+            images["fedora45"] = "sha256:" + "d" * 64
+        if job == "desktop-bundle":
             images["alpine"] = VERSIONS["Alpine image"]
         runs[job] = {
             "command": command,
@@ -211,7 +218,8 @@ def test_creates_checkable_record_and_allows_later_review_records(staged, monkey
     write_json(tree.root / LEDGER, {"rounds": []})
     (tree.root / "reviews/acceptance.md").write_text("Synthetic acceptance evidence\n")
     commit(tree.root, "Record candidate and review results")
-    invoke(monkeypatch, "candidate", "--check")
+    shutil.rmtree(tree.build)
+    invoke(monkeypatch, "candidate", "--check", "--bundle", tree.bundle, "--appimage", tree.image)
     assert tree.record.read_bytes() == original
 
 
@@ -247,6 +255,48 @@ def test_check_recomputes_exam_hashes(staged, monkeypatch, capsys):
     assert "recorded exam hashes differ" in capsys.readouterr().err
 
 
+def repack(tree):
+    names = {
+        path.relative_to(tree.build).as_posix() for path in tree.build.rglob("*") if path.is_file()
+    }
+    tree.bundle.unlink()
+    archive._write_zip(tree.bundle, tree.build, names)
+
+
+@pytest.mark.parametrize("mode", ["write", "check"])
+@pytest.mark.parametrize("ignore", ["none", "local", "untracked"])
+def test_rejects_untracked_study_input(tree, monkeypatch, capsys, mode, ignore):
+    if mode == "check":
+        invoke(monkeypatch, "candidate", *tree.options)
+    extra = tree.root / "study/reference/extra.md"
+    extra.parent.mkdir(parents=True)
+    extra.write_text("Untracked study booklet source\n")
+    if ignore == "local":
+        (tree.root / ".git/info/exclude").write_text("study/reference/extra.md\n")
+    elif ignore == "untracked":
+        extra.with_name(".gitignore").write_text("*\n")
+    if mode == "write":
+        (tree.build / "study/extra.pdf").write_text("Untracked booklet\n")
+        names = set(archive._contents(tree.build)) - {archive.MANIFEST}
+        builder = archive.Release(tree.root, tree.head, True, tree.hashes, {}, None)
+        (tree.build / archive.MANIFEST).write_bytes(builder.manifest(tree.build, names))
+        repack(tree)
+        args = tree.options
+    else:
+        args = ("--check",)
+    invoke(monkeypatch, "candidate", *args, status=1)
+    assert "untracked product" in capsys.readouterr().err
+
+
+def test_allows_untracked_records_and_generated_output(tree, monkeypatch):
+    (tree.root / "build/study").mkdir(parents=True)
+    (tree.root / "build/study/generated.pdf").touch()
+    (tree.root / "build/study/.gitignore").touch()
+    (tree.root / "reviews/untracked.md").touch()
+    invoke(monkeypatch, "candidate", *tree.options)
+    invoke(monkeypatch, "candidate", "--check")
+
+
 @pytest.mark.parametrize(
     "row", ["Commit", "exam-2", "guard (verified-guard)", "TeX image", "Platform"]
 )
@@ -271,6 +321,169 @@ def test_check_rejects_each_wrong_artifact(staged, monkeypatch, capsys, flag, pr
     artifact.write_bytes(artifact.read_bytes() + b"changed")
     invoke(monkeypatch, "candidate", "--check", flag, artifact, status=1)
     assert "SHA-256 differs from the candidate record" in capsys.readouterr().err
+
+
+def test_check_rejects_self_consistent_hashes_for_mismatched_pair(staged, monkeypatch, capsys):
+    tree = staged
+    tree.image.write_bytes(b"different synthetic installer")
+    set_field(tree, "AppImage SHA-256", archive._digest(tree.image))
+    invoke(monkeypatch, "candidate", "--check", "--appimage", tree.image)
+    invoke(
+        monkeypatch,
+        "candidate",
+        "--check",
+        "--bundle",
+        tree.bundle,
+        "--appimage",
+        tree.image,
+        status=1,
+    )
+    assert "packaged AppImage" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "Sibling file list SHA-256",
+        "Licence notices SHA-256",
+        "Dependency inventory SHA-256",
+        "Verification report SHA-256",
+    ],
+)
+def test_check_rejects_digest_unbound_to_bundle(staged, monkeypatch, capsys, field):
+    set_field(staged, field, "9" * 64)
+    invoke(monkeypatch, "candidate", "--check", "--bundle", staged.bundle, status=1)
+    assert "SHA-256" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        release_desktop._PACKAGE,
+        release_desktop._NOTICES,
+        "appimage-inventory.json",
+        "appimage-verification.json",
+    ],
+)
+def test_check_hashes_packaged_member_bytes(staged, monkeypatch, capsys, name):
+    member = staged.build / "desktop" / staged.image.parent.name / name
+    member.write_bytes(b"x" * member.stat().st_size)
+    repack(staged)
+    refresh_bundle_record(staged)
+    invoke(monkeypatch, "candidate", "--check", "--bundle", staged.bundle, status=1)
+    assert "differs from the candidate record" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [
+        ("final", 1),
+        ("commit", "b" * 40),
+        ("exam_hashes", {"exam-1": "9" * 64}),
+    ],
+)
+def test_check_validates_matching_manifest_metadata(staged, monkeypatch, capsys, field, value):
+    manifest = staged.build / archive.MANIFEST
+    data = json.loads(manifest.read_bytes())
+    data[field] = value
+    write_json(manifest, data)
+    repack(staged)
+    refresh_bundle_record(staged)
+    set_field(staged, "Sibling file list SHA-256", archive._digest(manifest))
+    invoke(monkeypatch, "candidate", "--check", "--bundle", staged.bundle, status=1)
+    assert "manifest final flag, commit or exam hashes" in capsys.readouterr().err
+
+
+def test_check_rejects_duplicate_manifest(staged, monkeypatch, capsys):
+    with (
+        zipfile.ZipFile(staged.bundle, "a") as bundle,
+        pytest.warns(UserWarning, match="Duplicate"),
+    ):
+        bundle.write(staged.build / archive.MANIFEST, archive.MANIFEST)
+    refresh_bundle_record(staged)
+    invoke(monkeypatch, "candidate", "--check", "--bundle", staged.bundle, status=1)
+    assert "duplicate ZIP member: MANIFEST.json" in capsys.readouterr().err
+
+
+def test_check_rejects_bundle_from_before_substituted_records_commit(staged, monkeypatch, capsys):
+    (staged.root / "reviews/later.md").touch()
+    later = commit(staged.root, "Add records")
+    set_field(staged, "Commit", later)
+    invoke(monkeypatch, "candidate", "--check", "--bundle", staged.bundle, status=1)
+    assert "manifest final flag, commit or exam hashes" in capsys.readouterr().err
+
+
+def test_check_rejects_annotated_tag_object(staged, monkeypatch, capsys):
+    tag = subprocess.check_output(
+        ["git", "mktag"],
+        cwd=staged.root,
+        input=f"object {staged.head}\ntype commit\ntag synthetic\n"
+        "tagger Synthetic <synthetic@example.invalid> 0 +0000\n\nA synthetic tag\n",
+        text=True,
+    ).strip()
+    set_field(staged, "Commit", tag)
+    invoke(monkeypatch, "candidate", "--check", status=1)
+    assert "candidate SHA must name a Git commit" in capsys.readouterr().err
+
+
+def set_field(tree, field, value):
+    prefix = f"| {field} | "
+    tree.record.write_text(
+        "".join(
+            f"{prefix}{value} |\n" if line.startswith(prefix) else line
+            for line in tree.record.read_text().splitlines(keepends=True)
+        )
+    )
+
+
+def refresh_bundle_record(tree):
+    set_field(tree, "Bundle bytes", tree.bundle.stat().st_size)
+    set_field(tree, "Bundle SHA-256", archive._digest(tree.bundle))
+
+
+@pytest.mark.parametrize("mode", ["write", "check"])
+@pytest.mark.parametrize(
+    "job, images, command, error",
+    [
+        ("pdf", {}, None, "requires container image digests"),
+        ("release", {}, None, "requires container image digests"),
+        ("desktop-smoke", {}, None, "requires container image digests"),
+        ("desktop-bundle", {}, None, "requires container image digests"),
+        ("pdf", {"tex": "sha256:" + "c" * 64}, None, "must include the recorded TeX image"),
+        (
+            "app-e2e",
+            {},
+            "podman run browser-image pnpm exec playwright test",
+            "requires container image digests",
+        ),
+    ],
+)
+def test_requires_matching_container_evidence(
+    tree, monkeypatch, capsys, mode, job, images, command, error
+):
+    if mode == "write":
+        data = json.loads(tree.evidence.read_bytes())
+        data["runs"][job]["images"] = images
+        if command is not None:
+            data["runs"][job]["command"] = command
+        write_json(tree.evidence, data)
+        args = tree.options
+    else:
+        invoke(monkeypatch, "candidate", *tree.options)
+        prefix = f"| {release_candidate.RUNS[job]} | "
+        lines = tree.record.read_text().splitlines(keepends=True)
+        for index, line in enumerate(lines):
+            if line.startswith(prefix):
+                cells = line.split(" | ")
+                if command is not None:
+                    cells[1] = release_candidate._cell(command)
+                cells[2] = json.dumps(images, sort_keys=True)
+                lines[index] = " | ".join(cells)
+                break
+        tree.record.write_text("".join(lines))
+        args = ("--check",)
+    invoke(monkeypatch, "candidate", *args, status=1)
+    assert error in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("defect", ["tracker", "ledger", "evidence"])
@@ -304,7 +517,13 @@ FORBIDDEN = [
     ("nested/scratchpad/readme.txt", b"reference"),
     ("nested/reference.txt", b"reference"),
     ("practice-attempt-20261220-101500.json", b"attempt"),
+    ("session-fixtures.ts", b"fixture"),
+    ("requirements-fixture.yaml", b"fixture"),
+    ("__fixtures__/sample.json", b"fixture"),
+    ("attempts.json", b"attempt"),
     ("settings/.env.production", b"credential"),
+    ("nested/.docker/config.json", b'{"auths":{"example.invalid":{"auth":"synthetic"}}}'),
+    ("nested/.config/gh/hosts.yml", b"example.invalid:\n  oauth_token: synthetic\n"),
     ("notes.txt", b"ghp_" + b"Z" * 36),
 ]
 
@@ -314,17 +533,24 @@ def test_candidate_tests_bundle_file_list(tree, monkeypatch, capsys, name, data)
     added = tree.build / name
     added.parent.mkdir(parents=True, exist_ok=True)
     added.write_bytes(data)
-    names = {
-        path.relative_to(tree.build).as_posix() for path in tree.build.rglob("*") if path.is_file()
-    }
-    tree.bundle.unlink()
-    archive._write_zip(tree.bundle, tree.build, names)
+    repack(tree)
     invoke(monkeypatch, "candidate", *tree.options, status=1)
     error = (
-        "credential" if name.endswith(("notes.txt", ".production")) else "forbidden release name"
+        "credential"
+        if name.endswith(("notes.txt", ".production", "config.json", "hosts.yml"))
+        else "forbidden release name"
     )
     assert error in capsys.readouterr().err
     assert not tree.record.exists()
+
+
+def test_file_list_keeps_current_study_pdfs_and_notices():
+    study = archive.pdf.study.inventory(ROOT / "study")
+    assert len(study) == 136
+    for name in study:
+        release_candidate_files.check_name(f"study/{name}.pdf")
+    for name in (release_desktop._NOTICES, "NOTICE.md", "ALPINE-PACKAGES.tsv", "COPYING"):
+        release_candidate_files.check_name(release_desktop._DOC + name)
 
 
 @pytest.mark.skipif(

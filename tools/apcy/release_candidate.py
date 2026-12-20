@@ -31,7 +31,17 @@ RUNS = {
     "desktop-smoke": "desktop-smoke",
     "desktop-bundle": "desktop-bundle",
 }
+CONTAINER_RUNS = {"pdf", "release", "desktop-smoke", "desktop-bundle"}
+CONTAINER_COMMAND = re.compile(
+    r"(?:^|[\s/;&|])(?:docker|podman|nerdctl|apptainer|singularity|render-release\.sh)(?=\s|$)"
+)
 TOOLS = ("Python", "uv", "Node", "pnpm", "Rust", "Playwright", "TeX image", "Alpine image")
+DESKTOP_DIGESTS = {
+    "AppImage SHA-256": release_desktop._PACKAGE,
+    "Licence notices SHA-256": release_desktop._NOTICES,
+    "Dependency inventory SHA-256": "appimage-inventory.json",
+    "Verification report SHA-256": "appimage-verification.json",
+}
 DETAILS = (
     "Commit",
     "Private artifacts",
@@ -87,7 +97,7 @@ def _counts(value) -> bool:
     )
 
 
-def _run(value: dict, name: str) -> None:
+def _run(value: dict, name: str, tools: dict) -> None:
     if not (
         _text(value["command"])
         and _images(value["images"])
@@ -95,6 +105,11 @@ def _run(value: dict, name: str) -> None:
         and council._is_hash(value["log_sha256"])
     ):
         raise ValueError(f"{name}: invalid command, image digests, result counts or log SHA-256")
+    images = value["images"]
+    if not images and (name in CONTAINER_RUNS or CONTAINER_COMMAND.search(value["command"])):
+        raise ValueError(f"{name}: requires container image digests")
+    if name == "pdf" and tools["TeX image"] not in images.values():
+        raise ValueError("pdf: images must include the recorded TeX image")
 
 
 def _tools(value) -> dict:
@@ -131,7 +146,7 @@ def _evidence(path: Path, commit: str) -> tuple[Path, dict, dict]:
         log = _file(folder, value["log"])
         run = {key: value[key] for key in ("command", "images", "counts")}
         run["log_sha256"] = archive._digest(log)
-        _run(run, name)
+        _run(run, name, tools)
         runs[name] = run
     return folder, tools, runs
 
@@ -228,7 +243,7 @@ def _read_record(text: str) -> tuple[dict, dict]:
         run = dict(zip(RUN_FIELDS, rows[label], strict=True))
         for key in ("images", "counts"):
             run[key] = load_json_text(run[key], f"{label} {key}")
-        _run(run, label)
+        _run(run, name, tools)
         runs[name] = run
     if text != _render(details, hashes, runs, tools):
         raise ValueError("malformed candidate Markdown")
@@ -248,6 +263,8 @@ def _product_paths(paths: bytes) -> list[bytes]:
 
 
 def _same_product(root: Path, head: str, commit: str) -> None:
+    if _git(root, "cat-file", "-t", commit).strip() != b"commit":
+        raise ValueError("candidate SHA must name a Git commit")
     result = subprocess.run(
         ["git", "--no-replace-objects", "merge-base", "--is-ancestor", commit, head],
         cwd=root,
@@ -260,9 +277,19 @@ def _same_product(root: Path, head: str, commit: str) -> None:
         raise ValueError("product paths differ between the candidate commit and HEAD")
     if _product_paths(_git(root, *diff, head, "--")):
         raise ValueError("product paths differ between HEAD and the checkout")
-    # Canonical compilation reads from the working directory, including any extra records.
-    if _git(root, "ls-files", "--others", "-z", "--", *(f"exams/{exam}" for exam in release.FORMS)):
-        raise ValueError("untracked paths in the canonical exam directories")
+    # Ignore generated outputs without using local or global excludes. The
+    # negation exposes untracked .gitignore files that would hide themselves.
+    if _product_paths(
+        _git(
+            root,
+            "ls-files",
+            "--others",
+            "--exclude-per-directory=.gitignore",
+            "--exclude=!.gitignore",
+            "-z",
+        )
+    ):
+        raise ValueError("untracked product paths in the checkout")
 
 
 def _exam_hashes(root: Path) -> dict[str, str]:
@@ -339,12 +366,9 @@ def _create(root: Path, head: str, args: argparse.Namespace) -> str:
         "AppImage": image.name,
         "Platform": "Linux",
         "Architecture": "x86_64",
-        "AppImage SHA-256": archive._digest(image),
-        "Licence notices SHA-256": archive._digest(image.with_name(release_desktop._NOTICES)),
-        "Dependency inventory SHA-256": archive._digest(image.with_name("appimage-inventory.json")),
-        "Verification report SHA-256": archive._digest(
-            image.with_name("appimage-verification.json")
-        ),
+        **{
+            field: archive._digest(image.with_name(name)) for field, name in DESKTOP_DIGESTS.items()
+        },
     }
     text = _render(details, hashes, runs, tools)
     _read_record(text)
@@ -370,13 +394,59 @@ def _check(root: Path, head: str, args: argparse.Namespace) -> None:
         raise ValueError(
             "recorded ledger stage or exam hashes differ from the latest candidate round"
         )
-    for path, field in ((args.bundle, "Bundle"), (args.appimage, "AppImage")):
-        if path is not None:
-            archive._regular(path)
-            if archive._digest(path) != details[f"{field} SHA-256"]:
-                raise ValueError(f"{field} SHA-256 differs from the candidate record")
-    if args.bundle is not None and str(args.bundle.stat().st_size) != details["Bundle bytes"]:
-        raise ValueError("bundle size differs from the candidate record")
+    if args.bundle is not None:
+        _check_bundle(args.bundle, details, hashes)
+    if args.appimage is not None:
+        archive._regular(args.appimage)
+        if archive._digest(args.appimage) != details["AppImage SHA-256"]:
+            raise ValueError("AppImage SHA-256 differs from the candidate record")
+
+
+def _check_bundle(path: Path, details: dict, hashes: dict) -> None:
+    archive._regular(path)
+    with path.open("rb") as file:
+        if hashlib.file_digest(file, "sha256").hexdigest() != details["Bundle SHA-256"]:
+            raise ValueError("Bundle SHA-256 differs from the candidate record")
+        if str(file.seek(0, 2)) != details["Bundle bytes"]:
+            raise ValueError("bundle size differs from the candidate record")
+        with zipfile.ZipFile(file) as bundle:
+            _check_bundle_members(bundle, details, hashes)
+
+
+def _check_bundle_members(bundle: zipfile.ZipFile, details: dict, hashes: dict) -> None:
+    members = {}
+    for info in bundle.infolist():
+        name = archive._zip_member_name(info)
+        if name in members:
+            raise ValueError(f"duplicate ZIP member: {name}")
+        members[name] = info
+    if archive.MANIFEST not in members:
+        raise ValueError("missing ZIP member: MANIFEST.json")
+    data = bundle.read(members[archive.MANIFEST])
+    if hashlib.sha256(data).hexdigest() != details["Sibling file list SHA-256"]:
+        raise ValueError("bundle MANIFEST.json SHA-256 differs from the candidate record")
+    manifest = load_json_text(data.decode("utf-8"), archive.MANIFEST)
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("final") is not True
+        or manifest.get("commit") != details["Commit"]
+        or manifest.get("exam_hashes") != hashes
+    ):
+        raise ValueError("bundle manifest final flag, commit or exam hashes differ from the record")
+
+    entries = manifest["files"]
+    listed = {row["name"]: row for row in entries}
+    if len(listed) != len(entries) or listed.keys() != members.keys() - {archive.MANIFEST}:
+        raise ValueError("bundle manifest file list differs from the ZIP members")
+    desktop = f"desktop/desktop-{details['Commit']}-Linux-x86_64"
+    for field, filename in DESKTOP_DIGESTS.items():
+        name = f"{desktop}/{filename}"
+        info = members[name]
+        if listed[name] != {"name": name, "size": info.file_size, "sha256": details[field]}:
+            raise ValueError(f"packaged {field} differs between the manifest and candidate record")
+        with bundle.open(info) as member:
+            if hashlib.file_digest(member, "sha256").hexdigest() != details[field]:
+                raise ValueError(f"packaged {field} differs from the candidate record")
 
 
 def _write(root: Path, text: str) -> None:
