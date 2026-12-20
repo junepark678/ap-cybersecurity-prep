@@ -30,4 +30,7 @@
   }
 
   .PlanSitting__table { overflow: auto; }
+
+  /* Results of a finished sitting (#361) draw wider than the sitting. */
+  .PlanSitting--results { max-inline-size: 76rem; }
 }
