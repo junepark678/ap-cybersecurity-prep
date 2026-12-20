@@ -82,7 +82,7 @@ def tree(tmp_path, monkeypatch):
         }
         for stem in STUDY
     ]
-    (study / "pages.json").write_text(json.dumps({"pages": pages}))
+    (study / "pages.json").write_text(json.dumps({"pages": pages, "reference_outputs": {}}))
     monkeypatch.setattr(release.pdf.study, "inventory", lambda root: dict.fromkeys(STUDY, ()))
     monkeypatch.setattr(release.pdf.study, "documents", lambda root, inputs: {})
     monkeypatch.setattr(release.pdf, "render", lambda *args, check: 0 if check else 1)

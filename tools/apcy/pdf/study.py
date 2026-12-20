@@ -7,7 +7,11 @@ import os
 import posixpath
 import re
 import stat
+import sys
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
+from typing import BinaryIO
 from urllib.parse import unquote
 from xml.etree import ElementTree
 
@@ -23,6 +27,7 @@ from apcy.yamlio import LoadError, load_json_text, read_guide_text
 
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 _REFERENCE_NAME = re.compile(r"[a-z0-9-]+")
+_SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
 def inventory(
@@ -62,45 +67,96 @@ def inventory(
     return books
 
 
-def previous_reference_names(output: Path) -> set[str]:
-    """Recover reference output ownership from the last completed publication."""
-    path = output / "sources.json"
+@contextmanager
+def _regular_binary(path: Path) -> Iterator[BinaryIO]:
+    with open(
+        path, "rb", opener=lambda name, flags: os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK)
+    ) as file:
+        if not stat.S_ISREG(os.fstat(file.fileno()).st_mode):
+            raise ValueError(f"{path}: expected a regular file")
+        yield file
+
+
+def _fingerprint(path: Path) -> dict[str, str | int]:
+    with _regular_binary(path) as file:
+        return {
+            "size": os.fstat(file.fileno()).st_size,
+            "sha256": hashlib.file_digest(file, "sha256").hexdigest(),
+        }
+
+
+def reference_output_records(directory: Path, names: set[str]) -> dict[str, dict]:
+    return {
+        name + suffix: _fingerprint(directory / (name + suffix))
+        for name in sorted(names)
+        for suffix in (".log", ".pdf")
+    }
+
+
+def previous_reference_outputs(output: Path) -> dict[str, dict]:
+    """Read cleanup ownership from the last completed study publication."""
+    path = output / "pages.json"
     try:
-        if not stat.S_ISREG((output / "pages.json").lstat().st_mode):
-            return set()
-        with open(
-            path,
-            encoding="utf-8",
-            opener=lambda name, flags: os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK),
-        ) as file:
-            if not stat.S_ISREG(os.fstat(file.fileno()).st_mode):
-                return set()
-            data = load_json_text(file.read(), path)
+        with _regular_binary(path) as file:
+            data = load_json_text(file.read().decode("utf-8"), path)
     except (OSError, ValueError, RecursionError, LoadError):
-        return set()
-    if not isinstance(data, dict):
-        return set()
-    names: set[str] = set()
-    for source, digest in data.items():
-        relative = Path(source)
+        return {}
+    if not isinstance(data, dict) or set(data) != {"pages", "reference_outputs"}:
+        return {}
+    rows, records = data["pages"], data["reference_outputs"]
+    if not isinstance(rows, list) or not rows or not isinstance(records, dict):
+        return {}
+    pages: set[tuple[str, int]] = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            return {}
+        document, page, digest = row.get("document"), row.get("page"), row.get("sha256")
         if (
-            relative.is_absolute()
-            or not relative.parts
-            or relative.as_posix() != source
-            or ".." in relative.parts
-            or "\x00" in source
+            not isinstance(document, str)
+            or not re.fullmatch(r"[a-z0-9.-]+\.pdf", document)
+            or type(page) is not int
+            or page < 1
             or not isinstance(digest, str)
-            or not re.fullmatch(r"[0-9a-f]{64}", digest)
+            or not _SHA256.fullmatch(digest)
+            or (document, page) in pages
         ):
-            return set()
+            return {}
+        pages.add((document, page))
+    documents = {document for document, _ in pages}
+    for name, record in records.items():
+        relative = Path(name)
         if (
-            len(relative.parts) > 1
-            and relative.parts[0] == "reference"
-            and relative.suffix == ".md"
-            and _REFERENCE_NAME.fullmatch(relative.stem)
+            relative.as_posix() != name
+            or relative.parent not in {Path("."), Path("failed")}
+            or not _REFERENCE_NAME.fullmatch(relative.stem)
+            or relative.suffix not in {".pdf", ".log"}
+            or f"{relative.stem}.pdf" not in documents
+            or not isinstance(record, dict)
+            or set(record) != {"size", "sha256"}
+            or type(record["size"]) is not int
+            or record["size"] < 0
+            or not isinstance(record["sha256"], str)
+            or not _SHA256.fullmatch(record["sha256"])
         ):
-            names.add(relative.stem)
-    return names
+            return {}
+    return records
+
+
+def cleanup_previous_references(output: Path) -> None:
+    for name, record in previous_reference_outputs(output).items():
+        path = output / name
+        try:
+            if _fingerprint(path) == record:
+                path.unlink()
+                continue
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError):
+            pass
+        print(
+            f"warning: keeping {path}: differs from the published reference output",
+            file=sys.stderr,
+        )
 
 
 def destination(source: Path, fragment: str = "") -> str:

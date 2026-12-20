@@ -186,7 +186,7 @@ def _qualify(root: Path, proofs: Path, final: bool) -> dict:
     evidence = load_json(directory / "pages.json")
     if not isinstance(evidence, dict):
         raise ValueError("invalid study page inventory")
-    return evidence
+    return {key: value for key, value in evidence.items() if key != "reference_outputs"}
 
 
 def _pages(path: Path) -> list[str]:
