@@ -130,6 +130,21 @@ def test_answer_mismatch_has_diagnostic_and_leaves_no_package(tmp_path: Path) ->
     assert not output.exists()
 
 
+def test_duplicate_rubric_criterion_id_leaves_no_package(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    shutil.copytree(PAPER, source)
+    path = source / "keys/m1.json"
+    answers = json.loads(path.read_text())
+    answers["fx-paper4-m1-q01"]["scoring"]["criteria"].append(
+        {"id": "endpoints", "text": "Labels the client.", "points": 1}
+    )
+    write_json(path, answers)
+    output = tmp_path / "output"
+    with pytest.raises(ValueError, match=r"rubric\.duplicate-criterion keys\.m1\.fx-paper4-m1-q01"):
+        compile_plan(source, output)
+    assert not output.exists()
+
+
 @pytest.mark.parametrize("member", ["plan.json", "keys/r1.json"])
 def test_duplicate_json_member_leaves_no_package(tmp_path: Path, member: str) -> None:
     source = tmp_path / "source"

@@ -135,6 +135,24 @@ def _validate_semantics(plan: dict, profile: dict) -> list[Diagnostic]:
                 report("profile.option-count", item_path, "option count differs from profile")
             if "subject" in item and item["subject"] not in profile["subjects"]:
                 report("profile.subject", item_path, "subject is not defined by the profile")
+            for index, block in enumerate(item["stem"]):
+                if block["type"] != "diagram":
+                    continue
+                diagram_path = f"{item_path}.stem[{index}].data"
+                nodes = block["data"]["nodes"]
+                node_ids = {node["id"] for node in nodes}
+                if len(node_ids) != len(nodes):
+                    report(
+                        "diagram.duplicate-node", f"{diagram_path}.nodes", "node IDs must be unique"
+                    )
+                for edge_index, edge in enumerate(block["data"]["edges"]):
+                    for endpoint in ("from", "to"):
+                        if edge[endpoint] not in node_ids:
+                            report(
+                                "diagram.unknown-node",
+                                f"{diagram_path}.edges[{edge_index}].{endpoint}",
+                                f"unknown node {edge[endpoint]}",
+                            )
 
     for index, slot in enumerate(plan["slots"]):
         if slot["type"] != "route":
@@ -207,6 +225,11 @@ def _module_answers(source: Path, module: dict, profile: dict) -> dict:
     choice_keys = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[: profile["option_count"]]
     for iid, item in expected.items():
         answer = answers.get(iid, {})
+        criteria = answer.get("scoring", {}).get("criteria", [])
+        if len({criterion["id"] for criterion in criteria}) != len(criteria):
+            raise ValueError(
+                f"rubric.duplicate-criterion keys.{mid}.{iid}: criterion IDs must be unique"
+            )
         key = answer.get("key")
         if _scorable(item):
             if (

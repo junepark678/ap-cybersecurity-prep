@@ -1,4 +1,7 @@
 [
+  {"name": "duplicate-diagram-node", "fixture": "exams/fixtures/fx-paper4/plan.json", "code": "diagram.duplicate-node", "path": ["modules", 0, "items", 0, "stem", 4, "data", "nodes", 1, "id"], "value": "client"},
+  {"name": "unknown-diagram-edge-source", "fixture": "exams/fixtures/fx-paper4/plan.json", "code": "diagram.unknown-node", "path": ["modules", 0, "items", 0, "stem", 4, "data", "edges", 0, "from"], "value": "absent"},
+  {"name": "unknown-diagram-edge-target", "fixture": "exams/fixtures/fx-paper4/plan.json", "code": "diagram.unknown-node", "path": ["modules", 0, "items", 0, "stem", 4, "data", "edges", 0, "to"], "value": "absent"},
   {"name": "invalid-id", "fixture": "tests/fixtures/plans/invalid/invalid-id/plan.json", "code": "schema.invalid"},
   {"name": "duplicate-module", "fixture": "tests/fixtures/plans/invalid/duplicate-module/plan.json", "code": "module.duplicate"},
   {"name": "duplicate-module-id", "fixture": "tests/fixtures/plans/invalid/duplicate-module-id/plan.json", "code": "module.duplicate-id"},

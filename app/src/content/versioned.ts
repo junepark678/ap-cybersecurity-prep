@@ -3,6 +3,7 @@ import {
   validateVersionedAnswersShape, validateVersionedManifestShape, validateVersionedPlanShape,
   validateVersionedQuestionsShape, validateVersionedRouteKeysShape
 } from './generated/validators';
+import type { VersionedQuestions } from './generated/versioned-questions';
 import type { VersionedManifest } from './generated/versioned-manifest';
 import { ENVELOPE_FORMAT, scriptSource, type ExamDataSource } from './loader';
 
@@ -95,6 +96,25 @@ function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
   return problems;
 }
 
+function checkDiagrams(item: VersionedQuestions['items'][number], itemPath: string): VersionedProblem[] {
+  const problems: VersionedProblem[] = [];
+  for (const [index, block] of item.stem.entries()) {
+    if (block.type !== 'diagram') continue;
+    const path = `${itemPath}.stem[${index}].data`;
+    const { nodes, edges } = block.data;
+    const nodeIds = new Set(nodes.map(node => node.id));
+    if (nodeIds.size !== nodes.length)
+      problems.push({ code: 'diagram.duplicate-node', path: `${path}.nodes` });
+    for (const [edgeIndex, edge] of edges.entries()) {
+      for (const endpoint of ['from', 'to'] as const) {
+        if (!nodeIds.has(edge[endpoint]))
+          problems.push({ code: 'diagram.unknown-node', path: `${path}.edges[${edgeIndex}].${endpoint}` });
+      }
+    }
+  }
+  return problems;
+}
+
 /** Validate an authoring plan with the same semantic rules used for compiled metadata. */
 export function checkVersionedPlan(value: unknown): VersionedProblem[] {
   if (!validateVersionedPlanShape(value)) {
@@ -107,8 +127,10 @@ export function checkVersionedPlan(value: unknown): VersionedProblem[] {
   if (!profile) return [{ code: 'profile.invalid', path: 'profile' }];
   const problems = checkPlanSemantics(value, profile);
   for (const module of value.modules) for (const item of module.items) {
+    const path = `modules.${module.id}.items.${item.id}`;
     if (item.kind === 'choice' && item.options?.length !== profile.option_count)
-      problems.push({ code: 'profile.option-count', path: `modules.${module.id}.items.${item.id}` });
+      problems.push({ code: 'profile.option-count', path });
+    problems.push(...checkDiagrams(item, path));
   }
   return problems;
 }
@@ -238,6 +260,10 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
           if (canonical(summaries) !== canonical(module.items) ||
               value.items.some(item => item.kind === 'choice' && item.options?.length !== profile.option_count))
             throw new VersionedDataError('questions.mismatch', mid);
+          for (const item of value.items) {
+            const [problem] = checkDiagrams(item, `modules.${mid}.items.${item.id}`);
+            if (problem) throw new VersionedDataError(problem.code, problem.path);
+          }
           await verifyAsset('questions', mid, value);
           return value;
         },
@@ -248,7 +274,11 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
           const items = new Map(module.items.map(item => [item.id, item]));
           if (Object.keys(value.items).some(id => !items.has(id))) throw new VersionedDataError('keys.mismatch', mid);
           for (const item of module.items) {
-            const key = value.items[item.id]?.key;
+            const answer = value.items[item.id];
+            const criteria = answer?.scoring?.criteria ?? [];
+            if (new Set(criteria.map(criterion => criterion.id)).size !== criteria.length)
+              throw new VersionedDataError('rubric.duplicate-criterion', `keys.${mid}.${item.id}`);
+            const key = answer?.key;
             if (isScorable(item) ? key === undefined || !validKey(item, key, profile.option_count) : key !== undefined)
               throw new VersionedDataError('keys.mismatch', item.id);
           }

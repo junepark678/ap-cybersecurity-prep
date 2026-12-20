@@ -178,6 +178,26 @@ describe('compiled classic-script versioned packages', () => {
       .rejects.toMatchObject({ code: 'route.keys-mismatch' });
   });
 
+  it('rejects duplicate criterion IDs within an item rubric', async () => {
+    const { loader, entry } = fixture('fx-paper4', (file, envelope) => {
+      if (file === 'answers/m1.js') {
+        envelope.payload.items['fx-paper4-m1-q01'].scoring.criteria.push({
+          id: 'endpoints', text: 'Labels the client.', points: 1
+        });
+      }
+    });
+    await expect((await loader.open(entry)).answers('m1'))
+      .rejects.toMatchObject({ code: 'rubric.duplicate-criterion', path: 'keys.m1.fx-paper4-m1-q01' });
+  });
+
+  it('rejects unresolved flow diagram endpoints in question assets', async () => {
+    const { loader, entry } = fixture('fx-paper4', (file, envelope) => {
+      if (file === 'questions/m1.js') envelope.payload.items[0].stem[4].data.edges[0].to = 'absent';
+    });
+    await expect((await loader.open(entry)).questions('m1'))
+      .rejects.toMatchObject({ code: 'diagram.unknown-node' });
+  });
+
   it('rejects a route-key asset with a different build hash', async () => {
     const { loader, entry } = fixture('fx-branch', (file, envelope) => {
       if (file === 'route-keys/r1.js') envelope.exam_hash = '0'.repeat(64);
