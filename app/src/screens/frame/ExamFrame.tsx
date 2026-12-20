@@ -3,7 +3,7 @@ import type { Command } from '../../engine';
 import { Pill, PopoverAnchor, revealIn, revealWithRing, Separator, TextButton, ToolButton } from '../../components';
 import { region } from '../../components/focus';
 import { text } from '../../text/catalogue';
-import type { FrameModel } from './model';
+import type { FrameTool, FrameView } from './model';
 import { Timer } from './Timer';
 import './ExamFrame.css';
 
@@ -106,11 +106,14 @@ export interface FrameControls {
   onNavigator: () => void;
   /** B3.3: review Next opens the early-end confirmation (S5, DEC-25). */
   onEndSection: () => void;
+  /** #341: the policy tool whose panel is open, and its toggle. */
+  toolOpen: FrameTool['id'] | null;
+  onTool: (tool: FrameTool['id']) => void;
 }
 
 export interface ExamFrameProps {
   onDismissWindowNotice?: () => void;
-  model: FrameModel;
+  model: FrameView;
   /** Back, Next and the timer's Hide, Show and Close send their commands here; the shell passes them to the engine. */
   onCommand: (command: Command) => void;
   controls?: Partial<FrameControls>;
@@ -134,6 +137,8 @@ export interface ExamFrameProps {
   navigatorPopover?: ComponentChildren;
   /** Drops under the More button (B2.5, UI-MORE-03). */
   moreMenu?: ComponentChildren;
+  /** Drops under the open policy tool's button (#341). */
+  toolPanel?: ComponentChildren;
   /** Layers over the whole frame: the annotation sheet, dialogs and scrims (B2.x). The timer draws its own notice. */
   overlay?: ComponentChildren;
   modalOpen?: boolean;
@@ -155,8 +160,8 @@ export interface ExamFrameProps {
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer. The three bands
  * carry `data-region`, which F6 and Shift+F6 cycle through (UI-KEY-02, UI-FOCUS-03; the shell's `regions.ts`).
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, overlay, modalOpen = false, sheetOpen = false }: ExamFrameProps) {
-  const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, toolPanel, overlay, modalOpen = false, sheetOpen = false }: ExamFrameProps) {
+  const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false, toolOpen = null } = controls;
   // Inert removes the dimmed or covered bands from focus and accessibility navigation.
   // Also intercept direct activation from clients holding a previous button reference.
   const blocked = (inactive: boolean) => ({
@@ -167,7 +172,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       event.stopPropagation();
     } : undefined,
   });
-  const content = blocked(directionsOpen || modalOpen || (navigatorOpen && model.section === 'II'));
+  const content = blocked(directionsOpen || modalOpen || (navigatorOpen && model.partsMenu));
   return <div class={sheetOpen ? 'ExamFrame ExamFrame--sheet' : 'ExamFrame'} ref={watchResize} data-section={model.section} onFocusIn={onFocusIn}>
     {onDismissWindowNotice && <div {...blocked(modalOpen)} class="ExamFrame__notice">
       {text.smallWindow}
@@ -187,6 +192,15 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
           {model.timer ? <Timer timer={model.timer} onCommand={onCommand} /> : null}
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
+          {/* #341: the tools the active part's policy allows, before Annotate. A legacy section has none (DEC-15). */}
+          {model.tools.map(tool => <span key={tool.id} class={`ExamFrame__tool ExamFrame__tool--${tool.id}`}>
+            <PopoverAnchor>
+              <ToolButton icon={tool.id} open={toolOpen === tool.id} aria-haspopup="dialog" onClick={() => controls.onTool?.(tool.id)}>
+                {tool.id === 'calculator' ? text.toolCalculator : text.toolReference}
+              </ToolButton>
+              {toolOpen === tool.id ? toolPanel : null}
+            </PopoverAnchor>
+          </span>)}
           {/* A press on Annotate must not take the student's text selection or focus away before it is read (DEC-47). */}
           <span class="ExamFrame__tool ExamFrame__tool--annotate" onMouseDown={controls.onAnnotate ? (event: MouseEvent) => event.preventDefault() : undefined}>
             <ToolButton icon="pencil" muted={annotateMuted} expanded={sheetOpen} aria-haspopup="dialog" onClick={controls.onAnnotate}>{text.annotate}</ToolButton>

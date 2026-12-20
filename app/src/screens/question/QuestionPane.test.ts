@@ -173,6 +173,27 @@ describe('the option eliminator on the choices (#83)', () => {
 });
 
 describe('the answer choices (#78)', () => {
+  it('lay out one grid row per profile letter, so a fifth choice stays under the fourth (#341, R1)', () => {
+    const five = { ...question, options: { ...question.options, E: question.options.A } } as typeof question;
+    const letters = ['A', 'B', 'C', 'D', 'E'] as OptionId[];
+    const tree = group({ question: five, letters, eliminatorMode: true, onEliminate: () => {} });
+    expect(byClass(tree, 'Choices')[0].props.style).toEqual({ '--choice-rows': '5' });
+    expect(radios(tree).map(radio => radio.props['data-option'])).toEqual(letters);
+    expect(nodes(tree).filter(node => node.props?.['data-control']).map(node => node.props['data-control'])).toEqual(letters);
+    expect(byClass(group({}), 'Choices')[0].props.style).toEqual({ '--choice-rows': '4' });
+  });
+
+  it('take no answer when they show an earlier part\'s prompt to read', () => {
+    const chosen: OptionId[] = [];
+    const tree = group({ readOnly: true, onChoose: option => { chosen.push(option); } });
+    expect(nodes(tree).find(node => node.props.role === 'radiogroup')!.props['aria-readonly']).toBe('true');
+    const radio = radios(tree)[1];
+    radio.props.onClick({ currentTarget: { ownerDocument: { getSelection: () => null } }, clientX: 0, clientY: 0, detail: 1 } as unknown as MouseEvent);
+    radio.props.onKeyDown(key({ key: ' ', code: 'Space' }));
+    expect(chosen).toEqual([]);
+    expect(nodes(group({})).find(node => node.props.role === 'radiogroup')!.props['aria-readonly']).toBeUndefined();
+  });
+
   it('are a radio group of four radios named by letter and text (UI-CHOICE-01)', () => {
     const tree = group({});
     const groups = nodes(tree).filter(node => node.props.role === 'radiogroup');
