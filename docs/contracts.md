@@ -656,6 +656,10 @@ item IDs to answer records. These records can carry a key, a `rationale`, and sc
 and `criteria`. Scored choice and numeric items require keys.
 Typed and paper rubrics may carry scoring criteria and rationales.
 
+Every string in a versioned package, including plan text, metadata, and answer records, must be
+well-formed Unicode and encode as UTF-8. Unpaired UTF-16 surrogates are invalid whether they
+arrive as JSON escapes or in an in-memory record; validation reports their field location.
+
 `apcy compile-plan SOURCE -o OUTPUT` validates the complete package before it stages output.
 It emits `plan.js`, `questions/<module>.js`, `answers/<module>.js`, and
 `route-keys/<source>.js` as classic scripts registered under `APCY_DATA`. The manifest's `plan` carries
@@ -692,6 +696,15 @@ is reported as unsupported rather than drawn as another method's counts. The pla
 through these components yet, so the development build's plan lab (`dist/gallery-plan.html`, never in a release)
 draws the v2 fixtures through the same frame, review grid, response placeholders and score providers, with
 review, movement and read-only access from #339's `modulePolicy`.
+
+`app/scripts/gen.mjs` generates one named constant per profile, the full development profile map, and
+`profiles.development.json`, the ids outside the explicit release allowlist (`cyber/1` and `calculus-bc/1`).
+The release build defines `__APCY_RELEASE__` while bundling and retains only the allowlisted map. The checker
+loads the generated development-only id list and matches literal `id:"…"` definitions as esbuild emits them.
+Profile ids supplied by variables are not detected, and an unrelated object literal with a matching `id` is a
+known false positive; plain comparisons against an id remain valid. The check applies regardless of profile name.
+Vitest leaves the flag undefined and development builds define it as false, retaining the full map for fixture plans
+and labs.
 
 To expose compiled plans in the browser shell, the catalogue script may register
 `APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,

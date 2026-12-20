@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { legacySubject, pathParts, type SubjectItem } from '../../content/subject';
 import { modulePolicy, type Module } from '../../engine/plan';
-import { fixturePlan, fixtureSubject } from '../../testing/plan-fixtures';
+import { fixturePlan, fixtureSubject } from '../../testing/plan-fixture';
 import { full } from '../../testing/session-support';
 import { t } from '../../text/catalogue';
 import { cellLabel, partGrid, visibleGrid } from './model';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { full, mini } from '../testing/session-support';
-import { fixturePlan, fixtureSubject } from '../testing/plan-fixtures';
+import { fixturePlan, fixtureSubject } from '../testing/plan-fixture';
 import { EXAM_PROFILES } from './generated/profiles';
 import { kindCounts, LEGACY_LETTERS, legacySubject, optionLetters, pathParts, planSubject } from './subject';
 

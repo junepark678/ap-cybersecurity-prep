@@ -185,18 +185,26 @@ async function generateProfiles() {
     }
   }
   await visit(profileDir);
-  // One constant per profile, so a module that needs one profile can import it by name (#341). This does not keep the
-  // fixture profiles out of a release: whatever imports EXAM_PROFILES still bundles every profile (#434).
+  // One constant per profile lets a module import it by name (#341). The compile-time release flag selects a
+  // separate profile map; Vitest leaves the flag undefined and development bundles define it as false.
   const name = id => `PROFILE_${id.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}`;
   const constants = Object.values(profiles).map(profile =>
     `export const ${name(profile.id)}: VersionedManifest['profile'] = ${JSON.stringify(profile, null, 2)};\n`).join('');
-  const map = Object.keys(profiles).map(id => `  ${JSON.stringify(id)}: ${name(id)},`).join('\n');
-  return `/* ${HEADER} */
+  // Release membership is an explicit policy list. The compile-time flag lets esbuild remove the development map
+  // and its profile constants from release bundles; profile naming alone never decides what ships.
+  const releaseIds = ['cyber/1', 'calculus-bc/1'];
+  for (const id of releaseIds) if (!profiles[id]) throw new Error(`Missing release profile ${id}`);
+  const mapFor = ids => ids.map(id => `  ${JSON.stringify(id)}: ${name(id)},`).join('\n');
+  const allMap = mapFor(Object.keys(profiles));
+  const releaseMap = mapFor(releaseIds);
+  const developmentIds = Object.keys(profiles).filter(id => !releaseIds.includes(id));
+  return { source: `/* ${HEADER} */
 import type { VersionedManifest } from './versioned-manifest';
-${constants}export const EXAM_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = {
-${map}
-};
-`;
+declare const __APCY_RELEASE__: boolean | undefined;
+${constants}const DEVELOPMENT_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = {\n${allMap}\n};
+const RELEASE_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = {\n${releaseMap}\n};
+export const EXAM_PROFILES = typeof __APCY_RELEASE__ !== 'undefined' && __APCY_RELEASE__ ? RELEASE_PROFILES : DEVELOPMENT_PROFILES;
+`, developmentIds };
 }
 
 export async function generate() {
@@ -210,7 +218,8 @@ export async function generate() {
   for (const [name, text] of types) await writeFile(resolve(outDir, name), text);
   await writeFile(resolve(outDir, 'info.ts'), info);
   await writeFile(resolve(outDir, 'blocks.ts'), blocks);
-  await writeFile(resolve(outDir, 'profiles.ts'), profiles);
+  await writeFile(resolve(outDir, 'profiles.ts'), profiles.source);
+  await writeFile(resolve(outDir, 'profiles.development.json'), `${JSON.stringify(profiles.developmentIds, null, 2)}\n`);
   const icons = iconModule(readIcons());
   await rm(iconDir, { recursive: true, force: true });
   await mkdir(iconDir, { recursive: true });
