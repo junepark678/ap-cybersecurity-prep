@@ -1,0 +1,5 @@
+<!-- Function: Delete back: removes the character before the caret, or the selected characters. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+  <path d="M8.5 5.5h11.5a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H8.5L2.5 12z"/>
+  <path d="M11.5 9.25l5.5 5.5M17 9.25l-5.5 5.5"/>
+</svg>

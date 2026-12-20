@@ -398,7 +398,8 @@ def test_legacy_commands_still_dispatch_and_bc_usage_is_its_own(
     legacy = capsys.readouterr().err
     assert legacy.startswith("usage: apcy blueprint") and "check" in legacy and "conform" in legacy
     assert blueprint_main(["bc"]) == 2
-    assert "usage: apcy blueprint bc {check|conform|keys|matrix|ledger}" in capsys.readouterr().err
+    usage = capsys.readouterr().err
+    assert "usage: apcy blueprint bc {check|conform|keys|matrix|ledger|ledger-init}" in usage
     assert blueprint_main(["frobnicate"]) == 2
     capsys.readouterr()
 
