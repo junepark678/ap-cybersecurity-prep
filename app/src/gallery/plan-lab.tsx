@@ -78,7 +78,7 @@ function Response({ form, item, number, work, read, update, readOnly }: {
       <ChoiceGroup question={asQuestion(item, number)} exam={form.id} selected={selected} letters={letters} readOnly={readOnly}
         stop={focused ?? Math.max(0, index)} focusChoice={next => elements.current[next]?.focus()} onFocusChoice={setFocused}
         onLeave={() => setFocused(null)} choiceRef={(at, element) => { elements.current[at] = element; }}
-        read={() => ({ selected: (read().choices[item.id] ?? null) as OptionId | null, eliminated: [] })}
+        read={() => ({ attempt: form.id, item: item.id, readOnly, selected: (read().choices[item.id] ?? null) as OptionId | null, eliminated: [] })}
         onChoose={option => update(current => {
           const choices = { ...current.choices };
           if (choices[item.id] === option) delete choices[item.id];

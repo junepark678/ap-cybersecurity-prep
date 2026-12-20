@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createChoiceGestures, type ChoiceGestures } from './choice-gesture';
+import { createChoiceGestures, type ChoiceContext, type ChoiceGestures } from './choice-gesture';
 
 /**
  * The gesture rule of ADR 0005 section 5 as a state machine (#447). jsdom does not select text itself, so each test
@@ -12,6 +12,15 @@ let gestures: ChoiceGestures;
 let detach: () => void;
 /** The store's answer, which the bindings read at once: a click that chooses toggles it (DEC-33). */
 let answer: string | null;
+/** Where the answer lives: the attempt, the item the choices show, and whether the window owns the attempt. */
+let context: ChoiceContext;
+type State = ChoiceContext & { answer: string | null };
+/** A binding as a choice component makes it, for the item `item` in the current attempt and ownership. */
+const binding = (item = 'q1') => ({
+  question: item,
+  state: (): State => ({ ...context, item, answer }),
+  restore: (before: State) => { log.push(`restore ${before.answer}`); answer = before.answer; },
+});
 let log: string[];
 let stem: Text;
 let group: HTMLElement;
@@ -21,6 +30,7 @@ beforeEach(() => {
   gestures = createChoiceGestures({ attachOnBind: false });
   detach = gestures.attach(document);
   answer = 'C';
+  context = { attempt: 'attempt-1', item: 'q1', readOnly: false };
   log = [];
   const paragraph = host.appendChild(document.createElement('p'));
   stem = paragraph.appendChild(document.createTextNode('Which word is right?'));
@@ -28,11 +38,7 @@ beforeEach(() => {
   for (const letter of ['A', 'B', 'C', 'D']) {
     const element = group.appendChild(document.createElement('div'));
     element.append(`Option ${letter} has words`);
-    gestures.bind<string | null>(element, {
-      question: 'q1',
-      state: () => answer,
-      restore: before => { log.push(`restore ${before}`); answer = before; },
-    });
+    gestures.bind<State>(element, binding());
     element.addEventListener('click', event => {
       gestures.choose(event, () => {
         log.push(`choose ${letter}`);
@@ -311,7 +317,7 @@ describe('the choice gesture rule (ADR 0005 section 5)', () => {
       radio = label.appendChild(document.createElement('input'));
       radio.type = 'radio';
       label.append('Option E has words');
-      gestures.bind<string | null>(label, { question: 'q1', state: () => answer, restore: before => { log.push(`restore ${before}`); answer = before; } });
+      gestures.bind<State>(label, binding());
       radio.addEventListener('click', event => { gestures.choose(event, () => { log.push('check E'); answer = 'E'; }); });
     });
     const words = () => label.lastChild as Text;
@@ -338,6 +344,76 @@ describe('the choice gesture rule (ADR 0005 section 5)', () => {
       tapLabel(2, () => select(words(), 7, words(), 10));
       expect(answer).toBe('A');
       expect(log).toEqual(['check E', 'choose A']);
+    });
+  });
+
+  describe('a change of context between a press and its click (R33, R34, R35)', () => {
+    it.each<[string, boolean, () => void]>([
+      ['another attempt drawn in the same choices', false, () => { context = { ...context, attempt: 'attempt-2' }; answer = null; }],
+      ['another item drawn in the same choices', false, () => {
+        for (const element of Object.values(choices)) gestures.bind<State>(element, binding('q2'));
+        answer = null;
+      }],
+      ['the window losing the attempt to another', false, () => { context = { ...context, readOnly: true }; }],
+      ['the window taking the attempt back', true, () => { context = { ...context, readOnly: false }; }],
+    ])('supersedes the gesture on %s: its click chooses nothing and puts nothing back', (_, readOnly, change) => {
+      context = { ...context, readOnly };
+      press(choices.B);
+      change();
+      const before = answer;
+      release(choices.B);
+      const event = click(choices.B, 1);
+      expect(answer).toBe(before);
+      expect(log).toEqual([]);
+      expect(event.defaultPrevented, 'a native label inside would not activate').toBe(true);
+      // The next press is a gesture of its own, in the context it finds.
+      tap('B');
+      expect(log).toEqual(['choose B']);
+    });
+
+    it('puts nothing back into another attempt when a double click\'s second press selects after the switch', () => {
+      tap('B', 1);
+      expect(answer).toBe('B');
+      // The other attempt, drawn in the same choices, answers D.
+      context = { ...context, attempt: 'attempt-2' };
+      answer = 'D';
+      tap('B', 2, () => select(textOf('B'), 7, textOf('B'), 10));
+      expect(answer, 'C from the first attempt is not put back here').toBe('D');
+      expect(log).toEqual(['choose B']);
+    });
+
+    it('refuses the click that ends a press its question forgot, wherever the choices now are (R34)', () => {
+      press(choices.B);
+      // The choices are drawn again for the next question, and the component forgets the last one's gesture.
+      for (const element of Object.values(choices)) gestures.bind<State>(element, binding('q2'));
+      gestures.forget('q1');
+      answer = null;
+      expect(gestures.pending(), 'nothing holds the forgotten choice').toBe(false);
+      release(choices.B);
+      const event = click(choices.B, 1);
+      expect(answer).toBeNull();
+      expect(event.defaultPrevented).toBe(true);
+      expect(log).toEqual([]);
+      // Only that click: the next press chooses, and so does a click with no count.
+      tap('B');
+      expect(answer).toBe('B');
+      press(choices.D);
+      gestures.forget('q2');
+      press(choices.A);
+      release(choices.A);
+      click(choices.A, 1);
+      expect(answer, 'a later press clears the forgotten one').toBe('A');
+    });
+
+    it('lets a click with no count through after a forgotten press, and refuses only the press\'s own', () => {
+      press(choices.B);
+      gestures.forget('q1');
+      click(choices.D, 0);
+      expect(answer).toBe('D');
+      release(choices.B);
+      click(choices.B, 1);
+      expect(answer).toBe('D');
+      expect(log).toEqual(['choose D']);
     });
   });
 

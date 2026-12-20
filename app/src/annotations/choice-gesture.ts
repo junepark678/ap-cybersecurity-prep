@@ -1,12 +1,20 @@
 // ADR 0005 section 5: a pointer gesture that selects text in an answer choice never changes the answer or its strike.
 
 /**
- * What a choice lends the gesture rule: the question it answers, that question's answer and strikes, and how to put
- * them back. `state` reads the store at the moment of the call, never the last render, and returns plain data (strings,
- * numbers, null, arrays and plain objects) that compares equal when nothing has changed. `restore(before, now)` takes
- * the question from `now` back to `before`; it is called only when the two differ.
+ * Where a choice's answer lives and who may change it: the attempt (an id, or the formula lab's attempt number), the
+ * item the choice answers, and whether the store refuses changes (a superseded window, a prompt shown to read). A
+ * gesture is bound to this as much as to the answer and strikes (ADR 0005 section 5).
  */
-export interface ChoiceBinding<T> {
+export interface ChoiceContext { attempt: string | number | null; item: string; readOnly: boolean }
+
+/**
+ * What a choice lends the gesture rule: the question it answers, that question's context, answer and strikes, and how
+ * to put the answer and strikes back. `state` reads the store at the moment of the call, never the last render, and
+ * returns plain data (strings, numbers, booleans, null, arrays and plain objects) that compares equal when nothing has
+ * changed. `restore(before, now)` takes the question from `now` back to `before`; it is called only when the two
+ * differ, and only ever in the same context.
+ */
+export interface ChoiceBinding<T extends ChoiceContext> {
   /** A key for the question the choice answers; `forget` drops an unfinished gesture by it. */
   question: string;
   state: () => T;
@@ -16,13 +24,16 @@ export interface ChoiceBinding<T> {
 /** The gesture rule for every choice in a document; see `choiceGestures`. */
 export interface ChoiceGestures {
   /** Register a choice element, again on every render so `restore` uses the latest handlers. Null is ignored. */
-  bind<T>(element: Element | null, binding: ChoiceBinding<T>): void;
+  bind<T extends ChoiceContext>(element: Element | null, binding: ChoiceBinding<T>): void;
   /**
    * A choice's own activation, from its click handler: run `apply`, the choice's change to the answer, unless the
    * click's gesture refuses it. Returns whether `apply` ran. Every activation of a choice goes through here.
    */
   choose(event: MouseEvent, apply: () => void): boolean;
-  /** Drop an unfinished press and gesture on a choice of `question`: call it when the question's choices go or change. */
+  /**
+   * Drop an unfinished press and gesture on a choice of `question`: call it when the question's choices go or change.
+   * The click that ends a dropped press chooses nothing.
+   */
   forget(question: string): void;
   /** Whether a press or gesture is held, which keeps its choice's element alive. */
   pending(): boolean;
@@ -36,14 +47,14 @@ export interface ChoiceGestures {
 interface Ends { anchor: Node | null; anchorOffset: number; focus: Node | null; focusOffset: number }
 
 /** One press on a choice: the choice and its question, the question's state then, the selection then, and whether it has selected text. */
-interface Press { choice: Element; question: string; before: unknown; ends: Ends | null; selected: boolean }
+interface Press { choice: Element; question: string; before: ChoiceContext; ends: Ends | null; selected: boolean }
 
 /**
  * A gesture, one click or several counted together on one choice: the choice and its question, the state before its
- * first press, the state its own clicks left (which the store must still hold for it to go on), and whether it is
- * closed, after which none of its clicks choose.
+ * first press, the state its own clicks left (which the store must still hold, context and all, for it to go on), and
+ * whether it is closed, after which none of its clicks choose.
  */
-interface Gesture { choice: Element; question: string; before: unknown; expect: unknown; closed: boolean }
+interface Gesture { choice: Element; question: string; before: ChoiceContext; expect: ChoiceContext | undefined; closed: boolean }
 
 const endsOf = (selection: Selection | null): Ends | null => (!selection || !selection.rangeCount ? null : {
   anchor: selection.anchorNode, anchorOffset: selection.anchorOffset, focus: selection.focusNode, focusOffset: selection.focusOffset,
@@ -91,25 +102,28 @@ function forwardOf(choice: Element, event: MouseEvent): Element | null {
  * The gesture rule as a small state machine over document-level capture listeners, so it sees every press, release
  * and click wherever it lands, before any choice does.
  *
- * - `pointerdown` on a choice records the press: the choice, its question's state read from the store, and the
- *   selection. A press anywhere else ends any gesture and keeps nothing.
+ * - `pointerdown` on a choice records the press: the choice, its question's state read from the store (the context,
+ *   the answer and the strikes), and the selection. A press anywhere else ends any gesture and keeps nothing.
  * - `pointerup` judges the press: it selected text if the selection now differs from the press's, holds text and
  *   reaches into the press's choice. Pixel distance plays no part.
  * - `click` judges the press again, with the selection as the release left it, and ends it. Its `detail` counts the
  *   clicks of a double or triple click: the first starts a gesture, later ones on the same choice continue it. Each
- *   click first compares the store with what the gesture expects: the state before its first press, or the state its
- *   own last click left (`choose` reads it the moment that click's change is applied). If anything else changed the
- *   answer or a strike since (a key, a shortcut, assistive technology, a script, another control), the gesture is
- *   superseded: it closes and puts nothing back. Otherwise a press that selected text closes it, and the store is put
- *   back to the state before its first press. A closed gesture's clicks choose nothing.
+ *   click first reads the state through the choice's latest binding and compares it with what the gesture expects:
+ *   the state before its first press, or the state its own last click left (`choose` reads it the moment that click's
+ *   change is applied). If anything else changed since, the gesture is superseded: it closes and puts nothing back.
+ *   That is another attempt or item drawn in the same elements, ownership of the attempt lost or regained, or an
+ *   answer or strike made by a key, a shortcut, assistive technology, a script or another control. Otherwise a press
+ *   that selected text closes it, and the store is put back to the state before its first press. A closed gesture's
+ *   clicks choose nothing.
  * - A click with `detail` 0 (assistive technology, a script, a key on a native control) is no pointer gesture: it
  *   always chooses, and the comparison sees its change. The one such click that is the gesture's own is the click a
  *   label hands its radio, in the same task, which is consumed once.
  * - `pointercancel`, the window's `blur` and `visibilitychange` forget an unfinished press and gesture, and `forget`
- *   drops one whose question's choices have gone.
+ *   drops one whose question's choices have gone or show another question. The click that ends a press `forget`
+ *   dropped chooses nothing, wherever it lands, since the press began in a context that has gone.
  */
 export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: boolean } = {}): ChoiceGestures {
-  const bindings = new WeakMap<Element, ChoiceBinding<unknown>>();
+  const bindings = new WeakMap<Element, ChoiceBinding<ChoiceContext>>();
   const refused = new WeakSet<Event>();
   /** The gesture's own activations: the clicks it let through, and the one its label handed on. */
   const own = new WeakSet<Event>();
@@ -118,6 +132,8 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
   let gesture: Gesture | null = null;
   /** The radio a label is about to hand the gesture's click to, until that click comes or the task ends. */
   let forward: Element | null = null;
+  /** Whether `forget` dropped the press held now, until its click or the next press. */
+  let dropped = false;
 
   const choiceOf = (target: EventTarget | null) => {
     for (let node = target as Node | null; node; node = node.parentNode) if (bindings.has(node as Element)) return node as Element;
@@ -128,7 +144,7 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
     const selection = document.getSelection();
     current.selected = reaches(selection, current.choice) && !sameEnds(endsOf(selection), current.ends);
   };
-  const reset = () => { press = null; gesture = null; forward = null; };
+  const reset = () => { press = null; gesture = null; forward = null; dropped = false; };
   /** Keep a click from choosing: through `choose`, and for a native label or radio inside the choice, by cancelling it. */
   const refuse = (event: MouseEvent, choice: Element) => {
     refused.add(event);
@@ -143,6 +159,7 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
     const view = document.defaultView;
     const down = (event: PointerEvent) => {
       if (!primary(event)) return;
+      dropped = false;
       const choice = choiceOf(event.target);
       if (!choice) {
         press = null;
@@ -159,7 +176,14 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
         own.add(event);
         return;
       }
-      if (event.detail === 0 || !press) return;
+      if (event.detail === 0) return;
+      if (!press) {
+        // The click of a press whose choices went or changed: it refuses any choice it reaches, now another question's.
+        const choice = dropped && choiceOf(event.target);
+        dropped = false;
+        if (choice) refuse(event, choice);
+        return;
+      }
       const ended = press;
       press = null;
       judge(ended, document);
@@ -208,7 +232,7 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
   return {
     bind(element, binding) {
       if (!element) return;
-      bindings.set(element, binding as ChoiceBinding<unknown>);
+      bindings.set(element, binding as unknown as ChoiceBinding<ChoiceContext>);
       if (attachOnBind && !attached.has(element.ownerDocument)) attach(element.ownerDocument);
     },
     choose(event, apply) {
@@ -219,7 +243,10 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
       return true;
     },
     forget(question) {
-      if (press?.question === question) press = null;
+      if (press?.question === question) {
+        press = null;
+        dropped = true;
+      }
       if (gesture?.question === question) gesture = null;
     },
     pending: () => press !== null || gesture !== null,
@@ -230,7 +257,7 @@ export function createChoiceGestures({ attachOnBind = true }: { attachOnBind?: b
 
 /**
  * The one rule every choice shares (ADR 0005 section 5). A choice component binds its element on each render with a
- * `state` that reads the store, makes every change to the answer from its click handlers through
+ * `state` that reads the store and names the context, makes every change to the answer from its click handlers through
  * `choiceGestures.choose`, and calls `forget` when its choices go or show another question. A native label or radio's
  * own activation is cancelled for it, and a gesture whose click never reaches the choice is put back through its binding.
  */

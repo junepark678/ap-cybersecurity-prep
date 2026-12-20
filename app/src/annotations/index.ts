@@ -4,7 +4,7 @@ import type { Highlight, HighlightStyle } from '../render/dom-contract';
 import { restoreAnchor, type AnnotationTarget } from './selection';
 export type { Anchor, HighlightStyle } from '../render/dom-contract';
 export { captureSelection, restoreAnchor, selectionAnchor, type AnnotationTarget } from './selection';
-export { choiceGestures, createChoiceGestures, type ChoiceBinding, type ChoiceGestures } from './choice-gesture';
+export { choiceGestures, createChoiceGestures, type ChoiceBinding, type ChoiceContext, type ChoiceGestures } from './choice-gesture';
 
 export const annotationScope = {
   stem: (question: number) => 'I:q:' + question + ':stem',

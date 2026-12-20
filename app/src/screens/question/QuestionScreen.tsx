@@ -67,10 +67,15 @@ export function QuestionScreen({ questions, lineReader = false }: { questions: Q
     const attempt = engine.getState().attempt;
     if (attempt) dispatch(choiceCommand(attempt, number, option));
   };
-  // The engine applies each command at once, so this reads what the last one left, whatever sent it.
+  // The engine applies each command at once, so this reads what the last one left, whatever sent it, and whether this
+  // window still owns the attempt (a superseded window is read-only until Continue here).
   const read = (): ChoiceState => {
-    const answer = engine.getState().attempt?.questions[number];
-    return { selected: answer?.selected ?? null, eliminated: answer?.eliminated ?? [] };
+    const { attempt, readOnly } = engine.getState();
+    const answer = attempt?.questions[number];
+    return {
+      attempt: attempt?.id ?? null, item: model.question.id, readOnly,
+      selected: answer?.selected ?? null, eliminated: answer?.eliminated ?? [],
+    };
   };
   const pane = (stacked: QuestionModel['stimulus']) => <QuestionPane question={model.question} exam={model.exam} selected={model.selected} annotations={view.store} editing={view.editing}
     marked={model.marked} eliminatorMode={model.eliminatorMode} eliminated={model.eliminated} stimulus={stacked} onChoose={choose} read={read}

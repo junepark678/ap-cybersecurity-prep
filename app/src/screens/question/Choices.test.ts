@@ -15,10 +15,13 @@ import { ChoiceGroup, Choices, type ChoicesProps, type ChoiceState } from './Cho
  */
 const host = document.body.appendChild(document.createElement('div'));
 let log: string[] = [];
-let store: ChoiceState = { selected: null, eliminated: [] };
+type Answer = Pick<ChoiceState, 'selected' | 'eliminated'>;
+let store: Answer = { selected: null, eliminated: [] };
+/** The attempt the store belongs to, and whether this window owns it (a superseded one is read-only). */
+let owner: { attempt: string; readOnly: boolean } = { attempt: 'attempt-1', readOnly: false };
 let redrawScreen = () => {};
 /** Any writer of the store: the screen's own commands, or a shell shortcut beside the group. */
-function write(next: ChoiceState) {
+function write(next: Answer) {
   store = next;
   redrawScreen();
 }
@@ -29,9 +32,10 @@ interface ScreenProps { readOnly?: boolean; at?: number; wrapped?: boolean }
 function Screen({ readOnly, at = 0, wrapped }: ScreenProps) {
   const [, setDrawn] = useState(0);
   redrawScreen = () => setDrawn(count => count + 1);
+  const question = full.pack.section1.questions[at];
   const props: ChoicesProps = {
-    question: full.pack.section1.questions[at], exam: full.pack.exam, selected: store.selected, eliminated: store.eliminated,
-    eliminatorMode: true, readOnly, read: () => store,
+    question, exam: full.pack.exam, selected: store.selected, eliminated: store.eliminated,
+    eliminatorMode: true, readOnly, read: () => ({ ...owner, item: question.id, ...store }),
     onChoose: option => {
       log.push(`choose ${option}`);
       write({ selected: store.selected === option ? null : option, eliminated: store.eliminated.filter(letter => letter !== option) });
@@ -56,6 +60,7 @@ afterEach(() => {
   act(() => { render(null, host); });
   document.getSelection()!.removeAllRanges();
   choiceGestures.reset();
+  owner = { attempt: 'attempt-1', readOnly: false };
   log = [];
 });
 
@@ -148,12 +153,53 @@ describe('the choice group under the gesture rule', () => {
     draw({ selected: 'C', eliminated: ['B'], wrapped: true });
     step(choice('B'), 1);
     log = [];
-    // The store is the same object for both questions here, so only forgetting keeps the first one's state from
-    // being put back.
+    // The store is the same object for both questions here; the next question's item, and forgetting, each keep the
+    // first one's state from being put back.
     draw({ wrapped: true, at: 1 });
     expect(choiceGestures.pending()).toBe(false);
     step(choice('B'), 2, () => selectWord('B'));
     expect(log, 'nothing from the last question is put back').toEqual([]);
+  });
+
+  it.each([[false], [true]])('chooses nothing in the next question for a press held while the same elements draw it (R34, wrapped %s)', wrapped => {
+    draw({ selected: null, wrapped });
+    pointer('pointerdown', choice('B'));
+    // Next: the group draws question 2 in the same elements; `Choices` also forgets question 1's press.
+    draw({ wrapped, at: 1 });
+    pointer('pointerup', choice('B'));
+    click(choice('B'), 1);
+    expect(state()).toEqual({ checked: [], struck: [] });
+    expect(log).toEqual([]);
+    step(choice('B'), 1);
+    expect(state(), 'the next press chooses').toEqual({ checked: ['B'], struck: [] });
+  });
+
+  it('chooses nothing for a press begun read-only and released once the window owns the attempt again (R35)', () => {
+    owner = { attempt: 'attempt-1', readOnly: true };
+    draw({ selected: null });
+    pointer('pointerdown', choice('B'));
+    // Continue here: this window owns the attempt again, at the same question.
+    act(() => {
+      owner = { attempt: 'attempt-1', readOnly: false };
+      redrawScreen();
+    });
+    pointer('pointerup', choice('B'));
+    click(choice('B'), 1);
+    expect(state()).toEqual({ checked: [], struck: [] });
+    expect(log).toEqual([]);
+  });
+
+  it('puts nothing back into another attempt when a double click\'s second press selects after the switch (R33)', () => {
+    draw({ selected: 'C', eliminated: ['B'] });
+    step(choice('B'), 1);
+    // Another attempt, drawn in the same elements, with its own answer.
+    act(() => {
+      owner = { attempt: 'attempt-2', readOnly: false };
+      write({ selected: 'A', eliminated: [] });
+    });
+    step(choice('B'), 2, () => selectWord('B'));
+    expect(state()).toEqual({ checked: ['A'], struck: [] });
+    expect(log).toEqual(['choose B']);
   });
 
   it('keeps a change from beside the group, such as a shell shortcut, made between the clicks (R28)', () => {

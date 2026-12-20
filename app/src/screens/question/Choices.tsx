@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { annotationScope, annotationsFor, choiceGestures, type AnnotationStore } from '../../annotations';
+import { annotationScope, annotationsFor, choiceGestures, type AnnotationStore, type ChoiceContext } from '../../annotations';
 import { Icon } from '../../components';
 import type { OptionId } from '../../engine';
 import { CONTROLS_ATTRIBUTE, START_ATTRIBUTE, blocksWithSeparateStops } from '../../render';
@@ -26,14 +26,18 @@ export interface ChoicesProps {
   /** An earlier part's prompt shown to read (#341, ADR 0003 section 5): the choices show the answer and take none. */
   readOnly?: boolean;
   /**
-   * This question's answer and strikes as the store holds them at the moment of the call, not as last drawn: the
-   * gesture rule compares them before and after each click (ADR 0005 section 5).
+   * This question's context, answer and strikes as the store holds them at the moment of the call, not as last drawn:
+   * the gesture rule compares them before and after each click (ADR 0005 section 5).
    */
   read: () => ChoiceState;
 }
 
-/** A question's answer and struck choices (DEC-33, DEC-35): what the gesture rule compares and puts back. */
-export interface ChoiceState { selected: OptionId | null; eliminated: readonly OptionId[] }
+/**
+ * What a gesture on a question's choices is bound to (ADR 0005 section 5): the attempt and the item the choices answer,
+ * whether the store takes changes, and the item's answer and struck choices (DEC-33, DEC-35). A gesture records it at
+ * its first press; a later click that finds any of it changed does nothing. Only the answer and strikes are put back.
+ */
+export interface ChoiceState extends ChoiceContext { selected: OptionId | null; eliminated: readonly OptionId[] }
 
 export interface ChoiceGroupProps extends ChoicesProps {
   /** The one choice in the Tab order. */
@@ -104,10 +108,13 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
       if (!event.repeat && !readOnly) onChoose(option);
     }
   };
-  /** The question's state in letter order, so two reads with nothing changed between them compare equal. */
+  /** The question's state with its strikes in letter order, so two reads with nothing changed between them compare equal. */
   const state = (): ChoiceState => {
     const now = read();
-    return { selected: now.selected, eliminated: letters.filter(option => now.eliminated.includes(option)) };
+    return {
+      attempt: now.attempt, item: now.item, readOnly: now.readOnly,
+      selected: now.selected, eliminated: letters.filter(option => now.eliminated.includes(option)),
+    };
   };
   /**
    * Take the question from `now` back to `before` with the screen's own commands: the answer first, through the same
