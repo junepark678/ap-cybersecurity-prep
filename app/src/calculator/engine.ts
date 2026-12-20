@@ -176,6 +176,7 @@ export class RecomputeJob {
     const ctx: EvalContext = {
       angle,
       budget: { remaining: LIMITS.maxSteps },
+      nesting: { depth: 0 },
       bindingFor: name => {
         const definers = model.definers.get(name);
         if (definers?.length !== 1) return undefined;

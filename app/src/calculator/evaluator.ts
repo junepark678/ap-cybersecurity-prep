@@ -1,6 +1,8 @@
 import type { Node, BinaryNode, CallNode, NameNode } from './ast';
+import { derivative, integrate, type Sample } from './calculus';
 import { CalcFailure, MathFailure } from './errors';
 import { BUILTINS, CONSTANTS, factorial, power, reduce, type Rational } from './functions';
+import { LIMITS } from './limits';
 import type { AnalyzedRow } from './row-model';
 import type { Angle, Failure, RowResult, Span } from './types';
 
@@ -16,15 +18,24 @@ export type Binding =
 /** Steps left in one evaluation job. Shared by every row the job computes, function calls included. */
 export interface Budget { remaining: number }
 
+/** How many derivatives and integrals are being evaluated at once in this job (`LIMITS.maxCalculusDepth`). */
+export interface Nesting { depth: number }
+
 export interface EvalContext {
   readonly angle: Angle;
   readonly budget: Budget;
+  readonly nesting: Nesting;
   /** The binding of a row-defined name, or undefined when no single row defines it. */
   readonly bindingFor: (name: string) => Binding | undefined;
 }
 
-/** The parameter of the user function being evaluated, if any. */
-type Scope = { readonly name: string; readonly value: number } | null;
+/**
+ * The names a body can see besides rows and constants, innermost first: the parameter of the user function
+ * being evaluated, and `x` inside a derivative or an integral. A calculus operator adds `x` in front of the
+ * scope around it, so that the function's own parameter stays visible inside.
+ */
+type Scope = Frame | null;
+interface Frame { readonly name: string; readonly value: number; readonly parent: Scope }
 
 /** A computed row: its result plus, for a row that defines a name, what that name now stands for. */
 export interface ComputedRow { readonly result: RowResult; readonly binding: Binding | null }
@@ -105,6 +116,8 @@ type Task =
  * The tree is walked with an explicit task stack and value stack, never by recursion: a user function's body
  * is just more tasks, so nesting (up to 256 nodes deep, in up to 32 functions calling one another) costs heap,
  * not call-stack frames. A chain of thousands of pending applications is therefore thousands of steps, not one.
+ * The one exception is the expression of a derivative or integral, which is a separate walk at each sample
+ * point (see `calculus`); how many of those can be active at once is bounded, so recursion stays shallow.
  */
 function* evaluateNode(root: Node, rootScope: Scope, ctx: EvalContext): Generator<void, number> {
   const tasks: Task[] = [{ kind: 'visit', node: root, scope: rootScope }];
@@ -117,7 +130,7 @@ function* evaluateNode(root: Node, rootScope: Scope, ctx: EvalContext): Generato
         visit(task.node, task.scope, tasks, values, ctx);
       } else if (task.kind === 'apply') {
         yield;
-        apply(task.node, task.scope, tasks, values, ctx);
+        yield* apply(task.node, task.scope, tasks, values, ctx);
       } else {
         yield; // the end of a user function's body: nothing to compute, but the unwind is a step of its own
       }
@@ -152,15 +165,18 @@ function visit(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: E
     case 'binary':
       tasks.push({ kind: 'apply', node, scope }, { kind: 'visit', node: node.right, scope }, { kind: 'visit', node: node.left, scope });
       return;
-    case 'call':
+    case 'call': {
       tasks.push({ kind: 'apply', node, scope });
-      for (let index = node.args.length - 1; index >= 0; index -= 1) tasks.push({ kind: 'visit', node: node.args[index]!, scope });
+      // The expression of a calculus call is not an operand: it is evaluated at each sample point instead.
+      const firstOperand = isCalculus(node) ? 1 : 0;
+      for (let index = node.args.length - 1; index >= firstOperand; index -= 1) tasks.push({ kind: 'visit', node: node.args[index]!, scope });
       return;
+    }
   }
 }
 
 /** Combines the operand values on top of `values`, pushing the result (or, for a user function, its body's tasks). */
-function apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: EvalContext): void {
+function* apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: EvalContext): Generator<void> {
   switch (node.type) {
     case 'unary': {
       const operand = values.pop()!;
@@ -179,6 +195,13 @@ function apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: E
       return;
     }
     case 'call': {
+      if (isCalculus(node)) {
+        const expected = node.name === 'derivative' ? 2 : 3;
+        if (node.args.length !== expected) throw new CalcFailure('arity', node.span, `${node.name} takes ${expected} arguments.`);
+        const operands = values.splice(values.length - (expected - 1));
+        values.push(yield* calculus(node, operands, scope, ctx));
+        return;
+      }
       const args = values.splice(values.length - node.args.length);
       const builtin = BUILTINS.get(node.name);
       if (builtin) {
@@ -188,7 +211,7 @@ function apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: E
       const binding = ctx.bindingFor(node.name);
       if (binding?.kind === 'error') throw inherited(node.name, binding.failure, node.span);
       if (binding?.kind !== 'function') throw new CalcFailure('unknownName', node.nameSpan, `Unknown function '${node.name}'.`);
-      tasks.push({ kind: 'leave', call: node }, { kind: 'visit', node: binding.body, scope: { name: binding.parameter, value: args[0]! } });
+      tasks.push({ kind: 'leave', call: node }, { kind: 'visit', node: binding.body, scope: { name: binding.parameter, value: args[0]!, parent: null } });
       return;
     }
     default:
@@ -196,8 +219,33 @@ function apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: E
   }
 }
 
+const isCalculus = (node: CallNode): boolean => node.name === 'derivative' || node.name === 'integral';
+
+/**
+ * Evaluates `derivative(expression, at)` or `integral(expression, lower, upper)` from the operand values already
+ * computed (`at`, or the two limits). The expression is a sampled function of `x`, which shadows only another `x`:
+ * the enclosing function's parameter and the rows stay visible inside it.
+ *
+ * Sampling delegates to the evaluator again (one generator per nested calculus call), so how many can be
+ * active at once is bounded (`LIMITS.maxCalculusDepth`); beyond that the call fails with `limitExceeded`.
+ */
+function* calculus(node: CallNode, operands: readonly number[], scope: Scope, ctx: EvalContext): Generator<void, number> {
+  if (ctx.nesting.depth >= LIMITS.maxCalculusDepth) {
+    throw new CalcFailure('limitExceeded', node.span, `Derivatives and integrals can be nested at most ${LIMITS.maxCalculusDepth} deep.`);
+  }
+  ctx.nesting.depth += 1;
+  try {
+    const sample: Sample = x => evaluateNode(node.args[0]!, { name: 'x', value: x, parent: scope }, ctx);
+    return node.name === 'derivative'
+      ? yield* derivative(sample, operands[0]!, node.span)
+      : yield* integrate(sample, operands[0]!, operands[1]!, node.span);
+  } finally {
+    ctx.nesting.depth -= 1;
+  }
+}
+
 function lookup(node: NameNode, scope: Scope, ctx: EvalContext): number {
-  if (scope && scope.name === node.name) return scope.value;
+  for (let frame = scope; frame; frame = frame.parent) if (frame.name === node.name) return frame.value;
   const constant = CONSTANTS.get(node.name);
   if (constant !== undefined) return constant;
   const binding = ctx.bindingFor(node.name);

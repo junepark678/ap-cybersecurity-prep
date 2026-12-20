@@ -381,7 +381,7 @@ Per free-response plan: `number` (1 to 6), `id`, `module` (`frq-a` or `frq-b`), 
 
 ### Check ledger (`schemas/bc-checks.schema.json`)
 
-`reviews/calculus-bc/<form>/checks.yaml`, protocol `bc-checks/1`. Top level: `schema_version`, `protocol`, `revision`, `form`, `blueprint_sha256`, `inventory`, `events`, `rows` and `findings`.
+`reviews/calculus-bc/<form>/checks.yaml`, protocol `bc-checks/1`, one per form for `bc-1` to `bc-5`. Each is a plan-phase ledger: the form's `blueprint_sha256`, the 48-entry inventory, a `structural` plan event `bc-N-E001` (a validator run), an independent `editorial` plan event `bc-N-E002` (reviewer `gpt-6.3-astra`, family `openai`, report `reviews/calculus-bc/batch/plan-review-r1.md`) and no rows. The five forms are committed and frozen by it: an edit to a form changes its hash and the ledger reports it stale until the revision is recorded again (see "Freezing the five forms" in `docs/drafting/calculus-bc-blueprint-rules.md`). Without an `editorial` plan event of a reviewer from another model family for the current hash, `bc ledger` reports `no editorial plan event`. Top level: `schema_version`, `protocol`, `revision`, `form`, `blueprint_sha256`, `inventory`, `events`, `rows` and `findings`.
 
 | List | Fields |
 |---|---|
@@ -394,11 +394,11 @@ A solve has `solver`, `blind`, `sealed_sha256`, `item_hash` (the hash of the ite
 
 ### Synthetic projection (`schemas/bc-projection.schema.json`)
 
-The input of `bc conform` and `bc keys`: `schema_version`, `revision`, `program`, `edition`, `form` and `items`. A multiple-choice item has `id`, `number`, `module`, `unit`, `strand`, `skill_group`, `representation`, `figure`, `family`, `context`, `calculator` (`class`, `ops`, `features`), `answer_form`, `check`, `difficulty`, `option_order`, `key` and four `options` (`id`, `text`); a free-response item has `id`, `number`, `module`, `scope`, `theme`, `setting` and `parts` (`part`, `strand`, `calculator`, `answer_form`, `check`, `points` of `id` and `skill_group`). The schema is closed, so an unknown field, a boolean `schema_version`, a null option text or an id of the other response kind is a `projection` violation and not a crash.
+The input of `bc conform` and `bc keys`: `schema_version`, `revision`, `program`, `edition`, `form` and `items`. A multiple-choice item has `id`, `number`, `module`, `unit`, `strand`, `skill_group`, `representation`, `figure`, `family`, `context`, `calculator` (`class`, `ops`, `features`), `answer_form`, `check`, `difficulty`, `option_order`, `key` and four `options` (`id`, `text`); a free-response item has `id`, `number`, `module`, `scope`, `theme`, `setting` and `parts` (`part`, `strand`, `calculator`, `answer_form`, `check`, `points` of `id` and `skill_group`). The schema is closed, so an unknown field, a boolean `schema_version`, a null option text or an id of the other response kind is a `projection` violation and not a crash. Every `pattern` of the five `bc-*` schemas ends with `(?![\s\S])`, because `jsonschema` matches with `re.search` and a plain `$` accepts a trailing newline; a form, id, date, path or hash followed by a newline is a schema error.
 
 ### Commands
 
-`uv run apcy blueprint bc check [--root DIR] [--forms bc-1,...]` checks forms; without `--forms` all five forms are required. `bc conform PROJECTION... [--complete]` and `bc keys [PROJECTION...] [--complete]` hold a synthetic projection of drafted items to the plan. `bc matrix [--write | --check]` generates or verifies `frq-matrix.yaml`. `bc ledger LEDGER... [--hashes FILE]` checks ledgers. Exit status 0 means every rule holds, 1 means violations and 2 means bad usage. Violations print as `<where>: <rule>: measured <value>, limit <limit>`, sorted, so a rerun is identical. `apcy blueprint check`, `apcy blueprint conform` and `apcy keys check` are unchanged.
+`uv run apcy blueprint bc check [--root DIR] [--forms bc-1,...]` checks forms; without `--forms` all five forms are required (they are committed: `blueprints/calculus-bc/bc-1.yaml` to `bc-5.yaml` and the generated `frq-matrix.yaml`), and the batch rules and the matrix drift check run as part of that command. `bc conform PROJECTION... [--complete]` and `bc keys [PROJECTION...] [--complete]` hold a synthetic projection of drafted items to the plan. `bc matrix [--write | --check]` generates or verifies `frq-matrix.yaml`. `bc ledger LEDGER... [--hashes FILE]` checks ledgers, and `bc ledger-init FORM` prints the skeleton of a form's ledger. Exit status 0 means every rule holds, 1 means violations and 2 means bad usage. Violations print as `<where>: <rule>: measured <value>, limit <limit>`, sorted, so a rerun is identical. `apcy blueprint check`, `apcy blueprint conform` and `apcy keys check` are unchanged.
 
 Fixtures in `blueprints/calculus-bc/fixtures/` are mutation records (a `base`, a list of `edits` and the `expect`ed rule and location pairs) applied to the real `bc-1.yaml` by the tests.
 
@@ -648,6 +648,10 @@ item IDs to answer records. These records can carry a key, a `rationale`, and sc
 and `criteria`. Scored choice and numeric items require keys.
 Typed and paper rubrics may carry scoring criteria and rationales.
 
+Every string in a versioned package, including plan text, metadata, and answer records, must be
+well-formed Unicode and encode as UTF-8. Unpaired UTF-16 surrogates are invalid whether they
+arrive as JSON escapes or in an in-memory record; validation reports their field location.
+
 `apcy compile-plan SOURCE -o OUTPUT` validates the complete package before it stages output.
 It emits `plan.js`, `questions/<module>.js`, `answers/<module>.js`, and
 `route-keys/<source>.js` as classic scripts registered under `APCY_DATA`. The manifest's `plan` carries
@@ -684,6 +688,15 @@ is reported as unsupported rather than drawn as another method's counts. The pla
 through these components yet, so the development build's plan lab (`dist/gallery-plan.html`, never in a release)
 draws the v2 fixtures through the same frame, review grid, response placeholders and score providers, with
 review, movement and read-only access from #339's `modulePolicy`.
+
+`app/scripts/gen.mjs` generates one named constant per profile, the full development profile map, and
+`profiles.development.json`, the ids outside the explicit release allowlist (`cyber/1` and `calculus-bc/1`).
+The release build defines `__APCY_RELEASE__` while bundling and retains only the allowlisted map. The checker
+loads the generated development-only id list and matches literal `id:"…"` definitions as esbuild emits them.
+Profile ids supplied by variables are not detected, and an unrelated object literal with a matching `id` is a
+known false positive; plain comparisons against an id remain valid. The check applies regardless of profile name.
+Vitest leaves the flag undefined and development builds define it as false, retaining the full map for fixture plans
+and labs.
 
 To expose compiled plans in the browser shell, the catalogue script may register
 `APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,

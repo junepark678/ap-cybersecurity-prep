@@ -1,0 +1,598 @@
+{
+ "head": "c394eed721725b089f1b08bbb2752bad7589c2e8",
+ "note": "What the unchanged calculus module returned for every row of calculus-contract-corpus.json, recorded before any algorithm change (reconcile-428 step 2). pass=false rows are the failing gates.",
+ "rows": [
+  {
+   "id": "cc01",
+   "expression": "derivative(exp(x),1)",
+   "gate": true,
+   "observed": "2.7182818284590398",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc02",
+   "expression": "derivative(sin(x),pi)",
+   "gate": true,
+   "observed": "-1.0000000000000027",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc03",
+   "expression": "derivative(x^2,1.1)",
+   "gate": true,
+   "observed": "2.1999999999999997",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc04",
+   "expression": "derivative(1e10+x,1)",
+   "gate": true,
+   "observed": "0.9999999999286955",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc05",
+   "expression": "derivative(1e9+abs(x),0)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc06",
+   "expression": "derivative(1e15+sin(x),1)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc07",
+   "expression": "derivative(abs(x),0)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc08",
+   "expression": "derivative(abs(x),1e-12)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc09",
+   "expression": "derivative(sqrt(abs(x)),0)",
+   "gate": true,
+   "observed": "0",
+   "pass": false,
+   "why": "a value is not one of notConverged"
+  },
+  {
+   "id": "cc10",
+   "expression": "derivative(x^(2/3),0)",
+   "gate": true,
+   "observed": "0",
+   "pass": false,
+   "why": "a value is not one of notConverged"
+  },
+  {
+   "id": "cc11",
+   "expression": "derivative(x^(1/3),0)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc12",
+   "expression": "derivative(floor(x),1)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc13",
+   "expression": "derivative(floor(x),0.5)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": false,
+   "why": "failed with notConverged: The derivative did not converge: the function may have a cusp, a jump or a singularity here."
+  },
+  {
+   "id": "cc14",
+   "expression": "derivative(max(x,0),-1)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": false,
+   "why": "failed with notConverged: The derivative did not converge: the function may have a cusp, a jump or a singularity here."
+  },
+  {
+   "id": "cc15",
+   "expression": "derivative(exp(600*x),0)",
+   "gate": true,
+   "observed": "0",
+   "pass": false,
+   "why": "0 is off by 600 (allowed 0.000006) from 600"
+  },
+  {
+   "id": "cc16",
+   "expression": "derivative(x^1000,1)",
+   "gate": true,
+   "observed": "0",
+   "pass": false,
+   "why": "0 is off by 1000 (allowed 0.00001) from 1000"
+  },
+  {
+   "id": "cc17",
+   "expression": "derivative(x*exp(-abs(x)),0)",
+   "gate": true,
+   "observed": "0",
+   "pass": false,
+   "why": "0 is off by 1 (allowed 1e-8) from 1"
+  },
+  {
+   "id": "cc18",
+   "expression": "derivative(x*exp(-10000*x^2),0)",
+   "gate": true,
+   "observed": "0",
+   "pass": false,
+   "why": "0 is off by 1 (allowed 1e-8) from 1"
+  },
+  {
+   "id": "cc19",
+   "expression": "derivative(x^3,2)",
+   "gate": true,
+   "observed": "11.999999999999984",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc20",
+   "expression": "derivative(exp(x^2),1)",
+   "gate": true,
+   "observed": "5.436563656918211",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc21",
+   "expression": "derivative(ln(x),0.001)",
+   "gate": true,
+   "observed": "999.999999999992",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc22",
+   "expression": "derivative(sqrt(x),0.5)",
+   "gate": true,
+   "observed": "0.7071067811865661",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc23",
+   "expression": "derivative(sqrt(x),0)",
+   "gate": true,
+   "observed": "invalidDomain",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc24",
+   "expression": "derivative(sin(x),pi/2)",
+   "gate": true,
+   "observed": "0",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc25",
+   "expression": "derivative(exp(x),700)",
+   "gate": true,
+   "observed": "1.0142320547343349e+304",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc26",
+   "expression": "derivative(sin(x),30)",
+   "gate": true,
+   "observed": "0.015114994701951844",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc27",
+   "expression": "derivative(1000+50*sin(x),2)",
+   "gate": true,
+   "observed": "-20.807341827356325",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc28",
+   "expression": "derivative((1e12+x)-1e12,1)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc29",
+   "expression": "integral(tan(x),-2,2)",
+   "gate": true,
+   "observed": "undefinedInInterval",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc30",
+   "expression": "integral(20+tan(x),-2,2)",
+   "gate": true,
+   "observed": "80",
+   "pass": false,
+   "why": "a value is not one of notConverged, undefinedInInterval"
+  },
+  {
+   "id": "cc31",
+   "expression": "integral(x/(x^2-1),-2,2)",
+   "gate": true,
+   "observed": "undefinedInInterval",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc32",
+   "expression": "integral(3+x/(x^2-1),-2,2)",
+   "gate": true,
+   "observed": "12.000000000000002",
+   "pass": false,
+   "why": "a value is not one of notConverged, undefinedInInterval"
+  },
+  {
+   "id": "cc33",
+   "expression": "integral(1e-12/x,0,1)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc34",
+   "expression": "integral(1/x,0,1)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc35",
+   "expression": "integral(1/x,-1,1)",
+   "gate": true,
+   "observed": "undefinedInInterval",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc36",
+   "expression": "integral(1/(x-0.1),0,1)",
+   "gate": true,
+   "observed": "undefinedInInterval",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc37",
+   "expression": "integral(1/(1-x),0,1)",
+   "gate": true,
+   "observed": "undefinedInInterval",
+   "pass": false,
+   "why": "code undefinedInInterval is not one of notConverged"
+  },
+  {
+   "id": "cc38",
+   "expression": "integral(exp(-x),0,10000)",
+   "gate": true,
+   "observed": "1",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc39",
+   "expression": "integral(1+exp(-x),0,10000)",
+   "gate": true,
+   "observed": "10000.000000000002",
+   "pass": false,
+   "why": "10000.000000000002 is off by 0.999999999998181 (allowed 1e-9) from 10001"
+  },
+  {
+   "id": "cc40",
+   "expression": "integral(x^10000,0,1)",
+   "gate": true,
+   "observed": "0.00009999000099990979",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc41",
+   "expression": "integral(1+x^10000,0,1)",
+   "gate": true,
+   "observed": "1",
+   "pass": false,
+   "why": "1 is off by 0.00009999000099991662 (allowed 1e-9) from 1.000099990001"
+  },
+  {
+   "id": "cc42",
+   "expression": "integral(floor(x),0,1)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": false,
+   "why": "failed with notConverged: The integral did not converge: the interval around a singular point cannot be made smaller."
+  },
+  {
+   "id": "cc43",
+   "expression": "integral(ln(x),0,1)",
+   "gate": true,
+   "observed": "-0.9999999998991089",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc44",
+   "expression": "integral(1/sqrt(x),0,1)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": false,
+   "why": "failed with notConverged: The integral did not converge: the interval around a singular point cannot be made smaller."
+  },
+  {
+   "id": "cc45",
+   "expression": "integral(exp(-x^2),0,1)",
+   "gate": true,
+   "observed": "0.746824132812427",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc46",
+   "expression": "integral(x^2,0,1)",
+   "gate": true,
+   "observed": "0.3333333333333333",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc47",
+   "expression": "integral(x,3,1)",
+   "gate": true,
+   "observed": "-4",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc48",
+   "expression": "integral(x,2,2)",
+   "gate": true,
+   "observed": "0",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc49",
+   "expression": "integral(1/x,1e308,1.5e308)",
+   "gate": true,
+   "observed": "0.4054651081081644",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc50",
+   "expression": "integral(5e307,0,4)",
+   "gate": true,
+   "observed": "overflow",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc51",
+   "expression": "integral(1e15*(3*x^2-1),0,1)",
+   "gate": true,
+   "observed": "0",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc52",
+   "expression": "integral(1e-12*x^2,0,1)",
+   "gate": true,
+   "observed": "3.3333333333333334e-13",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc53",
+   "expression": "integral(1e300,0,1e-320)*1e20",
+   "gate": true,
+   "observed": "0.8675792740972297",
+   "pass": false,
+   "why": "0.8675792740972297 is off by 0.13240959308545341 (allowed 9.999888671826831e-10) from 0.9999888671826831"
+  },
+  {
+   "id": "cc54",
+   "expression": "integral(1e300,0,1e-320)",
+   "gate": true,
+   "observed": "8.675792740972297e-21",
+   "pass": false,
+   "why": "8.675792740972297e-21 is off by 1.3240959308545334e-21 (allowed 9.999888671826831e-30) from 9.99988867182683e-21"
+  },
+  {
+   "id": "cc55",
+   "expression": "integral(1e300,0,1e-323)",
+   "gate": true,
+   "observed": "0",
+   "pass": false,
+   "why": "0 is off by 9.881312916824931e-24 (allowed 9.881312916824932e-33) from 9.881312916824931e-24"
+  },
+  {
+   "id": "cc56",
+   "expression": "integral(1e300,0,1e-323)*1e20",
+   "gate": true,
+   "observed": "0",
+   "pass": false,
+   "why": "0 is off by 0.0009881312916824932 (allowed 9.881312916824933e-13) from 0.0009881312916824932"
+  },
+  {
+   "id": "cc57",
+   "expression": "integral(sin(50*x),0,10)",
+   "gate": true,
+   "observed": "0.03767698546863139",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc58",
+   "expression": "integral(sin(100*x),0,10)",
+   "gate": true,
+   "observed": "0.004376209237091521",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc59",
+   "expression": "integral(sin(10000*x),0,10)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc60",
+   "expression": "integral(sin(1e9*x),0,1)",
+   "gate": true,
+   "observed": "illConditioned",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc61",
+   "expression": "integral(derivative(abs(x),x),-1,1)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc62",
+   "expression": "integral(x,0,)",
+   "gate": true,
+   "observed": "syntax",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc63",
+   "expression": "integral(sin(x)/x,0,pi)",
+   "gate": true,
+   "observed": "1.8519370519824665",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc64",
+   "expression": "integral(sin(x),-pi,pi)",
+   "gate": true,
+   "observed": "0",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc65",
+   "expression": "integral(abs(x-1),0,3)",
+   "gate": true,
+   "observed": "2.5000000014540826",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc66",
+   "expression": "integral(floor(x),0,2.5)",
+   "gate": true,
+   "observed": "1.9999999997510611",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc67",
+   "expression": "integral(exp(-x^2),-1000,1000)",
+   "gate": true,
+   "observed": "1.7724538509055159",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc68",
+   "expression": "integral(1/(x-1)^2,0,3)",
+   "gate": true,
+   "observed": "notConverged",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc69",
+   "expression": "integral(exp(x),0,1000)",
+   "gate": true,
+   "observed": "undefinedInInterval",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc70",
+   "expression": "integral(1/sqrt(1-x^2),0,1)",
+   "gate": true,
+   "observed": "1.5707963193638257",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc71",
+   "expression": "integral(exp(-(x-300)^2),-1000,1000)",
+   "gate": false,
+   "observed": "0",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc72",
+   "expression": "integral(5+1e-12/x,0,1)",
+   "gate": false,
+   "observed": "5.000000000007032",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc73",
+   "expression": "structural-failure",
+   "gate": true,
+   "observed": "limitExceeded",
+   "pass": true,
+   "why": null
+  },
+  {
+   "id": "cc74",
+   "expression": "structural-value",
+   "gate": true,
+   "observed": "2",
+   "pass": true,
+   "why": null
+  }
+ ]
+}
