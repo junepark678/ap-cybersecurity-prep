@@ -2,8 +2,8 @@
 
 ## Verified facts
 
-Status checked 2026-12-21. The calculator policy and its effective date are
-recorded in [sources.md](sources.md).
+Status checked 2026-12-21. The calculator policy source is recorded in
+[sources.md](sources.md).
 
 - Calculators are permitted throughout both Math modules. The embedded
   calculator provides scientific and graphing modes; the mode can be changed

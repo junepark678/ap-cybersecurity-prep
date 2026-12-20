@@ -16,18 +16,21 @@ review and do not affect the student's section or total score. Local practice
 may score every authored item; its count is a practice raw score, distinct from
 the official 50 Reading and Writing and 40 Math scored items.
 
-There is a 10-minute break between sections. Each module has its own timer.
-The first module samples a range of difficulty, and performance on it routes
-the student to a higher- or lower-difficulty second module. Public information
-does not specify the routing threshold or live item pool.
+The sections are separated by a 10-minute pause, and each module has a
+separate timer. The first module includes varied difficulty; its results
+determine whether the second module has a higher or lower average difficulty.
+Public framework information places the route split near the median section
+scores, with roughly half of test takers sent to each path. The local routing
+threshold remains deferred to issue #371; the live item pool is not public.
 
 Reading and Writing uses one short text, or a pair of related short texts, for
 each question. A question may use an informational graphic alongside text.
 Stimuli are generally 25–150 standardized words; count total characters and
 divide by six, counting a pair together. Each stimulus or pair supports one
 question. Permitted graphic types are tables, bar graphs, and line graphs.
-Math uses discrete questions,
-including four-choice multiple choice and student-produced response (SPR).
+Reading and Writing questions use four-option multiple choice. Math questions
+are discrete; its multiple-choice items also have four options, while the
+remaining items use student-produced response (SPR).
 Math contexts may include data displays, geometric figures, and coordinate
 graphs.
 
@@ -51,6 +54,11 @@ page and Assessment Framework v4 (September 2026), Appendix B, pp. 181–194.
 
 Domain shares are approximate and are not exact allocations for an individual
 form.
+
+The Content Domains page lists four Advanced Math skills, while Framework v4
+groups the testing points into three. The local skill map follows the four
+published Content Domains skills so its IDs match that page; the Framework
+grouping is a broader assessment classification.
 
 ## Math reference content
 
