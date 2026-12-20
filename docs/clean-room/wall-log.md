@@ -14,9 +14,12 @@
 | 2026-12-17 | `specs/framework/unit-4.yaml` | `13f168582f370567c35e911fc40006091c6ee1d0` | Vocabulary revision #135 | Astra X and Opus O | Certified |
 | 2026-12-17 | `specs/framework/unit-5.yaml` | `13f168582f370567c35e911fc40006091c6ee1d0` | Vocabulary revision #135 | Astra X and Opus O | Certified |
 | 2026-12-21 | `specs/sat/README.md` | `46175032b04f3cd39585804f330dfb4b07e846da` | SAT spec #365 | Astra X and Fable F | Certified |
+| 2026-12-21 | `specs/sat/blueprint.md` | `46175032b04f3cd39585804f330dfb4b07e846da` | SAT spec #365 | Astra X and Fable F | Certified |
 | 2026-12-21 | `specs/sat/blueprint.md` | `33ae8fcabef84ba72b33539da5b624557713c441` | SAT spec #365, revised in #422 | Astra X and Fable F | Certified |
+| 2026-12-21 | `specs/sat/calculator.md` | `46175032b04f3cd39585804f330dfb4b07e846da` | SAT spec #365 | Astra X and Fable F | Certified |
 | 2026-12-21 | `specs/sat/calculator.md` | `33ae8fcabef84ba72b33539da5b624557713c441` | SAT spec #365, revised in #422 | Astra X and Fable F | Certified |
 | 2026-12-21 | `specs/sat/responses-and-scoring.md` | `33ae8fcabef84ba72b33539da5b624557713c441` | SAT spec #365, revised in #422 | Astra X and Fable F | Certified |
+| 2026-12-21 | `specs/sat/sources.md` | `46175032b04f3cd39585804f330dfb4b07e846da` | SAT spec #365 | Astra X and Fable F | Certified |
 | 2026-12-21 | `specs/sat/sources.md` | `33ae8fcabef84ba72b33539da5b624557713c441` | SAT spec #365, revised in #422 | Astra X and Fable F | Certified |
 | 2026-12-17 | `specs/scope-boundaries.md` | `13f168582f370567c35e911fc40006091c6ee1d0` | Framework revision #127 | Astra X and Opus O | Certified |
 | 2026-12-17 | `specs/ui/flow-tools-section-2.md` | `949fc386d9cbbf5f779f6eab6ab5cffed85b316e` | Sonnet UI revision #128 | Astra X and Fable F | Certified |
@@ -55,7 +58,7 @@ The non-blocking notes in the reports leave the certified files unchanged. The [
 Astra and Fable each certified the five SAT spec files independently, over two rounds: [Astra r1](../../audits/wall/sat-X-r1.md), [r2](../../audits/wall/sat-X-r2.md); [Fable r1](../../audits/wall/sat-F-r1.md), [r2](../../audits/wall/sat-F-r2.md).
 
 - `specs/sat/README.md` was certified by both in round 1 on main at `4617503`, Git object ID `ae8e716ad9a2819be3acf1ccc2cd8bf40e31fe82`. #422 left it unchanged.
-- In round 1, both certifiers returned `specs/sat/responses-and-scoring.md` and certified the other three files with non-blocking notes. #422 revised all four files. Both certifiers certified the reviewed revision `8650016` in round 2. Main at `33ae8fc` carries the same object IDs:
+- In round 1, both certifiers returned `specs/sat/responses-and-scoring.md` and certified the other three files with non-blocking notes; those round-1 rows remain as history. #422 revised all four files. Both certifiers certified the reviewed revision `8650016` in round 2. Main at `33ae8fc` carries the same object IDs:
   - `blueprint.md`: `8bbf0180858a9112ac172eeababe0157325a6b39`
   - `calculator.md`: `ae48b8033529e726ac40fcf68cf86910a5f50346`
   - `responses-and-scoring.md`: `f54e18f244f3e90d8e71aab41740cc71630d77db`
@@ -67,6 +70,7 @@ The following dispositions close the remaining non-blocking notes without changi
 - X5 and F14: the summary's "any fitting" decimal means the full-length truncated or rounded forms required elsewhere in the file. The rejection example governs.
 - F5 (Astra, open): besides spaces, the SAT answer grammar in #372 also rejects currency symbols such as `$`.
 - X3 (Astra, open): each multiple-choice item has exactly one correct option.
-- F2, F11 and F13: these are short official labels or factual ordering, with no copied sentence. Fable records F2 and F11 as resolved, and both reports find no copied expression.
+- F2 and F13: these are factual ordering and short official labels, with no copied sentence. Fable marks F2 resolved and lists F13 as a non-blocking label overlap. Astra keeps F2 open as residual ordering of short facts and finds no copied expression.
+- F11 (Astra, open; Fable, resolved): the source locators are incomplete. Besides the §2.2.8.1 correction above, the answer-preview detail in `responses-and-scoring.md` rests on Framework pp. 28 and 119, which `sources.md` does not index. Add both locators the next time `sources.md` is revised.
 
 The [protocol](protocol.md) requires fresh certification whenever one of these files changes.
