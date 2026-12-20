@@ -241,6 +241,11 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
       keep their work in component state, so they update a synchronous copy with every change and read that.
     - The formula lab's labels bind the same way. Each radio answers through `choose` from its click, the click its
       label hands on included. `ChoiceOptions` owns the labels and forgets when they go, as on a change of layout.
+      Each attempt draws its own question (`Question` is keyed by attempt), so switching attempts mid-gesture ends
+      the gesture and nothing crosses into the other attempt (R33).
+    - Elsewhere, choice elements are never reused for another question or attempt: the question screen keys its
+      column or right pane by question and its sitting screen by attempt, and the plan lab keys each prompt's
+      response by item.
   - **Transient state.** A plain click must choose at once, so the first click of a double or triple click chooses.
     The choice's `aria-checked` and selected style flip for the length of the gesture, and flip back when a later press
     selects text. No live region on these screens announces an answer, so nothing speaks the intermediate one. A
