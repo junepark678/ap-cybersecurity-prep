@@ -85,6 +85,8 @@ test.describe('plan at 200% effective zoom in a narrow window', () => {
     expect(metrics).toEqual({ viewport: 320, width: 320, scale: 2 });
     await page.getByRole('button', { name: 'Review', exact: true }).scrollIntoViewIfNeeded();
     await expect(page.getByRole('button', { name: 'Review', exact: true })).toBeInViewport();
+    const sourceRequests = ['fx-branch/plan.js', 'fx-branch/questions/r1.js'];
+    expect(requests).toEqual(sourceRequests);
     const before = (await savedPlans(page))[0].snapshot;
     await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
     await page.reload();
@@ -94,6 +96,7 @@ test.describe('plan at 200% effective zoom in a narrow window', () => {
     await expect(page.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
     const after = (await savedPlans(page))[0].snapshot;
     expect(after.state).toEqual({ ...before.state, now: after.state.now });
+    expect(requests).toEqual([...sourceRequests, ...sourceRequests]);
     requests.length = 0;
     await shot('keyboard-at-200-percent', 'viewport');
     await finish(page);
@@ -124,6 +127,7 @@ test('reopening preserves work between independent attempts and includes are rea
   await expect(mark).not.toBeChecked();
   await leave.press('Enter');
 
+  await expect(begin).toBeVisible();
   const otherBefore = (await savedPlans(page)).find(row => Object.values(row.snapshot.state.items)
     .every(item => !(item as { marked: boolean }).marked));
   await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)', exact: true }).press('Enter');
@@ -188,42 +192,60 @@ test('timing controls, timer announcements and Resume stay consistent while open
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
 });
 
-test('another tab claims the attempt and damaged imports preserve the saved work', async ({ page, appUrl }) => {
-  await open(page, appUrl);
-  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
-  await startPart(page);
-  await page.getByRole('checkbox', { name: 'Mark for review' }).check();
+for (const locking of ['Web Locks', 'IndexedDB'] as const) {
+  test(`another tab claims the attempt using ${locking} and damaged imports preserve the saved work`, async ({ page, appUrl }) => {
+    if (locking === 'IndexedDB') {
+      await page.context().addInitScript(() => {
+        Object.defineProperty(navigator, 'locks', { value: undefined });
+      });
+    }
+    await open(page, appUrl);
+    await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+    await startPart(page);
+    const workingControl = page.getByRole('checkbox', { name: 'Mark for review' });
+    await workingControl.check();
+    await workingControl.focus();
 
-  const other = await page.context().newPage();
-  try {
-    await open(other, appUrl);
-    await other.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
-    await expect(page.getByRole('alert')).toContainText('The saved attempt changed');
-    await expect(other.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
-    const download = other.waitForEvent('download');
-    await other.getByRole('button', { name: 'Export', exact: true }).click();
-    const path = await (await download).path();
-    const exported = JSON.parse(await readFile(path!, 'utf8'));
-    expect(exported).toMatchObject({ version: 2, examId: entries[1].id, examHash: entries[1].hash });
-    await other.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+    const other = await page.context().newPage();
+    try {
+      await open(other, appUrl);
+      await other.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+      const takeover = page.getByRole('alert');
+      await expect(takeover).toContainText('This attempt was resumed in another window.');
+      await expect(takeover).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('button', { name: 'Leave Attempt' })).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' })).toBeVisible();
+      await expect(other.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
+      const download = other.waitForEvent('download');
+      await other.getByRole('button', { name: 'Export', exact: true }).click();
+      const path = await (await download).path();
+      const exported = JSON.parse(await readFile(path!, 'utf8'));
+      expect(exported).toMatchObject({ version: 2, examId: entries[1].id, examHash: entries[1].hash });
+      await other.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
 
-    const before = await savedPlans(other);
-    const input = other.getByLabel('Import an attempt file');
-    const upload = (body: string) => input.setInputFiles({
-      name: 'practice-attempt.json', mimeType: 'application/json', buffer: Buffer.from(body)
-    });
-    await upload(JSON.stringify({ ...exported, version: 99 }));
-    await expect(other.getByRole('alert')).toBeVisible();
-    expect(await savedPlans(other)).toEqual(before);
-    await upload(JSON.stringify({ ...exported, snapshot: { ...exported.snapshot, id: 'imported' } }));
-    await expect(other.getByText('The attempt file was imported.')).toBeVisible();
-    expect((await savedPlans(other)).find(row => row.snapshot.id === before[0].snapshot.id)).toEqual(before[0]);
-    await other.getByRole('button', { name: 'Resume Synthetic Paper Four (2)' }).press('Enter');
-    await expect(other.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
-  } finally {
-    await other.close();
-  }
-});
+      await expect(other.getByLabel('Import an attempt file')).toBeVisible();
+      const before = await savedPlans(other);
+      const input = other.getByLabel('Import an attempt file');
+      const upload = (body: string) => input.setInputFiles({
+        name: 'practice-attempt.json', mimeType: 'application/json', buffer: Buffer.from(body)
+      });
+      await upload(JSON.stringify({ ...exported, version: 99 }));
+      await expect(other.getByRole('alert')).toBeVisible();
+      expect(await savedPlans(other)).toEqual(before);
+      await upload(JSON.stringify({ ...exported, snapshot: { ...exported.snapshot, id: 'imported' } }));
+      await expect(other.getByText('The attempt file was imported.')).toBeVisible();
+      expect((await savedPlans(other)).find(row => row.snapshot.id === before[0].snapshot.id)).toEqual(before[0]);
+      await other.getByRole('button', { name: 'Resume Synthetic Paper Four (2)' }).press('Enter');
+      await expect(other.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
+    } finally {
+      await other.close();
+    }
+  });
+}
 
 test('a damaged form leaves the other form available with storage blocked', async ({ page, appUrl }) => {
   await page.addInitScript(() => {
@@ -245,3 +267,51 @@ test('a damaged form leaves the other form available with storage blocked', asyn
   await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
   await expect(page.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
 });
+
+test('a restored intro keeps Start unavailable until its prompts recover', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  await page.getByLabel('Timing').selectOption('standard');
+  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+
+  await page.reload();
+  await page.route('**/exams/fx-paper4/questions/*.js', route => route.abort(), { times: 1 });
+  await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+  await expect(page.getByRole('alert')).toContainText('Could not prepare this part');
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Leave Attempt' })).toBeEnabled();
+  expect((await savedPlans(page))[0].snapshot.state.deadline).toBeNull();
+
+  await page.getByRole('button', { name: 'Retry' }).press('Enter');
+  await startPart(page);
+  await expect(page.getByRole('timer')).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: 'I completed this question on paper' })).toBeEnabled();
+});
+
+for (const lifecycle of ['visibilitychange', 'pagehide'] as const) {
+  test(`${lifecycle} saves observed time before a backwards-clock reload`, async ({ page, appUrl }) => {
+    const beginning = 1_800_000_000_000;
+    await page.clock.setFixedTime(new Date(beginning));
+    await open(page, appUrl);
+    await page.getByLabel('Timing').selectOption('standard');
+    await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+    await startPart(page);
+    const timer = page.getByRole('timer');
+    const initial = await timer.innerText();
+    const observed = beginning + 5000;
+    await page.clock.setFixedTime(new Date(observed));
+    await expect(timer).not.toHaveText(initial);
+    const beforeReload = await timer.innerText();
+    if (lifecycle === 'visibilitychange') {
+      await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+      await expect.poll(async () => (await savedPlans(page))[0].snapshot.state.now).toBe(observed);
+    }
+
+    await page.clock.setFixedTime(new Date(beginning + 1000));
+    await page.reload();
+    await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+    await expect(timer).toHaveText(beforeReload);
+  });
+}

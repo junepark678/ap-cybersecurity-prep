@@ -1,7 +1,7 @@
 import { modulePolicy, partAt, type OpenVersionedExam } from './plan';
 import { validCalculator, validPlanChoice, validPlanResponse, type PlanOptions, type PlanState } from './plan-session';
 import { minute } from './time';
-import { fields, isJson, record, validClock } from './validation';
+import { fields, isBoundedPlanJson, record, validClock } from './validation';
 
 export interface PlanSnapshot {
   version: 2;
@@ -18,7 +18,7 @@ export function planIdentity({ manifest }: OpenVersionedExam) {
 }
 
 export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): value is PlanSnapshot {
-  if (!fields(value, 'version', 'id', 'examId', 'examHash', 'options', 'state') || !isJson(value)) return false;
+  if (!fields(value, 'version', 'id', 'examId', 'examHash', 'options', 'state') || !isBoundedPlanJson(value)) return false;
   const { version, id, examId, examHash, options, state } = value as PlanSnapshot;
   const { plan, profile, plan_hash } = exam.manifest;
   if (version !== 2 || typeof id !== 'string' || !id.trim() || examId !== planIdentity(exam) || examHash !== plan_hash ||

@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { expect, it, vi } from 'vitest';
 import { local } from '../testing/local-storage';
 import { full, harness } from '../testing/session-support';
-import { FakeClock, practice, response, sessionFixtures } from '../testing/session-fixtures';
+import { FakeClock, practice, response } from '../testing/session-fixtures';
 import type { AttemptSnapshot, PracticeOptions } from '../engine';
 import { attachStorage, createLocalStorage, createMemoryStorage } from './index';
 
@@ -385,17 +386,21 @@ it('does not manufacture newer revisions while an imported attempt is waiting fo
 
 it.each(['fresh', 'sectionI', 'onBreak', 'sectionII', 'finished'] as const)(
   'reopens legacy %s bytes from snapshots and portable exports, keeping clocks and work', phase => {
-    const fixture = sessionFixtures(full.pack)[phase] as AttemptSnapshot;
+    const read = (kind: 'snapshot' | 'export') => readFileSync(
+      new URL(`./fixtures/legacy-85bd3ebb/${phase}.${kind}.json`, import.meta.url), 'utf8');
+    const raw = read('snapshot');
+    const json = read('export');
+    const fixture = JSON.parse(raw) as AttemptSnapshot;
     const key = 'apcy:v1:attempt:demo';
     const source = local();
-    source.raw.set(key, JSON.stringify(fixture));
+    source.raw.set(key, raw);
     const fromDisk = harness(full.pack, new FakeClock(fixture.attempt.lastObservedNow));
     const disk = attachStorage(fromDisk.engine, createLocalStorage(source));
     expect(disk.resume('demo').ok).toBe(true);
     expect(fromDisk.engine.snapshot()).toEqual(fixture);
     expect(JSON.parse(source.getItem(key)!).snapshot).toEqual(fixture);
 
-    const json = disk.exportAttempt('demo')!;
+    expect(disk.exportAttempt('demo')).toBe(json);
     expect(JSON.parse(json)).toMatchObject({ version: 1, examHash: full.pack.exam_hash, snapshot: fixture });
     const fromFile = harness(full.pack, new FakeClock(fixture.attempt.lastObservedNow));
     const portable = attachStorage(fromFile.engine, createMemoryStorage());

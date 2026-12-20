@@ -3,7 +3,7 @@ import { createVersionedDataLoader, type VersionedCatalogueEntry } from '../../c
 import { inspectPlanSnapshot } from '../../engine/plan-snapshot';
 import { createPlanSession, type PlanOptions } from '../../engine/plan-session';
 import { downloadAttempt } from '../../storage';
-import { createPlanAttempts, newPlanId, parsePlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
+import { createPlanAttempts, newPlanId, readPlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
 import { text, t } from '../../text/catalogue';
 import { PlanSitting, type PlanSession } from './PlanSitting';
 
@@ -50,9 +50,7 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
   }, [active, sessions.length]);
 
   function refresh() {
-    const latest = store.list();
-    setSessions(previous => [...previous.filter(row => latest.some(saved => saved.id === row.id)),
-      ...latest.filter(row => !previous.some(saved => saved.id === row.id))]);
+    setSessions(store.list());
   }
 
   async function open(entry: Entry, savedId?: string) {
@@ -63,13 +61,15 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
       const exam = await loader.open(entry);
       const id = savedId ?? newPlanId();
       const options: PlanOptions = { timing, allowEarlyEnd: timing === 'untimed' || allowEarlyEnd, clockOnExit: 'runs' };
-      const restored = savedId ? store.open(exam, id) : null;
+      const restored = savedId ? await store.open(exam, id) : null;
       const persistence = restored ?? store.start({ id, examId: entry.id, examHash: entry.hash, options });
       const session = createPlanSession({
         exam, id, options: restored?.options ?? options, clock: Date, persistence
       });
       // Pending routes can wait on assets. Show their progress with the sitting.
       if (restored && restored.initial.phase.kind !== 'routePending' && restored.initial.phase.kind !== 'loading') {
+        // A failed prompt load leaves recovery controls in the sitting.
+        // Reconcile the clock even when those prompts are unavailable.
         await session.ready;
         await session.dispatch({ type: restored.initial.left ? 'reopen' : 'tick' });
       } else if (restored?.initial.left) {
@@ -91,10 +91,10 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
     setError('');
     setNotice('');
     try {
-      const snapshot = parsePlanFile(await file.text());
+      const snapshot = await readPlanFile(file);
       const entry = entries.find(entry => entry.id === snapshot.examId && entry.hash === snapshot.examHash);
       if (!entry) throw new Error('This exact form is unavailable');
-      store.import(await loader.open(entry), snapshot);
+      await store.import(await loader.open(entry), snapshot);
       refresh();
       setNotice(store.memoryOnly ? text.importDoneMemory : text.importDone);
     } catch {

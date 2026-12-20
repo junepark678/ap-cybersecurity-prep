@@ -5,10 +5,16 @@ import { createPlanSession, type CalculatorState, type PlanOptions } from '../..
 import { local } from '../../testing/local-storage';
 import { response } from '../../testing/session-fixtures';
 import { inspectPlanSnapshot, planIdentity } from '../../engine/plan-snapshot';
-import { createPlanAttempts, parsePlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
+import { createPlanAttempts, maxPlanFileBytes, parsePlanFile, readPlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
 
 const options: PlanOptions = { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'freezes' };
 const clock = { now: () => 1000 };
+
+function deferred<T = void>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>(done => { resolve = done; });
+  return { promise, resolve };
+}
 
 function fixture(form = 'fx-branch') {
   const plan: OpenVersionedExam['manifest']['plan'] = JSON.parse(readFileSync(
@@ -38,8 +44,8 @@ function start(exam: OpenVersionedExam, store: Store, id = 'first') {
   return createPlanSession({ exam, id, options, clock, persistence: store.start({ id, examId: planIdentity(exam), examHash: exam.manifest.plan_hash, options }) });
 }
 
-function restore(exam: OpenVersionedExam, store: Store, id = 'first', observed = clock) {
-  const persistence = store.open(exam, id);
+async function restore(exam: OpenVersionedExam, store: Store, id = 'first', observed = clock) {
+  const persistence = await store.open(exam, id);
   return createPlanSession({ exam, id, options: persistence.options, clock: observed, persistence });
 }
 
@@ -69,13 +75,13 @@ it.each(['before commit', 'after commit'])('recovers %s and repeatedly restores 
   expect(pending.state.phase.kind).toBe('routePending');
   expect(pending.state.locked).toEqual(['r1']);
   expect(Object.keys(pending.state.routes)).toEqual(interruption === 'before commit' ? [] : ['r1']);
-  const restored = restore(exam, createPlanAttempts(inspectPlanSnapshot, source));
+  const restored = await restore(exam, createPlanAttempts(inspectPlanSnapshot, source));
   expect(await restored.ready).toBe(true);
   expect(restored.getState().phase).toEqual({ kind: 'intro', module: 'r2-upper' });
   expect(restored.getState().items[first.id]).toMatchObject({
     response: 'A', marked: true, annotations: { note: 'Keep' }
   });
-  const repeated = restore(exam, createPlanAttempts(inspectPlanSnapshot, source));
+  const repeated = await restore(exam, createPlanAttempts(inspectPlanSnapshot, source));
   expect(await repeated.ready).toBe(true);
   expect(repeated.getState()).toEqual(restored.getState());
   expect(exam.routeKeys).toHaveBeenCalledTimes(interruption === 'before commit' ? 2 : 1);
@@ -91,12 +97,12 @@ it.each(['before commit', 'after commit'])('recovers %s and repeatedly restores 
   ]) {
     const file = parsePlanFile(good);
     change(file);
-    expect(() => store.import(exam, parsePlanFile(serializePlanAttempt(file)))).toThrow('Invalid attempt file');
+    await expect(store.import(exam, parsePlanFile(serializePlanAttempt(file)))).rejects.toThrow('Invalid attempt file');
     expect(store.export(exam, 'first')).toBe(good);
   }
   expect(() => parsePlanFile(good.replace('"version":2', '"version":3'))).toThrow();
   expect(() => parsePlanFile(good.slice(0, -1))).toThrow();
-  expect(() => store.import(exam, pending)).toThrow('Attempt ownership changed');
+  await expect(store.import(exam, pending)).rejects.toThrow('Attempt ownership changed');
   expect(store.export(exam, 'first')).toBe(good);
 });
 
@@ -113,10 +119,10 @@ it('isolates two q01 items and rejects an exact-hash snapshot offered to a diffe
   await b.dispatch({ type: 'begin' });
   await a.dispatch({ type: 'respond', id: 'q01', value: 'A' });
   const file = parsePlanFile(store.export(first, 'first'));
-  expect(() => store.open(other, 'first')).toThrow();
-  expect(() => store.import(other, { ...file, id: 'new' })).toThrow();
+  await expect(store.open(other, 'first')).rejects.toThrow();
+  await expect(store.import(other, { ...file, id: 'new' })).rejects.toThrow();
   expect(b.getState().items.q01.response).toBeNull();
-  const reopened = restore(first, store);
+  const reopened = await restore(first, store);
   await reopened.ready;
   expect(reopened.getState().items.q01.response).toBe('A');
 });
@@ -127,7 +133,7 @@ it('a second owner supersedes the first without replaying its edits', async () =
   const older = start(exam, createPlanAttempts(inspectPlanSnapshot, source));
   await older.ready;
   await older.dispatch({ type: 'begin' });
-  const latest = restore(exam, createPlanAttempts(inspectPlanSnapshot, source));
+  const latest = await restore(exam, createPlanAttempts(inspectPlanSnapshot, source));
   await latest.ready;
   const id = exam.manifest.plan.modules[0].items[0].id;
   expect(older.owns()).toBe(false);
@@ -159,8 +165,8 @@ it('memory-only export and import preserve typed work, a frozen clock and calcul
   const file = parsePlanFile(store.export(exam, 'first'));
   const fresh = createPlanAttempts(inspectPlanSnapshot, null);
   expect(fresh.list()).toEqual([]);
-  fresh.import(exam, file);
-  const reopened = restore(exam, fresh, 'first', { now: () => 2500 });
+  await fresh.import(exam, file);
+  const reopened = await restore(exam, fresh, 'first', { now: () => 2500 });
   await reopened.ready;
   await reopened.dispatch({ type: 'reopen' });
   expect(reopened.getState().items[id].response).toEqual(doc);
@@ -170,6 +176,184 @@ it('memory-only export and import preserve typed work, a frozen clock and calcul
 
   const unknown = { ...file, id: 'new' };
   Object.assign(unknown.state.tools.calculator!, { v: 99 });
-  fresh.import(exam, unknown);
-  expect(fresh.open(exam, 'new')).toMatchObject({ calculatorReset: true, initial: { tools: {} } });
+  await fresh.import(exam, unknown);
+  await expect(fresh.open(exam, 'new')).resolves.toMatchObject({ calculatorReset: true, initial: { tools: {} } });
+});
+
+it('keeps a quota-failed edit exportable and retries its write before routing', async () => {
+  const exam = fixture();
+  const source = local();
+  const store = createPlanAttempts(inspectPlanSnapshot, source);
+  const id = 'first';
+  const persistence = store.start({ id, examId: planIdentity(exam), examHash: exam.manifest.plan_hash, options });
+  const session = createPlanSession({ exam, id, options, clock, persistence });
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+  const item = exam.manifest.plan.modules[0].items[0].id;
+  const workingWrite = source.setItem.getMockImplementation()!;
+  source.setItem.mockImplementation(() => { throw new DOMException('full', 'QuotaExceededError'); });
+
+  expect(await session.dispatch({ type: 'respond', id: item, value: 'B' })).toBe(false);
+  expect(session.getState().saveFailed).toBe(true);
+  const exported = parsePlanFile(serializePlanAttempt(persistence.snapshot(session.getState())));
+  expect(exported.state.items[item].response).toBe('B');
+  expect(exported.state).not.toHaveProperty('saveFailed');
+  expect(parsePlanFile(store.export(exam, id)).state.items[item].response).toBeNull();
+  expect(await session.dispatch({ type: 'finish', confirmed: true })).toBe(false);
+  expect(exam.routeKeys).not.toHaveBeenCalled();
+  expect(await session.dispatch({ type: 'retry' })).toBe(false);
+  source.setItem.mockImplementation(workingWrite);
+  expect(await session.dispatch({ type: 'retry' })).toBe(true);
+  expect(session.getState().saveFailed).toBe(false);
+  expect(parsePlanFile(store.export(exam, id)).state.items[item].response).toBe('B');
+  expect(exam.questions).toHaveBeenCalledTimes(1);
+  expect(await finish(session)).toBe(true);
+});
+
+it('queues an overlapping Resume behind a route commit and refuses decision rollback', async () => {
+  const source = local();
+  const exam = fixture();
+  let queue = Promise.resolve();
+  let pauseNext = false;
+  const entered = deferred<void>();
+  const release = deferred<void>();
+  const lock = <T>(operation: () => T) => {
+    const result = queue.then(async () => {
+      if (pauseNext) {
+        pauseNext = false;
+        entered.resolve();
+        await release.promise;
+      }
+      return operation();
+    });
+    queue = result.then(() => undefined, () => undefined);
+    return result;
+  };
+  const a = createPlanAttempts(inspectPlanSnapshot, source, lock);
+  const b = createPlanAttempts(inspectPlanSnapshot, source, lock);
+  const session = start(exam, a);
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+  const scoring = deferred<Awaited<ReturnType<typeof exam.routeKeys>>>();
+  const requested = deferred<void>();
+  const keys = await exam.routeKeys('r1');
+  vi.mocked(exam.routeKeys).mockClear().mockImplementationOnce(() => {
+    requested.resolve();
+    return scoring.promise;
+  });
+  const finishing = finish(session);
+  await requested.promise;
+  const stale = parsePlanFile(a.export(exam, 'first'));
+
+  pauseNext = true;
+  scoring.resolve(keys);
+  await entered.promise;
+  const opening = b.open(exam, 'first');
+  expect(parsePlanFile(a.export(exam, 'first')).state.routes).toEqual({});
+  release.resolve();
+
+  const claimed = await opening;
+  expect(claimed.initial.routes.r1).toEqual({ branch: 'lower', rule: keys.rule });
+  expect(() => claimed.save(stale.state)).toThrow('Committed route cannot change');
+  const reopened = createPlanSession({ exam, id: 'first', options, clock, persistence: claimed });
+  expect(await reopened.ready).toBe(true);
+  await finishing;
+  expect(exam.routeKeys).toHaveBeenCalledTimes(1);
+  expect(reopened.getState().phase).toEqual({ kind: 'intro', module: 'r2-lower' });
+});
+
+it('opens the new slot when a restored prompt retry spans expiry', async () => {
+  const store = createPlanAttempts(inspectPlanSnapshot, null);
+  const exam = fixture();
+  const session = start(exam, store);
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+  const deadline = session.getState().deadline!;
+  let now = deadline - 1;
+  const questions = exam.questions;
+  const original = vi.mocked(questions).getMockImplementation()!;
+  vi.mocked(questions).mockRejectedValueOnce(new Error('offline'));
+  const restored = await restore(exam, store, 'first', { now: () => now });
+  expect(await restored.ready).toBe(false);
+  const requested = deferred<void>();
+  const release = deferred<void>();
+  vi.mocked(questions).mockImplementationOnce(async module => {
+    requested.resolve();
+    await release.promise;
+    return original(module);
+  });
+
+  const retrying = restored.dispatch({ type: 'retry' });
+  await requested.promise;
+  now = deadline + 1;
+  const advancing = restored.dispatch({ type: 'tick' });
+  expect(restored.getState().phase.kind).toBe('routePending');
+  release.resolve();
+  await retrying;
+  expect(await advancing).toBe(true);
+  expect(restored.getState()).toMatchObject({ phase: { kind: 'intro', module: 'r2-lower' }, error: false });
+  expect(await restored.dispatch({ type: 'leave' })).toBe(true);
+});
+
+it('flushes the clock high-water mark before restoring with a backwards clock', async () => {
+  const source = local();
+  const exam = fixture();
+  const store = createPlanAttempts(inspectPlanSnapshot, source);
+  const session = start(exam, store);
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+  let now = 5000;
+  const restored = await restore(exam, store, 'first', { now: () => now });
+  await restored.ready;
+  await restored.dispatch({ type: 'tick' });
+  const observed = restored.remaining();
+  now = 3000;
+  await restored.dispatch({ type: 'flush' });
+
+  const reloaded = await restore(exam, createPlanAttempts(inspectPlanSnapshot, source), 'first', { now: () => now });
+  await reloaded.ready;
+  await reloaded.dispatch({ type: 'tick' });
+  expect(reloaded.getState().now).toBe(5000);
+  expect(reloaded.remaining()).toBe(observed);
+});
+
+it('rejects oversized files before reading and preserves work when nested data exceeds its budget', async () => {
+  const text = vi.fn(async () => '{}');
+  await expect(readPlanFile({ size: maxPlanFileBytes + 1, text })).rejects.toThrow('too large');
+  expect(text).not.toHaveBeenCalled();
+  const store = createPlanAttempts(inspectPlanSnapshot, null);
+  const exam = fixture('fx-paper4');
+  const session = start(exam, store);
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+  const saved = store.export(exam, 'first');
+  const item = exam.manifest.plan.modules[0].items[0].id;
+  const deep = Array.from({ length: 30 }).reduce<unknown>(value => [value], null);
+  const wide = Object.fromEntries(Array.from({ length: 50_000 }, (_, i) => [i, null]));
+  for (const payload of [deep, wide, 'x'.repeat(64_001)]) {
+    const incoming = parsePlanFile(saved);
+    incoming.id = 'imported';
+    incoming.state.items[item].annotations = payload;
+    await expect(store.import(exam, incoming)).rejects.toThrow('Invalid attempt file');
+    expect(store.export(exam, 'first')).toBe(saved);
+    expect(store.list().map(row => row.id)).toEqual(['first']);
+  }
+  const incoming = parsePlanFile(saved);
+  incoming.id = 'imported';
+  incoming.state.tools.calculator = {
+    v: 1, angle: 'degrees', mode: 'scientific', expressions: [], viewport: {}, tables: deep
+  };
+  await expect(store.import(exam, incoming)).rejects.toThrow('Invalid attempt file');
+  expect(store.export(exam, 'first')).toBe(saved);
+});
+
+it('keeps attempt numbering stable when storage enumerates keys in reverse', async () => {
+  const source = local();
+  const exam = fixture();
+  const store = createPlanAttempts(inspectPlanSnapshot, source);
+  await start(exam, store, 'z-first').ready;
+  await start(exam, store, 'a-second').ready;
+  const reversed = { ...source, length: source.length, key: (i: number) => [...source.raw.keys()].reverse()[i] ?? null };
+  const reloaded = createPlanAttempts(inspectPlanSnapshot, reversed);
+  expect(reloaded.list().map(row => row.id)).toEqual(['z-first', 'a-second']);
 });

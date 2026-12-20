@@ -1,7 +1,7 @@
 import type { ResponseDoc } from '../contracts/session';
 import { modulePolicy, partAt, sameRule, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
 import { minute, remainingMs, seconds } from './time';
-import { fields, freeze, isJson, record, validClock, validResponse } from './validation';
+import { fields, freeze, isBoundedPlanJson, record, validClock, validResponse } from './validation';
 
 export type PlanOptions = {
   timing: 'standard' | 'extended' | 'untimed';
@@ -33,6 +33,7 @@ export interface PlanState {
   now: number;
   left: boolean;
   error: boolean;
+  saveFailed?: boolean;
   frozen: number | null;
   tools: PlanTools;
   visited: string[];
@@ -59,7 +60,7 @@ export function validCalculator(value: unknown): value is CalculatorState {
     (c.angle === 'degrees' || c.angle === 'radians') && (c.mode === 'scientific' || c.mode === 'graphing') &&
     Array.isArray(c.expressions) && c.expressions.every(row => fields(row, 'id', 'text', 'visible') &&
       typeof row.id === 'string' && !!row.id && typeof row.text === 'string' && typeof row.visible === 'boolean') &&
-    new Set(c.expressions.map(row => row.id)).size === c.expressions.length && isJson(c);
+    new Set(c.expressions.map(row => row.id)).size === c.expressions.length && isBoundedPlanJson(c);
 }
 
 export const validPlanChoice = (value: unknown, count: number): value is string =>
@@ -78,11 +79,11 @@ type RouteIdentity = { attempt: string; examHash: string; source: string };
 /** Persist a pending lock and compare-and-replace it with its committed decision. */
 export interface RouteCheckpointPort {
   read(key: RouteIdentity): unknown;
-  write(key: RouteIdentity, expected: unknown, next: Checkpoint): void;
+  write(key: RouteIdentity, expected: unknown, next: Checkpoint): void | Promise<void>;
 }
 
 export type PlanCommand =
-  | { type: 'begin' | 'tick' | 'retry' | 'next' | 'back' | 'review' | 'pause' | 'continue' | 'skipBreak' | 'leave' | 'reopen' }
+  | { type: 'begin' | 'tick' | 'flush' | 'retry' | 'next' | 'back' | 'review' | 'pause' | 'continue' | 'skipBreak' | 'leave' | 'reopen' }
   | { type: 'calculator'; value: CalculatorState }
   | { type: 'go'; id: string }
   | { type: 'finish'; confirmed: boolean }
@@ -129,37 +130,58 @@ export async function recoverPlanRoute(exam: OpenVersionedExam, checkpoint: Rout
     }
   }
   const decision: RouteDecision = { branch: correct >= route.rule.threshold ? 'upper' : 'lower', rule: route.rule };
-  checkpoint.write(identity, existing, decision);
+  await checkpoint.write(identity, existing, decision);
   return decision;
 }
 
 export function createPlanSession({ exam, id, options, clock, checkpoint, persistence }: {
   exam: OpenVersionedExam; id: string; options: PlanOptions;
   clock: { now(): number }; checkpoint?: RouteCheckpointPort;
-  persistence?: { initial?: PlanState; save(state: PlanState): void; owns(): boolean };
+  persistence?: {
+    initial?: PlanState;
+    save(state: PlanState): void;
+    flushClock?(now: number): void;
+    owns(): boolean;
+    transact?<T>(operation: () => T): T | Promise<T>;
+  };
 }) {
   const { plan, plan_hash, profile } = exam.manifest;
   const modules = new Map(plan.modules.map(module => [module.id, module]));
   const prompts = new Map<string, Awaited<ReturnType<typeof exam.questions>>>();
   const listeners = new Set<() => void>();
   let job: Promise<boolean> | undefined;
-  let state: PlanState = freeze(persistence?.initial ?? {
+  const initial: PlanState = persistence?.initial ?? {
     phase: { kind: 'loading' }, slot: 0, active: null, deadline: null, now: clock.now(), left: false,
     error: false, frozen: null, tools: {}, visited: [], locked: [], items: {}, routes: {}
-  });
+  };
+  let state: PlanState = freeze({ ...initial, saveFailed: false });
 
-  if (persistence && !persistence.initial) persistence.save(state);
+  const transact = <T>(operation: () => T) => persistence?.transact ? persistence.transact(operation) : operation();
+  let savedNow = persistence?.initial?.now;
   let dispatchDepth = 0;
 
   function notify() {
     for (const listener of listeners) listener();
   }
 
-  function update(delta: Partial<PlanState>) {
-    const next = { ...state, ...delta };
-    if (Object.keys(delta).some(key => key !== 'now' && key !== 'error')) persistence?.save(next);
+  function publish(next: PlanState) {
     state = freeze(next);
     if (!dispatchDepth) notify();
+  }
+
+  function save(next: PlanState, keepOnFailure = false) {
+    try {
+      persistence?.save(next);
+      savedNow = next.now;
+      publish({ ...next, saveFailed: false });
+    } catch (error) {
+      publish({ ...(keepOnFailure ? next : state), saveFailed: true });
+      throw error;
+    }
+  }
+
+  function update(delta: Partial<PlanState>, keepOnFailure = false) {
+    save({ ...state, ...delta }, keepOnFailure);
   }
 
   const routeIdentity = (source: string) => ({ attempt: id, examHash: plan_hash, source });
@@ -185,11 +207,11 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const part = partAt(plan.slots, state.slot, decision);
     switch (part.kind) {
       case 'finished':
-        update({ phase: part, active: null, deadline: null });
+        await transact(() => update({ phase: part, active: null, deadline: null }));
         break;
       case 'break': {
         const start = state.deadline ?? state.now;
-        update({ phase: { kind: 'break', deadline: start + part.minutes * minute }, active: null, deadline: null });
+        await transact(() => update({ phase: { kind: 'break', deadline: start + part.minutes * minute }, active: null, deadline: null }));
         break;
       }
       case 'module': {
@@ -204,19 +226,19 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
         const items = Object.fromEntries(module.items.map(({ id }) =>
           [id, { response: responses[id] ?? null, marked: false, eliminated: [] }]));
         if (nextSlot?.type === 'route' && existing !== null) {
-          update({
+          await transact(() => update({
             phase: { kind: 'routePending', source: module.id }, slot: state.slot + 1,
             active: null, deadline: null, visited: [...state.visited, module.id],
             locked: [...state.locked, module.id], items: { ...state.items, ...items }
-          });
+          }));
           await openRoute(nextSlot);
           break;
         }
-        update({
+        await transact(() => update({
           phase: { kind: 'intro', module: module.id }, active: module.id, deadline: null,
           visited: [...state.visited, module.id], items: { ...state.items, ...items },
           tools: module.tools.calculator.onEnter === 'clear' ? {} : state.tools
-        });
+        }));
         break;
       }
       case 'routePending':
@@ -242,19 +264,20 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       const pending = pendingFor(route);
       await recoverPlanRoute(exam, {
         read: () => pending,
-        write: (_identity, _expected, decision) => {
+        write: (_identity, _expected, decision) => transact(() => {
           if ('routePending' in decision) throw new Error('Expected a route decision');
           update({ routes: { ...state.routes, [route.source]: decision } });
-        }
+        })
       }, identity);
     } else if (checkpoint) {
-      if (checkpoint.read(identity) === null) checkpoint.write(identity, null, pendingFor(route));
+      if (checkpoint.read(identity) === null) await checkpoint.write(identity, null, pendingFor(route));
       const decision = await recoverPlanRoute(exam, checkpoint, identity);
       update({ routes: { ...state.routes, [route.source]: decision } });
     } else throw new Error('Missing route storage');
   }
 
   async function openRoute(route: Route) {
+    if (persistence && !persistence.owns()) throw new Error('Attempt ownership changed');
     if (!decisionFor(route.source)) await commitRoute(route);
     await openPart();
   }
@@ -262,19 +285,19 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
   function load(): Promise<boolean> {
     if (job) return job;
     job = Promise.resolve().then(async () => {
-      update({ error: false });
+      if (persistence && savedNow === undefined) await transact(() => save(state));
       const slot = plan.slots[state.slot];
       if (state.phase.kind !== 'loading' && state.phase.kind !== 'routePending') {
         const visible = state.active ? modules.get(state.active)! : null;
         for (const module of visible ? [...visible.includes, visible.id] : []) {
           if (!prompts.has(module)) prompts.set(module, await exam.questions(module));
         }
-        notify();
       } else if (slot?.type === 'route') await openRoute(slot);
       else await openPart();
+      publish({ ...state, error: false });
       return true;
     }).catch(() => {
-      update({ error: true });
+      publish({ ...state, error: !state.saveFailed || state.error });
       return false;
     }).finally(() => { job = undefined; });
     return job;
@@ -286,25 +309,42 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const phase: Phase = next?.type === 'route' ? { kind: 'routePending', source: next.source } : { kind: 'loading' };
     const active = state.active;
     update({ phase, slot, deadline: anchor, active: null, locked: active ? [...state.locked, active] : state.locked });
-    return load();
+    return job ? job.then(load) : load();
   }
 
   const accept = () => Promise.resolve(true);
   const reject = () => Promise.resolve(false);
 
-  function dispatch(command: PlanCommand): Promise<boolean> {
-    const before = state;
-    // Publish the clock and any resulting transition together, even for a reentrant subscriber.
-    dispatchDepth++;
+  async function dispatch(command: PlanCommand): Promise<boolean> {
+    if (command.type === 'flush' && !state.left && (state.deadline !== null || state.phase.kind === 'break')) {
+      const observed = clock.now();
+      if (validClock(observed)) {
+        const now = Math.max(state.now, observed);
+        try { if (now !== savedNow) persistence?.flushClock?.(now); }
+        catch { /* The regular save below can still persist the clock. */ }
+      }
+    }
+    // Keep the lock over synchronous state changes only. Asset loads can wait
+    // independently, including while a deadline advances to a new slot.
     try {
-      if (persistence && !persistence.owns()) throw new Error('Attempt ownership changed');
-      return apply(command);
+      const { result } = await transact(() => {
+        const before = state;
+        dispatchDepth++;
+        try {
+          if (persistence && !persistence.owns()) {
+            publish({ ...state });
+            return { result: reject() };
+          }
+          return { result: apply(command) };
+        } finally {
+          dispatchDepth--;
+          if (!dispatchDepth && before !== state) notify();
+        }
+      });
+      return await result;
     } catch {
-      if (!state.error) update({ error: true });
-      return reject();
-    } finally {
-      dispatchDepth--;
-      if (!dispatchDepth && before !== state) notify();
+      if (!state.saveFailed) publish({ ...state, saveFailed: true });
+      return false;
     }
   }
 
@@ -314,24 +354,35 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const now = Math.max(state.now, observed);
     const { phase, deadline } = state;
     if (state.left) {
+      if (command.type === 'flush') return accept();
       if (command.type !== 'reopen') return reject();
       update({ left: false, now, deadline: state.frozen === null ? deadline : now + state.frozen, frozen: null });
       return dispatch({ type: 'tick' });
     }
-    if (now !== state.now) update({ now });
+    if (now !== state.now) publish({ ...state, now });
+    const retryingSave = command.type === 'retry' && state.saveFailed;
+    if (retryingSave) save(state);
+    if (command.type === 'flush' && !state.saveFailed && now !== savedNow &&
+        (deadline !== null || phase.kind === 'break')) save(state);
+    if (state.saveFailed && !(command.type === 'respond' || command.type === 'annotate' || command.type === 'mark' ||
+        command.type === 'eliminate' || command.type === 'calculator')) return reject();
     const working = phase.kind === 'item' || phase.kind === 'review' || phase.kind === 'unscheduledBreak';
     if (working && deadline !== null && now >= deadline) {
       const advancing = advance(deadline);
-      return command.type === 'tick' ? advancing : advancing.then(() => false);
+      return command.type === 'tick' || command.type === 'flush' || command.type === 'retry' ? advancing : advancing.then(() => false);
     }
-    if (command.type === 'tick') return accept();
+    if (command.type === 'tick' || command.type === 'flush') return accept();
     if (job) return reject();
-    if (command.type === 'retry' && state.error) return load();
+    if (command.type === 'retry') {
+      if (state.error || (retryingSave && (phase.kind === 'loading' || phase.kind === 'routePending'))) return load();
+      return retryingSave ? accept() : reject();
+    }
     if (command.type === 'leave') {
       const frozen = working && options.clockOnExit === 'freezes' && deadline !== null ? remainingMs(deadline, now) : null;
       update({ left: true, frozen });
       return accept();
     }
+    if (state.error) return reject();
     if (phase.kind === 'break' && (command.type === 'skipBreak' || (command.type === 'continue' && now >= phase.deadline)))
       return advance(now);
     const access = policy();
@@ -372,7 +423,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       const { mode } = access.tools.calculator;
       if (!validCalculator(command.value) || mode === 'off' || (mode !== 'switchable' && mode !== command.value.mode))
         return reject();
-      update({ tools: { calculator: structuredClone(command.value) } });
+      update({ tools: { calculator: structuredClone(command.value) } }, true);
       return accept();
     }
     if (command.type !== 'respond' && command.type !== 'mark' && command.type !== 'eliminate' && command.type !== 'annotate') return reject();
@@ -383,7 +434,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const next = { ...saved };
     const validChoice = (value: unknown) => validPlanChoice(value, profile.option_count);
     if (command.type === 'annotate') {
-      if (!isJson(command.payload)) return reject();
+      if (!isBoundedPlanJson(command.payload)) return reject();
       next.annotations = structuredClone(command.payload);
     } else if (command.type === 'mark') {
       if (typeof command.marked !== 'boolean') return reject();
@@ -399,7 +450,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       next.response = structuredClone(value);
       next.eliminated = saved.eliminated.filter(option => option !== value);
     }
-    update({ items: { ...state.items, [item.id]: next } });
+    update({ items: { ...state.items, [item.id]: next } }, true);
     return accept();
   }
 
