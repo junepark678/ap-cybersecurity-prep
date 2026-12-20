@@ -4,10 +4,14 @@ Planning records for the five SAT practice forms (`sat-1` to `sat-5`). A bluepri
 question is drafted, which skills, formats, difficulty bands, pretest positions and tool settings
 each slot of a form has. It holds no passage, question, option or key.
 
-**Status.** This directory currently holds the tooling's fixtures only. The five manifests
-(`sat-1.yaml` to `sat-5.yaml`) arrive with the freeze, in the second pull request under issue #367.
-They are exactly the output of `apcy blueprint sat generate`, so until then the generator is the
-source of the allocation and the tables below are computed from it.
+**Status: frozen at revision 1.** The five manifests (`sat-1.yaml` to `sat-5.yaml`) are committed
+and are exactly the output of `apcy blueprint sat generate`; a test regenerates them in memory and
+compares bytes, so they cannot drift. Their freeze evidence is in
+[`reviews/sat/<form>/blueprint.yaml`](../../reviews/sat/) (round 1, with a hash for each of the 147
+slots and the four path inventories). The freeze fixes the plan only: it holds no passage, question,
+option or key, and the round records no independent review (see the rules document). A later change
+to a slot is a new revision, not an edit in place; see "Revising a frozen form" below. The tables
+below are computed from the generator and agree with the committed files.
 
 Everything here is a practice design. The certified spec ([`specs/sat/`](../../specs/sat/)) fixes the
 format: modules, question counts, minutes, the break, the skills and their approximate shares. It
@@ -20,19 +24,21 @@ routing threshold or difficulty calibration.
 
 | Path | What it is |
 |---|---|
-| `sat-N.yaml` | One form: six modules, five plan entries, four paths, 147 slots. Added with the freeze. |
+| `sat-N.yaml` | One form: six modules, five plan entries, four paths, 147 slots. Frozen at `blueprint_version` 1. |
 | `fixtures/*.yaml` | Rejection fixtures: a mutation of a generated form and the rules it must break. |
 | `../../schemas/sat-blueprint.schema.json` | The shape of a manifest, closed at every depth. |
 | `../../tools/apcy/sat_blueprint_constants.py` | Every rule value, marked FACT, PRACTICE or DERIVED. |
 | `../../tools/apcy/sat_blueprint.py` | The generator and the validator. |
 | `../../docs/drafting/sat-blueprint-rules.md` | The written rules. |
-| `../../reviews/sat/` | Freeze evidence, draft checks and the cross-form screening ledger (see the rules document). |
+| `../../reviews/sat/` | Freeze evidence (`sat-N/blueprint.yaml`), the cross-form screening ledger (`batch/screen.yaml`, no rounds yet) and the draft-stage checks (`sat-N/checks.yaml`, added by #368 to #370). |
 
 ## Commands
 
 ```
 uv run apcy blueprint sat generate DIR          # write sat-1.yaml .. sat-5.yaml into DIR
-uv run apcy blueprint sat check [--root DIR]    # validate the five manifests (default: this directory)
+uv run apcy blueprint sat check [--root DIR] [--reviews DIR]   # validate the manifests and the evidence found
+uv run apcy blueprint sat freeze --reviews DIR --date D --reviewer-model M --report P
+                                                # write or extend sat-N/blueprint.yaml for all five forms
 uv run apcy blueprint sat conform ITEMS.yaml... [--root DIR] [--complete [--subject rw|math]]
 ```
 
@@ -40,11 +46,22 @@ uv run apcy blueprint sat conform ITEMS.yaml... [--root DIR] [--complete [--subj
 prints `<where>: <rule>: measured <value>, limit <limit>` in a fixed order. `conform` joins authored
 item records to the reservations; see the contracts entry for the record it reads.
 
-To review a change to the allocation, regenerate into a scratch directory and compare:
+The standard check is `uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat`,
+registered in `registry/gates.txt` (so `make check` runs it) and asserted by
+`tests/test_sat_manifests.py`.
 
-```
-uv run apcy blueprint sat generate /tmp/sat && uv run apcy blueprint sat check --root /tmp/sat
-```
+## Revising a frozen form
+
+A frozen manifest is never edited in place. To change a slot, change the generator, raise
+`blueprint_version` (set in `build_form`), regenerate the five manifests with `uv run apcy blueprint sat generate
+blueprints/sat`, then run `uv run apcy blueprint sat freeze --reviews reviews/sat --date ... --reviewer-model ...
+--report ...`. `freeze` appends a new round for the new revision and keeps every earlier round as
+history; it refuses a revision that is already frozen. Each earlier round is the complete ordered
+reservation of its time: one row for every reserved id and the four ordered path inventories, so
+a historical path names the ids it reserved even after the allocation has moved on. Slot hashes
+include the revision and are never recomputed for an earlier round. An independent reviewer's
+real name, date and report replace the placeholders of the round they reviewed; a new revision gets
+its own review.
 
 ## The shape of a form
 

@@ -263,6 +263,34 @@ form file, an empty file and a form that does not match its file name need a fil
 totals, parity and routing-coverage rules need several forms that each pass alone, so those are
 tested in `tests/test_sat_cli.py` and `tests/test_sat_blueprint.py` instead.
 
+## Freeze status
+
+The five manifests are committed (`blueprints/sat/sat-1.yaml` to `sat-5.yaml`) at `blueprint_version`
+1 and are frozen: they equal `apcy blueprint sat generate` byte for byte, and
+`tests/test_sat_manifests.py` regenerates them in memory and compares. Their freeze evidence is
+round 1 of `reviews/sat/sat-N/blueprint.yaml`, written by `apcy blueprint sat freeze`; no hash in it
+is typed by hand. The generator run is recorded in `reviews/sat/blueprint-freeze-r1.md`. The round was
+then reviewed independently, and it names that reviewer (`gpt-6.3-astra`), the review date and the
+reviewer's own report (`reviews/sat/blueprint-freeze-r1-review.md`); it has no findings, because the
+findings of that review concerned the freeze writer, not the plan. The review attests the plan only
+and awards no content clearance: no authored item exists. A later revision gets a new round and
+its own review.
+
+At blueprint stage `reviews/sat/batch/screen.yaml` holds `rounds: []`, the valid empty state: no item
+exists, so there is no inventory, no pair and no adjudication yet. The first round arrives with the
+first drafted items (#368 onward). `reviews/sat/<form>/checks.yaml` does not exist yet; it is created
+by the drafting issues. For that reason the registered gate runs `check` with `--reviews` but without
+`--require-freeze` (which demands `checks.yaml`), and the test above asserts that the five freeze
+files and the batch screen are present.
+
+**Revising a frozen form.** A frozen form is never edited in place. A change to any slot raises
+`blueprint_version` (set in `build_form`), regenerates the manifests and adds a new freeze round with `apcy blueprint sat
+freeze`, which appends and never rewrites. Under the history rule below (R17), each earlier round is
+the complete ordered reservation as it was: every reserved id once and the four paths in the order
+`ll`, `lu`, `ul`, `uu`, each a distinct ordered list of ids. Those rounds are checked for shape and
+never recomputed; only the newest round is held to the current manifest. `freeze` refuses to add a
+round for a revision that is already frozen.
+
 ## Evidence and screening (`reviews/sat/`)
 
 These paths avoid the legacy `reviews/*/ledger.yaml` lookup of `apcy council`. Hashes are
@@ -285,6 +313,32 @@ These paths avoid the legacy `reviews/*/ledger.yaml` lookup of `apcy council`. H
   `withdrawn`), a decision (`pending`, `rewrite`, `rechecked`, `false-positive`) and the row it
   supersedes. Closing rows point at their predecessor. There is no blanket waiving, and nothing is
   mirrored into `registry/dupe-waivers.yaml`.
+
+`apcy blueprint sat freeze --reviews DIR --date YYYY-MM-DD --reviewer-model TEXT --report PATH`
+writes `DIR/sat-N/blueprint.yaml` for all five forms from the manifests: a new file with one round, or
+one more round on an existing file. The date is an argument (no clock is read), the output is
+deterministic and byte-stable, and nothing is written unless all five records pass the evidence
+check. A batch is all five or none: every destination is checked first, each record is serialized,
+reloaded and compared with the validated one, and the files are staged and then moved into place,
+with a restore if a move fails. An existing file is validated before it is read, so an empty, null or
+foreign one is an error and is never overwritten, and a finding that is still `open` or `disputed`
+is carried unchanged into the new round (a closed one is not). Dates must be real days
+(`2028-02-29` is accepted, `2026-02-29` is not), and the reviewer and report strings are checked in
+full, not only by the schema pattern (no control or format character, and no U+2028 or U+2029, in a
+one-line field).
+
+The writer (`tools/apcy/sat_freeze.py`) opens the review directory once (a symbolic link in its
+place is refused) and does every later step relative to that handle. Each form directory is opened
+the same way, a link or non-directory is refused, and the review directory, the five form
+directories and any existing destination files must have distinct `(st_dev, st_ino)` identities,
+so aliased directories or hard-linked files cannot publish fewer distinct files than they report.
+It takes one exclusive, non-blocking lock on `reviews/sat/.freeze.lock` for the whole operation. A second freeze does not wait: it fails at once
+and writes nothing, so two runs can never interleave their replacements and leave four of five
+files. Under the lock each destination is read once; that snapshot is both the basis of the plan and
+the rollback copy. The files are staged beside their destination with exclusive creation and a random name, so a stale file
+or symbolic link is never followed, and only files this run created are ever moved or deleted. A
+failed replacement restores from the snapshots, and a cleanup failure is reported, not raised. The
+lock file is never deleted and is ignored by git.
 
 `apcy blueprint sat check --reviews DIR` checks whichever of these files exist under `DIR` against
 the manifests, recomputing every row; it reports a stale slot hash, a missing or extra row, a wrong
