@@ -37,12 +37,39 @@ def _shape(name: str, value: Any) -> list[Diagnostic]:
     )
 
 
+def _unicode_errors(value: Any, path: str = "$") -> list[Diagnostic]:
+    """Find strings that cannot be encoded as valid UTF-8, retaining their location."""
+    errors = []
+    if isinstance(value, str):
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError:
+            errors.append(("unicode.invalid", path, "string contains an unpaired surrogate"))
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            errors.extend(_unicode_errors(item, f"{path}[{index}]"))
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if isinstance(key, str):
+                try:
+                    key.encode("utf-8")
+                except UnicodeEncodeError:
+                    errors.append(
+                        ("unicode.invalid", path, "field name contains an unpaired surrogate")
+                    )
+            escaped = str(key).replace("~", "~0").replace("/", "~1")
+            errors.extend(_unicode_errors(item, f"{path}/{escaped}"))
+    return errors
+
+
 def _profile(plan: dict) -> dict:
     path = (ROOT / "profiles" / plan["profile"]).with_suffix(".json")
     if not path.is_file():
         raise ValueError(f"unknown profile {plan['profile']}")
     profile = load_json(path)
-    _require_valid(_shape("versioned-profile", profile))
+    _require_valid(
+        sorted(_shape("versioned-profile", profile) + _unicode_errors(profile, "profile"))
+    )
     profile = _integer_values(profile)
     if profile["id"] != plan["profile"]:
         raise ValueError(f"profile ID disagrees with {plan['profile']}")
@@ -55,7 +82,7 @@ def _scorable(item: dict) -> bool:
 
 def validate_plan(plan: Any) -> list[Diagnostic]:
     """Return stable (code, path, message) diagnostics; an empty list means valid."""
-    errors = _shape("versioned-plan", plan)
+    errors = sorted(_shape("versioned-plan", plan) + _unicode_errors(plan))
     if errors:
         return errors
     try:
@@ -215,7 +242,12 @@ def _module_answers(source: Path, module: dict, profile: dict) -> dict:
     path = source / "keys" / f"{mid}.json"
     answers = load_json(path) if path.exists() else {}
     try:
-        _require_valid(_shape("versioned-answers", {"items": answers}))
+        _require_valid(
+            sorted(
+                _shape("versioned-answers", {"items": answers})
+                + _unicode_errors(answers, f"keys.{mid}")
+            )
+        )
     except ValueError as error:
         raise ValueError(f"keys.mismatch keys.{mid}: {error}") from error
     expected = {item["id"]: item for item in module["items"]}
@@ -245,7 +277,7 @@ def _module_answers(source: Path, module: dict, profile: dict) -> dict:
 
 def _package(source: Path) -> tuple[dict, dict]:
     plan = load_json(source / "plan.json")
-    _require_valid(_shape("versioned-plan", plan))
+    _require_valid(sorted(_shape("versioned-plan", plan) + _unicode_errors(plan)))
     plan = _integer_values(plan)
     try:
         profile = _profile(plan)
@@ -326,10 +358,16 @@ def _owned_output(output: Path) -> bool:
     for kind, modules in manifest["asset_hashes"].items():
         expected.update(Path(kind, f"{mid}.js") for mid in modules)
     found = {entry.relative_to(output): entry for entry in output.rglob("*")}
-    return found.keys() == expected and all(
-        not entry.is_symlink()
-        and (entry.is_dir() if relative.name in ASSET_KINDS else entry.is_file())
-        for relative, entry in found.items()
+    expected_files = {Path("plan.js")}
+    for kind, modules in manifest["asset_hashes"].items():
+        expected_files.update(Path(kind, f"{mid}.js") for mid in modules)
+    expected_dirs = {Path(kind) for kind in ASSET_KINDS}
+    actual_files = {path for path, entry in found.items() if entry.is_file()}
+    actual_dirs = {path for path, entry in found.items() if entry.is_dir()}
+    return (
+        actual_files == expected_files
+        and actual_dirs <= expected_dirs
+        and all(not entry.is_symlink() for entry in found.values())
     )
 
 

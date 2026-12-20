@@ -172,6 +172,51 @@ def test_hash_normalizes_unicode_and_covers_unvisited_branch(tmp_path: Path) -> 
     assert composed != PLAN_HASH
 
 
+@pytest.mark.parametrize(
+    "field_path",
+    [
+        ("title",),
+        ("modules", 0, "directions", 0),
+        ("modules", 0, "items", 0, "stem", 0, "text"),
+    ],
+    ids=["title", "directions", "stem"],
+)
+def test_malformed_unicode_is_located_and_never_compiles(tmp_path: Path, field_path: tuple) -> None:
+    source = tmp_path / "source"
+    shutil.copytree(BRANCH, source)
+    plan = json.loads((source / "plan.json").read_text())
+    value = plan
+    for key in field_path[:-1]:
+        value = value[key]
+    value[field_path[-1]] += "\ud800"
+    assert any(
+        code == "unicode.invalid" and path.startswith("$/")
+        for code, path, _ in validate_plan(plan)
+    )
+    (source / "plan.json").write_text(json.dumps(plan, ensure_ascii=True), encoding="utf-8")
+    output = tmp_path / "output"
+    with pytest.raises(ValueError, match="unicode.invalid"):
+        compile_plan(source, output)
+    assert not output.exists()
+
+
+def test_validator_rejects_literal_surrogate_in_memory() -> None:
+    plan = json.loads((BRANCH / "plan.json").read_text())
+    plan["title"] += "\ud800"
+    assert any(
+        code == "unicode.invalid" and path == "$/title"
+        for code, path, _ in validate_plan(plan)
+    )
+
+
+def test_compile_replaces_fixture_without_empty_route_keys_directory(tmp_path: Path) -> None:
+    output = tmp_path / "fixture"
+    digest = compile_plan(PAPER, output)
+    shutil.rmtree(output / "route-keys")
+    assert compile_plan(PAPER, output) == digest
+    assert (output / "route-keys").is_dir()
+
+
 def test_output_replacement_protects_authoring_and_unrelated_files(tmp_path: Path) -> None:
     source = tmp_path / "source"
     shutil.copytree(BRANCH, source)
