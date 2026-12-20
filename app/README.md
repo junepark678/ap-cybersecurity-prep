@@ -221,9 +221,9 @@ The script writes `Practice_Exam-release-x86_64.AppImage` under
 `${APCY_DESKTOP_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/apcy-desktop-linux}/out`.
 The release profile is `dev.apcyprep.practice`. The web stage uses pinned Node
 26.15.0 and pnpm 12.29.0. Alpine 3.25.1 uses its Rust and Cargo 1.100.1 packages.
-The release stage verifies the approved catalogue with the
-[release compiler checks](#release-exam-packaging-96) when there are published
-exams. The current empty list displays the expected catalogue alert.
+Prepare the [reviewed render inventories](#release-exam-packaging-96) before
+building. The release AppImage lists **Practice Exam 1** through
+**Practice Exam 5** in order on Home.
 
 Run the complete candidate gate from the repository root.
 
