@@ -1,0 +1,87 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q05
+slot:
+  number: 5
+  module: mcq-a
+  unit: 5
+  strand: u5-graph-connections
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: derivative-graph
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: analyze
+    given: graph-fprime
+    concept: relative-max-from-derivative-graph
+stem:
+  - type: paragraph
+    text: >-
+      The graph of \(f'\), the derivative of a function \(f\) that is continuous on the closed
+      interval \([-4, 4]\), is shown. At what value of \(x\) in the open interval \((-4, 4)\) does
+      \(f\) have a relative maximum?
+  - type: figure
+figure:
+  spec: figures/bc-1-mcq-a-q05.fig.yaml
+  svg: figures/bc-1-mcq-a-q05.svg
+  alt: >-
+    Graph of a curve labelled y = f′(x) in a window from x = −4 to 4 and y = −7 to 3, with three
+    marked points on the x-axis.
+  long_description: >-
+    The curve starts at the lower left of the window at about (−4, −6.1) and rises steeply to
+    the marked point (−3, 0) on the x-axis. It keeps rising to a peak near (−1.7, 1.9), then
+    falls, crossing the y-axis at about (0, 0.7), and reaches the x-axis at the marked point (1,
+    0). It continues just below the x-axis, bends back up to touch the x-axis at the marked
+    point (3, 0) without crossing it, and then falls to about (4, −0.5) at the right edge of the
+    window.
+options:
+  A: "-3"
+  B: "-2"
+  C: "1"
+  D: "3"
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      A relative maximum of \(f\) occurs where \(f'\) changes from positive to negative. The graph
+      of \(f'\) meets the x-axis at \(x = -3\), \(x = 1\) and \(x = 3\).
+  - type: paragraph
+    text: >-
+      At \(x = -3\) the graph goes from below the axis to above it, so \(f\) has a relative
+      minimum there. At \(x = 1\) it goes from above the axis to below it, so \(f\) has a relative
+      maximum there. At \(x = 3\) the graph touches the axis and stays below it on both sides, so
+      \(f'\) does not change sign and \(f\) has no relative extremum there.
+methods:
+  - name: sign-change-of-the-derivative
+    summary: >-
+      Read the sign of f' from the graph on each side of every zero and look for a change from
+      positive to negative; only x = 1 has one.
+  - name: slope-of-the-derivative-graph
+    summary: >-
+      Use f'' as the slope of the graph of f' at each zero: it is negative at x = 1 (relative
+      maximum), positive at x = -3 (relative minimum) and zero at x = 3, where the test says
+      nothing and the sign of f' settles it as no extremum.
+distractors:
+  - option: A
+    error: reversed-sign-change
+    note: >-
+      Chose the zero where f' goes from negative to positive, which is a relative minimum of f.
+  - option: B
+    error: peak-of-the-derivative-graph
+    note: >-
+      Chose the x-value where the graph of f' is highest, which is where f is steepest, not where
+      f has a maximum.
+  - option: D
+    error: touch-without-sign-change
+    note: >-
+      Chose the zero where the graph of f' touches the axis without crossing it, so f' does not
+      change sign and f has no extremum.

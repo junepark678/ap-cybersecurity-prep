@@ -1,0 +1,75 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q23
+slot:
+  number: 23
+  module: mcq-a
+  unit: 4
+  strand: u4-related-rates
+  skill_group: 1.C-1.D
+  representation: verbal
+  figure: none
+  family: algebraic
+  context: applied
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: words
+    concept: related-rates-two-linked-lengths
+stem:
+  - type: paragraph
+    text: >-
+      A 10-foot metal rod in a theater's moving set piece has its top end sliding down a vertical
+      track on the back wall while its bottom end slides along the stage floor, away from the
+      wall, at a constant 4 feet per second. At the instant when the bottom end is 6 feet from the
+      wall, how fast is the area of the right triangle formed by the rod, the wall and the floor
+      changing, in square feet per second?
+options:
+  A: "7"
+  B: "14"
+  C: "16"
+  D: "25"
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      Let \(x\) be the distance of the bottom end from the wall and \(y\) the height of the top
+      end, so \(x^2 + y^2 = 100\). When \(x = 6\), \(y = 8\), and \(\frac{dx}{dt} = 4\).
+      Differentiating, \(2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0\), so \(\frac{dy}{dt} = -\frac{6
+      \cdot 4}{8} = -3\).
+  - type: paragraph
+    text: >-
+      The area is \(A = \frac{1}{2}xy\), so \(\frac{dA}{dt} = \frac{1}{2}\left(\frac{dx}{dt}\,y +
+      x\,\frac{dy}{dt}\right) = \frac{1}{2}(4 \cdot 8 + 6 \cdot (-3)) = 7\) square feet per
+      second.
+methods:
+  - name: implicit-differentiation-then-product-rule
+    summary: >-
+      Differentiate x^2 + y^2 = 100 to get dy/dt = -3, then apply the product rule to A = xy/2.
+  - name: area-as-a-function-of-x
+    summary: >-
+      Write A = (1/2) x sqrt(100 - x^2), differentiate with respect to x to get dA/dx = 7/4 at x =
+      6, and multiply by dx/dt = 4.
+distractors:
+  - option: B
+    error: omitted-the-factor-one-half
+    note: >-
+      Used A = xy instead of A = xy/2, which doubles the rate.
+  - option: C
+    error: held-the-height-constant
+    note: >-
+      Differentiated A = xy/2 as if y did not change, giving (1/2)(8)(4).
+  - option: D
+    error: dropped-the-sign-of-the-falling-height
+    note: >-
+      Used dy/dt = +3 instead of -3, so the term x(dy/dt) was added instead of subtracted.
+scenario:
+  setting: theater stage with a moving set piece
+  objects: [metal rod, vertical track, stage floor]

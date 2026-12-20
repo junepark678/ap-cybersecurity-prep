@@ -1,0 +1,72 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q10
+slot:
+  number: 10
+  module: mcq-a
+  unit: 10
+  strand: u10-alternating
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: determine-convergence
+    given: series-term
+    concept: alternating-test-conditions
+stem:
+  - type: paragraph
+    text: >-
+      Consider the series \(\sum_{n=1}^{\infty} (-1)^{n+1} \frac{n}{n^2 + 4}\). Which of the
+      following statements is true?
+options:
+  A: 'The series diverges, because the terms do not decrease from \(n = 1\) on.'
+  B: 'The series converges absolutely, because the terms alternate and approach 0.'
+  C: 'The series diverges, because the series of absolute values diverges.'
+  D: 'The series converges, because the terms eventually decrease and approach 0.'
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      Let \(a_n = \frac{n}{n^2 + 4}\). Then \(a_n\) approaches 0. Also \(a_{n+1} \le a_n\) exactly
+      when \(n^2 + n - 4 \ge 0\), which holds for every \(n \ge 2\), so the terms decrease from
+      the second term on, even though \(a_1 < a_2\). The Alternating Series Test only needs the
+      terms to decrease eventually, so the series converges.
+  - type: paragraph
+    text: >-
+      The series of absolute values is compared with \(\sum \frac{1}{n}\): the ratio of terms
+      approaches 1, so it diverges. The series therefore converges conditionally, not absolutely.
+methods:
+  - name: alternating-series-test-by-inequality
+    summary: >-
+      Show a_{n+1} <= a_n for n >= 2 by clearing denominators, note a_n -> 0, and apply the
+      Alternating Series Test.
+  - name: alternating-series-test-by-derivative
+    summary: >-
+      Show that x/(x^2 + 4) has derivative (4 - x^2)/(x^2 + 4)^2, which is negative for x > 2, so
+      the terms decrease from n = 2 on, then apply the Alternating Series Test.
+distractors:
+  - option: A
+    error: decrease-required-from-the-first-term
+    note: >-
+      Asked for the terms to decrease from n = 1, but the test needs them to decrease only
+      eventually, and the series converges.
+  - option: B
+    error: alternating-test-gives-absolute-convergence
+    note: >-
+      Took the alternating-series conditions as proof of absolute convergence, which they never
+      give; the series of absolute values diverges.
+  - option: C
+    error: divergent-absolute-series-means-divergence
+    note: >-
+      Concluded that the series diverges because the series of absolute values does, which ignores
+      conditional convergence.

@@ -1,0 +1,70 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q18
+slot:
+  number: 18
+  module: mcq-a
+  unit: 10
+  strand: u10-interval
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: interval
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: determine-convergence
+    given: series-term
+    concept: interval-of-convergence-endpoints
+stem:
+  - type: paragraph
+    text: >-
+      For which values of \(x\) does the series \(\sum_{n=1}^{\infty} \frac{(2x + 1)^n}{n \cdot
+      3^n}\) converge?
+options:
+  A: '\((-2, 1]\)'
+  B: '\([-2, 1)\)'
+  C: '\([-4, 2)\)'
+  D: '\([-2, 1]\)'
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      By the Ratio Test, \(\left|\frac{a_{n+1}}{a_n}\right| = \frac{|2x + 1|}{3} \cdot \frac{n}{n
+      + 1}\), which approaches \(\frac{|2x + 1|}{3}\). The series converges when this is less than
+      1, that is, when \(|2x + 1| < 3\), so \(-2 < x < 1\).
+  - type: paragraph
+    text: >-
+      At \(x = 1\) the series is \(\sum \frac{1}{n}\), the harmonic series, which diverges. At \(x
+      = -2\) the series is \(\sum \frac{(-1)^n}{n}\), which converges by the Alternating Series
+      Test. The interval of convergence is \([-2, 1)\).
+methods:
+  - name: ratio-test-then-endpoints
+    summary: >-
+      Apply the Ratio Test to get |2x + 1| < 3, solve for x, then test each endpoint separately.
+  - name: power-series-radius-then-endpoints
+    summary: >-
+      Rewrite as a power series in x + 1/2 with coefficients 2^n/(n * 3^n), find the radius 3/2
+      and the centre -1/2, then test each endpoint separately.
+distractors:
+  - option: A
+    error: swapped-endpoint-behaviour
+    note: >-
+      Tested the endpoints correctly but attached each result to the wrong end: the alternating
+      series is at x = -2 and the harmonic series at x = 1.
+  - option: C
+    error: ignored-the-coefficient-of-x
+    note: >-
+      Treated the base as x + 1 instead of 2x + 1, dividing by 3 only, which gives -4 < x < 2 and
+      the right pattern of endpoints for the wrong interval.
+  - option: D
+    error: harmonic-endpoint-treated-as-convergent
+    note: >-
+      Took the harmonic series at x = 1 as convergent because its terms approach 0.

@@ -34,6 +34,8 @@ PLACEHOLDERS = (
     "hex",
     "port",
     "n",
+    "v",
+    "div",
 )
 
 _FILE_EXTENSIONS = (
@@ -104,9 +106,9 @@ _NON_NAMES = frozenset(
 Replacement = str | Callable[[re.Match[str]], str]
 
 
-def _rule(pattern: str, replacement: Replacement, numeric: bool = False) -> tuple[
-    re.Pattern[str], Replacement, bool
-]:
+def _rule(
+    pattern: str, replacement: Replacement, numeric: bool = False
+) -> tuple[re.Pattern[str], Replacement, bool]:
     return re.compile(pattern), replacement, numeric
 
 
@@ -233,6 +235,98 @@ _TOKEN = re.compile(r"<[a-z0-9]+>|\w+", re.UNICODE)
 _QUOTES = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'", "–": "-", "—": "-", " ": " "})
 
 
+# -- mathematics ---------------------------------------------------------------------------------
+#
+# Two Calculus BC questions that differ only in their constants, their letters or the way a
+# quotient is written are one question. Formulas sit between `\\(` and `\\)` (or `\\[` and
+# `\\]`), the notation of ADR 0005, and only those segments are rewritten, so prose and the
+# Cybersecurity banks are read as before. In a formula:
+#
+# * every number becomes `<n>` and every single-letter name becomes `<v>`;
+# * `\\frac{a}{b}`, `a/b`, `a\\div b` and `a\u00f7b` become the same `(a)<div>(b)`;
+# * `\\sqrt{a}` becomes `sqrt(a)`, so its radicand keeps its extent;
+# * `\\ln`, `ln`, `\\log_e` and `log_e` become `ln` (a natural log is one function);
+# * `\\cdot`, `\\times` and `*` become `*`, and sizing commands and spacing are dropped;
+# * every other command loses its backslash (`\\sin` and `sin` agree), and all whitespace and
+#   braces are removed, so `x^{2}` and `x ^ 2` agree.
+
+_MATH_SEGMENT = re.compile(r"\\\((?P<inline>.+?)\\\)|\\\[(?P<display>.+?)\\\]", re.DOTALL)
+_FRACTIONS = ("\\dfrac", "\\tfrac", "\\frac")
+_SIZING = re.compile(r"\\(?:left|right|big|Big|bigg|Bigg)\b|\\[,:; !]|\\q?quad\b")
+_LOG_E = re.compile(r"(?<![A-Za-z])\\?log_\{?e\}?(?![A-Za-z])")
+_MATH_COMMAND = re.compile(r"\\([A-Za-z]+)")
+_MATH_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+_MATH_LETTER = re.compile(r"(?<![A-Za-z<])[A-Za-z](?![A-Za-z>])")
+
+
+def _group(text: str, at: int) -> tuple[str, int] | None:
+    """The balanced `{...}` group starting at `at` (after blanks), and the index after it."""
+    while at < len(text) and text[at] == " ":
+        at += 1
+    if at >= len(text) or text[at] != "{":
+        return None
+    depth = 0
+    for index in range(at, len(text)):
+        depth += {"{": 1, "}": -1}.get(text[index], 0)
+        if depth == 0:
+            return text[at + 1 : index], index + 1
+    return None
+
+
+def _fractions(text: str) -> str:
+    """`\\frac{a}{b}` (and `\\dfrac`, `\\tfrac`) as `(a)/(b)`, innermost last, until none remain."""
+    while True:
+        start = max(text.rfind(name) for name in _FRACTIONS)
+        if start < 0:
+            return text
+        name = next(n for n in _FRACTIONS if text.startswith(n, start))
+        top = _group(text, start + len(name))
+        bottom = _group(text, top[1]) if top else None
+        if top is None or bottom is None:
+            return text.replace(name, "frac")  # malformed: keep the word, never loop
+        text = f"{text[:start]}({top[0]})/({bottom[0]}){text[bottom[1] :]}"
+
+
+def _roots(text: str) -> str:
+    """`\\sqrt{a}` as `\\sqrt(a)`, so the radicand keeps its extent (`\\sqrt{x+1}` is not
+    `\\sqrt{x}+1`)."""
+    while True:
+        start = text.rfind("\\sqrt{")
+        if start < 0:
+            return text
+        body = _group(text, start + len("\\sqrt"))
+        if body is None:
+            return text.replace("\\sqrt{", "\\sqrt ")
+        text = f"{text[:start]}\\sqrt({body[0]}){text[body[1] :]}"
+
+
+def normalize_math(tex: str, *, literal_numbers: bool = False) -> str:
+    """The comparison form of one formula (see the notes above). `literal_numbers` keeps numbers
+    and letters as written, for the leak search; the other rules still apply."""
+    text = unicodedata.normalize("NFKC", tex).replace("\u2212", "-").replace("\u00f7", "/")
+    text = _SIZING.sub(" ", text)
+    text = _roots(_fractions(text))
+    text = _LOG_E.sub("ln", text)
+    text = re.sub(r"\\(?:cdot|times)\b", "*", text)
+    text = re.sub(r"\\div\b", "/", text)
+    text = _MATH_COMMAND.sub(lambda match: match.group(1).lower(), text)
+    text = text.replace("\\", " ")
+    if not literal_numbers:
+        text = _MATH_NUMBER.sub("<n>", text)
+        text = _MATH_LETTER.sub("<v>", text)
+    text = text.replace("/", "<div>")
+    return re.sub(r"[\s{}]+", "", text)
+
+
+def _math_segments(text: str, literal_numbers: bool) -> str:
+    def replace(match: re.Match[str]) -> str:
+        inline = match.group("inline")
+        body = inline if inline is not None else match.group("display")
+        return f" {normalize_math(body, literal_numbers=literal_numbers)} "
+
+    return _MATH_SEGMENT.sub(replace, text)
+
+
 def _fold(value: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", str(value)).casefold().split())
 
@@ -264,9 +358,7 @@ def registry_masks(entries: Iterable[tuple[str, str]]) -> RegistryMasks | None:
     ordered = sorted(placeholders, key=lambda value: (-len(value), value))
     body = "|".join(r"\s+".join(re.escape(word) for word in value.split()) for value in ordered)
     return RegistryMasks(
-        re.compile(
-            r"(?<![\w@/\\-])(?<!\w\.)(?:" + body + r")(?![\w@/\\-])(?!\.\w)", re.IGNORECASE
-        ),
+        re.compile(r"(?<![\w@/\\-])(?<!\w\.)(?:" + body + r")(?![\w@/\\-])(?!\.\w)", re.IGNORECASE),
         placeholders,
     )
 
@@ -280,6 +372,7 @@ def normalize(
     uses it so that a key naming port 443 is not turned into "any port".
     """
     text = unicodedata.normalize("NFKC", text).translate(_QUOTES)
+    text = _math_segments(text, literal_numbers)
     if masks is not None:
         text = masks.pattern.sub(lambda m: masks.placeholders[_fold(m[0])], text)
     text = _ROLE_NAME.sub(
@@ -344,6 +437,8 @@ def block_lines(blocks: Any) -> list[str]:
                 if isinstance(row, list):
                     lines.append(" | ".join(inline_text(c) for c in row))
             lines.append(inline_text(block.get("caption")))
+        elif kind in ("math-inline", "math-display"):
+            lines.append(f"\\({block.get('tex', '')}\\)")
         elif kind == "figure":
             lines.append(inline_text(block.get("alt")))
             lines.append(inline_text(block.get("caption")))

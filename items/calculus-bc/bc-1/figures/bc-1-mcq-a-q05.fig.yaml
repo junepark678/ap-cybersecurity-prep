@@ -1,0 +1,22 @@
+schema_version: 1
+id: bc-1-mcq-a-q05
+kind: derivative-graph
+title: Graph of y = f′(x)
+window:
+  x: [-4, 4]
+  y: [-7, 3]
+grid:
+  step: 1
+scale: 38
+curves:
+  - id: fprime
+    expr: "-(x+3)*(x-1)*(x-3)^2/40"
+    domain: [-4, 4]
+    label:
+      text: y = f′(x)
+      x: "0.6"
+      y: "2.4"
+points:
+  - {curve: fprime, x: -3, y: 0, mark: filled}
+  - {curve: fprime, x: 1, y: 0, mark: filled}
+  - {curve: fprime, x: 3, y: 0, mark: filled}

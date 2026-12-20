@@ -1,0 +1,79 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q04
+slot:
+  number: 33
+  module: mcq-b
+  unit: 1
+  strand: u1-ivt
+  skill_group: 3.B-3.D
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: neutral, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 160
+  option_order: free
+  planned_key: A
+  fingerprint:
+    task_shape: justify
+    given: table
+    concept: ivt-minimum-solutions-from-table
+stem:
+  - type: paragraph
+    text: >-
+      The function \(f\) is continuous on the closed interval \([0, 8]\). Selected values of \(f\)
+      are given in the table below.
+  - type: table
+    columns: ['\(x\)', '0', '2', '4', '6', '8']
+    rows:
+      - ['\(f(x)\)', '-3', '5', '1', '-2', '4']
+    alt: Values of f at x = 0, 2, 4, 6 and 8.
+  - type: paragraph
+    text: >-
+      Which of the following statements must be true?
+options:
+  A: 'At least 3 solutions of \(f(x) = 0\) lie in \((0, 8)\), because \(f\) changes sign on three of the four subintervals.'
+  B: 'At least 4 solutions of \(f(x) = 0\) lie in \((0, 8)\), because \(f\) is continuous on each of the four subintervals.'
+  C: 'Exactly 2 solutions of \(f(x) = 0\) lie in \((0, 8)\), because \(f\) changes from negative to positive twice.'
+  D: 'No number of solutions of \(f(x) = 0\) can be guaranteed, because the table gives only five values of \(f\).'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      The Intermediate Value Theorem applies to a continuous function on any interval where the
+      values at the endpoints have opposite signs. Here \(f(0) < 0 < f(2)\), \(f(4) > 0 > f(6)\)
+      and \(f(6) < 0 < f(8)\), so \(f(x) = 0\) has a solution in each of \((0, 2)\), \((4, 6)\)
+      and \((6, 8)\). These intervals do not overlap, so the solutions are different, and there
+      are at least 3.
+  - type: paragraph
+    text: >-
+      On \([2, 4]\) both values are positive, so the table guarantees nothing there. The table
+      cannot rule out further solutions, so the number is not exactly 2 or 3, and a fourth is not
+      guaranteed.
+methods:
+  - name: ivt-on-each-subinterval
+    summary: >-
+      List the sign of f at each tabulated x, mark every subinterval where the sign changes, and
+      apply the Intermediate Value Theorem to each of them.
+distractors:
+  - option: B
+    error: counted-every-subinterval
+    note: >-
+      Counted all four subintervals, although the Intermediate Value Theorem needs a sign change
+      and the values on [2, 4] are both positive.
+  - option: C
+    error: counted-one-direction-of-sign-change
+    note: >-
+      Counted only the changes from negative to positive and treated the count as exact, although
+      a change from positive to negative also forces a solution and the theorem never gives an
+      exact count.
+  - option: D
+    error: table-cannot-support-the-theorem
+    note: >-
+      Believed that a table is too little information for the theorem, although continuity and the
+      signs at the endpoints are enough.

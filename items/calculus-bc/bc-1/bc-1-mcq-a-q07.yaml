@@ -1,0 +1,87 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q07
+slot:
+  number: 7
+  module: mcq-a
+  unit: 7
+  strand: u7-slope-field
+  skill_group: 2.C-2.E
+  representation: graphical
+  figure: slope-field
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: equation
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: match
+    given: slope-field
+    concept: slope-field-to-equation
+stem:
+  - type: paragraph
+    text: >-
+      A slope field for a differential equation \(\frac{dy}{dx} = g(x, y)\) is shown. Which of the
+      following could be the differential equation?
+  - type: figure
+figure:
+  spec: figures/bc-1-mcq-a-q07.fig.yaml
+  svg: figures/bc-1-mcq-a-q07.svg
+  alt: >-
+    A slope field on a grid from x = −4 to 4 and y = −4 to 4, with a short segment of equal
+    length at each integer point from −3 to 3 in both directions.
+  long_description: >-
+    A segment of equal length is drawn at each integer point from x = −3 to 3 and y = −3 to 3.
+    In each row below the segments are listed from x = −3 to x = 3; up means rising to the right
+    and down means falling to the right. y = 3: down steeply, down steeply, down, flat, up, up
+    steeply, up steeply. y = 2: down, down, down, flat, up, up, up. y = 1: flat, flat, flat,
+    flat, flat, flat, flat. y = 0: up, up, up, flat, down, down, down. y = −1: up steeply, up
+    steeply, up, flat, down, down steeply, down steeply. y = −2: up steeply, up steeply, up,
+    flat, down, down steeply, down steeply. y = −3: up steeply, up steeply, up steeply, flat,
+    down steeply, down steeply, down steeply.
+options:
+  A: '\(\frac{dy}{dx} = x(y + 1)\)'
+  B: '\(\frac{dy}{dx} = x(y - 1)\)'
+  C: '\(\frac{dy}{dx} = y(x - 1)\)'
+  D: '\(\frac{dy}{dx} = x + y - 1\)'
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      Every segment on the y-axis (\(x = 0\)) and every segment on the line \(y = 1\) is flat, so
+      the slope is 0 whenever \(x = 0\) or \(y = 1\). That is true of \(x(y - 1)\), and the signs
+      agree: at \((1, 2)\) the segment rises, and at \((1, 0)\) it falls.
+  - type: paragraph
+    text: >-
+      The other equations fail at a point of the field: \(x(y + 1)\) is not 0 at \((1, 1)\), \(y(x
+      - 1)\) is not 0 at \((0, 2)\), and \(x + y - 1\) is not 0 at \((0, 2)\).
+methods:
+  - name: zero-slope-lines
+    summary: >-
+      Find the points where the segments are flat (the y-axis and the line y = 1) and keep the
+      equation whose slope is 0 exactly there.
+  - name: test-points
+    summary: >-
+      Read the slope at a few lattice points, such as (1, 2) and (1, 0), and eliminate every
+      equation that gives a different slope at one of them.
+distractors:
+  - option: A
+    error: shifted-zero-slope-line
+    note: >-
+      Put the row of flat segments at y = -1 instead of y = 1 by solving y + 1 = 0 where y - 1 = 0
+      was needed.
+  - option: C
+    error: swapped-x-and-y
+    note: >-
+      Swapped the roles of x and y, so the flat segments lie on the x-axis and the line x = 1
+      instead of on the y-axis and the line y = 1.
+  - option: D
+    error: sum-instead-of-product
+    note: >-
+      Added the factors instead of multiplying them, which puts the flat segments on the line y =
+      1 - x rather than on two perpendicular lines.

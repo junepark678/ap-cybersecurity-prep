@@ -100,6 +100,11 @@ def placeholder_only(text: str) -> bool:
     return all(word.startswith("<") for word in tokens(text))
 
 
+def _option_lines(value: Any) -> list[str]:
+    """An option is a list of blocks (the exam records) or plain text (the Calculus BC records)."""
+    return [value] if isinstance(value, str) else block_lines(value)
+
+
 def _norm_lines(
     lines: list[str], masks: RegistryMasks | None, literal_numbers: bool = False
 ) -> list[str]:
@@ -221,7 +226,7 @@ def _item_unit(
         stimulus_id = ref
     context_raw = _stimulus_lines(resolve_stimulus(data, known))
     letters = [letter for letter in OPTION_LETTERS if letter in options] or sorted(options)
-    raw_options = {letter: " ".join(block_lines(options[letter])) for letter in letters}
+    raw_options = {letter: " ".join(_option_lines(options[letter])) for letter in letters}
     stem_lines = block_lines(data.get("stem"))
     explanation_lines = block_lines(data.get("explanation"))
     context = _norm_lines(context_raw, masks)

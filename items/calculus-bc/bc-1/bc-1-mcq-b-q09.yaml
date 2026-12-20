@@ -1,0 +1,89 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q09
+slot:
+  number: 38
+  module: mcq-b
+  unit: 8
+  strand: u8-volume-revolution
+  skill_group: 1.E-1.F
+  representation: graphical
+  figure: region
+  family: exponential
+  context: none
+  calculator: {class: active, ops: [intersect, integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: region
+    concept: washer-volume-offset-axis
+stem:
+  - type: paragraph
+    text: >-
+      Let \(R\) be the region in the first quadrant bounded by the \(y\)-axis and the graphs of
+      \(y = e^{x/2}\) and \(y = 6 - x\), as shown. Region \(R\) is revolved about the line \(y =
+      -2\). What is the volume, in cubic units, of the solid generated?
+  - type: figure
+figure:
+  spec: figures/bc-1-mcq-b-q09.fig.yaml
+  svg: figures/bc-1-mcq-b-q09.svg
+  alt: >-
+    Region R shaded between a rising curve and a falling line, with a dashed horizontal line
+    below it.
+  long_description: >-
+    Both graphs are plotted for x from −1 to 4 in a window with y from −3 to 7. The line y = 6 −
+    x falls from (−1, 7) to (4, 2). The curve y = e^(x/2) rises from about (−1, 0.6) through the
+    marked point (0, 1) to about (3.6, 6). The shaded region R has its left edge on the y-axis,
+    from the marked point (0, 1) up to the marked point (0, 6), its upper edge along the line
+    and its lower edge along the curve; the line and the curve meet at the right end of the
+    region, a little past x = 2.5. A dashed horizontal line y = −2 lies below the region.
+options:
+  A: "75.723"
+  B: "146.166"
+  C: "232.802"
+  D: "358.289"
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      The curves meet where \(e^{x/2} = 6 - x\), at \(x \approx 2.5035\). Revolving about \(y =
+      -2\) gives washers. The outer radius is the distance from the line \(y = -2\) up to \(y = 6
+      - x\), which is \(8 - x\), and the inner radius is the distance up to \(y = e^{x/2}\), which
+      is \(e^{x/2} + 2\).
+  - type: math-display
+    tex: 'V = \pi \int_0^{2.5035} \left[(8 - x)^2 - \left(e^{x/2} + 2\right)^2\right] dx \approx 232.802'
+methods:
+  - name: washers-about-the-line-y-equals-minus-2
+    summary: >-
+      Use the calculator to find the intersection, then integrate pi times the difference of the
+      squares of the outer and inner radii, each measured from y = -2.
+distractors:
+  - option: A
+    error: squared-the-difference-of-the-radii
+    note: >-
+      Squared the difference of the radii, (outer - inner)^2, instead of the difference of the
+      squares.
+  - option: B
+    error: ignored-the-offset-axis
+    note: >-
+      Revolved about the x-axis, using the radii 6 - x and e^(x/2), as if the axis were y = 0.
+  - option: D
+    error: subtracted-the-offset-from-the-inner-radius
+    note: >-
+      Measured the inner radius as e^(x/2) - 2 instead of e^(x/2) + 2, which makes the hole too
+      small.
+calculator_path:
+  - op: intersect
+    exprs: ["exp(x/2)", "6-x"]
+    interval: ["0", "4"]
+    reads: the x-coordinate of the intersection, 2.5035159 to 7 decimal places
+  - op: integral
+    expr: "pi*((8-x)^2-(exp(x/2)+2)^2)"
+    from: "0"
+    to: "2.5035159"

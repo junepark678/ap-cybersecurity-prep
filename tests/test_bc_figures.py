@@ -1,0 +1,194 @@
+"""The Calculus BC figure generator: the four pilot figures, the function-graph fixture, and the
+half-minor-grid-unit rule that ties every marked point to its function.
+
+The rule is judged twice: by `bc_figures.check_svg`, and here by an independent read of the circles
+in the SVG, so a bug in the checker cannot excuse a bad figure.
+"""
+
+from __future__ import annotations
+
+import copy
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
+
+import pytest
+from apcy import bc_calc_expr as expr
+from apcy import bc_figures as figures
+
+ITEMS = Path("items/calculus-bc/bc-1/figures")
+FIXTURES = Path("tests/fixtures/bc_figures")
+PILOT = {
+    "bc-1-mcq-a-q05": "derivative-graph",
+    "bc-1-mcq-a-q07": "slope-field",
+    "bc-1-mcq-b-q09": "region",
+    "bc-1-mcq-b-q11": "polar-curve",
+}
+FIGURE_SPECS = [ITEMS / f"{name}.fig.yaml" for name in PILOT] + [
+    FIXTURES / "function-graph.fig.yaml"
+]
+SVG = "{http://www.w3.org/2000/svg}"
+
+
+def circles(svg: str) -> list[ET.Element]:
+    return [e for e in ET.fromstring(svg).iter(f"{SVG}circle") if e.get("class") == "mark"]
+
+
+def frame_of(svg: str) -> dict[str, float]:
+    group = next(e for e in ET.fromstring(svg).iter(f"{SVG}g") if e.get("id") == "frame")
+    return {k[5:]: float(v) for k, v in group.attrib.items() if k != "data-kind" and k != "id"}
+
+
+def drawn_point(svg: str, circle: ET.Element) -> tuple[float, float]:
+    """A circle's centre in data coordinates, from the frame and the pixel position only."""
+    f = frame_of(svg)
+    x = f["xmin"] + (float(circle.get("cx")) - f["left"]) / f["scale"]
+    y = f["ymax"] - (float(circle.get("cy")) - f["top"]) / f["scale"]
+    return x, y
+
+
+@pytest.mark.parametrize("path", FIGURE_SPECS, ids=lambda p: p.stem)
+def test_every_spec_renders_to_a_checked_figure(path: Path) -> None:
+    spec = figures.load_spec(path)
+    svg = figures.render(spec)
+    assert svg == figures.render(spec)  # deterministic: the bytes are hashed
+    assert figures.check_svg(spec, svg) == []
+    assert svg.startswith("<svg ") and "<script" not in svg and "href" not in svg
+
+
+def test_the_five_kinds_are_all_exercised() -> None:
+    kinds = {figures.load_spec(path)["kind"] for path in FIGURE_SPECS}
+    assert kinds == set(figures.KINDS)
+
+
+@pytest.mark.parametrize("name", sorted(PILOT))
+def test_a_committed_pilot_figure_is_the_render_of_its_spec(name: str) -> None:
+    spec_path, svg_path = ITEMS / f"{name}.fig.yaml", ITEMS / f"{name}.svg"
+    assert figures.load_spec(spec_path)["kind"] == PILOT[name]
+    assert figures.check_files(spec_path, svg_path) == []
+
+
+def test_a_hand_edited_figure_is_not_the_render_of_its_spec(tmp_path: Path) -> None:
+    name = "bc-1-mcq-a-q05"
+    svg = (ITEMS / f"{name}.svg").read_text(encoding="utf-8")
+    edited = tmp_path / "edited.svg"
+    edited.write_text(svg.replace('stroke-width="1.6"', 'stroke-width="2"', 1), encoding="utf-8")
+    found = figures.check_files(ITEMS / f"{name}.fig.yaml", edited)
+    assert any("differs from a fresh render" in line for line in found)
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        p
+        for p in FIGURE_SPECS
+        if figures.load_spec(p)["kind"] in ("function-graph", "derivative-graph")
+    ],
+    ids=lambda p: p.stem,
+)
+def test_every_mark_lies_within_half_a_grid_unit_of_the_function(path: Path) -> None:
+    """The half-grid-unit rule, judged from the pixels of the SVG and the spec's expression."""
+    spec = figures.load_spec(path)
+    svg = figures.render(spec)
+    half = spec["grid"]["step"] / 2
+    curves = {c["id"]: expr.compile_expr(c["expr"]) for c in spec["curves"]}
+    marks = circles(svg)
+    assert len(marks) == len(spec["points"]) >= 3
+    for circle in marks:
+        x, y = drawn_point(svg, circle)
+        value = curves[circle.get("data-curve")](x)
+        assert abs(y - value) <= half, (path.stem, x, y, value)
+
+
+def test_polar_marks_lie_on_the_curve_within_half_a_grid_unit() -> None:
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-b-q11.fig.yaml")
+    svg = figures.render(spec)
+    radius = expr.compile_expr(spec["polar"]["expr"])
+    half = spec["grid"]["step"] / 2
+    for circle in circles(svg):
+        x, y = drawn_point(svg, circle)
+        theta = float(circle.get("data-theta"))
+        r = radius(theta)
+        assert abs(x - r * expr.compile_expr("cos(x)")(theta)) <= half
+        assert abs(y - r * expr.compile_expr("sin(x)")(theta)) <= half
+
+
+def with_point(spec: dict[str, Any], **change: Any) -> dict[str, Any]:
+    moved = copy.deepcopy(spec)
+    moved["points"][0].update(change)
+    return moved
+
+
+def test_a_mark_just_inside_half_a_unit_passes_and_just_outside_fails() -> None:
+    spec = figures.load_spec(FIXTURES / "function-graph.fig.yaml")  # grid step 1
+    inside = with_point(spec, y=-1.5 + 0.49)
+    outside = with_point(spec, y=-1.5 + 0.51)
+    assert figures.check_svg(inside, figures.render(inside)) == []
+    found = figures.check_svg(outside, figures.render(outside))
+    assert any("half a minor grid unit" in line for line in found)
+
+
+def test_a_mark_dragged_off_its_function_in_the_svg_fails_the_check() -> None:
+    spec = figures.load_spec(FIXTURES / "function-graph.fig.yaml")
+    svg = figures.render(spec)
+    first = circles(svg)[0]
+    dragged = svg.replace(f'cy="{first.get("cy")}"', f'cy="{float(first.get("cy")) + 40}"', 1)
+    assert dragged != svg
+    assert figures.check_svg(spec, dragged)
+
+
+def test_a_curve_changed_in_the_svg_fails_the_check() -> None:
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-a-q05.fig.yaml")
+    other = copy.deepcopy(spec)
+    other["curves"][0]["expr"] = "-(x+3)*(x-1)*(x-3)^2/36"
+    assert figures.check_svg(spec, figures.render(other))
+
+
+def test_slope_field_segments_follow_the_equation_and_have_equal_length() -> None:
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-a-q07.fig.yaml")
+    other = copy.deepcopy(spec)
+    other["field"]["expr"] = "y*(x-1)"
+    assert figures.check_svg(spec, figures.render(spec)) == []
+    assert figures.check_svg(spec, figures.render(other))  # drawn to a different equation
+
+
+def test_the_slope_field_description_is_generated_from_the_spec() -> None:
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-a-q07.fig.yaml")
+    text = figures.describe_slope_field(spec)
+    assert len(re.findall(r"y = −?\d: ", text)) == 7 and "flat" in text and "steeply" in text
+
+
+def test_a_spec_with_an_unknown_field_or_kind_is_refused(tmp_path: Path) -> None:
+    good = (FIXTURES / "function-graph.fig.yaml").read_text(encoding="utf-8")
+    for name, text in {
+        "extra": good + "extra: 1\n",
+        "kind": good.replace("kind: function-graph", "kind: bar-chart"),
+    }.items():
+        path = tmp_path / f"{name}.fig.yaml"
+        path.write_text(text, encoding="utf-8")
+        with pytest.raises(figures.FigureError):
+            figures.load_spec(path)
+
+
+def test_a_curve_leaving_the_window_is_refused(tmp_path: Path) -> None:
+    text = (FIXTURES / "function-graph.fig.yaml").read_text(encoding="utf-8")
+    path = tmp_path / "tall.fig.yaml"
+    path.write_text(text.replace("y: [-3, 3]", "y: [-1, 1]"), encoding="utf-8")
+    with pytest.raises(figures.FigureError, match="outside the window"):
+        figures.load_spec(path)
+
+
+def test_a_spec_expression_outside_the_calculator_subset_is_refused(tmp_path: Path) -> None:
+    text = (FIXTURES / "function-graph.fig.yaml").read_text(encoding="utf-8")
+    path = tmp_path / "bad.fig.yaml"
+    path.write_text(text.replace('"x^3/6-x"', '"x^3/6-sinh(x)"'), encoding="utf-8")
+    with pytest.raises(figures.FigureError):
+        figures.load_spec(path)
+
+
+def test_the_region_figure_marks_the_intersection_it_solves() -> None:
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-b-q09.fig.yaml")
+    svg = figures.render(spec)
+    assert 'class="region"' in svg or "region" in svg
+    assert figures.check_svg(spec, svg) == []

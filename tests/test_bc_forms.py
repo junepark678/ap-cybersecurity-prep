@@ -28,6 +28,19 @@ from bc_projection_tools import build_projection
 
 BC = Path("blueprints/calculus-bc")
 REVIEWS = Path("reviews/calculus-bc")
+# The slots drafted so far (issue #355, the bc-1 pilot): each has an author-side row, no solve yet.
+PILOT_DRAFTED = {
+    "bc-1": {
+        "bc-1-mcq-a-q05",
+        "bc-1-mcq-a-q07",
+        "bc-1-mcq-a-q10",
+        "bc-1-mcq-a-q18",
+        "bc-1-mcq-a-q23",
+        "bc-1-mcq-b-q04",
+        "bc-1-mcq-b-q09",
+        "bc-1-mcq-b-q11",
+    }
+}
 SCHEMAS = Path("schemas")
 FORMS = tuple(f"bc-{n}" for n in range(1, 6))
 STRICT_END = "(?![\\s\\S])"
@@ -259,9 +272,12 @@ def test_each_committed_ledger_follows_its_form(name: str, batch: bp.Batch) -> N
     form = batch.forms[name]
     assert ledger["form"] == name and ledger["revision"] == K.REVISION
     assert ledger["blueprint_sha256"] == bp.file_sha256(BC / f"{name}.yaml")
-    assert ledger["rows"] == [] and ledger["findings"] == []
+    drafted = PILOT_DRAFTED.get(name, set())
+    assert [r["item"] for r in ledger["rows"]] == sorted(drafted) and ledger["findings"] == []
     assert len(ledger["inventory"]) == 48
-    assert {e["state"] for e in ledger["inventory"]} == {"planned"}
+    states = {e["id"]: e["state"] for e in ledger["inventory"]}
+    assert {i for i, state in states.items() if state == "drafted"} == drafted
+    assert {state for i, state in states.items() if i not in drafted} == {"planned"}
     assert {e["id"] for e in ledger["inventory"]} == set(bp.item_records(form, batch.strands))
 
 
@@ -294,7 +310,10 @@ def test_committed_ledger_is_frozen_by_both_plan_events(name: str) -> None:
         assert event["report"] and Path(event["report"]).is_file(), kind
     assert plan["structural"]["reviewer"]["family"] == "apcy-validator"
     assert plan["editorial"]["reviewer"]["family"] not in ("apcy-validator", "claude")
-    assert bc_ledger.run_ledger_check(ledger_path(name), BC) == ([], 0)
+    assert bc_ledger.run_ledger_check(ledger_path(name), BC) == (
+        [],
+        len(PILOT_DRAFTED.get(name, ())),
+    )
 
 
 @pytest.mark.parametrize("name", FORMS)
@@ -358,7 +377,10 @@ def test_ledger_init_prints_the_committed_inventory(
         assert code == 0, err
         skeleton = yaml.safe_load(out)
         committed = load_yaml(ledger_path(name))
-        assert skeleton["inventory"] == committed["inventory"]
+        drafted = PILOT_DRAFTED.get(name, set())
+        assert [
+            {**e, "state": "planned"} if e["id"] in drafted else e for e in committed["inventory"]
+        ] == skeleton["inventory"]
         assert skeleton["blueprint_sha256"] == committed["blueprint_sha256"]
         assert skeleton["events"] == skeleton["rows"] == skeleton["findings"] == []
         assert schema_violations(Path("skeleton"), "bc-checks", skeleton) == []

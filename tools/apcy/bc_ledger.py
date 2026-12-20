@@ -221,7 +221,9 @@ def check_ledger(
     state = {entry["id"]: entry["state"] for entry in ledger["inventory"]}
     found += _row_coverage(name, ledger, form, state)
     for row in ledger["rows"]:
-        found += _row_rules(name, row, form, item_hashes, ledger["findings"])
+        found += _row_rules(
+            name, row, form, item_hashes, ledger["findings"], state.get(row["item"]) == "drafted"
+        )
     found += _event_rules(name, ledger, blueprint_sha256)
     for finding in ledger["findings"]:
         if finding["status"] in ("open", "disputed"):
@@ -333,7 +335,10 @@ def _row_rules(
     form: Form,
     item_hashes: dict[str, str] | None,
     findings: list[dict[str, Any]],
+    drafted: bool = False,
 ) -> list[Violation]:
+    """The rules of one row. A `drafted` item (author-side evidence only: the machine check and the
+    screens) may have no solve yet; the count rule applies from the `checked` state on."""
     item = row["item"]
     part = row.get("part")
     label = f"{item}/{part}" if part else item
@@ -389,7 +394,8 @@ def _row_rules(
                     "a key that differs from the blueprint is a blueprint change or a finding",
                 )
             )
-    found += _solve_rules(where, row, plan, part_plan)
+    if not (drafted and not row["solves"]):
+        found += _solve_rules(where, row, plan, part_plan)
     found += _adjudication_rules(where, row)
     found += _machine_rules(where, row, plan, part_plan)
     found += _screen_rules(where, row, plan, part_plan, findings_of(findings, item))
