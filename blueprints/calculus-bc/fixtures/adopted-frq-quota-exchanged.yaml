@@ -1,0 +1,10 @@
+# One Practice 1 point of question 1 and one Practice 3 point of question 4 swap skill groups, the question records and the form total stay consistent, and both quotas leave the adopted plan.
+base: bc-1
+edits:
+  - {op: set, path: "frq[number=1].parts[part=c].points[id=c1].skill_group", value: 3.B-3.D}
+  - {op: set, path: "frq[number=1].practice_points", value: [2, 1, 4, 2]}
+  - {op: set, path: "frq[number=4].parts[part=d].points[id=d2].skill_group", value: 1.C-1.D}
+  - {op: set, path: "frq[number=4].practice_points", value: [6, 1, 1, 1]}
+expect:
+  - {rule: "adopted allocation", where: "bc-1 frq 1 practice quota"}
+  - {rule: "adopted allocation", where: "bc-1 frq 4 practice quota"}

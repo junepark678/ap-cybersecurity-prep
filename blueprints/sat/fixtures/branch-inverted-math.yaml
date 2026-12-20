@@ -1,0 +1,97 @@
+base: sat-1
+description: "The band lists of m2-lower and m2-upper are swapped, mix included."
+edits:
+  - {op: replace, path: "/modules/4/slots/0/difficulty", value: easy}
+  - {op: replace, path: "/modules/5/slots/0/difficulty", value: easy}
+  - {op: replace, path: "/modules/4/slots/0/seconds", value: 55}
+  - {op: replace, path: "/modules/5/slots/0/seconds", value: 55}
+  - {op: replace, path: "/modules/4/slots/1/difficulty", value: easy}
+  - {op: replace, path: "/modules/5/slots/1/difficulty", value: easy}
+  - {op: replace, path: "/modules/4/slots/1/seconds", value: 55}
+  - {op: replace, path: "/modules/5/slots/1/seconds", value: 55}
+  - {op: replace, path: "/modules/4/slots/2/difficulty", value: easy}
+  - {op: replace, path: "/modules/5/slots/2/difficulty", value: easy}
+  - {op: replace, path: "/modules/4/slots/2/seconds", value: 55}
+  - {op: replace, path: "/modules/5/slots/2/seconds", value: 55}
+  - {op: replace, path: "/modules/4/slots/3/difficulty", value: medium}
+  - {op: replace, path: "/modules/5/slots/3/difficulty", value: easy}
+  - {op: replace, path: "/modules/4/slots/3/seconds", value: 95}
+  - {op: replace, path: "/modules/5/slots/3/seconds", value: 60}
+  - {op: replace, path: "/modules/4/slots/4/difficulty", value: medium}
+  - {op: replace, path: "/modules/5/slots/4/difficulty", value: easy}
+  - {op: replace, path: "/modules/4/slots/4/seconds", value: 90}
+  - {op: replace, path: "/modules/5/slots/4/seconds", value: 55}
+  - {op: replace, path: "/modules/4/slots/5/difficulty", value: medium}
+  - {op: replace, path: "/modules/5/slots/5/difficulty", value: easy}
+  - {op: replace, path: "/modules/4/slots/5/seconds", value: 95}
+  - {op: replace, path: "/modules/5/slots/5/seconds", value: 60}
+  - {op: replace, path: "/modules/4/slots/6/difficulty", value: medium}
+  - {op: replace, path: "/modules/5/slots/6/difficulty", value: easy}
+  - {op: replace, path: "/modules/4/slots/6/seconds", value: 95}
+  - {op: replace, path: "/modules/5/slots/6/seconds", value: 60}
+  - {op: replace, path: "/modules/4/slots/7/difficulty", value: medium}
+  - {op: replace, path: "/modules/5/slots/7/difficulty", value: easy}
+  - {op: replace, path: "/modules/4/slots/7/seconds", value: 90}
+  - {op: replace, path: "/modules/5/slots/7/seconds", value: 55}
+  - {op: replace, path: "/modules/4/slots/8/difficulty", value: medium}
+  - {op: replace, path: "/modules/5/slots/8/difficulty", value: easy}
+  - {op: replace, path: "/modules/4/slots/8/seconds", value: 90}
+  - {op: replace, path: "/modules/5/slots/8/seconds", value: 55}
+  - {op: replace, path: "/modules/4/slots/9/difficulty", value: medium}
+  - {op: replace, path: "/modules/5/slots/9/difficulty", value: easy}
+  - {op: replace, path: "/modules/4/slots/9/seconds", value: 90}
+  - {op: replace, path: "/modules/5/slots/9/seconds", value: 55}
+  - {op: replace, path: "/modules/4/slots/10/difficulty", value: medium}
+  - {op: replace, path: "/modules/5/slots/10/difficulty", value: medium}
+  - {op: replace, path: "/modules/4/slots/10/seconds", value: 95}
+  - {op: replace, path: "/modules/5/slots/10/seconds", value: 95}
+  - {op: replace, path: "/modules/4/slots/11/difficulty", value: medium}
+  - {op: replace, path: "/modules/5/slots/11/difficulty", value: medium}
+  - {op: replace, path: "/modules/4/slots/11/seconds", value: 90}
+  - {op: replace, path: "/modules/5/slots/11/seconds", value: 90}
+  - {op: replace, path: "/modules/4/slots/12/difficulty", value: hard}
+  - {op: replace, path: "/modules/5/slots/12/difficulty", value: medium}
+  - {op: replace, path: "/modules/4/slots/12/seconds", value: 105}
+  - {op: replace, path: "/modules/5/slots/12/seconds", value: 90}
+  - {op: replace, path: "/modules/4/slots/13/difficulty", value: hard}
+  - {op: replace, path: "/modules/5/slots/13/difficulty", value: medium}
+  - {op: replace, path: "/modules/4/slots/13/seconds", value: 105}
+  - {op: replace, path: "/modules/5/slots/13/seconds", value: 90}
+  - {op: replace, path: "/modules/4/slots/14/difficulty", value: hard}
+  - {op: replace, path: "/modules/5/slots/14/difficulty", value: medium}
+  - {op: replace, path: "/modules/4/slots/14/seconds", value: 105}
+  - {op: replace, path: "/modules/5/slots/14/seconds", value: 90}
+  - {op: replace, path: "/modules/4/slots/15/difficulty", value: hard}
+  - {op: replace, path: "/modules/5/slots/15/difficulty", value: medium}
+  - {op: replace, path: "/modules/4/slots/15/seconds", value: 105}
+  - {op: replace, path: "/modules/5/slots/15/seconds", value: 90}
+  - {op: replace, path: "/modules/4/slots/16/difficulty", value: hard}
+  - {op: replace, path: "/modules/5/slots/16/difficulty", value: medium}
+  - {op: replace, path: "/modules/4/slots/16/seconds", value: 105}
+  - {op: replace, path: "/modules/5/slots/16/seconds", value: 90}
+  - {op: replace, path: "/modules/4/slots/17/difficulty", value: hard}
+  - {op: replace, path: "/modules/5/slots/17/difficulty", value: medium}
+  - {op: replace, path: "/modules/4/slots/17/seconds", value: 110}
+  - {op: replace, path: "/modules/5/slots/17/seconds", value: 95}
+  - {op: replace, path: "/modules/4/slots/18/difficulty", value: hard}
+  - {op: replace, path: "/modules/5/slots/18/difficulty", value: medium}
+  - {op: replace, path: "/modules/4/slots/18/seconds", value: 105}
+  - {op: replace, path: "/modules/5/slots/18/seconds", value: 90}
+  - {op: replace, path: "/modules/4/slots/19/difficulty", value: hard}
+  - {op: replace, path: "/modules/5/slots/19/difficulty", value: hard}
+  - {op: replace, path: "/modules/4/slots/19/seconds", value: 105}
+  - {op: replace, path: "/modules/5/slots/19/seconds", value: 105}
+  - {op: replace, path: "/modules/4/slots/20/difficulty", value: hard}
+  - {op: replace, path: "/modules/5/slots/20/difficulty", value: hard}
+  - {op: replace, path: "/modules/4/slots/20/seconds", value: 105}
+  - {op: replace, path: "/modules/5/slots/20/seconds", value: 105}
+  - {op: replace, path: "/modules/4/slots/21/difficulty", value: hard}
+  - {op: replace, path: "/modules/5/slots/21/difficulty", value: hard}
+  - {op: replace, path: "/modules/4/slots/21/seconds", value: 105}
+  - {op: replace, path: "/modules/5/slots/21/seconds", value: 105}
+  - {op: replace, path: "/modules/4/mix", value: [3, 9, 10]}
+  - {op: replace, path: "/modules/5/mix", value: [10, 9, 3]}
+expect:
+  - {rule: "branch mix", where: sat-1/m2-lower}
+  - {rule: "branch gap", where: sat-1/m2-upper}
+  - {rule: "twin difficulty", where: sat-1/m2-upper}

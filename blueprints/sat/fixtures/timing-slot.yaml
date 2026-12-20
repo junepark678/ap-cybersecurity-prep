@@ -1,0 +1,6 @@
+base: sat-1
+description: "One slot plans 400 seconds."
+edits:
+  - {op: replace, path: "/modules/0/slots/2/seconds", value: 400}
+expect:
+  - {rule: timing, where: sat-1/r1/q03}

@@ -20,7 +20,7 @@ export interface SessionOptions {
  * `onResult`, so a stale number cannot reach the display. Only the newest request's results are published.
  */
 export class CalculatorSession {
-  private readonly engine: RowEngine;
+  private engine: RowEngine;
   private current = 0;
 
   constructor(private readonly options: SessionOptions) {
@@ -66,6 +66,13 @@ export class CalculatorSession {
   /** Abandons the running job (calculator hidden or access lost). Nothing is published for it. */
   cancel(): void {
     this.advance();
+  }
+
+  /** Clears the published rows and cached calculator state, invalidating pending work. */
+  reset(): void {
+    const generation = this.advance();
+    this.engine = new RowEngine({ onRowComputed: this.options.onRowComputed });
+    this.options.onResult({ generation, rows: this.rows });
   }
 
   private advance(): number {

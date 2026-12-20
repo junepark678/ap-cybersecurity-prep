@@ -1,0 +1,7 @@
+# A choice item with no options at all.
+base: projection
+commands: [conform, keys]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].options", value: []}
+expect:
+  - {rule: "options", where: "bc-1-mcq-a-q01"}

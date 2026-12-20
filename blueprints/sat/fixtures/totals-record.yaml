@@ -1,0 +1,6 @@
+base: sat-1
+description: "The recorded total is wrong."
+edits:
+  - {op: replace, path: "/totals/authored", value: 146}
+expect:
+  - {rule: "totals record", where: sat-1/totals}

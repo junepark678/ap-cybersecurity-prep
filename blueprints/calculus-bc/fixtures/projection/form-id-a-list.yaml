@@ -1,0 +1,7 @@
+# A list where the form id is a string.
+base: projection
+commands: [conform, keys]
+edits:
+  - {op: set, path: "form", value: [bc-1]}
+expect:
+  - {rule: "projection", where: "projection form"}

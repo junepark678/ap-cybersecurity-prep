@@ -1,0 +1,7 @@
+base: sat-1
+description: "A pretest on the first slot of r1, in place of the one on slot 4."
+edits:
+  - {op: replace, path: "/modules/0/slots/0/pretest", value: true}
+  - {op: replace, path: "/modules/0/slots/3/pretest", value: false}
+expect:
+  - {rule: "pretest position", where: sat-1/r1/q01}

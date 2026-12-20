@@ -1,7 +1,7 @@
 import type { ResponseDoc } from '../contracts/session';
 import { modulePolicy, partAt, sameRule, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
 import { minute, remainingMs, seconds } from './time';
-import { fields, freeze, isJson, record, validClock, validResponse } from './validation';
+import { fields, freeze, isBoundedPlanJson, maxPlanStringLength, record, validClock, validResponse } from './validation';
 
 export type PlanOptions = {
   timing: 'standard' | 'extended' | 'untimed';
@@ -25,7 +25,7 @@ type Phase =
   | { kind: 'break'; deadline: number }
   | { kind: 'routePending'; source: string };
 
-interface PlanState {
+export interface PlanState {
   phase: Phase;
   slot: number;
   active: string | null;
@@ -33,10 +33,43 @@ interface PlanState {
   now: number;
   left: boolean;
   error: boolean;
+  saveFailed?: boolean;
+  frozen: number | null;
+  tools: PlanTools;
   visited: string[];
   locked: string[];
   items: Record<string, PlanItemState>;
   routes: Record<string, RouteDecision>;
+}
+
+export interface CalculatorState {
+  v: 1;
+  angle: 'degrees' | 'radians';
+  mode: 'scientific' | 'graphing';
+  expressions: { id: string; text: string; visible: boolean }[];
+  // The calculator UI owns the viewport and table layouts.
+  viewport: unknown;
+  tables: unknown;
+}
+
+export interface PlanTools { calculator?: CalculatorState }
+
+export function validCalculator(value: unknown): value is CalculatorState {
+  const c = value as CalculatorState;
+  return fields(c, 'v', 'angle', 'mode', 'expressions', 'viewport', 'tables') && c.v === 1 &&
+    (c.angle === 'degrees' || c.angle === 'radians') && (c.mode === 'scientific' || c.mode === 'graphing') &&
+    Array.isArray(c.expressions) && c.expressions.every(row => fields(row, 'id', 'text', 'visible') &&
+      typeof row.id === 'string' && !!row.id && typeof row.text === 'string' && typeof row.visible === 'boolean') &&
+    new Set(c.expressions.map(row => row.id)).size === c.expressions.length && isBoundedPlanJson(c);
+}
+
+export const validPlanChoice = (value: unknown, count: number): value is string =>
+  typeof value === 'string' && /^[A-Z]$/.test(value) && value.charCodeAt(0) - 65 < count;
+
+export function validPlanResponse(kind: string, value: unknown, count: number) {
+  return value === null || (kind === 'choice' ? validPlanChoice(value, count) :
+    kind === 'numeric' ? typeof value === 'string' && value.length <= maxPlanStringLength : kind === 'paper' ? typeof value === 'boolean' :
+      validResponse(value as ResponseDoc));
 }
 
 type Pending = { routePending: true; responses: Record<string, string> };
@@ -46,11 +79,12 @@ type RouteIdentity = { attempt: string; examHash: string; source: string };
 /** Persist a pending lock and compare-and-replace it with its committed decision. */
 export interface RouteCheckpointPort {
   read(key: RouteIdentity): unknown;
-  write(key: RouteIdentity, expected: unknown, next: Checkpoint): void;
+  write(key: RouteIdentity, expected: unknown, next: Checkpoint): void | Promise<void>;
 }
 
 export type PlanCommand =
-  | { type: 'begin' | 'tick' | 'retry' | 'next' | 'back' | 'review' | 'pause' | 'continue' | 'skipBreak' | 'leave' | 'reopen' }
+  | { type: 'begin' | 'tick' | 'flush' | 'retry' | 'next' | 'back' | 'review' | 'pause' | 'continue' | 'skipBreak' | 'leave' | 'reopen' }
+  | { type: 'calculator'; value: CalculatorState }
   | { type: 'go'; id: string }
   | { type: 'finish'; confirmed: boolean }
   | { type: 'respond'; id: string; value: Response }
@@ -96,34 +130,68 @@ export async function recoverPlanRoute(exam: OpenVersionedExam, checkpoint: Rout
     }
   }
   const decision: RouteDecision = { branch: correct >= route.rule.threshold ? 'upper' : 'lower', rule: route.rule };
-  checkpoint.write(identity, existing, decision);
+  await checkpoint.write(identity, existing, decision);
   return decision;
 }
 
-export function createPlanSession({ exam, id, options, clock, checkpoint }: {
+export function createPlanSession({ exam, id, options, clock, checkpoint, persistence, calculator: calculatorSession }: {
   exam: OpenVersionedExam; id: string; options: PlanOptions;
-  clock: { now(): number }; checkpoint: RouteCheckpointPort;
+  clock: { now(): number }; checkpoint?: RouteCheckpointPort;
+  persistence?: {
+    initial?: PlanState;
+    save(state: PlanState): void;
+    fitsEdit?(state: PlanState): boolean;
+    flushClock?(now: number): void;
+    owns(): boolean;
+    transact?<T>(operation: () => T): T | Promise<T>;
+  };
+  /** Calculator lifecycle hooks for losing access and entering a part. */
+  calculator?: { cancel(): void; reset(): void };
 }) {
   const { plan, plan_hash, profile } = exam.manifest;
   const modules = new Map(plan.modules.map(module => [module.id, module]));
   const prompts = new Map<string, Awaited<ReturnType<typeof exam.questions>>>();
   const listeners = new Set<() => void>();
   let job: Promise<boolean> | undefined;
-  let frozen: number | null = null;
-  let state: PlanState = freeze({
+  const initial: PlanState = persistence?.initial ?? {
     phase: { kind: 'loading' }, slot: 0, active: null, deadline: null, now: clock.now(), left: false,
-    error: false, visited: [], locked: [], items: {}, routes: {}
-  });
+    error: false, frozen: null, tools: {}, visited: [], locked: [], items: {}, routes: {}
+  };
+  let state: PlanState = freeze({ ...initial, saveFailed: false });
 
+  const transact = <T>(operation: () => T) => persistence?.transact ? persistence.transact(operation) : operation();
+  let observedNow = state.now;
+  let savedNow = persistence?.initial?.now;
   let dispatchDepth = 0;
+  // Confirmed finishes whose save has not settled, by slot. Each closes calculator access until it settles.
+  const finishing: number[] = [];
 
   function notify() {
     for (const listener of listeners) listener();
   }
 
-  function update(delta: Partial<PlanState>) {
-    state = freeze({ ...state, ...delta });
+  function publish(next: PlanState) {
+    state = freeze(next);
+    syncCalculator();
     if (!dispatchDepth) notify();
+  }
+
+  function save(next: PlanState, keepOnFailure = false) {
+    try {
+      if (!validClock(next.now) || (next.deadline !== null && !validClock(next.deadline)) ||
+          (next.phase.kind === 'break' && !validClock(next.phase.deadline)))
+        throw new Error('Attempt clock is out of range');
+      persistence?.save(next);
+      savedNow = next.now;
+      publish({ ...next, saveFailed: false });
+    } catch (error) {
+      publish({ ...(keepOnFailure ? next : state), saveFailed: true });
+      throw error;
+    }
+  }
+
+  function update(delta: Partial<PlanState>) {
+    save({ ...state, ...delta });
   }
 
   const routeIdentity = (source: string) => ({ attempt: id, examHash: plan_hash, source });
@@ -137,8 +205,11 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
     const access = modulePolicy(module, modules, options, position);
     return {
       ...access,
+      tools: calculatorClosed()
+        ? { ...access.tools, calculator: { ...access.tools.calculator, mode: 'off' as const } }
+        : access.tools,
       review: access.review?.map(item => ({
-        ...item, number: prompts.get(item.module)!.items.find(prompt => prompt.id === item.id)!.number
+        ...item, number: prompts.get(item.module)?.items.find(prompt => prompt.id === item.id)?.number ?? 0
       })) ?? null
     };
   }
@@ -147,37 +218,44 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
     const slot = plan.slots[state.slot];
     const decision = slot?.type === 'route' ? decisionFor(slot.source) : undefined;
     const part = partAt(plan.slots, state.slot, decision);
+    const module = part.kind === 'module' ? modules.get(part.module)! : undefined;
+    if (module?.tools.calculator.onEnter === 'clear') calculatorSession?.reset();
+    else if (module?.tools.calculator.mode === 'off') calculatorSession?.cancel();
+    if (persistence && savedNow === undefined) await transact(() => save(state));
     switch (part.kind) {
       case 'finished':
-        update({ phase: part, active: null, deadline: null });
+        await transact(() => update({ phase: part, active: null, deadline: null }));
         break;
       case 'break': {
         const start = state.deadline ?? state.now;
-        update({ phase: { kind: 'break', deadline: start + part.minutes * minute }, active: null, deadline: null });
+        await transact(() => update({ phase: { kind: 'break', deadline: start + part.minutes * minute }, active: null, deadline: null }));
         break;
       }
       case 'module': {
         const module = modules.get(part.module)!;
-        if (!prompts.has(module.id)) prompts.set(module.id, await exam.questions(module.id));
+        for (const mid of [...module.includes, module.id]) {
+          if (!prompts.has(mid)) prompts.set(mid, await exam.questions(mid));
+        }
         const nextSlot = plan.slots[state.slot + 1];
-        const existing = nextSlot?.type === 'route' ? checkpoint.read(routeIdentity(module.id)) : null;
+        const existing = nextSlot?.type === 'route' ? checkpoint?.read(routeIdentity(module.id)) ?? null : null;
         const responses = record(existing) && Object.prototype.hasOwnProperty.call(existing, 'routePending')
           ? pendingResponses(existing, module) : {};
         const items = Object.fromEntries(module.items.map(({ id }) =>
           [id, { response: responses[id] ?? null, marked: false, eliminated: [] }]));
         if (nextSlot?.type === 'route' && existing !== null) {
-          update({
+          await transact(() => update({
             phase: { kind: 'routePending', source: module.id }, slot: state.slot + 1,
             active: null, deadline: null, visited: [...state.visited, module.id],
             locked: [...state.locked, module.id], items: { ...state.items, ...items }
-          });
+          }));
           await openRoute(nextSlot);
           break;
         }
-        update({
+        await transact(() => update({
           phase: { kind: 'intro', module: module.id }, active: module.id, deadline: null,
-          visited: [...state.visited, module.id], items: { ...state.items, ...items }
-        });
+          visited: [...state.visited, module.id], items: { ...state.items, ...items },
+          tools: module.tools.calculator.onEnter === 'clear' ? {} : state.tools
+        }));
         break;
       }
       case 'routePending':
@@ -197,12 +275,26 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
   async function commitRoute(route: Route) {
     if (!state.locked.includes(route.source)) throw new Error('Route source is open');
     const identity = routeIdentity(route.source);
-    if (checkpoint.read(identity) === null) checkpoint.write(identity, null, pendingFor(route));
-    const decision = await recoverPlanRoute(exam, checkpoint, identity);
-    update({ routes: { ...state.routes, [route.source]: decision } });
+    if (persistence) {
+      // The pending phase and its locked responses are already saved together.
+      // Compare against that same record when committing the route.
+      const pending = pendingFor(route);
+      await recoverPlanRoute(exam, {
+        read: () => pending,
+        write: (_identity, _expected, decision) => transact(() => {
+          if ('routePending' in decision) throw new Error('Expected a route decision');
+          update({ routes: { ...state.routes, [route.source]: decision } });
+        })
+      }, identity);
+    } else if (checkpoint) {
+      if (checkpoint.read(identity) === null) await checkpoint.write(identity, null, pendingFor(route));
+      const decision = await recoverPlanRoute(exam, checkpoint, identity);
+      update({ routes: { ...state.routes, [route.source]: decision } });
+    } else throw new Error('Missing route storage');
   }
 
   async function openRoute(route: Route) {
+    if (persistence && !persistence.owns()) throw new Error('Attempt ownership changed');
     if (!decisionFor(route.source)) await commitRoute(route);
     await openPart();
   }
@@ -210,16 +302,56 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
   function load(): Promise<boolean> {
     if (job) return job;
     job = Promise.resolve().then(async () => {
-      update({ error: false });
       const slot = plan.slots[state.slot];
-      if (slot?.type === 'route') await openRoute(slot);
+      if (state.phase.kind !== 'loading' && state.phase.kind !== 'routePending') {
+        const visible = state.active ? modules.get(state.active)! : null;
+        for (const module of visible ? [...visible.includes, visible.id] : []) {
+          if (!prompts.has(module)) prompts.set(module, await exam.questions(module));
+        }
+      } else if (slot?.type === 'route') await openRoute(slot);
       else await openPart();
+      publish({ ...state, error: false });
       return true;
     }).catch(() => {
-      update({ error: true });
+      publish({ ...state, error: !state.saveFailed || state.error });
       return false;
     }).finally(() => { job = undefined; });
     return job;
+  }
+
+  const expiredAt = (now: number) => {
+    const { left, phase, deadline } = state;
+    return !left && deadline !== null && now >= deadline &&
+      (phase.kind === 'item' || phase.kind === 'review' || phase.kind === 'unscheduledBreak');
+  };
+
+  /**
+   * Calculator access is derived from the session state, so it matches what reloading the saved attempt
+   * would give. The only difference is a boundary observed but not yet saved: the deadline has passed on
+   * this slot (it stays closed until the advance is saved, so a failed save cannot reopen it) or a
+   * confirmed finish is waiting on its save (it reopens if the finish does not take effect).
+   */
+  const calculatorClosed = () => finishing.includes(state.slot) || expiredAt(observedNow);
+
+  // Queued calculator work is invalidated on each open-to-closed edge, whichever change caused it.
+  let closed = false;
+  function syncCalculator() {
+    const now = calculatorClosed();
+    if (now && !closed) calculatorSession?.cancel();
+    closed = now;
+  }
+
+  // Close access synchronously, ahead of any persistence await.
+  function closeCalculator(boundary: () => void) {
+    const open = !closed;
+    boundary();
+    if (open) publish({ ...state });
+  }
+
+  function observeCalculatorExpiry(now: number) {
+    if (!expiredAt(now)) return false;
+    closeCalculator(() => { observedNow = now; });
+    return true;
   }
 
   function advance(anchor: number) {
@@ -227,50 +359,128 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
     const next = plan.slots[slot];
     const phase: Phase = next?.type === 'route' ? { kind: 'routePending', source: next.source } : { kind: 'loading' };
     const active = state.active;
+    if (!calculatorClosed()) calculatorSession?.cancel();
     update({ phase, slot, deadline: anchor, active: null, locked: active ? [...state.locked, active] : state.locked });
-    return load();
+    return job ? job.then(load) : load();
   }
 
   const accept = () => Promise.resolve(true);
   const reject = () => Promise.resolve(false);
 
-  function dispatch(command: PlanCommand): Promise<boolean> {
-    const before = state;
-    // Publish the clock and any resulting transition together, even for a reentrant subscriber.
-    dispatchDepth++;
+  const pendingEdits = new Set<Promise<boolean>>();
+  type CommandTransaction = { result: Promise<boolean> };
+  const pendingClock = new Map<string, CommandTransaction | Promise<CommandTransaction>>();
+
+  function dispatch(command: PlanCommand, onEditAccepted?: () => void) {
+    const result = runCommand(command, onEditAccepted);
+    if (command.type === 'respond' || command.type === 'annotate' || command.type === 'mark' ||
+        command.type === 'eliminate' || command.type === 'calculator') {
+      pendingEdits.add(result);
+      void result.then(() => pendingEdits.delete(result));
+    }
+    return result;
+  }
+
+  async function runCommand(command: PlanCommand, onEditAccepted?: () => void): Promise<boolean> {
+    const observed = clock.now();
+    if (validClock(observed)) {
+      const now = Math.max(observedNow, observed);
+      observeCalculatorExpiry(now);
+      if (command.type === 'flush' && !state.left && (state.deadline !== null || state.phase.kind === 'break')) {
+        observedNow = now;
+        try { if (observedNow !== savedNow) persistence?.flushClock?.(observedNow); }
+        catch { /* The regular save below can still persist the clock. */ }
+      }
+    }
+    const finishingSlot = command.type === 'finish' && command.confirmed && !state.left &&
+      !state.error && !state.saveFailed && !job && policy()?.finish ? state.slot : undefined;
+    if (finishingSlot !== undefined) closeCalculator(() => { finishing.push(finishingSlot); });
+    // Keep the lock over synchronous state changes only. Asset loads can wait
+    // independently, including while a deadline advances to a new slot.
+    const clockCommand = command.type === 'tick' || command.type === 'flush';
     try {
-      return apply(command);
+      const pending = pendingClock.get(command.type);
+      if (pending) return await (await pending).result;
+      const transaction = transact(() => {
+        const before = state;
+        dispatchDepth++;
+        try {
+          if (persistence && !persistence.owns()) {
+            publish({ ...state });
+            return { result: reject() };
+          }
+          return { result: apply(command, onEditAccepted) };
+        } finally {
+          dispatchDepth--;
+          if (!dispatchDepth && before !== state) notify();
+        }
+      });
+      if (clockCommand) pendingClock.set(command.type, transaction);
+      let result: Promise<boolean>;
+      try {
+        ({ result } = await transaction);
+      } finally {
+        if (clockCommand) pendingClock.delete(command.type);
+      }
+      return await result;
+    } catch {
+      if (!state.saveFailed) publish({ ...state, saveFailed: true });
+      return false;
     } finally {
-      dispatchDepth--;
-      if (!dispatchDepth && before !== state) notify();
+      // The finish saved, or it did not take effect (a queued command won, or the save failed) and the
+      // student is still on this slot: access follows the state again unless the deadline has passed.
+      if (finishingSlot !== undefined) {
+        finishing.splice(finishing.indexOf(finishingSlot), 1);
+        if (state.slot === finishingSlot) publish({ ...state });
+      }
     }
   }
 
-  function apply(command: PlanCommand): Promise<boolean> {
+  function edit(delta: Partial<PlanState>, onAccepted?: () => void) {
+    const next = { ...state, ...delta };
+    if (persistence?.fitsEdit?.(next) === false) return reject();
+    onAccepted?.();
+    save(next, true);
+    return accept();
+  }
+
+  function apply(command: PlanCommand, onEditAccepted?: () => void): Promise<boolean> {
     const observed = clock.now();
     if (!validClock(observed)) return reject();
-    const now = Math.max(state.now, observed);
+    const now = observedNow = Math.max(observedNow, observed);
     const { phase, deadline } = state;
     if (state.left) {
+      if (command.type === 'flush') return accept();
       if (command.type !== 'reopen') return reject();
-      update({ left: false, now, deadline: frozen === null ? deadline : now + frozen });
-      frozen = null;
+      update({ left: false, now, deadline: state.frozen === null ? deadline : now + state.frozen, frozen: null });
       return dispatch({ type: 'tick' });
     }
-    if (now !== state.now) update({ now });
+    const expired = observeCalculatorExpiry(now);
+    if (now !== state.now) publish({ ...state, now });
+    const retryingSave = command.type === 'retry' && state.saveFailed;
+    if (retryingSave) save(state);
+    if (command.type === 'flush' && !state.saveFailed && now !== savedNow &&
+        (deadline !== null || phase.kind === 'break')) save(state);
+    if (state.saveFailed && !(command.type === 'respond' || command.type === 'annotate' || command.type === 'mark' ||
+        command.type === 'eliminate' || command.type === 'calculator')) return reject();
     const working = phase.kind === 'item' || phase.kind === 'review' || phase.kind === 'unscheduledBreak';
-    if (working && deadline !== null && now >= deadline) {
+    if (expired && deadline !== null) {
       const advancing = advance(deadline);
-      return command.type === 'tick' ? advancing : advancing.then(() => false);
+      return command.type === 'tick' || command.type === 'flush' || command.type === 'retry' ? advancing : advancing.then(() => false);
     }
-    if (command.type === 'tick') return accept();
+    if (command.type === 'tick' || command.type === 'flush') return accept();
     if (job) return reject();
-    if (command.type === 'retry' && state.error) return load();
+    if (command.type === 'retry') {
+      if (state.error || (retryingSave && (phase.kind === 'loading' || phase.kind === 'routePending'))) return load();
+      return retryingSave ? accept() : reject();
+    }
     if (command.type === 'leave') {
-      if (working && options.clockOnExit === 'freezes' && deadline !== null) frozen = remainingMs(deadline, now);
-      update({ left: true });
+      calculatorSession?.cancel();
+      const frozen = working && options.clockOnExit === 'freezes' && deadline !== null ? remainingMs(deadline, now) : null;
+      update({ left: true, frozen });
       return accept();
     }
+    if (state.error) return reject();
     if (phase.kind === 'break' && (command.type === 'skipBreak' || (command.type === 'continue' && now >= phase.deadline)))
       return advance(now);
     const access = policy();
@@ -288,6 +498,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
     }
     if (phase.kind !== 'item' && phase.kind !== 'review') return reject();
     if (command.type === 'pause') {
+      calculatorSession?.cancel();
       update({ phase: { kind: 'unscheduledBreak', from: phase } });
       return accept();
     }
@@ -307,16 +518,21 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
       update({ phase: { kind: 'item', id: destination.id } });
       return accept();
     }
+    if (command.type === 'calculator') {
+      const { mode } = access.tools.calculator;
+      if (!validCalculator(command.value) || mode === 'off' || (mode !== 'switchable' && mode !== command.value.mode))
+        return reject();
+      return edit({ tools: { calculator: structuredClone(command.value) } }, onEditAccepted);
+    }
     if (command.type !== 'respond' && command.type !== 'mark' && command.type !== 'eliminate' && command.type !== 'annotate') return reject();
     if (phase.kind !== 'item' || phase.id !== command.id) return reject();
     const item = access.current;
     if (!item?.writable) return reject();
     const saved = state.items[item.id];
     const next = { ...saved };
-    const validChoice = (value: unknown) => typeof value === 'string' &&
-      /^[A-Z]$/.test(value) && value.charCodeAt(0) - 65 < profile.option_count;
+    const validChoice = (value: unknown) => validPlanChoice(value, profile.option_count);
     if (command.type === 'annotate') {
-      if (!isJson(command.payload)) return reject();
+      if (!isBoundedPlanJson(command.payload)) return reject();
       next.annotations = structuredClone(command.payload);
     } else if (command.type === 'mark') {
       if (typeof command.marked !== 'boolean') return reject();
@@ -328,18 +544,19 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
       if (command.eliminated && next.response === command.option) next.response = null;
     } else {
       const { value } = command;
-      const valid = value === null || (item.kind === 'choice' ? validChoice(value) :
-        item.kind === 'numeric' ? typeof value === 'string' : item.kind === 'paper' ? typeof value === 'boolean' : typeof value === 'object' && validResponse(value));
-      if (!valid) return reject();
+      if (!validPlanResponse(item.kind, value, profile.option_count)) return reject();
       next.response = structuredClone(value);
       next.eliminated = saved.eliminated.filter(option => option !== value);
     }
-    update({ items: { ...state.items, [item.id]: next } });
-    return accept();
+    return edit({ items: { ...state.items, [item.id]: next } }, onEditAccepted);
   }
 
   return {
-    id, title: plan.title, dispatch, ready: load(), getState: () => state, policy,
+    id, title: plan.title, dispatch, owns: () => persistence?.owns() ?? true, ready: load(), getState: () => state, policy,
+    async stateAfterEdits() {
+      await Promise.all(pendingEdits);
+      return state;
+    },
     question(itemId: string) {
       if (state.left || state.phase.kind !== 'item' || state.phase.id !== itemId) return undefined;
       const visible = policy()?.items.find(item => item.id === itemId);

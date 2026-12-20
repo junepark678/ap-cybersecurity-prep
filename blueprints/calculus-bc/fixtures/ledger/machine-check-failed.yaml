@@ -1,0 +1,6 @@
+# The machine check did not pass.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-a-q01].machine.result", value: fail}
+expect:
+  - {rule: "ledger machine", where: "bc-1 bc-1-mcq-a-q01"}

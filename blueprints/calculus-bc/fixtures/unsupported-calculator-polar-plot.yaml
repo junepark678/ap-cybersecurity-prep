@@ -1,0 +1,6 @@
+# Native polar plotting is not offered by the calculator (R3).
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=40].calculator.ops", value: [polar-plot, integral]}
+expect:
+  - {rule: "calculator support", where: "bc-1 slot 40"}

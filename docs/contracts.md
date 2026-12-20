@@ -350,6 +350,168 @@ Times use the 24-hour clock from `00:00` through `23:59`. An interval must end a
 
 Drafted keys obey the run length, run count, periodic pattern and set uniform key rules. Sets include every planned slot so that an undrafted member leaves a gap. With `--complete` every question must be drafted, each letter must be the key exactly 15 times, and with several exam directories any two key grids must differ in at least 40 positions.
 
+## Calculus BC blueprints
+
+Owned by BCD0.3 (#354). Calculus BC forms are planned in `blueprints/calculus-bc/` under rules written in `docs/drafting/calculus-bc-blueprint-rules.md`, with the values in `tools/apcy/bc_blueprint_constants.py` (each marked as a spec fact, a practice assumption or derived). This is separate from the Cybersecurity blueprints above, whose schemas, files and defaults are unchanged. Five closed schemas describe the records (the fifth, `bc-projection`, is below); the files are read by `apcy blueprint bc ...` only.
+
+### Form blueprint (`schemas/bc-blueprint.schema.json`)
+
+`blueprints/calculus-bc/bc-N.yaml` for N from 1 to 5.
+
+| Field | Meaning |
+|---|---|
+| `schema_version`, `revision` | `revision` is the allocation revision, `bc-2027-r1`; a change to an allocation rule bumps it. |
+| `program`, `edition`, `form` | `calculus-bc`, `may-2027` and the form id, which equals the file stem. |
+| `practice_split` | Section I slots in Practices 1, 2 and 3, in that order; must equal what the slots add up to. |
+| `key_grid` | The planned keys of each module as strings, `mcq-a` (29 letters) and `mcq-b` (13 letters); must equal the slots' `planned_key`. |
+| `slots` | The 42 Section I plans. |
+| `frq` | The six free-response plans. |
+
+Per slot: `number` (1 to 42), `id` (`<form>-<module>-qNN`, numbered within the module), `module` (`mcq-a` or `mcq-b`), `unit`, `strand` (an id in `strands.yaml`, in that unit), `skill_group`, `representation`, `figure`, `family`, `context` (`none` or `applied`), `calculator`, `response_format` (`choice-4`), `answer_form`, `check`, `difficulty`, `seconds`, `option_order` (`free` or `natural-numeric`), `planned_key` and `fingerprint`. The `fingerprint` has `task_shape`, `given` and `concept`. The `calculator` has `class` (`none`, `neutral` or `active`), `ops` (operations of ADR 0004) and optional `features`. Controlled values are checked by the validator against `bc_blueprint_constants.py`, not by the schema.
+
+Per free-response plan: `number` (1 to 6), `id`, `module` (`frq-a` or `frq-b`), `scope` (`ab-common` or `bc`), `theme`, `archetype`, `setting` (`none` or `applied`), `representations`, `figure`, `response_format` (`paper`), `practice_points` (points in Practices 1 to 4) and `parts`. Per part: `part` (`a` to `d`), `strand`, `calculator`, `answer_form`, `check`, `method_named`, `seconds` and `points`. Per point: `id` (`a1`, `a2`, …), `skill_group` and `kind`. Times are whole seconds because the YAML loader has no decimals.
+
+### Strand index (`schemas/bc-strands.schema.json`)
+
+`strands.yaml` has `schema_version`, `revision` and `strands`. A strand has `id`, `unit`, `scope` (`ab` or `bc-only`), `label`, `topic_ids` (only topic numbers the spec states) and `basis` (the spec line that places it, `unit-label` or `general-knowledge`). It is a planning index, not a course framework index.
+
+### Profile expectation (`schemas/bc-profile-expectation.schema.json`)
+
+`profile.yaml` has `schema_version`, `revision`, `package_version` (2), `program`, `edition`, `scoring`, `options`, `modules` and `break_after`. A module has `id`, `kind` (`choice` or `paper`), `count`, `minutes`, `weight_tenths` and `calculator` (`off` or `graphing`). It records what the blueprint expects of the runtime profile; no code reads it at run time.
+
+### Check ledger (`schemas/bc-checks.schema.json`)
+
+`reviews/calculus-bc/<form>/checks.yaml`, protocol `bc-checks/1`. Top level: `schema_version`, `protocol`, `revision`, `form`, `blueprint_sha256`, `inventory`, `events`, `rows` and `findings`.
+
+| List | Fields |
+|---|---|
+| `inventory` | `id`, `slot_sha256` and `state` (`planned`, `drafted`, `checked`, `accepted`). |
+| `events` | `id`, `phase`, `kind`, `date`, `author`, `reviewer` (each a `model` and a `family`), `source_sha256`, `verdict`, `report` and `findings`. |
+| `rows` | `item`, `part`, `response_format`, `item_hash`, `author`, `key`, `key_value`, `reference_answer`, `points`, `solves`, `machine`, `screens`, `status` and `adjudication`. |
+| `findings` | `id`, `item`, `kind`, `status` and `summary`. |
+
+A solve has `solver`, `blind`, `sealed_sha256`, `item_hash` (the hash of the item version it solved), `answer`, `value`, `method`, `seconds` and `agrees`. A point of a free-response row has `id`, `reference` and `solvers`. The `machine` record has `kind`, `reference`, `methods`, `agreement`, `rounded`, `truncated`, `margin_ok`, `calc_path` and `result`. The `screens` are `duplicate`, `clues`, `figure`, `scope` and `time`, each with `result` and `detail`. An `adjudication` has `id`, `outcome`, `by`, `date`, `rationale` and `supersedes_hash`. A ledger holds no key text beyond the letter, no solution and no rubric.
+
+### Synthetic projection (`schemas/bc-projection.schema.json`)
+
+The input of `bc conform` and `bc keys`: `schema_version`, `revision`, `program`, `edition`, `form` and `items`. A multiple-choice item has `id`, `number`, `module`, `unit`, `strand`, `skill_group`, `representation`, `figure`, `family`, `context`, `calculator` (`class`, `ops`, `features`), `answer_form`, `check`, `difficulty`, `option_order`, `key` and four `options` (`id`, `text`); a free-response item has `id`, `number`, `module`, `scope`, `theme`, `setting` and `parts` (`part`, `strand`, `calculator`, `answer_form`, `check`, `points` of `id` and `skill_group`). The schema is closed, so an unknown field, a boolean `schema_version`, a null option text or an id of the other response kind is a `projection` violation and not a crash.
+
+### Commands
+
+`uv run apcy blueprint bc check [--root DIR] [--forms bc-1,...]` checks forms; without `--forms` all five forms are required. `bc conform PROJECTION... [--complete]` and `bc keys [PROJECTION...] [--complete]` hold a synthetic projection of drafted items to the plan. `bc matrix [--write | --check]` generates or verifies `frq-matrix.yaml`. `bc ledger LEDGER... [--hashes FILE]` checks ledgers. Exit status 0 means every rule holds, 1 means violations and 2 means bad usage. Violations print as `<where>: <rule>: measured <value>, limit <limit>`, sorted, so a rerun is identical. `apcy blueprint check`, `apcy blueprint conform` and `apcy keys check` are unchanged.
+
+Fixtures in `blueprints/calculus-bc/fixtures/` are mutation records (a `base`, a list of `edits` and the `expect`ed rule and location pairs) applied to the real `bc-1.yaml` by the tests.
+
+## SAT blueprints
+
+Owned by issue #367 (SD0.3). The SAT practice forms are planned apart from the Cybersecurity
+blueprints: `blueprints/sat/sat-N.yaml` (`N` is 1 to 5) with schema `sat-blueprint`, the rule values
+in `tools/apcy/sat_blueprint_constants.py` and written in
+[`docs/drafting/sat-blueprint-rules.md`](drafting/sat-blueprint-rules.md). Nothing in the legacy
+blueprint schema, validator, constants or hashes is shared or changed. The manifests are generated by
+`apcy blueprint sat generate` and are exactly its output.
+
+### SAT blueprint record
+
+| Field | Meaning |
+|---|---|
+| `schema_version`, `blueprint_version` | The record version (1) and a counter bumped by every approved slot change. |
+| `program`, `edition`, `form` | `sat`, `"1"`, and `sat-1` to `sat-5` (equal to the file name). Together they identify the catalogue tuple `(sat, "1", form)`. |
+| `spec` | The three certified spec files the plan relies on, each as `file` and `blob` (the git object id), checked against the working tree. |
+| `plan` | Five entries in ADR 0003 vocabulary: `module r1`, `route`, `break`, `module m1`, `route`. A route has `source`, `lower`, `upper`, `rule: {kind: min-correct, v: 1}` and `scorable`. A `threshold` is a schema error; #371 supplies it when the package is compiled. The break is 10 minutes and `skippable: true`. |
+| `modules` | The six modules in order `r1`, `r2-lower`, `r2-upper`, `m1`, `m2-lower`, `m2-upper`, each with `section` (`rw` or `math`), `stage`, `branch`, `minutes`, `review: module`, `includes: []`, `tools` as in a v2 plan module, the recorded easy/medium/hard `mix`, and `slots`. |
+| `paths` | The four paths, `ll`, `lu`, `ul`, `uu`, each the modules a student visits. The check recomputes them from the plan. |
+| `totals` | Recorded `authored`, `rw`, `math`, `pretest`, `path_presented`, `path_scored` and `path_minutes`; each must equal the recount. |
+
+Per slot: `id` (`<form>-<module>-qNN`, the future item id), `number` (restarts in each module),
+`domain`, `skill`, `difficulty` (`easy`, `medium`, `hard`), `pretest`, `format` (`choice-4` maps to
+item kind `choice`, `spr` to `numeric`), `stimulus` (its `kind` and its `graphic`) and `seconds`. A Reading and
+Writing slot has `subject_area` and a Math slot has `calculator_use`; the schema allows neither on
+the other section. The schema is closed at every depth.
+
+### `apcy blueprint sat check [--root DIR] [--reviews DIR [--require-freeze]] [--no-spec-pin]`
+
+Checks `sat-1.yaml` to `sat-5.yaml` in `DIR` (default `blueprints/sat`). There is no partial
+success: a missing, extra or unreadable form is a violation. `check` never writes. With `--reviews`
+it also checks the evidence files it finds under that directory (below); an empty directory passes
+unless `--require-freeze` is given, which needs `--reviews` and requires `blueprint.yaml` and
+`checks.yaml` for each of `sat-1` to `sat-5` and the batch `screen.yaml` (rule `evidence files`).
+An empty or `null` file is a schema violation, never a pass. Exit 0 when clean, 1 on
+violations and 2 on bad usage. Every failure prints `<where>: <rule>: measured <value>, limit <limit>`,
+grouped by rule in a fixed order and then by location. The rule names are listed in the rules
+document.
+
+### `apcy blueprint sat generate DIR`
+
+Writes the five manifests into `DIR`, creating it if needed. The output is deterministic and
+round-trips through `yamlio.load_yaml`.
+
+### `apcy blueprint sat conform ITEMS... [--root DIR] [--complete [--subject rw|math]]`
+
+Reads authored item records (schema `sat-authored`: `schema_version`, `form`, and `items`, each with
+`id`, `module`, `number`, `domain`, `skill`, `difficulty`, `kind` of `choice` or `numeric`, `pretest`,
+an optional `scored`, `stimulus`, `est_seconds`, and `subject_area` or `calculator_use`, and
+optionally the module's `tools`) and joins each to the slot with its id. A difference prints
+`<item id>: <rule>: measured <claimed>, limit <planned>`, with the rules `conform id`, `conform
+annotation`, `conform kind`, `conform scoring`, `conform timing` and `conform policy`. Missing items
+are a notice; with `--complete` they are an error (`conform count`), and `--subject` limits the
+requirement to 81 Reading and Writing or 66 Math items. An id is authored once per invocation (the
+same record given twice is a `conform id` violation), and an empty or `null` file is a schema
+violation. Conformance stops at the planning view: it does not need a v2 plan, a profile or a
+threshold.
+
+### SAT review evidence
+
+| File | Schema | Content |
+|---|---|---|
+| `reviews/sat/<form>/blueprint.yaml` | `sat-review-blueprint` | Freeze rounds. |
+| `reviews/sat/<form>/checks.yaml` | `sat-review-checks` | Draft-stage rows for authored items. |
+| `reviews/sat/batch/screen.yaml` | `sat-review-screen` | The cross-form screening inventory and adjudications. |
+
+Hashes are `package.sha256_hex` of parsed records, and every date is `YYYY-MM-DD` and never
+decreases from one round to the next. These paths are separate from the legacy
+`reviews/<exam>/ledger.yaml` that `apcy council` reads, and review evidence stays out of package
+hashes.
+
+A freeze round has `revision` (the `blueprint_version` frozen), `blueprint_hash`, `date`,
+`reviewer_model`, `report` (a repository-relative Markdown path), `slots`, `paths`, `findings`,
+`content_count`, `solve_count` and `screen_status` (`no-content`, `clear` or `open`). A slot row
+has `id`, `module`, `number`, `skill`, `kind` (`choice` or `numeric`), `pretest` and `slot_hash`,
+which covers the slot and its module's policy but not its siblings. A path row has `id`,
+`item_ids` in order, `presented`, `scored`, `pretests` (the ids of the pretest slots, in order) and
+`minutes`. With no authored item, `content_count` and `solve_count` are 0 and `screen_status` is
+`no-content`: the round attests the plan and awards no content clearance. A finding has `id`,
+`item`, `criterion` (`1` to `9`, or `plan`), `summary` and `status` (`open`, `disputed`, `fixed` or
+`withdrawn`).
+
+A draft-stage round in `checks.yaml` has `revision`, `blueprint_hash`, `date`, `reviewer_model`,
+`report`, `covered_items` and `findings`. Each covered item has `id`, `hash`, `full_solve`,
+`slot_hash`, `author`, `provenance` (always `original`), `fingerprint` (`task_shape`, `concept`,
+`evidence_kind`, `direction`), `blind_result_ref`, `elapsed_seconds`, `review_band` and the five
+booleans `answer_ok`, `rationale_ok`, `independence_ok`, `accessibility_ok` and `clue_ok`.
+
+A screening round in `screen.yaml` has `revision`, `date`, `reviewer_model`, `inventory_hash` (the
+hash of the sorted `items`, each an `id` and `hash`), `pair_count`, `detector_version`, `report` and
+`adjudications`. An adjudication has `id` (`sat-d-NNNN`, never reused, ascending), `rule`, `items`,
+`hashes` (aligned with `items`), `evidence`, `score_ppm` (`floor(1,000,000 x score)`, or null),
+`status`, `decision`, `reason`, `reviewer_model`, `date` and `supersedes`. A status of `open` or
+`disputed` goes with the decision `pending` or `rewrite`, `fixed` with `rechecked` and `withdrawn`
+with `false-positive`; a closing row names the row it supersedes, which is about the same rule and
+items and is open or disputed. Each rule fixes how many distinct ids a row names (two for the
+similarity, option, template, fingerprint and stem rules, in sorted order; two with the source
+first for `key-leak` and `answer-phrase`; one for `internal-clue`; one or two for `manual`, two in
+sorted order). There is no blanket waiving and nothing is mirrored into
+`registry/dupe-waivers.yaml`.
+
+The newest round of `blueprint.yaml` and of `checks.yaml` is bound to the manifest's current
+`blueprint_version` and `blueprint_hash` (and, in `checks.yaml`, to the current `slot_hash` of each
+covered row); earlier rounds are history and are not recomputed against a later revision. A finding
+names a reserved item id, a path id or the form id, and one that is `open` or `disputed` stays in
+every later round, about the same item and criterion, until a round lists it as `fixed` or
+`withdrawn` (rules `finding carry` and `finding reference`). An earlier round cannot name the
+digest of the current manifest, and an earlier freeze round keeps a complete inventory of the form's
+reserved ids and the four paths.
+
 ## Framework check
 
 `apcy framework check [--root specs/framework]` reads `unit-1.yaml` to `unit-5.yaml` and `skills.yaml`.
@@ -499,13 +661,44 @@ and validates metadata at open and each requested asset as it loads. Opening a p
 only `plan.js`. Engine callers select which module to open and when to request route keys and
 answers. The v1 compiler and legacy hash recipe remain unchanged.
 
+A catalogue row may also carry `program`, `program_title`, `edition`, `edition_title` and `number`
+(#341). A row without them reads as program `cyber`, edition `1`, and an `exam-N` id keeps N as its
+number, so the five legacy forms keep their order and names. Two rows may share a number only in
+different programs or editions; the app refuses the catalogue otherwise. Home chooses program, then
+edition, then form, and names a form with its program wherever the catalogue holds more than one.
+The app reads every form through a subject view (`app/src/content/subject.ts`): the legacy lens for
+v1 packages, the plan and resolved profile for v2. Its parts, tools, review grid, directions and score
+breakdown come from that view, never from fixed Cybersecurity counts. A v2 item's display number comes from
+its loaded question asset, as authored; items are told apart by their semantic ids. A score provider refuses
+a result map that lacks an item on the path, and a profile scoring with no plan provider yet (`cyber-70-30`)
+is reported as unsupported rather than drawn as another method's counts. The plan sitting (#339) does not draw
+through these components yet, so the development build's plan lab (`dist/gallery-plan.html`, never in a release)
+draws the v2 fixtures through the same frame, review grid, response placeholders and score providers, with
+review, movement and read-only access from #339's `modulePolicy`.
+
 To expose compiled plans in the browser shell, the catalogue script may register
 `APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,
 and `manifestHash`. Use the tuple identity for `id`, an app-relative directory under
 `exams/`, `plan_hash` for `hash`, and `manifest_hash` for `manifestHash`. The shell
-opens plans with their own start and resume controls. During a sitting, only route
-transactions are saved durably. The full versioned snapshot and portable formats
-belong to #340.
+opens plans with their own start and resume controls. Each sitting has a v2 snapshot
+under `apcy:v2:attempt:<id>` with its exact tuple identity and plan hash. A pending route's
+lock and responses are saved in that snapshot before the route keys load. The decision is
+saved there before opening branch questions. Claims and saves share a cross-window lock,
+using IndexedDB transactions on browsers without Web Locks. The saved record carries
+its creation order for Resume numbering. During unload, the current owner can also
+save its clock high-water mark under `apcy:v2:clock:<id>:<owner>` so the next claim can
+reconcile it even if the page closes before the full snapshot write completes.
+Version 2 `apcy-attempt` JSON files contain
+the snapshot and the same identity and hash. Import requires an unused attempt ID and
+the exact installed form. The v2 importer checks the 2 MiB file limit before reading.
+V2 snapshots allow at most 24 levels below the root and 60,000 JSON values, including
+array entries and object member values. Strings and object keys are capped at 64,000
+UTF-16 code units each. Numeric responses use the same limit and typed responses
+allow 20,000 UTF-16 code units. The limits include opaque calculator and annotation
+data. Imports and edits reserve room within the value and 2 MiB portable file
+budgets for the remaining plan's item records, locks, route decisions, and phase
+and clock metadata.
+The legacy snapshots, storage keys and exports stay at v1.
 
 ## Review ledger
 

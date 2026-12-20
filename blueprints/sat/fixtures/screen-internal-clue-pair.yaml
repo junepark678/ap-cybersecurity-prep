@@ -1,0 +1,8 @@
+base: sat-1
+target: screen
+description: "An internal-clue row names two items; an internal clue is about one."
+edits:
+  - {op: replace, path: "/rounds/0/adjudications/0/rule", value: internal-clue}
+  - {op: replace, path: "/rounds/0/adjudications/0/score_ppm", value: null}
+expect:
+  - {rule: "screen integrity", where: "reviews/sat/batch/screen round 1/sat-d-0001"}

@@ -1,0 +1,7 @@
+base: sat-1
+target: screen
+description: "The pair count does not follow from the inventory."
+edits:
+  - {op: replace, path: "/rounds/0/pair_count", value: 4}
+expect:
+  - {rule: "screen integrity", where: "reviews/sat/batch/screen round 1"}

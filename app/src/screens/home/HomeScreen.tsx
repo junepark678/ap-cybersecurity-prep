@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { Checkbox, Dialog, ExportButton, Pill, Separator, TextButton, type AttemptFile } from '../../components';
+import { Checkbox, Dialog, ExportButton, Pill, Segmented, Separator, TextButton, type AttemptFile } from '../../components';
 import { sameRecord, type RecordIdentity } from '../../storage';
 import { t, text } from '../../text/catalogue';
-import type { AttemptEntry, AttemptRow, ExamCard, HomeModel, ProblemRow } from './model';
+import { resolveSelection, type AttemptEntry, type AttemptRow, type ExamCard, type HomeModel, type HomeSelection, type ProblemRow } from './model';
 import './Home.css';
 
 /** What an import came to, as the shell reports it: done, refused with a sentence, or waiting for the student's word. */
@@ -40,6 +40,9 @@ export interface HomeProps extends HomeActions {
   /** True while an attempt is being opened; every opening control waits. */
   busy: boolean;
   focus: HomeFocus;
+  /** The program and edition whose forms are listed (#341); the first of each when null. */
+  selection?: HomeSelection | null;
+  onSelect?: (selection: HomeSelection) => void;
 }
 
 type Dialogs =
@@ -48,6 +51,8 @@ type Dialogs =
 
 const ACCEPT = '.json,application/json';
 const FILE = 'file';
+const PROGRAM_GROUP = 'home-program';
+const EDITION_GROUP = 'home-edition';
 
 function Facts({ row }: { row: AttemptRow }) {
   return <dl class="Attempt__facts">
@@ -77,8 +82,21 @@ export function HomeScreen(props: HomeProps) {
   const [pendingFocus, setPendingFocus] = useState<HomeFocus>(focus);
   useEffect(() => { setPendingFocus(focus); }, [focus]);
   useEffect(() => { setImportNotice(null); }, [notice]);
+  // The program and edition listed (#341); computed here because the focus effect below reads it.
+  const chosen = resolveSelection(model.programs, props.selection ?? null);
   useEffect(() => {
     if (!pendingFocus) return;
+    // A finished attempt is listed under its own form's card, so one of another program or edition (an import, say)
+    // has no row on screen: list its program and edition first, and focus the row once it is drawn. An attempt that
+    // still has no row to land on sends focus to the heading, so focus never jumps to it later.
+    if (pendingFocus.kind === 'attempt' && !pendingFocus.record && !targets.current.has(`attempt:${pendingFocus.id}`)) {
+      const card = model.exams.find(exam => exam.finished.some(row => row.id === pendingFocus.id));
+      if (card && props.onSelect && (card.program !== chosen?.program || card.edition !== chosen?.edition)) {
+        props.onSelect({ program: card.program, edition: card.edition });
+        return;
+      }
+      if (props.records.has(pendingFocus.id)) { heading.current?.focus(); setPendingFocus(null); return; }
+    }
     // A refresh can replace a row between requesting focus and this effect.
     if (pendingFocus.kind === 'attempt' && pendingFocus.record) {
       const current = props.records.get(pendingFocus.id);
@@ -200,7 +218,7 @@ export function HomeScreen(props: HomeProps) {
           <p class="ExamCard__meta">{exam.questions}</p>
         </div>
         <Pill variant="primary" size="nav" disabled={props.busy || loading} buttonRef={target(`choose:${exam.id}`)}
-          aria-label={loading ? undefined : t('examAction', { action: text.choose, exam: exam.title })} onClick={() => props.onChoose(exam.id)}>
+          aria-label={loading ? undefined : t('examAction', { action: text.choose, exam: exam.name })} onClick={() => props.onChoose(exam.id)}>
           {loading ? text.loadingExam : text.choose}
         </Pill>
       </div>
@@ -212,6 +230,31 @@ export function HomeScreen(props: HomeProps) {
       </div> : null}
     </li>;
   };
+
+  // Program, edition and form are separate choices (#341). A catalogue of one program and one edition shows the forms
+  // alone, exactly as before; otherwise a program choice and, where that program has several, an edition choice.
+  const program = model.programs.find(item => item.id === chosen?.program);
+  const edition = program?.editions.find(item => item.id === chosen?.edition);
+  const single = model.programs.length <= 1 && (program?.editions.length ?? 0) <= 1;
+  const select = (next: Partial<HomeSelection>) => {
+    const resolved = resolveSelection(model.programs, { program: next.program ?? chosen?.program ?? '', edition: next.edition ?? '' });
+    // The student's own choice settles focus where they made it: no earlier request may take it later.
+    setPendingFocus(null);
+    if (resolved) props.onSelect?.(resolved);
+  };
+  const choice = (items: readonly { id: string; title: string }[]) => items.map(item => ({ value: item.id, label: item.title }));
+  const catalogue = single ? <ul class="ExamList">{model.exams.map(examCard)}</ul> : <div class="Home__catalogue">
+    <div class="Home__choices">
+      {model.programs.length > 1 && chosen ? <Segmented name={PROGRAM_GROUP} legend={text.homeProgram} value={chosen.program}
+        options={choice(model.programs)} onChange={id => select({ program: id })} /> : null}
+      {program && program.editions.length > 1 && chosen ? <Segmented name={EDITION_GROUP} legend={text.homeEdition} value={chosen.edition}
+        options={choice(program.editions)} onChange={id => select({ program: program.id, edition: id })} /> : null}
+    </div>
+    <ul class="ExamList" aria-label={program && edition && program.editions.length > 1
+      ? t('homeFormsInEdition', { program: program.title, edition: edition.title }) : t('homeFormsIn', { program: program?.title ?? '' })}>
+      {(edition?.exams ?? []).map(examCard)}
+    </ul>
+  </div>;
 
   return <div class="Home">
     <header class="Home__header">
@@ -249,7 +292,7 @@ export function HomeScreen(props: HomeProps) {
       <section class="Home__section" aria-labelledby="home-exams">
         <h2 class="Home__heading" id="home-exams">{text.heading}</h2>
         <p class="Home__sectionLead">{text.examsLead}</p>
-        <ul class="ExamList">{model.exams.map(examCard)}</ul>
+        {catalogue}
       </section>
 
       {model.problems.length ? <section class="Home__section" aria-labelledby="home-problems">

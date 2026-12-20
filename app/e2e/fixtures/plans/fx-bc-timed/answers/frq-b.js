@@ -1,0 +1,1 @@
+(function(r){r["calculus-bc/may-2027/fx-bc-timed/answers/frq-b"]=JSON.parse("{\"exam_hash\":\"3007b1339c878f841c60783d9ad7baacc3e30e1eafc44a0c6c1f55cc71c1098e\",\"exam_id\":\"calculus-bc/may-2027/fx-bc-timed\",\"format\":1,\"kind\":\"answers\",\"payload\":{\"items\":{}},\"schema_version\":2}");})(self.APCY_DATA=self.APCY_DATA||{});

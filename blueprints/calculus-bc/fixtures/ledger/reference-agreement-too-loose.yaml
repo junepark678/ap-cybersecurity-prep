@@ -1,0 +1,6 @@
+# The two methods agree to 1.0, not to 1e-9.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].machine.agreement", value: "1.0"}
+expect:
+  - {rule: "ledger reference", where: "bc-1 bc-1-mcq-b-q07"}

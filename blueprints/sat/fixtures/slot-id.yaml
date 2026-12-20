@@ -1,0 +1,7 @@
+base: sat-1
+description: "One slot id with the wrong module segment."
+edits:
+  - {op: replace, path: "/modules/1/slots/4/id", value: sat-1-r2-upper-q05}
+expect:
+  - {rule: "slot ids", where: sat-1/r2-lower/q05}
+  - {rule: "path coverage", where: sat-1/paths}

@@ -1,0 +1,7 @@
+# A blind solve answers a different letter than the key and the row has no adjudication.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].solves[0].answer", value: B}
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].solves[0].agrees", value: false}
+expect:
+  - {rule: "ledger solve", where: "bc-1 bc-1-mcq-b-q07"}

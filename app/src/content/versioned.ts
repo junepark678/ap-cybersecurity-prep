@@ -141,15 +141,18 @@ function checkItemMath(item: QuestionItem, itemPath: string): VersionedProblem[]
   return fields.flatMap(([path, problem]) => (problem ? [{ code: problem.code, path }] : []));
 }
 
-/** Validate an authoring plan with the same semantic rules used for compiled metadata. */
-export function checkVersionedPlan(value: unknown): VersionedProblem[] {
+/**
+ * Validate an authoring plan with the same semantic rules used for compiled metadata. `profiles` defaults to the
+ * committed profiles; a development bench may pass others to check a plan against them.
+ */
+export function checkVersionedPlan(value: unknown, profiles: Readonly<Record<string, Profile>> = EXAM_PROFILES): VersionedProblem[] {
   if (!validateVersionedPlanShape(value)) {
     return (validateVersionedPlanShape.errors ?? []).map(error => ({
       code: 'schema.invalid',
       path: error.instancePath.replace(/\/(\d+)/g, '[$1]').replace(/\//g, '.') || '$'
     }));
   }
-  const profile = knownProfile(value.profile);
+  const profile = knownProfile(value.profile, profiles);
   if (!profile) return [{ code: 'profile.invalid', path: 'profile' }];
   const problems = checkPlanSemantics(value, profile);
   for (const module of value.modules) for (const item of module.items) {
@@ -161,8 +164,8 @@ export function checkVersionedPlan(value: unknown): VersionedProblem[] {
   return problems;
 }
 
-function knownProfile(id: string): Profile | undefined {
-  if (Object.prototype.hasOwnProperty.call(EXAM_PROFILES, id)) return EXAM_PROFILES[id];
+function knownProfile(id: string, profiles: Readonly<Record<string, Profile>> = EXAM_PROFILES): Profile | undefined {
+  if (Object.prototype.hasOwnProperty.call(profiles, id)) return profiles[id];
 }
 
 // Contract objects have ASCII member names, including the schema-checked module and item IDs.

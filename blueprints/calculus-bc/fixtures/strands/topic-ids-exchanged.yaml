@@ -1,0 +1,8 @@
+# Topic ids 6.11 and 6.12 exchanged between parts and partial fractions.
+base: strands
+edits:
+  - {op: set, path: "strands[id=u6-parts].topic_ids", value: ["6.12"]}
+  - {op: set, path: "strands[id=u6-partial-fractions].topic_ids", value: ["6.11"]}
+expect:
+  - {rule: "strand index", where: "strands.yaml strand u6-partial-fractions"}
+  - {rule: "strand index", where: "strands.yaml strand u6-parts"}

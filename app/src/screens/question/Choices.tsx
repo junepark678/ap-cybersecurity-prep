@@ -21,6 +21,10 @@ export interface ChoicesProps {
   eliminatorMode?: boolean;
   /** A row's outer control: strike (`true`) or restore (`false`) that choice (UI-ELM-02, UI-ELM-03, DEC-35). */
   onEliminate?: (option: OptionId, eliminated: boolean) => void;
+  /** The choice letters in order: the profile's option count (#341). The legacy lens's four by default. */
+  letters?: readonly OptionId[];
+  /** An earlier part's prompt shown to read (#341, ADR 0003 section 5): the choices show the answer and take none. */
+  readOnly?: boolean;
 }
 
 export interface ChoiceGroupProps extends ChoicesProps {
@@ -33,6 +37,9 @@ export interface ChoiceGroupProps extends ChoicesProps {
   onLeave: () => void;
   choiceRef?: (index: number, element: HTMLDivElement | null) => void;
 }
+
+/** The custom property the choice grid reads for its row count: one row per option letter (#341). */
+const CHOICE_ROWS = '--choice-rows';
 
 /** The key a handler reads: by name, or by physical code where an engine reports Unidentified (ADR 0002 section 5). */
 const keyName = (event: KeyboardEvent) => (event.key === 'Unidentified' ? event.code : event.key);
@@ -57,22 +64,22 @@ function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; stru
  * then its text. Keep the buttons after the radio group in the DOM so Tab reaches the selected answer first
  * even when it is B, C or D. The grid aligns each control with its choice regardless of how many lines it wraps.
  */
-export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
+export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, readOnly, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
   const onKeyDown = (index: number, option: OptionId) => (event: KeyboardEvent) => {
     // A nested scrolling table owns its own navigation keys.
     if (event.target !== event.currentTarget) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const target = moveFocus(keyName(event), index, OPTION_IDS.length);
+    const target = moveFocus(keyName(event), index, letters.length);
     if (target !== null) {
       event.preventDefault();
       focusChoice(target);
     } else if (isChooseKey(event) && !event.shiftKey) {
       // Space would scroll the band and Enter could repeat: both only choose, once per press.
       event.preventDefault();
-      if (!event.repeat) onChoose(option);
+      if (!event.repeat && !readOnly) onChoose(option);
     }
   };
-  const rows = OPTION_IDS.map(option => {
+  const rows = letters.map(option => {
     const scope = scopeId(question.number, `option-${option}`);
     const { content, stops } = blocksWithSeparateStops({
       blocks: blocksOf(question.options[option]), scope, exam,
@@ -80,7 +87,7 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
     });
     return { option, scope, content, stops };
   });
-  const group = <div class="Choices__group" role="radiogroup" aria-label={t('answerChoices')}
+  const group = <div class="Choices__group" role="radiogroup" aria-label={t('answerChoices')} aria-readonly={readOnly ? 'true' : undefined}
     onFocusOut={(event: FocusEvent) => {
       // Leaving the group: the next Tab into it lands on the selected choice again.
       if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) onLeave();
@@ -102,6 +109,7 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
             press.current = null;
             // A drag or double click that selected words for Annotate is not a choice.
             if (clickSelectsText(start, event, event.currentTarget as HTMLElement)) return;
+            if (readOnly) return;
             // Choosing a struck choice restores and selects it in one action (DEC-35); the screen sends one command.
             onChoose(option);
           }}>
@@ -114,9 +122,10 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
       </div>;
     })}
   </div>;
-  return <div class="Choices" {...{ [CONTROLS_ATTRIBUTE]: '' }}>
+  // The grid has a row per letter, so the controls column always starts beside A however many options the profile sets.
+  return <div class="Choices" style={{ [CHOICE_ROWS]: String(letters.length) }} {...{ [CONTROLS_ATTRIBUTE]: '' }}>
     {group}
-    {eliminatorMode && onEliminate ? OPTION_IDS.map(option =>
+    {eliminatorMode && onEliminate ? letters.map(option =>
       <ChoiceControl key={option} option={option} struck={eliminated.includes(option)} onEliminate={onEliminate} />) : null}
     {/* DEC-12, DEC-50: keep the four elimination controls together, then visit highlights in reading order. */}
     {rows.flatMap(({ stops }, index) => stops.map(({ order, label }) =>
@@ -135,7 +144,7 @@ export function Choices(props: ChoicesProps) {
   const press = useRef<PressStart | null>(null);
   const elements = useRef<(HTMLDivElement | null)[]>([]);
   const [focused, setFocused] = useState<number | null>(null);
-  const selectedIndex = props.selected ? OPTION_IDS.indexOf(props.selected) : -1;
+  const selectedIndex = props.selected ? (props.letters ?? OPTION_IDS).indexOf(props.selected) : -1;
   return <ChoiceGroup {...props} press={press}
     stop={focused ?? (selectedIndex >= 0 ? selectedIndex : 0)}
     focusChoice={index => elements.current[index]?.focus()}

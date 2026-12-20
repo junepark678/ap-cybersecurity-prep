@@ -1,0 +1,7 @@
+# An empty key.
+base: projection
+commands: [keys]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].key", value: ""}
+expect:
+  - {rule: "options", where: "bc-1-mcq-a-q01"}

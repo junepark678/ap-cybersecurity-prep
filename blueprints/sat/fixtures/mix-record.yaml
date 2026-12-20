@@ -1,0 +1,6 @@
+base: sat-1
+description: "The recorded mix of r1 does not match its slots."
+edits:
+  - {op: replace, path: "/modules/0/mix", value: [8, 11, 8]}
+expect:
+  - {rule: "mix record", where: sat-1/r1}

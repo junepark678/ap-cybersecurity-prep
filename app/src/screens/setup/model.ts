@@ -1,4 +1,6 @@
+import { kindCounts, type ResponseKind, type SubjectPart } from '../../content/subject';
 import type { PracticeOptions, QuestionPackage, SectionId } from '../../engine';
+import { listOf, t, text } from '../../text/catalogue';
 
 export type Timing = PracticeOptions['timing'];
 export const TIMINGS: readonly Timing[] = ['standard', 'extended', 'untimed'];
@@ -16,6 +18,20 @@ export function extendedMinutes(pack: QuestionPackage): Record<SectionId, number
 export function sectionMinutes(pack: QuestionPackage, timing: Timing): Record<SectionId, number> | null {
   if (timing === 'untimed') return null;
   return timing === 'extended' ? extendedMinutes(pack) : { I: pack.section1.minutes, II: pack.section2.minutes };
+}
+
+const KIND_WORDS: Record<ResponseKind, [one: keyof typeof text, many: keyof typeof text]> = {
+  choice: ['kindChoiceOne', 'kindChoice'], numeric: ['kindNumericOne', 'kindNumeric'],
+  paper: ['kindPaperOne', 'kindPaper'], typed: ['kindTypedOne', 'kindTyped'],
+};
+
+/**
+ * What a part holds, by response kind and count from its profile and plan (#341): "60 multiple-choice questions",
+ * "5 written parts" for the lettered legacy section, "2 multiple-choice questions and 1 numeric-entry question".
+ */
+export function partContents(part: SubjectPart): string {
+  if (part.cells === 'letter') return t('kindParts', { count: part.items.length });
+  return listOf(kindCounts(part).map(({ kind, count }) => count === 1 ? text[KIND_WORDS[kind][0]] : t(KIND_WORDS[kind][1], { count })));
 }
 
 /** The distinct part letters of Section II, which is how the sitting counts its written parts. */

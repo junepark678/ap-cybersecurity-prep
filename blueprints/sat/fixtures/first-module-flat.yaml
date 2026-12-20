@@ -1,0 +1,34 @@
+base: sat-1
+description: "Every r1 slot is medium; the recorded mix is left alone."
+edits:
+  - {op: replace, path: "/modules/0/slots/0/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/1/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/2/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/3/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/4/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/5/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/6/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/7/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/8/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/9/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/10/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/11/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/12/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/13/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/14/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/15/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/16/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/17/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/18/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/19/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/20/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/21/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/22/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/23/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/24/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/25/difficulty", value: medium}
+  - {op: replace, path: "/modules/0/slots/26/difficulty", value: medium}
+expect:
+  - {rule: "routing mix", where: sat-1/r1}
+  - {rule: "routing scored mix", where: sat-1/r1}
+  - {rule: "mix record", where: sat-1/r1}

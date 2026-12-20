@@ -1,0 +1,6 @@
+# An active accumulation-function slot lists plot instead of reducing to a root of the integrand and one integral.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=36].calculator.ops", value: [plot]}
+expect:
+  - {rule: "calculator support", where: "bc-1 slot 36"}

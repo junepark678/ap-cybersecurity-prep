@@ -104,6 +104,9 @@ def load_yaml_text(text: str, path: Path | str = "<string>") -> Any:
         line = mark.line + 1 if mark is not None else None
         problem = getattr(error, "problem", None) or str(error)
         raise LoadError(path, f"YAML error: {problem}", line) from error
+    except (ValueError, TypeError, OverflowError, RecursionError) as error:
+        # a constructor that rejects its scalar (`!!int abc`) raises a plain Python error
+        raise LoadError(path, f"YAML error: cannot construct a value ({error})") from error
 
 
 def load_yaml(path: Path) -> Any:
