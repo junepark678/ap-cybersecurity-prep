@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "Solves are recorded for a form with no authored item."
+edits:
+  - {op: replace, path: "/rounds/0/solve_count", value: 3}
+expect:
+  - {rule: "evidence content", where: "sat-1/evidence round 1"}

@@ -1,0 +1,6 @@
+# Question 30 belongs to mcq-b (graphing calculator); its module says mcq-a.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=30].module", value: mcq-a}
+expect:
+  - {rule: "module range", where: "bc-1 slot 30"}

@@ -1,0 +1,9 @@
+base: sat-1
+target: checks
+history: true
+description: "F-1 is open against sat-1-r1-q01, then fixed against sat-1-r1-q02."
+edits:
+  - {op: replace, path: "/rounds/1/findings/0/item", value: sat-1-r1-q02}
+  - {op: replace, path: "/rounds/1/findings/0/status", value: fixed}
+expect:
+  - {rule: "finding carry", where: "sat-1/checks round 2/F-1"}

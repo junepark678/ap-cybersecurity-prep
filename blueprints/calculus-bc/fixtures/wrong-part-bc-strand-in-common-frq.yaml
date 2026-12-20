@@ -1,0 +1,6 @@
+# A BC-only strand in a part of an AB-common free-response question.
+base: bc-1
+edits:
+  - {op: set, path: "frq[number=3].parts[part=d].strand", value: u9-polar-area}
+expect:
+  - {rule: "frq scope", where: "bc-1 frq 3 part d"}

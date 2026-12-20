@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "A slot has no row."
+edits:
+  - {op: remove, path: "/rounds/0/slots/146"}
+expect:
+  - {rule: "evidence slots", where: "sat-1/evidence round 1/sat-1-m2-upper-q22"}

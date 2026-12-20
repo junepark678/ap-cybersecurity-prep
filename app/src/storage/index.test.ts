@@ -301,3 +301,22 @@ it.each(['openSetup', 'cancelSetup'])('retries a failed exit on %s without an at
   expect(store.read('test')).toEqual(expected);
   saves.dispose();
 });
+
+it('reopens a route checkpoint and commits it without changing the legacy record', () => {
+  const source = local();
+  const first = createLocalStorage(source);
+  const legacy = sessionFixtures(full.pack).sectionI;
+  expect(first.write(legacy).ok).toBe(true);
+  const raw = source.getItem('apcy:v1:attempt:demo');
+  const id = { attempt: 'planned-attempt', examHash: 'plan-hash', source: 'r1' };
+  const pending = { routePending: true, responses: { 'form-r1-q01': 'A' } } as const;
+  const committed = { branch: 'upper', rule: { kind: 'min-correct', v: 1, threshold: 2 } } as const;
+  first.routes.write(id, null, pending);
+  const reopened = createLocalStorage(source);
+  expect(reopened.routes.read(id)).toEqual(pending);
+  reopened.routes.write(id, pending, committed);
+  expect(first.routes.read(id)).toEqual(committed);
+  expect(() => first.routes.write(id, pending, committed)).toThrow('Route checkpoint changed');
+  expect(first.routes.read({ ...id, attempt: 'different-attempt' })).toBeNull();
+  expect(source.getItem('apcy:v1:attempt:demo')).toBe(raw);
+});

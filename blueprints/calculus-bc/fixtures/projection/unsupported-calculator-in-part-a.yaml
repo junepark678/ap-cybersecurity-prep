@@ -1,0 +1,8 @@
+# A calculator-active requirement projected onto a Part A question.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].calculator", value: {class: active, ops: [integral]}}
+expect:
+  - {rule: "slot match (calculator class)", where: "bc-1-mcq-a-q01"}
+  - {rule: "slot match (calculator ops)", where: "bc-1-mcq-a-q01"}

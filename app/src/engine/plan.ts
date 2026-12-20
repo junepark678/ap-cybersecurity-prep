@@ -1,0 +1,94 @@
+import type { VersionedAnswers, VersionedManifest, VersionedQuestions, VersionedRouteKeys } from '../content/types';
+import type { SectionId } from './types';
+
+type Plan = VersionedManifest['plan'];
+export type Module = Plan['modules'][number];
+export type Slot<M extends string = string> = { type: 'module'; module: M } |
+  Extract<Plan['slots'][number], { type: 'break' | 'route' }>;
+export type Route = Extract<Slot, { type: 'route' }>;
+export type RouteDecision = { branch: 'lower' | 'upper'; rule: Route['rule'] };
+
+export type Part<M extends string = string> = { kind: 'module'; module: M } |
+  { kind: 'break'; minutes: number } | { kind: 'routePending'; route: Route } | { kind: 'finished' };
+
+export function sameRule(rule: unknown, expected: Route['rule']): boolean {
+  if (!rule || typeof rule !== 'object') return false;
+  const { kind, v, threshold } = rule as Partial<Route['rule']>;
+  return kind === expected.kind && v === expected.v && threshold === expected.threshold;
+}
+
+export function partAt(slots: readonly Slot[], index: number, decision?: unknown): Part {
+  const slot = slots[index];
+  if (!slot && index === slots.length) return { kind: 'finished' };
+  switch (slot?.type) {
+    case 'module': return { kind: 'module', module: slot.module };
+    case 'break': return { kind: 'break', minutes: slot.minutes };
+    case 'route': {
+      const value = decision as Partial<RouteDecision> | null | undefined;
+      if ((value?.branch === 'lower' || value?.branch === 'upper') && sameRule(value.rule, slot.rule))
+        return { kind: 'module', module: slot[value.branch] };
+      return { kind: 'routePending', route: slot };
+    }
+    default: throw new RangeError('Invalid exam slot');
+  }
+}
+
+function legacySlots(minutes: number): Slot<SectionId>[] {
+  return [
+    { type: 'module', module: 'I' },
+    { type: 'break', minutes, skippable: true },
+    { type: 'module', module: 'II' }
+  ];
+}
+
+export function legacyPart(minutes: number, after?: SectionId | 'break') {
+  const slots = legacySlots(minutes);
+  const previous = slots.findIndex(slot => slot.type === 'module' ? slot.module === after : slot.type === after);
+  // The fixed legacy lens contains only I, a break and II.
+  return partAt(slots, previous + 1) as Exclude<Part<SectionId>, { kind: 'routePending' }>;
+}
+
+export function canFinishEarly(options: { timing: string; allowEarlyEnd: boolean }) {
+  return options.timing === 'untimed' || options.allowEarlyEnd;
+}
+
+export interface VisibleItem {
+  id: string;
+  module: string;
+  kind: Module['items'][number]['kind'];
+  writable: boolean;
+}
+
+/** Policy for the part supplying the current clock, including when an older prompt is open. */
+export function modulePolicy(
+  module: Module, modules: ReadonlyMap<string, Module>,
+  options: { timing: 'standard' | 'extended' | 'untimed'; allowEarlyEnd: boolean },
+  position: { kind: 'item'; id: string } | { kind: 'review' } | null
+) {
+  const own = module.items.map(({ id, kind }) => ({ id, kind, module: module.id, writable: true }));
+  const included = module.includes.flatMap(mid =>
+    (modules.get(mid)?.items ?? []).map(({ id, kind }) => ({ id, kind, module: mid, writable: false })));
+  const items: VisibleItem[] = [...own, ...included];
+  // "All" lists every visible prompt. Earlier modules still require explicit inclusion.
+  const review = module.review === 'none' ? null : module.review === 'all' ? items : own;
+  const index = position?.kind === 'item' ? items.findIndex(item => item.id === position.id) : -1;
+  const current = position?.kind === 'item' ? items[index] : undefined;
+  const next = current ? items[index + 1] : undefined;
+  const nextReview = !!current && !next && !!review;
+  const previous = position?.kind === 'review' ? review?.[review.length - 1] : items[index - 1];
+  return {
+    items, review, current, next, nextReview, previous,
+    jumps: position?.kind === 'review' ? review ?? [] : current ? items : [],
+    directions: module.directions, tools: module.tools,
+    minutes: options.timing === 'untimed' ? null :
+      options.timing === 'extended' ? Math.ceil(module.minutes * 1.5) : module.minutes,
+    finish: canFinishEarly(options) && (position?.kind === 'review' || (!!current && !review && !next))
+  };
+}
+
+export interface OpenVersionedExam {
+  manifest: VersionedManifest;
+  questions(module: string): Promise<VersionedQuestions>;
+  answers(module: string): Promise<VersionedAnswers>;
+  routeKeys(source: string): Promise<VersionedRouteKeys>;
+}

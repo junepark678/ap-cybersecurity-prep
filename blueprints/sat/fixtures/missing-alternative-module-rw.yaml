@@ -1,0 +1,15 @@
+base: sat-1
+description: "Module r2-upper is deleted while the route still names it."
+edits:
+  - {op: remove, path: "/modules/2"}
+expect:
+  - {rule: "route alternative", where: "sat-1/plan[1]"}
+  - {rule: "module use", where: sat-1/modules}
+  - {rule: "path count", where: "sat-1/path ul"}
+  - {rule: "totals record", where: sat-1/totals}
+  - {rule: "path coverage", where: sat-1/paths}
+  - {rule: "path domain", where: "sat-1/path ul"}
+  - {rule: "path equality", where: "sat-1/path ul"}
+  - {rule: "path count", where: "sat-1/path uu"}
+  - {rule: "path domain", where: "sat-1/path uu"}
+  - {rule: "path equality", where: "sat-1/path uu"}

@@ -1,0 +1,6 @@
+# The only improper-integral slot is replaced and no free-response part covers the topic.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=21].strand", value: u6-sum-limit}
+expect:
+  - {rule: "required strand group", where: "bc-1 group improper integrals"}

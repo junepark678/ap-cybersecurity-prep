@@ -1,0 +1,7 @@
+base: sat-1
+description: "m2-upper keeps calculator state on entry."
+edits:
+  - {op: replace, path: "/modules/5/tools/calculator/onEnter", value: keep}
+expect:
+  - {rule: "module tools", where: sat-1/m2-upper}
+  - {rule: "alternative match", where: sat-1/m2-upper}

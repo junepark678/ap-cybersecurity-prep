@@ -1,0 +1,7 @@
+# An active question projected with a polar-plot requirement.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-b-q01].calculator.ops", value: [polar-plot]}
+expect:
+  - {rule: "slot match (calculator ops)", where: "bc-1-mcq-b-q01"}

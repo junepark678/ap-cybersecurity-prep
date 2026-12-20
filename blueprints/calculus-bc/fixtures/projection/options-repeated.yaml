@@ -1,0 +1,7 @@
+# Two options with the same text.
+base: projection
+commands: [keys]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].options[1].text", value: Synthetic option A}
+expect:
+  - {rule: "options", where: "bc-1-mcq-a-q01"}

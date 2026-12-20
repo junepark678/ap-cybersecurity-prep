@@ -1,0 +1,1 @@
+(function(r){r["cyber/1/fx-paper4/answers/m3"]=JSON.parse("{\"exam_hash\":\"a14ab426444d7f4a7e52a53798ee80e3d13b0e09d8b7c2d34b5ebfd805c851ef\",\"exam_id\":\"cyber/1/fx-paper4\",\"format\":1,\"kind\":\"answers\",\"payload\":{\"items\":{\"fx-paper4-m3-q01\":{\"key\":\"0.125\"}}},\"schema_version\":2}");})(self.APCY_DATA=self.APCY_DATA||{});

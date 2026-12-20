@@ -1,0 +1,6 @@
+base: sat-1
+description: "r1 allows a switchable calculator."
+edits:
+  - {op: replace, path: "/modules/0/tools/calculator/mode", value: switchable}
+expect:
+  - {rule: "module tools", where: sat-1/r1}

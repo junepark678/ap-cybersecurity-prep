@@ -1,0 +1,7 @@
+# Three options are not the four of a choice item.
+base: projection
+commands: [conform, keys]
+edits:
+  - {op: delete, path: "items[id=bc-1-mcq-a-q01].options[3]"}
+expect:
+  - {rule: "options", where: "bc-1-mcq-a-q01"}
