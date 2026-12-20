@@ -303,6 +303,26 @@ test.describe('option eliminator at the 1909×951 shell reference viewport', () 
     await checkRequirement('UI-ELM-05', () => expect(page.getByRole('radio', { checked: true })).toHaveCount(1));
   });
 
+  test('a double click that selects words in a struck choice leaves it struck and the answer as it was, after a reload too', async ({ page, appUrl }) => {
+    const v = await openQuestion(page, appUrl);
+    await v.toggle.click();
+    await v.control('B').click();
+    await v.choice('C').click();
+    await savedQuestion(page, 1).toMatchObject({ selected: 'C', eliminated: ['B'] });
+    // The first click would restore and select B (DEC-35); the second selects a word, so B is struck again and C chosen.
+    await v.run('B').dblclick();
+    expect(await page.evaluate(() => !document.getSelection()!.isCollapsed), 'the double click selects a word').toBe(true);
+    await expect(v.choice('C')).toHaveAttribute('aria-checked', 'true');
+    await expect(v.choice('B')).toHaveClass(/Choice--eliminated/);
+    await expect(v.strike('B')).toHaveCount(1);
+    await page.reload();
+    await resumeFromHome(page, ID);
+    await expect(v.pane).toBeVisible();
+    expect((await storedRecord(page, ID))!.attempt!.questions[1], 'saved').toMatchObject({ selected: 'C', eliminated: ['B'] });
+    await expect(v.choice('B')).toHaveClass(/Choice--eliminated/);
+    await expect(v.choice('C')).toHaveAttribute('aria-checked', 'true');
+  });
+
   test('eliminating the selected choice clears the answer; striking another choice leaves it', {
     tag: ['@DEC-35', '@UI-CHOICE-10', '@UI-ELM-04', '@UI-ELM-05', '@UI-CHOICE-09'],
   }, async ({ page, appUrl, shot }) => {

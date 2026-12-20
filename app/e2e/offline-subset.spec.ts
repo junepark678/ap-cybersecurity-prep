@@ -251,5 +251,25 @@ test.describe('offline subset', () => {
       expect(loaded.filter(status => status === 'loaded')).toHaveLength(declared);
       expect(await violations(), 'the gallery raised no policy violation').toEqual([]);
     }
+    // The formula lab (#342, ADR 0005; development builds only): its formulas are MathML laid out in the vendored math
+    // face, loaded beside the page, with the exam's data scripts read by relative path in this serving mode too.
+    if (existsSync(join(distDir(), 'gallery-math.html'))) {
+      await page.goto(new URL('gallery-math.html', page.url()).href);
+      await expect(page.locator('main.MathLab')).toHaveAttribute('data-ready', 'true');
+      await page.evaluate(() => document.fonts.ready);
+      const screen = page.locator('#screen');
+      expect(await screen.locator('math').count()).toBeGreaterThan(0);
+      await expect(screen.locator('.Math__fallback'), 'no formula falls back to linear text').toHaveCount(0);
+      expect(await screen.locator('math').first().evaluate(math => getComputedStyle(math).fontFamily)).toMatch(/^"?Noto Sans Math"?,/);
+      expect(await page.evaluate(() => Array.from(document.fonts).filter(face => face.family.replace(/^"|"$/g, '') === 'Noto Sans Math')
+        .map(face => face.status)), 'the math face loaded').toEqual(['loaded']);
+      expect(await screen.locator('mfrac').first().evaluate(fraction => {
+        const [numerator, denominator] = Array.from(fraction.children);
+        return numerator.getBoundingClientRect().bottom <= denominator.getBoundingClientRect().top + 1;
+      }), 'a fraction is stacked, so MathML is laid out').toBe(true);
+      expect(fontRequests.every(url => url.startsWith(`${base}fonts/`))).toBe(true);
+      expect(requested.filter(url => /\.woff2(\?|$)/i.test(url)).every(url => url.startsWith(base)), 'the lab\'s faces load from beside it').toBe(true);
+      expect(await violations(), 'the formula lab raised no policy violation').toEqual([]);
+    }
   });
 });
