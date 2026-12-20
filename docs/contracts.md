@@ -665,9 +665,25 @@ To expose compiled plans in the browser shell, the catalogue script may register
 `APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,
 and `manifestHash`. Use the tuple identity for `id`, an app-relative directory under
 `exams/`, `plan_hash` for `hash`, and `manifest_hash` for `manifestHash`. The shell
-opens plans with their own start and resume controls. During a sitting, only route
-transactions are saved durably. The full versioned snapshot and portable formats
-belong to #340.
+opens plans with their own start and resume controls. Each sitting has a v2 snapshot
+under `apcy:v2:attempt:<id>` with its exact tuple identity and plan hash. A pending route's
+lock and responses are saved in that snapshot before the route keys load. The decision is
+saved there before opening branch questions. Claims and saves share a cross-window lock,
+using IndexedDB transactions on browsers without Web Locks. The saved record carries
+its creation order for Resume numbering. During unload, the current owner can also
+save its clock high-water mark under `apcy:v2:clock:<id>:<owner>` so the next claim can
+reconcile it even if the page closes before the full snapshot write completes.
+Version 2 `apcy-attempt` JSON files contain
+the snapshot and the same identity and hash. Import requires an unused attempt ID and
+the exact installed form. The v2 importer checks the 2 MiB file limit before reading.
+V2 snapshots allow at most 24 levels below the root and 60,000 JSON values, including
+array entries and object member values. Strings and object keys are capped at 64,000
+UTF-16 code units each. Numeric responses use the same limit and typed responses
+allow 20,000 UTF-16 code units. The limits include opaque calculator and annotation
+data. Imports and edits reserve room within the value and 2 MiB portable file
+budgets for the remaining plan's item records, locks, route decisions, and phase
+and clock metadata.
+The legacy snapshots, storage keys and exports stay at v1.
 
 ## Review ledger
 

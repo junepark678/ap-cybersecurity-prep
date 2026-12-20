@@ -30,7 +30,7 @@ export type ImportError = 'attemptInvalid' | 'attemptVersion' | 'attemptUnknownE
   'attemptRevision' | 'attemptLocked' | 'attemptConflict' | 'attemptInUse' | 'attemptConfirm';
 export const refused = (message: ImportError) => ({ ok: false, message } as const);
 
-function fields(value: unknown, names: string[]) {
+export function fields(value: unknown, names: string[]) {
   return !!value && typeof value === 'object' && !Array.isArray(value) &&
     Object.keys(value).length === names.length && names.every(name => Object.prototype.hasOwnProperty.call(value, name));
 }
