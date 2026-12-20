@@ -35,12 +35,15 @@ describe('the plan lab\'s forms', () => {
     expect(breakdown.tables.find(table => table.id === 'subjects')!.total).toEqual({ correct: 1, total: 9 });
   });
 
-  it('scores fx-paper4 by weighted rubric: the numeric key as typed, the rubric withheld until judged', () => {
+  it('scores fx-paper4 by weighted rubric: the numeric key by the shared grader, the rubric withheld until judged', () => {
     const paper = form('fx-paper4');
-    const work = { ...emptyWork(paper.subject), numeric: { 'fx-paper4-m3-q01': ' 0.125 ' } };
+    const work = { ...emptyWork(paper.subject), numeric: { 'fx-paper4-m3-q01': '1/8' } };
     const open = planBreakdown(labScoreInput(paper, work, false));
     expect(open.cards.map(card => [card.id, card.figure.text, card.figure.pending])).toEqual([
       ['keyed', '1/1 correct', false], ['rubric', '0/2 criteria scored', true]]);
+    // The response is graded as typed: spaces make it an entry the field rejects, so it is not correct.
+    const spaced = planBreakdown(labScoreInput(paper, { ...work, numeric: { 'fx-paper4-m3-q01': ' 0.125 ' } }, false));
+    expect(spaced.cards[0].figure.text).toBe('0/1 correct');
     // m4's paper item has no rubric, so the judged criteria give a named subtotal and the total stays withheld (R6).
     const judged = planBreakdown(labScoreInput(paper, work, true));
     expect(judged.cards[1].figure).toMatchObject({ name: 'rubric-subtotal', pending: true, text: t('summaryRubricSubtotal', { points: 3, total: 3 }) });

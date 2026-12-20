@@ -91,20 +91,23 @@ describe('compiled classic-script versioned packages', () => {
     return { entry, environment, loader: createVersionedDataLoader(scriptSource(environment)) };
   }
 
-  it('rejects malformed listed keys with ECMAScript whitespace', async () => {
-    const cases: { character: string; whitespace: boolean }[] =
+  it('rejects numeric keys that are not exact values, white space of every kind included (#372)', async () => {
+    const cases: { character: string }[] =
       JSON.parse(readFileSync(join(repoRoot, 'tests/fixtures/plans/route-key-whitespace.json'), 'utf8'));
-    for (const { character, whitespace } of cases) {
-      for (const form of [character, `${character}1/2`, `1/2${character}`]) {
-        const { loader, entry } = fixture('fx-sat-routing', (file, envelope) => {
-          if (file === 'route-keys/m1.js') envelope.payload.keys['fx-sat-routing-m1-q01'] = [form];
-        });
-        const exam = await loader.open(entry);
-        // The fixture digest still covers the original bytes. Valid forms reach the digest check.
-        await expect(exam.routeKeys('m1')).rejects.toMatchObject({
-          code: whitespace ? 'route.keys-mismatch' : 'asset.hash'
-        });
-      }
+    const rejected = [
+      ...cases.flatMap(({ character }) => [character, `${character}1/2`, `1/2${character}`]),
+      '5.', '1/0', '1.5/2', '1 1/2', '+1', '1,000', '50%', '$5', '\u0663', '100000', '-100000'
+    ];
+    const accepted = ['.5', '2/4', '-12.34', '2/3', '4.37682', '99999.99', '-99999', '0', '007'];
+    for (const [forms, valid] of [...rejected.map(form => [[form], false] as const), [accepted, true] as const]) {
+      const { loader, entry } = fixture('fx-sat-routing', (file, envelope) => {
+        if (file === 'route-keys/m1.js') envelope.payload.keys['fx-sat-routing-m1-q01'] = [...forms];
+      });
+      const exam = await loader.open(entry);
+      // The fixture digest still covers the original bytes. Valid keys reach the digest check.
+      await expect(exam.routeKeys('m1'), JSON.stringify(forms)).rejects.toMatchObject({
+        code: valid ? 'asset.hash' : 'route.keys-mismatch'
+      });
     }
   });
 

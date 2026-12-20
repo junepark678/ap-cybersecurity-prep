@@ -26,7 +26,8 @@ import {
  * the profile's provider (#341). It stands in for a framed plan sitting: the plan session's own screen
  * (src/screens/plan, #339) does not draw through these components yet.
  *
- * `?form=fx-paper4` (default) or `fx-branch` picks the form; `?view=results` shows the breakdown, and `&judged=1`
+ * `?form=fx-paper4` (default), `fx-branch` or `fx-sat-routing` (student-produced responses, #372) picks the form;
+ * `?view=results` shows the breakdown, and `&judged=1`
  * judges every rubric criterion as earned. Work is kept per form in local storage, so leaving and reopening a form,
  * or opening the other, changes nothing. Movement, the review page and read-only access follow #339's `modulePolicy`:
  * a part with review "none" has no review page, "all" lists the included prompts too, and an included prompt opens to
