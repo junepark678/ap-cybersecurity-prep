@@ -74,3 +74,22 @@ WebKitGTK links to Flite, the Carnegie Mellon speech synthesis library,
 distributed under BSD-4-Clause.
 
 This product includes software developed by Carnegie Mellon University.
+
+## AppImage runtime
+
+The AppImage starts from a pinned type-2 runtime, which links these
+components statically. Its policy is
+[runtime-policy.json](app/scripts/desktop-alpine/runtime-policy.json) in the
+repository. Inside the AppImage, the notices are in
+`usr/share/doc/practice-exam/appimage-runtime/`, with the same policy as
+`usr/share/doc/practice-exam/appimage-runtime/components.json`.
+
+| Component | Version | Licence |
+| --- | --- | --- |
+| `runtime` | fedfad5 | MIT |
+| `musl libc` | 1.2.5 | MIT |
+| `libfuse` | 3.15.0 | LGPL-2.1-or-later |
+| `squashfuse` | 0.5.2 | BSD-2-Clause |
+| `libzstd` | 1.5.6 | BSD-3-Clause |
+| `zlib` | 1.3.2 | Zlib |
+| `mimalloc` | 2.1.7 | MIT |

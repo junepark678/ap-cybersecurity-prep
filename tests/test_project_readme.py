@@ -108,6 +108,7 @@ def test_limitations_and_platform_help():
     text = " ".join(README.read_text(encoding="utf-8").split())
     limitations = text.split("## Limitations ")[1].split(" ## ")[0]
     for phrase in (
+        "runs only on Linux x86-64",
         "small published sample",
         "assumptions (R6)",
         "Unit weights",
