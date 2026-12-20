@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/versioned-route-keys.schema.json",
+  "type": "object",
+  "required": [
+    "rule",
+    "keys"
+  ],
+  "properties": {
+    "rule": {
+      "$ref": "versioned-plan.schema.json#/$defs/rule"
+    },
+    "keys": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

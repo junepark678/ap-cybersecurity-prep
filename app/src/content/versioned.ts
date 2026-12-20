@@ -1,0 +1,311 @@
+import { EXAM_PROFILES } from './generated/profiles';
+import {
+  validateVersionedAnswersShape, validateVersionedManifestShape, validateVersionedPlanShape,
+  validateVersionedQuestionsShape, validateVersionedRouteKeysShape
+} from './generated/validators';
+import type { VersionedQuestions } from './generated/versioned-questions';
+import type { VersionedManifest } from './generated/versioned-manifest';
+import { ENVELOPE_FORMAT, scriptSource, type ExamDataSource } from './loader';
+
+export interface VersionedProblem { code: string; path: string }
+
+type Plan = VersionedManifest['plan'];
+type Profile = VersionedManifest['profile'];
+type Item = Plan['modules'][number]['items'][number];
+type Route = Extract<Plan['slots'][number], { type: 'route' }>;
+type AssetKind = keyof VersionedManifest['asset_hashes'];
+
+function isScorable(item: Item): boolean {
+  return (item.kind === 'choice' || item.kind === 'numeric') && !item.pretest;
+}
+
+function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
+  const problems: VersionedProblem[] = [];
+  const report = (code: string, path: string) => { problems.push({ code, path }); };
+  const modules = new Map(plan.modules.map(module => [module.id, module]));
+  if (modules.size !== plan.modules.length) report('module.duplicate-id', 'modules');
+  if (/^exam-[0-9]+$/.test(plan.form)) report('form.reserved', 'form');
+  if (plan.modules.reduce((count, module) => count + module.items.length, 0) > profile.max_form_items)
+    report('profile.form-size', 'modules');
+
+  const positions = new Map<string, number>();
+  const alternatives = new Set<string>();
+  for (const [index, slot] of plan.slots.entries()) {
+    const ids = slot.type === 'module' ? [slot.module] : slot.type === 'route' ? [slot.lower, slot.upper] : [];
+    if (slot.type === 'route') {
+      alternatives.add(slot.lower);
+      alternatives.add(slot.upper);
+    }
+    for (const id of ids) {
+      if (!modules.has(id)) report('module.unknown', `slots[${index}]`);
+      if (positions.has(id)) report('module.duplicate', `modules.${id}`);
+      positions.set(id, index);
+    }
+  }
+
+  const seenItems = new Set<string>();
+  for (const module of plan.modules) {
+    const path = `modules.${module.id}`;
+    const position = positions.get(module.id);
+    if (position === undefined) report('module.orphan', path);
+    for (const included of module.includes) {
+      const target = positions.get(included);
+      if (!modules.has(included) || alternatives.has(included) || target === undefined || position === undefined || target >= position)
+        report('module.includes', `${path}.includes`);
+    }
+    const { calculator, reference } = module.tools;
+    if (!profile.policies.review.includes(module.review)) report('profile.policy', `${path}.review`);
+    if (!profile.policies.calculator.includes(calculator.mode)) report('profile.policy', `${path}.calculator`);
+    if (!profile.policies.onEnter.includes(calculator.onEnter)) report('profile.policy', `${path}.onEnter`);
+    if (!profile.policies.reference.includes(reference)) report('profile.policy', `${path}.reference`);
+
+    const expectedId = new RegExp(`^${plan.form}-${module.id}-q[0-9]{2,3}$`);
+    for (const item of module.items) {
+      const itemPath = `${path}.items.${item.id}`;
+      if (!expectedId.test(item.id)) report('item.id', itemPath);
+      if (seenItems.has(item.id)) report('item.duplicate', itemPath);
+      if (item.subject !== undefined && !profile.subjects.includes(item.subject))
+        report('profile.subject', itemPath);
+      seenItems.add(item.id);
+    }
+  }
+
+  for (const [index, slot] of plan.slots.entries()) {
+    if (slot.type !== 'route') continue;
+    const path = `slots[${index}]`;
+    const previous = plan.slots[index - 1];
+    if (!previous || previous.type !== 'module' || previous.module !== slot.source)
+      report('route.adjacency', `${path}.source`);
+    const source = modules.get(slot.source);
+    if (!source) report('module.unknown', `${path}.source`);
+    else {
+      if (source.items.some(item => item.kind === 'typed' || item.kind === 'paper'))
+        report('route.source-kind', `modules.${source.id}.items`);
+      if (slot.rule.threshold < 1 || slot.rule.threshold > source.items.filter(isScorable).length)
+        report('route.threshold', `${path}.rule.threshold`);
+    }
+    const lower = modules.get(slot.lower);
+    const upper = modules.get(slot.upper);
+    if (lower && upper && (
+      lower.minutes !== upper.minutes || lower.items.length !== upper.items.length ||
+      lower.tools.calculator.mode !== upper.tools.calculator.mode ||
+      lower.tools.calculator.onEnter !== upper.tools.calculator.onEnter ||
+      lower.tools.reference !== upper.tools.reference
+    )) report('route.alternatives', path);
+  }
+  return problems;
+}
+
+function checkDiagrams(item: VersionedQuestions['items'][number], itemPath: string): VersionedProblem[] {
+  const problems: VersionedProblem[] = [];
+  for (const [index, block] of item.stem.entries()) {
+    if (block.type !== 'diagram') continue;
+    const path = `${itemPath}.stem[${index}].data`;
+    const { nodes, edges } = block.data;
+    const nodeIds = new Set(nodes.map(node => node.id));
+    if (nodeIds.size !== nodes.length)
+      problems.push({ code: 'diagram.duplicate-node', path: `${path}.nodes` });
+    for (const [edgeIndex, edge] of edges.entries()) {
+      for (const endpoint of ['from', 'to'] as const) {
+        if (!nodeIds.has(edge[endpoint]))
+          problems.push({ code: 'diagram.unknown-node', path: `${path}.edges[${edgeIndex}].${endpoint}` });
+      }
+    }
+  }
+  return problems;
+}
+
+/** Validate an authoring plan with the same semantic rules used for compiled metadata. */
+export function checkVersionedPlan(value: unknown): VersionedProblem[] {
+  if (!validateVersionedPlanShape(value)) {
+    return (validateVersionedPlanShape.errors ?? []).map(error => ({
+      code: 'schema.invalid',
+      path: error.instancePath.replace(/\/(\d+)/g, '[$1]').replace(/\//g, '.') || '$'
+    }));
+  }
+  const profile = knownProfile(value.profile);
+  if (!profile) return [{ code: 'profile.invalid', path: 'profile' }];
+  const problems = checkPlanSemantics(value, profile);
+  for (const module of value.modules) for (const item of module.items) {
+    const path = `modules.${module.id}.items.${item.id}`;
+    if (item.kind === 'choice' && item.options?.length !== profile.option_count)
+      problems.push({ code: 'profile.option-count', path });
+    problems.push(...checkDiagrams(item, path));
+  }
+  return problems;
+}
+
+function knownProfile(id: string): Profile | undefined {
+  if (Object.prototype.hasOwnProperty.call(EXAM_PROFILES, id)) return EXAM_PROFILES[id];
+}
+
+// Contract objects have ASCII member names, including the schema-checked module and item IDs.
+// Serialize members directly so ECMAScript's ordering of integer-like names cannot affect the hash.
+function canonical(value: unknown): string {
+  if (typeof value === 'string') return JSON.stringify(value.normalize('NFC'));
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value !== null && typeof value === 'object') {
+    const normalized = new Map(Object.entries(value).map(([key, item]) => [key.normalize('NFC'), item]));
+    return `{${[...normalized.keys()].sort().map(key => `${JSON.stringify(key)}:${canonical(normalized.get(key))}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+async function digest(value: unknown): Promise<string> {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical(value)));
+  return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function sameMembers(record: object, expected: Iterable<string>): boolean {
+  const names = new Set(expected);
+  const keys = Object.keys(record);
+  return keys.length === names.size && keys.every(key => names.has(key));
+}
+
+function validKey(item: Item, key: string, optionCount: number): boolean {
+  return item.kind === 'choice'
+    ? key.length === 1 && key >= 'A' && key.charCodeAt(0) < 65 + optionCount
+    : /[^ \t\n\r\f\v]/.test(key);
+}
+
+export class VersionedDataError extends Error {
+  constructor(readonly code: string, readonly path: string) {
+    super(`${code}: ${path}`);
+    this.name = 'VersionedDataError';
+  }
+}
+
+export interface VersionedCatalogueEntry {
+  /** Catalogue identity in program/edition/form order. */
+  id: string;
+  /** Directory containing plan.js and the three asset directories. */
+  directory: string;
+  /** Semantic hash of the complete package, including assets that may never be requested. */
+  hash: string;
+  /** Pins the metadata and per-file digests for lazy verification. */
+  manifestHash: string;
+}
+
+/** Open metadata first, then load a single module asset at the engine's request. */
+export function createVersionedDataLoader(source: ExamDataSource = scriptSource()) {
+  const lanes = new Map<string, Promise<unknown>>();
+
+  function read(entry: VersionedCatalogueEntry, kind: 'plan' | AssetKind, mid?: string): Promise<unknown> {
+    const file = mid === undefined ? kind : `${kind}/${mid}`;
+    const key = `${entry.id}/${file}`;
+    const path = `${entry.directory}/${file}.js`;
+    const load = (lanes.get(key) ?? Promise.resolve()).then(async () => {
+      try {
+        const raw = await source.load(path, key);
+        if (raw === null || typeof raw !== 'object' || Array.isArray(raw))
+          throw new VersionedDataError('envelope.shape', file);
+        const envelope = raw as Record<string, unknown>;
+        if (envelope.format !== ENVELOPE_FORMAT || envelope.schema_version !== 2 ||
+            envelope.exam_id !== entry.id || envelope.kind !== kind)
+          throw new VersionedDataError('envelope.mismatch', file);
+        if (envelope.exam_hash !== entry.hash) throw new VersionedDataError('hash.mismatch', file);
+        return envelope.payload;
+      } finally {
+        source.forget(key);
+      }
+    });
+    const tail = load.then(() => undefined, () => undefined);
+    lanes.set(key, tail);
+    void tail.then(() => { if (lanes.get(key) === tail) lanes.delete(key); });
+    return load;
+  }
+
+  return {
+    async open(request: VersionedCatalogueEntry) {
+      const entry = { ...request };
+      const manifest = await read(entry, 'plan');
+      if (!validateVersionedManifestShape(manifest)) throw new VersionedDataError('schema.invalid', 'plan');
+      const { manifest_hash, ...manifestBody } = manifest;
+      const { plan, profile, plan_hash, asset_hashes } = manifestBody;
+      if (plan_hash !== entry.hash || manifest_hash !== entry.manifestHash || await digest(manifestBody) !== manifest_hash)
+        throw new VersionedDataError('hash.mismatch', 'plan');
+      if (`${plan.program}/${plan.edition}/${plan.form}` !== entry.id)
+        throw new VersionedDataError('identity.mismatch', 'plan');
+      const expectedProfile = knownProfile(plan.profile);
+      if (!expectedProfile || canonical(profile) !== canonical(expectedProfile))
+        throw new VersionedDataError('profile.invalid', 'profile');
+      const [problem] = checkPlanSemantics(plan, profile);
+      if (problem) throw new VersionedDataError(problem.code, problem.path);
+      const modules = new Map(plan.modules.map(module => [module.id, module]));
+      const routes = new Map(plan.slots.filter((slot): slot is Route => slot.type === 'route').map(route => [route.source, route]));
+      if (!sameMembers(asset_hashes.questions, modules.keys()) || !sameMembers(asset_hashes.answers, modules.keys()) ||
+          !sameMembers(asset_hashes['route-keys'], routes.keys()))
+        throw new VersionedDataError('asset.inventory', 'plan');
+
+      function moduleFor(mid: string) {
+        const module = modules.get(mid);
+        if (!module) throw new VersionedDataError('module.unknown', mid);
+        return module;
+      }
+
+      async function verifyAsset(kind: AssetKind, mid: string, value: unknown) {
+        if (await digest(value) !== asset_hashes[kind][mid])
+          throw new VersionedDataError('asset.hash', `${kind}/${mid}`);
+      }
+
+      return {
+        manifest: structuredClone(manifest),
+        async questions(mid: string) {
+          const module = moduleFor(mid);
+          const value = await read(entry, 'questions', mid);
+          if (!validateVersionedQuestionsShape(value)) throw new VersionedDataError('schema.invalid', `questions/${mid}`);
+          const summaries = value.items.map(({ id, kind, pretest, subject }) => ({
+            id, kind, ...(pretest === undefined ? {} : { pretest }), ...(subject === undefined ? {} : { subject })
+          }));
+          if (canonical(summaries) !== canonical(module.items) ||
+              value.items.some(item => item.kind === 'choice' && item.options?.length !== profile.option_count))
+            throw new VersionedDataError('questions.mismatch', mid);
+          for (const item of value.items) {
+            const [problem] = checkDiagrams(item, `modules.${mid}.items.${item.id}`);
+            if (problem) throw new VersionedDataError(problem.code, problem.path);
+          }
+          await verifyAsset('questions', mid, value);
+          return value;
+        },
+        async answers(mid: string) {
+          const module = moduleFor(mid);
+          const value = await read(entry, 'answers', mid);
+          if (!validateVersionedAnswersShape(value)) throw new VersionedDataError('schema.invalid', `answers/${mid}`);
+          const items = new Map(module.items.map(item => [item.id, item]));
+          if (Object.keys(value.items).some(id => !items.has(id))) throw new VersionedDataError('keys.mismatch', mid);
+          for (const item of module.items) {
+            const answer = value.items[item.id];
+            const criteria = answer?.scoring?.criteria ?? [];
+            if (new Set(criteria.map(criterion => criterion.id)).size !== criteria.length)
+              throw new VersionedDataError('rubric.duplicate-criterion', `keys.${mid}.${item.id}`);
+            const key = answer?.key;
+            if (isScorable(item) ? key === undefined || !validKey(item, key, profile.option_count) : key !== undefined)
+              throw new VersionedDataError('keys.mismatch', item.id);
+          }
+          const route = routes.get(mid);
+          if (route) {
+            const keys = Object.fromEntries(Object.entries(value.items).filter(([, answer]) => answer.key !== undefined)
+              .map(([id, answer]) => [id, answer.key]));
+            if (await digest({ rule: route.rule, keys }) !== asset_hashes['route-keys'][mid])
+              throw new VersionedDataError('route.keys-mismatch', mid);
+          }
+          await verifyAsset('answers', mid, value);
+          return value;
+        },
+        async routeKeys(mid: string) {
+          const route = routes.get(mid);
+          if (!route) throw new VersionedDataError('route.unknown', mid);
+          const value = await read(entry, 'route-keys', mid);
+          if (!validateVersionedRouteKeysShape(value)) throw new VersionedDataError('schema.invalid', `route-keys/${mid}`);
+          const scored = moduleFor(mid).items.filter(isScorable);
+          if (canonical(route.rule) !== canonical(value.rule) ||
+              !sameMembers(value.keys, scored.map(item => item.id)) ||
+              scored.some(item => !validKey(item, value.keys[item.id], profile.option_count)))
+            throw new VersionedDataError('route.keys-mismatch', mid);
+          await verifyAsset('route-keys', mid, value);
+          return value;
+        }
+      };
+    }
+  };
+}

@@ -1,0 +1,12 @@
+{
+  "fx-branch-r1-q01": {
+    "key": "A",
+    "rationale": "Synthetic explanation for the first scored item."
+  },
+  "fx-branch-r1-q02": {
+    "key": "B"
+  },
+  "fx-branch-r1-q03": {
+    "key": "B"
+  }
+}

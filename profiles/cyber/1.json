@@ -1,0 +1,30 @@
+{
+  "id": "cyber/1",
+  "option_count": 4,
+  "max_form_items": 200,
+  "subjects": [
+    "synthetic"
+  ],
+  "scoring": "cyber-70-30",
+  "policies": {
+    "review": [
+      "none",
+      "module",
+      "all"
+    ],
+    "calculator": [
+      "off",
+      "scientific",
+      "graphing",
+      "switchable"
+    ],
+    "onEnter": [
+      "keep",
+      "clear"
+    ],
+    "reference": [
+      false,
+      true
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fixture-branch/1",
+  "option_count": 4,
+  "max_form_items": 200,
+  "subjects": [
+    "synthetic"
+  ],
+  "scoring": "raw-tallies",
+  "policies": {
+    "review": [
+      "none",
+      "module",
+      "all"
+    ],
+    "calculator": [
+      "off",
+      "scientific",
+      "graphing",
+      "switchable"
+    ],
+    "onEnter": [
+      "keep",
+      "clear"
+    ],
+    "reference": [
+      false
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "fx-paper4-m1-q01": {
+    "rationale": "A complete diagram labels both endpoints.",
+    "scoring": {
+      "points": 2,
+      "criteria": [
+        {
+          "id": "endpoints",
+          "text": "Labels both endpoints.",
+          "points": 2
+        }
+      ]
+    }
+  }
+}

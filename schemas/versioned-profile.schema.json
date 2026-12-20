@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/versioned-profile.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "option_count",
+    "max_form_items",
+    "subjects",
+    "scoring",
+    "policies"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "versioned-plan.schema.json#/properties/profile"
+    },
+    "option_count": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 26
+    },
+    "max_form_items": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "scoring": {
+      "enum": [
+        "cyber-70-30",
+        "raw-tallies",
+        "weighted-rubric"
+      ]
+    },
+    "policies": {
+      "type": "object",
+      "required": [
+        "review",
+        "calculator",
+        "onEnter",
+        "reference"
+      ],
+      "properties": {
+        "review": {
+          "type": "array",
+          "items": {
+            "$ref": "versioned-plan.schema.json#/$defs/module/properties/review"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "calculator": {
+          "type": "array",
+          "items": {
+            "$ref": "versioned-plan.schema.json#/$defs/module/properties/tools/properties/calculator/properties/mode"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "onEnter": {
+          "type": "array",
+          "items": {
+            "$ref": "versioned-plan.schema.json#/$defs/module/properties/tools/properties/calculator/properties/onEnter"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "reference": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

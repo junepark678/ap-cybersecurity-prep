@@ -1,0 +1,497 @@
+{
+  "schema_version": 2,
+  "program": "cyber",
+  "edition": "1",
+  "form": "fx-branch",
+  "profile": "fixture-branch/1",
+  "title": "Synthetic Branching Plan",
+  "slots": [
+    {
+      "type": "module",
+      "module": "r1"
+    },
+    {
+      "type": "route",
+      "source": "r1",
+      "lower": "r2-lower",
+      "upper": "r2-upper",
+      "rule": {
+        "kind": "min-correct",
+        "v": 1,
+        "threshold": 4
+      }
+    },
+    {
+      "type": "break",
+      "minutes": 5,
+      "skippable": true
+    },
+    {
+      "type": "module",
+      "module": "m1"
+    },
+    {
+      "type": "route",
+      "source": "m1",
+      "lower": "m2-lower",
+      "upper": "m2-upper",
+      "rule": {
+        "kind": "min-correct",
+        "v": 1,
+        "threshold": 2
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "r1",
+      "minutes": 12,
+      "directions": [
+        "Read each prompt carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-branch-r1-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 1."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-r1-q02",
+          "kind": "choice",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 2."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-r1-q03",
+          "kind": "choice",
+          "number": 3,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 3."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-r1-q04",
+          "kind": "choice",
+          "number": 4,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 4."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": true,
+          "subject": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "r2-lower",
+      "minutes": 10,
+      "directions": [
+        "Read each prompt carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-branch-r2-lower-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 1."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-r2-lower-q02",
+          "kind": "choice",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 2."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-r2-lower-q03",
+          "kind": "choice",
+          "number": 3,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 3."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": true,
+          "subject": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "r2-upper",
+      "minutes": 10,
+      "directions": [
+        "Read each prompt carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-branch-r2-upper-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 1."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-r2-upper-q02",
+          "kind": "choice",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 2."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-r2-upper-q03",
+          "kind": "choice",
+          "number": 3,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 3."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": true,
+          "subject": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "minutes": 8,
+      "directions": [
+        "Read each prompt carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-branch-m1-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 1."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-m1-q02",
+          "kind": "choice",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Choose the synthetic response for item 2."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-m1-q03",
+          "kind": "choice",
+          "number": 3,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Choose the synthetic response for item 3."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-m1-q04",
+          "kind": "choice",
+          "number": 4,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 2."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": true,
+          "subject": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "m2-lower",
+      "minutes": 6,
+      "directions": [
+        "Read each prompt carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-branch-m2-lower-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 1."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-m2-lower-q02",
+          "kind": "choice",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 2."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": true,
+          "subject": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "m2-upper",
+      "minutes": 6,
+      "directions": [
+        "Read each prompt carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-branch-m2-upper-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 1."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-m2-upper-q02",
+          "kind": "choice",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 2."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": true,
+          "subject": "synthetic"
+        }
+      ]
+    }
+  ]
+}
