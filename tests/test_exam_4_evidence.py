@@ -334,6 +334,10 @@ def firewall(exam):
         assert permitted(edited(rules, inline_text(example))) == set(required), "stale permission"
     for example in repair["no_earn_examples"]:
         assert permitted(edited(rules, inline_text(example))) != set(required), "failed repair"
+    # Credit follows the permitted set, so an equivalent renumbering of rule 110 or 120 earns.
+    kept = [{r[0] for r in edited(rules, inline_text(e))} for e in repair["earn_examples"]]
+    assert any(not {"110", "120"} <= numbers for numbers in kept), "equivalent renumbering"
+    assert "renumbering" in repair["earn_rules"][0]["text"], "equivalent renumbering"
     before = [first_match(rules, pkt)[0] for pkt in packets.values()]
     after = [first_match(fixed, pkt)[0] for pkt in packets.values()]
     assert before == "110 190 120 190 190 130 190 110 190 120".split()
@@ -385,6 +389,7 @@ def test_exam_4_evidence(exam):
             "Keep rule 130",
             "stale permission",
         ),
+        (firewall, "Eii", "earn_examples", 3, "rule 105", "rule 195", "stale permission"),
         (firewall, "Eiii", "prompt", 1, "row 9", "row 7", "unlisted time request"),
     ],
 )

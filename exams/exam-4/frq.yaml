@@ -912,21 +912,23 @@ parts:
     text: 'Rule 130 keeps Allow, source 10.54.20.15, destination 203.0.113.146, Outbound and TCP, and stays between rules 120 and 190. Its port becomes 443 in place of 4443. Rules 110, 120 and 190 are unchanged.'
   earn_rules:
   - id: e-ii-upload-rule
-    text: 'Leaves one upload allow for outbound TCP 443 from 10.54.20.15 to 203.0.113.146, numbered before rule 190, with no permission left for port 4443. Keeps rules 110 and 120 so both UDP services still pass, and keeps the final deny. Accept an in-place port correction to rule 130 or a replacement rule with the same limits.'
+    text: 'Describes a table whose allows ahead of the final deny admit exactly outbound UDP 53 and UDP 123 from 10.54.20.15 to 10.54.0.1 and TCP 443 from 10.54.20.15 to 203.0.113.146, with no permission left for port 4443, and keeps the final deny. Accept an in-place port correction to rule 130 or a replacement upload rule with the same limits, and accept renumbering or replacing rule 110 or 120 with an allow that keeps its fields.'
     points: 1
   no_earn_rules:
   - id: e-ii-open
-    text: 'Leaves the port 4443 permission in rule 130, or widens the source, destination, port or protocol beyond S6 row 7, for example to ALL.'
+    text: 'Leaves the port 4443 permission in rule 130, or widens the source, destination, port or protocol of any allow beyond its service in S6 rows 5 to 7, for example to ALL.'
   - id: e-ii-order
-    text: 'Numbers the upload allow after rule 190, removes or alters rule 110 or 120, or omits the rule number or fields of the upload allow.'
+    text: 'Numbers a required allow after rule 190, removes or alters rule 110 or 120 without an allow ahead of the deny that keeps its fields, or omits the rule number or fields of an added or altered rule.'
   earn_examples:
   - 'Rule 130 should read: Allow, 10.54.20.15, 203.0.113.146, Outbound, 443, TCP. Rules 110, 120 and 190 stay as printed.'
   - 'Remove rule 130. Add rule 140 that allows outbound TCP 443 from 10.54.20.15 to 203.0.113.146.'
+  - 'Remove rule 110. Add rule 105 that allows outbound UDP 53 from 10.54.20.15 to 10.54.0.1. Rule 130 should read: Allow, 10.54.20.15, 203.0.113.146, Outbound, 443, TCP.'
   no_earn_examples:
   - 'Add rule 140 that allows outbound TCP 443 from 10.54.20.15 to 203.0.113.146. Rule 130 stays.'
   - 'Rewrite rule 130 to allow outbound TCP on ALL ports from 10.54.20.15 to 203.0.113.146.'
   - 'Remove rule 130 and add rule 200 that allows outbound TCP 443 from 10.54.20.15 to 203.0.113.146.'
-  notes: 'Judge the resulting table independently of E(i). Rules run in ascending number, so any new rule numbered below 190 sits ahead of the final deny. The closing paragraph of S6 limits each service to its source, destination, protocol and port. An added 443 allow alongside the printed rule 130 still admits port 4443, which S6 does not authorize.'
+  - 'Remove rule 110. Rule 130 should read: Allow, 10.54.20.15, 203.0.113.146, Outbound, 443, TCP.'
+  notes: 'Judge the resulting table independently of E(i). Score the traffic the whole table allows, not which rule numbers survive. Rules the response does not mention stand as printed. Rules run in ascending number, so any new rule numbered below 190 sits ahead of the final deny. The closing paragraph of S6 limits each service to its source, destination, protocol and port. An added 443 allow alongside the printed rule 130 still admits port 4443, which S6 does not authorize.'
   fingerprint:
     task_shape: construct
     concept: approved-destination-service
@@ -940,7 +942,7 @@ parts:
   verb: Explain
   prompt:
   - type: paragraph
-    text: 'The firewall blocked the time request in S5 row 9. Predict whether cairn-kit''s clock can stay synchronized while the S6 rules remain as printed. Then explain whether the rules should be changed to let the traffic in row 9 through.'
+    text: 'The firewall blocked the time request in S5 row 9. Predict whether cairn-kit''s clock can stay synchronized while the S6 rules remain as printed, and support the prediction with an event in S5 or a rule in S6. Then explain whether the rules should be changed to let the traffic in row 9 through.'
   points: 1
   skill: 2.C
   lo:
@@ -963,20 +965,20 @@ parts:
     text: 'The clock can stay synchronized. Rule 120 allows UDP 123 to 10.54.0.1, and S5 rows 3 and 10 show those requests passing. S6 row 6 names 10.54.0.1 as the only time destination, so the request to 10.54.0.2 in row 9 is not an authorized service. Rule 190 is meant to block it, and no allow should be added.'
   earn_rules:
   - id: e-iii-intended-block
-    text: 'Predicts that synchronization continues through 10.54.0.1, supported by S5 row 3 or 10 or by rule 120. Explains that S6 does not authorize time requests to 10.54.0.2, so the block in row 9 is intended and the rules should not admit that traffic.'
+    text: 'Predicts that synchronization continues through 10.54.0.1 and supports the prediction with S5 row 3 or 10 or with rule 120. Explains that S6 does not authorize time requests to 10.54.0.2, so the block in row 9 is intended and the rules should not admit that traffic.'
     points: 1
   no_earn_rules:
   - id: e-iii-outage
     text: 'Predicts that the clock will fail, or recommends an allow for UDP 123 to 10.54.0.2 or to every time server.'
   - id: e-iii-unsupported
-    text: 'Reaches the right conclusions without support: cites no allowed request to 10.54.0.1 or rule 120 for the prediction, or omits that S6 lists only 10.54.0.1 as the time destination.'
+    text: 'Reaches the right conclusions without the requested support: cites neither an allowed request to 10.54.0.1 in S5 nor rule 120 in S6 for the prediction, or omits that S6 lists only 10.54.0.1 as the time destination.'
   earn_examples:
   - 'Yes. S5 row 10 shows UDP 123 to 10.54.0.1 allowed less than a minute later. S6 row 6 lists only 10.54.0.1 for time, so 10.54.0.2 should stay blocked.'
   - 'Time still works through rule 120 to 10.54.0.1. The second server is not one of the three authorized services, so the table should not change. The clock settings could drop 10.54.0.2.'
   no_earn_examples:
   - 'The clock will drift because row 9 was blocked. Add an allow for UDP 123 to 10.54.0.2.'
   - 'The clock is fine and the block can stay, because a firewall is supposed to block traffic.'
-  notes: 'Score E(iii) independently of E(i) and E(ii). A correct upload repair leaves rules 120 and 190 unchanged. Naming rule 190 as the deciding rule is not required. Removing 10.54.0.2 from the clock settings is a sound extra step, not a requirement. A recommendation to admit 10.54.0.2 earns nothing even with a correct prediction. The packet check confirms the printed denial of row 9.'
+  notes: 'Score E(iii) independently of E(i) and E(ii). The prediction concerns the printed table, so rule 120 keeps its printed number here even if the E(ii) response renumbered it. The list of required services alone does not support the prediction, because listing a service does not show that the firewall permits it. Naming rule 190 as the deciding rule is not required. Removing 10.54.0.2 from the clock settings is a sound extra step, not a requirement. A recommendation to admit 10.54.0.2 earns nothing even with a correct prediction. The packet check confirms the printed denial of row 9.'
   fingerprint:
     task_shape: predict
     concept: unlisted-time-server-rejection
