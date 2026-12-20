@@ -499,6 +499,17 @@ and validates metadata at open and each requested asset as it loads. Opening a p
 only `plan.js`. Engine callers select which module to open and when to request route keys and
 answers. The v1 compiler and legacy hash recipe remain unchanged.
 
+A catalogue row may also carry `program`, `program_title`, `edition`, `edition_title` and `number`
+(#341). A row without them reads as program `cyber`, edition `1`, and an `exam-N` id keeps N as its
+number, so the five legacy forms keep their order and names. Two rows may share a number only in
+different programs or editions; the app refuses the catalogue otherwise. Home chooses program, then
+edition, then form, and names a form with its program wherever the catalogue holds more than one.
+The app reads every form through a subject view (`app/src/content/subject.ts`): the legacy lens for
+v1 packages, the plan and resolved profile for v2. Its parts, tools, review grid, directions and score
+breakdown come from that view, never from fixed Cybersecurity counts. Until a plan form can be sat
+(#339, #340), the development build's plan lab (`dist/gallery-plan.html`, never in a release) draws the v2
+fixtures through the same frame, review grid, response placeholders and score providers.
+
 ## Review ledger
 
 `reviews/<exam>/ledger.yaml` records the council's review rounds. `reviews/batch/ledger.yaml` records batch diversity rounds. Both use strict YAML with unique keys. The schemas are `review-ledger.schema.json` and `review-batch-ledger.schema.json`. The [review brief](drafting/review-brief.md) gives the rubric, report format and example entries. Only the exam records feed content hashes. Editing reviews leaves all hashes unchanged.

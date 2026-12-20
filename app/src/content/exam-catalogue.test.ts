@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { CATALOGUE_VERSION, describeCatalogueProblem, readCatalogue } from './exam-catalogue';
+import {
+  catalogueTree, CATALOGUE_VERSION, describeCatalogueProblem, formIdentity, formTitle, qualifiedFormTitle, readCatalogue
+} from './exam-catalogue';
 import { entryFor, readRepoJson } from './test-support';
 
 type Json = Record<string, any>;
@@ -83,5 +85,45 @@ describe('readCatalogue', () => {
   it('returns for any value instead of throwing', () => {
     for (const value of [undefined, 0, NaN, true, () => 1, Symbol('x'), Object.create(null), { exams: [Object.create(null)] }, { schema_version: 1, exams: [{ __proto__: null }] }])
       expect(() => readCatalogue(value)).not.toThrow();
+  });
+});
+
+describe('programs, editions and display numbers (#341)', () => {
+  const second = (change: Json = {}): Json => ({ ...mini, order: 2, program: 'second', program_title: 'Second Program', number: 1, ...change });
+  const two = (): Json => ({ schema_version: CATALOGUE_VERSION, exams: [{ ...full, number: 1 }, second()] });
+
+  it('accepts two programs that each have an exam 1, and keeps the optional fields', () => {
+    const reading = readCatalogue(two());
+    expect(reading.ok).toBe(true);
+    if (!reading.ok) return;
+    expect(reading.exams.map(formIdentity)).toEqual([
+      { program: 'cyber', edition: '1', form: 'fx-full' }, { program: 'second', edition: '1', form: 'fx-mini' }]);
+    expect(reading.exams.map(formTitle)).toEqual(['Practice Exam 1', 'Practice Exam 1']);
+    expect(reading.exams.map(exam => qualifiedFormTitle(exam, reading.exams)))
+      .toEqual(['Cybersecurity: Practice Exam 1', 'Second Program: Practice Exam 1']);
+    expect(catalogueTree(reading.exams).map(program => [program.id, program.title, program.editions.map(edition => edition.exams.map(exam => exam.id))]))
+      .toEqual([['cyber', 'Cybersecurity', [['fx-full']]], ['second', 'Second Program', [['fx-mini']]]]);
+  });
+
+  it('refuses two forms numbered alike in one program and edition, but not across editions', () => {
+    expect(sentence({ ...two(), exams: [{ ...full, number: 1 }, { ...mini, number: 1 }] })).toContain('exams[1].number');
+    const editions = readCatalogue({ ...two(), exams: [{ ...full, number: 1 }, { ...mini, number: 1, edition: '2', edition_title: 'Second edition' }] });
+    expect(editions.ok).toBe(true);
+    if (editions.ok) expect(editions.exams.map(exam => qualifiedFormTitle(exam, editions.exams)))
+      .toEqual(['Cybersecurity, Edition 1: Practice Exam 1', 'Cybersecurity, Second edition: Practice Exam 1']);
+  });
+
+  it('checks each optional field', () => {
+    for (const [change, path] of [
+      [{ program: 'Not Kebab' }, 'program'], [{ edition: 7 }, 'edition'], [{ program_title: ' ' }, 'program_title'],
+      [{ number: 0 }, 'number'], [{ number: 1.5 }, 'number'],
+    ] as const) expect(sentence(withExam(change))).toContain(`exams[0].${path}`);
+  });
+
+  it('keeps the legacy forms\' order and names: an unqualified title in a one-program catalogue', () => {
+    const released = [1, 2, 3, 4, 5].map(number => ({ ...mini, id: `exam-${number}`, order: number }));
+    const reading = readCatalogue({ schema_version: CATALOGUE_VERSION, exams: released });
+    expect(reading.ok && reading.exams.map(exam => qualifiedFormTitle(exam, reading.exams)))
+      .toEqual([1, 2, 3, 4, 5].map(number => `Practice Exam ${number}`));
   });
 });

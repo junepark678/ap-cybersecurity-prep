@@ -1,4 +1,5 @@
-import { isAnswered, partLetters, type EngineState, type QuestionPackage } from '../../engine';
+import { legacySubject, type SubjectItem, type SubjectPart } from '../../content/subject';
+import { isAnswered, type EngineState, type QuestionPackage } from '../../engine';
 import { t, text } from '../../text/catalogue';
 
 /** One numbered cell of the question grid (UI-NAV-07, DEC-42). The states combine freely on one cell. */
@@ -34,34 +35,39 @@ export interface NavigatorModel {
 /** Cells per grid row (UI-NAV-07, DEC-43): ten, in question order, with no set grouping. */
 export const ROW_LENGTH = 10;
 
+/** How a host reads an item's work for the grid: answered by its kind's rule, and marked for review. */
+export interface ItemWork { answered(item: SubjectItem): boolean; marked(item: SubjectItem): boolean }
+
 /**
- * Section II's lettered parts (DEC-59 to DEC-61): one cell per response the engine keeps, in package order. A part
- * counts as answered only when its response holds a non-whitespace character, by the engine's own rule; there are no
- * Section II marks.
+ * The grid of one part from its profile and plan (#341): a cell per item in order, lettered for the legacy typed
+ * section (DEC-60) and numbered otherwise, with marks only where the part has them (DEC-61). The title names the part
+ * by its own label, "Section I Questions" or "Section 2 Questions".
  */
-function partsModel(state: Readonly<EngineState>, questions: QuestionPackage): NavigatorModel | null {
-  const { phase, attempt } = state;
-  if (!attempt || (phase.kind !== 'question' && phase.kind !== 'review') || phase.section !== 'II') return null;
-  const currentIndex = phase.kind === 'question' ? phase.index : null;
-  const cells = partLetters(questions).map((letter, index) =>
-    ({ number: index + 1, letter, index, answered: isAnswered(attempt.responses[letter]), marked: false, current: index === currentIndex }));
-  return { title: t('sectionParts', { section: text.sectionII }), parts: true, cells, currentIndex };
+export function partGrid(part: SubjectPart, work: ItemWork, currentIndex: number | null): NavigatorModel {
+  const parts = part.cells === 'letter';
+  const section = t('sectionTitle', { label: part.label });
+  const cells = part.items.map((item, index) => ({
+    number: item.number, ...(item.letter ? { letter: item.letter } : {}), index,
+    answered: work.answered(item), marked: part.marks && work.marked(item), current: index === currentIndex,
+  }));
+  return { title: t(parts ? 'sectionParts' : 'sectionQuestions', { section }), parts, cells, currentIndex };
 }
 
 /**
  * The grid for the working screens and review page of either section, or null elsewhere. In Section I answered means
- * a choice is selected and a mark counts whatever the answer (DEC-37); Section II lists its parts.
+ * a choice is selected and a mark counts whatever the answer (DEC-37). Section II lists its lettered parts
+ * (DEC-59 to DEC-61): a part counts as answered only when its response holds a non-whitespace character, by the
+ * engine's own rule, and there are no Section II marks.
  */
 export function navigatorModel(state: Readonly<EngineState>, questions: QuestionPackage): NavigatorModel | null {
   const { phase, attempt } = state;
   if (!attempt || (phase.kind !== 'question' && phase.kind !== 'review')) return null;
-  if (phase.section === 'II') return partsModel(state, questions);
   const currentIndex = phase.kind === 'question' ? phase.index : null;
-  const cells = questions.section1.questions.map((question, index) => {
-    const saved = attempt.questions[question.number];
-    return { number: question.number, index, answered: saved?.selected != null, marked: saved?.marked === true, current: index === currentIndex };
-  });
-  return { title: t('sectionQuestions', { section: text.sectionI }), parts: false, cells, currentIndex };
+  const part = legacySubject(questions).parts.get(phase.section)!;
+  return partGrid(part, {
+    answered: item => item.letter ? isAnswered(attempt.responses[item.letter]) : attempt.questions[item.number]?.selected != null,
+    marked: item => attempt.questions[item.number]?.marked === true,
+  }, currentIndex);
 }
 
 /** Equal when the same cells show the same states, so the 250 ms ticker does not redraw the grid. */

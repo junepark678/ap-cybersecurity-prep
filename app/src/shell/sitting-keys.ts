@@ -1,3 +1,4 @@
+import { LEGACY_LETTERS } from '../content/subject';
 import { choiceCommand, type Command, type Engine, type OptionId, type QuestionPackage } from '../engine';
 import { frameModel, shortcutCommand } from '../screens/frame';
 import { KEY_SCOPES } from '../screens/more';
@@ -38,7 +39,8 @@ export interface SittingKeys {
   showMore(view: 'help' | 'shortcuts'): void;
 }
 
-const LETTERS: readonly OptionId[] = ['A', 'B', 'C', 'D'];
+/** The choice keys, one per option of the legacy lens's profile (`cyber/1`). */
+const LETTERS = LEGACY_LETTERS as readonly OptionId[];
 
 // Only timer, region cycling and navigation can act while typing. The sheet disables
 // navigation as well. A shortcut cannot change an answer or dismiss a draft note.

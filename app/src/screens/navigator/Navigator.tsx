@@ -5,7 +5,7 @@ import { focusables, isKey } from '../../components/focus';
 import { useDispatch, useEngineState } from '../../shell/hooks';
 import { text } from '../../text/catalogue';
 import { Legend, NAVIGATOR_LEGEND, PARTS_LEGEND } from './Legend';
-import { navigatorModel, sameNavigator, type GridCell } from './model';
+import { navigatorModel, sameNavigator, type GridCell, type NavigatorModel } from './model';
 import { QuestionGrid } from './QuestionGrid';
 import './navigator.css';
 
@@ -60,6 +60,22 @@ export function Navigator({ questions, onClose, onJump }: {
 }) {
   const model = useEngineState(state => navigatorModel(state, questions), sameNavigator);
   const dispatch = useDispatch();
+  if (!model) return null;
+  return <NavigatorPopover model={model} onClose={onClose}
+    onChoose={cell => {
+      dispatch({ type: 'goToQuestion', index: cell.index });
+      onJump?.(cell);
+    }}
+    onReview={() => dispatch({ type: 'openReview' })} />;
+}
+
+/**
+ * The navigator popover drawn from a grid model (#341): the legacy sitting passes the engine's grid, a plan part its
+ * own `partGrid`. A cell or Go to Review Page closes it first, then calls back.
+ */
+export function NavigatorPopover({ model, onClose, onChoose, onReview }: {
+  model: NavigatorModel; onClose: () => void; onChoose: (cell: GridCell) => void; onReview: () => void;
+}) {
   const root = useRef<HTMLDivElement>(null);
   const latest = useRef(onClose);
   latest.current = onClose;
@@ -95,7 +111,6 @@ export function Navigator({ questions, onClose, onJump }: {
     };
   }, [leave]);
 
-  if (!model) return null;
   // The parts menu can cover the last response. Keep Tab on its Close, grid and review controls until dismissed.
   const onKeyDown = (event: KeyboardEvent) => {
     if (!model.parts || !isKey(event, 'Tab') || !root.current) return;
@@ -114,13 +129,12 @@ export function Navigator({ questions, onClose, onJump }: {
       <div class="Navigator__legend"><Legend entries={model.parts ? PARTS_LEGEND : NAVIGATOR_LEGEND} parts={model.parts} /></div>
       <QuestionGrid cells={model.cells} label={model.title} showCurrent autoFocusCurrent onChoose={cell => {
         leave(true);
-        dispatch({ type: 'goToQuestion', index: cell.index });
-        onJump?.(cell);
+        onChoose(cell);
       }} />
       <div class="Navigator__foot">
         <Pill variant="outlined" size="review" onClick={() => {
           leave(false);
-          dispatch({ type: 'openReview' });
+          onReview();
         }}>{text.goToReview}</Pill>
       </div>
     </div>

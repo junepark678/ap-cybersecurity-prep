@@ -1,7 +1,9 @@
+import { legacySubject, type SubjectPart, type SubjectView } from '../../content/subject';
 import type { ContentBlock } from '../../content/types';
 import type { EngineState, QuestionPackage, SectionId } from '../../engine';
-import { t, text } from '../../text/catalogue';
-import { formatClock } from './model';
+import { listOf, t, text } from '../../text/catalogue';
+import { formatClock, partTitle } from './model';
+import { calculatorMode } from './ToolPanel';
 
 /**
  * Directions (#81). Each section's directions are blocks in the exam package (the manifest's `directions`, A5), drawn
@@ -9,14 +11,32 @@ import { formatClock } from './model';
  * text catalogue: it states the number of questions, the time, how answers are recorded, free movement within the
  * section and the five-minute timer change (UI-DIR-03: a lead then five blocks; DEC-24 for the timer).
  */
+const paragraph = (value: string): ContentBlock => ({ type: 'paragraph', text: value });
+
 export function defaultDirections(section: SectionId, pack: QuestionPackage): ContentBlock[] {
-  const paragraph = (value: string): ContentBlock => ({ type: 'paragraph', text: value });
+  // The legacy lens keeps its own default wording and counts exactly as before (#341 changes no legacy output).
   if (section === 'I') {
     const values = { count: pack.section1.questions.length, minutes: pack.section1.minutes };
     return [t('defaultLeadI', values), text.defaultAnswerI, text.defaultMoveI, text.defaultMarkI, text.defaultScratch, text.defaultTimer].map(paragraph);
   }
   const values = { count: pack.section2.parts.length, minutes: pack.section2.minutes };
   return [t('defaultLeadII', values), text.defaultAnswerII, text.defaultMoveII, text.defaultSourcesII, text.defaultScratch, text.defaultTimer].map(paragraph);
+}
+
+/**
+ * A plan part's directions (#341): the module's own directions, then what its tool policy allows and which earlier
+ * parts it shows to read (ADR 0003 section 5), then the five-minute timer change every timed part shares (DEC-24).
+ */
+export function planDirections(part: SubjectPart, subject: SubjectView): ContentBlock[] {
+  const lines = [...(part.directions ?? [])];
+  lines.push(part.calculator === 'off' ? text.toolsNoCalculator : t('toolsCalculator', { mode: calculatorMode(part.calculator) }));
+  if (part.reference) lines.push(text.toolsReference);
+  if (part.includes.length) {
+    const titles = part.includes.map(id => partTitle(subject.parts.get(id)!));
+    lines.push(t('toolsIncludes', { parts: listOf(titles) }));
+  }
+  lines.push(text.defaultTimer);
+  return lines.map(paragraph);
 }
 
 /** The directions shown for a section: the package's own blocks, or our default when it has none. */
@@ -27,7 +47,7 @@ export function sectionDirections(pack: QuestionPackage, section: SectionId): re
 }
 
 /** Block scope ids (#77, DEC-51): unique on the page, one per place directions are drawn. */
-export const directionsScope = (place: 'panel' | 'intro' | 'lead', section: SectionId) => [place, section].join('-');
+export const directionsScope = (place: 'panel' | 'intro' | 'lead', section: string) => [place, section].join('-');
 
 /** What the untimed Section I intro (S2, DEC-20) shows: the title, the full time, the directions and Start. */
 export interface IntroModel {
@@ -46,7 +66,7 @@ export function introModel(state: EngineState, pack: QuestionPackage): IntroMode
   if (!attempt || phase.kind !== 'sectionIntro') return null;
   const seconds = attempt.sections.I.remainingSeconds;
   return {
-    section: 'I', title: text.sectionI, exam: pack.exam, directions: sectionDirections(pack, 'I'),
+    section: 'I', title: partTitle(legacySubject(pack).parts.get('I')!), exam: pack.exam, directions: sectionDirections(pack, 'I'),
     timed: seconds !== null,
     time: seconds === null ? text.introUntimed : t('introTime', { time: formatClock(seconds) }),
   };

@@ -20,7 +20,7 @@ describe('the frame model (#76)', () => {
     two.start('II');
     const model = frameModel(two.engine.getState(), full.pack)!;
     expect(model).toEqual({
-      section: 'II', title: 'Section II', studentName: 'Robin', review: false, back: false, next: true,
+      section: 'II', title: 'Section II', studentName: 'Robin', review: false, back: false, next: true, partsMenu: true, tools: [],
       position: { number: 1, total: 5, label: 'Part A of E' },
       timer: { remainingSeconds: full.pack.section2.minutes * 60, hidden: false, warning: false, noticeOpen: false },
     });
@@ -49,7 +49,7 @@ describe('the frame model (#76)', () => {
     h.start();
     const model = frameModel(h.engine.getState(), full.pack)!;
     expect(model).toEqual({
-      section: 'I', title: 'Section I', studentName: 'Robin',
+      section: 'I', title: 'Section I', studentName: 'Robin', partsMenu: false, tools: [],
       timer: { remainingSeconds: full.pack.section1.minutes * 60, hidden: false, warning: false, noticeOpen: false },
       position: { number: 1, total: 60, label: 'Question 1 of 60' }, review: false, back: false, next: true,
     });

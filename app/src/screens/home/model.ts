@@ -1,5 +1,5 @@
 import { createEngine, type AttemptSnapshot, type PracticeOptions, type QuestionPackage, type SectionId } from '../../engine';
-import { formTitle } from '../../content/exam-catalogue';
+import { catalogueTree, formIdentity, formTitle, qualifiedFormTitle } from '../../content/exam-catalogue';
 import type { CatalogueEntry } from '../../content/types';
 import { t, text } from '../../text/catalogue';
 
@@ -49,7 +49,12 @@ export interface ProblemRow { id: string; form: string; reason: string; conflict
 export type ExamStatus = 'notStarted' | 'inProgress' | 'completed';
 export interface ExamCard {
   id: string;
+  /** The card's heading: "Practice Exam 1", under the program and edition the student chose. */
   title: string;
+  /** The form's name with its program and edition where the catalogue holds several (#341), for accessible names. */
+  name: string;
+  program: string;
+  edition: string;
   questions: string;
   status: ExamStatus;
   statusText: string;
@@ -57,10 +62,18 @@ export interface ExamCard {
   finished: AttemptRow[];
 }
 
+/** One edition of a program and its forms in catalogue order (#341). */
+export interface EditionChoice { id: string; title: string; exams: ExamCard[] }
+export interface ProgramChoice { id: string; title: string; editions: EditionChoice[] }
+/** Which program and edition Home lists forms for. */
+export interface HomeSelection { program: string; edition: string }
+
 export interface HomeModel {
   /** Unfinished attempts of every exam, latest observation first, each with Resume (DEC-18, DEC-29). */
   unfinished: AttemptRow[];
   exams: ExamCard[];
+  /** The same cards by program and edition, for separate program, edition and form choices (#341). */
+  programs: ProgramChoice[];
   /** Unreadable, changed or unmatched records: listed with their status and never opened (B0.6). */
   problems: ProblemRow[];
 }
@@ -115,7 +128,7 @@ export function describeProgress(progress: AttemptProgress | null): string {
   switch (progress.kind) {
     case 'intro': return text.attemptIntro;
     case 'section': {
-      const section = progress.section === 'I' ? text.sectionI : text.sectionII;
+      const section = t('sectionTitle', { label: progress.section });
       return progress.remainingSeconds === null ? t('attemptSectionUntimed', { section })
         : t('attemptSection', { section, time: formatClock(progress.remainingSeconds) });
     }
@@ -143,7 +156,7 @@ export function homeModel({ exams, entries, packages, failedExams = new Set(), n
   const byId = new Map(exams.map(exam => [exam.id, exam]));
   const formOf = (examId: string | undefined) => {
     const entry = examId === undefined ? undefined : byId.get(examId);
-    return entry ? formTitle(entry) : text.recordUnknownForm;
+    return entry ? qualifiedFormTitle(entry, exams) : text.recordUnknownForm;
   };
   const rows: AttemptRow[] = [];
   const problems: ProblemRow[] = [];
@@ -173,10 +186,35 @@ export function homeModel({ exams, entries, packages, failedExams = new Set(), n
   const cards = [...exams].sort((a, b) => a.order - b.order).map((exam): ExamCard => {
     const open = unfinished.find(row => row.examId === exam.id);
     const finished = rows.filter(row => row.finished && row.examId === exam.id);
-    const base = { id: exam.id, title: formTitle(exam), questions: t('examQuestions', { count: exam.question_count }), finished };
+    const { program, edition } = formIdentity(exam);
+    const base = {
+      id: exam.id, title: formTitle(exam), name: qualifiedFormTitle(exam, exams), program, edition,
+      questions: t('examQuestions', { count: exam.question_count }), finished
+    };
     if (open) return { ...base, status: 'inProgress', statusText: t('examInProgress', { status: open.status }) };
     if (finished.length) return { ...base, status: 'completed', statusText: t('examCompleted', { date: finished[0].lastActive }) };
     return { ...base, status: 'notStarted', statusText: text.examNotStarted };
   });
-  return { unfinished, exams: cards, problems };
+  const card = new Map(cards.map(item => [item.id, item]));
+  const programs = catalogueTree(exams).map(program => ({
+    id: program.id, title: program.title,
+    editions: program.editions.map(edition => ({ id: edition.id, title: edition.title, exams: edition.exams.map(exam => card.get(exam.id)!) }))
+  }));
+  return { unfinished, exams: cards, programs, problems };
+}
+
+/**
+ * The program and edition to list: the wanted one while the catalogue still has it, else the first edition of the
+ * wanted program, else the first program. An exam id picks the program and edition that hold it, so returning to Home
+ * from that exam's setup, sitting or results lists its card again.
+ */
+export function resolveSelection(programs: readonly ProgramChoice[], wanted: HomeSelection | null, examId?: string): HomeSelection | null {
+  if (examId !== undefined) {
+    for (const program of programs) for (const edition of program.editions)
+      if (edition.exams.some(exam => exam.id === examId)) return { program: program.id, edition: edition.id };
+  }
+  const program = programs.find(item => item.id === wanted?.program) ?? programs[0];
+  if (!program) return null;
+  const edition = program.editions.find(item => item.id === wanted?.edition) ?? program.editions[0];
+  return { program: program.id, edition: edition.id };
 }

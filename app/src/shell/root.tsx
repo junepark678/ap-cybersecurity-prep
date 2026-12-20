@@ -3,7 +3,7 @@ import { partLetters, type Command, type Engine, type Phase, type QuestionPackag
 import { LineReaderMask, useLineReader } from '../components';
 import { allowsNativeContextMenu } from '../components/focus';
 import { commitResponseInput } from './hooks/response-editor';
-import { formTitle, readCatalogue } from '../content/exam-catalogue';
+import { qualifiedFormTitle, readCatalogue } from '../content/exam-catalogue';
 import type { CatalogueEntry } from '../content/types';
 import { useAnnotateTool } from '../screens/annotate';
 import { questionModel, QuestionScreen } from '../screens/question';
@@ -14,7 +14,7 @@ import { BreakScreen, breakCommand, breakModel, EarlyEndDialog, earlyEndModel } 
 import { HelpDialog, UnscheduledBreak, beneathBreak, useMoreTools } from '../screens/more';
 import { Completion, type CompletionProps } from '../screens/completion';
 import { ExamFrame, formatClock, frameModel, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
-import { HomeScreen, homeModel, type HomeFocus, type HomeNotice, type ImportOutcome } from '../screens/home';
+import { HomeScreen, homeModel, resolveSelection, type HomeFocus, type HomeNotice, type HomeSelection, type ImportOutcome } from '../screens/home';
 import { InterimScreen } from '../screens/interim';
 import { ResultsScreen } from '../screens/results';
 import { SetupScreen } from '../screens/setup';
@@ -281,6 +281,12 @@ function Home({ session }: { session: WindowSession }) {
       ? { ...target, record: row.identity, examId: row.snapshot?.attempt.examId, examHash: row.snapshot?.attempt.examHash } : { kind: 'heading' };
   });
   const [returnRecord] = useState(() => focus?.kind === 'attempt' ? byId.get(focus.id) : undefined);
+  // The program and edition listed (#341): the exam Home returns to, else the window's last choice, else the first.
+  const [selection, setSelection] = useState<HomeSelection | null>(() => {
+    const examId = focus?.kind === 'choose' ? focus.id : focus?.kind === 'attempt' ? byId.get(focus.id)?.snapshot?.attempt.examId : undefined;
+    return resolveSelection(model.programs, session.homeSelection(), examId);
+  });
+  const select = (next: HomeSelection) => { session.selectHome(next); setSelection(next); };
   const [notice, setNotice] = useState<HomeNotice | null>(() => focus?.kind === 'heading' && session.saves.hasConflictCopies()
     ? { tone: 'error', text: text.homeSaveConflicts } : null);
   const usage = useMemo(() => session.saves.usage(), [session, version]);
@@ -344,6 +350,7 @@ function Home({ session }: { session: WindowSession }) {
     saveFailed={session.saveStatus() === 'failed'}
     budgetWarning={!!usage && (usage.overBudget || usage.largeAttempts.length > 0)}
     notice={notice} loadingExam={loadingExam} examErrors={examErrors} busy={busy} focus={focus}
+    selection={selection} onSelect={select}
     onChoose={choose} onResume={resume} onResults={results}
     records={byId} onDelete={id => session.deleteAttempt(byId.get(id)!.identity)}
     onImport={importFile} onRetrySave={retrySave} />;
@@ -357,7 +364,7 @@ function Setup({ session, examId }: { session: WindowSession; examId: string }) 
   const dispatch = useDispatch();
   if (!exam || !pack) return <main class="Pending"><p>{text.screenPending}</p></main>;
   const running = model.unfinished.some(row => row.examId === examId && row.clockRunning);
-  return <SetupScreen title={formTitle(exam)} pack={pack} storageAvailable={session.storageAvailable} earlierRunning={running}
+  return <SetupScreen title={qualifiedFormTitle(exam, session.exams)} pack={pack} storageAvailable={session.storageAvailable} earlierRunning={running}
     onBack={() => dispatch({ type: 'cancelSetup' })}
     onBegin={(studentName, options) => dispatch({ type: 'startAttempt', studentName, options })} />;
 }
@@ -377,7 +384,7 @@ function Results({ session, questions }: { session: WindowSession; questions: Qu
   const exam = examId === null ? undefined : session.entry(examId);
   if (!answers || attemptId === null) return null;
   const saveStatus = readOnly ? 'superseded' : session.saveStatus(attemptId);
-  return <ResultsScreen questions={questions} answers={answers} form={exam ? formTitle(exam) : questions.title}
+  return <ResultsScreen questions={questions} answers={answers} form={exam ? qualifiedFormTitle(exam, session.exams) : questions.title}
     saveStatus={saveStatus} file={{ id: attemptId, prepare: session.completionFile }}
     onRetrySave={() => session.saves.flush()} onHome={() => { dispatch({ type: 'exitToHome' }); }}
     notice={<ReadOnlyNotice readOnly={readOnly} copies={readOnly ? session.recoveryFiles() : []}

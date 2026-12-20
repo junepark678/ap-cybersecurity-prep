@@ -185,9 +185,17 @@ async function generateProfiles() {
     }
   }
   await visit(profileDir);
+  // One constant per profile, so a bundle keeps only the profiles it names: the app reads the legacy lens alone and
+  // a release build carries no fixture profile (#341).
+  const name = id => `PROFILE_${id.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}`;
+  const constants = Object.values(profiles).map(profile =>
+    `export const ${name(profile.id)}: VersionedManifest['profile'] = ${JSON.stringify(profile, null, 2)};\n`).join('');
+  const map = Object.keys(profiles).map(id => `  ${JSON.stringify(id)}: ${name(id)},`).join('\n');
   return `/* ${HEADER} */
 import type { VersionedManifest } from './versioned-manifest';
-export const EXAM_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = ${JSON.stringify(profiles, null, 2)};
+${constants}export const EXAM_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = {
+${map}
+};
 `;
 }
 

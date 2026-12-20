@@ -18,7 +18,11 @@ export type ExamAnswers = ExamPackage['answers'];
 type MustBeTrue<T extends true> = T;
 export type QuestionPartIsPackageMinusAnswers = MustBeTrue<ExamPackage extends ExamQuestions ? true : false>;
 
-/** One row of exams/catalog.js. It holds no key, scoring rule or explanation. */
+/**
+ * One row of exams/catalog.js. It holds no key, scoring rule or explanation. Catalogue identity is the program, edition
+ * and form (ADR 0003 section 2): a row without `program` and `edition` is a legacy form of `cyber`, edition `1`, and
+ * `number` gives the form a display number within its program and edition (#341).
+ */
 export interface CatalogueEntry {
   id: string;
   title: string;
@@ -27,6 +31,11 @@ export interface CatalogueEntry {
   question_count: number;
   questions: string;
   answers: string;
+  program?: string;
+  program_title?: string;
+  edition?: string;
+  edition_title?: string;
+  number?: number;
 }
 export interface ExamCatalogue { schema_version: number; exams: CatalogueEntry[] }
 

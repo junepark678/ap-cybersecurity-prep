@@ -5,7 +5,7 @@ import { entryFor, readRepoJson } from '../../content/test-support';
 import { text } from '../../text/catalogue';
 import { FakeClock, FIXTURE_EPOCH, practice } from '../../testing/session-fixtures';
 import { full, harness, mini } from '../../testing/session-support';
-import { formatClock, homeModel, previewAttempt, type AttemptEntry } from './model';
+import { formatClock, homeModel, previewAttempt, resolveSelection, type AttemptEntry } from './model';
 
 const minute = 60_000;
 const fullEntry = { ...entryFor(readRepoJson('exams/fixtures/fx-full/package.json')), order: 2 };
@@ -144,5 +144,41 @@ describe('the home model', () => {
     expect([formTitle(fullEntry), formTitle(miniEntry)]).toEqual(['Fixture exam, full', 'Fixture exam, mini']);
     const model = homeModel({ exams: [...released].reverse(), entries: [], packages, now, formatDate });
     expect(model.exams.map(card => card.title)).toEqual(released.map(formTitle));
+  });
+});
+
+describe('program, edition and form as separate choices (#341)', () => {
+  const second = { ...miniEntry, order: 3, program: 'second', program_title: 'Second Program', number: 1 };
+  const first = { ...fullEntry, number: 1 };
+
+  it('groups the cards by program and edition, each program with its own Practice Exam 1', () => {
+    const model = homeModel({ exams: [first, second], entries: [], packages, now: FIXTURE_EPOCH });
+    expect(model.programs.map(program => [program.id, program.title, program.editions.map(edition => edition.exams.map(exam => [exam.id, exam.title, exam.name]))]))
+      .toEqual([
+        ['cyber', text.programLegacy, [[['fx-full', 'Practice Exam 1', 'Cybersecurity: Practice Exam 1']]]],
+        ['second', 'Second Program', [[['fx-mini', 'Practice Exam 1', 'Second Program: Practice Exam 1']]]],
+      ]);
+  });
+
+  it('names each attempt with its own program\'s form', () => {
+    const done = record('done', [begin, endSection, skip, endSection], practice, mini.pack);
+    const model = homeModel({ exams: [first, second], entries: [ready(done)], packages, now: FIXTURE_EPOCH });
+    const card = model.programs[1].editions[0].exams[0];
+    expect(card.finished.map(row => row.form)).toEqual(['Second Program: Practice Exam 1']);
+  });
+
+  it('keeps a one-program catalogue\'s names as they were', () => {
+    const model = homeModel({ exams: [fullEntry, miniEntry], entries: [], packages, now: FIXTURE_EPOCH });
+    expect(model.programs).toHaveLength(1);
+    expect(model.exams.map(exam => exam.name)).toEqual(model.exams.map(exam => exam.title));
+  });
+
+  it('resolves the selection: the one asked for, the program of a focused exam, else the first', () => {
+    const { programs } = homeModel({ exams: [first, second], entries: [], packages, now: FIXTURE_EPOCH });
+    expect(resolveSelection(programs, null)).toEqual({ program: 'cyber', edition: '1' });
+    expect(resolveSelection(programs, { program: 'second', edition: '1' })).toEqual({ program: 'second', edition: '1' });
+    expect(resolveSelection(programs, { program: 'gone', edition: '9' })).toEqual({ program: 'cyber', edition: '1' });
+    expect(resolveSelection(programs, { program: 'cyber', edition: '1' }, 'fx-mini')).toEqual({ program: 'second', edition: '1' });
+    expect(resolveSelection([], null)).toBeNull();
   });
 });
