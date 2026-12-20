@@ -1,3 +1,4 @@
+import { validNumericKey } from '../contracts/route-keys';
 import { EXAM_PROFILES } from './generated/profiles';
 import {
   validateVersionedAnswersShape, validateVersionedManifestShape, validateVersionedPlanShape,
@@ -81,7 +82,10 @@ function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
     else {
       if (source.items.some(item => item.kind === 'typed' || item.kind === 'paper'))
         report('route.source-kind', `modules.${source.id}.items`);
-      if (slot.rule.threshold < 1 || slot.rule.threshold > source.items.filter(isScorable).length)
+      const scorable = source.items.filter(isScorable).length;
+      if (profile.route_scorable && scorable !== profile.route_scorable[slot.source])
+        report('route.scorable', `${path}.source`);
+      if (slot.rule.threshold < 1 || slot.rule.threshold > scorable)
         report('route.threshold', `${path}.rule.threshold`);
     }
     const lower = modules.get(slot.lower);
@@ -165,10 +169,10 @@ function sameMembers(record: object, expected: Iterable<string>): boolean {
   return keys.length === names.size && keys.every(key => names.has(key));
 }
 
-function validKey(item: Item, key: string, optionCount: number): boolean {
-  return item.kind === 'choice'
-    ? key.length === 1 && key >= 'A' && key.charCodeAt(0) < 65 + optionCount
-    : /[^ \t\n\r\f\v]/.test(key);
+function validKey(item: Item, key: string | string[], optionCount: number): boolean {
+  if (item.kind === 'choice')
+    return typeof key === 'string' && key.length === 1 && key >= 'A' && key.charCodeAt(0) < 65 + optionCount;
+  return validNumericKey(key);
 }
 
 export class VersionedDataError extends Error {
@@ -232,6 +236,10 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
       const expectedProfile = knownProfile(plan.profile);
       if (!expectedProfile || canonical(profile) !== canonical(expectedProfile))
         throw new VersionedDataError('profile.invalid', 'profile');
+      if (profile.route_rules) {
+        const rules = Object.fromEntries(plan.slots.flatMap(slot => slot.type === 'route' ? [[slot.source, slot.rule]] : []));
+        if (canonical(rules) !== canonical(profile.route_rules)) throw new VersionedDataError('route.profile', 'slots');
+      }
       const [problem] = checkPlanSemantics(plan, profile);
       if (problem) throw new VersionedDataError(problem.code, problem.path);
       const modules = new Map(plan.modules.map(module => [module.id, module]));

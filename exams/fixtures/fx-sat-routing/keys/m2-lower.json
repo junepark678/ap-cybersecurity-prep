@@ -1,0 +1,22 @@
+{
+  "fx-sat-routing-m2-lower-q01": {"key": ["0.5", ".5", "1/2"], "rationale": "Synthetic explanation for m2-lower."},
+  "fx-sat-routing-m2-lower-q02": {"key": "A"},
+  "fx-sat-routing-m2-lower-q03": {"key": "A"},
+  "fx-sat-routing-m2-lower-q04": {"key": "A"},
+  "fx-sat-routing-m2-lower-q05": {"key": "A"},
+  "fx-sat-routing-m2-lower-q06": {"key": "A"},
+  "fx-sat-routing-m2-lower-q07": {"key": "A"},
+  "fx-sat-routing-m2-lower-q08": {"key": "A"},
+  "fx-sat-routing-m2-lower-q09": {"key": "A"},
+  "fx-sat-routing-m2-lower-q10": {"key": "A"},
+  "fx-sat-routing-m2-lower-q11": {"key": "A"},
+  "fx-sat-routing-m2-lower-q12": {"key": "A"},
+  "fx-sat-routing-m2-lower-q13": {"key": "A"},
+  "fx-sat-routing-m2-lower-q14": {"key": "A"},
+  "fx-sat-routing-m2-lower-q15": {"key": "A"},
+  "fx-sat-routing-m2-lower-q16": {"key": "A"},
+  "fx-sat-routing-m2-lower-q17": {"key": "A"},
+  "fx-sat-routing-m2-lower-q18": {"key": "A"},
+  "fx-sat-routing-m2-lower-q19": {"key": "A"},
+  "fx-sat-routing-m2-lower-q20": {"key": "A"}
+}
