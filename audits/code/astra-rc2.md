@@ -4,7 +4,7 @@
 
 Base `7d99232099c106c4e770f6740fe7d392dbb2a47d` → integration `d598909801a5a26adf756d07d6b09a9ea52c7618`. Audit HEAD before inspection and after comparison, before the report commit, was the integration commit in both checks. Only the three reports are committed.
 
-`S` means `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad`. Line numbers refer to the integration commit unless marked base. R1–R5 and Constraint 7 apply. I classify similarity and leave legal decisions to the owner.
+`S` means `<scratch>`. Line numbers refer to the integration commit unless marked base. R1–R5 and Constraint 7 apply. I classify similarity and leave legal decisions to the owner.
 
 **0 blocking, 0 should-review, 0 notes.** #325 F-08 and F-09 (including Astra A100-08) resolved. No file pair reached 15% normalized Dice.
 

@@ -4,13 +4,13 @@
 
 Base `7d99232099c106c4e770f6740fe7d392dbb2a47d` → integration `d598909801a5a26adf756d07d6b09a9ea52c7618`. Audit HEAD before inspection and after comparison, before the report commit, was the integration commit in both checks. Only the three reports are committed.
 
-`S` means `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad`. Line numbers refer to the integration commit unless marked base. R1–R5 and Constraint 7 apply. I classify similarity and leave legal decisions to the owner.
+`S` means `<scratch>`. Line numbers refer to the integration commit unless marked base. R1–R5 and Constraint 7 apply. I classify similarity and leave legal decisions to the owner.
 
 **0 blocking, 10 should-review, 1 note.** The three blocking items in #317 are resolved. Across the 68 checklist rows below, 51 are resolved, 12 partly resolved and five not resolved. This counts each short definition and knowledge line separately, before the five additional checks. The outstanding questions concern grammatical frames and example selection in the revised text. These are comparison findings, without a technical-accuracy or build verdict.
 
 ## Inputs and measurement
 
-Reference is `/home/june/Downloads/ap-cybersecurity-course-and-exam-description.pdf`, SHA-256 `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da`. I used Poppler default and raw text, `S/ceb.txt` as the layout extraction, and `S/discovery-ced.md` for navigation. Page numbers are physical PDF pages from 1. The map is outside the word count.
+Reference is `<course-description.pdf>`, SHA-256 `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da`. I used Poppler default and raw text, `S/ceb.txt` as the layout extraction, and `S/discovery-ced.md` for navigation. Page numbers are physical PDF pages from 1. The map is outside the word count.
 
 I enumerated all 62 changed paths under `study` and `specs/framework` from the zero-context diff. I checked removals against the issue and measured the resulting blocks touched by added or replaced lines. Count a whole paragraph, list entry, table cell, individual YAML value or SVG title, description or text node. Remove markup, link destinations, glossary keys and cross-references, and checklist IDs and navigation. Keep figure alt text. Of the 46 drill paths, exclude questions, options, stimuli and item metadata under #103. Retain changed directions before question 1, explanations, answer sheets and option evidence. I checked the requested operand substitution separately without assessing the question.
 

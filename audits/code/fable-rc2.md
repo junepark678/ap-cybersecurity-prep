@@ -62,7 +62,7 @@ three rc-2 reports.
 ### 1.3 References
 
 All seven are Git checkouts under
-`/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/clones/`.
+`<scratch>/clones/`.
 Every commit equals the one in my rc-1 report, and every working tree was clean
 with no untracked files. Git was used on them only to read the commit, the
 tracked-file list and the status.

@@ -63,11 +63,11 @@ a private scratch folder.
 
 | Reference | Path | SHA-256 |
 |---|---|---|
-| Course and exam description, PDF, 192 pages | `/home/june/Downloads/ap-cybersecurity-course-and-exam-description.pdf` | `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da` |
+| Course and exam description, PDF, 192 pages | `<course-description.pdf>` | `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da` |
 | Layout text extract of the same PDF | `<D>/ceb.txt` | `cca540e8f9e29f4eaada9f57526d525fd26616f118b1ec2056dfa2421975392c` |
 | Discovery notes on the same PDF | `<D>/discovery-ced.md` | `21ec08c13d3cab26e50d378fcb00e43ac390d4ee6aae6313a385fbb33bb3742f` |
 
-`<D>` is `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad`.
+`<D>` is `<scratch>`.
 The three hashes equal those in my rc-1 report. No clone was used. No reference
 code was built, installed or run. Reference pages are cited as `pN`, the PDF
 page number, with the objective (LO) or knowledge (EK) code where one applies.

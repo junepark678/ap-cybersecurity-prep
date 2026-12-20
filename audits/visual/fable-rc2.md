@@ -59,7 +59,7 @@ All references are outside the repository and were read in place.
 | Discovery note, screens | `<D>/discovery-bluebook-ui.md` (405 lines, SHA-256 `be2fb27b…f46d78`) | read in full |
 | Discovery note, flow | `<D>/discovery-bluebook-flow.md` (155 lines, SHA-256 `80a12cfb…c5f1aa`) | read in full |
 
-`<D>` is `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad`.
+`<D>` is `<scratch>`.
 No clone source was used for this area.
 
 ### 1.4 Method and parameters
