@@ -502,6 +502,20 @@ def refresh_bundle_record(tree):
             "printf preparing && /usr/bin/docker container run browser-image",
             "requires container image digests",
         ),
+        *(
+            ("app-e2e", {}, command, "requires container image digests")
+            for command in (
+                "podman --log-level=error run --rm browser pnpm test",
+                "podman --log-level error run --rm browser pnpm test",
+                "docker --context default run --rm browser pnpm test",
+                "docker compose -f ci.yml run --rm browser pnpm test",
+                "docker-compose -f ci.yml run --rm browser pnpm test",
+                "sudo -E podman run browser pnpm test",
+                'bash -lc "podman run browser pnpm test"',
+                "docker run --rm browser pnpm --help",
+                "docker run --name e2e --help browser",
+            )
+        ),
     ],
 )
 def test_requires_matching_container_evidence(
@@ -518,6 +532,9 @@ def test_requires_matching_container_evidence(
     [
         "docker --version && pnpm -C app test",
         "podman run --help && pnpm -C app test",
+        "podman run --rm --help && pnpm -C app test",
+        "docker --context default run -it --name=e2e --help && pnpm -C app test",
+        "command -v docker && pnpm -C app test",
         "pnpm -C app test -- --filter docker run",
         "printf '%s\\n' '&& docker run sample'",
     ],

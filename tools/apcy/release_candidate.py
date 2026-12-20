@@ -35,6 +35,24 @@ RUNS = {
 CONTAINER_RUNS = {"pdf", "release", "desktop-smoke", "desktop-bundle"}
 SHELL_WORD = re.compile(r"""[;&|()]+|(?:\\.|'[^']*'|"(?:[^"\\]|\\.)*"|[^\s;&|()'"\\])+""")
 SHELL_ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
+CONTAINER_ACTIONS = {
+    **dict.fromkeys(("docker", "podman", "nerdctl", "docker-compose", "podman-compose"), {"run"}),
+    **dict.fromkeys(("apptainer", "singularity"), {"run", "exec", "shell"}),
+}
+CONTAINER_GROUPS = {"container", "compose"}
+# Commands that run the command after their own options and operands.
+WRAPPERS = set(
+    "env command time exec sudo doas nice nohup timeout setsid stdbuf ionice taskset chrt "
+    "flock unshare xvfb-run dbus-run-session".split()
+)
+SHELLS = {"sh", "bash", "dash", "zsh", "ash"}
+# Run options that never take a value, so a later "--help" is not an option value.
+RUN_FLAGS = set(
+    "--rm --interactive --tty --detach --init --privileged --read-only --publish-all --quiet "
+    "--no-healthcheck --replace --no-deps --service-ports --use-aliases --build "
+    "--remove-orphans --no-TTY".split()
+)
+RUN_SHORT_FLAGS = re.compile(r"-[diqtPT]+")
 TOOLS = ("Python", "uv", "Node", "pnpm", "Rust", "Playwright", "TeX image", "Alpine image")
 DESKTOP_DIGESTS = {
     "AppImage SHA-256": release_desktop._PACKAGE,
@@ -98,23 +116,58 @@ def _counts(value) -> bool:
 
 
 def _image_invocation(words: list[str]) -> bool:
-    for index, word in enumerate(words):
-        if word not in {"env", "command", "time"} and not SHELL_ASSIGNMENT.match(word):
-            break
-    else:
+    # Fail closed: an unclear command counts as a container launch, which needs digests.
+    words = [word.strip("'\"") for word in words]
+    index = next((i for i, word in enumerate(words) if not SHELL_ASSIGNMENT.match(word)), None)
+    if index is None:
+        return False
+    name = Path(words[index]).name
+    if name in SHELLS:
+        for option, script in zip(words[index + 1 :], words[index + 2 :]):
+            if re.fullmatch(r"-[A-Za-z]*c[A-Za-z]*", option):
+                return _runs_image(script)
+        return False
+    if name in WRAPPERS:
+        names = (Path(word).name for word in words[index + 1 :])
+        index = next(
+            (i for i, tool in enumerate(names, index + 1) if tool in CONTAINER_ACTIONS), None
+        )
+        if index is None:
+            return False
+    actions = CONTAINER_ACTIONS.get(Path(words[index]).name)
+    if actions is None:
         return False
 
-    executable, *args = (word.strip("'\"") for word in words[index:])
-    name = Path(executable).name
-    if name in {"docker", "podman", "nerdctl"}:
-        if args[:1] in (["container"], ["compose"]):
-            args = args[1:]
-        actions = {"run"}
-    elif name in {"apptainer", "singularity"}:
-        actions = {"run", "exec", "shell"}
-    else:
-        return False
-    return len(args) > 1 and args[0] in actions and args[1] != "--help"
+    # Skip global and Compose options. An option without "=" may take the next word as its value.
+    args = words[index + 1 :]
+    position = 0
+    while position < len(args) and args[position] not in actions:
+        word = args[position]
+        position += 1
+        if word in CONTAINER_GROUPS:
+            continue
+        if not word.startswith("-"):
+            return False
+        if (
+            "=" not in word
+            and position < len(args)
+            and not args[position].startswith("-")
+            and args[position] not in actions | CONTAINER_GROUPS
+        ):
+            position += 1
+
+    # "--help" before the image prints help, unless an earlier option could take it as a value.
+    rest = args[position + 1 :]
+    for word in rest:
+        if word == "--help":
+            return False
+        if not (
+            word in RUN_FLAGS
+            or RUN_SHORT_FLAGS.fullmatch(word)
+            or (word.startswith("-") and "=" in word)
+        ):
+            break
+    return bool(rest)
 
 
 def _runs_image(command: str) -> bool:
