@@ -6,8 +6,8 @@ import { expect, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { distDir } from './support/paths.ts';
 import {
-  assistiveClick, characterMiddle, countedClick, doubleClickReleasedAt, drag, onePixelDrag, outside, selectedText, selectionReaches,
-  shiftClick,
+  assistiveClick, characterMiddle, collected, countedClick, doubleClickReleasedAt, drag, holdWeakly, onePixelDrag, outside, pressEnterOn,
+  scriptedClickInside, selectedText, selectionReaches, shiftClick,
 } from './support/choice-gestures.ts';
 import { t, text } from '../src/text/catalogue.ts';
 
@@ -341,6 +341,63 @@ test.describe('a gesture that selects text in a choice changes nothing (#447, AD
     await expectState(page, 'A');
     expect(await selectionReaches(choice(page, 'B')), 'the triple click selected B\'s text').toBe(true);
     await expectAfterReload(page, 'A');
+  });
+
+  test('assistive technology chooses while a press that selects text is held, and that press then chooses nothing (R22)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const d = await characterMiddle(words(page, 'D'), 0);
+    await page.mouse.move(Math.floor(d.x), d.y);
+    await page.mouse.down();
+    await page.mouse.move(Math.floor(d.x) + 40, d.y, { steps: 4 });
+    expect(await selectionReaches(choice(page, 'D')), 'the held press selects D\'s letter').toBe(true);
+    await assistiveClick(choice(page, 'A'));
+    await expectState(page, 'A');
+    await page.mouse.up();
+    await expectState(page, 'A');
+    await expectAfterReload(page, 'A');
+  });
+
+  test('a script clicking the choice inside the first click keeps its change, after a reload too (R29)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const { text } = await points(page);
+    // Inside the first click's dispatch a script clicks B again, which clears it (DEC-33).
+    await scriptedClickInside(page, '.PlanLab__choices .Choice[data-option="B"]', '.PlanLab__choices .Choice[data-option="B"]');
+    await page.mouse.click(text.x, text.y);
+    await expectState(page, null);
+    await countedClick(page, 2);
+    await expectState(page, null);
+    expect(await selectionReaches(choice(page, 'B')), 'the double click selected B\'s letter').toBe(true);
+    await expectAfterReload(page, null);
+  });
+
+  test('Enter on an unrelated control between the clicks of a double click still lets it put the answer back (R30)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const start = await points(page);
+    await page.mouse.click(start.text.x, start.text.y);
+    await expectState(page, 'B');
+    // Mark for Review, from the keyboard: a click with no count that changes no answer.
+    const mark = page.getByRole('button', { name: text.markForReview, exact: true });
+    await pressEnterOn(mark);
+    await expect(mark).toHaveAttribute('aria-pressed', 'true');
+    await expectState(page, 'B');
+    const again = await points(page);
+    await page.mouse.move(again.text.x, again.text.y);
+    await countedClick(page, 2);
+    await expectState(page, 'C');
+    expect(await selectionReaches(choice(page, 'B')), 'the double click selected B\'s letter').toBe(true);
+    await expectAfterReload(page, 'C');
+  });
+
+  test('keeps nothing of a prompt left with a gesture unfinished (R26)', async ({ page, appUrl, browserName }) => {
+    await chosenC(page, appUrl);
+    await holdWeakly(choice(page, 'B'), 'B');
+    const { text } = await points(page);
+    // One click, which a second could still join, then Next from the keyboard.
+    await page.mouse.click(text.x, text.y);
+    await pressEnterOn(frame(page).next);
+    await expect(page.locator(`.QuestionPane[data-item="${ITEM}"]`)).toHaveCount(0);
+    await page.mouse.move(5, 5);
+    await expect.poll(collected(page, browserName, 'B'), { timeout: 15_000 }).toBe(true);
   });
 });
 

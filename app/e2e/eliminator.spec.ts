@@ -3,7 +3,8 @@ import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectStyle, measure, type Box } from './harness.ts';
 import { questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import {
-  assistiveClick, characterMiddle, countedClick, doubleClickReleasedAt, drag, onePixelDrag, outside, selectedText, selectionReaches, shiftClick,
+  assistiveClick, characterMiddle, collected, countedClick, doubleClickReleasedAt, drag, holdWeakly, onePixelDrag, outside, pressEnterOn,
+  scriptedClickInside, selectedText, selectionReaches, shiftClick,
 } from './support/choice-gestures.ts';
 import { REQUIRED_VIEWPORTS } from './viewports.ts';
 import { TOKENS } from '../src/styles/tokens.ts';
@@ -496,6 +497,83 @@ test.describe('option eliminator at the 1909×951 shell reference viewport', () 
       await expectState(page, v, 'A', []);
       expect(await selectionReaches(v.choice('B')), 'the triple click selected B\'s line').toBe(true);
       await expectAfterReload(page, v, 'A', []);
+    });
+
+    for (const [name, key, selected, eliminated] of [
+      ['Ctrl+Shift+1 (select A)', 'Control+Shift+Digit1', 'A', []],
+      ['Ctrl+Alt+2 (strike B, which clears it)', 'Control+Alt+Digit2', null, ['B']],
+    ] as const) {
+      test(`the shortcut ${name} during the second press of a double click keeps its change, after a reload too (R28)`, async ({ page, appUrl }) => {
+        const v = await struckB(page, appUrl);
+        const { text } = await points(page, v);
+        await page.mouse.click(text.x, text.y);
+        await expectState(page, v, 'B', []);
+        await page.mouse.down({ clickCount: 2 });
+        await page.keyboard.press(key);
+        await expectState(page, v, selected, [...eliminated]);
+        await page.mouse.up({ clickCount: 2 });
+        await expectState(page, v, selected, [...eliminated]);
+        expect(await selectionReaches(v.choice('B')), 'the double click selected a word in B').toBe(true);
+        await expectAfterReload(page, v, selected, [...eliminated]);
+      });
+    }
+
+    test('a script clicking the choice inside the first click keeps its change, after a reload too (R29)', async ({ page, appUrl }) => {
+      const v = await struckB(page, appUrl);
+      const { text } = await points(page, v);
+      // The first click restores and selects B; inside its dispatch a script clicks B again, which clears it (DEC-33).
+      await scriptedClickInside(page, '.Choice[data-option="B"]', '.Choice[data-option="B"]');
+      await page.mouse.click(text.x, text.y);
+      await expectState(page, v, null, []);
+      await countedClick(page, 2);
+      await expectState(page, v, null, []);
+      expect(await selectionReaches(v.choice('B')), 'the double click selected a word in B').toBe(true);
+      await expectAfterReload(page, v, null, []);
+    });
+
+    test('Enter on an unrelated control between the clicks of a double click still lets it put everything back (R30)', async ({ page, appUrl }) => {
+      const v = await struckB(page, appUrl);
+      await v.run('B').click({ position: { x: 4, y: 4 } });
+      await expectState(page, v, 'B', []);
+      // The Option Eliminator toggle, from the keyboard: a click with no count that changes no answer and no strike.
+      await pressEnterOn(v.toggle);
+      await expect(v.toggle).toHaveAttribute('aria-pressed', 'false');
+      await expectState(page, v, 'B', []);
+      const { text } = await points(page, v);
+      await page.mouse.move(text.x, text.y);
+      await countedClick(page, 2);
+      await expectState(page, v, 'C', ['B']);
+      expect(await selectionReaches(v.choice('B')), 'the double click selected a word in B').toBe(true);
+      await expectAfterReload(page, v, 'C', ['B']);
+    });
+
+    test('keeps nothing of a question left with a gesture unfinished (R26)', async ({ page, appUrl, browserName }) => {
+      const v = await openQuestion(page, appUrl);
+      await holdWeakly(v.choice('B'), 'B');
+      const { text } = await points(page, v);
+      // One click, which a second could still join, then Next from the keyboard.
+      await page.mouse.click(text.x, text.y);
+      await page.keyboard.press('Control+Alt+KeyX');
+      await expect(v.number).toHaveText('2');
+      await page.mouse.move(5, 5);
+      await expect.poll(collected(page, browserName, 'B'), { timeout: 15_000 }).toBe(true);
+    });
+
+    test('keeps nothing of a question left while a press outside every choice is held (R32)', async ({ page, appUrl, browserName }) => {
+      const v = await openQuestion(page, appUrl);
+      await holdWeakly(v.choice('B'), 'B');
+      const { text } = await points(page, v);
+      // A double click that selects a word in B, then a press held on the stem while Next goes to question 2.
+      await page.mouse.dblclick(text.x, text.y);
+      expect(await selectionReaches(v.choice('B'))).toBe(true);
+      const stem = await measure(page.locator('.QuestionPane__stem'));
+      await page.mouse.move(Math.round(stem.x + 10), Math.round(stem.y + 8));
+      await page.mouse.down();
+      await page.keyboard.press('Control+Alt+KeyX');
+      await expect(v.number).toHaveText('2');
+      await page.mouse.up();
+      await page.mouse.move(5, 5);
+      await expect.poll(collected(page, browserName, 'B'), { timeout: 15_000 }).toBe(true);
     });
   });
 

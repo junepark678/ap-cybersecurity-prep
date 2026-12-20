@@ -74,3 +74,49 @@ export async function countedClick(page: Page, count: number) {
 
 /** R22: the activation assistive technology sends, a click that counts no press and has no pointer position. */
 export const assistiveClick = (target: Locator) => target.dispatchEvent('click', { detail: 0 });
+
+/**
+ * R29: a script that, inside the dispatch of the next trusted click on an element matching `trigger` (after every
+ * handler on the way there has run), clicks the element matching `then` synchronously, once.
+ */
+export const scriptedClickInside = (page: Page, trigger: string, then: string) => page.evaluate(({ trigger, then }) => {
+  const once = (event: MouseEvent) => {
+    if (!event.isTrusted || !(event.target as Element).closest(trigger)) return;
+    document.removeEventListener('click', once);
+    document.querySelector<HTMLElement>(then)!.click();
+  };
+  document.addEventListener('click', once);
+}, { trigger, then });
+
+/** Activate a control from the keyboard, as a student who tabbed to it does: Enter sends it a click with no count. */
+export async function pressEnterOn(target: Locator) {
+  await target.focus();
+  await target.press('Enter');
+}
+
+/** The browser's WeakRef (ES2021), which the app's ES2020 library does not declare. */
+declare class WeakRef<T extends object> { constructor(target: T); deref(): T | undefined }
+type Weak = Window & { apcyWeak?: Record<string, WeakRef<Element>> };
+
+/** Keep a weak reference to the element, under `key`, to check later that nothing keeps it alive. */
+export const holdWeakly = (target: Locator, key: string) => target.evaluate((element, key) => {
+  const view = window as Weak;
+  view.apcyWeak = { ...view.apcyWeak, [key]: new WeakRef(element) };
+}, key);
+
+/** Collect garbage: through the DevTools protocol in Chromium, and Playwright's request elsewhere. */
+export async function collectGarbage(page: Page, browserName: string) {
+  if (browserName !== 'chromium') {
+    await page.requestGC();
+    return;
+  }
+  const session = await page.context().newCDPSession(page);
+  await session.send('HeapProfiler.collectGarbage');
+  await session.detach();
+}
+
+/** Whether the element held under `key` is gone after collecting garbage (R26, R31, R32): retried a few times. */
+export const collected = (page: Page, browserName: string, key: string) => async () => {
+  await collectGarbage(page, browserName);
+  return page.evaluate(key => (window as Weak).apcyWeak![key].deref() === undefined, key);
+};
