@@ -2,7 +2,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
+import stat
+import subprocess
+import sys
 import unicodedata
 from pathlib import Path
 
@@ -207,6 +211,49 @@ def test_validator_rejects_literal_surrogate_in_memory() -> None:
         code == "unicode.invalid" and path == "$/title"
         for code, path, _ in validate_plan(plan)
     )
+
+
+def test_unicode_and_independent_semantic_errors_are_both_reported() -> None:
+    plan = json.loads((BRANCH / "plan.json").read_text())
+    plan["title"] += "\ud800"
+    plan["slots"][1]["rule"]["threshold"] = 99
+    diagnostics = validate_plan(plan)
+    assert "unicode.invalid" in {code for code, _, _ in diagnostics}
+    assert "route.threshold" in {code for code, _, _ in diagnostics}
+
+
+def test_compile_cli_reports_malformed_answer_key_without_traceback(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    shutil.copytree(BRANCH, source)
+    (source / "keys/r1.json").write_text('{"\\ud800": {}}', encoding="utf-8")
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "from apcy.cli import main; main()",
+            "compile-plan",
+            str(source),
+            "-o",
+            str(tmp_path / "output"),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1
+    assert "unicode.invalid keys.r1/\\ud800" in result.stdout
+    assert "schema.invalid $/items/\\ud800" not in result.stdout
+    assert "Traceback" not in result.stderr
+
+
+def test_output_replacement_refuses_and_preserves_fifo(tmp_path: Path) -> None:
+    output = tmp_path / "output"
+    compile_plan(BRANCH, output)
+    fifo = output / "extra"
+    os.mkfifo(fifo)
+    with pytest.raises(ValueError, match="outside a prior compiled package"):
+        compile_plan(BRANCH, output)
+    assert stat.S_ISFIFO(fifo.lstat().st_mode)
 
 
 def test_compile_replaces_fixture_without_empty_route_keys_directory(tmp_path: Path) -> None:
