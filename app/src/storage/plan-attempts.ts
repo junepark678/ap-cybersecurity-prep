@@ -101,7 +101,8 @@ export function createPlanAttempts({ inspect, fits }: {
       for (const [module, decision] of Object.entries(previous.routes)) {
         const candidate = next.routes[module];
         if (!candidate || candidate.branch !== decision.branch || candidate.rule.kind !== decision.rule.kind ||
-            candidate.rule.v !== decision.rule.v || candidate.rule.threshold !== decision.rule.threshold)
+            candidate.rule.v !== decision.rule.v || candidate.rule.threshold !== decision.rule.threshold ||
+            candidate.counts?.correct !== decision.counts?.correct || candidate.counts?.scorable !== decision.counts?.scorable)
           throw new Error('Committed route cannot change');
       }
     }
