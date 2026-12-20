@@ -15,6 +15,8 @@ const allowed = {
   editor: ['contracts'],
   components: ['text', 'styles', 'assets'],
   screens: ['contracts', 'engine', 'content', 'storage', 'render', 'annotations', 'editor', 'components', 'text', 'styles', 'assets'],
+  // The graph panel (calculator/plot) draws its words from the text catalogue; the evaluator core imports nothing.
+  calculator: ['text'],
   text: [],
   styles: [],
   assets: []

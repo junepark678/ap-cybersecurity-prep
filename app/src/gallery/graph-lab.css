@@ -1,0 +1,22 @@
+/* The graph lab's own layout (development only). The panel inside it uses only its own styles. */
+@layer screens {
+  .GraphLab { box-sizing: border-box; max-width: 960px; min-width: 0; margin: 0 auto; padding: 16px 16px 64px; }
+  .GraphLab__eyebrow { margin: 0 0 4px; color: var(--colour-accent); font-size: 12px; font-weight: var(--weight-bold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .GraphLab__title { margin: 0; font-size: 26px; font-weight: var(--weight-medium); }
+  .GraphLab__intro { margin: 8px 0 0; font-family: var(--font-reading); font-size: 15px; line-height: 21px; }
+  .GraphLab__controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin: 16px 0; }
+  .GraphLab__attempts { display: flex; gap: 8px; }
+  .GraphLab__button { min-height: 40px; padding: 0 14px; border: 1px solid var(--colour-ink); border-radius: 8px; background: var(--colour-page); font-size: 14px; font-weight: var(--weight-bold); }
+  .GraphLab__button[aria-pressed="true"] { background: var(--colour-ink); color: var(--colour-page); }
+  .GraphLab__preset { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: var(--weight-bold); }
+  .GraphLab__select, .GraphLab__input { min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--colour-choice-border); border-radius: 6px; background: var(--colour-page); font-size: 14px; }
+  .GraphLab__input { width: 100%; font-family: var(--font-code); }
+  .GraphLab__body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .GraphLab__rows { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 12px 16px; border: 1px solid var(--colour-divider); border-radius: 8px; }
+  .GraphLab__row { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; gap: 8px; font-size: 13px; font-weight: var(--weight-bold); }
+  .GraphLab__rows .GraphLab__button { align-self: start; }
+  .GraphLab__closed, .GraphLab__notice { padding: 12px 16px; border-radius: 8px; background: var(--colour-chip); }
+  .GraphLab__stored { margin-top: 24px; }
+  .GraphLab__subtitle { margin: 0 0 8px; font-size: 16px; font-weight: var(--weight-medium); }
+  .GraphLab__pre { margin: 0; padding: 12px; overflow-wrap: anywhere; white-space: pre-wrap; border-radius: 6px; background: var(--colour-chip); font-size: 12px; }
+}

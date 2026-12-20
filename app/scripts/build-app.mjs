@@ -48,6 +48,11 @@ export async function buildApp({ release, loadExams }) {
     if (policy(labHtml) !== policy(indexHtml)) throw new Error('gallery-editor.html must carry the same Content-Security-Policy meta as index.html');
     await writeFile(resolve(dist, 'gallery-editor.html'), labHtml);
     await bundle('src/gallery/editor-lab.tsx', 'gallery-editor.js');
+    // The graph lab (#348): the calculator's graph panel on its own, for the browser tests.
+    const graphHtml = await readFile('gallery-graph.html', 'utf8');
+    if (policy(graphHtml) !== policy(indexHtml)) throw new Error('gallery-graph.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-graph.html'), graphHtml);
+    await bundle('src/gallery/graph-lab.tsx', 'gallery-graph.js');
   }
 
   const exams = [];
