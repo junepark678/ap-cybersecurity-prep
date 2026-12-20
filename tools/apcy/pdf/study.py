@@ -16,6 +16,7 @@ from apcy.drill_bank import SHEETS
 from apcy.drills import collection
 from apcy.framework_constants import TOPICS_PER_UNIT
 from apcy.pdf.blocks import Document, Record, svg_graphic, text
+from apcy.pdf.heading_math import heading_linear
 from apcy.pdf.plan import formula
 from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_files
 
@@ -161,6 +162,29 @@ class StudyDocument(Document):
                 raise ValueError(f"{self.source}: unsupported inline {child.type}")
         return result
 
+    def heading_label(self, node: Node) -> tuple[str, list[Record]]:
+        if not any(child.type == "print_math" for child in node.children):
+            plain = _plain_text(node.token)
+            return plain, text(TAG.sub("", plain).strip())
+        parts = []
+        for child in node.children:
+            if child.type == "print_math":
+                parts.append(heading_linear(child.content))
+            elif child.type in {"text", "code_inline", "image"}:
+                parts.append(child.content)
+            elif child.type in {"softbreak", "hardbreak"}:
+                parts.append(" ")
+        plain = "".join(parts)
+        label = TAG.sub("", plain).strip()
+        encoded = "FEFF" + label.encode("utf-16-be").hex().upper()
+        rendered = self.inlines_for(node, in_cell=True)
+        # ActualText keeps the extracted heading identical to its anchor label.
+        return plain, [
+            raw(rf"\pdfextension literal direct {{/Span <</ActualText <{encoded}>>> BDC}}"),
+            *rendered,
+            raw(r"\pdfextension literal direct {EMC}"),
+        ]
+
     def table(self, rows: list[list[tuple[str, list[Record]]]]) -> None:
         # Leave room for short headers and IDs while sharing the rest among prose columns.
         weights = [
@@ -236,7 +260,7 @@ class StudyDocument(Document):
             self.line(r"\newpage")
         anchor = destination(source)
         self.anchors.add(anchor)
-        self.titles[anchor] = _plain_text(nodes[0].children[0].token)
+        self.titles[anchor] = self.heading_label(nodes[0].children[0])[0]
         self.line(rf"\studyanchor{{{anchor}}}")
         slugs = {}
         in_unit = False
@@ -249,7 +273,7 @@ class StudyDocument(Document):
             in_unit = self.drill and node.tag == "h2"
             if in_unit:
                 self.line(r"\begin{unit}")
-            heading = _plain_text(node.children[0].token)
+            heading, label = self.heading_label(node.children[0])
             slug = _unique_slug(_slug(heading), slugs)
             anchor = destination(source, slug)
             self.anchors.add(anchor)
@@ -259,7 +283,7 @@ class StudyDocument(Document):
             tag = TAG.search(heading)
             self.line(
                 rf"\studyhead{{{anchor}}}{{\study{style}}}{{",
-                text(TAG.sub("", heading).strip()),
+                label,
                 "}{",
                 text(tag[0] if tag else ""),
                 "}",

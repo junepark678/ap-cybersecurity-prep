@@ -131,3 +131,16 @@ def test_long_prompt_keeps_eight_response_rules(tmp_path):
         max(pixels[y * width + center : y * width + center * 2]) < 245
         for y in range(height // 6, height * 9 // 10)
     ) >= 8
+
+
+def test_study_heading_validates_math_and_uses_linear_destination():
+    from apcy.pdf.study import destination
+
+    source = Path("proof.md")
+    study = StudyDocument("proof", (source,), {source: "proof"})
+    study.append(source, "# Comparing \\(x^2\\) and \\(x^3\\)\n\nA comparison.")
+    assert study.titles[destination(source)] == "Comparing x^2 and x^3"
+    assert destination(source, "comparing-x2-and-x3") in study.anchors
+    assert [node["c"][1] for node in study.inlines if node["t"] == "Math"] == ["x^2", "x^3"]
+    with pytest.raises(ValueError, match="math.unsupported"):
+        study.append(source, r"# Unsupported \(\color{red}{x}\)")
