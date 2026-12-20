@@ -1,6 +1,7 @@
 @layer screens {
   /* Results of a finished sitting (#361): the shared summary, then self-marking of each written question. */
   .PlanResults { margin-block: 1rem; }
+  .PlanResults__saving { margin: .5rem 0 0; min-block-size: 1.5em; }
   .PlanResults__panel { margin-block-start: 1rem; }
   .PlanResults :is(.Summary__cards, .Summary__tables) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
   .PlanResults .Tabs { flex-wrap: wrap; max-inline-size: 100%; }

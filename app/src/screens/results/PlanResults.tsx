@@ -40,8 +40,8 @@ function Response({ frq }: { frq: FrqView }) {
   return written.trim() ? <p class="PlanMark__written">{written}</p> : <p>{text.planMarkNoResponse}</p>;
 }
 
-function Question({ frq, prompt, exam, onJudge, shown }: {
-  frq: FrqView; prompt: VersionedQuestions['items'][number] | undefined; exam: string; onJudge: Judge; shown: Shown;
+function Question({ frq, prompt, exam, onJudge, shown, saving }: {
+  frq: FrqView; prompt: VersionedQuestions['items'][number] | undefined; exam: string; onJudge: Judge; shown: Shown; saving: boolean;
 }) {
   const [worked, setWorked] = useState(false);
   const part = t('planModule', { number: frq.part });
@@ -72,8 +72,8 @@ function Question({ frq, prompt, exam, onJudge, shown }: {
             options={CHOICES} value={toJudgment(shown(key, criterion.id, criterion.decision))}
             onChange={judgment => { void onJudge(key, criterion.id, toDecision(judgment)); }} />
         </li>)}</ol>
-        <p class="PlanMark__subtotal" role="status" {...data('figure', 'question-points')}>
-          {frq.complete ? t('planMarkQuestionPoints', { points: frq.earned, total: frq.possible })
+        <p class="PlanMark__subtotal" {...data('figure', 'question-points')}>
+          {saving ? text.planMarkSavingFigure : frq.complete ? t('planMarkQuestionPoints', { points: frq.earned, total: frq.possible })
             : t('planMarkQuestionProgress', { decided: frq.decided, total })}
         </p>
       </>}
@@ -89,31 +89,33 @@ function Question({ frq, prompt, exam, onJudge, shown }: {
   </div>;
 }
 
-function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, shown, onSummary }: {
+function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, shown, saving, onSummary }: {
   frqs: FrqView[]; questions: Loaded['questions']; exam: string; state: PlanState; selected: string; onSelect: (id: string) => void;
-  onJudge: Judge; shown: Shown; onSummary: () => void;
+  onJudge: Judge; shown: Shown; saving: boolean; onSummary: () => void;
 }) {
   const criteria = frqs.reduce((sum, frq) => sum + (frq.criteria?.length ?? 0), 0);
   const decided = frqs.reduce((sum, frq) => sum + frq.decided, 0);
-  const done = criteria > 0 && decided === criteria && frqs.every(frq => frq.criteria !== null);
+  // What is judged is what the session has accepted: while a save is outstanding none of it is claimed.
+  const done = !saving && criteria > 0 && decided === criteria && frqs.every(frq => frq.criteria !== null);
   const promptOf = (frq: FrqView) => questions.get(frq.module)?.items.find(item => item.id === frq.item.id);
   return <div class="PlanMarking" data-judged={String(Object.keys(state.decisions).length)}>
     <div class="PlanMarking__progress">
       <h3>{text.planMarkQuestions}</h3>
-      <p role="status" {...data('figure', 'mark-progress')}>
-        {t('planMarkProgress', { decided, total: criteria })}{done ? <span> {text.planMarkDone}</span> : null}
+      <p {...data('figure', 'mark-progress')}>
+        {saving ? text.planMarkSavingFigure : t('planMarkProgress', { decided, total: criteria })}{done ? <span> {text.planMarkDone}</span> : null}
       </p>
       {done ? <a href={`#${tabIds(VIEWS, SUMMARY).tab}`} onClick={event => { event.preventDefault(); onSummary(); }}>{text.planMarkSummary}</a> : null}
     </div>
     <Tabs label={text.planMarkQuestions} prefix={MARKS} size={COMPACT} selected={selected} onSelect={onSelect}
       tabs={frqs.map(frq => ({
         id: frq.item.id,
-        name: t('planMarkTabName', { part: t('planModule', { number: frq.part }), number: frq.item.number, decided: frq.decided, total: frq.criteria?.length ?? 0 }),
+        name: saving ? t('planMarkTab', { part: t('planModule', { number: frq.part }), number: frq.item.number })
+          : t('planMarkTabName', { part: t('planModule', { number: frq.part }), number: frq.item.number, decided: frq.decided, total: frq.criteria?.length ?? 0 }),
         label: <><span>{t('planMarkTab', { part: t('planModule', { number: frq.part }), number: frq.item.number })}</span>
-          <span class="PlanMark__count">{t('planMarkTabCount', { decided: frq.decided, total: frq.criteria?.length ?? 0 })}</span></>
+          <span class="PlanMark__count" aria-hidden={saving ? 'true' : undefined}>{saving ? text.planMarkSavingCount : t('planMarkTabCount', { decided: frq.decided, total: frq.criteria?.length ?? 0 })}</span></>
       }))} />
     {frqs.map(frq => <div key={frq.item.id} {...tabPanel(MARKS, frq.item.id, selected)}>
-      {frq.item.id === selected ? <Question frq={frq} prompt={promptOf(frq)} exam={exam} onJudge={onJudge} shown={shown} /> : null}
+      {frq.item.id === selected ? <Question frq={frq} prompt={promptOf(frq)} exam={exam} onJudge={onJudge} shown={shown} saving={saving} /> : null}
     </div>)}
   </div>;
 }
@@ -176,15 +178,17 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
   };
   return <section class="PlanResults" aria-labelledby="plan-results-title" {...data('results', 'plan')}>
     <h2 id="plan-results-title">{text.planResultsTitle}</h2>
+    {/* One live region for both views, always present so a change in it is announced wherever the student is. */}
+    <p class="PlanResults__saving" role="status" {...data('figure', 'saving')}>{pending ? text.planResultsPending : ''}</p>
     <Tabs label={text.resultsViews} prefix={VIEWS} selected={view} onSelect={setView}
       tabs={model.frqs.length ? [{ id: SUMMARY, label: text.resultsTabSummary }, { id: MARK, label: text.planResultsTabMark }]
         : [{ id: SUMMARY, label: text.resultsTabSummary }]} />
     <section {...tabPanel(VIEWS, SUMMARY, view)} class="PlanResults__panel">
-      {pending ? <p role="status" {...data('figure', 'summary-pending')}>{text.planResultsPending}</p>
+      {pending ? <p {...data('figure', 'summary-pending')}>{text.planResultsPending}</p>
         : <Summary breakdown={breakdown} onScoring={() => { if (model.frqs.length) choose(MARK); }} />}
     </section>
     {model.frqs.length ? <section {...tabPanel(VIEWS, MARK, view)} class="PlanResults__panel">
-      {view === MARK ? <Marking frqs={model.frqs} questions={questions} exam={session.manifest.plan.form} state={state} onJudge={judge} shown={shown} onSummary={() => choose(SUMMARY)}
+      {view === MARK ? <Marking frqs={model.frqs} questions={questions} exam={session.manifest.plan.form} state={state} onJudge={judge} shown={shown} saving={pending} onSummary={() => choose(SUMMARY)}
         selected={model.frqs.some(frq => frq.item.id === question) ? question : model.frqs[0]?.item.id ?? ''} onSelect={setQuestion} /> : null}
     </section> : null}
   </section>;

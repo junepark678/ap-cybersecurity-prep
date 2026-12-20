@@ -466,6 +466,58 @@ describe('the totals while a judgment is still being saved', () => {
     if (composite) expect(figure('composite')).toBe(composite);
   });
 
+  /** What the Mark view claims: the open question's subtotal, every tab's count, and the overall progress. */
+  const marked = () => ({
+    subtotal: figure('question-points'), progress: figure('mark-progress'),
+    tabs: [...host!.querySelectorAll('[role=tab]')].map(entry => entry.textContent!),
+    names: [...host!.querySelectorAll('[role=tab]')].map(entry => entry.getAttribute('aria-label') ?? entry.textContent!),
+    live: [...host!.querySelectorAll('[role=status]')].map(entry => entry.textContent),
+  });
+
+  it.each([
+    ['clearing', 'unjudged'], ['changing', 'not'],
+  ] as const)('claims no subtotal, tab count or completion on the Mark view while %s an earned decision is being saved', async (_name, next) => {
+    const session = await fullyEarned();
+    const { held, paint } = await show(session);
+    await act(() => { tab('Mark').click(); });
+    // Before: all 16 criteria are judged, so the question shows its points and the view says it is done.
+    expect(marked().subtotal).toBe('Question points: 4/4');
+    expect(marked().progress).toContain('16/16 criteria judged overall');
+    expect(marked().progress).toContain(text.planMarkDone);
+    expect(marked().tabs.slice(2)).toEqual(expect.arrayContaining([expect.stringContaining('3/3')]));
+    expect(host!.textContent).toContain(text.planMarkSummary);
+    expect(marked().live.filter(entry => entry)).toEqual([]);
+
+    await choose(A, 'point-a', next);
+    expect(held).toHaveLength(1);
+    // The radio follows the student, but nothing the session has not accepted is claimed in its place.
+    expect(host!.querySelector<HTMLInputElement>(`[data-question="${A}"] [data-criterion="point-a"] input[value="${next}"]`)!.checked).toBe(true);
+    for (const view of [() => undefined, async () => { await act(() => { tab('Summary').click(); }); await act(() => { tab('Mark').click(); }); }]) {
+      await view();
+      const during = marked();
+      expect(during.subtotal).toBe(text.planMarkSavingFigure);
+      expect(during.progress).toBe(text.planMarkSavingFigure);
+      expect(host!.textContent).not.toContain(text.planMarkDone);
+      expect(host!.textContent).not.toContain(text.planMarkSummary);
+      expect(host!.textContent).not.toMatch(/\d+\/\d+ criteria judged/);
+      expect(host!.textContent).not.toMatch(/Question points: \d/);
+      for (const entry of during.tabs.slice(2)) expect(entry).toContain(text.planMarkSavingCount);
+      for (const entry of during.tabs.slice(2)) expect(entry).not.toMatch(/\d\/\d/);
+      // One live region, present on either view, says a judgment is being saved.
+      expect(figure('saving')).toBe(text.planResultsPending);
+      expect(host!.querySelector('[data-figure="saving"]')!.getAttribute('role')).toBe('status');
+    }
+
+    // Once the session has accepted it, everything comes from the state it holds.
+    held[0].resolve(await held[0].run());
+    await settle();
+    await paint();
+    await settle();
+    expect(figure('saving')).toBe('');
+    expect(marked().subtotal).toBe(next === 'not' ? 'Question points: 3/4' : t('planMarkQuestionProgress', { decided: 2, total: 3 }));
+    expect(marked().progress).toContain(next === 'not' ? '16/16 criteria judged overall' : '15/16 criteria judged overall');
+  });
+
   it('keeps the totals hidden until every outstanding judgment has settled, and shows the old ones again if one is refused', async () => {
     const session = await fullyEarned();
     const { held, paint } = await show(session);

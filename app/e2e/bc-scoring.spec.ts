@@ -288,17 +288,40 @@ test.describe('totals while a judgment is still being saved', () => {
       try {
         // A click, not `check()`: the radio does not change until the save is accepted, which `check()` would wait for.
         await decision(page, 'point-a', choice).click();
+        // Staying on Mark: the radio shows the choice, and nothing the session has not accepted is claimed beside it.
+        const results = page.locator('[data-results="plan"]');
+        const saving = page.getByRole('status').filter({ hasText: text.planResultsPending });
+        const noClaims = async () => {
+          await expect(figure(page, 'question-points')).toHaveText(text.planMarkSavingFigure);
+          await expect(figure(page, 'mark-progress')).toHaveText(text.planMarkSavingFigure);
+          await expect(results).not.toContainText(text.planMarkDone);
+          await expect(results).not.toContainText(text.planMarkSummary);
+          await expect(results).not.toContainText(/\d+\/\d+ criteria judged/);
+          await expect(results).not.toContainText(/Question points: \d/);
+          await expect(page.getByRole('tab', { name: /^Part \d, question \d$/ })).toHaveCount(6);
+          await expect(saving).toBeVisible();
+          expect(await results.ariaSnapshot()).toContain(text.planResultsPending);
+        };
+        await expect(decision(page, 'point-a', choice)).toBeChecked();
+        await noClaims();
+        await shot(`pending-mark-${choice === 'Unjudged' ? 'clear' : 'change'}`);
         await page.getByRole('tab', { name: 'Summary' }).click();
+        await expect(saving).toBeVisible();
         await expect(figure(page, 'summary-pending')).toHaveText(text.planResultsPending);
         for (const name of ['composite', 'composite-withheld', 'rubric-points', 'keyed-correct']) await expect(figure(page, name)).toHaveCount(0);
         await expect(page.locator('[data-results="plan"]')).not.toContainText('100.0%');
         await shot(`pending-summary-${choice === 'Unjudged' ? 'clear' : 'change'}`);
         // Nothing has been saved while the lock is held.
         expect((await savedAttempts(page))[0].snapshot.state.decisions[WRITTEN[0].id]['point-a']).toBe(1);
+        // Back on Mark the contradiction has not come back either.
+        await markTab(page).click();
+        await noClaims();
       } finally {
         await release(page);
       }
       await expect(figure(page, 'summary-pending')).toHaveCount(0);
+      await expect(figure(page, 'saving')).toHaveText('');
+      await page.getByRole('tab', { name: 'Summary' }).click();
       if (after === 'withheld') await expect(figure(page, 'composite-withheld')).toBeVisible();
       else await expect(figure(page, 'composite')).toHaveText(after);
       const saved = (await savedAttempts(page))[0].snapshot.state.decisions['fx-bc-score-frq-a-q01'];
