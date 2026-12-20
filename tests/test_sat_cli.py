@@ -786,6 +786,87 @@ def test_historical_freeze_rounds_keep_a_valid_inventory_of_this_forms_ids() -> 
     assert record["form"] == "sat-1"
 
 
+def _history_path(round_: dict, label: str) -> dict:
+    return next(row for row in round_["paths"] if row["id"] == label)
+
+
+def test_historical_paths_are_the_complete_ordered_reservations_of_their_modules() -> None:
+    """R17 (round 3): a path with an item dropped and the counts adjusted, a reordered path and a
+    one-item path used to pass; each must list every reserved id of its module tuple in order."""
+    _, later, evidence = history("evidence")
+    assert E.check_evidence(later, evidence) == []
+
+    def mutated(edit) -> list:
+        copied = copy.deepcopy(evidence)
+        edit(_history_path(copied["rounds"][0], "ll"))
+        return E.check_evidence(later, copied)
+
+    def dropped(row: dict) -> None:
+        row["item_ids"].remove("sat-1-r1-q01")
+        row.update(presented=97, scored=89)
+
+    def reordered(row: dict) -> None:
+        row["item_ids"][0], row["item_ids"][1] = row["item_ids"][1], row["item_ids"][0]
+
+    def one_item(row: dict) -> None:
+        row.update(item_ids=["sat-1-r1-q01"], presented=1, scored=1, pretests=[])
+
+    for edit in (dropped, reordered, one_item):
+        found = mutated(edit)
+        assert [(v.rule, v.where) for v in found] == [
+            ("evidence paths", "sat-1/evidence round 1/path ll")
+        ], edit.__name__
+        assert "module and number order" in found[0].measured, edit.__name__
+
+
+def test_a_historical_round_may_have_placed_its_pretests_elsewhere() -> None:
+    """R17 (round 3): counts come from the round's own pretest flags, so a valid earlier freeze with
+    other pretest slots still passes."""
+    _, later, evidence = history("evidence")
+    first = evidence["rounds"][0]
+    row = next(r for r in first["slots"] if r["id"] == "sat-1-r1-q04")
+    other = next(r for r in first["slots"] if r["id"] == "sat-1-r1-q05")
+    assert row["pretest"] and not other["pretest"]
+    row["pretest"], other["pretest"] = False, True
+    for path in first["paths"]:
+        if "sat-1-r1-q04" in path["item_ids"]:
+            path["pretests"] = [
+                "sat-1-r1-q05" if name == "sat-1-r1-q04" else name for name in path["pretests"]
+            ]
+    assert E.check_evidence(later, evidence) == []
+    # The moved flag must still be reflected by the path.
+    _history_path(first, "ll")["pretests"] = _history_path(evidence["rounds"][1], "ll")["pretests"]
+    assert rules_of(E.check_evidence(later, evidence)) == {"evidence paths"}
+
+
+def test_a_float_slot_number_in_history_is_a_violation_not_a_crash(
+    forms: Path, tmp_path: Path, capsys
+) -> None:
+    """R21: ``number: !!float 1.0`` passes the schema and used to crash the formatter."""
+    record = load_yaml(forms / "sat-1.yaml")
+    later = copy.deepcopy(record)
+    later["blueprint_version"] = 2
+    evidence = {
+        "schema_version": 1,
+        "form": "sat-1",
+        "rounds": [
+            freeze(record)["rounds"][0],
+            {**freeze(later)["rounds"][0], "revision": 2, "date": "2027-01-05"},
+        ],
+    }
+    text = yaml.safe_dump(evidence, sort_keys=False).replace(
+        "number: 1\n", "number: !!float 1.0\n", 1
+    )
+    assert "!!float" in text
+    reviews = tmp_path / "reviews"
+    (reviews / "sat-1").mkdir(parents=True)
+    (reviews / "sat-1" / "blueprint.yaml").write_text(text, encoding="utf-8")
+    (forms / "sat-1.yaml").write_text(yaml.safe_dump(later, sort_keys=False), encoding="utf-8")
+    status, _, err = run(capsys, "check", "--root", str(forms), "--reviews", str(reviews))
+    assert status == 1 and "Traceback" not in err and "Unknown format" not in err
+    assert "evidence slots" in err
+
+
 def test_a_finding_must_name_a_reservation_a_path_or_the_form() -> None:
     record = B.build_form(1)
     evidence = freeze(record)

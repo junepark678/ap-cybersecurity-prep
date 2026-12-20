@@ -336,6 +336,8 @@ def _check_history(
         for row in entry["slots"]:
             if row["id"] in reserved and (
                 row["module"] != reserved[row["id"]]
+                or not isinstance(row["number"], int)
+                or isinstance(row["number"], bool)
                 or row["id"] != f"{record['form']}-{row['module']}-q{row['number']:02d}"
             ):
                 out.append(
@@ -370,6 +372,22 @@ def _history_paths(
         here = f"{where}/path {row['id']}"
         ids = row["item_ids"]
         problems = []
+        complete = ids
+        if row["id"] in modules_of:
+            # Every reserved slot of each visited module, in module and number order; the counts
+            # below come from this round's own pretest flags, which may differ from the current.
+            # ``reserved`` keeps the blueprint's module and slot order.
+            complete = [
+                name
+                for module in modules_of[row["id"]]
+                for name, owner in reserved.items()
+                if owner == module
+            ]
+            if ids != complete:
+                problems.append(
+                    f"{len(ids)} items that are not the {len(complete)} reserved ids of "
+                    f"{' '.join(modules_of[row['id']])} in module and number order"
+                )
         if not ids:
             problems.append("no items")
         if len(set(ids)) != len(ids):
@@ -380,11 +398,11 @@ def _history_paths(
             reserved[name] not in modules_of[row["id"]] for name in ids
         ):
             problems.append("an item of a module this path does not visit")
-        if row["presented"] != len(ids):
-            problems.append(f"presented {row['presented']} for {len(ids)} items")
-        if row["pretests"] != [name for name in ids if name in pretest_ids]:
+        if row["presented"] != len(complete):
+            problems.append(f"presented {row['presented']} for {len(complete)} items")
+        if row["pretests"] != [name for name in complete if name in pretest_ids]:
             problems.append("pretests that are not the pretest rows of its slots, in order")
-        elif row["scored"] != len(ids) - len(row["pretests"]):
+        elif row["scored"] != len(complete) - len(row["pretests"]):
             problems.append(f"scored {row['scored']}")
         if problems:
             out.append(
