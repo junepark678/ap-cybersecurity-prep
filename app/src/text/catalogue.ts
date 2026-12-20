@@ -23,7 +23,7 @@ export const text = {
   toolSubscript: 'Subscript',
   toolIndent: 'Indent',
   toolTip: '{name} ({chord})',
-  saveCaption: 'Your response saves automatically.',
+  saveCaption: 'We keep your work as you type.',
   saveFailed: 'Your latest changes could not be saved yet. Keep working; saving is tried again with your next change.',
   saveUnavailable: 'Saving is not available in this window. Your response is kept only while the window stays open.',
   saveSuperseded: 'This attempt is open in another window, so this response is read-only here.',
