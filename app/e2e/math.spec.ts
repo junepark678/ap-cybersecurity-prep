@@ -748,6 +748,55 @@ test.describe('formulas in schema-v2 content', () => {
       await expectAfterReopening(page, 'C');
     });
 
+    /** Attempt `n`, chosen from the keyboard as a student who tabbed to the toggle does. */
+    async function switchAttempt(page: Page, n: number) {
+      await pressEnterOn(page.locator(`#attempt-toggle [data-value="${n}"]`));
+      await expect(page.locator('main.MathLab')).toHaveAttribute('data-attempt', String(n));
+    }
+    /** Each attempt's response, read by switching to it, after leaving the question screen and opening it again. */
+    async function expectAttempts(page: Page, responses: Record<number, string>) {
+      await page.locator('#leave').click();
+      await expect(page.locator('#screen')).toHaveCount(0);
+      await page.locator('#leave').click();
+      for (const [n, selected] of Object.entries(responses)) {
+        await switchAttempt(page, Number(n));
+        await expectState(page, selected);
+      }
+    }
+
+    test('a press held on a choice while the attempt changes chooses nothing in the new attempt (R33)', async ({ page, appUrl }) => {
+      await openLab(page, appUrl);
+      await expectState(page, '');
+      const { letter } = await points(page);
+      await page.mouse.move(letter.x, letter.y);
+      await page.mouse.down();
+      await switchAttempt(page, 2);
+      await expectState(page, '');
+      await page.mouse.up();
+      await expectState(page, '');
+      await expectAttempts(page, { 1: '', 2: '' });
+    });
+
+    test('a double click whose second press is held while the attempt changes puts nothing into the new attempt (R33)', async ({ page, appUrl }) => {
+      await openLab(page, appUrl);
+      // Attempt 2 answers B; attempt 1 answers C.
+      await switchAttempt(page, 2);
+      await radio(page, 'B').check();
+      await switchAttempt(page, 1);
+      await radio(page, 'C').check();
+      await expectState(page, 'C');
+      const { letter } = await points(page);
+      await page.mouse.click(letter.x, letter.y);
+      await expectState(page, 'B');
+      await page.mouse.down({ clickCount: 2 });
+      await switchAttempt(page, 2);
+      await expectState(page, 'B');
+      await page.mouse.up({ clickCount: 2 });
+      await expectState(page, 'B');
+      // Attempt 1 keeps the first click's B: its gesture ended with its choices, before any press selected text.
+      await expectAttempts(page, { 1: 'B', 2: 'B' });
+    });
+
     test('keeps no choice the layout replaced while a gesture was unfinished (R31)', async ({ page, appUrl, browserName }) => {
       await chosenC(page, appUrl);
       await holdWeakly(label(page, 'B'), 'B');
