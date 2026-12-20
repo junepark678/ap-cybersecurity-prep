@@ -1,26 +1,183 @@
-export type ErrorCode = 'syntax'|'unknownName'|'arity'|'limitExceeded'|'invalidDomain'|'divisionByZero'|'overflow'|'noRoot'|'notConverged'|'undefinedInInterval'|'illConditioned'|'insufficientData'|'budgetExceeded'|'cycle';
-export type Result = {value:number}|{defined:true}|{code:ErrorCode;span:{start:number;end:number}};
-export type Row={id:string;text:string}; export type Angle='degrees'|'radians';
-export type Scheduler=(resume:()=>void)=>void;
-export type AsyncOptions={now?:()=>number;schedule?:Scheduler};
-type Span={start:number;end:number}; type N={k:string;s?:string;n?:number;a?:N;b?:N;args?:N[];start:number;end:number};
-class Failure extends Error {constructor(readonly code:ErrorCode,readonly span:Span={start:0,end:0}){super(code)}}
-const funcs=new Set(['sqrt','nthroot','abs','exp','ln','log','sin','cos','tan','asin','acos','atan','floor','min','max']);
-function parse(src:string):N { if(src.length>512) throw new Failure('limitExceeded',{start:512,end:src.length}); const toks:Array<{t:string;s:number;e:number}>=[];let i=0;
- while(i<src.length){if(/\s/.test(src[i]!)){i++;continue}const s=i,m=src.slice(i).match(/^(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[A-Za-z_]\w*|.)/)!,t=m[0];if(!/^(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[A-Za-z_]\w*|[()+\-*/^!,])$/.test(t))throw new Failure('syntax',{start:s,end:s+1});toks.push({t,s,e:s+t.length});i+=t.length}toks.push({t:'<eof>',s:i,e:i});let p=0,count=0;const peek=()=>toks[p]!,take=()=>toks[p++]!;const node=(k:string,s:number,e:number,o:Partial<N>={}):N=>{if(++count>256)throw new Failure('limitExceeded',{start:s,end:e});return{k,start:s,end:e,...o}};
- const expr=(min=0,depth=0):N=>{if(depth>32)throw new Failure('limitExceeded',{start:peek().s,end:peek().e});const t=take();let l:N;
- if(t.t==='+'||t.t==='-')l=node('un',t.s,t.e,{s:t.t,a:expr(25,depth+1)});else if(t.t==='('){l=expr(0,depth+1);if(peek().t!==')')throw new Failure('syntax',{start:src.length,end:src.length});take()}else if(/^\d|^\./.test(t.t))l=node('num',t.s,t.e,{n:Number(t.t)});else if(/^[A-Za-z_]/.test(t.t)){if(peek().t==='('){take();const args:N[]=[];if(peek().t!==')'){for(;;){args.push(expr(0,depth+1));if(peek().t!==',')break;take()}}if(peek().t!==')')throw new Failure('syntax',{start:src.length,end:src.length});const e=take().e;l=node('call',t.s,e,{s:t.t,args})}else l=node('name',t.s,t.e,{s:t.t})}else throw new Failure('syntax',{start:t.s,end:t.e});
- for(;;){const q=peek();if(q.t==='!'&&30>=min){take();l=node('fact',l.start,q.e,{a:l});continue}let op=q.t,pr=({'+':10,'-':10,'*':20,'/':20,'^':30}as Record<string,number>)[op]??-1,implicit=false;if(pr<0&&(q.t==='('||/^[A-Za-z_]|^\d|^\./.test(q.t))){op='*';pr=20;implicit=true}if(pr<min||pr<0)break;if(!implicit)take();const r=expr(pr+(op==='^'?0:1),depth+1);l=node('bin',l.start,r.end,{s:op,a:l,b:r})}return l};const root=expr();if(peek().t!=='<eof>')throw new Failure('syntax',{start:peek().s,end:peek().e});return root }
-type Budget={steps:number};type Ctx={angle:Angle;budget:Budget;resolve:(id:string,span:Span)=>number;call:(name:string,args:N[],env:Map<string,number>,locals:Map<string,number>,span:Span)=>number};
-function ev(n:N,env:Map<string,number>,locals:Map<string,number>,c:Ctx):number {if(++c.budget.steps>100000)throw new Failure('budgetExceeded',{start:n.start,end:n.end});const go=(x:N)=>ev(x,env,locals,c);let v:number;
- switch(n.k){case'num':v=n.n!;break;case'name':if(n.s==='pi')v=Math.PI;else if(n.s==='e')v=Math.E;else if(locals.has(n.s!))v=locals.get(n.s!)!;else if(env.has(n.s!))v=env.get(n.s!)!;else v=c.resolve(n.s!,{start:n.start,end:n.end});break;
- case'un':v=n.s==='-'?-go(n.a!):go(n.a!);break;case'bin':{const a=go(n.a!),b=go(n.b!);if(n.s==='+')v=a+b;else if(n.s==='-')v=a-b;else if(n.s==='*')v=a*b;else if(n.s==='/'){if(b===0)throw new Failure('divisionByZero',{start:n.b!.start,end:n.b!.end});v=a/b}else if(a<0&&!Number.isInteger(b)){const d=Math.round(1/b);if(Math.abs(b-1/d)<1e-14&&Math.abs(d)%2===1)v=-Math.pow(-a,b);else throw new Failure('invalidDomain',{start:n.start,end:n.end})}else v=Math.pow(a,b);break}
- case'fact':{const a=go(n.a!);if(a<0||a>170||!Number.isInteger(a))throw new Failure('invalidDomain',{start:n.start,end:n.end});v=1;for(let j=2;j<=a;j++)v*=j;break}
- case'call':v=c.call(n.s!,n.args!,env,locals,{start:n.start,end:n.end});break;default:throw new Failure('syntax',{start:n.start,end:n.end})}if(!Number.isFinite(v))throw new Failure('overflow',{start:n.start,end:n.end});return v }
-function invoke(name:string,args:N[],env:Map<string,number>,locals:Map<string,number>,c:Ctx,span:Span):number {if(!funcs.has(name))return c.resolve(name,span);const vs=args.map(x=>ev(x,env,locals,c));const ar=(n:number)=>{if(vs.length!==n)throw new Failure('arity',span)};if(name==='min'||name==='max'){if(!vs.length)throw new Failure('arity',span);return name==='min'?Math.min(...vs):Math.max(...vs)}ar(name==='nthroot'?2:1);let a=vs[0]!;if(name==='sqrt'){if(a<0)throw new Failure('invalidDomain',span);return Math.sqrt(a)}if(name==='nthroot'){const d=vs[1]!;if(d===0||!Number.isInteger(d)||a<0&&Math.abs(d)%2===0)throw new Failure('invalidDomain',span);return a<0?-Math.pow(-a,1/d):Math.pow(a,1/d)}if(name==='abs')return Math.abs(a);if(name==='exp')return Math.exp(a);if(name==='ln'||name==='log'){if(a<=0)throw new Failure('invalidDomain',span);return name==='ln'?Math.log(a):Math.log10(a)}if(['sin','cos','tan'].includes(name)){if(c.angle==='degrees')a*=Math.PI/180;return name==='sin'?Math.sin(a):name==='cos'?Math.cos(a):Math.tan(a)}if(['asin','acos','atan'].includes(name)){if(name!=='atan'&&(a < -1||a>1))throw new Failure('invalidDomain',span);const x=name==='asin'?Math.asin(a):name==='acos'?Math.acos(a):Math.atan(a);return c.angle==='degrees'?x*180/Math.PI:x}return Math.floor(a)}
-const def=(s:string)=>{const m=s.match(/^\s*([A-Za-z_]\w*)\s*\(\s*([A-Za-z_]\w*)\s*\)\s*=(.*)$/);return m?{name:m[1]!,arg:m[2]!,body:m[3]!}:undefined};
-export function evaluateExpression(expression:string,angle:Angle='radians',variables:ReadonlyMap<string,number>=new Map()):Result {try{const tree=parse(expression),c:Ctx={angle,budget:{steps:0},resolve:(_id,sp)=>{throw new Failure('unknownName',sp)},call:(name,args,env,locals,sp)=>invoke(name,args,env,locals,c,sp)};return{value:ev(tree,new Map(variables),new Map(),c)}}catch(e){return e instanceof Failure?{code:e.code,span:e.span}:{code:'syntax',span:{start:0,end:0}}}}
-export function evaluateRows(rows:readonly Row[],angle:Angle='radians'):Result[]{if(rows.length>32)return rows.map(()=>({code:'limitExceeded',span:{start:0,end:0}}));const parsed=rows.map(r=>{try{const d=def(r.text);return{d,tree:parse(d?d.body:r.text)}}catch(e){return{error:e instanceof Failure?e:new Failure('syntax')}}});const defs=new Map<string,{i:number;arg:string;tree:N}>();parsed.forEach((p,i)=>{if(p.d)defs.set(p.d.name,{i,arg:p.d.arg,tree:p.tree!})});const state=rows.map(()=>0),results:Result[]=rows.map(()=>({code:'cycle',span:{start:0,end:0}})),values=new Map<string,number>(),budget={steps:0};
- const run=(i:number):number=>{if(state[i]===1)throw new Failure('cycle',{start:0,end:rows[i]!.text.length});if(state[i]===2){const r=results[i]!;if('value'in r)return r.value;if('code'in r)throw new Failure(r.code,r.span);throw new Failure('unknownName',{start:0,end:rows[i]!.text.length})}state[i]=1;const p=parsed[i]!;if(p.error)throw p.error;if(p.d){state[i]=2;throw new Failure('unknownName',{start:0,end:rows[i]!.text.length})}const c:Ctx={angle,budget,resolve:(id,sp)=>{const j=rows.findIndex(r=>r.id===id);if(j<0)throw new Failure('unknownName',sp);return run(j)},call:(name,args,env,locals,sp)=>{const d=defs.get(name);if(!d)return invoke(name,args,env,locals,c,sp);if(args.length!==1)throw new Failure('arity',sp);if(state[d.i]===1)throw new Failure('cycle',{start:0,end:rows[d.i]!.text.length});const was=state[d.i];state[d.i]=1;const x=ev(args[0]!,env,locals,c);const result=ev(d.tree,env,new Map([[d.arg,x]]),c);state[d.i]=was===2?2:0;return result}};const v=ev(p.tree!,new Map(values),new Map(),c);values.set(rows[i]!.id,v);results[i]={value:v};state[i]=2;return v};
- rows.forEach((_,i)=>{if(parsed[i]!.d){results[i]={defined:true};state[i]=2}});rows.forEach((_,i)=>{if(state[i]===2)return;try{run(i)}catch(e){const f=e instanceof Failure?e:new Failure('syntax');results[i]={code:f.code,span:f.span};state[i]=2; if(f.code==='cycle')rows.forEach((_,j)=>{if(state[j]===1){results[j]={code:'cycle',span:{start:0,end:rows[j]!.text.length}};state[j]=2}})}});return results }
-export function evaluateRowsAsync(rows:readonly Row[],angle:Angle,generation:number,currentGeneration:()=>number,scheduler:Scheduler=(resume)=>setTimeout(resume,0),options:AsyncOptions={}):Promise<Result[]>{const now=options.now??(()=>performance.now()),schedule=options.schedule??scheduler;return new Promise((resolve,reject)=>{let index=0;const output:Result[]=[],slice={at:now()};const step=()=>{if(generation!==currentGeneration()){const e=new Error('Evaluation cancelled');e.name='AbortError';reject(e);return}while(index<rows.length){if(now()-slice.at>=8){slice.at=now();schedule(step);return}const all=evaluateRows(rows.slice(0,index+1),angle);output.push(all[index]!);index++}resolve(output)};step()})}
+import type { Node, BinaryNode, CallNode, NameNode } from './ast';
+import { CalcFailure, MathFailure } from './errors';
+import { BUILTINS, CONSTANTS, factorial, power, reduce, type Rational } from './functions';
+import type { AnalyzedRow } from './row-model';
+import type { Angle, Failure, RowResult, Span } from './types';
+
+/**
+ * What a defined name stands for, derived from the row that defines it. A function keeps its syntax tree so
+ * that any row can call it; a failed definition keeps its failure so that users of the name fail the same way.
+ */
+export type Binding =
+  | { readonly kind: 'value'; readonly value: number }
+  | { readonly kind: 'function'; readonly parameter: string; readonly body: Node }
+  | { readonly kind: 'error'; readonly failure: Failure };
+
+/** Steps left in one evaluation job. Shared by every row the job computes, function calls included. */
+export interface Budget { remaining: number }
+
+export interface EvalContext {
+  readonly angle: Angle;
+  readonly budget: Budget;
+  /** The binding of a row-defined name, or undefined when no single row defines it. */
+  readonly bindingFor: (name: string) => Binding | undefined;
+}
+
+/** The parameter of the user function being evaluated, if any. */
+type Scope = { readonly name: string; readonly value: number } | null;
+
+/** A computed row: its result plus, for a row that defines a name, what that name now stands for. */
+export interface ComputedRow { readonly result: RowResult; readonly binding: Binding | null }
+
+/**
+ * Computes one row. A generator so that a long computation can be paused: it yields once per evaluation
+ * step, and the scheduler decides whether to keep going (see scheduler.ts). Failures become values.
+ */
+export function* evaluateRow(row: AnalyzedRow, ctx: EvalContext): Generator<void, ComputedRow> {
+  const parsed = row.parsed;
+  try {
+    if (row.staticFailure) return failed(row, row.staticFailure);
+    if (!parsed || parsed.kind === 'blank') return { result: { blank: true }, binding: null };
+    if (parsed.kind === 'function') {
+      spend(ctx, parsed.expression.span);
+      yield;
+      checkDefinition(row, ctx);
+      return {
+        result: { defined: { kind: 'function', name: parsed.name, parameter: parsed.parameter } },
+        binding: { kind: 'function', parameter: parsed.parameter, body: parsed.expression }
+      };
+    }
+    // `+ 0` turns -0 into 0 so identical input always yields an identical (and printable) value.
+    const value = (yield* evaluateNode(parsed.expression, null, ctx)) + 0;
+    return { result: { value }, binding: parsed.kind === 'variable' ? { kind: 'value', value } : null };
+  } catch (error) {
+    if (error instanceof CalcFailure) return failed(row, error.toFailure());
+    throw error;
+  }
+}
+
+function failed(row: AnalyzedRow, failure: Failure): ComputedRow {
+  return { result: failure, binding: row.defines ? { kind: 'error', failure } : null };
+}
+
+/**
+ * A function definition has no value, but it is only usable if everything its body names is. A name whose
+ * own row failed makes this row fail the same way, at the use of that name.
+ */
+function checkDefinition(row: AnalyzedRow, ctx: EvalContext): void {
+  for (const ref of row.references) {
+    if (CONSTANTS.has(ref.name) || BUILTINS.has(ref.name)) continue;
+    const binding = ctx.bindingFor(ref.name);
+    if (binding?.kind === 'error') throw inherited(ref.name, binding.failure, ref.span);
+  }
+}
+
+function spend(ctx: EvalContext, span: Span): void {
+  if (ctx.budget.remaining <= 0) throw new CalcFailure('budgetExceeded', span, 'The calculation is too long to finish.');
+  ctx.budget.remaining -= 1;
+}
+
+const inherited = (name: string, failure: Failure, span: Span): CalcFailure =>
+  new CalcFailure(failure.code, span, `'${name}' has an error: ${failure.message}`);
+
+/** Evaluates a syntax tree. Costs one step per node and yields after each, so callers can pause between steps. */
+function* evaluateNode(node: Node, scope: Scope, ctx: EvalContext): Generator<void, number> {
+  spend(ctx, node.span);
+  yield;
+  switch (node.type) {
+    case 'number':
+      return finite(node.value, node.span);
+    case 'name':
+      return lookup(node, scope, ctx);
+    case 'unary': {
+      const operand = yield* evaluateNode(node.operand, scope, ctx);
+      return node.op === '-' ? -operand : operand;
+    }
+    case 'factorial': {
+      const operand = yield* evaluateNode(node.operand, scope, ctx);
+      return guarded(node.span, () => factorial(operand));
+    }
+    case 'binary':
+      return yield* evaluateBinary(node, scope, ctx);
+    case 'call':
+      return yield* evaluateCall(node, scope, ctx);
+  }
+}
+
+function lookup(node: NameNode, scope: Scope, ctx: EvalContext): number {
+  if (scope && scope.name === node.name) return scope.value;
+  const constant = CONSTANTS.get(node.name);
+  if (constant !== undefined) return constant;
+  const binding = ctx.bindingFor(node.name);
+  if (binding?.kind === 'value') return binding.value;
+  if (binding?.kind === 'error') throw inherited(node.name, binding.failure, node.span);
+  // Static analysis rejects unknown names and misused functions, so this is only reachable through a bug.
+  throw new CalcFailure('unknownName', node.span, `Unknown name '${node.name}'.`);
+}
+
+function* evaluateBinary(node: BinaryNode, scope: Scope, ctx: EvalContext): Generator<void, number> {
+  const left = yield* evaluateNode(node.left, scope, ctx);
+  const right = yield* evaluateNode(node.right, scope, ctx);
+  switch (node.op) {
+    case '+': return finite(left + right, node.span);
+    case '-': return finite(left - right, node.span);
+    case '*': return finite(left * right, node.span);
+    case '/':
+      if (right === 0) throw new CalcFailure('divisionByZero', node.span, 'Division by zero.');
+      return finite(left / right, node.span);
+    case '^':
+      return guarded(node.span, () => power(left, right, literalRatio(node.right)));
+  }
+}
+
+function* evaluateCall(node: CallNode, scope: Scope, ctx: EvalContext): Generator<void, number> {
+  const args: number[] = [];
+  for (const arg of node.args) args.push(yield* evaluateNode(arg, scope, ctx));
+  const builtin = BUILTINS.get(node.name);
+  if (builtin) return guarded(node.span, () => builtin.apply(args, ctx.angle));
+
+  const binding = ctx.bindingFor(node.name);
+  if (binding?.kind === 'error') throw inherited(node.name, binding.failure, node.span);
+  if (binding?.kind !== 'function') throw new CalcFailure('unknownName', node.nameSpan, `Unknown function '${node.name}'.`);
+  try {
+    return yield* evaluateNode(binding.body, { name: binding.parameter, value: args[0]! }, ctx);
+  } catch (error) {
+    // A failure inside the body is reported where the call is, because that is the text the user is looking at.
+    if (error instanceof CalcFailure) throw new CalcFailure(error.code, node.span, `In ${node.name}: ${error.message}`);
+    throw error;
+  }
+}
+
+/** Runs numeric code, turning its domain failures and non-finite results into failures located at `span`. */
+function guarded(span: Span, compute: () => number): number {
+  try {
+    return finite(compute(), span);
+  } catch (error) {
+    if (error instanceof MathFailure) throw new CalcFailure(error.code, span, error.message);
+    throw error;
+  }
+}
+
+function finite(value: number, span: Span): number {
+  if (Number.isNaN(value)) throw new CalcFailure('invalidDomain', span, 'The result is not a number.');
+  if (!Number.isFinite(value)) throw new CalcFailure('overflow', span, 'The result is too large to represent.');
+  return value;
+}
+
+/** An exponent written as a ratio of integer literals, such as `1/3` or `-2/5`; null for anything else. */
+function literalRatio(node: Node): Rational | null {
+  const whole = literalInteger(node);
+  if (whole !== null) return { numerator: whole, denominator: 1 };
+  if (node.type !== 'binary' || node.op !== '/') return null;
+  const numerator = literalInteger(node.left);
+  const denominator = literalInteger(node.right);
+  return numerator === null || denominator === null || denominator === 0 ? null : reduce(numerator, denominator);
+}
+
+function literalInteger(node: Node): number | null {
+  if (node.type === 'number') return Number.isInteger(node.value) ? node.value : null;
+  if (node.type === 'unary' && node.operand.type === 'number' && Number.isInteger(node.operand.value)) {
+    return node.op === '-' ? -node.operand.value : node.operand.value;
+  }
+  return null;
+}
