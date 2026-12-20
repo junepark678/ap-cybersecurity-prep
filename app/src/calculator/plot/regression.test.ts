@@ -198,3 +198,52 @@ describe('C8: negative controls get no caveat (381 widths)', () => {
     }, 300_000);
   }
 });
+
+describe('C9: continuous roots at zoomed views are not cut (round 6, Fable J1)', () => {
+  const view = (xMin: number, xMax: number, half = 10): Viewport => ({ xMin, xMax, yMin: -half, yMax: half });
+  const QUINTIC = 'x^5-5x^4+10x^3-10x^2+5x-1';
+  const notCut = (root: number) => ({ curve, dx }: Result): string | null => {
+    if (!near(curve.roots, root, dx)) return `root ${root} not listed: ${curve.roots}`;
+    if (near(curve.breaks, root, 2 * dx)) return `breaks at the root: ${curve.breaks}`;
+    if (curve.coarse || curve.unresolved.length) return `a caveat: coarse ${curve.coarse}, unresolved ${curve.unresolved}`;
+    return null;
+  };
+  for (const [name, v] of [['x [-1, 3]', view(-1, 3)], ['x [-2, 3]', view(-2, 3)], ['x [-2, 4]', view(-2, 4)], ['x [-3, 3] y +-2', view(-3, 3, 2)]] as const) {
+    it(`the quintic (x-1)^5 over ${name} lists its root and is not cut, at every 7th width`, () => {
+      expect(sweep(QUINTIC, v, range(160, 1300, 7), [400], notCut(1)).slice(0, 12)).toEqual([]);
+    }, 300_000);
+  }
+  it('the quintic over x [-1, 3] at 1203x472 lists its root', () => {
+    expect(sweep(QUINTIC, view(-1, 3), [1203], [472], notCut(1))).toEqual([]);
+  });
+  it('(x-3)^3 expanded over x [2.9, 3.1] lists its root and is not cut, at every 7th width', () => {
+    expect(sweep('x^3-9x^2+27x-27', view(2.9, 3.1), range(160, 1300, 7), [400], notCut(3)).slice(0, 12)).toEqual([]);
+  });
+});
+
+describe('C10: a small step across zero on a slope is a break, not a root (round 6, Astra J1)', () => {
+  const cut = ({ curve, dx }: Result): string | null => {
+    if (curve.roots.length) return `roots ${curve.roots}`;
+    if (!near(curve.breaks, 0.3, 2 * dx)) return `no break at 0.3: ${curve.breaks}`;
+    const pieces = curve.segments.filter(segment => segment.length >= 4);
+    if (pieces.length !== 2) return `${pieces.length} pieces`;
+    return null;
+  };
+  const wide = (half: number): Viewport => ({ xMin: -half, xMax: half, yMin: -1000, yMax: 1000 });
+  it('x-0.3+0.002*floor(x-0.3)+0.001 over x +-200 at 800x400, and over x +-250 at six widths', () => {
+    const text = 'x-0.3+0.002*floor(x-0.3)+0.001';
+    expect([...sweep(text, wide(200), [800], [400], cut), ...sweep(text, wide(250), [160, 320, 601, 800, 1203, 1300], [400], cut)]).toEqual([]);
+  });
+  it('x-0.3+0.00001*floor(x-0.3)+0.000005 on the default view', () => {
+    expect(sweep('x-0.3+0.00001*floor(x-0.3)+0.000005', DEFAULT, [160, 320, 601, 800, 1203, 1300], [400], cut)).toEqual([]);
+  });
+});
+
+describe('C11: a corner touch whose search collapses is still found (round 6, Astra J2)', () => {
+  it('3*abs(x-9) lists its touch at 9 at every width 160-1300', () => {
+    expect(sweep('3*abs(x-9)', DEFAULT, EVERY, [400], ({ curve, dx }) => (near(curve.roots, 9, Math.max(dx, 1e-6)) ? null : `roots ${curve.roots}`)).slice(0, 12)).toEqual([]);
+  }, 300_000);
+  it('3*abs(x-9)+1e-14 has no root at any width (a negative control)', () => {
+    expect(sweep('3*abs(x-9)+1e-14', DEFAULT, EVERY, [400], ({ curve }) => (curve.roots.length ? `roots ${curve.roots}` : null)).slice(0, 12)).toEqual([]);
+  }, 300_000);
+});
