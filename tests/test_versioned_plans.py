@@ -526,3 +526,96 @@ def test_sat_compiler_collects_route_and_listed_key_diagnostics(tmp_path: Path) 
     ]
     assert not result.stderr
     assert not (tmp_path / "compiled").exists()
+
+
+@pytest.fixture
+def sat_profile_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    source = ROOT / "exams/fixtures/fx-sat-routing"
+    profile_id = json.loads((source / "plan.json").read_text())["profile"]
+    relative = (Path("profiles") / profile_id).with_suffix(".json")
+    target = tmp_path / relative
+    target.parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / relative, target)
+    monkeypatch.setattr("apcy.versioned.ROOT", tmp_path)
+    return target
+
+
+def test_sat_compiler_normalizes_integer_valued_profile_numbers(
+    tmp_path: Path, sat_profile_file: Path
+) -> None:
+    source = ROOT / "exams/fixtures/fx-sat-routing"
+    expected = compile_plan(source, tmp_path / "baseline")
+    profile = json.loads(sat_profile_file.read_text())
+    profile["option_count"] = float(profile["option_count"])
+    write_json(sat_profile_file, profile)
+
+    output = tmp_path / "compiled"
+    assert compile_plan(source, output) == expected
+    assert files(output) == files(tmp_path / "baseline")
+
+
+def test_sat_scorable_count_with_malformed_pretest_kind(tmp_path: Path) -> None:
+    source = tmp_path / "sat"
+    shutil.copytree(ROOT / "exams/fixtures/fx-sat-routing", source)
+    plan_file = source / "plan.json"
+    plan = json.loads(plan_file.read_text())
+    index, module = next((i, m) for i, m in enumerate(plan["modules"]) if m["id"] == "r1")
+    module["items"][0]["pretest"] = True
+    pretest = module["items"][26]
+    assert pretest["pretest"] is True
+    pretest["kind"] += "\ud800"
+    plan_file.write_text(json.dumps(plan))
+
+    keys_file = source / "keys/r1.json"
+    keys = json.loads(keys_file.read_text())
+    del keys[module["items"][0]["id"]]
+    write_json(keys_file, keys)
+
+    assert [(code, path) for code, path, _ in validate_plan(plan)] == [
+        ("route.scorable", "$/slots/1/source"),
+        ("unicode.invalid", f"$/modules/{index}/items/26/kind"),
+    ]
+    output = tmp_path / "compiled"
+    with pytest.raises(ValueError) as error:
+        compile_plan(source, output)
+    assert str(error.value).count("\n") == 1
+    assert "route.scorable $/slots/1/source" in str(error.value)
+    assert f"unicode.invalid $/modules/{index}/items/26/kind" in str(error.value)
+    assert not output.exists()
+
+
+def test_sat_compiler_collects_diagnostics_with_malformed_profile_subject(
+    tmp_path: Path, sat_profile_file: Path
+) -> None:
+    source = tmp_path / "sat"
+    shutil.copytree(ROOT / "exams/fixtures/fx-sat-routing", source)
+    plan_file = source / "plan.json"
+    plan = json.loads(plan_file.read_text())
+    plan["slots"][1]["rule"]["threshold"] = 14
+    plan["modules"][0]["items"][0]["options"].pop()
+    write_json(plan_file, plan)
+
+    keys_file = source / "keys/r1.json"
+    keys = json.loads(keys_file.read_text())
+    keys["fx-sat-routing-r1-q02"]["key"] = "Z"
+    write_json(keys_file, keys)
+
+    profile = json.loads(sat_profile_file.read_text())
+    subject_index = len(profile["subjects"])
+    profile["subjects"].append("bad\ud800")
+    sat_profile_file.write_text(json.dumps(profile))
+
+    assert [(code, path) for code, path, _ in validate_plan(plan)] == [
+        ("profile.option-count", "$/modules/0/items/0/options"),
+        ("unicode.invalid", f"profile/subjects/{subject_index}"),
+    ]
+    output = tmp_path / "compiled"
+    with pytest.raises(ValueError) as error:
+        compile_plan(source, output)
+    assert [line.split(": ", 1)[0] for line in str(error.value).splitlines()] == [
+        "keys.mismatch keys.r1/fx-sat-routing-r1-q02/key",
+        "profile.option-count $/modules/0/items/0/options",
+        "route.profile $/slots/1/rule/threshold",
+        f"unicode.invalid profile/subjects/{subject_index}",
+    ]
+    assert not output.exists()

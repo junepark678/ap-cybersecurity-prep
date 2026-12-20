@@ -159,7 +159,9 @@ def _profile(plan: dict, errors: list[Diagnostic]) -> dict | None:
     errors.extend(
         (code, "profile" + location[1:], message) for code, location, message in diagnostics
     )
-    return None if diagnostics else profile
+    # Keep readable fields available for independent checks. The diagnostics
+    # still prevent this profile from being compiled into a package.
+    return _integer_values(profile) if isinstance(profile, dict) else None
 
 
 def _scorable(item: dict) -> bool:
@@ -170,8 +172,9 @@ def _check_plan(plan: Any, *, pin_routes: bool = False) -> tuple[list[Diagnostic
     errors = _shape("versioned-plan", plan)
     profile = _profile(_object(plan), errors)
     errors.extend(_validate_semantics(_object(plan), profile))
-    if pin_routes and profile and "route_rules" in profile:
-        errors.extend(_route_profile_errors(_object(plan), profile["route_rules"]))
+    rules = _object(profile).get("route_rules")
+    if pin_routes and isinstance(rules, dict):
+        errors.extend(_route_profile_errors(_object(plan), rules))
     return _collect(plan, errors), profile
 
 
@@ -210,6 +213,13 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
     def report(code: str, path: str, message: str) -> None:
         errors.append((code, path, message))
 
+    profile = _object(profile)
+    max_items = profile.get("max_form_items")
+    option_count = profile.get("option_count")
+    subjects = profile.get("subjects")
+    profile_policies = _object(profile.get("policies"))
+    route_scorable = profile.get("route_scorable")
+
     module_rows = _array(plan.get("modules"))
     modules = {}
     for index, module in enumerate(module_rows):
@@ -223,9 +233,9 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
     if isinstance(form, str) and re.fullmatch(r"exam-[0-9]+", form):
         report("form.reserved", "$/form", "exam-N IDs are reserved for legacy packages")
     if (
-        profile
-        and sum(len(_array(_object(m).get("items"))) for m in module_rows)
-        > profile["max_form_items"]
+        type(max_items) is int
+        and max_items >= 1
+        and sum(len(_array(_object(m).get("items"))) for m in module_rows) > max_items
     ):
         report("profile.form-size", "$/modules", "form exceeds profile item limit")
 
@@ -279,7 +289,7 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                 )
         tools = _object(module.get("tools"))
         calculator = _object(tools.get("calculator"))
-        if profile:
+        if profile_policies:
             policies = (
                 ("review", module.get("review"), "review"),
                 ("calculator", calculator.get("mode"), "tools/calculator/mode"),
@@ -287,7 +297,12 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                 ("reference", tools.get("reference"), "tools/reference"),
             )
             for field, value, location in policies:
-                if isinstance(value, (str, bool)) and value not in profile["policies"][field]:
+                permitted = profile_policies.get(field)
+                if (
+                    isinstance(permitted, list)
+                    and isinstance(value, (str, bool))
+                    and value not in permitted
+                ):
                     report(
                         "profile.policy",
                         f"{path}/{location}",
@@ -309,10 +324,11 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                 seen_items.add(iid)
             options = item.get("options", [])
             if (
-                profile
+                type(option_count) is int
+                and 2 <= option_count <= 26
                 and item.get("kind") == "choice"
                 and isinstance(options, list)
-                and len(options) != profile["option_count"]
+                and len(options) != option_count
             ):
                 report(
                     "profile.option-count",
@@ -320,7 +336,7 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                     "option count differs from profile",
                 )
             subject = item.get("subject")
-            if profile and isinstance(subject, str) and subject not in profile["subjects"]:
+            if isinstance(subjects, list) and isinstance(subject, str) and subject not in subjects:
                 report(
                     "profile.subject",
                     f"{item_path}/subject",
@@ -366,15 +382,22 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                     known_items = [
                         item
                         for item in items
-                        if item.get("kind") in ("choice", "numeric", "typed", "paper")
-                        and isinstance(item.get("pretest", False), bool)
+                        if item.get("pretest") is True
+                        or item.get("kind") in ("typed", "paper")
+                        or (
+                            item.get("kind") in ("choice", "numeric")
+                            and isinstance(item.get("pretest", False), bool)
+                        )
                     ]
                     minimum = sum(map(_scorable, known_items))
                     maximum = minimum + len(items) - len(known_items)
-                    expected = profile.get("route_scorable") if profile else None
-                    if expected is not None:
-                        expected_count = expected.get(name)
-                        if expected_count is None or not minimum <= expected_count <= maximum:
+                    if isinstance(route_scorable, dict):
+                        expected_count = route_scorable.get(name)
+                        if name not in route_scorable or (
+                            type(expected_count) is int
+                            and expected_count >= 1
+                            and not minimum <= expected_count <= maximum
+                        ):
                             report(
                                 "route.scorable",
                                 f"{path}/source",
@@ -419,16 +442,22 @@ def _route_profile_errors(plan: dict, rules: dict) -> list[Diagnostic]:
         path = f"$/slots/{index}"
         if source not in rules:
             errors.append(("route.profile", f"{path}/source", message))
-        elif not isinstance(rule, dict):
-            errors.append(("route.profile", f"{path}/rule", message))
-        else:
-            expected = rules[source]
+        elif isinstance(expected := rules[source], dict):
+            if not isinstance(rule, dict):
+                errors.append(("route.profile", f"{path}/rule", message))
+                continue
             for field in rule.keys() | expected.keys():
-                if field not in rule or field not in expected or rule[field] != expected[field]:
+                value = expected.get(field)
+                if not _text(field) or (isinstance(value, str) and not _text(value)):
+                    continue
+                if field not in rule or field not in expected or rule[field] != value:
                     errors.append(("route.profile", path + _pointer(["rule", field])[1:], message))
     if complete:
         for source in rules.keys() - routes.keys():
-            errors.append(("route.profile", "$/slots", f"{message}: missing route from {source}"))
+            if _text(source):
+                errors.append(
+                    ("route.profile", "$/slots", f"{message}: missing route from {source}")
+                )
     return errors
 
 
@@ -471,7 +500,7 @@ def _require_valid(errors: list[Diagnostic]) -> None:
 
 
 def _integer_values(value: Any) -> Any:
-    if isinstance(value, float):
+    if isinstance(value, float) and value.is_integer():
         return int(value)
     if isinstance(value, list):
         return [_integer_values(item) for item in value]
@@ -512,7 +541,10 @@ def _answer_errors(
                     )
                 seen.add(cid)
 
-    choice_keys = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[: profile["option_count"] if profile else 26]
+    option_count = _object(profile).get("option_count")
+    choice_keys = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    if type(option_count) is int and 2 <= option_count <= len(choice_keys):
+        choice_keys = choice_keys[:option_count]
     if isinstance(answers, dict):
         for iid, item in expected.items():
             answer = answers.get(iid, {})
@@ -583,7 +615,6 @@ def _package(source: Path) -> tuple[dict, dict]:
     _require_valid(sorted(set(errors)))
 
     plan = _integer_values(plan)
-    profile = _integer_values(profile)
     metadata = {**plan, "modules": []}
     assets: dict[str, dict] = {kind: {} for kind in ASSET_KINDS}
     for module in plan["modules"]:
