@@ -36,6 +36,7 @@ jobs:
         with:
           node-version-file: app/.node-version
       - run: pnpm install --frozen-lockfile
+      - run: pnpm gen
       - run: pnpm test:desktop
       - run: node --test scripts/desktop-ci/*.test.mjs scripts/release-no-python.test.mjs
       - run: pnpm build && node scripts/check-desktop-config.mjs && node scripts/check-no-python.mjs
