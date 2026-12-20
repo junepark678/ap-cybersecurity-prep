@@ -199,8 +199,14 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   - **The whole gesture decides.** `choiceGestures` in `app/src/annotations/choice-gesture.ts` listens on the document,
     in the capture phase, for `pointerdown`, `pointerup` and `click`. It sees every press, release and click before
     any choice does, wherever the release lands.
-    - A press on a choice records the choice, its question's answer and strikes read from the store, and the document
-      selection. A press anywhere else ends any gesture and keeps nothing.
+    - A press on a choice records the choice, its question's state read from the store, and the document selection.
+      A press anywhere else ends any gesture and keeps nothing.
+    - **A gesture is bound to (attempt, item, ownership, answer, struck).** The state a choice reports is all five: the
+      attempt (an id, or the formula lab's attempt number), the item the choice answers, whether the window may change
+      it (`readOnly`, as in a superseded window), the answer, and the struck choices. Any change to any of them between
+      a press and a later click of the gesture supersedes the gesture, as below. This holds whatever the components do
+      with their elements: a choice drawn again for another attempt or item reports the new one, and a window that
+      loses or regains the attempt reports that (R33, R34, R35).
     - The press has selected text if the selection holds text, differs from the selection at the press, and reaches
       into the press's choice. This is judged at the release and again at the click that follows it. Pixel distance
       plays no part, so a 1 px drag across a character boundary and a Shift-click that extends a selection both count.
@@ -209,43 +215,50 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
       because the release was elsewhere.
     - **Compare and swap.** A gesture keeps two states of its question: `before`, from its first press, and `expect`,
       what its own clicks left. `expect` starts as `before`, and `choose` reads it from the store the moment a click
-      of the gesture has applied its change. Each later click first reads the store. If it no longer equals
-      `expect`, something else changed the answer or a strike: a key, a shell shortcut, assistive technology, a
-      script, a strike or Undo control. The gesture is superseded. It puts nothing back, and none of its clicks choose
-      from then on. That includes a press held while the change was made. Otherwise a press that selected text closes
-      the gesture, puts the store back to `before` if it differs, and chooses nothing. No source of change is
-      enumerated: anything that changes the store is seen, and anything that changes nothing, such as a toggle or
-      Mark for Review, is not.
+      of the gesture has applied its change. Each later click first reads the state through the choice's latest
+      binding. If it no longer equals `expect`, the context changed or something else changed the answer or a strike:
+      a key, a shell shortcut, assistive technology, a script, a strike or Undo control. The gesture is superseded. It
+      puts nothing back, and none of its clicks choose from then on. That includes a press held while the change was
+      made. Otherwise a press that selected text closes the gesture, puts the store back to `before` if it differs,
+      and chooses nothing. No source of change is enumerated: anything that changes the store is seen, and anything
+      that changes nothing, such as a toggle or Mark for Review, is not.
     - A click with `detail` 0 (assistive technology, a script, a key on a native control) always chooses. The one
       such click that is the gesture's own is the click a real `<label>` hands its native radio after the label's
       click goes through. WebKit sends it with `detail` 0, Chromium with the click's own count. It is expected once,
       only on that radio, and only until the task ends. A custom radio has no such click.
     - `pointercancel`, the window's `blur` and `visibilitychange` forget an unfinished press and gesture. So do the
-      choices going away or showing another question.
+      choices going away or showing another question, and then the click that ends the forgotten press chooses
+      nothing, even when it lands on a choice now drawn for another question. A later press, or a click with `detail`
+      0, is not affected.
     - The keyboard itself never selects text, so it never meets the selection rule. Arrow keys on a choice only move
       focus. A double click that selects nothing is two clicks as before, unless something else changed the answer
       between them. Read-only choices choose nothing and put nothing back.
   - **Contract for a choice component.** On every render, bind the choice's element with
     `choiceGestures.bind(element, { question, state, restore })`. `question` is a key for the question the choice
-    answers. `state` reads the question's answer and strikes from the store at the moment of the call, never from the
-    last render, as plain data that compares equal when nothing changed. `restore(before, now)` takes the store from
-    `now` back to `before` with the screen's own commands. Every handler that activates a choice applies its change
-    through `choiceGestures.choose(event, apply)`, which runs `apply` unless the gesture refuses the click. Call
-    `choiceGestures.forget(question)` from the component that owns the choice elements, when they go or show another
-    question. A layout effect keyed on the question does this. For a native label or radio inside the choice, the
-    rule also cancels a refused click, so the control does not activate.
+    answers. `state` reads the question's attempt, item, ownership, answer and strikes at the moment of the call, never
+    from the last render, as plain data that compares equal when nothing changed. Its type requires the context
+    (`ChoiceContext`: `attempt`, `item`, `readOnly`). `restore(before, now)` takes the answer and strikes from `now`
+    back to `before` with the screen's own commands, and is only called in the same context. Every handler that
+    activates a choice applies its change through `choiceGestures.choose(event, apply)`, which runs `apply` unless the
+    gesture refuses the click. Call `choiceGestures.forget(question)` from the component that owns the choice
+    elements, when they go or show another question. A layout effect keyed on the question does this. For a native
+    label or radio inside the choice, the rule also cancels a refused click, so the control does not activate.
     - `ChoiceGroup` binds and chooses through the rule, so every screen that draws it gets the rule: the question
       screen, the plan lab, and #435's framed sitting. The screen passes `read`. `ChoiceGroup` has no hooks, so
       whatever draws it calls `useChoiceGestureCleanup(exam, number)`, as `Choices` and the plan lab do.
-    - The question screen reads the engine, which applies each command at once. The plan lab and the formula lab
-      keep their work in component state, so they update a synchronous copy with every change and read that.
+    - The question screen reads the engine, which applies each command at once: the attempt's id, the engine's
+      `readOnly` and the answer and strikes. The item is the question drawn. The plan lab and the formula lab keep
+      their work in component state, so they update a synchronous copy with every change and read that. The plan
+      lab's attempt is the form, and its ownership the prompt's own `readOnly`. The formula lab's attempt is the
+      attempt number, and it is never read-only.
     - The formula lab's labels bind the same way. Each radio answers through `choose` from its click, the click its
       label hands on included. `ChoiceOptions` owns the labels and forgets when they go, as on a change of layout.
-      Each attempt draws its own question (`Question` is keyed by attempt), so switching attempts mid-gesture ends
-      the gesture and nothing crosses into the other attempt (R33).
-    - Elsewhere, choice elements are never reused for another question or attempt: the question screen keys its
-      column or right pane by question and its sitting screen by attempt, and the plan lab keys each prompt's
-      response by item.
+    - Component keys are a second line of defence, used where they do not conflict with #342's box-reuse test
+      (section 6). The question screen keys its column or right pane by question and its sitting screen by attempt.
+      The plan lab keys each prompt's response by item. The formula lab keys `Question` by attempt, and its split
+      layout keys the answer pane by item. The formula lab's column layout reuses the choice labels from one item to
+      the next on purpose, so a formula's box outlives what it holds. There the tuple guards the gesture: the item in
+      its state, and the click of a press that `forget` dropped when the item changed (R34).
   - **Transient state.** A plain click must choose at once, so the first click of a double or triple click chooses.
     The choice's `aria-checked` and selected style flip for the length of the gesture, and flip back when a later press
     selects text. No live region on these screens announces an answer, so nothing speaks the intermediate one. A
@@ -263,7 +276,9 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
       and the rule applies.
     - The comparison is of values, not of writes. If another writer leaves exactly the state the gesture's own clicks
       left (A to B, then something else to A and back to B), the gesture cannot tell and may put back its `before`.
-      We accept this: the state it overwrites is the one the gesture made.
+      We accept this: the state it overwrites is the one the gesture made. Ownership is the same. A window that loses
+      the attempt and takes it back within one press, with the answer as it was, lets the press choose. It began and
+      ends as the owner.
     - Touch and pen presses go through the same listeners but are untested. The app targets desktop pointers.
 
 These rules live in `app/src/render/dom-contract.ts` (`data-apcy-atom`, `data-apcy-say`) and
