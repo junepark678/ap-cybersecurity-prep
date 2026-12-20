@@ -21,6 +21,8 @@ const unary = (apply: (x: number, angle: Angle) => number, usesAngle = false): B
  * argument; `min` and `max` take two or more arguments; `floor` rounds toward minus infinity.
  */
 export const BUILTINS: ReadonlyMap<string, BuiltinFunction> = new Map<string, BuiltinFunction>([
+  ['derivative', { minArgs: 2, maxArgs: 2, usesAngle: true, apply: () => { throw new Error('derivative is evaluated cooperatively'); } }],
+  ['integral', { minArgs: 3, maxArgs: 3, usesAngle: true, apply: () => { throw new Error('integral is evaluated cooperatively'); } }],
   ['sqrt', unary(x => {
     if (x < 0) throw new MathFailure('invalidDomain', 'The real square root of a negative number is undefined.');
     return Math.sqrt(x);

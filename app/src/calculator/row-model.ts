@@ -192,7 +192,9 @@ function collectReferences(node: Node, parameter: string | null, into: Reference
         name: node.name, span: node.nameSpan, isCall: true, argumentCount: node.args.length, callSpan: node.span,
         shadowed: node.name === parameter
       });
-      for (const arg of node.args) collectReferences(arg, parameter, into);
+      for (let index = 0; index < node.args.length; index += 1) {
+        collectReferences(node.args[index]!, index === 0 && (node.name === 'derivative' || node.name === 'integral') ? 'x' : parameter, into);
+      }
       break;
   }
   return into;
