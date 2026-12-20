@@ -122,7 +122,27 @@ def linear_fit(points):
 
 def fit_quadratic(points):
     center = sum(D(str(p[0])) for p in points) / len(points)
-    rows = [[(D(str(x)) - center) ** 2, D(str(x)) - center, D(1), D(str(y))] for x, y in points]
+    observations = [(D(str(x)) - center, D(str(y))) for x, y in points]
+    rows = [
+        [
+            sum(u**4 for u, _ in observations),
+            sum(u**3 for u, _ in observations),
+            sum(u**2 for u, _ in observations),
+            sum(u**2 * y for u, y in observations),
+        ],
+        [
+            sum(u**3 for u, _ in observations),
+            sum(u**2 for u, _ in observations),
+            sum(u for u, _ in observations),
+            sum(u * y for u, y in observations),
+        ],
+        [
+            sum(u**2 for u, _ in observations),
+            sum(u for u, _ in observations),
+            D(len(observations)),
+            sum(y for _, y in observations),
+        ],
+    ]
     for col in range(3):
         pivot = next(i for i in range(col, 3) if rows[i][col] != 0)
         rows[col], rows[pivot] = rows[pivot], rows[col]
@@ -141,6 +161,8 @@ def positive_value(case):
         return {"value": expression_value(data["expression"], angle=data.get("angle", "radians"))}
     if op == "root":
         if case["id"] == "tangent-root":
+            assert data["expression"] == "(x-1)^2"
+            assert data["interval"] == [0, 2]
             return {"value": D(1)}
         return {
             "value": bisect(
@@ -149,7 +171,12 @@ def positive_value(case):
         }
     if op == "derivative":
         if case["id"] == "cubic-derivative":
+            assert data["expression"] == "x^3"
+            assert data["at"] == 2
             return {"value": D(3) * D(str(data["at"])) ** 2}
+        assert case["id"] == "exp-square-derivative"
+        assert data["expression"] == "exp(x^2)"
+        assert data["at"] == 1
         x = D(str(data["at"]))
         return {"value": D(2) * x * (x * x).exp()}
     if op == "integral":
@@ -164,14 +191,52 @@ def positive_value(case):
 
 
 def close(actual, expected, tolerance):
-    tol = D(tolerance.get("value", tolerance.get("coordinate", "0")))
-    return abs(actual - D(str(expected))) <= tol * max(D(1), abs(D(str(expected))))
+    tol_kind = tolerance["kind"]
+    tol_key = "coordinate" if tol_kind == "coordinate-and-residual" else "value"
+    tol = D(tolerance[tol_key])
+    limit = tol * max(D(1), abs(D(str(actual)))) if tol_kind == "relative" else tol
+    return abs(actual - D(str(expected))) <= limit
+
+
+REQUIRED_CASE_IDS = {
+    "elementary-precedence", "degrees-sine", "golden-ratio", "positive-sqrt-root",
+    "tangent-root", "cos-fixed-point", "cubic-root", "exp-equation-positive",
+    "exp-equation-negative", "cubic-derivative", "exp-square-derivative",
+    "square-integral", "gaussian-integral", "linear-fit-three", "linear-fit-five",
+    "odd-rational-power", "quadratic-large-offset-fit", "incomplete-expression",
+    "operator-without-left-operand", "negative-square-root", "pole-root", "pole-integral",
+    "cusp-derivative", "quadratic-two-distinct-x", "rank-deficient-linear-fit",
+}
+REQUIRED_FIELDS = {"id", "op", "input", "expected", "tolerance", "derivation"}
+OP_TOLERANCES = {
+    "evaluate": ("relative", "1e-12"),
+    "root": ("absolute", "1e-8"),
+    "derivative": ("relative", "1e-8"),
+    "integral": ("absolute", "1e-9"),
+    "fit": ("absolute", "1e-9"),
+}
+
+
+def assert_pinned_corpus(cases):
+    ids = [case["id"] for case in cases]
+    assert len(ids) == len(set(ids))
+    assert set(ids) == REQUIRED_CASE_IDS
+    for case in cases:
+        assert set(case) == REQUIRED_FIELDS, case["id"]
+        if case["id"] == "tangent-root":
+            assert case["tolerance"] == {
+                "kind": "coordinate-and-residual", "coordinate": "1e-6", "residual": "1e-8"
+            }
+        elif "error" not in case["expected"]:
+            kind, value = OP_TOLERANCES[case["op"]]
+            assert case["tolerance"] == {"kind": kind, "value": value}, case["id"]
 
 
 def test_numeric_oracle_matches_every_positive_record():
     with localcontext() as ctx:
         ctx.prec = 100
         cases = json.loads(CORPUS.read_text(encoding="utf-8"))
+        assert_pinned_corpus(cases)
         for case in cases:
             if "error" in case["expected"]:
                 continue
@@ -182,21 +247,43 @@ def test_numeric_oracle_matches_every_positive_record():
                     case["id"], key, str(actual[key]), expected, tolerance
                 )
             if tolerance.get("kind") == "coordinate-and-residual":
+                lo, hi = map(D, map(str, case["input"]["interval"]))
+                assert lo <= actual["value"] <= hi
                 residual = expression_value(
                     case["input"]["expression"], D(str(actual["value"]))
                 )
                 assert abs(residual) <= D(tolerance["residual"])
+                samples = [
+                    expression_value(case["input"]["expression"], lo + (hi - lo) * i / 100)
+                    for i in range(101)
+                ]
+                assert all(value >= 0 for value in samples) or all(value <= 0 for value in samples)
 
 
 def test_negative_records_use_reconciled_error_codes():
     cases = json.loads(CORPUS.read_text(encoding="utf-8"))
-    allowed = {
-        "syntax", "unknownName", "arity", "limitExceeded", "invalidDomain", "divisionByZero",
-        "overflow", "noRoot", "notConverged", "undefinedInInterval", "illConditioned",
-        "insufficientData", "budgetExceeded", "cycle",
+    prescribed = {
+        "incomplete-expression": ("syntax", 5),
+        "operator-without-left-operand": ("syntax", 2),
+        "negative-square-root": ("invalidDomain", None),
+        "pole-root": ("noRoot", None),
+        "pole-integral": ("undefinedInInterval", None),
+        "cusp-derivative": ("notConverged", None),
+        "quadratic-two-distinct-x": ("insufficientData", None),
+        "rank-deficient-linear-fit": ("illConditioned", None),
     }
     negatives = [case for case in cases if "error" in case["expected"]]
-    assert negatives
+    assert {case["id"] for case in negatives} == set(prescribed)
     for case in negatives:
-        assert case["expected"]["error"]["code"] in allowed, case["id"]
+        code, offset = prescribed[case["id"]]
+        assert "value" not in case["expected"], case["id"]
+        error = case["expected"]["error"]
+        assert error["code"] == code, case["id"]
+        if offset is not None:
+            expression = case["input"]["expression"]
+            independently_scanned_offset = (
+                len(expression) if case["id"] == "incomplete-expression" else expression.index("*")
+            )
+            assert independently_scanned_offset == offset
+            assert error["offset"] == independently_scanned_offset, case["id"]
 
