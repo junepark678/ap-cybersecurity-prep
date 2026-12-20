@@ -28,6 +28,11 @@ _DROPPED_TAGS = {
     "tag:yaml.org,2002:timestamp",
 }
 
+# The largest committed YAML file is under 300 KiB. These limits leave ample room
+# for authored records while bounding work caused by repeated aliases.
+MAX_EXPANDED_NODES = 1_000_000
+MAX_ALIAS_DEPTH = 100
+
 
 class LoadError(Exception):
     """A file could not be parsed into data."""
@@ -42,6 +47,49 @@ class LoadError(Exception):
 
 class StrictLoader(yaml.SafeLoader):
     """SafeLoader with duplicate-key detection and conservative scalar typing."""
+
+    def get_single_data(self) -> Any:
+        node = self.get_single_node()
+        if node is None:
+            return None
+        _check_expansion_limits(node)
+        return self.construct_document(node)
+
+
+def _check_expansion_limits(root: yaml.Node) -> None:
+    """Bound the fully expanded node walk before constructors allocate objects."""
+    seen: set[int] = set()
+    active: set[int] = set()
+    stack: list[tuple[yaml.Node, int, bool]] = [(root, 0, False)]
+    expanded = 0
+    while stack:
+        node, alias_depth, leaving = stack.pop()
+        identity = id(node)
+        if leaving:
+            active.remove(identity)
+            continue
+        if identity in active:
+            _expansion_error(node, f"alias depth exceeds {MAX_ALIAS_DEPTH}")
+        alias_depth += int(identity in seen)
+        if alias_depth > MAX_ALIAS_DEPTH:
+            _expansion_error(node, f"alias depth exceeds {MAX_ALIAS_DEPTH}")
+        expanded += 1
+        if expanded > MAX_EXPANDED_NODES:
+            _expansion_error(node, f"expanded node count exceeds {MAX_EXPANDED_NODES}")
+        seen.add(identity)
+        active.add(identity)
+        stack.append((node, alias_depth, True))
+        children = node.value if isinstance(node, yaml.SequenceNode) else (
+            [child for pair in node.value for child in pair]
+            if isinstance(node, yaml.MappingNode) else []
+        )
+        stack.extend((child, alias_depth, False) for child in reversed(children))
+
+
+def _expansion_error(node: yaml.Node, message: str) -> None:
+    raise ConstructorError(
+        "while checking YAML alias expansion", node.start_mark, message, node.start_mark
+    )
 
 
 def _install_resolvers() -> None:
@@ -59,7 +107,12 @@ _install_resolvers()
 
 
 def _construct_int(loader: StrictLoader, node: yaml.Node) -> int:
-    return int(loader.construct_scalar(node))  # type: ignore[arg-type]
+    try:
+        return int(loader.construct_scalar(node))  # type: ignore[arg-type]
+    except (ValueError, TypeError, OverflowError) as error:
+        raise ConstructorError(
+            "while constructing an integer", node.start_mark, str(error), node.start_mark
+        ) from error
 
 
 def _construct_bool(loader: StrictLoader, node: yaml.Node) -> bool:
@@ -104,9 +157,15 @@ def load_yaml_text(text: str, path: Path | str = "<string>") -> Any:
         line = mark.line + 1 if mark is not None else None
         problem = getattr(error, "problem", None) or str(error)
         raise LoadError(path, f"YAML error: {problem}", line) from error
-    except (ValueError, TypeError, OverflowError, RecursionError) as error:
-        # a constructor that rejects its scalar (`!!int abc`) raises a plain Python error
-        raise LoadError(path, f"YAML error: cannot construct a value ({error})") from error
+    except Exception as error:
+        # PyYAML constructors have raised several unrelated built-in exceptions.
+        # Keep errors from this module's own code visible as programming defects.
+        frame = error.__traceback__
+        while frame is not None and frame.tb_next is not None:
+            frame = frame.tb_next
+        if frame is not None and frame.tb_frame.f_code.co_filename == __file__:
+            raise
+        raise LoadError(path, f"YAML error: cannot construct a value ({error})", 1) from error
 
 
 def load_yaml(path: Path) -> Any:

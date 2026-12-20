@@ -28,6 +28,7 @@ During drafting, pass one or more exam directories to `apcy validate --partial`.
 
 - Every record carries `schema_version: 1`. Any other value is rejected with the message `unknown schema_version`.
 - YAML is read by a strict loader: a repeated mapping key is an error, only lowercase `true` and `false` are booleans, integers are plain decimals, and there are no floats, so a topic code such as `2.10`, a date or a time stays the string it was written as. JSON files are read with the same repeated-key rule.
+- YAML alias expansion is checked before construction. The fully expanded node walk is limited to 1,000,000 nodes and alias nesting is limited to 100 levels; exceeding either limit is a located file diagnostic.
 - Every object in every schema is closed: an unknown field is an error.
 - Errors print as `<file>: <field path>: <message>` (a YAML or JSON syntax error prints `<file>:<line>: (file): <message>`).
 - `package.json` is serialized with sorted keys, two-space indent, UTF-8 without escapes and one final newline (`apcy.package.dumps_package`).

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -216,6 +218,72 @@ def test_scalars_are_conservative() -> None:
         "j": "2.10",
         "i": None,
     }
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        'x: !!float ""',
+        "x: !!timestamp abc",
+        "x: !!int abc",
+        "x: !!binary !!!",
+        "x: !unknown value",
+    ],
+)
+def test_yaml_constructor_failures_are_located_load_errors(source: str) -> None:
+    with pytest.raises(LoadError, match=r"<string>:(?:1:)? YAML error:"):
+        load_yaml_text(source)
+
+
+def test_yaml_alias_expansion_is_bounded() -> None:
+    laughs = "a: &a [lol]\n" + "".join(
+        f"l{i}: &l{i} [" + ("*a" if i == 0 else f"*l{i - 1}, *l{i - 1}") + "]\n"
+        for i in range(32)
+    )
+    with pytest.raises(LoadError, match=r"<string>:\d+: YAML error: expanded node count exceeds"):
+        load_yaml_text(laughs)
+
+    nested = "a0: &a0 [value]\n"
+    for i in range(1, 102):
+        nested += f"a{i}: &a{i} [*a{i - 1}]\n"
+    nested += "expanded: *a101\n"
+    with pytest.raises(LoadError, match=r"<string>:\d+: YAML error: alias depth exceeds"):
+        load_yaml_text(nested)
+
+
+def test_yaml_cli_errors_keep_content_and_hash_exit_codes(tmp_path: Path) -> None:
+    bad_content = tmp_path / "exam" / "frq.yaml"
+    bad_content.parent.mkdir()
+    bad_content.write_text('value: !!float ""\n', encoding="utf-8")
+    content = subprocess.run(
+        [sys.executable, "-m", "apcy.cli", "validate", str(bad_content)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert content.returncode == 1
+    assert "frq.yaml:1:" in content.stderr and "Traceback" not in content.stderr
+
+    bad_hashes = tmp_path / "hashes.yaml"
+    bad_hashes.write_text('item: !!timestamp abc\n', encoding="utf-8")
+    hashes = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "apcy.cli",
+            "blueprint",
+            "bc",
+            "ledger",
+            "reviews/calculus-bc/bc-1/checks.yaml",
+            "--hashes",
+            str(bad_hashes),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert hashes.returncode == 2
+    assert "hashes.yaml" in hashes.stderr and "Traceback" not in hashes.stderr
 
 
 # -- samples ----------------------------------------------------------------------
