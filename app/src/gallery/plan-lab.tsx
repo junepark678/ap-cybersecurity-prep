@@ -10,7 +10,8 @@ import {
   type FrameView
 } from '../screens/frame';
 import { NavigatorPopover, ReviewCard, visibleGrid, type GridCell, type VisibleEntry } from '../screens/navigator';
-import { ChoiceGroup, NumericResponse, PaperResponse, TypedPending, type Question } from '../screens/question';
+import { choiceGesture } from '../annotations';
+import { ChoiceGroup, NumericResponse, PaperResponse, TypedPending, type ChoiceBefore, type Question } from '../screens/question';
 import { planBreakdown, Summary } from '../screens/results';
 import type { SubjectPart } from '../content/subject';
 import { t, text } from '../text/catalogue';
@@ -66,7 +67,7 @@ const asQuestion = (item: LabItem, number: number) => ({
 function Response({ form, item, number, work, update, readOnly }: {
   form: LabForm; item: LabItem; number: number; work: LabWork; update: (change: (work: LabWork) => LabWork) => void; readOnly: boolean;
 }) {
-  const press = useRef<{ x: number; y: number } | null>(null);
+  const gesture = useRef(choiceGesture<ChoiceBefore>()).current;
   const elements = useRef<(HTMLDivElement | null)[]>([]);
   const [focused, setFocused] = useState<number | null>(null);
   if (item.kind === 'choice') {
@@ -74,7 +75,7 @@ function Response({ form, item, number, work, update, readOnly }: {
     const selected = (work.choices[item.id] ?? null) as OptionId | null;
     const index = selected ? letters.indexOf(selected) : -1;
     return <div class="PlanLab__choices">
-      <ChoiceGroup question={asQuestion(item, number)} exam={form.id} selected={selected} letters={letters} readOnly={readOnly} press={press}
+      <ChoiceGroup question={asQuestion(item, number)} exam={form.id} selected={selected} letters={letters} readOnly={readOnly} gesture={gesture}
         stop={focused ?? Math.max(0, index)} focusChoice={next => elements.current[next]?.focus()} onFocusChoice={setFocused}
         onLeave={() => setFocused(null)} choiceRef={(at, element) => { elements.current[at] = element; }}
         onChoose={option => update(current => {

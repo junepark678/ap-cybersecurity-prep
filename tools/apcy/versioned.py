@@ -15,6 +15,7 @@ from typing import Any, Iterator
 
 from jsonschema.exceptions import ValidationError
 
+from apcy.mathtex import MathProblem, check_math_text, check_tex
 from apcy.package import sha256_hex
 from apcy.schemas import validator
 from apcy.yamlio import LoadError, load_json
@@ -164,6 +165,41 @@ def _profile(plan: dict, errors: list[Diagnostic]) -> dict | None:
     return _integer_values(profile) if isinstance(profile, dict) else None
 
 
+def _math_fields(item: dict, item_path: str) -> list[tuple[str, MathProblem | None]]:
+    """Every formula-bearing string of an item with its diagnostic path (ADR 0005 section 3)."""
+    found = []
+
+    def text(path: str, value: Any) -> None:
+        if isinstance(value, str):
+            found.append((path, check_math_text(value)))
+
+    for index, raw_block in enumerate(_array(item.get("stem"))):
+        block = _object(raw_block)
+        path = f"{item_path}/stem/{index}"
+        kind = block.get("type")
+        if kind == "paragraph":
+            text(f"{path}/text", block.get("text"))
+        elif kind in ("math-inline", "math-display") and isinstance(block.get("tex"), str):
+            found.append((f"{path}/tex", check_tex(block["tex"])))
+        elif kind == "table":
+            for column, cell in enumerate(_array(block.get("columns"))):
+                text(f"{path}/columns/{column}", cell)
+            for row_index, row in enumerate(_array(block.get("rows"))):
+                for column, cell in enumerate(_array(row)):
+                    text(f"{path}/rows/{row_index}/{column}", cell)
+        elif kind == "diagram":
+            nodes = _array(_object(block.get("data")).get("nodes"))
+            for node_index, node in enumerate(nodes):
+                text(f"{path}/data/nodes/{node_index}/label", _object(node).get("label"))
+    for index, option in enumerate(_array(item.get("options"))):
+        text(f"{item_path}/options/{index}", option)
+    return found
+
+
+def _math_message(problem: MathProblem) -> str:
+    return f"{problem.detail} at offset {problem.at}"
+
+
 def _scorable(item: dict) -> bool:
     return item.get("kind") in ("choice", "numeric") and not item.get("pretest", False)
 
@@ -287,6 +323,10 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                     f"{path}/includes/{number}",
                     f"includes must name an earlier fixed module: {included}",
                 )
+        for number, line in enumerate(_array(module.get("directions"))):
+            problem = check_math_text(line) if isinstance(line, str) else None
+            if problem is not None:
+                report(problem.code, f"{path}/directions/{number}", _math_message(problem))
         tools = _object(module.get("tools"))
         calculator = _object(tools.get("calculator"))
         if profile_policies:
@@ -342,6 +382,9 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                     f"{item_path}/subject",
                     "subject is not defined by the profile",
                 )
+            for field, problem in _math_fields(item, item_path):
+                if problem is not None:
+                    report(problem.code, field, _math_message(problem))
             _check_diagrams(item, item_path, report)
 
     for index, raw_slot in enumerate(slots):
@@ -540,6 +583,15 @@ def _answer_errors(
                         )
                     )
                 seen.add(cid)
+        answer = _object(raw_answer)
+        texts = [(f"{path}/rationale", answer.get("rationale"))] + [
+            (f"{path}/scoring/criteria/{index}/text", _object(criterion).get("text"))
+            for index, criterion in enumerate(_array(criteria))
+        ]
+        for field, text in texts:
+            problem = check_math_text(text) if isinstance(text, str) else None
+            if problem is not None:
+                errors.append((problem.code, field, _math_message(problem)))
 
     option_count = _object(profile).get("option_count")
     choice_keys = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"

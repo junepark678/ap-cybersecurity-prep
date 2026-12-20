@@ -34,7 +34,7 @@ it.each([mini, full])('round-trips every reading passage in $pack.exam and exclu
       const quote = text.slice(start, end);
       expect(restoreAnchor(fresh, layer.records[0].anchor)?.toString(), id).toBe(quote);
       expect([...fresh.querySelectorAll('mark')].map(mark => mark.textContent).join(''), id).toBe(quote);
-      expect(runsOf(fresh).map(run => run.text.data).join(''), id).toBe(text);
+      expect(runsOf(fresh).map(run => run.data).join(''), id).toBe(text);
       checked++;
     }
     expect(checked).toBeGreaterThan(pack.exam === 'fx-full' ? 300 : 40);

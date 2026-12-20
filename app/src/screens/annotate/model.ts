@@ -30,7 +30,7 @@ export type Opening = { draft: Draft } | { refused: 'selection' | 'limit' };
 export function quoteOf(element: Element, anchor: Anchor): string {
   if (!restoreAnchor(element, anchor)) return '';
   return passageText(runsOf(element).map(run => ({
-    start: run.start, text: run.text.data, breakBefore: run.element.hasAttribute(BREAK_ATTRIBUTE),
+    start: run.start, text: run.data, spoken: run.spoken, breakBefore: run.element.hasAttribute(BREAK_ATTRIBUTE),
   })), anchor);
 }
 

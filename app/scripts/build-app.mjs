@@ -1,7 +1,8 @@
 import { shellHtml } from './shell-html.ts';
 import { checkFonts, readManifest } from './fonts.mjs';
 import { execFileSync } from 'node:child_process';
-import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 import { dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
 
@@ -48,6 +49,18 @@ export async function buildApp({ release, loadExams }) {
     if (policy(labHtml) !== policy(indexHtml)) throw new Error('gallery-editor.html must carry the same Content-Security-Policy meta as index.html');
     await writeFile(resolve(dist, 'gallery-editor.html'), labHtml);
     await bundle('src/gallery/editor-lab.tsx', 'gallery-editor.js');
+    // The formula lab (#342): the synthetic formula exam, as compiled into e2e/fixtures/plans/fx-math by
+    // `apcy compile-plan`, opened by the versioned loader and drawn by the v2 renderer. Development builds only too.
+    const mathHtml = await readFile('gallery-math.html', 'utf8');
+    if (policy(mathHtml) !== policy(indexHtml)) throw new Error('gallery-math.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-math.html'), mathHtml);
+    await bundle('src/gallery/math-lab.tsx', 'gallery-math.js');
+    await cp(resolve('e2e/fixtures/plans/fx-math'), resolve(dist, 'gallery-math/fx-math'), { recursive: true });
+    const registry = {};
+    runInNewContext(await readFile(resolve(dist, 'gallery-math/fx-math/plan.js'), 'utf8'), { self: { APCY_DATA: registry } });
+    const plan = registry['cyber/1/fx-math/plan'];
+    const entry = { id: 'cyber/1/fx-math', directory: 'gallery-math/fx-math', hash: plan.exam_hash, manifestHash: plan.payload.manifest_hash };
+    await writeFile(resolve(dist, 'gallery-math/catalog.js'), `(function(r){r.mathLab=${JSON.stringify(entry)};})(self.APCY_DATA=self.APCY_DATA||{});\n`);
     // The calculator lab (#347): the calculator workspace alone and in the exam frame, for the browser tests.
     const calculatorHtml = await readFile('gallery-calculator.html', 'utf8');
     if (policy(calculatorHtml) !== policy(indexHtml)) throw new Error('gallery-calculator.html must carry the same Content-Security-Policy meta as index.html');

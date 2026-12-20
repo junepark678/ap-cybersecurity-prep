@@ -1,0 +1,38 @@
+{
+  "fx-math-m1-q01": {
+    "key": "A",
+    "rationale": "Over the common denominator \\(12\\), \\(\\frac{9}{12} + \\frac{2}{12} = \\frac{11}{12}\\)."
+  },
+  "fx-math-m1-q02": {
+    "key": "A",
+    "rationale": "\\(\\sqrt{50} = \\sqrt{25}\\,\\sqrt{2} = 5\\sqrt{2}\\)."
+  },
+  "fx-math-m1-q03": {
+    "key": "A",
+    "rationale": "For a triangular matrix, \\[\\det A = 2 \\cdot 3 - 1 \\cdot 0 = 6.\\]"
+  },
+  "fx-math-m1-q04": {
+    "key": "B",
+    "rationale": "The ratio \\(\\frac{\\sin x}{x}\\) tends to \\(1\\) as \\(x \\to 0\\)."
+  },
+  "fx-math-m1-q05": {
+    "key": "B",
+    "rationale": "A geometric series with ratio \\(r = \\frac{1}{2}\\) sums to \\(\\frac{r}{1 - r} = 1\\)."
+  },
+  "fx-math-m1-q06": {
+    "key": "B",
+    "rationale": "Since \\(-3 < 0\\), \\(f(-3) = -(-3) = 3\\)."
+  },
+  "fx-math-m1-q07": {
+    "key": "B",
+    "rationale": "\\(\\int_0^1 3x^2 \\, dx = \\left[x^3\\right]_0^1 = 1\\)."
+  },
+  "fx-math-m1-q08": {
+    "key": "B",
+    "rationale": "\\(g(2) = 2^2 = 4\\)."
+  },
+  "fx-math-m1-q09": {
+    "key": "C",
+    "rationale": "Each entry is \\(v_k = k + \\frac{k}{k+1}\\), which increases with \\(k\\), so the largest is \\(v_{12} = 12 + \\frac{12}{13}\\), at index \\(12\\)."
+  }
+}

@@ -125,7 +125,7 @@ describe('the Section II workspace (#92, S8)', () => {
     const s = open();
     const scope = s.one(`[${ANNOTATIONS_ATTRIBUTE}="II:source:S2"]`)!;
     const runs = runsOf(scope);
-    const all = runs.map(run => run.text.data).join('');
+    const all = runs.map(run => run.data).join('');
     const start = all.indexOf('10.0.0.2');
     const selection = document.getSelection()!;
     selection.removeAllRanges();
