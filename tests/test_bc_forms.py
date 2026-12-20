@@ -28,22 +28,15 @@ from bc_projection_tools import build_projection
 
 BC = Path("blueprints/calculus-bc")
 REVIEWS = Path("reviews/calculus-bc")
-# The slots drafted so far (issue #355, the bc-1 pilot): each has an author-side row, no solve yet.
-PILOT_DRAFTED = {
-    "bc-1": {
-        "bc-1-mcq-a-q05",
-        "bc-1-mcq-a-q07",
-        "bc-1-mcq-a-q10",
-        "bc-1-mcq-a-q18",
-        "bc-1-mcq-a-q23",
-        "bc-1-mcq-b-q04",
-        "bc-1-mcq-b-q09",
-        "bc-1-mcq-b-q11",
-    }
-}
 SCHEMAS = Path("schemas")
 FORMS = tuple(f"bc-{n}" for n in range(1, 6))
 STRICT_END = "(?![\\s\\S])"
+
+
+def drafted_items(name: str) -> set[str]:
+    """The slots drafted so far (issue #355, the bc-1 pilot), read from the committed ledger: a
+    drafted slot is one with an author-side row and no solve yet. Nothing here lists them."""
+    return {row["item"] for row in load_yaml(ledger_path(name))["rows"]}
 
 
 def run_cli(capsys: pytest.CaptureFixture[str], *argv: str) -> tuple[int, str, str]:
@@ -272,8 +265,11 @@ def test_each_committed_ledger_follows_its_form(name: str, batch: bp.Batch) -> N
     form = batch.forms[name]
     assert ledger["form"] == name and ledger["revision"] == K.REVISION
     assert ledger["blueprint_sha256"] == bp.file_sha256(BC / f"{name}.yaml")
-    drafted = PILOT_DRAFTED.get(name, set())
+    drafted = drafted_items(name)
     assert [r["item"] for r in ledger["rows"]] == sorted(drafted) and ledger["findings"] == []
+    assert all(r["solves"] == [] for r in ledger["rows"])  # drafted: no solve yet
+    records = {path.stem for path in Path("items/calculus-bc", name).glob("*.yaml")}
+    assert drafted == records  # every drafted slot has its item record, and no record lacks a row
     assert len(ledger["inventory"]) == 48
     states = {e["id"]: e["state"] for e in ledger["inventory"]}
     assert {i for i, state in states.items() if state == "drafted"} == drafted
@@ -312,7 +308,7 @@ def test_committed_ledger_is_frozen_by_both_plan_events(name: str) -> None:
     assert plan["editorial"]["reviewer"]["family"] not in ("apcy-validator", "claude")
     assert bc_ledger.run_ledger_check(ledger_path(name), BC) == (
         [],
-        len(PILOT_DRAFTED.get(name, ())),
+        len(drafted_items(name)),
     )
 
 
@@ -377,7 +373,7 @@ def test_ledger_init_prints_the_committed_inventory(
         assert code == 0, err
         skeleton = yaml.safe_load(out)
         committed = load_yaml(ledger_path(name))
-        drafted = PILOT_DRAFTED.get(name, set())
+        drafted = drafted_items(name)
         assert [
             {**e, "state": "planned"} if e["id"] in drafted else e for e in committed["inventory"]
         ] == skeleton["inventory"]

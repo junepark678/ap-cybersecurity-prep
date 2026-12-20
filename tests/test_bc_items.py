@@ -285,6 +285,262 @@ def test_a_hand_edited_figure_fails_the_item(
     assert "item figure" in rules(found)
 
 
+# -- decision D3: the numbers of the stem and the figure are the item's params ---------------------
+
+
+@pytest.mark.parametrize("name", PILOT)
+def test_every_pilot_item_binds_its_numbers_to_params(
+    name: str, items: dict[str, dict[str, Any]]
+) -> None:
+    assert items[name]["params"]
+    assert bc_items.param_problems(items[name], BASE) == []
+
+
+def test_a_stem_number_that_is_no_param_fails(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    text = items["bc-1-mcq-a-q18"]["stem"][0]["text"].replace("(2x + 1)^n", "(8x + 1)^n")
+    found = check(form, mutated(items, "bc-1-mcq-a-q18", stem__0__text=text))
+    assert "item params" in rules(found)
+    assert any("8 is written in the stem" in v.measured for v in found)
+
+
+def test_a_param_that_neither_the_stem_nor_the_figure_writes_fails(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    changed = mutated(items, "bc-1-mcq-a-q18", params__coefficient=8)
+    found = [v for v in check(form, changed) if v.rule == "item params"]
+    assert len(found) == 2  # the stem's 2 is now no param, and 8 is written nowhere
+    assert any("written in neither" in v.measured for v in found)
+
+
+def test_a_negative_param_is_matched_by_its_absolute_value(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    """The stem of b-q04 writes the table in math with a minus; the params hold the signed value."""
+    assert items["bc-1-mcq-b-q04"]["params"]["f_0"] == -3
+    assert "item params" not in rules(check(form, items["bc-1-mcq-b-q04"]))
+
+
+def test_a_number_in_the_figure_expression_is_a_param(
+    items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    name = "bc-1-mcq-a-q05"
+    shutil.copytree(BASE, tmp_path / "bc-1")
+    spec = tmp_path / "bc-1/figures" / f"{name}.fig.yaml"
+    spec.write_text(spec.read_text(encoding="utf-8").replace("/24", "/36"), encoding="utf-8")
+    found = bc_items.param_problems(items[name], tmp_path / "bc-1")
+    assert any("36 is written in the figure" in v.measured for v in found)
+    assert any("24" in v.where or "scale" in v.where for v in found)
+
+
+def test_a_decimal_param_is_matched_in_its_written_form(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    assert items["bc-1-mcq-a-q23"]["params"]["cable_rate"] == "1.5"
+    changed = mutated(items, "bc-1-mcq-a-q23", params__cable_rate="1.50")
+    assert "item params" not in rules(check(form, changed))  # the same number
+    other = mutated(items, "bc-1-mcq-a-q23", params__cable_rate="1.4")
+    assert "item params" in rules(check(form, other))
+
+
+@pytest.mark.parametrize("bad", ["x", 1.5, [1], True, "1/2", ""])
+def test_a_param_that_is_not_an_integer_or_decimal_string_fails_the_schema(
+    bad: Any, items: dict[str, dict[str, Any]]
+) -> None:
+    item = mutated(items, "bc-1-mcq-a-q18", params__start=bad)
+    assert schema_violations(BASE / "x.yaml", "bc-item", item)
+
+
+def test_an_item_without_params_or_skeleton_fails_the_schema(
+    items: dict[str, dict[str, Any]],
+) -> None:
+    for field in ("params", "skeleton"):
+        item = copy.deepcopy(items["bc-1-mcq-a-q18"])
+        del item[field]
+        assert schema_violations(BASE / "x.yaml", "bc-item", item), field
+
+
+# -- solution skeletons (candidate A's convention) ----------------------------------------------
+
+
+def test_the_pilot_skeletons_are_all_different() -> None:
+    loaded, _ = bc_items.load_form_items(ITEMS, "bc-1")
+    assert bc_items.skeleton_rules(list(loaded.values())) == []
+    assert len({" ".join(i["skeleton"].split()) for i in loaded.values()}) == 8
+
+
+def test_two_items_with_one_skeleton_fail(items: dict[str, dict[str, Any]]) -> None:
+    same = mutated(items, "bc-1-mcq-a-q10", skeleton=items["bc-1-mcq-a-q18"]["skeleton"])
+    found = bc_items.skeleton_rules([items["bc-1-mcq-a-q18"], same])
+    assert rules(found) == {"item skeleton"}
+    assert same["id"] in {v.where for v in found}
+
+
+def test_a_skeleton_with_a_constant_fails(items: dict[str, dict[str, Any]]) -> None:
+    item = mutated(items, "bc-1-mcq-a-q18", skeleton="Apply the Ratio Test to a series in 3x.")
+    assert "item skeleton" in rules(bc_items.skeleton_rules([item]))
+
+
+def test_a_skeleton_shared_with_another_form_fails(
+    capsys: pytest.CaptureFixture[str], items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    other = copy.deepcopy(items["bc-1-mcq-a-q18"])
+    other["id"], other["form"] = "bc-2-mcq-a-q18", "bc-2"
+    found = bc_items.check_form(
+        next(iter([bp.load_form(BC / "bc-1.yaml")[0]])),
+        items,
+        BASE,
+        other_items=[other],
+    )
+    assert "item skeleton" in rules(found)
+
+
+# -- no option can be derived from the others (Opus J3, Astra N5) --------------------------------
+
+
+@pytest.mark.parametrize(
+    ("name", "edit", "relation"),
+    [
+        ("bc-1-mcq-b-q09", {"options__B": r"\(151.446\)"}, "double of A"),
+        ("bc-1-mcq-b-q09", {"options__B": r"\(37.862\)"}, "half of A"),
+        ("bc-1-mcq-b-q09", {"options__B": r"\(308.525\)"}, "the sum of A and C"),
+        ("bc-1-mcq-b-q09", {"options__B": r"\(125.487\)"}, "the difference of C and D"),
+        ("bc-1-mcq-a-q05", {"options__D": r"\(4\)"}, "the sum of B and C"),
+        ("bc-1-mcq-a-q05", {"options__D": r"\(6\)"}, "double of C"),
+    ],
+)
+def test_an_option_that_is_a_sum_difference_half_or_double_fails(
+    name: str,
+    edit: dict[str, str],
+    relation: str,
+    form: bp.Form,
+    items: dict[str, dict[str, Any]],
+) -> None:
+    found = [v for v in check(form, mutated(items, name, **edit)) if v.rule == "option relation"]
+    letter = next(iter(edit))[-1]
+    assert any(v.where.endswith(f" {letter}") and relation in v.measured for v in found), found
+
+
+def test_the_old_b_q11_options_would_fail_the_relation_rule(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    """The defect of the first draft: D - A = C and B = C / 2."""
+    options = {"A": r"\(6.837\)", "B": r"\(13.131\)", "C": r"\(26.263\)", "D": r"\(33.100\)"}
+    item = mutated(items, "bc-1-mcq-b-q11", **{f"options__{k}": v for k, v in options.items()})
+    found = [v.measured for v in check(form, item) if v.rule == "option relation"]
+    assert any("half of C" in m or "double of B" in m for m in found)
+    assert any("difference" in m for m in found)
+
+
+def test_the_committed_pilot_has_no_dependent_option() -> None:
+    loaded, _ = bc_items.load_form_items(ITEMS, "bc-1")
+    for item in loaded.values():
+        assert bc_items._dependent_option_rules(item) == [], item["id"]
+
+
+# -- numeric options are written in math, and a minus is never a hyphen ---------------------------
+
+
+def test_a_numeric_option_outside_math_delimiters_fails(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    found = check(form, mutated(items, "bc-1-mcq-b-q09", options__A="75.723"))
+    assert "item options" in rules(found)
+
+
+def test_a_table_cell_with_an_ascii_hyphen_minus_fails(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    found = check(form, mutated(items, "bc-1-mcq-b-q04", stem__1__rows__0__1="-3"))
+    assert "item minus" in rules(found)
+    assert "item minus" not in rules(check(form, items["bc-1-mcq-b-q04"]))
+    typographic = check(form, mutated(items, "bc-1-mcq-b-q04", stem__1__rows__0__1="\u22123"))
+    assert "item minus" not in rules(typographic)
+
+
+def test_the_projection_unwraps_numeric_options(items: dict[str, dict[str, Any]]) -> None:
+    form_data = bp.load_form(BC / "bc-1.yaml")[0]
+    projected = bc_items.projection(form_data, items)
+    by_id = {entry["id"]: entry for entry in projected["items"]}
+    texts = {name: [o["text"] for o in by_id[name]["options"]] for name in by_id}
+    assert texts["bc-1-mcq-a-q05"] == ["0", "1", "3", "5"]
+    assert texts["bc-1-mcq-b-q09"][2] == "232.802"
+
+
+# -- the scenario registry (decision D2) ------------------------------------------------------
+
+
+def test_the_applied_scenario_is_registered_under_bc_1() -> None:
+    loaded, _ = bc_items.load_form_items(ITEMS, "bc-1")
+    assert bc_items.registry_rules(list(loaded.values()), bc_items.REGISTRY_PATH) == []
+    pool = yaml.safe_load(bc_items.REGISTRY_PATH.read_text(encoding="utf-8"))["namespaces"]["bc-1"]
+    scenario = loaded["bc-1-mcq-a-q23"]["scenario"]
+    assert scenario["setting"] in pool["settings"]
+    assert set(scenario["objects"]) <= set(pool["objects"])
+
+
+@pytest.mark.parametrize(
+    "edit",
+    [
+        {"scenario__setting": "ship deck"},
+        {"scenario__objects__0": "ladder"},
+    ],
+)
+def test_an_applied_scenario_missing_from_the_registry_fails(
+    edit: dict[str, Any], items: dict[str, dict[str, Any]]
+) -> None:
+    item = mutated(items, "bc-1-mcq-a-q23", **edit)
+    found = bc_items.registry_rules([item], bc_items.REGISTRY_PATH)
+    assert rules(found) == {"item registry"}
+
+
+def test_a_named_person_must_be_registered(items: dict[str, dict[str, Any]]) -> None:
+    item = copy.deepcopy(items["bc-1-mcq-a-q23"])
+    item["scenario"]["people"] = ["Marisol"]
+    assert rules(bc_items.registry_rules([item], bc_items.REGISTRY_PATH)) == {"item registry"}
+
+
+def test_the_check_command_reads_a_registry_option(
+    capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    empty = tmp_path / "scenarios.yaml"
+    registry = yaml.safe_load(bc_items.REGISTRY_PATH.read_text(encoding="utf-8"))
+    registry["namespaces"]["bc-1"] = {"settings": [], "objects": [], "people": []}
+    empty.write_text(yaml.safe_dump(registry), encoding="utf-8")
+    code, out, err = run(capsys, "items", "check", "bc-1", "--registry", str(empty))
+    assert code == 1 and "item registry" in err + out
+
+
+# -- candidate A's item wording (Astra J1, J2, Fable J3) ----------------------------------------
+
+
+def test_q10_speaks_of_the_absolute_values_of_the_terms(items: dict[str, dict[str, Any]]) -> None:
+    item = items["bc-1-mcq-a-q10"]
+    assert item["key"] == "D" and "conditionally" in item["options"]["D"]
+    for letter in "ABCD":
+        assert "absolute values" in item["options"][letter], letter
+    for letter in "AB":
+        assert "absolute values of its terms" in item["options"][letter], letter
+    assert "absolute value of the" in item["solution"][0]["text"]
+
+
+def test_b_q04_states_the_strongest_true_bound_and_no_exact_count(
+    items: dict[str, dict[str, Any]],
+) -> None:
+    item = items["bc-1-mcq-b-q04"]
+    options = item["options"]
+    assert options["A"] == "There are at least three distinct solutions."
+    assert options["B"] == "There are exactly three distinct solutions."
+    assert "strongest" in item["stem"][0]["text"]
+    text = " ".join(b["text"] for b in item["solution"])
+    assert " only " not in f" {text} " and not any(" only " in f" {o} " for o in options.values())
+    # "exactly three" is shown not to be forced; it is not excluded as impossible
+    assert "exactly three is not guaranteed" in " ".join(text.split())
+    assert "five solutions" in " ".join(text.split())
+    assert "exactly four" in " ".join(text.split())
+
+
 # -- hashes ------------------------------------------------------------------------------------
 
 

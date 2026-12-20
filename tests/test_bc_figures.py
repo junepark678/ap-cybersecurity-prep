@@ -129,6 +129,57 @@ def test_a_mark_just_inside_half_a_unit_passes_and_just_outside_fails() -> None:
     assert any("half a minor grid unit" in line for line in found)
 
 
+@pytest.mark.parametrize(("offset", "passes"), [(0.4, True), (0.6, False)])
+def test_a_mark_moved_two_fifths_of_a_grid_unit_passes_and_three_fifths_fails(
+    offset: float, passes: bool
+) -> None:
+    """The mutation evidence of the half-grid-unit rule (#355): a mark moved 0.6 of a grid unit
+    off its function fails the check, and 0.4 passes."""
+    spec = figures.load_spec(FIXTURES / "function-graph.fig.yaml")  # grid step 1
+    moved = with_point(spec, y=-1.5 + offset)
+    found = figures.check_svg(moved, figures.render(moved))
+    assert (found == []) is passes, found
+    if not passes:
+        assert any("half a minor grid unit" in line for line in found)
+
+
+def test_the_pilot_figures_mark_the_end_points_of_their_curves() -> None:
+    """Astra N3: a curve that stops is drawn with a mark at each end, and the long description
+    says where it stops."""
+    q05 = figures.load_spec(ITEMS / "bc-1-mcq-a-q05.fig.yaml")
+    low, high = (float(v) for v in q05["curves"][0]["domain"])
+    marked = {(float(p["x"]), p["curve"]) for p in q05["points"]}
+    assert {(low, "fprime"), (high, "fprime")} <= marked
+    q09 = figures.load_spec(ITEMS / "bc-1-mcq-b-q09.fig.yaml")
+    marked = {(float(p["x"]), p["curve"]) for p in q09["points"]}
+    for curve in q09["curves"]:
+        low, high = (float(v) for v in curve["domain"])
+        assert {(low, curve["id"]), (high, curve["id"])} <= marked, curve["id"]
+
+
+def test_the_polar_figure_labels_every_ring_clear_of_the_curve_and_the_edge() -> None:
+    """Fable J6: the radial labels 1 to 6 are all drawn, right of their ring's crossing of the
+    polar axis and inside the picture, and the curve label does not sit on the vertical axis."""
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-b-q11.fig.yaml")
+    svg = figures.render(spec)
+    root = ET.fromstring(svg)
+    width = float(root.get("width"))
+    frame = frame_of(svg)
+    labels = {
+        t.text: float(t.get("x"))
+        for g in root.iter(f"{SVG}g")
+        if g.get("class") == "radial-labels"
+        for t in g.iter(f"{SVG}text")
+    }
+    assert sorted(labels) == ["1", "2", "3", "4", "5", "6"]
+    for ring, x in labels.items():
+        crossing = frame["left"] + (int(ring) - frame["xmin"]) * frame["scale"]
+        assert crossing < x and x + 8 <= width, ring
+    curve_label = next(t for t in root.iter(f"{SVG}text") if t.get("class") == "curve-label")
+    axis = frame["left"] + (0 - frame["xmin"]) * frame["scale"]
+    assert float(curve_label.get("x")) > axis + 20
+
+
 def test_a_mark_dragged_off_its_function_in_the_svg_fails_the_check() -> None:
     spec = figures.load_spec(FIXTURES / "function-graph.fig.yaml")
     svg = figures.render(spec)
@@ -141,7 +192,7 @@ def test_a_mark_dragged_off_its_function_in_the_svg_fails_the_check() -> None:
 def test_a_curve_changed_in_the_svg_fails_the_check() -> None:
     spec = figures.load_spec(ITEMS / "bc-1-mcq-a-q05.fig.yaml")
     other = copy.deepcopy(spec)
-    other["curves"][0]["expr"] = "-(x+3)*(x-1)*(x-3)^2/36"
+    other["curves"][0]["expr"] = "-x*(x-3)*(x-5)^2/30"
     assert figures.check_svg(spec, figures.render(other))
 
 
