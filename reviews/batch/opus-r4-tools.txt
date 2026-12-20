@@ -1,0 +1,977 @@
+# Opus batch round 4 (rc-2) raw tool output, #103
+# Review commit 4ae8a70a1b2f6b0102d02e63b53c1beb90e96534 (blind solves committed on top as 4efc6059).
+# Render: sh ~/.cache/apcy-briefs-0603694/render-container.sh <worktree> 1 2 3 4 5 -> render check: 0 failure(s) for each exam.
+
+$ git rev-parse HEAD
+4efc6059e059f5a4daeda984cc723d6f40148e6e
+[exit 0]
+
+$ uv run apcy validate exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy validate: ok (5 target(s))
+  exams/exam-1
+  exams/exam-2
+  exams/exam-3
+  exams/exam-4
+  exams/exam-5
+[exit 0]
+
+$ uv run apcy verify exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy verify: ok (82 script-verified, 218 conceptual)
+  exams/exam-1: 21 script-verified, 39 conceptual
+  exams/exam-2: 14 script-verified, 46 conceptual
+  exams/exam-3: 15 script-verified, 45 conceptual
+  exams/exam-4: 11 script-verified, 49 conceptual
+  exams/exam-5: 21 script-verified, 39 conceptual
+conceptual in exam-1 (not script-verified): q01-q03, q05, q06, q09, q11, q13, q15-q22, q24, q27-q29, q31, q37-q48, q51, q54, q56, q58-q60
+conceptual in exam-2 (not script-verified): q01-q05, q07-q15, q17-q22, q27-q36, q38, q40, q42-q45, q47-q51, q53, q55, q57, q58, q60
+conceptual in exam-3 (not script-verified): q01-q12, q16-q18, q22-q26, q29-q31, q35-q38, q40-q43, q45-q49, q52-q60
+conceptual in exam-4 (not script-verified): q02-q04, q06-q10, q12-q16, q19-q33, q35, q37-q46, q48, q49, q51, q53-q59
+conceptual in exam-5 (not script-verified): q02-q06, q09, q10, q13-q15, q17-q25, q27, q29, q31, q32, q34-q39, q42, q47-q49, q52, q53, q56-q58, q60
+[exit 0]
+
+$ uv run apcy dupes exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy dupes: 300 items, 70 FRQ parts; 0 failing, 0 waived, 0 reported, 0 leak candidates (2.1s)
+  report: build/dupes.md, build/leaks.md
+[exit 0]
+
+$ uv run apcy keys check --complete exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy keys check: ok (5 exam(s))
+[exit 0]
+
+$ uv run apcy blueprint conform --complete exams/exam-1 exams/exam-2 exams/exam-3 exams/exam-4 exams/exam-5
+apcy blueprint conform: ok (5 exam(s))
+[exit 0]
+
+$ uv run apcy council check
+apcy council check: ok (6 ledgers)
+[exit 0]
+
+$ uv run python -m pytest -q tests/test_exam_plans.py tests/test_blueprint_freeze.py
+120 passed in 0.66s
+
+$ uv run apcy council status exam-1
+{
+  "exam": "exam-1",
+  "exam_hash": "7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 12,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 8,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 6,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+
+$ uv run apcy council status exam-2
+{
+  "exam": "exam-2",
+  "exam_hash": "7a8652e3a47de270aa307ef5c37484657221608a725375422848aed698353732",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 10,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 7,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 3,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+
+$ uv run apcy council status exam-3
+{
+  "exam": "exam-3",
+  "exam_hash": "2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 12,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 7,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 4,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+
+$ uv run apcy council status exam-4
+{
+  "exam": "exam-4",
+  "exam_hash": "1f57bd8fce6127d9e5de47a42ba27c1c85c1068b5984568c308a523efcbcec80",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 10,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 6,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 5,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+
+$ uv run apcy council status exam-5
+{
+  "exam": "exam-5",
+  "exam_hash": "e683eb07d2098a3f76c09fdbafbe8b0c5de8297910b533cc6a9efb7754045e0f",
+  "cleared": true,
+  "stages": {
+    "astra": {
+      "rounds": 13,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "opus": {
+      "rounds": 8,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    },
+    "fable": {
+      "rounds": 6,
+      "satisfied": true,
+      "missing_items": [],
+      "whole_exam_due": false,
+      "whole_exam_criteria_due": [],
+      "unresolved_findings": [],
+      "scores_unset": [],
+      "scores_below_100": {}
+    }
+  }
+}
+
+## P21 source data (scratch script p21.py over exams/exam-N/frq.yaml and build/exam-N/hashes.json)
+exam-1 exam_hash=7d3b6ad14cf35c499437f7ed257237d6853c5c71550a30a268ee2eddbe16194c frq_hash=1eed74a47d2015a66d2466a0a9a89bd3e66572365c7adc62aabe072c91da426d
+  device: station-print-server | Ticket release at Elmloop Transit
+  sources: S1=log, S2=table, S3=table, S4=log, S5=table, S6=log
+  split: 2/2/3/3/4 {'A': 2, 'B': 2, 'C': 3, 'D': 3, 'E': 4}
+  parts->sources: {'A': ['S1', 'S2'], 'B': ['S1', 'S2'], 'C': ['S2', 'S5'], 'D': ['S2', 'S3', 'S4'], 'E': ['S2', 'S6']}
+   A(i) Determine lo=['4.4.D'] classify/online-password-testing/event-sequence
+   A(ii) Identify lo=['1.2.B', '4.4.D'] justify/tailored-dictionary-guessing/incident-finding
+   B(i) Explain lo=['4.2.D'] explain/temporary-lockout-purpose/policy-clause
+   B(ii) Describe lo=['4.2.C', '4.2.D'] choose/second-factor-and-throttling/policy-clause
+   C(i) Identify lo=['5.2.D'] locate/public-edit-exposure/permission-bits
+   C(ii) Explain lo=['5.2.D'] predict/queue-integrity-after-restriction/policy-clause
+   C(iii) Write lo=['5.2.D'] construct/remove-other-write/permission-bits
+   D(i) Determine lo=['4.3.D'] apply-rule/shadowed-deny/config-setting
+   D(ii) Describe lo=['4.3.D'] document/reorder-shadowed-host-denial/table-row
+   D(iii) Explain lo=['4.3.D'] predict/retained-printer-access/log-line
+   E(i) Identify lo=['4.1.B', '4.4.A'] classify/ransomware/alert-detail
+   E(ii) Describe lo=['4.4.A'] trace/mass-file-change-timeline/event-sequence
+   E(iii) Determine lo=['5.6.B'] prioritize/queue-integrity-monitor/policy-clause
+   E(iv) Explain lo=['4.3.B'] explain/containment-by-quarantine/alert-detail
+exam-2 exam_hash=7a8652e3a47de270aa307ef5c37484657221608a725375422848aed698353732 frq_hash=914727d928bb467b41002e6b2714d140756df405b2a7772c839f955da147e570
+  device: orchard-sensor-gateway | Orchard sensor gateway dew-hub
+  sources: S1=mixed, S2=log, S3=table, S4=log, S5=table, S6=table
+  split: 2/2/3/3/4 {'A': 2, 'B': 2, 'C': 3, 'D': 3, 'E': 4}
+  parts->sources: {'A': ['S1', 'S2'], 'B': ['S1', 'S3'], 'C': ['S4', 'S5'], 'D': ['S1'], 'E': ['S1', 'S6']}
+   A(i) Identify lo=['3.5.E'] classify/wireless-jamming/event-sequence
+   A(ii) Describe lo=['3.5.E'] choose/interference-confirmation/diagram-element
+   B(i) Determine lo=['4.3.D'] compare/overbroad-source-range/table-row
+   B(ii) Explain lo=['4.3.D'] justify/restrict-to-maintenance-range/config-setting
+   C(i) Determine lo=['4.4.D', '4.2.B'] compare/credential-stuffing/cross-source-match
+   C(ii) Identify lo=['4.4.D'] locate/anomalous-session-origin/event-sequence
+   C(iii) Explain lo=['4.2.C'] explain/independent-proof-of-possession/cross-source-match
+   D(i) Describe lo=['3.2.B'] choose/wireless-policy-and-encryption/policy-clause
+   D(ii) Explain lo=['3.3.B'] predict/sensor-zone-isolation/diagram-element
+   D(iii) Identify lo=['3.3.A'] locate/separated-control-segment/diagram-element
+   E(i) Determine lo=['5.2.D'] apply-rule/technician-group-membership/access-matrix
+   E(ii) Identify lo=['5.2.C'] locate/least-privilege-bound/policy-clause
+   E(iii) Write lo=['5.2.D'] construct/numeric-calibration-mode/policy-clause
+   E(iv) Describe lo=['5.2.D'] infer/retained-owner-editing/table-row
+exam-3 exam_hash=2652418e05098a1ae0589e3b49bfdb02387a3fcca9cc84f33f91fa778980acff frq_hash=58e39514a8a6c7afedaaa1296134c577770ca3351fc06f8db7c5bf84b57d3f61
+  device: animation-render-workstation | A morning in the render suite
+  sources: S1=table, S2=table, S3=log, S4=log, S5=table, S6=log
+  split: 2/2/3/3/4 {'A': 2, 'B': 2, 'C': 3, 'D': 3, 'E': 4}
+  parts->sources: {'A': ['S1', 'S3'], 'B': ['S4'], 'C': ['S1', 'S3'], 'D': ['S1', 'S2'], 'E': ['S1', 'S5', 'S6']}
+   A(i) Identify lo=['4.3.A'] locate/installation-approval-boundary/policy-clause
+   A(ii) Explain lo=['4.3.A'] compare/unapproved-plugin-impact/event-sequence
+   B(i) Determine lo=['4.4.D', '4.2.B'] infer/password-spraying/event-sequence
+   B(ii) Describe lo=['4.4.A', '4.4.D'] choose/multi-account-activity-monitor/log-line
+   C(i) Determine lo=['4.1.B', '4.4.A'] classify/trojan/cross-source-match
+   C(ii) Identify lo=['4.4.A'] locate/unexpected-background-process/log-line
+   C(iii) Explain lo=['4.3.A', '4.3.B'] explain/approval-plus-scanning/policy-clause
+   D(i) Determine lo=['5.2.D'] justify/missing-script-right/permission-bits
+   D(ii) Write lo=['5.2.D'] construct/grant-owner-execute/cross-source-match
+   D(iii) Describe lo=['5.2.D'] compare/unchanged-group-rights/permission-bits
+   E(i) Identify lo=['4.3.D'] trace/reversed-filter-direction/log-line
+   E(ii) Explain lo=['4.3.D'] explain/export-limiting-effect/event-sequence
+   E(iii) Describe lo=['4.3.D'] document/outbound-protocol-constraint/config-setting
+   E(iv) Determine lo=['4.3.D'] apply-rule/unaffected-render-traffic/table-row
+exam-4 exam_hash=1f57bd8fce6127d9e5de47a42ba27c1c85c1068b5984568c308a523efcbcec80 frq_hash=c857d3425464ae960a6c3e6c7d48fe99d086bc642c51f6f3a60b606e7d4dcc8c
+  device: field-survey-laptop | Field survey laptop cairn-kit
+  sources: S1=log, S2=table, S3=table, S4=table, S5=log, S6=table
+  split: 3/4/2/2/3 {'A': 3, 'B': 4, 'C': 2, 'D': 2, 'E': 3}
+  parts->sources: {'A': ['S1', 'S2'], 'B': ['S4'], 'C': ['S3'], 'D': ['S3'], 'E': ['S5', 'S6']}
+   A(i) Determine lo=['3.5.E'] compare/evil-twin/cross-source-match
+   A(ii) Identify lo=['3.5.E'] locate/persistent-impersonation-signal-across-scans/event-sequence
+   A(iii) Describe lo=['3.5.E'] choose/repeated-radio-surveys/table-row
+   B(i) Determine lo=['4.2.B'] infer/offline-dictionary-attack/incident-finding
+   B(ii) Explain lo=['4.4.D'] justify/absence-of-login-attempts/incident-finding
+   B(iii) Describe lo=['4.2.A', '4.2.D'] prioritize/salt-and-length-controls/crypto-parameter
+   B(iv) Explain lo=['4.2.A'] explain/stored-verifier-purpose/crypto-parameter
+   C(i) Determine lo=['5.2.D'] compare/excess-private-key-readers/access-matrix
+   C(ii) Write lo=['5.2.D'] construct/owner-only-key-file/access-matrix
+   D(i) Explain lo=['5.4.A'] explain/protected-recipient-secret/policy-clause
+   D(ii) Describe lo=['5.2.C'] document/custody-review-record/access-matrix
+   E(i) Identify lo=['4.3.D'] locate/incorrect-service-port/cross-source-match
+   E(ii) Describe lo=['4.3.D'] construct/approved-destination-service/table-row
+   E(iii) Explain lo=['4.3.D'] predict/unlisted-time-server-rejection/table-row
+exam-5 exam_hash=e683eb07d2098a3f76c09fdbafbe8b0c5de8297910b533cc6a9efb7754045e0f frq_hash=431fca0c2bfe1b7fb371a294ba50c9ab46287ef8a8d689743ce34b34728ab7ad
+  device: stockroom-database-host | Stockroom database host at Tallyfern Supply
+  sources: S1=table, S2=log, S3=table, S4=table, S5=table, S6=log
+  split: 4/3/2/3/2 {'A': 4, 'B': 3, 'C': 2, 'D': 3, 'E': 2}
+  parts->sources: {'A': ['S1', 'S2'], 'B': ['S3'], 'C': ['S1', 'S5', 'S6'], 'D': ['S1', 'S4'], 'E': ['S1', 'S4']}
+   A(i) Determine lo=['5.6.E'] evaluate/count-alert-on-entry-mistakes/log-line
+   A(ii) Identify lo=['5.6.E'] infer/sql-injection/cross-source-match
+   A(iii) Describe lo=['5.6.A', '5.6.C'] choose/live-query-event-review/event-sequence
+   A(iv) Explain lo=['5.5.B', '5.2.C'] explain/input-check-and-restricted-role/policy-clause
+   B(i) Identify lo=['4.2.B'] classify/rainbow-table-attack/crypto-parameter
+   B(ii) Describe lo=['4.2.D', '4.4.D'] document/exposed-account-reset-policy/incident-finding
+   B(iii) Explain lo=['4.2.A'] predict/distinct-salts-equal-passwords-different-digests/incident-finding
+   C(i) Determine lo=['4.3.D'] trace/missing-allow-before-default-deny/cross-source-match
+   C(ii) Describe lo=['4.3.D'] choose/limited-stockroom-exception/cross-source-match
+   D(i) Determine lo=['5.2.D'] evaluate/stock-edit-access-gap/permission-bits
+   D(ii) Write lo=['5.2.D'] apply-rule/add-group-write/access-matrix
+   D(iii) Explain lo=['5.2.D'] justify/unchanged-outsider-access/policy-clause
+   E(i) Identify lo=['5.2.C'] classify/inventory-role-assignment/policy-clause
+   E(ii) Explain lo=['5.2.C'] compare/application-versus-file-authority/table-row
+
+## P20 source data (scratch script p20.py over item records and frq.yaml; LO, EK, fingerprint task/concept/evidence, question sentence)
+LOs: 79
+
+## 1.1.A
+  E1: (absent)
+  E2: Q14 [1.1.A.1] infer/information-elicitation/message-body :: What action does the impostor want the technician to take?
+  E3: Q11 [1.1.A.2] compare/deadline-versus-threat/scenario-fact :: When the clerk questions the deadline, the caller replies, “There’s no time limit, but if you refuse, I’ll file a complaint.” How does the c
+  E4: (absent)
+  E5: (absent)
+
+## 1.1.B
+  E1: Q15 [1.1.B.2] explain/fear-driven-compliance/message-body :: How could the warning about paid shifts lead a worker to release the roster without checking?
+  E2: (absent)
+  E3: (absent)
+  E4: Q56 [1.1.B.3] predict/compressed-deliberation/scenario-fact :: How can the countdown increase the chance that the worker follows an unsafe link?
+  E5: (absent)
+
+## 1.1.C
+  E1: (absent)
+  E2: (absent)
+  E3: Q27 [1.1.C.2] predict/exposed-login-code/message-body :: After the disclosure, which service faces a higher chance of unauthorized sign-in, and where would reading these records cause greater harm 
+  E4: (absent)
+  E5: Q35 [1.1.C.3] trace/counterfeit-sign-in-loss/message-body :: Which loss follows directly from the driver's interaction with the page?
+
+## 1.2.A
+  E1: Q30 [1.2.A.2] locate/atypical-login-cluster/log-line :: Which two attempts warrant investigation for possible password guessing?
+  E2: Q23 [1.2.A.1,1.2.A.2] compare/guessing-warning-pattern/event-sequence :: Which entry pairs an unusual failure rate with a threat that could explain it?
+  E3: (absent)
+  E4: (absent)
+  E5: (absent)
+
+## 1.2.B
+  E1: FRQ A(ii) justify/tailored-dictionary-guessing/incident-finding :: Identify which recovered list investigators linked to the repeated failures. Give the account and process number from S1 that match the find
+  E2: Q03 [1.2.B.1] explain/predictable-date-substitution/scenario-fact :: Why is the result more predictable?
+  E3: (absent)
+  E4: Q08 [1.2.B.2] infer/dictionary-guess-source/scenario-fact :: Which research source explains why those terms appear together so early?
+  E5: (absent)
+
+## 1.2.C
+  E1: Q05 [1.2.C.1] choose/unique-passphrase-storage/scenario-fact :: Which password manager setup makes guessing difficult and limits the damage if one service exposes its password?
+  E2: (absent)
+  E3: Q28 [1.2.C.3] evaluate/code-sharing-residual-risk/policy-clause :: Which assessment of the outsider's access best fits the policy trial?
+  E4: (absent)
+  E5: Q36 [1.2.C.2,1.2.C.3] compare/personal-hints-and-second-factor/policy-clause :: Which enrollment choice best addresses both goals for new drivers?
+
+## 1.3.A
+  E1: (absent)
+  E2: (absent)
+  E3: Q60 [1.3.A.1] classify/novel-tool-capability/scenario-fact :: Under the two skill categories, low-skilled and high-skilled, which assessment of the adversary fits?
+  E4: (absent)
+  E5: Q34 [1.3.A.2] locate/adversary-motivation/scenario-fact :: Which detail from their notes supports that conclusion?
+
+## 1.3.B
+  E1: Q25 [1.3.B.2] predict/jammed-wireless-availability/log-line :: Which transfers will the test in row 7 interrupt?
+  E2: (absent)
+  E3: (absent)
+  E4: Q44 [1.3.B.3] classify/beacon-survey-activity/message-body :: Which activity does the terminal observation describe?
+  E5: (absent)
+
+## 1.3.C
+  E1: (absent)
+  E2: Q51 [1.3.C.3] trace/vpn-observer-shift/diagram-element :: On the lower route, which providers can read the contents of the request?
+  E3: (absent)
+  E4: Q45 [1.3.C.1,1.3.C.2] choose/trusted-name-and-data-sensitivity/policy-clause :: Which plan best meets the travel policy?
+  E5: (absent)
+
+## 1.4.A
+  E1: (absent)
+  E2: Q05 [1.4.A.2] predict/fluent-message-trust/scenario-fact :: How does this affect that check?
+  E3: Q08 [1.4.A.1] explain/synthetic-voice-trust/scenario-fact :: How could an adversary use recordings of the director’s announcements to obtain a schedule?
+  E4: Q26 [1.4.A.4] infer/polluted-training-sources/message-body :: Which weakness accounts for the false hours the model gave in the source investigation?
+  E5: (absent)
+
+## 1.4.B
+  E1: Q17 [1.4.B.1] apply-rule/shared-secret-check/policy-clause :: After calling the number on file, which check meets the rule even if someone can imitate the supervisor's voice?
+  E2: (absent)
+  E3: (absent)
+  E4: Q25 [1.4.B.4] choose/independent-checks/message-body :: Which pair of checks best tests the AI summary against independent evidence of both the planned and observed intake hours?
+  E5: Q53 [1.4.B.3] explain/chatbot-disclosure-restraint/scenario-fact :: Which practice keeps students’ phone numbers out of later replies to other users, and why?
+
+## 1.5.A
+  E1: Q39 [1.5.A.1] evaluate/proposed-access-restriction/config-setting :: Which choice of plan and review schedule best protects sealed deeds while preserving required access?
+  E2: Q31 [1.5.A.3] predict/unreviewed-detection-rule/message-body :: Which review before deployment best tests the proposed AI rule for both kinds of alerts it would miss?
+  E3: (absent)
+  E4: (absent)
+  E5: Q18 [1.5.A.2] compare/code-review-accountability/message-body :: Which review best meets both the need for qualified assessment of the AI code change and the receipt requirement before release?
+
+## 1.5.B
+  E1: (absent)
+  E2: (absent)
+  E3: Q42 [1.5.B.2,1.5.B.4] explain/rapid-event-labeling/message-body :: How can applying the same AI labels to the remaining sign-ins help the event desk detect attacks?
+  E4: Q01 [1.5.B.3] evaluate/automatic-response-delay/alert-detail :: If the monitor flags the transfer at the same time, which assessment best describes the effect of the AI proposal?
+  E5: Q22 [1.5.B.1] infer/event-volume-bottleneck/scenario-fact :: Which result from automated monitoring of small uploads supports their suspicion?
+
+## 2.1.A
+  E1: Q16 [2.1.A.3] classify/authority-claim/message-body :: Which response does the second caller try to trigger to get the worker to share the private roster?
+  E2: (absent)
+  E3: Q29 [2.1.A.2] infer/fabricated-support-role/message-body :: Which observation supports a finding of pretexting in the call review?
+  E4: (absent)
+  E5: Q38 [2.1.A.6,2.1.A.8] compare/scarcity-versus-urgency-effects/message-body :: Which pressure tactic still gives the driver a reason to hurry?
+
+## 2.1.B
+  E1: (absent)
+  E2: Q17 [2.1.B.3] infer/authorized-insider-status/message-body :: What makes the editor an insider threat in the recording incident?
+  E3: (absent)
+  E4: Q27 [2.1.B.2] locate/cause-driven-motive/message-body :: Which finding supports classifying the group as hacktivists rather than as another kind of adversary?
+  E5: Q10 [2.1.B.5] compare/organized-financial-motive/scenario-fact :: Which description matches this threat?
+
+## 2.1.C
+  E1: (absent)
+  E2: Q28 [2.1.C.2,2.1.C.3] trace/initial-foothold-sequence/log-line :: Which sequence shows reconnaissance followed by initial access?
+  E3: Q46 [2.1.C.4,2.1.C.5] compare/persistence-versus-movement/event-sequence :: Which phases do the return of remote control and the gain of write access illustrate?
+  E4: (absent)
+  E5: Q56 [2.1.C.6,2.1.C.7] infer/missing-activity-records/log-line :: What does the sequence indicate?
+
+## 2.1.D
+  E1: Q57 [2.1.D.3,2.1.D.7] document/risk-register-completeness/table-row :: Which addition completes the risk register?
+  E2: Q07 [2.1.D.4] compare/adversary-capability-weight/scenario-fact :: Which forecast of attack success and disruption to orders is best supported?
+  E3: (absent)
+  E4: Q24 [2.1.D.1,2.1.D.2] classify/threatened-intangible-asset/scenario-fact :: Which observation directly shows that harm?
+  E5: Q33 [2.1.D.5,2.1.D.6] translate/annual-operational-loss-record/table-row :: Which entry records both the expected frequency and the total annual cost of sorting delays to Rivermint Dispatch?
+
+## 2.1.E
+  E1: (absent)
+  E2: Q42 [2.1.E.4,2.1.E.5] evaluate/retained-exposure/scenario-fact :: Which statement best describes what the change accomplished?
+  E3: (absent)
+  E4: Q60 [2.1.E.2,2.1.E.6] compare/activity-retirement-cost/scenario-fact :: Which plan best meets the requirement and provides cost-effective risk avoidance?
+  E5: (absent)
+
+## 2.1.F
+  E1: (absent)
+  E2: (absent)
+  E3: Q18 [2.1.F.3] explain/corrective-versus-detective/scenario-fact :: How do these controls differ in function?
+  E4: Q35 [2.1.F.2,2.1.F.3] classify/control-type-and-function/config-setting :: Which choice identifies its type and explains how it detects unusual access?
+  E5: (absent)
+
+## 2.1.G
+  E1: Q43 [2.1.G.1,2.1.G.3] predict/surviving-access-barrier/policy-clause :: What can the intruder do under the digital copy policy?
+  E2: (absent)
+  E3: Q24 [2.1.G.2] choose/complementary-controls/scenario-fact :: Which pair best addresses both risks while allowing tours and internal email attachments?
+  E4: (absent)
+  E5: (absent)
+
+## 2.2.A
+  E1: Q18 [2.2.A.5] classify/discarded-record-recovery/scenario-fact :: Which physical attack exposed the numbers?
+  E2: (absent)
+  E3: Q35 [2.2.A.2,2.2.A.3] compare/assisted-entry-awareness/log-line :: Which pair matches the two interviews?
+  E4: Q31 [2.2.A.4] locate/visual-observation-route/diagram-element :: From which position could a bystander have read the details directly?
+  E5: Q01 [2.2.A.6] infer/duplicated-badge-activity/event-sequence :: Which attack would explain both successful scans?
+
+## 2.2.B
+  E1: Q49 [2.2.B.3] trace/single-power-dependency/diagram-element :: Which pair of services becomes unavailable as a result?
+  E2: Q19 [2.2.B.4,2.2.B.5] explain/physical-copy-exposure/message-body :: What could the unattended sheets and the recorded keystrokes have exposed?
+  E3: (absent)
+  E4: Q33 [2.2.B.1,2.2.B.3] prioritize/outage-severity/table-row :: Before backup power is installed, which threat poses the greatest risk to winter observing sessions, considering both likelihood and harm?
+  E5: (absent)
+
+## 2.2.C
+  E1: Q40 [2.2.C.1,2.2.C.2] document/open-records-room-rating/message-body :: Which entry best records the risk of unauthorized disclosure under the conditions found during the inspection?
+  E2: Q34 [2.2.C.4] apply-rule/unlikely-low-value-loss/scenario-fact :: Which entry should staff record for the stilts?
+  E3: Q55 [2.2.C.1,2.2.C.3] evaluate/secondary-access-foothold/diagram-element :: Which risk assessment for unauthorized edits made at the display is best supported?
+  E4: Q51 [2.2.C.2] justify/uncontrolled-entry-rating/scenario-fact :: Which risk register note best justifies keeping the high rating for visitor tampering during deliveries?
+  E5: Q47 [2.2.C.3] compare/indirect-physical-risk/table-row :: Which comparison best accounts for the potential harm?
+
+## 2.3.A
+  E1: (absent)
+  E2: Q53 [2.3.A.2] classify/clean-desk-requirement/scenario-fact :: Which incident illustrates the risk that a clean desk policy at the service counter directly reduces?
+  E3: Q30 [2.3.A.1] locate/badge-training-objective/scenario-fact :: Which finding from last term's incident review does the new module address?
+  E4: (absent)
+  E5: (absent)
+
+## 2.3.B
+  E1: Q41 [2.3.B.3,2.3.B.4] choose/badge-and-cabinet-layers/policy-clause :: Which combination best meets the equipment proposal during normal work and deliveries?
+  E2: Q15 [2.3.B.2,2.3.B.5] prioritize/perimeter-and-entry-barriers/diagram-element :: Which plan best protects the property boundary and prevents extra people from entering the annex on one scan, even if they start inside the 
+  E3: Q36 [2.3.B.5] explain/single-person-passage/log-line :: Which safeguard would directly prevent a repeat of the problem recorded in rows 1 and 3?
+  E4: Q34 [2.3.B.7,2.3.B.8] compare/standby-power-coverage/table-row :: Which plan best protects the observations and mirror during a 10-hour outage within the budget in row 8?
+  E5: Q25 [2.3.B.1,2.3.B.6] evaluate/removable-device-controls/scenario-fact :: Which pair of safeguards best prevents both incidents even when a visitor is already inside?
+
+## 2.4.A
+  E1: Q42 [2.4.A.2] explain/guard-intervention-cue/message-body :: Which sequence could explain the intervention described in the delivery report?
+  E2: (absent)
+  E3: Q10 [2.4.A.3] infer/motion-sensor-purpose/scenario-fact :: Which observation could that sensor alone report to security?
+  E4: Q50 [2.4.A.1] locate/recorded-camera-coverage/diagram-element :: Where could that incident have taken place?
+  E5: Q02 [2.4.A.4] classify/personnel-reporting/scenario-fact :: Which detection method found this intruder?
+
+## 2.4.B
+  E1: Q23 [2.4.B.1] choose/tamper-resistant-sightline/diagram-element :: Which location best meets the coverage requirement while keeping the camera out of reach?
+  E2: Q37 [2.4.B.2] evaluate/hallway-nuisance-alarms/diagram-element :: Which assessment best describes the effect of moving the detector as shown?
+  E3: (absent)
+  E4: Q36 [2.4.B.4] apply-rule/guard-coverage-plan/table-row :: Which assignment best meets the overnight detection requirements in row 10?
+  E5: Q16 [2.4.B.3,2.4.B.4] locate/stationary-guard-at-vestibule-chokepoint/diagram-element :: Which assignment lets one guard check each opening in time?
+
+## 2.4.C
+  E1: Q35 [2.4.C.3] compare/abnormal-door-dwell/log-line :: Which finding warrants investigation for a possible second person entering on one scan?
+  E2: Q06 [2.4.C.2] infer/motion-alert-corroboration/alert-detail :: What does the footage establish about the activity around the alert?
+  E3: Q34 [2.4.C.1] trace/camera-route-reconstruction/event-sequence :: Which attack and route match the visitor in the striped coat?
+  E4: (absent)
+  E5: Q08 [2.4.C.2] apply-rule/closed-zone-breaker-tampering/log-line :: Which clip confirms a genuine breach, and what does it show?
+
+## 3.1.A
+  E1: Q22 [3.1.A.2] trace/flooded-switch-broadcast-capture/scenario-fact :: Which sequence describes how this attack works and what it gains the adversary?
+  E2: Q02 [3.1.A.3] classify/misdirected-name-record/log-line :: Which route of password exposure do these records show for jbenet?
+  E3: Q26 [3.1.A.4] infer/broadcast-denial-signal/log-line :: Which explanation for the timeouts fits that diagnosis?
+  E4: Q58 [3.1.A.1] explain/false-address-binding/diagram-element :: Why can the untrusted device receive that message?
+  E5: Q39 [3.1.A.2] predict/broadcast-exposure/scenario-fact :: How does the third computer’s chance of capturing a report change, and what could a captured report reveal?
+
+## 3.1.B
+  E1: Q32 [3.1.B.1] trace/unfiltered-disruption-route/table-row :: Which path to the catalog explains the disruption?
+  E2: Q33 [3.1.B.3] evaluate/exposed-switch-risk/message-body :: Which assessment best addresses the AI's claim about the likelihood and impact of unauthorized network access in the workshop?
+  E3: Q31 [3.1.B.6] explain/unauthorized-access-point-path/diagram-element :: How does the diagram explain both results?
+  E4: Q46 [3.1.B.7] trace/exposed-wireless-payload/message-body :: What could a listener on the crew radio link read as a result of the failure?
+  E5: Q26 [3.1.B.2] predict/peer-device-reach/event-sequence :: Immediately before isolation, which device could the intruder reach directly from the tablet to try to spread the compromise?
+
+## 3.1.C
+  E1: Q31 [3.1.C.3,3.1.C.6] document/low-yield-network-exposure/scenario-fact :: Which entry best completes the risk register for this flaw?
+  E2: Q10 [3.1.C.1,3.1.C.4] evaluate/traffic-integrity-rating/table-row :: Which assessment best evaluates the evidence for this entry?
+  E3: Q52 [3.1.C.2,3.1.C.5] justify/scanner-disclosure-record/table-row :: Which note explains both entries despite the scanner’s severity rating?
+  E4: Q30 [3.1.C.4] document/service-interruption-risk/log-line :: Which risk register entry best addresses the AI assessment?
+  E5: Q09 [3.1.C.1,3.1.C.3] compare/critical-segment-spillover/diagram-element :: Which risk assessment best describes the proposed change?
+
+## 3.2.A
+  E1: (absent)
+  E2: Q32 [3.2.A.2] apply-rule/port-security-record/policy-clause :: Which installation entry documents both required settings on a replacement switch?
+  E3: Q48 [3.2.A.3] classify/remote-tunnel-policy/scenario-fact :: Which policy applies, and what happens to the request?
+  E4: Q49 [3.2.A.4] locate/wireless-policy-scope/scenario-fact :: Which requirement belongs in the guest policy to keep a nearby listener from reading traffic?
+  E5: Q24 [3.2.A.1] explain/router-account-policy/policy-clause :: Why does the standard prohibit local accounts on routers?
+
+## 3.2.B
+  E1: Q38 [3.2.B.3] apply-rule/wireless-encryption-upgrade/scenario-fact :: Which change should the technician make and log?
+  E2: Q27 [3.2.B.2] choose/signal-footprint-adjustment/diagram-element :: Which schedule should the technician record as the best fit?
+  E2: FRQ D(i) choose/wireless-policy-and-encryption/policy-clause :: Describe two changes a wireless security policy should require for grove-ap, one for encryption and one for who can join. For each change, s
+  E3: Q50 [3.2.B.1,3.2.B.3] compare/beacon-and-protection-settings/config-setting :: Which entry best records the choice and compares how the profiles protect intercepted frames?
+  E4: (absent)
+  E5: (absent)
+
+## 3.3.A
+  E1: Q19 [3.3.A.1] classify/screened-subnet-role/diagram-element :: Which description identifies the role of zone X in this network?
+  E2: Q08 [3.3.A.3] choose/virtual-lan-recognition/scenario-fact :: Which arrangement does this describe?
+  E2: FRQ D(iii) locate/separated-control-segment/diagram-element :: Using the S1 map, identify the IP address range of the network in the area that holds the pump controller. Name or describe the method of di
+  E3: Q13 [3.3.A.1] locate/screened-zone-between-public-and-private-networks/diagram-element :: Which segment is the screened subnet?
+  E4: Q04 [3.3.A.1,3.3.A.2] compare/public-zone-versus-internal-segment/scenario-fact :: Which comparison supports that label?
+  E5: Q03 [3.3.A.2] compare/largest-subnet-sets-breach-reach/diagram-element :: Which plan allows fewer other devices to be reached through local network traffic in the worst case, and why?
+
+## 3.3.B
+  E1: Q47 [3.3.B.2,3.3.B.3] choose/isolation-and-zone-policy/diagram-element :: Which plan best meets the requirements? Each lists the pair to combine and the groups requiring login.
+  E2: FRQ D(ii) predict/sensor-zone-isolation/diagram-element :: Suppose sensor SB-07 sends a flood of messages to every other sensor it can reach. Explain which sensors could receive those messages before
+  E3: Q33 [3.3.B.1,3.3.B.2] predict/restricted-cross-zone-impact/scenario-fact :: What can the wardrobe desk do during the flood?
+  E4: Q32 [3.3.B.4] explain/switch-port-limit/config-setting :: How does the configuration limit MAC flooding?
+  E5: Q21 [3.3.B.3] compare/distinct-zone-safeguards/scenario-fact :: Which works best?
+
+## 3.4.A
+  E1: Q13 [3.4.A.3] explain/connection-state-awareness/message-body :: How does the session list help the firewall screen traffic to a press?
+  E2: (absent)
+  E3: (absent)
+  E4: Q19 [3.4.A.2,3.4.A.3] compare/return-traffic-treatment/table-row :: Which assessment best meets the terminal’s need to accept replies and reject unsolicited packets?
+  E5: Q48 [3.4.A.4] locate/application-inspection-capability/scenario-fact :: Which feature of a next-generation firewall can distinguish the two?
+
+## 3.4.B
+  E1: Q33 [3.4.B.1,3.4.B.3] apply-rule/outbound-service-decision/table-row :: Which packet does the main firewall allow for an outbound service request from 10.51.4.8?
+  E2: Q54 [3.4.B.2] predict/protocol-mismatched-outbound-deny/config-setting :: Which packet can still pass through the firewall?
+  E3: Q15 [3.4.B.3] infer/source-address-and-action-match/table-row :: Which packet could have produced that verdict?
+  E4: (absent)
+  E5: Q30 [3.4.B.1,3.4.B.2] evaluate/redundant-rule-under-wider-deny/config-setting :: Under first-match order, which rule cannot decide the outcome for any packet, and which earlier rule causes this?
+
+## 3.4.C
+  E1: (absent)
+  E2: Q60 [3.4.C.3] choose/all-internet-boundaries/scenario-fact :: Which pair of firewall locations best protects the network during both normal operation and a switch to backup service?
+  E3: Q58 [3.4.C.1,3.4.C.2] prioritize/independent-zone-filters/diagram-element :: Which plan best places three firewalls and applies the tightest policy to the ticket checks?
+  E4: (absent)
+  E5: Q12 [3.4.C.3] locate/uncovered-egress-path/diagram-element :: Which work order identifies traffic bypassing both internet firewalls during a single link outage and places a new firewall on a solid line 
+
+## 3.4.D
+  E1: Q34 [3.4.D.1,3.4.D.2] choose/server-port-inbound-exception/config-setting :: Which addition to the main firewall best meets that requirement while preserving the restrictions on other services?
+  E2: Q01 [3.4.D.3] apply-rule/explicit-final-denial/table-row :: Which additional rule best implements this policy?
+  E3: (absent)
+  E4: Q38 [3.4.D.1,3.4.D.2] justify/required-source-boundary/config-setting :: Which change note specifies and justifies the required field?
+  E5: (absent)
+
+## 3.5.A
+  E1: Q11 [3.5.A.4] explain/multi-device-correlation/log-line :: How does the security information and event management (SIEM) system produce this alert?
+  E2: Q11 [3.5.A.3] explain/inline-automatic-blocking/scenario-fact :: Which statement describes the equipment needed to detect an attack and block packets from its source?
+  E3: Q40 [3.5.A.2] locate/passive-sensor-cannot-stop-attempts/log-line :: Which row shows why the sensor did not stop them?
+  E4: Q15 [3.5.A.1] infer/network-record-origin/scenario-fact :: Which source would the tool use to identify those connections?
+  E5: Q46 [3.5.A.2,3.5.A.3] compare/sensor-and-blocker-events/log-line :: Which alert prompted the block?
+
+## 3.5.B
+  E1: Q26 [3.5.B.3,3.5.B.4] evaluate/model-cutoff-misses/alert-detail :: Taking the staff review results as correct, which assessment does the table best support?
+  E2: Q56 [3.5.B.1,3.5.B.2] explain/high-volume-event-sorting/alert-detail :: How does the AI monitor help the team spot possible attacks in this hour’s traffic?
+  E3: Q23 [3.5.B.2,3.5.B.3] infer/maliciousness-probability/alert-detail :: Which row supports both the classification and the estimate?
+  E4: Q52 [3.5.B.4] choose/lowered-alarm-threshold/alert-detail :: Which recommendation best meets both limits on the replay?
+  E5: Q58 [3.5.B.3] apply-rule/model-score-interpretation/log-line :: What does the alert in row 2 tell the bakery's analyst about event 311?
+
+## 3.5.C
+  E1: Q45 [3.5.C.2] evaluate/clean-traffic-baseline/table-row :: Which capture is the best baseline?
+  E2: Q47 [3.5.C.3] choose/hybrid-monitoring-for-critical-service/scenario-fact :: Which detection approach fits the risk to the annex?
+  E3: Q07 [3.5.C.1] prioritize/peak-traffic-monitor-with-current-signatures/scenario-fact :: Which plan best meets both needs?
+  E4: Q10 [3.5.C.4] justify/novel-threat-resource-fit/scenario-fact :: Which argument best justifies the team’s choice of anomaly detection?
+  E5: Q28 [3.5.C.2] apply-rule/baseline-suitability/log-line :: Which sample best supports that conclusion over the full three minutes?
+
+## 3.5.D
+  E1: Q02 [3.5.D.3] predict/investigation-fatigue/scenario-fact :: What risk does alert fatigue pose?
+  E2: Q36 [3.5.D.4] evaluate/service-loss-after-a-missed-attack/log-line :: Which impact assessment best describes the service loss attributable to the detector’s false negative?
+  E3: Q56 [3.5.D.2] evaluate/detector-cost-claim/scenario-fact :: Which assessment of this claim is accurate?
+  E4: Q06 [3.5.D.1] infer/traffic-volume-behind-network-detection-lag/scenario-fact :: Which traffic pattern would explain the wider gap?
+  E5: Q14 [3.5.D.1,3.5.D.3] prioritize/alert-workload-reduction/table-row :: Which change should come first?
+
+## 3.5.E
+  E1: Q24 [3.5.E.1] infer/look-alike-broadcast-triangulation/log-line :: Where do rows 1 to 6 place the device?
+  E2: Q16 [3.5.E.4] trace/switch-address-surge/event-sequence :: Which attack does the unexplained activity suggest, and what was the net gain in active sources on that port?
+  E2: FRQ A(i) classify/wireless-jamming/event-sequence :: Identify the attack suggested by S2. Support your answer with evidence of the extent of the link failures.
+  E2: FRQ A(ii) choose/interference-confirmation/diagram-element :: Describe an on-site test of conditions on the sensors' radio channel during the disruption in S2. Use the map in S1 to name the orchard bloc
+  E3: Q51 [3.5.E.1] locate/deceptive-network-name/table-row :: Which broadcast in the survey warrants investigation as a possible evil twin of the staff network?
+  E4: Q39 [3.5.E.5] justify/redirection-record-check/log-line :: Which finding justifies a check for DNS poisoning that may have redirected visitors?
+  E4: FRQ A(i) compare/evil-twin/cross-source-match :: Compare the broadcasts in S1 with the register in S2. Determine which attack the team should suspect, identify the radio involved by its ful
+  E4: FRQ A(ii) locate/persistent-impersonation-signal-across-scans/event-sequence :: The camp uses one radio for Cairnpath-Field. Using S1 alone, identify the repeated observation that calls for investigation. Give both scan 
+  E4: FRQ A(iii) choose/repeated-radio-surveys/table-row :: A broadcast might begin after setup and end before the crew packs up. Describe a plan using S1 and S2 to detect such a broadcast at each new
+  E5: Q27 [3.5.E.7] evaluate/unusual-internal-scan/alert-detail :: How should the team assess the AI statement about event 75 in light of the switch record?
+
+## 4.1.A
+  E1: Q44 [4.1.A.4] classify/embedded-controller-exposure/scenario-fact :: Which entry correctly classifies the controller and names a weakness that adds to its risk?
+  E2: Q55 [4.1.A.1] infer/shared-service-role/scenario-fact :: Which finding would show that the desktop was acting as a server and account for the loss at every bench?
+  E3: (absent)
+  E4: Q48 [4.1.A.3] compare/handheld-computing-role/diagram-element :: Which entry identifies the handheld computer and a risk its design creates for the stored notes?
+  E5: Q49 [4.1.A.5] locate/connected-appliance-role/table-row :: Which entry correctly classifies device 3 and identifies the access that puts a batch at risk?
+
+## 4.1.B
+  E1: Q01 [4.1.B.2] trace/self-propagating-malware/log-line :: Which behavior explains how the malicious program reached the departure display?
+  E1: FRQ E(i) classify/ransomware/alert-detail :: Identify the type of malware indicated by S6 and the specific detail in the new notice that supports your classification.
+  E2: Q57 [4.1.B.3] classify/memory-resident-threat/command-output :: Which classification accounts for how the threat runs on this device?
+  E3: Q53 [4.1.B.2] compare/conditional-trigger-versus-concealed-control/scenario-fact :: Which comparison identifies the threats to the studio's computers?
+  E3: FRQ C(i) classify/trojan/cross-source-match :: Determine the malware category that best fits the package installed for job 28. Compare its apparent purpose with the approved function in S
+  E4: (absent)
+  E5: Q05 [4.1.B.1,4.1.B.2] locate/disguised-software-indicator/log-line :: Which row establishes that conclusion, rather than only raising suspicion?
+
+## 4.1.C
+  E1: (absent)
+  E2: Q39 [4.1.C.1] infer/unpatched-system-route/table-row :: Which route could the outsider use to disrupt work at either station through a listed flaw?
+  E3: Q49 [4.1.C.4] trace/removable-media-autorun/log-line :: Which sequence best explains the loss of the cue list stored in part.txt?
+  E4: Q42 [4.1.C.3] infer/firmware-configuration-risk/scenario-fact :: What risk does this create for stored observations?
+  E5: Q11 [4.1.C.5,4.1.C.6] compare/unfiltered-service-access/command-output :: Which service can devices elsewhere on the network reach even though no rule in the table covers its port?
+
+## 4.1.D
+  E1: Q21 [4.1.D.1,4.1.D.3] document/remote-device-risk/table-row :: Which entry best corrects the assessment for the risk register?
+  E2: Q40 [4.1.D.2] evaluate/essential-node-likelihood/config-setting :: Which entry best documents the nursery's risk from the network flaw?
+  E3: Q03 [4.1.D.4] apply-rule/limited-device-damage/scenario-fact :: Which impact note best supports a low risk rating even if someone reaches the panel?
+  E4: Q09 [4.1.D.1,4.1.D.2] infer/storage-extortion-severity/log-line :: Which entry best records the likelihood and impact of a boarding delay?
+  E5: Q17 [4.1.D.2,4.1.D.3] compare/sensitive-endpoint-rating/scenario-fact :: Which assessment best compares the remaining risks?
+
+## 4.2.A
+  E1: Q10 [4.2.A.5,4.2.A.6] compare/salted-verification-outcomes/crypto-parameter :: Which sign-in passes the account’s password check?
+  E2: Q21 [4.2.A.1,4.2.A.4] choose/retired-hash-replacement/crypto-parameter :: Which change should the technician record to replace the retired function and keep the current display format?
+  E3: Q54 [4.2.A.3] explain/repeatable-digest-length/scenario-fact :: How does one hash function support both that storage design and later checks of an unchanged input?
+  E4: Q54 [4.2.A.4] explain/deprecated-digest-collision-weakness/policy-clause :: Which property distinguishes them from hash algorithms still recommended for checking file integrity?
+  E4: FRQ B(iii) prioritize/salt-and-length-controls/crypto-parameter :: The team can adopt just two of the four proposals in S4 row 8 this week. Choose the pair that directly addresses the weaknesses in S4 rows 2
+  E4: FRQ B(iv) explain/stored-verifier-purpose/crypto-parameter :: Consider the original settings in S4. Explain how the laptop can check a password at sign-in without keeping a readable copy. Use the result
+  E5: Q31 [4.2.A.2,4.2.A.3] compare/collision-risk-conditions/scenario-fact :: Which condition supports that conclusion?
+  E5: FRQ B(iii) predict/distinct-salts-equal-passwords-different-digests/incident-finding :: Explain whether you would expect the two test accounts in S3 to have matching stored digests under the replacement system if staff repeated 
+
+## 4.2.B
+  E1: Q28 [4.2.B.2] compare/service-lockout-limits/scenario-fact :: Which assessment best ranks the remaining risk?
+  E2: Q44 [4.2.B.3] predict/reuse-across-accounts/log-line :: Which prediction best describes the additional harm that this disclosure makes likely?
+  E2: FRQ C(i) compare/credential-stuffing/cross-source-match :: Determine which password attack best explains the burst of sign-in attempts in S4. Compare the password checks for two different accounts in
+  E3: Q09 [4.2.B.5] compare/relative-risk-of-unchanged-factory-logins/log-line :: Which device presents the greatest remaining risk from these logins at 08:15?
+  E3: FRQ B(i) infer/password-spraying/event-sequence :: Determine the specific password attack indicated by the attempts from 10.53.8.42. Use the timing and account pattern of failures from that a
+  E4: Q37 [4.2.B.4] evaluate/account-risk-across-a-confirmed-password-spray/event-sequence :: If another round with the same guess reaches the gateway, which accounts now carry the greatest risk?
+  E4: FRQ B(i) infer/offline-dictionary-attack/incident-finding :: Determine the kind of password guessing supported by S4. Cite the row showing how the candidates were selected and the row showing when the 
+  E5: Q37 [4.2.B.1] evaluate/password-only-rights/message-body :: Which assessment best reflects the likelihood and extent of harm from the separate dispatch account?
+  E5: FRQ B(i) classify/rainbow-table-attack/crypto-parameter :: Identify the specific password attack that accounts for the five recoveries in S3. Cite what the intruder matched and how the timing of the 
+
+## 4.2.C
+  E1: Q37 [4.2.C.1,4.2.C.2,4.2.C.3] evaluate/pre-access-identity-checks-under-recall-and-copying-constraints/scenario-fact :: Which plan best limits both recall problems and misuse of copied credentials?
+  E1: FRQ B(ii) choose/second-factor-and-throttling/policy-clause :: Describe two changes to the sign-in proposal in S2. One must interrupt the burst in S1 earlier. Use the recorded times to show which retry i
+  E2: Q30 [4.2.C.3,4.2.C.4,4.2.C.6] compare/possession-and-biometric-pair/scenario-fact :: Which pair best meets the requirement for multifactor authentication?
+  E2: FRQ C(iii) explain/independent-proof-of-possession/cross-source-match :: Explain whether someone with only the information listed for icorso in S5 could complete a sign-in to that account. Relate the exposure to t
+  E3: (absent)
+  E4: (absent)
+  E5: Q15 [4.2.C.1,4.2.C.5] predict/changed-location-acceptance/scenario-fact :: What happens?
+
+## 4.2.D
+  E1: Q08 [4.2.D.5] apply-rule/lockout-threshold/table-row :: What value should the technician enter for the account lockout threshold in the change record?
+  E1: FRQ B(i) explain/temporary-lockout-purpose/policy-clause :: Explain how the proposed lockout in S2 would affect the number of passwords someone could test against a single account during a sustained s
+  E1: FRQ B(ii) choose/second-factor-and-throttling/policy-clause :: Describe two changes to the sign-in proposal in S2. One must interrupt the burst in S1 earlier. Use the recorded times to show which retry i
+  E2: Q24 [4.2.D.4] choose/history-window-setting/log-line :: Which value implements both reuse limits in the policy log?
+  E3: Q14 [4.2.D.1,4.2.D.2] evaluate/length-and-complexity-policy/config-setting :: Which configuration best implements the new policy without rejecting passwords it permits?
+  E4: Q21 [4.2.D.3] predict/predictable-replacements-under-mandatory-expiry/config-setting :: Which forecast best describes how the proposed setting would affect the risk from a disclosed password?
+  E4: FRQ B(iii) prioritize/salt-and-length-controls/crypto-parameter :: The team can adopt just two of the four proposals in S4 row 8 this week. Choose the pair that directly addresses the weaknesses in S4 rows 2
+  E5: Q41 [4.2.D.2] document/minimum-length-compliance/scenario-fact :: Which entry should the technician record for minimum length compliance?
+  E5: FRQ B(ii) document/exposed-account-reset-policy/incident-finding :: Describe the password reset requirement that belongs in the December 9 incident notice. Use the exposure and recovery findings in S3 to just
+
+## 4.3.A
+  E1: (absent)
+  E2: Q18 [4.3.A.1] classify/peripheral-use-policy/policy-clause :: Which protective measure does the booth rule illustrate?
+  E3: Q06 [4.3.A.3] apply-rule/managed-installation-request/message-body :: Which request follows the installation policy?
+  E3: FRQ A(i) locate/installation-approval-boundary/policy-clause :: Identify the requirement in S1 that rules out installing a plug-in just because its name appears on the studio list. State the full match an
+  E3: FRQ A(ii) compare/unapproved-plugin-impact/event-sequence :: Explain how blocking the installation for job 28 would have protected the original drawings from the change recorded in S3. Compare what S1 
+  E3: FRQ C(iii) explain/approval-plus-scanning/policy-clause :: Explain why the studio should combine an installation safeguard from S1 with a recurring check from S3. Identify both controls and use the t
+  E4: Q55 [4.3.A.2] document/password-policy-revision/policy-clause :: Which revision of the password policy best meets the second policy change?
+  E5: (absent)
+
+## 4.3.B
+  E1: Q54 [4.3.B.1] explain/removal-deletes-confirmed-malicious-file/scenario-fact :: How does this action reduce risk on the computer?
+  E1: FRQ E(iv) explain/containment-by-quarantine/alert-detail :: Explain how the pending action in the scanner entry in S6 could reduce further harm from the flagged file while retaining it on press-elm.
+  E2: (absent)
+  E3: Q22 [4.3.B.1,4.3.B.2] choose/known-malware-containment/scenario-fact :: Which pair of antivirus actions should staff select to contain the file immediately and then clear it from the device?
+  E3: FRQ C(iii) explain/approval-plus-scanning/policy-clause :: Explain why the studio should combine an installation safeguard from S1 with a recurring check from S3. Identify both controls and use the t
+  E4: Q29 [4.3.B.2] infer/matching-signature-evidence/scenario-fact :: Which similarity to a known malware sample could explain this signature-based decision?
+  E5: (absent)
+
+## 4.3.C
+  E1: (absent)
+  E2: Q41 [4.3.C.2] choose/os-and-application-updates/config-setting :: Which rollout plan best protects that station against both listed flaws when service resumes?
+  E3: (absent)
+  E4: Q40 [4.3.C.1,4.3.C.2] document/security-update-status/command-output :: Which maintenance entry records the action still needed to address the listed vulnerabilities?
+  E5: Q13 [4.3.C.1] evaluate/update-coverage-gap/log-line :: Which conclusion about the flaw fixed by patch UP-27 is best supported by the log?
+
+## 4.3.D
+  E1: Q50 [4.3.D.3,4.3.D.4] apply-rule/unauthorized-transfer-filter/config-setting :: Which change to the host firewall’s Allow actions best implements this policy?
+  E1: FRQ D(i) apply-rule/shadowed-deny/config-setting :: Determine whether the decision recorded at 06:39:02 in S4 agrees with S3. Identify all matching rules, then use their order to justify the v
+  E1: FRQ D(ii) document/reorder-shadowed-host-denial/table-row :: Describe a revision to S3 that enforces the full service access policy in S2. Give enough detail for an administrator to apply the changes i
+  E1: FRQ D(iii) predict/retained-printer-access/log-line :: Explain what would happen if the printer identified in S2 repeated its requests from S4 during a maintenance test. For this test, start with
+  E2: FRQ B(i) compare/overbroad-source-range/table-row :: A staff tablet at 10.52.60.25 requests a connection to the console at 10.52.1.10 on TCP port 8443. Determine the S3 verdict and the rule tha
+  E2: FRQ B(ii) justify/restrict-to-maintenance-range/config-setting :: Explain how to change one existing S3 rule to enforce the S1 console policy. Specify the rule and exact edit. Explain what happens to reques
+  E3: Q39 [4.3.D.1,4.3.D.2] document/local-acl-placement-for-internal-traffic/table-row :: Which entry should the change record contain?
+  E3: FRQ E(i) trace/reversed-filter-direction/log-line :: Identify the setting in rule 1 of S5 that caused it to miss the TCP request to 10.53.8.61 on port 4700. Cite the S6 entry showing the mismat
+  E3: FRQ E(ii) explain/export-limiting-effect/event-sequence :: Explain how enforcing the legacy export restriction in S1 would reduce the risk to the drawings. Use the relevant decision in S6 and state w
+  E3: FRQ E(iii) document/outbound-protocol-constraint/config-setting :: Describe the Protocol setting for a new rule at the top of S5 denying requests to the legacy export service in S1. All other fields are set 
+  E3: FRQ E(iv) apply-rule/unaffected-render-traffic/table-row :: Determine whether the firewall allows the render queue submission in S6 now and whether it would still do so if a new first rule blocked onl
+  E4: FRQ E(i) locate/incorrect-service-port/cross-source-match :: One connection in S5 passed the firewall although S6 does not authorize it. Identify that connection by its S5 row number. Identify the S6 r
+  E4: FRQ E(ii) construct/approved-destination-service/table-row :: Describe a change to the S6 rule table after which the outbound traffic it allows is exactly the three services that S6 authorizes. For each
+  E4: FRQ E(iii) predict/unlisted-time-server-rejection/table-row :: The firewall blocked the time request in S5 row 9. Predict whether cairn-kit's clock can stay synchronized while the S6 rules remain as prin
+  E5: Q50 [4.3.D.4] choose/service-specific-source-filter/table-row :: Which port and protocol settings for the two Allow rules best limit each source to its required services among those listed?
+  E5: FRQ C(i) trace/missing-allow-before-default-deny/cross-source-match :: Determine which S5 rule blocked the incoming packets in S6 rows 1, 2 and 4. Use the packet fields to show why each earlier rule fails to mat
+  E5: FRQ C(ii) choose/limited-stockroom-exception/cross-source-match :: Describe one incoming rule to add to S5 for the December 15 change in S1. Limit the new permission to the single authorized source address a
+
+## 4.4.A
+  E1: Q03 [4.4.A.1] trace/prior-process-events/event-sequence :: Which earlier event started the preview process that launched this helper?
+  E1: Q48 [4.4.A.4] locate/unexpected-service-entry/command-output :: Which entry gives the technician a reason to investigate a possible intrusion, and what does it show?
+  E1: FRQ E(i) classify/ransomware/alert-detail :: Identify the type of malware indicated by S6 and the specific detail in the new notice that supports your classification.
+  E1: FRQ E(ii) trace/mass-file-change-timeline/event-sequence :: Describe the progression of damage to the waiting ticket jobs in S6. Give the time and number of newly affected jobs at each stage, then sta
+  E2: Q26 [4.4.A.3,4.4.A.6] infer/elevated-access-trail/event-sequence :: Which statement explains how a log monitor can identify the account that used newly granted administrator rights in these records?
+  E3: Q32 [4.4.A.5] compare/known-malware-digest/crypto-parameter :: Which comparison flags a workstation file for investigation as a possible copy of the malware?
+  E3: FRQ B(ii) choose/multi-account-activity-monitor/log-line :: Describe a real-time alert using only failed sign-ins in S4. It must catch a repeat of the burst from 10.53.8.42 at any source address and i
+  E3: FRQ C(i) classify/trojan/cross-source-match :: Determine the malware category that best fits the package installed for job 28. Compare its apparent purpose with the approved function in S
+  E3: FRQ C(ii) locate/unexpected-background-process/log-line :: Identify the type of attack on the drawings after preview[513] closed. Did one of its background tasks expose private data or alter file con
+  E4: Q03 [4.4.A.1,4.4.A.2] apply-rule/system-event-indicator/log-line :: Which event meets the rule?
+  E5: Q40 [4.4.A.6] infer/expected-behavior-indicator/log-line :: Which rows support the alert, and how many of those bids did the system send?
+
+## 4.4.B
+  E1: Q14 [4.4.B.2] choose/per-device-licence-coverage/scenario-fact :: Which purchase best covers the tablets and computers for a year at the lowest cost?
+  E2: Q52 [4.4.B.1] evaluate/detector-fit-under-cpu-and-memory-limits/scenario-fact :: Which assessment best identifies the detectors suitable for local monitoring if run one at a time?
+  E3: Q47 [4.4.B.3] prioritize/sensitive-endpoint-pair/table-row :: Which pair should get priority for hybrid detection?
+  E4: Q11 [4.4.B.2] compare/central-alerting-budget/table-row :: Which choice best meets these requirements while sending alerts from the most computers to one console?
+  E5: Q51 [4.4.B.1] justify/limited-local-capacity/table-row :: Which finding best explains both decisions?
+
+## 4.4.C
+  E1: Q12 [4.4.C.1] apply-rule/endpoint-scan-latency-against-alert-deadline/table-row :: Which result should the operator record?
+  E2: Q12 [4.4.C.2] explain/late-interception-value/scenario-fact :: Why is it still useful to stop just that program?
+  E3: Q01 [4.4.C.1] evaluate/resource-contention/scenario-fact :: Which explanation best fits these observations?
+  E3: Q12 [4.4.C.3] predict/signature-evasion-gap/log-line :: Which sample is more likely to escape detection, and which method scanned it?
+  E4: Q22 [4.4.C.3] infer/low-false-alarm-profile/scenario-fact :: How should staff classify any alerts, and how frequently should they expect them?
+  E5: Q54 [4.4.C.2] prioritize/preventable-loss-after-perimeter-bypass/scenario-fact :: Which response would prevent the most orders from reaching the drives?
+
+## 4.4.D
+  E1: Q59 [4.4.D.3] infer/distributed-source-spray-scope/log-line :: Which assessment of the assistant's recommendation does the log support?
+  E1: FRQ A(i) classify/online-password-testing/event-sequence :: Determine whether the desk program tested password guesses online or offline. Support your answer with the sign-in pattern in S1 and the fin
+  E1: FRQ A(ii) justify/tailored-dictionary-guessing/incident-finding :: Identify which recovered list investigators linked to the repeated failures. Give the account and process number from S1 that match the find
+  E2: Q25 [4.4.D.2] locate/successful-login-outside-stated-hours/log-line :: Which event suggests that someone may have signed in with a stolen password?
+  E2: FRQ C(i) compare/credential-stuffing/cross-source-match :: Determine which password attack best explains the burst of sign-in attempts in S4. Compare the password checks for two different accounts in
+  E2: FRQ C(ii) locate/anomalous-session-origin/event-sequence :: Identify the row in S4 that most strongly suggests someone other than the account holder gained access. Give the suspicious detail from that
+  E3: Q25 [4.4.D.1] evaluate/lockout-paced-account-failures/event-sequence :: Which assessment of the failed attempts is best supported?
+  E3: FRQ B(i) infer/password-spraying/event-sequence :: Determine the specific password attack indicated by the attempts from 10.53.8.42. Use the timing and account pattern of failures from that a
+  E3: FRQ B(ii) choose/multi-account-activity-monitor/log-line :: Describe a real-time alert using only failed sign-ins in S4. It must catch a repeat of the burst from 10.53.8.42 at any source address and i
+  E4: Q14 [4.4.D.4] compare/default-login-burst/event-sequence :: Which three attempts support that finding through both timing and credential type?
+  E4: Q53 [4.4.D.2] explain/suspicious-origin-predating-reported-exposure/message-body :: Which conclusion about the 11 May sign-in is best supported by the notice?
+  E4: FRQ B(ii) justify/absence-of-login-attempts/incident-finding :: S4 row 7 shows no failed sign-ins and no lockout on cairn-kit, yet three passwords were matched (S4 row 6). Explain why cairn-kit's authenti
+  E5: Q32 [4.4.D.5] justify/logged-use-after-hash-exposure/alert-detail :: Which finding justifies revising the AI assessment?
+  E5: FRQ B(ii) document/exposed-account-reset-policy/incident-finding :: Describe the password reset requirement that belongs in the December 9 incident notice. Use the exposure and recovery findings in S3 to just
+
+## 5.1.A
+  E1: Q51 [5.1.A.3] evaluate/shared-edit-disruption/log-line :: With the same checks in place, which assessment of next shift’s risk is most defensible?
+  E2: Q22 [5.1.A.1] predict/unencrypted-media-theft/scenario-fact :: Which outcome for the contracts is most likely?
+  E3: Q20 [5.1.A.3] trace/unauthorized-edit-path/permission-bits :: Under the permissions shown in the listing, which account and access class could explain the unauthorized edit during the recorded sign-ins?
+  E4: Q13 [5.1.A.2] explain/excessive-administrator-reach/scenario-fact :: How could an intruder who takes over the clerk’s account use those privileges to prevent other clerks from signing in?
+  E5: Q06 [5.1.A.3] infer/illicit-read-severity/log-line :: Which assessment of the read is best supported?
+
+## 5.1.B
+  E1: Q46 [5.1.B.7,5.1.B.8] trace/excess-input-damage/scenario-fact :: Which sequence explains how a buffer overflow could interrupt ticket sales?
+  E2: Q09 [5.1.B.5,5.1.B.6] infer/persistent-script-effect/log-line :: Which sequence explains how the script ran?
+  E3: Q44 [5.1.B.2] trace/unchecked-input-boundary/policy-clause :: Under the order policy, which submission lets an attacker pass the check and send a value of the wrong type to the index?
+  E4: Q17 [5.1.B.6] evaluate/repeated-viewer-exposure/event-sequence :: Which assessment best describes the chance of at least one compromise and the potential impact on departures?
+  E5: Q19 [5.1.B.1,5.1.B.2] infer/input-trust-assumption/message-body :: Which design detail supports the suspicion that the booking application relies on the customer's browser to screen out unexpected seat count
+
+## 5.1.C
+  E1: Q09 [5.1.C.1,5.1.C.2] evaluate/sensitive-record-loss/scenario-fact :: If joint access is highly likely, which assessment best describes the combined risk?
+  E2: Q49 [5.1.C.3] document/restricted-data-risk/message-body :: Which risk entry correctly documents the likelihood, impact and overall risk of exposing the addresses under the current permissions?
+  E3: Q05 [5.1.C.4] apply-rule/low-sensitivity-file-rating/scenario-fact :: Which entry best supports a low rating?
+  E4: Q23 [5.1.C.1] translate/data-integrity-risk-record/table-row :: Which risk entry fits the delivery records?
+  E5: Q52 [5.1.C.2] justify/regulated-file-loss/scenario-fact :: Which note best justifies a high risk rating based on likely disclosure?
+
+## 5.2.A
+  E1: Q20 [5.2.A.2] choose/lifecycle-protection-pair/scenario-fact :: Which pair of safeguards best addresses both exposures?
+  E2: Q48 [5.2.A.3,5.2.A.5] explain/handling-label-purpose/policy-clause :: What do the filing marks tell staff about the two collections?
+  E3: (absent)
+  E4: Q20 [5.2.A.4] classify/sensitive-record-class/scenario-fact :: Which entry classifies the data correctly and protects visitors’ privacy?
+  E5: (absent)
+
+## 5.2.B
+  E1: (absent)
+  E2: Q13 [5.2.B.1] explain/key-management-policy/scenario-fact :: Which risk does this rule directly reduce?
+  E3: Q16 [5.2.B.2] classify/web-protection-scope/scenario-fact :: Which provision of the web application security policy would tell the team whether the repair was on time?
+  E4: (absent)
+  E5: (absent)
+
+## 5.2.C
+  E1: Q29 [5.2.C.2,5.2.C.7] evaluate/restricted-role-bundle/scenario-fact :: Which allocation best follows least privilege?
+  E2: FRQ E(ii) locate/least-privilege-bound/policy-clause :: Identify the security principle for deciding how much access to grant the relief worker for the shift handover in S1. Which status panel rig
+  E3: Q41 [5.2.C.5,5.2.C.6] apply-rule/confidentiality-level-decision/table-row :: Under the Bell-LaPadula confidentiality rules alone, which request was blocked at the old user level and can proceed at the new one?
+  E4: Q43 [5.2.C.4] infer/discretionary-owner-authority/scenario-fact :: Which outcome does this model support?
+  E4: FRQ D(ii) document/custody-review-record/access-matrix :: Kenji Foss will take the laptop for the next shift. Describe the key custody review entry that should apply at handover. Give all four items
+  E5: Q60 [5.2.C.1,5.2.C.3] document/rule-based-operation-condition/config-setting :: Which record of the decision is accurate?
+  E5: FRQ A(iv) explain/input-check-and-restricted-role/policy-clause :: Explain why removing the part number check in S1 row 2 would leave a weakness, even though a developer argues that the database login in S1 
+  E5: FRQ E(i) classify/inventory-role-assignment/policy-clause :: Identify the access control model used to assign operations in the stock application. Give one feature of the assignments in S1 rows 4 and 5
+  E5: FRQ E(ii) compare/application-versus-file-authority/table-row :: Explain how transferring bayops to the same job as floorlead would affect access. Use S1 to compare the ability to correct quantities in the
+
+## 5.2.D
+  E1: Q07 [5.2.D.2,5.2.D.3] infer/effective-group-access/permission-bits :: Based on these Linux permissions, what access does ipike have?
+  E1: FRQ C(i) locate/public-edit-exposure/permission-bits :: Identify the file in S5 that someone who is neither its owner nor a member of its group can edit. Point to the exact permission in the listi
+  E1: FRQ C(ii) predict/queue-integrity-after-restriction/policy-clause :: Explain how bringing the current permissions in S5 into line with the queue order policy in S2 would protect the print order. Give an exampl
+  E1: FRQ C(iii) construct/remove-other-write/permission-bits :: Write one command the owner can run from the directory in S5 to enforce the queue order policy in S2. Preserve every permission the policy a
+  E2: Q59 [5.2.D.5,5.2.D.7] apply-rule/symbolic-execute-removal/permission-bits :: Which follow-up entry should the technician record to complete the requirement?
+  E2: FRQ E(i) apply-rule/technician-group-membership/access-matrix :: Determine Nia Leto's current read and write access to calibration.csv. Which permission class gives nleto that access, and does it meet the 
+  E2: FRQ E(iii) construct/numeric-calibration-mode/policy-clause :: Write one Linux command using numeric mode to give calibration.csv exactly the access required in S1. Assume you are in the directory shown 
+  E2: FRQ E(iv) infer/retained-owner-editing/table-row :: Assume calibration.csv now has exactly the permissions required in S1. Describe Owen Tern's read and write access. Which fact in S6 determin
+  E3: Q19 [5.2.D.2,5.2.D.3,5.2.D.6] predict/proposed-mode-outcome/permission-bits :: 
+  E3: FRQ D(i) justify/missing-script-right/permission-bits :: Determine whether the permissions on the script in S2 prevent the direct launch required in S1 for every ordinary user or only some users. J
+  E3: FRQ D(ii) construct/grant-owner-execute/cross-source-match :: Write one chmod command to meet the launch requirement in S1 from the directory in S2. Change only the permission needed for the launch and 
+  E3: FRQ D(iii) compare/unchanged-group-rights/permission-bits :: Describe what a nonowner in riglead can do when reviewing the script in S2. Compare that member’s ability to read and edit the file before a
+  E4: Q02 [5.2.D.4] locate/extended-permission-indicator/permission-bits :: Which entry belongs in the log?
+  E4: FRQ C(i) compare/excess-private-key-readers/access-matrix :: Using S3, determine which local accounts besides sarlen can currently read the file survey.key. Name the accounts, give the permission class
+  E4: FRQ C(ii) construct/owner-only-key-file/access-matrix :: Write one chmod command that applies the access required by S3 row 11 to the key file in the working folder. Assume you are the owner and ar
+  E5: Q45 [5.2.D.1,5.2.D.3] compare/authorized-writer-class/command-output :: Which permission classes do the remaining bits authorize to write to the file?
+  E5: FRQ D(i) evaluate/stock-edit-access-gap/permission-bits :: Determine whether the current permissions on orders.csv in S4 meet S1 row 7. If a class falls short, identify that class and the permission 
+  E5: FRQ D(ii) apply-rule/add-group-write/access-matrix :: Write one Linux command for floorlead to run from /srv/stock that enforces S1 row 7 on orders.csv. Set the required final access for each cl
+  E5: FRQ D(iii) justify/unchanged-outsider-access/policy-clause :: Explain what access stockclerk would have to orders.csv once the file meets S1 row 7 with ownership and group membership unchanged. Use S4 t
+
+## 5.3.A
+  E1: Q27 [5.3.A.1] classify/ciphertext-state/scenario-fact :: Which description identifies the stored form and who can read the pattern?
+  E2: Q20 [5.3.A.3] compare/shared-key-search-effort/scenario-fact :: At a fixed testing rate, how does the larger keyspace affect the average time to guess the key?
+  E3: (absent)
+  E4: Q28 [5.3.A.2,5.3.A.4] choose/shared-secret-handling/scenario-fact :: Which change best protects the records?
+  E5: Q23 [5.3.A.5] explain/chunk-processing-characteristic/scenario-fact :: Which test results explain both conclusions?
+
+## 5.3.B
+  E1: Q06 [5.3.B.4] apply-rule/select-file-decryption-operation/command-output :: Which flag should the technician record for the operation that restores the readable document?
+  E2: Q04 [5.3.B.2] compare/invariant-block-size/crypto-parameter :: Which comparison of encryption strength and block size is accurate?
+  E3: Q59 [5.3.B.1] explain/stored-file-aes/scenario-fact :: How does AES protect a saved design if someone copies the disk?
+  E4: Q59 [5.3.B.4] trace/password-consistency-across-file-operations/command-output :: Which note correctly records whether the tests met the password requirement for recovery?
+  E5: Q42 [5.3.B.3] locate/symmetric-tool-recognition/command-output :: Which host in the inventory has such a tool?
+
+## 5.4.A
+  E1: Q36 [5.4.A.2,5.4.A.4] explain/public-encryption-role/scenario-fact :: Which key should Inez use to encrypt the note, and why?
+  E2: Q43 [5.4.A.3] choose/private-key-custody/scenario-fact :: Which change should the team record for future submissions?
+  E3: (absent)
+  E4: FRQ D(i) explain/protected-recipient-secret/policy-clause :: Use the custody notice in S3 to explain why letting any account other than the custodian read survey.key would undermine the protection of t
+  E5: Q07 [5.4.A.1,5.4.A.2] infer/recipient-key-requirement/scenario-fact :: Which key can Eva use to decrypt the first list and then reuse for the second?
+
+## 5.4.B
+  E1: Q55 [5.4.B.1] calculate/binary-keyspace/scenario-fact :: How many distinct key values does the model allow?
+  E2: (absent)
+  E3: Q57 [5.4.B.3,5.4.B.5] evaluate/same-algorithm-strength/crypto-parameter :: Which assessment best meets both requirements?
+  E4: Q47 [5.4.B.2] infer/key-length-from-average-guesses/scenario-fact :: Using the usual midpoint estimate for the number of guesses, what key length fits this result?
+  E5: Q04 [5.4.B.4] predict/hardware-speed-and-key-choice/scenario-fact :: Which prediction best supports that goal?
+
+## 5.4.C
+  E1: (absent)
+  E2: Q35 [5.4.C.3] locate/public-export-artifact/command-output :: Which file should the technician record as the exported public key used in the last step?
+  E3: Q02 [5.4.C.1] classify/asymmetric-family-recognition/scenario-fact :: How should the guide classify these two families?
+  E4: Q07 [5.4.C.3] apply-rule/decryption-key-selection/command-output :: Which file should the technician enter as the decryption key for contours.bin?
+  E5: (absent)
+
+## 5.5.A
+  E1: (absent)
+  E2: Q38 [5.5.A.1,5.5.A.2] evaluate/vendor-accountability/scenario-fact :: Which assessment best reflects secure design responsibilities?
+  E3: Q04 [5.5.A.1,5.5.A.3] choose/protective-initial-settings/config-setting :: Which installation plan best protects that class from the start?
+  E4: (absent)
+  E5: Q20 [5.5.A.1] evaluate/development-stage-safeguards/policy-clause :: Which development plan best meets the release policy for the class roster?
+
+## 5.5.B
+  E1: Q56 [5.5.B.2] explain/data-entry-checks/scenario-fact :: What security purpose does this check serve?
+  E2: (absent)
+  E3: Q43 [5.5.B.1,5.5.B.2] evaluate/unsafe-character-filtering/message-body :: Which response to the AI proposal best meets the byline requirements?
+  E4: Q41 [5.5.B.2] predict/rejected-untrusted-data/scenario-fact :: What happens to the reservation when the check fails?
+  E5: Q57 [5.5.B.2] apply-rule/boundary-validation-change/config-setting :: Which change enforces the rule while keeping valid labels?
+  E5: FRQ A(iv) explain/input-check-and-restricted-role/policy-clause :: Explain why removing the part number check in S1 row 2 would leave a weakness, even though a developer argues that the database login in S1 
+
+## 5.6.A
+  E1: Q52 [5.6.A.1] locate/audit-attribution/log-line :: Which account broke this rule, and how can staff tell?
+  E2: Q45 [5.6.A.2] explain/why-decoy-access-is-unusual/scenario-fact :: Why is an alert about someone opening the decoy worth investigating?
+  E3: Q37 [5.6.A.3] infer/digest-inventory-signal/log-line :: Which comparison gives the engineer evidence for this suspicion?
+  E4: Q18 [5.6.A.1] trace/audit-sequence-for-submission/event-sequence :: Which earlier save identifies the account and submission that supplied its content?
+  E5: Q59 [5.6.A.2] predict/which-file-event-triggers-decoy-alert/scenario-fact :: Which action would trigger a typical honeypot alert, and why?
+  E5: FRQ A(iii) choose/live-query-event-review/event-sequence :: Describe which of two additions would have warned staff about the bayops lookups in S2: a new stockwatch trigger, or a decoy stock row with 
+
+## 5.6.B
+  E1: Q58 [5.6.B.3] apply-rule/monitoring-gaps-across-regulated-data-classes/scenario-fact :: Which two additions best meet the duties with capacity for two new monitors?
+  E1: FRQ E(iii) prioritize/queue-integrity-monitor/policy-clause :: Determine which file set to monitor first after restart and which approach in S2 to use. Specify an alert condition. Justify your choice usi
+  E2: Q50 [5.6.B.3] choose/classification-led-monitoring/policy-clause :: Which plan best meets the monitoring clause for these two events?
+  E3: Q21 [5.6.B.1] evaluate/transfer-monitoring-across-staff-file-owners/command-output :: Which plan covers the most files within budget?
+  E4: Q12 [5.6.B.2] compare/closer-monitoring-for-sensitive-data/scenario-fact :: Which choice best reflects the need for closer monitoring?
+  E5: Q55 [5.6.B.1,5.6.B.2] justify/affordable-integrity-monitoring/scenario-fact :: Which monthly totals (without the plan, then with it) best justify that choice for monitoring all files critical to production?
+
+## 5.6.C
+  E1: Q53 [5.6.C.3] predict/unchanged-copy-blind-spot/alert-detail :: Which prediction best describes the alerts when both monitors run just after the 08:09 event?
+  E2: Q58 [5.6.C.1,5.6.C.2] compare/live-and-late-alerts/log-line :: Which assessment best describes the opportunity each notice gave the staff?
+  E3: Q45 [5.6.C.2] explain/immediate-review-benefit/message-body :: Which explanation best evaluates the AI's claim?
+  E4: Q05 [5.6.C.1] infer/decoy-notification-timing/log-line :: Which rows support the report?
+  E5: Q44 [5.6.C.2] evaluate/retrospective-review-limit/command-output :: Which assessment best describes the earliest scheduled report that can reveal the edit?
+  E5: FRQ A(iii) choose/live-query-event-review/event-sequence :: Describe which of two additions would have warned staff about the bayops lookups in S2: a new stockwatch trigger, or a decoy stock row with 
+
+## 5.6.D
+  E1: Q60 [5.6.D.1,5.6.D.3] compare/baseline-digest-mismatch/command-output :: Which finding accounts for both current results?
+  E2: Q46 [5.6.D.3] locate/modified-release-file/table-row :: Which current file differs from its required revision?
+  E3: Q38 [5.6.D.2] locate/missing-sha256-option-mismatch/command-output :: Which conclusion does the terminal support?
+  E4: Q57 [5.6.D.2] choose/matching-digest-utility/command-output :: Which utility and file should the technician select to complete the pending comparison?
+  E5: Q43 [5.6.D.1,5.6.D.3] trace/change-window-between-last-match-and-first-mismatch/crypto-parameter :: Which report correctly interprets a file’s earliest mismatch and gives the narrowest interval for the change that caused it?
+
+## 5.6.E
+  E1: Q04 [5.6.E.3] locate/excessive-request-length/log-line :: Which request should an analyst flag as a possible buffer overflow attempt based on the complete URL length?
+  E2: Q29 [5.6.E.1] trace/suspicious-query-field/event-sequence :: Which finding about possible SQL injection indicators does the log support?
+  E3: Q17 [5.6.E.4] compare/abnormal-path-evidence/log-line :: Which comparison supports the analyst’s claim?
+  E4: Q16 [5.6.E.2] infer/client-script-alert/alert-detail :: Which threat does the AI alert at 09:06 give staff reason to investigate?
+  E5: Q29 [5.6.E.3] evaluate/oversized-cookie-report-claim/alert-detail :: Which statement belongs in the report?
+  E5: FRQ A(i) evaluate/count-alert-on-entry-mistakes/log-line :: Determine whether the stockwatch alert in S2 row 8 reports an attack on the application. Support your answer with what floorlead's rejected 
+  E5: FRQ A(ii) infer/sql-injection/cross-source-match :: Identify the type of attack that the rejected bayops lookups in S2 suggest. Choose one of those lookups and use S1 to show where its valid p
