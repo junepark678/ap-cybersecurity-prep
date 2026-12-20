@@ -1,6 +1,8 @@
 import type { Node, BinaryNode, CallNode, NameNode } from './ast';
+import { derivative, integrate, type Sample } from './calculus';
 import { CalcFailure, MathFailure } from './errors';
 import { BUILTINS, CONSTANTS, factorial, power, reduce, type Rational } from './functions';
+import { LIMITS } from './limits';
 import type { AnalyzedRow } from './row-model';
 import type { Angle, Failure, RowResult, Span } from './types';
 
@@ -16,15 +18,24 @@ export type Binding =
 /** Steps left in one evaluation job. Shared by every row the job computes, function calls included. */
 export interface Budget { remaining: number }
 
+/** How many derivatives and integrals are being evaluated at once in this job (`LIMITS.maxCalculusDepth`). */
+export interface Nesting { depth: number }
+
 export interface EvalContext {
   readonly angle: Angle;
   readonly budget: Budget;
+  readonly nesting: Nesting;
   /** The binding of a row-defined name, or undefined when no single row defines it. */
   readonly bindingFor: (name: string) => Binding | undefined;
 }
 
-/** The parameter of the user function being evaluated, if any. */
-type Scope = { readonly name: string; readonly value: number } | null;
+/**
+ * The names a body can see besides rows and constants, innermost first: the parameter of the user function
+ * being evaluated, and `x` inside a derivative or an integral. A calculus operator adds `x` in front of the
+ * scope around it, so that the function's own parameter stays visible inside.
+ */
+type Scope = Frame | null;
+interface Frame { readonly name: string; readonly value: number; readonly parent: Scope }
 
 /** A computed row: its result plus, for a row that defines a name, what that name now stands for. */
 export interface ComputedRow { readonly result: RowResult; readonly binding: Binding | null }
@@ -105,6 +116,8 @@ type Task =
  * The tree is walked with an explicit task stack and value stack, never by recursion: a user function's body
  * is just more tasks, so nesting (up to 256 nodes deep, in up to 32 functions calling one another) costs heap,
  * not call-stack frames. A chain of thousands of pending applications is therefore thousands of steps, not one.
+ * The one exception is the expression of a derivative or integral, which is a separate walk at each sample
+ * point (see `calculus`); how many of those can be active at once is bounded, so recursion stays shallow.
  */
 function* evaluateNode(root: Node, rootScope: Scope, ctx: EvalContext): Generator<void, number> {
   const tasks: Task[] = [{ kind: 'visit', node: root, scope: rootScope }];
@@ -152,11 +165,13 @@ function visit(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: E
     case 'binary':
       tasks.push({ kind: 'apply', node, scope }, { kind: 'visit', node: node.right, scope }, { kind: 'visit', node: node.left, scope });
       return;
-    case 'call':
+    case 'call': {
       tasks.push({ kind: 'apply', node, scope });
-      const firstEvaluated = node.name === 'derivative' || node.name === 'integral' ? node.args.length : 0;
-      for (let index = node.args.length - 1; index >= firstEvaluated; index -= 1) tasks.push({ kind: 'visit', node: node.args[index]!, scope });
+      // The expression of a calculus call is not an operand: it is evaluated at each sample point instead.
+      const firstOperand = isCalculus(node) ? 1 : 0;
+      for (let index = node.args.length - 1; index >= firstOperand; index -= 1) tasks.push({ kind: 'visit', node: node.args[index]!, scope });
       return;
+    }
   }
 }
 
@@ -180,17 +195,11 @@ function* apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: 
       return;
     }
     case 'call': {
-      if (node.name === 'derivative' || node.name === 'integral') {
+      if (isCalculus(node)) {
         const expected = node.name === 'derivative' ? 2 : 3;
         if (node.args.length !== expected) throw new CalcFailure('arity', node.span, `${node.name} takes ${expected} arguments.`);
-        const numbers: number[] = [];
-        for (const arg of node.args.slice(1)) numbers.push(yield* evaluateNode(arg, scope, ctx));
-        const fn = function* (x: number): Generator<void, number> {
-          return yield* evaluateNode(node.args[0]!, { name: 'x', value: x }, ctx);
-        };
-        values.push(node.name === 'derivative'
-          ? yield* ridders(fn, numbers[0]!, ctx, node.span)
-          : yield* integrate(fn, numbers[0]!, numbers[1]!, ctx, node.span));
+        const operands = values.splice(values.length - (expected - 1));
+        values.push(yield* calculus(node, operands, scope, ctx));
         return;
       }
       const args = values.splice(values.length - node.args.length);
@@ -202,7 +211,7 @@ function* apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: 
       const binding = ctx.bindingFor(node.name);
       if (binding?.kind === 'error') throw inherited(node.name, binding.failure, node.span);
       if (binding?.kind !== 'function') throw new CalcFailure('unknownName', node.nameSpan, `Unknown function '${node.name}'.`);
-      tasks.push({ kind: 'leave', call: node }, { kind: 'visit', node: binding.body, scope: { name: binding.parameter, value: args[0]! } });
+      tasks.push({ kind: 'leave', call: node }, { kind: 'visit', node: binding.body, scope: { name: binding.parameter, value: args[0]!, parent: null } });
       return;
     }
     default:
@@ -210,99 +219,33 @@ function* apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: 
   }
 }
 
-/** Numerical tolerances are relative 1e-8 for derivatives and absolute 1e-9 for integrals (ADR 0004). */
-const DERIVATIVE_TOLERANCE = 1e-8;
-const INTEGRAL_TOLERANCE = 1e-9;
+const isCalculus = (node: CallNode): boolean => node.name === 'derivative' || node.name === 'integral';
 
-type Sample = (x: number) => Generator<void, number>;
-
-/** Ridders extrapolation with an independent one-sided check at the best step size. */
-function* ridders(fn: Sample, x: number, ctx: EvalContext, span: Span): Generator<void, number> {
-  let h = Math.sqrt(Number.EPSILON) * Math.max(1, Math.abs(x));
-  let best = NaN;
-  let previous: number[] = [];
-  for (let level = 0; level < 10; level += 1) {
-    const left = yield* fn(x - h);
-    const right = yield* fn(x + h);
-    const central = (right - left) / (2 * h);
-    const row = [central];
-    let factor = 1;
-    for (let order = 1; order <= level; order += 1) {
-      factor *= 4;
-      row.push((factor * row[order - 1]! - previous[order - 1]!) / (factor - 1));
-    }
-    const candidate = row[row.length - 1]!;
-    if (Number.isFinite(candidate) && (!Number.isFinite(best) || Math.abs(candidate - best) < Math.abs(best) * DERIVATIVE_TOLERANCE)) best = candidate;
-    if (level >= 2 && Number.isFinite(best) && Math.abs(candidate - best) <= DERIVATIVE_TOLERANCE * Math.max(1, Math.abs(best))) {
-      const forward = (right - (yield* fn(x))) / h;
-      const backward = ((yield* fn(x)) - left) / h;
-      if (Math.abs(forward - backward) <= 8 * DERIVATIVE_TOLERANCE * Math.max(1, Math.abs(best))) return best;
-    }
-    previous = row;
-    h *= 0.5;
-    yield;
+/**
+ * Evaluates `derivative(expression, at)` or `integral(expression, lower, upper)` from the operand values already
+ * computed (`at`, or the two limits). The expression is a sampled function of `x`, which shadows only another `x`:
+ * the enclosing function's parameter and the rows stay visible inside it.
+ *
+ * Sampling delegates to the evaluator again (one generator per nested calculus call), so how many can be
+ * active at once is bounded (`LIMITS.maxCalculusDepth`); beyond that the call fails with `limitExceeded`.
+ */
+function* calculus(node: CallNode, operands: readonly number[], scope: Scope, ctx: EvalContext): Generator<void, number> {
+  if (ctx.nesting.depth >= LIMITS.maxCalculusDepth) {
+    throw new CalcFailure('limitExceeded', node.span, `Derivatives and integrals can be nested at most ${LIMITS.maxCalculusDepth} deep.`);
   }
-  throw new CalcFailure('notConverged', span, 'The derivative did not converge or its one-sided estimates disagree.');
-}
-
-/** Adaptive 7/15 Gauss-Kronrod quadrature; every integrand call is a cancellable evaluator walk. */
-function* integrate(fn: Sample, a: number, b: number, ctx: EvalContext, span: Span): Generator<void, number> {
-  if (a === b) return 0;
-  const sign = a < b ? 1 : -1;
-  const low = Math.min(a, b);
-  const high = Math.max(a, b);
-  const nodes = [0.9914553711208126, 0.9491079123427585, 0.8648644233597691, 0.7415311855993945, 0.5860872354676911, 0.4058451513773972, 0.2077849550078985, 0];
-  const kronrod = [0.02293532201052922, 0.06309209262997855, 0.1047900103222502, 0.1406532597155259, 0.1690047266392679, 0.1903505780647854, 0.2044329400752989, 0.2094821410847278];
-  const gauss = [0, 0.1294849661688697, 0, 0.2797053914892766, 0, 0.3818300505051189, 0, 0.4179591836734694];
-  type Interval = { lo: number; hi: number; depth: number };
-  const pending: Interval[] = [{ lo: low, hi: high, depth: 0 }];
-  let total = 0;
-  while (pending.length) {
-    const interval = pending.pop()!;
-    const mid = (interval.lo + interval.hi) / 2;
-    const half = (interval.hi - interval.lo) / 2;
-    let k = 0;
-    let g = 0;
-    for (let i = 0; i < nodes.length; i += 1) {
-      const offset = half * nodes[i]!;
-      const centerValue = yield* integralSample(fn, mid + offset, span);
-      if (!Number.isFinite(centerValue)) throw new CalcFailure('undefinedInInterval', span, 'The integrand is undefined in this interval.');
-      let pair = centerValue;
-      if (i < nodes.length - 1) {
-        const other = yield* integralSample(fn, mid - offset, span);
-        if (!Number.isFinite(other)) throw new CalcFailure('undefinedInInterval', span, 'The integrand is undefined in this interval.');
-        pair += other;
-      }
-      k += kronrod[i]! * pair;
-      g += gauss[i]! * pair;
-      yield;
-    }
-    const kv = k * half;
-    const gv = g * half;
-    if (Math.abs(kv - gv) <= INTEGRAL_TOLERANCE * Math.max(1, Math.abs(kv))) total += kv;
-    else {
-      if (interval.depth >= 20) throw new CalcFailure('notConverged', span, 'The integral did not converge to the requested tolerance.');
-      pending.push({ lo: mid, hi: interval.hi, depth: interval.depth + 1 }, { lo: interval.lo, hi: mid, depth: interval.depth + 1 });
-    }
-  }
-  return sign * total;
-}
-
-function* integralSample(fn: Sample, x: number, span: Span): Generator<void, number> {
+  ctx.nesting.depth += 1;
   try {
-    const value = yield* fn(x);
-    if (!Number.isFinite(value)) throw new CalcFailure('undefinedInInterval', span, 'The integrand is undefined in this interval.');
-    return value;
-  } catch (error) {
-    if (error instanceof CalcFailure && error.code !== 'budgetExceeded') {
-      throw new CalcFailure('undefinedInInterval', span, 'The integrand is undefined in this interval.');
-    }
-    throw error;
+    const sample: Sample = x => evaluateNode(node.args[0]!, { name: 'x', value: x, parent: scope }, ctx);
+    return node.name === 'derivative'
+      ? yield* derivative(sample, operands[0]!, node.span)
+      : yield* integrate(sample, operands[0]!, operands[1]!, node.span);
+  } finally {
+    ctx.nesting.depth -= 1;
   }
 }
 
 function lookup(node: NameNode, scope: Scope, ctx: EvalContext): number {
-  if (scope && scope.name === node.name) return scope.value;
+  for (let frame = scope; frame; frame = frame.parent) if (frame.name === node.name) return frame.value;
   const constant = CONSTANTS.get(node.name);
   if (constant !== undefined) return constant;
   const binding = ctx.bindingFor(node.name);

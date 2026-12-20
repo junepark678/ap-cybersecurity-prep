@@ -17,6 +17,12 @@ export const LIMITS = {
   maxDepth: 32,
   /** Evaluation steps (one per syntax node visited, user-function bodies included) per job. */
   maxSteps: 100_000,
+  /**
+   * How many derivatives and integrals can be evaluating at once, one inside another's sampled expression
+   * (through user functions too). Not in ADR 0004: it bounds the generator nesting that one calculus
+   * operator inside another's integrand costs, so no chain of rows can exhaust the call stack (#359).
+   */
+  maxCalculusDepth: 4,
   /** Longest stretch of computation between two yields to the scheduler, in milliseconds. */
   sliceMs: 8,
   /** Longest delay before a cancelled or superseded job stops computing, in milliseconds. */
