@@ -1,0 +1,7 @@
+# A part planned at 3 minutes per point.
+base: bc-1
+edits:
+  - {op: set, path: "frq[number=1].parts[part=a].seconds", value: 360}
+expect:
+  - {rule: frq timing, where: "bc-1 frq 1 part a"}
+  - {rule: frq timing, where: "bc-1 frq 1"}

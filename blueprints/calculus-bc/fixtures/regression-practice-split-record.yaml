@@ -1,0 +1,6 @@
+# The recorded Section I practice split differs from the slots.
+base: bc-1
+edits:
+  - {op: set, path: "practice_split", value: [26, 9, 7]}
+expect:
+  - {rule: practice split record, where: "bc-1 practice_split"}

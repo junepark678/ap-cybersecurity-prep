@@ -1,0 +1,6 @@
+# A strand that is not in strands.yaml.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=13].strand", value: u8-shell-method}
+expect:
+  - {rule: strand index, where: "bc-1 slot 13"}

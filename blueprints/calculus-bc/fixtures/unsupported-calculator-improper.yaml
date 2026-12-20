@@ -1,0 +1,6 @@
+# The integrator rejects improper integrals (ADR 0004 section 3).
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=34].calculator.features", value: [improper-integral]}
+expect:
+  - {rule: calculator support, where: "bc-1 slot 34"}

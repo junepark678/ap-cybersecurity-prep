@@ -1,0 +1,6 @@
+# A shared reservation (AB-common) built on Euler's method, a BC-only topic.
+base: bc-1
+edits:
+  - {op: set, path: "frq[number=4].parts[part=b].strand", value: u7-euler}
+expect:
+  - {rule: frq scope, where: "bc-1 frq 4 part b"}

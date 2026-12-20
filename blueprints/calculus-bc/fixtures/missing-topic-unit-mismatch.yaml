@@ -1,0 +1,6 @@
+# A strand whose unit differs from the slot's unit.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=22].strand", value: u8-net-change}
+expect:
+  - {rule: strand index, where: "bc-1 slot 22"}

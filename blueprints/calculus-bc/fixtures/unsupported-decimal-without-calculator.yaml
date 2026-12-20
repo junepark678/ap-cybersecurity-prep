@@ -1,0 +1,7 @@
+# A three-decimal answer in the part where the calculator is not permitted.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=13].answer_form", value: decimal-3}
+  - {op: set, path: "slots[number=13].check", value: numeric}
+expect:
+  - {rule: calculator answer form, where: "bc-1 slot 13"}

@@ -1,0 +1,7 @@
+# Practice 4 is not assessed in multiple choice; the slot's skill group and the recorded split both fail.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=1].skill_group", value: 4.A-4.E}
+expect:
+  - {rule: skill group, where: "bc-1 slot 1"}
+  - {rule: practice split record, where: "bc-1 practice_split"}

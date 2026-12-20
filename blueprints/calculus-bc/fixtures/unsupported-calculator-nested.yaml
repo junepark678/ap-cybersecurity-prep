@@ -1,0 +1,6 @@
+# An operation cannot take another operation's result (ADR 0004 section 2).
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=36].calculator.features", value: [nested-operator]}
+expect:
+  - {rule: calculator support, where: "bc-1 slot 36"}

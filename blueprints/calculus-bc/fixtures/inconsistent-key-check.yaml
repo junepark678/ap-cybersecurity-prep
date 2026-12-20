@@ -1,0 +1,6 @@
+# A three-decimal answer on an active slot must be checked numerically.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=34].check", value: exact}
+expect:
+  - {rule: answer check, where: "bc-1 slot 34"}

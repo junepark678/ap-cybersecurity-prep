@@ -1,0 +1,6 @@
+# A part that uses an integral has no setup point (bc-tech.md:34-37).
+base: bc-1
+edits:
+  - {op: set, path: "frq[number=1].parts[part=a].points[0].kind", value: procedure}
+expect:
+  - {rule: frq calculator setup, where: "bc-1 frq 1 part a"}

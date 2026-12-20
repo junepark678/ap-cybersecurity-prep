@@ -1,0 +1,6 @@
+# A symbolic antiderivative is not a calculator operation (tracker #336).
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=38].calculator.ops", value: [symbolic-antiderivative]}
+expect:
+  - {rule: calculator support, where: "bc-1 slot 38"}

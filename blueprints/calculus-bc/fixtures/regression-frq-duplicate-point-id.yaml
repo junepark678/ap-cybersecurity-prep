@@ -1,0 +1,6 @@
+# Two criteria in one part share an id.
+base: bc-1
+edits:
+  - {op: set, path: "frq[number=1].parts[part=a].points[1].id", value: a1}
+expect:
+  - {rule: frq point ids, where: "bc-1 frq 1 part a"}

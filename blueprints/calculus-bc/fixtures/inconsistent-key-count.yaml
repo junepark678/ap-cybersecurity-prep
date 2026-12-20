@@ -1,0 +1,9 @@
+# Slot 3 and header position 3 become A: A is the key 12 times on the form.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=3].planned_key", value: A}
+  - {op: set, path: "key_grid.mcq-a", value: DAABCCBDBDCDDBCCABABDAACACADA}
+expect:
+  - {rule: key count, where: "bc-1 key A"}
+  - {rule: key count, where: "bc-1 mcq-a key A"}
+  - {rule: key count, where: "bc-1 mcq-a key B"}

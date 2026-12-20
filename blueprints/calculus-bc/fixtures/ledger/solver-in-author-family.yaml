@@ -1,0 +1,6 @@
+# A solver from the author's own model family.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-a-q01].solves[0].solver.family", value: fixture-a}
+expect:
+  - {rule: "ledger family", where: "bc-1 bc-1-mcq-a-q01"}

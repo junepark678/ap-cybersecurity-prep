@@ -1,0 +1,6 @@
+# The recorded practice points of a question differ from its criteria.
+base: bc-1
+edits:
+  - {op: set, path: "frq[number=1].practice_points", value: [4, 1, 2, 2]}
+expect:
+  - {rule: frq practice share, where: "bc-1 frq 1"}

@@ -1,0 +1,6 @@
+# An operation listed for a slot in the part where the calculator is not permitted.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=22].calculator.ops", value: [integral]}
+expect:
+  - {rule: calculator support, where: "bc-1 slot 22"}

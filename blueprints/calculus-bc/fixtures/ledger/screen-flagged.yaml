@@ -1,0 +1,6 @@
+# A screen that is neither clear nor adjudicated.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-a-q01].screens.clues.result", value: flagged}
+expect:
+  - {rule: "ledger screen", where: "bc-1 bc-1-mcq-a-q01"}

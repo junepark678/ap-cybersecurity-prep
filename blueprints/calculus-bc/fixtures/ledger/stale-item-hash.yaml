@@ -1,0 +1,6 @@
+# The row's item hash differs from the hash of the current content.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-a-q01].item_hash", value: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+expect:
+  - {rule: "ledger item hash", where: "bc-1 bc-1-mcq-a-q01"}

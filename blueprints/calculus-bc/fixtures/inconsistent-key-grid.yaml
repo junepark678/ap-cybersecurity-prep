@@ -1,0 +1,8 @@
+# Slots 11 and 12 swap planned keys; the key_grid header is unchanged.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=11].planned_key", value: D}
+  - {op: set, path: "slots[number=12].planned_key", value: C}
+expect:
+  - {rule: key grid, where: "bc-1 slot 11"}
+  - {rule: key grid, where: "bc-1 slot 12"}

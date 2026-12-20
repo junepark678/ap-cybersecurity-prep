@@ -16,6 +16,10 @@ SCHEMA_VERSION = 1
 SCHEMA_NAMES = (
     "blueprint",
     "blueprint-vocab",
+    "bc-blueprint",
+    "bc-checks",
+    "bc-profile-expectation",
+    "bc-strands",
     "blocks",
     "common",
     "item",

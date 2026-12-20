@@ -1,0 +1,6 @@
+# A calculator-active part in a no-calculator free-response part (frq-b).
+base: bc-1
+edits:
+  - {op: set, path: "frq[number=4].parts[part=a].calculator", value: {class: active, ops: [evaluate]}}
+expect:
+  - {rule: part calculator, where: "bc-1 frq 4 part a"}
