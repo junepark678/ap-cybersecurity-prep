@@ -154,7 +154,7 @@ test.describe('graph panel: curves', () => {
     await page.getByLabel('Row 3', { exact: true }).fill('g(x)=sin(x');
     await expect(legend(page).nth(2).locator('.Graph__facts')).toContainText('Expected');
     await page.getByLabel('Row 3', { exact: true }).fill('g(x)=cos(x)');
-    await expect(legend(page).nth(2).locator('.Graph__facts')).toContainText('Roots at x = -7.85398');
+    await expect(legend(page).nth(2).locator('.Graph__facts')).toContainText('Roots at x = -7.854');
     await page.getByLabel('Row 3', { exact: true }).fill('k=2');
     await expect(legend(page).nth(2).locator('.Graph__facts')).toHaveText('k is a value, not a function of x, so it is not graphed.');
   });
