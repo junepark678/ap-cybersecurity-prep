@@ -52,10 +52,21 @@ class DiagnosticLoader(yaml.SafeLoader):
     def __init__(self, stream: Any) -> None:
         super().__init__(stream)
         self.alias_edges: set[tuple[int, int]] = set()
+        self.outermost_mark: yaml.Mark | None = None
+        self.deepest_mark: yaml.Mark | None = None
 
     def compose_node(self, parent: yaml.Node | None, index: Any) -> yaml.Node:
         alias = self.check_event(AliasEvent)
-        node = super().compose_node(parent, index)
+        mark = self.peek_event().start_mark
+        if self.outermost_mark is None:
+            self.outermost_mark = mark
+        self.deepest_mark = mark
+        try:
+            node = super().compose_node(parent, index)
+        except RecursionError as error:
+            raise _ConstructorFailure(
+                self.deepest_mark or self.outermost_mark or mark, error
+            ) from error
         if alias and parent is not None:
             self.alias_edges.add((id(parent), id(node)))
         return node
@@ -63,6 +74,8 @@ class DiagnosticLoader(yaml.SafeLoader):
     def construct_object(self, node: yaml.Node, deep: bool = False) -> Any:
         try:
             return super().construct_object(node, deep=deep)
+        except RecursionError as error:
+            raise _ConstructorFailure(node.start_mark, error) from error
         except yaml.YAMLError:
             raise
         except _ConstructorFailure:
@@ -190,8 +203,13 @@ StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _co
 def _load_yaml_text(
     text: str, path: Path | str, loader: type[DiagnosticLoader], line_offset: int
 ) -> Any:
+    active_loader: DiagnosticLoader | None = None
     try:
-        return yaml.load(text, Loader=loader)  # noqa: S506 - loader derives from SafeLoader
+        active_loader = loader(text)
+        try:
+            return active_loader.get_single_data()
+        finally:
+            active_loader.dispose()
     except _ConstructorFailure as error:
         line = line_offset + error.mark.line + 1
         raise LoadError(
@@ -209,6 +227,16 @@ def _load_yaml_text(
         )
         problem = getattr(error, "problem", None) or str(error)
         raise LoadError(path, f"YAML error: {problem}", line) from error
+    except RecursionError as error:
+        mark = (
+            active_loader.deepest_mark or active_loader.outermost_mark
+            if active_loader is not None
+            else None
+        )
+        line = line_offset + mark.line + 1 if mark is not None else line_offset + 1
+        raise LoadError(
+            path, "YAML error: nesting exceeds the loader recursion limit", line
+        ) from error
     except Exception as error:
         # PyYAML constructors have raised several unrelated built-in exceptions.
         # Keep errors from this module's own code visible as programming defects.

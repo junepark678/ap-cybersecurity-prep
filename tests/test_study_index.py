@@ -233,6 +233,18 @@ def test_study_index_reports_guide_constructor_line_and_exit(
     assert "Traceback" not in diagnostic
 
 
+def test_study_index_reports_missing_guide_as_os_error(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = repo / "study/guides/unit-1.md"
+    path.unlink()
+    monkeypatch.chdir(repo)
+    assert study_main(["index", "--check"]) == 1
+    diagnostic = capsys.readouterr().err
+    assert str(path) in diagnostic and "No such file or directory" in diagnostic
+    assert "invalid UTF-8" not in diagnostic
+
+
 def _compile_fixture(root: Path, exam: str) -> Path:
     source = root / "exams" / exam
     shutil.copytree(FIXTURES / "fx-mini", source, ignore=shutil.ignore_patterns("package.json"))

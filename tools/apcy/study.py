@@ -165,7 +165,12 @@ def parse_guide(path: Path) -> Guide:
     try:
         text = read_utf8_text(path)
     except LoadError as exc:
-        return Guide(path, None, f"invalid UTF-8: {exc}", None)
+        label = (
+            "invalid UTF-8"
+            if isinstance(exc.__cause__, UnicodeDecodeError)
+            else "cannot read guide"
+        )
+        return Guide(path, None, f"{label}: {exc}", None)
     front: str | None = None
     front_error: str | None = None
     metadata: object = None

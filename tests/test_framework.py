@@ -262,6 +262,50 @@ def test_merge_constructor_error_keeps_precise_line_through_text_and_file_loader
         load_yaml(path)
 
 
+def test_deep_yaml_recursion_is_a_located_load_error() -> None:
+    source = "first: 1\nx: " + "[" * 246 + "1" + "]" * 246 + "\n"
+    with pytest.raises(LoadError, match=r"<string>:2: YAML error:"):
+        load_yaml_text(source)
+
+
+def test_deep_yaml_recursion_cli_exit_codes_and_no_traceback(tmp_path: Path) -> None:
+    deep = "[" * 246 + "1" + "]" * 246
+    hashes = tmp_path / "hashes.yaml"
+    hashes.write_text(f"first: 1\nx: {deep}\n", encoding="utf-8")
+    hash_result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "apcy.cli",
+            "blueprint",
+            "bc",
+            "ledger",
+            "reviews/calculus-bc/bc-1/checks.yaml",
+            "--hashes",
+            str(hashes),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert hash_result.returncode == 2
+    assert f"{hashes}:2:" in hash_result.stderr
+    assert "Traceback" not in hash_result.stderr
+
+    exam = tmp_path / "exam"
+    shutil.copytree("exams/fixtures/fx-mini", exam)
+    (exam / "frq.yaml").write_text(f"first: 1\nx: {deep}\n", encoding="utf-8")
+    content_result = subprocess.run(
+        [sys.executable, "-m", "apcy.cli", "validate", str(exam / "frq.yaml")],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert content_result.returncode == 1
+    assert "frq.yaml:2:" in content_result.stderr
+    assert "Traceback" not in content_result.stderr
+
+
 def test_yaml_alias_expansion_is_bounded() -> None:
     laughs = "a: &a [lol]\n" + "".join(
         f"l{i}: &l{i} [" + ("*a" if i == 0 else f"*l{i - 1}, *l{i - 1}") + "]\n"
