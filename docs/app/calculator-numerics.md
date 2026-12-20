@@ -173,19 +173,27 @@ Adaptive Gauss-Kronrod (7, 15) with the standard QUADPACK QK15 nodes and weights
     16 times the difference between the six-node and the seven-node estimates, plus 16 times the line check's
     rounding allowance.
   * **Outer gaps** (between the outer limit and the nearest node, 2.73e-5 of the interval for `[a, b]` split in
-    two halves). The limit itself is never sampled; the probe is 1/1024 of the physical gap inside it. (a) *A
+    two halves). The limit itself is never sampled; the probe is as close to it as for an interior edge (2^-30 of the physical
+    gap inside it, or the neighbouring double if rounding would put it on the limit), because a jump between the
+    limit and a coarser probe (1/1024 of the gap was tried) is missed: `floor(x + 2e-8)` on [0, 1] was 0 for 2e-8.
+    (a) *A
     plateau:* if the three nearest ordinates agree exactly (`floor(x + 0.00002)` on [0, 1] was 0 for 0.00002;
     `floor(x + 0.99998)` was 1 for 0.99998), the variation check (1) applies. (b) *A smooth outer gap:* if the
-    six- and seven-node extrapolations agree to 1e-6 of the largest ordinate, the Neville check (3) applies,
+    six- and seven-node extrapolations agree to 1e-6 of the local spread of the seven nearest (scaled) ordinates
+    from the nearest one, plus 64ε of the largest ordinate, the Neville check (3) applies,
     which catches a step beside a smooth term (`floor(x + 0.99998) + 100*x`). Where the extrapolation is not
     consistent, an outer gap is not probed, because there the integrand may be singular at the limit (`1/sqrt(x)`,
-    `ln(x)`) and a comparison with an extrapolation of a diverging function would never settle.
+    `ln(x)`) and a comparison with an extrapolation of a diverging function would never settle. The agreement
+    is measured against the spread, not the size, of the ordinates, so that a constant offset on a singular end
+    (`1e8 + 1/sqrt(1-x)` is 100000002) neither makes it look consistent nor makes it give up: with the size as the
+    scale, that integral was `notConverged`.
   The guards are pinned by a sweep of 999 single jumps, `floor(x + k/1000)` for k = 1 to 999 on [0, 1]
   (`calculus-guards.test.ts`), by the round-2 families `floor(x+c) + a*x` (162 cases) and `floor(x+c) +
   sin(b*x)` (60 cases), by the width × ordinate-scale sweep of `calculus-sweeps.test.ts` (widths 0.01, 1, 100;
-  scales 1e-6, 1, 1e6; 90 plain, 360 each for linear, quadratic and exponential mixtures, 720 oscillatory, 36
-  outer-gap and 36 outer-gap mixtures, plus the five exact reproductions of review round 3), and by corpus rows
-  cc75 to cc77.
+  scales 1e-6, 1, 1e6; 90 plain, 360 each for linear, quadratic and exponential mixtures, 720 oscillatory and 36
+  outer-gap, 1,926 cases in all, plus 36 outer-gap mixtures, the 36 + 4 cases of jumps within 2.7e-8 of a limit,
+  the five exact reproductions of review round 3 and the three shifted singular endpoints of round 4: 2,010
+  cases in that file), and by corpus rows cc75 to cc77.
 * **Resolution.** If the starting grid has repeated or endpoint-rounded nodes (a subnormal width, an interval
   narrower than the spacing of its own position) the result is `illConditioned`:
   `integral(1e300, 0, 1e-320)` is a correct value or `illConditioned`, never a corrupted number. The check also
@@ -214,9 +222,16 @@ cannot detect.
   the interval at a known narrow feature.**
 * **A step in an outer gap where the integrand is not consistent.** A jump within about 2.7e-5 of an end of
   the interval, beside a term that the seven nearest nodes cannot extrapolate (a singular end, a large oscillation
-  there), is not probed: it costs at most the step times the 2.73e-5 gap. A jump within 1/1024 of the gap (2.7e-8
-  of the interval) of the limit lies between the limit and the probe and is not seen by it either; its area is
-  at most 2.7e-8 of the step. Split the interval at the jump.
+  there), is not probed: it costs at most the step times the 2.73e-5 gap. A singular-slope end with a jump
+  (`floor(x + 0.000005) + sqrt(1 - x)` on [0, 1] is 0.6666667 for 0.6666717) is the known case (R19), left to #351.
+  Split the interval at the jump.
+* **Finite outer resolution.** The outer probe is 2^-30 of the outer gap from the limit (about 2.5e-14 of the
+  interval for a gap of 2.7e-5), and a jump nearer a limit than that falls between the limit and the probe:
+  `integral(floor(x + 1e-14), 0, 1)` is 0 for 1e-14 (the missed area is at most the step times 2.5e-14). Between
+  about 1e-10 and 1e-8 of a limit the plain jump is `notConverged` or accurate (the jump is found, but its
+  area is not resolved within the leaf limits for every scale: of the 36 scaled cases of
+  `floor(x+2e-8)`, `floor(x+0.99999998)` and the same with `+ x`, 27 are accurate and 9 are `notConverged`),
+  never silently wrong.
 * **Weak singularities and weak poles.** A pole whose contribution is far below the tolerance on a much larger
   smooth term (`5 + 1e-12/x` on [0, 1]) may be reported as the smooth term's integral or as `notConverged`.
   Slowly converging improper endpoints (`1/x^0.9` on [0, 1]) report `notConverged` rather than a number.

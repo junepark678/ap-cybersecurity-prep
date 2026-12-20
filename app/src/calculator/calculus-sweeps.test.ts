@@ -112,6 +112,53 @@ describe('jumps in the outer gap beside a smooth term', () => {
   });
 });
 
+describe('jumps closer to a limit than 1/1024 of the outer gap (review round 4, R17)', () => {
+  it('four expressions at widths 0.01, 1, 100 and ordinate scales 1e-6, 1, 1e6 (36 cases)', () => {
+    const forms: readonly { body: (t: string) => string; expected: number; mass: number }[] = [
+      { body: t => `floor(${t}+2e-8)`, expected: 2e-8, mass: 2e-8 },
+      { body: t => `floor(${t}+0.99999998)`, expected: 0.99999998, mass: 0.99999998 },
+      { body: t => `floor(${t}+2e-8)+${t}`, expected: 0.50000002, mass: 0.50000002 },
+      { body: t => `floor(${t}+0.99999998)+${t}`, expected: 1.49999998, mass: 1.49999998 }
+    ];
+    const wrong: string[] = [];
+    let cases = 0;
+    for (const form of forms) {
+      for (const width of WIDTHS) {
+        for (const scale of SCALES) {
+          const text = `integral(${scale}*(${form.body(`(x/${width})`)}),0,${width})`;
+          const expected = width * scale * form.expected;
+          cases += 1;
+          const result = evaluateExpression(text);
+          if (!isFailure(result) && !(Math.abs(valueOf(result) - expected) <= 1e-8 * width * scale * form.mass)) wrong.push(`${text} -> ${valueOf(result)} (expected ${expected})`);
+        }
+      }
+    }
+    expect(cases).toBe(36);
+    expect(wrong.length, `${wrong.length} wrong, e.g. ${wrong.slice(0, 2).join(' | ')}`).toBe(0);
+  });
+
+  it.each(['integral(floor(x+2e-8),0,1)', 'integral(floor(x+0.99999998),0,1)', 'integral(floor(x+2e-8)+x,0,1)', 'integral(floor(x+0.99999998)+x,0,1)'])('%s is never a silent wrong value', text => {
+    const expected: Record<string, number> = {
+      'integral(floor(x+2e-8),0,1)': 2e-8, 'integral(floor(x+0.99999998),0,1)': 0.99999998,
+      'integral(floor(x+2e-8)+x,0,1)': 0.50000002, 'integral(floor(x+0.99999998)+x,0,1)': 1.49999998
+    };
+    const result = evaluateExpression(text);
+    if (!isFailure(result)) expect(Math.abs(valueOf(result) - expected[text]!)).toBeLessThanOrEqual(1e-8 * expected[text]!);
+  });
+});
+
+describe('a shifted singular endpoint is not given up on (review round 4, R18)', () => {
+  it.each([
+    ['integral(1e8+1/sqrt(1-x),0,1)', 100000002],
+    ['integral(1+1e-8/sqrt(1-x),0,1)', 1.00000002],
+    ['integral(100+1e-6/sqrt(1-x),0,1)', 100.000002]
+  ])('%s', (text, expected) => {
+    const result = evaluateExpression(text);
+    expect(isFailure(result), JSON.stringify(result)).toBe(false);
+    expect(Math.abs(valueOf(result) - expected)).toBeLessThanOrEqual(1e-8 * expected);
+  });
+});
+
 describe('the exact reproductions of review round 3', () => {
   it.each([
     ['integral(floor(x+0.749)+5000*x^2,0,1)', 0.749 + 5000 / 3],

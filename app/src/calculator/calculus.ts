@@ -659,8 +659,6 @@ function extrapolate(
 
 /** An edge difference is suspicious when it exceeds this multiple of the variation between the two nearest nodes. */
 const GUARD_VARIATION_FACTOR = 16;
-/** The probe of an outer gap sits this fraction of the gap inside the limit, never on it. */
-const OUTER_PROBE_FRACTION = 1 / 1024;
 /** An outer gap that is not a plateau is probed only if the six- and seven-node extrapolations agree to this fraction. */
 const OUTER_RELIABILITY = 1e-6;
 /** The Neville check flags a residual above this many times its own error scale. */
@@ -696,15 +694,21 @@ function* guardEdges(context: Context, leaf: Leaf): Generator<void, boolean> {
     // function, whose step in the gap the extrapolation can then see). Anywhere else the integrand may be singular
     // at the limit, and a probe near it would be compared with an extrapolation of a function that diverges.
     const plateau = ordinates(0) === ordinates(1) && ordinates(1) === ordinates(2);
-    let probe = outer
-      ? (upper ? edge - edgeToNode * OUTER_PROBE_FRACTION : edge + edgeToNode * OUTER_PROBE_FRACTION)
-      : (upper ? edge - edgeToNode * GUARD_DISPLACEMENT : edge + edgeToNode * GUARD_DISPLACEMENT);
+    // The probe is as close to the edge as a double allows (2^-30 of the gap; the neighbouring double if rounding
+    // would put it on the edge), outer limits included: a limit is never itself sampled, but a jump between it and
+    // a coarser probe would be missed.
+    let probe = upper ? edge - edgeToNode * GUARD_DISPLACEMENT : edge + edgeToNode * GUARD_DISPLACEMENT;
     if (upper ? probe >= edge : probe <= edge) probe = fromOrdinal(ordinal(edge) + (upper ? -1n : 1n)); // the representable neighbour
     if (!(probe > context.lo && probe < context.hi) || (upper ? probe <= near : probe >= near)) continue;
     const scale = (v: number): number => scalb(v, -leaf.sampleExponent);
     if (outer && !plateau) {
       const reliable = extrapolate(leaf, upper, probe, scale);
-      if (!reliable || Math.abs(reliable.six - reliable.seven) > OUTER_RELIABILITY * reliable.size) continue;
+      // Reliability is measured against the variation of the ordinates, not their size: a constant offset
+      // (1e8 + 1/sqrt(1-x)) must not make a singular end look consistent or inconsistent.
+      let spread = 0;
+      for (let index = 1; index < 7; index += 1) spread = Math.max(spread, Math.abs(scale(ordinates(index)) - scale(ordinates(0))));
+      const threshold = OUTER_RELIABILITY * spread + 64 * EPSILON * (reliable?.size ?? 0);
+      if (!reliable || Math.abs(reliable.six - reliable.seven) > threshold) continue;
     }
     const value = yield* interiorSample(context.fn, probe, context.span);
     const nearest = scale(upper ? leaf.fs[last]! : leaf.fs[0]!);
