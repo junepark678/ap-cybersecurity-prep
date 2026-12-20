@@ -8,10 +8,10 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
-    "revision": { "type": "string", "pattern": "^bc-[0-9]{4}-r[0-9]+$" },
-    "program": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 },
-    "edition": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 },
-    "form": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 20 },
+    "revision": { "type": "string", "pattern": "^bc-[0-9]{4}-r[0-9]+(?![\\s\\S])" },
+    "program": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 40 },
+    "edition": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 40 },
+    "form": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 20 },
     "items": {
       "type": "array",
       "items": {
@@ -23,9 +23,9 @@
     }
   },
   "$defs": {
-    "kebab": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
-    "strand_id": { "type": "string", "pattern": "^u(?:[1-9]|10)-[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 40 },
-    "skill_group": { "type": "string", "pattern": "^[0-9]\\.[A-Z]-[0-9]\\.[A-Z]$" },
+    "kebab": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 64 },
+    "strand_id": { "type": "string", "pattern": "^u(?:[1-9]|10)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 40 },
+    "skill_group": { "type": "string", "pattern": "^[0-9]\\.[A-Z]-[0-9]\\.[A-Z](?![\\s\\S])" },
     "calculator": {
       "type": "object",
       "required": ["class", "ops"],
@@ -68,7 +68,7 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^bc-[0-9]+-mcq-[a-z]-q[0-9]{2}$" },
+        "id": { "type": "string", "pattern": "^bc-[0-9]+-mcq-[a-z]-q[0-9]{2}(?![\\s\\S])" },
         "number": { "type": "integer", "minimum": 1, "maximum": 99 },
         "module": { "enum": ["mcq-a", "mcq-b"] },
         "unit": { "type": "integer", "minimum": 1, "maximum": 10 },
@@ -92,7 +92,7 @@
       "required": ["id", "skill_group"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-d][1-4]$" },
+        "id": { "type": "string", "pattern": "^[a-d][1-4](?![\\s\\S])" },
         "skill_group": { "$ref": "#/$defs/skill_group" }
       }
     },
@@ -101,7 +101,7 @@
       "required": ["part", "strand", "calculator", "answer_form", "check", "points"],
       "additionalProperties": false,
       "properties": {
-        "part": { "type": "string", "pattern": "^[a-d]$" },
+        "part": { "type": "string", "pattern": "^[a-d](?![\\s\\S])" },
         "strand": { "$ref": "#/$defs/strand_id" },
         "calculator": { "$ref": "#/$defs/calculator" },
         "answer_form": { "$ref": "#/$defs/kebab" },
@@ -114,7 +114,7 @@
       "required": ["id", "number", "module", "scope", "theme", "setting", "parts"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^bc-[0-9]+-frq-[a-z]-q[0-9]{2}$" },
+        "id": { "type": "string", "pattern": "^bc-[0-9]+-frq-[a-z]-q[0-9]{2}(?![\\s\\S])" },
         "number": { "type": "integer", "minimum": 1, "maximum": 9 },
         "module": { "enum": ["frq-a", "frq-b"] },
         "scope": { "enum": ["ab-common", "bc"] },

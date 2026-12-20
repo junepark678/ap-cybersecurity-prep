@@ -141,12 +141,27 @@ def _differs(item_id: str, field: str, have: Any, want: Any, note: str) -> Viola
     return Violation(f"slot match ({field})", item_id, str(have), str(want), note)
 
 
+def option_ids_violation(item: dict[str, Any]) -> Violation | None:
+    """The option ids of a choice item are exactly A, B, C, D, each once and in that order. One
+    check for `conform` and `keys`, so a repeated or foreign id is rejected the same way in both."""
+    options = item["options"]
+    if isinstance(options, list) and [o.get("id") for o in options] == list(K.OPTION_LETTERS):
+        return None
+    return Violation(
+        "options",
+        item["id"],
+        "option ids " + ", ".join(str(o.get("id")) for o in options if isinstance(o, dict)),
+        "four options A, B, C, D, each once, in order",
+    )
+
+
 def _options_shape(item: dict[str, Any]) -> list[Violation]:
-    """A projected choice item has exactly four substantive (non-blank) options."""
+    """A projected choice item has exactly four substantive (non-blank) options, with ids A to D."""
     options = item["options"]
     blank = sum(1 for option in options if not str(option.get("text", "")).strip())
     if len(options) == len(K.OPTION_LETTERS) and not blank:
-        return []
+        wrong_ids = option_ids_violation(item)
+        return [wrong_ids] if wrong_ids else []
     return [
         Violation(
             "options",
@@ -283,10 +298,9 @@ def _item_keys(item: dict[str, Any], slot: dict[str, Any]) -> list[Violation]:
     found: list[Violation] = []
     where = item["id"]
     options = item["options"]
-    if not isinstance(options, list) or [o.get("id") for o in options] != list(K.OPTION_LETTERS):
-        return [
-            Violation("options", where, "options not A to D in order", "four options A, B, C, D")
-        ]
+    wrong_ids = option_ids_violation(item)
+    if wrong_ids:
+        return [wrong_ids]
     texts = [str(o.get("text", "")).strip() for o in options]
     if any(not text for text in texts) or len(set(texts)) != len(texts):
         found.append(

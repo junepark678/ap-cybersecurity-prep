@@ -1,0 +1,173 @@
+# Plan-phase check ledger of bc-1 (protocol bc-checks/1). It records only checks that
+# happened: the structural validator run below. No question exists yet, so there are no rows.
+# The independent editorial plan check is NOT recorded here: `apcy blueprint bc ledger` reports
+# `no editorial plan event` until a reviewer from another model family adds it (see
+# docs/drafting/calculus-bc-blueprint-rules.md, "Freezing the five forms").
+# Start or restart a ledger with `uv run apcy blueprint bc ledger-init bc-1`.
+schema_version: 1
+protocol: bc-checks/1
+revision: bc-2027-r1
+form: bc-1
+blueprint_sha256: b8e7aa59bca3d186bd1acf814267debcd6095cb54765f2542dbb7211f3d33d01
+inventory:
+- id: bc-1-mcq-a-q01
+  slot_sha256: 7ba2f7cbd7347a810fa23bb9a02cc7a5d68c102c668e03839a04fb1a0d834160
+  state: planned
+- id: bc-1-mcq-a-q02
+  slot_sha256: 544252b20eda51bc909dfe5660eca99d6d4b05192995226a645d738fb635ac0e
+  state: planned
+- id: bc-1-mcq-a-q03
+  slot_sha256: ed03cc7273135f9322af6cef0cce66a849e50f821547fd515118459f875c13e1
+  state: planned
+- id: bc-1-mcq-a-q04
+  slot_sha256: d420db9d443e125c515be9676d3be887f2d9c925bca6835d175a5adee46301db
+  state: planned
+- id: bc-1-mcq-a-q05
+  slot_sha256: 2dbf83b742d25cd23ddeeaa9217a1cf0cd637d59da4acde42fc2254fca62b409
+  state: planned
+- id: bc-1-mcq-a-q06
+  slot_sha256: 4e5c83d624e4f7ed20bd6db717a8a756f6f911cbfe39e8d420aefff11f7c44d6
+  state: planned
+- id: bc-1-mcq-a-q07
+  slot_sha256: c350126b92c4b4974b213923f4977136c58c6e98b2dc3b400d4718698dc89052
+  state: planned
+- id: bc-1-mcq-a-q08
+  slot_sha256: 70b14d5e1cf8761cf375c8f087be942b23b3323ba6ef3438023fc87469bdc9eb
+  state: planned
+- id: bc-1-mcq-a-q09
+  slot_sha256: eedb4008acf728bd7e0d15f1c6fcbff12c15bd7272a8da800fe17835cdec151c
+  state: planned
+- id: bc-1-mcq-a-q10
+  slot_sha256: cd5271a71a047da1f3bab647ceb12396025821a8db76dcefd1d24f9c03c343c3
+  state: planned
+- id: bc-1-mcq-a-q11
+  slot_sha256: 357e7605a30ae2aac7968b01ff00af99c73a9210faa3531370340c9b70ad6597
+  state: planned
+- id: bc-1-mcq-a-q12
+  slot_sha256: 7bad4272d1baaaabd840e49b217818cbccab5ac9954f526a28e49ea58eb476b7
+  state: planned
+- id: bc-1-mcq-a-q13
+  slot_sha256: c2a15005b55144815f828bd6dd4a0943b8edb20888fccfca7eb527414135bd12
+  state: planned
+- id: bc-1-mcq-a-q14
+  slot_sha256: a308db14b6c27793f9bee4f4c5baf2eb0c8301a6e5789b368bf521b5d3709847
+  state: planned
+- id: bc-1-mcq-a-q15
+  slot_sha256: f4977d07f987dcdaaafa59ce5bd812f02811cc2ac505c24bf2112e707800f591
+  state: planned
+- id: bc-1-mcq-a-q16
+  slot_sha256: 7568925ef8cb4ded9b949c776df5302f89f6fa2c2bd9b94a935a9a4dea57e522
+  state: planned
+- id: bc-1-mcq-a-q17
+  slot_sha256: 4bcc886c7606788d1ceb29dbc346e384511055658d6676917e3d3c05a0287b8d
+  state: planned
+- id: bc-1-mcq-a-q18
+  slot_sha256: 88f59216558df3876a12aac72594bd9a1926c44a1451c8f0b9a0b517e85565e4
+  state: planned
+- id: bc-1-mcq-a-q19
+  slot_sha256: a7f822251e660857a0fa998e376a3fc61d154b07b852156a46a5ffc5070d1c0b
+  state: planned
+- id: bc-1-mcq-a-q20
+  slot_sha256: 9e2f4720619cc209d68593066006e689bafd9a574f48da3a606f4d00dc843ce6
+  state: planned
+- id: bc-1-mcq-a-q21
+  slot_sha256: a5e78409a98d6b28b9a33c03c5f5a02e0d158c8e42cbab2da26539457539ff92
+  state: planned
+- id: bc-1-mcq-a-q22
+  slot_sha256: 8083f6349e42765c5dffb3a2bfdb576481d98e80f4bf355230aff77e4d59602a
+  state: planned
+- id: bc-1-mcq-a-q23
+  slot_sha256: fd9b5f1202365c1f2dfc4f247fec69b663086cba28901fdf955b7fde72c54fa2
+  state: planned
+- id: bc-1-mcq-a-q24
+  slot_sha256: 0a969fc0c71944c14f1e89b280bdd30052f8bbdc1f3d6218e996883611d17860
+  state: planned
+- id: bc-1-mcq-a-q25
+  slot_sha256: a92f3b79fb4041d11366378fbdd162585e8a8d682b6e2734695f6c4462d53930
+  state: planned
+- id: bc-1-mcq-a-q26
+  slot_sha256: 498be68f1a912098863807ce1cd44a789337e2d63279476b066f77b40d5d66cb
+  state: planned
+- id: bc-1-mcq-a-q27
+  slot_sha256: 4b5ecc0282bd2511bab0a3660da2484a023e5f806d591619901762b4a2a7d699
+  state: planned
+- id: bc-1-mcq-a-q28
+  slot_sha256: 21dfa67b2649116efa1fff7ad7df90a4d99f7c2592c90670c996ff169c05ea92
+  state: planned
+- id: bc-1-mcq-a-q29
+  slot_sha256: 0d92aecb19ac4d475415fe9b7d49d0d73cac871a84976b6929090dd0e2def4b1
+  state: planned
+- id: bc-1-mcq-b-q01
+  slot_sha256: f3c2af2369043cf6777eb4772203499606ded40774d2c0a88b6bf17b922bfca2
+  state: planned
+- id: bc-1-mcq-b-q02
+  slot_sha256: 520495a1d9bc43f13ad7276302af184f7c74cbc5ca45502a14f94d0f22c22df0
+  state: planned
+- id: bc-1-mcq-b-q03
+  slot_sha256: 5f3165705a6e867c50d0c5b709a803717a43a8ba50ad5ee73c33a4a652df6034
+  state: planned
+- id: bc-1-mcq-b-q04
+  slot_sha256: 3bab5dd2cbbb5f7ca84237a452d56fc68d927db0d901a2db4c1833222195b60a
+  state: planned
+- id: bc-1-mcq-b-q05
+  slot_sha256: 82a21f5cff23ff18f27fa5d4834d265812a8255b8e3c9fc0c490980341e479f5
+  state: planned
+- id: bc-1-mcq-b-q06
+  slot_sha256: acb31c84e69e480fb87da06217d1cfeacffdc63cb571ac8a2fd99356d7208732
+  state: planned
+- id: bc-1-mcq-b-q07
+  slot_sha256: ebc9d5adbe12232351caba69cada1191264560cb5cde7018de6e154e11da127e
+  state: planned
+- id: bc-1-mcq-b-q08
+  slot_sha256: 6c78949b4ff8e049686f867256a8557ab71ed2ad975971b2ac429c9a96b66c2a
+  state: planned
+- id: bc-1-mcq-b-q09
+  slot_sha256: 473349860172d978a95e2172559e20e28c074167fee74e8c13c36c92cb5e21b4
+  state: planned
+- id: bc-1-mcq-b-q10
+  slot_sha256: 7a737f19a078822965220565d60a272420aa96675fcd3c0e364ad6d9ac182920
+  state: planned
+- id: bc-1-mcq-b-q11
+  slot_sha256: 256fc5434b49de2a41ef5eb64ce2d6fab49a85efe6b24d44abe6eb07d3c7aeee
+  state: planned
+- id: bc-1-mcq-b-q12
+  slot_sha256: 4d02973a1d8877f0bc8d3f3224f3f14891a786cda4be11d4046714e2322a23df
+  state: planned
+- id: bc-1-mcq-b-q13
+  slot_sha256: c716b924ba7ab5791cd6abfac81aae4dca16d313513757d75876323151d83a50
+  state: planned
+- id: bc-1-frq-a-q01
+  slot_sha256: b5095eff2a6a071507c26631f3e895f280663b809725891d30d3554d7af3038f
+  state: planned
+- id: bc-1-frq-a-q02
+  slot_sha256: 72c54ba9aaed103d35745fa6ee212b00626e94642f49d7e65c3b1aa22f046728
+  state: planned
+- id: bc-1-frq-b-q01
+  slot_sha256: dd67ab3ec7d12461b41f1c7722c138b74173c9e1a142505e1311179d0af6680f
+  state: planned
+- id: bc-1-frq-b-q02
+  slot_sha256: 5571b60fa6ceb70d15c7ae907077abda2f91d03a258090eb3ae300c4bc81a742
+  state: planned
+- id: bc-1-frq-b-q03
+  slot_sha256: e06352ec146b10c47d0c75230226759c0595c1dc709036c0f909e5e0902d6e2d
+  state: planned
+- id: bc-1-frq-b-q04
+  slot_sha256: 30d8d09342b61fd74fbcebc1f6a5b6ccc6bab4419deb3664f9f78ff0d417b559
+  state: planned
+events:
+- id: bc-1-E001
+  phase: plan
+  kind: structural
+  date: '2026-12-21'
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reviewer:
+    model: apcy blueprint bc check
+    family: apcy-validator
+  source_sha256: b8e7aa59bca3d186bd1acf814267debcd6095cb54765f2542dbb7211f3d33d01
+  verdict: pass
+  report: reviews/calculus-bc/batch/plan-validation.md
+  findings: []
+rows: []
+findings: []
