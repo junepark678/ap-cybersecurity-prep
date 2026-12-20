@@ -1,0 +1,348 @@
+{
+  "schema_version": 2,
+  "program": "cyber",
+  "edition": "1",
+  "form": "fx-math",
+  "profile": "fixture-paper/1",
+  "title": "Synthetic Math Notation",
+  "slots": [
+    {
+      "type": "module",
+      "module": "m1"
+    },
+    {
+      "type": "break",
+      "minutes": 10,
+      "skippable": true
+    },
+    {
+      "type": "module",
+      "module": "m2"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "minutes": 30,
+      "directions": [
+        "Give exact values: write \\(\\sqrt{2}\\) rather than \\(1.414\\).",
+        "Choose one answer for each question."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-math-m1-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Simplify \\(\\frac{3}{4} + \\frac{1}{6}\\). A continued fraction is shown for comparison."
+            },
+            {
+              "type": "math-display",
+              "tex": "\\dfrac{1}{1 + \\dfrac{1}{x}}",
+              "alt": "1 over the quantity 1 plus 1 over x"
+            }
+          ],
+          "options": [
+            "\\(\\dfrac{11}{12}\\)",
+            "\\(\\dfrac{4}{10}\\)",
+            "\\(\\dfrac{2}{5}\\)",
+            "\\(\\dfrac{1}{8}\\)"
+          ],
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-math-m1-q02",
+          "kind": "choice",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Which expression equals \\(\\sqrt{50}\\)?"
+            },
+            {
+              "type": "math-display",
+              "tex": "\\sqrt{50} = \\sqrt{25 \\cdot 2} \\qquad \\sqrt[3]{x^2 + 1}"
+            }
+          ],
+          "options": [
+            "\\(5\\sqrt{2}\\)",
+            "\\(2\\sqrt{5}\\)",
+            "\\(25\\sqrt{2}\\)",
+            "\\(\\sqrt[3]{50}\\)"
+          ],
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-math-m1-q03",
+          "kind": "choice",
+          "number": 3,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Let the matrix be"
+            },
+            {
+              "type": "math-display",
+              "tex": "A = \\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix}"
+            },
+            {
+              "type": "paragraph",
+              "text": "What is \\(\\det A\\)? The identity matrix is \\(I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\)."
+            }
+          ],
+          "options": [
+            "\\(6\\)",
+            "\\(5\\)",
+            "\\(\\begin{vmatrix} 2 & 1 \\\\ 0 & 3 \\end{vmatrix} - 1\\)",
+            "\\(0\\)"
+          ],
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-math-m1-q04",
+          "kind": "choice",
+          "number": 4,
+          "stem": [
+            {
+              "type": "math-display",
+              "tex": "\\lim_{x \\to 0} \\frac{\\sin x}{x}"
+            },
+            {
+              "type": "paragraph",
+              "text": "Evaluate the limit above. For comparison, \\(\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = e\\)."
+            }
+          ],
+          "options": [
+            "\\(0\\)",
+            "\\(1\\)",
+            "\\(\\infty\\)",
+            "The limit does not exist."
+          ],
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-math-m1-q05",
+          "kind": "choice",
+          "number": 5,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Find the sum of the series."
+            },
+            {
+              "type": "math-display",
+              "tex": "\\sum_{n=1}^{\\infty} \\frac{1}{2^n}"
+            }
+          ],
+          "options": [
+            "\\(\\dfrac{1}{2}\\)",
+            "\\(1\\)",
+            "\\(2\\)",
+            "The series diverges."
+          ],
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-math-m1-q06",
+          "kind": "choice",
+          "number": 6,
+          "stem": [
+            {
+              "type": "math-display",
+              "tex": "f(x) = \\begin{cases} x^2 & x \\ge 0 \\\\ -x & x < 0 \\end{cases}"
+            },
+            {
+              "type": "paragraph",
+              "text": "What is \\(f(-3)\\)?"
+            }
+          ],
+          "options": [
+            "\\(-3\\)",
+            "\\(3\\)",
+            "\\(9\\)",
+            "\\(-9\\)"
+          ],
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-math-m1-q07",
+          "kind": "choice",
+          "number": 7,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Evaluate \\(\\int_0^1 3x^2 \\, dx\\)."
+            },
+            {
+              "type": "math-display",
+              "tex": "\\int_{0}^{1} 3x^{2} \\, dx"
+            }
+          ],
+          "options": [
+            "\\(\\dfrac{1}{3}\\)",
+            "\\(1\\)",
+            "\\(3\\)",
+            "\\(\\dfrac{3}{2}\\)"
+          ],
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-math-m1-q08",
+          "kind": "choice",
+          "number": 8,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "The table lists values of \\(g\\)."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "\\(x\\)",
+                "\\(g(x)\\)"
+              ],
+              "rows": [
+                [
+                  "\\(0\\)",
+                  "\\(1\\)"
+                ],
+                [
+                  "\\(\\frac{1}{2}\\)",
+                  "\\(\\sqrt{2}\\)"
+                ],
+                [
+                  "\\(1\\)",
+                  "\\(2\\)"
+                ]
+              ],
+              "alt": "Values of g at x equal to 0, one half and 1"
+            },
+            {
+              "type": "math-inline",
+              "tex": "g(x) = 2^x",
+              "alt": "g of x equals 2 to the power x"
+            },
+            {
+              "type": "paragraph",
+              "text": "Which value is \\(g(2)\\)?"
+            }
+          ],
+          "options": [
+            "\\(2\\)",
+            "\\(4\\)",
+            "\\(\\sqrt{8}\\)",
+            "\\(8\\)"
+          ],
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-math-m1-q09",
+          "kind": "choice",
+          "number": 9,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "At which index \\(k\\) is the entry \\(v_k\\) of the row vector largest? On one line, the vector is \\(v = \\begin{bmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\end{bmatrix} + \\sum_{k=1}^{12} \\frac{k}{k+1} e_k\\)."
+            },
+            {
+              "type": "math-display",
+              "tex": "v = \\begin{bmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\end{bmatrix} + \\sum_{k=1}^{12} \\frac{k}{k+1} e_k"
+            }
+          ],
+          "options": [
+            "\\(1\\)",
+            "\\(6\\)",
+            "\\(12\\)",
+            "\\(v_1 = v_2 = v_3 = v_4 = v_5 = v_6 = v_7 = v_8 = v_9 = v_{10} = v_{11} = v_{12}\\)"
+          ],
+          "subject": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "minutes": 20,
+      "directions": [
+        "Show your reasoning. The fundamental relation \\[\\int_a^b f(x)\\,dx = F(b) - F(a)\\] may help."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-math-m2-q01",
+          "kind": "typed",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Explain why \\(F'(x) = f(x)\\) when \\(F(x) = \\int_0^x f(t)\\,dt\\) and \\(f\\) is continuous."
+            },
+            {
+              "type": "diagram",
+              "kind": "flow",
+              "alt": "Four steps: define F, form the difference quotient, take the limit as h approaches 0, conclude.",
+              "data": {
+                "nodes": [
+                  {
+                    "id": "define",
+                    "label": "Define \\(F\\)"
+                  },
+                  {
+                    "id": "quotient",
+                    "label": "Form \\(\\frac{F(x+h) - F(x)}{h} = \\frac{1}{h} \\int_x^{x+h} f(t)\\,dt \\in \\left[\\min_{[x, x+h]} f, \\max_{[x, x+h]} f\\right] \\text{ for } 0 < h < 1\\)"
+                  },
+                  {
+                    "id": "limit",
+                    "label": "Take \\(\\lim_{h \\to 0}\\)"
+                  },
+                  {
+                    "id": "conclude",
+                    "label": "Conclude"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "define",
+                    "to": "quotient"
+                  },
+                  {
+                    "from": "quotient",
+                    "to": "limit"
+                  },
+                  {
+                    "from": "limit",
+                    "to": "conclude"
+                  },
+                  {
+                    "from": "limit",
+                    "to": "quotient"
+                  }
+                ]
+              }
+            }
+          ],
+          "subject": "synthetic",
+          "response": "structured"
+        }
+      ]
+    }
+  ]
+}

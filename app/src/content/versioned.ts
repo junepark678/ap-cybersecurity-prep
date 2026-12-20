@@ -7,6 +7,7 @@ import {
 import type { VersionedQuestions } from './generated/versioned-questions';
 import type { VersionedManifest } from './generated/versioned-manifest';
 import { ENVELOPE_FORMAT, scriptSource, type ExamDataSource } from './loader';
+import { checkMathText, checkTex, type MathProblem } from './math';
 
 export interface VersionedProblem { code: string; path: string }
 
@@ -15,6 +16,9 @@ type Profile = VersionedManifest['profile'];
 type Item = Plan['modules'][number]['items'][number];
 type Route = Extract<Plan['slots'][number], { type: 'route' }>;
 type AssetKind = keyof VersionedManifest['asset_hashes'];
+type QuestionItem = VersionedQuestions['items'][number];
+/** A content block of a v2 stem, as the generated schema types spell it. */
+export type VersionedBlock = QuestionItem['stem'][number];
 
 function isScorable(item: Item): boolean {
   return (item.kind === 'choice' || item.kind === 'numeric') && !item.pretest;
@@ -53,6 +57,10 @@ function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
       const target = positions.get(included);
       if (!modules.has(included) || alternatives.has(included) || target === undefined || position === undefined || target >= position)
         report('module.includes', `${path}.includes`);
+    }
+    for (const [index, line] of module.directions.entries()) {
+      const problem = checkMathText(line);
+      if (problem) report(problem.code, `${path}.directions[${index}]`);
     }
     const { calculator, reference } = module.tools;
     if (!profile.policies.review.includes(module.review)) report('profile.policy', `${path}.review`);
@@ -119,6 +127,24 @@ function checkDiagrams(item: VersionedQuestions['items'][number], itemPath: stri
   return problems;
 }
 
+/** Every formula-bearing field of an item, in the compiler's order (ADR 0005 section 3). */
+function checkItemMath(item: QuestionItem, itemPath: string): VersionedProblem[] {
+  const fields: [string, MathProblem | null][] = [];
+  for (const [index, block] of item.stem.entries()) {
+    const path = `${itemPath}.stem[${index}]`;
+    if (block.type === 'paragraph') fields.push([`${path}.text`, checkMathText(block.text)]);
+    else if (block.type === 'math-inline' || block.type === 'math-display') fields.push([`${path}.tex`, checkTex(block.tex)]);
+    else if (block.type === 'table') {
+      block.columns.forEach((cell, column) => fields.push([`${path}.columns[${column}]`, checkMathText(cell)]));
+      block.rows.forEach((row, rowIndex) => row.forEach((cell, column) =>
+        fields.push([`${path}.rows[${rowIndex}][${column}]`, checkMathText(cell)])));
+    } else if (block.type === 'diagram') block.data.nodes.forEach((node, nodeIndex) =>
+      fields.push([`${path}.data.nodes[${nodeIndex}].label`, checkMathText(node.label)]));
+  }
+  (item.options ?? []).forEach((option, index) => fields.push([`${itemPath}.options[${index}]`, checkMathText(option)]));
+  return fields.flatMap(([path, problem]) => (problem ? [{ code: problem.code, path }] : []));
+}
+
 /**
  * Validate an authoring plan with the same semantic rules used for compiled metadata. `profiles` defaults to the
  * committed profiles; a development bench may pass others to check a plan against them.
@@ -137,7 +163,7 @@ export function checkVersionedPlan(value: unknown, profiles: Readonly<Record<str
     const path = `modules.${module.id}.items.${item.id}`;
     if (item.kind === 'choice' && item.options?.length !== profile.option_count)
       problems.push({ code: 'profile.option-count', path });
-    problems.push(...checkDiagrams(item, path));
+    problems.push(...checkDiagrams(item, path), ...checkItemMath(item, path));
   }
   return problems;
 }
@@ -272,7 +298,8 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
               value.items.some(item => item.kind === 'choice' && item.options?.length !== profile.option_count))
             throw new VersionedDataError('questions.mismatch', mid);
           for (const item of value.items) {
-            const [problem] = checkDiagrams(item, `modules.${mid}.items.${item.id}`);
+            const path = `modules.${mid}.items.${item.id}`;
+            const [problem] = [...checkDiagrams(item, path), ...checkItemMath(item, path)];
             if (problem) throw new VersionedDataError(problem.code, problem.path);
           }
           await verifyAsset('questions', mid, value);
@@ -289,6 +316,12 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
             const criteria = answer?.scoring?.criteria ?? [];
             if (new Set(criteria.map(criterion => criterion.id)).size !== criteria.length)
               throw new VersionedDataError('rubric.duplicate-criterion', `keys.${mid}.${item.id}`);
+            const texts: [string, string | undefined][] = [['rationale', answer?.rationale],
+              ...criteria.map(criterion => [`criteria.${criterion.id}`, criterion.text] as [string, string])];
+            for (const [field, text] of texts) {
+              const problem = text === undefined ? null : checkMathText(text);
+              if (problem) throw new VersionedDataError(problem.code, `keys.${mid}.${item.id}.${field}`);
+            }
             const key = answer?.key;
             if (isScorable(item) ? key === undefined || !validKey(item, key, profile.option_count) : key !== undefined)
               throw new VersionedDataError('keys.mismatch', item.id);

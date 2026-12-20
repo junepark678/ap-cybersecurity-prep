@@ -1,0 +1,14 @@
+{
+  "fx-math-m2-q01": {
+    "scoring": {
+      "points": 1,
+      "criteria": [
+        {
+          "id": "difference",
+          "text": "Writes \\(\\begin{align} F &= f \\end{align}\\).",
+          "points": 1
+        }
+      ]
+    }
+  }
+}

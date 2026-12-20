@@ -1,0 +1,25 @@
+{
+  "fx-math-m2-q01": {
+    "rationale": "The quotient is an average of \\(f\\) on \\([x, x + h]\\), which tends to \\(f(x)\\).",
+    "scoring": {
+      "points": 3,
+      "criteria": [
+        {
+          "id": "difference",
+          "text": "Writes \\(F(x+h) - F(x) = \\int_x^{x+h} f(t)\\,dt\\).",
+          "points": 1
+        },
+        {
+          "id": "bounds",
+          "text": "Bounds the quotient between \\(\\min f\\) and \\(\\max f\\) on \\([x, x + h]\\).",
+          "points": 1
+        },
+        {
+          "id": "limit",
+          "text": "Takes \\(h \\to 0\\) to reach \\(F'(x) = f(x)\\).",
+          "points": 1
+        }
+      ]
+    }
+  }
+}
