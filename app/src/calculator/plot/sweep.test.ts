@@ -13,7 +13,8 @@ import { graphText } from '../../text/graph';
  *
  *  1. A root is reported only where |f| is zero to within rounding and f falls to zero from both sides (a crossing, or a
  *     touch): never at a jump or a pole. Where the curve is complete (nothing unresolved, not coarse) every known root is there.
- *  2. A drawn edge that changes sign hugs the true curve, and no drawn piece spans a known pole or jump.
+ *  2. A drawn edge that changes sign hugs the true curve, no drawn piece spans a known pole or jump, and no drawn edge
+ *     spans a place the curve lists as `unresolved` (review round 4).
  *  3. A curve with a place the sampling could not settle carries `unresolved` (or is `coarse`), and its legend says so:
  *     it never states a complete list of roots or "no roots".
  *  4. Numbers in the legend are distinct when the points are.
@@ -25,6 +26,8 @@ const WIDTHS = (() => {
   return [...set].sort((a, b) => a - b);
 })();
 const HEIGHT = 400;
+/** Every integer width the review named, in steps of `step`. */
+const range = (from: number, to: number, step = 1): number[] => { const out: number[] = []; for (let value = from; value <= to; value += step) out.push(value); return out; };
 
 interface Case {
   readonly text: string;
@@ -39,6 +42,10 @@ interface Case {
   readonly steps?: number;
   /** Fewest widths worth checking `clean` at (the curve needs columns to be followed). */
   readonly cleanFrom?: number;
+  /** Widths to run, in place of the default sweep. */
+  readonly widths?: readonly number[];
+  /** Plot heights to run, in place of 400. */
+  readonly heights?: readonly number[];
 }
 
 const within = (view: Viewport, values: number[]): number[] => values.filter(value => value > view.xMin && value < view.xMax);
@@ -49,6 +56,9 @@ const multiples = (view: Viewport, step: number, offset = 0): number[] => {
 };
 const DEFAULT: Viewport = { xMin: -10, xMax: 10, yMin: -10, yMax: 10 };
 const box = (half: number, tall = 10): Viewport => ({ xMin: -half, xMax: half, yMin: -tall, yMax: tall });
+
+const EVERY_WIDTH = range(160, 1300);
+const ALIASING_WIDTHS = [...range(160, 1300, 3), 323, 646].sort((a, b) => a - b);
 
 const CASES: readonly Case[] = [
   { text: 'x^2-3', views: [DEFAULT], roots: () => [-Math.sqrt(3), Math.sqrt(3)], expect: 'clean' },
@@ -75,23 +85,31 @@ const CASES: readonly Case[] = [
   { text: 'sin(5000x)', views: [DEFAULT], expect: 'caveat' },
   { text: 'abs(x)/x', views: [DEFAULT], roots: () => [], breaks: () => [0] },
   { text: 'ln(x)', views: [DEFAULT], roots: () => [1] },
-  { text: '100000*(x-0.137)+1e-6/(x-0.137)', views: [DEFAULT], roots: () => [], breaks: () => [0.137] }
+  { text: '100000*(x-0.137)+1e-6/(x-0.137)', views: [DEFAULT], roots: () => [], breaks: () => [0.137] },
+  // Round 4: the fast oscillations next to an undefined point, at every width and three heights (J-EDGE).
+  { text: 'sin(1/x)', views: [DEFAULT], expect: 'caveat', widths: EVERY_WIDTH, heights: [240, 400, 452] },
+  // Aliasing: a function that is far too fine for the columns must never pass as settled because its samples line up (J-EDGE).
+  { text: 'tan(x)', views: [box(1e8)], expect: 'caveat', widths: ALIASING_WIDTHS, heights: [401, 472] },
+  // Negative controls: curves that are what they look like get no caveat (J-EDGE must not cry wolf).
+  ...['ln(x)', 'sqrt(x)', '1/x', 'sqrt(4-x^2)', 'sin(x)/x', 'asin(x)', 'x^x', '1/(x^2-2)'].map((text): Case => ({
+    text, views: [DEFAULT], expect: 'clean', widths: range(160, 1300, 3), heights: [400], cleanFrom: 160
+  }))
 ];
 
 interface Result { readonly curve: Curve; readonly valueAt: (x: number) => number | undefined; readonly dx: number; readonly scale: number }
 
-function sample(text: string, view: Viewport, columns: number, steps?: number): Result {
+function sample(text: string, view: Viewport, columns: number, steps?: number, height = HEIGHT): Result {
   const fn = compileFunction({ id: 'f', text }, 0, 'radians');
   if (!fn.ok) throw new Error(`cannot compile ${text}`);
-  const curve = finish(sampleFunction(fn, { view, columns, height: HEIGHT }, steps === undefined ? undefined : { remaining: steps }));
+  const curve = finish(sampleFunction(fn, { view, columns, height }, steps === undefined ? undefined : { remaining: steps }));
   const valueAt = (x: number): number | undefined => { const value = fn.valueAt(x); return typeof value === 'number' ? value : undefined; };
-  return { curve, valueAt, dx: (view.xMax - view.xMin) / columns, scale: HEIGHT / (view.yMax - view.yMin) };
+  return { curve, valueAt, dx: (view.xMax - view.xMin) / columns, scale: height / (view.yMax - view.yMin) };
 }
 
-function check(item: Case, view: Viewport, columns: number): string[] {
-  const { curve, valueAt, dx, scale } = sample(item.text, view, columns, item.steps);
+function check(item: Case, view: Viewport, columns: number, height = HEIGHT): string[] {
+  const { curve, valueAt, dx, scale } = sample(item.text, view, columns, item.steps, height);
   const problems: string[] = [];
-  const at = `${item.text} on x [${view.xMin}, ${view.xMax}] y [${view.yMin}, ${view.yMax}], ${columns} columns${item.steps ? `, ${item.steps} steps` : ''}`;
+  const at = `${item.text} on x [${view.xMin}, ${view.xMax}] y [${view.yMin}, ${view.yMax}], ${columns}x${height}${item.steps ? `, ${item.steps} steps` : ''}`;
   const fail = (message: string): void => { problems.push(`${at}: ${message}`); };
   if (curve.failure) return item.steps ? problems : [`${at}: failed ${curve.failure.message}`];
 
@@ -105,7 +123,9 @@ function check(item: Case, view: Viewport, columns: number): string[] {
     const small = (value: number | undefined): boolean => value !== undefined && Math.abs(value) * scale <= 0.05;
     const mirrored = left !== undefined && right !== undefined && (left < 0) !== (right < 0)
       && Math.abs(left) <= 4 * Math.abs(right) && Math.abs(right) <= 4 * Math.abs(left);
-    if (!((small(left) && small(right)) || mirrored)) fail(`root ${root} is a jump or a pole: f(${root - e}) = ${left}, f(${root + e}) = ${right}`);
+    // A root at the edge of the domain (sqrt(x) at 0) has no value on one side: the other side must fall to it.
+    const edge = (left === undefined) !== (right === undefined) && small(left ?? right);
+    if (!((small(left) && small(right)) || mirrored || edge)) fail(`root ${root} is a jump or a pole: f(${root - e}) = ${left}, f(${root + e}) = ${right}`);
   }
   const complete = !curve.coarse && curve.unresolved.length === 0 && !curve.rootsLimited;
   if (item.roots && complete) {
@@ -124,6 +144,9 @@ function check(item: Case, view: Viewport, columns: number): string[] {
       for (const pole of item.breaks?.(view) ?? []) {
         const visible = Math.min(y0, y1) <= view.yMax && Math.max(y0, y1) >= view.yMin;
         if (visible && x0 + dx * 1e-6 < pole && pole < x1 - dx * 1e-6) fail(`the edge ${x0}..${x1} (${y0} to ${y1}) spans the break at ${pole}`);
+      }
+      for (const place of curve.unresolved) {
+        if (x0 + dx * 1e-6 < place && place < x1 - dx * 1e-6) fail(`the edge ${x0}..${x1} (${y0} to ${y1}) spans the unresolved place ${place}`);
       }
       if (curve.coarse || curve.unresolved.length > 0 || !(y0 !== 0 && y1 !== 0 && (y0 < 0) !== (y1 < 0))) continue;
       for (let k = 1; k < 16; k += 1) {
@@ -158,13 +181,97 @@ describe('plots over many widths and views keep their promises', () => {
   for (const item of CASES) {
     it(`${item.text}${item.steps ? ` with ${item.steps} steps` : ''} over ${item.views.map(view => `x [${view.xMin}, ${view.xMax}]`).join(' and ')}`, () => {
       const problems: string[] = [];
-      for (const view of item.views) for (const columns of WIDTHS) problems.push(...check(item, view, columns));
+      for (const view of item.views) for (const height of item.heights ?? [HEIGHT]) for (const columns of item.widths ?? WIDTHS) problems.push(...check(item, view, columns, height));
       expect(problems.slice(0, 12)).toEqual([]);
-    }, 120_000);
+    }, 300_000);
   }
 
   it('covers the widths the review named', () => {
     for (const width of [160, 288, 320, 601, 800, 825, 850, 1000, 1045, 1141, 1203]) expect(WIDTHS).toContain(width);
     expect(WIDTHS.length).toBeGreaterThan(30);
+  });
+});
+
+describe('exact repros of round 4', () => {
+  const tall = (half: number): Viewport => ({ xMin: -10, xMax: 10, yMin: -half, yMax: half });
+  const mapped = (text: string, view: Viewport, columns: number, height: number, steps?: number): Result => sample(text, view, columns, steps, height);
+
+  it('floor(x)-1e-7 on y of +-1e6 has no root: its jump from -1e-7 to 1 is a break (J-STEP)', () => {
+    const { curve } = mapped('floor(x)-1e-7', tall(1e6), 800, 472);
+    expect(curve.roots).toEqual([]);
+  });
+
+  it('floor(x)/1000-0.0005 on y of +-1000 has no root: a jump that changes sign is a break (J-STEP)', () => {
+    const { curve } = mapped('floor(x)/1000-0.0005', tall(1000), 800, 472);
+    expect(curve.roots).toEqual([]);
+  });
+
+  it('(x-1)^2+0.0001 on y of +-1e9 has no root and no touching root: it never reaches zero (J-TOUCH)', () => {
+    for (const columns of [160, 288, 320, 601, 800, 825, 850, 1000, 1045, 1141, 1203]) {
+      const { curve } = mapped('(x-1)^2+0.0001', tall(1e9), columns, 472);
+      expect(curve.roots, `${columns} columns`).toEqual([]);
+      expect(curve.zeroSpans, `${columns} columns`).toEqual([]);
+    }
+  });
+
+  it('1e8*(x-1e-11) keeps its root near 1e-11, and does not snap it to 0, where f is -0.001 (J-SNAP)', () => {
+    for (const columns of [160, 601, 800, 1203]) {
+      const { curve, valueAt, scale } = mapped('1e8*(x-1e-11)', DEFAULT, columns, 400);
+      expect(curve.roots, `${columns} columns`).toHaveLength(1);
+      const root = curve.roots[0]!;
+      expect(root, `${columns} columns`).not.toBe(0);
+      expect(Math.abs(valueAt(root)!) * scale, `${columns} columns`).toBeLessThanOrEqual(1e-3);
+      expect(Math.abs(root - 1e-11)).toBeLessThan(1e-12);
+    }
+  });
+
+  it('1-cos(x) touches zero exactly at 0 and +-2pi, at every width from 160 to 1300, with no noise like -1.86e-9 (J-SNAP)', () => {
+    const problems: string[] = [];
+    for (const columns of EVERY_WIDTH) {
+      const { curve, dx } = mapped('1-cos(x)', DEFAULT, columns, 400);
+      const wanted = [-2 * Math.PI, 0, 2 * Math.PI];
+      if (curve.roots.length !== 3 || !curve.roots.every((root, index) => (index === 1 ? root === 0 : Math.abs(root - wanted[index]!) <= Math.max(dx / 4, 1e-6)))) problems.push(`${columns}: ${curve.roots}`);
+    }
+    expect(problems.slice(0, 12)).toEqual([]);
+  });
+
+  it('tan(x) at 601 columns still reads its root at 0 exactly, and floor(x) still reads a zero stretch from 0 to 1 (J-SNAP)', () => {
+    expect(mapped('tan(x)', DEFAULT, 601, 400).curve.roots).toContain(0);
+    const { curve } = mapped('floor(x)', DEFAULT, 1203, 400);
+    expect(curve.zeroSpans).toHaveLength(1);
+    expect(curve.zeroSpans[0]![0]).toBe(0);
+    expect(curve.zeroSpans[0]![1]).toBeGreaterThan(0.9);
+  });
+
+  it('(x-1)^2, x^2-2x+1, x^2, (x-pi)^2, (x-0.3)^2, -(x-2)^2 and (x-1)^4 keep their touching root at every named width (J-TOUCH)', () => {
+    const problems: string[] = [];
+    for (const [text, root] of [['(x-1)^2', 1], ['x^2-2x+1', 1], ['x^2', 0], ['(x-pi)^2', Math.PI], ['(x-0.3)^2', 0.3], ['-(x-2)^2', 2], ['(x-1)^4', 1]] as const) {
+      for (const columns of [160, 288, 320, 601, 800, 825, 850, 1000, 1045, 1141, 1203]) {
+        const { curve, dx } = mapped(text, DEFAULT, columns, 400);
+        if (curve.roots.length !== 1 || Math.abs(curve.roots[0]! - root) > Math.max(dx / 4, 1e-6)) problems.push(`${text} at ${columns}: ${curve.roots}`);
+      }
+    }
+    expect(problems.slice(0, 12)).toEqual([]);
+  });
+
+  it('sin(40x) with 40,000 steps draws no edge across a place it lists as unresolved (J-STARVE)', () => {
+    const { curve } = mapped('sin(40x)', DEFAULT, 800, 500, 40_000);
+    expect(curve.coarse).toBe(false);
+    expect(curve.unresolved.length).toBeGreaterThan(0);
+    const spans: string[] = [];
+    for (const segment of curve.segments) for (let at = 2; at < segment.length; at += 2) {
+      for (const place of curve.unresolved) if (segment[at - 2]! < place && place < segment[at]!) spans.push(`${segment[at - 2]}..${segment[at]} spans ${place}`);
+    }
+    expect(spans.slice(0, 8)).toEqual([]);
+  });
+
+  it('floor(3x) with 8,000 steps draws no edge across an integer jump (J-STARVE)', () => {
+    const { curve } = mapped('floor(3x)', DEFAULT, 800, 400, 8_000);
+    const bridges: string[] = [];
+    for (const segment of curve.segments) for (let at = 2; at < segment.length; at += 2) {
+      const x0 = segment[at - 2]!, x1 = segment[at]!;
+      for (const jump of multiples(DEFAULT, 1 / 3)) if (x0 + 1e-9 < jump && jump < x1 - 1e-9) bridges.push(`${x0}..${x1} bridges ${jump}`);
+    }
+    expect(bridges.slice(0, 8)).toEqual([]);
   });
 });
