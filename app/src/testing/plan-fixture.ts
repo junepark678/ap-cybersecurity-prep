@@ -1,0 +1,50 @@
+import { readFileSync } from 'node:fs';
+import { expect, vi } from 'vitest';
+import { createPlanSession, type PlanOptions, type RouteCheckpointPort } from '../engine/plan-session';
+import type { OpenVersionedExam } from '../engine/plan';
+
+export function readRepoJson(path: string) {
+  return JSON.parse(readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8'));
+}
+
+export function planFixture(
+  form = 'fx-paper4',
+  options: Partial<PlanOptions> = {},
+  port?: RouteCheckpointPort,
+  calculator?: Parameters<typeof createPlanSession>[0]['calculator']
+) {
+  const data = readRepoJson(`exams/fixtures/${form}/plan.json`);
+  let now = 0;
+  const routes = new Map<string, unknown>();
+  const backing: RouteCheckpointPort = port ?? {
+    read: key => routes.get(JSON.stringify(key)) ?? null,
+    write(key, expected, next) {
+      if (JSON.stringify(backing.read(key)) !== JSON.stringify(expected)) throw new Error('Checkpoint changed');
+      routes.set(JSON.stringify(key), structuredClone(next));
+    }
+  };
+  const checkpoint: RouteCheckpointPort = { read: vi.fn(backing.read), write: vi.fn(backing.write) };
+  const exam: OpenVersionedExam = {
+    manifest: { plan: data, plan_hash: form, profile: { option_count: 4 } } as OpenVersionedExam['manifest'],
+    questions: vi.fn(async mid => ({ items: data.modules.find((module: { id: string }) => module.id === mid).items })),
+    answers: vi.fn(async mid => ({ items: readRepoJson(`exams/fixtures/${form}/keys/${mid}.json`) })),
+    routeKeys: vi.fn(async mid => ({
+      rule: { kind: 'min-correct', v: 1, threshold: 2 } as const,
+      keys: Object.fromEntries(Object.entries(readRepoJson(`exams/fixtures/${form}/keys/${mid}.json`) as Record<string, { key?: string }>)
+        .filter(([, answer]) => answer.key).map(([id, answer]) => [id, answer.key!]))
+    }))
+  };
+  const start = (id = 'first') => createPlanSession({
+    exam, id, clock: { now: () => now }, checkpoint,
+    calculator,
+    options: { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'runs', ...options }
+  });
+  return { exam, start, checkpoint, setTime: (value: number) => { now = value; } };
+}
+
+type Session = ReturnType<typeof createPlanSession>;
+
+export async function finishPart(session: Session) {
+  expect(await session.dispatch({ type: 'review' })).toBe(true);
+  expect(await session.dispatch({ type: 'finish', confirmed: true })).toBe(true);
+}

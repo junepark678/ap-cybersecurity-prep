@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
+import { build } from 'esbuild';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { appRoot } from './support/paths';
@@ -21,7 +22,7 @@ test.beforeAll(async () => {
   }
 });
 
-async function open(page: Page, appUrl: string) {
+async function routePlans(page: Page) {
   const requests: string[] = [];
   await page.route('**/exams/catalog.js', route => route.fulfill({
     contentType: 'application/javascript',
@@ -32,12 +33,17 @@ async function open(page: Page, appUrl: string) {
     requests.push(path);
     return route.fulfill({ contentType: 'application/javascript', path: join(fixtures, path) });
   });
+  return requests;
+}
+
+async function open(page: Page, appUrl: string) {
+  const requests = await routePlans(page);
   await page.goto(appUrl);
   await page.getByLabel('Timing').selectOption('untimed');
   return requests;
 }
 
-test('BC timed fixture keeps calculator access on the active part and preserves attempts', async ({ page, appUrl }) => {
+test('BC fixture preserves independent attempts', async ({ page, appUrl }) => {
   await open(page, appUrl);
   const launch = page.getByRole('button', { name: 'Start Synthetic Four Part Timing Plan' });
   await launch.press('Enter');
@@ -53,6 +59,71 @@ test('BC timed fixture keeps calculator access on the active part and preserves 
   await page.getByRole('button', { name: 'Resume Synthetic Four Part Timing Plan (1)', exact: true }).press('Enter');
   await expect(response).toBeChecked();
 });
+
+for (const scale of [1, 2]) {
+  test.describe(`BC timed sitting at ${scale * 100}% effective zoom`, () => {
+    test.use({ viewport: { width: 320, height: 420 }, deviceScaleFactor: scale });
+
+    test('walks four timed parts with part-local tools and a read-only include', async ({ page, appUrl }) => {
+      const { outputFiles: [script] } = await build({
+        entryPoints: [join(appRoot, 'e2e', 'support', 'bc-tool-policy.tsx')],
+        bundle: true, write: false, loader: { '.css': 'empty' }
+      });
+      await routePlans(page);
+      await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: script.text }));
+      await page.clock.install();
+      await page.goto(appUrl);
+
+      const calculator = page.getByLabel('Calculator policy');
+      const reference = page.getByLabel('Reference policy');
+      const timer = page.getByRole('timer', { name: 'Time remaining' });
+      const paper = page.getByRole('checkbox', { name: 'I completed this question on paper' });
+      async function assertTools(graphing: boolean) {
+        if (graphing) await expect(calculator).toHaveText('graphing / clear');
+        else await expect(calculator).toHaveCount(0);
+        await expect(reference).toHaveCount(0);
+      }
+
+      const parts = [
+        { minutes: 62, count: 29, graphing: false },
+        { minutes: 38, count: 13, graphing: true },
+        { minutes: 30, count: 2, graphing: true },
+        { minutes: 60, count: 4, graphing: false }
+      ];
+      for (const [index, { minutes, count, graphing }] of parts.entries()) {
+        await expect(page.getByRole('heading', { name: `Part ${index + 1}`, exact: true })).toBeFocused();
+        await assertTools(false);
+        await startPart(page);
+        await expect(timer).toContainText(`${minutes}:00`);
+        await assertTools(graphing);
+        if (index === 2) await paper.check();
+        if (index === 3) {
+          const next = page.getByRole('button', { name: 'Next', exact: true });
+          for (let question = 0; question < count; question++) await next.press('Enter');
+          await expect(page.getByText('Earlier prompt · read only')).toBeVisible();
+          await expect(paper).toBeChecked();
+          await expect(paper).toBeDisabled();
+          await assertTools(false);
+        }
+        await page.getByRole('button', { name: 'Review', exact: true }).press('Enter');
+        await expect(page.getByRole('listitem')).toHaveCount(count);
+        await expect(page.getByRole('button', { name: new RegExp(`^Part ${index + 1}, Question `) })).toHaveCount(count);
+        await assertTools(graphing);
+        expect(await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth, devicePixelRatio]))
+          .toEqual([320, 320, scale]);
+        await page.clock.fastForward(minutes * 60_000);
+        if (index === 1) {
+          await expect(page.getByRole('heading', { name: 'Take a short break.' })).toBeFocused();
+          await expect(timer).toContainText('10:00');
+          await assertTools(false);
+          await page.getByRole('button', { name: 'Skip Break' }).press('Enter');
+        }
+      }
+      await expect(page.getByRole('heading', { name: 'Practice exam complete' })).toBeFocused();
+      await assertTools(false);
+    });
+  });
+}
 
 async function finish(page: Page) {
   await page.getByRole('button', { name: 'Review', exact: true }).press('Enter');

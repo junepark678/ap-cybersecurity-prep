@@ -8,16 +8,13 @@
   "scoring": "weighted-rubric",
   "policies": {
     "review": [
-      "none",
-      "module",
-      "all"
+      "module"
     ],
     "calculator": [
       "off",
       "graphing"
     ],
     "onEnter": [
-      "keep",
       "clear"
     ],
     "reference": [

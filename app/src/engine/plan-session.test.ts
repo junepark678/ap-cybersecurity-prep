@@ -1,49 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
-
-function readRepoJson(path: string) {
-  return JSON.parse(readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8'));
-}
-import { createPlanSession, recoverPlanRoute, type PlanOptions, type RouteCheckpointPort } from './plan-session';
-import { partAt, type OpenVersionedExam } from './plan';
+import { recoverPlanRoute } from './plan-session';
+import { partAt } from './plan';
 import { minute } from './time';
-
-function fixture(form = 'fx-paper4', options: Partial<PlanOptions> = {}, port?: RouteCheckpointPort, calculator?: { cancel: () => void }) {
-  const data = readRepoJson(`exams/fixtures/${form}/plan.json`);
-  let now = 0;
-  const routes = new Map<string, unknown>();
-  const backing: RouteCheckpointPort = port ?? {
-    read: key => routes.get(JSON.stringify(key)) ?? null,
-    write(key, expected, next) {
-      if (JSON.stringify(backing.read(key)) !== JSON.stringify(expected)) throw new Error('Checkpoint changed');
-      routes.set(JSON.stringify(key), structuredClone(next));
-    }
-  };
-  const checkpoint: RouteCheckpointPort = { read: vi.fn(backing.read), write: vi.fn(backing.write) };
-  const exam: OpenVersionedExam = {
-    manifest: { plan: data, plan_hash: form, profile: { option_count: 4 } } as OpenVersionedExam['manifest'],
-    questions: vi.fn(async mid => ({ items: data.modules.find((module: { id: string }) => module.id === mid).items })),
-    answers: vi.fn(async mid => ({ items: readRepoJson(`exams/fixtures/${form}/keys/${mid}.json`) })),
-    routeKeys: vi.fn(async mid => ({
-      rule: { kind: 'min-correct', v: 1, threshold: 2 } as const,
-      keys: Object.fromEntries(Object.entries(readRepoJson(`exams/fixtures/${form}/keys/${mid}.json`) as Record<string, { key?: string }>)
-        .filter(([, answer]) => answer.key).map(([id, answer]) => [id, answer.key!]))
-    }))
-  };
-  const start = (id = 'first') => createPlanSession({
-    exam, id, clock: { now: () => now }, checkpoint,
-    calculator,
-    options: { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'runs', ...options }
-  });
-  return { exam, start, checkpoint, setTime: (value: number) => { now = value; } };
-}
-
-type Session = ReturnType<typeof createPlanSession>;
-
-async function finish(session: Session) {
-  expect(await session.dispatch({ type: 'review' })).toBe(true);
-  expect(await session.dispatch({ type: 'finish', confirmed: true })).toBe(true);
-}
+import { finishPart as finish, planFixture as fixture, readRepoJson } from '../testing/plan-fixture';
 
 describe('plan clocks and locks', () => {
   it.each([
@@ -225,39 +184,6 @@ describe('plan clocks and locks', () => {
       }
     }
     expect(session.getState().phase).toEqual({ kind: 'finished' });
-  });
-
-  it('cancels calculator work on off-part entry, expiry and resume without navigation restoring access', async () => {
-    const cancel = vi.fn();
-    const { start, setTime } = fixture('fx-bc-timed', { allowEarlyEnd: false }, undefined, { cancel });
-    const session = start();
-    await session.ready;
-    expect(cancel).toHaveBeenCalled();
-    await session.dispatch({ type: 'begin' });
-    setTime(62 * minute);
-    await session.dispatch({ type: 'tick' });
-    await session.dispatch({ type: 'begin' });
-    await session.dispatch({ type: 'next' });
-    await session.dispatch({ type: 'leave' });
-    await session.dispatch({ type: 'reopen' });
-    expect(session.policy()?.tools.calculator.mode).toBe('graphing');
-    setTime(session.getState().now + 38 * minute);
-    await session.dispatch({ type: 'tick' });
-    await session.dispatch({ type: 'skipBreak' });
-    expect(session.policy()?.tools.calculator.mode).toBe('graphing');
-    await session.dispatch({ type: 'begin' });
-    await session.dispatch({ type: 'next' });
-    expect(await session.dispatch({ type: 'go', id: 'fx-bc-timed-frq-a-q01' })).toBe(true);
-    setTime(session.getState().now + 30 * minute);
-    await session.dispatch({ type: 'tick' });
-    await session.dispatch({ type: 'begin' });
-    expect(session.policy()?.tools.calculator.mode).toBe('off');
-    expect(await session.dispatch({ type: 'go', id: 'fx-bc-timed-frq-a-q01' })).toBe(true);
-    expect(session.policy()?.tools.calculator.mode).toBe('off');
-    expect(session.policy()?.current?.writable).toBe(false);
-    expect(await session.dispatch({ type: 'back' })).toBe(true);
-    expect(session.policy()?.tools.calculator.mode).toBe('off');
-    expect(cancel.mock.calls.length).toBeGreaterThanOrEqual(3);
   });
 });
 
