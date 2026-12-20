@@ -463,14 +463,20 @@ real calendar day written `YYYY-MM-DD`, and the reviewer and report are held to 
 (one line, no control character, no outer space; a `.md` path), a rule `check` applies to every
 round of the three evidence files; a line or paragraph separator (U+2028, U+2029) is not allowed in
 a one-line field. A batch is all five or none, and `tools/apcy/sat_freeze.py` is built for that:
-an exclusive, non-blocking `flock` on `DIR/.freeze.lock` (opened `O_NOFOLLOW`, never deleted, and
-ignored by git) is held from the first read to the last cleanup, and a second freeze **fails at
-once** with a diagnostic and writes nothing, rather than waiting; each destination is inspected with
-`lstat` (a symbolic link or a non-file is refused) and read once under the lock, and those bytes are
-both the basis of the plan and the rollback copy; each text is reloaded and compared with the
-validated record; the files are staged with `mkstemp` in their own directory (so a stale file or
-link of any name is never followed), recorded as owned before they are written, compared with the
-snapshots once more, and then moved into place. A failure restores the earlier files from the
+`DIR` itself must not be a symbolic link (it is refused, not resolved) and is opened once as a
+directory handle; every later step is relative to that handle, so nothing can redirect a path
+component. An exclusive, non-blocking `flock` on `DIR/.freeze.lock` (opened `O_NOFOLLOW`, never
+deleted, and ignored by git) is held from the first read to the last cleanup, and a second freeze
+**fails at once** with a diagnostic and writes nothing, rather than waiting. Each form directory is
+opened by handle without following a link (a symbolic link, a non-directory or an unreadable
+directory is refused), and the review directory, the five form directories and the existing
+destination files must have distinct `(st_dev, st_ino)` identities, which also catches hard-linked
+and bind-mounted aliases. Each destination is read once under the lock, and those bytes are both
+the basis of the plan and the rollback copy; each text is reloaded and compared with the validated
+record. The files are staged in their own directory with exclusive creation and a random name (so a
+stale file or link of any name is never followed), recorded as owned before they are written;
+immediately before the first replacement each directory is looked up again and must still be the
+handle held, and each destination must still hold its snapshot; then they are moved into place. A failure restores the earlier files from the
 snapshots and removes only what this run created, and every filesystem error, a failed cleanup
 included, is a diagnostic with a non-zero exit, never a traceback.
 

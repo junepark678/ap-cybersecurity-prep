@@ -325,11 +325,15 @@ is carried unchanged into the new round (a closed one is not). Dates must be rea
 full, not only by the schema pattern (no control or format character, and no U+2028 or U+2029, in a
 one-line field).
 
-The writer (`tools/apcy/sat_freeze.py`) takes one exclusive, non-blocking lock on
-`reviews/sat/.freeze.lock` for the whole operation. A second freeze does not wait: it fails at once
+The writer (`tools/apcy/sat_freeze.py`) opens the review directory once (a symbolic link in its
+place is refused) and does every later step relative to that handle. Each form directory is opened
+the same way, a link or non-directory is refused, and the review directory, the five form
+directories and any existing destination files must be five distinct `(st_dev, st_ino)` identities,
+so aliased directories or hard-linked files cannot publish fewer distinct files than they report.
+It takes one exclusive, non-blocking lock on `reviews/sat/.freeze.lock` for the whole operation. A second freeze does not wait: it fails at once
 and writes nothing, so two runs can never interleave their replacements and leave four of five
 files. Under the lock each destination is read once; that snapshot is both the basis of the plan and
-the rollback copy. The files are staged with `mkstemp` beside their destination, so a stale file
+the rollback copy. The files are staged beside their destination with exclusive creation and a random name, so a stale file
 or symbolic link is never followed, and only files this run created are ever moved or deleted. A
 failed replacement restores from the snapshots, and a cleanup failure is reported, not raised. The
 lock file is never deleted and is ignored by git.

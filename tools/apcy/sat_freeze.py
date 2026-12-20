@@ -1,35 +1,45 @@
-"""The writer behind ``apcy blueprint sat freeze``: one lock, owned staging files, snapshots.
+"""The writer behind ``apcy blueprint sat freeze``: one lock, directory handles, owned staging.
 
 A freeze writes the five ``reviews/sat/sat-N/blueprint.yaml`` files as one batch: all five or none.
 The design, in the order it runs:
 
-1. **One lock for the whole operation.** An exclusive, non-blocking ``flock`` on
-   ``<reviews>/.freeze.lock`` (opened with ``O_CREAT | O_NOFOLLOW``) is held from the first read
-   to the last cleanup and released in ``finally``. A second freeze does not wait: it fails at once
-   with a diagnostic and writes nothing, so two runs can never interleave their replacements. The
-   lock file is never deleted (removing it would let a waiter and a newcomer lock different inodes).
-2. **Snapshots.** Under the lock every destination is inspected (``lstat``, so a symbolic link is
-   refused) and its bytes are read once. The plan is made from those bytes, and the same bytes are
-   the rollback copy.
-3. **Owned, exclusively created staging files.** Each text is staged with ``tempfile.mkstemp`` in
-   the destination's directory, so a stale file or symbolic link of any name is never opened or
-   followed. The path is recorded as owned before anything is written to it, and only owned
-   files are ever moved or deleted.
-4. **Replacement and rollback.** Before the first replacement every destination is compared with
-   its snapshot again. A failure while replacing restores the earlier files from the snapshots
-   (through owned staging files) and removes only the destinations this call created.
-5. **Cleanup and the exception boundary.** Owned files are removed one by one; each failure is
-   reported, never raised. Every filesystem error, inspection of a parent directory included, ends
-   in a diagnostic and a non-zero exit, never a traceback.
+1. **The review root is opened once, without following a link.** ``--reviews`` itself must not be a
+   symbolic link (it is refused, not resolved; the directories *above* it are the caller's own
+   path and are not examined). It is opened ``O_DIRECTORY | O_NOFOLLOW`` and every later step is
+   relative to that handle (``dir_fd=``), so nothing can redirect a path component afterwards.
+2. **One lock for the whole operation.** An exclusive, non-blocking ``flock`` on ``.freeze.lock``
+   in the root (``O_CREAT | O_NOFOLLOW``) is held from the first read to the last cleanup and
+   released in ``finally``. A second freeze does not wait: it fails at once with a diagnostic and
+   writes nothing. The lock file is never deleted (removing it would let a waiter and a newcomer
+   lock different inodes).
+3. **Every form directory is opened by handle, without following a link,** before anything is read
+   or staged. A symbolic link, a non-directory or an unreadable directory is refused. The root, the
+   five directories and the existing destination files must have five distinct
+   ``(st_dev, st_ino)`` identities, which catches hard-linked or bind-mounted aliases that a link
+   check cannot see.
+4. **Snapshots.** Each destination is read once under the lock, through its directory handle. The
+   plan is made from those bytes, and the same bytes are the rollback copy.
+5. **Owned, exclusively created staging files** (``O_CREAT | O_EXCL | O_NOFOLLOW`` in the
+   destination directory, with a random name), so a stale file or link of any name is never opened.
+   The name is recorded as owned before anything is written, and only owned files are ever moved or
+   deleted.
+6. **Replacement and rollback.** Immediately before the first replacement every directory is
+   looked up again by name and must still be the handle held (same identity, not a link), and every
+   destination must still hold its snapshot. A failure while replacing restores the earlier files
+   from the snapshots and removes only what this call created.
+7. **Cleanup and the exception boundary.** Owned files are removed one by one; each failure is
+   reported, never raised. Every filesystem error ends in a diagnostic and a non-zero exit, never a
+   traceback.
 """
 
 from __future__ import annotations
 
 import contextlib
+import errno
 import fcntl
 import os
+import secrets
 import stat
-import tempfile
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -40,10 +50,18 @@ from apcy.sat_evidence import ABSENT, append_freeze, check_evidence, dump_eviden
 from apcy.yamlio import LoadError, load_yaml, load_yaml_text
 
 LOCK_NAME = ".freeze.lock"
+FILE = "blueprint.yaml"
+DIRECTORY = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+FORMS = [f"sat-{number}" for number in range(1, K.FORMS + 1)]
 
 
 class FreezeError(Exception):
     """A freeze that must stop with this diagnostic (and, if it printed any, wrote nothing)."""
+
+
+def identity(info: os.stat_result) -> tuple[int, int]:
+    """What a file or directory *is*, whatever name reached it."""
+    return (info.st_dev, info.st_ino)
 
 
 @dataclass
@@ -56,69 +74,176 @@ class Snapshot:
 
 @dataclass
 class Plan:
-    texts: dict[Path, str] = field(default_factory=dict)
-    prior: dict[Path, Snapshot] = field(default_factory=dict)
+    texts: dict[str, str] = field(default_factory=dict)
+    prior: dict[str, Snapshot] = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
 
 
+class Session:
+    """The locked review root: its handle, the lock, and the form directories opened so far."""
+
+    def __init__(self, reviews: Path, root: int) -> None:
+        self.reviews = reviews
+        self.root = root
+        self.forms: dict[str, int] = {}
+
+    def where(self, name: str) -> str:
+        return str(self.reviews / name / FILE)
+
+    def close(self) -> None:
+        for descriptor in [*self.forms.values(), self.root]:
+            with contextlib.suppress(OSError):
+                os.close(descriptor)
+        self.forms.clear()
+
+
 @contextlib.contextmanager
-def freeze_lock(reviews: Path) -> Iterator[None]:
-    """Hold the exclusive lock of `reviews` or raise ``FreezeError`` at once."""
+def freeze_session(reviews: Path) -> Iterator[Session]:
+    """Open `reviews` without following a link and hold its exclusive lock, or raise at once."""
     try:
         reviews.mkdir(parents=True, exist_ok=True)
-        descriptor = os.open(
-            reviews / LOCK_NAME,
-            os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC,
-            0o644,
-        )
+        root = os.open(reviews, DIRECTORY)
     except OSError as error:
-        raise FreezeError(f"cannot open the lock {reviews / LOCK_NAME}: {error}") from error
+        raise FreezeError(
+            f"cannot open the review directory {reviews}: {error.strerror} "
+            "(a symbolic link in its place is refused)"
+        ) from error
+    session = Session(reviews, root)
     try:
         try:
-            fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock = os.open(
+                LOCK_NAME,
+                os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC,
+                0o644,
+                dir_fd=root,
+            )
         except OSError as error:
             raise FreezeError(
-                f"another freeze holds {reviews / LOCK_NAME} ({error.strerror}); "
-                "wait for it to finish and run this one again; nothing was written"
+                f"cannot open the lock {reviews / LOCK_NAME}: {error.strerror}"
             ) from error
-        yield
+        try:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError as error:
+                raise FreezeError(
+                    f"another freeze holds {reviews / LOCK_NAME} ({error.strerror}); "
+                    "wait for it to finish and run this one again; nothing was written"
+                ) from error
+            yield session
+        finally:
+            os.close(lock)  # closing the descriptor releases the lock
     finally:
-        os.close(descriptor)  # closing the descriptor releases the lock
+        session.close()
 
 
-def inspect(path: Path) -> Snapshot:
-    """The state of one destination; ``FreezeError`` if a file cannot be replaced there."""
+def open_form(session: Session, name: str) -> int | None:
+    """The handle of one form directory, opened without following a link; None if absent."""
+    where = session.reviews / name
     try:
-        info = path.lstat()
+        descriptor = os.open(name, DIRECTORY, dir_fd=session.root)
     except FileNotFoundError:
-        return Snapshot(None, None)
-    except NotADirectoryError as error:
-        raise FreezeError(f"{path}: a parent is not a directory") from error
+        return None
+    except OSError as error:
+        if error.errno in (errno.ELOOP, errno.ENOTDIR):
+            try:
+                kind = os.stat(name, dir_fd=session.root, follow_symlinks=False).st_mode
+            except OSError:
+                kind = 0
+            raise FreezeError(
+                f"{where}: is a symbolic link"
+                if stat.S_ISLNK(kind)
+                else f"{where}: is not a directory"
+            ) from error
+        raise FreezeError(f"{where}: {error.strerror}") from error
+    session.forms[name] = descriptor
+    return descriptor
+
+
+def stat_file(session: Session, name: str) -> os.stat_result | None:
+    """The state of one destination file, without following a link; None if absent."""
+    descriptor = session.forms.get(name)
+    if descriptor is None:
+        return None
+    try:
+        info = os.stat(FILE, dir_fd=descriptor, follow_symlinks=False)
+    except FileNotFoundError:
+        return None
     if stat.S_ISLNK(info.st_mode):
-        raise FreezeError(f"{path}: is a symbolic link")
+        raise FreezeError(f"{session.where(name)}: is a symbolic link")
     if not stat.S_ISREG(info.st_mode):
-        raise FreezeError(f"{path}: exists and is not a file")
-    return Snapshot(path.read_bytes(), stat.S_IMODE(info.st_mode))
+        raise FreezeError(f"{session.where(name)}: exists and is not a file")
+    return info
 
 
-def plan_freeze(root: Path, reviews: Path, date: str, reviewer_model: str, report: str) -> Plan:
-    """The complete text of every freeze file, or every reason it cannot be made. Writes nothing."""
+def read_file(session: Session, name: str) -> bytes:
+    descriptor = os.open(
+        FILE, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=session.forms[name]
+    )
+    try:
+        chunks = []
+        while chunk := os.read(descriptor, 1 << 20):
+            chunks.append(chunk)
+        return b"".join(chunks)
+    finally:
+        os.close(descriptor)
+
+
+def _aliases(found: dict[tuple[int, int], list[str]], errors: list[str]) -> None:
+    for names in found.values():
+        if len(names) > 1:
+            errors.append(f"{' and '.join(names)} are the same file or directory (device, inode)")
+
+
+def plan_freeze(session: Session, root: Path, date: str, reviewer_model: str, report: str) -> Plan:
+    """The complete text of every freeze file, or every reason it cannot be made. Writes nothing.
+
+    Every form directory is opened, and the five destinations are shown to be five distinct things,
+    before any file is read.
+    """
     plan = Plan()
-    for number in range(1, K.FORMS + 1):
-        name = f"sat-{number}"
-        path = reviews / name / "blueprint.yaml"
+    seen: dict[tuple[int, int], list[str]] = {}
+    try:
+        seen.setdefault(identity(os.fstat(session.root)), []).append("the review directory")
+    except OSError as error:
+        plan.errors.append(f"the review directory: {error.strerror}")
+    for name in FORMS:
+        try:
+            descriptor = open_form(session, name)
+            if descriptor is not None:
+                seen.setdefault(identity(os.fstat(descriptor)), []).append(name)
+        except (FreezeError, OSError) as error:
+            plan.errors.append(f"{name}: {error}")
+    _aliases(seen, plan.errors)
+    if plan.errors:
+        return plan
+    infos: dict[str, os.stat_result | None] = {}
+    files: dict[tuple[int, int], list[str]] = {}
+    for name in FORMS:
+        try:
+            infos[name] = stat_file(session, name)
+        except (FreezeError, OSError) as error:
+            plan.errors.append(f"{name}: {error}")
+            continue
+        if infos[name] is not None:
+            files.setdefault(identity(infos[name]), []).append(session.where(name))
+    _aliases(files, plan.errors)
+    if plan.errors:
+        return plan
+    for name in FORMS:
         try:
             record = load_yaml(root / f"{name}.yaml")
-            snapshot = inspect(path)
+            info = infos[name]
+            data = None if info is None else read_file(session, name)
+            snapshot = Snapshot(data, None if info is None else stat.S_IMODE(info.st_mode))
             existing = (
                 ABSENT
-                if snapshot.data is None
-                else load_yaml_text(snapshot.data.decode("utf-8"), path)
+                if data is None
+                else load_yaml_text(data.decode("utf-8"), session.where(name))
             )
             evidence = append_freeze(
                 record, existing, date=date, reviewer_model=reviewer_model, report=report
             )
-            found = check_evidence(record, evidence, f"{reviews.name}/{name}/blueprint")
+            found = check_evidence(record, evidence, f"{session.reviews.name}/{name}/blueprint")
             if found:
                 plan.errors += [f"{name}: {problem}" for problem in B.sort_violations(found)]
                 continue
@@ -129,8 +254,8 @@ def plan_freeze(root: Path, reviews: Path, date: str, reviewer_model: str, repor
         except (FreezeError, LoadError, OSError, UnicodeError, ValueError) as error:
             plan.errors.append(f"{name}: {error}")
             continue
-        plan.texts[path] = text
-        plan.prior[path] = snapshot
+        plan.texts[name] = text
+        plan.prior[name] = snapshot
     return plan
 
 
@@ -144,15 +269,30 @@ def _write_all(descriptor: int, data: bytes) -> None:
 class _Staging:
     """Staging files created by this call, and the only files it may move or delete."""
 
-    def __init__(self) -> None:
-        self.owned: set[Path] = set()
+    def __init__(self, session: Session) -> None:
+        self.session = session
+        self.owned: dict[tuple[int, str], str] = {}
 
-    def stage(self, destination: Path, data: bytes, mode: int | None) -> Path:
-        descriptor, name = tempfile.mkstemp(
-            dir=destination.parent, prefix=f".{destination.name}.freeze-"
-        )
-        path = Path(name)
-        self.owned.add(path)  # owned before the first byte is written
+    def stage(self, name: str, data: bytes, mode: int | None) -> tuple[int, str]:
+        directory = self.session.forms[name]
+        for _ in range(100):
+            staged = f".{FILE}.freeze-{secrets.token_hex(6)}"
+            try:
+                descriptor = os.open(
+                    staged,
+                    os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+                    0o600,
+                    dir_fd=directory,
+                )
+            except FileExistsError:
+                continue
+            except OSError as error:
+                raise FreezeError(f"{name}: cannot stage a file: {error.strerror}") from error
+            break
+        else:
+            raise FreezeError(f"{name}: no unused staging name")
+        key = (directory, staged)
+        self.owned[key] = f"{name}/{staged}"  # owned before the first byte is written
         try:
             if mode is None:
                 mask = os.umask(0)
@@ -162,57 +302,83 @@ class _Staging:
             _write_all(descriptor, data)
         finally:
             os.close(descriptor)
-        return path
+        return key
 
-    def release(self, path: Path) -> None:
+    def release(self, key: tuple[int, str]) -> None:
         """The file was moved into place: it is no longer ours to delete."""
-        self.owned.discard(path)
+        self.owned.pop(key, None)
 
     def clean(self) -> list[str]:
         failed = []
-        for path in sorted(self.owned):
+        for (directory, staged), label in sorted(self.owned.items(), key=lambda e: e[1]):
             try:
-                os.unlink(path)
+                os.unlink(staged, dir_fd=directory)
             except FileNotFoundError:
                 pass
             except OSError as error:
-                failed.append(f"{path}: {error}")
+                failed.append(f"{label}: {error}")
         self.owned.clear()
         return failed
 
 
-def publish(plan: Plan) -> None:
+def _recheck(session: Session, plan: Plan) -> None:
+    """Each directory is still the one held, and each destination still holds its snapshot."""
+    for name in FORMS:
+        held = session.forms.get(name)
+        try:
+            now = os.stat(name, dir_fd=session.root, follow_symlinks=False)
+        except FileNotFoundError:
+            now = None
+        if held is None:
+            if now is not None:
+                raise FreezeError(
+                    f"{session.reviews / name}: appeared while the freeze was running"
+                )
+            continue
+        if now is None or stat.S_ISLNK(now.st_mode) or identity(now) != identity(os.fstat(held)):
+            raise FreezeError(
+                f"{session.reviews / name}: was replaced while the freeze was running"
+            )
+    for name, snapshot in plan.prior.items():
+        info = stat_file(session, name)
+        data = None if info is None else read_file(session, name)
+        if data != snapshot.data:
+            raise FreezeError(f"{session.where(name)}: changed while the freeze was running")
+
+
+def publish(session: Session, plan: Plan) -> None:
     """Replace every destination with its text, or leave every file as it was.
 
     Raises ``FreezeError`` naming the failure, what was restored and anything that could not be.
     """
-    staging = _Staging()
-    created: list[Path] = []
-    replaced: list[Path] = []
+    staging = _Staging(session)
+    created: list[str] = []
+    replaced: list[str] = []
     try:
-        for path in plan.texts:
-            if not path.parent.exists():
-                path.parent.mkdir()
-                created.append(path.parent)
+        for name in plan.texts:
+            if name not in session.forms:
+                os.mkdir(name, dir_fd=session.root)
+                created.append(name)
+                open_form(session, name)
         staged = {
-            path: staging.stage(path, text.encode("utf-8"), plan.prior[path].mode)
-            for path, text in plan.texts.items()
+            name: staging.stage(name, text.encode("utf-8"), plan.prior[name].mode)
+            for name, text in plan.texts.items()
         }
-        for path, snapshot in plan.prior.items():
-            if inspect(path).data != snapshot.data:
-                raise FreezeError(f"{path}: changed while the freeze was running")
-        for path, temporary in staged.items():
-            os.replace(temporary, path)
-            staging.release(temporary)
-            replaced.append(path)
+        _recheck(session, plan)
+        for name, key in staged.items():
+            directory = session.forms[name]
+            os.replace(key[1], FILE, src_dir_fd=directory, dst_dir_fd=directory)
+            staging.release(key)
+            replaced.append(name)
     except (FreezeError, OSError) as error:
-        problems = _restore(plan, replaced, staging)
+        problems = _restore(session, plan, replaced, staging)
         problems += [f"could not remove {entry}" for entry in staging.clean()]
-        for directory in reversed(created):
+        for name in reversed(created):
             try:
-                directory.rmdir()
-            except OSError as inner:
-                problems.append(f"could not remove the directory {directory}: {inner}")
+                os.close(session.forms.pop(name))
+                os.rmdir(name, dir_fd=session.root)
+            except (KeyError, OSError) as inner:
+                problems.append(f"could not remove the directory {name}: {inner}")
         tail = "; ".join(problems) if problems else "every file restored"
         raise FreezeError(f"cannot write: {error}; {tail}") from error
     leftovers = staging.clean()
@@ -220,18 +386,19 @@ def publish(plan: Plan) -> None:
         raise FreezeError("written, but could not remove " + "; ".join(leftovers))
 
 
-def _restore(plan: Plan, replaced: list[Path], staging: _Staging) -> list[str]:
+def _restore(session: Session, plan: Plan, replaced: list[str], staging: _Staging) -> list[str]:
     """Put back the destinations this call replaced, from the snapshots. Reports what failed."""
     failed = []
-    for path in reversed(replaced):
-        snapshot = plan.prior[path]
+    for name in reversed(replaced):
+        snapshot = plan.prior[name]
+        directory = session.forms[name]
         try:
             if snapshot.data is None:
-                os.unlink(path)  # created by this call under the lock
+                os.unlink(FILE, dir_fd=directory)  # created by this call under the lock
             else:
-                backup = staging.stage(path, snapshot.data, snapshot.mode)
-                os.replace(backup, path)
-                staging.release(backup)
+                key = staging.stage(name, snapshot.data, snapshot.mode)
+                os.replace(key[1], FILE, src_dir_fd=directory, dst_dir_fd=directory)
+                staging.release(key)
         except OSError as error:
-            failed.append(f"could not restore {path}: {error}")
+            failed.append(f"could not restore {session.where(name)}: {error}")
     return failed

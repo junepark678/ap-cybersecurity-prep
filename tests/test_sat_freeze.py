@@ -140,7 +140,8 @@ def test_a_failed_first_freeze_leaves_no_directory_behind(
 
     monkeypatch.setattr(os, "replace", flaky)
     assert freeze(capsys, forms, reviews)[0] == 1
-    assert not reviews.exists() or snapshot(reviews) == {}
+    assert snapshot(reviews) == {}
+    assert [p.name for p in reviews.iterdir()] == [".freeze.lock"], "no form directory is left"
 
 
 # -- R2 / R3: the metadata is validated as whole strings ------------------------------------------
@@ -461,8 +462,11 @@ def test_a_failing_cleanup_is_reported_not_raised(forms, frozen, capsys, monkeyp
             raise OSError(5, "Input/output error")
         return real_replace(source, target, *args, **kwargs)
 
+    refused = []
+
     def stubborn(path, *args, **kwargs):
-        if "sat-4" in str(path) and ".freeze-" in str(path):
+        if ".freeze-" in str(path) and not refused:
+            refused.append(path)
             raise PermissionError(13, "Permission denied")
         return real_unlink(path, *args, **kwargs)
 
@@ -473,7 +477,7 @@ def test_a_failing_cleanup_is_reported_not_raised(forms, frozen, capsys, monkeyp
     no_traceback(err)
     monkeypatch.undo()
     stale = [p for p in leftovers(frozen)]
-    assert stale and all(p.startswith("sat-4/") or p.startswith("sat-5/") for p in stale)
+    assert len(stale) == 1 and all(p.startswith("sat-4/") or p.startswith("sat-5/") for p in stale)
     for name in ("sat-1", "sat-2", "sat-3"):
         assert [r["revision"] for r in load_yaml(frozen / name / "blueprint.yaml")["rounds"]] == [1]
 
@@ -542,3 +546,138 @@ def test_the_checker_rejects_a_line_separator_in_a_round(separator) -> None:
     )
     found = E.check_evidence(record, evidence)
     assert {v.rule for v in found} == {"evidence rounds"}
+
+
+# R12: a path component that is a link or an alias never reaches a write
+
+
+def tree(root: Path) -> list[str]:
+    """Every entry under `root`, links and directories included, lock file excluded."""
+    return sorted(
+        f"{p.relative_to(root)}{'@' if p.is_symlink() else ''}"
+        for p in root.rglob("*")
+        if p.name != ".freeze.lock"
+    )
+
+
+def refused(capsys, forms, reviews, *, needle: str, date: str = "2027-02-01") -> str:
+    status, _, err = freeze(capsys, forms, reviews, date=date)
+    assert status == 1 and needle in err, err
+    no_traceback(err)
+    assert not leftovers(reviews)
+    return err
+
+
+def test_a_symlinked_form_directory_is_refused_not_published_twice(forms, tmp_path, capsys) -> None:
+    reviews = tmp_path / "r"
+    (reviews / "sat-3").mkdir(parents=True)
+    (reviews / "sat-4").symlink_to("sat-3")
+    refused(capsys, forms, reviews, needle="sat-4: is a symbolic link", date="2026-12-21")
+    assert tree(reviews) == ["sat-3", "sat-4@"]
+    assert run(capsys, "check", "--root", str(forms), "--reviews", str(reviews))[0] == 0
+
+
+def test_a_symlinked_form_directory_leaves_a_frozen_set_untouched(
+    forms, frozen, tmp_path, capsys
+) -> None:
+    bump(forms)
+    before, shape = snapshot(frozen), tree(frozen)
+    shutil.rmtree(frozen / "sat-2")
+    (frozen / "sat-2").symlink_to("sat-1")
+    before = {k: v for k, v in before.items() if not k.startswith("sat-2/")}
+    refused(capsys, forms, frozen, needle="sat-2: is a symbolic link")
+    assert snapshot(frozen) == before
+    assert sorted(set(tree(frozen)) - {"sat-2@"}) == sorted(
+        set(shape) - {"sat-2", "sat-2/blueprint.yaml"}
+    )
+
+
+def test_a_symlink_to_a_missing_directory_is_refused_and_not_created_through(
+    forms, tmp_path, capsys
+) -> None:
+    reviews, away = tmp_path / "r", tmp_path / "away"
+    reviews.mkdir()
+    (reviews / "sat-5").symlink_to(away)
+    refused(capsys, forms, reviews, needle="sat-5: is a symbolic link")
+    assert not away.exists() and tree(reviews) == ["sat-5@"]
+
+
+def test_a_symlinked_review_root_is_refused(forms, tmp_path, capsys) -> None:
+    real = tmp_path / "real"
+    real.mkdir()
+    reviews = tmp_path / "link"
+    reviews.symlink_to(real)
+    err = refused(capsys, forms, reviews, needle="symbolic link", date="2027-01-04")
+    assert "review directory" in err
+    assert list(real.iterdir()) == []
+
+
+def test_a_form_directory_that_is_a_file_is_refused_by_name(forms, tmp_path, capsys) -> None:
+    reviews = tmp_path / "r"
+    reviews.mkdir()
+    (reviews / "sat-1").write_text("x", encoding="utf-8")
+    refused(capsys, forms, reviews, needle="sat-1: is not a directory")
+    assert tree(reviews) == ["sat-1"]
+
+
+def test_two_destination_files_that_are_one_inode_are_refused(forms, frozen, capsys) -> None:
+    bump(forms)
+    before = snapshot(frozen)
+    (frozen / "sat-4" / "blueprint.yaml").unlink()
+    os.link(frozen / "sat-3" / "blueprint.yaml", frozen / "sat-4" / "blueprint.yaml")
+    before["sat-4/blueprint.yaml"] = before["sat-3/blueprint.yaml"]
+    refused(capsys, forms, frozen, needle="are the same file or directory")
+    assert snapshot(frozen) == before
+
+
+def test_aliased_directories_are_refused_by_identity(forms, tmp_path, capsys, monkeypatch) -> None:
+    """Hard-linked or bind-mounted directories share (st_dev, st_ino); here every one does."""
+    from apcy import sat_freeze
+
+    reviews = tmp_path / "r"
+    for name in FORMS:
+        (reviews / name).mkdir(parents=True)
+    monkeypatch.setattr(sat_freeze, "identity", lambda info: (1, 1))
+    err = refused(capsys, forms, reviews, needle="are the same file or directory")
+    assert "sat-1 and sat-2" in err or "the review directory and sat-1" in err
+    assert snapshot(reviews) == {}
+
+
+def test_a_directory_swapped_after_planning_is_never_written_through(
+    forms, frozen, capsys, monkeypatch
+) -> None:
+    from apcy import sat_freeze
+
+    bump(forms)
+    real = sat_freeze.plan_freeze
+
+    def plan_then_swap(*args, **kwargs):
+        result = real(*args, **kwargs)
+        (frozen / "sat-5").rename(frozen / "sat-5.moved")
+        (frozen / "sat-5").symlink_to("sat-1")
+        return result
+
+    monkeypatch.setattr("apcy.sat_cli.plan_freeze", plan_then_swap)
+    refused(capsys, forms, frozen, needle="sat-5: was replaced while the freeze was running")
+    for name in ("sat-1", "sat-2", "sat-3", "sat-4", "sat-5.moved"):
+        assert [r["revision"] for r in load_yaml(frozen / name / "blueprint.yaml")["rounds"]] == [1]
+    assert (frozen / "sat-5").is_symlink()
+
+
+def test_a_failed_first_freeze_removes_the_directories_it_created(
+    forms, tmp_path, capsys, monkeypatch
+) -> None:
+    reviews = tmp_path / "r"
+    real, calls = os.replace, []
+
+    def flaky(*args, **kwargs):
+        calls.append(args)
+        if len(calls) == 5:
+            raise OSError(5, "Input/output error")
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(os, "replace", flaky)
+    status, _, err = freeze(capsys, forms, reviews)
+    monkeypatch.setattr(os, "replace", real)
+    assert status == 1 and "every file restored" in err
+    assert tree(reviews) == []

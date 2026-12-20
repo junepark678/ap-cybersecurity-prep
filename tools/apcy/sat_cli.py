@@ -16,7 +16,7 @@ from apcy.blueprint import schema_violations
 from apcy.rulelib import Violation
 from apcy.sat_conform import SUBJECTS, conform, load_authored
 from apcy.sat_evidence import check_checks, check_evidence, check_screen, metadata_violations
-from apcy.sat_freeze import FreezeError, freeze_lock, plan_freeze, publish
+from apcy.sat_freeze import FreezeError, freeze_session, plan_freeze, publish
 from apcy.yamlio import LoadError, load_yaml
 
 USAGE = "usage: apcy blueprint sat {check|generate|freeze|conform} ..."
@@ -183,9 +183,9 @@ def freeze_command(argv: list[str]) -> int:
         print(f"apcy blueprint sat freeze: {what}; no file was written", file=sys.stderr)
         return 1
     try:
-        with freeze_lock(reviews):
+        with freeze_session(reviews) as session:
             plan = plan_freeze(
-                root, reviews, arguments.date, arguments.reviewer_model, arguments.report
+                session, root, arguments.date, arguments.reviewer_model, arguments.report
             )
             if plan.errors:
                 for error in plan.errors:
@@ -196,7 +196,7 @@ def freeze_command(argv: list[str]) -> int:
                     file=sys.stderr,
                 )
                 return 1
-            publish(plan)
+            publish(session, plan)
     except (FreezeError, OSError) as error:
         print(f"apcy blueprint sat freeze: {error}", file=sys.stderr)
         return 1
