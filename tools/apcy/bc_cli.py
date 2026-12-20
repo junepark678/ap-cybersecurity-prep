@@ -247,6 +247,11 @@ def ledger_command(argv: list[str]) -> int:
     parser = _parser("ledger")
     parser.add_argument("ledgers", nargs="+", help="reviews/calculus-bc/<form>/checks.yaml files")
     parser.add_argument("--hashes", help="YAML map of item id (or <item>/<part>) to current hash")
+    parser.add_argument(
+        "--complete",
+        action="store_true",
+        help="no slot may still be planned or drafted (the completion gate)",
+    )
     arguments = parser.parse_args(argv)
     root = _root(arguments.root)
     hashes: dict[str, str] | None = None
@@ -261,7 +266,7 @@ def ledger_command(argv: list[str]) -> int:
     problems: list[str] = []
     rows = 0
     for name in arguments.ledgers:
-        found, count = run_ledger_check(Path(name), root, hashes)
+        found, count = run_ledger_check(Path(name), root, hashes, arguments.complete)
         problems += found
         rows += count
     if hashes is None:

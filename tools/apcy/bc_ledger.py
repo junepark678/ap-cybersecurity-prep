@@ -187,12 +187,47 @@ def skeleton_ledger(form: Form, strands: Strands, blueprint_sha256: str) -> dict
     }
 
 
+def completion_violations(ledger: dict[str, Any]) -> list[Violation]:
+    """The completion gate (`bc ledger --complete`, decision log #336, 2026-12-21).
+
+    A form is complete when every slot is `checked` or `accepted`: a ledger that still has an
+    inventory entry that is `drafted` (or `planned`) or a row for such an item is not. Author-side
+    evidence is not completion; the blind solves are.
+    """
+    name = ledger["form"]
+    state = {entry["id"]: entry["state"] for entry in ledger["inventory"]}
+    found = [
+        Violation(
+            "ledger complete",
+            f"{name} {item}",
+            f"inventory state {value}",
+            "checked or accepted",
+            "a form is complete only when no slot is planned or drafted",
+        )
+        for item, value in state.items()
+        if value in ("planned", "drafted")
+    ]
+    for row in ledger["rows"]:
+        if state.get(row["item"]) == "drafted":
+            part = f"/{row['part']}" if row.get("part") else ""
+            found.append(
+                Violation(
+                    "ledger complete",
+                    f"{name} {row['item']}{part} row",
+                    "a row of a drafted item",
+                    "no drafted row",
+                )
+            )
+    return found
+
+
 def check_ledger(
     ledger: dict[str, Any],
     form: Form,
     strands: Strands,
     blueprint_sha256: str,
     item_hashes: dict[str, str] | None = None,
+    complete: bool = False,
 ) -> list[Violation]:
     """Every ledger rule. `ledger` has passed the schema; `form` is the blueprint it belongs to.
 
@@ -225,6 +260,8 @@ def check_ledger(
             name, row, form, item_hashes, ledger["findings"], state.get(row["item"]) == "drafted"
         )
     found += _event_rules(name, ledger, blueprint_sha256)
+    if complete:
+        found += completion_violations(ledger)
     for finding in ledger["findings"]:
         if finding["status"] in ("open", "disputed"):
             found.append(
@@ -337,8 +374,8 @@ def _row_rules(
     findings: list[dict[str, Any]],
     drafted: bool = False,
 ) -> list[Violation]:
-    """The rules of one row. A `drafted` item (author-side evidence only: the machine check and the
-    screens) may have no solve yet; the count rule applies from the `checked` state on."""
+    """The rules of one row. A `drafted` item (author-side evidence: the machine check and the
+    screens) may have no solve yet; only the solve-count rule is exempt (see `_solve_rules`)."""
     item = row["item"]
     part = row.get("part")
     label = f"{item}/{part}" if part else item
@@ -394,8 +431,7 @@ def _row_rules(
                     "a key that differs from the blueprint is a blueprint change or a finding",
                 )
             )
-    if not (drafted and not row["solves"]):
-        found += _solve_rules(where, row, plan, part_plan)
+    found += _solve_rules(where, row, plan, part_plan, drafted)
     found += _adjudication_rules(where, row)
     found += _machine_rules(where, row, plan, part_plan)
     found += _screen_rules(where, row, plan, part_plan, findings_of(findings, item))
@@ -407,8 +443,15 @@ def findings_of(findings: list[dict[str, Any]], item: str) -> list[dict[str, Any
 
 
 def _solve_rules(
-    where: str, row: dict[str, Any], plan: dict[str, Any], part_plan: dict[str, Any] | None
+    where: str,
+    row: dict[str, Any],
+    plan: dict[str, Any],
+    part_plan: dict[str, Any] | None,
+    drafted: bool = False,
 ) -> list[Violation]:
+    """The solve rules of a row. Decision log #336 (2026-12-21): a `drafted` row with no solve is
+    exempt from the solve-count rule and from nothing else (status, adjudication, hash and family
+    rules all still apply); a drafted row that holds a solve is counted like any other."""
     found: list[Violation] = []
     author = row["author"]["family"]
     solves = row["solves"]
@@ -472,6 +515,8 @@ def _solve_rules(
             )
         )
     others = {s["solver"]["family"] for s in solves if s["solver"]["family"] != author}
+    if drafted and not solves:
+        return found
     if _needs_two(plan, part_plan, row):
         if len(solves) < K.SOLVES_STRICT or len(others) < K.SOLVES_STRICT:
             found.append(
@@ -956,7 +1001,10 @@ def _event_rules(name: str, ledger: dict[str, Any], blueprint_sha256: str) -> li
 
 
 def run_ledger_check(
-    ledger_path: Path, root: Path, item_hashes: dict[str, str] | None = None
+    ledger_path: Path,
+    root: Path,
+    item_hashes: dict[str, str] | None = None,
+    complete: bool = False,
 ) -> tuple[list[str], int]:
     """Load a ledger and the blueprint it names, then check it. Returns (problems, rows)."""
     ledger, problems = load_ledger(ledger_path)
@@ -979,5 +1027,5 @@ def run_ledger_check(
     problems = [*errors, *strand_errors]
     if form is None or strands is None:
         return sorted({str(p) for p in problems}), 0
-    problems += check_ledger(ledger, form, strands, file_sha256(form_path), item_hashes)
+    problems += check_ledger(ledger, form, strands, file_sha256(form_path), item_hashes, complete)
     return sorted({str(p) for p in problems}), len(ledger["rows"])
