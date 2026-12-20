@@ -238,7 +238,8 @@ export function MathLab({ catalogue }: { catalogue: unknown }) {
         <button type="button" class="MathLab__action" id="back" disabled={position === 0} onClick={() => setPosition(position - 1)}>{text.back}</button>
         <button type="button" class="MathLab__action" id="next" disabled={position === steps.length - 1} onClick={() => setPosition(position + 1)}>{text.next}</button>
       </nav>
-      <Question step={step} attempt={attempt} layout={layout} split={{ ratio, onRatio: setRatio }}
+      {/* Each attempt draws its own choices, so a gesture begun in one attempt ends when another is shown (#447). */}
+      <Question key={attemptNumber} step={step} attempt={attempt} layout={layout} split={{ ratio, onRatio: setRatio }}
         read={() => liveAttempt().responses[step.item.id] ?? ''}
         respond={value => update({ responses: { ...liveAttempt().responses, [step.item.id]: value } })} />
     </section> : null}
