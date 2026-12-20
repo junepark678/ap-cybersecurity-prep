@@ -1,6 +1,7 @@
 import { validNumericKey } from '../contracts/route-keys';
 import type { ResponseDoc } from '../contracts/session';
 import { isRouteScorable, modulePolicy, partAt, routeKeyMatches, sameRule, validRouteDecision, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
+import { isWritten, usableRubric } from './rubric';
 import { minute, remainingMs, seconds } from './time';
 import { fields, freeze, isBoundedPlanJson, maxPlanStringLength, record, validClock, validResponse } from './validation';
 
@@ -26,6 +27,9 @@ type Phase =
   | { kind: 'break'; deadline: number }
   | { kind: 'routePending'; source: string };
 
+/** Self-marking judgments of a finished sitting: item id, then criterion id, then 1 (earned) or 0 (not earned). */
+export type PlanDecisions = Record<string, Record<string, 0 | 1>>;
+
 export interface PlanState {
   phase: Phase;
   slot: number;
@@ -41,6 +45,8 @@ export interface PlanState {
   locked: string[];
   items: Record<string, PlanItemState>;
   routes: Record<string, RouteDecision>;
+  /** Judgments are part of the attempt: saved, restored, exported and imported with it. An absent entry is unjudged. */
+  decisions: PlanDecisions;
 }
 
 export interface CalculatorState {
@@ -87,6 +93,7 @@ export type PlanCommand =
   | { type: 'begin' | 'tick' | 'flush' | 'retry' | 'next' | 'back' | 'review' | 'pause' | 'continue' | 'skipBreak' | 'leave' | 'reopen' }
   | { type: 'calculator'; value: CalculatorState }
   | { type: 'go'; id: string }
+  | { type: 'judge'; id: string; criterion: string; value: 0 | 1 | null }
   | { type: 'finish'; confirmed: boolean }
   | { type: 'respond'; id: string; value: Response }
   | { type: 'annotate'; id: string; payload: unknown }
@@ -154,9 +161,9 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
   let job: Promise<boolean> | undefined;
   const initial: PlanState = persistence?.initial ?? {
     phase: { kind: 'loading' }, slot: 0, active: null, deadline: null, now: clock.now(), left: false,
-    error: false, frozen: null, tools: {}, visited: [], locked: [], items: {}, routes: {}
+    error: false, frozen: null, tools: {}, visited: [], locked: [], items: {}, routes: {}, decisions: {}
   };
-  let state: PlanState = freeze({ ...initial, saveFailed: false });
+  let state: PlanState = freeze({ ...initial, decisions: initial.decisions ?? {}, saveFailed: false });
 
   const transact = <T>(operation: () => T) => persistence?.transact ? persistence.transact(operation) : operation();
   let observedNow = state.now;
@@ -373,7 +380,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
   function dispatch(command: PlanCommand, onEditAccepted?: () => void) {
     const result = runCommand(command, onEditAccepted);
     if (command.type === 'respond' || command.type === 'annotate' || command.type === 'mark' ||
-        command.type === 'eliminate' || command.type === 'calculator') {
+        command.type === 'eliminate' || command.type === 'calculator' || command.type === 'judge') {
       pendingEdits.add(result);
       void result.then(() => pendingEdits.delete(result));
     }
@@ -443,6 +450,21 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     return accept();
   }
 
+  // The criteria each finished item can be judged on, learnt from the answers that `results()` loads.
+  const rubrics = new Map<string, Set<string>>();
+
+  /** Judge one criterion of a finished sitting. Only a criterion the answers name, on an item the sitting visited. */
+  function judge(command: Extract<PlanCommand, { type: 'judge' }>, onEditAccepted?: () => void) {
+    const { id, criterion, value } = command;
+    if (state.phase.kind !== 'finished' || !(value === 0 || value === 1 || value === null) ||
+        !rubrics.get(id)?.has(criterion)) return reject();
+    const { [id]: current = {}, ...others } = state.decisions;
+    const { [criterion]: _previous, ...rest } = current;
+    const judged = value === null ? rest : { ...rest, [criterion]: value };
+    const decisions: PlanDecisions = Object.keys(judged).length ? { ...others, [id]: judged } : others;
+    return edit({ decisions }, onEditAccepted);
+  }
+
   function apply(command: PlanCommand, onEditAccepted?: () => void): Promise<boolean> {
     const observed = clock.now();
     if (!validClock(observed)) return reject();
@@ -461,7 +483,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     if (command.type === 'flush' && !state.saveFailed && now !== savedNow &&
         (deadline !== null || phase.kind === 'break')) save(state);
     if (state.saveFailed && !(command.type === 'respond' || command.type === 'annotate' || command.type === 'mark' ||
-        command.type === 'eliminate' || command.type === 'calculator')) return reject();
+        command.type === 'eliminate' || command.type === 'calculator' || command.type === 'judge')) return reject();
     const working = phase.kind === 'item' || phase.kind === 'review' || phase.kind === 'unscheduledBreak';
     if (expired && deadline !== null) {
       const advancing = advance(deadline);
@@ -480,6 +502,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       return accept();
     }
     if (state.error) return reject();
+    if (command.type === 'judge') return judge(command, onEditAccepted);
     if (phase.kind === 'break' && (command.type === 'skipBreak' || (command.type === 'continue' && now >= phase.deadline)))
       return advance(now);
     const access = policy();
@@ -567,11 +590,32 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     },
     async results() {
       if (state.left || state.phase.kind !== 'finished') return null;
-      return Promise.all(state.visited.map(async mid => [mid, await exam.answers(mid)] as const));
+      const answers = await Promise.all(state.visited.map(async mid => [mid, await exam.answers(mid)] as const));
+      rubrics.clear();
+      // Only what the results model would show: a written, non-pretest item of a visited module with a usable rubric.
+      for (const [mid, { items }] of answers) {
+        for (const { id: item, ...planned } of plan.modules.find(module => module.id === mid)?.items ?? []) {
+          const criteria = isWritten(planned) ? usableRubric(items[item]) : null;
+          if (criteria) rubrics.set(item, new Set(criteria.map(criterion => criterion.id)));
+        }
+      }
+      return answers;
     },
+    /** The prompts of the modules the finished sitting visited, for showing each response beside its rubric. */
+    async reviewQuestions() {
+      if (state.left || state.phase.kind !== 'finished') return null;
+      return Promise.all(state.visited.map(async mid => {
+        const loaded = prompts.get(mid) ?? await exam.questions(mid);
+        prompts.set(mid, loaded);
+        return [mid, loaded] as const;
+      }));
+    },
+    manifest: exam.manifest,
     subscribe(listener: () => void) {
       listeners.add(listener);
       return () => { listeners.delete(listener); };
     }
   };
 }
+
+export type PlanSession = ReturnType<typeof createPlanSession>;
