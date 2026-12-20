@@ -1,5 +1,6 @@
+import { validNumericKey } from '../contracts/route-keys';
 import type { ResponseDoc } from '../contracts/session';
-import { modulePolicy, partAt, sameRule, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
+import { isRouteScorable, modulePolicy, partAt, routeKeyMatches, sameRule, validRouteDecision, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
 import { minute, remainingMs, seconds } from './time';
 import { fields, freeze, isBoundedPlanJson, maxPlanStringLength, record, validClock, validResponse } from './validation';
 
@@ -98,14 +99,11 @@ export type PlanCommand =
   | { type: 'mark'; id: string; marked: boolean }
   | { type: 'eliminate'; id: string; option: string; eliminated: boolean };
 
-const scored = ({ kind, pretest }: { kind: string; pretest?: boolean }) =>
-  (kind === 'choice' || kind === 'numeric') && !pretest;
-
 function pendingResponses(value: unknown, source: OpenVersionedExam['manifest']['plan']['modules'][number]) {
   const pending = value as Partial<Pending>;
   if (fields(value, 'routePending', 'responses') && pending.routePending === true && record(pending.responses) &&
       Object.entries(pending.responses!).every(([id, response]) => typeof response === 'string' &&
-        source.items.some(item => item.id === id && scored(item)))) return pending.responses!;
+        source.items.some(item => item.id === id && isRouteScorable(item)))) return pending.responses!;
   throw new Error('Invalid route checkpoint');
 }
 
@@ -117,25 +115,26 @@ export async function recoverPlanRoute(exam: OpenVersionedExam, checkpoint: Rout
   if (identity.examHash !== plan_hash || route?.type !== 'route') throw new Error('Invalid route identity');
 
   const existing = checkpoint.read(identity);
-  if (fields(existing, 'branch', 'rule') && partAt(plan.slots, index, existing).kind === 'module')
-    return { branch: (existing as RouteDecision).branch, rule: route.rule };
-
   const source = plan.modules.find(module => module.id === route.source)!;
+  if (validRouteDecision(plan.profile, route, source, existing)) return existing;
   const responses = pendingResponses(existing, source);
-  const scorable = source.items.filter(scored);
+  const scorable = source.items.filter(isRouteScorable);
   let correct = 0;
   {
     const { rule, keys } = await exam.routeKeys(route.source);
     if (!sameRule(rule, route.rule) || Object.keys(keys).length !== scorable.length ||
-        scorable.some(item => !Object.prototype.hasOwnProperty.call(keys, item.id) || typeof keys[item.id] !== 'string' || !keys[item.id].trim()))
+        scorable.some(item => {
+          const key = keys[item.id];
+          if (!Object.prototype.hasOwnProperty.call(keys, item.id)) return true;
+          return item.kind === 'numeric' ? !validNumericKey(key) : typeof key !== 'string' || !key.trim();
+        }))
       throw new Error('Invalid route keys');
     for (const item of scorable) {
-      // Numeric keys use exact text after trimming outer whitespace. Input remains verbatim.
-      const response = responses[item.id]?.trim();
-      if (response && response === keys[item.id].trim()) correct++;
+      if (routeKeyMatches(item.kind, keys[item.id], responses[item.id])) correct++;
     }
   }
   const decision: RouteDecision = { branch: correct >= route.rule.threshold ? 'upper' : 'lower', rule: route.rule };
+  if (plan.profile === 'sat/1') decision.counts = { correct, scorable: scorable.length };
   await checkpoint.write(identity, existing, decision);
   return decision;
 }
@@ -271,7 +270,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
 
   function pendingFor(route: Route): Pending {
     const responses: Pending['responses'] = {};
-    for (const item of modules.get(route.source)!.items.filter(scored)) {
+    for (const item of modules.get(route.source)!.items.filter(isRouteScorable)) {
       const response = state.items[item.id]?.response;
       if (typeof response === 'string') responses[item.id] = response;
     }

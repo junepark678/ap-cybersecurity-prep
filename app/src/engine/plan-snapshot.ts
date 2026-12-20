@@ -1,4 +1,4 @@
-import { modulePolicy, partAt, type OpenVersionedExam } from './plan';
+import { modulePolicy, partAt, validRouteDecision, type OpenVersionedExam, type RouteDecision } from './plan';
 import { validCalculator, validPlanChoice, validPlanResponse, type PlanOptions, type PlanState } from './plan-session';
 import { minute } from './time';
 import { fields, isBoundedPlanJson, maxPlanJsonValues, record, validClock } from './validation';
@@ -39,8 +39,14 @@ export function fitsPlanSnapshot(snapshot: PlanSnapshot, fileBytesLeft: number, 
       remaining.add(entry.upper);
       phaseIdBytes = Math.max(phaseIdBytes, jsonBytes(entry.source));
       if (!Object.prototype.hasOwnProperty.call(routes, entry.source)) {
+        const decision: RouteDecision = { branch: 'lower', rule: entry.rule };
         values += 6;
-        bytes += jsonBytes(entry.source) + jsonBytes({ branch: 'lower', rule: entry.rule }) + 2;
+        if (plan.profile === 'sat/1') {
+          const max = plan.modules.find(module => module.id === entry.source)!.items.length;
+          decision.counts = { correct: max, scorable: max };
+          values += 3;
+        }
+        bytes += jsonBytes(entry.source) + jsonBytes(decision) + 2;
       }
     }
   }
@@ -114,9 +120,9 @@ export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): valu
     const decision = route && Object.prototype.hasOwnProperty.call(routes, route.source) ? routes[route.source] : undefined;
     const part = partAt(plan.slots, i, decision);
     if (decision !== undefined) {
-      if (!fields(decision, 'branch', 'rule') || !fields(decision.rule, 'kind', 'v', 'threshold') || part.kind !== 'module')
-        return false;
-      expectedRoutes.push(route!.source);
+      if (!route || !validRouteDecision(plan.profile, route, modules.get(route.source)!, decision,
+        id => items[id]?.response)) return false;
+      expectedRoutes.push(route.source);
     }
     if (i < slot) {
       if (part.kind === 'routePending') return false;
