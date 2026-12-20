@@ -3,4 +3,4 @@ base: bc-1
 edits:
   - {op: delete, path: "slots[number=29].strand"}
 expect:
-  - {rule: schema, where: "slots[28].strand"}
+  - {rule: "schema", where: "bc-1.yaml slots[28].strand"}

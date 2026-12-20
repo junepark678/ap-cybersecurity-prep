@@ -3,4 +3,4 @@ base: bc-1
 edits:
   - {op: set, path: "slots[number=1].seconds", value: 120}
 expect:
-  - {rule: seconds range, where: "bc-1 slot 1"}
+  - {rule: "seconds range", where: "bc-1 slot 1"}

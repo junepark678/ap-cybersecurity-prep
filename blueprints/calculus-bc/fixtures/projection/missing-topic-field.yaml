@@ -4,4 +4,4 @@ commands: [conform, keys]
 edits:
   - {op: delete, path: "items[id=bc-1-mcq-a-q22].strand"}
 expect:
-  - {rule: "projection", where: "bc-1-mcq-a-q22"}
+  - {rule: "projection", where: "projection items[2](bc-1-mcq-a-q22).strand"}

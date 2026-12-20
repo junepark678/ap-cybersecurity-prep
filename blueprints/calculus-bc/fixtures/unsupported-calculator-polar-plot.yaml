@@ -3,4 +3,4 @@ base: bc-1
 edits:
   - {op: set, path: "slots[number=40].calculator.ops", value: [polar-plot, integral]}
 expect:
-  - {rule: calculator support, where: "bc-1 slot 40"}
+  - {rule: "calculator support", where: "bc-1 slot 40"}

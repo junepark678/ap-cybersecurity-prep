@@ -19,32 +19,11 @@ from typing import Any
 
 from apcy import bc_blueprint_constants as K
 from apcy.bc_blueprint import Form
+from apcy.blueprint import schema_violations
 from apcy.keyrules import grid_distance, grid_violations
 from apcy.rulelib import Violation, check_range
 from apcy.yamlio import LoadError, load_yaml
 
-TOP_FIELDS = {"schema_version", "revision", "program", "edition", "form", "items"}
-MCQ_FIELDS = {
-    "id",
-    "number",
-    "module",
-    "unit",
-    "strand",
-    "skill_group",
-    "representation",
-    "figure",
-    "family",
-    "context",
-    "calculator",
-    "answer_form",
-    "check",
-    "difficulty",
-    "option_order",
-    "key",
-    "options",
-}
-FRQ_FIELDS = {"id", "number", "module", "scope", "theme", "setting", "parts"}
-PART_FIELDS = {"part", "strand", "calculator", "answer_form", "check", "points"}
 NUMBER = re.compile(r"^[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:/[0-9]+)?$")
 MCQ_COMPARED = (
     "unit",
@@ -71,17 +50,32 @@ def load_projection(path: Path) -> tuple[dict[str, Any] | None, list[Violation]]
     return (None if found else data), found
 
 
+ITEM_AT = re.compile(r"items\[(\d+)\]")
+
+
+def _name_items(where: str, data: Any) -> str:
+    """`items[2].strand` read as `items[2](bc-1-mcq-a-q22).strand` when the item has an id."""
+    items = data.get("items") if isinstance(data, dict) else None
+
+    def name(match: re.Match[str]) -> str:
+        index = int(match.group(1))
+        item = items[index] if isinstance(items, list) and index < len(items) else None
+        ident = item.get("id") if isinstance(item, dict) else None
+        return f"{match.group(0)}({ident})" if isinstance(ident, str) else match.group(0)
+
+    return ITEM_AT.sub(name, where)
+
+
 def projection_shape(where: str, data: Any) -> list[Violation]:
-    """Closed-field shape of a projection already in memory."""
-    if not isinstance(data, dict):
-        return [Violation("projection", where, "not a mapping", "a mapping")]
-    found = _fields(where, data, TOP_FIELDS, TOP_FIELDS)
-    if found:
-        return found
-    if data["schema_version"] != 1:
+    """Shape of a projection already in memory: the closed schema `bc-projection`, then the
+    identity constants and unique ids. Never raises; every defect is a diagnostic."""
+    problems = schema_violations(Path(where), "bc-projection", data)
+    if problems:
         return [
-            Violation("projection", f"{where} schema_version", repr(data["schema_version"]), "1")
+            Violation("projection", _name_items(v.where, data), v.measured, v.limit, v.note)
+            for v in problems
         ]
+    found: list[Violation] = []
     for name, value in (
         ("revision", K.REVISION),
         ("program", K.PROGRAM),
@@ -89,43 +83,19 @@ def projection_shape(where: str, data: Any) -> list[Violation]:
     ):
         if data[name] != value:
             found.append(Violation("projection", f"{where} {name}", repr(data[name]), repr(value)))
-    if not isinstance(data["items"], list):
-        return [*found, Violation("projection", f"{where} items", "not a list", "a list")]
     seen: set[str] = set()
     for index, item in enumerate(data["items"]):
-        at = f"{where} items[{index}]"
-        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
-            found.append(Violation("projection", at, "no id", "a mapping with an id"))
-            continue
         if item["id"] in seen:
-            found.append(Violation("projection", f"{at} {item['id']}", "repeated id", "unique ids"))
+            found.append(
+                Violation(
+                    "projection",
+                    f"{where} items[{index}]({item['id']})",
+                    "repeated id",
+                    "unique ids",
+                )
+            )
         seen.add(item["id"])
-        found += _item_shape(f"{at} {item['id']}", item)
     return found
-
-
-def _fields(
-    where: str, data: dict[str, Any], allowed: set[str], required: set[str]
-) -> list[Violation]:
-    found = [
-        Violation("projection", f"{where} {name}", "absent", "a required field")
-        for name in sorted(required - set(data))
-    ]
-    found += [
-        Violation("projection", f"{where} {name}", "unknown field", "documented fields only")
-        for name in sorted(set(data) - allowed)
-    ]
-    return found
-
-
-def _item_shape(where: str, item: dict[str, Any]) -> list[Violation]:
-    if "parts" in item:
-        found = _fields(where, item, FRQ_FIELDS, FRQ_FIELDS)
-        for part in item["parts"] if isinstance(item["parts"], list) else []:
-            if isinstance(part, dict):
-                found += _fields(f"{where} part", part, PART_FIELDS, PART_FIELDS)
-        return found
-    return _fields(where, item, MCQ_FIELDS, MCQ_FIELDS)
 
 
 def _slot_index(form: Form) -> dict[str, dict[str, Any]]:
@@ -163,6 +133,10 @@ def conform(
     return found, warnings
 
 
+def _calculator_value(calculator: dict[str, Any], name: str) -> Any:
+    return calculator.get(name, [] if name in ("ops", "features") else None)
+
+
 def _differs(item_id: str, field: str, have: Any, want: Any, note: str) -> Violation:
     return Violation(f"slot match ({field})", item_id, str(have), str(want), note)
 
@@ -178,17 +152,11 @@ def _match_mcq(item: dict[str, Any], slot: dict[str, Any]) -> list[Violation]:
     for name in MCQ_COMPARED:
         if item[name] != slot[name]:
             found.append(_differs(item_id, name, item[name], slot[name], f"{note} {name}"))
-    for name in ("class", "ops"):
-        if item["calculator"].get(name) != slot["calculator"][name]:
-            found.append(
-                _differs(
-                    item_id,
-                    f"calculator {name}",
-                    item["calculator"].get(name),
-                    slot["calculator"][name],
-                    note,
-                )
-            )
+    for name in ("class", "ops", "features"):
+        have = _calculator_value(item["calculator"], name)
+        want = _calculator_value(slot["calculator"], name)
+        if have != want:
+            found.append(_differs(item_id, f"calculator {name}", have, want, note))
     if item["key"] != slot["planned_key"]:
         found.append(
             _differs(item_id, "key", item["key"], slot["planned_key"], f"{note} planned_key")
@@ -212,16 +180,12 @@ def _match_frq(item: dict[str, Any], question: dict[str, Any]) -> list[Violation
         for name in ("strand", "answer_form", "check"):
             if projected[name] != part[name]:
                 found.append(_differs(item_id, f"{at} {name}", projected[name], part[name], note))
-        for name in ("class", "ops"):
-            if projected["calculator"].get(name) != part["calculator"][name]:
+        for name in ("class", "ops", "features"):
+            have_value = _calculator_value(projected["calculator"], name)
+            want_value = _calculator_value(part["calculator"], name)
+            if have_value != want_value:
                 found.append(
-                    _differs(
-                        item_id,
-                        f"{at} calculator {name}",
-                        projected["calculator"].get(name),
-                        part["calculator"][name],
-                        note,
-                    )
+                    _differs(item_id, f"{at} calculator {name}", have_value, want_value, note)
                 )
         have_points = [(p["id"], p["skill_group"]) for p in projected["points"]]
         want_points = [(p["id"], p["skill_group"]) for p in part["points"]]
@@ -248,16 +212,18 @@ def keys_check(
     found: list[Violation] = []
     warnings: list[str] = []
     slots = {slot["id"]: slot for slot in form["slots"]}
+    index = _slot_index(form)
     keys: dict[int, str] = {}
     for item in projection["items"]:
-        if "parts" in item:
-            continue
-        slot = slots.get(item["id"])
-        if slot is None:
+        plan = index.get(item["id"])
+        if plan is None:
             found.append(Violation("conform id", item["id"], "no slot", "a slot id of the form"))
             continue
+        if "parts" in item:
+            continue
+        slot = slots[item["id"]]
         found += _item_keys(item, slot)
-        if item["key"] in K.OPTION_LETTERS:
+        if item["key"] in tuple(K.OPTION_LETTERS):
             keys[slot["number"]] = item["key"]
     grids: dict[str, list[str | None]] = {
         module: [
@@ -278,6 +244,13 @@ def keys_check(
                     low,
                     high,
                 )
+    if complete:
+        whole = Counter(letter for grid in grids.values() for letter in grid if letter)
+        low, high = K.KEY_TOTAL_RANGE
+        for letter in K.OPTION_LETTERS:
+            found += check_range(
+                "key count", f"{projection['form']} key {letter}", whole[letter], low, high
+            )
     drafted = sum(1 for slot in form["slots"] if slot["number"] in keys)
     if complete and drafted < K.MCQ_COUNT:
         found.append(
@@ -303,7 +276,7 @@ def _item_keys(item: dict[str, Any], slot: dict[str, Any]) -> list[Violation]:
         found.append(
             Violation("options", where, "blank or repeated option text", "four distinct options")
         )
-    if item["key"] not in K.OPTION_LETTERS:
+    if item["key"] not in tuple(K.OPTION_LETTERS):
         found.append(Violation("options", where, f"key {item['key']}", "one of A, B, C, D"))
     elif item["key"] != slot["planned_key"]:
         found.append(
@@ -337,10 +310,22 @@ def _item_keys(item: dict[str, Any], slot: dict[str, Any]) -> list[Violation]:
 
 def keys_distance(projections: list[dict[str, Any]], forms: dict[str, Form]) -> list[Violation]:
     """Drafted key grids of two forms differ in enough positions (judged on complete grids)."""
-    grids = {}
+    grids: dict[str, list[str | None]] = {}
+    found: list[Violation] = []
     for projection in projections:
         form = forms.get(projection["form"])
         if form is None:
+            continue
+        if projection["form"] in grids:
+            found.append(
+                Violation(
+                    "projection",
+                    projection["form"],
+                    "the form is projected twice",
+                    "one projection per form",
+                    "a second grid would replace the first",
+                )
+            )
             continue
         slots = {slot["id"]: slot["number"] for slot in form["slots"]}
         keys = {
@@ -349,7 +334,6 @@ def keys_distance(projections: list[dict[str, Any]], forms: dict[str, Form]) -> 
             if "parts" not in item and item["id"] in slots
         }
         grids[projection["form"]] = [keys.get(n) for n in range(1, K.MCQ_COUNT + 1)]
-    found: list[Violation] = []
     names = sorted(grids)
     for i, first in enumerate(names):
         for second in names[i + 1 :]:

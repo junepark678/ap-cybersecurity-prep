@@ -1,0 +1,7 @@
+# An option with a field that is not part of the projection.
+base: projection
+commands: [conform, keys]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].options[0]", value: {id: A, text: Synthetic option A, note: extra}}
+expect:
+  - {rule: "projection", where: "projection items[0](bc-1-mcq-a-q01).options[0]"}

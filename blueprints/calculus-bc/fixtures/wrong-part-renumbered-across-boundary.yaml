@@ -4,8 +4,9 @@ edits:
   - {op: set, path: "slots[28]", value: {answer_form: decimal-3, calculator: {class: active, ops: [derivative]}, check: numeric, context: none, difficulty: easy, family: exponential, figure: none, fingerprint: {concept: numerical-derivative-at-point, given: formula, task_shape: compute}, id: bc-1-mcq-a-q29, module: mcq-a, number: 29, option_order: natural-numeric, planned_key: A, representation: analytic, response_format: choice-4, seconds: 110, skill_group: 1.E-1.F, strand: u2-average-vs-instant, unit: 2}}
   - {op: set, path: "slots[29]", value: {answer_form: exact-number, calculator: {class: none, ops: []}, check: exact, context: none, difficulty: hard, family: trigonometric, figure: none, fingerprint: {concept: polar-slope-at-angle, given: polar, task_shape: compute}, id: bc-1-mcq-b-q01, module: mcq-b, number: 30, option_order: natural-numeric, planned_key: A, representation: analytic, response_format: choice-4, seconds: 170, skill_group: 1.E-1.F, strand: u9-polar-derivative, unit: 9}}
 expect:
-  - {rule: part calculator, where: "bc-1 slot 29"}
-  - {rule: part calculator, where: "bc-1 slot 30"}
-  - {rule: seconds range, where: "bc-1 slot 29"}
-  - {rule: early difficulty, where: "bc-1 slot 30"}
-  - {rule: timing budget, where: "bc-1 mcq-b"}
+  - {rule: "early difficulty", where: "bc-1 slot 30"}
+  - {rule: "part calculator", where: "bc-1 slot 29"}
+  - {rule: "part calculator", where: "bc-1 slot 30"}
+  - {rule: "seconds range", where: "bc-1 slot 29"}
+  - {rule: "seconds range", where: "bc-1 slot 30"}
+  - {rule: "timing budget", where: "bc-1 mcq-b seconds"}

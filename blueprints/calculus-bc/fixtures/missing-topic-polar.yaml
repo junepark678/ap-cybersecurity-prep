@@ -4,4 +4,4 @@ edits:
   - {op: set, path: "slots[number=29].strand", value: u9-parametric-second}
   - {op: set, path: "slots[number=40].strand", value: u9-parametric-arc-length}
 expect:
-  - {rule: required strand group, where: "bc-1 group polar"}
+  - {rule: "required strand group", where: "bc-1 group polar"}

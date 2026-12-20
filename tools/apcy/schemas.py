@@ -19,6 +19,7 @@ SCHEMA_NAMES = (
     "bc-blueprint",
     "bc-checks",
     "bc-profile-expectation",
+    "bc-projection",
     "bc-strands",
     "blocks",
     "common",

@@ -13,7 +13,7 @@ from apcy import bc_blueprint as bp
 from apcy import bc_conform as conform
 from apcy.blueprint_cli import blueprint_main
 from apcy.yamlio import load_yaml
-from bc_fixture_tools import apply_edits, check_expectation, load_cases
+from bc_fixture_tools import apply_edits, check_command_output, check_expectation, load_cases
 
 BC = Path("blueprints/calculus-bc")
 FIXTURES = BC / "fixtures"
@@ -22,6 +22,7 @@ RULES_DOC = Path("docs/drafting/calculus-bc-blueprint-rules.md")
 BLUEPRINT_CASES = load_cases(FIXTURES)
 PROJECTION_CASES = load_cases(FIXTURES / "projection")
 LEDGER_CASES = load_cases(FIXTURES / "ledger")
+STRAND_CASES = load_cases(FIXTURES / "strands")
 
 REQUIRED_CLASSES = {
     "wrong part": "wrong-part",
@@ -49,6 +50,7 @@ def test_fixture_sets_are_not_empty() -> None:
     assert len(BLUEPRINT_CASES) >= 30
     assert len(PROJECTION_CASES) >= 10
     assert len(LEDGER_CASES) >= 15
+    assert len(STRAND_CASES) >= 6
 
 
 def test_every_required_failure_class_has_fixtures() -> None:
@@ -84,10 +86,8 @@ def test_blueprint_fixture_through_the_command_line(
     code = blueprint_main(["bc", "check", "--root", str(root), "--forms", "bc-1"])
     err = capsys.readouterr().err
     assert code == 1
-    for entry in case["expect"]:
-        assert any(entry["rule"] in line and entry["where"] in line for line in err.splitlines()), (
-            entry
-        )
+    # a schema diagnostic names the file by its path; the in-memory run names it `bc-1.yaml`
+    assert check_command_output(case, err.replace(str(root / "bc-1.yaml"), "bc-1.yaml")) == []
 
 
 def test_fixtures_do_not_mutate_the_shared_plan(bc1: dict[str, Any]) -> None:
@@ -99,7 +99,7 @@ def test_fixtures_do_not_mutate_the_shared_plan(bc1: dict[str, Any]) -> None:
 def test_every_fixture_rule_is_in_the_rules_document() -> None:
     text = RULES_DOC.read_text(encoding="utf-8")
     rules = set()
-    for _, case in [*BLUEPRINT_CASES, *PROJECTION_CASES, *LEDGER_CASES]:
+    for _, case in [*BLUEPRINT_CASES, *PROJECTION_CASES, *LEDGER_CASES, *STRAND_CASES]:
         for entry in case["expect"]:
             rules.add(re.sub(r" \(.*\)$", "", entry["rule"]))
     missing = sorted(rule for rule in rules if rule not in text)
@@ -126,19 +126,49 @@ def test_base_projection_conforms_and_keys_are_consistent(
     assert found == [] and warnings
 
 
+def run_projection_command(command: str, projection: Any, bc1: dict[str, Any]) -> list[Any]:
+    """What one command reports for a projection in memory: the shape first, then the command."""
+    shape = conform.projection_shape("projection", projection)
+    if shape:
+        return shape
+    run = conform.conform if command == "conform" else conform.keys_check
+    return run(projection, bc1, False)[0]
+
+
 @pytest.mark.parametrize(("name", "case"), PROJECTION_CASES, ids=[n for n, _ in PROJECTION_CASES])
-def test_projection_fixture_fails_on_its_named_rule(
+def test_projection_fixture_fails_on_its_named_rule_in_each_command(
     name: str, case: dict[str, Any], base_projection: dict[str, Any], bc1: dict[str, Any]
 ) -> None:
     assert case["base"] == "projection"
+    assert case["commands"] and set(case["commands"]) <= {"conform", "keys"}
     changed = apply_edits(base_projection, case["edits"])
-    violations = list(conform.projection_shape("projection", changed))
-    if not violations:
-        for command in case["commands"]:
-            run = conform.conform if command == "conform" else conform.keys_check
-            found, _ = run(changed, bc1, False)
-            violations += found
-    assert check_expectation(case, violations) == []
+    for command in case["commands"]:
+        violations = run_projection_command(command, changed, bc1)
+        assert check_expectation(case, violations, command) == [], command
+
+
+@pytest.mark.parametrize(("name", "case"), PROJECTION_CASES, ids=[n for n, _ in PROJECTION_CASES])
+def test_projection_fixture_through_each_command_line(
+    name: str,
+    case: dict[str, Any],
+    base_projection: dict[str, Any],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    path = tmp_path / "projection.yaml"
+    path.write_text(
+        yaml.safe_dump(apply_edits(base_projection, case["edits"]), sort_keys=False),
+        encoding="utf-8",
+    )
+    for command in case["commands"]:
+        capsys.readouterr()
+        code = blueprint_main(["bc", command, str(path)])
+        err = capsys.readouterr().err
+        assert code == 1, command
+        assert "Traceback" not in err
+        # the command prints the file's path where the in-memory run printed `projection`
+        text = err.replace(str(path), "projection")
+        assert check_command_output(case, text, command) == [], command
 
 
 def test_complete_conformance_demands_an_item_for_every_slot(
@@ -170,3 +200,45 @@ def test_projection_command_line(
     for entry in case["expect"]:
         assert entry["rule"] in err and entry["where"] in err
     assert blueprint_main(["bc", "conform", str(tmp_path / "missing.yaml")]) == 1
+
+
+# -- the strand index ------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(("name", "case"), STRAND_CASES, ids=[n for n, _ in STRAND_CASES])
+def test_strand_fixture_fails_on_its_named_rule(
+    name: str,
+    case: dict[str, Any],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    assert case["base"] == "strands"
+    changed = apply_edits(load_yaml(BC / "strands.yaml"), case["edits"])
+    assert changed != load_yaml(BC / "strands.yaml")
+    monkeypatch.chdir(tmp_path)
+    Path("strands.yaml").write_text(yaml.safe_dump(changed, sort_keys=False), encoding="utf-8")
+    _, violations = bp.load_strands(Path("strands.yaml"))
+    assert check_expectation(case, violations) == []
+
+
+def test_relabelled_bc_only_strand_in_an_ab_common_question_fails_check(
+    bc1: dict[str, Any], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Improper integrals relabelled `ab` and used in an AB-common question used to pass."""
+    root = tmp_path / "bc"
+    shutil.copytree(BC, root, ignore=shutil.ignore_patterns("fixtures"))
+    strands = load_yaml(root / "strands.yaml")
+    apply_to = apply_edits(
+        strands, [{"op": "set", "path": "strands[id=u6-improper].scope", "value": "ab"}]
+    )
+    (root / "strands.yaml").write_text(yaml.safe_dump(apply_to, sort_keys=False), encoding="utf-8")
+    form = apply_edits(
+        bc1,
+        [{"op": "set", "path": "frq[number=3].parts[part=d].strand", "value": "u6-improper"}],
+    )
+    (root / "bc-1.yaml").write_text(yaml.safe_dump(form, sort_keys=False), encoding="utf-8")
+    capsys.readouterr()
+    code = blueprint_main(["bc", "check", "--root", str(root), "--forms", "bc-1"])
+    err = capsys.readouterr().err
+    assert code == 1
+    assert "strand index" in err and "u6-improper" in err

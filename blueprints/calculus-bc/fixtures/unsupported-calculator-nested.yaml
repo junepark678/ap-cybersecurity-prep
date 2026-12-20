@@ -3,4 +3,4 @@ base: bc-1
 edits:
   - {op: set, path: "slots[number=36].calculator.features", value: [nested-operator]}
 expect:
-  - {rule: calculator support, where: "bc-1 slot 36"}
+  - {rule: "calculator support", where: "bc-1 slot 36"}

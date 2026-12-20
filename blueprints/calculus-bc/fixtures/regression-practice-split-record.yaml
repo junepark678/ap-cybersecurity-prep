@@ -3,4 +3,4 @@ base: bc-1
 edits:
   - {op: set, path: "practice_split", value: [26, 9, 7]}
 expect:
-  - {rule: practice split record, where: "bc-1 practice_split"}
+  - {rule: "practice split record", where: "bc-1 practice_split"}

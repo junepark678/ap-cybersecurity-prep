@@ -162,6 +162,11 @@ FRQ_A_OP_GROUPS_MIN = 2
 FRQ_SETUP_OPS = ("integral", "root", "intersect")
 # PRACTICE (#354 R3): an improper integral is never calculator work, so its strand is class none.
 IMPROPER_STRAND = "u6-improper"
+# PRACTICE (#354 R3, Fable 2.4): an active use of the accumulation-function strand reduces to a
+# root of the integrand and one integral, because no operation may take another operation's result
+# (ADR 0004 section 2). Exactly these two operations, nothing else.
+ACCUMULATION_STRAND = "u6-accumulation-function"
+ACCUMULATION_OPS = ("integral", "root")
 
 # -- units and strands --------------------------------------------------------------------------
 
@@ -203,6 +208,20 @@ MCQ_B_UNIT_RANGES = {
 STRAND_CAP = 1
 # PRACTICE (BC-A8): the scope labels of a strand.
 STRAND_SCOPES = ("ab", "bc-only")
+# FACT bc-draft.md:105-107: the BC-only topics inside shared units are 6.11 to 6.13, 7.5, 7.9 and
+# 8.13. The strand index carries each as one strand, `topic_ids` names the topic, the scope is
+# `bc-only`, and every other strand of units 1 to 8 is `ab` with no topic id. Units 9 and 10 are
+# BC-only throughout (bc-draft.md:87-88).
+BC_ONLY_SHARED_TOPICS = {
+    "u6-parts": "6.11",
+    "u6-partial-fractions": "6.12",
+    "u6-improper": "6.13",
+    "u7-euler": "7.5",
+    "u7-logistic": "7.9",
+    "u8-arc-length": "8.13",
+}
+# FACT bc-draft.md:87-88: units 9 and 10 hold BC-only topics only.
+BC_ONLY_UNITS = (9, 10)
 # PRACTICE (BC-A8): the basis of a strand's unit placement, other than a spec line.
 STRAND_BASES = ("unit-label", "general-knowledge")
 # PRACTICE (BC-A8): Section I coverage groups of one form (strand ids, minimum).
@@ -309,6 +328,103 @@ POINT_KINDS = (
     "notation",
 )
 # PRACTICE (BC-A10): the practice split of the five forms are pairwise different.
+# PRACTICE (#354 R2, revision bc-2027-r1): the adopted Section I practice split (slots in
+# Practices 1, 2 and 3) of each form. Every split lies inside MCQ_PRACTICE_RANGES and the five
+# differ; a change is an allocation change and bumps REVISION.
+ADOPTED_PRACTICE_SPLIT = {
+    "bc-1": (27, 8, 7),
+    "bc-2": (27, 7, 8),
+    "bc-3": (25, 9, 8),
+    "bc-4": (23, 11, 8),
+    "bc-5": (26, 8, 8),
+}
+# PRACTICE (#354 R2, revision bc-2027-r1): the adopted Section II plan of each form, one entry per
+# question: the points of parts a, b, c, d (three or four parts) and the rubric points in
+# Practices 1, 2, 3 and 4. Each question holds nine points; a form adds up to 21-22 / 6-7 / 19-20
+# / 6-7. Exchanging a point's skill group between questions changes a quota and fails.
+ADOPTED_FRQ_PLAN = {
+    "bc-1": (
+        ((2, 2, 3, 2), (3, 1, 3, 2)),
+        ((2, 2, 2, 3), (5, 0, 3, 1)),
+        ((2, 2, 2, 3), (1, 4, 4, 0)),
+        ((2, 2, 3, 2), (5, 1, 2, 1)),
+        ((2, 2, 4, 1), (6, 0, 2, 1)),
+        ((3, 3, 3), (2, 1, 5, 1)),
+    ),
+    "bc-2": (
+        ((2, 3, 2, 2), (3, 2, 2, 2)),
+        ((3, 2, 2, 2), (5, 1, 2, 1)),
+        ((3, 3, 3), (5, 1, 3, 0)),
+        ((2, 2, 4, 1), (4, 2, 2, 1)),
+        ((3, 3, 3), (4, 0, 4, 1)),
+        ((3, 2, 2, 2), (1, 1, 6, 1)),
+    ),
+    "bc-3": (
+        ((2, 2, 3, 2), (4, 1, 2, 2)),
+        ((2, 3, 2, 2), (5, 0, 3, 1)),
+        ((2, 2, 3, 2), (1, 2, 5, 1)),
+        ((3, 2, 2, 2), (4, 1, 2, 2)),
+        ((3, 3, 3), (4, 1, 4, 0)),
+        ((3, 3, 3), (3, 1, 4, 1)),
+    ),
+    "bc-4": (
+        ((3, 3, 3), (5, 1, 1, 2)),
+        ((2, 2, 3, 2), (5, 1, 2, 1)),
+        ((2, 2, 2, 3), (1, 3, 3, 2)),
+        ((2, 3, 2, 2), (4, 0, 5, 0)),
+        ((2, 4, 2, 1), (5, 0, 3, 1)),
+        ((4, 2, 3), (2, 1, 5, 1)),
+    ),
+    "bc-5": (
+        ((2, 2, 3, 2), (3, 2, 2, 2)),
+        ((3, 2, 2, 2), (5, 1, 2, 1)),
+        ((2, 3, 2, 2), (3, 1, 5, 0)),
+        ((3, 2, 3, 1), (4, 1, 3, 1)),
+        ((2, 2, 3, 2), (5, 1, 2, 1)),
+        ((3, 3, 3), (1, 1, 6, 1)),
+    ),
+}
+# PRACTICE (#354 R2, revision bc-2027-r1): the adopted Question 2 theme of each form; Question 2
+# rotates through parametric, polar and vector motion.
+ADOPTED_Q2_THEME = {
+    "bc-1": "parametric",
+    "bc-2": "polar",
+    "bc-3": "vector",
+    "bc-4": "parametric",
+    "bc-5": "polar",
+}
+# PRACTICE (#354 R2): the strand evidence of a Question 2 theme. At least one part is on a
+# `required` strand and every part is on an `allowed` strand, so a polar or vector label over
+# parametric strands (or the reverse) is a label only. The planar-motion strand serves parametric,
+# polar and vector motion.
+Q2_THEME_STRANDS = {
+    "parametric": {
+        "required": (
+            "u9-parametric-derivative",
+            "u9-parametric-second",
+            "u9-parametric-arc-length",
+        ),
+        "allowed": (
+            "u9-parametric-derivative",
+            "u9-parametric-second",
+            "u9-parametric-arc-length",
+            "u9-planar-motion",
+        ),
+    },
+    "polar": {
+        "required": ("u9-polar-derivative", "u9-polar-area", "u9-polar-area-between"),
+        "allowed": (
+            "u9-polar-derivative",
+            "u9-polar-area",
+            "u9-polar-area-between",
+            "u9-planar-motion",
+        ),
+    },
+    "vector": {
+        "required": ("u9-vector-calculus", "u9-planar-motion"),
+        "allowed": ("u9-vector-calculus", "u9-planar-motion"),
+    },
+}
 
 # -- representations, families, figures ---------------------------------------------------------
 

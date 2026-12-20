@@ -151,8 +151,60 @@ def load_strands(path: Path) -> tuple[Strands | None, list[Violation]]:
                     "strand index", where, f"unit {strand['unit']}", "id begins with u<unit>-"
                 )
             )
-        if strand["unit"] >= 9 and strand["scope"] != "bc-only":
+        if strand["unit"] in K.BC_ONLY_UNITS and strand["scope"] != "bc-only":
             found.append(Violation("strand index", where, strand["scope"], "bc-only (units 9, 10)"))
+        if strand["id"] in K.BC_ONLY_SHARED_TOPICS:
+            continue
+        if strand["unit"] not in K.BC_ONLY_UNITS and strand["scope"] != "ab":
+            found.append(
+                Violation(
+                    "strand index",
+                    where,
+                    f"scope {strand['scope']}",
+                    "ab",
+                    "only topics 6.11 to 6.13, 7.5, 7.9 and 8.13 are BC-only in units 1 to 8 "
+                    "(bc-draft.md:105-107)",
+                )
+            )
+        if strand["topic_ids"]:
+            found.append(
+                Violation(
+                    "strand index",
+                    where,
+                    f"topic ids {strand['topic_ids']}",
+                    "none",
+                    "topic ids are recorded only for the six certified BC-only topics "
+                    "(bc-draft.md:105-107)",
+                )
+            )
+    for strand_id, topic in K.BC_ONLY_SHARED_TOPICS.items():
+        where = f"{path} strand {strand_id}"
+        record = strands.get(strand_id)
+        if record is None:
+            found.append(
+                Violation("strand index", where, "absent", f"the strand of BC-only topic {topic}")
+            )
+            continue
+        if record["scope"] != "bc-only":
+            found.append(
+                Violation(
+                    "strand index",
+                    where,
+                    f"scope {record['scope']}",
+                    "bc-only",
+                    f"topic {topic} is BC-only (bc-draft.md:105-107)",
+                )
+            )
+        if record["topic_ids"] != [topic]:
+            found.append(
+                Violation(
+                    "strand index",
+                    where,
+                    f"topic ids {record['topic_ids']}",
+                    f"[{topic}]",
+                    "certified mapping (bc-draft.md:105-107)",
+                )
+            )
     for unit in range(1, 11):
         if not any(s["unit"] == unit for s in strands.values()):
             found.append(
@@ -270,6 +322,21 @@ def _check_calculator(
                     note,
                 )
             )
+    if (
+        cls == "active"
+        and strand == K.ACCUMULATION_STRAND
+        and sorted(ops) != sorted(K.ACCUMULATION_OPS)
+    ):
+        found.append(
+            Violation(
+                "calculator support",
+                where,
+                f"operations {', '.join(ops)} on {strand}",
+                f"exactly {', '.join(K.ACCUMULATION_OPS)}",
+                "an active accumulation-function task reduces to a root of the integrand and one "
+                "integral; no operation takes another's result (ADR 0004 section 2)",
+            )
+        )
     if strand == K.IMPROPER_STRAND and cls != "none":
         found.append(
             Violation(
@@ -302,6 +369,7 @@ def check_form(form: Form, strands: Strands) -> list[Violation]:
     found += _difficulty_rules(form)
     found += _frq_rules(form, strands)
     found += check_frq_a_ops(form)
+    found += _adopted_rules(form)
     return found
 
 
@@ -337,7 +405,9 @@ def _slot_rules(form: Form) -> list[Violation]:
             detail.append(f"missing {missing}")
         if extra:
             detail.append(f"outside 1 to {K.MCQ_COUNT}: {extra}")
-        if not detail:
+        if not numbers:
+            detail = ["no slots"]
+        elif not detail:
             detail.append("not in ascending order")
         found.append(
             Violation(
@@ -828,6 +898,8 @@ def _frq_rules(form: Form, strands: Strands) -> list[Violation]:
                     "parametric, polar or vector" if number == 2 else "series",
                 )
             )
+        if number == 2:
+            found += _q2_strand_rules(name, question)
         unit = 9 if number == 2 else 10
         for part in question["parts"]:
             record = strands.get(part["strand"])
@@ -840,6 +912,113 @@ def _frq_rules(form: Form, strands: Strands) -> list[Violation]:
                         f"unit {unit}",
                     )
                 )
+    return found
+
+
+def _q2_strand_rules(name: str, question: dict[str, Any]) -> list[Violation]:
+    """Question 2's theme label needs matching strand evidence in its parts."""
+    evidence = K.Q2_THEME_STRANDS.get(question["theme"])
+    if evidence is None:
+        return []  # a wrong theme is reported by `frq series`
+    where = f"{name} frq 2"
+    found: list[Violation] = []
+    used = [part["strand"] for part in question["parts"]]
+    if not any(strand in evidence["required"] for strand in used):
+        found.append(
+            Violation(
+                "frq q2 strands",
+                where,
+                f"theme {question['theme']} with strands {', '.join(sorted(set(used)))}",
+                f"a part on one of {', '.join(evidence['required'])}",
+                "the theme label needs strand evidence in the parts",
+            )
+        )
+    for part in question["parts"]:
+        if part["strand"] not in evidence["allowed"]:
+            found.append(
+                Violation(
+                    "frq q2 strands",
+                    f"{where} part {part['part']}",
+                    f"strand {part['strand']} under theme {question['theme']}",
+                    f"one of {', '.join(evidence['allowed'])}",
+                )
+            )
+    return found
+
+
+def question_practice(question: dict[str, Any]) -> list[int]:
+    """Rubric points of a question in Practices 1 to 4, from its points' skill groups."""
+    counts = [0, 0, 0, 0]
+    for part in question["parts"]:
+        for point in part["points"]:
+            category = practice_of(point["skill_group"])
+            if category is not None:
+                counts[category - 1] += 1
+    return counts
+
+
+def _adopted_rules(form: Form) -> list[Violation]:
+    """The allocation adopted for revision bc-2027-r1 (#354 R2), pinned form by form."""
+    name = form["form"]
+    found: list[Violation] = []
+    adopted_split = K.ADOPTED_PRACTICE_SPLIT.get(name)
+    if adopted_split is not None:
+        split = [0, 0, 0]
+        for slot in form["slots"]:
+            if slot["skill_group"] in K.MCQ_SKILL_GROUPS:
+                split[int(slot["skill_group"][0]) - 1] += 1
+        if tuple(split) != adopted_split:
+            found.append(
+                Violation(
+                    "adopted allocation",
+                    f"{name} practice split",
+                    "/".join(map(str, split)),
+                    "/".join(map(str, adopted_split)),
+                    f"the Section I split adopted for {K.REVISION}",
+                )
+            )
+    plan = K.ADOPTED_FRQ_PLAN.get(name)
+    if plan is not None:
+        for question in form["frq"]:
+            if not 1 <= question["number"] <= len(plan):
+                continue
+            adopted_points, adopted_quota = plan[question["number"] - 1]
+            points = tuple(len(part["points"]) for part in question["parts"])
+            quota = tuple(question_practice(question))
+            where = f"{name} frq {question['number']}"
+            if points != adopted_points:
+                found.append(
+                    Violation(
+                        "adopted allocation",
+                        f"{where} part points",
+                        "/".join(map(str, points)),
+                        "/".join(map(str, adopted_points)),
+                        f"the part layout adopted for {K.REVISION}",
+                    )
+                )
+            if quota != adopted_quota:
+                found.append(
+                    Violation(
+                        "adopted allocation",
+                        f"{where} practice quota",
+                        ", ".join(map(str, quota)),
+                        ", ".join(map(str, adopted_quota)),
+                        f"the Practice 1 to 4 points adopted for {K.REVISION}",
+                    )
+                )
+    theme = K.ADOPTED_Q2_THEME.get(name)
+    if theme is not None:
+        question = next((q for q in form["frq"] if q["number"] == 2), None)
+        if question is not None and question["theme"] != theme:
+            found.append(
+                Violation(
+                    "adopted allocation",
+                    f"{name} frq 2 theme",
+                    question["theme"],
+                    theme,
+                    f"the Question 2 rotation adopted for {K.REVISION}",
+                )
+            )
     return found
 
 
@@ -1048,6 +1227,16 @@ def check_batch(forms: list[Form], strands: Strands, full: bool) -> list[Violati
     for name, count in sorted(Counter(names).items()):
         if count > 1:
             found.append(Violation("form ids", name, f"{count} forms", "one form"))
+    for form in forms:
+        if not form["slots"]:  # rejected here so no aggregate divides by zero
+            found.append(
+                Violation(
+                    "slot numbers",
+                    f"{form['form']} slots",
+                    "no slots",
+                    f"1 to {K.MCQ_COUNT}, each once, in order",
+                )
+            )
     for first, second in combinations(forms, 2):
         pair = f"{first['form']} and {second['form']}"
         if first["practice_split"] == second["practice_split"]:
@@ -1074,8 +1263,9 @@ def check_batch(forms: list[Form], strands: Strands, full: bool) -> list[Violati
     found += _archetype_unique(forms)
     if full:
         found += _batch_coverage(forms, strands)
-        means = {form["form"]: mean_difficulty(form) for form in forms}
-        batch_mean = sum(means.values()) / len(means)
+        # A form with no slots has no difficulty mean; `slot numbers` reports it.
+        means = {form["form"]: mean_difficulty(form) for form in forms if form["slots"]}
+        batch_mean = sum(means.values()) / len(means) if means else 0.0
         for name, value in sorted(means.items()):
             if abs(value - batch_mean) > K.DIFFICULTY_MEAN_TOLERANCE + 1e-9:
                 found.append(
@@ -1252,11 +1442,50 @@ def build_matrix(forms: list[Form], strands: Strands) -> str:
     )
 
 
+# PRACTICE (#354 R12): the rules that say a form is whole enough to be summarised. The matrix is
+# generated, and checked, only from forms that meet them.
+COMPLETENESS_RULES = (
+    "form id",
+    "frq count",
+    "frq module",
+    "frq point ids",
+    "frq points",
+    "item id",
+    "part item count",
+    "slot numbers",
+)
+
+
+def completeness_violations(forms: list[Form], strands: Strands) -> list[Violation]:
+    """Per-form violations that mean a form has missing or misplaced questions, parts or points."""
+    return [
+        violation
+        for form in forms
+        for violation in check_form(form, strands)
+        if violation.rule in COMPLETENESS_RULES
+    ]
+
+
 def matrix_violations(path: Path, forms: list[Form], strands: Strands) -> list[Violation]:
+    incomplete = completeness_violations(forms, strands)
+    if incomplete:
+        return incomplete
     wanted = build_matrix(forms, strands)
     if not path.exists():
         return [Violation("frq matrix", str(path), "absent", "generated from the forms")]
-    if path.read_text(encoding="utf-8") != wanted:
+    try:
+        current = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as error:
+        return [
+            Violation(
+                "frq matrix",
+                str(path),
+                f"unreadable ({type(error).__name__})",
+                "a UTF-8 file generated from the forms",
+                "regenerate with `uv run apcy blueprint bc matrix --write`",
+            )
+        ]
+    if current != wanted:
         return [
             Violation(
                 "frq matrix",

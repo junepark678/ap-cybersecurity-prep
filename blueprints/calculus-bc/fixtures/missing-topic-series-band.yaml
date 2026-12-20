@@ -4,4 +4,4 @@ edits:
   - {op: set, path: "slots[number=24].unit", value: 6}
   - {op: set, path: "slots[number=24].strand", value: u6-algebraic-prep}
 expect:
-  - {rule: unit band, where: "bc-1 unit 10"}
+  - {rule: "unit band", where: "bc-1 unit 10"}

@@ -10,16 +10,21 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 from apcy import bc_blueprint_constants as K
 from apcy.bc_blueprint import (
     BC_DIR,
     FORM_NAMES,
     MATRIX_FILE,
+    Batch,
+    Form,
     build_matrix,
     check_batch,
     check_form,
+    completeness_violations,
     load_batch,
+    matrix_violations,
     run_check,
 )
 from apcy.bc_conform import conform, keys_check, keys_distance, load_projection
@@ -27,6 +32,7 @@ from apcy.bc_ledger import load_hashes, run_ledger_check
 from apcy.rulelib import Violation
 
 KEY_RULES = (
+    "slot numbers",
     "key grid",
     "key count",
     "run length",
@@ -93,16 +99,14 @@ def check_command(argv: list[str]) -> int:
     return _report("apcy blueprint bc check", problems, f" ({count} form(s))")
 
 
-def conform_command(argv: list[str]) -> int:
-    parser = _parser("conform")
-    parser.add_argument("projections", nargs="+", help="synthetic projection files")
-    parser.add_argument("--complete", action="store_true", help="every slot must have an item")
-    arguments = parser.parse_args(argv)
-    root = _root(arguments.root)
-    batch = load_batch(root, FORM_NAMES)
-    problems = [str(v) for v in batch.problems if v.rule not in ("form ids",)]
-    count = 0
-    for name in arguments.projections:
+def _load_projections(
+    names: list[str], batch: Batch, problems: list[str]
+) -> list[tuple[str, dict[str, Any], Form]]:
+    """Load every projection file, track item identities across all of them and drop a repeated
+    item (reporting it) so that no later step aggregates the same question twice."""
+    seen: dict[str, str] = {}
+    loaded: list[tuple[str, dict[str, Any], Form]] = []
+    for name in names:
         projection, errors = load_projection(Path(name))
         problems += [str(v) for v in errors]
         if projection is None:
@@ -120,12 +124,42 @@ def conform_command(argv: list[str]) -> int:
                 )
             )
             continue
+        kept = []
+        for item in projection["items"]:
+            first = seen.get(item["id"])
+            if first is not None:
+                problems.append(
+                    str(
+                        Violation(
+                            "projection",
+                            item["id"],
+                            f"repeated in {first} and {name}",
+                            "one item per id across all projection files",
+                        )
+                    )
+                )
+                continue
+            seen[item["id"]] = name
+            kept.append(item)
+        loaded.append((name, {**projection, "items": kept}, form))
+    return loaded
+
+
+def conform_command(argv: list[str]) -> int:
+    parser = _parser("conform")
+    parser.add_argument("projections", nargs="+", help="synthetic projection files")
+    parser.add_argument("--complete", action="store_true", help="every slot must have an item")
+    arguments = parser.parse_args(argv)
+    root = _root(arguments.root)
+    batch = load_batch(root, FORM_NAMES)
+    problems = [str(v) for v in batch.problems if v.rule not in ("form ids",)]
+    loaded = _load_projections(arguments.projections, batch, problems)
+    for _, projection, form in loaded:
         violations, warnings = conform(projection, form, arguments.complete)
         problems += [str(v) for v in violations]
         for warning in warnings:
             print(f"warning: {warning}")
-        count += 1
-    return _report("apcy blueprint bc conform", problems, f" ({count} projection(s))")
+    return _report("apcy blueprint bc conform", problems, f" ({len(loaded)} projection(s))")
 
 
 def keys_command(argv: list[str]) -> int:
@@ -147,37 +181,19 @@ def keys_command(argv: list[str]) -> int:
             problems += [
                 str(v)
                 for v in check_batch(list(batch.forms.values()), batch.strands, False)
-                if v.rule == "cross-form key distance"
+                if v.rule in ("cross-form key distance", "slot numbers")
             ]
         return _report("apcy blueprint bc keys", problems, f" ({len(batch.forms)} form(s) planned)")
     batch = load_batch(root, FORM_NAMES)
     problems = [str(v) for v in batch.problems if v.rule != "form ids"]
-    loaded = []
-    for name in arguments.projections:
-        projection, errors = load_projection(Path(name))
-        problems += [str(v) for v in errors]
-        if projection is None:
-            continue
-        form = batch.forms.get(projection["form"])
-        if form is None:
-            problems.append(
-                str(
-                    Violation(
-                        "conform form",
-                        name,
-                        projection["form"],
-                        "a form of the blueprint directory",
-                    )
-                )
-            )
-            continue
+    loaded = _load_projections(arguments.projections, batch, problems)
+    for _, projection, form in loaded:
         violations, warnings = keys_check(projection, form, arguments.complete)
         problems += [str(v) for v in violations]
         for warning in warnings:
             print(f"warning: {warning}")
-        loaded.append(projection)
     if arguments.complete:
-        problems += [str(v) for v in keys_distance(loaded, batch.forms)]
+        problems += [str(v) for v in keys_distance([p for _, p, _ in loaded], batch.forms)]
     return _report("apcy blueprint bc keys", problems, f" ({len(loaded)} projection(s))")
 
 
@@ -204,25 +220,23 @@ def matrix_command(argv: list[str]) -> int:
             )
         )
         return _report("apcy blueprint bc matrix", problems, "")
-    text = build_matrix(list(batch.forms.values()), batch.strands)
+    forms = list(batch.forms.values())
+    incomplete = completeness_violations(forms, batch.strands)
+    if incomplete:
+        return _report("apcy blueprint bc matrix", [str(v) for v in incomplete], "")
     path = root / MATRIX_FILE
     if arguments.write:
-        path.write_text(text, encoding="utf-8")
+        try:
+            path.write_text(build_matrix(forms, batch.strands), encoding="utf-8")
+        except OSError as error:
+            raise UsageError(f"{path}: cannot write: {error.strerror or error}") from error
         print(f"apcy blueprint bc matrix: wrote {path}")
         return 0
-    if not path.exists() or path.read_text(encoding="utf-8") != text:
-        return _report(
-            "apcy blueprint bc matrix",
-            [
-                str(
-                    Violation(
-                        "frq matrix", str(path), "absent or different", "generated from the forms"
-                    )
-                )
-            ],
-            "",
-        )
-    return _report("apcy blueprint bc matrix", [], f" ({len(batch.forms)} form(s))")
+    return _report(
+        "apcy blueprint bc matrix",
+        [str(v) for v in matrix_violations(path, forms, batch.strands)],
+        f" ({len(batch.forms)} form(s))",
+    )
 
 
 def ledger_command(argv: list[str]) -> int:

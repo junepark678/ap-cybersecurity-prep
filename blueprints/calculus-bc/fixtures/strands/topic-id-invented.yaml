@@ -1,0 +1,6 @@
+# A topic id invented for a strand that is not one of the six certified BC-only topics.
+base: strands
+edits:
+  - {op: set, path: "strands[id=u2-definition].topic_ids", value: ["2.1"]}
+expect:
+  - {rule: "strand index", where: "strands.yaml strand u2-definition"}

@@ -4,4 +4,4 @@ edits:
   - {op: set, path: "frq[number=1].setting", value: none}
   - {op: set, path: "frq[number=2].setting", value: none}
 expect:
-  - {rule: frq setting, where: "bc-1 frq"}
+  - {rule: "frq setting", where: "bc-1 frq"}

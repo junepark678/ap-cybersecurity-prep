@@ -4,4 +4,4 @@ edits:
   - {op: set, path: "slots[number=13].answer_form", value: decimal-3}
   - {op: set, path: "slots[number=13].check", value: numeric}
 expect:
-  - {rule: calculator answer form, where: "bc-1 slot 13"}
+  - {rule: "calculator answer form", where: "bc-1 slot 13"}

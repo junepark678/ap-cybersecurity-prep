@@ -90,16 +90,62 @@ def load_cases(directory: Path) -> list[tuple[str, dict[str, Any]]]:
     return [(path.stem, load_yaml(path)) for path in sorted(directory.glob("*.yaml"))]
 
 
-def check_expectation(case: dict[str, Any], violations: list[Any]) -> list[str]:
-    """Problems with how the violations meet the case's expectation; empty when it is met."""
-    problems: list[str] = []
-    expected = case["expect"]
-    got_rules = {v.rule for v in violations}
-    want_rules = {e["rule"] for e in expected}
-    if case.get("exact", True) and got_rules != want_rules:
-        problems.append(f"rules {sorted(got_rules)} != expected {sorted(want_rules)}")
-    for entry in expected:
-        hits = [v for v in violations if v.rule == entry["rule"] and entry["where"] in v.where]
-        if not hits:
-            problems.append(f"no {entry['rule']!r} diagnostic at {entry['where']!r}")
+def normalize_location(text: str) -> str:
+    """A location with its whitespace collapsed; the comparison is otherwise exact."""
+    return " ".join(text.split())
+
+
+def applies_to(entry: dict[str, Any], command: str | None) -> bool:
+    """An expectation entry applies to every command unless it names `commands`."""
+    return command is None or command in entry.get("commands", [command])
+
+
+def check_expectation(
+    case: dict[str, Any], violations: list[Any], command: str | None = None
+) -> list[str]:
+    """Problems with how the violations meet the case's expectation; empty when it is met.
+
+    Rule and location must both match exactly (locations after whitespace normalisation): every
+    expected pair must be reported, and unless the case says `exact: false` nothing else may be.
+    A case that runs several commands is checked once per command, with `command` set, and an
+    entry with a `commands` list applies only to those commands.
+    """
+    wanted = {
+        (entry["rule"], normalize_location(entry["where"]))
+        for entry in case["expect"]
+        if applies_to(entry, command)
+    }
+    got = {(v.rule, normalize_location(v.where)) for v in violations}
+    label = f" ({command})" if command else ""
+    problems = [
+        f"no {rule!r} diagnostic at {where!r}{label}" for rule, where in sorted(wanted - got)
+    ]
+    if case.get("exact", True):
+        problems += [
+            f"unexpected {rule!r} diagnostic at {where!r}{label}"
+            for rule, where in sorted(got - wanted)
+        ]
     return problems
+
+
+DIAGNOSTIC = re.compile(r"^(?P<where>.*): (?P<rule>[^:]+): measured ")
+
+
+def parse_diagnostics(text: str) -> list[tuple[str, str]]:
+    """The (rule, location) pairs of the `<where>: <rule>: measured ...` lines of a command's output."""
+    pairs = []
+    for line in text.splitlines():
+        match = DIAGNOSTIC.match(line)
+        if match:
+            pairs.append((match["rule"], normalize_location(match["where"])))
+    return pairs
+
+
+def check_command_output(case: dict[str, Any], stderr: str, command: str | None = None) -> list[str]:
+    """`check_expectation` for the diagnostics a command line printed."""
+
+    class Printed:
+        def __init__(self, rule: str, where: str) -> None:
+            self.rule, self.where = rule, where
+
+    return check_expectation(case, [Printed(r, w) for r, w in parse_diagnostics(stderr)], command)

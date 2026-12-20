@@ -3,4 +3,4 @@ base: ledger
 edits:
   - {op: set, path: "rows[item=bc-1-mcq-a-q01].solves[0].blind", value: false}
 expect:
-  - {rule: "ledger blind", where: "bc-1 bc-1-mcq-a-q01"}
+  - {rule: "ledger blind", where: "bc-1 bc-1-mcq-a-q01 solve 1"}
