@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from apcy.pdf import prepare, typeset
 from apcy.pdf.checks import inspect
-from apcy.pdf.plan import PlanDocument, formula
+from apcy.pdf.plan import PlanDocument, _key, _points, formula
 from apcy.pdf.report import Report
 from apcy.pdf.study import StudyDocument
 
@@ -49,3 +49,15 @@ def test_print_panels_and_shared_math_corpus(tmp_path, monkeypatch):
     normal = re.sub(r"\s", "", extracted).translate(str.maketrans("𝑥𝑦𝑓𝑎𝑏𝑐𝐴𝐵", "xyfabcAB"))
     for row in corpus:
         assert row["print"] in normal
+
+
+@pytest.mark.parametrize(
+    "case", json.loads((ROOT / "tests/fixtures/rubric-eligibility.json").read_text())
+)
+def test_rubric_eligibility_in_key_and_tally(case):
+    item = {"id": "practice-q01", "number": 1, **case["item"]}
+    answer = case["answer"]
+    doc = PlanDocument("Practice", "Review", "Rubrics")
+    _key(doc, [item], {item["id"]: answer}, worked=True)
+    assert ("Points available:" in str(doc.inlines)) == case["rubric"]
+    assert _points(item, answer) == case["total"]

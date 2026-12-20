@@ -144,6 +144,35 @@ def _sheet(doc: PlanDocument, items: list[Record]) -> None:
             doc.line(r"\end{unit}")
 
 
+def _rubric(item: Record, answer: Record) -> Record | None:
+    """Mirror isWritten and usableRubric in app/src/engine/rubric.ts."""
+    if item["kind"] not in {"typed", "paper"} or item.get("pretest") is True:
+        return None
+    scoring = answer.get("scoring")
+    if not scoring or not (criteria := scoring.get("criteria")):
+        return None
+    names = [criterion["id"] for criterion in criteria]
+    if len(set(names)) != len(names) or any(
+        not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) for name in names
+    ):
+        return None
+    points = [criterion["points"] for criterion in criteria]
+    safe = 2**53 - 1
+    if any(type(point) is not int or not 0 <= point <= safe for point in points):
+        return None
+    total = sum(points)
+    return scoring if total <= safe and total == scoring["points"] else None
+
+
+def _points(item: Record, answer: Record) -> int:
+    if item.get("pretest") is True:
+        return 0
+    if item["kind"] in {"choice", "numeric"}:
+        return int("key" in answer)
+    scoring = _rubric(item, answer)
+    return scoring["points"] if scoring else 0
+
+
 def _key(doc: PlanDocument, items: list[Record], answers: Record, *, worked: bool) -> None:
     for item in items:
         doc.line(r"\begin{unit}")
@@ -157,7 +186,7 @@ def _key(doc: PlanDocument, items: list[Record], answers: Record, *, worked: boo
             doc.line(text("Answer: " + value), r"\par")
         if worked and "rationale" in answer:
             doc.paragraph(answer["rationale"])
-        if worked and (scoring := answer.get("scoring")):
+        if worked and (scoring := _rubric(item, answer)):
             doc.paragraph(f"Points available: {scoring['points']}")
             for criterion in scoring.get("criteria", []):
                 doc.paragraph(f"{criterion['id']} ({criterion['points']}): {criterion['text']}")
@@ -199,11 +228,7 @@ def documents(manifest: Record, assets: Record) -> dict[str, PlanDocument]:
         _sheet(sheet, items)
         key = output[f"review-{mid}"] = PlanDocument(plan["title"], section, "Answers and scoring")
         _key(key, items, answers, worked=True)
-        denominators[mid] = sum(
-            1 if "key" in answer else answer.get("scoring", {}).get("points", 0)
-            for item in items if not item.get("pretest")
-            if (answer := answers.get(item["id"]))
-        )
+        denominators[mid] = sum(_points(item, answers.get(item["id"], {})) for item in items)
     for slot in plan["slots"]:
         if slot["type"] != "route":
             continue
