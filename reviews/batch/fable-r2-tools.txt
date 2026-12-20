@@ -371,3 +371,17 @@ exam-4: 6448 words (+3.3% of mean)
 exam-5: 6221 words (-0.4% of mean)
 mean: 6243
 [exit 0]
+
+$ reviewer comparison of the pre-rework FRQ records (commit 293d6ea9) with the current ones
+exam-4: changed sources: ['S5', 'S6'] changed parts: ['Ei', 'Eii', 'Eiii'] part counts 14 14
+exam-5: changed sources: ['S2'] changed parts: ['Ai', 'Aii', 'Aiii', 'Aiv'] part counts 14 14
+
+$ git grep -l -i <name> -- exams ':!audits'   (exams that use each name the reworks added, and the round 1 username pair)
+jbenet: exam-2
+oatspire: exam-2
+stockwatch: exam-5
+asorrel: exam-3
+asorel: exam-4
+
+$ uv run apcy council check   (after appending the Fable round 2 entry to reviews/batch/ledger.yaml)
+apcy council check: ok (6 ledgers)

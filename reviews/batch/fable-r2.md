@@ -135,3 +135,173 @@ Each cell lists the item or FRQ part, the decision the student makes and, in bra
 | exam-3 `2652418e0509` | Animation render workstation | table, listing with table, log, log, rule table, log | 2/2/3/3/4 | A: workflow table and process log. B: sign-in log. C: workflow table and process log. D: workflow table and listing. E: workflow table, rule table and decision log | Password spraying | Trojan | A deny written for the wrong direction, which never matches | Add execute for the owner | `chmod u+x render.sh` |
 | exam-4 `1f57bd8fce61` | Field survey laptop | scan log, register table, listing with tables, findings table, firewall log, rule table | 3/4/2/2/3 | A: scan log and register. B: findings table. C: listing and tables. D: custody notice. E: firewall log and rule table | Offline dictionary attack on copied digests | Evil twin | An allow written for the wrong port | Owner-only read and write on a private key | `chmod 600 survey.key` |
 | exam-5 `e683eb07d209` | Stockroom database host | requirements table, lookup log, findings table, listing with table, rule table, firewall log | 4/3/2/3/2 | A: requirements and lookup log. B: findings table. C: requirements, rule table and firewall log. D: requirements and listing. E: requirements and listing | Rainbow table | SQL injection | No allow for a newly authorized source ahead of the default deny | Add write for the group | `chmod 660 orders.csv` |
+
+### Collision rules and batch limits
+
+| Rule | Result |
+|---|---|
+| Device, password-attack variant, second attack, firewall failure mode, permission task | Five distinct values in each column. No repeat. The reworked Exam 4 Part E keeps the wrong-port allow, and the reworked Exam 5 Part A keeps SQL injection as the second attack. |
+| Splits | Exams 1 to 3 share 2/2/3/3/4 under ruling R3. Exam 4 is 3/4/2/2/3 and Exam 5 is 4/3/2/3/2. Neither uses the shared split, and they differ from each other. |
+| Source kinds to parts | No Exam 4 or Exam 5 mapping repeats another exam's. The reworks changed only S5 and S6 in Exam 4 and S2 in Exam 5, and no source changed kind. |
+| Write command | Five `chmod` commands carrying five different tasks. A repeated `chmod` is expected. |
+| Scenario settings and namespaces | No scenario id is used in two exams. `apcy dupes` reports 0 failing and 0 leak candidates over 385 items and 70 FRQ parts. The names the reworks added (`jbenet` in Exam 2, `stockwatch` in Exam 5) each occur in one exam only. |
+| Key grids | 15/15/15/15 in every exam. Pairwise differing positions run from 44 to 51 of 60, against a floor of 40. |
+| Set layouts | Sets start at Q15, 24, 32, 40, 51 (Exam 1), Q17, 23, 31, 39, 48 (Exam 2), Q19, 27, 34, 42, 50 (Exam 3), Q16, 25, 33, 44, 53 (Exam 4) and Q18, 26, 35, 43, 49 (Exam 5). No two layouts match. |
+| Mean difficulty | 1.983, 2.000, 1.983, 2.017 and 2.017 against a batch mean of 2.000. All within 0.1. |
+| Reading load | 6,029, 6,301, 6,218, 6,448 and 6,221 words. Mean 6,243. The widest gaps are Exam 1 at 3.4% under and Exam 4 at 3.3% over, inside the 8% limit and the 5,500 to 7,000 range. |
+| LO and EK coverage | All 79 LOs appear in at least two exams (32 in five, 14 in four, 21 in three, 12 in two). 297 of 335 EK ids are keyed (88.7%, floor 60%). |
+| Same-LO fingerprints | 474 same-LO MCQ pairs across exams. None differs in fewer than two of task shape, evidence kind and direction. No fingerprint concept is used twice anywhere in the batch. |
+
+## P5 gate
+
+- **Render.** `render-container.sh` over Exams 1 to 5 exited 0 with 210 PASS lines and 0 failures.
+- **Hashes.** The five hashes in the header are the ones the build produced, and each equals the latest `exam_hash` in that exam's ledger. They also equal the hashes Astra batch round 6 and Opus batch round 4 recorded, so the content has not moved since those two rounds.
+- **Per-exam clearance.** `apcy council status` reports `cleared: true` for all five exams. Astra, Opus and Fable are each satisfied, with no missing item, no unresolved finding and no score below 100. Latest rounds: Exam 1 Astra 12, Opus 8, Fable 6. Exam 2 Astra 10, Opus 7, Fable 3. Exam 3 Astra 12, Opus 7, Fable 4. Exam 4 Astra 10, Opus 6, Fable 5. Exam 5 Astra 13, Opus 8, Fable 6.
+- **Stage order.** Astra round 6 and Opus round 4 both precede this round in `reviews/batch/ledger.yaml` at these hashes, each at 100.
+
+The gate is met.
+
+## Blind re-solve
+
+I solved the eleven named questions from the rendered student booklets only (Exam 2 Section I, Exam 4 Section II, Exam 5 Section II, read as text). I saved the answers in [`fable-r2-blind-solves.yaml`](fable-r2-blind-solves.yaml) and committed them (`3f53c74f`) before opening any key, item record, scoring guide, report or other brief.
+
+| Question | My blind answer | Key or earn rule | Result |
+|---|---|---|---|
+| Exam 2 Q2 | C. The name record was replaced by an impostor, and the user submitted the form at the new address. That is a counterfeit sign-in page. | C | agree |
+| Exam 2 Q11 | D | D | agree |
+| Exam 2 Q34 | C. Two unstaffed days are under four, and 12 × $6 = $72 is under $100. Low with low gives low. | C | agree |
+| Exam 2 Q59 | B. After `go-x` the mode is 766, so group and others still hold write. | B | agree |
+| Exam 4 E(i) | S5 row 6, let through by rule 130. Its Port field is 4443 where the upload service needs 443. | `e-i-unlisted-allow`, 1/1 | agree |
+| Exam 4 E(ii) | Alter rule 130's port from 4443 to 443 and keep its other fields. Rules 110, 120 and 190 stay. | `e-ii-upload-rule`, 1/1 | agree |
+| Exam 4 E(iii) | The clock stays synchronized through rule 120 (S5 rows 3 and 10). Row 9 goes to a server that S6 does not list, so the block is intended and the rules should not change for it. | `e-iii-intended-block`, 1/1 | agree |
+| Exam 5 A(i) | A false alarm. Rows 5 to 7 are mistyped forms of one valid number with nothing added, and row 9 is then accepted. | `a-i-false-alarm`, 1/1 | agree |
+| Exam 5 A(ii) | SQL injection. In row 2 the valid number ends at its fifth digit and the single quote starts the added text. | `a-ii-sqli-boundary`, 1/1 | agree |
+| Exam 5 A(iii) | The log trigger on a rejected lookup with added text fires at row 2. The count rule never saw three rejects in ten minutes. The decoy row stays silent because rejected entries never reach the database. | `a-iii-placement`, 1/1 | agree |
+| Exam 5 A(iv) | The restricted login can still update quantities on existing rows. The check kept row 4's text out of the query. Both controls are needed. | `a-iv-gap`, 1/1 | agree |
+
+All eleven agree. Exam 4 Part E earns 3 of 3 and Exam 5 Part A earns 4 of 4 under the printed rules. The blind re-solve adds no finding.
+
+## Flagged pairs
+
+I read the pre-rework versions (commit `293d6ea9`) beside the current ones, so each ruling below is about what the rework changed.
+
+### (a) Exam 2 Q34 against the risk-rating cells
+
+**No repeat.**
+
+- **What changed.** Q34 used to pick which scenario belonged in a low-risk section. It now applies two printed cutoffs and records likelihood, harm and overall risk.
+- **Exam 1 Q40 (same row, 2.2.C).** The two now share an answer format, a three-part entry. The decisions differ. Q40 turns on whether a catalog login or a vault step protects paper left open in a room, from an inspection memo, and the result is high. Q34 turns on which days and which cost to count, from numbers in the stem, and the result is low. The EKs differ (2.2.C.1 and .2 against 2.2.C.4), and so do task shape and evidence kind.
+- **Exam 2 Q49 (5.1.C).** This pair is inside one exam, so it belongs to criterion 7 and not to the batch score. Opus round 6 on Exam 2 found Q34 repeating Q49's head-count trap, and round 7 removed the visitor count. At this hash Q49's excerpt prints its own combination rule and its lure is a head count. Q34 has arithmetic and no combination rule. I see that finding as fixed.
+- **Exam 1 Q57 (2.1.D) and Exam 4 Q23 (5.1.C).** These are the nearest cells in form, and neither earlier batch round compared Q23 with Q34. All three print two rating cutoffs and ask for the matching entry. The deciding work differs. Q57 maps two stated findings to labels and must leave out an overall rating that the table already holds. Q34 must choose what to measure (unstaffed days, and the stock that can be taken, not the $900 load that depends on it) and then supply an overall rating that no rule defines. Q23 has a boundary case (exactly one shift) and a choice between integrity and availability. They sit in three LO rows. I record the shared form as observation 1.
+- **Other 2.2.C cells.** Exam 5 Q47 is the mirror of Q34's distractor A (a cheap device rated moderate because it gives onward access). Exam 3 Q55 traces which edits are reachable, and Exam 4 Q51 picks the evidence behind a high rating. Different decisions.
+
+### (b) Exam 2 Q59 against the 5.2.D cells and the FRQ permission parts
+
+**No repeat.**
+
+- **What changed.** Q59 used to pick the symbolic command. It now shows `go-x` already run and asks what change is still needed.
+- Q59 is the only cell where the student works out the mode a command left behind (777 to 766), compares it with a target (744) and names the residue (write for group and for others).
+- Exam 1 FRQ C(iii) is nearest: it writes `chmod o-w` from a static listing. It builds one command for one class from a policy. Q59 audits a command that removed the wrong bit.
+- Exam 3 Q19 reads group bits before and after a numeric mode. Exam 5 D(i) finds a missing group write bit against a policy. Exam 2 E(iii), in the same exam, sets an exact numeric mode on another file. Exam 4 C(ii) sets owner-only access.
+- The five FRQ permission tasks stay distinct: remove others' write, exact numeric mode, add owner execute, owner-only key file, add group write.
+
+### (c) Exam 2 Q2 against the 1.1, 1.2 and spoofing cells
+
+**No repeat.**
+
+- **What changed.** Q2 used to name the attack from the log. It now names the route by which a password was exposed after a forged name record.
+- Exam 5 Q35 (1.1.C) is the nearest: a linked page collects details. There the message says whose page it is, and the student predicts the loss. In Q2 the student infers the counterfeit page from a changed address and a later sign-in from an unregistered device.
+- The other 3.1.A cells ask for the flooding mechanism (Exam 1 Q22), why timeouts fit a smurf attack (Exam 3 Q26), why a poisoned ARP entry misdelivers a frame (Exam 4 Q58) and what flooding exposes (Exam 5 Q39). Exam 4 Q39 checks a name record from a traffic drop, on another LO.
+- The 1.2 cells (failure rates, predictable passwords, manager and second-factor choices) share only the word "password" with Q2. Its distractors (keystrokes, copied traffic, guessing) echo no keyed decision in another exam.
+
+### Exam 2 Q11
+
+Only one explanation sentence changed. The decision and key are the same as in round 1, when I judged its row clean.
+
+### (d) Exam 4 FRQ Part E against the 4.3.D cells
+
+**No repeat.**
+
+- **What changed.** E(i) used to identify a blocked upload and the field that kept the rule from matching it. It now finds the one allowed connection that no listed service authorizes. E(ii) now asks for a table whose allowed traffic is exactly the three services. E(iii) now predicts clock synchronization and judges a block on an unlisted time server.
+- **The five failure modes stay distinct:** rule order (Exam 1), source range (Exam 2), direction (Exam 3), port (Exam 4), missing allow (Exam 5).
+- **Exam 2 FRQ B is the nearest.** Both find an allow that admits unauthorized traffic and repair it by editing one field in place. I weighed this pair longest. They differ in three ways. First, the evidence: Exam 2 names the packet in the prompt, and Exam 4 makes the student find it among ten log rows, where three blocked rows to port 443 are the tempting wrong answer. Second, the fault: a range that is too wide still serves the permitted sources, while rule 130's wrong port also blocks the required upload. Third, the repair: narrowing is the whole fix in Exam 2, and in Exam 4 deleting the offending rule closes the hole and still fails E(ii), because the required service stays blocked. Fable round 4 on Exam 4 noted the shared one-field edit. I record the pair as observation 2 and do not deduct.
+- **Exam 3 E(i)** also names a mis-set field with a log row, but the rule is a deny that never matches, and the prompt names the rule.
+- **E(iii).** Exam 1 D(iii) traces two requests after an inserted deny. Exam 3 E(iii) chooses a protocol for a new deny. Exam 5 Part C finds a blocked required packet and adds an allow, which is the opposite call: Exam 4 E(iii) holds that a blocked unlisted packet should stay blocked. Exam 2 Q54 (3.4.B) finds what a deny written for the wrong protocol lets through.
+
+### (e) Exam 5 FRQ Part A against the 5.6.E, 5.6.A, 5.6.C and 5.5.B cells
+
+**No repeat.**
+
+- **What changed.** A(i) used to name SQL injection, and it now judges whether a count alert is a false alarm. A(ii) carries the attack and the boundary of the valid value. A(iii) compares a log trigger with a decoy row. A(iv) asks what a restricted login still permits if the check is removed.
+- **A(i).** No other cell judges an alert false from the content of the entries. Exam 4 Q22 (4.4.C) is the nearest idea: it labels alerts on files known to be legitimate as false positives, by definition and with no entries to read. Exam 5 Q58 reads an alert's likelihood score, Exam 5 Q29 words a report on an oversized cookie, and Exam 3 B(ii) designs a trigger.
+- **A(ii) and Exam 2 Q29.** Both rest on EK 5.6.E.1, both use a parts lookup, and both show SQL words. In Q29 the attack is given, and the student attributes a keyword to one submitted field by field order and sets aside the words of the template. In A(ii) the student names the attack and marks where a valid value ends. A punctuation mark earns as well as a keyword. The decisions differ. The setting echo is observation 3. I ruled the older pair no repeat in round 1, and the rework moved A(ii) no closer.
+- **A(iii).** Exam 1 Q53 uses the digest half of EK 5.6.C.3 (a digest check misses an unchanged copy) and A(iii) uses the decoy half (a decoy misses activity that never reaches it). Both ask which of two monitors stays silent, but the mechanism and the reason differ. Exam 2 Q45 explains why opening a decoy is suspicious. Exam 4 Q05 reads alert timing. Exam 5 Q57 to Q59 sit in the same exam: Q59 picks the action that touches a decoy, Q58 reads an alert's likelihood score, and Q57 places a check. None states A(iii)'s answer.
+- **A(iv).** Exam 1 Q56, Exam 3 Q43, Exam 4 Q41 and Exam 5 Q57 ask a check's purpose, judge a filtering proposal, predict a rejection and place a check. No 5.2.C cell weighs a restricted login against an input check.
+
+### Unchanged pairs I looked at again
+
+- **Exam 4 FRQ B and Exam 5 FRQ B.** An offline dictionary attack and a rainbow table against unsalted digest copies. I ruled no repeat in round 1. Neither part changed.
+- **Exam 2 E(ii) and Exam 4 D(ii).** The handover frame from round 1. Neither part changed.
+
+## Scores
+
+| Score | Value |
+|---|---|
+| `diversity` | **100** |
+| `overall` | **100** |
+
+No open or disputed batch finding carries a deduction. Every collision rule and batch limit passes, the P20 table has no row with one decision in two cells and no LO tested one way in every exam, and the blind re-solve agrees with all eleven keys and rules.
+
+## Findings
+
+No finding this round. Batch findings carry no criterion (P19). Fable owns no earlier batch finding, so there is no earlier status of my own to rule on.
+
+### Observations (no deduction)
+
+1. **Three exams now use the two-cutoff rating form.** Exam 1 Q57 (2.1.D), Exam 2 Q34 (2.2.C) and Exam 4 Q23 (5.1.C) each print two rating cutoffs and ask for the matching entry. The rework made Q34 the third. The deciding work differs in each, and they are in three LO rows, so P20 is not engaged and I do not call it a repeat. A fourth use would make it a habit. If one is ever reopened, the cheap side is Exam 2 Q34, which could give the two findings as rated labels and keep only the overall rating as the decision.
+2. **Four of the five firewall FRQ parts now open on traffic that was wrongly allowed.** Exam 1 D(i), Exam 2 B(i), Exam 3 E(i) and now Exam 4 E(i) each start from a connection that passed and should not have. Only Exam 5 Part C starts from required traffic that was blocked. Before the rework Exam 4 E(i) also started from a block. The failure modes are still five, and Exam 4's source keeps both symptoms, so no rule is broken. Within that pattern Exam 2 B(ii) and Exam 4 E(ii) both repair by a one-field edit to an existing allow (see pair d). If Exam 4 Part E is reopened for another reason, having E(i) ask for both the blocked required upload and the unauthorized allow would restore the balance without touching S5 or S6.
+3. **Exam 2 Q29 and Exam 5 A(ii) share a parts-lookup setting and EK 5.6.E.1.** The decisions differ (pair e). Unchanged since round 1 in substance.
+4. **Exam 5 A(iii) still carries the fingerprint concept `live-query-event-review`.** The part now compares a log trigger with a decoy row. Opus round 4 and Fable round 6 on Exam 5 noted that a test pins the label. It does not collide with any other concept in the batch.
+5. **Round 1 observations.** The handover frame (Exam 2 E(ii), Exam 4 D(ii)), the protocol field on a shared port in four exams, EK 3.5.E.1 in three cells, and the usernames `asorrel` (Exam 3) and `asorel` (Exam 4) all stand as I left them. The reworks touched none of them, and none added a fifth use of the protocol device.
+
+### Other stages' findings (observations; the owning stage keeps the status)
+
+| ID | Ledger status | What I see at this commit |
+|---|---|---|
+| batch-astra-r1-01 | fixed | Fixed. Exam 1 D(ii) reorders, Exam 2 B(ii) narrows a source and Exam 4 E(ii) corrects a port. See pair (d) and observation 2 for the nearest pair. |
+| batch-astra-r1-02 | fixed | Fixed. Exam 1 Q24 locates a transmitter by signal strength and Exam 2 Part A diagnoses jamming. Unchanged. |
+| batch-astra-r1-03 | fixed | Fixed. Exam 2 Q54 and Exam 3 Q15 are unchanged. |
+| batch-astra-r1-04 | fixed | Fixed. The same-port protocol contrast is not in Exam 1 Q34. |
+| batch-astra-r1-05 | fixed | Fixed. Exam 1 Q59 and Exam 3 B(ii) are unchanged. The new Exam 5 A(iii) trigger needs no per-source grouping. |
+| batch-astra-r1-06 | fixed | Fixed. Exam 4 B(ii) and Exam 5 Q32 are unchanged. |
+| batch-astra-r1-07 | fixed | Fixed. Exam 1 E(i) and Exam 3 Q53 are unchanged. |
+| batch-astra-r1-08 | fixed | Fixed. Exam 4 Q12 and Exam 1 E(iii) are unchanged. |
+| batch-astra-r3-01 | fixed | Fixed. Exam 2 D(ii) and Exam 5 Q03 are unchanged. |
+| batch-opus-r1-01 | fixed | Fixed. Exam 1 Q04 flags total length and Exam 5 Q29 words a cookie report. Part A adds no length decision. |
+| batch-opus-r1-02 | fixed | Fixed. Exam 3 Q56 and Exam 4 Q10 are unchanged. |
+| batch-opus-r1-03 | fixed | Fixed. Exam 4 Q53 and Exam 5 Q32 are unchanged. |
+| batch-opus-r1-04 | fixed | Fixed. Exam 3 Q34 and Q35 and Exam 5 Q08 are unchanged. |
+| batch-opus-r1-05 | fixed | Fixed. Exam 1 Q24 and Exam 2 A(i) are unchanged. |
+| batch-opus-r1-06 | fixed | Fixed. The narrow deny under a broad allow is only in Exam 1 Part D. The reworked Exam 4 Part E has no shadowing. |
+| batch-opus-r1-07 | fixed | Fixed. Exam 2 Q23 and Exam 3 Q25 are unchanged. The new Exam 2 Q2 has no failure rate. |
+| batch-opus-r1-08 | fixed | Fixed. Exam 3 Q38 and Exam 4 Q57 are unchanged. |
+| batch-opus-r1-09 | withdrawn | I agree with the withdrawal recorded in `disputes.md`. Neither set changed. |
+| batch-opus-r1-10 | fixed | Fixed. Exam 1 Q22 and Exam 2 Q16 are unchanged. The new Exam 2 Q2 is not a flooding item. |
+| batch-opus-r1-11 | fixed | Fixed. Exam 3 Q40 and Exam 5 Q46 are unchanged. |
+
+`disputes.md` holds only the batch-opus-r1-09 entry, which was ruled before this round. No dispute needs an answer from me.
+
+## Coverage
+
+- **Room.** ROOM-CLEAN. I opened nothing under `audits/`, `clones/` or `bluebook-refs/`, no course PDF or text extracted from it, and no `*-summary.md` brief. Searches excluded those paths. The framework YAML carries page locators, and I followed none.
+- **Order.** Blind solves were committed first (`3f53c74f`). The P20 table and P21 matrix were committed next (`02160151`), before I opened any earlier batch report.
+- **Read in full:** the common brief and my task note. `docs/drafting/review-brief.md`. The batch rules in `docs/drafting/blueprint-rules.md`. The rendered booklets for the eleven blind questions, as text.
+- **Records:** all 300 item records and all 70 FRQ parts through a per-LO dump (stem, options, key, fingerprint, with long stimuli cut short). Full records for the compared cells: Exam 1 Q40, Q53, Q57 and FRQ Part D with S2 to S4. Exam 2 Q2, Q11, Q29, Q34, Q45, Q49, Q54, Q59 and FRQ Part B with S1 and S3. Exam 3 FRQ Part E prompts. Exam 4 Q05, Q22, Q23, Q39 and FRQ Part E with S5, S6 and its scoring rules. Exam 5 Q29, Q33, Q57, Q58, Q59, FRQ Part A with its scoring rules and Part C prompts. The pre-rework versions of Exam 2 Q2, Q34 and Q59, Exam 4 Part E and Exam 5 Part A. The EK statements for 4.3.D, 5.6.A.2, 5.6.C.3 and 5.6.E.1.
+- **History read after the tables:** `reviews/batch/ledger.yaml`. `fable-r1.md` from P21 to the end. `astra-r6.md` from its blind re-solve to the end. `opus-r4.md` from its flagged pairs to the end. `disputes.md`. From the per-exam reports I read the headings and the cross-exam passages: Exam 2 Astra r8 to r10, Opus r6 and r7 and Fable r3. Exam 4 Astra r8 to r10, Opus r5 and r6 and Fable r4 and r5. Exam 5 Astra r11 to r13, Opus r7 and r8 and Fable r6.
+- **Not read in full:** the bodies of those per-exam reports beyond the passages above, and the earlier parts of `astra-r6.md` and `opus-r4.md` that hold their own tables. Stimuli of cells I did not compare were read only as cut-short dumps.
+- **Not done:** `make check` (the brief forbids it). A re-solve of any item outside the eleven named ones. A page-by-page look at the rendered pages beyond the render check, since the batch score has no presentation criterion. No GitHub read or write.
+- **Tool output:** [`fable-r2-tools.txt`](fable-r2-tools.txt). `validate`, `verify` (82 script-verified, 218 conceptual), `dupes`, `keys check --complete`, `blueprint conform --complete`, `blueprint check`, `registry check` and `council check` all exited 0. `pytest` on `tests/test_exam_plans.py` and `tests/test_blueprint_freeze.py` gave 120 passed.
+
+## Ledger entry
+
+Appended to `reviews/batch/ledger.yaml`: one Fable round with the five exam and hash pairs from the header, `diversity: 100`, `overall: 100`, `findings: []` and this report.
