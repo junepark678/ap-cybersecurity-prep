@@ -1,0 +1,6 @@
+# A calculator-active slot in the no-calculator part (Section I Part A).
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=3].calculator", value: {class: active, ops: [integral]}}
+expect:
+  - {rule: "part calculator", where: "bc-1 slot 3"}

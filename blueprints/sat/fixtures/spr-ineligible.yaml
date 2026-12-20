@@ -1,0 +1,9 @@
+base: sat-1
+description: "An M-PDA-07 slot takes spr (both twins) and an M-PDA-05 slot takes choice-4."
+edits:
+  - {op: replace, path: "/modules/4/slots/18/format", value: spr}
+  - {op: replace, path: "/modules/5/slots/18/format", value: spr}
+  - {op: replace, path: "/modules/4/slots/3/format", value: choice-4}
+  - {op: replace, path: "/modules/5/slots/3/format", value: choice-4}
+expect:
+  - {rule: "SPR eligibility", where: sat-1/m2-lower/q19}

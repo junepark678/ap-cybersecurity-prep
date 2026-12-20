@@ -78,12 +78,14 @@ function FrameView({ stores, policy, attempt }: { stores: CalculatorStores; poli
   useRegionKeys();
   const model: FrameModel = {
     section: 'I', title: labText.frameTitle, studentName: labText.frameStudent, review: false, back: false, next: true,
+    // A legacy section's frame: no policy tools (#341); its Calculator is the docked one, under the lab's own policy.
+    partsMenu: false, tools: [],
     timer: { remainingSeconds: 30 * 60, hidden: false, warning: false, noticeOpen: false },
     position: { number: 1, total: 3, label: labText.frameQuestion.replace('{number}', '1').replace('{total}', '3') }
   };
   return <ExamFrame model={model} onCommand={() => {}}
     calculator={tool.available ? { open: tool.open, onToggle: tool.toggle, buttonRef: tool.buttonRef } : undefined}
-    toolPanel={tool.panel}>
+    dockPanel={tool.panel}>
     <div class="CalcLab__frameContent"><p>{labText.frameContent}</p></div>
   </ExamFrame>;
 }

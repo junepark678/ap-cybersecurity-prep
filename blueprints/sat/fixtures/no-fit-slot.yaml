@@ -1,0 +1,9 @@
+base: sat-1
+description: "The only fit slot of the form is cleared."
+edits:
+  - {op: replace, path: "/modules/3/slots/19/calculator_use", value: none}
+expect:
+  - {rule: "calculator use", where: "sat-1/path ll"}
+  - {rule: "calculator use", where: "sat-1/path lu"}
+  - {rule: "calculator use", where: "sat-1/path ul"}
+  - {rule: "calculator use", where: "sat-1/path uu"}

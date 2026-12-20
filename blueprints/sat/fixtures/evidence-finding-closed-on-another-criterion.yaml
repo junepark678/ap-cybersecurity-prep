@@ -1,0 +1,9 @@
+base: sat-1
+target: evidence
+history: true
+description: "F-1 is open under criterion plan, then fixed under criterion 3."
+edits:
+  - {op: replace, path: "/rounds/1/findings/0/criterion", value: "3"}
+  - {op: replace, path: "/rounds/1/findings/0/status", value: fixed}
+expect:
+  - {rule: "finding carry", where: "sat-1/evidence round 2/F-1"}

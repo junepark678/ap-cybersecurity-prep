@@ -12,4 +12,4 @@ document.addEventListener('contextmenu', event => {
 }, true);
 
 document.title = text.windowTitle;
-render(<Root catalogue={window.APCY_DATA?.catalog} />, document.getElementById('app')!);
+render(<Root catalogue={window.APCY_DATA?.catalog} planCatalogue={window.APCY_DATA?.planCatalogue} />, document.getElementById('app')!);

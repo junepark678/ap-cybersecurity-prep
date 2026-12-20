@@ -1,0 +1,7 @@
+# Two Section I slots on one strand.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=26].strand", value: u10-geometric}
+expect:
+  - {rule: "required strand group", where: "bc-1 group series convergence"}
+  - {rule: "strand cap", where: "bc-1 strand u10-geometric"}

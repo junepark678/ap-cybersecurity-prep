@@ -141,7 +141,7 @@ describe('the exam frame (#76)', () => {
     expect(buttons(draw(at(0))).map(label)).not.toContain(calculatorText.calculator);
     expect(byClass(draw(at(0)), 'ExamFrame__toolPanel')).toEqual([]);
     let toggled = 0;
-    const tree = draw(at(1), { calculator: { open: true, onToggle: () => { toggled += 1; } }, toolPanel: h('div', { id: 'calc' }) });
+    const tree = draw(at(1), { calculator: { open: true, onToggle: () => { toggled += 1; } }, dockPanel: h('div', { id: 'calc' }) });
     expect(buttons(tree).map(label).slice(0, 5)).toEqual([text.directions, text.hideTimer, calculatorText.calculator, text.annotate, text.more]);
     const button = buttons(tree).find(node => label(node) === calculatorText.calculator)!;
     expect(button.props['aria-haspopup']).toBe('dialog');
@@ -154,6 +154,28 @@ describe('the exam frame (#76)', () => {
     const panel = byClass(tree, 'ExamFrame__toolPanel')[0];
     expect(panel.props['data-region']).toBe('calculator');
     expect(nodes(panel.props.children).map(node => node.props?.id)).toEqual(['calc']);
+  });
+
+  it('draws one Calculator where a plan part allows a calculator and the docked calculator is given: the docked one (#347, #341)', () => {
+    const part: FrameModel = { ...at(1), tools: [{ id: 'calculator', mode: 'graphing' }] };
+    const calculators = (tree: unknown) => buttons(tree).filter(node => label(node) === text.toolCalculator);
+    let [policy, docked] = [0, 0];
+    const controls = { onTool: () => { policy += 1; } };
+    // The policy tool alone, as the plan lab draws it.
+    const alone = draw(part, { controls });
+    expect(calculators(alone)).toHaveLength(1);
+    expect(byClass(alone, 'ExamFrame__tool--calculator')).toHaveLength(1);
+    calculators(alone)[0]!.props.onClick(new Event('click'));
+    // With the docked calculator, closed or open, the policy one is skipped.
+    const calculator = { open: false, onToggle: () => { docked += 1; } };
+    for (const props of [{ calculator }, { calculator: { ...calculator, open: true }, dockPanel: h('div', { id: 'calc' }) }]) {
+      const tree = draw(part, { ...props, controls });
+      expect(calculators(tree)).toHaveLength(1);
+      expect(byClass(tree, 'ExamFrame__tool--calculator')).toEqual([]);
+      expect(byClass(tree, 'ExamFrame__tool--docked')).toHaveLength(1);
+      calculators(tree)[0]!.props.onClick(new Event('click'));
+    }
+    expect([policy, docked]).toEqual([1, 2]);
   });
 
   it('draws a hostile name as text, never as markup', () => {

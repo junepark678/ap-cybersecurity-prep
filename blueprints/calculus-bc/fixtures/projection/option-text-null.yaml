@@ -1,0 +1,7 @@
+# An option whose text is null.
+base: projection
+commands: [conform, keys]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].options[1].text", value: null}
+expect:
+  - {rule: "projection", where: "projection items[0](bc-1-mcq-a-q01).options[1].text"}

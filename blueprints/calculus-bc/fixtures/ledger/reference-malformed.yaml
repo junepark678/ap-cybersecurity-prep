@@ -1,0 +1,6 @@
+# A numeric reference that is not a decimal number.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].machine.reference", value: "2.6184.3917"}
+expect:
+  - {rule: "ledger reference", where: "bc-1 bc-1-mcq-b-q07"}

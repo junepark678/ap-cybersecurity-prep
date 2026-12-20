@@ -1,0 +1,6 @@
+# Arc length is moved to topic 8.12 (and the unit 8 strand keeps the id).
+base: strands
+edits:
+  - {op: set, path: "strands[id=u8-arc-length].topic_ids", value: ["8.12"]}
+expect:
+  - {rule: "strand index", where: "strands.yaml strand u8-arc-length"}

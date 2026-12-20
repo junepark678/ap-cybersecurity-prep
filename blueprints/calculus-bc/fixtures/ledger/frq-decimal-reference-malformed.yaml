@@ -1,0 +1,6 @@
+# A free-response decimal part whose reference is not a number.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-frq-a-q01].machine.reference", value: "about 2.6"}
+expect:
+  - {rule: "ledger reference", where: "bc-1 bc-1-frq-a-q01/a"}

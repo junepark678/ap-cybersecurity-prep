@@ -1,0 +1,7 @@
+base: sat-1
+description: "One r2-upper pretest flag moved to the next slot; r2-lower keeps its position."
+edits:
+  - {op: replace, path: "/modules/2/slots/9/pretest", value: false}
+  - {op: replace, path: "/modules/2/slots/10/pretest", value: true}
+expect:
+  - {rule: "twin slot", where: sat-1/r2-upper/q10}

@@ -51,8 +51,18 @@
   .ExamFrame__tool > * { flex: none; }
   .ExamFrame__tool--annotate { right: var(--tool-annotate-axis); }
   .ExamFrame__tool--more { right: var(--tool-more-axis); }
-  /* UI-HEAD-13 (#347): the Calculator tool, where a module allows one, left of Annotate with room for its longer label. */
-  .ExamFrame__tool--calculator { right: var(--tool-calculator-axis); }
+  /* UI-HEAD-13 (#347): the docked Calculator tool (the frame's `calculator`), left of Annotate with room for its longer
+     label. It has its own class, so the #341 policy-tool axes below never move it, nor it them. */
+  .ExamFrame__tool--docked { right: var(--tool-calculator-axis); }
+  /* #341: tools a plan part's policy allows sit left of Annotate on their own axes, Reference nearest it. Their labels
+     are wider than Annotate's, so the step between their axes is wider too. A legacy section draws neither (DEC-15). */
+  .ExamFrame__head { --tool-policy-step: 76px; }
+  .ExamFrame__tool--reference, .ExamFrame__tool--calculator { right: calc(var(--tool-annotate-axis) + var(--tool-policy-step)); }
+  .ExamFrame__zone--right:has(.ExamFrame__tool--reference) .ExamFrame__tool--calculator { right: calc(var(--tool-annotate-axis) + 2 * var(--tool-policy-step)); }
+  .ExamFrame__tool .ToolPanel { left: auto; right: -64px; transform: none; width: min(320px, calc(100vw - 2 * var(--column-gutter))); }
+  .ExamFrame__tool .ToolPanel .Popover__caret { left: auto; right: 64px; transform: translate(50%, -50%) rotate(45deg); }
+  .ToolPanel__text { margin: 0; font-size: var(--type-control); line-height: 20px; white-space: normal; }
+  .ToolPanel__actions { display: flex; justify-content: flex-end; margin-top: 8px; }
   /* UI-MORE-03: the More dropdown's right edge sits 30 px inside the window's right edge, measured from the tool's
      axis column rather than from the button, whose width follows its label. */
   .ExamFrame__tool--more > .PopoverAnchor { position: static; }

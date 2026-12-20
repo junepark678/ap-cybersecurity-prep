@@ -3,7 +3,7 @@ import { partLetters, type Command, type Engine, type Phase, type QuestionPackag
 import { LineReaderMask, useLineReader } from '../components';
 import { allowsNativeContextMenu } from '../components/focus';
 import { commitResponseInput } from './hooks/response-editor';
-import { formTitle, readCatalogue } from '../content/exam-catalogue';
+import { qualifiedFormTitle, readCatalogue } from '../content/exam-catalogue';
 import type { CatalogueEntry } from '../content/types';
 import { useAnnotateTool } from '../screens/annotate';
 import { questionModel, QuestionScreen } from '../screens/question';
@@ -15,7 +15,7 @@ import { HelpDialog, UnscheduledBreak, beneathBreak, useMoreTools } from '../scr
 import { Completion, type CompletionProps } from '../screens/completion';
 import { activeTools, ExamFrame, formatClock, frameModel, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { CalculatorStores, useCalculatorTool } from '../calculator/ui';
-import { HomeScreen, homeModel, type HomeFocus, type HomeNotice, type ImportOutcome } from '../screens/home';
+import { HomeScreen, homeModel, resolveSelection, type HomeFocus, type HomeNotice, type HomeSelection, type ImportOutcome } from '../screens/home';
 import { InterimScreen } from '../screens/interim';
 import { ResultsScreen } from '../screens/results';
 import { SetupScreen } from '../screens/setup';
@@ -29,6 +29,7 @@ import { lineReaderShown } from './reader';
 import { sittingShortcuts } from './sitting-keys';
 import { createWindowSession, type AttemptIdentity, type WindowSession } from './session';
 import { startTicker } from './ticker';
+import { PlanExams, readPlanCatalogue } from '../screens/plan';
 
 /** The context menu (ADR 0002 section 3): suppressed in a sitting except inside a response box (B3.5, docs/app/editor.md). */
 function useContextMenuPolicy() {
@@ -223,7 +224,7 @@ export function SittingScreen({ questions, session, flush, saveStatus, recovery,
       sheetOpen={annotate.open}
       calculator={calculator.available ? { open: calculator.open, buttonRef: calculator.buttonRef,
         onToggle: () => { more.close(); calculator.toggle(); } } : undefined}
-      toolPanel={calculator.panel}
+      dockPanel={calculator.panel}
       controls={{ questionButton, navigatorOpen: menu.open, onNavigator: () => { more.close(); menu.toggle(); }, directionsOpen: directions.open, onDirections: directions.toggle,
         moreOpen: more.open, onMore: more.toggle, moreRef: more.moreRef,
         onEndSection: ending.show, annotateMuted: annotate.open, onAnnotate }}
@@ -294,6 +295,12 @@ function Home({ session }: { session: WindowSession }) {
       ? { ...target, record: row.identity, examId: row.snapshot?.attempt.examId, examHash: row.snapshot?.attempt.examHash } : { kind: 'heading' };
   });
   const [returnRecord] = useState(() => focus?.kind === 'attempt' ? byId.get(focus.id) : undefined);
+  // The program and edition listed (#341): the exam Home returns to, else the window's last choice, else the first.
+  const [selection, setSelection] = useState<HomeSelection | null>(() => {
+    const examId = focus?.kind === 'choose' ? focus.id : focus?.kind === 'attempt' ? byId.get(focus.id)?.snapshot?.attempt.examId : undefined;
+    return resolveSelection(model.programs, session.homeSelection(), examId);
+  });
+  const select = (next: HomeSelection) => { session.selectHome(next); setSelection(next); };
   const [notice, setNotice] = useState<HomeNotice | null>(() => focus?.kind === 'heading' && session.saves.hasConflictCopies()
     ? { tone: 'error', text: text.homeSaveConflicts } : null);
   const usage = useMemo(() => session.saves.usage(), [session, version]);
@@ -357,6 +364,7 @@ function Home({ session }: { session: WindowSession }) {
     saveFailed={session.saveStatus() === 'failed'}
     budgetWarning={!!usage && (usage.overBudget || usage.largeAttempts.length > 0)}
     notice={notice} loadingExam={loadingExam} examErrors={examErrors} busy={busy} focus={focus}
+    selection={selection} onSelect={select}
     onChoose={choose} onResume={resume} onResults={results}
     records={byId} onDelete={id => session.deleteAttempt(byId.get(id)!.identity)}
     onImport={importFile} onRetrySave={retrySave} />;
@@ -370,7 +378,7 @@ function Setup({ session, examId }: { session: WindowSession; examId: string }) 
   const dispatch = useDispatch();
   if (!exam || !pack) return <main class="Pending"><p>{text.screenPending}</p></main>;
   const running = model.unfinished.some(row => row.examId === examId && row.clockRunning);
-  return <SetupScreen title={formTitle(exam)} pack={pack} storageAvailable={session.storageAvailable} earlierRunning={running}
+  return <SetupScreen title={qualifiedFormTitle(exam, session.exams)} pack={pack} storageAvailable={session.storageAvailable} earlierRunning={running}
     onBack={() => dispatch({ type: 'cancelSetup' })}
     onBegin={(studentName, options) => dispatch({ type: 'startAttempt', studentName, options })} />;
 }
@@ -390,7 +398,7 @@ function Results({ session, questions }: { session: WindowSession; questions: Qu
   const exam = examId === null ? undefined : session.entry(examId);
   if (!answers || attemptId === null) return null;
   const saveStatus = readOnly ? 'superseded' : session.saveStatus(attemptId);
-  return <ResultsScreen questions={questions} answers={answers} form={exam ? formTitle(exam) : questions.title}
+  return <ResultsScreen questions={questions} answers={answers} form={exam ? qualifiedFormTitle(exam, session.exams) : questions.title}
     saveStatus={saveStatus} file={{ id: attemptId, prepare: session.completionFile }}
     onRetrySave={() => session.saves.flush()} onHome={() => { dispatch({ type: 'exitToHome' }); }}
     notice={<ReadOnlyNotice readOnly={readOnly} copies={readOnly ? session.recoveryFiles() : []}
@@ -401,7 +409,7 @@ function Results({ session, questions }: { session: WindowSession; questions: Qu
  * The phase-to-screen switch (ADR 0001 section 2). Home and Setup are #90's; Results is #95's; every other phase of an
  * open attempt is the sitting's, which draws the frame or a stand-in for it.
  */
-function Screens({ session }: { session: WindowSession }) {
+function Screens({ session, openPlans }: { session: WindowSession; openPlans?: () => void }) {
   useSessionVersion(session);
   const phase = useEngineState(state => state.phase);
   const examId = useEngineState(state => state.attempt?.examId ?? null);
@@ -409,7 +417,12 @@ function Screens({ session }: { session: WindowSession }) {
   const readOnly = useEngineState(state => state.readOnly);
   const dispatch = useDispatch();
   const questions = examId === null ? undefined : session.questions(examId);
-  if (phase.kind === 'home') return <Home session={session} />;
+  if (phase.kind === 'home') return <>
+    <Home session={session} />
+    {openPlans && <nav class="PlanSitting" aria-label={text.planHeading}>
+      <button type="button" onClick={openPlans}>{text.planHeading}</button>
+    </nav>}
+  </>;
   if (phase.kind === 'setup') return <Setup session={session} examId={phase.examId} />;
   if (phase.kind === 'results' && questions && session.resultsAnswers()) return <Results session={session} questions={questions} />;
   if (questions) {
@@ -424,22 +437,33 @@ function Screens({ session }: { session: WindowSession }) {
 }
 
 /** One window's session for the page's whole life: the engine, the storage binding and the 250 ms ticker. */
-function Window({ exams }: { exams: CatalogueEntry[] }) {
+function Window({ exams, openPlans }: { exams: CatalogueEntry[]; openPlans?: () => void }) {
   const [session] = useState(() => createWindowSession(exams));
   useEffect(() => {
     const stop = startTicker(session.engine, window, commitResponseInput);
     void session.prepare();
     return () => { stop(); session.dispose(); };
   }, [session]);
-  return <EngineContext.Provider value={session.engine}><Screens session={session} /></EngineContext.Provider>;
+  return <EngineContext.Provider value={session.engine}><Screens session={session} openPlans={openPlans} /></EngineContext.Provider>;
 }
 
 /**
  * The page root. A catalogue that cannot be used ends in a sentence on screen; otherwise the window opens on home,
  * and nothing reopens until the student chooses Resume (DEC-29).
  */
-export function Root({ catalogue }: { catalogue: unknown }) {
+export function Root({ catalogue, planCatalogue }: { catalogue: unknown; planCatalogue?: unknown }) {
+  const entries = useMemo(() => readPlanCatalogue(planCatalogue), [planCatalogue]);
+  const [planOpen, setPlanOpen] = useState(false);
   const reading = useMemo(() => catalogue === undefined ? null : readCatalogue(catalogue), [catalogue]);
-  if (!reading?.ok) return <App catalogue={catalogue} />;
-  return <Window exams={reading.exams} />;
+  if (!entries.length) return reading?.ok ? <Window exams={reading.exams} /> : <App catalogue={catalogue} />;
+  const showPlans = planOpen || catalogue === undefined;
+  return <>
+    <div hidden={showPlans}>
+      {reading?.ok ? <Window exams={reading.exams} openPlans={entries.length ? () => setPlanOpen(true) : undefined} /> :
+        <App catalogue={catalogue} />}
+    </div>
+    {entries.length > 0 && <div hidden={!showPlans}>
+      <PlanExams entries={entries} onHome={reading?.ok ? () => setPlanOpen(false) : undefined} />
+    </div>}
+  </>;
 }

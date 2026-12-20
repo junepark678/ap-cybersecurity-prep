@@ -1,0 +1,447 @@
+schema_version: 1
+revision: bc-2027-r1
+strands:
+  - id: u1-limit-algebraic
+    unit: 1
+    scope: ab
+    label: Limits of algebraic expressions
+    topic_ids: []
+    basis: unit-label
+  - id: u1-continuity
+    unit: 1
+    scope: ab
+    label: Continuity at a point and on an interval
+    topic_ids: []
+    basis: unit-label
+  - id: u1-ivt
+    unit: 1
+    scope: ab
+    label: Intermediate Value Theorem
+    topic_ids: []
+    basis: general-knowledge
+  - id: u1-limit-graph-table
+    unit: 1
+    scope: ab
+    label: Limits read from a graph or a table
+    topic_ids: []
+    basis: unit-label
+  - id: u1-asymptotes
+    unit: 1
+    scope: ab
+    label: Limits at infinity and asymptotes
+    topic_ids: []
+    basis: unit-label
+  - id: u1-squeeze
+    unit: 1
+    scope: ab
+    label: Squeeze theorem and standard trigonometric limits
+    topic_ids: []
+    basis: unit-label
+  - id: u2-product-quotient
+    unit: 2
+    scope: ab
+    label: Product and quotient rules
+    topic_ids: []
+    basis: unit-label
+  - id: u2-definition
+    unit: 2
+    scope: ab
+    label: Derivative as a limit of difference quotients
+    topic_ids: []
+    basis: unit-label
+  - id: u2-average-vs-instant
+    unit: 2
+    scope: ab
+    label: Average and instantaneous rate of change
+    topic_ids: []
+    basis: unit-label
+  - id: u2-basic-rules
+    unit: 2
+    scope: ab
+    label: Power, sum and exponential rules
+    topic_ids: []
+    basis: unit-label
+  - id: u2-differentiability
+    unit: 2
+    scope: ab
+    label: Differentiability and continuity
+    topic_ids: []
+    basis: unit-label
+  - id: u2-tangent-line
+    unit: 2
+    scope: ab
+    label: Tangent line equations
+    topic_ids: []
+    basis: unit-label
+  - id: u3-chain
+    unit: 3
+    scope: ab
+    label: Chain rule
+    topic_ids: []
+    basis: unit-label
+  - id: u3-implicit
+    unit: 3
+    scope: ab
+    label: Implicit differentiation
+    topic_ids: []
+    basis: unit-label
+  - id: u3-inverse
+    unit: 3
+    scope: ab
+    label: Derivatives of inverse functions
+    topic_ids: []
+    basis: unit-label
+  - id: u3-inverse-trig
+    unit: 3
+    scope: ab
+    label: Derivatives of inverse trigonometric functions
+    topic_ids: []
+    basis: unit-label
+  - id: u3-higher-order
+    unit: 3
+    scope: ab
+    label: Higher-order derivatives
+    topic_ids: []
+    basis: general-knowledge
+  - id: u3-rule-selection
+    unit: 3
+    scope: ab
+    label: Choosing among differentiation rules
+    topic_ids: []
+    basis: unit-label
+  - id: u4-lhospital
+    unit: 4
+    scope: ab
+    label: Indeterminate forms and L'Hospital's rule
+    topic_ids: []
+    basis: general-knowledge
+  - id: u4-related-rates
+    unit: 4
+    scope: ab
+    label: Related rates
+    topic_ids: []
+    basis: unit-label
+  - id: u4-rate-meaning
+    unit: 4
+    scope: ab
+    label: Meaning of a derivative in context
+    topic_ids: []
+    basis: unit-label
+  - id: u4-linearization
+    unit: 4
+    scope: ab
+    label: Local linearization and tangent-line estimates
+    topic_ids: []
+    basis: general-knowledge
+  - id: u4-rectilinear-motion
+    unit: 4
+    scope: ab
+    label: Position, velocity and acceleration on a line
+    topic_ids: []
+    basis: unit-label
+  - id: u5-graph-connections
+    unit: 5
+    scope: ab
+    label: Connecting the graphs of f, f prime and f double prime
+    topic_ids: []
+    basis: unit-label
+  - id: u5-concavity
+    unit: 5
+    scope: ab
+    label: Concavity and inflection points
+    topic_ids: []
+    basis: unit-label
+  - id: u5-mvt
+    unit: 5
+    scope: ab
+    label: Mean Value Theorem
+    topic_ids: []
+    basis: unit-label
+  - id: u5-first-derivative
+    unit: 5
+    scope: ab
+    label: First derivative test and monotonicity
+    topic_ids: []
+    basis: unit-label
+  - id: u5-evt-critical
+    unit: 5
+    scope: ab
+    label: Extreme Value Theorem and critical points
+    topic_ids: []
+    basis: unit-label
+  - id: u5-optimization
+    unit: 5
+    scope: ab
+    label: Optimization
+    topic_ids: []
+    basis: unit-label
+  - id: u5-implicit-behavior
+    unit: 5
+    scope: ab
+    label: Behavior of implicitly defined curves
+    topic_ids: []
+    basis: unit-label
+  - id: u6-ftc-evaluate
+    unit: 6
+    scope: ab
+    label: Fundamental Theorem and definite integral evaluation
+    topic_ids: []
+    basis: unit-label
+  - id: u6-substitution
+    unit: 6
+    scope: ab
+    label: Substitution
+    topic_ids: []
+    basis: unit-label
+  - id: u6-parts
+    unit: 6
+    scope: bc-only
+    label: Integration by parts
+    topic_ids: ["6.11"]
+    basis: bc-draft.md:105-107
+  - id: u6-improper
+    unit: 6
+    scope: bc-only
+    label: Improper integrals
+    topic_ids: ["6.13"]
+    basis: bc-draft.md:105-107
+  - id: u6-integral-properties
+    unit: 6
+    scope: ab
+    label: Properties of definite integrals
+    topic_ids: []
+    basis: unit-label
+  - id: u6-riemann
+    unit: 6
+    scope: ab
+    label: Riemann and trapezoidal sums
+    topic_ids: []
+    basis: unit-label
+  - id: u6-accumulation-function
+    unit: 6
+    scope: ab
+    label: Accumulation functions
+    topic_ids: []
+    basis: unit-label
+  - id: u6-sum-limit
+    unit: 6
+    scope: ab
+    label: Definite integral as a limit of sums
+    topic_ids: []
+    basis: unit-label
+  - id: u6-partial-fractions
+    unit: 6
+    scope: bc-only
+    label: Partial fractions
+    topic_ids: ["6.12"]
+    basis: bc-draft.md:105-107
+  - id: u6-algebraic-prep
+    unit: 6
+    scope: ab
+    label: Algebraic preparation before integrating
+    topic_ids: []
+    basis: unit-label
+  - id: u7-slope-field
+    unit: 7
+    scope: ab
+    label: Slope fields
+    topic_ids: []
+    basis: unit-label
+  - id: u7-separable
+    unit: 7
+    scope: ab
+    label: Separable differential equations
+    topic_ids: []
+    basis: unit-label
+  - id: u7-logistic
+    unit: 7
+    scope: bc-only
+    label: Logistic models
+    topic_ids: ["7.9"]
+    basis: bc-draft.md:105-107
+  - id: u7-euler
+    unit: 7
+    scope: bc-only
+    label: Euler's method
+    topic_ids: ["7.5"]
+    basis: bc-draft.md:105-107
+  - id: u7-model-verify
+    unit: 7
+    scope: ab
+    label: Verifying a solution of a differential equation
+    topic_ids: []
+    basis: unit-label
+  - id: u7-exponential-model
+    unit: 7
+    scope: ab
+    label: Exponential growth and decay models
+    topic_ids: []
+    basis: unit-label
+  - id: u8-average-value
+    unit: 8
+    scope: ab
+    label: Average value of a function
+    topic_ids: []
+    basis: general-knowledge
+  - id: u8-area
+    unit: 8
+    scope: ab
+    label: Area between curves
+    topic_ids: []
+    basis: unit-label
+  - id: u8-volume-revolution
+    unit: 8
+    scope: ab
+    label: Volumes of revolution
+    topic_ids: []
+    basis: unit-label
+  - id: u8-motion-integral
+    unit: 8
+    scope: ab
+    label: Motion from velocity by integration
+    topic_ids: []
+    basis: unit-label
+  - id: u8-volume-cross-section
+    unit: 8
+    scope: ab
+    label: Volumes by cross sections
+    topic_ids: []
+    basis: unit-label
+  - id: u8-arc-length
+    unit: 8
+    scope: bc-only
+    label: Arc length of a smooth planar curve
+    topic_ids: ["8.13"]
+    basis: bc-draft.md:105-107
+  - id: u8-net-change
+    unit: 8
+    scope: ab
+    label: Net change and accumulated amount
+    topic_ids: []
+    basis: unit-label
+  - id: u9-parametric-derivative
+    unit: 9
+    scope: bc-only
+    label: Derivatives of parametric curves
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u9-vector-calculus
+    unit: 9
+    scope: bc-only
+    label: Vector-valued functions
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u9-polar-derivative
+    unit: 9
+    scope: bc-only
+    label: Slopes of polar curves
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u9-planar-motion
+    unit: 9
+    scope: bc-only
+    label: Planar motion (velocity, speed and distance)
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u9-polar-area
+    unit: 9
+    scope: bc-only
+    label: Area enclosed by a polar curve
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u9-parametric-second
+    unit: 9
+    scope: bc-only
+    label: Second derivatives of parametric curves
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u9-parametric-arc-length
+    unit: 9
+    scope: bc-only
+    label: Arc length of a parametric curve
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u9-polar-area-between
+    unit: 9
+    scope: bc-only
+    label: Area between polar curves
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-geometric
+    unit: 10
+    scope: bc-only
+    label: Geometric series
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-alternating
+    unit: 10
+    scope: bc-only
+    label: Alternating series test
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-interval
+    unit: 10
+    scope: bc-only
+    label: Radius and interval of convergence
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-comparison
+    unit: 10
+    scope: bc-only
+    label: Comparison tests
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-taylor-series
+    unit: 10
+    scope: bc-only
+    label: Taylor and Maclaurin series
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-series-operations
+    unit: 10
+    scope: bc-only
+    label: Series by substitution, differentiation and integration
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-taylor-polynomial
+    unit: 10
+    scope: bc-only
+    label: Taylor polynomials and approximation
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-series-basics
+    unit: 10
+    scope: bc-only
+    label: Sequences, partial sums and the divergence test
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-integral-p
+    unit: 10
+    scope: bc-only
+    label: Integral test and p-series
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-ratio
+    unit: 10
+    scope: bc-only
+    label: Ratio test
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-absolute-conditional
+    unit: 10
+    scope: bc-only
+    label: Absolute and conditional convergence
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-alt-error
+    unit: 10
+    scope: bc-only
+    label: Alternating series error bound
+    topic_ids: []
+    basis: bc-draft.md:99-104
+  - id: u10-lagrange
+    unit: 10
+    scope: bc-only
+    label: Lagrange error bound
+    topic_ids: []
+    basis: bc-draft.md:99-104

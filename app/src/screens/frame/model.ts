@@ -1,14 +1,39 @@
+import { legacySubject, type CalculatorMode, type SubjectPart } from '../../content/subject';
 import { partLetters, type EngineState, type QuestionPackage, type SectionId } from '../../engine';
-import { t, text } from '../../text/catalogue';
+import { canFinishEarly } from '../../engine/plan';
+import { t } from '../../text/catalogue';
 import { timerModel, type TimerModel } from './timer-model';
 
+/** A header tool the active part's policy allows (#341, ADR 0003 section 5). */
+export type FrameTool = { id: 'calculator'; mode: Exclude<CalculatorMode, 'off'> } | { id: 'reference' };
+
+/** The tools a part allows, calculator first. A legacy section allows neither (DEC-15). */
+export function partTools(part: Pick<SubjectPart, 'calculator' | 'reference'>): FrameTool[] {
+  const tools: FrameTool[] = [];
+  if (part.calculator !== 'off') tools.push({ id: 'calculator', mode: part.calculator });
+  if (part.reference) tools.push({ id: 'reference' });
+  return tools;
+}
+
 /**
- * What the exam frame (#76) shows, read from the engine state alone. The frame draws this and nothing else; every
- * change it asks for goes back to the engine as a command.
+ * The footer pill's words for a question (#341): "Question 3 of 4" when the authored number is the question's place
+ * in its part, and "Question 17 (1 of 4)" when an authored number differs, so the count is always a real position.
  */
-export interface FrameModel {
-  section: SectionId;
-  /** The full section title, "Section I" (UI-HEAD-03, DEC-07). */
+export function questionPosition(number: number, ordinal: number, total: number): string {
+  return number === ordinal ? t('questionPosition', { number, total }) : t('questionPositionAuthored', { number, ordinal, total });
+}
+
+/** The full title of a part from its profile label: "Section I" (UI-HEAD-03, DEC-07) or "Section 2". */
+export const partTitle = (part: Pick<SubjectPart, 'label'>) => t('sectionTitle', { label: part.label });
+
+/**
+ * What the exam frame draws for the active part, whatever plan it comes from (#341). The frame draws this and nothing
+ * else; every change it asks for goes back to its host as a command.
+ */
+export interface FrameView {
+  /** The active part's id: `I` or `II` under the legacy lens, a module id in a plan. */
+  section: string;
+  /** The full part title, "Section I" (UI-HEAD-03, DEC-07). */
   title: string;
   /** The section timer (#82): the engine's rounded seconds and its hide and five-minute state; null when untimed. */
   timer: TimerModel | null;
@@ -29,9 +54,14 @@ export interface FrameModel {
    * Practice mode on, or untimed (DEC-25, B3.1). A strict timed sitting has no review Next until expiry.
    */
   next: boolean;
+  /** The footer pill opens a menu of lettered parts that covers the workspace (DEC-59), not a question grid. */
+  partsMenu: boolean;
+  /** Tools beside Annotate and More, from the active part's policy; none in a legacy section (DEC-15). */
+  tools: FrameTool[];
 }
 
-const TITLES: Record<SectionId, string> = { I: text.sectionI, II: text.sectionII };
+/** The frame of a legacy sitting, read from the engine state alone. */
+export interface FrameModel extends FrameView { section: SectionId }
 
 /**
  * The frame for the current phase, or null when the phase has no frame in this build. Both sections' working screens
@@ -43,10 +73,13 @@ export function frameModel(state: EngineState, questions: QuestionPackage): Fram
   const { phase, attempt } = state;
   if (!attempt || (phase.kind !== 'question' && phase.kind !== 'review')) return null;
   const id = phase.section;
-  const base = { section: id, title: TITLES[id], timer: timerModel(attempt.sections[id]), studentName: attempt.studentName };
+  const part = legacySubject(questions).parts.get(id)!;
+  const base = {
+    section: id, title: partTitle(part), timer: timerModel(attempt.sections[id]), studentName: attempt.studentName,
+    partsMenu: part.cells === 'letter', tools: partTools(part)
+  };
   if (phase.kind === 'review') {
-    const { timing, allowEarlyEnd } = attempt.options;
-    return { ...base, position: null, review: true, back: true, next: timing === 'untimed' || allowEarlyEnd };
+    return { ...base, position: null, review: true, back: true, next: canFinishEarly(attempt.options) };
   }
   if (id === 'II') {
     const letters = partLetters(questions);
@@ -56,14 +89,7 @@ export function frameModel(state: EngineState, questions: QuestionPackage): Fram
   }
   const total = questions.section1.questions.length;
   const number = phase.index + 1;
-  return { ...base, position: { number, total, label: t('questionPosition', { number, total }) }, review: false, back: phase.index > 0, next: true };
+  return { ...base, position: { number, total, label: questionPosition(number, number, total) }, review: false, back: phase.index > 0, next: true };
 }
 
-/**
- * DEC-22: total minutes, unpadded, then two digits of seconds ("80:00", "60:00", "59:59", "0:07"). The engine has
- * already rounded positive time up to a whole second and floored it at zero.
- */
-export function formatClock(seconds: number): string {
-  const whole = Math.max(0, Math.ceil(seconds));
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
-}
+export { formatClock } from '../../engine/time';

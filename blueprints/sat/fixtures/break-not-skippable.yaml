@@ -1,0 +1,6 @@
+base: sat-1
+description: "The break is not skippable."
+edits:
+  - {op: replace, path: "/plan/2/skippable", value: false}
+expect:
+  - {rule: break, where: "sat-1/plan[2]"}

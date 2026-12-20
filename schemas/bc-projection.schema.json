@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/bc-projection.schema.json",
+  "title": "Calculus BC projection",
+  "description": "A synthetic projection of drafted Calculus BC questions: the planning fields of each question and, for multiple choice, the four options and the key. Shape only, closed at every depth; `apcy blueprint bc conform` and `bc keys` compare the projection with the plan and judge the content. The compiled package format has not landed, so these files are synthetic until an adapter builds the same shape from a package.",
+  "type": "object",
+  "required": ["schema_version", "revision", "program", "edition", "form", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "revision": { "type": "string", "pattern": "^bc-[0-9]{4}-r[0-9]+$" },
+    "program": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 },
+    "edition": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 },
+    "form": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 20 },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "if": { "required": ["parts"] },
+        "then": { "$ref": "#/$defs/frq_item" },
+        "else": { "$ref": "#/$defs/mcq_item" }
+      }
+    }
+  },
+  "$defs": {
+    "kebab": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "strand_id": { "type": "string", "pattern": "^u(?:[1-9]|10)-[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 40 },
+    "skill_group": { "type": "string", "pattern": "^[0-9]\\.[A-Z]-[0-9]\\.[A-Z]$" },
+    "calculator": {
+      "type": "object",
+      "required": ["class", "ops"],
+      "additionalProperties": false,
+      "properties": {
+        "class": { "enum": ["none", "neutral", "active"] },
+        "ops": { "type": "array", "items": { "$ref": "#/$defs/kebab" } },
+        "features": { "type": "array", "items": { "$ref": "#/$defs/kebab" } }
+      }
+    },
+    "option": {
+      "type": "object",
+      "required": ["id", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "maxLength": 4 },
+        "text": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "mcq_item": {
+      "type": "object",
+      "required": [
+        "id",
+        "number",
+        "module",
+        "unit",
+        "strand",
+        "skill_group",
+        "representation",
+        "figure",
+        "family",
+        "context",
+        "calculator",
+        "answer_form",
+        "check",
+        "difficulty",
+        "option_order",
+        "key",
+        "options"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^bc-[0-9]+-mcq-[a-z]-q[0-9]{2}$" },
+        "number": { "type": "integer", "minimum": 1, "maximum": 99 },
+        "module": { "enum": ["mcq-a", "mcq-b"] },
+        "unit": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "strand": { "$ref": "#/$defs/strand_id" },
+        "skill_group": { "$ref": "#/$defs/skill_group" },
+        "representation": { "$ref": "#/$defs/kebab" },
+        "figure": { "$ref": "#/$defs/kebab" },
+        "family": { "$ref": "#/$defs/kebab" },
+        "context": { "enum": ["none", "applied"] },
+        "calculator": { "$ref": "#/$defs/calculator" },
+        "answer_form": { "$ref": "#/$defs/kebab" },
+        "check": { "$ref": "#/$defs/kebab" },
+        "difficulty": { "enum": ["easy", "medium", "hard"] },
+        "option_order": { "enum": ["free", "natural-numeric"] },
+        "key": { "type": "string", "maxLength": 4 },
+        "options": { "type": "array", "items": { "$ref": "#/$defs/option" } }
+      }
+    },
+    "point": {
+      "type": "object",
+      "required": ["id", "skill_group"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-d][1-4]$" },
+        "skill_group": { "$ref": "#/$defs/skill_group" }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": ["part", "strand", "calculator", "answer_form", "check", "points"],
+      "additionalProperties": false,
+      "properties": {
+        "part": { "type": "string", "pattern": "^[a-d]$" },
+        "strand": { "$ref": "#/$defs/strand_id" },
+        "calculator": { "$ref": "#/$defs/calculator" },
+        "answer_form": { "$ref": "#/$defs/kebab" },
+        "check": { "$ref": "#/$defs/kebab" },
+        "points": { "type": "array", "items": { "$ref": "#/$defs/point" } }
+      }
+    },
+    "frq_item": {
+      "type": "object",
+      "required": ["id", "number", "module", "scope", "theme", "setting", "parts"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^bc-[0-9]+-frq-[a-z]-q[0-9]{2}$" },
+        "number": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "module": { "enum": ["frq-a", "frq-b"] },
+        "scope": { "enum": ["ab-common", "bc"] },
+        "theme": { "$ref": "#/$defs/kebab" },
+        "setting": { "enum": ["none", "applied"] },
+        "parts": { "type": "array", "items": { "$ref": "#/$defs/part" } }
+      }
+    }
+  }
+}

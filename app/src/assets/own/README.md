@@ -18,7 +18,7 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `bold.svg` | Bold: makes the selected response text bold. |
 | `bookmark.svg` | Mark for Review: toggles the review mark on a question; outline when unmarked, filled when marked. |
 | `break.svg` | Unscheduled Break: starts a break while the section clock keeps running. |
-| `calculator.svg` | Calculator: opens or closes the calculator panel where a module allows one. |
+| `calculator.svg` | Calculator: opens the calculator a section's tool policy allows. |
 | `check.svg` | Check: the tick inside a checked checkbox. |
 | `chevron-down.svg` | Chevron down: shows that a menu or panel opens downward or can be closed. |
 | `chevron-left.svg` | Chevron left: points to the previous item. |
@@ -45,6 +45,7 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `pencil.svg` | Annotate: highlights the selected text and opens a note for it. |
 | `plus.svg` | Add: adds a new empty entry, such as a calculator expression. |
 | `redo.svg` | Redo: reapplies the change that was undone. |
+| `reference.svg` | Reference: opens the reference sheet a section's tool policy allows. |
 | `return.svg` | Next entry: finishes the current entry and moves to the next one, adding it if needed. |
 | `special-characters.svg` | Special characters: opens the picker of symbols to insert at the caret. |
 | `strike.svg` | Eliminate choice: crosses out one answer choice while elimination mode is on. |

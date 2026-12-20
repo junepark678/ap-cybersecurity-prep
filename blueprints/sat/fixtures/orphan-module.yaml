@@ -1,0 +1,6 @@
+base: sat-1
+description: "A seventh module that no route names."
+edits:
+  - {op: "add", path: "/modules/-", value: {id: r2-middle, section: rw, stage: 2, branch: lower, minutes: 32, review: module, includes: [], tools: {calculator: {mode: "off", onEnter: keep}, reference: false}, mix: [0, 0, 0], slots: []}}
+expect:
+  - {rule: "module use", where: sat-1/modules}

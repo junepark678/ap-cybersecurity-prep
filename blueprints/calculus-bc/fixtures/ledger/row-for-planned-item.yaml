@@ -1,0 +1,6 @@
+# A row for an item that is still only planned.
+base: ledger
+edits:
+  - {op: set, path: "inventory[id=bc-1-mcq-a-q01].state", value: planned}
+expect:
+  - {rule: "ledger row coverage", where: "bc-1 bc-1-mcq-a-q01"}

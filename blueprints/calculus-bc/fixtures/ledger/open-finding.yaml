@@ -1,0 +1,6 @@
+# An open finding blocks the ledger.
+base: ledger
+edits:
+  - {op: set, path: "findings", value: [{id: bc-1-F001, item: bc-1-mcq-b-q07, kind: key, status: open, summary: fixture finding}]}
+expect:
+  - {rule: "ledger finding", where: "bc-1 bc-1-F001"}

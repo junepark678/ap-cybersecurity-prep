@@ -1,0 +1,7 @@
+base: sat-1
+description: "m2-lower calculator mode scientific."
+edits:
+  - {op: replace, path: "/modules/4/tools/calculator/mode", value: scientific}
+expect:
+  - {rule: "module tools", where: sat-1/m2-lower}
+  - {rule: "alternative match", where: sat-1/m2-upper}

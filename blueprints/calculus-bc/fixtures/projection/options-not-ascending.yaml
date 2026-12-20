@@ -1,0 +1,7 @@
+# Numeric options listed out of order.
+base: projection
+commands: [keys]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q06].options", value: [{id: A, text: '7'}, {id: B, text: 3/2}, {id: C, text: '0'}, {id: D, text: '-2'}]}
+expect:
+  - {rule: "option order", where: "bc-1-mcq-a-q06"}

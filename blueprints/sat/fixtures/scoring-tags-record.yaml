@@ -1,0 +1,6 @@
+base: sat-1
+description: "The route records scorable 24; the slots are untouched."
+edits:
+  - {op: replace, path: "/plan/1/scorable", value: 24}
+expect:
+  - {rule: "scorable record", where: "sat-1/plan[1]"}

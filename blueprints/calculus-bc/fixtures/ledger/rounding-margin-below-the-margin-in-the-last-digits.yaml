@@ -1,0 +1,7 @@
+# 1000 x the reference is 2618.04999..., a hair under 0.05 from a multiple of 0.5; a 28-digit
+# multiplication would round the distance up to 0.05.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].machine.reference", value: "2.61804999999999999999999999999"}
+expect:
+  - {rule: "ledger rounding", where: "bc-1 bc-1-mcq-b-q07"}

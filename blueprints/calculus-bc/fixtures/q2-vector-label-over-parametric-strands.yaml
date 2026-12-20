@@ -1,0 +1,8 @@
+# Question 2 is relabelled vector; the planar-motion parts fit, but two parts stay on parametric strands.
+base: bc-1
+edits:
+  - {op: set, path: "frq[number=2].theme", value: vector}
+expect:
+  - {rule: "adopted allocation", where: "bc-1 frq 2 theme"}
+  - {rule: "frq q2 strands", where: "bc-1 frq 2 part a"}
+  - {rule: "frq q2 strands", where: "bc-1 frq 2 part c"}

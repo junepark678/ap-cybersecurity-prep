@@ -1,0 +1,6 @@
+base: sat-1
+description: "Another program."
+edits:
+  - {op: replace, path: "/program", value: cyber}
+expect:
+  - {rule: schema, where: "sat-1 program"}

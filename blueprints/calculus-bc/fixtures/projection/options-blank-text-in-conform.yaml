@@ -1,0 +1,7 @@
+# An option whose text is blank is not a substantive option.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].options[2].text", value: "  "}
+expect:
+  - {rule: "options", where: "bc-1-mcq-a-q01"}
