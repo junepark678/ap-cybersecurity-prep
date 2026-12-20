@@ -1,0 +1,105 @@
+# Fable batch round 2: blind re-solve, saved before any key, record, ledger or report was opened.
+# Source: the rendered student booklets only, at commit dc11b1d7f864992517eec2e13e2a1ed9ee76d5c7
+# (build/exam-2/pdf/section-i.pdf, build/exam-4/pdf/section-ii.pdf, build/exam-5/pdf/section-ii.pdf).
+stage: fable
+round: 2
+reviewer_model: claude-fable-5-2
+date: 2026-12-20
+commit: dc11b1d7f864992517eec2e13e2a1ed9ee76d5c7
+solves:
+  - item: exam-2-q02
+    answer: C
+    full_solve: true
+    reasoning: >
+      Row 2 shows the site name pointed at 203.0.113.105 by a sender posing as the name server.
+      Row 3 shows jbenet opening the sign-in page at that substituted address and submitting the
+      form there. Row 4 shows a first-attempt sign-in from an unregistered device. The password
+      was typed into a counterfeit sign-in page. Nothing shows keystroke capture on the device (A),
+      a copy of traffic to the real site (B) or repeated guesses (D: first attempt, no failures).
+  - item: exam-2-q11
+    answer: D
+    full_solve: true
+    reasoning: >
+      A network intrusion prevention system sits in the path, detects the attack and drops the
+      packets itself before delivery. It needs neither a separate detector (B, C) nor a firewall
+      to do the dropping (A, C).
+  - item: exam-2-q34
+    answer: C
+    full_solve: true
+    reasoning: >
+      Likelihood: visitors reach the shelf without staff on two days a year, fewer than four, so
+      low. Harm: replacing all that could be taken costs 12 x $6 = $72, under $100, so low. The
+      $900 kiln load is not what could be taken and is not what the harm rule measures. Two low
+      ratings give a low overall risk. A raises the overall rating with no ground, B rates harm
+      from the kiln load, D reads the two unstaffed days as high likelihood.
+  - item: exam-2-q59
+    answer: B
+    full_solve: true
+    reasoning: >
+      Start -rwxrwxrwx. chmod go-x removes execute from group and others only, giving
+      -rwxrw-rw-. The owner keeps rwx (D is false) and group and others no longer execute
+      (A is false). Group and others still hold write, so both must lose it. C names only the
+      group and leaves others able to change the file.
+  - item: exam-4-frq-E-i
+    full_solve: true
+    response: >
+      S5 row 6. It is an allowed outbound TCP connection from 10.54.20.15 to 203.0.113.146 on
+      port 4443, and S6 authorizes no service on port 4443. Rule 130 (S6 row 3) let it through.
+      Rule 130 was written for the survey upload service (S6 row 7), which uses TCP port 443, and
+      it departs from that service in the Port field: 4443 in place of 443.
+  - item: exam-4-frq-E-ii
+    full_solve: true
+    response: >
+      Alter rule 130 only: change its Port from 4443 to 443 and keep its other printed fields
+      (Allow, source 10.54.20.15, destination 203.0.113.146, Outbound, TCP). Leave rules 110, 120
+      and 190 as printed. The table then allows only UDP 53 and UDP 123 to 10.54.0.1 and TCP 443
+      to 203.0.113.146, each from 10.54.20.15, and rule 190 denies everything else, including
+      port 4443. (Equivalent: delete rule 130 and add a rule numbered below 190 with those
+      fields and port 443.)
+  - item: exam-4-frq-E-iii
+    full_solve: true
+    response: >
+      The clock can stay synchronized. Rule 120 allows UDP 123 from the laptop to 10.54.0.1, the
+      required time service (S6 row 6), and S5 rows 3 and 10 show time requests to 10.54.0.1
+      allowed, the second after the row 9 block. Row 9 went to 10.54.0.2, which matches no allow
+      rule and fell to rule 190. The rules should not be changed for it: 10.54.0.2 is not one of
+      the three authorized services, and S6 requires all other outbound traffic to be denied, so
+      the block is the intended result. The laptop's clock setting that lists 10.54.0.2 is what
+      differs from the policy, not the firewall.
+  - item: exam-5-frq-A-i
+    full_solve: true
+    response: >
+      No. The alert is a false alarm. The three rejected floorlead entries (rows 5 to 7) are
+      TF-9072 (four digits), tf-09072 (lowercase letters) and TF09072 (no hyphen): three
+      mistyped forms of one part number with no suffix and no query text. Row 9 shows the same
+      account entering TF-09072 correctly and being accepted. The count rule fired on typing
+      errors, not on attack input.
+  - item: exam-5-frq-A-ii
+    full_solve: true
+    response: >
+      SQL injection. In row 2 the entry is TF-20418 followed by a single quote. Under S1 row 2 a
+      valid part number is two capital letters, a hyphen and exactly five digits, so the valid
+      number ends at the fifth digit, the 8 of TF-20418. What follows is a single quote, a
+      character that can end the quoted value in a database query. (Rows 4, 10 and 11 follow the
+      same number with two hyphens, FROM and WHERE.)
+  - item: exam-5-frq-A-iii
+    full_solve: true
+    response: >
+      The new stockwatch trigger. Have it alert on any rejected lookup whose line has a suffix
+      field, that is, text after a complete part number, whatever the count. Row 2 would raise it
+      (rows 4, 10 and 11 as well). The present count rule missed bayops because the four rejects
+      at 10:06, 10:19, 10:33 and 10:47 never put three inside 10 minutes. The decoy row would
+      have stayed silent: every bayops entry was rejected at the format check, a rejected entry
+      goes no further, so no query ran and none could return the decoy row. (A trigger on three
+      rejects by one account in a longer window, such as an hour, would also work and would fire
+      at row 10.)
+  - item: exam-5-frq-A-iv
+    full_solve: true
+    response: >
+      The login narrows what a query can do but does not make every query safe. It can still
+      update quantities on existing stock rows, so a lookup whose added text changed the query
+      could alter stock quantities, even when sent by an account whose profile may only look up
+      parts. The format check keeps that text out: row 4 (TF-20418 followed by two hyphens) was
+      rejected and went no further, so the two hyphens never reached a query. The check stops
+      the altered query from being built and the login limits the damage if one gets through.
+      The two controls cover different things and both are needed.
