@@ -149,11 +149,23 @@ export async function inspect({ expected, question }: { expected: ReturnType<typ
     const choices = all(frame, '[role="radio"]');
     if (!same(choices.map(c => c.dataset.option), ['A', 'B', 'C', 'D'])) errors.push('expected four radios A–D in order');
     const group = frame.querySelector<HTMLElement>('.Choices')!;
-    group.scrollIntoView({ block: 'nearest' });
+    const ring = parseFloat(getComputedStyle(frame).getPropertyValue('--focus-width'));
+    // Match the frame's focus reveal: reserve the outward ring and round the scroll
+    // away from the covered edge so a fractional pixel cannot stay behind the band.
+    function revealChoice(node: HTMLElement) {
+      const pane = paneOf(node);
+      const box = rect(node);
+      const top = rect(pane).top + pane.clientTop;
+      const start = box.top - ring - top;
+      const end = box.bottom + ring - (top + pane.clientHeight);
+      if (start < 0 || box.height + 2 * ring >= pane.clientHeight) pane.scrollTop += Math.floor(start);
+      else if (end > 0) pane.scrollTop += Math.ceil(end);
+    }
     // DEC-32 allows a long stack to scroll. Every individual answer must still fit and be hittable.
-    const tall = rect(group).height > paneOf(group).clientHeight;
+    const tall = rect(group).height + 2 * ring > paneOf(group).clientHeight;
+    if (!tall) revealChoice(group);
     async function checkChoice(choice: HTMLElement, index: number) {
-      if (tall) choice.scrollIntoView({ block: 'nearest' });
+      if (tall) revealChoice(choice);
       const label = 'choice ' + choice.dataset.option;
       box(choice, label);
       const badge = choice.querySelector<HTMLElement>('.Choice__badge');
