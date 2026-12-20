@@ -136,7 +136,9 @@ describe('the plan providers', () => {
     const card = pending.cards.find(entry => entry.id === 'rubric')!;
     expect(card.figure).toMatchObject({ name: 'rubric-scored', pending: true, text: t('summaryScored', { scored: 1, total: 2 }) });
     expect(card.notes.map(note => note.text)).toEqual([text.summaryFinishRubric, text.summaryRubricMissingOne]);
-    expect(pending.tables).toEqual([]);
+    // With nothing keyed there are no keyed tables, only the written questions' points (and none of them is a total yet).
+    expect(pending.tables.map(table => table.id)).toEqual(['frq', 'frq-subjects']);
+    expect(pending.tables[0].totalShown).toBe(text.summaryNoRubricShort);
     const judged = weightedRubric(input([{ item: item('a', 'paper'), outcome: null, rubric: rubric(2) }]));
     expect(judged.cards[0].figure).toMatchObject({ name: 'rubric-points', pending: false, text: t('summaryPoints', { points: 2, total: 3 }) });
   });
@@ -210,6 +212,30 @@ describe('the plan providers', () => {
     expect(figures).toMatchObject({ 'section-1': '1/1', 'section-2': text.summaryNoKeyed, 'sections-total': '1/1' });
     expect(Object.values(figures)).not.toContain('0/0');
     expect(breakdown.cards[1].figure.text).toBe(text.summaryNoKeyed);
+  });
+
+  it('shows a practice composite only for a profile that weighs its keyed questions and rubric points, and withholds it until all is judged', () => {
+    const rubric = (decided: number) => ({ criteria: 2, decided, points: decided, possible: 3 });
+    const results = (decided: number): PlanItemResult[] => [
+      { item: item('a', 'choice'), outcome: 'correct', rubric: null },
+      { item: item('b', 'choice'), outcome: 'incorrect', rubric: null },
+      { item: item('c', 'paper'), outcome: null, rubric: rubric(decided) },
+    ];
+    const bc = (decided: number) => {
+      const view = input(results(decided));
+      return weightedRubric({ ...view, subject: { ...view.subject, profile: 'calculus-bc/1', scoring: 'weighted-rubric' } });
+    };
+    expect(weightedRubric(input(results(2))).cards.map(card => card.id)).toEqual(['keyed', 'rubric']);
+    expect(bc(1).cards.map(card => [card.id, card.figure.name, card.figure.pending])).toEqual([
+      ['keyed', 'keyed-correct', false], ['rubric', 'rubric-scored', true], ['composite', 'composite-withheld', true]]);
+    const done = bc(2).cards.find(card => card.id === 'composite')!;
+    // 50 × 1/2 + 50 × 2/3 = 25 + 33.33…, with the formula and the estimate statement beside it and no 1–5 anywhere.
+    expect(done.figure).toMatchObject({ name: 'composite', pending: false, text: '58.3%' });
+    expect(done.title).toBe(text.summaryPracticeComposite);
+    expect(done.notes.map(note => [note.name, note.text])).toEqual([
+      ['formula', '50% × 1/2 correct + 50% × 2/3 rubric points, as a share of the practice composite.'],
+      ['composite-estimate', text.summaryEstimate]]);
+    expect(JSON.stringify(bc(2))).not.toMatch(/\b[1-5] ?(out of|\/) ?5\b|grade|cutoff|scale/i);
   });
 
   it('has a provider for each plan scoring, and none names a scale', () => {

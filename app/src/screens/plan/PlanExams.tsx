@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { createVersionedDataLoader, type VersionedCatalogueEntry } from '../../content/versioned';
 import { fitsPlanSnapshot, inspectPlanSnapshot } from '../../engine/plan-snapshot';
@@ -5,7 +6,7 @@ import { createPlanSession, type PlanOptions } from '../../engine/plan-session';
 import { downloadAttempt } from '../../storage';
 import { createPlanAttempts, newPlanId, readPlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
 import { text, t } from '../../text/catalogue';
-import { PlanSitting, type PlanSession } from './PlanSitting';
+import { PlanSitting, type PlanResultsView, type PlanSession } from './PlanSitting';
 
 const snapshotValidation = { inspect: inspectPlanSnapshot, fits: fitsPlanSnapshot };
 
@@ -35,7 +36,12 @@ const timings = [
   ['standard', text.planStandard], ['extended', text.planExtended], ['untimed', text.planUntimed]
 ] as const;
 
-export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () => void }) {
+export function PlanExams({ entries, results, onHome }: {
+  entries: Entry[];
+  /** Draws the results of a finished sitting; the shell passes the results screen's. */
+  results?: (view: PlanResultsView) => ComponentChildren;
+  onHome?: () => void;
+}) {
   const [loader] = useState(createVersionedDataLoader);
   const [store] = useState(() => createPlanAttempts(snapshotValidation));
   const [sessions, setSessions] = useState(() => store.list());
@@ -120,7 +126,7 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
   }
 
   return <>
-    {active ? <PlanSitting key={active.id} session={active} notice={notice} onExport={exportActive}
+    {active ? <PlanSitting key={active.id} session={active} results={results} notice={notice} onExport={exportActive}
       onLeave={() => { refresh(); setActive(undefined); }} /> : <main class="PlanSitting">
       <h1 ref={heading} tabIndex={-1}>{text.planHeading}</h1>
       <label>{text.planTiming}

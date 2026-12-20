@@ -1,0 +1,57 @@
+/*
+ * The formula lab's own layout (development only, #342). The question column is the app's 664 px column; the split
+ * fills the window below the masthead, as the exam frame's panes do.
+ */
+@layer screens {
+  .MathLab { min-width: 0; padding-bottom: 48px; }
+  .MathLab__masthead { max-width: 1240px; margin: 0 auto; padding: 24px 32px 12px; }
+  .MathLab__eyebrow { margin: 0 0 6px; color: var(--colour-accent); font-size: 12px; font-weight: var(--weight-bold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .MathLab__title { margin: 0; font-size: 28px; font-weight: var(--weight-medium); line-height: 1.15; }
+  .MathLab__intro { max-width: 760px; margin: 8px 0 0; font-family: var(--font-reading); font-size: var(--type-reading); line-height: var(--line-stem); }
+  .MathLab__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 12px; }
+  .MathLab__toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .MathLab__toggleLabel { margin-right: 4px; color: #4a4a4a; font-size: 13px; font-weight: var(--weight-medium); }
+  .MathLab__choice, .MathLab__action { padding: 6px 12px; border: 1px solid var(--colour-choice-border); border-radius: var(--radius-pill); font-size: 13px; }
+  .MathLab__choice:hover, .MathLab__action:hover:not(:disabled) { background: var(--colour-outline-hover); }
+  .MathLab__choice[aria-pressed="true"] { background: var(--colour-ink); color: var(--colour-page); }
+  .MathLab__action:disabled { color: var(--colour-disabled-ink); border-color: var(--colour-disabled-fill); }
+  .MathLab__count, .MathLab__status { color: #4a4a4a; font-size: 13px; }
+  .MathLab__status { max-width: 1240px; margin: 16px auto; padding: 0 32px; }
+
+  .MathLab__screen { border-top: 1px solid var(--colour-divider); }
+  .MathLab__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; max-width: 1240px; margin: 0 auto; padding: 10px 32px; }
+  .MathLab__heading { margin: 0 auto 0 0; font-size: var(--type-section-title); font-weight: var(--weight-medium); }
+
+  .MathLab__column { width: min(var(--column-width), 100% - 2 * var(--column-gutter)); margin: 0 auto; padding-top: 8px; }
+  .MathLab__split { height: max(360px, 100vh - 230px); border-top: 1px solid var(--colour-divider); }
+  .MathLab__split .SplitPanes { height: 100%; }
+  .MathLab__split .SplitPanes__scroll { padding: 16px var(--column-gutter); }
+
+  .MathLab__prompt > * + * { margin-top: var(--block-gap); }
+  .MathLab__directions { padding: 10px 12px; border-left: 4px solid var(--colour-attention); background: var(--colour-sheet-body); }
+  .MathLab__options { margin: 16px 0 0; padding: 0; border: 0; min-width: 0; }
+  .MathLab__split .MathLab__options { margin-top: 0; }
+  .MathLab__legend { display: block; margin-bottom: 8px; font-size: var(--type-control); font-weight: var(--weight-medium); }
+  .MathLab__option {
+    display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 10px;
+    margin-top: 8px; padding: 8px 12px; border: 1px solid var(--colour-choice-border); border-radius: var(--radius-popup);
+  }
+  .MathLab__option:has(input:checked) { box-shadow: inset 0 0 0 2px var(--colour-accent); }
+  .MathLab__letter {
+    display: inline-grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--colour-ink); border-radius: 50%;
+    font-size: var(--type-badge); font-weight: var(--weight-bold);
+  }
+  .MathLab__response { display: block; margin-top: 16px; }
+  .MathLab__split .MathLab__response { margin-top: 0; }
+  .MathLab__textarea { box-sizing: border-box; width: 100%; padding: 8px; border: 1px solid var(--colour-choice-border); font: inherit; }
+
+  .MathLab__results { width: min(var(--column-width), 100% - 2 * var(--column-gutter)); margin: 0 auto; padding-top: 12px; border-top: 1px solid var(--colour-divider); }
+  .MathLab__resultList { margin: 12px 0 0; padding: 0; list-style: none; }
+  .MathLab__result { padding: 12px 0; border-top: 1px solid #e4e4e4; }
+  .MathLab__resultTitle { margin: 0; font-size: 16px; font-weight: var(--weight-medium); }
+  .MathLab__subheading { margin: 8px 0 4px; font-size: 14px; font-weight: var(--weight-medium); }
+  .MathLab__key, .MathLab__chosen { margin: 4px 0 0; font-size: 14px; }
+  .MathLab__criteria { margin: 0; padding-left: 20px; }
+  .MathLab__criterion { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .MathLab__points { color: #4a4a4a; font-size: 13px; }
+}

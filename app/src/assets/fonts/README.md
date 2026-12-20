@@ -24,6 +24,9 @@ carries Noto Serif's `math` subset. None of the three families draws most arrows
 operators. The ADR rules out a system symbol font, so every role's stack continues with Noto Sans Math, then a generic
 family. The browser downloads that face only when a page uses a character the role's family lacks.
 
+Noto Sans Math is also the face of every formula in schema-v2 content (ADR 0005). Its OpenType MATH table sizes the
+fractions, radicals, scripts and stretchy fences that the engine lays out as MathML.
+
 The package stylesheet for Noto Sans Math declares only a Latin unicode-range, although the file maps about 3,000
 characters. For that face we therefore take the range from the font's own character map. A student's text in
 another script may still fall back to system fonts, as the ADR allows.
