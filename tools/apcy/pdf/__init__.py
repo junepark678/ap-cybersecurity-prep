@@ -155,7 +155,7 @@ def _reset(output: Path, stage: Path, outputs: list[str]) -> None:
 def _renderer_hashes() -> dict[str, str]:
     """Fingerprint the renderer files and font resolved by the TeX installation."""
     root = TEMPLATE.parent
-    paths = {p.relative_to(root).as_posix(): p for p in (*root.glob("*.latex"), *root.glob("*.lua"))}
+    paths = {p.name: p for pattern in ("*.latex", "*.lua") for p in root.glob(pattern)}
     paths["booklet.latex"] = TEMPLATE
     paths.update({f"fonts/{p.name}": p for p in FONTS.glob("*.otf")})
     font = subprocess.check_output(["kpsewhich", "latinmodern-math.otf"], text=True).strip()

@@ -25,21 +25,68 @@ def _literal_math_text(value: str) -> str:
     )
 
 
-def formula(tex: str, display: bool = False) -> list[Record]:
-    if problem := check_tex(tex):
-        raise ValueError(f"{problem.code} at {problem.at}: {problem.detail}")
+_BREAKS = {
+    "+", "-", "=", "<", ">", r"\lt", r"\gt", r"\le", r"\leq", r"\ge", r"\geq",
+    r"\ne", r"\neq", r"\approx", r"\equiv", r"\sim", r"\simeq", r"\cong",
+    r"\propto", r"\pm", r"\mp",
+}
+_MATH_TOKEN = re.compile(r"\\[A-Za-z]+|\\.|\S")
+
+
+def _display_segments(tex: str) -> list[str]:
+    """Split only at binary operators outside delimiters, arguments and environments."""
+    depth = groups = fenced = environment = 0
+    skip_delimiter = False
+    cuts = [0]
+    operand = False
+    for match in _MATH_TOKEN.finditer(tex):
+        token = match[0]
+        if skip_delimiter:
+            skip_delimiter = False
+            continue
+        if token in {r"\left", r"\right"}:
+            fenced += 1 if token == r"\left" else -1
+            skip_delimiter = True
+        elif token in {r"\begin", r"\end"}:
+            environment += 1 if token == r"\begin" else -1
+        elif token in {"{", "}"}:
+            groups += 1 if token == "{" else -1
+        elif not (groups or fenced or environment):
+            if token in {"(", "["}:
+                depth += 1
+            elif token in {")", "]"}:
+                depth -= 1
+            elif not depth and token in _BREAKS and operand:
+                cuts.append(match.start())
+        if token not in {"{", r"\left"}:
+            operand = token not in _BREAKS and token not in {"(", "[", "_", "^", ",", "/", "*"}
+    if len(cuts) == 1:
+        return []
+    return [tex[start:end] for start, end in zip(cuts, cuts[1:] + [len(tex)], strict=True)]
+
+
+def _tex_math(tex: str) -> str:
     tex = explicit_prime_scripts(re.sub(r"[\t\r\n]+", " ", tex))
     # The subset allows these characters literally inside text. TeX does not.
     tex = _TEXT.sub(lambda match: r"\text{" + _literal_math_text(match[1]) + "}", tex)
     tex = re.sub(r"\\(lt|gt)(?![A-Za-z])", lambda m: {"lt": "<", "gt": ">"}[m[1]], tex)
-    tex = re.sub(r"\\setminus(?![A-Za-z])", r"\\smallsetminus", tex)
+    return re.sub(r"\\setminus(?![A-Za-z])", r"\\smallsetminus", tex)
+
+
+def formula(tex: str, display: bool = False) -> list[Record]:
+    if problem := check_tex(tex):
+        raise ValueError(f"{problem.code} at {problem.at}: {problem.detail}")
     if display:
+        atoms = []
+        for index, segment in enumerate(_display_segments(tex)):
+            normalized = _tex_math("{}" + segment if index else segment)
+            atoms.append(r"\formulaatom{\(\displaystyle " + normalized + r"\)}")
         return [
             {"t": "RawInline", "c": ["latex", r"\printformula{"]},
-            {"t": "Math", "c": [{"t": "InlineMath"}, r"\displaystyle " + tex]},
-            {"t": "RawInline", "c": ["latex", "}"]},
+            {"t": "Math", "c": [{"t": "InlineMath"}, r"\displaystyle " + _tex_math(tex)]},
+            {"t": "RawInline", "c": ["latex", "}{" + "".join(atoms) + "}"]},
         ]
-    return [{"t": "Math", "c": [{"t": "InlineMath"}, tex]}]
+    return [{"t": "Math", "c": [{"t": "InlineMath"}, _tex_math(tex)]}]
 
 
 def runs(value: str, *, in_cell: bool = False) -> list[Record]:
@@ -112,6 +159,7 @@ class PlanDocument(Document):
 
 def _label(doc: PlanDocument, item: Record) -> None:
     doc.references.append(item["id"])
+    doc.line(r"\def\formulaowner{" + item["id"] + "}")
     doc.line(r"\question{" + str(item["number"]) + "}", text(item["id"]), r"\par")
 
 

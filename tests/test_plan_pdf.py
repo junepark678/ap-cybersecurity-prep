@@ -197,3 +197,35 @@ def test_plan_check_verifies_published_inventory(tmp_path, fault):
         (proof / "images/page.png").touch()
     result = render(ROOT / "exams/fixtures/fx-math", proof, "a4", check=True)
     assert result == (0 if fault == "qualification-images" else 1)
+
+
+@pytest.mark.parametrize("breakable", [True, False])
+def test_display_minimum_scale(tmp_path, breakable):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    expression = "+".join(["x"] * 120) if breakable else r"\left(" + "x" * 120 + r"\right)"
+    doc = PlanDocument("Practice", "Width", "Wide formula")
+    doc.line(r"\def\formulaowner{practice-q07}", formula(expression, display=True))
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    if not breakable:
+        with pytest.raises(ValueError, match="Display overflow for practice-q07"):
+            typeset("wide", doc, work, tmp_path, "a4", version)
+        return
+    typeset("wide", doc, work, tmp_path, "a4", version)
+    pdf = tmp_path / "wide.pdf"
+    report = Report()
+    inspect(pdf, "a4", doc, report)
+    assert not report.failures, report.json()
+    body = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
+    lines = [line for line in body.splitlines() if "𝑥" in line]
+    assert len(lines) > 1
+    assert sum(line.count("𝑥") for line in lines) == 120
+    assert sum(line.count("+") for line in lines) == 119
+    bbox = subprocess.check_output(["pdftotext", "-bbox", pdf, "-"], text=True)
+    heights = [
+        float(end) - float(start)
+        for start, end in re.findall(r'yMin="([^"]+)" xMax="[^"]+" yMax="([^"]+)">[^<]*𝑥', bbox)
+    ]
+    assert heights and min(heights) >= 7
