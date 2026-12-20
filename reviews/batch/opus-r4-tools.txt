@@ -975,3 +975,6 @@ LOs: 79
   E5: Q29 [5.6.E.3] evaluate/oversized-cookie-report-claim/alert-detail :: Which statement belongs in the report?
   E5: FRQ A(i) evaluate/count-alert-on-entry-mistakes/log-line :: Determine whether the stockwatch alert in S2 row 8 reports an attack on the application. Support your answer with what floorlead's rejected 
   E5: FRQ A(ii) infer/sql-injection/cross-source-match :: Identify the type of attack that the rejected bayops lookups in S2 suggest. Choose one of those lookups and use S1 to show where its valid p
+
+$ uv run apcy council check  (after appending the Opus round 4 ledger entry)
+apcy council check: ok (6 ledgers)
