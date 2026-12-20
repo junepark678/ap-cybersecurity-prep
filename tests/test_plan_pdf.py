@@ -144,3 +144,35 @@ def test_study_heading_validates_math_and_uses_linear_destination():
     assert [node["c"][1] for node in study.inlines if node["t"] == "Math"] == ["x^2", "x^3"]
     with pytest.raises(ValueError, match="math.unsupported"):
         study.append(source, r"# Unsupported \(\color{red}{x}\)")
+
+
+@pytest.mark.parametrize("renderer_input", ["template", "lua", "font", "math_font"])
+def test_check_rejects_changed_renderer_inputs(tmp_path, monkeypatch, renderer_input):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    import shutil
+
+    import apcy.pdf as pdf
+
+    source = ROOT / "exams/fixtures/fx-math"
+    # Copy the qualified build so the regression test only changes one renderer input.
+    proof = tmp_path / "proof"
+    shutil.copytree(Path(os.environ["APCY_PDF_PROOFS"]) / "fx-math/pdf", proof)
+    inputs = tmp_path / "renderer"
+    shutil.copytree(pdf.TEMPLATE.parent, inputs)
+    monkeypatch.setattr(pdf, "TEMPLATE", inputs / pdf.TEMPLATE.name)
+    monkeypatch.setattr(pdf, "FONTS", inputs / "fonts")
+    path = {
+        "template": inputs / pdf.TEMPLATE.name,
+        "lua": inputs / "links.lua",
+        "font": inputs / "fonts/SourceSerif4-Regular.otf",
+        "math_font": inputs / "latinmodern-math.otf",
+    }[renderer_input]
+    if renderer_input == "math_font":
+        real = subprocess.check_output(["kpsewhich", path.name], text=True).strip()
+        shutil.copyfile(real, path)
+        monkeypatch.setenv("OPENTYPEFONTS", str(inputs) + os.pathsep)
+    assert pdf.render(source, proof, "a4", check=True) == 0
+    with path.open("ab") as handle:
+        handle.write(b"\nchanged\n")
+    assert pdf.render(source, proof, "a4", check=True) == 1

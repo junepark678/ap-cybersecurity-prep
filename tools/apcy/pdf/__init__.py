@@ -152,6 +152,17 @@ def _reset(output: Path, stage: Path, outputs: list[str]) -> None:
         (stage / name).unlink(missing_ok=True)
 
 
+def _renderer_hashes() -> dict[str, str]:
+    """Fingerprint the renderer files and font resolved by the TeX installation."""
+    root = TEMPLATE.parent
+    paths = {p.relative_to(root).as_posix(): p for p in (*root.glob("*.latex"), *root.glob("*.lua"))}
+    paths["booklet.latex"] = TEMPLATE
+    paths.update({f"fonts/{p.name}": p for p in FONTS.glob("*.otf")})
+    font = subprocess.check_output(["kpsewhich", "latinmodern-math.otf"], text=True).strip()
+    paths["tex/latinmodern-math.otf"] = Path(font)
+    return {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in paths.items()}
+
+
 def _run(
     root: Path,
     proof: Path,
@@ -164,7 +175,8 @@ def _run(
     if versioned:
         manifest, books = versioned
         figures = set()
-        canonical = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
+        data = {**manifest, "renderer_hashes": _renderer_hashes()}
+        canonical = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
         evidence = proof / "print-plan.json"
     elif sources:
         books = study.documents(root, sources)
