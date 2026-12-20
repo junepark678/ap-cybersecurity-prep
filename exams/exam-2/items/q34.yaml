@@ -14,48 +14,61 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Cinderbay Kilns records the risk of theft by visitors to its barrel store. Staff rate
-      likelihood by how often visitors can reach an item unsupervised. They rate harm by
-      replacement cost and the sensitivity of the information exposed.
+      Cinderbay Kilns keeps 12 spare kiln stilts on an open shelf in its barrel store. Each costs
+      $6 to replace. A kiln load fired on stilts is worth about $900. A guide stays with the weekly
+      tour past the shelf. On two open studio days a year, visitors pass it with no staff present.
   - type: paragraph
     text: >-
-      Which entry belongs in the low-risk section of the register?
+      The risk register rates theft likelihood low when visitors can reach an item without staff
+      on fewer than four days a year, and harm low when replacing what could be taken costs under
+      $100. Each entry also gets an overall risk: high, moderate or low. Which entry should staff
+      record for the stilts?
 options:
   A:
     - type: paragraph
-      text: "A cheap binder of public product photos at a counter where visitors wait alone daily"
+      text: "Likelihood low, harm low, overall risk moderate"
   B:
     - type: paragraph
-      text: "Order sheets with private customer addresses on a shelf shown on rare guided tours"
+      text: "Likelihood low, harm high, overall risk moderate"
   C:
     - type: paragraph
-      text: "Public price cards worth pennies in an aisle open to visitors on rare escorted tours"
+      text: "Likelihood low, harm low, overall risk low"
   D:
     - type: paragraph
-      text: "A costly handheld scanner on a shelf within reach of visitors on escorted tours"
+      text: "Likelihood high, harm low, overall risk low"
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The binder has little value, but visitors have daily opportunities to take it unobserved."
-  B: "A guide limits the opportunity for theft, but the order sheets contain private addresses."
-  C: "Rare escorted visits limit the opportunity for theft, and the cards are cheap and public."
-  D: "Escorts limit the opportunity for theft, but replacing the scanner would be expensive."
+  A: >-
+    The two ratings are right, but moderate risk fits an item that gives a route to other resources.
+    Stilts give no such route, and an unlikely theft of a low-value item is low risk.
+  B: >-
+    Harm is set by the cost of replacing what could be taken, 12 × $6 = $72, not by the value of a
+    kiln load.
+  C: >-
+    Visitors are alone with the shelf on two days, fewer than four, and the stilts cost $72, under
+    $100. An unlikely theft of low-value items is low risk.
+  D: >-
+    Likelihood counts days without staff, not the weekly guided tours. The two open studio days
+    are fewer than four, so likelihood is low.
 misconception_tags:
-  - low-value-without-low-likelihood
-  - overlooking-sensitive-content
-  - overlooking-replacement-cost
+  - low-ratings-raised-to-moderate
+  - harm-from-dependent-asset
+  - supervised-visits-counted
 explanation:
   - type: paragraph
     text: >-
-      A low rating requires both an unlikely theft and little harm if it happens. Visitors
-      rarely enter the aisle and have an escort there. Replacing a card costs pennies and
-      its prices are public. The binder also has little value, but visitors spend time
-      alone with it daily. Losing the order sheets would expose private addresses, and
-      replacing the scanner would be expensive.
+      Only the open studio days count toward likelihood, because a guide stays with each weekly
+      tour. Two days a year is fewer than four, so likelihood is low. Harm depends on the cost of
+      replacing what could be taken: 12 stilts at $6 each is $72, under $100, so harm is low. The
+      $900 kiln load is not taken, so its value does not set the rating. A low-value item whose
+      theft is unlikely is a low physical risk, so the overall rating is low. Moderate risk
+      describes an item worth little in itself that gives a route to other resources, and stilts
+      give no such route.
 difficulty: medium
-est_seconds: 66
+est_seconds: 72
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -63,7 +76,12 @@ fingerprint:
   concept: unlikely-low-value-loss
   evidence_kind: scenario-fact
   direction: forward
-scenario: barrel-store-placards
+scenario: barrel-store-spare-stilts
 artifacts: []
 verification: {kind: none, hook: none}
 bank: exam
+review_note: >-
+  Demand: application. The stem gives cutoffs for the two component ratings but not how they
+  combine. A and C share the correct components and differ only in the overall rating, so the key
+  needs EK 2.2.C.4: unlikely exploitation of a low-value asset is low risk. B and D each misread
+  one cutoff.
