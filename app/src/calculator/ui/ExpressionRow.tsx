@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import { Icon, IconButton } from '../../components';
 import { calculatorText, ct } from '../../text/calculator';
 import { isDefined, isFailure, isValue, type Failure, type RowOutput } from '../types';
@@ -54,6 +55,9 @@ function Excerpt({ text, failure }: { text: string; failure: Failure }) {
  * move down, delete). The result line is the input's description, so a screen reader reads the result with the
  * field. A failure shows its title and sentence in the result line, an excerpt of the source with the span marked,
  * and a Select control that selects the span in the input for correction (ADR 0004 section 3: `{code, span}`).
+ *
+ * While pending, the row keeps the height it had with its last answer, as empty space: an error's diagnostic is gone
+ * at the first keystroke, but the rows below do not jump up and back down with every key while the answer is computed.
  */
 export function ExpressionRow({ expression, number, total, output, target, idPrefix, inputRef, handlers }: ExpressionRowProps) {
   const { id, text, visible } = expression;
@@ -62,6 +66,12 @@ export function ExpressionRow({ expression, number, total, output, target, idPre
   const failure = output && isFailure(output.result) ? output.result : null;
   const showFailure = visible && failure !== null;
   const state = !visible ? 'hidden' : !output ? 'pending' : failure ? 'error' : output.kind === 'blank' ? 'blank' : 'value';
+  const main = useRef<HTMLDivElement>(null);
+  /** The height of the field and result area with the last answer drawn, in CSS px. */
+  const answeredHeight = useRef(0);
+  useLayoutEffect(() => {
+    if (state !== 'pending' && main.current) answeredHeight.current = main.current.getBoundingClientRect().height;
+  });
 
   let result: ComponentChildren = null;
   if (!visible) result = calculatorText.resultHidden;
@@ -85,7 +95,8 @@ export function ExpressionRow({ expression, number, total, output, target, idPre
 
   return <li class={`CalcRow CalcRow--${state}${target ? ' CalcRow--target' : ''}`} data-row={id} data-state={state}>
     <span class="CalcRow__number" aria-hidden="true">{number}</span>
-    <div class="CalcRow__main">
+    <div class="CalcRow__main" ref={main}
+      style={state === 'pending' && answeredHeight.current ? { minHeight: `${answeredHeight.current}px` } : undefined}>
       <input id={inputId} ref={element => inputRef(id, element)} class="CalcRow__input" type="text" value={text}
         aria-label={ct('expressionLabel', { number })} aria-describedby={resultId} aria-invalid={showFailure ? 'true' : undefined}
         aria-keyshortcuts={ROW_KEYS} {...SOURCE_FIELD} data-part={PART.input}

@@ -3,6 +3,8 @@ import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { calculatorText, ct } from '../../text/calculator';
+import { RowEngine } from '../engine';
+import { CalculatorSession } from '../session';
 import type { CalculatorPolicy } from './state';
 import { CalculatorStore } from './store';
 import { CalculatorStores, useCalculatorTool } from './tool';
@@ -88,9 +90,11 @@ function type(input: HTMLInputElement, value: string) {
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
 }
-const keydown = (element: Element, key: string) => act(() => {
-  element.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+const keydown = (element: Element, key: string, modifiers: KeyboardEventInit = {}) => act(() => {
+  element.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...modifiers }));
 });
+/** Every history entry, newest first, as its text and result. */
+const recorded = (store: CalculatorStore) => store.history.map(({ text, result: value }) => [text, value]);
 /** Activation from the keyboard: a click with no pointer detail, as Enter or Space on a focused button gives. */
 const activate = (element: HTMLElement) => act(() => {
   element.focus();
@@ -161,6 +165,127 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
     expect(result(3).textContent).toBe('= 16');
   });
 
+  it('settles held commits in Enter order, though the rows shown are answered first', () => {
+    const store = mount();
+    type(field(1), '3+4');
+    keydown(field(1), 'Enter');
+    type(field(2), '3+5');
+    keydown(field(2), 'Enter');
+    // The rows shown (3+4, 3+5) are computed first, and they are the second commit's inputs: that answer waits for
+    // the first commit's.
+    expect(channels.deliverUntil(() => row(2).dataset.state === 'value')).toBe(true);
+    expect(result(2).textContent).toBe('= 8');
+    expect(store.history).toEqual([]);
+    channels.deliver();
+    expect(recorded(store)).toEqual([['3+5', '= 8'], ['3+4', '= 7']]);
+    expect(status()).toBe(ct('announceValue', { number: 2, result: '= 8' }));
+  });
+
+  it.each([
+    ['the session refuses its inputs', () => {
+      const request = CalculatorSession.prototype.request;
+      vi.spyOn(CalculatorSession.prototype, 'request').mockImplementation(function (this: CalculatorSession, rows, angle) {
+        if (!rows.some(({ text }) => text === 'boom')) return request.call(this, rows, angle);
+        // As the session does with rows it refuses: the request before is abandoned, then it throws.
+        this.cancel();
+        throw new TypeError('refused');
+      });
+    }],
+    ['a slice of its job throws', () => {
+      const planSteps = RowEngine.prototype.planSteps;
+      vi.spyOn(RowEngine.prototype, 'planSteps').mockImplementation(function (this: RowEngine, rows, angle) {
+        if (!rows.some(({ text }) => text === 'boom')) return planSteps.call(this, rows, angle);
+        return (function* () { throw new Error('slice failed'); })() as ReturnType<RowEngine['planSteps']>;
+      });
+    }]
+  ])('a commit that cannot be computed (%s) is dropped in its turn and never holds back later ones', (_, breakIt) => {
+    const reported: unknown[] = [];
+    const listener = (event: ErrorEvent) => { reported.push(event.error); event.preventDefault(); };
+    window.addEventListener('error', listener);
+    try {
+      breakIt();
+      const store = mount();
+      type(field(1), '3+4');
+      keydown(field(1), 'Enter');
+      type(field(2), 'boom');
+      keydown(field(2), 'Enter');
+      type(field(2), '5+5');
+      keydown(field(2), 'Enter');
+      channels.deliver();
+      expect(recorded(store)).toEqual([['5+5', '= 10'], ['3+4', '= 7']]);
+      expect(status()).toBe(ct('announceValue', { number: 2, result: '= 10' }));
+      expect(result(2).textContent).toBe('= 10');
+      // The failure is reported, not swallowed.
+      expect(reported.length).toBeGreaterThan(0);
+    } finally {
+      window.removeEventListener('error', listener);
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('names a committed row by where it is when its answer arrives, or by its text once it is deleted', () => {
+    const store = mount();
+    type(field(1), '7*8');
+    keydown(field(1), 'Enter');
+    keydown(field(1), 'ArrowDown', { altKey: true });
+    expect(field(2).value).toBe('7*8');
+    channels.deliver();
+    expect(status()).toBe(ct('announceValue', { number: 2, result: '= 56' }));
+
+    type(field(1), '6*9');
+    keydown(field(1), 'Enter');
+    activate(button(ct('deleteExpression', { number: 1 })));
+    expect(status()).toBe(ct('announceDeleted', { number: 1 }));
+    channels.deliver();
+    expect(status()).toBe(ct('announceValueOf', { text: '6*9', result: '= 54' }));
+    expect(status()).toBe('6*9 = 54');
+    expect(recorded(store)[0]).toEqual(['6*9', '= 54']);
+  });
+
+  it('keeps a pending row as tall as it was with its last answer, with nothing of an older error shown', () => {
+    // jsdom has no layout: the field and result area measures 96 px with a diagnostic box, 66 px without.
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      const height = this.querySelector('.CalcRow__problem') ? 96 : 66;
+      return { x: 0, y: 0, top: 0, left: 0, width: 300, height, right: 300, bottom: height, toJSON: () => ({}) } as DOMRect;
+    });
+    try {
+      mount();
+      const main = () => row(1).querySelector<HTMLElement>('.CalcRow__main')!;
+      type(field(1), '2+*3');
+      channels.deliver();
+      expect(row(1).dataset.state).toBe('error');
+      expect(main().style.minHeight).toBe('');
+      type(field(1), '2+3');
+      expect(row(1).dataset.state).toBe('pending');
+      expect(main().style.minHeight).toBe('96px');
+      expect(field(1).hasAttribute('aria-invalid')).toBe(false);
+      expect(row(1).querySelector('.CalcRow__problem')).toBeNull();
+      expect(result(1).textContent).toBe(calculatorText.resultPending);
+      channels.deliver();
+      expect(result(1).textContent).toBe('= 5');
+      expect(main().style.minHeight).toBe('');
+      // Pending again after a value: the reserved height is the value's.
+      type(field(1), '2+4');
+      expect(main().style.minHeight).toBe('66px');
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('ends its store subscription while it unmounts, so a workspace that is gone is never notified', () => {
+    const store = new CalculatorStore({ modes: ['scientific'] });
+    const subscribe = store.subscribe.bind(store);
+    let notified = 0;
+    store.subscribe = listener => subscribe(() => { notified += 1; listener(); });
+    act(() => { render(h(CalculatorWorkspace, { store, id: 'w' }), host); });
+    act(() => { store.edit(store.state.expressions[0]!.id, '1'); });
+    expect(notified).toBe(1);
+    // No act: nothing that Preact defers until after paint has run yet.
+    render(null, host);
+    store.edit(store.state.expressions[0]!.id, '12');
+    expect(notified).toBe(1);
+  });
+
   it('closing the workspace while a job is queued stops it at once: no slice runs after the workspace is gone', () => {
     mount();
     type(field(1), '2^10');
@@ -219,6 +344,22 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
     expect([field(1).selectionStart, field(1).selectionEnd]).toEqual([2, 2]);
     activate(keyButton('digit-4'));
     expect(field(1).value).toBe('2+43');
+  });
+
+  it('keypad Backspace from the keyboard at the start of a field says there is nothing to delete', () => {
+    mount();
+    type(field(1), '23');
+    activate(keyButton('left'));
+    activate(keyButton('left'));
+    expect(status()).toBe(ct('announceCaretStart', { number: 1 }));
+    activate(keyButton('backspace'));
+    expect(field(1).value).toBe('23');
+    expect(status()).toBe(calculatorText.announceNothingToDelete);
+    // An empty field has nothing to delete either.
+    type(field(1), '');
+    activate(keyButton('backspace'));
+    expect(field(1).value).toBe('');
+    expect(status()).toBe(calculatorText.announceNothingToDelete);
   });
 
   it('Clear history moves focus to the History disclosure and says the history is cleared', () => {

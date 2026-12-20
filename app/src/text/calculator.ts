@@ -57,6 +57,8 @@ export const calculatorText = {
 
   // Announcements in the polite status region.
   announceValue: 'Expression {number}: {result}',
+  // A committed expression deleted before its result arrived is named by its text.
+  announceValueOf: '{text} {result}',
   announceAdded: 'Expression {number} added.',
   announceDeleted: 'Expression {number} deleted. Undo brings it back.',
   announceMoved: 'Expression moved to position {number}.',
@@ -67,6 +69,7 @@ export const calculatorText = {
   announceRedo: 'Change redone.',
   announceNothingToUndo: 'Nothing to undo.',
   announceNothingToRedo: 'Nothing to redo.',
+  announceNothingToDelete: 'Nothing to delete.',
   announceAngle: 'Angle unit set to {unit}. Results are recalculated.',
   announceMode: '{mode} mode. Your expressions are kept.',
   announceTyped: 'Expression {number} now reads {text}',

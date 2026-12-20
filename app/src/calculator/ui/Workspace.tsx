@@ -28,10 +28,14 @@ export interface CalculatorWorkspaceProps {
   readonly autoFocus?: boolean;
 }
 
-/** Re-renders on every change of the store. */
+/**
+ * Re-renders on every change of the store. The subscription lives in a layout effect, as the evaluation does: Preact
+ * ends it while it unmounts the workspace, where a passive one would last until after the next paint, so a workspace
+ * that is gone is never notified.
+ */
 function useStore(store: CalculatorStore): void {
   const [, setVersion] = useState(0);
-  useEffect(() => store.subscribe(() => setVersion(version => version + 1)), [store]);
+  useLayoutEffect(() => store.subscribe(() => setVersion(version => version + 1)), [store]);
 }
 
 /**
@@ -130,13 +134,16 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
   /**
    * Says a committed row's result and records it in the history: the row's text and visibility as they were at Enter,
    * with the answer to the inputs as they were then (`evaluation.commit`), never the result of text typed since.
+   * The row is named by where it is now, since it may have moved before the answer came; a row deleted since is named
+   * by its text.
    */
-  function settle(row: CalculatorExpression, number: number, outputs: Outputs) {
+  function settle(row: CalculatorExpression, outputs: Outputs) {
     const output = outputs.get(row.id);
     if (!output || !row.visible) return;
     const description = describeOutput(output, row.text);
     if (!description) return;
-    announce(ct('announceValue', { number, result: description }));
+    const number = store.state.expressions.findIndex(item => item.id === row.id) + 1;
+    announce(number ? ct('announceValue', { number, result: description }) : ct('announceValueOf', { text: row.text, result: description }));
     if (isValue(output.result) || isDefined(output.result)) store.record(row.text, description);
   }
 
@@ -165,7 +172,7 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     }
     // The commit is of every row as it stands now, the one Enter added included. Its answer is the one said and
     // recorded, even when the row is edited again before it is computed. Several Enters can wait at once.
-    evaluation.commit(store.state.expressions, store.state.angle, outputs => settle(row, index + 1, outputs));
+    evaluation.commit(store.state.expressions, store.state.angle, outputs => settle(row, outputs));
     if (!next) return;
     setTargetId(next);
     if (!keepFocus) requestFocus({ id: next, part: 'input' });
@@ -219,7 +226,8 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     // move; after the render for new text, which resets it), and each press is said, a caret move included.
     if (changed) selectionSync.current = rowId; else syncSelection(rowId);
     const number = numberOf(rowId);
-    announce(!changed ? caretWords(number, next) : next.text ? ct('announceTyped', { number, text: next.text }) : ct('announceEmpty', { number }));
+    if (!changed) announce(action.kind === 'backspace' ? calculatorText.announceNothingToDelete : caretWords(number, next));
+    else announce(next.text ? ct('announceTyped', { number, text: next.text }) : ct('announceEmpty', { number }));
   }
 
   function remove(rowId: string, part: RowPart = 'input') {

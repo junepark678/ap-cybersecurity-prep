@@ -537,6 +537,82 @@ test.describe('the calculator workspace (#347)', () => {
     await expect(calc.locator('#lab-A-history').getByRole('button', { name: /^Reuse / })).toHaveAccessibleName(ct('historyReuse', { text: '3+4', result: '= 7' }));
   });
 
+  test('held commits settle in Enter order: History and the last announcement follow the Enters', async ({ page, appUrl, shot }) => {
+    await holdEvaluation(page);
+    await openLab(page, appUrl);
+    const calc = workspace(page);
+    await hold(page);
+    await commit(calc, 1, '3+4');
+    await commit(calc, 2, '3+5');
+    expect(await held(page)).toBeGreaterThan(0);
+    await release(page);
+    await expect(result(calc, 2)).toHaveText('= 8');
+    await expect(status(calc)).toHaveText(ct('announceValue', { number: 2, result: '= 8' }));
+    const disclosure = calc.getByRole('button', { name: ct('historyCount', { count: 2 }) });
+    await disclosure.click();
+    const entries = calc.locator('#lab-A-history').getByRole('button', { name: /^Reuse / });
+    await expect(entries).toHaveCount(2);
+    await expect(entries.nth(0)).toHaveAccessibleName(ct('historyReuse', { text: '3+5', result: '= 8' }));
+    await expect(entries.nth(1)).toHaveAccessibleName(ct('historyReuse', { text: '3+4', result: '= 7' }));
+    await shot('history-held-commits', calc.locator('.CalcHistory'));
+  });
+
+  test('a held commit is named by where its row is when the answer arrives, or by its text once the row is gone', async ({ page, appUrl }) => {
+    await holdEvaluation(page);
+    await openLab(page, appUrl);
+    const calc = workspace(page);
+    await hold(page);
+    await commit(calc, 1, '7*8');
+    await field(calc, 1).press('Alt+ArrowDown');
+    await expect(status(calc)).toHaveText(ct('announceMoved', { number: 2 }));
+    await expect(texts(calc)).resolves.toEqual(['', '7*8']);
+    await release(page);
+    await expect(result(calc, 2)).toHaveText('= 56');
+    await expect(status(calc)).toHaveText(ct('announceValue', { number: 2, result: '= 56' }));
+
+    await hold(page);
+    await commit(calc, 1, '6*9');
+    await button(calc, ct('deleteExpression', { number: 1 })).click();
+    await expect(status(calc)).toHaveText(ct('announceDeleted', { number: 1 }));
+    await release(page);
+    await expect(status(calc)).toHaveText(ct('announceValueOf', { text: '6*9', result: '= 54' }));
+    await expect(texts(calc)).resolves.toEqual(['7*8']);
+  });
+
+  test('a pending error row keeps its height, with nothing of the older error shown', async ({ page, appUrl, shot }) => {
+    await holdEvaluation(page);
+    await openLab(page, appUrl);
+    const calc = workspace(page);
+    await commit(calc, 1, '2+*3');
+    await field(calc, 2).fill('1+1');
+    await expect(result(calc, 2)).toHaveText('= 2');
+    await expect(row(calc, 1)).toHaveAttribute('data-state', 'error');
+    await expect(row(calc, 1).locator('.CalcRow__problem')).toBeVisible();
+    const layout = () => calc.locator('.CalcRow').evaluateAll(rows => rows.map(item => {
+      const box = item.getBoundingClientRect();
+      return { top: box.top, height: box.height };
+    }));
+    const answered = await layout();
+
+    await hold(page);
+    await field(calc, 1).fill('2+3');
+    expect(await held(page)).toBeGreaterThan(0);
+    await expect(row(calc, 1)).toHaveAttribute('data-state', 'pending');
+    await expect(result(calc, 1)).toHaveText(words.resultPending);
+    await expect(field(calc, 1)).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(row(calc, 1).locator('.CalcRow__problem')).toHaveCount(0);
+    await expect(row(calc, 1)).not.toContainText(words.errorSyntax);
+    // The row keeps its height, so the expression under it stays where it was.
+    const pending = await layout();
+    expect(Math.abs(pending[0]!.height - answered[0]!.height)).toBeLessThan(0.5);
+    expect(Math.abs(pending[1]!.top - answered[1]!.top)).toBeLessThan(0.5);
+    await shot('pending-error-row', calc.locator('.Calc__rows'));
+
+    await release(page);
+    await expect(result(calc, 1)).toHaveText('= 5');
+    await expect(row(calc, 1)).toHaveAttribute('data-state', 'value');
+  });
+
   test('closing the workspace or losing access stops a queued evaluation at once', async ({ page, appUrl }) => {
     await holdEvaluation(page);
     for (const removal of ['leave', 'policy-off'] as const) {
@@ -558,6 +634,23 @@ test.describe('the calculator workspace (#347)', () => {
     await hold(page);
     await field(panel, 1).fill('3^4');
     expect(await removeWhileQueued(page, 'escape')).toEqual({ queued: true, closed: 1, ran: 0, workspaces: 0 });
+  });
+
+  test('keypad delete back from the keyboard at the start of an expression says there is nothing to delete', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const calc = workspace(page);
+    await field(calc, 1).fill('23');
+    const moveLeft = key(calc, 'move left');
+    await moveLeft.focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter');
+    await expect(status(calc)).toHaveText(ct('announceCaretStart', { number: 1 }));
+    const backspace = key(calc, 'delete back');
+    await backspace.focus();
+    await page.keyboard.press('Enter');
+    await expect(backspace).toBeFocused();
+    await expect(field(calc, 1)).toHaveValue('23');
+    await expect(status(calc)).toHaveText(words.announceNothingToDelete);
   });
 
   test('arrow keys follow the keypad as drawn: stacked in four columns in a narrow window and in the frame dock', async ({ page, appUrl, shot }) => {
