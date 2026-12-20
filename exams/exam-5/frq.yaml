@@ -361,8 +361,9 @@ parts:
     text: >-
       Describe which of two additions would have warned staff about the bayops lookups in S2: a new
       stockwatch trigger, or a decoy stock row with an unused part number that raises an alert
-      whenever a query returns it. If you choose stockwatch, give the trigger and an S2 row that
-      would set it off. Use S2 to explain why the other addition would have stayed silent.
+      whenever a query returns it. For the addition you choose, state what would make it alert and
+      give an S2 row that would do so. Use S2 to explain why the other addition would have stayed
+      silent.
   points: 1
   skill: 3.B
   lo:
