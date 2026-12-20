@@ -7,7 +7,7 @@ import { appRoot } from './support/paths';
 
 // Refresh each directory with apcy compile-plan exams/fixtures/<form> -o app/e2e/fixtures/plans/<form>.
 const fixtures = join(appRoot, 'e2e', 'fixtures', 'plans');
-const forms = ['fx-branch', 'fx-paper4'] as const;
+const forms = ['fx-branch', 'fx-paper4', 'fx-bc-timed'] as const;
 const entries: { id: string; directory: string; hash: string; manifestHash: string; title: string }[] = [];
 
 test.beforeAll(async () => {
@@ -15,7 +15,7 @@ test.beforeAll(async () => {
     const directory = join(fixtures, form);
     const registry: Record<string, { exam_hash: string; payload: { manifest_hash: string; plan: { title: string } } }> = {};
     runInNewContext(await readFile(join(directory, 'plan.js'), 'utf8'), { self: { APCY_DATA: registry } });
-    const id = `cyber/1/${form}`;
+    const id = `${form === 'fx-bc-timed' ? 'calculus-bc/may-2027' : 'cyber/1'}/${form}`;
     const { exam_hash, payload } = registry[id + '/plan'];
     entries.push({ id, directory: `exams/${form}`, hash: exam_hash, manifestHash: payload.manifest_hash, title: payload.plan.title });
   }
@@ -27,7 +27,7 @@ async function open(page: Page, appUrl: string) {
     contentType: 'application/javascript',
     body: `self.APCY_DATA={planCatalogue:${JSON.stringify(entries)}};`
   }));
-  await page.route(/\/exams\/fx-(?:branch|paper4)\/.+\.js$/, route => {
+  await page.route(/\/exams\/fx-(?:branch|paper4|bc-timed)\/.+\.js$/, route => {
     const path = new URL(route.request().url()).pathname.slice('/exams/'.length);
     requests.push(path);
     return route.fulfill({ contentType: 'application/javascript', path: join(fixtures, path) });
@@ -36,6 +36,23 @@ async function open(page: Page, appUrl: string) {
   await page.getByLabel('Timing').selectOption('untimed');
   return requests;
 }
+
+test('BC timed fixture keeps calculator access on the active part and preserves attempts', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  const launch = page.getByRole('button', { name: 'Start Synthetic Four Part Timing Plan' });
+  await launch.press('Enter');
+  await startPart(page);
+  await expect(page.getByRole('heading', { name: 'Question 1' })).toBeFocused();
+  const response = page.getByRole('radio', { name: 'Placeholder A', exact: true });
+  await response.press('Space');
+  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+  await launch.press('Enter');
+  await startPart(page);
+  await expect(response).not.toBeChecked();
+  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+  await page.getByRole('button', { name: 'Resume Synthetic Four Part Timing Plan (1)', exact: true }).press('Enter');
+  await expect(response).toBeChecked();
+});
 
 async function finish(page: Page) {
   await page.getByRole('button', { name: 'Review', exact: true }).press('Enter');

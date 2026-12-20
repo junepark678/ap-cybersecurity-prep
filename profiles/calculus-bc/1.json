@@ -1,0 +1,27 @@
+{
+  "id": "calculus-bc/1",
+  "option_count": 4,
+  "max_form_items": 200,
+  "subjects": [
+    "synthetic"
+  ],
+  "scoring": "weighted-rubric",
+  "policies": {
+    "review": [
+      "none",
+      "module",
+      "all"
+    ],
+    "calculator": [
+      "off",
+      "graphing"
+    ],
+    "onEnter": [
+      "keep",
+      "clear"
+    ],
+    "reference": [
+      false
+    ]
+  }
+}

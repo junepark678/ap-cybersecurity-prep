@@ -8,7 +8,7 @@ import { createPlanSession, recoverPlanRoute, type PlanOptions, type RouteCheckp
 import { partAt, type OpenVersionedExam } from './plan';
 import { minute } from './time';
 
-function fixture(form = 'fx-paper4', options: Partial<PlanOptions> = {}, port?: RouteCheckpointPort) {
+function fixture(form = 'fx-paper4', options: Partial<PlanOptions> = {}, port?: RouteCheckpointPort, calculator?: { cancel: () => void }) {
   const data = readRepoJson(`exams/fixtures/${form}/plan.json`);
   let now = 0;
   const routes = new Map<string, unknown>();
@@ -32,6 +32,7 @@ function fixture(form = 'fx-paper4', options: Partial<PlanOptions> = {}, port?: 
   };
   const start = (id = 'first') => createPlanSession({
     exam, id, clock: { now: () => now }, checkpoint,
+    calculator,
     options: { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'runs', ...options }
   });
   return { exam, start, checkpoint, setTime: (value: number) => { now = value; } };
@@ -201,6 +202,62 @@ describe('plan clocks and locks', () => {
     expect(first.getState().items).toEqual(before.items);
     expect(first.remaining()).toBe(62 * 60);
     expect(second.getState()).toBe(other);
+  });
+
+  it('keeps all four BC windows and calculator modes attached to the active part', async () => {
+    const { start, setTime } = fixture('fx-bc-timed', { allowEarlyEnd: false });
+    const session = start();
+    await session.ready;
+    const expected = [
+      ['mcq-a', 62, 'off', 29], ['mcq-b', 38, 'graphing', 13],
+      ['frq-a', 30, 'graphing', 2], ['frq-b', 60, 'off', 4]
+    ] as const;
+    for (const [index, [module, minutes, calculator, count]] of expected.entries()) {
+      expect(session.getState().phase).toEqual({ kind: 'intro', module });
+      expect(session.policy()).toMatchObject({ minutes, tools: { calculator: { mode: calculator, onEnter: 'clear' } } });
+      expect(session.policy()?.items).toHaveLength(count + (module === 'frq-b' ? 2 : 0));
+      await session.dispatch({ type: 'begin' });
+      setTime(session.getState().now + minutes * minute);
+      await session.dispatch({ type: 'tick' });
+      if (index === 1) {
+        expect(session.getState().phase.kind).toBe('break');
+        await session.dispatch({ type: 'skipBreak' });
+      }
+    }
+    expect(session.getState().phase).toEqual({ kind: 'finished' });
+  });
+
+  it('cancels calculator work on off-part entry, expiry and resume without navigation restoring access', async () => {
+    const cancel = vi.fn();
+    const { start, setTime } = fixture('fx-bc-timed', { allowEarlyEnd: false }, undefined, { cancel });
+    const session = start();
+    await session.ready;
+    expect(cancel).toHaveBeenCalled();
+    await session.dispatch({ type: 'begin' });
+    setTime(62 * minute);
+    await session.dispatch({ type: 'tick' });
+    await session.dispatch({ type: 'begin' });
+    await session.dispatch({ type: 'next' });
+    await session.dispatch({ type: 'leave' });
+    await session.dispatch({ type: 'reopen' });
+    expect(session.policy()?.tools.calculator.mode).toBe('graphing');
+    setTime(session.getState().now + 38 * minute);
+    await session.dispatch({ type: 'tick' });
+    await session.dispatch({ type: 'skipBreak' });
+    expect(session.policy()?.tools.calculator.mode).toBe('graphing');
+    await session.dispatch({ type: 'begin' });
+    await session.dispatch({ type: 'next' });
+    expect(await session.dispatch({ type: 'go', id: 'fx-bc-timed-frq-a-q01' })).toBe(true);
+    setTime(session.getState().now + 30 * minute);
+    await session.dispatch({ type: 'tick' });
+    await session.dispatch({ type: 'begin' });
+    expect(session.policy()?.tools.calculator.mode).toBe('off');
+    expect(await session.dispatch({ type: 'go', id: 'fx-bc-timed-frq-a-q01' })).toBe(true);
+    expect(session.policy()?.tools.calculator.mode).toBe('off');
+    expect(session.policy()?.current?.writable).toBe(false);
+    expect(await session.dispatch({ type: 'back' })).toBe(true);
+    expect(session.policy()?.tools.calculator.mode).toBe('off');
+    expect(cancel.mock.calls.length).toBeGreaterThanOrEqual(3);
   });
 });
 

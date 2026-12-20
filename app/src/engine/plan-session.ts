@@ -100,9 +100,11 @@ export async function recoverPlanRoute(exam: OpenVersionedExam, checkpoint: Rout
   return decision;
 }
 
-export function createPlanSession({ exam, id, options, clock, checkpoint }: {
+export function createPlanSession({ exam, id, options, clock, checkpoint, calculator: calculatorSession }: {
   exam: OpenVersionedExam; id: string; options: PlanOptions;
   clock: { now(): number }; checkpoint: RouteCheckpointPort;
+  /** Merged calculator session whose pending work is cancelled at a tool boundary. */
+  calculator?: { cancel(): void };
 }) {
   const { plan, plan_hash, profile } = exam.manifest;
   const modules = new Map(plan.modules.map(module => [module.id, module]));
@@ -114,6 +116,11 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
     phase: { kind: 'loading' }, slot: 0, active: null, deadline: null, now: clock.now(), left: false,
     error: false, visited: [], locked: [], items: {}, routes: {}
   });
+
+  function enforceToolBoundary(moduleId: string | null) {
+    const calculator = moduleId ? modules.get(moduleId)?.tools.calculator : undefined;
+    if (!calculator || calculator.mode === 'off' || calculator.onEnter === 'clear') calculatorSession?.cancel();
+  }
 
   let dispatchDepth = 0;
 
@@ -149,15 +156,18 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
     const part = partAt(plan.slots, state.slot, decision);
     switch (part.kind) {
       case 'finished':
+        enforceToolBoundary(null);
         update({ phase: part, active: null, deadline: null });
         break;
       case 'break': {
+        enforceToolBoundary(null);
         const start = state.deadline ?? state.now;
         update({ phase: { kind: 'break', deadline: start + part.minutes * minute }, active: null, deadline: null });
         break;
       }
       case 'module': {
         const module = modules.get(part.module)!;
+        enforceToolBoundary(module.id);
         if (!prompts.has(module.id)) prompts.set(module.id, await exam.questions(module.id));
         const nextSlot = plan.slots[state.slot + 1];
         const existing = nextSlot?.type === 'route' ? checkpoint.read(routeIdentity(module.id)) : null;
