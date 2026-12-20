@@ -12,7 +12,7 @@ topics:
     learning_objectives:
       - id: "2.1.A"
         source_page: 55
-        paraphrase: "Identify the kinds of social engineering attack."
+        paraphrase: "Given an attack that manipulates people, name the type of social engineering it uses."
         essential_knowledge:
           - id: "2.1.A.1"
             source_page: 55
@@ -163,7 +163,7 @@ topics:
             depth: taught
           - id: "2.1.D.3"
             source_page: 57
-            paraphrase: "For each vulnerability, an assessment pairs the likelihood of an attack with the severity of the damage expected."
+            paraphrase: "An assessment records two estimates against every vulnerability: how severe the expected damage would be and how likely an attack is."
             terms: ["likelihood", "severity"]
             commands: []
             depth: taught
@@ -176,7 +176,7 @@ topics:
             classification: "Target value is judged from the adversary's own viewpoint and motive, which need not be financial."
           - id: "2.1.D.5"
             source_page: 58
-            paraphrase: "Damage severity is usually stated as a financial cost, which can fold in reputational and operational effects too."
+            paraphrase: "Assessors usually express severity as a dollar figure, and that figure can include operational disruption and reputational harm as well as direct losses."
             terms: ["severity", "financial cost", "reputational impact", "operational impact"]
             commands: []
             depth: taught
@@ -225,7 +225,7 @@ topics:
             depth: taught
           - id: "2.1.E.5"
             source_page: 59
-            paraphrase: "Perfect security is unattainable, which is what acceptance recognizes. Whatever risk survives avoidance, transference and mitigation is the residual risk, and it equals the level the organization is willing to tolerate."
+            paraphrase: "Residual risk is what remains once avoidance, transference and mitigation have been applied, and it should equal the level the organization is willing to tolerate. Accepting it acknowledges that perfect security cannot be achieved."
             terms: ["residual risk", "risk acceptance", "absolute security"]
             commands: []
             depth: taught
@@ -247,7 +247,7 @@ topics:
             depth: taught
           - id: "2.1.F.2"
             source_page: 60
-            paraphrase: "Classified by type, controls are physical (protecting the physical space), technical (protecting the digital space) or managerial (the rules, policies and procedures that dictate what protection must exist)."
+            paraphrase: "Sorted by type, controls fall into three groups. Managerial controls are the rules, policies and procedures that state what protection must exist; technical controls guard the digital space; physical controls guard the physical space."
             terms: ["physical control", "technical control", "managerial control", "incident response plan (IRP)", "access review", "password policy"]
             commands: []
             depth: taught
@@ -312,14 +312,14 @@ topics:
             classification: "Sort by awareness, not by who opens the door: an authorized person who knowingly lets the adversary through, having been deceived, makes it piggybacking; an adversary who enters behind someone who never notices makes it tailgating."
           - id: "2.2.A.3"
             source_page: 63
-            paraphrase: "Tailgating gets an adversary into a restricted area by following closely behind an authorized person who does not notice."
+            paraphrase: "When an authorized person enters a restricted area and an adversary slips in close behind without that person noticing, the adversary has tailgated."
             terms: ["tailgating", "unauthorized access"]
             commands: []
             depth: taught
             classification: "Tailgating: the authorized person is unaware of the adversary. Keep distinct from piggybacking."
           - id: "2.2.A.4"
             source_page: 63
-            paraphrase: "Shoulder surfing is watching a user view or enter sensitive information so that it can be exploited later; a camera may record the session for later study."
+            paraphrase: "An adversary who watches, in person or through a recording camera, while a user views or types sensitive information is shoulder surfing. What they capture is studied and exploited later."
             terms: ["shoulder surfing", "camera"]
             commands: []
             depth: taught
@@ -491,7 +491,7 @@ topics:
             depth: taught
           - id: "2.4.A.2"
             source_page: 68
-            paraphrase: "Guards observe an area and respond once they see something suspicious."
+            paraphrase: "Something suspicious appearing in the area they watch is what prompts guards to respond."
             terms: ["security guard"]
             commands: []
             depth: taught
@@ -543,7 +543,7 @@ topics:
         essential_knowledge:
           - id: "2.4.C.1"
             source_page: 69
-            paraphrase: "After a physical breach is detected, defenders can retrace the adversary's path and actions using live and recorded camera footage. Cameras also provide ongoing visual monitoring of a space, and facial recognition software can add alerts when unauthorized people enter controlled areas."
+            paraphrase: "Cameras give continuous visual monitoring of a space, and paired with facial recognition software they can raise an alert when someone unauthorized enters a controlled area. Once a physical breach comes to light, live and recorded footage also lets defenders reconstruct where the adversary went and what they did."
             terms: ["camera", "facial recognition", "physical breach", "footage"]
             commands: []
             depth: taught

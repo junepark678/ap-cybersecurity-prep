@@ -63,13 +63,13 @@ Mira inventories three devices. Rate each finding by considering **likelihood** 
 
 For the first row, applying the patch addresses the known flaw. Limiting who can reach the service separately reduces exposure. Recheck both facts before lowering the rating. A device can still matter after its files are gone if losing its service stops essential work.
 
-**Course convention.** The framework places one employee laptop with Telnet open on port 23 in the low tier. Telnet sends remote sign-in traffic in readable form. Practitioners may rate that exposure much higher when others can read the traffic or important data is at stake. Base a fresh rating on reachability and harm. A port number alone cannot determine it.
+**Rate the device, not the flaw.** Suppose the same missing update turns up on two machines. The self-checkout kiosk sits on the busy public network and reads patron library cards, so the finding supports a high rating there. A retired catalog terminal is unplugged in a storeroom and holds nothing but a blank catalog, so the same finding may rate low. Record reachability and harm separately for each device rather than copying a rating across because the weakness matches.
 
 **Key terms**
 
 - A **server** supplies a network resource. The **domain name system (DNS)** connects names to information such as IP addresses. **DHCP** assigns network settings and **FTP** transfers files.
 - A **personal computer** supports an individual's varied tasks. A **mobile computer** travels with its user. A **handheld computer** fits in the hand. An **information appliance** focuses on a narrow information task.
-- An **embedded computer** controls part of a larger machine. **IoT** connects physical objects with computing and communication capabilities.
+- Built into a larger machine, an **embedded computer** runs one dedicated job inside it, such as timing a washer's cycle. **IoT** connects physical objects with computing and communication capabilities.
 - The term **malware** covers software intended to cause harm or unauthorized access. A **virus** infects a host file. A **worm** propagates independently. A **trojan** conceals harmful functions behind an attractive purpose. A **remote access trojan (RAT)** gives an outsider hidden remote control.
 - With **ransomware**, the operator demands payment to restore access. With **spyware**, the operator secretly receives activity reports. A **keylogger** records keystrokes and can expose private input.
 - A **logic bomb** activates when a condition holds. A **rootkit** conceals unauthorized privileged activity. Tools already present on a device can run **fileless malware** in **RAM**, the computer's temporary working memory.
@@ -437,7 +437,7 @@ There is no universal count or time cutoff for either pattern. Speed alone canno
 
 - A **system log** records device events. An **authentication log**, or **auth log**, records attempts to establish identity and their results.
 - An **indicator of compromise (IoC)** is a clue to intrusion. A **host-based IoC** comes from device state or records. A **file-based IoC** concerns a file's identity or location. A **behavior-based IoC** concerns an activity pattern.
-- **Signature-based detection** looks for known patterns. Use **anomaly detection** to spot departures from a baseline. **Hybrid detection** combines signature matching with anomaly detection. **EDR** collects endpoint evidence to support detection and response.
+- **Signature-based detection** looks for known patterns. Use **anomaly detection** to spot departures from a baseline. **Hybrid detection** runs both kinds of check together, matching known signatures while also flagging departures from a baseline. **EDR** collects endpoint evidence to support detection and response.
 - Detector **performance** includes response speed and effects on normal work. An **attack phase** describes what an intruder is doing at that stage. A **false positive** flags a benign event. **Evasion** means escaping detection.
 - An **Internet Protocol (IP) address**, or **IP address**, identifies an interface on a network. In **password spraying**, one common guess spans many users. In **credential stuffing**, attempts involve stolen or preset credentials.
 - An **offline password attack** tests guesses against copied password data. A **password reset** replaces the old secret so it no longer works for future password checks.

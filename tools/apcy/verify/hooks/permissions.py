@@ -253,3 +253,84 @@ def owner_execute(item: ParsedItem) -> list[bool]:
             raise perm.ChmodError("expected a symbolic chmod command for the listed script")
         flags.append(perm.chmod(original, command[1]).bits == desired)
     return flags
+
+
+_REMAINING_TASK = re.compile(
+    r"An audit requires that the owner alone can run or change the file "
+    r"([A-Za-z0-9_-]+\.sh), while the group and others keep read access\. "
+    r"The technician listed the file and then ran the chmod command shown without listing "
+    r"the file again\. Which follow-up entry should the technician record to complete the "
+    r"requirement\?"
+)
+_REMAINING_ENTRY = re.compile(
+    r"(The owner|The group|Others|Group and others) can (still|no longer) (read|change|run) "
+    r"the file; (remove|restore) (the owner's|the group's|their) (read|write|execute) "
+    r"permission\."
+)
+_ENTRY_CLASSES = {"The owner": "u", "The group": "g", "Others": "o", "Group and others": "go"}
+_ENTRY_POSSESSIVE = {"u": "the owner's", "g": "the group's", "o": "their", "go": "their"}
+_ENTRY_ABILITY = {"read": "read", "change": "write", "run": "execute"}
+_ENTRY_LETTER = {"read": "r", "write": "w", "execute": "x"}
+
+
+def _triplets(mode: perm.Mode, classes: str) -> list[perm.Triplet]:
+    return [{"u": mode.owner, "g": mode.group, "o": mode.others}[c] for c in classes]
+
+
+def _meets_owner_alone(mode: perm.Mode) -> bool:
+    """The owner can run and change the file; the group and others can only read it."""
+    reader = perm.Triplet(read=True, write=False, execute=False)
+    return (
+        mode.owner.write and mode.owner.execute and mode.group == reader and mode.others == reader
+    )
+
+
+@hook("permissions.remaining-change")
+def remaining_change(item: ParsedItem) -> list[bool]:
+    """A listing and a symbolic chmod already run; each option states a finding and one fix.
+
+    The terminal block prints `ls -l <script>`, its listing and `chmod <who><op><perms>
+    <script>`, in that order. The command is applied to the listing. An option is satisfied when
+    its finding is true of the mode after the command and its fix then leaves the owner able to
+    run and change the file while the group and others can only read it.
+    """
+    question = _REMAINING_TASK.fullmatch(item.stem_text)
+    if not question or len(item.stimulus) != 1 or item.stimulus[0].get("type") != "code":
+        raise perm.ChmodError("expected one terminal block and the follow-up entry question")
+    filename = question[1]
+    lines = item.stimulus[0]["text"].splitlines()
+    if len(lines) != 3 or not lines[0].endswith(f"$ ls -l {filename}"):
+        raise perm.ChmodError("expected ls -l, the listing and one chmod for the named script")
+    fields = lines[1].split()
+    if len(fields) != 9 or fields[-1] != filename or not re.fullmatch(r"-[rwx-]{9}", fields[0]):
+        raise perm.ChmodError("expected one plain regular file with the stated name")
+    if not (lines[0].startswith(f"{fields[2]}@") and lines[2].startswith(f"{fields[2]}@")):
+        raise perm.ChmodError("the command prompts must identify the file owner")
+    command = re.fullmatch(r"\S+\$ chmod ([ugoa]+[+-][rwx]+) " + re.escape(filename), lines[2])
+    if not command:
+        raise perm.ChmodError("expected one symbolic chmod command on the listed script")
+    original = perm.decode(fields[0]).mode
+    if not (original.group.read and original.others.read):
+        raise perm.ChmodError("the listing must already permit group and other reads")
+    after = perm.chmod(original, command[1])
+    if _meets_owner_alone(after):
+        raise perm.ChmodError("the command already completes the requirement")
+
+    flags = []
+    for option in item.options:
+        entry = _REMAINING_ENTRY.fullmatch(option.text)
+        if not entry:
+            raise perm.ChmodError(f"unsupported follow-up entry: {option.text!r}")
+        subject, tense, ability, action, possessive, permission = entry.groups()
+        classes = _ENTRY_CLASSES[subject]
+        if possessive != _ENTRY_POSSESSIVE[classes]:
+            raise perm.ChmodError(
+                f"the fix must name the same class as the finding: {option.text!r}"
+            )
+        has = [getattr(t, _ENTRY_ABILITY[ability]) for t in _triplets(after, classes)]
+        finding = all(has) if tense == "still" else not any(has)
+        fixed = perm.chmod(
+            after, f"{classes}{'-' if action == 'remove' else '+'}{_ENTRY_LETTER[permission]}"
+        )
+        flags.append(finding and _meets_owner_alone(fixed))
+    return flags

@@ -14,52 +14,50 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Which weakness can let a long piece of input overwrite data in the memory just beyond the
-      space set aside for it?
+      A program crashes while storing a long caption in a fixed amount of memory.
+      Which finding links the crash to a buffer overflow?
 options:
   A:
     - type: paragraph
-      text: "A database treats field contents as instructions."
+      text: "The program shortens the caption to fit before copying it."
   B:
     - type: paragraph
-      text: "A browser runs a script saved in a comment."
+      text: "The program rejects the caption before copying any of its text."
   C:
     - type: paragraph
-      text: "A program writes past the end of a buffer."
+      text: "The program copies part of the caption past the reserved space."
   D:
     - type: paragraph
-      text: "A server accepts a request outside the intended folder."
+      text: "The program copies the caption up to the last byte of the space."
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "Database instructions supplied through input describe injection."
-  B: "A stored script runs in the browser, without requiring a memory overwrite."
-  C: "The buffer sets a boundary that the write exceeds."
-  D: "A request outside a folder concerns file paths."
-misconception_tags: [query-as-overflow, script-as-overflow, path-as-overflow]
+  A: "Shortening the caption before copying it into the reserved space keeps the write within bounds."
+  B: "Rejecting the caption before copying it avoids the write."
+  C: "Copying beyond the reserved space can overwrite neighboring memory and crash the program."
+  D: "The last byte of the space is still inside the buffer."
+misconception_tags: [truncation-as-overflow, rejection-as-overflow, full-buffer-as-overflow]
 explanation:
   - type: paragraph
     text: >-
-      A buffer reserves a finite region of memory. If the program keeps writing after that
-      region fills, the extra data can overwrite neighboring memory. This is a buffer overflow
-      and can crash the program.
+      A buffer is the memory reserved for the caption. Copying past the end of that space
+      can overwrite neighboring memory and cause the crash.
   - type: paragraph
     text: >-
-      Look at which boundary the input crosses. Directory traversal reaches outside an allowed
-      folder. Injection changes a database query, and stored cross-site scripting runs saved
-      code in a visitor’s browser.
+      Shortening the caption to fit or rejecting it before copying avoids writing beyond
+      the buffer. Using the last byte still keeps the write within the reserved space.
 difficulty: easy
 est_seconds: 30
 calibration_anchor: none
 novelty: original
 fingerprint:
-  task_shape: classify
+  task_shape: locate
   concept: buffer-overflow-effect
   evidence_kind: scenario-fact
-  direction: forward
-scenario: memory-boundary
+  direction: inverse
+scenario: caption-copy-crash
 artifacts: []
 verification:
   kind: none

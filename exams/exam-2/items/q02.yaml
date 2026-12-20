@@ -13,64 +13,75 @@ ai_support: none
 stimulus:
   blocks:
     - type: log
-      caption: "Oatspire Radio site checks"
+      caption: "Oatspire Radio staff site records"
       rows:
         - n: 1
           text: >-
-            May 14 08:05:00 oat-cast audit: Approved address for oatspire.test is
-            203.0.113.100
+            May 14 08:05:00 oat-cast names: staff.oatspire.test set to 203.0.113.100 by
+            the station's name server
         - n: 2
           text: >-
-            May 14 08:08:24 oat-cast audit: Unauthorized name record for oatspire.test points
-            to 203.0.113.105
+            May 14 08:08:24 oat-cast names: staff.oatspire.test set to 203.0.113.105 by
+            a sender posing as the station's name server
         - n: 3
           text: >-
-            May 14 08:09:02 oat-cast browser: Looked up oatspire.test and opened 203.0.113.105
+            May 14 08:09:02 oat-cast browser: user=jbenet opened the sign-in page for
+            staff.oatspire.test at 203.0.113.105 and submitted the form there
+        - n: 4
+          text: >-
+            May 14 08:52:40 oat-cast staffsite: user=jbenet signed in on the first attempt
+            from an unregistered device
 stem:
   - type: paragraph
     text: >-
-      The network terms used here are Address Resolution Protocol (ARP), Domain Name
-      System (DNS) and media access control (MAC).
-  - type: paragraph
-    text: >-
-      Staff entered their passwords on the page the browser opened in row 3.
-      Which attack put those passwords at risk?
+      Oatspire Radio staff sign in to staff.oatspire.test with their station passwords.
+      Which route of password exposure do these records show for jbenet?
 options:
   A:
     - type: paragraph
-      text: "ARP poisoning"
+      text: "Captured keystrokes"
   B:
     - type: paragraph
-      text: "Denial of service"
+      text: "Copied network traffic"
   C:
     - type: paragraph
-      text: "DNS poisoning"
+      text: "Counterfeit sign-in page"
   D:
     - type: paragraph
-      text: "MAC flooding"
+      text: "Guessed passwords"
 key: C
 option_order: fixed
 judgment: false
 runner_up: null
 option_evidence:
   A: >-
-    ARP poisoning changes the local mapping from an IP address to a hardware address.
-    Row 2 pairs a domain name with an IP address.
-  B: "Staff reached a page at an address different from the approved one. Access was redirected."
+    Capturing keystrokes needs a device or program on the computer where jbenet typed. The records
+    instead show the name redirected and the form submitted at another address.
+  B: >-
+    No row shows anyone observing the data in transit. Row 3 shows that the browser sent the form
+    straight to 203.0.113.105, the address set by the impostor in row 2.
   C: >-
-    The browser used the address supplied by the unauthorized name record in row 2.
-  D: "The log shows a changed name record and gives no evidence of a surge in source MAC addresses."
-misconception_tags: ["address-layer-confusion", "redirection-as-outage", "redirection-as-flooding"]
+    Row 2 replaced the name's address with one from an impostor, and row 3 shows jbenet submitting the
+    sign-in form at that address.
+  D: >-
+    No row shows a series of failed sign-ins. The first-attempt success in row 4 is consistent with
+    reuse of the password submitted at the impostor's address.
+misconception_tags: ["exposure-at-device", "redirection-as-interception", "harvest-as-guessing"]
 explanation:
   - type: paragraph
     text: >-
-      The browser in row 3 followed the unauthorized name record in row 2. That sent staff
-      to a page at an address different from the one approved in row 1. The page could
-      collect the passwords they entered. This is DNS poisoning. ARP poisoning changes a
-      local hardware address mapping. Denial of service disrupts access. Media access
-      control (MAC) flooding overwhelms a switch with many different source addresses.
+      Row 1 shows the station's own name server pointing staff.oatspire.test to 203.0.113.100.
+      In row 2 a sender pretending to be that server changed the address to 203.0.113.105. This
+      false record is Domain Name System (DNS) poisoning. In row 3 jbenet's browser followed the false record and
+      submitted the sign-in form at the impostor's address. A page there could record the
+      password. This route is credential harvesting through a counterfeit sign-in page. The
+      records show where the browser submitted the form. They show no observation of traffic in
+      transit and no series of failed sign-ins, so nothing points to copied traffic or guessing.
+      The later success in row 4, on the first attempt from an unregistered device, is consistent
+      with reuse of the captured password. Capturing keystrokes needs something on the computer
+      jbenet typed on, and no record shows that.
 difficulty: easy
-est_seconds: 48
+est_seconds: 52
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -78,9 +89,15 @@ fingerprint:
   concept: misdirected-name-record
   evidence_kind: log-line
   direction: forward
-scenario: oatspire-name-check
+scenario: oatspire-staff-site-redirect
 artifacts: ["log"]
 verification:
   kind: none
   hook: none
 bank: exam
+review_note: >-
+  Demand: application. Options classify the route by which the password left the user. No option
+  names a network attack technique. Rows 2 and 3 place the submission at the impostor's address.
+  The records show no observation of traffic in transit and no series of failed sign-ins, and
+  the row 4 success is consistent with reuse of the captured password rather than proof that
+  guessing was impossible.

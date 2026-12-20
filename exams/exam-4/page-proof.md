@@ -45,3 +45,9 @@ the render at `9628c80`, the changed pages are Section I 4 and explanations
 3. Q12 and its four choices stay on Section I 4 between Q11 and Q13.
 Inspection at 60 dpi found no overflow or clipping. Current page hashes are
 in `build/exam-4/pdf/pages.json`.
+
+## Later change (#319)
+
+On 2026-12-20, issue #319 reworked FRQ Part E and grew the scoring
+guidelines from 7 to 8 pages. The council reports for #319 record the
+page checks.
