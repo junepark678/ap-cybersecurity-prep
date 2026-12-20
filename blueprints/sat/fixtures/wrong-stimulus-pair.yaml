@@ -1,0 +1,6 @@
+base: sat-1
+description: "The cross-text slot r1 q08 as a single text."
+edits:
+  - {op: replace, path: "/modules/0/slots/7/stimulus/kind", value: text}
+expect:
+  - {rule: stimulus, where: sat-1/r1/q08}

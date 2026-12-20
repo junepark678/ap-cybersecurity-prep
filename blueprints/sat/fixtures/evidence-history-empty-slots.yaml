@@ -1,0 +1,12 @@
+base: sat-1
+target: evidence
+history: true
+description: "An earlier round lists no slot."
+edits:
+  - {op: replace, path: "/rounds/0/slots", value: []}
+expect:
+  - {rule: "evidence slots", where: "sat-1/evidence round 1"}
+  - {rule: "evidence paths", where: "sat-1/evidence round 1/path ll"}
+  - {rule: "evidence paths", where: "sat-1/evidence round 1/path lu"}
+  - {rule: "evidence paths", where: "sat-1/evidence round 1/path ul"}
+  - {rule: "evidence paths", where: "sat-1/evidence round 1/path uu"}

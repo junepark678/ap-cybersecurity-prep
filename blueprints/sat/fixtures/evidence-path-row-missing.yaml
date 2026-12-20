@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "The round lists three path inventories; uu has none."
+edits:
+  - {op: remove, path: "/rounds/0/paths/3"}
+expect:
+  - {rule: "evidence paths", where: "sat-1/evidence round 1"}

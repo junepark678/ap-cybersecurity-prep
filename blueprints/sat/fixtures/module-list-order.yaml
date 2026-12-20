@@ -1,0 +1,7 @@
+base: sat-1
+description: "The first two module records are listed in the other order."
+edits:
+  - {op: replace, path: "/modules/0", from_form: sat-1, from_path: "/modules/1"}
+  - {op: replace, path: "/modules/1", from_form: sat-1, from_path: "/modules/0"}
+expect:
+  - {rule: "module use", where: sat-1/modules}

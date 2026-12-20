@@ -1,0 +1,8 @@
+base: sat-1
+target: screen
+description: "A prompt-similarity row names one item; the rule compares two."
+edits:
+  - {op: replace, path: "/rounds/0/adjudications/0/items", value: [sat-1-r1-q01]}
+  - {op: replace, path: "/rounds/0/adjudications/0/hashes", value: ["6e2baa928f5e9cd37062ad3cc39376a7c9581bf6425ce35f744813953cf50d18"]}
+expect:
+  - {rule: "screen integrity", where: "reviews/sat/batch/screen round 1/sat-d-0001"}

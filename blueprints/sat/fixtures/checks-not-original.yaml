@@ -1,0 +1,7 @@
+base: sat-1
+target: checks
+description: "A provenance other than original."
+edits:
+  - {op: replace, path: "/rounds/0/covered_items/0/provenance", value: adapted}
+expect:
+  - {rule: schema, where: "sat-1/checks rounds[0].covered_items[0].provenance"}

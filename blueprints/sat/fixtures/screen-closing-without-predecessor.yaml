@@ -1,0 +1,7 @@
+base: sat-1
+target: screen
+description: "A closing row that supersedes nothing."
+edits:
+  - {op: replace, path: "/rounds/0/adjudications/1/supersedes", value: null}
+expect:
+  - {rule: "screen integrity", where: "reviews/sat/batch/screen round 1/sat-d-0002"}

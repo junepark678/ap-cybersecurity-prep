@@ -1,0 +1,6 @@
+base: sat-1
+description: "A pie chart on r1 q13."
+edits:
+  - {op: replace, path: "/modules/0/slots/12/stimulus/graphic", value: pie-chart}
+expect:
+  - {rule: schema, where: "sat-1 modules[0].slots[12].stimulus.graphic"}

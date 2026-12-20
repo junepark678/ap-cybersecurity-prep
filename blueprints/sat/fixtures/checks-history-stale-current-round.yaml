@@ -1,0 +1,8 @@
+base: sat-1
+target: checks
+history: true
+description: "The current round carries the slot hash of the earlier revision."
+edits:
+  - {op: replace, path: "/rounds/1/covered_items/0/slot_hash", value: "c0c5b4d8a05ed8618e08267be46c03fe3130a9d20e1bd6d7529b29c31585084f"}
+expect:
+  - {rule: "checks join", where: "sat-1/checks round 2/sat-1-r1-q01"}

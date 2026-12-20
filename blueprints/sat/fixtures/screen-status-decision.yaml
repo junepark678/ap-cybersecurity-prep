@@ -1,0 +1,8 @@
+base: sat-1
+target: screen
+description: "A fixed row that is still pending."
+edits:
+  - {op: replace, path: "/rounds/0/adjudications/1/status", value: fixed}
+  - {op: replace, path: "/rounds/0/adjudications/1/decision", value: pending}
+expect:
+  - {rule: "screen integrity", where: "reviews/sat/batch/screen round 1/sat-d-0002"}

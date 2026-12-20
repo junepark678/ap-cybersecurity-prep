@@ -1,0 +1,7 @@
+base: sat-1
+description: "Both graphics of r1 are removed."
+edits:
+  - {op: replace, path: "/modules/0/slots/11/stimulus/graphic", value: none}
+  - {op: replace, path: "/modules/0/slots/12/stimulus/graphic", value: none}
+expect:
+  - {rule: "graphic count", where: sat-1/r1}

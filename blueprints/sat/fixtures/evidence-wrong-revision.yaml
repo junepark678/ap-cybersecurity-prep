@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "The round freezes another revision than the blueprint."
+edits:
+  - {op: replace, path: "/rounds/0/revision", value: 2}
+expect:
+  - {rule: "evidence rounds", where: "sat-1/evidence round 1"}

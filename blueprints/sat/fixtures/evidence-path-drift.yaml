@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "A path inventory lists the wrong presented count."
+edits:
+  - {op: replace, path: "/rounds/0/paths/2/presented", value: 97}
+expect:
+  - {rule: "evidence paths", where: "sat-1/evidence round 1/path ul"}

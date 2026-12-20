@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "A slot row carries a hash of an older slot."
+edits:
+  - {op: replace, path: "/rounds/0/slots/10/slot_hash", value: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}
+expect:
+  - {rule: "evidence slots", where: "sat-1/evidence round 1/sat-1-r1-q11"}
