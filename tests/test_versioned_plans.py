@@ -144,7 +144,7 @@ def test_duplicate_rubric_criterion_id_leaves_no_package(tmp_path: Path) -> None
     )
     write_json(path, answers)
     output = tmp_path / "output"
-    with pytest.raises(ValueError, match=r"rubric\.duplicate-criterion keys\.m1\.fx-paper4-m1-q01"):
+    with pytest.raises(ValueError, match=r"rubric\.duplicate-criterion keys\.m1/fx-paper4-m1-q01"):
         compile_plan(source, output)
     assert not output.exists()
 
@@ -194,8 +194,7 @@ def test_malformed_unicode_is_located_and_never_compiles(tmp_path: Path, field_p
         value = value[key]
     value[field_path[-1]] += "\ud800"
     assert any(
-        code == "unicode.invalid" and path.startswith("$/")
-        for code, path, _ in validate_plan(plan)
+        code == "unicode.invalid" and path.startswith("$/") for code, path, _ in validate_plan(plan)
     )
     (source / "plan.json").write_text(json.dumps(plan, ensure_ascii=True), encoding="utf-8")
     output = tmp_path / "output"
@@ -208,8 +207,7 @@ def test_validator_rejects_literal_surrogate_in_memory() -> None:
     plan = json.loads((BRANCH / "plan.json").read_text())
     plan["title"] += "\ud800"
     assert any(
-        code == "unicode.invalid" and path == "$/title"
-        for code, path, _ in validate_plan(plan)
+        code == "unicode.invalid" and path == "$/title" for code, path, _ in validate_plan(plan)
     )
 
 
@@ -301,3 +299,128 @@ def test_failed_swap_restores_existing_package(
     with pytest.raises(OSError, match="injected swap failure"):
         compile_plan(PAPER, output)
     assert files(output) == original
+
+
+def _plan_with_independent_errors() -> dict:
+    plan = json.loads((BRANCH / "plan.json").read_text())
+    plan["title"] += "\ud800"
+    item = plan["modules"][0]["items"][0]
+    item["subject"] = "cyber\ud800"
+    item["options"].pop()
+    plan["slots"][1]["rule"]["threshold"] = 99
+    return plan
+
+
+@pytest.mark.parametrize("malformed_program", [False, True])
+def test_validate_plan_collects_independent_errors(malformed_program: bool) -> None:
+    plan = _plan_with_independent_errors()
+    title_path = "$/title"
+    if malformed_program:
+        plan["title"] = "Synthetic plan"
+        plan["program"] += "\ud800"
+        title_path = "$/program"
+    assert [(code, path) for code, path, _ in validate_plan(plan)] == [
+        ("profile.option-count", "$/modules/0/items/0/options"),
+        ("route.threshold", "$/slots/1/rule/threshold"),
+        ("unicode.invalid", "$/modules/0/items/0/subject"),
+        ("unicode.invalid", title_path),
+    ]
+
+
+def test_compile_collects_errors_across_plan_and_answers(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    shutil.copytree(BRANCH, source)
+    (source / "plan.json").write_text(json.dumps(_plan_with_independent_errors()))
+    path = source / "keys/r1.json"
+    answers = json.loads(path.read_text())
+    answers["fx-branch-r1-q01"]["rationale"] = "\ud800"
+    answers["fx-branch-r1-q02"]["key"] = "Z"
+    path.write_text(json.dumps(answers))
+    output = tmp_path / "output"
+    result = _compile_cli(source, output)
+    assert result.returncode == 1
+    assert [line.split(": ", 1)[0] for line in result.stdout.splitlines()] == [
+        "keys.mismatch keys.r1/fx-branch-r1-q02/key",
+        "profile.option-count $/modules/0/items/0/options",
+        "route.threshold $/slots/1/rule/threshold",
+        "unicode.invalid $/modules/0/items/0/subject",
+        "unicode.invalid $/title",
+        "unicode.invalid keys.r1/fx-branch-r1-q01/rationale",
+    ]
+    assert not result.stderr
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("symlink", [False, True], ids=["fifo", "symlink-to-fifo"])
+def test_output_replacement_refuses_nonregular_manifest(tmp_path: Path, symlink: bool) -> None:
+    output = tmp_path / "output"
+    compile_plan(BRANCH, output)
+    manifest = output / "plan.js"
+    manifest.unlink()
+    fifo = tmp_path / "fifo" if symlink else manifest
+    os.mkfifo(fifo)
+    if symlink:
+        manifest.symlink_to(fifo)
+
+    result = _compile_cli(BRANCH, output)
+    assert result.returncode == 1
+    assert "outside a prior compiled package" in result.stdout
+    assert stat.S_ISFIFO(fifo.lstat().st_mode)
+    assert manifest.is_symlink() == symlink
+
+
+def _compile_cli(source: Path, output: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "from apcy.cli import main; main()",
+            "compile-plan",
+            str(source),
+            "-o",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=5,
+    )
+
+
+def test_compile_checks_readable_documents_after_load_failures(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    shutil.copytree(BRANCH, source)
+    plan = json.loads((source / "plan.json").read_text())
+    plan["profile"] = "missing-profile/1"
+    plan["slots"][1]["rule"]["threshold"] = 99
+    plan["modules"].extend([plan["modules"][0], plan["modules"][0]])
+    write_json(source / "plan.json", plan)
+
+    (source / "keys/r1.json").write_text('{"duplicate": 1, "duplicate": 2}')
+    keys_path = source / "keys/m1.json"
+    answers = json.loads(keys_path.read_text())
+    answers["unknown"] = {"key": "A"}
+    answers["fx-branch-m1-q01"]["key"] = "!"
+    answers["fx-branch-m1-q02"]["scoring"] = {
+        "points": 1,
+        "criteria": [
+            {"id": "same", "text": "First", "points": 1},
+            {"id": "same", "text": "Second", "points": 1},
+        ],
+    }
+    write_json(keys_path, answers)
+
+    result = _compile_cli(source, tmp_path / "output")
+    assert result.returncode == 1
+    assert not result.stderr
+    for diagnostic in (
+        "document.invalid keys.r1",
+        "keys.mismatch keys.m1/unknown",
+        "keys.mismatch keys.m1/fx-branch-m1-q01/key",
+        "module.duplicate-id $/modules/6/id",
+        "module.duplicate-id $/modules/7/id",
+        "profile.invalid $/profile",
+        "route.threshold $/slots/1/rule/threshold",
+        "rubric.duplicate-criterion keys.m1/fx-branch-m1-q02/scoring/criteria/1/id",
+    ):
+        assert diagnostic in result.stdout

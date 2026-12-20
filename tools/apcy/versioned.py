@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
+import stat
 import sys
 import tempfile
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
+
+from jsonschema.exceptions import ValidationError
 
 from apcy.package import sha256_hex
 from apcy.schemas import validator
@@ -25,20 +29,35 @@ Diagnostic = tuple[str, str, str]
 
 
 def _shape(name: str, value: Any) -> list[Diagnostic]:
+    def locate(error: ValidationError) -> Iterator[Diagnostic]:
+        # For discriminated unions, report the selected branch's field errors.
+        if error.validator == "oneOf" and isinstance(error.instance, dict):
+            for index, branch in enumerate(error.validator_value):
+                tag = branch.get("properties", {}).get("type", {})
+                if "type" in error.instance and (
+                    ("const" in tag and error.instance["type"] == tag["const"])
+                    or error.instance["type"] in tag.get("enum", ())
+                ):
+                    for child in error.context:
+                        if child.schema_path[0] == index:
+                            yield from locate(child)
+                    return
+            if isinstance(error.instance.get("type"), str):
+                yield "schema.invalid", _pointer([*error.absolute_path, "type"]), error.message
+                return
+        if error.validator == "additionalProperties" and not error.schema.get("patternProperties"):
+            for key in error.instance.keys() - error.schema.get("properties", {}).keys():
+                yield "schema.invalid", _pointer([*error.absolute_path, key]), "unexpected property"
+            return
+        yield "schema.invalid", _pointer(error.absolute_path), error.message
+
     return sorted(
-        (
-            "schema.invalid",
-            _pointer(error.absolute_path),
-            error.message,
-        )
-        for error in validator(name).iter_errors(value)
+        diagnostic for error in validator(name).iter_errors(value) for diagnostic in locate(error)
     )
 
 
 def _pointer(parts: Any) -> str:
-    return "$" + "".join(
-        f"/{str(part).replace('~', '~0').replace('/', '~1')}" for part in parts
-    )
+    return "$" + "".join(f"/{str(part).replace('~', '~0').replace('/', '~1')}" for part in parts)
 
 
 def _safe_text(value: str) -> str:
@@ -49,13 +68,20 @@ def _safe_diagnostics(errors: list[Diagnostic]) -> list[Diagnostic]:
     return [tuple(_safe_text(part) for part in error) for error in errors]
 
 
-def _shape_and_unicode(name: str, value: Any) -> list[Diagnostic]:
-    unicode_errors = _unicode_errors(value)
-    unicode_paths = {path for _, path, _ in unicode_errors}
-    shape_errors = [
-        error for error in _shape(name, value) if error[1] not in unicode_paths
-    ]
-    return sorted(shape_errors + unicode_errors)
+def _collect(value: Any, errors: list[Diagnostic], root: str = "$") -> list[Diagnostic]:
+    unicode_errors = _unicode_errors(value, root)
+    malformed = {path for _, path, _ in unicode_errors}
+
+    def inside_malformed(path: str) -> bool:
+        while path:
+            if path in malformed:
+                return True
+            path = path.rpartition("/")[0]
+        return False
+
+    return sorted(
+        set(unicode_errors + [error for error in errors if not inside_malformed(error[1])])
+    )
 
 
 def _unicode_errors(value: Any, path: str = "$") -> list[Diagnostic]:
@@ -87,167 +113,298 @@ def _unicode_errors(value: Any, path: str = "$") -> list[Diagnostic]:
     return errors
 
 
-def _profile(plan: dict) -> dict:
-    path = (ROOT / "profiles" / plan["profile"]).with_suffix(".json")
-    if not path.is_file():
-        raise ValueError(f"unknown profile {plan['profile']}")
-    profile = load_json(path)
-    _require_valid(_shape_and_unicode("versioned-profile", profile))
-    profile = _integer_values(profile)
-    if profile["id"] != plan["profile"]:
-        raise ValueError(f"profile ID disagrees with {plan['profile']}")
-    return profile
+def _object(value: Any) -> dict:
+    return value if isinstance(value, dict) else {}
+
+
+def _array(value: Any) -> list:
+    return value if isinstance(value, list) else []
+
+
+def _text(value: Any) -> bool:
+    return isinstance(value, str) and not _unicode_errors(value)
+
+
+def _profile(plan: dict, errors: list[Diagnostic]) -> dict | None:
+    name = plan.get("profile")
+    if not isinstance(name, str) or not re.match(r"^[a-z0-9]+(?:-[a-z0-9]+)*/[1-9][0-9]*$", name):
+        return None
+    path = (ROOT / "profiles" / name).with_suffix(".json")
+    try:
+        profile = load_json(path)
+    except LoadError as error:
+        errors.append(("profile.invalid", "$/profile", str(error)))
+        return None
+    checks = _shape("versioned-profile", profile)
+    if isinstance(profile, dict) and "id" in profile and profile["id"] != name:
+        checks.append(("profile.invalid", "$/id", f"profile ID disagrees with {name}"))
+    diagnostics = _collect(profile, checks)
+    errors.extend(
+        (code, "profile" + location[1:], message) for code, location, message in diagnostics
+    )
+    return None if diagnostics else profile
 
 
 def _scorable(item: dict) -> bool:
-    return item["kind"] in {"choice", "numeric"} and not item.get("pretest", False)
+    return item.get("kind") in ("choice", "numeric") and not item.get("pretest", False)
+
+
+def _check_plan(plan: Any) -> tuple[list[Diagnostic], dict | None]:
+    errors = _shape("versioned-plan", plan)
+    profile = _profile(_object(plan), errors)
+    errors.extend(_validate_semantics(_object(plan), profile))
+    return _collect(plan, errors), profile
 
 
 def validate_plan(plan: Any) -> list[Diagnostic]:
     """Return stable (code, path, message) diagnostics; an empty list means valid."""
-    shape_errors = _shape("versioned-plan", plan)
-    unicode_errors = _unicode_errors(plan)
-    unicode_paths = {path for _, path, _ in unicode_errors}
-    errors = sorted(
-        [error for error in shape_errors if error[1] not in unicode_paths] + unicode_errors
+    errors, _ = _check_plan(plan)
+    return _safe_diagnostics(errors)
+
+
+def _route_sections_differ(first: dict, second: dict) -> bool:
+    minutes = (first.get("minutes"), second.get("minutes"))
+    if all(isinstance(value, (int, float)) and not isinstance(value, bool) for value in minutes):
+        if minutes[0] != minutes[1]:
+            return True
+    first_items, second_items = first.get("items"), second.get("items")
+    if isinstance(first_items, list) and isinstance(second_items, list):
+        if len(first_items) != len(second_items):
+            return True
+    first_tools, second_tools = _object(first.get("tools")), _object(second.get("tools"))
+    references = (first_tools.get("reference"), second_tools.get("reference"))
+    if all(isinstance(value, bool) for value in references) and references[0] != references[1]:
+        return True
+    first_calc = _object(first_tools.get("calculator"))
+    second_calc = _object(second_tools.get("calculator"))
+    return any(
+        _text(first_calc.get(field))
+        and _text(second_calc.get(field))
+        and first_calc[field] != second_calc[field]
+        for field in ("mode", "onEnter")
     )
-    if shape_errors:
-        return _safe_diagnostics(sorted(errors))
-    try:
-        profile = _profile(plan)
-    except (ValueError, LoadError) as error:
-        return _safe_diagnostics([("profile.invalid", "profile", str(error))])
-    return _safe_diagnostics(sorted(unicode_errors + _validate_semantics(plan, profile)))
 
 
-def _validate_semantics(plan: dict, profile: dict) -> list[Diagnostic]:
-    errors = []
+def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
+    errors: list[Diagnostic] = []
 
     def report(code: str, path: str, message: str) -> None:
         errors.append((code, path, message))
 
-    modules = {module["id"]: module for module in plan["modules"]}
-    if len(modules) != len(plan["modules"]):
-        report("module.duplicate-id", "modules", "module IDs must be unique")
-    if re.fullmatch(r"exam-[0-9]+", plan["form"]):
-        report("form.reserved", "form", "exam-N IDs are reserved for legacy packages")
-    if sum(len(module["items"]) for module in plan["modules"]) > profile["max_form_items"]:
-        report("profile.form-size", "modules", "form exceeds profile item limit")
+    module_rows = _array(plan.get("modules"))
+    modules = {}
+    for index, module in enumerate(module_rows):
+        mid = _object(module).get("id")
+        if not _text(mid):
+            continue
+        if mid in modules:
+            report("module.duplicate-id", f"$/modules/{index}/id", "module IDs must be unique")
+        modules[mid] = (index, module)
+    form = plan.get("form")
+    if isinstance(form, str) and re.fullmatch(r"exam-[0-9]+", form):
+        report("form.reserved", "$/form", "exam-N IDs are reserved for legacy packages")
+    if (
+        profile
+        and sum(len(_array(_object(m).get("items"))) for m in module_rows)
+        > profile["max_form_items"]
+    ):
+        report("profile.form-size", "$/modules", "form exceeds profile item limit")
 
     positions: dict[str, int] = {}
     alternatives = set()
-    for index, slot in enumerate(plan["slots"]):
-        names = []
-        if slot["type"] == "module":
-            names = [slot["module"]]
-        elif slot["type"] == "route":
-            names = [slot["lower"], slot["upper"]]
-            alternatives.update(names)
-        for name in names:
-            if name not in modules:
-                report("module.unknown", f"slots[{index}]", f"unknown module {name}")
+    slots = _array(plan.get("slots"))
+    references_usable = isinstance(plan.get("slots"), list)
+    for index, raw_slot in enumerate(slots):
+        slot = _object(raw_slot)
+        kind = slot.get("type")
+        fields = ("module",) if kind == "module" else ("lower", "upper") if kind == "route" else ()
+        if kind not in ("module", "route", "break"):
+            references_usable = False
+        for field in fields:
+            name = slot.get(field)
+            path = f"$/slots/{index}/{field}"
+            if not _text(name):
+                references_usable = False
+                continue
+            if kind == "route":
+                alternatives.add(name)
+            if name not in modules and isinstance(plan.get("modules"), list):
+                report("module.unknown", path, f"unknown module {name}")
             if name in positions:
-                report("module.duplicate", f"modules.{name}", "module must be used exactly once")
+                report("module.duplicate", path, "module must be used exactly once")
             positions[name] = index
 
     seen_items = set()
-    for mid, module in modules.items():
-        path = f"modules.{mid}"
-        if mid not in positions:
-            report("module.orphan", path, "module must be used exactly once")
-        for included in module["includes"]:
-            if (
-                included not in modules
-                or included in alternatives
-                or positions.get(included, len(plan["slots"])) >= positions.get(mid, -1)
+    for index, raw_module in enumerate(module_rows):
+        module = _object(raw_module)
+        mid = module.get("id")
+        path = f"$/modules/{index}"
+        if _text(mid) and references_usable and mid not in positions:
+            report("module.orphan", f"{path}/id", "module must be used exactly once")
+        for number, included in enumerate(_array(module.get("includes"))):
+            if _text(included) and (
+                included in alternatives
+                or (
+                    references_usable
+                    and _text(mid)
+                    and (
+                        included not in modules
+                        or positions.get(included, len(slots)) >= positions.get(mid, -1)
+                    )
+                )
             ):
                 report(
                     "module.includes",
-                    f"{path}.includes",
+                    f"{path}/includes/{number}",
                     f"includes must name an earlier fixed module: {included}",
                 )
-        tools = module["tools"]
-        policies = {
-            "review": module["review"],
-            "calculator": tools["calculator"]["mode"],
-            "onEnter": tools["calculator"]["onEnter"],
-            "reference": tools["reference"],
-        }
-        for field, value in policies.items():
-            if value not in profile["policies"][field]:
-                report(
-                    "profile.policy", f"{path}.{field}", "policy is not permitted by the profile"
-                )
-        for item in module["items"]:
-            iid = item["id"]
-            item_path = f"{path}.items.{iid}"
-            if not re.fullmatch(rf"{plan['form']}-{mid}-q[0-9]{{2,3}}", iid):
-                report("item.id", item_path, "item ID must be <form>-<module>-qNN")
-            if iid in seen_items:
-                report("item.duplicate", item_path, "item used more than once")
-            seen_items.add(iid)
-            if item["kind"] == "choice" and len(item.get("options", [])) != profile["option_count"]:
-                report("profile.option-count", item_path, "option count differs from profile")
-            if "subject" in item and item["subject"] not in profile["subjects"]:
-                report("profile.subject", item_path, "subject is not defined by the profile")
-            for index, block in enumerate(item["stem"]):
-                if block["type"] != "diagram":
-                    continue
-                diagram_path = f"{item_path}.stem[{index}].data"
-                nodes = block["data"]["nodes"]
-                node_ids = {node["id"] for node in nodes}
-                if len(node_ids) != len(nodes):
-                    report(
-                        "diagram.duplicate-node", f"{diagram_path}.nodes", "node IDs must be unique"
-                    )
-                for edge_index, edge in enumerate(block["data"]["edges"]):
-                    for endpoint in ("from", "to"):
-                        if edge[endpoint] not in node_ids:
-                            report(
-                                "diagram.unknown-node",
-                                f"{diagram_path}.edges[{edge_index}].{endpoint}",
-                                f"unknown node {edge[endpoint]}",
-                            )
-
-    for index, slot in enumerate(plan["slots"]):
-        if slot["type"] != "route":
-            continue
-        path = f"slots[{index}]"
-        source = modules.get(slot["source"])
-        if source is None:
-            report("module.unknown", f"{path}.source", "unknown route source module")
-        if index == 0 or plan["slots"][index - 1] != {"type": "module", "module": slot["source"]}:
-            report(
-                "route.adjacency",
-                f"{path}.source",
-                "route must immediately follow its source module",
+        tools = _object(module.get("tools"))
+        calculator = _object(tools.get("calculator"))
+        if profile:
+            policies = (
+                ("review", module.get("review"), "review"),
+                ("calculator", calculator.get("mode"), "tools/calculator/mode"),
+                ("onEnter", calculator.get("onEnter"), "tools/calculator/onEnter"),
+                ("reference", tools.get("reference"), "tools/reference"),
             )
-        if source is not None:
-            if any(item["kind"] in {"typed", "paper"} for item in source["items"]):
-                report(
-                    "route.source-kind",
-                    f"modules.{source['id']}.items",
-                    "route source cannot contain typed or paper items",
-                )
-            if not 1 <= slot["rule"]["threshold"] <= sum(map(_scorable, source["items"])):
-                report(
-                    "route.threshold",
-                    f"{path}.rule.threshold",
-                    "threshold exceeds source scorable count or is below one",
-                )
-        lower, upper = modules.get(slot["lower"]), modules.get(slot["upper"])
-        if lower is not None and upper is not None:
-            if (lower["minutes"], len(lower["items"]), lower["tools"]) != (
-                upper["minutes"],
-                len(upper["items"]),
-                upper["tools"],
+            for field, value, location in policies:
+                if isinstance(value, (str, bool)) and value not in profile["policies"][field]:
+                    report(
+                        "profile.policy",
+                        f"{path}/{location}",
+                        "policy is not permitted by the profile",
+                    )
+        for number, raw_item in enumerate(_array(module.get("items"))):
+            item = _object(raw_item)
+            iid = item.get("id")
+            item_path = f"{path}/items/{number}"
+            if isinstance(iid, str):
+                if (
+                    _text(form)
+                    and _text(mid)
+                    and not re.fullmatch(rf"{re.escape(form)}-{re.escape(mid)}-q[0-9]{{2,3}}", iid)
+                ):
+                    report("item.id", f"{item_path}/id", "item ID must be <form>-<module>-qNN")
+                if iid in seen_items:
+                    report("item.duplicate", f"{item_path}/id", "item used more than once")
+                seen_items.add(iid)
+            options = item.get("options", [])
+            if (
+                profile
+                and item.get("kind") == "choice"
+                and isinstance(options, list)
+                and len(options) != profile["option_count"]
             ):
+                report(
+                    "profile.option-count",
+                    f"{item_path}/options",
+                    "option count differs from profile",
+                )
+            subject = item.get("subject")
+            if profile and isinstance(subject, str) and subject not in profile["subjects"]:
+                report(
+                    "profile.subject",
+                    f"{item_path}/subject",
+                    "subject is not defined by the profile",
+                )
+            _check_diagrams(item, item_path, report)
+
+    for index, raw_slot in enumerate(slots):
+        slot = _object(raw_slot)
+        if slot.get("type") != "route":
+            continue
+        path = f"$/slots/{index}"
+        name = slot.get("source")
+        if _text(name):
+            previous = _object(slots[index - 1]) if index else {}
+            if name not in modules and isinstance(plan.get("modules"), list):
+                report("module.unknown", f"{path}/source", "unknown route source module")
+            if (
+                not index
+                or (
+                    previous.get("type") == "module"
+                    and _text(previous.get("module"))
+                    and previous["module"] != name
+                )
+                or previous.get("type") in ("break", "route")
+            ):
+                report(
+                    "route.adjacency",
+                    f"{path}/source",
+                    "route must immediately follow its source module",
+                )
+            if name in modules:
+                source_index, source = modules[name]
+                items = [_object(item) for item in _array(source.get("items"))]
+                if any(item.get("kind") in ("typed", "paper") for item in items):
+                    report(
+                        "route.source-kind",
+                        f"$/modules/{source_index}/items",
+                        "route source cannot contain typed or paper items",
+                    )
+                threshold = _object(slot.get("rule")).get("threshold")
+                if isinstance(threshold, (int, float)) and not isinstance(threshold, bool):
+                    # Unusable items may still count toward the threshold.
+                    maximum = sum(
+                        _scorable(item)
+                        or item.get("kind") not in ("choice", "numeric", "typed", "paper")
+                        or (
+                            item.get("kind") in ("choice", "numeric")
+                            and not isinstance(item.get("pretest", False), bool)
+                        )
+                        for item in items
+                    )
+                    if threshold < 1 or (
+                        isinstance(source.get("items"), list) and threshold > maximum
+                    ):
+                        report(
+                            "route.threshold",
+                            f"{path}/rule/threshold",
+                            "threshold exceeds source scorable count or is below one",
+                        )
+        lower, upper = slot.get("lower"), slot.get("upper")
+        if _text(lower) and _text(upper) and lower in modules and upper in modules:
+            first, second = modules[lower][1], modules[upper][1]
+            if _route_sections_differ(first, second):
                 report(
                     "route.alternatives",
                     path,
                     "alternatives must match in minutes, item count and tools",
                 )
-    return sorted(set(errors))
+    return errors
+
+
+def _check_diagrams(item: dict, item_path: str, report) -> None:
+    for index, raw_block in enumerate(_array(item.get("stem"))):
+        block = _object(raw_block)
+        if block.get("type") != "diagram":
+            continue
+        path = f"{item_path}/stem/{index}/data"
+        data = _object(block.get("data"))
+        nodes = _array(data.get("nodes"))
+        node_ids = set()
+        for number, node in enumerate(nodes):
+            nid = _object(node).get("id")
+            if isinstance(nid, str):
+                if nid in node_ids:
+                    report(
+                        "diagram.duplicate-node",
+                        f"{path}/nodes/{number}/id",
+                        "node IDs must be unique",
+                    )
+                node_ids.add(nid)
+        if not isinstance(data.get("nodes"), list):
+            continue
+        for edge_index, raw_edge in enumerate(_array(data.get("edges"))):
+            edge = _object(raw_edge)
+            for endpoint in ("from", "to"):
+                name = edge.get(endpoint)
+                if isinstance(name, str) and name not in node_ids:
+                    report(
+                        "diagram.unknown-node",
+                        f"{path}/edges/{edge_index}/{endpoint}",
+                        f"unknown node {name}",
+                    )
 
 
 def _require_valid(errors: list[Diagnostic]) -> None:
@@ -265,68 +422,104 @@ def _integer_values(value: Any) -> Any:
     return value
 
 
-def _module_answers(source: Path, module: dict, profile: dict) -> dict:
-    mid = module["id"]
-    path = source / "keys" / f"{mid}.json"
-    answers = load_json(path) if path.exists() else {}
-    try:
-        unicode_errors = _unicode_errors({"items": answers})
-        shape_errors = _shape("versioned-answers", {"items": answers})
-        unicode_paths = {path for _, path, _ in unicode_errors}
-        located_unicode = [
-            (
-                code,
-                f"keys.{mid}" + path.removeprefix("$/items"),
-                message,
-            )
-            for code, path, message in unicode_errors
-        ]
-        _require_valid(
-            sorted(
-                [error for error in shape_errors if error[1] not in unicode_paths]
-                + located_unicode
-            )
-        )
-    except ValueError as error:
-        raise ValueError(f"keys.mismatch keys.{mid}: {error}") from error
-    expected = {item["id"]: item for item in module["items"]}
-    if answers.keys() - expected.keys():
-        raise ValueError(f"keys.mismatch keys.{mid}: answer names an unknown item")
+def _answer_errors(
+    answers: Any, module: dict | None, profile: dict | None, root: str
+) -> list[Diagnostic]:
+    errors = [
+        (code, root + path.removeprefix("$/items"), message)
+        for code, path, message in _shape("versioned-answers", {"items": answers})
+    ]
+    items = module.get("items") if module else None
+    expected = {
+        item["id"]: item
+        for item in _array(items)
+        if isinstance(item, dict) and _text(item.get("id"))
+    }
+    for iid, raw_answer in _object(answers).items():
+        path = root + _pointer([iid])[1:]
+        if isinstance(items, list) and iid not in expected:
+            errors.append(("keys.mismatch", path, "answer names an unknown item"))
+        criteria = _object(_object(raw_answer).get("scoring")).get("criteria")
+        seen = set()
+        for index, raw_criterion in enumerate(_array(criteria)):
+            cid = _object(raw_criterion).get("id")
+            if isinstance(cid, str):
+                if cid in seen:
+                    errors.append(
+                        (
+                            "rubric.duplicate-criterion",
+                            f"{path}/scoring/criteria/{index}/id",
+                            "criterion IDs must be unique",
+                        )
+                    )
+                seen.add(cid)
 
-    choice_keys = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[: profile["option_count"]]
-    for iid, item in expected.items():
-        answer = answers.get(iid, {})
-        criteria = answer.get("scoring", {}).get("criteria", [])
-        if len({criterion["id"] for criterion in criteria}) != len(criteria):
-            raise ValueError(
-                f"rubric.duplicate-criterion keys.{mid}.{iid}: criterion IDs must be unique"
-            )
-        key = answer.get("key")
-        if _scorable(item):
-            if (
-                key is None
-                or not key.strip(" \t\n\r\f\v")
-                or (item["kind"] == "choice" and (len(key) != 1 or key not in choice_keys))
-            ):
-                raise ValueError(f"keys.mismatch keys.{mid}.{iid}: missing or invalid key")
-        elif key is not None:
-            raise ValueError(f"keys.mismatch keys.{mid}.{iid}: item does not accept a key")
-    return {"items": _integer_values(answers)}
+    choice_keys = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[: profile["option_count"] if profile else 26]
+    if isinstance(answers, dict):
+        for iid, item in expected.items():
+            answer = answers.get(iid, {})
+            if not isinstance(answer, dict) or not isinstance(item.get("pretest", False), bool):
+                continue
+            key = answer.get("key")
+            path = root + _pointer([iid, "key"])[1:]
+            kind = item.get("kind")
+            if _scorable(item):
+                if "key" not in answer or (
+                    isinstance(key, str)
+                    and (
+                        not key.strip(" \t\n\r\f\v")
+                        or (kind == "choice" and (len(key) != 1 or key not in choice_keys))
+                    )
+                ):
+                    errors.append(("keys.mismatch", path, "missing or invalid key"))
+            elif kind in ("choice", "numeric", "typed", "paper") and "key" in answer:
+                errors.append(("keys.mismatch", path, "item does not accept a key"))
+    return _collect(answers, errors, root)
 
 
 def _package(source: Path) -> tuple[dict, dict]:
-    plan = load_json(source / "plan.json")
-    _require_valid(_shape_and_unicode("versioned-plan", plan))
+    load_failures: list[LoadError] = []
+    errors: list[Diagnostic] = []
+
+    def load_document(path: Path, location: str) -> tuple[bool, Any]:
+        try:
+            return True, load_json(path)
+        except LoadError as error:
+            load_failures.append(
+                LoadError(error.path, f"document.invalid {location}: {error.message}", error.line)
+            )
+            errors.append(("document.invalid", location, str(error)))
+            return False, None
+
+    loaded, plan = load_document(source / "plan.json", "$")
+    profile = None
+    if loaded:
+        plan_errors, profile = _check_plan(plan)
+        errors.extend(plan_errors)
+    module_rows = _object(plan).get("modules")
+    modules = {
+        module["id"]: module
+        for module in _array(module_rows)
+        if isinstance(module, dict) and _text(module.get("id"))
+    }
+    keys = source / "keys"
+    paths = {path.stem: path for path in keys.glob("*.json")}
+    module_answers = {}
+    for mid in sorted(modules.keys() | paths.keys()):
+        root = "keys." + _pointer([mid])[2:]
+        module = modules.get(mid)
+        if module is None and isinstance(module_rows, list):
+            errors.append(("keys.mismatch", root, "unknown module"))
+        loaded, answers = load_document(paths[mid], root) if mid in paths else (True, {})
+        if loaded:
+            errors.extend(_answer_errors(answers, module, profile, root))
+            module_answers[mid] = answers
+    if len(errors) == 1 and load_failures:
+        raise load_failures[0]
+    _require_valid(sorted(set(errors)))
+
     plan = _integer_values(plan)
-    try:
-        profile = _profile(plan)
-    except (LoadError, ValueError) as error:
-        raise ValueError(f"profile.invalid profile: {error}") from error
-    _require_valid(_validate_semantics(plan, profile))
-    module_ids = {module["id"] for module in plan["modules"]}
-    for path in sorted((source / "keys").glob("*.json")):
-        if path.stem not in module_ids:
-            raise ValueError(f"keys.mismatch keys.{path.stem}: unknown module")
+    profile = _integer_values(profile)
     metadata = {**plan, "modules": []}
     assets: dict[str, dict] = {kind: {} for kind in ASSET_KINDS}
     for module in plan["modules"]:
@@ -336,7 +529,7 @@ def _package(source: Path) -> tuple[dict, dict]:
         ]
         metadata["modules"].append({**module, "items": summaries})
         assets["questions"][mid] = {"items": module["items"]}
-        assets["answers"][mid] = _module_answers(source, module, profile)
+        assets["answers"][mid] = {"items": _integer_values(module_answers[mid])}
     for slot in plan["slots"]:
         if slot["type"] == "route":
             mid = slot["source"]
@@ -384,7 +577,15 @@ def _owned_output(output: Path) -> bool:
     if not any(output.iterdir()):
         return True
     try:
-        script = (output / "plan.js").read_text(encoding="utf-8")
+        manifest_path = output / "plan.js"
+        if not stat.S_ISREG(manifest_path.lstat().st_mode):
+            return False
+        # Verify the opened descriptor too, in case the path changed after lstat.
+        fd = os.open(manifest_path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, encoding="utf-8") as file:
+            if not stat.S_ISREG(os.fstat(file.fileno()).st_mode):
+                return False
+            script = file.read()
         if not script.startswith(SCRIPT_PREFIX) or not script.endswith(SCRIPT_SUFFIX):
             return False
         raw = script.removesuffix(SCRIPT_SUFFIX).split("]=JSON.parse(", 1)[1]
