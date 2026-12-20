@@ -1,0 +1,7 @@
+# A projected question with no slot.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q22].id", value: bc-1-mcq-a-q99}
+expect:
+  - {rule: "conform id", where: "bc-1-mcq-a-q99"}

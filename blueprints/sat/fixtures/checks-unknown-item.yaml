@@ -1,0 +1,7 @@
+base: sat-1
+target: checks
+description: "A covered row names an item the blueprint does not reserve."
+edits:
+  - {op: replace, path: "/rounds/0/covered_items/0/id", value: sat-1-r1-q99}
+expect:
+  - {rule: "checks join", where: "sat-1/checks round 1/sat-1-r1-q99"}

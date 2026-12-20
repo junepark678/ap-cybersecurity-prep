@@ -1,0 +1,6 @@
+# A numeric row with no recorded agreement.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].machine.agreement", value: null}
+expect:
+  - {rule: "ledger reference", where: "bc-1 bc-1-mcq-b-q07"}

@@ -1,0 +1,7 @@
+# A coherent move of one slot from Practice 1 to Practice 2 (slots and record agree, 26/9/7 is inside every certified range) is still not the split adopted for bc-1.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=1].skill_group", value: 2.A-2.B}
+  - {op: set, path: "practice_split", value: [26, 9, 7]}
+expect:
+  - {rule: "adopted allocation", where: "bc-1 practice split"}

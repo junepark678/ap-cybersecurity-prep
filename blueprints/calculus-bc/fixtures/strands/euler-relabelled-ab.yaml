@@ -1,0 +1,6 @@
+# Euler's method relabelled ab.
+base: strands
+edits:
+  - {op: set, path: "strands[id=u7-euler].scope", value: ab}
+expect:
+  - {rule: "strand index", where: "strands.yaml strand u7-euler"}

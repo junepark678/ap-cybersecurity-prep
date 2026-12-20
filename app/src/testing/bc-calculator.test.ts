@@ -106,12 +106,14 @@ describe('BC calculator boundaries', () => {
   });
 
   it('locks a graphing part that expired while closed without publishing its queued job', async () => {
-    const { calculator, start, setTime, expectCancelled } = calculatorAttempt();
+    const { calculator, start, setTime, request, expectCancelled } = calculatorAttempt();
     const session = start();
     await enterMcqB(session);
     await expectCancelled(() => session.dispatch({ type: 'leave' }));
     setTime(38 * minute);
+    const queued = request();
     await session.dispatch({ type: 'reopen' });
+    expect(calculator.generation).toBeGreaterThan(queued);
     expect(session.getState().locked).toEqual(['mcq-a', 'mcq-b']);
     expect(session.getState().phase.kind).toBe('break');
     expect(calculator.rows).toEqual([]);

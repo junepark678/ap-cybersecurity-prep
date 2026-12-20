@@ -1,0 +1,18 @@
+# Authoring expectation for the Calculus BC runtime profile (#358) and package (#338). It is not a
+# runtime registry entry and nothing reads it at run time. The counts, minutes, shares and
+# calculator status come from specs/calculus/bc-draft.md lines 15-18; everything else is a practice
+# decision. #358 compares its real profile to this when the two integrate. The break, review,
+# includes and reset policy are #358's and are not recorded here.
+schema_version: 1
+revision: bc-2027-r1
+package_version: 2
+program: calculus-bc
+edition: may-2027
+scoring: weighted-rubric
+options: [A, B, C, D]
+modules:
+  - {id: mcq-a, kind: choice, count: 29, minutes: 62, weight_tenths: 350, calculator: "off"}
+  - {id: mcq-b, kind: choice, count: 13, minutes: 38, weight_tenths: 150, calculator: "graphing"}
+  - {id: frq-a, kind: paper, count: 2, minutes: 30, weight_tenths: 167, calculator: "graphing"}
+  - {id: frq-b, kind: paper, count: 4, minutes: 60, weight_tenths: 333, calculator: "off"}
+break_after: mcq-b

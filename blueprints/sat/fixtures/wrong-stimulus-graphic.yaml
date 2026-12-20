@@ -1,0 +1,6 @@
+base: sat-1
+description: "A scatter graphic on r1 q12."
+edits:
+  - {op: replace, path: "/modules/0/slots/11/stimulus/graphic", value: scatter}
+expect:
+  - {rule: schema, where: "sat-1 modules[0].slots[11].stimulus.graphic"}

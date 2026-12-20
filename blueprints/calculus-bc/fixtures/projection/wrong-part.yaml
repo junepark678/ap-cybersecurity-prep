@@ -1,0 +1,7 @@
+# Question 30 (mcq-b, graphing calculator) is projected into mcq-a.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-b-q01].module", value: mcq-a}
+expect:
+  - {rule: "slot match (module)", where: "bc-1-mcq-b-q01"}

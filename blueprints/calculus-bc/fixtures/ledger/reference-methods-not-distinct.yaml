@@ -1,0 +1,6 @@
+# Two listed methods that are one method written twice.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].machine.methods", value: ["simpson-richardson", "Simpson-Richardson "]}
+expect:
+  - {rule: "ledger reference", where: "bc-1 bc-1-mcq-b-q07"}

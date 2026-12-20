@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/sat-blueprint.schema.json",
+  "title": "SAT form blueprint",
+  "description": "The plan for one SAT practice form (blueprints/sat/sat-N.yaml): six modules, the five-entry plan, the route records and every slot. Shape only, closed at every depth; the counts, allocations and rule values live in tools/apcy/sat_blueprint_constants.py. A routing threshold is never part of a blueprint: a route records min-correct v1 and the scorable count, and the threshold is supplied when the package is compiled.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "blueprint_version",
+    "program",
+    "edition",
+    "form",
+    "spec",
+    "plan",
+    "modules",
+    "paths",
+    "totals"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "blueprint_version": { "type": "integer", "minimum": 1, "maximum": 999 },
+    "program": { "const": "sat" },
+    "edition": { "type": "string", "pattern": "^[0-9]+$" },
+    "form": { "type": "string", "pattern": "^sat-[0-9]+$" },
+    "spec": { "type": "array", "items": { "$ref": "#/$defs/spec_pin" } },
+    "plan": { "type": "array", "items": { "$ref": "#/$defs/plan_entry" } },
+    "modules": { "type": "array", "items": { "$ref": "#/$defs/module" } },
+    "paths": { "type": "array", "items": { "$ref": "#/$defs/path" } },
+    "totals": { "$ref": "#/$defs/totals" }
+  },
+  "$defs": {
+    "module_id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "maxLength": 20 },
+    "spec_pin": {
+      "type": "object",
+      "required": ["file", "blob"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "type": "string", "pattern": "^specs/sat/[a-z-]+\\.md$" },
+        "blob": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
+    "route_rule": {
+      "description": "The route rule without a threshold. #371 supplies the threshold through the profile.",
+      "type": "object",
+      "required": ["kind", "v"],
+      "additionalProperties": false,
+      "properties": { "kind": { "const": "min-correct" }, "v": { "const": 1 } }
+    },
+    "plan_entry": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["module", "route", "break"] },
+        "module": { "$ref": "#/$defs/module_id" },
+        "source": { "$ref": "#/$defs/module_id" },
+        "lower": { "$ref": "#/$defs/module_id" },
+        "upper": { "$ref": "#/$defs/module_id" },
+        "rule": { "$ref": "#/$defs/route_rule" },
+        "scorable": { "type": "integer", "minimum": 0, "maximum": 99 },
+        "minutes": { "type": "integer", "minimum": 0, "maximum": 999 },
+        "skippable": { "type": "boolean" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "module" } } },
+          "then": {
+            "required": ["module"],
+            "properties": {
+              "source": false,
+              "lower": false,
+              "upper": false,
+              "rule": false,
+              "scorable": false,
+              "minutes": false,
+              "skippable": false
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "route" } } },
+          "then": {
+            "required": ["source", "lower", "upper", "rule", "scorable"],
+            "properties": { "module": false, "minutes": false, "skippable": false }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "break" } } },
+          "then": {
+            "required": ["minutes", "skippable"],
+            "properties": {
+              "module": false,
+              "source": false,
+              "lower": false,
+              "upper": false,
+              "rule": false,
+              "scorable": false
+            }
+          }
+        }
+      ]
+    },
+    "tools": {
+      "type": "object",
+      "required": ["calculator", "reference"],
+      "additionalProperties": false,
+      "properties": {
+        "calculator": {
+          "type": "object",
+          "required": ["mode", "onEnter"],
+          "additionalProperties": false,
+          "properties": {
+            "mode": { "enum": ["off", "scientific", "graphing", "switchable"] },
+            "onEnter": { "enum": ["keep", "clear"] }
+          }
+        },
+        "reference": { "type": "boolean" }
+      }
+    },
+    "stimulus": {
+      "type": "object",
+      "required": ["kind", "graphic"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["text", "paired-text", "notes", "none", "context"] },
+        "graphic": {
+          "enum": ["none", "table", "bar-graph", "line-graph", "data-display", "figure", "coordinate-graph"]
+        }
+      }
+    },
+    "slot_id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*-q[0-9]{2}$" },
+    "slot_number": { "type": "integer", "minimum": 1, "maximum": 99 },
+    "slot_domain": {
+      "enum": ["RW-I", "RW-C", "RW-E", "RW-S", "M-A", "M-AM", "M-PDA", "M-GT"]
+    },
+    "slot_skill": { "type": "string", "pattern": "^(RW|M)-[A-Z]+-[0-9]{2}$" },
+    "slot_difficulty": { "enum": ["easy", "medium", "hard"] },
+    "slot_pretest": { "type": "boolean" },
+    "slot_format": { "enum": ["choice-4", "spr"] },
+    "slot_stimulus": { "$ref": "#/$defs/stimulus" },
+    "slot_seconds": { "type": "integer", "minimum": 1, "maximum": 3600 },
+    "rw_slot": {
+      "description": "A Reading and Writing slot carries a subject area and no calculator use.",
+      "type": "object",
+      "required": [
+        "id",
+        "number",
+        "domain",
+        "skill",
+        "difficulty",
+        "pretest",
+        "format",
+        "stimulus",
+        "seconds",
+        "subject_area"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slot_id" },
+        "number": { "$ref": "#/$defs/slot_number" },
+        "domain": { "$ref": "#/$defs/slot_domain" },
+        "skill": { "$ref": "#/$defs/slot_skill" },
+        "difficulty": { "$ref": "#/$defs/slot_difficulty" },
+        "pretest": { "$ref": "#/$defs/slot_pretest" },
+        "format": { "$ref": "#/$defs/slot_format" },
+        "stimulus": { "$ref": "#/$defs/slot_stimulus" },
+        "seconds": { "$ref": "#/$defs/slot_seconds" },
+        "subject_area": {
+          "enum": ["literature", "history-social-studies", "humanities", "science"]
+        }
+      }
+    },
+    "math_slot": {
+      "description": "A Math slot carries a calculator use and no subject area.",
+      "type": "object",
+      "required": [
+        "id",
+        "number",
+        "domain",
+        "skill",
+        "difficulty",
+        "pretest",
+        "format",
+        "stimulus",
+        "seconds",
+        "calculator_use"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slot_id" },
+        "number": { "$ref": "#/$defs/slot_number" },
+        "domain": { "$ref": "#/$defs/slot_domain" },
+        "skill": { "$ref": "#/$defs/slot_skill" },
+        "difficulty": { "$ref": "#/$defs/slot_difficulty" },
+        "pretest": { "$ref": "#/$defs/slot_pretest" },
+        "format": { "$ref": "#/$defs/slot_format" },
+        "stimulus": { "$ref": "#/$defs/slot_stimulus" },
+        "seconds": { "$ref": "#/$defs/slot_seconds" },
+        "calculator_use": { "enum": ["none", "arithmetic", "graph", "fit"] }
+      }
+    },
+    "module": {
+      "type": "object",
+      "required": ["id", "section", "stage", "branch", "minutes", "review", "includes", "tools", "mix", "slots"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/module_id" },
+        "section": { "enum": ["rw", "math"] },
+        "stage": { "enum": [1, 2] },
+        "branch": { "enum": [null, "lower", "upper"] },
+        "minutes": { "type": "integer", "minimum": 0, "maximum": 999 },
+        "review": { "enum": ["module"] },
+        "includes": { "type": "array", "items": { "$ref": "#/$defs/module_id" } },
+        "tools": { "$ref": "#/$defs/tools" },
+        "mix": {
+          "description": "Easy, medium and hard counts; must equal what the slots add up to.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "integer", "minimum": 0, "maximum": 99 }
+        },
+        "slots": { "type": "array" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "section": { "const": "rw" } } },
+          "then": {
+            "properties": { "slots": { "items": { "$ref": "#/$defs/rw_slot" } } }
+          }
+        },
+        {
+          "if": { "properties": { "section": { "const": "math" } } },
+          "then": {
+            "properties": { "slots": { "items": { "$ref": "#/$defs/math_slot" } } }
+          }
+        }
+      ]
+    },
+    "path": {
+      "description": "One of the four paths: the modules a student visits, in order.",
+      "type": "object",
+      "required": ["id", "modules"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z]{2}$" },
+        "modules": { "type": "array", "items": { "$ref": "#/$defs/module_id" } }
+      }
+    },
+    "totals": {
+      "description": "Recorded values that must equal what the modules add up to.",
+      "type": "object",
+      "required": ["authored", "rw", "math", "pretest", "path_presented", "path_scored", "path_minutes"],
+      "additionalProperties": false,
+      "properties": {
+        "authored": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "rw": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "math": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "pretest": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "path_presented": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "path_scored": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "path_minutes": { "type": "integer", "minimum": 0, "maximum": 9999 }
+      }
+    }
+  }
+}

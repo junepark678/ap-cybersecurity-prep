@@ -1,0 +1,6 @@
+# A hard slot needs two solves from two families other than the author's.
+base: ledger
+edits:
+  - {op: delete, path: "rows[item=bc-1-mcq-b-q07].solves[1]"}
+expect:
+  - {rule: "ledger solve count", where: "bc-1 bc-1-mcq-b-q07"}

@@ -1,0 +1,7 @@
+# Two items with the same id in one file.
+base: projection
+commands: [conform, keys]
+edits:
+  - {op: set, path: "items[7]", value: {id: bc-1-mcq-a-q01, number: 1, module: mcq-a, unit: 2, strand: u2-product-quotient, skill_group: 1.E-1.F, representation: analytic, figure: none, family: trigonometric, context: none, calculator: {class: none, ops: []}, answer_form: expression, check: structural, difficulty: easy, option_order: free, key: D, options: [{id: A, text: a}, {id: B, text: b}, {id: C, text: c}, {id: D, text: d}]}}
+expect:
+  - {rule: "projection", where: "projection items[7](bc-1-mcq-a-q01)"}
