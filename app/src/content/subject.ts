@@ -80,8 +80,8 @@ export function optionLetters(count: number): string[] {
 }
 
 /**
- * The legacy lens's profile, imported by its own name so this module needs no other profile. That alone does not keep
- * the fixture profiles out of a release bundle: anything that imports `EXAM_PROFILES` still carries all of them (#434).
+ * The legacy lens's profile, imported by its own name so this module needs no other profile. `EXAM_PROFILES` selects
+ * the development map when the build flag is false or undefined, and the release map when it is true (#434).
  */
 const LEGACY: Profile = PROFILE_CYBER_1;
 
