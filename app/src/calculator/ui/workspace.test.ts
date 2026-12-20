@@ -147,10 +147,10 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
     expect(channels.deliverUntil(() => row(1).dataset.state === 'value')).toBe(true);
     expect(result(1).textContent).toBe('= 8');
     expect(store.history).toEqual([]);
-    // ...and the commit still answers 3+4 once they are shown.
+    // ...and the commit still answers 3+4 once they are shown, named by its committed text beside the new text.
     channels.deliver();
     expect(store.history.map(({ text, result: value }) => [text, value])).toEqual([['3+4', '= 7']]);
-    expect(status()).toBe(ct('announceValue', { number: 1, result: '= 7' }));
+    expect(status()).toBe(ct('announceValueOf', { text: '3+4', result: '= 7' }));
     // The text shown is computed after the commit's answer.
     expect(result(1).textContent).toBe('= 8');
 
@@ -221,6 +221,170 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
       window.removeEventListener('error', listener);
       vi.restoreAllMocks();
     }
+  });
+
+  it('Enter held behind an older commit queues nothing for a blank row, and one commit for Enter repeated on a row (R13)', () => {
+    const store = mount();
+    type(field(1), '3+4');
+    keydown(field(1), 'Enter');
+    type(field(1), '3+5');
+    // The rows shown are answered first; the commit of 3+4 is still computing, its slice held.
+    expect(channels.deliverUntil(() => row(1).dataset.state === 'value')).toBe(true);
+    expect(channels.queued).toBeGreaterThan(0);
+    const requests = vi.spyOn(CalculatorSession.prototype, 'request');
+    const record = vi.spyOn(store, 'record');
+    try {
+      // Enter held down on the trailing blank row, then Enter again and again on row 1 (as Up and Enter would).
+      for (let press = 0; press < 2000; press += 1) keydown(field(2), 'Enter');
+      for (let press = 0; press < 2000; press += 1) keydown(field(1), 'Enter');
+      expect(requests).not.toHaveBeenCalled();
+      channels.deliver();
+      // Each Enter that can say or record anything settles once, in Enter order: 3+4, then 3+5 once.
+      expect(record).toHaveBeenCalledTimes(2);
+      expect(recorded(store)).toEqual([['3+5', '= 8'], ['3+4', '= 7']]);
+      expect(status()).toBe(ct('announceValue', { number: 1, result: '= 8' }));
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('Enter on a blank row commits nothing, so it adds no computation while the rows are pending (R13)', () => {
+    mount();
+    type(field(1), '1+1');
+    keydown(field(1), 'Enter');
+    channels.deliver();
+    const requests = vi.spyOn(CalculatorSession.prototype, 'request');
+    try {
+      type(field(1), '1+2');
+      keydown(field(2), 'Enter');
+      type(field(1), '1+3');
+      channels.deliver();
+      expect(result(1).textContent).toBe('= 4');
+      // Only the inputs shown were asked for: 1+2, abandoned at the next key, and 1+3. Nothing for the blank row.
+      expect(requests).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
+  it.each([
+    ['the session refuses them once', () => {
+      const request = CalculatorSession.prototype.request;
+      let refused = false;
+      vi.spyOn(CalculatorSession.prototype, 'request').mockImplementation(function (this: CalculatorSession, rows, angle) {
+        if (refused || !rows.some(({ text }) => text === '3+4')) return request.call(this, rows, angle);
+        refused = true;
+        this.cancel();
+        throw new TypeError('refused');
+      });
+    }],
+    ['a slice of their job throws once', () => {
+      const planSteps = RowEngine.prototype.planSteps;
+      let thrown = false;
+      vi.spyOn(RowEngine.prototype, 'planSteps').mockImplementation(function (this: RowEngine, rows, angle) {
+        if (thrown || !rows.some(({ text }) => text === '3+4')) return planSteps.call(this, rows, angle);
+        thrown = true;
+        return (function* () { throw new Error('slice failed'); })() as ReturnType<RowEngine['planSteps']>;
+      });
+    }]
+  ])('inputs that failed (%s) are computed again after an edit away and back (R14)', (_, breakIt) => {
+    const listener = (event: ErrorEvent) => { event.preventDefault(); };
+    window.addEventListener('error', listener);
+    try {
+      breakIt();
+      mount();
+      type(field(1), '3+4');
+      channels.deliver();
+      expect(result(1).textContent).not.toBe('= 7');
+      type(field(1), '3+5');
+      channels.deliver();
+      expect(result(1).textContent).toBe('= 8');
+      type(field(1), '3+4');
+      expect(channels.queued).toBeGreaterThan(0);
+      channels.deliver();
+      expect(result(1).textContent).toBe('= 7');
+      expect(row(1).dataset.state).toBe('value');
+    } finally {
+      window.removeEventListener('error', listener);
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('inputs shown that cannot be computed say so on each row with text and in the status region, never as pending or an older result (F6)', () => {
+    const listener = (event: ErrorEvent) => { event.preventDefault(); };
+    window.addEventListener('error', listener);
+    const planSteps = RowEngine.prototype.planSteps;
+    vi.spyOn(RowEngine.prototype, 'planSteps').mockImplementation(function (this: RowEngine, rows, angle) {
+      if (!rows.some(({ text }) => text === 'boom')) return planSteps.call(this, rows, angle);
+      return (function* () { throw new Error('slice failed'); })() as ReturnType<RowEngine['planSteps']>;
+    });
+    try {
+      mount();
+      type(field(1), '7');
+      activate(button(calculatorText.addExpression));
+      activate(button(calculatorText.addExpression));
+      channels.deliver();
+      expect(result(1).textContent).toBe('= 7');
+      type(field(2), 'boom');
+      channels.deliver();
+      for (const number of [1, 2]) {
+        expect(row(number).dataset.state).toBe('failed');
+        expect(result(number).textContent).toBe(calculatorText.resultFailed);
+        expect(result(number).hasAttribute('aria-busy')).toBe(false);
+        expect(field(number).hasAttribute('aria-invalid')).toBe(false);
+      }
+      // Row 1's older result is not kept: these inputs have no answer at all. A blank row has nothing to say.
+      expect(host.querySelector('.Calc__rows')!.textContent).not.toContain('= 7');
+      expect(row(3).dataset.state).toBe('blank');
+      expect(result(3).textContent).toBe('');
+      expect(status()).toBe(calculatorText.resultFailed);
+      // An edit asks again at once.
+      type(field(2), '8');
+      expect(row(2).dataset.state).toBe('pending');
+      expect(result(2).textContent).toBe(calculatorText.resultPending);
+      channels.deliver();
+      expect(result(1).textContent).toBe('= 7');
+      expect(result(2).textContent).toBe('= 8');
+    } finally {
+      window.removeEventListener('error', listener);
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('a committed row deleted or edited before its answer is said with its committed text, a definition by its result alone (F7, F8)', () => {
+    const store = mount();
+    type(field(1), 'r=2');
+    keydown(field(1), 'Enter');
+    activate(button(ct('deleteExpression', { number: 1 })));
+    channels.deliver();
+    expect(status()).toBe('r = 2');
+
+    type(field(1), '3+4');
+    keydown(field(1), 'Enter');
+    type(field(1), '3+5');
+    channels.deliver();
+    expect(status()).toBe(ct('announceValueOf', { text: '3+4', result: '= 7' }));
+
+    type(field(2), 'k=5');
+    keydown(field(2), 'Enter');
+    type(field(2), 'k=6');
+    channels.deliver();
+    expect(status()).toBe('k = 5');
+
+    type(field(3), 'f(x)=x^2');
+    keydown(field(3), 'Enter');
+    type(field(3), 'f(x)=x^3');
+    channels.deliver();
+    expect(status()).toBe(ct('resultDefinesFunction', { name: 'f', parameter: 'x' }));
+
+    // Edited and put back before the answer: it reads as it did, so it is named by where it is.
+    type(field(4), '2*3');
+    keydown(field(4), 'Enter');
+    type(field(4), '2*4');
+    type(field(4), '2*3');
+    channels.deliver();
+    expect(status()).toBe(ct('announceValue', { number: 4, result: '= 6' }));
+    expect(recorded(store)).toEqual([['2*3', '= 6'], ['f(x)=x^2', 'Defines f(x)'], ['k=5', 'k = 5'], ['3+4', '= 7'], ['r=2', 'r = 2']]);
   });
 
   it('names a committed row by where it is when its answer arrives, or by its text once it is deleted', () => {

@@ -32,6 +32,8 @@ export interface ExpressionRowProps {
   readonly total: number;
   /** This row's output for the inputs shown now; undefined while they are computing, which draws the row as pending. */
   readonly output: RowOutput | undefined;
+  /** The inputs shown now could not be computed (`Evaluation.failed`): a row with text says so, instead of pending. */
+  readonly failed: boolean;
   /** This row is where the keypad types. */
   readonly target: boolean;
   readonly idPrefix: string;
@@ -58,14 +60,16 @@ function Excerpt({ text, failure }: { text: string; failure: Failure }) {
  *
  * While pending, the row keeps the height it had with its last answer, as empty space: an error's diagnostic is gone
  * at the first keystroke, but the rows below do not jump up and back down with every key while the answer is computed.
+ * When the inputs shown could not be computed at all, a row with text says so instead (no older result is shown).
  */
-export function ExpressionRow({ expression, number, total, output, target, idPrefix, inputRef, handlers }: ExpressionRowProps) {
+export function ExpressionRow({ expression, number, total, output, failed, target, idPrefix, inputRef, handlers }: ExpressionRowProps) {
   const { id, text, visible } = expression;
   const resultId = `${idPrefix}-result-${id}`;
   const inputId = `${idPrefix}-input-${id}`;
   const failure = output && isFailure(output.result) ? output.result : null;
   const showFailure = visible && failure !== null;
-  const state = !visible ? 'hidden' : !output ? 'pending' : failure ? 'error' : output.kind === 'blank' ? 'blank' : 'value';
+  const state = !visible ? 'hidden' : output ? (failure ? 'error' : output.kind === 'blank' ? 'blank' : 'value')
+    : !failed ? 'pending' : text.trim() ? 'failed' : 'blank';
   const main = useRef<HTMLDivElement>(null);
   /** The height of the field and result area with the last answer drawn, in CSS px. */
   const answeredHeight = useRef(0);
@@ -75,7 +79,8 @@ export function ExpressionRow({ expression, number, total, output, target, idPre
 
   let result: ComponentChildren = null;
   if (!visible) result = calculatorText.resultHidden;
-  else if (!output) result = calculatorText.resultPending;
+  else if (state === 'failed') result = <><Icon icon="warning" class="CalcRow__warning" /><span>{calculatorText.resultFailed}</span></>;
+  else if (!output) result = state === 'pending' ? calculatorText.resultPending : null;
   else if (failure) {
     result = <>
       <Icon icon="warning" class="CalcRow__warning" />
@@ -108,7 +113,7 @@ export function ExpressionRow({ expression, number, total, output, target, idPre
         onBlur={event => handlers.onSelection(id, event.currentTarget as HTMLInputElement)}
         onKeyDown={event => handlers.onKeyDown(id, event)}
         onBeforeInput={event => handlers.onBeforeInput(id, event as InputEvent)} />
-      <div class="CalcRow__result" id={resultId} aria-busy={!output && visible ? 'true' : undefined}>{result}</div>
+      <div class="CalcRow__result" id={resultId} aria-busy={state === 'pending' ? 'true' : undefined}>{result}</div>
       {showFailure ? <div class="CalcRow__problem">
         <Excerpt text={text} failure={failure} />
         <button type="button" class="CalcRow__select" data-part={PART.select} aria-label={ct('selectProblem', { number })}

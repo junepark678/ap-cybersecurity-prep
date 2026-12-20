@@ -85,14 +85,15 @@ async function zoomedPage(browser: Browser, appUrl: string, query: string) {
 }
 
 /** What the held message channels report (see `holdEvaluation`). */
-type Held = { hold: boolean; ran: number; closed: number; readonly held: number; release(): number };
+type Held = { hold: boolean; failNext: boolean; ran: number; closed: number; readonly held: number; release(): number };
 declare global { interface Window { calculatorHold?: Held } }
 
 /**
  * Lets a test hold the workspace's evaluation: the workspace runs each slice of a job through a message channel
  * (calculator/ui/evaluation.ts), and in this page, while `hold` is on, channels keep their messages until `release`
  * sends them. The page also counts slices that ran and schedulers closed, so a test can see that closing the workspace
- * stops a queued job at once. Test side only: nothing enters the bundle.
+ * stops a queued job at once. With `failNext` on, the next slice throws (its first clock reading does, inside the
+ * slice), as a bug in the evaluator would, and `failNext` turns off. Test side only: nothing enters the bundle.
  */
 async function holdEvaluation(page: Page) {
   await page.addInitScript(() => {
@@ -100,11 +101,17 @@ async function holdEvaluation(page: Page) {
     const Native = window.MessageChannel;
     const waiting: (() => void)[] = [];
     const control: Held = {
-      hold: false, ran: 0, closed: 0,
+      hold: false, failNext: false, ran: 0, closed: 0,
       get held() { return waiting.length; },
       release() { control.hold = false; const sends = waiting.splice(0); for (const send of sends) send(); return sends.length; }
     };
     window.calculatorHold = control;
+    let inSlice = false;
+    const clock = performance.now.bind(performance);
+    performance.now = () => {
+      if (inSlice && control.failNext) { control.failNext = false; throw new Error('simulated slice failure'); }
+      return clock();
+    };
     window.MessageChannel = class {
       readonly port1: { onmessage: Handler; close(): void };
       readonly port2: { postMessage(message: unknown): void; close(): void };
@@ -115,7 +122,11 @@ async function holdEvaluation(page: Page) {
           get onmessage() { return handler; },
           set onmessage(value: Handler) {
             handler = value;
-            channel.port1.onmessage = value ? event => { control.ran += 1; value(event); } : null;
+            channel.port1.onmessage = value ? event => {
+              control.ran += 1;
+              inSlice = true;
+              try { value(event); } finally { inSlice = false; }
+            } : null;
           },
           close() { control.closed += 1; channel.port1.close(); }
         };
@@ -132,6 +143,7 @@ async function holdEvaluation(page: Page) {
 const hold = (page: Page) => page.evaluate(() => { window.calculatorHold!.hold = true; });
 const release = (page: Page) => page.evaluate(() => window.calculatorHold!.release());
 const held = (page: Page) => page.evaluate(() => window.calculatorHold!.held);
+const failNextSlice = (page: Page) => page.evaluate(() => { window.calculatorHold!.failNext = true; });
 
 /** How a test takes the workspace away: the lab's Leave, the lab's policy Off, or Escape in the frame's panel. */
 type Removal = 'leave' | 'policy-off' | 'escape';
@@ -531,7 +543,8 @@ test.describe('the calculator workspace (#347)', () => {
     await expect(row(calc, 1)).toHaveAttribute('data-state', 'pending');
     await release(page);
     await expect(result(calc, 1)).toHaveText('= 8');
-    await expect(status(calc)).toHaveText(ct('announceValue', { number: 1, result: '= 7' }));
+    // Its row reads 3+5 now, so the answer is said with the committed text, never as "Expression 1" beside 3+5.
+    await expect(status(calc)).toHaveText(ct('announceValueOf', { text: '3+4', result: '= 7' }));
     const disclosure = calc.getByRole('button', { name: words.historyCountOne });
     await disclosure.click();
     await expect(calc.locator('#lab-A-history').getByRole('button', { name: /^Reuse / })).toHaveAccessibleName(ct('historyReuse', { text: '3+4', result: '= 7' }));
@@ -577,6 +590,40 @@ test.describe('the calculator workspace (#347)', () => {
     await release(page);
     await expect(status(calc)).toHaveText(ct('announceValueOf', { text: '6*9', result: '= 54' }));
     await expect(texts(calc)).resolves.toEqual(['7*8']);
+
+    // A definition's result names it already: it is said once, not after its text.
+    await hold(page);
+    await commit(calc, 1, 'r=2');
+    await button(calc, ct('deleteExpression', { number: 1 })).click();
+    await expect(status(calc)).toHaveText(ct('announceDeleted', { number: 1 }));
+    await release(page);
+    await expect(status(calc)).toHaveText('r = 2');
+  });
+
+  test('inputs that cannot be computed say so on their rows and in the status region, and are tried again once edited away and back', async ({ page, appUrl, shot }) => {
+    await holdEvaluation(page);
+    await openLab(page, appUrl);
+    const calc = workspace(page);
+    await commit(calc, 1, 'a=2');
+    await expect(status(calc)).toHaveText(ct('announceValue', { number: 1, result: 'a = 2' }));
+    await failNextSlice(page);
+    await field(calc, 2).fill('3+4');
+    // The whole job failed: every row with text says so, none is left pending or keeps an older result.
+    for (const number of [1, 2]) {
+      await expect(row(calc, number)).toHaveAttribute('data-state', 'failed');
+      await expect(result(calc, number)).toHaveText(words.resultFailed);
+      await expect(result(calc, number)).not.toHaveAttribute('aria-busy', 'true');
+    }
+    await expect(calc.locator('.Calc__rows')).not.toContainText('a = 2');
+    await expect(field(calc, 2)).toHaveAccessibleDescription(words.resultFailed);
+    await expect(status(calc)).toHaveText(words.resultFailed);
+    await shot('could-not-compute', calc.locator('.Calc__rows'));
+
+    await field(calc, 2).fill('3+5');
+    await expect(result(calc, 2)).toHaveText('= 8');
+    await field(calc, 2).fill('3+4');
+    await expect(result(calc, 2)).toHaveText('= 7');
+    await expect(result(calc, 1)).toHaveText('a = 2');
   });
 
   test('a pending error row keeps its height, with nothing of the older error shown', async ({ page, appUrl, shot }) => {

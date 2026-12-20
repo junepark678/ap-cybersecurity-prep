@@ -52,7 +52,7 @@
   .CalcRow__name { font-family: var(--font-code); }
   .CalcRow__value { font-family: var(--font-code); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
   .CalcRow--hidden .CalcRow__result, .CalcRow--pending .CalcRow__result { color: var(--calc-ink-soft); font-style: italic; }
-  .CalcRow--error .CalcRow__result { align-items: flex-start; flex-wrap: nowrap; color: var(--colour-danger); }
+  .CalcRow--error .CalcRow__result, .CalcRow--failed .CalcRow__result { align-items: flex-start; flex-wrap: nowrap; color: var(--colour-danger); }
   .CalcRow__warning { flex: none; width: 16px; height: 16px; margin-top: 3px; }
   .CalcRow__title { font-weight: var(--weight-bold); }
 

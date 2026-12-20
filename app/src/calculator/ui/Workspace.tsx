@@ -123,6 +123,13 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     if (autoFocus) requestFocusNow(target.id);
     // Once, on mount.
   }, []);
+
+  // Inputs shown that could not be computed are said once, when they fail (if a shown row has text to say it for);
+  // their rows say it until the inputs change.
+  useEffect(() => {
+    if (evaluation.failed && store.state.expressions.some(item => item.visible && item.text.trim())) announce(calculatorText.resultFailed);
+  }, [evaluation.failed]);
+
   function requestFocusNow(rowId: string) {
     const input = inputs.current.get(rowId);
     if (!input) return;
@@ -134,16 +141,20 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
   /**
    * Says a committed row's result and records it in the history: the row's text and visibility as they were at Enter,
    * with the answer to the inputs as they were then (`evaluation.commit`), never the result of text typed since.
-   * The row is named by where it is now, since it may have moved before the answer came; a row deleted since is named
-   * by its text.
+   * A row that still reads as it did is named by where it is now, since it may have moved before the answer came. A
+   * row deleted or edited since is named by its committed text, so the result is never said beside newer text; a
+   * definition's result names what it defines (`r = 2`, `Defines f(x)`), so it is said alone.
    */
   function settle(row: CalculatorExpression, outputs: Outputs) {
     const output = outputs.get(row.id);
     if (!output || !row.visible) return;
     const description = describeOutput(output, row.text);
     if (!description) return;
-    const number = store.state.expressions.findIndex(item => item.id === row.id) + 1;
-    announce(number ? ct('announceValue', { number, result: description }) : ct('announceValueOf', { text: row.text, result: description }));
+    const rows = store.state.expressions;
+    const index = rows.findIndex(item => item.id === row.id);
+    const definition = isDefined(output.result) || (output.kind === 'variable' && isValue(output.result));
+    announce(index >= 0 && rows[index]!.text === row.text ? ct('announceValue', { number: index + 1, result: description })
+      : definition ? description : ct('announceValueOf', { text: row.text, result: description }));
     if (isValue(output.result) || isDefined(output.result)) store.record(row.text, description);
   }
 
@@ -171,8 +182,11 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
       if (!next) announce(ct('announceLimit', { limit: LIMITS.maxRows }));
     }
     // The commit is of every row as it stands now, the one Enter added included. Its answer is the one said and
-    // recorded, even when the row is edited again before it is computed. Several Enters can wait at once.
-    evaluation.commit(store.state.expressions, store.state.angle, outputs => settle(row, outputs));
+    // recorded, even when the row is edited again before it is computed. Several Enters can wait at once. A blank or
+    // hidden row has nothing to say or record, so Enter there only moves on.
+    if (row.visible && row.text.trim()) {
+      evaluation.commit(store.state.expressions, store.state.angle, row.id, outputs => settle(row, outputs));
+    }
     if (!next) return;
     setTargetId(next);
     if (!keepFocus) requestFocus({ id: next, part: 'input' });
@@ -386,7 +400,7 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
 
     <ol class="Calc__rows" aria-label={calculatorText.expressions}>
       {expressions.map((expression, index) => <ExpressionRow key={expression.id} expression={expression} number={index + 1}
-        total={expressions.length} output={evaluation.outputs.get(expression.id)}
+        total={expressions.length} output={evaluation.outputs.get(expression.id)} failed={evaluation.failed}
         target={expression.id === target.id} idPrefix={idPrefix} handlers={handlers}
         inputRef={(rowId, element) => { if (element) inputs.current.set(rowId, element); else inputs.current.delete(rowId); }} />)}
     </ol>

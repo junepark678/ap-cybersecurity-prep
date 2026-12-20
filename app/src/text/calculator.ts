@@ -33,6 +33,8 @@ export const calculatorText = {
   selectProblemShort: 'Select',
   resultHidden: 'Hidden. Its result is not shown.',
   resultPending: 'Working…',
+  // The inputs shown could not be computed (an internal failure, not a problem in the expression). Also announced.
+  resultFailed: 'Could not compute this. Edit to try again.',
   resultDefinesFunction: 'Defines {name}({parameter})',
   resultVariable: '{name} = {value}',
   resultValue: '= {value}',
@@ -57,7 +59,8 @@ export const calculatorText = {
 
   // Announcements in the polite status region.
   announceValue: 'Expression {number}: {result}',
-  // A committed expression deleted before its result arrived is named by its text.
+  // A committed expression deleted or edited before its result arrived is named by its committed text. (A definition's
+  // result, such as `r = 2`, already names it and is said alone.)
   announceValueOf: '{text} {result}',
   announceAdded: 'Expression {number} added.',
   announceDeleted: 'Expression {number} deleted. Undo brings it back.',
