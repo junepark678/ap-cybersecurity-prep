@@ -80,7 +80,7 @@ function underTestProfile(data: LabData, changes: Json) {
   };
 }
 
-test('a paper item draws its stem placeholders and takes a done mark, with no calculator where the policy is off', async ({ page, appUrl, shot }) => {
+test('a paper item draws its stem through the formula renderer and takes a done mark, with no calculator where the policy is off', async ({ page, appUrl, shot }) => {
   await openLab(page, appUrl, 'form=fx-paper4');
   const ui = frame(page);
   await expect(ui.title).toHaveText(section('1'));
@@ -91,9 +91,10 @@ test('a paper item draws its stem placeholders and takes a done mark, with no ca
   await expect(pane).toHaveAttribute('data-kind', 'paper');
   await expect(pane.getByRole('math', { name: 'a squared plus b squared equals c squared' })).toBeVisible();
   await expect(pane.getByRole('math', { name: 'Quadratic formula' })).toBeVisible();
-  // The authored alt text names the table (R8), through the shared renderer's caption.
-  await expect(pane.getByRole('table', { name: 'A two-column state table' })).toContainText('ready');
-  await expect(pane.locator('.PlanDiagram')).toContainText(t('diagramEdge', { from: 'Client', to: 'Server' }));
+  // The authored alt text names the table's box (R8), and the diagram reads as ordered steps, through the #342 renderer.
+  await expect(pane.getByRole('region', { name: 'A two-column state table' }).getByRole('table')).toContainText('ready');
+  await expect(pane.getByRole('group', { name: 'Diagram: A request moves from client to server' }).getByRole('listitem'))
+    .toHaveText([/Client\s*Leads to step 2/, /Server\s*End of diagram/]);
   const done = pane.getByRole('checkbox', { name: text.paperDone });
   await expect(done).not.toBeChecked();
   await shot('frame-paper', 'viewport');

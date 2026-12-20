@@ -1,0 +1,471 @@
+import type { ComponentChildren } from 'preact';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { Checkbox, Dialog, Menu, Pill, Separator, TextButton, type MenuItem } from '../components';
+import { optionLetters } from '../content/subject';
+import type { Command, OptionId } from '../engine';
+import type { PlanCommand, PlanItemState, PlanSession, PlanState } from '../engine/plan-session';
+import { maxPlanStringLength, maxTypedResponseLength } from '../engine/validation';
+import { PlanBlocks } from '../render';
+import { versionedWithSeparateStops } from '../render/VersionedBlocks';
+import { paragraphs } from '../render/versioned-plan';
+import {
+  BreakScreen, DirectionsPanel, DirectionsScrim, EarlyEndDialog, ExamFrame, formatClock, partTitle, PartIntro, ToolPanel,
+  type FrameTool,
+} from '../screens/frame';
+import { UnscheduledBreakView } from '../screens/more';
+import { NavigatorPopover, ReviewCard, type GridCell } from '../screens/navigator';
+import { PlanAction, PlanAlert, PlanPage } from '../screens/plan';
+import { Choices, NumericResponse, PaperResponse, TypedResponse, type Question } from '../screens/question';
+import { t, text } from '../text/catalogue';
+import {
+  activePart, includedName, nextEnds, ownerOf, planBreak, planDirectionLines, planEarlyEnd, planFrameView, planIntroTime,
+  planNavigatorGrid, planReviewGrid, routed, sectionHeading, sittingSubject, type PlanPolicy, type PlanQuestion,
+} from './plan-frame';
+
+/** What the shell gives the sitting to draw its results with: the session, its state and the way to judge a criterion. */
+export interface PlanResultsView {
+  session: PlanSession;
+  state: PlanState;
+  onJudge: (id: string, criterion: string, value: 0 | 1 | null) => Promise<boolean>;
+}
+
+type Send = (command: PlanCommand) => Promise<boolean>;
+type ToolPolicy = { calculator?: PlanPolicy['tools']['calculator']; reference?: true };
+
+export interface PlanSittingProps {
+  session: PlanSession;
+  /** The form's name as Home lists it. */
+  title: string;
+  /** The results of a finished sitting. The shell supplies the results screen's. */
+  results?: (view: PlanResultsView) => ComponentChildren;
+  /** Back to Home. The attempt has already been left, or this window no longer owns it. */
+  onLeave: () => void;
+  onExport?: () => Promise<boolean>;
+  /** A note about how the attempt opened, such as calculator settings that were reset. */
+  notice?: string;
+  /**
+   * A stand-in drawn above the open prompt for the part's tool policy, for a harness whose calculator panel is
+   * developed separately (#347, #350). The frame's own policy tools are drawn either way.
+   */
+  tools?: (policy: ToolPolicy) => ComponentChildren;
+}
+
+const TICK_MS = 250;
+// The `data-plan-screen` values the browser tests read: fixed attribute values, not words shown.
+const SCREENS = { takeover: 'takeover', left: 'left', error: 'error', finished: 'finished', waiting: 'waiting' } as const;
+
+/** The session's state, redrawn on each change it publishes. */
+function useSessionState(session: PlanSession): PlanState {
+  const [state, setState] = useState(session.getState);
+  useLayoutEffect(() => {
+    const sync = () => setState(session.getState());
+    const unsubscribe = session.subscribe(sync);
+    sync();
+    return unsubscribe;
+  }, [session]);
+  return state;
+}
+
+/** The sitting's clock: a tick every 250 ms and on return to the page, and a clock flush as the page hides. */
+function useTicker(session: PlanSession) {
+  useEffect(() => {
+    const tick = () => { void session.dispatch({ type: 'tick' }); };
+    const flush = () => { void session.dispatch({ type: 'flush' }); };
+    const handle = window.setInterval(tick, TICK_MS);
+    window.addEventListener('pageshow', tick);
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', flush);
+    return () => {
+      window.clearInterval(handle);
+      window.removeEventListener('pageshow', tick);
+      window.removeEventListener('pagehide', flush);
+      document.removeEventListener('visibilitychange', flush);
+    };
+  }, [session]);
+}
+
+/**
+ * State that belongs to the screen it was set on: once the screen changes it reads as `initial` again, in the same
+ * render. An effect would close a panel or dialog only after paint, so a dialog opened on a new screen before then
+ * would be shut by the screen it was opened on.
+ */
+function useScreenState<T>(screen: string, initial: T): [T, (next: T | ((current: T) => T)) => void] {
+  const [held, setHeld] = useState<{ screen: string; value: T }>({ screen, value: initial });
+  const set = (next: T | ((current: T) => T)) => setHeld(current => {
+    const base = current.screen === screen ? current.value : initial;
+    return { screen, value: typeof next === 'function' ? (next as (current: T) => T)(base) : next };
+  });
+  return [held.screen === screen ? held.value : initial, set];
+}
+
+/** The text of a typed response: its paragraphs, one per line. */
+const typedText = (response: PlanItemState['response']) => response && typeof response === 'object'
+  ? response.paragraphs.map(paragraph => paragraph.runs.map(run => run.text).join('')).join('\n') : '';
+
+/** Typed text as a response document: a paragraph per line, with no marks. */
+const typedDoc = (value: string) => ({
+  v: 1 as const, paragraphs: value.split('\n').map(line => ({ indent: 0, runs: line ? [{ text: line, marks: [] }] : [] })),
+});
+
+/**
+ * A paste that would take a field past its limit is refused whole, before it lands, and the student is told; a paste
+ * that fits is left to the field.
+ */
+function guardPaste(event: ClipboardEvent, field: HTMLInputElement | HTMLTextAreaElement, limit: number, refuse: () => void) {
+  const pasted = event.clipboardData?.getData('text/plain') ?? '';
+  const inserted = field instanceof HTMLTextAreaElement ? pasted.replace(/\r\n?/g, '\n') : pasted.replace(/[\r\n]/g, '');
+  const selected = (field.selectionEnd ?? 0) - (field.selectionStart ?? 0);
+  if (field.value.length - selected + inserted.length > limit) {
+    event.preventDefault();
+    refuse();
+  }
+}
+
+/**
+ * A plan item's choices through the shared choice group (#341, ADR 0005 section 5): each option is v2 content drawn as
+ * MathML, and the group's own gesture rule (#447) means a drag, double click or triple click that selects text in a
+ * choice does not change the answer (R21). The answer the student last chose shows at once and is the one the
+ * next activation toggles, before the session has saved it; once every edit has settled the session's answer shows.
+ */
+function PlanChoices({ item, question, value, writable, send }: {
+  item: { id: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; send: Send;
+}) {
+  const letters = optionLetters(question.options?.length ?? 0) as OptionId[];
+  const saved = typeof value.response === 'string' ? value.response as OptionId : null;
+  // The latest choice not yet settled, and how many edits are outstanding.
+  const intended = useRef<{ value: OptionId | null; pending: number } | null>(null);
+  const [, redraw] = useState(0);
+  const selected = intended.current ? intended.current.value : saved;
+  const settle = () => {
+    const now = intended.current;
+    if (now && --now.pending === 0) intended.current = null;
+    redraw(count => count + 1);
+  };
+  const choose = (option: OptionId) => {
+    const current = intended.current ? intended.current.value : saved;
+    const next = current === option ? null : option;
+    intended.current = { value: next, pending: (intended.current?.pending ?? 0) + 1 };
+    redraw(count => count + 1);
+    void send({ type: 'respond', id: item.id, value: next }).finally(settle);
+  };
+  const eliminate = (option: OptionId, eliminated: boolean) => { void send({ type: 'eliminate', id: item.id, option, eliminated }); };
+  const shape = { number: question.number, options: {} } as unknown as Question;
+  return <Choices question={shape} exam={item.id} selected={selected} letters={letters} readOnly={!writable}
+    eliminated={value.eliminated as OptionId[]} onEliminate={eliminate} onChoose={choose}
+    optionContent={(option, scope) => versionedWithSeparateStops({ blocks: paragraphs([question.options![letters.indexOf(option)]]), scope })} />;
+}
+
+/**
+ * The response of a plan item through #341's response components: choices, numeric entry (where #372's component
+ * drops in), the paper done mark, and the typed response box. A field shows what was typed until its edit settles; an
+ * edit the session refuses puts back the saved response and says so.
+ */
+function PlanResponse({ item, question, value, writable, send, refuse }: {
+  item: { id: string; kind: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; send: Send; refuse: () => void;
+}) {
+  const [draft, setDraft] = useState<{ text: string }>();
+  const respond = (response: PlanItemState['response']) => send({ type: 'respond', id: item.id, value: response });
+  const edit = (typed: string, response: PlanItemState['response']) => {
+    const mine = { text: typed };
+    setDraft(mine);
+    // Only the latest edit returns the field to the session's response.
+    void respond(response).then(() => setDraft(current => current === mine ? undefined : current));
+  };
+  const { response } = value;
+  if (item.kind === 'choice') return <PlanChoices item={item} question={question} value={value} writable={writable} send={send} />;
+  if (item.kind === 'numeric') return <div class="PlanResponse" onPasteCapture={(event: ClipboardEvent) => {
+    if (event.target instanceof HTMLInputElement) guardPaste(event, event.target, maxPlanStringLength, refuse);
+  }}>
+    <NumericResponse id={`numeric-${item.id}`} number={question.number} value={draft?.text ?? (typeof response === 'string' ? response : '')}
+      readOnly={!writable} onInput={typed => edit(typed, typed)} />
+  </div>;
+  if (item.kind === 'paper') return <PaperResponse done={response === true} readOnly={!writable} onDone={done => { void respond(done); }} />;
+  return <TypedResponse id={`typed-${item.id}`} number={question.number} limit={maxTypedResponseLength} readOnly={!writable}
+    value={draft?.text ?? typedText(response)} onPaste={(event, field) => guardPaste(event, field, maxTypedResponseLength, refuse)}
+    onInput={typed => edit(typed, typedDoc(typed))} />;
+}
+
+/**
+ * The open prompt in the content band: the question bar (its number, and Mark for Review on the part's own prompts),
+ * the stem drawn by the v2 renderer and the response. An included prompt of an earlier part (ADR 0003 section 5) is
+ * named with its part and shown to read, with its answer fixed.
+ */
+function PlanItemPane({ session, state, policy, send, refuse }: {
+  session: PlanSession; state: PlanState; policy: PlanPolicy; send: Send; refuse: () => void;
+}) {
+  const entry = policy.current!;
+  const question = session.question(entry.id);
+  const subject = sittingSubject(session);
+  const { owner } = ownerOf(subject, entry);
+  if (!question) return null;
+  const value = state.items[entry.id];
+  const { writable } = entry;
+  const name = writable ? t('questionLabel', { number: question.number }) : includedName(owner, question.number);
+  const marked = value?.marked === true;
+  return <div class="QuestionColumn PlanColumn">
+    <section class="QuestionPane" aria-label={name} data-question={question.number} data-item={entry.id} data-kind={entry.kind}
+      data-readonly={writable ? undefined : ''}>
+      <div class="QuestionBar">
+        <span class="QuestionBar__number" aria-hidden="true">{question.number}</span>
+        {!writable ? <span class="QuestionBar__readOnly">{t('includedFrom', { section: partTitle(owner) })}</span> : owner.marks ? <span class="QuestionBar__mark">
+          <TextButton icon="bookmark" iconFilled={marked} pressed={marked}
+            onClick={() => { void send({ type: 'mark', id: entry.id, marked: !marked }); }}>{text.markForReview}</TextButton>
+        </span> : null}
+      </div>
+      <Separator placement="bar" />
+      <div class="QuestionPane__stem"><PlanBlocks blocks={question.stem} scope={['stem', entry.id].join('-')} /></div>
+      {value ? <PlanResponse key={entry.id} item={entry} question={question} value={value} writable={writable} send={send} refuse={refuse} /> : null}
+    </section>
+  </div>;
+}
+
+/** The part's directions as v2 content, so a formula in them is drawn as MathML (ADR 0005). */
+const directionsContent = (lines: readonly string[], scope: string) =>
+  <PlanBlocks blocks={paragraphs(lines)} scope={scope} variant="directions" class="Directions__blocks" />;
+
+/** A confirmation with an acknowledgment that enables its action: the unscheduled break and leaving (#86's pattern). */
+function Confirm({ title, before, acknowledge, confirm, onCancel, onConfirm }: {
+  title: string; before?: ComponentChildren; acknowledge: string; confirm: string; onCancel: () => void; onConfirm: () => void;
+}) {
+  const [checked, setChecked] = useState(false);
+  return <Dialog title={title} closeLabel={text.close} onClose={onCancel} actions={<>
+    <Pill variant="secondary" size="nav" onClick={onCancel}>{text.cancel}</Pill>
+    <Pill variant="primary" size="nav" disabled={!checked} onClick={onConfirm}>{confirm}</Pill>
+  </>}>
+    {before}
+    <Checkbox checked={checked} onChange={setChecked}>{acknowledge}</Checkbox>
+  </Dialog>;
+}
+
+type Panel = 'directions' | 'navigator' | 'more' | FrameTool['id'] | null;
+type Dialogs = 'pause' | 'leave' | 'end' | null;
+
+/**
+ * A plan sitting through the subject-aware exam frame (#435). Each part opens on its intro; its prompts and review card
+ * sit in the frame, with the part's tools, its directions, the navigator and the timer; breaks, the unscheduled break,
+ * loading and routing, a part that could not load, leaving, a takeover and the finished results each have their own
+ * screen. Every move is a command to #339's plan session, which decides it: the frame only draws the session's state.
+ */
+export function PlanSittingScreen({ session, title, results, onLeave, onExport, notice, tools }: PlanSittingProps) {
+  const state = useSessionState(session);
+  useTicker(session);
+  const owns = session.owns();
+  const policy = session.policy();
+  const { phase, left } = state;
+  const subject = sittingSubject(session);
+  const part = activePart(subject, state);
+  const [editRejected, setEditRejected] = useState(false);
+  const [exportStatus, setExportStatus] = useState<'idle' | 'waiting' | 'retry'>('idle');
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const pill = useRef<HTMLButtonElement | null>(null);
+  const returning = useRef(false);
+  const working = !left && owns && !state.error && (phase.kind === 'item' || phase.kind === 'review') && !!policy && !!part;
+  const screen = left ? 'left' : phase.kind === 'item' ? `item:${phase.id}` : phase.kind;
+  // A new screen starts with every panel and dialog closed.
+  const [panel, setPanel] = useScreenState<Panel>(screen, null);
+  const [dialog, setDialog] = useScreenState<Dialogs>(screen, null);
+  useEffect(() => {
+    if (panel !== 'more') return undefined;
+    const outside = (event: Event) => {
+      const target = event.target as Node | null;
+      if (target && (target instanceof Element && target.closest('.MoreMenu, .ExamFrame__tool--more'))) return;
+      setPanel(current => current === 'more' ? null : current);
+    };
+    document.addEventListener('pointerdown', outside, true);
+    document.addEventListener('focusin', outside, true);
+    return () => {
+      document.removeEventListener('pointerdown', outside, true);
+      document.removeEventListener('focusin', outside, true);
+    };
+  }, [panel]);
+
+  const send: Send = async command => {
+    let accepted = false;
+    const ok = await session.dispatch(command, () => { accepted = true; });
+    if (command.type === 'respond' || command.type === 'mark' || command.type === 'eliminate' || command.type === 'judge') {
+      setEditRejected(!accepted && session.owns());
+      return accepted;
+    }
+    return ok;
+  };
+  async function exportAttempt() {
+    setExportStatus('waiting');
+    setExportStatus(await onExport?.() ? 'idle' : 'retry');
+  }
+  const leave = () => { void session.dispatch({ type: 'leave' }); };
+  const exportAction = onExport ? <PlanAction disabled={exportStatus === 'waiting'} onClick={() => { void exportAttempt(); }}>
+    {exportStatus === 'retry' ? text.planExportRetry : text.exportAttempt}
+  </PlanAction> : null;
+  const alerts = <>
+    {notice ? <PlanAlert message={notice} /> : null}
+    {editRejected && owns && !left ? <PlanAlert message={text.planEditRejected} /> : null}
+    {state.saveFailed && owns && !left && !state.error ? <PlanAlert message={text.planSaveError}
+      onRetry={() => { void send({ type: 'retry' }); }} /> : null}
+    {exportStatus === 'retry' ? <PlanAlert message={text.planExportWaiting} /> : null}
+  </>;
+
+  if (!owns) return <PlanPage form={title} heading={title} screen={SCREENS.takeover} actions={<>
+    {exportAction}
+    <PlanAction primary onClick={onLeave}>{text.planHome}</PlanAction>
+  </>}>
+    <p class="PlanPage__text" role="alert">{text.planTakenOver}</p>
+    {alerts}
+  </PlanPage>;
+
+  // A finished attempt has nothing to resume: leaving it goes straight Home (below).
+  if (left && phase.kind !== 'finished') return <PlanPage form={title} heading={text.planLeftHeading} screen={SCREENS.left} actions={<>
+    <PlanAction primary onClick={() => { void session.dispatch({ type: 'reopen' }); }}>{t('planResume', { title })}</PlanAction>
+    {exportAction}
+    <PlanAction onClick={onLeave}>{text.planHome}</PlanAction>
+  </>}>
+    <p class="PlanPage__text">{text.planLeftLead}</p>
+    {alerts}
+  </PlanPage>;
+
+  if (state.error) return <PlanPage form={title} heading={sectionHeading(subject, state) ?? title} screen={SCREENS.error} actions={<>
+    <PlanAction primary onClick={() => { void send({ type: 'retry' }); }}>{text.planRetry}</PlanAction>
+    {exportAction}
+    <PlanAction onClick={leave}>{text.planMoreLeave}</PlanAction>
+  </>}>
+    <p class="PlanPage__text" role="alert">{state.saveFailed ? text.planSaveError : text.planLoadError}</p>
+    {alerts}
+  </PlanPage>;
+
+  if (phase.kind === 'loading' || phase.kind === 'routePending') {
+    const routing = phase.kind === 'routePending';
+    return <PlanPage form={title} heading={sectionHeading(subject, state) ?? title} screen={phase.kind} busy>
+      <p class="PlanPage__text" role="status">{routing ? text.planRouting : text.planLoadingPart}</p>
+      {state.saveFailed ? <p class="PlanPage__text" role="alert">{text.planSaveError}</p> : null}
+      {state.saveFailed ? <div class="PlanPage__actions"><PlanAction primary onClick={() => { void send({ type: 'retry' }); }}>{text.planRetry}</PlanAction></div> : null}
+    </PlanPage>;
+  }
+
+  if (phase.kind === 'finished') return <main class="Results PlanFinished" data-plan-screen={SCREENS.finished}>
+    <header class="Results__header">
+      <div class="Results__headerInner">
+        <div class="Results__titles">
+          <p class="Results__form">{title}</p>
+          <FocusedHeading text={text.planFinished} />
+          <p class="PlanFinished__lead">{text.planFinishedLead}</p>
+        </div>
+        <div class="Results__actions">
+          {exportAction}
+          <PlanAction primary onClick={() => { void session.dispatch({ type: 'leave' }).finally(onLeave); }}>{text.planHome}</PlanAction>
+        </div>
+      </div>
+    </header>
+    <div class="Results__body">
+      {results?.({ session, state, onJudge: (id, criterion, value) => send({ type: 'judge', id, criterion, value }) })}
+    </div>
+    {alerts}
+  </main>;
+
+  if (phase.kind === 'break') {
+    const remaining = session.remaining();
+    const model = planBreak(subject, state, remaining);
+    return <>
+      <BreakScreen model={model} onContinue={() => { void send({ type: model.ended ? 'continue' : 'skipBreak' }); }} />
+      {alerts}
+    </>;
+  }
+
+  if (!policy || !part) return <PlanPage form={title} heading={sectionHeading(subject, state) ?? title} screen={SCREENS.waiting} busy>
+    <p class="PlanPage__text" role="status">{text.planLoadingPart}</p>
+  </PlanPage>;
+
+  if (phase.kind === 'intro') return <>
+    <PartIntro title={partTitle(part)} time={planIntroTime(policy.minutes)} timed={policy.minutes !== null}
+      lead={routed(state) ? text.planLocalRouting : null} startDisabled={state.saveFailed}
+      directions={directionsContent(planDirectionLines(subject, part, policy.minutes !== null), `intro-${part.id}`)}
+      onStart={() => { void send({ type: 'begin' }); }} />
+    {alerts}
+  </>;
+
+  if (phase.kind === 'unscheduledBreak') return <>
+    <UnscheduledBreakView section={partTitle(part)} seconds={session.remaining()} formatClock={formatClock}
+      onResume={() => { void send({ type: 'continue' }); }} />
+    {alerts}
+  </>;
+
+  if (!working) return null;
+  const onReview = phase.kind === 'review';
+  const model = planFrameView(session, state, subject, part, policy);
+  const reviewGrid = planReviewGrid(subject, part, policy, state);
+  const earlyEnd = planEarlyEnd(session, state, part, policy);
+  const open = model.tools.find(tool => tool.id === panel) ?? null;
+  const go = (id: string) => { setPanel(null); void send({ type: 'go', id }); };
+  const onCommand = (command: Command) => {
+    switch (command.type) {
+      case 'back': setPanel(null); void send({ type: 'back' }); break;
+      case 'next':
+        setPanel(null);
+        if (nextEnds(policy, onReview)) setDialog('end');
+        else void send({ type: 'next' });
+        break;
+      case 'setTimerHidden': session.setTimerHidden(command.hidden); break;
+      case 'dismissFiveMinuteNotice': session.dismissFiveMinuteNotice(); break;
+    }
+  };
+  const toggle = (next: Exclude<Panel, null>) => setPanel(current => current === next ? null : next);
+  const focusMore = () => moreRef.current?.focus({ preventScroll: true });
+  const choose = (next: Dialogs) => () => { focusMore(); setPanel(null); setDialog(next); };
+  const untimed = policy.minutes === null;
+  const rows: MenuItem[] = [
+    { id: 'unscheduled-break', icon: 'break', label: text.moreUnscheduledBreak, onSelect: choose('pause') },
+    ...(onExport ? [{
+      id: 'export', icon: 'copy' as const, label: exportStatus === 'retry' ? text.planExportRetry : text.planMoreExport,
+      disabled: exportStatus === 'waiting', onSelect: () => { focusMore(); setPanel(null); void exportAttempt(); },
+    }] : []),
+    { id: 'leave', icon: 'exit', label: text.planMoreLeave, onSelect: choose('leave') },
+  ];
+  const overlay = panel === 'directions' ? <DirectionsScrim onPress={() => setPanel(null)} />
+    : dialog === 'end' && earlyEnd ? <EarlyEndDialog model={earlyEnd} onCancel={() => setDialog(null)}
+      onConfirm={() => { setDialog(null); void send({ type: 'finish', confirmed: true }); }} />
+    : dialog === 'pause' ? <Confirm title={untimed ? text.ubkTitleUntimed : text.ubkTitle} acknowledge={untimed ? text.ubkAcknowledgeUntimed : text.ubkAcknowledge}
+      confirm={text.ubkConfirm} before={<p>{text.ubkDevice}</p>} onCancel={() => { setDialog(null); focusMore(); }}
+      onConfirm={() => { setDialog(null); void send({ type: 'pause' }); }} />
+    : dialog === 'leave' ? <Confirm title={text.exitTitle} acknowledge={untimed ? text.exitAcknowledgeUntimed : text.exitAcknowledge}
+      confirm={text.planMoreLeave} before={<><p>{text.exitResume}</p><p>{untimed ? text.exitClockUntimed : text.exitClock}</p></>}
+      onCancel={() => { setDialog(null); focusMore(); }} onConfirm={() => { setDialog(null); leave(); }} />
+    : null;
+  const toolPolicy: ToolPolicy = {
+    calculator: policy.tools.calculator.mode === 'off' ? undefined : policy.tools.calculator,
+    reference: policy.tools.reference ? true : undefined,
+  };
+  return <>
+    <ExamFrame model={model} onCommand={onCommand}
+      controls={{
+        directionsOpen: panel === 'directions', onDirections: () => toggle('directions'),
+        toolOpen: open ? open.id : null, onTool: id => toggle(id),
+        navigatorOpen: panel === 'navigator', onNavigator: () => toggle('navigator'),
+        moreOpen: panel === 'more', onMore: () => toggle('more'), moreRef,
+        questionButton: button => {
+          pill.current = button;
+          if (button && returning.current) { returning.current = false; button.focus(); }
+        },
+        onEndSection: () => { if (earlyEnd) setDialog('end'); },
+      }}
+      directionsPanel={panel === 'directions' ? <DirectionsPanel section={part.id} title={model.title} exam={session.manifest.plan.form} blocks={[]}
+        content={directionsContent(planDirectionLines(subject, part, model.timer !== null), `panel-${part.id}`)} onClose={() => setPanel(null)} /> : null}
+      toolPanel={open ? <ToolPanel tool={open} section={model.title} onClose={() => setPanel(null)} /> : null}
+      navigatorPopover={panel === 'navigator' ? <NavigatorPopover model={planNavigatorGrid(subject, part, policy, state)} onClose={() => setPanel(null)}
+        onChoose={(cell: GridCell) => go(cell.id!)} onReview={reviewGrid ? () => { setPanel(null); void send({ type: 'review' }); } : undefined} /> : null}
+      moreMenu={panel === 'more' ? <div class="MoreMenu">
+        <Menu items={rows} label={text.moreMenu} onDismiss={() => { setPanel(null); focusMore(); }} autoFocus />
+      </div> : null}
+      modalOpen={dialog !== null} overlay={overlay}>
+      {tools && (toolPolicy.calculator || toolPolicy.reference) ? <div class="PlanTools">{tools(toolPolicy)}</div> : null}
+      {onReview && reviewGrid
+        ? <ReviewCard model={reviewGrid} onChoose={(_, cell) => { returning.current = true; go(cell.id!); }} />
+        : <PlanItemPane key={policy.current?.id} session={session} state={state} policy={policy} send={send} refuse={() => setEditRejected(true)} />}
+    </ExamFrame>
+    {alerts}
+  </>;
+}
+
+/** The finished page's heading, focused when it opens so the end of the sitting is announced. */
+function FocusedHeading({ text: words }: { text: string }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => { heading.current?.focus(); }, []);
+  return <h1 class="Results__title" ref={heading} tabIndex={-1}>{words}</h1>;
+}

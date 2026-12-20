@@ -173,6 +173,41 @@ describe('program, edition and form as separate choices (#341)', () => {
     expect(model.exams.map(exam => exam.name)).toEqual(model.exams.map(exam => exam.title));
   });
 
+  it('lists versioned forms after the legacy forms of their program, with their saved attempts to resume (#435)', () => {
+    const plans = [
+      { id: 'plan-a', title: 'Versioned A', program: 'cyber', edition: '1', sections: 4, attempts: [{ id: 'a2', number: 2 }, { id: 'a1', number: 1 }] },
+      { id: 'plan-b', title: 'Versioned B', program: 'cyber', edition: '1', number: 7, sections: 1, attempts: [] },
+      { id: 'plan-c', title: 'Versioned C', program: 'cyber', edition: '1', attempts: [{ id: 'c1', number: 1 }] },
+    ];
+    const model = homeModel({ exams: [fullEntry, miniEntry], entries: [], packages, now: FIXTURE_EPOCH, plans });
+    expect(model.programs).toHaveLength(1);
+    expect(model.programs[0].editions[0].exams.map(exam => exam.id)).toEqual(['fx-mini', 'fx-full', 'plan-a', 'plan-b', 'plan-c']);
+    const [a, b, c] = model.exams.slice(2);
+    expect([a, b, c].map(card => [card.title, card.name, card.questions, card.status, card.statusText])).toEqual([
+      ['Versioned A', 'Versioned A', 'Versioned form in 4 sections', 'inProgress', '2 attempts saved on this device'],
+      ['Practice Exam 7', 'Practice Exam 7', 'Versioned form in 1 section', 'notStarted', text.examNotStarted],
+      ['Versioned C', 'Versioned C', text.planCardKind, 'inProgress', '1 attempt saved on this device'],
+    ]);
+    expect(a.plan!.attempts).toEqual([{ id: 'a2', label: 'Resume Versioned A (2)' }, { id: 'a1', label: 'Resume Versioned A (1)' }]);
+    expect([a, b, c].every(card => card.finished.length === 0)).toBe(true);
+    expect(fullEntry.title).toBe(model.exams.find(exam => exam.id === 'fx-full')!.name);
+  });
+
+  it('puts a versioned form of a new program or edition last, named by its program and edition there (#435)', () => {
+    const plans = [
+      { id: 'plan-new', title: 'Form N', program: 'newer', edition: '2026', edition_title: 'Edition 2026', attempts: [] },
+      { id: 'plan-titled', title: 'Form T', program: 'titled', program_title: 'Titled Program', edition: '1', attempts: [] },
+      { id: 'plan-cyber-2', title: 'Form 2', program: 'cyber', edition: '2', attempts: [] },
+    ];
+    const model = homeModel({ exams: [fullEntry], entries: [], packages, now: FIXTURE_EPOCH, plans });
+    expect(model.programs.map(program => [program.id, program.title, program.editions.map(edition => [edition.id, edition.title, edition.exams.map(exam => exam.name)])]))
+      .toEqual([
+        ['cyber', text.programLegacy, [['1', 'Edition 1', ['Fixture exam, full']], ['2', 'Edition 2', ['Cybersecurity, Edition 2: Form 2']]]],
+        ['newer', 'newer', [['2026', 'Edition 2026', ['newer: Form N']]]],
+        ['titled', 'Titled Program', [['1', 'Edition 1', ['Titled Program: Form T']]]],
+      ]);
+  });
+
   it('resolves the selection: the one asked for, the program of a focused exam, else the first', () => {
     const { programs } = homeModel({ exams: [first, second], entries: [], packages, now: FIXTURE_EPOCH });
     expect(resolveSelection(programs, null)).toEqual({ program: 'cyber', edition: '1' });

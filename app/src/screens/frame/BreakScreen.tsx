@@ -40,12 +40,12 @@ export function BreakView({ model, onContinue, headingRef }: BreakViewProps & { 
       </div>
       <section class="BreakScreen__group">
         <h1 class="BreakScreen__heading" id={HEADING_ID} ref={headingRef} tabIndex={-1}>
-          <span class="BreakScreen__line">{text.breakHeadingFirst}</span>
+          <span class="BreakScreen__line">{model.over ?? text.breakHeadingFirst}</span>
           <span class="BreakScreen__line">{text.breakHeadingSecond}</span>
         </h1>
-        <p class="BreakScreen__note">{text.breakResumeNote}</p>
+        <p class="BreakScreen__note">{model.note ?? text.breakResumeNote}</p>
         <p class="BreakScreen__lead">{text.breakLeadIn}</p>
-        <ol class="BreakScreen__tips">{TIPS.map(tip => <li key={tip}>{tip}</li>)}</ol>
+        <ol class="BreakScreen__tips">{(model.tips ?? TIPS).map(tip => <li key={tip}>{tip}</li>)}</ol>
         <div class="BreakScreen__actions">
           <Pill variant={model.ended ? 'attention' : 'on-dark'} size={model.ended ? 'resume' : 'break'} onClick={onContinue}>
             {model.ended ? text.resumeTestingNow : text.skipBreak}

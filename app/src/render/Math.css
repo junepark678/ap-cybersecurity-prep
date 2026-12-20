@@ -34,6 +34,15 @@
   }
 
   /*
+   * Closing punctuation right after an inline formula stays on its line (#435): the two make one box that does not
+   * break. A formula wider than the line scrolls in its own box, which shrinks to leave the punctuation its room.
+   */
+  .Math__attach { display: inline-flex; align-items: baseline; max-width: 100%; vertical-align: baseline; white-space: nowrap; }
+  .Math__attach > .Math__inline { min-width: 0; }
+  .Math__attach > .Math__inline[data-wide] { align-self: center; }
+  .Math__attach > .Blocks__text { flex: none; }
+
+  /*
    * Display formulas: centred while they fit. `text-align` centres inline content but starts an overflowing line at
    * its start edge, so a wide formula scrolls from its first character instead of losing its left side.
    */

@@ -201,8 +201,8 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
     the plan lab's choices and the formula lab's labelled radios share this (`clickChoice` in
     `app/src/annotations/selection.ts`).
   - Known gaps, tracked in #447: a second press released outside the choice; very short drags and Shift-click
-    extensions; the live PlanSitting's native labels, until #435 or #447; and a `detail: 0` click blocked by a
-    stale pointer start.
+    extensions; and a `detail: 0` click blocked by a stale pointer start. The framed plan sitting (#435) draws its
+    choices through the shared `Choices` component, so it has the same handling.
 
 These rules live in `app/src/render/dom-contract.ts` (`data-apcy-atom`, `data-apcy-say`) and
 `app/src/render/highlights.tsx`.

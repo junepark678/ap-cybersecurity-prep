@@ -34,14 +34,26 @@ export function mathAtom(tex: string, display: boolean, alt?: string): MathAtom 
   return { node: parsed.node, display, speech: alt ?? speak(parsed.node), linear: linear(parsed.node) };
 }
 
+/**
+ * Closing punctuation that must not begin a line: what follows a formula directly, as in a sentence ending on one (#435). It is
+ * planned as a run of its own so the renderer can keep it on the formula's line.
+ */
+export const TRAILING_PUNCTUATION = /^[.,;:!?)\]}\u2019\u201d\u2026'"]+/;
+
 /** A content string as prose and formula runs. The first run of a structural unit starts a break. */
 function planString(text: string, cursor: Cursor): Run[] {
   const split = splitMath(text);
   // The loader refuses a string whose delimiters do not pair up; were one drawn anyway, it would read as plain text.
   if (!split.ok) return text ? [cursor.take('text', text, true)] : [];
-  return split.segments.map((segment, index) => segment.kind === 'text'
-    ? cursor.take('text', segment.text, index === 0)
-    : cursor.take('math', segment.source, index === 0, mathAtom(segment.tex, segment.display)));
+  return split.segments.flatMap((segment, index) => {
+    if (segment.kind !== 'text') return [cursor.take('math', segment.source, index === 0, mathAtom(segment.tex, segment.display))];
+    // Punctuation straight after an inline formula is its own run, which the renderer attaches to the formula.
+    const before = split.segments[index - 1];
+    const attached = before?.kind === 'math' && !before.display ? TRAILING_PUNCTUATION.exec(segment.text)?.[0] : undefined;
+    if (!attached) return [cursor.take('text', segment.text, index === 0)];
+    const rest = segment.text.slice(attached.length);
+    return [cursor.take('text', attached, false), ...(rest ? [cursor.take('text', rest, false)] : [])];
+  });
 }
 
 /** Plans one scope of v2 content: a stem, a choice, directions, an explanation or a rubric criterion. */

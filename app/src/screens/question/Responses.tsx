@@ -53,6 +53,35 @@ export function PaperResponse({ done, onDone, readOnly = false }: PaperResponseP
   </div>;
 }
 
+export interface TypedResponseProps {
+  /** Unique on the page: the field's id and the prefix of its hint's id. */
+  id: string;
+  number: number;
+  value: string;
+  /** The most UTF-16 units the response may hold, named in the hint. */
+  limit: number;
+  onInput: (value: string) => void;
+  /** A paste the host checks before it lands, so one that would pass the limit can be refused whole. */
+  onPaste?: (event: ClipboardEvent, field: HTMLTextAreaElement) => void;
+  /** An earlier part's prompt shown to read: the response shows and cannot change. */
+  readOnly?: boolean;
+}
+
+/**
+ * A typed plan item's response box (#435): plain text in paragraphs, one per line, kept as the student types it. The
+ * plan session (#339) holds the response and its limit; the hint names the limit.
+ */
+export function TypedResponse({ id, number, value, limit, onInput, onPaste, readOnly = false }: TypedResponseProps) {
+  const hint = `${id}--hint`;
+  return <div class="Response Response--typed Response--editor" data-kind={TYPED}>
+    <label class="Response__label" for={id}>{t('planTypedName', { number })}</label>
+    <textarea class="Response__field Response__area" id={id} spellcheck={false} aria-describedby={hint} value={value} readOnly={readOnly}
+      onPaste={onPaste ? event => onPaste(event, event.currentTarget as HTMLTextAreaElement) : undefined}
+      onInput={event => onInput((event.currentTarget as HTMLTextAreaElement).value)} />
+    <p class="Response__hint" id={hint}>{t('planResponseLimit', { limit: limit.toLocaleString('en-US') })}</p>
+  </div>;
+}
+
 export function TypedPending() {
   return <div class="Response Response--typed" data-kind={TYPED}>
     <p class="Response__hint">{text.typedPending}</p>

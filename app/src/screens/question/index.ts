@@ -3,4 +3,4 @@ export { QuestionScreen } from './QuestionScreen';
 export { QuestionPane, type QuestionPaneProps } from './QuestionPane';
 export { Choices, ChoiceGroup, type ChoiceBefore, type ChoicesProps, type ChoiceGroupProps } from './Choices';
 export { questionModel, resolveStimulus, setSpan, moveFocus, OPTION_IDS, type Question, type QuestionModel, type SetSpan, type StimulusView } from './model';
-export { NumericResponse, PaperResponse, TypedPending, type NumericResponseProps, type PaperResponseProps } from './Responses';
+export { NumericResponse, PaperResponse, TypedPending, TypedResponse, type NumericResponseProps, type PaperResponseProps, type TypedResponseProps } from './Responses';

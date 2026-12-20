@@ -684,10 +684,14 @@ v1 packages, the plan and resolved profile for v2. Its parts, tools, review grid
 breakdown come from that view, never from fixed Cybersecurity counts. A v2 item's display number comes from
 its loaded question asset, as authored; items are told apart by their semantic ids. A score provider refuses
 a result map that lacks an item on the path, and a profile scoring with no plan provider yet (`cyber-70-30`)
-is reported as unsupported rather than drawn as another method's counts. The plan sitting's questions (#339) do not draw
-through these components yet, so the development build's plan lab (`dist/gallery-plan.html`, never in a release)
-draws the v2 fixtures through the same frame, review grid, response placeholders and score providers, with
-review, movement and read-only access from #339's `modulePolicy`.
+is reported as unsupported rather than drawn as another method's counts. A plan sitting (#339) is sat through these
+components (#435): the frame, the navigator and review card, the tool panel and the response components, with review,
+movement by item id and read-only access from #339's `modulePolicy`. "Question N of M" counts the section's own items;
+a read-only included prompt is named by its own section ("Earlier prompt 1 from Section 3"). Its intro, break,
+unscheduled break, routing and loading, load error with Retry, leave and resume, and finished pages are drawn from the
+subject view, and its stems, choices and directions through the #342 renderer. The session keeps the timer's Hide state
+and the five-minute notice for the open section in memory only. The development build's plan lab
+(`dist/gallery-plan.html`, never in a release) still draws the v2 fixtures through the same components.
 
 A finished plan sitting shows its results through the same summary and score provider (#361). For
 `weighted-rubric`, a written question's rubric is the `scoring.criteria` of its answers record: its points must add up to
@@ -713,11 +717,15 @@ known false positive; plain comparisons against an id remain valid. The check ap
 Vitest leaves the flag undefined and development builds define it as false, retaining the full map for fixture plans
 and labs.
 
-To expose compiled plans in the browser shell, the catalogue script may register
-`APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,
-and `manifestHash`. Use the tuple identity for `id`, an app-relative directory under
-`exams/`, `plan_hash` for `hash`, and `manifest_hash` for `manifestHash`. The shell
-opens plans with their own start and resume controls. Each sitting has a v2 snapshot
+The build generates `exams/catalog.js` (`app/scripts/plan-catalogue.mjs`). Beside the legacy catalogue it registers
+`APCY_DATA.planCatalogue`, a list of entries with `id`, `title`, `directory`, `hash`,
+and `manifestHash`, and optionally `profile` and `sections`. Use the tuple identity for `id`, an app-relative directory under
+`exams/`, `plan_hash` for `hash`, and `manifest_hash` for `manifestHash`. A development build installs and lists the
+compiled fixture plans; a release lists only plans whose profile is release-allowlisted, reports each one it leaves
+out, and with no plan to list writes the legacy file byte for byte, with no `planCatalogue`. The app also drops an entry
+whose profile the build does not carry. Home lists each plan as a card after the legacy forms of its program and edition
+(a new program or edition goes last). Choose opens the plan's setup (timing, and whether a section may end early), and
+each saved attempt has its own Resume control on the card. Each sitting has a v2 snapshot
 under `apcy:v2:attempt:<id>` with its exact tuple identity and plan hash. A pending route's
 lock and responses are saved in that snapshot before the route keys load. The decision is
 saved there before opening branch questions. A pending route can finish from its immutable

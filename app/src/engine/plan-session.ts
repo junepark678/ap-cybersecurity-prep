@@ -5,6 +5,9 @@ import { isWritten, usableRubric } from './rubric';
 import { minute, remainingMs, seconds } from './time';
 import { fields, freeze, isBoundedPlanJson, maxPlanStringLength, record, validClock, validResponse } from './validation';
 
+/** ADR 0001 section 6 and DEC-24: the five-minute state begins when 300 whole seconds or fewer remain. */
+const WARNING_SECONDS = 300;
+
 export type PlanOptions = {
   timing: 'standard' | 'extended' | 'untimed';
   allowEarlyEnd: boolean;
@@ -450,6 +453,29 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     return accept();
   }
 
+  /**
+   * The section timer's view state (#435): whether the student hid the digits, and whether the five-minute notice was
+   * dismissed, for the part on the clock. These belong to this window's view of the sitting, like the legacy frame's
+   * open panels; they are not part of the attempt, so the v2 snapshot, its exports and imports (#340) are unchanged. A
+   * new part opens shown with its notice not yet dismissed.
+   */
+  let timerView = { module: null as string | null, hidden: false, dismissed: false };
+  function timerState() {
+    if (timerView.module !== state.active) timerView = { module: state.active, hidden: false, dismissed: false };
+    return timerView;
+  }
+
+  /** The timer the frame draws, or null where no part clock runs on screen: untimed, between parts, or left. */
+  function timer() {
+    const { phase, deadline, left, active } = state;
+    if (left || !active || deadline === null || (phase.kind !== 'item' && phase.kind !== 'review')) return null;
+    const remainingSeconds = seconds(remainingMs(deadline, state.now));
+    const view = timerState();
+    // ADR 0001 section 6 and DEC-24: from 5:00 the digits show in red and cannot be hidden.
+    const warning = remainingSeconds <= WARNING_SECONDS;
+    return { remainingSeconds, hidden: view.hidden && !warning, warning, noticeOpen: warning && !view.dismissed && remainingSeconds > 0 };
+  }
+
   // The criteria each finished item can be judged on, learnt from the answers that `results()` loads.
   const rubrics = new Map<string, Set<string>>();
 
@@ -575,6 +601,26 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
 
   return {
     id, title: plan.title, dispatch, owns: () => persistence?.owns() ?? true, ready: load(), getState: () => state, policy,
+    timer,
+    /** Hide or show the digits (DEC-23). Refused in the five-minute state, where the timer stays shown (DEC-24). */
+    setTimerHidden(hidden: boolean) {
+      const shown = timer();
+      if (!shown || shown.warning || typeof hidden !== 'boolean') return false;
+      timerState().hidden = hidden;
+      publish({ ...state });
+      return true;
+    },
+    /** Close the five-minute notice for this part (UI-TIMER-22); the red digits stay. */
+    dismissFiveMinuteNotice() {
+      if (!timer()?.noticeOpen) return false;
+      timerState().dismissed = true;
+      publish({ ...state });
+      return true;
+    },
+    /** A visited module's loaded questions, for drawing the open part and the earlier parts it includes. */
+    questions(module: string) {
+      return state.left ? undefined : prompts.get(module);
+    },
     async stateAfterEdits() {
       await Promise.all(pendingEdits);
       return state;

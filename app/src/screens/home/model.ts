@@ -1,5 +1,5 @@
 import { createEngine, type AttemptSnapshot, type PracticeOptions, type QuestionPackage, type SectionId } from '../../engine';
-import { catalogueTree, formIdentity, formTitle, qualifiedFormTitle } from '../../content/exam-catalogue';
+import { catalogueTree, editionTitle, formIdentity, formTitle, programTitle, qualifiedFormTitle } from '../../content/exam-catalogue';
 import type { CatalogueEntry } from '../../content/types';
 import { t, text } from '../../text/catalogue';
 
@@ -60,6 +60,27 @@ export interface ExamCard {
   statusText: string;
   /** Finished attempts of this exam, latest observation first, each opening Results. */
   finished: AttemptRow[];
+  /** A versioned form (#435): Choose opens its plan setup, and its saved attempts are listed on the card to resume. */
+  plan?: { attempts: PlanAttemptRow[] };
+}
+
+/** A saved attempt of a versioned form, named as its Resume control reads: "Resume {form} (2)". */
+export interface PlanAttemptRow { id: string; label: string }
+
+/**
+ * A versioned form as Home lists it (#435): its catalogue identity and names from the build-generated plan catalogue,
+ * and its saved attempts with their numbers in the plan store's creation order.
+ */
+export interface PlanFormInput {
+  id: string;
+  title: string;
+  program: string;
+  edition: string;
+  program_title?: string;
+  edition_title?: string;
+  number?: number;
+  sections?: number;
+  attempts: readonly { id: string; number: number }[];
 }
 
 /** One edition of a program and its forms in catalogue order (#341). */
@@ -87,6 +108,8 @@ export interface HomeInputs {
   failedExams?: ReadonlySet<string>;
   now: number;
   formatDate?: (epochMs: number) => string;
+  /** Versioned forms, listed after the legacy forms of their program and edition (#435). */
+  plans?: readonly PlanFormInput[];
 }
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
@@ -152,7 +175,7 @@ const latestFirst = (a: { lastObserved: number; id: string }, b: { lastObserved:
  * Everything home (S0) lists, from the binding's rows alone. It never opens an attempt, starts a clock or asks for
  * answers, and it shows no score (B3.1 history ruling).
  */
-export function homeModel({ exams, entries, packages, failedExams = new Set(), now, formatDate: format = formatDate }: HomeInputs): HomeModel {
+export function homeModel({ exams, entries, packages, failedExams = new Set(), now, formatDate: format = formatDate, plans = [] }: HomeInputs): HomeModel {
   const byId = new Map(exams.map(exam => [exam.id, exam]));
   const formOf = (examId: string | undefined) => {
     const entry = examId === undefined ? undefined : byId.get(examId);
@@ -196,11 +219,41 @@ export function homeModel({ exams, entries, packages, failedExams = new Set(), n
     return { ...base, status: 'notStarted', statusText: text.examNotStarted };
   });
   const card = new Map(cards.map(item => [item.id, item]));
-  const programs = catalogueTree(exams).map(program => ({
+  const programs: ProgramChoice[] = catalogueTree(exams).map(program => ({
     id: program.id, title: program.title,
     editions: program.editions.map(edition => ({ id: edition.id, title: edition.title, exams: edition.exams.map(exam => card.get(exam.id)!) }))
   }));
-  return { unfinished, exams: cards, programs, problems };
+  const planCards = plans.map(plan => planCard(plan, programs));
+  // A form's accessible name carries its program, and its edition where that program has several, once the plans make
+  // the catalogue hold more than one; a legacy card keeps the name its own catalogue gives it.
+  for (const plan of planCards) {
+    const program = programs.find(item => item.id === plan.program)!;
+    if (programs.length === 1 && program.editions.length === 1) continue;
+    plan.name = program.editions.length > 1
+      ? t('qualifiedFormEdition', { program: program.title, edition: program.editions.find(item => item.id === plan.edition)!.title, form: plan.title })
+      : t('qualifiedForm', { program: program.title, form: plan.title });
+  }
+  return { unfinished, exams: [...cards, ...planCards], programs, problems };
+}
+
+/** A versioned form's card, placed after the forms of its program and edition (a new program or edition goes last). */
+function planCard(plan: PlanFormInput, programs: ProgramChoice[]): ExamCard {
+  const count = plan.attempts.length;
+  const title = plan.number === undefined ? plan.title : t('practiceExamTitle', { number: plan.number });
+  const card: ExamCard = {
+    id: plan.id, title, name: title, program: plan.program, edition: plan.edition,
+    questions: plan.sections === undefined ? text.planCardKind : plan.sections === 1 ? text.planCardMetaOne : t('planCardMeta', { count: plan.sections }),
+    status: count ? 'inProgress' : 'notStarted',
+    statusText: !count ? text.examNotStarted : count === 1 ? text.planCardOne : t('planCardSome', { count }),
+    finished: [],
+    plan: { attempts: plan.attempts.map(attempt => ({ id: attempt.id, label: t('planResumeNumbered', { title: plan.title, number: attempt.number }) })) },
+  };
+  let program = programs.find(item => item.id === plan.program);
+  if (!program) programs.push(program = { id: plan.program, title: programTitle(plan), editions: [] });
+  let edition = program.editions.find(item => item.id === plan.edition);
+  if (!edition) program.editions.push(edition = { id: plan.edition, title: editionTitle(plan), exams: [] });
+  edition.exams.push(card);
+  return card;
 }
 
 /**

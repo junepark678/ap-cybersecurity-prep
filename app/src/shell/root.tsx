@@ -17,7 +17,7 @@ import { activeTools, ExamFrame, formatClock, frameModel, TIME_UP_MS, TimeUp, ti
 import { CalculatorStores, useCalculatorTool } from '../calculator/ui';
 import { HomeScreen, homeModel, resolveSelection, type HomeFocus, type HomeNotice, type HomeSelection, type ImportOutcome } from '../screens/home';
 import { InterimScreen } from '../screens/interim';
-import { PlanResults, ResultsScreen } from '../screens/results';
+import { ResultsScreen } from '../screens/results';
 import { SetupScreen } from '../screens/setup';
 import { ReadOnlyNotice } from '../screens/window';
 import { t, text } from '../text/catalogue';
@@ -29,7 +29,9 @@ import { lineReaderShown } from './reader';
 import { sittingShortcuts } from './sitting-keys';
 import { createWindowSession, type AttemptIdentity, type WindowSession } from './session';
 import { startTicker } from './ticker';
-import { PlanExams, readPlanCatalogue } from '../screens/plan';
+import { openablePlans, readPlanCatalogue } from '../content/plan-catalogue';
+import { EXAM_PROFILES } from '../content/generated/profiles';
+import { isPlanFile, usePlanHost, type PlanHost } from './plan-host';
 
 /** The context menu (ADR 0002 section 3): suppressed in a sitting except inside a response box (B3.5, docs/app/editor.md). */
 function useContextMenuPolicy() {
@@ -266,7 +268,7 @@ function useSessionVersion(session: WindowSession): number {
 const resumeReasons: Partial<Record<string, keyof typeof text>> = { readOnly: 'openReadOnly', sectionLocked: 'openLocked', wrongPhase: 'openChanged' };
 
 /** Home and Setup share the same deadline reconciliation, including while Setup stays open. */
-function useHistory(session: WindowSession) {
+function useHistory(session: WindowSession, plans?: PlanHost) {
   const version = useSessionVersion(session);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -274,15 +276,20 @@ function useHistory(session: WindowSession) {
     return () => clearInterval(handle);
   }, []);
   const entries = useMemo(() => session.attempts(), [session, version]);
+  const forms = plans?.forms;
   const model = useMemo(() => homeModel({
-    exams: session.exams, entries, packages: id => session.questions(id), failedExams: new Set(session.examErrors.keys()), now: Math.max(now, Date.now())
-  }), [session, entries, now]);
+    exams: session.exams, entries, packages: id => session.questions(id), failedExams: new Set(session.examErrors.keys()), now: Math.max(now, Date.now()),
+    plans: forms,
+  }), [session, entries, now, JSON.stringify(forms ?? [])]);
   return { version, entries, model };
 }
 
-/** Home (S0): the history from the storage binding, the exam cards, and every action home offers. */
-function Home({ session }: { session: WindowSession }) {
-  const { version, entries, model } = useHistory(session);
+/**
+ * Home (S0): the history from the storage binding, the exam cards, and every action home offers. Versioned forms (#435)
+ * are listed beside the legacy ones from the plan host, which opens their setup and sittings.
+ */
+function Home({ session, plans }: { session: WindowSession; plans?: PlanHost }) {
+  const { version, entries, model } = useHistory(session, plans);
   const byId = useMemo(() => new Map(entries.map(row => [row.id, row])), [entries]);
   const [loadingExam, setLoadingExam] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -301,10 +308,18 @@ function Home({ session }: { session: WindowSession }) {
     return resolveSelection(model.programs, session.homeSelection(), examId);
   });
   const select = (next: HomeSelection) => { session.selectHome(next); setSelection(next); };
+  // Back from a plan setup or sitting: list the form's program and edition and focus its Choose or Resume.
+  const planFocus = plans?.focus;
+  useEffect(() => {
+    if (!planFocus || planFocus.kind === 'heading') return;
+    const card = model.exams.find(exam => planFocus.kind === 'plan' ? exam.plan?.attempts.some(row => row.id === planFocus.id) : exam.id === planFocus.id);
+    if (card) select({ program: card.program, edition: card.edition });
+    setFocus(planFocus);
+  }, [planFocus]);
   const [notice, setNotice] = useState<HomeNotice | null>(() => focus?.kind === 'heading' && session.saves.hasConflictCopies()
     ? { tone: 'error', text: text.homeSaveConflicts } : null);
   const usage = useMemo(() => session.saves.usage(), [session, version]);
-  const examErrors = Object.fromEntries([...session.examErrors].map(([id, detail]) => [id, t('examLoadFailed', { detail })]));
+  const examErrors = { ...Object.fromEntries([...session.examErrors].map(([id, detail]) => [id, t('examLoadFailed', { detail })])), ...plans?.errors };
   /** The exam build Home showed for a row, so Resume and Results open that record and no other. */
   const identity = (id: string): AttemptIdentity | undefined => {
     const row = byId.get(id);
@@ -357,15 +372,17 @@ function Home({ session }: { session: WindowSession }) {
   async function importFile(file: File): Promise<ImportOutcome> {
     let json: string;
     try { json = await file.text(); } catch { return { kind: 'error', message: text.importUnreadableFile }; }
+    // A version 2 file is a versioned form's attempt (#340): the plan store imports it.
+    if (plans && isPlanFile(json)) return plans.importFile(file);
     return session.importAttempt(json);
   }
 
   return <HomeScreen model={model} storageAvailable={session.storageAvailable}
     saveFailed={session.saveStatus() === 'failed'}
     budgetWarning={!!usage && (usage.overBudget || usage.largeAttempts.length > 0)}
-    notice={notice} loadingExam={loadingExam} examErrors={examErrors} busy={busy} focus={focus}
+    notice={notice} loadingExam={loadingExam ?? plans?.loading ?? null} examErrors={examErrors} busy={busy || !!plans?.loading} focus={focus}
     selection={selection} onSelect={select}
-    onChoose={choose} onResume={resume} onResults={results}
+    onChoose={choose} onResume={resume} onResults={results} onChoosePlan={plans?.choose} onResumePlan={plans?.resume}
     records={byId} onDelete={id => session.deleteAttempt(byId.get(id)!.identity)}
     onImport={importFile} onRetrySave={retrySave} />;
 }
@@ -409,7 +426,7 @@ function Results({ session, questions }: { session: WindowSession; questions: Qu
  * The phase-to-screen switch (ADR 0001 section 2). Home and Setup are #90's; Results is #95's; every other phase of an
  * open attempt is the sitting's, which draws the frame or a stand-in for it.
  */
-function Screens({ session, openPlans }: { session: WindowSession; openPlans?: () => void }) {
+function Screens({ session, plans }: { session: WindowSession; plans?: PlanHost }) {
   useSessionVersion(session);
   const phase = useEngineState(state => state.phase);
   const examId = useEngineState(state => state.attempt?.examId ?? null);
@@ -417,12 +434,7 @@ function Screens({ session, openPlans }: { session: WindowSession; openPlans?: (
   const readOnly = useEngineState(state => state.readOnly);
   const dispatch = useDispatch();
   const questions = examId === null ? undefined : session.questions(examId);
-  if (phase.kind === 'home') return <>
-    <Home session={session} />
-    {openPlans && <nav class="PlanSitting" aria-label={text.planHeading}>
-      <button type="button" onClick={openPlans}>{text.planHeading}</button>
-    </nav>}
-  </>;
+  if (phase.kind === 'home') return <Home session={session} plans={plans} />;
   if (phase.kind === 'setup') return <Setup session={session} examId={phase.examId} />;
   if (phase.kind === 'results' && questions && session.resultsAnswers()) return <Results session={session} questions={questions} />;
   if (questions) {
@@ -437,33 +449,35 @@ function Screens({ session, openPlans }: { session: WindowSession; openPlans?: (
 }
 
 /** One window's session for the page's whole life: the engine, the storage binding and the 250 ms ticker. */
-function Window({ exams, openPlans }: { exams: CatalogueEntry[]; openPlans?: () => void }) {
+function Window({ exams, plans }: { exams: CatalogueEntry[]; plans?: PlanHost }) {
   const [session] = useState(() => createWindowSession(exams));
   useEffect(() => {
     const stop = startTicker(session.engine, window, commitResponseInput);
     void session.prepare();
     return () => { stop(); session.dispose(); };
   }, [session]);
-  return <EngineContext.Provider value={session.engine}><Screens session={session} openPlans={openPlans} /></EngineContext.Provider>;
+  return <EngineContext.Provider value={session.engine}><Screens session={session} plans={plans} /></EngineContext.Provider>;
 }
 
 /**
  * The page root. A catalogue that cannot be used ends in a sentence on screen; otherwise the window opens on home,
- * and nothing reopens until the student chooses Resume (DEC-29).
+ * and nothing reopens until the student chooses Resume (DEC-29). Versioned forms from the build's plan catalogue
+ * (#435) are listed on the same Home; their setup and sitting take the window while open, over the legacy window,
+ * which keeps its own state beneath. A window with plans but no legacy catalogue lists the plans alone.
  */
 export function Root({ catalogue, planCatalogue }: { catalogue: unknown; planCatalogue?: unknown }) {
-  const entries = useMemo(() => readPlanCatalogue(planCatalogue), [planCatalogue]);
-  const [planOpen, setPlanOpen] = useState(false);
+  const entries = useMemo(() => openablePlans(readPlanCatalogue(planCatalogue), EXAM_PROFILES), [planCatalogue]);
   const reading = useMemo(() => catalogue === undefined ? null : readCatalogue(catalogue), [catalogue]);
-  if (!entries.length) return reading?.ok ? <Window exams={reading.exams} /> : <App catalogue={catalogue} />;
-  const showPlans = planOpen || catalogue === undefined;
+  const exams = reading?.ok ? reading.exams : catalogue === undefined && entries.length ? [] : null;
+  if (!exams) return <App catalogue={catalogue} />;
+  if (!entries.length) return <Window exams={exams} />;
+  return <PlanWindow exams={exams} entries={entries} />;
+}
+
+function PlanWindow({ exams, entries }: { exams: CatalogueEntry[]; entries: Parameters<typeof usePlanHost>[0] }) {
+  const plans = usePlanHost(entries);
   return <>
-    <div hidden={showPlans}>
-      {reading?.ok ? <Window exams={reading.exams} openPlans={entries.length ? () => setPlanOpen(true) : undefined} /> :
-        <App catalogue={catalogue} />}
-    </div>
-    {entries.length > 0 && <div hidden={!showPlans}>
-      <PlanExams entries={entries} results={view => <PlanResults {...view} />} onHome={reading?.ok ? () => setPlanOpen(false) : undefined} />
-    </div>}
+    <div hidden={!!plans.screen}><Window exams={exams} plans={plans} /></div>
+    {plans.screen}
   </>;
 }

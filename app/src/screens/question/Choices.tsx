@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useRef, useState } from 'preact/hooks';
 import {
   annotationScope, annotationsFor, choiceGesture, clickChoice, pressChoice, type AnnotationStore, type ChoiceGesture,
@@ -5,6 +6,7 @@ import {
 import { Icon } from '../../components';
 import type { OptionId } from '../../engine';
 import { CONTROLS_ATTRIBUTE, START_ATTRIBUTE, blocksWithSeparateStops } from '../../render';
+import type { HighlightStop } from '../../render/plan';
 import { t, text } from '../../text/catalogue';
 import { blocksOf, isChooseKey, moveFocus, OPTION_IDS, scopeId, type Question } from './model';
 
@@ -27,6 +29,11 @@ export interface ChoicesProps {
   letters?: readonly OptionId[];
   /** An earlier part's prompt shown to read (#341, ADR 0003 section 5): the choices show the answer and take none. */
   readOnly?: boolean;
+  /**
+   * Draws one choice's content and returns its highlight stops, in place of the legacy renderer over
+   * `question.options`: a plan item's choices are v2 content with formulas (#435, ADR 0005).
+   */
+  optionContent?: (option: OptionId, scope: string) => { content: ComponentChildren; stops: HighlightStop[] };
 }
 
 /** What a click on a choice can change: the answer, and whether that choice is struck (DEC-35). */
@@ -70,7 +77,7 @@ function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; stru
  * then its text. Keep the buttons after the radio group in the DOM so Tab reaches the selected answer first
  * even when it is B, C or D. The grid aligns each control with its choice regardless of how many lines it wraps.
  */
-export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, readOnly, stop, focusChoice, onFocusChoice, onLeave, choiceRef, gesture }: ChoiceGroupProps) {
+export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, readOnly, stop, focusChoice, onFocusChoice, onLeave, choiceRef, gesture, optionContent }: ChoiceGroupProps) {
   const onKeyDown = (index: number, option: OptionId) => (event: KeyboardEvent) => {
     // A nested scrolling table owns its own navigation keys.
     if (event.target !== event.currentTarget) return;
@@ -95,7 +102,7 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
   };
   const rows = letters.map(option => {
     const scope = scopeId(question.number, `option-${option}`);
-    const { content, stops } = blocksWithSeparateStops({
+    const { content, stops } = optionContent ? optionContent(option, scope) : blocksWithSeparateStops({
       blocks: blocksOf(question.options[option]), scope, exam,
       annotations: annotationsFor(annotations, annotationScope.choice(question.number, option), editing),
     });
