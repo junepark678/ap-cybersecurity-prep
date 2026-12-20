@@ -36,7 +36,8 @@ def main() -> None:
     plan_parser = subparsers.add_parser(
         "compile-plan", help="validate and compile a schema-v2 exam plan"
     )
-    plan_parser.add_argument("args", nargs=argparse.REMAINDER)
+    plan_parser.add_argument("plan_dir", type=Path)
+    plan_parser.add_argument("-o", "--output", type=Path, required=True)
     pdf = subparsers.add_parser("render", help="typeset and check an exam or the study collection")
     pdf.add_argument("target", type=Path, metavar="EXAM_DIR|study")
     pdf.add_argument("-o", "--output", type=Path)
@@ -104,7 +105,9 @@ def main() -> None:
             compile_args.append("--check")
         raise SystemExit(assemble_main(compile_args))
     if arguments.command == "compile-plan":
-        raise SystemExit(compile_plan_main(arguments.args))
+        raise SystemExit(
+            compile_plan_main([str(arguments.plan_dir), "-o", str(arguments.output)])
+        )
     if arguments.command == "hash":
         raise SystemExit(hash_main(arguments.args))
     if arguments.command == "validate":
