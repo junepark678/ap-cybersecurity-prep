@@ -1,13 +1,20 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
-import type { createPlanSession, PlanCommand, PlanItemState } from '../../engine/plan-session';
+import type { PlanCommand, PlanItemState, PlanSession as Session, PlanState } from '../../engine/plan-session';
 import type { VersionedQuestions } from '../../content/generated/versioned-questions';
 import { isAnswered, maxPlanStringLength, maxTypedResponseLength } from '../../engine/validation';
 import { formatClock } from '../../engine/time';
 import { text, t } from '../../text/catalogue';
 import './plan.css';
 
-export type PlanSession = ReturnType<typeof createPlanSession>;
+export type PlanSession = Session;
+
+/** What the shell gives the sitting to draw its results with: the session, its state and the way to judge a criterion. */
+export interface PlanResultsView {
+  session: Session;
+  state: PlanState;
+  onJudge: (id: string, criterion: string, value: 0 | 1 | null) => Promise<boolean>;
+}
 type Policy = NonNullable<ReturnType<PlanSession['policy']>>;
 type Send = (command: PlanCommand) => Promise<boolean>;
 
@@ -94,8 +101,10 @@ function Prompt({ item, value, writable, send, rejectEdit }: {
   </section>;
 }
 
-export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
+export function PlanSitting({ session, tools, results, notice, onExport, onLeave }: {
   session: PlanSession;
+  /** The results of a finished sitting. The shell supplies them: one screen does not import another. */
+  results?: (view: PlanResultsView) => ComponentChildren;
   onLeave: () => void;
   onExport?: () => Promise<boolean>;
   notice?: string;
@@ -146,7 +155,7 @@ export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
   const send: Send = async command => {
     let accepted = false;
     const ok = await session.dispatch(command, () => { accepted = true; });
-    if (command.type === 'respond' || command.type === 'mark' || command.type === 'eliminate') {
+    if (command.type === 'respond' || command.type === 'mark' || command.type === 'eliminate' || command.type === 'judge') {
       setEditRejected(!accepted && session.owns());
       return accepted;
     }
@@ -161,7 +170,7 @@ export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
   const working = phase.kind === 'item' || phase.kind === 'review';
   const waiting = phase.kind === 'loading' || phase.kind === 'routePending';
   const announcement = !left && !working ? title : '';
-  return <main class="PlanSitting">
+  return <main class={phase.kind === 'finished' && !left ? 'PlanSitting PlanSitting--results' : 'PlanSitting'}>
     <h1 tabIndex={-1} ref={heading}>{title}</h1>
     <p class="SittingScreen__announcer" role="status">{announcement}</p>
     {!left && remaining !== null && <p role="timer" aria-label={text.timeRemaining}>
@@ -211,6 +220,7 @@ export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
           </nav>
           {confirm && <p id="plan-finish-notice" role="status">{text.planFinishNotice}</p>}
         </>}
+        {phase.kind === 'finished' && results?.({ session, state, onJudge: (id, criterion, value) => send({ type: 'judge', id, criterion, value }) })}
         {phase.kind === 'unscheduledBreak' && <button type="button" onClick={() => send({ type: 'continue' })}>{text.breakResume}</button>}
         {phase.kind === 'break' && <button type="button" onClick={() => send({ type: remaining === 0 ? 'continue' : 'skipBreak' })}>
           {remaining === 0 ? text.resumeTestingNow : text.skipBreak}

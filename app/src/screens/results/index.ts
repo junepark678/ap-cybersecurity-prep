@@ -8,3 +8,5 @@ export {
   type PlanItemResult, type PlanScoreInput, type ScoreBreakdown
 } from './breakdown';
 export { NoScale, Summary } from './Summary';
+export { PlanResults } from './PlanResults';
+export { planResultsModel, type FrqView, type PlanResultsData, type PlanResultsModel } from './plan-results';

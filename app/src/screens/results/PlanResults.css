@@ -1,0 +1,24 @@
+@layer screens {
+  /* Results of a finished sitting (#361): the shared summary, then self-marking of each written question. */
+  .PlanResults { margin-block: 1rem; }
+  .PlanResults__panel { margin-block-start: 1rem; }
+  .PlanResults :is(.Summary__cards, .Summary__tables) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+  .PlanResults .Tabs { flex-wrap: wrap; max-inline-size: 100%; }
+  .PlanMarking__progress { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.5rem; margin-block-end: .75rem; }
+  .PlanMarking__progress h3, .PlanMarking__progress p { margin: 0; }
+  .PlanMark { display: grid; gap: 1rem; margin-block-start: 1rem; }
+  .PlanMark__subject { margin: 0; font-weight: 600; }
+  .PlanMark__block { min-inline-size: 0; }
+  .PlanMark__block h4 { margin: 0 0 .25rem; }
+  .PlanMark__written { white-space: pre-wrap; }
+  .PlanMark__criteria { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+  .PlanMark__criterion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;
+    padding: .75rem; border: 1px solid currentColor; border-radius: .25rem; }
+  .PlanMark__criterion[data-judgment="earned"] { border-inline-start-width: .35rem; }
+  .PlanMark__rule { display: grid; gap: .125rem; flex: 1 1 18rem; min-inline-size: 0; margin: 0; }
+  .PlanMark__number { font-weight: 700; }
+  .PlanMark__points { font-size: .875rem; }
+  .PlanMark__subtotal { margin: .5rem 0 0; font-weight: 600; }
+  .PlanMark__count { margin-inline-start: .5rem; }
+  .PlanMark__worked [hidden] { display: none; }
+}

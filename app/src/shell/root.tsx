@@ -16,7 +16,7 @@ import { Completion, type CompletionProps } from '../screens/completion';
 import { ExamFrame, formatClock, frameModel, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { HomeScreen, homeModel, resolveSelection, type HomeFocus, type HomeNotice, type HomeSelection, type ImportOutcome } from '../screens/home';
 import { InterimScreen } from '../screens/interim';
-import { ResultsScreen } from '../screens/results';
+import { PlanResults, ResultsScreen } from '../screens/results';
 import { SetupScreen } from '../screens/setup';
 import { ReadOnlyNotice } from '../screens/window';
 import { t, text } from '../text/catalogue';
@@ -450,7 +450,7 @@ export function Root({ catalogue, planCatalogue }: { catalogue: unknown; planCat
         <App catalogue={catalogue} />}
     </div>
     {entries.length > 0 && <div hidden={!showPlans}>
-      <PlanExams entries={entries} onHome={reading?.ok ? () => setPlanOpen(false) : undefined} />
+      <PlanExams entries={entries} results={view => <PlanResults {...view} />} onHome={reading?.ok ? () => setPlanOpen(false) : undefined} />
     </div>}
   </>;
 }

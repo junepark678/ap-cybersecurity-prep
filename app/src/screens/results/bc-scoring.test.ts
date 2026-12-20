@@ -1,0 +1,349 @@
+import { describe, expect, it } from 'vitest';
+import { EXAM_PROFILES } from '../../content/generated/profiles';
+import { readRepoJson } from '../../content/test-support';
+import type { OpenVersionedExam } from '../../engine/plan';
+import { createPlanSession, type PlanOptions } from '../../engine/plan-session';
+import { fitsPlanSnapshot, inspectPlanSnapshot, planIdentity } from '../../engine/plan-snapshot';
+import { createPlanAttempts, parsePlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
+import { local } from '../../testing/local-storage';
+import { t, text } from '../../text/catalogue';
+import { planBreakdown, type ScoreBreakdown } from './breakdown';
+import { planResultsModel } from './plan-results';
+
+// Six independently scored written questions and 42 keyed ones (#361), over the synthetic fx-bc-score form.
+// Its 16 criteria are worth 19 points: a-q01 1+1+2, a-q02 1+1, b-q01 1+1+1, b-q02 2+1, b-q03 1+1+1+1, b-q04 1+2.
+const FORM = 'fx-bc-score';
+// The authored plan carries each item's prompt beside its summary, so its modules also serve as the question assets.
+const plan = readRepoJson(`exams/fixtures/${FORM}/plan.json`) as OpenVersionedExam['manifest']['plan'] & { modules: { items: never[] }[] };
+const keys = (module: string) => readRepoJson(`exams/fixtures/${FORM}/keys/${module}.json`) as Record<string, { key?: string }>;
+const options: PlanOptions = { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'runs' };
+const snapshotValidation = { inspect: inspectPlanSnapshot, fits: fitsPlanSnapshot };
+const clock = { now: () => 1000 };
+const MCQ = ['mcq-a', 'mcq-b'];
+const item = (suffix: string) => `${FORM}-${suffix}`;
+const A = item('frq-a-q01'), B = item('frq-a-q02'), C = item('frq-b-q01'), D = item('frq-b-q02'), E = item('frq-b-q03'), F = item('frq-b-q04');
+const WRITTEN = [A, B, C, D, E, F];
+const POINTS: Record<string, Record<string, number>> = {
+  [A]: { 'point-a': 1, 'point-b': 1, 'point-c': 2 }, [B]: { 'point-a': 1, 'point-b': 1 },
+  [C]: { 'point-a': 1, 'point-b': 1, 'point-c': 1 }, [D]: { 'point-a': 2, 'point-b': 1 },
+  [E]: { 'point-a': 1, 'point-b': 1, 'point-c': 1, 'point-d': 1 }, [F]: { 'point-a': 1, 'point-b': 2 },
+};
+
+function exam(): OpenVersionedExam {
+  return {
+    manifest: { plan, plan_hash: 'bc-score-hash', profile: EXAM_PROFILES['calculus-bc/1'] } as unknown as OpenVersionedExam['manifest'],
+    questions: async module => ({ items: plan.modules.find(entry => entry.id === module)!.items }) as never,
+    answers: async module => ({ items: readRepoJson(`exams/fixtures/${FORM}/keys/${module}.json`) }) as never,
+    routeKeys: async () => { throw new Error('This form has no route'); },
+  };
+}
+
+type Store = ReturnType<typeof createPlanAttempts>;
+const header = (open: OpenVersionedExam, id: string) => ({ id, examId: planIdentity(open), examHash: open.manifest.plan_hash, options });
+const start = (open: OpenVersionedExam, store: Store, id = 'first') =>
+  createPlanSession({ exam: open, id, options, clock, persistence: store.start(open, header(open, id)) });
+async function restore(open: OpenVersionedExam, store: Store, id = 'first') {
+  const persistence = await store.open(open, id);
+  return createPlanSession({ exam: open, id, options: persistence.options, clock, persistence });
+}
+
+/** Sit all four parts. `answer` gives a letter for a keyed item (its key, or something else); null leaves it blank. */
+async function sit(session: ReturnType<typeof start>, answer: (id: string, key: string) => string | null) {
+  expect(await session.ready).toBe(true);
+  for (const module of plan.modules) {
+    expect(await session.dispatch({ type: 'begin' })).toBe(true);
+    for (const { id, kind } of module.items) {
+      if (kind === 'choice') {
+        const given = answer(id, keys(module.id)[id].key!);
+        if (given) expect(await session.dispatch({ type: 'respond', id, value: given })).toBe(true);
+        expect(await session.dispatch({ type: 'next' })).toBe(true);
+      } else {
+        expect(await session.dispatch({ type: 'respond', id, value: true })).toBe(true);
+        await session.dispatch({ type: 'next' });
+      }
+    }
+    expect(await session.dispatch({ type: 'review' }) || session.getState().phase.kind === 'review').toBe(true);
+    expect(await session.dispatch({ type: 'finish', confirmed: true })).toBe(true);
+    if (session.getState().phase.kind === 'break') expect(await session.dispatch({ type: 'skipBreak' })).toBe(true);
+  }
+  expect(session.getState().phase.kind).toBe('finished');
+}
+const everyKey = (_id: string, key: string) => key;
+const nothing = () => null;
+
+async function load(session: ReturnType<typeof start>) {
+  const [answers, questions] = await Promise.all([session.results(), session.reviewQuestions()]);
+  return { answers: new Map(answers!), questions: new Map(questions!) };
+}
+async function modelOf(session: ReturnType<typeof start>) {
+  const { visited, routes, items, decisions } = session.getState();
+  const model = planResultsModel({ manifest: session.manifest, ...(await load(session)), visited, routes, items, decisions });
+  return { model, breakdown: planBreakdown(model.input) };
+}
+const card = (breakdown: ScoreBreakdown, id: string) => breakdown.cards.find(entry => entry.id === id)!;
+const table = (breakdown: ScoreBreakdown, id: string) => breakdown.tables.find(entry => entry.id === id)!;
+const rowText = (breakdown: ScoreBreakdown, id: string, row: string) => table(breakdown, id).rows.find(entry => entry.id === row)!.shown;
+const judge = (session: ReturnType<typeof start>, id: string, criterion: string, value: 0 | 1 | null) =>
+  session.dispatch({ type: 'judge', id, criterion, value });
+async function judgeAll(session: ReturnType<typeof start>, earned: (id: string, criterion: string) => 0 | 1) {
+  for (const id of WRITTEN) for (const criterion of Object.keys(POINTS[id])) expect(await judge(session, id, criterion, earned(id, criterion))).toBe(true);
+}
+
+describe('six rubrics and the practice composite, checked by hand', () => {
+  it('all zero: nothing answered, every criterion judged not earned', async () => {
+    const session = start(exam(), createPlanAttempts(snapshotValidation, local()));
+    await sit(session, nothing);
+    await load(session);
+    await judgeAll(session, () => 0);
+    const { model, breakdown } = await modelOf(session);
+    expect(model.frqs).toHaveLength(6);
+    expect(card(breakdown, 'keyed').figure.text).toBe('0/42 correct');
+    expect(card(breakdown, 'rubric').figure).toMatchObject({ name: 'rubric-points', text: '0/19 points' });
+    expect(card(breakdown, 'composite').figure).toMatchObject({ name: 'composite', pending: false, text: '0.0%' });
+    expect(WRITTEN.map(id => rowText(breakdown, 'frq', id))).toEqual(['0/4', '0/2', '0/3', '0/3', '0/4', '0/3']);
+    expect(table(breakdown, 'frq').totalShown).toBeUndefined();
+    expect(table(breakdown, 'frq').total).toEqual({ correct: 0, total: 19 });
+  });
+
+  it('all correct: every key and every criterion earned', async () => {
+    const session = start(exam(), createPlanAttempts(snapshotValidation, local()));
+    await sit(session, everyKey);
+    await load(session);
+    await judgeAll(session, () => 1);
+    const { breakdown } = await modelOf(session);
+    expect(card(breakdown, 'keyed').figure.text).toBe('42/42 correct');
+    expect(card(breakdown, 'rubric').figure.text).toBe('19/19 points');
+    expect(card(breakdown, 'composite').figure.text).toBe('100.0%');
+    expect(WRITTEN.map(id => rowText(breakdown, 'frq', id))).toEqual(['4/4', '2/2', '3/3', '3/3', '4/4', '3/3']);
+    expect(card(breakdown, 'composite').notes.map(note => note.text)).toContain(text.summaryEstimate);
+  });
+
+  it('partial: 21 of 42 right and 12 of 19 points is 56.6%, withheld until the last criterion is judged', async () => {
+    const session = start(exam(), createPlanAttempts(snapshotValidation, local()));
+    // The first 21 questions of the first part are right and the other 21 are left blank.
+    await sit(session, (id, key) => id.includes('mcq-a') && Number(id.slice(-2)) <= 21 ? key : null);
+    await load(session);
+    // Earned: a 1+1 of 4, a 1 of 2, c 3 of 3, d 2 of 3, e 2 of 4, f 2 of 3, which is 12 of 19.
+    const earned: Record<string, string[]> = {
+      [A]: ['point-a', 'point-b'], [B]: ['point-a'], [C]: ['point-a', 'point-b', 'point-c'], [D]: ['point-a'],
+      [E]: ['point-a', 'point-b'], [F]: ['point-b'],
+    };
+    // Judge everything but the last criterion of the last question.
+    for (const id of WRITTEN) for (const criterion of Object.keys(POINTS[id])) {
+      if (id === F && criterion === 'point-b') continue;
+      expect(await judge(session, id, criterion, earned[id].includes(criterion) ? 1 : 0)).toBe(true);
+    }
+    let { breakdown } = await modelOf(session);
+    expect(card(breakdown, 'keyed').figure.text).toBe('21/42 correct');
+    expect(card(breakdown, 'rubric').figure).toMatchObject({ name: 'rubric-scored', pending: true, text: '15/16 criteria scored' });
+    // The composite and the total are withheld, but each question that is fully judged shows its own points.
+    expect(card(breakdown, 'composite').figure).toMatchObject({ name: 'composite-withheld', pending: true });
+    expect(JSON.stringify(breakdown)).not.toContain('"name":"composite"');
+    expect([A, B, C, D, E].map(id => rowText(breakdown, 'frq', id))).toEqual(['2/4', '1/2', '3/3', '2/3', '2/4']);
+    expect(rowText(breakdown, 'frq', F)).toBe('1/2 judged');
+    expect(table(breakdown, 'frq').totalShown).toBe('15/16 judged');
+    // By subject, the five fully judged questions that name one show 10/16; the last, which names none, is still judging.
+    expect(rowText(breakdown, 'frq-subjects', 'synthetic')).toBe('10/16');
+    expect(rowText(breakdown, 'frq-subjects', '')).toBe('1/2 judged');
+    expect(await judge(session, F, 'point-b', 1)).toBe(true);
+    ({ breakdown } = await modelOf(session));
+    expect(rowText(breakdown, 'frq', F)).toBe('2/3');
+    expect(card(breakdown, 'rubric').figure.text).toBe('12/19 points');
+    // 50 × 21/42 + 50 × 12/19 = 25 + 31.578… = 56.578…
+    expect(card(breakdown, 'composite').figure).toMatchObject({ name: 'composite', text: '56.6%' });
+  });
+
+  it('rounds the displayed composite after a decision changes: 12 → 11 points moves 56.6% to 53.9%', async () => {
+    const open = exam();
+    const store = createPlanAttempts(snapshotValidation, local());
+    const session = start(open, store);
+    await sit(session, (id, key) => id.includes('mcq-a') && Number(id.slice(-2)) <= 21 ? key : null);
+    await load(session);
+    const earned = new Set([`${A}/point-a`, `${A}/point-b`, `${B}/point-a`, `${C}/point-a`, `${C}/point-b`, `${C}/point-c`, `${D}/point-a`,
+      `${E}/point-a`, `${E}/point-b`, `${F}/point-b`]);
+    await judgeAll(session, (id, criterion) => earned.has(`${id}/${criterion}`) ? 1 : 0);
+    expect(card((await modelOf(session)).breakdown, 'composite').figure.text).toBe('56.6%');
+    // Restore the attempt, then change one decision: F point-b was 2 points, so 10/19 gives 25 + 26.315… = 51.3.
+    const restored = await restore(open, store);
+    await load(restored);
+    expect(restored.getState().decisions).toEqual(session.getState().decisions);
+    expect(card((await modelOf(restored)).breakdown, 'composite').figure.text).toBe('56.6%');
+    expect(await judge(restored, F, 'point-b', 0)).toBe(true);
+    expect(card((await modelOf(restored)).breakdown, 'composite').figure.text).toBe('51.3%');
+    expect(await judge(restored, F, 'point-a', 1)).toBe(true);
+    // 11/19: 25 + 28.947… = 53.947…
+    expect(card((await modelOf(restored)).breakdown, 'composite').figure.text).toBe('53.9%');
+    // Clearing a judgment makes it unjudged again, not zero, and withholds the totals.
+    expect(await judge(restored, F, 'point-a', null)).toBe(true);
+    const cleared = (await modelOf(restored)).breakdown;
+    expect(card(cleared, 'composite').figure.name).toBe('composite-withheld');
+    expect(restored.getState().decisions[F]).toEqual({ 'point-b': 0 });
+  });
+
+  it('weighs a criterion by its own points: a 2-point criterion earns both of them or none', async () => {
+    const session = start(exam(), createPlanAttempts(snapshotValidation, local()));
+    await sit(session, everyKey);
+    await load(session);
+    await judgeAll(session, (id, criterion) => POINTS[id][criterion] === 2 ? 0 : 1);
+    // The three 2-point criteria are the ones left out: 19 − 6 = 13 points. 50 + 50 × 13/19 = 84.210…
+    const { breakdown } = await modelOf(session);
+    expect(card(breakdown, 'rubric').figure.text).toBe('13/19 points');
+    expect(card(breakdown, 'composite').figure.text).toBe('84.2%');
+  });
+
+  it('gives feedback by subject, with a written question that names none in its own row', async () => {
+    const session = start(exam(), createPlanAttempts(snapshotValidation, local()));
+    await sit(session, everyKey);
+    await load(session);
+    await judgeAll(session, () => 1);
+    const { breakdown } = await modelOf(session);
+    expect(table(breakdown, 'frq-subjects').rows.map(row => [row.label, row.shown])).toEqual([
+      ['synthetic', '16/16'], [text.summaryUnclassified, '3/3']]);
+    expect(table(breakdown, 'frq-subjects').rows.map(row => row.figure ?? `frq-subject-${row.id}`)).toEqual(['frq-subject-synthetic', 'frq-subjects-unclassified']);
+  });
+});
+
+describe('judgments are part of the attempt', () => {
+  it('refuses a judgment the sitting cannot take, and a criterion the rubric does not have', async () => {
+    const open = exam();
+    const session = start(open, createPlanAttempts(snapshotValidation, local()));
+    expect(await session.ready).toBe(true);
+    expect(await judge(session, A, 'point-a', 1)).toBe(false);
+    await sit(session, nothing);
+    // Nothing is known about the rubrics until results are read.
+    expect(await judge(session, A, 'point-a', 1)).toBe(false);
+    await load(session);
+    expect(await judge(session, A, 'point-z', 1)).toBe(false);
+    expect(await judge(session, item('mcq-a-q01'), 'point-a', 1)).toBe(false);
+    expect(await judge(session, 'nobody-q01', 'point-a', 1)).toBe(false);
+    expect(await judge(session, A, 'point-a', 2 as never)).toBe(false);
+    expect(await session.dispatch({ type: 'judge', id: A, criterion: 'point-a', value: undefined as never })).toBe(false);
+    expect(session.getState().decisions).toEqual({});
+    expect(await judge(session, A, 'point-a', 1)).toBe(true);
+    expect(session.getState().decisions).toEqual({ [A]: { 'point-a': 1 } });
+  });
+
+  it('survives leaving and reopening, and a restored attempt starts from exactly what was saved', async () => {
+    const open = exam();
+    const source = local();
+    const store = createPlanAttempts(snapshotValidation, source);
+    const session = start(open, store);
+    await sit(session, everyKey);
+    await load(session);
+    await judge(session, A, 'point-a', 1);
+    await judge(session, A, 'point-c', 0);
+    expect(await session.dispatch({ type: 'leave' })).toBe(true);
+    const before = session.getState().decisions;
+    const restored = await restore(open, createPlanAttempts(snapshotValidation, source));
+    expect(await restored.ready).toBe(true);
+    expect(restored.getState().left).toBe(true);
+    expect(await restored.dispatch({ type: 'reopen' })).toBe(true);
+    expect(restored.getState().phase.kind).toBe('finished');
+    expect(restored.getState().decisions).toEqual(before);
+    expect(restored.getState().decisions).toEqual({ [A]: { 'point-a': 1, 'point-c': 0 } });
+    await load(restored);
+    expect(await judge(restored, A, 'point-b', 1)).toBe(true);
+    const again = await restore(open, createPlanAttempts(snapshotValidation, source));
+    expect(again.getState().decisions[A]).toEqual({ 'point-a': 1, 'point-c': 0, 'point-b': 1 });
+  });
+
+  it('travels through export and import, and a changed decision after import is saved to the imported attempt only', async () => {
+    const open = exam();
+    const source = local();
+    const store = createPlanAttempts(snapshotValidation, source);
+    const session = start(open, store, 'original');
+    await sit(session, everyKey);
+    await load(session);
+    await judgeAll(session, () => 1);
+    const exported = store.export(open, 'original');
+    expect(parsePlanFile(exported).state.decisions[F]).toEqual({ 'point-a': 1, 'point-b': 1 });
+
+    const elsewhere = createPlanAttempts(snapshotValidation, local());
+    const file = parsePlanFile(exported);
+    await elsewhere.import(open, file);
+    expect(elsewhere.export(open, 'original')).toBe(exported);
+    const imported = await restore(open, elsewhere, 'original');
+    await imported.dispatch({ type: 'tick' });
+    await load(imported);
+    expect(imported.getState().decisions).toEqual(session.getState().decisions);
+    expect(card((await modelOf(imported)).breakdown, 'composite').figure.text).toBe('100.0%');
+    expect(await judge(imported, F, 'point-b', 0)).toBe(true);
+    expect(card((await modelOf(imported)).breakdown, 'composite').figure.text).toBe('94.7%');
+    expect(parsePlanFile(elsewhere.export(open, 'original')).state.decisions[F]).toEqual({ 'point-a': 1, 'point-b': 0 });
+    // The attempt it came from is untouched.
+    expect(parsePlanFile(store.export(open, 'original')).state.decisions[F]).toEqual({ 'point-a': 1, 'point-b': 1 });
+  });
+
+  it('never leaks across attempts of the same form', async () => {
+    const open = exam();
+    const store = createPlanAttempts(snapshotValidation, local());
+    const first = start(open, store, 'one');
+    const second = start(open, store, 'two');
+    await sit(first, everyKey);
+    await sit(second, nothing);
+    await load(first);
+    await load(second);
+    await judgeAll(first, () => 1);
+    expect(second.getState().decisions).toEqual({});
+    expect(parsePlanFile(store.export(open, 'two')).state.decisions).toEqual({});
+    await judge(second, C, 'point-b', 0);
+    expect(first.getState().decisions[C]).toEqual({ 'point-a': 1, 'point-b': 1, 'point-c': 1 });
+    expect((await restore(open, store, 'one')).getState().decisions[C]).toEqual({ 'point-a': 1, 'point-b': 1, 'point-c': 1 });
+    expect((await restore(open, store, 'two')).getState().decisions).toEqual({ [C]: { 'point-b': 0 } });
+  });
+
+  it('reads a sitting saved before judgments existed as nothing judged, and refuses judgments that cannot belong', async () => {
+    const open = exam();
+    const store = createPlanAttempts(snapshotValidation, local());
+    const session = start(open, store);
+    await sit(session, nothing);
+    const good = parsePlanFile(store.export(open, 'first'));
+    const check = (change: (file: ReturnType<typeof parsePlanFile>) => void) => {
+      const file = structuredClone(good);
+      change(file);
+      return () => inspectPlanSnapshot(open, file);
+    };
+    expect(check(file => { delete (file.state as { decisions?: unknown }).decisions; })().snapshot.state.decisions).toEqual({});
+    expect(check(file => { file.state.decisions = { [A]: { 'point-a': 1 } }; })().snapshot.state.decisions).toEqual({ [A]: { 'point-a': 1 } });
+    for (const bad of [
+      { [item('mcq-a-q01')]: { 'point-a': 1 } }, { nobody: { 'point-a': 1 } }, { [A]: {} }, { [A]: { 'point-a': 2 } },
+      { [A]: { 'Point A': 1 } }, { [A]: 1 }, [] as never,
+    ]) expect(check(file => { file.state.decisions = bad as never; })).toThrow('Invalid attempt file');
+    expect(check(file => { (file.state as { decisions?: unknown }).decisions = null; })).toThrow('Invalid attempt file');
+    // A judgment belongs to a finished sitting.
+    const unfinished = start(open, createPlanAttempts(snapshotValidation, local()), 'early');
+    await unfinished.ready;
+    const early = parsePlanFile(serializePlanAttempt({ ...good, id: 'early', state: { ...unfinished.getState(), decisions: { [A]: { 'point-a': 1 } } } as never }));
+    expect(() => inspectPlanSnapshot(open, early)).toThrow('Invalid attempt file');
+  });
+
+  it('refuses results that contradict the answers: a judgment on a criterion the rubric lacks, or a keyed item with no key', async () => {
+    const open = exam();
+    const session = start(open, createPlanAttempts(snapshotValidation, local()));
+    await sit(session, everyKey);
+    const data = { manifest: session.manifest, ...(await load(session)), visited: session.getState().visited,
+      routes: session.getState().routes, items: session.getState().items };
+    expect(() => planResultsModel({ ...data, decisions: { [A]: { 'point-z': 1 } } })).toThrow(/names a criterion/);
+    expect(() => planResultsModel({ ...data, decisions: { [item('mcq-a-q01')]: { 'point-a': 1 } } })).toThrow(/names a criterion/);
+    const answers = new Map(data.answers);
+    answers.set('mcq-a', { items: {} });
+    expect(() => planResultsModel({ ...data, answers, decisions: {} })).toThrow(/No key/);
+  });
+
+  it('names a question with no usable rubric rather than counting it as zero', async () => {
+    const session = start(exam(), createPlanAttempts(snapshotValidation, local()));
+    await sit(session, everyKey);
+    const data = { manifest: session.manifest, ...(await load(session)), visited: session.getState().visited,
+      routes: session.getState().routes, items: session.getState().items, decisions: {} };
+    const answers = new Map(data.answers);
+    const frqB = structuredClone(answers.get('frq-b')!);
+    frqB.items[F].scoring!.points = 99;
+    answers.set('frq-b', frqB);
+    const model = planResultsModel({ ...data, answers });
+    expect(model.frqs.find(frq => frq.item.id === F)!.criteria).toBeNull();
+    const breakdown = planBreakdown(model.input);
+    expect(rowText(breakdown, 'frq', F)).toBe(text.summaryNoRubricShort);
+    expect(card(breakdown, 'composite').figure.name).toBe('composite-withheld');
+    expect(card(breakdown, 'rubric').notes.map(note => note.text)).toContain(t('summaryRubricMissingOne'));
+  });
+});
