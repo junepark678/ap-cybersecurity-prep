@@ -213,6 +213,37 @@ describe('trigonometry and inverse trigonometry', () => {
       }
     });
 
+    it.each(['sin', 'cos', 'tan'])('radians: %s boundary is 2^20 quarter turns of pi/2 exactly: answers just below it, rejects at it', name => {
+      const boundary = 2 ** 20 * (Math.PI / 2); // exact: 2^19 * Math.PI
+      const below = boundary - 2 ** -32; // the double just under it
+      expect(boundary - below).toBeGreaterThan(0);
+      expect(isValue(evaluateExpression(`${name}(1048576*pi/2-0.00001)`, 'radians')), `${name} at 1048576*pi/2-0.00001`).toBe(true);
+      expect(isValue(evaluateExpression(`${name}(${below})`, 'radians')), `${name}(${below})`).toBe(true);
+      expect(isValue(evaluateExpression(`${name}(-${below})`, 'radians')), `${name}(-${below})`).toBe(true);
+      for (const argument of ['1048576*pi/2', String(boundary), `-${boundary}`]) {
+        const text = `${name}(${argument})`;
+        expectFailure(evaluateExpression(text, 'radians'), 'illConditioned', { start: name.length + 1, end: text.length - 1 });
+      }
+    });
+
+    it.each(['sin', 'cos', 'tan'])('degrees: %s boundary is 94,371,840 exactly: answers just below it, rejects at it', name => {
+      const below = DEGREES - 2 ** -26; // the double just under it
+      expect(isValue(evaluateExpression(`${name}(${below})`, 'degrees')), `${name}(${below})`).toBe(true);
+      expect(isValue(evaluateExpression(`${name}(-${below})`, 'degrees')), `${name}(-${below})`).toBe(true);
+      expectFailure(evaluateExpression(`${name}(${DEGREES})`, 'degrees'), 'illConditioned', { start: name.length + 1, end: name.length + 1 + String(DEGREES).length });
+    });
+
+    it('the ill-conditioned message names fixed limits in both modes, with no locale formatting', () => {
+      expect(evaluateExpression('sin(1e10)', 'radians')).toMatchObject({
+        code: 'illConditioned',
+        message: 'sin of an angle this large is ill-conditioned: use an angle below 1,647,099 radians.',
+      });
+      expect(evaluateExpression('cos(1e10)', 'degrees')).toMatchObject({
+        code: 'illConditioned',
+        message: 'cos of an angle this large is ill-conditioned: use an angle below 94,371,840 degrees.',
+      });
+    });
+
     it('radians: tan one multiple past the old cutoff is no longer a finite number, and just inside it is a pole or a value', () => {
       expectFailure(evaluateExpression('tan(1048577*pi/2)'), 'illConditioned', { start: 4, end: 16 });
       expectFailure(evaluateExpression('tan(1048575*pi/2)'), 'invalidDomain', { start: 0, end: 17 }); // 2^20 - 1: inside, an odd multiple

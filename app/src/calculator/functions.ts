@@ -103,8 +103,11 @@ function tanDegrees(degrees: number): number {
 const HALF_PI_HIGH = 1.57079632673412561417e+00;
 const HALF_PI_LOW = 6.07710050650619224932e-11;
 const RELIABLE_QUARTER_TURNS = 2 ** 20;
-const RELIABLE_RADIANS = RELIABLE_QUARTER_TURNS * HALF_PI_HIGH; // about 1.647 million
+const RELIABLE_RADIANS = RELIABLE_QUARTER_TURNS * (Math.PI / 2); // 2^19 * Math.PI, exact: about 1,647,099.33
 const RELIABLE_DEGREES = RELIABLE_QUARTER_TURNS * 90; // the same angle, 94,371,840 degrees
+// Fixed display strings for the two limits above: no Intl or toLocaleString on an evaluation path (its cold start is slow).
+const RELIABLE_RADIANS_TEXT = '1,647,099';
+const RELIABLE_DEGREES_TEXT = '94,371,840';
 
 /**
  * Where the angle of sin, cos and tan stops being trustworthy, the same angle in both modes: 2^20 quarter
@@ -121,7 +124,7 @@ const RELIABLE_DEGREES = RELIABLE_QUARTER_TURNS * 90; // the same angle, 94,371,
 function reliableAngle(x: number, angle: Angle, name: string): void {
   if (Math.abs(x) < (angle === 'degrees' ? RELIABLE_DEGREES : RELIABLE_RADIANS)) return;
   const unit = angle === 'degrees' ? 'degrees' : 'radians';
-  const limit = (angle === 'degrees' ? RELIABLE_DEGREES : Math.floor(RELIABLE_RADIANS)).toLocaleString('en-US');
+  const limit = angle === 'degrees' ? RELIABLE_DEGREES_TEXT : RELIABLE_RADIANS_TEXT;
   throw new MathFailure('illConditioned', `${name} of an angle this large is ill-conditioned: use an angle below ${limit} ${unit}.`, 0);
 }
 
