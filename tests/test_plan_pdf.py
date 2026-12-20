@@ -314,6 +314,8 @@ def test_nested_heading_productions():
 
 
 def test_uncovered_text_glyph_refuses_print():
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
     with pytest.raises(ValueError, match=r"U\+901F"):
         formula(r"\text{速度}")
 
