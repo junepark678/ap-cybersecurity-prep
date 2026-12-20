@@ -14,54 +14,63 @@ stimulus: null
 stem:
   - type: paragraph
     text: >-
-      Cinderbay Kilns keeps a box of 12 spare kiln stilts on an open shelf in its barrel store.
-      Each stilt costs $6 to replace. During firing, each kiln load rests on stilts and is worth about $900.
-      A guide leads a visitor tour past the shelf every Friday and stays with the group. On two
-      open studio days a year, about 60 visitors a day walk through the store with no staff
-      present.
+      Cinderbay Kilns keeps 12 spare kiln stilts on an open shelf in its barrel store. Each costs
+      $6 to replace. A kiln load fired on stilts is worth about $900. A guide stays with the weekly
+      tour past the shelf. On two open studio days a year, about 60 visitors a day pass it with no
+      staff present.
   - type: paragraph
     text: >-
-      The risk register rates the likelihood of theft by visitors as low when they can reach an
-      item without staff present on fewer than four days a year. It rates harm as low when
-      replacing everything that could be taken costs less than $100. An entry is low risk when
-      both ratings are low. Which entry should staff record for the stilts?
+      The risk register rates theft likelihood low when visitors can reach an item without staff
+      on fewer than four days a year, and harm low when replacing what could be taken costs under
+      $100. Each entry also gets an overall risk: high, moderate or low. Which entry should staff
+      record for the stilts?
 options:
   A:
     - type: paragraph
-      text: "Likelihood high, since tours pass the shelf weekly. Harm low, since replacing the box costs $72."
+      text: "Likelihood low, harm low, overall risk moderate"
   B:
     - type: paragraph
-      text: "Likelihood low, since visitors are alone there two days a year. Harm high, since a kiln load is worth about $900."
+      text: "Likelihood low, harm high, overall risk moderate"
   C:
     - type: paragraph
-      text: "Likelihood low, since visitors are alone there two days a year. Harm low, since replacing the box costs $72."
+      text: "Likelihood low, harm low, overall risk low"
   D:
     - type: paragraph
-      text: "Likelihood high, since about 120 visitors a year reach it alone. Harm high, since a kiln load is worth about $900."
+      text: "Likelihood high, harm low, overall risk low"
 key: C
 option_order: free
 judgment: false
 runner_up: null
 option_evidence:
-  A: "The weekly tours have a guide present, so they do not count toward unsupervised days."
-  B: "The rule measures harm by the cost of replacing what could be taken, not the value of a kiln load."
-  C: "Visitors are unsupervised on two days, fewer than four, and the 12 stilts cost $72, under $100."
-  D: "The rule counts days, not visitors, and harm depends on the stilts' replacement cost."
+  A: >-
+    The two ratings are right, but moderate risk fits an item that gives a route to other resources.
+    Stilts give no such route, and an unlikely theft of a low-value item is low risk.
+  B: >-
+    Harm is set by the cost of replacing what could be taken, 12 × $6 = $72, not by the value of a
+    kiln load.
+  C: >-
+    Visitors are alone with the shelf on two days, fewer than four, and the stilts cost $72, under
+    $100. An unlikely theft of low-value items is low risk.
+  D: >-
+    Likelihood counts days without staff, not guided tours or the 120 visitors a year. The two
+    open studio days are fewer than four, so likelihood is low.
 misconception_tags:
-  - supervised-visits-counted
+  - low-ratings-raised-to-moderate
   - harm-from-dependent-asset
+  - supervised-visits-counted
   - visitor-count-for-days
 explanation:
   - type: paragraph
     text: >-
-      Only the open studio days count toward likelihood, because a guide stays with each Friday
-      tour. Two days a year is fewer than four, so likelihood is low. The 60 visitors on each of
-      those days do not change the count, because the rule counts days. Harm depends on the cost
-      of replacing what could be taken: 12 stilts at $6 each is $72, less than $100, so harm is
-      low. The kiln load, worth about $900, is not taken, so its value does not set the rating. With both
-      ratings low, the stilts are a low-risk entry.
+      Only the open studio days count toward likelihood, because a guide stays with each weekly
+      tour. Two days a year is fewer than four, so likelihood is low; the 60 visitors on each of
+      those days do not change the count of days. Harm depends on the cost of replacing what could
+      be taken: 12 stilts at $6 each is $72, under $100, so harm is low. The $900 kiln load is not
+      taken, so its value does not set the rating. A low-value item whose theft is unlikely is a
+      low physical risk, so the overall rating is low. Moderate risk describes an item worth little
+      in itself that gives a route to other resources, and stilts give no such route.
 difficulty: medium
-est_seconds: 78
+est_seconds: 74
 calibration_anchor: none
 novelty: original
 fingerprint:
@@ -74,6 +83,7 @@ artifacts: []
 verification: {kind: none, hook: none}
 bank: exam
 review_note: >-
-  Demand: application. One asset with four recorded rating pairs replaces the earlier choice among
-  four assets. The options cover all four combinations of the two ratings, so the key depends on
-  applying the register's day count and replacement-cost thresholds.
+  Demand: application. The stem gives cutoffs for the two component ratings but not how they
+  combine. A and C share the correct components and differ only in the overall rating, so the key
+  needs EK 2.2.C.4: unlikely exploitation of a low-value asset is low risk. B and D each misread
+  one cutoff.

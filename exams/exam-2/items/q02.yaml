@@ -58,14 +58,14 @@ option_evidence:
     Capturing keystrokes needs a device or program on the computer where jbenet typed. The records
     instead show the name redirected and the form submitted at another address.
   B: >-
-    Copying traffic means watching data on its way to the real site. Row 3 shows that the browser
-    sent the form straight to 203.0.113.105, the address set by the impostor in row 2.
+    No row shows anyone observing the data in transit. Row 3 shows that the browser sent the form
+    straight to 203.0.113.105, the address set by the impostor in row 2.
   C: >-
     Row 2 replaced the name's address with one from an impostor, and row 3 shows jbenet submitting the
     sign-in form at that address.
   D: >-
-    Row 4 shows a sign-in on the first attempt, so the password was already known rather than found
-    by trying candidates.
+    No row shows a series of failed sign-ins. The first-attempt success in row 4 is consistent with
+    reuse of the password submitted at the impostor's address.
 misconception_tags: ["exposure-at-device", "redirection-as-interception", "harvest-as-guessing"]
 explanation:
   - type: paragraph
@@ -75,10 +75,11 @@ explanation:
       false record is Domain Name System (DNS) poisoning. In row 3 jbenet's browser followed the false record and
       submitted the sign-in form at the impostor's address. A page there could record the
       password. This route is credential harvesting through a counterfeit sign-in page. The
-      first-attempt sign-in from an unregistered device in row 4 fits someone using the captured
-      password. Guessing would show repeated attempts. Capturing keystrokes needs something on
-      the computer jbenet typed on. Copying traffic needs the data to pass the observer on its
-      way to the real site.
+      records show where the browser submitted the form. They show no observation of traffic in
+      transit and no series of failed sign-ins, so nothing points to copied traffic or guessing.
+      The later success in row 4, on the first attempt from an unregistered device, is consistent
+      with reuse of the captured password. Capturing keystrokes needs something on the computer
+      jbenet typed on, and no record shows that.
 difficulty: easy
 est_seconds: 52
 calibration_anchor: none
@@ -96,5 +97,7 @@ verification:
 bank: exam
 review_note: >-
   Demand: application. Options classify the route by which the password left the user. No option
-  names a network attack technique. Row 4 rules out guessing, and rows 2 and 3 place the
-  submission at the impostor's address.
+  names a network attack technique. Rows 2 and 3 place the submission at the impostor's address.
+  The records show no observation of traffic in transit and no series of failed sign-ins, and
+  the row 4 success is consistent with reuse of the captured password rather than proof that
+  guessing was impossible.
