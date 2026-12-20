@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
-  annotationsFor, captureSelection, defaultStyle, firstOverlap, removeAnnotation, saveAnnotation, type AnnotationStore,
+  annotationsFor, captureSelection, clickSelectsText, defaultStyle, firstOverlap, removeAnnotation, saveAnnotation,
+  type AnnotationStore, type PressStart,
 } from '../annotations';
-import { SplitPanes } from '../components';
+import { SPLIT_RATIO, SplitPanes } from '../components';
 import type { VersionedAnswers } from '../content/generated/versioned-answers';
 import type { VersionedQuestions } from '../content/generated/versioned-questions';
 import { createVersionedDataLoader, type VersionedCatalogueEntry } from '../content/versioned';
@@ -25,7 +26,6 @@ type Layout = 'column' | 'split';
 
 const LETTERS = 'ABCDEFGH';
 const ATTEMPTS = [1, 2] as const;
-const RATIO = 0.5;
 const LAYOUTS: [Layout, string][] = [['column', text.layoutColumn], ['split', text.layoutSplit]];
 const scopeKey = {
   directions: (module: string) => `I:m:${module}:directions`,
@@ -57,8 +57,17 @@ function Toggle<T extends string | number>({ id, label, options, value, onChange
   </div>;
 }
 
-/** One question: its directions and stem, and its choices or response field. */
-function Question({ step, attempt, layout, respond }: { step: Step; attempt: Attempt; layout: Layout; respond: (value: string) => void }) {
+/** The split's divider position, kept for the lab's session as the exam frame keeps it for a section (DEC-39). */
+interface Split { ratio: number; onRatio: (ratio: number) => void }
+
+/**
+ * One question: its directions and stem, and its choices or response field. A choice is a label around its radio, so
+ * a click anywhere on it chooses; a drag or double click that selects words in it does not, as on the question screen.
+ */
+function Question({ step, attempt, layout, split, respond }: {
+  step: Step; attempt: Attempt; layout: Layout; split: Split; respond: (value: string) => void;
+}) {
+  const press = useRef<PressStart | null>(null);
   const layer = (scope: string) => ({ ...annotationsFor(attempt.store, scope), reopen: false });
   const response = attempt.responses[step.item.id] ?? '';
   const prompt = <div class="MathLab__prompt">
@@ -73,7 +82,15 @@ function Question({ step, attempt, layout, respond }: { step: Step; attempt: Att
       <legend class="MathLab__legend">{text.choices}</legend>
       {(step.item.options ?? []).map((option, index) => {
         const letter = LETTERS[index];
-        return <label class="MathLab__option" key={letter} data-letter={letter}>
+        return <label class="MathLab__option" key={letter} data-letter={letter}
+          onPointerDown={(event: PointerEvent) => { press.current = { x: event.clientX, y: event.clientY }; }}
+          onPointerCancel={() => { press.current = null; }}
+          onClick={(event: MouseEvent) => {
+            const start = press.current;
+            press.current = null;
+            // Cancelling the label's click keeps its radio as it was and leaves the selection for the highlight button.
+            if (clickSelectsText(start, event, event.currentTarget as HTMLElement)) event.preventDefault();
+          }}>
           <input type="radio" name={step.item.id} value={letter} checked={response === letter} onChange={() => respond(letter)} />
           <span class="MathLab__letter" aria-hidden="true">{letter}</span>
           <VersionedBlocks blocks={paragraphs([option])} scope={scopeKey.choice(step, letter)} annotations={layer(scopeKey.choice(step, letter))} />
@@ -87,7 +104,7 @@ function Question({ step, attempt, layout, respond }: { step: Step; attempt: Att
   if (layout === 'split') {
     return <div class="MathLab__split">
       <SplitPanes left={prompt} right={answer} leftKey={step.item.id} rightKey={step.item.id} leftLabel={text.questionPane}
-        rightLabel={text.answerPane} ratio={RATIO} onRatio={() => undefined} id="math-split" />
+        rightLabel={text.answerPane} ratio={split.ratio} onRatio={split.onRatio} id="math-split" />
     </div>;
   }
   return <div class="MathLab__column">{prompt}{answer}</div>;
@@ -125,6 +142,7 @@ function Results({ steps, answers, attempt }: { steps: Step[]; answers: Record<s
 export function MathLab({ catalogue }: { catalogue: unknown }) {
   const [reading, setReading] = useState<Reading>({ state: 'loading' });
   const [layout, setLayout] = useState<Layout>('column');
+  const [ratio, setRatio] = useState<number>(SPLIT_RATIO.initial);
   const [attemptNumber, setAttemptNumber] = useState<number>(1);
   const [attempts, setAttempts] = useState<Record<number, Attempt>>({});
   const [position, setPosition] = useState(0);
@@ -200,7 +218,7 @@ export function MathLab({ catalogue }: { catalogue: unknown }) {
         <button type="button" class="MathLab__action" id="back" disabled={position === 0} onClick={() => setPosition(position - 1)}>{text.back}</button>
         <button type="button" class="MathLab__action" id="next" disabled={position === steps.length - 1} onClick={() => setPosition(position + 1)}>{text.next}</button>
       </nav>
-      <Question step={step} attempt={attempt} layout={layout} respond={value => update({ responses: { ...attempt.responses, [step.item.id]: value } })} />
+      <Question step={step} attempt={attempt} layout={layout} split={{ ratio, onRatio: setRatio }} respond={value => update({ responses: { ...attempt.responses, [step.item.id]: value } })} />
     </section> : null}
   </main>;
 }

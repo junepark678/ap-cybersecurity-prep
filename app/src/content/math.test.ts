@@ -7,8 +7,11 @@ describe('closed TeX subset: the shared corpus (#342, ADR 0005)', () => {
     expect(checkTex(tex)).toBeNull();
   });
 
-  it.each(corpus.reject)('rejects $name', ({ tex, code }) => {
-    expect(checkTex(tex)?.code).toBe(code);
+  it.each(corpus.reject)('rejects $name', (entry) => {
+    const problem = checkTex(entry.tex);
+    expect(problem?.code).toBe(entry.code);
+    // Offsets are UTF-16 units into the formula, the same in the compiler.
+    if ('at' in entry) expect(problem?.at).toBe(entry.at);
   });
 
   it.each(corpus.text)('content string: $name', (entry) => {

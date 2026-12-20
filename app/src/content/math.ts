@@ -152,6 +152,8 @@ class Parser {
 
   parse(): MathNode {
     if (this.src.length > MATH_LIMITS.length) this.fail('math.limit', 'the formula is too long', 0);
+    const lone = loneSurrogate(this.src);
+    if (lone >= 0) this.fail('math.syntax', `${describeChar(this.src[lone])} is half of a character`, lone);
     if ([...this.src].every(isSpace)) this.fail('math.syntax', 'the formula is empty', 0);
     const items = this.row(() => false);
     const rest = this.peek();
@@ -387,6 +389,22 @@ class Parser {
 }
 
 const isEmpty = (node: MathNode) => node.t === 'row' && node.items.length === 0;
+
+/**
+ * The UTF-16 offset of the first unpaired surrogate, or -1. Such a string is not text: it cannot be encoded, so the
+ * compiler and the app both refuse it with a diagnostic rather than draw or speak half a character.
+ */
+function loneSurrogate(text: string): number {
+  for (let at = 0; at < text.length; at += 1) {
+    const unit = text.charCodeAt(at);
+    if (unit >= 0xdc00 && unit <= 0xdfff) return at;
+    if (unit < 0xd800 || unit > 0xdbff) continue;
+    const next = text.charCodeAt(at + 1);
+    if (!(next >= 0xdc00 && next <= 0xdfff)) return at;
+    at += 1;
+  }
+  return -1;
+}
 const display = (token: Token) => token.kind === 'cmd' ? `\\${token.name}` : token.kind === 'char' ? describeChar(token.ch) : 'end';
 
 function describeChar(ch: string): string {

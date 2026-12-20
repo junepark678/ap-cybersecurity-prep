@@ -23,6 +23,9 @@ def test_rejects_outside_the_subset(case: dict) -> None:
     problem = check_tex(case["tex"])
     assert problem is not None
     assert problem.code == case["code"]
+    # Offsets are UTF-16 units into the formula, the same in the app.
+    if "at" in case:
+        assert problem.at == case["at"]
 
 
 @pytest.mark.parametrize("case", CORPUS["text"], ids=[case["name"] for case in CORPUS["text"]])
@@ -122,4 +125,20 @@ def test_plan_diagnostics_name_the_field(tmp_path: Path) -> None:
             "modules.m1.items.fx-math-m1-q08.stem[1].rows[0][1]",
             "\\href at offset 2",
         ),
+    ]
+
+
+def test_malformed_unicode_is_a_diagnostic_not_a_crash() -> None:
+    """An escaped lone surrogate in a formula is reported at its UTF-16 offset (#342 review R9)."""
+    plan = json.loads((MATH_FORM / "plan.json").read_text(encoding="utf-8"))
+    plan["modules"][0]["items"][0]["stem"][0]["text"] = "Lone \\(\\text{a\ud800}\\) here"
+    plan["modules"][0]["items"][1]["stem"][1]["tex"] = "\\text{\U0001f60a}#"
+    plan["modules"][0]["items"][2]["options"][0] = "Prose only \ud800, outside any formula"
+    assert validate_plan(plan) == [
+        (
+            "math.syntax",
+            "modules.m1.items.fx-math-m1-q01.stem[0].text",
+            "U+D800 is half of a character at offset 14",
+        ),
+        ("math.unsupported", "modules.m1.items.fx-math-m1-q02.stem[1].tex", "'#' at offset 9"),
     ]

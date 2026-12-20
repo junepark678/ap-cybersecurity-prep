@@ -93,6 +93,45 @@ def _known(name: str) -> bool:
     return _is_symbol(name) or name in STRUCTURES or name in SPACES or name in ACCENTS
 
 
+def _utf16(text: str, index: int) -> int:
+    """The UTF-16 offset of a code-point index, so positions agree with the app.
+
+    ``surrogatepass`` counts an unpaired surrogate as the one unit it is in the app's strings.
+    """
+    return len(text[:index].encode("utf-16-le", "surrogatepass")) // 2
+
+
+def _lone_surrogate(text: str) -> int:
+    """The code-point index of the first unpaired surrogate, or -1.
+
+    Such a string is not text: it cannot be encoded, so the compiler and the app both refuse it with
+    a diagnostic rather than fail or draw half a character.
+    """
+    index = 0
+    while index < len(text):
+        code = ord(text[index])
+        if 0xDC00 <= code <= 0xDFFF:
+            return index
+        if 0xD800 <= code <= 0xDBFF:
+            following = ord(text[index + 1]) if index + 1 < len(text) else 0
+            if not 0xDC00 <= following <= 0xDFFF:
+                return index
+            index += 1
+        index += 1
+    return -1
+
+
+def _collapse(kinds: list[str]) -> str:
+    """The kind of a group or cell from its items' kinds, as the app's tree has it.
+
+    The app keeps a lone item as itself and anything else as a row, so ``{\\,}`` is a space and
+    ``{}`` or ``{{}}`` is an empty row: "empty" and "space" survive any number of braces.
+    """
+    if not kinds:
+        return "empty"
+    return kinds[0] if len(kinds) == 1 else "row"
+
+
 # A token is (kind, value, start, end) with kind "cmd", "char" or "eof".
 Token = tuple[str, str, int, int]
 
@@ -138,8 +177,11 @@ class _Parser:
             self.fail("math.limit", "the formula nests too deeply", at)
 
     def parse(self) -> None:
-        if len(self.src.encode("utf-16-le")) // 2 > LIMITS["length"]:
+        if _utf16(self.src, len(self.src)) > LIMITS["length"]:
             self.fail("math.limit", "the formula is too long", 0)
+        lone = _lone_surrogate(self.src)
+        if lone >= 0:
+            self.fail("math.syntax", f"{_describe(self.src[lone])} is half of a character", lone)
         if all(ch in SPACE_CHARS for ch in self.src):
             self.fail("math.syntax", "the formula is empty", 0)
         self.row(lambda token: False)
@@ -147,19 +189,19 @@ class _Parser:
         if rest[0] != "eof":
             self.fail("math.syntax", f"unexpected {rest[1]}", rest[2])
 
-    def row(self, stop) -> int:
-        count = 0
+    def row(self, stop) -> list[str]:
+        """The kinds of the atoms until ``stop`` accepts the next token or the formula ends."""
+        kinds: list[str] = []
         while True:
             token = self.peek()
             if token[0] == "eof" or stop(token):
-                return count
-            self.scripted()
-            count += 1
+                return kinds
+            kinds.append(self.scripted())
 
-    def scripted(self) -> None:
+    def scripted(self) -> str:
         start = self.peek()
         base = self.primary()
-        has_sub = explicit_sup = False
+        has_sub = explicit_sup = primed = False
         while True:
             kind, ch, at, _ = self.peek()
             if kind != "char":
@@ -168,6 +210,7 @@ class _Parser:
                 if explicit_sup:
                     self.fail("math.syntax", "a prime follows a superscript", at)
                 self.take()
+                primed = True
             elif ch == "^":
                 if explicit_sup:
                     self.fail("math.syntax", "double superscript", at)
@@ -182,8 +225,11 @@ class _Parser:
                 self.argument("_")
             else:
                 break
-            if base == "space":
-                self.fail("math.syntax", "a script needs a base", start[2])
+        if not (has_sub or explicit_sup or primed):
+            return base
+        if base == "space":
+            self.fail("math.syntax", "a script needs a base", start[2])
+        return "scripts"
 
     def argument(self, what: str) -> None:
         kind, value, at, _ = self.peek()
@@ -203,14 +249,15 @@ class _Parser:
             self.fail("math.unsupported", f"\\{value}", at)
         self.take()
 
-    def group(self) -> None:
+    def group(self) -> str:
         open_ = self.take()
         self.enter(open_[2])
-        self.row(lambda token: token[0] == "char" and token[1] == "}")
+        kinds = self.row(lambda token: token[0] == "char" and token[1] == "}")
         close = self.take()
         if close[0] != "char" or close[1] != "}":
             self.fail("math.syntax", "a brace is not closed", open_[2])
         self.depth -= 1
+        return _collapse(kinds)
 
     def primary(self) -> str:
         token = self.peek()
@@ -223,8 +270,7 @@ class _Parser:
     def character(self, token: Token) -> str:
         _, ch, at, _ = token
         if ch == "{":
-            self.group()
-            return "group"
+            return self.group()
         if _is_digit(ch):
             end = at
             while end < len(self.src) and _is_digit(self.src[end]):
@@ -269,11 +315,11 @@ class _Parser:
             kind, ch, open_at, _ = self.peek()
             if kind == "char" and ch == "[":
                 self.take()
-                count = self.row(lambda token: token[0] == "char" and token[1] == "]")
+                index = self.row(lambda token: token[0] == "char" and token[1] == "]")
                 close = self.take()
                 if close[0] != "char" or close[1] != "]":
                     self.fail("math.syntax", "the root index is not closed", open_at)
-                if not count:
+                if not index:
                     self.fail("math.syntax", "the root index is empty", open_at)
             self.argument("\\sqrt")
         elif name == "left":
@@ -333,7 +379,7 @@ class _Parser:
         rows = 0
         cells = 0
         while True:
-            count = self.row(
+            cell = self.row(
                 lambda token: (
                     (token[0] == "char" and token[1] == "&")
                     or (token[0] == "cmd" and token[1] in ("\\", "end"))
@@ -357,7 +403,7 @@ class _Parser:
             if name != env:
                 self.fail("math.syntax", f"\\begin{{{env}}} ends with \\end{{{name}}}", token_at)
             # A trailing \\ leaves one empty cell behind; it adds no row.
-            if not (cells == 1 and count == 0):
+            if not (cells == 1 and _collapse(cell) == "empty"):
                 rows += 1
             break
         if not rows:
@@ -366,8 +412,8 @@ class _Parser:
             self.fail("math.limit", f"too many rows in {env}", at)
 
 
-def check_tex(tex: str) -> MathProblem | None:
-    """The first problem with one formula, or None when it is inside the subset."""
+def _check(tex: str) -> MathProblem | None:
+    """The first problem with one formula, its offset a code-point index into ``tex``."""
     try:
         _Parser(tex).parse()
     except _Problem as error:
@@ -375,9 +421,12 @@ def check_tex(tex: str) -> MathProblem | None:
     return None
 
 
-def _utf16(text: str, index: int) -> int:
-    """The UTF-16 offset of a code-point index, so positions agree with the app."""
-    return len(text[:index].encode("utf-16-le")) // 2
+def check_tex(tex: str) -> MathProblem | None:
+    """The first problem with one formula, at a UTF-16 offset, or None when it is inside the subset."""
+    problem = _check(tex)
+    if problem is None:
+        return None
+    return MathProblem(problem.code, _utf16(tex, problem.at), problem.detail)
 
 
 def split_math(text: str) -> list[tuple[bool, str, int]] | MathProblem:
@@ -423,8 +472,8 @@ def check_math_text(text: str) -> MathProblem | None:
     if isinstance(split, MathProblem):
         return split
     for _, tex, start in split:
-        problem = check_tex(tex)
+        problem = _check(tex)
         if problem is not None:
-            prefix = _utf16(text, start) + 2
-            return MathProblem(problem.code, prefix + _utf16(tex, problem.at), problem.detail)
+            # Code points throughout, then one conversion of the whole offset to UTF-16 units.
+            return MathProblem(problem.code, _utf16(text, start + 2 + problem.at), problem.detail)
     return None

@@ -177,8 +177,51 @@ describe('spoken text', () => {
     ['\\left| x \\right| + |y|', 'the absolute value of x, end absolute value plus vertical bar y vertical bar'],
     ['\\bar{x} + \\vec{v}', 'x bar plus vector v'],
     ['\\max_{i} a_i', 'the maximum over i of a sub i'],
+    // A compound subscript says where it ends, so these two differ.
+    ['a_{n+1}', 'a sub n plus 1, end sub'],
+    ['a_n+1', 'a sub n plus 1'],
+    ['a_{n+1}^2 - a_{i}', 'a sub n plus 1, end sub squared minus a sub i'],
+    ['x_{i_j}', 'x sub i sub j, end sub'],
+    ['T_{\\text{max}} + T_{\\text{at rest}}', 'capital T sub max plus capital T sub at rest, end sub'],
+    // A limit function keeps both of its scripts.
+    ['\\lim_{x \\to 0}^{+} g(x)', 'the limit as x approaches 0, with plus above, of g open paren x close paren'],
+    ['\\max_{1 \\le i}^{n} a_i', 'the maximum over 1 is less than or equal to i, with n above, of a sub i'],
+    // Authored condition words are not doubled.
+    ['\\begin{cases} 0 & \\text{if } x < 0 \\\\ 1 & \\text{otherwise} \\end{cases}', 'piecewise: 0, if x is less than 0; 1, otherwise; end piecewise'],
+    ['\\begin{cases} 1 & \\, \\mathrm{when} \\; x = 0 \\\\ 2 & x \\ne 0 \\end{cases}', 'piecewise: 1, when x equals 0; 2, if x is not equal to 0; end piecewise'],
+    // Identifiers that name Object.prototype members read as their letters.
+    ['\\mathrm{constructor} + \\mathrm{toString}', 'constructor plus toString'],
+    ['\\mathrm{hasOwnProperty}', 'hasOwnProperty'],
   ];
   for (const [tex, words] of cases) it(`reads ${tex}`, () => expect(speak(node(tex))).toBe(words));
+
+  it('speaks and writes the deepest nesting the subset allows in linear time', () => {
+    // 32 nested superscripts, subscripts and both: speaking a script twice per level would take 2^32 steps.
+    const depth = 32;
+    const power = `${'x^{'.repeat(depth)}x${'}'.repeat(depth)}`;
+    const index = `${'x_{'.repeat(depth)}x${'}'.repeat(depth)}`;
+    const both = `${'x_{y}^{'.repeat(depth)}x${'}'.repeat(depth)}`;
+    expect(parseTex(`{${power}}`)).toMatchObject({ ok: false, problem: { code: 'math.limit' } });
+    for (const tex of [power, index, both]) {
+      const tree = node(tex);
+      const started = performance.now();
+      const words = speak(tree);
+      linear(tree);
+      mathElement(tree, { display: true, label: words });
+      expect(performance.now() - started, tex).toBeLessThan(100);
+      expect(words.split(' end ').length - 1, tex).toBeLessThanOrEqual(depth);
+    }
+    expect(speak(node(power))).toBe(`x${' to the power x'.repeat(depth)}${', end power'.repeat(depth - 1)}`);
+  });
+
+  it('keeps inherited object properties out of every dictionary lookup', () => {
+    for (const name of ['constructor', 'toString', 'valueOf', 'hasOwnProperty', 'isPrototypeOf']) {
+      const tree = node(`\\mathrm{${name}}`);
+      expect(speak(tree)).toBe(name);
+      expect(linear(tree)).toBe(name);
+      expect(mathElement(tree, { display: false, label: speak(tree) }).props).toMatchObject({ 'aria-label': name });
+    }
+  });
 
   it('reads an authored alt in place of generated words', () => {
     expect(mathAtom('\\frac{1}{2}', true, 'one half').speech).toBe('one half');
@@ -206,6 +249,20 @@ describe('linear fallback', () => {
     ['\\int_0^1 x \\, dx', 'int_0^1 x dx'],
     ['\\Gamma + \\pi', 'Gamma + pi'],
     ["f'(x) + g''(x) + h'^2 + y'_1", "f'(x) + g''(x) + h'^2 + y'_1"],
+    // Grouping follows the tree, not how the text looks.
+    ['\\frac{1}{xy}', '1/(xy)'],
+    ['\\frac{1}{x}y', '(1/x)y'],
+    ['2\\frac{1}{3} + \\frac{a}{b}/c', '2(1/3) + (a/b)/c'],
+    ['\\sin\\frac{\\pi}{2}', 'sin (pi/2)'],
+    ['\\sum_{k=1}^{n} \\frac{1}{2^k}', 'sum_(k = 1)^n 1/(2^k)'],
+    ['\\left(1 + \\frac{1}{n}\\right)^n', '(1 + 1/n)^n'],
+    ['\\frac{1}{\\sqrt{x}} + \\frac{\\text{rise}}{\\text{run}}', '1/sqrt(x) + rise/run'],
+    ['a_n b_n + x^2y + e^{x}\\cos x', 'a_n b_n + x^2 y + e^x cos x'],
+    ['x\\sin x + \\gcd(a, b)', 'x sin x + gcd(a,b)'],
+    ['a_{n+1} - a_n+1', 'a_(n + 1) - a_n + 1'],
+    // Authored condition words are not doubled.
+    ['\\begin{cases} 0 & \\text{if } x < 0 \\\\ 1 & \\text{otherwise} \\end{cases}', '{ 0 if x < 0; 1 otherwise }'],
+    ['\\begin{cases} 1 & \\mathrm{when} \\; x = 0 \\\\ 2 & x \\ne 0 \\end{cases}', '{ 1 when x = 0; 2 if x != 0 }'],
   ];
   for (const [tex, text] of cases) it(`writes ${tex} as ${text}`, () => expect(linear(node(tex))).toBe(text));
 

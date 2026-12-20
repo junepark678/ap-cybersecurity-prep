@@ -47,6 +47,26 @@ export function captureSelection(selection: Selection | null): AnnotationTarget 
   return null;
 }
 
+/** Where a press on a choice began: the click that ends it tells a choice from a drag that selected text. */
+export interface PressStart { x: number; y: number }
+
+/** True while the student has text selected inside `element`: a drag to select words for Annotate is not a choice. */
+export function selectingTextIn(element: Element): boolean {
+  const selection = element.ownerDocument.getSelection();
+  return !!selection && !selection.isCollapsed && !!selection.anchorNode && element.contains(selection.anchorNode);
+}
+
+/**
+ * Whether a click on a choice ends a text selection rather than choosing: the pointer moved 2 px or more since the
+ * press began, or the click is the second of a double click, and text inside the choice is selected. Browsers can
+ * keep highlighted text through the next click, so a plain click still chooses. The question screen's choices and the
+ * formula lab's labelled radios (#342) both ask this.
+ */
+export function clickSelectsText(start: PressStart | null, event: MouseEvent, element: Element): boolean {
+  const dragged = !!start && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 2;
+  return (dragged || event.detail > 1) && selectingTextIn(element);
+}
+
 export function selectionAnchor(selection: Selection | null): Anchor | null {
   return captureSelection(selection)?.anchor ?? null;
 }

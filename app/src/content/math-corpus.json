@@ -42,6 +42,11 @@
     { "name": "accents", "tex": "\\bar{x} + \\hat{p} + \\vec{v} + \\bar x" },
     { "name": "ascii operators", "tex": "a+b-c=d<e>f(g)[h]|i|/j,k;l:m!." },
     { "name": "empty group base", "tex": "{}^{14}C" },
+    { "name": "nested empty group base", "tex": "{{}}_{6}^{12}C" },
+    { "name": "two spaces in a group as a base", "tex": "{\\,\\,}^2" },
+    { "name": "empty group cell beside a filled one", "tex": "\\begin{matrix} {} & 1 \\end{matrix}" },
+    { "name": "empty group as a root index", "tex": "\\sqrt[{}]{2}" },
+    { "name": "astral character in text", "tex": "\\text{😊 and 𝐀}" },
     { "name": "whitespace kept out", "tex": "  x \t + \n y \r " }
   ],
   "reject": [
@@ -75,6 +80,9 @@
     { "name": "prime after superscript", "tex": "x^2'", "code": "math.syntax" },
     { "name": "script without base", "tex": "^2", "code": "math.syntax" },
     { "name": "script on a space", "tex": "\\,^2", "code": "math.syntax" },
+    { "name": "script on a grouped space", "tex": "{\\,}^2", "code": "math.syntax", "at": 0 },
+    { "name": "prime on a doubly grouped space", "tex": "x + {{\\quad}}'", "code": "math.syntax", "at": 4 },
+    { "name": "unsupported subscript after a script on a space", "tex": "\\,^2_\\foo", "code": "math.unsupported", "at": 5 },
     { "name": "trailing backslash", "tex": "x\\", "code": "math.syntax" },
     { "name": "left without right", "tex": "\\left( x", "code": "math.syntax" },
     { "name": "right without left", "tex": "x \\right)", "code": "math.syntax" },
@@ -86,10 +94,16 @@
     { "name": "missing end", "tex": "\\begin{pmatrix} 1 & 2", "code": "math.syntax" },
     { "name": "end without begin", "tex": "\\end{pmatrix}", "code": "math.syntax" },
     { "name": "empty matrix", "tex": "\\begin{matrix}\\end{matrix}", "code": "math.syntax" },
+    { "name": "matrix of one empty group", "tex": "\\begin{matrix}{}\\end{matrix}", "code": "math.syntax", "at": 0 },
+    { "name": "matrix of one nested empty group", "tex": "\\begin{pmatrix} {{}} \\end{pmatrix}", "code": "math.syntax", "at": 0 },
     { "name": "three cases columns", "tex": "\\begin{cases} a & b & c \\end{cases}", "code": "math.limit" },
     { "name": "empty root index", "tex": "\\sqrt[]{2}", "code": "math.syntax" },
     { "name": "unclosed root index", "tex": "\\sqrt[3{2}", "code": "math.syntax" },
     { "name": "empty mathrm", "tex": "\\mathrm{ }", "code": "math.syntax" },
+    { "name": "offset after an astral character counts UTF-16 units", "tex": "\\text{😊}#", "code": "math.unsupported", "at": 9 },
+    { "name": "lone high surrogate", "tex": "x + \\text{\ud800}", "code": "math.syntax", "at": 10 },
+    { "name": "lone low surrogate after an astral character", "tex": "\\text{😊\udc00}", "code": "math.syntax", "at": 8 },
+    { "name": "reversed surrogate pair", "tex": "\udc00\ud800", "code": "math.syntax", "at": 0 },
     { "name": "deep nesting", "tex": "{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{x}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}", "code": "math.limit" }
   ],
   "text": [
@@ -104,6 +118,9 @@
     { "name": "mismatched close", "text": "\\(x\\]", "code": "math.delimiter" },
     { "name": "nested open", "text": "\\(x \\(y\\)\\)", "code": "math.delimiter" },
     { "name": "unsupported inside text", "text": "Use \\(\\color{red}{x}\\) here.", "code": "math.unsupported", "at": 6 },
+    { "name": "offset after astral characters in prose and formula", "text": "😊 \\(\\text{😊}#\\)", "code": "math.unsupported", "at": 14 },
+    { "name": "lone surrogate inside a formula", "text": "😊 \\(\\text{a\ud83d}\\)", "code": "math.syntax", "at": 12 },
+    { "name": "lone surrogate in prose only", "text": "Prose \ud83d stays prose. \\(x\\)", "code": null, "formulas": 1 },
     { "name": "syntax inside text", "text": "Fraction \\(\\frac{1}\\).", "code": "math.syntax" },
     { "name": "empty inline", "text": "\\(\\)", "code": "math.syntax" }
   ]

@@ -20,10 +20,11 @@ script from the network, and works from `file://` and from the AppImage's WebKit
 **Ruling.** Use the engine's MathML Core layout. `app/src/content/math.ts` parses the subset into a small tree, and
 `app/src/render/math.ts` turns that tree into `<math>` elements with Preact's `h`. A token's text is always a child
 string, and every attribute value is one of that file's constants. So no content string can become markup, a style or
-an event handler. The renderer adds 30,528 bytes of minified JavaScript and 2,932 bytes of CSS. This was measured with
-esbuild at the release targets, counting only the new files' bytes in the output. Of that JavaScript, the parser is
-12,325 bytes. It is already in `app.js`, because the versioned loader checks formulas. The rest arrives when a screen
-draws v2 content.
+an event handler. The renderer adds 33,521 bytes of minified JavaScript and 3,470 bytes of CSS. This was measured from
+esbuild's metafile at the release targets, over the formula lab's bundle, counting only the bytes of the renderer's own
+files (`content/math.ts`, `render/math.ts`, `render/VersionedBlocks.tsx`, `render/versioned-plan.ts`, `text/math.ts`
+and `render/Math.css`). Of that JavaScript, the parser is 12,623 bytes. It is already in `app.js`, because the
+versioned loader checks formulas. The rest arrives when a screen draws v2 content.
 
 **Reason.**
 
@@ -103,8 +104,17 @@ Failures carry these codes:
 - `math.delimiter`
 - `math.limit`
 
-Each failure gives a UTF-16 offset. It is reported at the field's path, for example
+Each failure gives a UTF-16 offset, for a lone formula as for a content string. The compiler counts code points while
+it parses and converts the whole offset to UTF-16 units once. It is reported at the field's path, for example
 `modules.m1.items.<id>.stem[1].rows[0][1]` or `keys.m2.<id>.criteria.<criterion>`.
+
+Two rules keep the parsers in step where the input is odd:
+
+- **Groups keep their kind.** Braces around one item leave that item as it is, and empty braces are an empty row,
+  however deep the nesting. So `{\,}^2` is a script on a space and `\begin{matrix}{}\end{matrix}` is an empty
+  matrix: both parsers refuse both.
+- **Malformed text.** A formula holding an unpaired surrogate (for example an escaped `\ud800`) is not text. It is
+  refused with `math.syntax` at the surrogate's offset, never passed on or left to fail an encoder.
 
 **Build-time rejection.**
 
@@ -126,11 +136,19 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   otherwise the renderer builds English speech from the tree, in reading order, from the templates in
   `app/src/text/math.ts`. For example: "the fraction a plus b, over 2, end fraction", "the limit as x approaches 0
   of", "the 2 by 2 matrix: row 1: …; end matrix", "piecewise: …; end piecewise".
+  - A compound subscript ends with "end sub", as a compound power ends with "end power": `a_{n+1}` is "a sub n plus
+    1, end sub", apart from `a_n+1`.
+  - A limit function with both scripts reads both: "the limit as x approaches 0, with plus above, of".
+  - A case whose condition opens with its own word, authored as text (`\text{if } x < 0`, `\text{otherwise}`,
+    `\mathrm{when}`), gets no added "if". The speech and the linear text decide this alike, from the tree.
+  - Each script is spoken once, so speech takes time in proportion to the formula's size at any nesting depth.
+  - Dictionary lookups use only a dictionary's own entries, so `\mathrm{constructor}` reads as its letters.
 - **Tables.** Tables keep `<th scope="col">` headers.
 - **Diagrams.** A flow diagram is a labelled group holding an ordered list of steps. A step that leads anywhere other
   than straight to the next one says where it leads.
 - **Fallback.** Where the engine does not lay MathML out, the formula is drawn as its linear text instead, with the
-  same spoken text, for example `x = (-b +- sqrt(b^2 - 4ac))/(2a)`. The test is a probe `<mspace>` of fixed size,
+  same spoken text, for example `x = (-b +- sqrt(b^2 - 4ac))/(2a)`. Parentheses follow the tree, not the look of
+  the text: `\frac{1}{xy}` is `1/(xy)` and `\frac{1}{x}y` is `(1/x)y`. The test is a probe `<mspace>` of fixed size,
   measured once per page. The linear text is printable ASCII except for authored `\text` and rare blackboard letters,
   as ADR 0004 section 5 asks.
 
@@ -144,7 +162,9 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   point inside a formula.
 - **Highlights.** A highlight paints the whole formula as one mark. A quotation reads the formula's spoken text.
 - **Stale anchors.** A stored anchor whose end falls inside a formula is stale and paints nothing.
-- **Choices.** Highlighting never selects a choice, and answers load only with the results.
+- **Choices.** Highlighting never selects a choice, and answers load only with the results. A drag or double click
+  that selects text inside a choice does not choose it either. The question screen's choices and the formula lab's
+  labelled radios share that rule (`clickSelectsText` in `app/src/annotations/selection.ts`).
 
 These rules live in `app/src/render/dom-contract.ts` (`data-apcy-atom`, `data-apcy-say`) and
 `app/src/render/highlights.tsx`.
@@ -159,9 +179,16 @@ These rules live in `app/src/render/dom-contract.ts` (`data-apcy-atom`, `data-ap
   that after a root or a stretched fence, which left a gap of about 6 px per root before the next word. An inline
   `\frac` is text style, as in TeX; an author who wants a full-size fraction writes `\dfrac`, which fx-math does in
   its choices.
+- **Inline formulas wider than a line.** An inline formula wider than a whole line of the box it sits in (a paragraph,
+  a choice or a diagram label) becomes a box of the line's width that scrolls the formula sideways. Like a display
+  formula's box, it then takes focus, is announced as a region and shades its hidden edge. One that fits stays an
+  inline run. A formula in a table cell never scrolls on its own: the cell grows and the table's region scrolls. A
+  diagram label whose content still overflows scrolls and takes focus the same way.
 - **Display formulas.** A display formula is centred in a box of its own. When it is wider than its pane, the box
   scrolls sideways, starting at the formula's first character. In that case the box also takes focus and is announced
   as a region. Its hidden edge is shaded, because scroll bars are often hidden until used.
+- **Measured before paint.** Every box that can scroll is measured in a layout effect, before it is first painted, and
+  again when it or its line resizes. So a box that overflows is focusable as soon as it can be seen.
 - **Spacing.** The builder sets spacing where an engine's operator dictionary differs from TeX:
   - a thin space after a function name before a bare argument;
   - unary signs set close to what they sign;
@@ -208,4 +235,5 @@ These rules live in `app/src/render/dom-contract.ts` (`data-apcy-atom`, `data-ap
   `VersionedBlocks`, with `paragraphs()` for choices, is the follow-up that brings formulas to students.
 - Adding notation means changing both parsers, the corpus, the speech and linear forms, and this ADR.
 - The development formula lab (`dist/gallery-math.html`, not in release builds) reads the fx-math package compiled
-  into `app/e2e/fixtures/plans/fx-math`. A unit test fails when that copy is stale.
+  into `app/e2e/fixtures/plans/fx-math`. A unit test fails when that copy is stale. Its split divider keeps the
+  position it is moved to, so the browser tests resize the panes to both limits (DEC-39) and check the formulas there.

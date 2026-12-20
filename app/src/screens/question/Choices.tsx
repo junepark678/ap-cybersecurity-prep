@@ -1,5 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
-import { annotationScope, annotationsFor, type AnnotationStore } from '../../annotations';
+import { annotationScope, annotationsFor, clickSelectsText, type AnnotationStore, type PressStart } from '../../annotations';
 import { Icon } from '../../components';
 import type { OptionId } from '../../engine';
 import { CONTROLS_ATTRIBUTE, START_ATTRIBUTE, blocksWithSeparateStops } from '../../render';
@@ -24,7 +24,7 @@ export interface ChoicesProps {
 }
 
 export interface ChoiceGroupProps extends ChoicesProps {
-  press: { current: { x: number; y: number } | null };
+  press: { current: PressStart | null };
   /** The one choice in the Tab order. */
   stop: number;
   /** Focus the choice at an index (arrow keys, Home, End). */
@@ -32,12 +32,6 @@ export interface ChoiceGroupProps extends ChoicesProps {
   onFocusChoice: (index: number) => void;
   onLeave: () => void;
   choiceRef?: (index: number, element: HTMLDivElement | null) => void;
-}
-
-/** True while the student has text selected inside `element`: a drag to select words for Annotate is not a choice. */
-function selectingTextIn(element: HTMLElement): boolean {
-  const selection = element.ownerDocument.getSelection();
-  return !!selection && !selection.isCollapsed && !!selection.anchorNode && element.contains(selection.anchorNode);
 }
 
 /** The key a handler reads: by name, or by physical code where an engine reports Unidentified (ADR 0002 section 5). */
@@ -106,9 +100,8 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
           onClick={(event: MouseEvent) => {
             const start = press.current;
             press.current = null;
-            // Browsers can retain highlighted text through the next click.
-            const dragged = start && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 2;
-            if ((dragged || event.detail > 1) && selectingTextIn(event.currentTarget as HTMLElement)) return;
+            // A drag or double click that selected words for Annotate is not a choice.
+            if (clickSelectsText(start, event, event.currentTarget as HTMLElement)) return;
             // Choosing a struck choice restores and selects it in one action (DEC-35); the screen sends one command.
             onChoose(option);
           }}>
@@ -139,7 +132,7 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
  * clears it. The outer eliminate and Undo controls (#83) are separate Tab stops in row order (DEC-12).
  */
 export function Choices(props: ChoicesProps) {
-  const press = useRef<{ x: number; y: number } | null>(null);
+  const press = useRef<PressStart | null>(null);
   const elements = useRef<(HTMLDivElement | null)[]>([]);
   const [focused, setFocused] = useState<number | null>(null);
   const selectedIndex = props.selected ? OPTION_IDS.indexOf(props.selected) : -1;

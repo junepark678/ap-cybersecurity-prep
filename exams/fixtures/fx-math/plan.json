@@ -253,7 +253,7 @@
           "stem": [
             {
               "type": "paragraph",
-              "text": "Which entry of the row vector is largest?"
+              "text": "At which index \\(k\\) is the entry \\(v_k\\) of the row vector largest? On one line, the vector is \\(v = \\begin{bmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\end{bmatrix} + \\sum_{k=1}^{12} \\frac{k}{k+1} e_k\\)."
             },
             {
               "type": "math-display",
@@ -264,7 +264,7 @@
             "\\(1\\)",
             "\\(6\\)",
             "\\(12\\)",
-            "All entries are equal."
+            "Every index gives the same entry."
           ],
           "subject": "synthetic"
         }
@@ -307,7 +307,7 @@
                   },
                   {
                     "id": "quotient",
-                    "label": "Form \\(\\frac{F(x+h) - F(x)}{h}\\)"
+                    "label": "Form \\(\\frac{F(x+h) - F(x)}{h} = \\frac{1}{h} \\int_x^{x+h} f(t)\\,dt \\in \\left[\\min_{[x, x+h]} f, \\max_{[x, x+h]} f\\right] \\text{ for } 0 < h < 1\\)"
                   },
                   {
                     "id": "limit",

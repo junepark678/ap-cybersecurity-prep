@@ -33,6 +33,6 @@
   },
   "fx-math-m1-q09": {
     "key": "C",
-    "rationale": "The entries increase, so \\(v_{12} = 12\\) is the largest."
+    "rationale": "Each entry is \\(v_k = k + \\frac{k}{k+1}\\), which increases with \\(k\\), so the largest is \\(v_{12} = 12 + \\frac{12}{13}\\), at index \\(12\\)."
   }
 }

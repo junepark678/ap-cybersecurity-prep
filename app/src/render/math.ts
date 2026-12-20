@@ -137,58 +137,76 @@ export function mathElement(node: MathNode, { display, label }: { display: boole
 
 // Spoken text -----------------------------------------------------------------------------------------------------
 
-const word = (text: string) => mathWords[text] ?? text;
+/**
+ * A dictionary entry of the key itself, never one inherited from Object.prototype: `\mathrm{constructor}` is a valid
+ * identifier, and must read as its letters rather than as a function.
+ */
+const own = <T>(record: Record<string, T>, key: string): T | undefined =>
+  (Object.prototype.hasOwnProperty.call(record, key) ? record[key] : undefined);
+const word = (text: string) => own(mathWords, text) ?? text;
+const functionName = (name: string) => own(mathFunctions, name) ?? name;
 const join = (parts: string[]) => parts.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
 /** A single token is read without "end" markers around it. */
 const simple = (node: MathNode): boolean => node.t === 'mi' || node.t === 'mn' || (node.t === 'row' && node.items.length === 1 && simple(node.items[0]));
 
 function speakRow(items: MathNode[], context: Context): string {
-  return join(items.map(item => speak(item, context)));
+  return join(items.map(item => say(item, context)));
 }
 
 interface Context { limit?: boolean }
 
-/** The words for a formula, in reading order. */
-export function speak(node: MathNode, context: Context = {}): string {
+/** The words for a formula, in reading order, with single spaces. */
+export const speak = (node: MathNode): string => say(node, {}).replace(/\s+/g, ' ').trim();
+
+function say(node: MathNode, context: Context): string {
   switch (node.t) {
     case 'row': return speakRow(node.items, context);
     case 'mi': return /^[A-Z]$/.test(node.text) ? fillMath(mathSpeech.capital, { letter: node.text }) : word(node.text);
     case 'mn': return node.text;
     case 'mo': return node.text === '→' && context.limit ? mathSpeech.approaches : word(node.text);
-    case 'fn': return mathFunctions[node.name] ?? node.name;
+    case 'fn': return functionName(node.name);
     case 'mtext': return node.text.trim();
     case 'space': return '';
     case 'frac': {
-      const num = speak(node.num, context);
-      const den = speak(node.den, context);
+      const num = say(node.num, context);
+      const den = say(node.den, context);
       return fillMath(simple(node.num) && simple(node.den) ? mathSpeech.simpleFraction : mathSpeech.fraction, { num, den });
     }
-    case 'binom': return fillMath(mathSpeech.binomial, { top: speak(node.top, context), bottom: speak(node.bottom, context) });
+    case 'binom': return fillMath(mathSpeech.binomial, { top: say(node.top, context), bottom: say(node.bottom, context) });
     case 'sqrt': {
-      const body = speak(node.body, context);
-      if (!node.index) return fillMath(mathSpeech.squareRoot, { body });
-      if (node.index.t === 'mn' && node.index.text === '3') return fillMath(mathSpeech.cubeRoot, { body });
-      return fillMath(mathSpeech.root, { index: speak(node.index, context), body });
+      const body = say(node.body, context);
+      // An index with nothing to read (`\sqrt[{}]{2}`) is drawn as no index at all.
+      const index = node.index ? say(node.index, context).trim() : '';
+      if (!index) return fillMath(mathSpeech.squareRoot, { body });
+      if (index === '3') return fillMath(mathSpeech.cubeRoot, { body });
+      return fillMath(mathSpeech.root, { index, body });
     }
     case 'scripts': return speakScripts(node, context);
     case 'fenced': {
-      const body = speak(node.body, context);
+      const body = say(node.body, context);
       if (node.open === '|' && node.close === '|') return fillMath(mathSpeech.absolute, { body });
       if (node.open === '‖' && node.close === '‖') return fillMath(mathSpeech.norm, { body });
       return join([node.open ? word(node.open) : '', body, node.close ? word(node.close) : '']);
     }
     case 'table': return speakTable(node, context);
     case 'accent': {
-      const base = speak(node.base, context);
+      const base = say(node.base, context);
       return fillMath(node.mark === '¯' ? mathSpeech.bar : node.mark === '^' ? mathSpeech.hat : mathSpeech.vector, { base });
     }
   }
 }
 
+/** A script read without an "end" marker: one token, or one word of text. */
+const oneWord = (node: MathNode): boolean => simple(node) || (node.t === 'mtext' && /^\S+$/.test(node.text.trim()));
+
+/**
+ * Each script is spoken exactly once on every path, so nested scripts cost time in proportion to their size: speaking
+ * a superscript twice per level would double the work at each of up to 32 levels.
+ */
 function speakScripts({ base, sub, sup }: Extract<MathNode, { t: 'scripts' }>, context: Context): string {
-  const subText = sub ? speak(sub, { ...context, limit: base.t === 'fn' && base.name === 'lim' }) : '';
-  const supText = sup ? speak(sup, context) : '';
+  const subText = sub ? say(sub, { ...context, limit: base.t === 'fn' && base.name === 'lim' }) : '';
   if (base.t === 'mo' && base.role === 'large') {
+    const supText = sup ? say(sup, context) : '';
     const name = word(base.text);
     if (base.text === '∑' || base.text === '∏') {
       const [fromTo, over] = base.text === '∑' ? [mathSpeech.sumFromTo, mathSpeech.sumOver] : [mathSpeech.productFromTo, mathSpeech.productOver];
@@ -198,11 +216,14 @@ function speakScripts({ base, sub, sup }: Extract<MathNode, { t: 'scripts' }>, c
       : sub ? fillMath(mathSpeech.integralOver, { name, sub: subText }) : join([fillMath(mathSpeech.integral, { name }), supText]);
   }
   if (base.t === 'fn' && base.limits && sub) {
-    return base.name === 'lim' ? fillMath(mathSpeech.limit, { sub: subText })
-      : fillMath(mathSpeech.limitFunction, { name: mathFunctions[base.name] ?? base.name, sub: subText });
+    // A limit function drawn with both scripts reads both: what is under it, then what is over it.
+    const values = { name: functionName(base.name), sub: subText, sup: sup ? say(sup, context) : '' };
+    if (base.name === 'lim') return fillMath(sup ? mathSpeech.limitAbove : mathSpeech.limit, values);
+    return fillMath(sup ? mathSpeech.limitFunctionAbove : mathSpeech.limitFunction, values);
   }
-  let spoken = speak(base, context);
-  if (sub) spoken = fillMath(mathSpeech.subscript, { base: spoken, sub: subText });
+  let spoken = say(base, context);
+  // A compound subscript says where it ends, so a sub n plus 1, end sub (a_{n+1}) differs from a sub n plus 1 (a_n + 1).
+  if (sub) spoken = fillMath(oneWord(sub) ? mathSpeech.subscript : mathSpeech.subscriptEnd, { base: spoken, sub: subText });
   if (sup) spoken = power(spoken, sup, context);
   return spoken;
 }
@@ -223,22 +244,42 @@ function power(base: string, sup: MathNode, context: Context): string {
   if (!rest) return primed;
   if (rest.t === 'mn' && rest.text === '2') return fillMath(mathSpeech.squared, { base: primed });
   if (rest.t === 'mn' && rest.text === '3') return fillMath(mathSpeech.cubed, { base: primed });
-  return fillMath(simple(rest) ? mathSpeech.power : mathSpeech.powerEnd, { base: primed, sup: speak(rest, context) });
+  return fillMath(simple(rest) ? mathSpeech.power : mathSpeech.powerEnd, { base: primed, sup: say(rest, context) });
+}
+
+/** The first item of a formula that draws something: rows are entered and spaces passed over. */
+function leading(node: MathNode): MathNode | undefined {
+  if (node.t !== 'row') return node.t === 'space' ? undefined : node;
+  for (const item of node.items) {
+    const found = leading(item);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/**
+ * Whether a case's condition opens with its own word, authored as text (`\text{if } x > 0`, `\text{otherwise}`,
+ * `\mathrm{when}`), so neither the speech nor the linear form adds an "if" before it. Read from the tree, so both
+ * forms decide alike.
+ */
+function introducesCondition(condition: MathNode): boolean {
+  const first = leading(condition);
+  if (!first || !(first.t === 'mtext' || (first.t === 'mi' && first.normal))) return false;
+  return mathConditionWords.includes(/^\s*([A-Za-z]+)/.exec(first.text)?.[1]?.toLowerCase() ?? '');
 }
 
 function speakTable(node: Extract<MathNode, { t: 'table' }>, context: Context): string {
   if (node.env === 'cases') {
     const body = node.rows.map(([value, condition]) => {
-      const valueText = speak(value, context);
+      const valueText = say(value, context);
       if (!condition) return valueText;
-      const conditionText = speak(condition, context);
-      const introduced = mathConditionWords.includes(conditionText.split(' ')[0]?.toLowerCase() ?? '');
-      return fillMath(introduced ? mathSpeech.caseOtherwise : mathSpeech.caseWhen, { value: valueText, condition: conditionText });
+      const conditionText = say(condition, context);
+      return fillMath(introducesCondition(condition) ? mathSpeech.caseOtherwise : mathSpeech.caseWhen, { value: valueText, condition: conditionText });
     }).join('; ');
     return fillMath(mathSpeech.piecewise, { body });
   }
   const columns = Math.max(...node.rows.map(row => row.length));
-  const body = node.rows.map((row, index) => fillMath(mathSpeech.matrixRow, { n: index + 1, cells: row.map(cell => speak(cell, context)).join(', ') })).join('; ');
+  const body = node.rows.map((row, index) => fillMath(mathSpeech.matrixRow, { n: index + 1, cells: row.map(cell => say(cell, context)).join(', ') })).join('; ');
   return fillMath(node.env === 'vmatrix' ? mathSpeech.determinant : mathSpeech.matrix, { rows: node.rows.length, columns, body });
 }
 
@@ -252,25 +293,65 @@ const ASCII: Record<string, string> = {
   '∬': 'iint', '∭': 'iiint', '∮': 'oint', '∂': 'd', '∇': 'grad', '∅': '{}', 'ℝ': 'R', 'ℕ': 'N', 'ℤ': 'Z', 'ℚ': 'Q',
   'ℂ': 'C', '¯': 'bar', '^': 'hat', '∀': 'forall ', '∃': 'exists ', '¬': 'not ', '∧': ' and ', '∨': ' or ',
 };
-const asciiOf = (text: string) => ASCII[text] ?? (/^[\x20-\x7e]*$/.test(text) ? text : mathWords[text]?.replace(/^capital (\w)/, (_, letter: string) => letter.toUpperCase()) ?? text);
-/** A script, numerator or denominator, in parentheses unless it is a single number, letter or word. */
+const asciiOf = (text: string) => own(ASCII, text) ??
+  (/^[\x20-\x7e]*$/.test(text) ? text : own(mathWords, text)?.replace(/^capital (\w)/, (_, letter: string) => letter.toUpperCase()) ?? text);
+
+/**
+ * Whether a node's linear text is one unit by the tree's structure, never by how its text happens to look: a token
+ * (`x`, `12`, `pi`, `sin`), or a form that brackets itself (`sqrt(x)`, `C(n, k)`, `(a + b)`, a matrix). So `\frac{1}{xy}`
+ * is `1/(xy)`, apart from `\frac{1}{x}y`.
+ */
+function unit(node: MathNode): boolean {
+  switch (node.t) {
+    case 'mi': case 'mn': case 'fn': return true;
+    case 'mo': return /^\S+$/.test(asciiOf(node.text).trim());
+    case 'mtext': return /^\S+$/.test(node.text.trim());
+    case 'row': return node.items.length === 0 || (node.items.length === 1 && unit(node.items[0]));
+    case 'sqrt': case 'binom': case 'accent': case 'table': return true;
+    case 'fenced': return node.open !== '' && node.close !== '';
+    default: return false;
+  }
+}
+/** A script, numerator, denominator or base: in parentheses unless it is one unit. */
 const grouped = (node: MathNode) => {
-  const text = linear(node);
-  return simple(node) || /^(?:[0-9.]+|[A-Za-z]+)$/.test(text) ? text : `(${text})`;
+  const text = linear(node).trim();
+  return unit(node) || !text ? text : `(${text})`;
 };
 /** Operators, functions and large operators that take what follows them, so a space sets that apart. */
 const leads = (node: MathNode) => node.t === 'fn' || (node.t === 'mo' && node.role === 'large') ||
   (node.t === 'scripts' && (node.base.t === 'fn' || (node.base.t === 'mo' && node.base.role === 'large')));
+/** A large operator or limit function, which takes all that follows it as its operand. */
+const governs = (node: MathNode | undefined): boolean => !!node && (node.t === 'scripts' ? governs(node.base)
+  : (node.t === 'mo' && node.role === 'large') || (node.t === 'fn' && node.limits));
+/** The nearest neighbour in a row that is not a space, before (-1) or after (1) an index. */
+function neighbour(items: MathNode[], index: number, step: -1 | 1): MathNode | undefined {
+  for (let at = index + step; at >= 0 && at < items.length; at += step) if (items[at].t !== 'space') return items[at];
+  return undefined;
+}
+/** Whether a neighbour multiplies by juxtaposition: an operand, or a fence that opens after (or closes before) it. */
+const juxtaposed = (node: MathNode | undefined, side: 'before' | 'after') => !!node && (node.t !== 'mo' || node.role === 'ord' ||
+  (node.role === 'fence' && (side === 'after' ? '([{⟨⌊⌈' : ')]}⟩⌋⌉').includes(node.text)));
 
 
 /** The formula in plain ASCII: what a host without MathML layout draws (ADR 0004 section 5 fallback). */
 export function linear(node: MathNode): string {
   switch (node.t) {
     case 'row': return node.items.map((item, index) => {
-      const text = linear(item);
+      let text = linear(item);
       if (item.t === 'mo' && item.role === 'rel') return ` ${text.trim()} `;
       if (item.t === 'mo' && item.role === 'bin') return operand(node.items[index - 1]) ? ` ${text.trim()} ` : text.trim();
-      return leads(item) && index < node.items.length - 1 ? `${text} ` : text;
+      const previous = neighbour(node.items, index, -1);
+      const next = neighbour(node.items, index, 1);
+      // A fraction multiplied by what stands beside it is bracketed: (1/x)y, 2(1/3), (a/b)/c, sin (pi/2). The operand of
+      // a sum, an integral or a limit is not: sum_k 1/(2^k).
+      if (item.t === 'frac' && ((juxtaposed(previous, 'before') && !governs(previous)) || juxtaposed(next, 'after'))) text = `(${text})`;
+      // A function name is parted from an operand before it (x cos x, 2 sin x) and from a bare argument after it
+      // (sin x), but not from its own parentheses (gcd(a, b)).
+      if (leads(item) && previous && previous.t !== 'mo') text = ` ${text}`;
+      const opensAfter = !!next && next.t === 'mo' && next.role === 'fence' && '([{⟨⌊⌈'.includes(next.text);
+      // A script is parted from an operand after it: a_n b_n, x^2 y, e^x sin x; but f'(x), x^2/y and x^2 + 1 are not.
+      const spaced = (leads(item) && !opensAfter) || (item.t === 'scripts' && !!next && next.t !== 'mo' && next.t !== 'fenced');
+      return spaced && index < node.items.length - 1 ? `${text} ` : text;
     }).join('').replace(/ {2,}/g, ' ').trim();
     case 'mi': return asciiOf(node.text);
     case 'mn': return node.text;
@@ -288,7 +369,11 @@ export function linear(node: MathNode): string {
     }
     case 'fenced': return `${asciiOf(node.open)}${linear(node.body)}${asciiOf(node.close)}`;
     case 'table': {
-      if (node.env === 'cases') return `{ ${node.rows.map(([value, condition]) => condition ? `${linear(value)} if ${linear(condition)}` : linear(value)).join('; ')} }`;
+      if (node.env === 'cases') {
+        const rows = node.rows.map(([value, condition]) => !condition ? linear(value).trim()
+          : `${linear(value).trim()} ${introducesCondition(condition) ? '' : 'if '}${linear(condition).trim()}`);
+        return `{ ${rows.join('; ')} }`;
+      }
       const rows = `[${node.rows.map(row => `[${row.map(linear).join(', ')}]`).join(', ')}]`;
       return node.env === 'vmatrix' ? `det${rows}` : rows;
     }

@@ -2,8 +2,8 @@
 // criteria, with formulas drawn as native MathML in the vendored math face (ADR 0005). Every string from a package is a
 // child string or a formula built element by element (render/math.ts), so nothing in content becomes markup. Runs keep
 // the offsets of versioned-plan.ts, and a formula is one atomic run, so selection and highlights take it whole.
-import type { ComponentChildren, JSX } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import type { ComponentChildren, JSX, RefObject } from 'preact';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { VersionedBlock } from '../content/versioned';
 import { fillMath, mathText } from '../text/math';
 import type { BlocksVariant } from './Blocks';
@@ -23,18 +23,30 @@ const COLUMN_HEADER = 'col';
 const MATH_ROLE = 'math';
 const REGION = 'region';
 const OVERFLOW_ATTRIBUTE = 'data-overflow';
+const WIDE_ATTRIBUTE = 'data-wide';
+const TABINDEX = 'tabindex';
+const ARIA_LABEL = 'aria-label';
+const ROLE = 'role';
+
+/** Whether an element's content runs past its sides: its box scrolls. */
+const scrolls = (element: HTMLElement) => element.scrollWidth > element.clientWidth + 1;
 
 /**
- * A display formula sits in a box that scrolls sideways when the formula is wider than its pane, so nothing is cut off
- * at a narrow width or a high zoom. Only then does the box take focus, so the keyboard can scroll it without adding a
- * stop for every formula that fits, and its `data-overflow` names the edges with more formula beyond them, which the
- * style sheet shades: scroll bars are often hidden until used.
+ * A box whose content can be wider than the room it has: a display formula, an inline formula wider than its line, or
+ * a diagram label. It scrolls sideways inside its own box, so nothing is cut off or pushes the page wider at a narrow
+ * width or a high zoom. Only while it does is the box a focusable region named `label`, so the keyboard can scroll
+ * it without a stop for every box that fits, and its `data-overflow` names the edges with more content beyond them,
+ * which the style sheet shades: scroll bars are often hidden until used.
+ *
+ * `wide` measures whether the content is too wide. It runs in a layout effect, before the box is first painted, so
+ * the box is already focusable when anything can see it; a resize of the box, of `watched` or of the window, or a
+ * scroll, measures again.
  */
-function FormulaScroll({ children }: { children: ComponentChildren }) {
-  const box = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
+function useScrollRegion(box: RefObject<HTMLElement | null>, label: string, wide: (element: HTMLElement) => boolean = scrolls,
+  watched: (element: HTMLElement) => (Element | null)[] = () => []) {
+  useLayoutEffect(() => {
     const element = box.current;
-    if (!element || typeof ResizeObserver === 'undefined') return;
+    if (!element) return;
     const edges = () => {
       const hidden = [element.scrollLeft > 1 ? 'start' : '', element.scrollLeft + element.clientWidth < element.scrollWidth - 1 ? 'end' : '']
         .filter(Boolean).join(' ');
@@ -42,30 +54,69 @@ function FormulaScroll({ children }: { children: ComponentChildren }) {
       else element.removeAttribute(OVERFLOW_ATTRIBUTE);
     };
     const update = () => {
-      edges();
-      const wide = element.scrollWidth > element.clientWidth + 1;
-      if (wide === element.hasAttribute('tabindex')) return;
-      if (wide) {
-        element.tabIndex = 0;
-        element.setAttribute('role', REGION);
-        element.setAttribute('aria-label', mathText.formulaScroll);
-      } else {
-        element.removeAttribute('tabindex');
-        element.removeAttribute('role');
-        element.removeAttribute('aria-label');
+      const now = wide(element);
+      if (now !== element.hasAttribute(WIDE_ATTRIBUTE)) {
+        if (now) {
+          element.setAttribute(WIDE_ATTRIBUTE, '');
+          element.tabIndex = 0;
+          element.setAttribute(ROLE, REGION);
+          element.setAttribute(ARIA_LABEL, label);
+        } else {
+          for (const name of [WIDE_ATTRIBUTE, TABINDEX, ROLE, ARIA_LABEL]) element.removeAttribute(name);
+        }
       }
+      edges();
     };
-    const observer = new ResizeObserver(update);
-    observer.observe(element);
-    if (element.firstElementChild) observer.observe(element.firstElementChild);
-    element.addEventListener('scroll', edges, { passive: true });
     update();
+    element.addEventListener('scroll', edges, { passive: true });
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    for (const target of [element, ...watched(element)]) if (target) observer?.observe(target);
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
       element.removeEventListener('scroll', edges);
     };
-  }, []);
+  }, [label]);
+}
+
+/** A display formula, centred in its own box, which scrolls when the formula is wider than its pane. */
+function FormulaScroll({ children }: { children: ComponentChildren }) {
+  const box = useRef<HTMLSpanElement>(null);
+  // The run inside is an inline block as wide as its formula: a change in the formula's width is a resize of it.
+  useScrollRegion(box, mathText.formulaScroll, scrolls, element => [element.firstElementChild]);
   return <span class="Math__scroll" ref={box}>{children}</span>;
+}
+
+/** The box whose width an inline box's line has: its nearest ancestor that is not itself inline. */
+function lineBox(element: HTMLElement): HTMLElement | null {
+  let box = element.parentElement;
+  while (box && /^(inline|contents)/.test(getComputedStyle(box).display)) box = box.parentElement;
+  return box;
+}
+
+/**
+ * Whether an inline formula is wider than a whole line of the box it sits in. The comparison is with the line's room,
+ * not with the wrapper's own box, so it reads the same whether the wrapper is inline or already scrolling. A formula in
+ * a table cell never scrolls on its own: the cell grows to fit it, and the table scrolls (`Table__scroll`).
+ */
+function widerThanLine(wrapper: HTMLElement): boolean {
+  const drawn = wrapper.querySelector('math') ?? wrapper.firstElementChild;
+  const line = lineBox(wrapper);
+  if (!drawn || !line) return false;
+  const style = getComputedStyle(line);
+  if (style.display === 'table-cell') return false;
+  const room = line.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  return drawn.getBoundingClientRect().width > room + 1;
+}
+
+/**
+ * An inline formula: an inline box on the text's line while it fits. One wider than a whole line becomes a box of the
+ * line's width that scrolls the formula sideways, as a display formula's does (ADR 0005 section 6), rather than run
+ * past its column and widen the page.
+ */
+function InlineFormula({ children }: { children: ComponentChildren }) {
+  const box = useRef<HTMLSpanElement>(null);
+  useScrollRegion(box, mathText.formulaScroll, widerThanLine, element => [lineBox(element), element.querySelector('math')]);
+  return <span class="Math__inline" ref={box}>{children}</span>;
 }
 
 /**
@@ -93,7 +144,7 @@ function MathRun({ run }: { run: Run }) {
       {piece.stops.slice(1).map(stop => <span key={stop.order} class="Blocks__extra" {...stopProps(stop)} />)}
     </span>;
   }
-  return atom.display ? <FormulaScroll>{element}</FormulaScroll> : element;
+  return atom.display ? <FormulaScroll>{element}</FormulaScroll> : <InlineFormula>{element}</InlineFormula>;
 }
 
 function Runs({ runs }: { runs: Run[] }) {
@@ -103,6 +154,16 @@ function Runs({ runs }: { runs: Run[] }) {
 }
 
 const blockAttributes = (block: PlannedVBlock) => ({ [BLOCK_ATTRIBUTE]: block.path });
+
+/**
+ * A step's label: its text wraps, and a formula wider than the label scrolls inside it. Should the label's content
+ * still be wider than the label, the label scrolls and takes focus like a formula box.
+ */
+function FlowLabel({ n, runs }: { n: number; runs: Run[] }) {
+  const box = useRef<HTMLSpanElement>(null);
+  useScrollRegion(box, fillMath(mathText.flowStepScroll, { n }));
+  return <span class="Flow__label" ref={box} data-n={fillMath(mathText.flowStep, { n })}><Runs runs={runs} /></span>;
+}
 
 /** Steps in authored order. A step that leads only to the next one shows an arrow; any other link is written out. */
 function FlowDiagram({ block }: { block: Extract<PlannedVBlock, { type: 'diagram' }> }) {
@@ -115,7 +176,7 @@ function FlowDiagram({ block }: { block: Extract<PlannedVBlock, { type: 'diagram
         ? fillMath(mathText.flowLeadsTo, { targets: targets.map(n => fillMath(mathText.flowTarget, { n })).join(', ') })
         : mathText.flowEnd;
       return <li class={`Flow__step${chained ? ' Flow__step--chained' : ''}`} key={node.id} data-step={index + 1}>
-        <span class="Flow__label" data-n={fillMath(mathText.flowStep, { n: index + 1 })}><Runs runs={node.label} /></span>
+        <FlowLabel n={index + 1} runs={node.label} />
         <span class={`Flow__links${chained || !targets.length ? ' Flow__links--hidden' : ''}`}>{links}</span>
       </li>;
     })}</ol>

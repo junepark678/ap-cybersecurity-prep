@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, recordCspViolations, test } from './fixtures.ts';
@@ -166,6 +166,17 @@ async function dragIntoFormula(page: Page, scope: string, source: string) {
   await page.mouse.up();
 }
 
+/** A real mouse drag from just left of a box to just right of another, at the middle of each. */
+async function dragAcross(page: Page, from: Locator, to: Locator) {
+  await from.scrollIntoViewIfNeeded();
+  const start = (await from.boundingBox())!;
+  const end = (await to.boundingBox())!;
+  await page.mouse.move(start.x - 4, start.y + start.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(end.x + end.width + 6, end.y + end.height / 2, { steps: 8 });
+  await page.mouse.up();
+}
+
 /** Select from inside one formula or text to inside another, as a drag would, by DOM points. */
 const selectBetween = (page: Page, from: string, fromOffset: number, to: string, toOffset: number) => page.evaluate(([a, aAt, b, bAt]) => {
   const point = (selector: string) => {
@@ -252,8 +263,12 @@ test.describe('formulas in schema-v2 content', () => {
     await page.locator('#highlight').click();
     expect(await painted(page, 1)).toEqual(['Simplify ', '\\(\\frac{3}{4} + \\frac{1}{6}\\)']);
     await expect(stem.locator('mark.Math')).toHaveAttribute('data-apcy-mark', '1');
-    // Inside choice C's formula only: the whole formula, and highlighting never answers.
-    await selectBetween(page, '[data-apcy-scope$=":choice:C"] mn', 0, '[data-apcy-scope$=":choice:C"] mfrac > :last-child', 0);
+    // A real drag across choice C's fraction: the selection outlives the click that ends it, so the choice's label
+    // chooses nothing, and the highlight takes the whole formula. Highlighting never answers.
+    const choice = '[data-apcy-scope$=":choice:C"]';
+    await dragAcross(page, page.locator(`${choice} mfrac > :first-child`), page.locator(`${choice} mfrac > :last-child`));
+    await expect(page.locator('input[type="radio"]:checked'), 'a drag over a choice does not choose it').toHaveCount(0);
+    expect(await page.evaluate(() => document.getSelection()!.isCollapsed), 'the drag leaves its selection').toBe(false);
     await page.locator('#highlight').click();
     expect(await painted(page, 2)).toEqual(['\\(\\dfrac{2}{5}\\)']);
     await expect(page.locator('input[type="radio"]:checked')).toHaveCount(0);
@@ -276,6 +291,9 @@ test.describe('formulas in schema-v2 content', () => {
     await selectBetween(page, `td ${atom(source)} mi, td ${atom(source)} mn`, 0, `td ${atom(source)} mi, td ${atom(source)} mn`, 1);
     await page.locator('#unhighlight').click();
     await expect(page.locator('#highlight-count')).toHaveAttribute('data-count', '3');
+    // A plain click on a choice still chooses it.
+    await page.locator('#screen label[data-letter="B"] math').click();
+    await expect(page.locator('#screen input[value="B"]')).toBeChecked();
     expect(requested.filter(url => /\/answers\//.test(url)), 'no answers before the results').toEqual([]);
   });
 
@@ -299,6 +317,112 @@ test.describe('formulas in schema-v2 content', () => {
     expect(await painted(page, 1)).toEqual([source]);
     expect(await clipping(page)).toEqual([]);
     await shot('split-highlight-piecewise');
+  });
+
+  test('the divider resizes the panes by keyboard and pointer, and formulas stay whole at either limit', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl);
+    await setLayout(page, 'split');
+    await goTo(page, 8);
+    const divider = page.locator('.SplitPanes__divider');
+    const share = () => page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect().width;
+      return box('.SplitPanes__pane--left') / (box('.SplitPanes') - box('.SplitPanes__divider'));
+    });
+    await expect(divider).toHaveAttribute('aria-valuenow', '50');
+    // Left moves five points a press and stops at 30%, however often it is pressed.
+    await divider.focus();
+    for (const expected of ['45', '40', '35', '30', '30']) {
+      await page.keyboard.press('ArrowLeft');
+      await expect(divider).toHaveAttribute('aria-valuenow', expected);
+    }
+    expect(await share()).toBeCloseTo(0.3, 2);
+    // The question pane at its narrowest: the wide inline formula scrolls in its own box, and nothing is cut off.
+    const left = page.locator('.SplitPanes__scroll--left');
+    await expect(left.locator('.Blocks__paragraph .Math__inline[data-wide]')).toHaveCount(1);
+    await expect(left.locator('.Math__scroll[tabindex="0"]')).toHaveCount(1);
+    expect(await layoutProblems(page), 'question pane at 30%').toEqual([]);
+    expect(await clipping(page), 'question pane at 30%').toEqual([]);
+    await shot('split-narrowest-question');
+    // Right and End go the other way, and stop at 70%: the answer pane at its narrowest.
+    await page.keyboard.press('ArrowRight');
+    await expect(divider).toHaveAttribute('aria-valuenow', '35');
+    await page.keyboard.press('End');
+    await expect(divider).toHaveAttribute('aria-valuenow', '70');
+    await page.keyboard.press('ArrowRight');
+    await expect(divider).toHaveAttribute('aria-valuenow', '70');
+    expect(await share()).toBeCloseTo(0.7, 2);
+    await expect(left.locator('.Blocks__paragraph .Math__inline[data-wide]'), 'the formula fits again').toHaveCount(0);
+    expect(await layoutProblems(page), 'answer pane at 30%').toEqual([]);
+    expect(await clipping(page), 'answer pane at 30%').toEqual([]);
+    await shot('split-narrowest-answer');
+    await page.keyboard.press('Home');
+    await expect(divider).toHaveAttribute('aria-valuenow', '30');
+    await page.keyboard.press('Enter');
+    await expect(divider).toHaveAttribute('aria-valuenow', '50');
+    // A drag moves the divider and it stays where it was released, on this question and the next.
+    const grip = (await divider.boundingBox())!;
+    const split = (await page.locator('.SplitPanes').boundingBox())!;
+    await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(split.x + split.width * 0.4, grip.y + grip.height / 2, { steps: 6 });
+    await page.mouse.up();
+    await expect(divider).toHaveAttribute('aria-valuenow', '40');
+    await goTo(page, 7);
+    await expect(divider).toHaveAttribute('aria-valuenow', '40');
+    expect(await clipping(page)).toEqual([]);
+  });
+
+  test('a formula wider than its line scrolls in its own box, inline and in a diagram label', async ({ page, appUrl, shot }) => {
+    await page.setViewportSize(NARROW);
+    await openLab(page, appUrl);
+    await goTo(page, 8);
+    // The paragraph's one-line vector is wider than the column: it scrolls in a box of the line's width.
+    const wide = page.locator('#screen .Blocks__paragraph .Math__inline[data-wide]');
+    await expect(wide).toHaveCount(1);
+    await expect(wide).toHaveAttribute('tabindex', '0');
+    await expect(wide).toHaveAttribute('role', 'region');
+    await expect(wide).toHaveAttribute('aria-label', mathText.formulaScroll);
+    await expect(wide, 'the hidden end is shaded').toHaveAttribute('data-overflow', 'end');
+    const contained = (locator: Locator) => locator.evaluate(element => {
+      const box = element.getBoundingClientRect();
+      const line = element.closest('.Blocks__paragraph, .Flow__label')!.getBoundingClientRect();
+      return box.left >= line.left - 1 && box.right <= line.right + 1 && element.scrollWidth > element.clientWidth;
+    });
+    expect(await contained(wide), 'inside its paragraph, with more to scroll to').toBe(true);
+    // The short formulas of the same paragraph stay inline runs on the text's line.
+    expect(await page.locator('#screen [data-apcy-scope$=":stem"] .Math__inline:not([data-wide])').evaluateAll(boxes =>
+      boxes.map(box => getComputedStyle(box).display))).toEqual(['inline', 'inline']);
+    expect(await layoutProblems(page)).toEqual([]);
+    expect(await clipping(page)).toEqual([]);
+    await shot('narrow-inline-wide');
+    await wide.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => wide.evaluate(element => element.scrollLeft), 'Right scrolls the focused formula').toBeGreaterThan(0);
+    const atEnd = () => wide.evaluate(element => element.scrollLeft + element.clientWidth >= element.scrollWidth - 1);
+    for (let press = 0; press < 40 && !(await atEnd()); press += 1) await page.keyboard.press('ArrowRight');
+    expect(await atEnd(), 'the keyboard reaches the formula\'s end').toBe(true);
+    await expect(wide, 'at the end, the hidden start is shaded').toHaveAttribute('data-overflow', 'start');
+    // The diagram's second label holds a formula wider than the label: it scrolls inside the label, which keeps its width.
+    await goTo(page, 9);
+    const label = page.locator('#screen .Flow__label').nth(1);
+    const inLabel = label.locator('.Math__inline[data-wide]');
+    await expect(inLabel).toHaveCount(1);
+    await expect(inLabel).toHaveAttribute('tabindex', '0');
+    expect(await contained(inLabel), 'inside its label, with more to scroll to').toBe(true);
+    expect(await label.evaluate(element => element.scrollWidth <= element.clientWidth + 1), 'the label itself does not overflow').toBe(true);
+    expect(await layoutProblems(page)).toEqual([]);
+    expect(await clipping(page)).toEqual([]);
+    await shot('narrow-diagram-label');
+    // Tab reaches the label's formula, and the keyboard scrolls it.
+    await page.locator('#next').focus();
+    for (let press = 0; press < 12 && await focused(page) !== `region: ${mathText.formulaScroll}`; press += 1) await page.keyboard.press('Tab');
+    expect(await inLabel.evaluate(element => element === document.activeElement)).toBe(true);
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => inLabel.evaluate(element => element.scrollLeft), 'Right scrolls the label\'s formula').toBeGreaterThan(0);
+    // Wide enough again, the formulas are inline runs once more.
+    await page.setViewportSize(LAB_SIZE);
+    await expect(page.locator('#screen .Math__inline[data-wide]')).toHaveCount(0);
+    expect(await clipping(page)).toEqual([]);
   });
 
   test('a narrow window scrolls a wide formula in its own box, by keyboard too', async ({ page, appUrl, shot }) => {
@@ -407,11 +531,12 @@ test.describe('formulas at 200% zoom', () => {
     await policy.clean('split');
     await shot('zoom-200-split-wide');
     await policy.shotTaken();
-    // Focus order from Next: the question pane, the wide formula inside it, the divider, the answer pane, the choices.
+    // Focus order from Next: the question pane, the wide formulas inside it (inline, then display), the divider, the
+    // answer pane, the choices.
     await page.locator('#next').focus();
-    expect(await walk(page, 5)).toEqual([
-      `region: ${mathLabText.questionPane}`, `region: ${mathText.formulaScroll}`, `separator: ${text.resizePanes}`,
-      `region: ${mathLabText.answerPane}`, 'radio A',
+    expect(await walk(page, 6)).toEqual([
+      `region: ${mathLabText.questionPane}`, `region: ${mathText.formulaScroll}`, `region: ${mathText.formulaScroll}`,
+      `separator: ${text.resizePanes}`, `region: ${mathLabText.answerPane}`, 'radio A',
     ]);
     await page.keyboard.press('ArrowDown');
     expect(await focused(page)).toBe('radio B');
