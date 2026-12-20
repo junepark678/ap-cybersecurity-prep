@@ -7,7 +7,6 @@ in a deterministic order: rule group, then location.
 from __future__ import annotations
 
 import argparse
-import os
 import sys
 from pathlib import Path
 
@@ -16,15 +15,9 @@ from apcy import sat_blueprint_constants as K
 from apcy.blueprint import schema_violations
 from apcy.rulelib import Violation
 from apcy.sat_conform import SUBJECTS, conform, load_authored
-from apcy.sat_evidence import (
-    ABSENT,
-    append_freeze,
-    check_checks,
-    check_evidence,
-    check_screen,
-    dump_evidence,
-)
-from apcy.yamlio import LoadError, load_yaml, load_yaml_text
+from apcy.sat_evidence import check_checks, check_evidence, check_screen, metadata_violations
+from apcy.sat_freeze import FreezeError, freeze_lock, plan_freeze, publish
+from apcy.yamlio import LoadError, load_yaml
 
 USAGE = "usage: apcy blueprint sat {check|generate|freeze|conform} ..."
 
@@ -156,108 +149,6 @@ def generate_command(argv: list[str]) -> int:
     return 0
 
 
-def _destination_problem(path: Path) -> str | None:
-    """Why `path` cannot hold a freeze file, or None. Looks only; creates nothing."""
-    if path.is_symlink():
-        return "is a symbolic link"
-    if path.exists():
-        return None if path.is_file() else "exists and is not a file"
-    for parent in path.parents:
-        if parent.exists() or parent.is_symlink():
-            return None if parent.is_dir() else f"{parent} is not a directory"
-    return None
-
-
-def _publish(texts: dict[Path, str]) -> str | None:
-    """Write every file or none. Returns None, or the failure after restoring what was changed.
-
-    Each text is staged beside its destination first and only then moved into place, so a failure
-    to write leaves the destinations alone; a failure while moving restores the earlier files and
-    removes the directories this call created.
-    """
-    backups: dict[Path, bytes | None] = {}
-    staged: dict[Path, Path] = {}
-    created: list[Path] = []
-    moved: list[Path] = []
-    try:
-        for path in texts:
-            backups[path] = path.read_bytes() if path.is_file() else None
-            for parent in reversed(path.parents):
-                if not parent.exists() and parent not in created:
-                    created.append(parent)
-            path.parent.mkdir(parents=True, exist_ok=True)
-        for path, text in texts.items():
-            temporary = path.with_name(path.name + ".freeze-tmp")
-            temporary.write_text(text, encoding="utf-8")
-            staged[path] = temporary
-        for path, temporary in staged.items():
-            os.replace(temporary, path)
-            moved.append(path)
-    except OSError as error:
-        lost: list[str] = []
-        for path in reversed(moved):
-            try:
-                if backups[path] is None:
-                    path.unlink()
-                else:
-                    path.write_bytes(backups[path])
-            except OSError:
-                lost.append(str(path))
-        for temporary in staged.values():
-            temporary.unlink(missing_ok=True)
-        for directory in reversed(created):
-            try:
-                directory.rmdir()
-            except OSError:
-                pass
-        tail = f"could not restore {', '.join(lost)}" if lost else "every file restored"
-        return f"cannot write: {error}; {tail}"
-    return None
-
-
-def _plan_freeze(
-    root: Path, reviews: Path, date: str, reviewer_model: str, report: str
-) -> tuple[dict[Path, str], list[str]]:
-    """The complete text of every freeze file, or every reason it cannot be made. Writes nothing."""
-    texts: dict[Path, str] = {}
-    errors: list[str] = []
-    for number in range(1, K.FORMS + 1):
-        name = f"sat-{number}"
-        record = load_yaml(root / f"{name}.yaml")
-        path = reviews / name / "blueprint.yaml"
-        blocked = _destination_problem(path)
-        if blocked:
-            errors.append(f"{name}: {path} {blocked}")
-            continue
-        try:
-            existing = load_yaml(path) if path.is_file() else ABSENT
-            evidence = append_freeze(
-                record,
-                existing,
-                date=date,
-                reviewer_model=reviewer_model,
-                report=report,
-            )
-        except (LoadError, OSError, UnicodeError, ValueError) as error:
-            errors.append(f"{name}: {error}")
-            continue
-        found = check_evidence(record, evidence, f"{reviews.name}/{name}/blueprint")
-        if found:
-            errors += [f"{name}: {problem}" for problem in B.sort_violations(found)]
-            continue
-        text = dump_evidence(evidence)
-        try:
-            reloaded = load_yaml_text(text)
-        except LoadError as error:
-            errors.append(f"{name}: the text to write does not load back: {error}")
-            continue
-        if reloaded != evidence:
-            errors.append(f"{name}: the text to write differs from the validated record")
-            continue
-        texts[path] = text
-    return texts, errors
-
-
 def freeze_command(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="apcy blueprint sat freeze")
     parser.add_argument("--root", default=str(B.BLUEPRINT_DIR), help="directory of the manifests")
@@ -276,28 +167,40 @@ def freeze_command(argv: list[str]) -> int:
     if not root.is_dir():
         print(f"apcy blueprint sat freeze: {root} is not a directory", file=sys.stderr)
         return 2
-    problems, _ = B.check_root(root, spec_root=B.REPO)
-    if problems:
-        for problem in B.sort_violations(problems):
-            print(problem, file=sys.stderr)
-        print("apcy blueprint sat freeze: the manifests do not pass check", file=sys.stderr)
-        return 1
-    texts, errors = _plan_freeze(
-        root, reviews, arguments.date, arguments.reviewer_model, arguments.report
+    metadata = metadata_violations(
+        {
+            "date": arguments.date,
+            "reviewer_model": arguments.reviewer_model,
+            "report": arguments.report,
+        },
+        "arguments",
     )
-    if errors:
-        for error in errors:
-            print(error, file=sys.stderr)
-        print(
-            f"apcy blueprint sat freeze: {len(errors)} problem(s); no file was written",
-            file=sys.stderr,
-        )
+    problems, _ = B.check_root(root, spec_root=B.REPO)
+    if problems or metadata:
+        for problem in B.sort_violations(problems) + metadata:
+            print(problem, file=sys.stderr)
+        what = "the manifests do not pass check" if problems else "the metadata is not valid"
+        print(f"apcy blueprint sat freeze: {what}; no file was written", file=sys.stderr)
         return 1
-    failure = _publish(texts)
-    if failure:
-        print(f"apcy blueprint sat freeze: {failure}", file=sys.stderr)
+    try:
+        with freeze_lock(reviews):
+            plan = plan_freeze(
+                root, reviews, arguments.date, arguments.reviewer_model, arguments.report
+            )
+            if plan.errors:
+                for error in plan.errors:
+                    print(error, file=sys.stderr)
+                print(
+                    f"apcy blueprint sat freeze: {len(plan.errors)} problem(s); "
+                    "no file was written",
+                    file=sys.stderr,
+                )
+                return 1
+            publish(plan)
+    except (FreezeError, OSError) as error:
+        print(f"apcy blueprint sat freeze: {error}", file=sys.stderr)
         return 1
-    print(f"apcy blueprint sat freeze: wrote {len(texts)} file(s) to {reviews}")
+    print(f"apcy blueprint sat freeze: wrote {len(plan.texts)} file(s) to {reviews}")
     return 0
 
 

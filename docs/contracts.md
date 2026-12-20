@@ -461,9 +461,18 @@ null, malformed or foreign file is reported and left untouched, never replaced. 
 `open` or `disputed` in the newest round are carried unchanged into the new round. The date must be a
 real calendar day written `YYYY-MM-DD`, and the reviewer and report are held to the whole string
 (one line, no control character, no outer space; a `.md` path), a rule `check` applies to every
-round of the three evidence files. Every destination is looked at first, each text is reloaded and
-compared with the validated record, and the files are then staged and moved into place together: a
-failure restores the earlier files, so a batch is all five or none.
+round of the three evidence files; a line or paragraph separator (U+2028, U+2029) is not allowed in
+a one-line field. A batch is all five or none, and `tools/apcy/sat_freeze.py` is built for that:
+an exclusive, non-blocking `flock` on `DIR/.freeze.lock` (opened `O_NOFOLLOW`, never deleted, and
+ignored by git) is held from the first read to the last cleanup, and a second freeze **fails at
+once** with a diagnostic and writes nothing, rather than waiting; each destination is inspected with
+`lstat` (a symbolic link or a non-file is refused) and read once under the lock, and those bytes are
+both the basis of the plan and the rollback copy; each text is reloaded and compared with the
+validated record; the files are staged with `mkstemp` in their own directory (so a stale file or
+link of any name is never followed), recorded as owned before they are written, compared with the
+snapshots once more, and then moved into place. A failure restores the earlier files from the
+snapshots and removes only what this run created, and every filesystem error, a failed cleanup
+included, is a diagnostic with a non-zero exit, never a traceback.
 
 ### `apcy blueprint sat conform ITEMS... [--root DIR] [--complete [--subject rw|math]]`
 

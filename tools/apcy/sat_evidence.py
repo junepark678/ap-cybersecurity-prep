@@ -232,7 +232,14 @@ def _metadata_problem(field: str, value: str) -> str | None:
         return "a real calendar day written YYYY-MM-DD"
     if field == "report":
         return None if _REPORT.fullmatch(value) else "a repository-relative .md path"
-    if _TEXT.fullmatch(value) and not any(unicodedata.category(c)[0] == "C" for c in value):
+    if (
+        _TEXT.fullmatch(value)
+        and len(value.splitlines()) == 1
+        and not any(
+            unicodedata.category(c) in ("Zl", "Zp") or unicodedata.category(c)[0] == "C"
+            for c in value
+        )
+    ):
         return None
     return "one line of text with no control character and no outer space"
 

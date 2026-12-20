@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import fcntl
 import os
 import shutil
+import stat
 from pathlib import Path
 
 import pytest
@@ -74,7 +76,7 @@ def snapshot(reviews: Path) -> dict[str, bytes]:
     return {
         str(p.relative_to(reviews)): p.read_bytes()
         for p in sorted(reviews.rglob("*"))
-        if p.is_file()
+        if p.is_file() and p.name != ".freeze.lock"
     }
 
 
@@ -203,15 +205,15 @@ def test_metadata_that_would_not_survive_the_file_is_refused(
 def test_the_written_text_is_reloaded_and_compared_before_any_write(
     forms, tmp_path, capsys, monkeypatch
 ) -> None:
-    from apcy import sat_cli
+    from apcy import sat_freeze
 
-    real = sat_cli.dump_evidence
+    real = sat_freeze.dump_evidence
     monkeypatch.setattr(
-        sat_cli, "dump_evidence", lambda e: real(e).replace("sat-1-r1-q01", "sat-1-r1-q99", 1)
+        sat_freeze, "dump_evidence", lambda e: real(e).replace("sat-1-r1-q01", "sat-1-r1-q99", 1)
     )
     status, _, err = freeze(capsys, forms, tmp_path / "r")
     assert status == 1 and "differs" in err
-    assert not (tmp_path / "r").exists()
+    assert snapshot(tmp_path / "r") == {}
 
 
 # -- R4: an existing file is validated before it is read ---------------------------------------
@@ -291,3 +293,252 @@ def test_a_closed_finding_is_not_carried(forms, frozen, capsys) -> None:
     bump(forms)
     assert freeze(capsys, forms, frozen, date="2027-02-01")[0] == 0
     assert load_yaml(frozen / "sat-1" / "blueprint.yaml")["rounds"][1]["findings"] == []
+
+
+# -- the publication design: one lock, owned staging files, snapshots ---------------------------
+
+
+def leftovers(reviews: Path) -> list[str]:
+    return [str(p.relative_to(reviews)) for p in sorted(reviews.rglob("*.freeze-*"))]
+
+
+def no_traceback(err: str) -> None:
+    assert "Traceback" not in err and "Error:" not in err.replace("OSError: ", "")
+
+
+needs_user = pytest.mark.skipif(os.geteuid() == 0, reason="permissions do not bind root")
+
+
+# R7: a stale staging name is never opened
+
+
+def test_a_stale_staging_symlink_is_not_followed(forms, tmp_path, capsys) -> None:
+    sample = tmp_path / "sample.txt"
+    sample.write_text("precious", encoding="utf-8")
+    reviews = tmp_path / "r"
+    (reviews / "sat-4").mkdir(parents=True)
+    for stale in ("blueprint.yaml.freeze-tmp", ".blueprint.yaml.freeze-abcdefgh"):
+        (reviews / "sat-4" / stale).symlink_to(sample)
+    assert freeze(capsys, forms, reviews)[0] == 0
+    assert sample.read_text(encoding="utf-8") == "precious"
+    published = reviews / "sat-4" / "blueprint.yaml"
+    assert published.is_file() and not published.is_symlink()
+    assert (reviews / "sat-4" / "blueprint.yaml.freeze-tmp").is_symlink()
+    assert run(capsys, "check", "--root", str(forms), "--reviews", str(reviews))[0] == 0
+
+
+def test_a_destination_that_is_a_symlink_is_still_refused(forms, tmp_path, capsys) -> None:
+    sample = tmp_path / "sample.txt"
+    sample.write_text("precious", encoding="utf-8")
+    reviews = tmp_path / "r"
+    (reviews / "sat-2").mkdir(parents=True)
+    (reviews / "sat-2" / "blueprint.yaml").symlink_to(sample)
+    status, _, err = freeze(capsys, forms, reviews)
+    assert status == 1 and "sat-2" in err and "symbolic link" in err
+    assert sample.read_text(encoding="utf-8") == "precious" and not leftovers(reviews)
+
+
+# R8: one lock serializes whole operations
+
+
+def test_a_second_freeze_started_between_replacements_is_refused(
+    forms, tmp_path, capsys, monkeypatch
+) -> None:
+    reviews = tmp_path / "r"
+    real, seen = os.replace, {"calls": 0, "inner": None}
+
+    def interleave(source, target, *args, **kwargs):
+        result = real(source, target, *args, **kwargs)
+        seen["calls"] += 1
+        if seen["calls"] == 1:
+            seen["inner"] = freeze(
+                capsys, forms, reviews, date="2027-03-01", model="second-reviewer"
+            )
+        return result
+
+    monkeypatch.setattr(os, "replace", interleave)
+    status, _, _ = freeze(capsys, forms, reviews)
+    monkeypatch.setattr(os, "replace", real)
+    inner_status, _, inner_err = seen["inner"]
+    assert status == 0
+    assert (
+        inner_status == 1
+        and "another freeze holds" in inner_err
+        and "nothing was written" in inner_err
+    )
+    saved = {n: load_yaml(reviews / n / "blueprint.yaml") for n in FORMS}
+    assert {n: len(v["rounds"]) for n, v in saved.items()} == dict.fromkeys(FORMS, 1)
+    assert {v["rounds"][0]["reviewer_model"] for v in saved.values()} == {"synthetic-reviewer"}
+    assert run(capsys, "check", "--root", str(forms), "--reviews", str(reviews))[0] == 0
+    assert not leftovers(reviews)
+
+
+def test_the_lock_is_released_after_success_and_after_failure(forms, tmp_path, capsys) -> None:
+    reviews = tmp_path / "r"
+    assert freeze(capsys, forms, reviews)[0] == 0
+    status, _, err = freeze(capsys, forms, reviews, date="2027-01-05")
+    assert status == 1 and "already frozen" in err and "another freeze" not in err
+    bump(forms)
+    assert freeze(capsys, forms, reviews, date="2027-02-01")[0] == 0
+
+
+def test_a_lock_held_elsewhere_stops_the_freeze_without_writing(forms, tmp_path, capsys) -> None:
+    reviews = tmp_path / "r"
+    reviews.mkdir()
+    descriptor = os.open(reviews / ".freeze.lock", os.O_WRONLY | os.O_CREAT, 0o644)
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX)
+        status, _, err = freeze(capsys, forms, reviews)
+    finally:
+        os.close(descriptor)
+    assert status == 1 and "another freeze holds" in err
+    assert snapshot(reviews) == {}
+    assert freeze(capsys, forms, reviews)[0] == 0
+
+
+def test_a_lock_file_that_is_a_symlink_is_refused(forms, tmp_path, capsys) -> None:
+    target = tmp_path / "elsewhere"
+    target.write_text("keep", encoding="utf-8")
+    reviews = tmp_path / "r"
+    reviews.mkdir()
+    (reviews / ".freeze.lock").symlink_to(target)
+    status, _, err = freeze(capsys, forms, reviews)
+    assert status == 1 and "lock" in err
+    no_traceback(err)
+    assert target.read_text(encoding="utf-8") == "keep" and snapshot(reviews) == {}
+
+
+# R9: staging and cleanup failures never leave files or raise
+
+
+def test_a_partial_staging_write_is_cleaned_up(forms, frozen, capsys, monkeypatch) -> None:
+    bump(forms)
+    before = snapshot(frozen)
+    real, calls = os.write, []
+
+    def partial(descriptor, data):
+        calls.append(descriptor)
+        if len(calls) == 4:
+            real(descriptor, bytes(data)[:5])
+            raise OSError(28, "No space left on device")
+        return real(descriptor, data)
+
+    monkeypatch.setattr(os, "write", partial)
+    status, _, err = freeze(capsys, forms, frozen, date="2027-02-01")
+    monkeypatch.setattr(os, "write", real)
+    assert status == 1 and "No space left" in err and "every file restored" in err
+    no_traceback(err)
+    assert snapshot(frozen) == before and not leftovers(frozen)
+    assert freeze(capsys, forms, frozen, date="2027-02-01")[0] == 0
+
+
+@needs_user
+def test_a_read_only_directory_fails_cleanly_and_leaves_no_staging_file(
+    forms, frozen, capsys
+) -> None:
+    bump(forms)
+    before = snapshot(frozen)
+    (frozen / "sat-4" / "blueprint.yaml.freeze-tmp").write_text("stale", encoding="utf-8")
+    before["sat-4/blueprint.yaml.freeze-tmp"] = b"stale"
+    os.chmod(frozen / "sat-4", 0o555)
+    try:
+        status, _, err = freeze(capsys, forms, frozen, date="2027-02-01")
+    finally:
+        os.chmod(frozen / "sat-4", 0o755)
+    assert status == 1 and "sat-4" in err
+    no_traceback(err)
+    assert snapshot(frozen) == before
+    assert [p for p in leftovers(frozen) if "blueprint.yaml.freeze-tmp" not in p] == []
+
+
+def test_a_failing_cleanup_is_reported_not_raised(forms, frozen, capsys, monkeypatch) -> None:
+    bump(forms)
+    real_replace, real_unlink, calls = os.replace, os.unlink, []
+
+    def fail_fourth(source, target, *args, **kwargs):
+        calls.append(target)
+        if len(calls) == 4:
+            raise OSError(5, "Input/output error")
+        return real_replace(source, target, *args, **kwargs)
+
+    def stubborn(path, *args, **kwargs):
+        if "sat-4" in str(path) and ".freeze-" in str(path):
+            raise PermissionError(13, "Permission denied")
+        return real_unlink(path, *args, **kwargs)
+
+    monkeypatch.setattr(os, "replace", fail_fourth)
+    monkeypatch.setattr(os, "unlink", stubborn)
+    status, _, err = freeze(capsys, forms, frozen, date="2027-02-01")
+    assert status == 1 and "Input/output error" in err and "could not remove" in err
+    no_traceback(err)
+    monkeypatch.undo()
+    stale = [p for p in leftovers(frozen)]
+    assert stale and all(p.startswith("sat-4/") or p.startswith("sat-5/") for p in stale)
+    for name in ("sat-1", "sat-2", "sat-3"):
+        assert [r["revision"] for r in load_yaml(frozen / name / "blueprint.yaml")["rounds"]] == [1]
+
+
+@needs_user
+def test_an_inaccessible_parent_is_reported_not_raised(forms, frozen, capsys) -> None:
+    bump(forms)
+    before = snapshot(frozen)
+    os.chmod(frozen / "sat-4", 0)
+    try:
+        status, _, err = freeze(capsys, forms, frozen, date="2027-02-01")
+    finally:
+        os.chmod(frozen / "sat-4", 0o755)
+    assert status == 1 and "sat-4" in err and "Permission denied" in err
+    no_traceback(err)
+    assert snapshot(frozen) == before and not leftovers(frozen)
+
+
+def test_a_destination_changed_after_planning_is_not_overwritten(
+    forms, frozen, capsys, monkeypatch
+) -> None:
+    from apcy import sat_freeze
+
+    bump(forms)
+    real = sat_freeze.plan_freeze
+
+    def plan_then_tamper(*args, **kwargs):
+        result = real(*args, **kwargs)
+        (frozen / "sat-3" / "blueprint.yaml").write_text("tampered\n", encoding="utf-8")
+        return result
+
+    monkeypatch.setattr(sat_freeze, "plan_freeze", plan_then_tamper)
+    monkeypatch.setattr("apcy.sat_cli.plan_freeze", plan_then_tamper)
+    status, _, err = freeze(capsys, forms, frozen, date="2027-02-01")
+    assert status == 1 and "changed while the freeze was running" in err
+    assert (frozen / "sat-3" / "blueprint.yaml").read_text(encoding="utf-8") == "tampered\n"
+    assert not leftovers(frozen)
+    for name in ("sat-1", "sat-2", "sat-4", "sat-5"):
+        assert [r["revision"] for r in load_yaml(frozen / name / "blueprint.yaml")["rounds"]] == [1]
+
+
+def test_a_new_file_keeps_the_umask_mode(forms, tmp_path, capsys) -> None:
+    reviews = tmp_path / "r"
+    assert freeze(capsys, forms, reviews)[0] == 0
+    mask = os.umask(0)
+    os.umask(mask)
+    mode = stat.S_IMODE((reviews / "sat-1" / "blueprint.yaml").stat().st_mode)
+    assert mode == 0o666 & ~mask
+
+
+# R10: line and paragraph separators are not one line
+
+
+@pytest.mark.parametrize("separator", ["\u2028", "\u2029", "\x85", "\x0b", "\x0c"])
+def test_a_line_separator_in_the_reviewer_is_refused(separator, forms, tmp_path, capsys) -> None:
+    status, _, err = freeze(capsys, forms, tmp_path / "r", model=f"a{separator}b")
+    assert status == 1 and "reviewer_model" in err
+    assert snapshot(tmp_path / "r") == {}
+
+
+@pytest.mark.parametrize("separator", ["\u2028", "\u2029"])
+def test_the_checker_rejects_a_line_separator_in_a_round(separator) -> None:
+    record = B.generate_all()["sat-1"]
+    evidence = E.freeze_evidence(
+        record, date="2027-01-04", reviewer_model=f"a{separator}b", report="reviews/sat/a.md"
+    )
+    found = E.check_evidence(record, evidence)
+    assert {v.rule for v in found} == {"evidence rounds"}

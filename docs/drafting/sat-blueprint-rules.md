@@ -322,7 +322,17 @@ with a restore if a move fails. An existing file is validated before it is read,
 foreign one is an error and is never overwritten, and a finding that is still `open` or `disputed`
 is carried unchanged into the new round (a closed one is not). Dates must be real days
 (`2028-02-29` is accepted, `2026-02-29` is not), and the reviewer and report strings are checked in
-full, not only by the schema pattern.
+full, not only by the schema pattern (no control or format character, and no U+2028 or U+2029, in a
+one-line field).
+
+The writer (`tools/apcy/sat_freeze.py`) takes one exclusive, non-blocking lock on
+`reviews/sat/.freeze.lock` for the whole operation. A second freeze does not wait: it fails at once
+and writes nothing, so two runs can never interleave their replacements and leave four of five
+files. Under the lock each destination is read once; that snapshot is both the basis of the plan and
+the rollback copy. The files are staged with `mkstemp` beside their destination, so a stale file
+or symbolic link is never followed, and only files this run created are ever moved or deleted. A
+failed replacement restores from the snapshots, and a cleanup failure is reported, not raised. The
+lock file is never deleted and is ignored by git.
 
 `apcy blueprint sat check --reviews DIR` checks whichever of these files exist under `DIR` against
 the manifests, recomputing every row; it reports a stale slot hash, a missing or extra row, a wrong
