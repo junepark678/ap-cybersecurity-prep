@@ -1,9 +1,9 @@
 # Plan-phase check ledger of bc-5 (protocol bc-checks/1). It records only checks that
-# happened: the structural validator run below. No question exists yet, so there are no rows.
-# The independent editorial plan check is NOT recorded here: `apcy blueprint bc ledger` reports
-# `no editorial plan event` until a reviewer from another model family adds it (see
-# docs/drafting/calculus-bc-blueprint-rules.md, "Freezing the five forms").
-# Start or restart a ledger with `uv run apcy blueprint bc ledger-init bc-5`.
+# happened: the structural validator run (bc-5-E001) and the independent editorial plan review
+# (bc-5-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). No
+# question exists yet, so there are no rows.
+# A change to the form makes this ledger stale; see docs/drafting/calculus-bc-blueprint-rules.md,
+# "Freezing the five forms". Restart a ledger with `uv run apcy blueprint bc ledger-init bc-5`.
 schema_version: 1
 protocol: bc-checks/1
 revision: bc-2027-r1
@@ -168,6 +168,20 @@ events:
   source_sha256: 16815b19b8db29b779ae784f238a3a9574b1710d0b5137d55a7639a4041a548d
   verdict: pass
   report: reviews/calculus-bc/batch/plan-validation.md
+  findings: []
+- id: bc-5-E002
+  phase: plan
+  kind: editorial
+  date: '2026-12-21'
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reviewer:
+    model: gpt-6.3-astra
+    family: openai
+  source_sha256: 16815b19b8db29b779ae784f238a3a9574b1710d0b5137d55a7639a4041a548d
+  verdict: pass
+  report: reviews/calculus-bc/batch/plan-review-r1.md
   findings: []
 rows: []
 findings: []

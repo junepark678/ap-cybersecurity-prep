@@ -29,6 +29,6 @@ uv run apcy blueprint bc keys                                  ->  ok (5 form(s)
 
 These are the `blueprint_sha256` and `source_sha256` values in the ledgers. Later commits that only add this report leave them unchanged.
 
-## What is still missing
+## Independent editorial review
 
-Each ledger has no `editorial` plan event, so `uv run apcy blueprint bc ledger reviews/calculus-bc/bc-N/checks.yaml` reports `no editorial plan event` for every form. The event must come from a reviewer of another model family than the author's (`claude`) after reading the form. Its fields are listed in `docs/drafting/calculus-bc-blueprint-rules.md`, section "Freezing the five forms".
+The editorial plan events `bc-N-E002` were added after the validator runs above, from the independent review in `plan-review-r1.md` (reviewer `gpt-6.3-astra`, family `openai`). That review is of the forms at the hashes above and is the one the ledgers cite; this file records the validator runs only.

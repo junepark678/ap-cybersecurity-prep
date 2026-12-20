@@ -265,45 +265,73 @@ def test_each_committed_ledger_follows_its_form(name: str, batch: bp.Batch) -> N
     assert {e["id"] for e in ledger["inventory"]} == set(bp.item_records(form, batch.strands))
 
 
+def structural_event(name: str) -> dict[str, Any]:
+    """The committed structural plan event of a form (the validator run)."""
+    events = [e for e in load_yaml(ledger_path(name))["events"] if e["kind"] == "structural"]
+    assert len(events) == 1
+    return events[0]
+
+
+def write_ledger(path: Path, ledger: dict[str, Any]) -> Path:
+    path.write_text(yaml.safe_dump(ledger, sort_keys=False), encoding="utf-8")
+    return path
+
+
 @pytest.mark.parametrize("name", FORMS)
-def test_committed_ledger_records_only_the_validator_run_and_awaits_the_editor(
-    name: str, capsys: pytest.CaptureFixture[str]
-) -> None:
-    """The only event recorded is the validator run. The one diagnostic is the missing independent
-    editorial plan event; when a reviewer adds it, the ledger passes and this test still holds."""
+def test_committed_ledger_is_frozen_by_both_plan_events(name: str) -> None:
+    """Each committed ledger holds the validator run and an independent editorial plan review of
+    the current blueprint hash, whose reports exist, and the ledger passes `bc ledger`."""
     ledger = load_yaml(ledger_path(name))
-    for event in ledger["events"]:
-        assert event["kind"] == "structural" or event["reviewer"]["family"] != "claude"
-        assert event["source_sha256"] == ledger["blueprint_sha256"]
-    found, rows = bc_ledger.run_ledger_check(ledger_path(name), BC)
-    assert rows == 0
-    for problem in found:
-        assert "ledger event" in problem and "no editorial plan event" in problem
+    current = bp.file_sha256(BC / f"{name}.yaml")
+    assert ledger["blueprint_sha256"] == current
+    plan = {e["kind"]: e for e in ledger["events"] if e["phase"] == "plan"}
+    assert set(plan) == {"structural", "editorial"}
+    assert [e["kind"] for e in ledger["events"]].count("editorial") == 1
+    for kind, event in plan.items():
+        assert event["source_sha256"] == current, kind
+        assert event["verdict"] == "pass", kind
+        assert event["author"]["family"] != event["reviewer"]["family"], kind
+        assert event["report"] and Path(event["report"]).is_file(), kind
+    assert plan["structural"]["reviewer"]["family"] == "apcy-validator"
+    assert plan["editorial"]["reviewer"]["family"] not in ("apcy-validator", "claude")
+    assert bc_ledger.run_ledger_check(ledger_path(name), BC) == ([], 0)
+
+
+@pytest.mark.parametrize("name", FORMS)
+def test_a_committed_ledger_without_its_events_does_not_pass(name: str, tmp_path: Path) -> None:
+    for events in ([], [structural_event(name)]):
+        ledger = load_yaml(ledger_path(name))
+        ledger["events"] = events
+        found, _ = bc_ledger.run_ledger_check(write_ledger(tmp_path / "checks.yaml", ledger), BC)
+        assert found and all("no editorial plan event" in problem for problem in found)
 
 
 @pytest.mark.parametrize("name", FORMS)
 def test_an_independent_editorial_event_is_all_a_form_needs_to_freeze(
-    name: str, tmp_path: Path
+    name: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    ledger = load_yaml(ledger_path(name))
+    """Built from a fresh skeleton and the structural event only, so it never meets the committed
+    editorial event (and its id) and stays valid whoever reviews the committed form."""
+    code, out, err = run_cli(capsys, "ledger-init", name)
+    assert code == 0, err
+    ledger = yaml.safe_load(out)
+    ledger["events"] = [structural_event(name)]
     number = name.split("-")[1]
-    ledger["events"].append(
-        {
-            "id": f"bc-{number}-E002",
-            "phase": "plan",
-            "kind": "editorial",
-            "date": "2026-12-22",
-            "author": {"model": "claude-sonnet-5-5", "family": "claude"},
-            "reviewer": {"model": "synthetic-editor", "family": "synthetic"},
-            "source_sha256": ledger["blueprint_sha256"],
-            "verdict": "pass",
-            "report": None,
-            "findings": [],
-        }
-    )
-    path = tmp_path / "checks.yaml"
-    path.write_text(yaml.safe_dump(ledger, sort_keys=False), encoding="utf-8")
-    assert bc_ledger.run_ledger_check(path, BC) == ([], 0)
+    editorial = {
+        "id": f"bc-{number}-E002",
+        "phase": "plan",
+        "kind": "editorial",
+        "date": "2026-12-22",
+        "author": {"model": "claude-sonnet-5-5", "family": "claude"},
+        "reviewer": {"model": "synthetic-editor", "family": "synthetic"},
+        "source_sha256": ledger["blueprint_sha256"],
+        "verdict": "pass",
+        "report": None,
+        "findings": [],
+    }
+    assert bc_ledger.run_ledger_check(write_ledger(tmp_path / "a.yaml", ledger), BC)[0] != []
+    ledger["events"].append(editorial)
+    assert bc_ledger.run_ledger_check(write_ledger(tmp_path / "b.yaml", ledger), BC) == ([], 0)
 
 
 @pytest.mark.parametrize("name", FORMS)
