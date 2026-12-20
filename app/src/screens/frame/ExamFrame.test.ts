@@ -3,6 +3,7 @@ import { h } from 'preact';
 import { describe, expect, it } from 'vitest';
 import type { Command } from '../../engine';
 import { full, harness } from '../../testing/session-support';
+import { calculatorText } from '../../text/calculator';
 import { text } from '../../text/catalogue';
 import { ExamFrame, type ExamFrameProps } from './ExamFrame';
 import { frameModel, type FrameModel } from './model';
@@ -134,6 +135,25 @@ describe('the exam frame (#76)', () => {
     expect(bands).toEqual(['ExamFrame__header', 'ExamFrame__content', 'ExamFrame__contentOverlay', 'ExamFrame__footer']);
     const overlay = byClass(tree, 'ExamFrame__contentOverlay')[0];
     expect(nodes(overlay.props.children).map(node => node.props?.id)).toEqual(['mask']);
+  });
+
+  it('draws the Calculator tool left of Annotate, and its docked panel as a focus region, only when given (#347)', () => {
+    expect(buttons(draw(at(0))).map(label)).not.toContain(calculatorText.calculator);
+    expect(byClass(draw(at(0)), 'ExamFrame__toolPanel')).toEqual([]);
+    let toggled = 0;
+    const tree = draw(at(1), { calculator: { open: true, onToggle: () => { toggled += 1; } }, toolPanel: h('div', { id: 'calc' }) });
+    expect(buttons(tree).map(label).slice(0, 5)).toEqual([text.directions, text.hideTimer, calculatorText.calculator, text.annotate, text.more]);
+    const button = buttons(tree).find(node => label(node) === calculatorText.calculator)!;
+    expect(button.props['aria-haspopup']).toBe('dialog');
+    button.props.onClick(new Event('click'));
+    expect(toggled).toBe(1);
+    const body = byClass(tree, 'ExamFrame__body')[0];
+    expect(String(body.props.class).split(' ')).toContain('ExamFrame__body--tool');
+    const bands = (body.props.children as VNode<Json>[]).filter(Boolean).map(child => child.props.class);
+    expect(bands).toEqual(['ExamFrame__header', 'ExamFrame__content', 'ExamFrame__toolPanel', 'ExamFrame__footer']);
+    const panel = byClass(tree, 'ExamFrame__toolPanel')[0];
+    expect(panel.props['data-region']).toBe('calculator');
+    expect(nodes(panel.props.children).map(node => node.props?.id)).toEqual(['calc']);
   });
 
   it('draws a hostile name as text, never as markup', () => {

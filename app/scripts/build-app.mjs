@@ -48,6 +48,11 @@ export async function buildApp({ release, loadExams }) {
     if (policy(labHtml) !== policy(indexHtml)) throw new Error('gallery-editor.html must carry the same Content-Security-Policy meta as index.html');
     await writeFile(resolve(dist, 'gallery-editor.html'), labHtml);
     await bundle('src/gallery/editor-lab.tsx', 'gallery-editor.js');
+    // The calculator lab (#347): the calculator workspace alone and in the exam frame, for the browser tests.
+    const calculatorHtml = await readFile('gallery-calculator.html', 'utf8');
+    if (policy(calculatorHtml) !== policy(indexHtml)) throw new Error('gallery-calculator.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-calculator.html'), calculatorHtml);
+    await bundle('src/gallery/calculator-lab.tsx', 'gallery-calculator.js');
   }
 
   const exams = [];

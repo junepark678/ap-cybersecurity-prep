@@ -2,6 +2,7 @@ import type { ComponentChildren, Ref } from 'preact';
 import type { Command } from '../../engine';
 import { Pill, PopoverAnchor, revealIn, revealWithRing, Separator, TextButton, ToolButton } from '../../components';
 import { region } from '../../components/focus';
+import { calculatorText } from '../../text/calculator';
 import { text } from '../../text/catalogue';
 import type { FrameModel } from './model';
 import { Timer } from './Timer';
@@ -108,6 +109,17 @@ export interface FrameControls {
   onEndSection: () => void;
 }
 
+/**
+ * The Calculator tool (#347), drawn only where the active module's tool policy allows a calculator (ADR 0003 section
+ * 5, ADR 0004). It sits left of Annotate (UI-HEAD-13); a module whose policy is off, and every
+ * Cybersecurity sitting (DEC-15), has no Calculator control, panel, shortcut or focus stop.
+ */
+export interface FrameCalculator {
+  open: boolean;
+  onToggle: () => void;
+  buttonRef?: Ref<HTMLButtonElement>;
+}
+
 export interface ExamFrameProps {
   onDismissWindowNotice?: () => void;
   model: FrameModel;
@@ -136,6 +148,13 @@ export interface ExamFrameProps {
   moreMenu?: ComponentChildren;
   /** Layers over the whole frame: the annotation sheet, dialogs and scrims (B2.x). The timer draws its own notice. */
   overlay?: ComponentChildren;
+  /** The Calculator tool, where the active module allows one; absent otherwise. */
+  calculator?: FrameCalculator;
+  /**
+   * A tool panel docked at the right of the content band, between the header and the footer: the calculator panel
+   * (#347) while it is open. The content band narrows by the panel's width, so nothing is covered.
+   */
+  toolPanel?: ComponentChildren;
   modalOpen?: boolean;
   /**
    * The annotation sheet is open (B2.4): it covers the whole footer (UI-ANN-17), so the footer leaves the Tab order
@@ -155,7 +174,7 @@ export interface ExamFrameProps {
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer. The three bands
  * carry `data-region`, which F6 and Shift+F6 cycle through (UI-KEY-02, UI-FOCUS-03; the shell's `regions.ts`).
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, overlay, modalOpen = false, sheetOpen = false }: ExamFrameProps) {
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, overlay, modalOpen = false, sheetOpen = false, calculator, toolPanel }: ExamFrameProps) {
   const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false } = controls;
   // Inert removes the dimmed or covered bands from focus and accessibility navigation.
   // Also intercept direct activation from clients holding a previous button reference.
@@ -173,7 +192,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       {text.smallWindow}
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>
     </div>}
-    <div class="ExamFrame__body" ref={model.timer?.noticeOpen ? reserveNotice : undefined}>
+    <div class={toolPanel ? 'ExamFrame__body ExamFrame__body--tool' : 'ExamFrame__body'} ref={model.timer?.noticeOpen ? reserveNotice : undefined}>
     <header {...blocked(modalOpen)} class="ExamFrame__header" aria-label={text.examHeader} {...region('header')}>
       <div class="ExamFrame__head">
         <div class="ExamFrame__zone ExamFrame__zone--left">
@@ -187,6 +206,9 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
           {model.timer ? <Timer timer={model.timer} onCommand={onCommand} /> : null}
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
+          {calculator ? <span class="ExamFrame__tool ExamFrame__tool--calculator">
+            <ToolButton icon="calculator" open={calculator.open} aria-haspopup="dialog" buttonRef={calculator.buttonRef} onClick={calculator.onToggle}>{calculatorText.calculator}</ToolButton>
+          </span> : null}
           {/* A press on Annotate must not take the student's text selection or focus away before it is read (DEC-47). */}
           <span class="ExamFrame__tool ExamFrame__tool--annotate" onMouseDown={controls.onAnnotate ? (event: MouseEvent) => event.preventDefault() : undefined}>
             <ToolButton icon="pencil" muted={annotateMuted} expanded={sheetOpen} aria-haspopup="dialog" onClick={controls.onAnnotate}>{text.annotate}</ToolButton>
@@ -206,6 +228,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
       aria-label={text.examContent} {...region('content')}>{children}</main>
     {contentOverlay ? <div class="ExamFrame__contentOverlay">{contentOverlay}</div> : null}
+    {toolPanel ? <div {...blocked(directionsOpen || modalOpen)} class="ExamFrame__toolPanel" {...region('calculator')}>{toolPanel}</div> : null}
 
     <footer {...blocked(directionsOpen || modalOpen || sheetOpen)} class="ExamFrame__footer" aria-label={text.examFooter} {...region('footer')}>
       <Separator placement="band" />

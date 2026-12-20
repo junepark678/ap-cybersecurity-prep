@@ -51,6 +51,8 @@
   .ExamFrame__tool > * { flex: none; }
   .ExamFrame__tool--annotate { right: var(--tool-annotate-axis); }
   .ExamFrame__tool--more { right: var(--tool-more-axis); }
+  /* UI-HEAD-13 (#347): the Calculator tool, where a module allows one, left of Annotate with room for its longer label. */
+  .ExamFrame__tool--calculator { right: var(--tool-calculator-axis); }
   /* UI-MORE-03: the More dropdown's right edge sits 30 px inside the window's right edge, measured from the tool's
      axis column rather than from the button, whose width follows its label. */
   .ExamFrame__tool--more > .PopoverAnchor { position: static; }
@@ -69,6 +71,13 @@
   /* #88: the content band's own overlay (the line reader mask, DEC-53) fills the band's grid area, as an absolutely
      placed grid item with both lines given does, and sits over the content but under the header, the footer and their panels. */
   .ExamFrame__contentOverlay { grid-row: 2 / 3; grid-column: 1 / 2; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  /* #347: a tool panel docked at the right of the content band's grid area, as the overlay above is placed; the band
+     and its overlay give up the panel's width, so the panel covers nothing. Below the frame's floor it keeps at most
+     the band's width. */
+  .ExamFrame__toolPanel { grid-row: 2 / 3; grid-column: 1 / 2; position: absolute; top: 0; bottom: 0; right: 0; z-index: 2;
+    width: min(var(--tool-panel-width), 100%); min-height: 0; }
+  .ExamFrame__body--tool > .ExamFrame__content { margin-right: min(var(--tool-panel-width), 100%); }
+  .ExamFrame__body--tool > .ExamFrame__contentOverlay { right: min(var(--tool-panel-width), 100%); }
   /* DEC-10: the scroll region takes the ring on keyboard focus, drawn inside its edges so the bands never cover it. */
   .ExamFrame__content:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 
