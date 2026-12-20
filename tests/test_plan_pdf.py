@@ -355,3 +355,20 @@ def test_grouped_overflow_names_item(tmp_path, left):
     with pytest.raises(ValueError, match="Display overflow for practice-q07"):
         typeset("grouped", doc, work, tmp_path, "a4", version)
     assert not (tmp_path / "grouped.pdf").exists()
+
+
+@pytest.mark.parametrize("display", [False, True], ids=["inline", "display"])
+def test_study_delimiters_match_split_math(display):
+    from apcy.mathtex import split_math
+    from apcy.pdf.study import MARKDOWN
+    from print_productions import productions
+
+    opener, closer = (r"\[", r"\]") if display else (r"\(", r"\)")
+    for name, tex in productions().items():
+        markdown = f"Compare {opener}{tex}{closer} here."
+        expected = split_math(markdown)
+        assert expected == [(display, tex, len("Compare "))], name
+        children = MARKDOWN.parseInline(markdown)[0].children
+        assert [
+            (token.meta["display"], token.content) for token in children if token.type == "print_math"
+        ] == [(block, content) for block, content, _ in expected], name
