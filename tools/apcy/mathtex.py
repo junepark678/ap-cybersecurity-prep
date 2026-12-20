@@ -443,6 +443,8 @@ def check_tex(tex: str) -> MathProblem | None:
 def scan_math_span(text: str, start: int, limit: int) -> tuple[bool, str, int] | MathProblem | None:
     """Read a formula opener at start, returning (display, tex, end) within limit."""
     opener = text[start:min(start + 2, limit)]
+    if opener in (r"\)", r"\]"):
+        return MathProblem("math.delimiter", _utf16(text, start), f"{opener} closes no formula")
     if opener not in (r"\(", r"\["):
         return None
     display = opener == r"\["
@@ -471,9 +473,6 @@ def split_math(text: str) -> list[tuple[bool, str, int]] | MathProblem:
         if text[at] != "\\":
             at += 1
             continue
-        after = text[at + 1:at + 2]
-        if after in (")", "]"):
-            return MathProblem("math.delimiter", _utf16(text, at), f"\\{after} closes no formula")
         span = scan_math_span(text, at, len(text))
         if isinstance(span, MathProblem):
             return span

@@ -5,11 +5,15 @@ from __future__ import annotations
 import hashlib
 import posixpath
 import re
+from bisect import bisect_right
 from pathlib import Path
+from string import punctuation
 from urllib.parse import unquote
 from xml.etree import ElementTree
 
 from markdown_it import MarkdownIt
+from markdown_it.rules_core import StateCore
+from markdown_it.rules_inline import StateInline, backtick
 from markdown_it.tree import SyntaxTreeNode as Node
 
 from apcy.drill_bank import SHEETS
@@ -28,11 +32,84 @@ _INLINE_WRAPPERS = {
 }
 
 
-def _math_inline(state, silent: bool) -> bool:
+_MATH_CANDIDATE = re.compile(r"[\\`]")
+_MATH_MARKER = re.compile(r"\\\((APCYPRINTMATHX*[0-9]+)\\\)")
+_LITERAL_BLOCK_TYPES = {"fence", "code_block", "html_block"}
+
+
+def _protect_math(state: StateCore) -> None:
+    """Hide formula contents from the real block pass using opaque inline markers."""
+    source = state.src
+    if not any(marker in source for marker in (r"\(", r"\[", r"\)", r"\]")):
+        return
+
+    # Discover literal blocks and the ranges in which a code span can close.
+    # Use a separate environment so this pass cannot register reference links.
+    preliminary = []
+    state.md.block.parse(source, state.md, {}, preliminary)
+    offsets = [0, *(i + 1 for i, char in enumerate(source) if char == "\n"), len(source)]
+    line_ends = offsets[1:]
+    literal_blocks = {}
+    for token in preliminary:
+        if token.map is None:
+            continue
+        first, last = token.map
+        if token.type in _LITERAL_BLOCK_TYPES:
+            bounds = (offsets[first], offsets[last])
+            literal_blocks.update(dict.fromkeys(range(first, last), bounds))
+        elif token.type == "inline":
+            line_ends[first:last] = [offsets[last]] * (last - first)
+
+    code_state = StateInline(source, state.md, {}, [])
+    prefix = "APCYPRINTMATH"
+    while prefix in source:
+        prefix += "X"
+    spans = {}
+    parts = []
+    at = copied = 0
+    while candidate := _MATH_CANDIDATE.search(source, at):
+        at = candidate.start()
+        line = bisect_right(offsets, at) - 1
+        literal = literal_blocks.get(line)
+        # A literal-looking block whose opener was inside a protected formula
+        # disappears when the real block pass sees that formula's marker.
+        if literal and literal[0] >= copied:
+            at = literal[1]
+            continue
+        if candidate[0] == "`":
+            code_state.pos = at
+            code_state.posMax = line_ends[line]
+            backtick(code_state, silent=True)
+            at = code_state.pos
+            continue
+
+        span = scan_math_span(source, at, len(source))
+        if span is None:
+            escaped = at + 1 < len(source) and source[at + 1] in punctuation
+            at += 2 if escaped else 1
+            continue
+        key = f"{prefix}{len(spans)}"
+        spans[key] = span
+        parts.extend((source[copied:at], rf"\({key}\)"))
+        at = copied = at + 2 if isinstance(span, MathProblem) else span[2]
+
+    if spans:
+        state.src = "".join([*parts, source[copied:]])
+        state.env["print_math_spans"] = spans
+
+
+def _math_inline(state: StateInline, silent: bool) -> bool:
     span = scan_math_span(state.src, state.pos, state.posMax)
-    if span is None or isinstance(span, MathProblem):
+    if span is None:
         return False
+    if isinstance(span, MathProblem):
+        raise ValueError(f"{span.code}: {span.detail}")
     display, tex, end = span
+    protected = state.env.get("print_math_spans", {}).get(tex)
+    if isinstance(protected, MathProblem):
+        raise ValueError(f"{protected.code}: {protected.detail}")
+    if protected is not None:
+        display, tex, _ = protected
     if not silent:
         token = state.push("print_math", "", 0)
         token.content = tex
@@ -41,7 +118,28 @@ def _math_inline(state, silent: bool) -> bool:
     return True
 
 
+def _restore_math_sources(state: StateCore) -> None:
+    spans = state.env.get("print_math_spans")
+    if not spans:
+        return
+
+    def original(match: re.Match[str]) -> str:
+        span = spans.get(match[1])
+        if span is None or isinstance(span, MathProblem):
+            return match[0]
+        display, tex, _ = span
+        return rf"\[{tex}\]" if display else rf"\({tex}\)"
+
+    # Study table widths use the inline token's source length. Keep that
+    # measurement independent of the placeholder used by the block parser.
+    for token in state.tokens:
+        if token.type == "inline":
+            token.content = _MATH_MARKER.sub(original, token.content)
+
+
 MARKDOWN = MarkdownIt("commonmark").enable("table")
+MARKDOWN.core.ruler.before("block", "protect_print_math", _protect_math)
+MARKDOWN.core.ruler.after("inline", "restore_math_sources", _restore_math_sources)
 MARKDOWN.inline.ruler.before("escape", "print_math", _math_inline)
 
 

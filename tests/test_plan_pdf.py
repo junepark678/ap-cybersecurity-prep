@@ -409,7 +409,9 @@ def test_study_append_preserves_multiline_corpus(display, breaks):
 
 @pytest.mark.parametrize("context", ["{}", "- {}", "## {}", "| Given |\n| --- |\n| {} |"],
                          ids=["paragraph", "list", "heading", "table"])
-@pytest.mark.parametrize("bad", [r"\[x\)y\]", r"\(x\[y\]z\)", r"\[x", r"\(x", r"\]", r"\[x\(y\)z\]"])
+@pytest.mark.parametrize(
+    "bad", [r"\[x\)y\]", r"\(x\[y\]z\)", r"\[x", r"\(x", r"\]", r"\[x\(y\)z\]"]
+)
 def test_study_append_rejects_paper_delimiter_errors(bad, context):
     from apcy.mathtex import MathProblem, split_math
 
@@ -437,6 +439,7 @@ def test_study_append_keeps_literal_code():
         + r"Then \(x\)."
     )
     assert study.literals == [literal, "", "+x"]
+    assert [record["c"][1] for record in study.inlines if record["t"] == "Code"] == [literal]
     assert _math_records(study) == [{"t": "Math", "c": [{"t": "InlineMath"}, "x"]}]
 
 
