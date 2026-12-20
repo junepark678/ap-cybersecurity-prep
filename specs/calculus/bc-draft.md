@@ -18,20 +18,22 @@ free-response answers are handwritten in a paper booklet for scoring.
 | II-B: free response | 4 | 60 min | 33.3% | Not permitted |
 | Whole exam | 42 MCQ + 6 FRQ | 190 min | 100% | Mixed |
 
-Each course allocates 50% to Section I and 50% to Section II. In Section II,
-Part A contributes 16.7% and Part B 33.3% of the whole exam score. Questions
+Each course allocates 50% to Section I and 50% to Section II (2026-revised
+CED, printed p. 198). In Section II, Part A contributes 16.7% and Part B
+33.3% of the whole exam score. Questions
 may use algebraic, exponential, logarithmic, trigonometric, or general
 functions and analytical, graphical, tabular, or verbal representations. FRQs
 include a roughly balanced procedural/conceptual mix; at least two include a
-real-world setting. The Fall 2020 CED reports three of the six FRQs as common
-to AB and BC and within AB scope (p. 201; consulted 2026-12-21). The live
-College Board May 2027 exam pages confirm six FRQs but do not verify this
-three-question split for 2027, so treat it as unverified for that administration.
+real-world setting. The 2026-revised CED confirms that three of the six FRQs
+are common to AB and BC and assess AB-course scope; this is recorded as a
+verified May 2027 fact (printed p. 201; consulted 2026-12-21).
 
 ## Shared framework
 
 The AB framework has Units 1–8 below. BC includes those units and adds Units
-9–10. Unit names are concise scope labels, not a sequence requirement.
+9–10. Official unit titles are used for Units 1, 7, 8, and 10; the other
+unit labels are spec-created or shortened/reordered forms. Unit order is not a
+sequence requirement.
 
 | Unit | Shared AB and BC content | AB MCQ weight | BC MCQ weight |
 |---|---|---:|---:|
@@ -94,8 +96,9 @@ selecting every upper bound.
 
 ## BC-only boundary
 
-Unit 9 adds motion and derivatives for parametric representations, vector-valued
-function operations and motion, polar derivatives, and polar area. Unit 10 adds
+Unit 9 adds motion and derivatives for parametric representations, parametric
+arc length, vector-valued function operations, motion and integration, polar
+derivatives, and polar area. Unit 10 adds
 sequence/series convergence and divergence, convergence tests, absolute versus
 conditional convergence, power series and their convergence intervals, and
 Taylor/Maclaurin representations and approximation. Additional BC-only topics
@@ -121,7 +124,7 @@ Flow evidence and open practice decisions, checked 2026-12-21:
 | Navigation within a part | The live May 2027 exam pages describe the section parts but do not establish whether students can navigate among questions within a part. | Decide whether within-part navigation is supported. |
 | Revisit earlier FRQs across parts | The live May 2027 exam pages do not state whether an earlier FRQ can be reopened after moving to another part. | Decide whether cross-part question revisiting is supported. |
 | Calculator access restoration | The live May 2027 exam pages specify calculator-required and calculator-not-permitted parts, but do not say whether calculator access returns when revisiting a calculator-required question after leaving its part. | Decide calculator state separately from question revisit behavior; do not infer restoration from revisit access. |
-| Accommodations | The Fall 2020 CED (printed p. 198, PDF p. 203) documents accessible technology for blind or visually impaired students and says exam use requires an accommodation request. The live 2026-27 notice/page does not give detailed accommodation behavior. | Specify local accessibility features and any accommodation workflow. |
+| Accommodations | The Fall 2026 *Clarifications and Corrections* document records an added exam-overview paragraph about accessible technology for blind or visually impaired students (p. 2); the CED says exam use requires an accommodation request (printed p. 198, PDF p. 203). The live 2026-27 notice/page does not give detailed accommodation behavior. | Specify local accessibility features and any accommodation workflow. |
 
 Any practice-form choices about exact per-unit counts, item-level skill
 assignment, scoring rubrics, or calculator interface behavior are assumptions
@@ -133,16 +136,23 @@ References were consulted on 2026-12-21. The AP Central AB and BC exam pages
 were the live official pages carrying the “Clarifications and Exam Updates for
 2026-27” notice and May 2027 format. The notice says course content is
 unchanged while MCQ counts/timing change for May 2027. Framework units,
-identifier levels, skill exclusions, BC-only topics, and practice ranges were
-checked against College Board's *AP Calculus AB and BC Course and Exam
-Description*, effective Fall 2020 (pp. 12, 59–64, 123–125, 136, 140, 159,
-201), together with that 2026-27 notice. The 2027 exam pages do not confirm
-the CED's common-FRQ count or the flow details recorded above. No source text,
+identifier levels, skill exclusions, and BC-only topics were checked against
+College Board's *AP Calculus AB and BC Course and Exam Description* PDF, whose
+cover says effective Fall 2020 and whose copyright is 2026. The separate Fall
+2026 *AP Calculus AB and BC Course and Exam Description Clarifications and
+Corrections* document records the clarification updates, including the added
+accessible-technology paragraph. The CED supports the exam
+part weights, practice ranges, and common-FRQ count (printed pp. 198, 200, and
+201); printed pp. 12, 59–64, 123–125, 136, 140, and 159 support framework
+units, identifier levels, skill exclusions, and BC-only topics. The 2026-27
+notice covers May 2027 format. The live exam pages do not establish the flow
+details recorded above. No source text,
 images, or question examples are reproduced in this file.
 
 - [AP Calculus AB exam overview](https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam) — official live format page, 2026-27 notice.
 - [AP Calculus BC exam overview](https://apcentral.collegeboard.org/courses/ap-calculus-bc/exam) — official live format page, 2026-27 notice.
 - [AP Calculus AB course framework](https://apcentral.collegeboard.org/courses/ap-calculus-ab) — unit and practice summary, live page consulted 2026-12-21.
 - [AP Calculus BC course framework](https://apcentral.collegeboard.org/courses/ap-calculus-bc) — unit and practice summary, live page consulted 2026-12-21.
-- [AP Calculus AB and BC Course and Exam Description](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf) — effective Fall 2020; framework and skill detail.
+- [AP Calculus AB and BC Course and Exam Description](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf) — cover says effective Fall 2020; © 2026 build; printed pp. 12, 59–64, 123–125, 136, 140, 159, 198, 200, and 201 consulted 2026-12-21.
+- [AP Calculus AB and BC Course and Exam Description Clarifications and Corrections](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-bc-course-and-exam-description-clarifications.pdf) — effective Fall 2026; p. 2 records exam-information clarifications, including the accessible-technology paragraph; consulted 2026-12-21.
 - [AP Exams Calculator Policy](https://apcentral.collegeboard.org/exam-administration-ordering-scores/administering-exams/exam-policies/calculator-policy) — live policy consulted 2026-12-21.
