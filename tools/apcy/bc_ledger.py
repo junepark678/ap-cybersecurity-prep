@@ -10,6 +10,14 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from decimal import (
+    ROUND_DOWN,
+    ROUND_HALF_EVEN,
+    ROUND_HALF_UP,
+    Decimal,
+    InvalidOperation,
+    localcontext,
+)
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +36,9 @@ from apcy.rulelib import Violation
 from apcy.yamlio import LoadError, load_yaml
 
 ACCEPTED_SCREENS = ("clear", "adjudicated", "n/a")
+DECIMAL_TEXT = re.compile(r"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$")
+SHA256_TEXT = re.compile(r"^[0-9a-f]{64}$")
+MAX_EXPONENT = 60
 
 
 def load_ledger(path: Path) -> tuple[dict[str, Any] | None, list[Violation]]:
@@ -39,10 +50,70 @@ def load_ledger(path: Path) -> tuple[dict[str, Any] | None, list[Violation]]:
     return (None if problems else data), problems
 
 
+def parse_decimal(text: object) -> Decimal | None:
+    """A finite decimal written as plain text, or None for anything else (never raises)."""
+    if not isinstance(text, str):
+        return None
+    stripped = text.strip()
+    if not DECIMAL_TEXT.match(stripped):
+        return None
+    try:
+        value = Decimal(stripped)
+    except InvalidOperation:
+        return None
+    if not value.is_finite() or abs(value.adjusted()) > MAX_EXPONENT:
+        return None
+    return value
+
+
 def significant_digits(text: str) -> int:
     """Digits of a decimal string from the first nonzero digit (a trailing zero counts)."""
+    if parse_decimal(text) is None:
+        return 0
     mantissa = re.split(r"[eE]", text.strip())[0].replace(".", "").lstrip("+-").lstrip("0")
     return len(mantissa) if mantissa.isdigit() else 0
+
+
+def _quantized(value: Decimal, rounding: str) -> Decimal:
+    with localcontext() as context:
+        context.prec = 2 * MAX_EXPONENT + 20
+        return value.quantize(Decimal(K.ROUNDING_STEP), rounding=rounding)
+
+
+def round_reference(value: Decimal) -> Decimal:
+    """The reference rounded to the answer step, ties away from zero."""
+    return _quantized(value, ROUND_HALF_UP)
+
+
+def truncate_reference(value: Decimal) -> Decimal:
+    """The reference cut toward zero at the answer step."""
+    return _quantized(value, ROUND_DOWN)
+
+
+def margin_distance(value: Decimal) -> Decimal:
+    """How far 1000 x value lies from the nearest multiple of 0.5 (the stability margin)."""
+    scaled = value * 1000
+    half = Decimal("0.5")
+    with localcontext() as context:
+        context.prec = 2 * MAX_EXPONENT + 20
+        nearest = (scaled / half).quantize(Decimal(1), rounding=ROUND_HALF_EVEN) * half
+        return abs(scaled - nearest)
+
+
+def load_hashes(path: Path) -> dict[str, str]:
+    """The `--hashes` map. Raises ValueError (with a message) when the file is unusable."""
+    try:
+        data = load_yaml(path)
+    except LoadError as error:
+        raise ValueError(str(error)) from error
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: expected a mapping of item id to hash")
+    for key, value in data.items():
+        if not isinstance(key, str):
+            raise ValueError(f"{path}: {key!r} is not an item id (a string)")
+        if not isinstance(value, str) or not SHA256_TEXT.match(value):
+            raise ValueError(f"{path}: the hash of {key} is not 64 lowercase hex digits")
+    return dict(data)
 
 
 def _plan_of(
@@ -63,6 +134,9 @@ def _needs_two(plan: dict[str, Any], part: dict[str, Any] | None, row: dict[str,
     if row["response_format"] == "paper":
         return True
     if plan.get("difficulty") == "hard" or plan.get("check") == "editorial":
+        return True
+    adjudication = row["adjudication"]
+    if adjudication is not None and adjudication["outcome"] in K.REVISING_OUTCOMES:
         return True
     return any(not solve["agrees"] for solve in row["solves"])
 
@@ -101,7 +175,7 @@ def check_ledger(
     state = {entry["id"]: entry["state"] for entry in ledger["inventory"]}
     found += _row_coverage(name, ledger, form, state)
     for row in ledger["rows"]:
-        found += _row_rules(name, row, form, item_hashes)
+        found += _row_rules(name, row, form, item_hashes, ledger["findings"])
     found += _event_rules(name, ledger, blueprint_sha256)
     for finding in ledger["findings"]:
         if finding["status"] in ("open", "disputed"):
@@ -208,7 +282,11 @@ def _row_coverage(
 
 
 def _row_rules(
-    name: str, row: dict[str, Any], form: Form, item_hashes: dict[str, str] | None
+    name: str,
+    row: dict[str, Any],
+    form: Form,
+    item_hashes: dict[str, str] | None,
+    findings: list[dict[str, Any]],
 ) -> list[Violation]:
     item = row["item"]
     part = row.get("part")
@@ -236,7 +314,7 @@ def _row_rules(
                     "ledger item hash",
                     where,
                     row["item_hash"][:12] + "...",
-                    current[:12] + "...",
+                    str(current)[:12] + "...",
                     "the item changed after it was checked",
                 )
             )
@@ -251,6 +329,7 @@ def _row_rules(
                         "ledger key", where, str([p["id"] for p in row["points"]]), str(wanted)
                     )
                 )
+            found += _point_rules(where, row, findings_of(findings, item))
     else:
         if "key" not in row:
             found.append(Violation("ledger key", where, "no key", "the planned key"))
@@ -265,25 +344,14 @@ def _row_rules(
                 )
             )
     found += _solve_rules(where, row, plan, part_plan)
+    found += _adjudication_rules(where, row)
     found += _machine_rules(where, row, plan, part_plan)
-    for screen_name in K.SCREENS:
-        result = row["screens"][screen_name]["result"]
-        if result not in ACCEPTED_SCREENS:
-            found.append(
-                Violation(
-                    "ledger screen", f"{where} {screen_name}", result, "clear, adjudicated or n/a"
-                )
-            )
-        if result == "adjudicated" and row["adjudication"] is None:
-            found.append(
-                Violation(
-                    "ledger screen",
-                    f"{where} {screen_name}",
-                    "adjudicated without a record",
-                    "an adjudication",
-                )
-            )
+    found += _screen_rules(where, row, plan, part_plan, findings_of(findings, item))
     return found
+
+
+def findings_of(findings: list[dict[str, Any]], item: str) -> list[dict[str, Any]]:
+    return [f for f in findings if f["item"] == item and f["status"] != "withdrawn"]
 
 
 def _solve_rules(
@@ -304,6 +372,16 @@ def _solve_rules(
                     at,
                     f"solver family {author} equals the author's",
                     "a family other than the author's",
+                )
+            )
+        if solve["item_hash"] != row["item_hash"]:
+            found.append(
+                Violation(
+                    "ledger solve",
+                    at,
+                    f"a solve of item {solve['item_hash'][:12]}...",
+                    f"a solve of the current item {row['item_hash'][:12]}...",
+                    "evidence about an older version of the item does not count",
                 )
             )
         if key is not None and solve["agrees"] != (solve["answer"] == key):
@@ -335,6 +413,12 @@ def _solve_rules(
         found.append(
             Violation("ledger solve", where, "status agree with a disagreeing solve", "adjudicated")
         )
+    if row["status"] == "agree" and row["adjudication"] is not None:
+        found.append(
+            Violation(
+                "ledger solve", where, "status agree with an adjudication record", "adjudicated"
+            )
+        )
     others = {s["solver"]["family"] for s in solves if s["solver"]["family"] != author}
     if _needs_two(plan, part_plan, row):
         if len(solves) < K.SOLVES_STRICT or len(others) < K.SOLVES_STRICT:
@@ -345,16 +429,97 @@ def _solve_rules(
                     f"{len(solves)} solves from {len(others)} other families",
                     f"{K.SOLVES_STRICT} solves from {K.SOLVES_STRICT} families other than "
                     "the author's",
-                    "hard slots, editorial checks, free-response parts and disputed items",
+                    "hard slots, editorial checks, free-response parts, revised items and "
+                    "disputed items",
                 )
             )
     elif not solves:
         found.append(Violation("ledger solve count", where, "no solve", "at least 1"))
+    return found
+
+
+def _adjudication_rules(where: str, row: dict[str, Any]) -> list[Violation]:
+    """The decision table of the protocol, applied to the recorded outcome and solves.
+
+    * `agree`: no solve dissents and no item was replaced.
+    * `solver-error`: one family dissents, the machine check passes and two other families agree.
+    * `key-corrected`, `item-revised`, `slot-change`, `withdrawn-replaced`: the item was replaced,
+      so `supersedes_hash` names the old hash and differs from the current one, and the solves on
+      the row are fresh (of the current hash) and all agree.
+    """
     adjudication = row["adjudication"]
-    if adjudication is not None and adjudication["outcome"] == "solver-error":
+    if adjudication is None:
+        return []
+    found: list[Violation] = []
+    outcome = adjudication["outcome"]
+    at = f"{where} adjudication {adjudication['id']}"
+    solves = row["solves"]
+    author = row["author"]["family"]
+    dissent = [s for s in solves if not s["agrees"]]
+    replaced = outcome in K.REVISING_OUTCOMES
+    old = adjudication["supersedes_hash"]
+    if replaced:
+        if old is None or old == row["item_hash"]:
+            found.append(
+                Violation(
+                    "ledger outcome",
+                    at,
+                    f"{outcome} with supersedes_hash {str(old)[:12] + '...' if old else 'null'}",
+                    "the hash of the replaced item, different from the current item_hash",
+                    "a revised item has a new hash",
+                )
+            )
+        if dissent:
+            found.append(
+                Violation(
+                    "ledger outcome",
+                    at,
+                    f"{outcome} with {len(dissent)} dissenting solve(s) on the current item",
+                    "fresh solves of the revised item, all agreeing",
+                    "every check is repeated on the revised item by a solver who did not see the "
+                    "old key",
+                )
+            )
+    else:
+        if old is not None:
+            found.append(
+                Violation(
+                    "ledger outcome",
+                    at,
+                    f"{outcome} with a supersedes_hash",
+                    "null unless the item was replaced",
+                )
+            )
+        if outcome == "agree" and dissent:
+            found.append(
+                Violation(
+                    "ledger outcome",
+                    at,
+                    f"agree with {len(dissent)} dissenting solve(s)",
+                    "no dissenting solve; a key disagreement is never waived",
+                    "adjudicate the dissent as solver-error or revise the item",
+                )
+            )
+    if outcome == "solver-error":
+        dissenting_families = {s["solver"]["family"] for s in dissent}
         agreeing = {
             s["solver"]["family"] for s in solves if s["agrees"] and s["solver"]["family"] != author
         }
+        if not dissent:
+            found.append(
+                Violation(
+                    "ledger outcome", at, "solver-error with no dissenting solve", "one dissent"
+                )
+            )
+        elif len(dissenting_families) > 1:
+            found.append(
+                Violation(
+                    "ledger outcome",
+                    at,
+                    f"solver-error with {len(dissenting_families)} dissenting families",
+                    "one dissenting family; otherwise the item is ambiguous and revised",
+                )
+            )
         if len(agreeing) < K.SOLVES_STRICT:
             found.append(
                 Violation(
@@ -362,6 +527,17 @@ def _solve_rules(
                     where,
                     f"solver-error with {len(agreeing)} agreeing family",
                     f"{K.SOLVES_STRICT} agreeing solves from other families",
+                )
+            )
+        machine = row["machine"]
+        if machine["kind"] == "none" or machine["result"] != "pass":
+            found.append(
+                Violation(
+                    "ledger outcome",
+                    at,
+                    f"solver-error with machine kind {machine['kind']}, result {machine['result']}",
+                    "a machine check that passed",
+                    "an editorial check that the solvers do not both confirm is item-revised",
                 )
             )
     return found
@@ -387,49 +563,224 @@ def _machine_rules(
         )
     if machine["kind"] != "none" and machine["result"] != "pass":
         found.append(Violation("ledger machine", where, f"result {machine['result']}", "pass"))
+    reference: Decimal | None = None
     if machine["kind"] == "numeric":
-        reference = machine["reference"]
-        if reference is None or significant_digits(reference) < K.REFERENCE_DIGITS:
-            found.append(
-                Violation(
-                    "ledger reference",
-                    where,
-                    f"reference {reference}",
-                    f"at least {K.REFERENCE_DIGITS} significant digits",
-                )
-            )
-        if len(machine["methods"]) < 2:
-            found.append(
-                Violation(
-                    "ledger reference",
-                    where,
-                    f"{len(machine['methods'])} method(s)",
-                    "two different methods",
-                )
-            )
+        reference, problems = _numeric_rules(where, machine)
+        found += problems
     active = source["calculator"]["class"] == "active"
     if active and machine["calc_path"] == "n/a":
         found.append(Violation("ledger machine", where, "calc_path n/a", "pending or verified"))
     if not active and machine["calc_path"] != "n/a":
         found.append(Violation("ledger machine", where, f"calc_path {machine['calc_path']}", "n/a"))
-    if source["answer_form"] == K.DECIMAL_FORM and "key" in row:
-        if machine["margin_ok"] is not True:
+    if source["answer_form"] == K.DECIMAL_FORM and machine["kind"] == "numeric":
+        found += _rounding_rules(where, row, machine, reference)
+    return found
+
+
+def _numeric_rules(where: str, machine: dict[str, Any]) -> tuple[Decimal | None, list[Violation]]:
+    """A numeric reference: finite, ten digits, two distinct methods that agree to tolerance."""
+    found: list[Violation] = []
+    reference = parse_decimal(machine["reference"])
+    if reference is None:
+        found.append(
+            Violation(
+                "ledger reference",
+                where,
+                f"reference {machine['reference']!r}",
+                "a finite decimal number",
+            )
+        )
+    elif significant_digits(machine["reference"]) < K.REFERENCE_DIGITS:
+        found.append(
+            Violation(
+                "ledger reference",
+                where,
+                f"reference {machine['reference']} has {significant_digits(machine['reference'])}"
+                " significant digits",
+                f"at least {K.REFERENCE_DIGITS} significant digits",
+            )
+        )
+    methods = {m.strip().lower() for m in machine["methods"]}
+    if len(methods) < 2:
+        found.append(
+            Violation(
+                "ledger reference",
+                where,
+                f"{len(methods)} distinct method(s)",
+                "two different methods",
+            )
+        )
+    agreement = parse_decimal(machine["agreement"])
+    if agreement is None or agreement < 0:
+        found.append(
+            Violation(
+                "ledger reference",
+                where,
+                f"agreement {machine['agreement']!r}",
+                "a non-negative decimal number",
+            )
+        )
+    elif reference is not None:
+        tolerance = Decimal(K.REFERENCE_AGREEMENT) * max(Decimal(1), abs(reference))
+        if agreement > tolerance:
             found.append(
                 Violation(
-                    "ledger rounding",
+                    "ledger reference",
                     where,
-                    f"margin_ok {machine['margin_ok']}",
-                    "true",
-                    "the fourth decimal would decide between two answers; change the numbers",
+                    f"the methods agree to {machine['agreement']}",
+                    f"at most {tolerance:g}",
+                    "relative to the value, absolute below one",
                 )
             )
-        if machine["rounded"] is None or machine["rounded"] != row.get("key_value"):
+    return reference, found
+
+
+def _rounding_rules(
+    where: str, row: dict[str, Any], machine: dict[str, Any], reference: Decimal | None
+) -> list[Violation]:
+    """Rounded, truncated, margin and the keyed option of a three-decimal answer."""
+    if reference is None:
+        return []
+    found: list[Violation] = []
+    rounded = round_reference(reference)
+    for label, text, wanted in (
+        ("rounded", machine["rounded"], rounded),
+        ("truncated", machine["truncated"], truncate_reference(reference)),
+    ):
+        value = parse_decimal(text)
+        if value is None or value != wanted:
             found.append(
                 Violation(
                     "ledger rounding",
                     where,
-                    f"rounded {machine['rounded']}",
-                    f"the keyed option {row.get('key_value')}",
+                    f"{label} {text!r}",
+                    f"{label} {wanted} (the reference {machine['reference']} at {K.ROUNDING_STEP})",
+                )
+            )
+    distance = margin_distance(reference)
+    if machine["margin_ok"] is not True or distance < Decimal(str(K.STABILITY_MARGIN)):
+        found.append(
+            Violation(
+                "ledger rounding",
+                where,
+                f"margin_ok {machine['margin_ok']}, 1000 x value is {distance:.4f} from a "
+                "multiple of 0.5",
+                f"true, with at least {K.STABILITY_MARGIN} to the nearest multiple of 0.5",
+                "the fourth decimal would decide between two answers; change the numbers",
+            )
+        )
+    if "key" in row:
+        keyed = parse_decimal(row.get("key_value"))
+        if keyed is None or keyed != rounded:
+            found.append(
+                Violation(
+                    "ledger rounding",
+                    where,
+                    f"keyed option {row.get('key_value')!r}",
+                    f"the reference rounded to {K.ROUNDING_STEP}: {rounded}",
+                )
+            )
+    return found
+
+
+def _point_rules(
+    where: str, row: dict[str, Any], findings: list[dict[str, Any]]
+) -> list[Violation]:
+    """Per-point evidence of a free-response part: one result per solve, and no unexplained gap."""
+    found: list[Violation] = []
+    solves = row["solves"]
+    excused = any(f["kind"] == "rubric" for f in findings)
+    for point in row["points"]:
+        at = f"{where} point {point['id']}"
+        if len(point["solvers"]) != len(solves):
+            found.append(
+                Violation(
+                    "ledger point",
+                    at,
+                    f"{len(point['solvers'])} solver result(s) for {len(solves)} solve(s)",
+                    "one result per solve",
+                )
+            )
+            continue
+        if point["reference"] is not True and not excused:
+            found.append(
+                Violation(
+                    "ledger point",
+                    at,
+                    "the reference solution does not earn the point",
+                    "a point the reference earns, or a rubric finding on the question",
+                )
+            )
+        for index, (solve, got) in enumerate(zip(solves, point["solvers"], strict=True), start=1):
+            if solve["agrees"] and got != point["reference"] and not excused:
+                found.append(
+                    Violation(
+                        "ledger point",
+                        f"{at} solve {index}",
+                        f"a correct solve earns {str(got).lower()}, the reference "
+                        f"{str(point['reference']).lower()}",
+                        "equal results, or a rubric finding on the question",
+                        "a point the reference earns and a correct solver does not, or the "
+                        "reverse, is a finding against the rubric",
+                    )
+                )
+    return found
+
+
+def _screen_rules(
+    where: str,
+    row: dict[str, Any],
+    plan: dict[str, Any],
+    part_plan: dict[str, Any] | None,
+    findings: list[dict[str, Any]],
+) -> list[Violation]:
+    found: list[Violation] = []
+    source = part_plan if part_plan is not None else plan
+    mandatory = set(K.MANDATORY_SCREENS)
+    if plan.get("figure", "none") != "none":
+        mandatory.add("figure")
+    if plan.get("scope") == "ab-common":
+        mandatory.add("scope")
+    for screen_name in K.SCREENS:
+        result = row["screens"][screen_name]["result"]
+        if result not in ACCEPTED_SCREENS:
+            found.append(
+                Violation(
+                    "ledger screen", f"{where} {screen_name}", result, "clear, adjudicated or n/a"
+                )
+            )
+        if result == "n/a" and screen_name in mandatory:
+            found.append(
+                Violation(
+                    "ledger screen",
+                    f"{where} {screen_name}",
+                    "n/a",
+                    "clear or adjudicated",
+                    "this screen is mandatory for this row",
+                )
+            )
+        if result == "adjudicated" and row["adjudication"] is None:
+            found.append(
+                Violation(
+                    "ledger screen",
+                    f"{where} {screen_name}",
+                    "adjudicated without a record",
+                    "an adjudication",
+                )
+            )
+    allowance = source["seconds"]
+    limit = K.SOLVE_TIME_FACTOR * allowance
+    has_finding = any(f["kind"] == "time" for f in findings)
+    screen = row["screens"]["time"]["result"]
+    for index, solve in enumerate(row["solves"], start=1):
+        if solve["seconds"] > limit and (not has_finding or screen != "adjudicated"):
+            found.append(
+                Violation(
+                    "ledger time",
+                    f"{where} solve {index}",
+                    f"{solve['seconds']} s",
+                    f"at most {limit:g} s ({K.SOLVE_TIME_FACTOR} x the planned {allowance} s)",
+                    "a longer solve is a `time` finding and the time screen is adjudicated",
                 )
             )
     return found
@@ -473,8 +824,11 @@ def _event_rules(name: str, ledger: dict[str, Any], blueprint_sha256: str) -> li
                 "one independent editorial check",
             )
         )
-    if plan:
-        latest = plan[-1]
+    for kind in ("editorial", "structural"):
+        reviews = [event for event in plan if event["kind"] == kind]
+        if not reviews:
+            continue
+        latest = max(reviews, key=lambda e: (e["date"], e["id"]))
         if latest["source_sha256"] != blueprint_sha256:
             found.append(
                 Violation(
@@ -482,20 +836,24 @@ def _event_rules(name: str, ledger: dict[str, Any], blueprint_sha256: str) -> li
                     f"{name} {latest['id']}",
                     "reviewed " + latest["source_sha256"][:12] + "...",
                     "current " + blueprint_sha256[:12] + "...",
-                    "the blueprint changed after the latest plan review",
+                    f"the blueprint changed after the latest {kind} plan review",
                 )
             )
         if latest["verdict"] != "pass":
             found.append(
                 Violation(
-                    "ledger event", f"{name} {latest['id']}", f"verdict {latest['verdict']}", "pass"
+                    "ledger event",
+                    f"{name} {latest['id']}",
+                    f"verdict {latest['verdict']}",
+                    "pass",
+                    f"the latest {kind} plan review is the one that counts",
                 )
             )
     return found
 
 
 def run_ledger_check(
-    ledger_path: Path, root: Path, hashes_path: Path | None = None
+    ledger_path: Path, root: Path, item_hashes: dict[str, str] | None = None
 ) -> tuple[list[str], int]:
     """Load a ledger and the blueprint it names, then check it. Returns (problems, rows)."""
     ledger, problems = load_ledger(ledger_path)
@@ -518,9 +876,5 @@ def run_ledger_check(
     problems = [*errors, *strand_errors]
     if form is None or strands is None:
         return sorted({str(p) for p in problems}), 0
-    item_hashes = None
-    if hashes_path is not None:
-        data = load_yaml(hashes_path)
-        item_hashes = dict(data) if isinstance(data, dict) else {}
     problems += check_ledger(ledger, form, strands, file_sha256(form_path), item_hashes)
     return sorted({str(p) for p in problems}), len(ledger["rows"])

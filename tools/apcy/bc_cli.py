@@ -23,7 +23,7 @@ from apcy.bc_blueprint import (
     run_check,
 )
 from apcy.bc_conform import conform, keys_check, keys_distance, load_projection
-from apcy.bc_ledger import run_ledger_check
+from apcy.bc_ledger import load_hashes, run_ledger_check
 from apcy.rulelib import Violation
 
 KEY_RULES = (
@@ -231,9 +231,15 @@ def ledger_command(argv: list[str]) -> int:
     parser.add_argument("--hashes", help="YAML map of item id (or <item>/<part>) to current hash")
     arguments = parser.parse_args(argv)
     root = _root(arguments.root)
-    hashes = Path(arguments.hashes) if arguments.hashes else None
-    if hashes is not None and not hashes.is_file():
-        raise UsageError(f"{hashes}: not a file")
+    hashes: dict[str, str] | None = None
+    if arguments.hashes:
+        path = Path(arguments.hashes)
+        if not path.is_file():
+            raise UsageError(f"{path}: not a file")
+        try:
+            hashes = load_hashes(path)
+        except ValueError as error:
+            raise UsageError(f"--hashes: {error}") from error
     problems: list[str] = []
     rows = 0
     for name in arguments.ledgers:

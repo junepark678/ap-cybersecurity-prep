@@ -86,11 +86,25 @@
     },
     "solve": {
       "type": "object",
-      "required": ["solver", "blind", "sealed_sha256", "answer", "value", "method", "seconds", "agrees"],
+      "required": [
+        "solver",
+        "blind",
+        "item_hash",
+        "sealed_sha256",
+        "answer",
+        "value",
+        "method",
+        "seconds",
+        "agrees"
+      ],
       "additionalProperties": false,
       "properties": {
         "solver": { "$ref": "#/$defs/model" },
         "blind": { "type": "boolean" },
+        "item_hash": {
+          "description": "The hash of the item version this solver saw; a solve counts only when it equals the row's current `item_hash`.",
+          "$ref": "#/$defs/sha256"
+        },
         "sealed_sha256": { "$ref": "#/$defs/sha256" },
         "answer": { "type": "string", "minLength": 1, "maxLength": 200 },
         "value": { "type": ["string", "null"], "maxLength": 100 },

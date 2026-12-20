@@ -54,12 +54,31 @@ def _walk(root: Any, path: str) -> tuple[Any, Any]:
     raise ValueError(f"empty path {path!r}")
 
 
-def apply_edits(base: Any, edits: list[dict[str, Any]]) -> Any:
+def _substitute(value: Any, context: dict[str, str]) -> Any:
+    """Replace every string equal to a `$name` token of the context (deeply)."""
+    if isinstance(value, str):
+        return context.get(value, value)
+    if isinstance(value, list):
+        return [_substitute(item, context) for item in value]
+    if isinstance(value, dict):
+        return {key: _substitute(item, context) for key, item in value.items()}
+    return value
+
+
+def apply_edits(
+    base: Any, edits: list[dict[str, Any]], context: dict[str, str] | None = None
+) -> Any:
+    """The base with the edits applied. A value equal to a key of `context` (for example
+    `$blueprint_sha256`) is replaced by the context's value, for facts the fixture cannot hold."""
     data = copy.deepcopy(base)
     for edit in edits:
         container, key = _walk(data, edit["path"])
         if edit["op"] == "set":
-            container[key] = copy.deepcopy(edit["value"])
+            value = _substitute(copy.deepcopy(edit["value"]), context or {})
+            if isinstance(container, list) and key == len(container):
+                container.append(value)  # `set` at one past the end appends
+            else:
+                container[key] = value
         elif edit["op"] == "delete":
             del container[key]
         else:

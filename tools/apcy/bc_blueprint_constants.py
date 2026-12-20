@@ -512,6 +512,20 @@ REFERENCE_DIGITS = 10
 STABILITY_MARGIN = 0.05
 OPTION_SPACING_ABSOLUTE = 0.01
 OPTION_SPACING_RELATIVE = 0.005
+# PRACTICE (#354 R8): the two reference methods agree to this much, relative to the value and
+# absolute below one (a decimal string, so the check is exact).
+REFERENCE_AGREEMENT = "1e-9"
+# PRACTICE (BC-A4): a three-decimal answer is the reference rounded to this step, ties away from
+# zero; the truncated value is the same reference cut toward zero.
+ROUNDING_STEP = "0.001"
+# PRACTICE (#354 R8): screens a row can never mark `n/a`. The `figure` screen is mandatory when the
+# plan has a figure, the `scope` screen when the free-response question is `ab-common`, and the
+# `time` screen when a solve ran long.
+MANDATORY_SCREENS = ("duplicate", "clues")
+# PRACTICE (#354 R8): outcomes of an adjudication that replace the item (or the slot's item). Their
+# row carries fresh evidence on a new hash: `supersedes_hash` names the old one and every solve on
+# the row is of the current hash and agrees.
+REVISING_OUTCOMES = ("key-corrected", "item-revised", "slot-change", "withdrawn-replaced")
 # PRACTICE (#354 R8): outcomes of an adjudication.
 OUTCOMES = (
     "agree",

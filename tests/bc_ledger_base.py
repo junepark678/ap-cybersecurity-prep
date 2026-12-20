@@ -32,11 +32,16 @@ def screens() -> dict[str, Any]:
 
 
 def solve(
-    solver: dict[str, str], answer: str, agrees: bool = True, seconds: int = 100
+    solver: dict[str, str],
+    answer: str,
+    item_hash: str,
+    agrees: bool = True,
+    seconds: int = 100,
 ) -> dict[str, Any]:
     return {
         "solver": dict(solver),
         "blind": True,
+        "item_hash": item_hash,
         "sealed_sha256": sha(f"sealed-{solver['family']}-{answer}"),
         "answer": answer,
         "value": None,
@@ -70,15 +75,18 @@ def build_base_ledger(form: Form, strands: Strands, blueprint_sha256: str) -> di
     slots = {s["id"]: s for s in form["slots"]}
     question = next(q for q in form["frq"] if q["id"] == FRQ_ITEM)
     part = question["parts"][0]
+    easy_hash = sha(f"item-{EASY_MCQ}")
+    hard_hash = sha(f"item-{HARD_MCQ}")
+    frq_hash = sha(f"item-{FRQ_ITEM}-{part['part']}")
     rows = [
         {
             "item": EASY_MCQ,
             "response_format": "choice-4",
-            "item_hash": sha(f"item-{EASY_MCQ}"),
+            "item_hash": easy_hash,
             "author": dict(AUTHOR),
             "key": slots[EASY_MCQ]["planned_key"],
             "key_value": "fixture option",
-            "solves": [solve(SOLVER_B, slots[EASY_MCQ]["planned_key"])],
+            "solves": [solve(SOLVER_B, slots[EASY_MCQ]["planned_key"], easy_hash)],
             "machine": machine("structural"),
             "screens": screens(),
             "status": "agree",
@@ -87,13 +95,13 @@ def build_base_ledger(form: Form, strands: Strands, blueprint_sha256: str) -> di
         {
             "item": HARD_MCQ,
             "response_format": "choice-4",
-            "item_hash": sha(f"item-{HARD_MCQ}"),
+            "item_hash": hard_hash,
             "author": dict(AUTHOR),
             "key": slots[HARD_MCQ]["planned_key"],
             "key_value": "2.618",
             "solves": [
-                solve(SOLVER_B, slots[HARD_MCQ]["planned_key"], seconds=200),
-                solve(SOLVER_C, slots[HARD_MCQ]["planned_key"], seconds=210),
+                solve(SOLVER_B, slots[HARD_MCQ]["planned_key"], hard_hash, seconds=200),
+                solve(SOLVER_C, slots[HARD_MCQ]["planned_key"], hard_hash, seconds=210),
             ],
             "machine": machine("numeric", active=True),
             "screens": screens(),
@@ -104,13 +112,16 @@ def build_base_ledger(form: Form, strands: Strands, blueprint_sha256: str) -> di
             "item": FRQ_ITEM,
             "part": part["part"],
             "response_format": "paper",
-            "item_hash": sha(f"item-{FRQ_ITEM}-{part['part']}"),
+            "item_hash": frq_hash,
             "author": dict(AUTHOR),
             "reference_answer": "fixture reference",
             "points": [
                 {"id": p["id"], "reference": True, "solvers": [True, True]} for p in part["points"]
             ],
-            "solves": [solve(SOLVER_B, "reference"), solve(SOLVER_C, "reference")],
+            "solves": [
+                solve(SOLVER_B, "reference", frq_hash),
+                solve(SOLVER_C, "reference", frq_hash),
+            ],
             "machine": machine("numeric", active=True),
             "screens": screens(),
             "status": "agree",

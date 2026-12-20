@@ -1,0 +1,6 @@
+# The duplicate screen is mandatory and cannot be n/a.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-a-q01].screens.duplicate.result", value: n/a}
+expect:
+  - {rule: "ledger screen", where: "bc-1 bc-1-mcq-a-q01 duplicate"}

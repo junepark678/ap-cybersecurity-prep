@@ -1,0 +1,6 @@
+# A stale, blocked editorial plan review followed by a passing structural review does not stand in for the editorial sign-off.
+base: ledger
+edits:
+  - {op: set, path: "events", value: [{id: bc-1-E001, phase: plan, kind: editorial, date: '2026-12-20', author: {model: fixture-author, family: fixture-a}, reviewer: {model: fixture-solver-b, family: fixture-b}, source_sha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef, verdict: blocked, report: null, findings: []}, {id: bc-1-E002, phase: plan, kind: structural, date: '2026-12-21', author: {model: fixture-author, family: fixture-a}, reviewer: {model: fixture-solver-b, family: fixture-b}, source_sha256: $blueprint_sha256, verdict: pass, report: null, findings: []}]}
+expect:
+  - {rule: "ledger event", where: "bc-1 bc-1-E001"}

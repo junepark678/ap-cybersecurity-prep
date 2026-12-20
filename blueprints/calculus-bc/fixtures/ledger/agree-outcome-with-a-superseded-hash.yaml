@@ -1,0 +1,7 @@
+# An agree outcome replaces nothing.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-a-q01].status", value: adjudicated}
+  - {op: set, path: "rows[item=bc-1-mcq-a-q01].adjudication", value: {by: [fixture-adjudicator], date: '2026-12-21', id: bc-1-A001, outcome: agree, rationale: fixture, supersedes_hash: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}}
+expect:
+  - {rule: "ledger outcome", where: "bc-1 bc-1-mcq-a-q01 adjudication bc-1-A001"}
