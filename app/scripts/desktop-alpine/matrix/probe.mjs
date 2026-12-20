@@ -24,6 +24,7 @@ import { deflateSync } from 'node:zlib';
 import { decodePng } from '/smoke/png.mjs';
 import { WebDriverClient } from '/smoke/webdriver.mjs';
 import { awaitExport, list as listDownloads } from './export-check.mjs';
+import { checkFixtureCards } from './fixture-cards.mjs';
 import { collisionBytes, collisionNames, judgeCollision, judgePrint, pdfPages, SUMMARY_NAME } from './print-check.mjs';
 import { finishedAttempt } from './seed-attempt.mjs';
 
@@ -355,9 +356,8 @@ async function catalogueSession(client) {
       check('page: the packaged release catalogue and rendered content match', false, error.message);
     }
   } else {
-    const titles = await client.execute(`return Array.from(document.querySelectorAll('.ExamList .ExamCard__title'), card => card.innerText)`);
-    check('page: both fixture exams are listed', titles.length === 2 &&
-      titles[0] === 'Fixture exam, mini' && titles[1] === 'Fixture exam, full', titles);
+    const { pass, cards } = await checkFixtureCards(client);
+    check('page: both fixture exams are listed', pass, cards);
   }
 }
 
