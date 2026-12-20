@@ -15,8 +15,8 @@ const COLUMN_HEADER = 'col';
 const NUMERIC_INPUT = 'decimal';
 
 
-function Prompt({ item, value, writable, send }: {
-  item: VersionedQuestions['items'][number]; value: PlanItemState; writable: boolean; send: Send;
+function Prompt({ item, value, writable, send, rejectEdit }: {
+  item: VersionedQuestions['items'][number]; value: PlanItemState; writable: boolean; send: Send; rejectEdit: () => void;
 }) {
   const respond = (response: PlanItemState['response']) => send({ type: 'respond', id: item.id, value: response });
   const response = value.response;
@@ -27,6 +27,16 @@ function Prompt({ item, value, writable, send }: {
     void respond(next).then(ok => {
       if (!ok && input.value === attempted) input.value = previous;
     });
+  }
+
+  function checkPaste(event: ClipboardEvent, input: HTMLInputElement | HTMLTextAreaElement, limit: number) {
+    const pasted = event.clipboardData?.getData('text/plain') ?? '';
+    const inserted = input instanceof HTMLTextAreaElement ? pasted.replace(/\r\n?/g, '\n') : pasted.replace(/[\r\n]/g, '');
+    const selected = (input.selectionEnd ?? 0) - (input.selectionStart ?? 0);
+    if (input.value.length - selected + inserted.length > limit) {
+      event.preventDefault();
+      rejectEdit();
+    }
   }
 
   return <section>
@@ -56,12 +66,14 @@ function Prompt({ item, value, writable, send }: {
     </fieldset>}
     {item.kind === 'numeric' && <label>{text.planResponse}
       <input type="text" inputMode={NUMERIC_INPUT} readOnly={!writable} value={typeof response === 'string' ? response : ''}
-        maxLength={maxPlanStringLength} aria-describedby="plan-response-limit"
+        aria-describedby="plan-response-limit"
+        onPaste={event => checkPaste(event, event.currentTarget, maxPlanStringLength)}
         onInput={event => respondToInput(event.currentTarget, event.currentTarget.value, typeof response === 'string' ? response : '')} />
       <small id="plan-response-limit">{t('planResponseLimit', { limit: maxPlanStringLength.toLocaleString('en-US') })}</small>
     </label>}
     {item.kind === 'typed' && <label>{text.planResponse}
-      <textarea readOnly={!writable} value={typed} maxLength={maxTypedResponseLength} aria-describedby="plan-response-limit"
+      <textarea readOnly={!writable} value={typed} aria-describedby="plan-response-limit"
+        onPaste={event => checkPaste(event, event.currentTarget, maxTypedResponseLength)}
         onInput={event => respondToInput(event.currentTarget, {
           v: 1, paragraphs: event.currentTarget.value.split('\n').map(line =>
             ({ indent: 0, runs: line ? [{ text: line, marks: [] }] : [] }))
@@ -82,7 +94,7 @@ function Prompt({ item, value, writable, send }: {
 export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
   session: PlanSession;
   onLeave: () => void;
-  onExport?: () => void;
+  onExport?: () => Promise<boolean>;
   notice?: string;
   tools?: (policy: { calculator?: Policy['tools']['calculator']; reference?: true }) => ComponentChildren;
 }) {
@@ -123,12 +135,17 @@ export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
   }, [screen, owns]);
 
   const [editRejected, setEditRejected] = useState(false);
+  const [exportStatus, setExportStatus] = useState<'idle' | 'waiting' | 'retry'>('idle');
+  async function exportAttempt() {
+    setExportStatus('waiting');
+    setExportStatus(await onExport?.() ? 'idle' : 'retry');
+  }
   const send: Send = async command => {
-    const ok = await session.dispatch(command);
+    let accepted = false;
+    const ok = await session.dispatch(command, () => { accepted = true; });
     if (command.type === 'respond' || command.type === 'mark' || command.type === 'eliminate') {
-      const held = !!session.getState().saveFailed;
-      setEditRejected(!ok && !held && session.owns());
-      return ok || held;
+      setEditRejected(!accepted && session.owns());
+      return accepted;
     }
     return ok;
   };
@@ -163,7 +180,7 @@ export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
             calculator: policy.tools.calculator.mode === 'off' ? undefined : policy.tools.calculator,
             reference: policy.tools.reference ? true : undefined
           })}
-          {item && <Prompt key={item.id} item={item} value={state.items[item.id]} writable={policy.current?.writable === true} send={send} />}
+          {item && <Prompt key={item.id} item={item} value={state.items[item.id]} writable={policy.current?.writable === true} send={send} rejectEdit={() => setEditRejected(true)} />}
           {phase.kind === 'review' && <ol>
             {policy.review?.map(choice => {
               const { response, marked } = state.items[choice.id];
@@ -199,7 +216,10 @@ export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
       {(state.error || state.saveFailed) && <><p role="alert">{state.saveFailed ? text.planSaveError : text.planLoadError}</p>
         <button type="button" onClick={() => send({ type: 'retry' })}>{text.planRetry}</button></>}
     </>}
-    {onExport && <button type="button" onClick={onExport}>{text.exportAttempt}</button>}
+    {exportStatus === 'retry' && <p role="alert">{text.planExportWaiting}</p>}
+    {onExport && <button type="button" disabled={exportStatus === 'waiting'} onClick={exportAttempt}>
+      {exportStatus === 'retry' ? text.planExportRetry : text.exportAttempt}
+    </button>}
     {(!waiting || state.error || !owns) && <button type="button" disabled={owns && state.saveFailed} onClick={() => {
       if (!owns) onLeave();
       else void session.dispatch({ type: 'leave' }).then(ok => { if (ok) onLeave(); });

@@ -39,7 +39,7 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
   const [loader] = useState(createVersionedDataLoader);
   const [store] = useState(() => createPlanAttempts(snapshotValidation));
   const [sessions, setSessions] = useState(() => store.list());
-  const [exportActive, setExportActive] = useState<() => void>();
+  const [exportActive, setExportActive] = useState<() => Promise<boolean>>();
   const [notice, setNotice] = useState('');
   const [active, setActive] = useState<PlanSession>();
   const [timing, setTiming] = useState<PlanOptions['timing']>('standard');
@@ -79,7 +79,18 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
       }
       if (restored?.calculatorReset) setNotice(text.planCalculatorReset);
       setExportActive(() => async () => {
-        downloadAttempt(serializePlanAttempt(persistence.snapshot(await session.stateAfterEdits())));
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        try {
+          const state = await Promise.race([
+            session.stateAfterEdits(),
+            new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), 3000); })
+          ]);
+          if (!state) return false;
+          downloadAttempt(serializePlanAttempt(persistence.snapshot(state)));
+          return true;
+        } finally {
+          clearTimeout(timer);
+        }
       });
       refresh();
       setActive(session);

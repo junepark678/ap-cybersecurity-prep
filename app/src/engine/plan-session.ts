@@ -173,6 +173,9 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
 
   function save(next: PlanState, keepOnFailure = false) {
     try {
+      if (!validClock(next.now) || (next.deadline !== null && !validClock(next.deadline)) ||
+          (next.phase.kind === 'break' && !validClock(next.phase.deadline)))
+        throw new Error('Attempt clock is out of range');
       persistence?.save(next);
       savedNow = next.now;
       publish({ ...next, saveFailed: false });
@@ -318,8 +321,11 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
   const reject = () => Promise.resolve(false);
 
   const pendingEdits = new Set<Promise<boolean>>();
-  function dispatch(command: PlanCommand) {
-    const result = runCommand(command);
+  type CommandTransaction = { result: Promise<boolean> };
+  const pendingClock = new Map<string, CommandTransaction | Promise<CommandTransaction>>();
+
+  function dispatch(command: PlanCommand, onEditAccepted?: () => void) {
+    const result = runCommand(command, onEditAccepted);
     if (command.type === 'respond' || command.type === 'annotate' || command.type === 'mark' ||
         command.type === 'eliminate' || command.type === 'calculator') {
       pendingEdits.add(result);
@@ -328,7 +334,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     return result;
   }
 
-  async function runCommand(command: PlanCommand): Promise<boolean> {
+  async function runCommand(command: PlanCommand, onEditAccepted?: () => void): Promise<boolean> {
     if (command.type === 'flush' && !state.left && (state.deadline !== null || state.phase.kind === 'break')) {
       const observed = clock.now();
       if (validClock(observed)) {
@@ -339,8 +345,11 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     }
     // Keep the lock over synchronous state changes only. Asset loads can wait
     // independently, including while a deadline advances to a new slot.
+    const clockCommand = command.type === 'tick' || command.type === 'flush';
     try {
-      const { result } = await transact(() => {
+      const pending = pendingClock.get(command.type);
+      if (pending) return await (await pending).result;
+      const transaction = transact(() => {
         const before = state;
         dispatchDepth++;
         try {
@@ -348,12 +357,19 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
             publish({ ...state });
             return { result: reject() };
           }
-          return { result: apply(command) };
+          return { result: apply(command, onEditAccepted) };
         } finally {
           dispatchDepth--;
           if (!dispatchDepth && before !== state) notify();
         }
       });
+      if (clockCommand) pendingClock.set(command.type, transaction);
+      let result: Promise<boolean>;
+      try {
+        ({ result } = await transaction);
+      } finally {
+        if (clockCommand) pendingClock.delete(command.type);
+      }
       return await result;
     } catch {
       if (!state.saveFailed) publish({ ...state, saveFailed: true });
@@ -361,14 +377,15 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     }
   }
 
-  function edit(delta: Partial<PlanState>) {
+  function edit(delta: Partial<PlanState>, onAccepted?: () => void) {
     const next = { ...state, ...delta };
     if (persistence?.fitsEdit?.(next) === false) return reject();
+    onAccepted?.();
     save(next, true);
     return accept();
   }
 
-  function apply(command: PlanCommand): Promise<boolean> {
+  function apply(command: PlanCommand, onEditAccepted?: () => void): Promise<boolean> {
     const observed = clock.now();
     if (!validClock(observed)) return reject();
     const now = observedNow = Math.max(observedNow, observed);
@@ -443,7 +460,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       const { mode } = access.tools.calculator;
       if (!validCalculator(command.value) || mode === 'off' || (mode !== 'switchable' && mode !== command.value.mode))
         return reject();
-      return edit({ tools: { calculator: structuredClone(command.value) } });
+      return edit({ tools: { calculator: structuredClone(command.value) } }, onEditAccepted);
     }
     if (command.type !== 'respond' && command.type !== 'mark' && command.type !== 'eliminate' && command.type !== 'annotate') return reject();
     if (phase.kind !== 'item' || phase.id !== command.id) return reject();
@@ -469,7 +486,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       next.response = structuredClone(value);
       next.eliminated = saved.eliminated.filter(option => option !== value);
     }
-    return edit({ items: { ...state.items, [item.id]: next } });
+    return edit({ items: { ...state.items, [item.id]: next } }, onEditAccepted);
   }
 
   return {

@@ -157,8 +157,27 @@ export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): valu
   });
 }
 
-export function inspectPlanSnapshot(exam: OpenVersionedExam, value: unknown) {
-  if (!validPlanSnapshot(value, exam)) throw new Error('Invalid attempt file');
+function hasPlanClockHeadroom(exam: OpenVersionedExam, snapshot: PlanSnapshot) {
+  const { plan } = exam.manifest;
+  const { phase, slot, now, frozen, routes } = snapshot.state;
+  const modules = new Map(plan.modules.map(module => [module.id, module]));
+  const minutes = (id: string) => modulePolicy(modules.get(id)!, modules, snapshot.options, null).minutes ?? 0;
+  let longest = frozen ?? 0;
+  const needsClock = phase.kind === 'intro' || phase.kind === 'loading' || phase.kind === 'routePending';
+  for (const entry of plan.slots.slice(slot + (needsClock ? 0 : 1))) {
+    if (entry.type === 'break') longest = Math.max(longest, entry.minutes * minute);
+    else if (entry.type === 'module') longest = Math.max(longest, minutes(entry.module) * minute);
+    else {
+      const decision = Object.prototype.hasOwnProperty.call(routes, entry.source) ? routes[entry.source] : undefined;
+      const duration = decision ? minutes(entry[decision.branch]) : Math.max(minutes(entry.lower), minutes(entry.upper));
+      longest = Math.max(longest, duration * minute);
+    }
+  }
+  return validClock(now + longest);
+}
+
+export function inspectPlanSnapshot(exam: OpenVersionedExam, value: unknown, { importing = false } = {}) {
+  if (!validPlanSnapshot(value, exam) || (importing && !hasPlanClockHeadroom(exam, value))) throw new Error('Invalid attempt file');
   const calculatorReset = !!value.state.tools.calculator && !validCalculator(value.state.tools.calculator);
   const snapshot = calculatorReset ? { ...value, state: { ...value.state, tools: {} } } : value;
   return { snapshot, calculatorReset };

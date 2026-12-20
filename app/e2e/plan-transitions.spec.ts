@@ -366,7 +366,7 @@ test('Export includes a mark queued behind a held Web Lock', async ({ page, appU
   expect(Object.values(exported.snapshot.state.items)).toContainEqual(expect.objectContaining({ marked: true }));
 });
 
-test('an oversized numeric response preserves the previous value on resume', async ({ page, appUrl }) => {
+test('an oversized numeric paste preserves the previous value on resume', async ({ page, appUrl }) => {
   await open(page, appUrl);
   await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
   await startPart(page);
@@ -379,12 +379,77 @@ test('an oversized numeric response preserves the previous value on resume', asy
   const response = page.getByRole('textbox');
   await expect(response).toHaveAccessibleDescription('Up to 64,000 characters.');
   await response.fill('0.125');
-  await response.evaluate((input: HTMLInputElement) => {
-    input.value = '1'.repeat(64_001);
-    input.dispatchEvent(new Event('input', { bubbles: true }));
+  await response.evaluate(input => {
+    const field = input as HTMLInputElement;
+    field.select();
+    const clipboardData = new DataTransfer();
+    const pasted = '1'.repeat(64_001);
+    clipboardData.setData('text/plain', pasted);
+    // Synthetic clipboard events have no browser default action.
+    if (field.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true })))
+      document.execCommand('insertText', false, pasted);
   });
+  await expect(response).toHaveValue('0.125');
   await expect(page.getByRole('alert')).toContainText('Check the response length');
   await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
   await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
   await expect(response).toHaveValue('0.125');
+});
+
+test('Export offers a retry when the edit lock stays held without stacking timer requests', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+  await startPart(page);
+  await page.evaluate(() => new Promise<void>(held => {
+    void navigator.locks.request('apcy:v2:attempts', () => new Promise<void>(release => {
+      window.addEventListener('release-plan-lock', () => release(), { once: true });
+      held();
+    }));
+  }));
+
+  try {
+    await page.getByRole('checkbox', { name: 'Mark for review' }).check();
+    await page.getByRole('button', { name: 'Export', exact: true }).click();
+    await expect(page.getByRole('alert')).toHaveText('Some edits are still waiting to be applied. Retry export to include them.');
+    const pending = await page.evaluate(async () => (await navigator.locks.query()).pending
+      ?.filter(lock => lock.name === 'apcy:v2:attempts').length);
+    expect(pending).toBeGreaterThan(0);
+    expect(pending).toBeLessThanOrEqual(3);
+  } finally {
+    await page.evaluate(() => window.dispatchEvent(new Event('release-plan-lock')));
+  }
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Retry Export' }).click();
+  const exported = JSON.parse(await readFile((await (await download).path())!, 'utf8'));
+  expect(Object.values(exported.snapshot.state.items)).toContainEqual(expect.objectContaining({ marked: true }));
+});
+
+test('a quota failure does not hide a later typed response rejected by the value budget', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+  await startPart(page);
+  await finish(page);
+  await startPart(page);
+  const response = page.getByRole('textbox');
+  await expect(response).toBeVisible();
+  await page.evaluate(() => {
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith('apcy:v2:attempt:')) throw new DOMException('full', 'QuotaExceededError');
+      setItem.call(this, key, value);
+    };
+  });
+
+  await response.fill('Held response');
+  await expect(page.getByRole('alert')).toContainText('Could not save this attempt');
+  await response.evaluate(field => {
+    (field as HTMLTextAreaElement).value = 'x\n'.repeat(9_999);
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(page.getByText('Could not apply this edit.', { exact: false })).toBeVisible();
+  await expect(response).toHaveValue('Held response');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
+  const exported = await readFile((await (await download).path())!, 'utf8');
+  expect(exported).toContain('Held response');
 });

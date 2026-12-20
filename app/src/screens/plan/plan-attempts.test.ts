@@ -464,3 +464,66 @@ it('rejects edits and imports that would consume the plan’s transition headroo
   })).rejects.toThrow('Invalid attempt file');
 
 });
+
+it('keeps the saved intro readable when Start would overflow the Date range', async () => {
+  const exam = fixture();
+  const store = createPlanAttempts(snapshotValidation, null);
+  await start(exam, store).ready;
+  const restored = await restore(exam, store, 'first', { now: () => 8_640_000_000_000_000 });
+  await restored.ready;
+
+  expect(await restored.dispatch({ type: 'begin' })).toBe(false);
+  expect(restored.getState().phase.kind).toBe('intro');
+  expect((await store.open(exam, 'first')).initial.deadline).toBeNull();
+});
+
+it('requires clock headroom for the longest remaining timed slot on import', async () => {
+  const exam = fixture();
+  const store = createPlanAttempts(snapshotValidation, null);
+  const first = exam.manifest.plan.modules[0];
+  first.minutes = 1;
+  const longer = exam.manifest.plan.modules[2];
+  longer.minutes = 90;
+  await start(exam, store).ready;
+  const snapshot = parsePlanFile(store.export(exam, 'first'));
+  snapshot.id = 'clock-boundary';
+  const latest = 8_640_000_000_000_000 - longer.minutes * 60_000;
+
+  snapshot.state.now = latest + 1;
+  await expect(store.import(exam, snapshot)).rejects.toThrow('Invalid attempt file');
+  snapshot.state.now = latest;
+  await expect(store.import(exam, snapshot)).resolves.toBeUndefined();
+});
+
+it('budgets the normalized error flag at the import byte boundary', async () => {
+  const exam = fixture();
+  const store = createPlanAttempts(snapshotValidation, null);
+  const session = start(exam, store);
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+  const snapshot = parsePlanFile(store.export(exam, 'first'));
+  snapshot.id = 'byte-boundary';
+  snapshot.state.error = true;
+  const item = exam.manifest.plan.modules[0].items[0].id;
+  const padding = Array(6).fill('\0'.repeat(58_000)).concat('');
+  snapshot.state.items[item].annotations = padding;
+  const fits = () => fitsPlanSnapshot(snapshot, maxPlanFileBytes - Buffer.byteLength(serializePlanAttempt(snapshot)), exam);
+  let low = 0;
+  let high = 64_000;
+  while (low < high) {
+    const size = Math.ceil((low + high) / 2);
+    padding[6] = 'x'.repeat(size);
+    if (fits()) low = size;
+    else high = size - 1;
+  }
+  expect(low).toBeGreaterThan(0);
+  expect(low).toBeLessThan(64_000);
+  padding[6] = 'x'.repeat(low);
+  expect(fits()).toBe(true);
+  await expect(store.import(exam, snapshot)).rejects.toThrow('Invalid attempt file');
+  padding[6] = 'x'.repeat(low - 1);
+  await store.import(exam, snapshot);
+  await store.open(exam, snapshot.id);
+  const fresh = createPlanAttempts(snapshotValidation, null);
+  await expect(fresh.import(exam, parsePlanFile(store.export(exam, snapshot.id)))).resolves.toBeUndefined();
+});

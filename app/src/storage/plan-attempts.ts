@@ -192,10 +192,11 @@ export function createPlanAttempts({ inspect, fits }: {
       });
     },
     async import(exam: OpenVersionedExam, value: unknown) {
-      const { snapshot } = inspect(exam, value);
+      const { snapshot } = inspect(exam, value, { importing: true });
       // A portable file carries no revision, so an ID collision is a conflict.
       const portable = value as PlanSnapshot;
-      if (!fits(portable, fileBytesLeft(portable), exam)) throw new Error('Invalid attempt file');
+      const normalized = { ...snapshot, state: { ...snapshot.state, error: false } };
+      if (fileBytesLeft(portable) < 0 || !fits(normalized, fileBytesLeft(normalized), exam)) throw new Error('Invalid attempt file');
       await transact(() => write(snapshot.id, { owner: newPlanId(), order: nextOrder(), snapshot: portable }, null));
     },
     export(exam: OpenVersionedExam, id: string) {
