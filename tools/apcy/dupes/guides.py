@@ -10,6 +10,7 @@ from markdown_it.tree import SyntaxTreeNode
 from apcy.dupes.bank import Bank, Unit
 from apcy.dupes.normalize import RegistryMasks, normalize, tokens
 from apcy.study import TAG, _plain_text
+from apcy.yamlio import LoadError, read_utf8_text
 
 DEFAULT_ROOT = Path("study/guides")
 PATTERN = "unit-*.md"
@@ -44,7 +45,7 @@ def _marker(block: SyntaxTreeNode) -> bool:
 
 
 def _read(path: Path, bank: Bank, masks: RegistryMasks | None) -> None:
-    blocks = SyntaxTreeNode(MarkdownIt("commonmark").parse(path.read_text("utf-8"))).children
+    blocks = SyntaxTreeNode(MarkdownIt("commonmark").parse(read_utf8_text(path))).children
     found = False
     for i, block in enumerate(blocks):
         if block.type not in {"paragraph", "heading"}:
@@ -106,7 +107,7 @@ def load_guides(bank: Bank, roots: list[Path] | None, masks: RegistryMasks | Non
                     continue
                 seen.add(key)
                 _read(path, bank, masks)
-            except (OSError, UnicodeError) as error:
+            except (LoadError, OSError, UnicodeError) as error:
                 bank.errors.append(f"{path}: cannot read guide: {error}")
     if bank.guide_count and not bank.exam_count:
         bank.errors.append(

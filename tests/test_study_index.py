@@ -217,15 +217,19 @@ def test_failed_replacement_restores_existing_files_and_removes_new_ones(repo: P
     assert _snapshot(repo) == before
 
 
-def test_study_index_reports_framework_constructor_line_and_exit(
-    repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+@pytest.mark.parametrize("check", [False, True])
+def test_study_index_reports_guide_constructor_line_and_exit(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], check: bool
 ) -> None:
-    path = repo / "specs/framework/unit-1.yaml"
-    path.write_text('unit: 1\ntopics: []\nterms: [!!timestamp bad]\n', encoding="utf-8")
+    path = repo / "study/guides/unit-1.md"
+    path.write_text(
+        "---\nprobe: !!timestamp bad\n---\n# Guide [coverage: LO-1.1.A]\n", encoding="utf-8"
+    )
     monkeypatch.chdir(repo)
-    assert study_main(["index", "--check"]) == 1
+    args = ["index"] + (["--check"] if check else [])
+    assert study_main(args) == 1
     diagnostic = capsys.readouterr().err
-    assert f"{path}:3: YAML error:" in diagnostic
+    assert f"{path}:2: YAML error:" in diagnostic
     assert "Traceback" not in diagnostic
 
 

@@ -63,6 +63,8 @@ class DiagnosticLoader(yaml.SafeLoader):
     def construct_object(self, node: yaml.Node, deep: bool = False) -> Any:
         try:
             return super().construct_object(node, deep=deep)
+        except yaml.YAMLError:
+            raise
         except _ConstructorFailure:
             raise
         except Exception as error:
@@ -279,13 +281,23 @@ def load_any(path: Path) -> Any:
     return load_yaml(path)
 
 
-def _read(path: Path) -> str:
+def read_utf8_text(path: Path) -> str:
+    """Read UTF-8 source and locate decode failures by line and byte offset."""
     try:
         raw = path.read_bytes()
     except OSError as error:
         raise LoadError(path, f"cannot read file: {error}") from error
+    return decode_utf8_bytes(raw, path)
+
+
+def decode_utf8_bytes(raw: bytes, path: Path | str) -> str:
+    """Decode UTF-8 bytes with a source-aware diagnostic."""
     try:
         return raw.decode("utf-8")
     except UnicodeDecodeError as error:
         line = raw[: error.start].count(b"\n") + 1
         raise LoadError(path, f"cannot decode UTF-8 at byte offset {error.start}", line) from error
+
+
+def _read(path: Path) -> str:
+    return read_utf8_text(path)

@@ -62,7 +62,10 @@ def _exam_links(root: Path) -> tuple[dict[str, list[str]], list[str]]:
 def _sections(path: Path) -> dict[str, str]:
     """Prefer the first detailed lesson to the topic overview. Ignore the unit title."""
     sections = {}
-    for heading in sorted(parse_guide(path).headings, key=lambda h: -h.level):
+    guide = parse_guide(path)
+    if guide.front_matter_error:
+        raise ValueError(f"{path}: {guide.front_matter_error}")
+    for heading in sorted(guide.headings, key=lambda h: -h.level):
         if heading.level > 1:
             for tag in TAG.finditer(heading.text):
                 for code in split_ids(tag[1]):

@@ -40,7 +40,7 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug
-from apcy.yamlio import load_safe_yaml
+from apcy.yamlio import load_safe_yaml, read_utf8_text
 
 GUIDES = Path("study/guides")
 FRAMEWORK = Path("specs/framework")
@@ -192,7 +192,7 @@ def _blocks(path: Path, unit: str) -> Iterator[tuple[_Section, int, list[list[st
     Each item is (section, line, rows, is_table). A list contributes one row per
     paragraph; a table contributes one row per table row, one string per cell.
     """
-    text = path.read_text(encoding="utf-8")
+    text = read_utf8_text(path)
     front = _FRONT.match(text)
     offset = text[: front.end()].count("\n") if front else 0
     body = text[front.end() :] if front else text

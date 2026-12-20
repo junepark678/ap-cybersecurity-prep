@@ -600,12 +600,43 @@ def test_bad_front_matter_constructor_has_line_and_cli_exit(
     assert "Traceback" not in diagnostic
 
 
+@pytest.mark.parametrize("action", ["coverage", "lint", "run-examples"])
+def test_bad_utf8_front_matter_has_byte_line_and_cli_exit(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], action: str
+) -> None:
+    root = _framework_root(tmp_path, {"unit-1.yaml": "los:\n  - id: LO-1\n"})
+    guide = root / "study/guides/g.md"
+    guide.write_bytes(b"---\nunit: 1\nprobe: \xff\n---\n# T [coverage: LO-1]\n")
+    path = root / "study/guides"
+    if action == "coverage":
+        result = main([action, str(path), "--root", str(root)])
+    else:
+        result = main([action, str(path)])
+    assert result == 1
+    diagnostic = capsys.readouterr().err
+    byte_offset = len(b"---\nunit: 1\nprobe: ")
+    assert f"{guide}:3: cannot decode UTF-8 at byte offset {byte_offset}" in diagnostic
+    assert "Traceback" not in diagnostic
+
+
 def test_guide_artifacts_constructor_failure_keeps_source_line(tmp_path: Path) -> None:
     from apcy.yamlio import LoadError
 
     guide = tmp_path / "g.md"
     guide.write_text("---\ntitle: okay\nvalue: !!timestamp bad\n---\n# Heading\n", encoding="utf-8")
     with pytest.raises(LoadError, match=rf"{guide}:3: YAML error:"):
+        list(guide_artifacts(guide))
+
+
+def test_guide_artifacts_decode_failure_keeps_byte_offset_and_line(tmp_path: Path) -> None:
+    from apcy.yamlio import LoadError
+
+    guide = tmp_path / "g.md"
+    guide.write_bytes(b"---\ntitle: okay\nprobe: \xff\n---\n# Heading\n")
+    byte_offset = len(b"---\ntitle: okay\nprobe: ")
+    with pytest.raises(
+        LoadError, match=rf"{guide}:3: cannot decode UTF-8 at byte offset {byte_offset}"
+    ):
         list(guide_artifacts(guide))
 
 

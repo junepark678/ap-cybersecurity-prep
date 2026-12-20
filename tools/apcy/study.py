@@ -25,7 +25,7 @@ from markdown_it.token import Token
 
 from apcy.content_text import CODE, Segment, scan_text
 from apcy.example_grammar import validate_argv
-from apcy.yamlio import LoadError, load_safe_yaml, load_safe_yaml_text
+from apcy.yamlio import LoadError, load_safe_yaml, load_safe_yaml_text, read_utf8_text
 
 STUDY_PATHS = (Path("study/guides"), Path("study/reference"))
 TAG = re.compile(r"\[coverage:\s*([^\]]+)\]")
@@ -162,7 +162,10 @@ def _is_closed(fence: Token, lines: list[str]) -> bool:
 
 
 def parse_guide(path: Path) -> Guide:
-    text = path.read_text(encoding="utf-8")
+    try:
+        text = read_utf8_text(path)
+    except LoadError as exc:
+        return Guide(path, None, f"invalid UTF-8: {exc}", None)
     front: str | None = None
     front_error: str | None = None
     metadata: object = None
@@ -296,7 +299,7 @@ def _guide_children(inline: Token) -> Iterator[Token]:
 
 def guide_artifacts(path: Path) -> Iterator[Segment]:
     """Keep code spans in their sentence so file verbs still apply across Markdown runs."""
-    text = path.read_text(encoding="utf-8")
+    text = read_utf8_text(path)
     front = _FRONT.match(text)
     offset = 0
     if front:
@@ -359,7 +362,13 @@ def _link_errors(guide: Guide) -> list[str]:
             if not target:
                 slugs = guide.slugs
             elif local.suffix.lower() == ".md" and local.is_file():
-                slugs = parse_guide(local).slugs
+                linked_guide = parse_guide(local)
+                if linked_guide.front_matter_error and linked_guide.front_matter_error.startswith(
+                    ("invalid YAML", "invalid UTF-8")
+                ):
+                    errors.append(f"{local}: {linked_guide.front_matter_error}")
+                    continue
+                slugs = linked_guide.slugs
             else:
                 continue
             if fragment not in slugs:
@@ -424,14 +433,16 @@ def run_examples(path: Path) -> list[str]:
     errors: list[str] = []
     for guide_path in guide_files(path):
         guide = parse_guide(guide_path)
+        source_error = guide.front_matter_error and guide.front_matter_error.startswith(
+            ("invalid YAML", "invalid UTF-8")
+        )
         if (
-            (guide.front_matter_error and guide.front_matter_error.startswith("invalid YAML"))
-            or guide.errors
+            source_error or guide.errors
             or guide.pairing_malformed
         ):
             issue = (
                 guide.front_matter_error
-                if guide.front_matter_error and guide.front_matter_error.startswith("invalid YAML")
+                if source_error
                 else "malformed runnable/expected-output blocks"
             )
             errors.append(f"{guide_path}: {issue}")
