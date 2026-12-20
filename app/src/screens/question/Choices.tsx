@@ -25,10 +25,15 @@ export interface ChoicesProps {
   letters?: readonly OptionId[];
   /** An earlier part's prompt shown to read (#341, ADR 0003 section 5): the choices show the answer and take none. */
   readOnly?: boolean;
+  /**
+   * This question's answer and strikes as the store holds them at the moment of the call, not as last drawn: the
+   * gesture rule compares them before and after each click (ADR 0005 section 5).
+   */
+  read: () => ChoiceState;
 }
 
-/** What a click on a choice can change: the answer, and whether that choice is struck (DEC-35). */
-export interface ChoiceBefore { selected: OptionId | null; struck: boolean }
+/** A question's answer and struck choices (DEC-33, DEC-35): what the gesture rule compares and puts back. */
+export interface ChoiceState { selected: OptionId | null; eliminated: readonly OptionId[] }
 
 export interface ChoiceGroupProps extends ChoicesProps {
   /** The one choice in the Tab order. */
@@ -69,10 +74,7 @@ function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; stru
   return <button type="button" data-control={option}
     class={struck ? 'TextButton TextButton--underlined ChoiceControl ChoiceControl--undo' : 'IconButton IconButton--plain IconButton--choice ChoiceControl'}
     aria-label={struck ? t('undoElimination', { letter: option }) : t('eliminateChoice', { letter: option })}
-    onClick={() => {
-      choiceGestures.noteChange();
-      onEliminate(option, !struck);
-    }}>
+    onClick={() => onEliminate(option, !struck)}>
     {struck ? <span class="TextButton__label">{text.undo}</span> : <Icon icon="strike" class="IconButton__icon" />}
   </button>;
 }
@@ -83,10 +85,11 @@ function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; stru
  * even when it is B, C or D. The grid aligns each control with its choice regardless of how many lines it wraps.
  *
  * Each choice binds itself to the shared gesture rule (ADR 0005 section 5), so any screen that draws this group gets
- * it: a pointer gesture that selects words in a choice for Annotate leaves the answer and the strike as they were
- * before its first press, wherever its release lands. A plain click and the keyboard still choose at once.
+ * it: a pointer gesture that selects words in a choice for Annotate leaves the answer and the strikes as they were
+ * before its first press, wherever its release lands, unless something else changed them meanwhile. A plain click
+ * and the keyboard still choose at once. The screen's `read` gives the rule the store's state at each click.
  */
-export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, readOnly, stop, focusChoice, onFocusChoice, onLeave, choiceRef }: ChoiceGroupProps) {
+export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, readOnly, read, stop, focusChoice, onFocusChoice, onLeave, choiceRef }: ChoiceGroupProps) {
   const onKeyDown = (index: number, option: OptionId) => (event: KeyboardEvent) => {
     // A nested scrolling table owns its own navigation keys.
     if (event.target !== event.currentTarget) return;
@@ -98,20 +101,28 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
     } else if (isChooseKey(event) && !event.shiftKey) {
       // Space would scroll the band and Enter could repeat: both only choose, once per press.
       event.preventDefault();
-      if (event.repeat || readOnly) return;
-      choiceGestures.noteChange();
-      onChoose(option);
+      if (!event.repeat && !readOnly) onChoose(option);
     }
   };
-  /**
-   * Put back what a gesture's clicks did to `option`: the answer, through the same activation (choosing the selected
-   * choice clears it, DEC-33), then the strike that choosing took off (DEC-35). A state that is already `before` stays.
-   */
-  const restore = (option: OptionId, before: ChoiceBefore) => {
-    if (readOnly) return;
-    if (selected !== before.selected) onChoose(before.selected ?? option);
-    if (before.struck && !eliminated.includes(option)) onEliminate?.(option, true);
+  /** The question's state in letter order, so two reads with nothing changed between them compare equal. */
+  const state = (): ChoiceState => {
+    const now = read();
+    return { selected: now.selected, eliminated: letters.filter(option => now.eliminated.includes(option)) };
   };
+  /**
+   * Take the question from `now` back to `before` with the screen's own commands: the answer first, through the same
+   * activation (choosing the selected choice clears it, DEC-33; choosing a struck one restores it, DEC-35), then each
+   * strike that differs. A selected choice is never struck, so striking after choosing keeps the answer.
+   */
+  const restore = (before: ChoiceState, now: ChoiceState) => {
+    if (readOnly) return;
+    if (now.selected !== before.selected) onChoose((before.selected ?? now.selected)!);
+    for (const option of letters) {
+      const struck = before.eliminated.includes(option);
+      if (option !== before.selected && struck !== now.eliminated.includes(option)) onEliminate?.(option, struck);
+    }
+  };
+  const binding = { question: gestureQuestion(exam, question.number), state, restore };
   const rows = letters.map(option => {
     const scope = scopeId(question.number, `option-${option}`);
     const { content, stops } = blocksWithSeparateStops({
@@ -131,9 +142,7 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
       return <div key={option} class={`ChoiceRow${struck ? ' ChoiceRow--eliminated' : ''}`} data-row={option}>
         <div ref={(element: HTMLDivElement | null) => {
           choiceRef?.(index, element);
-          choiceGestures.bind<ChoiceBefore>(element, {
-            question: gestureQuestion(exam, question.number), state: () => ({ selected, struck }), restore: before => restore(option, before),
-          });
+          choiceGestures.bind<ChoiceState>(element, binding);
         }}
           class={`Choice${checked ? ' Choice--selected' : ''}${struck ? ' Choice--eliminated' : ''}`} role="radio" aria-checked={checked}
           aria-labelledby={`${scope}--letter ${scope}--text`} aria-describedby={struck ? `${scope}--state` : undefined}
@@ -141,10 +150,9 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
           onFocus={() => onFocusChoice(index)}
           onKeyDown={onKeyDown(index, option)}
           onClick={(event: MouseEvent) => {
-            // A drag, Shift-click, double or triple click that selects words for Annotate is not a choice.
-            if (readOnly || !choiceGestures.chooses(event)) return;
-            // Choosing a struck choice restores and selects it in one action (DEC-35); the screen sends one command.
-            onChoose(option);
+            // A drag, Shift-click, double or triple click that selects words for Annotate is not a choice. Choosing a
+            // struck choice restores and selects it in one action (DEC-35); the screen sends one command.
+            if (!readOnly) choiceGestures.choose(event, () => onChoose(option));
           }}>
           <span class="Choice__badge" id={`${scope}--letter`}>{option}</span>
           <div class="Choice__text" id={`${scope}--text`}>{content}</div>

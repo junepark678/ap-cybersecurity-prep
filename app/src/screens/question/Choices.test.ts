@@ -6,39 +6,52 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { choiceGestures } from '../../annotations';
 import type { OptionId } from '../../engine';
 import { full } from '../../testing/session-support';
-import { ChoiceGroup, Choices, type ChoicesProps } from './Choices';
+import { ChoiceGroup, Choices, type ChoicesProps, type ChoiceState } from './Choices';
 
 /**
  * The choice group binds each choice to the shared gesture rule (ADR 0005 section 5, #447), so a screen that draws it
- * needs no gesture code of its own. A small screen keeps the answer and the strikes as the engine would (DEC-33, DEC-35).
+ * needs no gesture code of its own. A small store keeps the answer and the strikes as the engine would (DEC-33, DEC-35):
+ * each command applies at once, to the state the one before left, and the screen redraws after.
  */
 const host = document.body.appendChild(document.createElement('div'));
 let log: string[] = [];
+let store: ChoiceState = { selected: null, eliminated: [] };
+let redrawScreen = () => {};
+/** Any writer of the store: the screen's own commands, or a shell shortcut beside the group. */
+function write(next: ChoiceState) {
+  store = next;
+  redrawScreen();
+}
 
-interface ScreenProps { selected: OptionId | null; eliminated?: OptionId[]; readOnly?: boolean; at?: number; wrapped?: boolean }
+interface ScreenProps { readOnly?: boolean; at?: number; wrapped?: boolean }
 
 /** The group as drawn bare, or (`wrapped`) through `Choices`, which forgets a gesture when its question goes. */
-function Screen({ selected: initial, eliminated: struck = [], readOnly, at = 0, wrapped }: ScreenProps) {
-  const [selected, setSelected] = useState<OptionId | null>(initial);
-  const [eliminated, setEliminated] = useState<OptionId[]>(struck);
+function Screen({ readOnly, at = 0, wrapped }: ScreenProps) {
+  const [, setDrawn] = useState(0);
+  redrawScreen = () => setDrawn(count => count + 1);
   const props: ChoicesProps = {
-    question: full.pack.section1.questions[at], exam: full.pack.exam, selected, eliminated, eliminatorMode: true, readOnly,
-    // Commands apply in order, each to the state the one before left, as the engine applies them.
+    question: full.pack.section1.questions[at], exam: full.pack.exam, selected: store.selected, eliminated: store.eliminated,
+    eliminatorMode: true, readOnly, read: () => store,
     onChoose: option => {
       log.push(`choose ${option}`);
-      setSelected(current => (current === option ? null : option));
-      setEliminated(current => current.filter(letter => letter !== option));
+      write({ selected: store.selected === option ? null : option, eliminated: store.eliminated.filter(letter => letter !== option) });
     },
     onEliminate: (option, on) => {
       log.push(`${on ? 'strike' : 'restore'} ${option}`);
-      setEliminated(current => (on ? [...current, option] : current.filter(letter => letter !== option)));
-      if (on) setSelected(current => (current === option ? null : current));
+      write({
+        selected: on && store.selected === option ? null : store.selected,
+        eliminated: on ? [...store.eliminated, option] : store.eliminated.filter(letter => letter !== option),
+      });
     },
   };
   return wrapped ? h(Choices, props) : h(ChoiceGroup, { ...props, stop: 0, focusChoice: () => {}, onFocusChoice: () => {}, onLeave: () => {} });
 }
 
-const draw = (props: ScreenProps) => act(() => { render(h(Screen, props), host); });
+/** Draw the screen; with a state, the store starts there. */
+const draw = ({ selected, eliminated, ...props }: ScreenProps & { selected?: OptionId | null; eliminated?: OptionId[] }) => {
+  if (selected !== undefined) store = { selected, eliminated: eliminated ?? [] };
+  act(() => { render(h(Screen, props), host); });
+};
 afterEach(() => {
   act(() => { render(null, host); });
   document.getSelection()!.removeAllRanges();
@@ -135,10 +148,44 @@ describe('the choice group under the gesture rule', () => {
     draw({ selected: 'C', eliminated: ['B'], wrapped: true });
     step(choice('B'), 1);
     log = [];
-    draw({ selected: 'C', eliminated: ['B'], wrapped: true, at: 1 });
+    // The store is the same object for both questions here, so only forgetting keeps the first one's state from
+    // being put back.
+    draw({ wrapped: true, at: 1 });
     expect(choiceGestures.pending()).toBe(false);
     step(choice('B'), 2, () => selectWord('B'));
     expect(log, 'nothing from the last question is put back').toEqual([]);
+  });
+
+  it('keeps a change from beside the group, such as a shell shortcut, made between the clicks (R28)', () => {
+    draw({ selected: 'C', eliminated: ['B'] });
+    step(choice('B'), 1);
+    act(() => { write({ selected: 'A', eliminated: [] }); });
+    step(choice('B'), 2, () => selectWord('B'));
+    step(choice('B'), 3, () => selectWord('B'));
+    expect(state()).toEqual({ checked: ['A'], struck: [] });
+    expect(log).toEqual(['choose B']);
+  });
+
+  it('keeps a script\'s click on the choice made inside the first click (R29)', () => {
+    draw({ selected: 'C', eliminated: ['B'] });
+    host.addEventListener('click', event => {
+      if (event.detail) choice('B').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 }));
+    }, { once: true });
+    step(choice('B'), 1);
+    expect(state(), 'chosen, then cleared by the script (DEC-33)').toEqual({ checked: [], struck: [] });
+    step(choice('B'), 2, () => selectWord('B'));
+    expect(state()).toEqual({ checked: [], struck: [] });
+    expect(log).toEqual(['choose B', 'choose B']);
+  });
+
+  it('still puts back after a click on an unrelated control that changed no answer (R30)', () => {
+    draw({ selected: 'C', eliminated: ['B'] });
+    const button = document.body.appendChild(document.createElement('button'));
+    step(choice('B'), 1);
+    click(button, 0);
+    step(choice('B'), 2, () => selectWord('B'));
+    expect(state()).toEqual({ checked: ['C'], struck: ['B'] });
+    button.remove();
   });
 
   it('keeps a read-only group as it is under every gesture', () => {

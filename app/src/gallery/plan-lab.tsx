@@ -63,8 +63,9 @@ const asQuestion = (item: LabItem, number: number) => ({
     [String.fromCharCode(65 + index), [{ type: 'paragraph', text: option }]])),
 }) as unknown as Question;
 
-function Response({ form, item, number, work, update, readOnly }: {
-  form: LabForm; item: LabItem; number: number; work: LabWork; update: (change: (work: LabWork) => LabWork) => void; readOnly: boolean;
+function Response({ form, item, number, work, read, update, readOnly }: {
+  form: LabForm; item: LabItem; number: number; work: LabWork; read: () => LabWork; update: (change: (work: LabWork) => LabWork) => void;
+  readOnly: boolean;
 }) {
   const elements = useRef<(HTMLDivElement | null)[]>([]);
   const [focused, setFocused] = useState<number | null>(null);
@@ -77,6 +78,7 @@ function Response({ form, item, number, work, update, readOnly }: {
       <ChoiceGroup question={asQuestion(item, number)} exam={form.id} selected={selected} letters={letters} readOnly={readOnly}
         stop={focused ?? Math.max(0, index)} focusChoice={next => elements.current[next]?.focus()} onFocusChoice={setFocused}
         onLeave={() => setFocused(null)} choiceRef={(at, element) => { elements.current[at] = element; }}
+        read={() => ({ selected: (read().choices[item.id] ?? null) as OptionId | null, eliminated: [] })}
         onChoose={option => update(current => {
           const choices = { ...current.choices };
           if (choices[item.id] === option) delete choices[item.id];
@@ -105,8 +107,8 @@ const includedName = (owner: SubjectPart, number: number) => t('planIncludeFrom'
  * The open prompt. One of the part's own is answered here, under the earlier parts it includes; an included one
  * (`writable` false in #339's policy) is shown alone, to read, with its answer fixed and its part named.
  */
-function ItemPane({ form, part, entry, work, update }: {
-  form: LabForm; part: SubjectPart; entry: VisibleEntry; work: LabWork; update: (change: (work: LabWork) => LabWork) => void;
+function ItemPane({ form, part, entry, work, read, update }: {
+  form: LabForm; part: SubjectPart; entry: VisibleEntry; work: LabWork; read: () => LabWork; update: (change: (work: LabWork) => LabWork) => void;
 }) {
   const { writable } = entry;
   const { owner, subjectItem } = visibleItem(form, entry);
@@ -126,7 +128,7 @@ function ItemPane({ form, part, entry, work, update }: {
       </div>
       <Separator placement="bar" />
       <div class="QuestionPane__stem"><PlanBlocks blocks={item.stem} scope={['stem', item.id].join('-')} exam={form.id} /></div>
-      <Response key={item.id} form={form} item={item} number={subjectItem.number} work={work} update={update} readOnly={!writable} />
+      <Response key={item.id} form={form} item={item} number={subjectItem.number} work={work} read={read} update={update} readOnly={!writable} />
     </section>
   </div>;
 }
@@ -138,7 +140,14 @@ function Sitting({ form }: { form: LabForm }) {
   const [navigator, setNavigator] = useState(false);
   const pill = useRef<HTMLButtonElement | null>(null);
   useEffect(() => { localStorage.setItem(storageKey(form.id), JSON.stringify(work)); }, [form.id, work]);
-  const update = (change: (work: LabWork) => LabWork) => setWork(change);
+  // The work as the last change left it, ahead of the next render: what the choices' gesture rule reads (ADR 0005
+  // section 5). Every change goes through `update`, so it is never behind.
+  const live = useRef(work);
+  const update = (change: (work: LabWork) => LabWork) => {
+    live.current = change(live.current);
+    setWork(live.current);
+  };
+  const read = () => live.current;
 
   const stack = stackOf(form);
   const at = Math.max(0, stack.findIndex(part => part.id === work.part));
@@ -157,7 +166,7 @@ function Sitting({ form }: { form: LabForm }) {
   const go = (next: Partial<LabWork>) => {
     setTool(null);
     setNavigator(false);
-    setWork(previous => ({ ...previous, ...next }));
+    update(previous => ({ ...previous, ...next }));
   };
   const goTo = (id: string) => go({ index: access.items.findIndex(item => item.id === id), review: false });
   const nextPart = at < stack.length - 1 ? stack[at + 1].id : null;
@@ -201,7 +210,7 @@ function Sitting({ form }: { form: LabForm }) {
     overlay={directions ? <DirectionsScrim onPress={() => setDirections(false)} /> : null}>
     {onReview && reviewGrid
       ? <ReviewCard model={reviewGrid} onChoose={(_, cell) => goTo(cell.id!)} />
-      : <ItemPane form={form} part={part} entry={current} work={work} update={update} />}
+      : <ItemPane form={form} part={part} entry={current} work={work} read={read} update={update} />}
   </ExamFrame>;
 }
 

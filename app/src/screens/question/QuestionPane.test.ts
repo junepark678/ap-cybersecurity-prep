@@ -37,7 +37,8 @@ function group(props: Partial<ChoiceGroupProps>) {
   } as ChoiceGroupProps);
 }
 const pane = (props: Partial<QuestionPaneProps> = {}) => QuestionPane({
-  question, exam: full.pack.exam, selected: null, marked: false, eliminatorMode: false, onChoose: () => {}, onMark: () => {}, ...props,
+  question, exam: full.pack.exam, selected: null, marked: false, eliminatorMode: false, onChoose: () => {}, onMark: () => {},
+  read: () => ({ selected: props.selected ?? null, eliminated: props.eliminated ?? [] }), ...props,
 });
 const key = (init: Partial<KeyboardEvent>) => ({ altKey: false, ctrlKey: false, metaKey: false, shiftKey: false, repeat: false, code: '', preventDefault() {}, ...init }) as KeyboardEvent;
 

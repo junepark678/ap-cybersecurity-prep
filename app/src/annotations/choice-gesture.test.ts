@@ -10,7 +10,7 @@ import { createChoiceGestures, type ChoiceGestures } from './choice-gesture';
 const host = document.body.appendChild(document.createElement('div'));
 let gestures: ChoiceGestures;
 let detach: () => void;
-/** The screen's answer: a click that may choose toggles it (DEC-33). */
+/** The store's answer, which the bindings read at once: a click that chooses toggles it (DEC-33). */
 let answer: string | null;
 let log: string[];
 let stem: Text;
@@ -34,9 +34,10 @@ beforeEach(() => {
       restore: before => { log.push(`restore ${before}`); answer = before; },
     });
     element.addEventListener('click', event => {
-      if (!gestures.chooses(event)) return;
-      log.push(`choose ${letter}`);
-      answer = answer === letter ? null : letter;
+      gestures.choose(event, () => {
+        log.push(`choose ${letter}`);
+        answer = answer === letter ? null : letter;
+      });
     });
     choices[letter] = element;
   }
@@ -194,7 +195,7 @@ describe('the choice gesture rule (ADR 0005 section 5)', () => {
     release(group);
     click(group, 1);
     expect(answer).toBe('D');
-    // So with a press that selects nothing: its click on a choice is overtaken, and B is not chosen.
+    // So with a press that selects nothing: the answer changed while it was held, so its click on B chooses nothing.
     press(choices.B);
     click(choices.A, 0);
     release(choices.B);
@@ -204,41 +205,40 @@ describe('the choice gesture rule (ADR 0005 section 5)', () => {
     expect(log).toEqual(['choose B', 'choose D', 'choose A']);
   });
 
-  describe('a change the gesture did not make (R24, R25)', () => {
-    /** A key on a choice chooses it: the choice group notes the change first. */
-    const key = (letter: string) => {
-      gestures.noteChange();
-      log.push(`key ${letter}`);
-      answer = answer === letter ? null : letter;
+  describe('a change the gesture did not make, from any source (R24, R25, R28, R29)', () => {
+    /** Any other writer: a key on a choice, a shell shortcut, a script. The store changes and nothing tells the rule. */
+    const change = (to: string | null) => {
+      log.push(`change ${to}`);
+      answer = to;
     };
 
-    it('keeps a key\'s answer made while a selecting press is held (R24)', () => {
+    it('keeps an answer made while a selecting press is held (R24)', () => {
       press(choices.B);
       select(textOf('B'), 0, textOf('B'), 6);
-      key('B');
+      change('B');
       release(choices.B);
       const event = click(choices.B, 1);
       expect(answer).toBe('B');
       expect(event.defaultPrevented).toBe(true);
-      // From no answer: Space mid-drag chooses B, and the release takes nothing back.
+      // From no answer: Space mid-drag chooses D, and the release takes nothing back.
       answer = null;
       press(choices.D);
       select(textOf('D'), 0, textOf('D'), 6);
-      key('D');
+      change('D');
       release(group);
       click(group, 1);
       expect(answer).toBe('D');
-      expect(log).toEqual(['key B', 'key D']);
+      expect(log).toEqual(['change B', 'change D']);
     });
 
-    it('keeps a key\'s answer made between the clicks of a double click', () => {
+    it('keeps an answer made between the clicks of a double click, and the gesture chooses nothing more (R28)', () => {
       tap('B', 1);
-      key('A');
+      change('A');
       tap('B', 2, () => select(textOf('B'), 7, textOf('B'), 10));
       expect(answer).toBe('A');
       tap('B', 3, () => select(textOf('B'), 0, textOf('B'), textOf('B').length));
       expect(answer).toBe('A');
-      expect(log).toEqual(['choose B', 'key A']);
+      expect(log).toEqual(['choose B', 'change A']);
     });
 
     it('keeps an activation with no count made between the presses of a gesture (R25)', () => {
@@ -263,67 +263,93 @@ describe('the choice gesture rule (ADR 0005 section 5)', () => {
       expect(log).toEqual(['choose B', 'choose A']);
     });
 
-    it('still lets a later counted click that selects nothing choose, as a click', () => {
+    it('lets no later click of a superseded gesture choose, even one that selects nothing', () => {
       tap('B', 1);
       click(choices.A, 0);
-      tap('B', 2);
-      expect(answer).toBe('B');
-      expect(log).toEqual(['choose B', 'choose A', 'choose B']);
+      const second = tap('B', 2);
+      expect(answer).toBe('A');
+      expect(second.defaultPrevented).toBe(true);
+      expect(log).toEqual(['choose B', 'choose A']);
+    });
+
+    it('keeps a script\'s click made inside the gesture\'s own click (R29)', () => {
+      // A listener further along the first click's path clicks B again, synchronously, which clears it (DEC-33).
+      group.addEventListener('click', event => { if (event.detail) click(choices.B, 0); }, { once: true });
+      tap('B', 1);
+      expect(answer).toBeNull();
+      tap('B', 2, () => select(textOf('B'), 7, textOf('B'), 10));
+      expect(answer).toBeNull();
+      expect(log).toEqual(['choose B', 'choose B']);
+    });
+
+    it('still puts back after an activation that changed no answer (R30)', () => {
+      const button = host.appendChild(document.createElement('button'));
+      tap('B', 1);
+      click(button, 0);
+      tap('B', 2, () => select(textOf('B'), 7, textOf('B'), 10));
+      expect(answer).toBe('C');
+      expect(log).toEqual(['choose B', 'restore C']);
+    });
+
+    it('puts back when another writer left the same answer the gesture had made (the accepted ABA case)', () => {
+      tap('B', 1);
+      change('A');
+      change('B');
+      tap('B', 2, () => select(textOf('B'), 7, textOf('B'), 10));
+      expect(answer).toBe('C');
+      expect(log).toEqual(['choose B', 'change A', 'change B', 'restore C']);
     });
   });
 
-  describe('the click a label hands to its own control (WebKit, `detail` 0)', () => {
-    let control: HTMLElement;
-    let label: HTMLElement;
+  describe('the click a label hands to its own radio', () => {
+    let label: HTMLLabelElement;
+    let radio: HTMLInputElement;
     beforeEach(() => {
-      // A label around a radio, as in the formula lab: checking the radio answers E, and checking it again keeps E.
-      label = group.appendChild(document.createElement('div'));
-      control = label.appendChild(document.createElement('span'));
+      // A label around a native radio, as in the formula lab. jsdom hands the click on (with the click's count, as
+      // Chromium does; WebKit sends `detail` 0, which the rule treats the same).
+      label = group.appendChild(document.createElement('label'));
+      radio = label.appendChild(document.createElement('input'));
+      radio.type = 'radio';
       label.append('Option E has words');
       gestures.bind<string | null>(label, { question: 'q1', state: () => answer, restore: before => { log.push(`restore ${before}`); answer = before; } });
-      control.addEventListener('click', event => {
-        if (!gestures.chooses(event)) return;
-        log.push('check E');
-        answer = 'E';
-      });
+      radio.addEventListener('click', event => { gestures.choose(event, () => { log.push('check E'); answer = 'E'; }); });
     });
     const words = () => label.lastChild as Text;
-    /** A pointer click on the label's words, and the click WebKit then sends the radio, in the same task. */
-    function forwarded(detail: number, during?: () => void) {
+    function tapLabel(detail: number, during?: () => void) {
       press(label);
       during?.();
       release(label);
-      const event = click(words(), detail);
-      if (!event.defaultPrevented) click(control, 0);
+      return click(words(), detail);
     }
 
-    it('is the same activation, so a double click that selects still puts back the answer', () => {
-      forwarded(1);
+    it('is the same activation as the click on the label, so a double click that selects still puts back the answer', () => {
+      tapLabel(1);
       expect(answer).toBe('E');
-      forwarded(2, () => select(words(), 7, words(), 10));
+      const second = tapLabel(2, () => select(words(), 7, words(), 10));
       expect(answer).toBe('C');
-      expect(log, 'the refused second click hands nothing on').toEqual(['check E', 'restore C']);
+      expect(second.defaultPrevented, 'the refused click is not handed on').toBe(true);
+      expect(log).toEqual(['check E', 'restore C']);
     });
 
-    it('is a change of its own when it comes in a later task or on another choice', async () => {
-      forwarded(1);
-      await new Promise(resolve => { setTimeout(resolve); });
-      click(control, 0);
-      forwarded(2, () => select(words(), 7, words(), 10));
-      expect(answer, 'nothing put back over an activation of its own').toBe('E');
-      // In the same task as a click that went through, but on another choice: assistive technology choosing A is its
-      // own change too.
-      answer = 'C';
-      log = [];
-      document.getSelection()!.removeAllRanges();
-      press(label);
-      release(label);
-      click(words(), 1);
-      click(choices.A, 0);
-      forwarded(2, () => select(words(), 7, words(), 10));
+    it('is the only such click: a script choosing another answer inside it is a change of its own (R29)', () => {
+      radio.addEventListener('click', () => { click(choices.A, 0); }, { once: true });
+      tapLabel(1);
       expect(answer).toBe('A');
-      expect(log).toEqual(['choose A']);
+      tapLabel(2, () => select(words(), 7, words(), 10));
+      expect(answer).toBe('A');
+      expect(log).toEqual(['check E', 'choose A']);
     });
+  });
+
+  it('keeps nothing of a press outside every choice, and that press ends any gesture (R32)', () => {
+    tap('B', 1);
+    expect(gestures.pending()).toBe(true);
+    press(stem.parentNode!);
+    expect(gestures.pending(), 'no press and no gesture held').toBe(false);
+    release(stem.parentNode!);
+    click(stem.parentNode!, 1);
+    tap('B', 2, () => select(textOf('B'), 7, textOf('B'), 10));
+    expect(answer, 'the second press is a gesture of its own, with nothing to put back').toBe('B');
   });
 
   it('forgets the press and gesture of a question that has gone, and only that question\'s (R26)', () => {

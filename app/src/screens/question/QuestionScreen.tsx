@@ -7,6 +7,7 @@ import { beneathBreak, useAnnotationView, useDispatch, useEngine, useEngineState
 import { t, text } from '../../text/catalogue';
 import { questionModel, stimulusKey, type QuestionModel, type StimulusView } from './model';
 import { QuestionPane } from './QuestionPane';
+import type { ChoiceState } from './Choices';
 
 const NO_ANNOTATIONS: AnnotationStore = Object.freeze({});
 
@@ -66,8 +67,13 @@ export function QuestionScreen({ questions, lineReader = false }: { questions: Q
     const attempt = engine.getState().attempt;
     if (attempt) dispatch(choiceCommand(attempt, number, option));
   };
+  // The engine applies each command at once, so this reads what the last one left, whatever sent it.
+  const read = (): ChoiceState => {
+    const answer = engine.getState().attempt?.questions[number];
+    return { selected: answer?.selected ?? null, eliminated: answer?.eliminated ?? [] };
+  };
   const pane = (stacked: QuestionModel['stimulus']) => <QuestionPane question={model.question} exam={model.exam} selected={model.selected} annotations={view.store} editing={view.editing}
-    marked={model.marked} eliminatorMode={model.eliminatorMode} eliminated={model.eliminated} stimulus={stacked} onChoose={choose}
+    marked={model.marked} eliminatorMode={model.eliminatorMode} eliminated={model.eliminated} stimulus={stacked} onChoose={choose} read={read}
     onMark={marked => { dispatch({ type: 'setMarked', question: number, marked }); }}
     onEliminator={on => { dispatch({ type: 'setPref', key: 'eliminatorMode', value: on }); }}
     onEliminate={(option, eliminated) => { dispatch({ type: 'setEliminated', question: number, option, eliminated }); }} />;
