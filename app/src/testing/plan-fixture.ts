@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, vi } from 'vitest';
 import { createPlanSession, type PlanOptions, type RouteCheckpointPort } from '../engine/plan-session';
-import type { OpenVersionedExam } from '../engine/plan';
+import type { OpenVersionedExam, Route } from '../engine/plan';
 
 export function readRepoJson(path: string) {
   return JSON.parse(readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8'));
@@ -14,6 +14,8 @@ export function planFixture(
   calculator?: Parameters<typeof createPlanSession>[0]['calculator']
 ) {
   const data = readRepoJson(`exams/fixtures/${form}/plan.json`);
+  const rules = new Map<string, Route['rule']>(data.slots.filter((slot: { type: string }) => slot.type === 'route')
+    .map((slot: { source: string; rule: Route['rule'] }) => [slot.source, slot.rule]));
   let now = 0;
   const routes = new Map<string, unknown>();
   const backing: RouteCheckpointPort = port ?? {
@@ -29,8 +31,8 @@ export function planFixture(
     questions: vi.fn(async mid => ({ items: data.modules.find((module: { id: string }) => module.id === mid).items })),
     answers: vi.fn(async mid => ({ items: readRepoJson(`exams/fixtures/${form}/keys/${mid}.json`) })),
     routeKeys: vi.fn(async mid => ({
-      rule: { kind: 'min-correct', v: 1, threshold: 2 } as const,
-      keys: Object.fromEntries(Object.entries(readRepoJson(`exams/fixtures/${form}/keys/${mid}.json`) as Record<string, { key?: string }>)
+      rule: rules.get(mid)!,
+      keys: Object.fromEntries(Object.entries(readRepoJson(`exams/fixtures/${form}/keys/${mid}.json`) as Record<string, { key?: string | [string, ...string[]] }>)
         .filter(([, answer]) => answer.key).map(([id, answer]) => [id, answer.key!]))
     }))
   };

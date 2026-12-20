@@ -29,7 +29,9 @@ async function routePlans(page: Page) {
     body: `self.APCY_DATA={planCatalogue:${JSON.stringify(entries)}};`
   }));
   await page.route(/\/exams\/fx-(?:branch|paper4|bc-timed)\/.+\.js$/, route => {
-    const path = new URL(route.request().url()).pathname.slice('/exams/'.length);
+    // The suffix after the last /exams/, so the path holds under file:// too, where the app sits deeper than the root.
+    const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
+    const path = pathname.slice(pathname.lastIndexOf('/exams/') + '/exams/'.length);
     requests.push(path);
     return route.fulfill({ contentType: 'application/javascript', path: join(fixtures, path) });
   });
@@ -149,6 +151,7 @@ test('a failed early finish leaves graphing available after Retry and Back', asy
   });
   await expect(calculatorPolicy).toHaveText('graphing / clear');
   await page.getByRole('button', { name: 'Review', exact: true }).press('Enter');
+  await expect(page.getByRole('heading', { name: 'Review', exact: true })).toBeFocused();
   const before = await savedPlans(page);
 
   await page.evaluate(() => {
