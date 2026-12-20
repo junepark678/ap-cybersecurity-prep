@@ -299,13 +299,23 @@ blueprint as it is now: its `revision` is the manifest's `blueprint_version` and
 current `slot_hash`. Earlier rounds are history. A slot hash includes the revision, so a later
 revision changes every hash, and an earlier round is never recomputed against the new blueprint; it
 is held to its own order (strictly ascending revisions, dates that never decrease), to real item
-ids, and to the finding rules.
+ids, and to the finding rules. An earlier round of either file cannot name the digest of the
+current blueprint, which includes the revision (a genuinely historical digest is accepted, whatever
+slot hashes it carries). An earlier freeze round keeps a valid inventory of this form's ids: one
+row for each reserved slot, with the module and number of its id and no id of another form; and
+the four path inventories `ll`, `lu`, `ul`, `uu` in that order, each a nonempty list of distinct
+reserved ids of the modules of that path, with `presented`, `scored` and the pretests (those that
+the round's own slot rows mark, in order) agreeing. The newest round compares its path ids with the
+written path table before it recomputes anything, so a path that is missing or renamed is reported
+whatever the derivation says.
 
 **Findings.** A finding names an item id the blueprint reserves, a path id (`ll`, `lu`, `ul`, `uu`)
 or the form id. A finding that is `open` or `disputed` in one round appears in the next, with any
 status, until a round lists it as `fixed` or `withdrawn`; it cannot just disappear, and a closed id
 is never opened again (a new problem takes a new id). The rules are `finding carry` and `finding
-reference`.
+reference`. A finding's item and criterion are fixed from the round that first lists it until it
+is closed, so a carried or closing entry about another item or criterion is reported under
+`finding carry` too: it would otherwise close an id while the original concern disappears.
 
 **Screening contract.** The extractor and detector belong to the draft stage (#368 onward); PR A
 holds the contract they must meet, the thresholds and the ledger rules.
@@ -324,6 +334,18 @@ holds the contract they must meet, the thresholds and the ledger rules.
   stem, and the full view, on each stream. Report at 0.50 or above and block at 0.70 or above.
   Also flag equal option multisets, identical normalised math templates, three or four equal
   fingerprint fields on the same skill, and identical stem-only text.
+- *Views.* A view is compared only where it corresponds and is nonempty: the same view of both
+  items, for instance a stimulus against a stimulus, and never an empty one (an item without a
+  stimulus has no stimulus view and is compared on the other two).
+- *Short texts.* A text shorter than five tokens still yields one shingle (the whole text), so a
+  short stem is compared rather than dropped.
+- *Collapsed options.* Masking can collapse the four options of an item to one string. The full
+  view then uses the raw normalised options, so the comparison of that view is literal and the
+  collapse cannot hide or fake a match.
+- *Study threshold.* The separate study comparison, run as study content arrives, has its own
+  threshold: a study item (a drill or a guide question) fails against an SAT exam item at 0.50,
+  whatever reporting or blocking level the exam-to-exam screen uses and with no waiver, as in the
+  existing study guardrails (docs/dupes.md).
 - *Directional answer leakage.* In both directions, compare the keyed option text and the rationale
   against the other visible items (captions, labels, options, alternatives): a sequence of six
   tokens with at least four content words, a distinctive shorter answer phrase of two or more
@@ -349,8 +371,9 @@ holds the contract they must meet, the thresholds and the ledger rules.
   `prompt-similarity`, `stimulus-similarity`, `option-multiset`, `math-template`,
   `fingerprint-match` and `stem-identical` name exactly two distinct ids in sorted order (their
   hashes aligned); `key-leak` and `answer-phrase` name two distinct ids, the source first;
-  `internal-clue` names one; `manual` names one or two distinct ids. `score_ppm` is
-  `floor(1,000,000 x score)` from the exact ratio, null for a finding with no score.
+  `internal-clue` names one; `manual` names one or two distinct ids (two in sorted order, like the
+  symmetric rules). `score_ppm` is `floor(1,000,000 x score)` from the exact ratio, null for a
+  finding with no score.
 - *Adjudication.* A documented false positive (a generic stem, a masked table skeleton) needs an
   independent adjudication and fresh evidence; there is no blanket waiver. A closing row
   (`fixed` with `rechecked`, `withdrawn` with `false-positive`) is about the same rule and the same

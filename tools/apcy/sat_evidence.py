@@ -156,11 +156,15 @@ def _findings(
     A finding that is open or disputed in one round must appear in the next, with any status. Only
     a ``fixed`` or ``withdrawn`` entry closes it, and a closed id is never reopened: a new problem
     gets a new id. A finding names an item reservation of the blueprint, a path id or the form.
+    Its item and criterion stay fixed from the round that first lists it through its closure: a
+    carried or closing entry about another item or criterion is a different concern under a reused
+    id, and the original one would vanish unresolved.
     """
     references = {slot["id"] for module in record["modules"] for slot in module["slots"]}
     references |= set(K.PATH_IDS) | {record["form"]}
     previous: dict[str, dict[str, Any]] = {}
     closed: set[str] = set()
+    origin: dict[str, dict[str, Any]] = {}
     for number, entry in enumerate(rounds, start=1):
         where = f"{label} round {number}"
         names = [finding["id"] for finding in entry["findings"]]
@@ -170,6 +174,17 @@ def _findings(
             )
         current = {finding["id"]: finding for finding in entry["findings"]}
         for name, finding in sorted(current.items()):
+            first = origin.setdefault(name, finding)
+            for field in ("item", "criterion"):
+                if finding[field] != first[field]:
+                    out.append(
+                        Violation(
+                            "finding carry",
+                            f"{where}/{name}",
+                            f"{field} {finding[field]} after {first[field]}",
+                            f"the same {field} until closed, and a new id for another concern",
+                        )
+                    )
             if finding["item"] not in references:
                 out.append(
                     Violation(
@@ -202,6 +217,186 @@ def _findings(
         previous = current
 
 
+def _check_paths(
+    entry: dict[str, Any], record: dict[str, Any], where: str, out: list[Violation]
+) -> None:
+    """The path inventories of the current round: the written table first, then the recount.
+
+    The ids are compared with ``K.PATH_TABLE`` directly (exactly ll, lu, ul, uu, in that order),
+    before and apart from the derivation: a derivation that drops a path or renames it must not
+    make the evidence agree with itself.
+    """
+    wanted = [label for label, _ in K.PATH_TABLE]
+    recorded_ids = [row["id"] for row in entry["paths"]]
+    if recorded_ids != wanted:
+        out.append(
+            Violation(
+                "evidence paths",
+                where,
+                ", ".join(recorded_ids) or "none",
+                ", ".join(wanted),
+                "the fixed path ids of the written path table, in order",
+            )
+        )
+    by_module = {module["id"]: module for module in record["modules"]}
+    derived = {row["id"]: row for row in path_rows(record)}
+    for label_id, modules in K.PATH_TABLE:
+        row = next((row for row in entry["paths"] if row["id"] == label_id), None)
+        if row is None:
+            continue
+        listed = [slot["id"] for name in modules for slot in by_module[name]["slots"]]
+        if row["item_ids"] != listed:
+            out.append(
+                Violation(
+                    "evidence paths",
+                    f"{where}/path {label_id}",
+                    "item_ids differ from the fixed module tuple",
+                    f"the ids of {' '.join(modules)} in order",
+                    "compared to the written-out path table, not to the plan walk",
+                )
+            )
+        recount = derived.get(label_id)
+        if recount is None:
+            out.append(
+                Violation(
+                    "evidence paths",
+                    f"{where}/path {label_id}",
+                    "no derived inventory",
+                    "the derivation covers every written path",
+                )
+            )
+            continue
+        for field, value in recount.items():
+            if row[field] != value:
+                out.append(
+                    Violation(
+                        "evidence paths",
+                        f"{where}/path {label_id}",
+                        f"{field} differs",
+                        f"{field} recomputed",
+                    )
+                )
+
+
+def _check_history(
+    rounds: list[dict[str, Any]], record: dict[str, Any], label: str, out: list[Violation]
+) -> None:
+    """Earlier freeze rounds are history: their hashes are not recomputed, their shape is.
+
+    Every earlier round lists each reserved id of this form once (a row's module and number agree
+    with its id) and four path inventories with the written ids, whose items are reserved ids of the
+    modules of that path, unique, counted, and with the pretests that the round's own slot rows
+    mark. None of this uses a current slot hash: a slot hash includes the revision. A round of an
+    earlier revision cannot claim the digest of the current blueprint, which includes the revision
+    too.
+    """
+    reserved = {
+        slot["id"]: module["id"] for module in record["modules"] for slot in module["slots"]
+    }
+    digest = blueprint_hash(record)
+    for number, entry in enumerate(rounds, start=1):
+        where = f"{label} round {number}"
+        if entry["blueprint_hash"] == digest:
+            out.append(
+                Violation(
+                    "evidence hash",
+                    where,
+                    f"{entry['blueprint_hash'][:12]} (the current blueprint)",
+                    "a digest of an earlier revision",
+                    "the digest includes the revision, so two revisions cannot share it",
+                )
+            )
+        names = [row["id"] for row in entry["slots"]]
+        for name in sorted({n for n in names if names.count(n) > 1}):
+            out.append(
+                Violation(
+                    "evidence slots", f"{where}/{name}", "repeated slot rows", "one row per slot"
+                )
+            )
+        for name in sorted(set(names) - set(reserved)):
+            out.append(
+                Violation(
+                    "evidence slots",
+                    f"{where}/{name}",
+                    "row for no reserved id of this form",
+                    "a reserved item id of this form",
+                )
+            )
+        if not names:
+            out.append(
+                Violation(
+                    "evidence slots",
+                    where,
+                    "no slot rows",
+                    f"one row for each of the {len(reserved)} reserved slots",
+                )
+            )
+        for name in sorted(set(reserved) - set(names) if names else ()):
+            out.append(Violation("evidence slots", f"{where}/{name}", "no row", "one row per slot"))
+        for row in entry["slots"]:
+            if row["id"] in reserved and (
+                row["module"] != reserved[row["id"]]
+                or row["id"] != f"{record['form']}-{row['module']}-q{row['number']:02d}"
+            ):
+                out.append(
+                    Violation(
+                        "evidence slots",
+                        f"{where}/{row['id']}",
+                        f"module {row['module']} number {row['number']}",
+                        "a module and number that agree with the id",
+                    )
+                )
+        _history_paths(entry, reserved, where, out)
+
+
+def _history_paths(
+    entry: dict[str, Any], reserved: dict[str, str], where: str, out: list[Violation]
+) -> None:
+    pretest_ids = {row["id"] for row in entry["slots"] if row["pretest"]}
+    wanted = [label for label, _ in K.PATH_TABLE]
+    recorded_ids = [row["id"] for row in entry["paths"]]
+    if recorded_ids != wanted:
+        out.append(
+            Violation(
+                "evidence paths",
+                where,
+                ", ".join(recorded_ids) or "none",
+                ", ".join(wanted),
+                "the fixed path ids of the written path table, in order",
+            )
+        )
+    modules_of = dict(K.PATH_TABLE)
+    for row in entry["paths"]:
+        here = f"{where}/path {row['id']}"
+        ids = row["item_ids"]
+        problems = []
+        if not ids:
+            problems.append("no items")
+        if len(set(ids)) != len(ids):
+            problems.append("an item twice")
+        if any(name not in reserved for name in ids):
+            problems.append("an id that this form does not reserve")
+        elif row["id"] in modules_of and any(
+            reserved[name] not in modules_of[row["id"]] for name in ids
+        ):
+            problems.append("an item of a module this path does not visit")
+        if row["presented"] != len(ids):
+            problems.append(f"presented {row['presented']} for {len(ids)} items")
+        if row["pretests"] != [name for name in ids if name in pretest_ids]:
+            problems.append("pretests that are not the pretest rows of its slots, in order")
+        elif row["scored"] != len(ids) - len(row["pretests"]):
+            problems.append(f"scored {row['scored']}")
+        if problems:
+            out.append(
+                Violation(
+                    "evidence paths",
+                    here,
+                    "; ".join(problems),
+                    "a complete inventory of reserved ids of the path's modules",
+                )
+            )
+
+
 def check_evidence(
     record: dict[str, Any], evidence: Any, label: str | None = None
 ) -> list[Violation]:
@@ -219,6 +414,7 @@ def check_evidence(
         return sort_violations(out)
     _ascending(label, rounds, out)
     _findings(label, rounds, out, record)
+    _check_history(rounds[:-1], record, label, out)
     last = rounds[-1]
     where = f"{label} round {len(rounds)}"
     if last["revision"] != record["blueprint_version"]:
@@ -264,39 +460,7 @@ def check_evidence(
                 )
     if set(expected) == set(recorded) and list(recorded) != list(expected):
         out.append(Violation("evidence slots", where, "rows out of order", "module order"))
-    by_module = {module["id"]: module for module in record["modules"]}
-    for label_id, modules in K.PATH_TABLE:
-        recorded_row = next((row for row in last["paths"] if row["id"] == label_id), None)
-        listed = [slot["id"] for name in modules for slot in by_module[name]["slots"]]
-        if recorded_row is not None and recorded_row["item_ids"] != listed:
-            out.append(
-                Violation(
-                    "evidence paths",
-                    f"{where}/path {label_id}",
-                    "item_ids differ from the fixed module tuple",
-                    f"the ids of {' '.join(modules)} in order",
-                    "compared to the written-out path table, not to the plan walk",
-                )
-            )
-    derived = {row["id"]: row for row in path_rows(record)}
-    recorded_paths = {row["id"]: row for row in last["paths"]}
-    if sorted(derived) != sorted(recorded_paths) or len(last["paths"]) != len(recorded_paths):
-        out.append(
-            Violation(
-                "evidence paths", where, ", ".join(recorded_paths) or "none", ", ".join(derived)
-            )
-        )
-    for name in sorted(set(derived) & set(recorded_paths)):
-        for field, value in derived[name].items():
-            if recorded_paths[name][field] != value:
-                out.append(
-                    Violation(
-                        "evidence paths",
-                        f"{where}/path {name}",
-                        f"{field} differs",
-                        f"{field} recomputed",
-                    )
-                )
+    _check_paths(last, record, where, out)
     if last["content_count"] == 0:
         if last["solve_count"] != 0 or last["screen_status"] != "no-content":
             out.append(
@@ -364,6 +528,16 @@ def check_checks(record: dict[str, Any], checks: Any, label: str | None = None) 
                         f"{digest[:12]} (the current blueprint)",
                     )
                 )
+        elif entry["blueprint_hash"] == digest:
+            out.append(
+                Violation(
+                    "checks join",
+                    where,
+                    f"blueprint_hash {digest[:12]} (the current blueprint)",
+                    "a digest of an earlier revision",
+                    "the digest includes the revision, so two revisions cannot share it",
+                )
+            )
         seen: set[str] = set()
         for row in entry["covered_items"]:
             if row["id"] not in hashes:

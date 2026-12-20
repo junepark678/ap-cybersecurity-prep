@@ -447,15 +447,18 @@ hash of the sorted `items`, each an `id` and `hash`), `pair_count`, `detector_ve
 with `false-positive`; a closing row names the row it supersedes, which is about the same rule and
 items and is open or disputed. Each rule fixes how many distinct ids a row names (two for the
 similarity, option, template, fingerprint and stem rules, in sorted order; two with the source
-first for `key-leak` and `answer-phrase`; one for `internal-clue`; one or two for `manual`). There
-is no blanket waiving and nothing is mirrored into `registry/dupe-waivers.yaml`.
+first for `key-leak` and `answer-phrase`; one for `internal-clue`; one or two for `manual`, two in
+sorted order). There is no blanket waiving and nothing is mirrored into
+`registry/dupe-waivers.yaml`.
 
 The newest round of `blueprint.yaml` and of `checks.yaml` is bound to the manifest's current
 `blueprint_version` and `blueprint_hash` (and, in `checks.yaml`, to the current `slot_hash` of each
 covered row); earlier rounds are history and are not recomputed against a later revision. A finding
 names a reserved item id, a path id or the form id, and one that is `open` or `disputed` stays in
-every later round until a round lists it as `fixed` or `withdrawn` (rules `finding carry` and
-`finding reference`).
+every later round, about the same item and criterion, until a round lists it as `fixed` or
+`withdrawn` (rules `finding carry` and `finding reference`). An earlier round cannot name the
+digest of the current manifest, and an earlier freeze round keeps a complete inventory of the form's
+reserved ids and the four paths.
 
 ## Framework check
 

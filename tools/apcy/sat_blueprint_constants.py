@@ -420,7 +420,7 @@ SCREEN_RULES = (
     "internal-clue",
     "manual",
 )
-# PRACTICE (#367 R8): rules that compare two items symmetrically: exactly two distinct ids, sorted.
+# PRACTICE (#367 R6): rules that compare two items symmetrically: exactly two distinct ids, sorted.
 SCREEN_PAIR_RULES = (
     "prompt-similarity",
     "stimulus-similarity",
@@ -429,12 +429,13 @@ SCREEN_PAIR_RULES = (
     "fingerprint-match",
     "stem-identical",
 )
-# PRACTICE (#367 R8): rules that read one item against another: exactly two distinct ids, the
+# PRACTICE (#367 R6): rules that read one item against another: exactly two distinct ids, the
 # source of the clue first, so the order is meaningful and is not sorted.
 SCREEN_DIRECTIONAL_RULES = ("key-leak", "answer-phrase")
-# PRACTICE (#367 R8): rules about one item alone: exactly one id.
+# PRACTICE (#367 R6): rules about one item alone: exactly one id.
 SCREEN_SINGLE_RULES = ("internal-clue",)
-# PRACTICE (#367 R8): a manual concern names one item, or two distinct items in any order.
+# PRACTICE (#367 R6): a manual concern names one item, or two distinct items in sorted order (the
+# validator rejects a descending pair, as for the symmetric rules).
 SCREEN_MANUAL_RULES = ("manual",)
 # PRACTICE (#367 R6): the review stages of a form record.
 EVIDENCE_SCREEN_STATUS = ("no-content", "clear", "open")

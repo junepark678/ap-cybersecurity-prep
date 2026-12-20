@@ -627,6 +627,165 @@ def later_of(record: dict) -> dict:
     return F.revised(record)
 
 
+LEDGERS = ("evidence", "checks")
+
+
+def history(ledger: str) -> tuple[dict, dict, dict]:
+    """(the record, the later blueprint, the two-round ledger with F-1 open in both rounds)."""
+    record = B.build_form(1)
+    if ledger == "evidence":
+        later, data = F.synthetic_evidence_history(record)
+        return record, later, data
+    later, data = F.synthetic_checks_history(record)
+    return record, later, data
+
+
+def check_ledger(ledger: str, later: dict, data: dict) -> list:
+    return (E.check_evidence if ledger == "evidence" else E.check_checks)(later, data)
+
+
+@pytest.mark.parametrize("ledger", LEDGERS)
+def test_a_finding_keeps_its_item_and_criterion_until_it_is_closed(ledger: str) -> None:
+    """R18: an open F-1 against one item, then a fixed F-1 against another, used to pass both
+    validators, and the original concern vanished unresolved."""
+    _, later, data = history(ledger)
+    assert check_ledger(ledger, later, data) == []
+    entry = data["rounds"][1]["findings"][0]
+    entry.update(item="sat-1-r1-q02", status="fixed")
+    found = check_ledger(ledger, later, data)
+    assert [(v.rule, v.where) for v in found] == [("finding carry", f"sat-1/{ledger} round 2/F-1")]
+    assert "item sat-1-r1-q02 after sat-1-r1-q01" in found[0].measured
+    # The same id, still open, but about another item or criterion, is not a carry either.
+    entry.update(status="open")
+    assert rules_of(check_ledger(ledger, later, data)) == {"finding carry"}
+    entry.update(item="sat-1-r1-q01", criterion="2" if ledger == "checks" else "3")
+    entry.update(status="fixed")
+    found = check_ledger(ledger, later, data)
+    assert [(v.rule, v.where) for v in found] == [("finding carry", f"sat-1/{ledger} round 2/F-1")]
+    assert "criterion" in found[0].measured
+    # A closure about the same item and criterion is valid, and so is a new id for the new concern.
+    entry.update(criterion="plan" if ledger == "evidence" else "1")
+    assert check_ledger(ledger, later, data) == []
+    data["rounds"][1]["findings"].append(dict(entry, id="F-2", item="sat-1-r1-q02", status="open"))
+    assert check_ledger(ledger, later, data) == []
+
+
+def test_the_freeze_compares_path_ids_with_the_written_table_not_the_derivation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """R15: a derivation that omits ``uu`` or names it ``zz`` used to validate generated evidence,
+    because the absent row was skipped and the rest agreed with the same derivation."""
+    record = B.build_form(1)
+    original = E.derive_paths
+    for name, substitute in (
+        ("omitted", lambda plan: original(plan)[:3]),
+        ("renamed", lambda plan: [*original(plan)[:3], ("zz", original(plan)[3][1])]),
+    ):
+        monkeypatch.setattr(E, "derive_paths", substitute)
+        evidence = freeze(record)
+        assert [row["id"] for row in evidence["rounds"][0]["paths"]] != list(K.PATH_IDS), name
+        found = E.check_evidence(record, evidence)
+        assert [(v.rule, v.where) for v in found] == [
+            ("evidence paths", "sat-1/evidence round 1")
+        ], name
+    monkeypatch.undo()
+    assert E.check_evidence(record, freeze(record)) == []
+
+
+def test_a_historical_checks_round_cannot_claim_the_current_blueprint_digest() -> None:
+    """R16: the digest includes the revision, so an earlier revision cannot share it; a round that
+    names it is not history, and used to carry an arbitrary slot hash."""
+    record, later, checks = history("checks")
+    assert E.check_checks(later, checks) == []
+    old = checks["rounds"][0]
+    assert old["blueprint_hash"] == E.blueprint_hash(record) != E.blueprint_hash(later)
+    old["blueprint_hash"] = E.blueprint_hash(later)
+    old["covered_items"][0]["slot_hash"] = F.HEX
+    found = E.check_checks(later, checks)
+    assert [(v.rule, v.where) for v in found] == [("checks join", "sat-1/checks round 1")]
+    assert "earlier revision" in found[0].limit
+    # A genuinely historical digest, with a hash that no revision recomputes, stays valid.
+    old["blueprint_hash"] = F.HEX
+    assert E.check_checks(later, checks) == []
+
+
+def test_historical_freeze_rounds_keep_a_valid_inventory_of_this_forms_ids() -> None:
+    """R17: history is not recomputed against the current slot hashes, but it is not free text: a
+    foreign or repeated slot id, empty slots or paths and a path of foreign items are rejected."""
+    record, later, evidence = history("evidence")
+    first = evidence["rounds"][0]
+    assert E.check_evidence(later, evidence) == []
+    assert first["slots"][0]["slot_hash"] != E.slot_rows(later)[0]["slot_hash"]
+
+    def mutated(edit) -> list:
+        copied = copy.deepcopy(evidence)
+        edit(copied["rounds"][0])
+        return E.check_evidence(later, copied)
+
+    def foreign(round_: dict) -> None:
+        round_["slots"][0]["id"] = "sat-2-r1-q01"
+
+    def repeated(round_: dict) -> None:
+        round_["slots"][1] = dict(round_["slots"][0])
+
+    def renumbered(round_: dict) -> None:
+        round_["slots"][0]["number"] = 9
+
+    def empty_slots(round_: dict) -> None:
+        round_["slots"] = []
+
+    def empty_paths(round_: dict) -> None:
+        round_["paths"] = []
+
+    def reordered(round_: dict) -> None:
+        round_["paths"].reverse()
+
+    def path_foreign(round_: dict) -> None:
+        round_["paths"][0]["item_ids"][0] = "sat-2-r1-q01"
+
+    def path_other_module(round_: dict) -> None:
+        round_["paths"][0]["item_ids"][0] = "sat-1-m2-upper-q01"
+
+    def path_repeat(round_: dict) -> None:
+        round_["paths"][1]["item_ids"][1] = round_["paths"][1]["item_ids"][0]
+
+    def path_count(round_: dict) -> None:
+        round_["paths"][2]["scored"] += 1
+
+    def path_empty(round_: dict) -> None:
+        round_["paths"][3].update(item_ids=[], presented=0, scored=0, pretests=[])
+
+    def path_stray_pretest(round_: dict) -> None:
+        round_["paths"][0]["pretests"][0] = "sat-1-m1-q01"
+
+    def current_digest(round_: dict) -> None:
+        round_["blueprint_hash"] = E.blueprint_hash(later)
+
+    for edit in (
+        foreign,
+        repeated,
+        renumbered,
+        empty_slots,
+        empty_paths,
+        reordered,
+        path_foreign,
+        path_other_module,
+        path_repeat,
+        path_count,
+        path_empty,
+        path_stray_pretest,
+        current_digest,
+    ):
+        found = mutated(edit)
+        assert found, edit.__name__
+        assert {v.rule for v in found} <= {"evidence slots", "evidence paths", "evidence hash"}
+        assert all("round 1" in v.where for v in found), edit.__name__
+    # A genuine earlier freeze with different hashes, and the same ids, is still history.
+    evidence["rounds"][0]["slots"][0]["slot_hash"] = F.HEX
+    assert E.check_evidence(later, evidence) == []
+    assert record["form"] == "sat-1"
+
+
 def test_a_finding_must_name_a_reservation_a_path_or_the_form() -> None:
     record = B.build_form(1)
     evidence = freeze(record)

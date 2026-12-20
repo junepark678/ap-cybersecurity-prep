@@ -88,6 +88,7 @@ P = tuple[str, str]  # (rule, where)
 
 # The slot hash of q01 in the earlier revision, which the history bases' current round must not use.
 EARLIER_SLOT_HASH = E.slot_rows(FORM)[0]["slot_hash"]
+LATER_BLUEPRINT_HASH = E.blueprint_hash(F.revised(FORM))
 
 # name -> (description, edits, primary expectations)
 BLUEPRINT_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
@@ -513,6 +514,16 @@ EVIDENCE_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
         [replace("/rounds/0/paths/2/presented", 97)],
         [("evidence paths", "sat-1/evidence round 1/path ul")],
     ),
+    "evidence-path-row-missing": (
+        "The round lists three path inventories; uu has none.",
+        [remove("/rounds/0/paths/3")],
+        [("evidence paths", "sat-1/evidence round 1")],
+    ),
+    "evidence-path-renamed": (
+        "The fourth path inventory is called zz, not uu.",
+        [replace("/rounds/0/paths/3/id", "zz")],
+        [("evidence paths", "sat-1/evidence round 1")],
+    ),
     "evidence-solves-without-items": (
         "Solves are recorded for a form with no authored item.",
         [replace("/rounds/0/solve_count", 3)],
@@ -564,12 +575,83 @@ HISTORY_EVIDENCE_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
         [replace("/rounds/0/findings/0/status", "fixed")],
         [("finding carry", "sat-1/evidence round 2/F-1")],
     ),
+    "evidence-finding-closed-on-another-item": (
+        "F-1 is open against sat-1-r1-q01, then fixed against sat-1-r1-q02.",
+        [
+            replace("/rounds/1/findings/0/item", "sat-1-r1-q02"),
+            replace("/rounds/1/findings/0/status", "fixed"),
+        ],
+        [("finding carry", "sat-1/evidence round 2/F-1")],
+    ),
+    "evidence-finding-carried-on-another-item": (
+        "F-1 is open against sat-1-r1-q01, then carried against sat-1-r1-q02.",
+        [replace("/rounds/1/findings/0/item", "sat-1-r1-q02")],
+        [("finding carry", "sat-1/evidence round 2/F-1")],
+    ),
+    "evidence-finding-closed-on-another-criterion": (
+        "F-1 is open under criterion plan, then fixed under criterion 3.",
+        [
+            replace("/rounds/1/findings/0/criterion", "3"),
+            replace("/rounds/1/findings/0/status", "fixed"),
+        ],
+        [("finding carry", "sat-1/evidence round 2/F-1")],
+    ),
+    "evidence-history-foreign-slot-id": (
+        "An earlier round lists a slot id of another form.",
+        [replace("/rounds/0/slots/0/id", "sat-2-r1-q01")],
+        [("evidence slots", "sat-1/evidence round 1/sat-2-r1-q01")],
+    ),
+    "evidence-history-empty-slots": (
+        "An earlier round lists no slot.",
+        [replace("/rounds/0/slots", [])],
+        [("evidence slots", "sat-1/evidence round 1")],
+    ),
+    "evidence-history-empty-paths": (
+        "An earlier round lists no path inventory.",
+        [replace("/rounds/0/paths", [])],
+        [("evidence paths", "sat-1/evidence round 1")],
+    ),
+    "evidence-history-path-foreign-item": (
+        "An earlier round's path ll names an item of another form.",
+        [replace("/rounds/0/paths/0/item_ids/0", "sat-2-r1-q01")],
+        [("evidence paths", "sat-1/evidence round 1/path ll")],
+    ),
+    "evidence-history-claims-current-digest": (
+        "An earlier round claims the digest of the current blueprint.",
+        [replace("/rounds/0/blueprint_hash", LATER_BLUEPRINT_HASH)],
+        [("evidence hash", "sat-1/evidence round 1")],
+    ),
 }
 HISTORY_CHECKS_CASES: dict[str, tuple[str, list[dict[str, Any]], list[P]]] = {
     "checks-dropped-open-finding": (
         "Round 2 no longer lists F-1, which round 1 left open.",
         [remove("/rounds/1/findings/0")],
         [("finding carry", "sat-1/checks round 2/F-1")],
+    ),
+    "checks-finding-closed-on-another-item": (
+        "F-1 is open against sat-1-r1-q01, then fixed against sat-1-r1-q02.",
+        [
+            replace("/rounds/1/findings/0/item", "sat-1-r1-q02"),
+            replace("/rounds/1/findings/0/status", "fixed"),
+        ],
+        [("finding carry", "sat-1/checks round 2/F-1")],
+    ),
+    "checks-finding-closed-on-another-criterion": (
+        "F-1 is open under criterion 1, then fixed under criterion 2.",
+        [
+            replace("/rounds/1/findings/0/criterion", "2"),
+            replace("/rounds/1/findings/0/status", "fixed"),
+        ],
+        [("finding carry", "sat-1/checks round 2/F-1")],
+    ),
+    "checks-history-claims-current-digest": (
+        "An earlier round names the digest of the current blueprint and carries an arbitrary "
+        "slot hash.",
+        [
+            replace("/rounds/0/blueprint_hash", LATER_BLUEPRINT_HASH),
+            replace("/rounds/0/covered_items/0/slot_hash", HEX),
+        ],
+        [("checks join", "sat-1/checks round 1")],
     ),
     "checks-history-stale-current-round": (
         "The current round carries the slot hash of the earlier revision.",

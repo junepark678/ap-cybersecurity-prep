@@ -1,0 +1,9 @@
+base: sat-1
+target: checks
+history: true
+description: "An earlier round names the digest of the current blueprint and carries an arbitrary slot hash."
+edits:
+  - {op: replace, path: "/rounds/0/blueprint_hash", value: "45c53567e7c8261cf619b7b29fe797b3b6dc0d7beaf103387315bc9b4a86f0db"}
+  - {op: replace, path: "/rounds/0/covered_items/0/slot_hash", value: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}
+expect:
+  - {rule: "checks join", where: "sat-1/checks round 1"}
