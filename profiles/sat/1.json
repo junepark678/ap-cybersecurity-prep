@@ -1,0 +1,39 @@
+{
+  "id": "sat/1",
+  "option_count": 4,
+  "max_form_items": 200,
+  "subjects": [
+    "reading-writing",
+    "math"
+  ],
+  "scoring": "raw-tallies",
+  "policies": {
+    "review": [
+      "module"
+    ],
+    "calculator": [
+      "off",
+      "graphing"
+    ],
+    "onEnter": [
+      "keep",
+      "clear"
+    ],
+    "reference": [
+      false,
+      true
+    ]
+  },
+  "route_rules": {
+    "r1": {
+      "kind": "min-correct",
+      "v": 1,
+      "threshold": 15
+    },
+    "m1": {
+      "kind": "min-correct",
+      "v": 1,
+      "threshold": 12
+    }
+  }
+}

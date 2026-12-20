@@ -162,10 +162,10 @@ function sameMembers(record: object, expected: Iterable<string>): boolean {
   return keys.length === names.size && keys.every(key => names.has(key));
 }
 
-function validKey(item: Item, key: string, optionCount: number): boolean {
-  return item.kind === 'choice'
-    ? key.length === 1 && key >= 'A' && key.charCodeAt(0) < 65 + optionCount
-    : /[^ \t\n\r\f\v]/.test(key);
+function validKey(item: Item, key: string | string[], optionCount: number): boolean {
+  if (item.kind === 'choice')
+    return typeof key === 'string' && key.length === 1 && key >= 'A' && key.charCodeAt(0) < 65 + optionCount;
+  return (typeof key === 'string' ? [key] : key).every(form => /[^ \t\n\r\f\v]/.test(form));
 }
 
 export class VersionedDataError extends Error {
@@ -229,6 +229,10 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
       const expectedProfile = knownProfile(plan.profile);
       if (!expectedProfile || canonical(profile) !== canonical(expectedProfile))
         throw new VersionedDataError('profile.invalid', 'profile');
+      if (profile.route_rules) {
+        const rules = Object.fromEntries(plan.slots.flatMap(slot => slot.type === 'route' ? [[slot.source, slot.rule]] : []));
+        if (canonical(rules) !== canonical(profile.route_rules)) throw new VersionedDataError('route.profile', 'slots');
+      }
       const [problem] = checkPlanSemantics(plan, profile);
       if (problem) throw new VersionedDataError(problem.code, problem.path);
       const modules = new Map(plan.modules.map(module => [module.id, module]));

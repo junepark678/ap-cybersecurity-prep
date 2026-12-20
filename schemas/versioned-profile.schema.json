@@ -39,6 +39,10 @@
         "weighted-rubric"
       ]
     },
+    "route_rules": {
+      "type": "object",
+      "additionalProperties": { "$ref": "versioned-plan.schema.json#/$defs/rule" }
+    },
     "policies": {
       "type": "object",
       "required": [

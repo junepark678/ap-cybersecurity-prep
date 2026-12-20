@@ -234,8 +234,17 @@ def _module_answers(source: Path, module: dict, profile: dict) -> dict:
         if _scorable(item):
             if (
                 key is None
-                or not key.strip(" \t\n\r\f\v")
-                or (item["kind"] == "choice" and (len(key) != 1 or key not in choice_keys))
+                or (
+                    item["kind"] == "choice"
+                    and (not isinstance(key, str) or len(key) != 1 or key not in choice_keys)
+                )
+                or (
+                    item["kind"] == "numeric"
+                    and any(
+                        not form.strip(" \t\n\r\f\v")
+                        for form in ([key] if isinstance(key, str) else key)
+                    )
+                )
             ):
                 raise ValueError(f"keys.mismatch keys.{mid}.{iid}: missing or invalid key")
         elif key is not None:
@@ -252,6 +261,11 @@ def _package(source: Path) -> tuple[dict, dict]:
     except (LoadError, ValueError) as error:
         raise ValueError(f"profile.invalid profile: {error}") from error
     _require_valid(_validate_semantics(plan, profile))
+    rules = profile.get("route_rules")
+    if rules is not None:
+        routes = {slot["source"]: slot["rule"] for slot in plan["slots"] if slot["type"] == "route"}
+        if routes != rules:
+            raise ValueError("route.profile: plan routes must match profile rules")
     module_ids = {module["id"] for module in plan["modules"]}
     for path in sorted((source / "keys").glob("*.json")):
         if path.stem not in module_ids:

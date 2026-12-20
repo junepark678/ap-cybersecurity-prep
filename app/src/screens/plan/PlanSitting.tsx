@@ -173,6 +173,7 @@ export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
     {!owns ? null : left ? <button type="button" onClick={() => send({ type: 'reopen' })}>{t('planResume', { title: session.title })}</button> : <>
       {!state.error && <>
         {phase.kind === 'intro' && policy && <>
+          {Object.prototype.hasOwnProperty.call(state.routes, state.visited[state.visited.length - 2]) && <p>{text.planLocalRouting}</p>}
           <p>{policy.minutes === null ? text.introUntimed : t('introTime', { time: formatClock(policy.minutes * 60) })}</p>
           {policy.directions.map(direction => <p key={direction}>{direction}</p>)}
           <button type="button" disabled={state.saveFailed} onClick={() => send({ type: 'begin' })}>{text.introStart}</button>

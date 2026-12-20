@@ -652,7 +652,11 @@ Typed and paper rubrics may carry scoring criteria and rationales.
 It emits `plan.js`, `questions/<module>.js`, `answers/<module>.js`, and
 `route-keys/<source>.js` as classic scripts registered under `APCY_DATA`. The manifest's `plan` carries
 module and item metadata. Questions carry the full prompts, answers carry the answer records,
-and `route-keys` carry the source's scored keys and rule.
+and `route-keys` carry the source's scored keys and rule. The SAT profile's `route_rules`
+maps each first-module ID to its local practice rule. The compiler and loader require the
+resolved routes to match those rules. A numeric `key` can be a list of accepted response
+strings. Routing v1 compares the trimmed response against listed forms. #372 replaces it
+with the shared response grader.
 
 The semantic `plan_hash` is SHA-256 over the existing canonical JSON representation of the plan
 metadata, resolved profile, and all asset payloads. The manifest carries per-asset digests in `asset_hashes` and a
@@ -668,7 +672,9 @@ and `manifestHash`. Use the tuple identity for `id`, an app-relative directory u
 opens plans with their own start and resume controls. Each sitting has a v2 snapshot
 under `apcy:v2:attempt:<id>` with its exact tuple identity and plan hash. A pending route's
 lock and responses are saved in that snapshot before the route keys load. The decision is
-saved there before opening branch questions. Claims and saves share a cross-window lock,
+saved there before opening branch questions. A pending route can finish from its immutable
+source responses after reload. A saved decision is reused without evaluation. The SAT decision
+contains only the branch, versioned rule, and correct and scorable counts. Claims and saves share a cross-window lock,
 using IndexedDB transactions on browsers without Web Locks. The saved record carries
 its creation order for Resume numbering. During unload, the current owner can also
 save its clock high-water mark under `apcy:v2:clock:<id>:<owner>` so the next claim can

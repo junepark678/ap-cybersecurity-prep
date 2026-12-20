@@ -81,6 +81,7 @@ export const text = {
   planUnmarked: 'Not marked for review',
   planResponse: 'Response',
   planPaper: 'I completed this question on paper',
+  planLocalRouting: 'A local practice rule selected this module using your responses in the previous module of this section.',
   planPreparing: 'Preparing the next part…',
   planTakenOver: 'This attempt was resumed in another window. You can export the work held in this window or leave the attempt.',
   planResponseLimit: 'Up to {limit} characters.',

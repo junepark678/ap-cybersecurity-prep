@@ -209,3 +209,34 @@ def test_failed_swap_restores_existing_package(
     with pytest.raises(OSError, match="injected swap failure"):
         compile_plan(PAPER, output)
     assert files(output) == original
+
+
+@pytest.mark.parametrize("source,scorable", [("r1", 25), ("m1", 20)])
+@pytest.mark.parametrize(
+    "edge,valid", [("zero", False), ("above", False), ("one", True), ("all", True)]
+)
+def test_sat_threshold_range(source: str, scorable: int, edge: str, valid: bool) -> None:
+    plan = json.loads((ROOT / "exams/fixtures/fx-sat-routing/plan.json").read_text())
+    route = next(slot for slot in plan["slots"] if slot.get("source") == source)
+    route["rule"]["threshold"] = {"zero": 0, "above": scorable + 1, "one": 1, "all": scorable}[edge]
+    assert (validate_plan(plan) == []) is valid
+
+
+def test_sat_compiler_pins_profile_rules_and_listed_forms(tmp_path: Path) -> None:
+    source = ROOT / "exams/fixtures/fx-sat-routing"
+    output = tmp_path / "compiled"
+    compile_plan(source, output)
+    manifest = read_script(output / "plan.js")["payload"]
+    for mid, threshold, scorable in [("r1", 15, 25), ("m1", 12, 20)]:
+        route = read_script(output / f"route-keys/{mid}.js")["payload"]
+        assert route["rule"] == manifest["profile"]["route_rules"][mid]
+        assert route["rule"]["threshold"] == threshold
+        assert len(route["keys"]) == scorable
+    assert route["keys"]["fx-sat-routing-m1-q01"] == ["0.5", ".5", "1/2"]
+    shutil.copytree(source, tmp_path / "wrong-rule")
+    plan_file = tmp_path / "wrong-rule/plan.json"
+    plan = json.loads(plan_file.read_text())
+    plan["slots"][1]["rule"]["threshold"] = 14
+    write_json(plan_file, plan)
+    with pytest.raises(ValueError, match="route.profile"):
+        compile_plan(plan_file.parent, tmp_path / "rejected")

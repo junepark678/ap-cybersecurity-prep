@@ -6,7 +6,7 @@ export type Module = Plan['modules'][number];
 export type Slot<M extends string = string> = { type: 'module'; module: M } |
   Extract<Plan['slots'][number], { type: 'break' | 'route' }>;
 export type Route = Extract<Slot, { type: 'route' }>;
-export type RouteDecision = { branch: 'lower' | 'upper'; rule: Route['rule'] };
+export type RouteDecision = { branch: 'lower' | 'upper'; rule: Route['rule']; counts?: { correct: number; scorable: number } };
 
 export type Part<M extends string = string> = { kind: 'module'; module: M } |
   { kind: 'break'; minutes: number } | { kind: 'routePending'; route: Route } | { kind: 'finished' };
@@ -15,6 +15,13 @@ export function sameRule(rule: unknown, expected: Route['rule']): boolean {
   if (!rule || typeof rule !== 'object') return false;
   const { kind, v, threshold } = rule as Partial<Route['rule']>;
   return kind === expected.kind && v === expected.v && threshold === expected.threshold;
+}
+
+/** Routing v1 compares against listed forms. #372 replaces it with the shared response grader. */
+export function routeKeyMatches(kind: string, key: string | string[], response?: string): boolean {
+  if (kind === 'choice') return typeof key === 'string' && response === key;
+  const trimmed = response?.trim();
+  return !!trimmed && (Array.isArray(key) ? key.includes(trimmed) : key.trim() === trimmed);
 }
 
 export function partAt(slots: readonly Slot[], index: number, decision?: unknown): Part {

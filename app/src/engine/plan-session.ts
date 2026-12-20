@@ -1,5 +1,5 @@
 import type { ResponseDoc } from '../contracts/session';
-import { modulePolicy, partAt, sameRule, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
+import { modulePolicy, partAt, routeKeyMatches, sameRule, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
 import { minute, remainingMs, seconds } from './time';
 import { fields, freeze, isBoundedPlanJson, maxPlanStringLength, record, validClock, validResponse } from './validation';
 
@@ -111,8 +111,8 @@ export async function recoverPlanRoute(exam: OpenVersionedExam, checkpoint: Rout
   if (identity.examHash !== plan_hash || route?.type !== 'route') throw new Error('Invalid route identity');
 
   const existing = checkpoint.read(identity);
-  if (fields(existing, 'branch', 'rule') && partAt(plan.slots, index, existing).kind === 'module')
-    return { branch: (existing as RouteDecision).branch, rule: route.rule };
+  if ((fields(existing, 'branch', 'rule') || fields(existing, 'branch', 'rule', 'counts')) &&
+      partAt(plan.slots, index, existing).kind === 'module') return existing as RouteDecision;
 
   const source = plan.modules.find(module => module.id === route.source)!;
   const responses = pendingResponses(existing, source);
@@ -121,15 +121,20 @@ export async function recoverPlanRoute(exam: OpenVersionedExam, checkpoint: Rout
   {
     const { rule, keys } = await exam.routeKeys(route.source);
     if (!sameRule(rule, route.rule) || Object.keys(keys).length !== scorable.length ||
-        scorable.some(item => !Object.prototype.hasOwnProperty.call(keys, item.id) || typeof keys[item.id] !== 'string' || !keys[item.id].trim()))
+        scorable.some(item => {
+          const key = keys[item.id];
+          if (!Object.prototype.hasOwnProperty.call(keys, item.id)) return true;
+          if (typeof key === 'string') return !key.trim();
+          return item.kind !== 'numeric' || !Array.isArray(key) || key.length === 0 ||
+            key.some(form => typeof form !== 'string' || !form.trim());
+        }))
       throw new Error('Invalid route keys');
     for (const item of scorable) {
-      // Numeric keys use exact text after trimming outer whitespace. Input remains verbatim.
-      const response = responses[item.id]?.trim();
-      if (response && response === keys[item.id].trim()) correct++;
+      if (routeKeyMatches(item.kind, keys[item.id], responses[item.id])) correct++;
     }
   }
   const decision: RouteDecision = { branch: correct >= route.rule.threshold ? 'upper' : 'lower', rule: route.rule };
+  if (plan.profile === 'sat/1') decision.counts = { correct, scorable: scorable.length };
   await checkpoint.write(identity, existing, decision);
   return decision;
 }
