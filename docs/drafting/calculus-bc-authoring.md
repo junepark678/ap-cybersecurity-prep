@@ -23,12 +23,14 @@ Python here is development tooling only; nothing in this chapter ships in the ap
 | `tools/apcy/bc_calc_expr.py` | the ADR 0004 expression checker used by figures and calculator paths |
 | `tests/bc_machine_lib.py`, `tests/bc_machine_bc1.py` | the key recomputation (stdlib numerics, per-item checks) |
 | `reviews/calculus-bc/<form>/checks.yaml` | the ledger row of each drafted item (author side) |
+| `registry/scenarios.yaml` | the registered settings, objects and people of the applied questions, under the namespace `bc-1` to `bc-5` of the form |
 | `tools/apcy/dupes/normalize.py` | the mathematics normaliser of `apcy dupes` |
 
 Commands (all offline, from the repository root):
 
 ```
 uv run apcy blueprint bc items check bc-1            # every item rule, plus conform and keys on the projection
+                                                      # (--registry FILE reads another scenario registry)
 uv run apcy blueprint bc items figures bc-1 [--write]  # check (or re-render) every figure
 uv run apcy blueprint bc items projection bc-1        # the bc-projection that conform and keys read
 uv run apcy blueprint bc items hashes bc-1            # item id -> hash, for `bc ledger --hashes`
@@ -46,13 +48,19 @@ closed schema `schemas/bc-item.schema.json`. It holds, in this order:
 | `slot` | an echo of the slot: number, module, unit, strand, skill group, representation, figure, family, context, calculator (`class`, `ops`, `features`), answer form, check, difficulty, seconds, option order, planned key and fingerprint. Every value is compared with the frozen blueprint, so the record cannot drift from the plan. |
 | `stem` | blocks: `paragraph`, `math-inline`, `math-display`, `table`, and one `figure` marker where the figure sits. |
 | `figure` | `spec`, `svg`, `alt` (what the figure is, never the answer) and `long_description` (what a solver needs to read it, row by row for a slope field). Only on a slot whose plan has a figure. |
-| `options` | `A` to `D`, one string each. A numeric option is a plain string (`"75.723"`, `"-3"`), never wrapped in math, so `natural-numeric` order and the three-decimal grid can be checked. |
+| `options` | `A` to `D`, one string each. A numeric option (an exact number or a three-decimal answer) is written in math, `\(75.723\)` or `\(-3\)`, with one pair of delimiters and nothing else in it; the projection that `bc conform` and `bc keys` read takes the delimiters off (and turns U+2212 into `-`), so `natural-numeric` order and the three-decimal grid are checked on the plain number. |
 | `key` | the letter; must equal the slot's `planned_key`. |
 | `solution` | the worked solution, in blocks. |
 | `methods` | every in-scope student method, each a `name` and a `summary`. Two are listed wherever the course teaches two. |
 | `distractors` | one entry for each wrong option: `option`, `error` (a kebab-case name of the one error) and `note` (how a student makes it). The three error names differ. |
 | `calculator_path` | on a calculator-active slot only: the ordered operations a student types, each with its exact ADR 0004 expression strings, `from`, `to`, `interval` and what the step `reads`. Its operations must equal the slot's `ops`. |
-| `scenario` | on an `applied` slot only: `setting` and `objects`; no setting or object is used by two questions (rule BC-A18). |
+| `scenario` | on an `applied` slot only: `setting`, `objects` and, if a person is named, `people`; each is registered in `registry/scenarios.yaml` under the namespace of the form (see below) and used by one question only (rule BC-A18). |
+| `skeleton` | one sentence naming the structure of the solution with every constant removed (see below). |
+| `params` | the numeric inputs of the stem and the figure, by name (see below). |
+
+A number outside a formula is never written with an ASCII hyphen as its minus: a negative table cell is
+`\(-3\)` (or U+2212), and `bc items check` fails `item minus` on a bare `-3` (a hyphen is not a minus
+sign and a screen reader says "dash").
 
 Formulas are written as `\( ... \)` (inline) or `\[ ... \]` (display), the notation of ADR 0005
 (offline math notation, on branch `origin/me0-6-offline-math` until #436 lands). `bc items check` runs
@@ -65,7 +73,56 @@ options have three places, differ by at least 0.01 and 0.5% of the key; a statem
 equation key is not the one option that stands out by length; every distractor names one error;
 a figure slot has its figure, a slot without one has none, and a figure is never shared between items;
 a calculator-active slot has its path, a calculator-free slot has none; and the projection of the
-records passes `bc conform` and `bc keys`.
+records passes `bc conform` and `bc keys`. It adds four rules from the #355 council:
+
+* **`option relation`.** No option is the sum, difference, half or double of another option or of two
+  others, within the precision the options are written to (half a unit of the last written place for a
+  half or a double, a whole unit for a sum or a difference; an integer set is compared exactly). Such
+  a set lets a solver find the key from the arithmetic of the options alone (the first draft of
+  b-q11 had D - A = C and B = C / 2). Replace the option with a named error that is not so related.
+* **`item params`**, **`item skeleton`** and **`item registry`**: the three conventions below.
+
+### Solution skeletons
+
+Each item states its `skeleton`: one sentence, with no digit, that names the structure of the solution
+and removes every constant ("Apply the Ratio Test to a power series with a general term in a linear
+function of x, solve for the open interval, and test each endpoint separately"). `bc items check` fails
+`item skeleton` when two items of the batch share one (it reads the other forms' items too, so the
+same solution is not drafted twice with new numbers) or when a skeleton contains a digit. It is
+candidate A's convention for the cross-item screen of the protocol: a reviewer who reads the
+skeletons in a row sees at once which two questions are one question.
+
+### Params: the numbers the machine check reads (decision D3, #336)
+
+`params` is a map from a name (`coefficient`, `zero_a`) to an integer or a decimal string (`"1.5"`;
+the repository's YAML reader has no floats). It holds every number that the stem and the figure
+write, and the machine check of the item reads its inputs from it, not from a constant of the script.
+
+* **Written form.** A number is written in decimal, without a plus sign or trailing zeros. A negative
+  number is matched by its absolute value (`-3`, `\(-3\)` and U+2212 3 all read `3`), so the author
+  keeps `-3` or `3` as the param.
+* **The validator** (`bc items check`, rule `item params`) takes every number written in the stem
+  (paragraphs, math blocks, table cells) and in the figure's expressions (curve, field and polar
+  `expr`, the polar interval, the axis of revolution), and requires each to be the absolute value of a
+  param; and it requires every param to be written in the stem or the figure. A coefficient changed in
+  the stem, in the figure or in the params alone is therefore a violation, before any recomputation.
+* **The machine check** (`tests/bc_machine_bc1.py`) calls the same validator, rebuilds the formula
+  of the stem (or the figure's expression, or the calculator-path strings) from the params, requires
+  that exact text in the record, and computes the answer from the params. A change of the stem and the
+  params together that moves the answer fails against the options. The mutation tests are in
+  `tests/test_bc_machine_bc1.py`: q18's `2x + 1` becomes `8x + 1` in the stem only, in the param
+  only, and in both, and each fails the check itself, not only the hash pin.
+* Not covered: a number that the stem states in words ("twice"), and a number the solution derives.
+
+### Applied settings: the scenario registry (decision D2, #336)
+
+`registry/scenarios.yaml` has the namespaces `bc-1` to `bc-5` beside the exam, study and fixture
+ones; each holds `settings`, `objects` and `people` (and no other category). `apcy registry check`
+refuses a setting, object or person that two namespaces share, so no form repeats another's, and
+`bc items check` requires an item's `scenario` to be registered under its own form. The `scenario`
+field of the record is a pointer into the registry, kept for the item-level uniqueness rule. Register
+the setting, its objects and any person before the item is written. `bc-1` holds `film set lighting
+rig` and its five objects, for q23.
 
 **Reason.** The v2 plan JSON (`schemas/versioned-*.json`) is what the app loads, and it has no place
 for methods, distractor errors, figure specs, a calculator path or the slot echo. A source record that
@@ -76,9 +133,9 @@ trusted.
 **Rejected.** (a) Authoring straight in the v2 `plan.json`: it cannot hold the author-side evidence,
 and an edit there leaves no record of the error each distractor stands for. (b) One bank file per
 form: a 48-question file is one merge conflict and one reviewer, where one file per slot is a
-reviewable diff that matches the ledger's per-item rows. (c) Registering applied settings in
-`registry/scenarios.yaml`: its schema is closed to the exam-1..5, study and fixture namespaces, so the
-settings are recorded on the item and checked for uniqueness there (an open point, below).
+reviewable diff that matches the ledger's per-item rows. (c) Recording applied settings on the item only: the first draft did so while the registry schema
+was closed to the BC namespaces; decision D2 of #336 opened it, and the registry is now the one place
+where "no setting, object or person is shared between forms" can be checked.
 
 ## Decision 2: figures
 
@@ -120,6 +177,9 @@ verifies the input, not the drawing.
 `tests/test_bc_machine_bc1.py` runs it and requires the result to equal the committed ledger row. The
 script does not read the planned key as an input to the answer: it computes the answer from the
 mathematics, then compares it with the option the item keys. Per slot `check`:
+
+Every check first takes its inputs from the record's `params` (Decision 1) and rebuilds the formula of
+the stem or the figure from them; it never holds the numbers of the item itself.
 
 * `exact`: exact rational arithmetic (`fractions.Fraction`) against an independent second method
   (a scan of the antiderivative, a numeric derivative, partial sums and the root test).
@@ -169,20 +229,37 @@ edit.
 ## Decision 5: the duplicate normaliser
 
 **Choice.** `apcy dupes` normalises formulas, only inside `\( ... \)` and `\[ ... \]` (and
-`math-inline` and `math-display` blocks, which are emitted in that form), by these rules:
+`math-inline` and `math-display` blocks, which are emitted in that form). The normaliser is the
+tokenizer of candidate A of #355 (`normalize_formula` in `tools/apcy/dupes/normalize.py`): it reads a
+formula as a list of tokens, not by rewriting text, and joins them without whitespace.
 
-* every number becomes `<n>`; every single-letter name becomes `<v>` (a two-letter name such as `dx`
-  is a word and is kept);
-* `\frac{a}{b}`, `\dfrac`, `\tfrac`, `a/b`, `a\div b` and `a÷b` become the same `(a)<div>(b)`;
-* `\ln`, `ln`, `\log_e` and `log_e` become one `ln` token; `\log` stays `log`, a different function;
-* `\cdot`, `\times` and `*` become `*`; `\sqrt{a}` becomes `sqrt(a)` so the radicand keeps its extent;
-* sizing commands, spacing and braces are dropped, every other command loses its backslash, and all
-  whitespace is removed (`x^{2}`, `x ^ 2` and `x^2` agree).
+* every number becomes `<n>`; every single-letter name becomes `<var>`, including a letter that stands
+  before a TeX command (`x\ln x` and `t\ln t` agree) or inside `3^n\sqrt{n}` and `\lim_{x\to 0}`;
+  the names of the Greek letters are masked the same way;
+* a differential, `d` followed by a name (`dx`, `dt`), is one `<d>` token, so `\int x\,dx` and
+  `\int t\,dt` agree;
+* `\frac{a}{b}`, `\dfrac`, `\tfrac`, an unbraced `\frac12`, `a/b`, `a\div b` and `a÷b` become one
+  quotient; parentheses around a single atom are dropped (`(x)/(3)`), parentheses around a longer
+  group are kept;
+* `\ln`, `ln`, `\log_e` and `log_e` become one `<ln>` token; `\log` stays `log`, a different function;
+* `\cdot`, `\times` and `*` become `*`; `\sqrt{a}` keeps the braces of a radicand longer than one
+  atom, so its extent is kept;
+* a comparison is spaced the same way (`x<y`, `x < y` and `a<b` agree); sizing commands, spacing and
+  braces are dropped, every other command loses its backslash, and all whitespace is removed
+  (`x^{2}`, `x ^ 2` and `x^2` agree).
 
 Two questions that differ only in constants, letters or the way a quotient or a natural log is written
 reduce to one string and fail the near-duplicate gate; `\sin x` and `\cos x`, or a quotient and its
 reciprocal, stay different. Prose outside a formula, and the Cybersecurity banks, are read exactly as
-before. Tests: `tests/test_dupes_math.py`.
+before. The regression cases of the council (Opus J1, Fable J1, Astra J6) are in
+`tests/test_dupes_math.py`.
+
+**The loader.** The Calculus BC records name the form `form` and the worked answer `solution`; the
+exam records name them `exam` and `explanation`. `tools/apcy/dupes/bank.py` maps both (Astra J7: it
+had read only the exam names, so all eight pilot items were compared with an empty form and an empty
+explanation), and adds the figure's `alt` and `long_description` to the stimulus of the comparison and
+of the leak search. A test runs the real records through the loader, requires every field to be
+filled, and requires a solution copied into another item's stem to be reported as a leak.
 
 **Reason.** The Cybersecurity normaliser masks addresses, hosts and names; it knew nothing of a formula,
 so `3x+2` over `x-1` and `7t+9` over `t-4` were different questions.
@@ -199,10 +276,13 @@ prints the map `bc ledger --hashes` compares with the ledger rows.
 
 A pilot slot is `drafted` in the inventory and has an author-side row: the `machine` record, the five
 screens (`duplicate`, `clues`, `figure` where the plan has a figure, otherwise `n/a`; `scope` and
-`time` are `n/a` before the solves) and `solves: []`. `bc ledger` was extended so that a `drafted`
-item may have no solve yet; from `checked` on the solve-count rules (one solve, two from two other
-families for a hard or editorial slot) apply, and a drafted row that has a solve is judged like any
-other.
+`time` are `n/a` before the solves) and `solves: []`. A `drafted` row is judged like any other, with one exception, the solve count (decision D1 of
+#336, 2026-12-21; the text is in `calculus-bc-blueprint-rules.md`): a `drafted` item may have no solve
+yet, and the rule that asks for one solve (two from two other families for a hard or editorial slot)
+applies from `checked` on. Every other solve and ledger rule holds for a drafted row: the status and
+adjudication agree, a disputed or adjudicated row has its records, the hashes are current. A form is
+complete only when no slot is `planned` or `drafted`: `bc ledger FILE --hashes MAP --complete` fails
+until every slot is `checked` or `accepted`, and it is the gate a release reads.
 
 **Reason.** The blind solves come after drafting; the author's machine check and screens exist before.
 **Rejected.** Leaving the row out until the solves exist: the machine record and the hash would then
@@ -211,10 +291,12 @@ have no home and no test.
 ## Drafting a slot: the steps
 
 1. Read the slot in `blueprints/calculus-bc/<form>.yaml`; do not open any outside source.
-2. Write `items/calculus-bc/<form>/<slot id>.yaml` (copy the echo from the slot). For a figure slot, write
-   `figures/<slot id>.fig.yaml`, then `bc items figures <form> --write`.
+2. Write `items/calculus-bc/<form>/<slot id>.yaml` (copy the echo from the slot) with its `skeleton` and
+   `params`; for an applied slot register the setting, objects and people in `registry/scenarios.yaml`
+   first. For a figure slot, write `figures/<slot id>.fig.yaml`, then `bc items figures <form> --write`.
 3. Run `bc items check <form>` until clean.
-4. Add the slot's check to `tests/bc_machine_<form>.py` (two methods; reproduce each distractor).
+4. Add the slot's check to `tests/bc_machine_<form>.py` (inputs from `params`; two methods; reproduce
+   each distractor).
 5. Add the machine record, hash and screens to the ledger row; set the inventory state to `drafted`.
 6. Run `bc ledger ... --hashes`, `bc conform`, `bc keys`, `apcy dupes items/calculus-bc`, and the tests.
 7. The blind solves and any adjudication then follow the `bc-checks/1` protocol.
@@ -225,10 +307,12 @@ have no home and no test.
   diagrams only. `bc items plan` carries a figure as a paragraph holding its alt text and copies the SVG
   to `figures/` beside `plan.json`. A figure block is a schema and runtime decision (v2 and the exam
   app) that this issue does not make.
-* **Applied settings are not in the scenario registry.** `registry/scenarios.yaml` is closed to the
-  exam-1..5, study and fixture namespaces, so BC settings and objects are recorded on the item and
-  checked for uniqueness by `bc items check`. Opening the registry to `bc-N` namespaces is a registry
-  decision.
+* **`--complete` also rejects `planned` slots.** D1 names the drafted row and inventory entry; the
+  gate here asks for `checked` or `accepted` on every slot, because a planned slot is not complete
+  either. Say so if the gate should be narrower.
+* **`params` match numbers by value.** A number repeated in a stem with two meanings (a 2 that is a
+  coefficient and a 2 that is an exponent) is covered by one param; the check cannot tell them
+  apart, and the machine check reads the formula from the stem to settle it.
 * **The notation parser.** `mathtex.py` (#436) is not on `main`; the preflight here is a subset check
   and `compile-plan` is the authority once it merges.
 * **`calc_path`.** Stays `pending` for the two pilot items with a calculator path (b-q09, b-q11) until
