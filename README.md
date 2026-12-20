@@ -9,9 +9,9 @@ together to use its Markdown files and diagrams offline.
 **For a full practice sitting, [print the pilot](#print-the-pilot).**
 The print instructions use `exam-1`. Each draft with a print manifest has
 build instructions in its own README.
-The [release catalogue](exams/released.yaml) is empty, so there is no released
-exam to start in the app. The [development app](app/README.md) uses test
-fixtures to exercise timing, review, written responses and local saves.
+The [app release build](app/README.md#release-exam-packaging-96) includes the
+five exams in the [release catalogue](exams/released.yaml). Home lists them
+in order as **Practice Exam 1** through **Practice Exam 5**.
 
 ## What's here
 
@@ -25,7 +25,7 @@ fixtures to exercise timing, review, written responses and local saves.
 | Multiple-choice exam items | 300 |
 | Free-response questions (FRQs) | 5 |
 | Exam forms with a print manifest | 5 |
-| Forms in the release catalogue | 0 |
+| Forms in the release catalogue | 5 |
 
 <!-- readme-counts:end -->
 

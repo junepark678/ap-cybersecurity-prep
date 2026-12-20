@@ -13,7 +13,8 @@
 // finished attempt through WebDriver, then clicks "Print summary" as a user:
 // GTK's print dialog must be drawn, close on Escape with the page answering
 // again, and, accepted as it opens, print a PDF summary into Downloads (X11
-// hosts, dev content).
+// hosts, dev content). The AppDir path variants also read Home through
+// WebDriver using the same extracted launcher as Phase A.
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
@@ -23,6 +24,7 @@ import { deflateSync } from 'node:zlib';
 import { decodePng } from '/smoke/png.mjs';
 import { WebDriverClient } from '/smoke/webdriver.mjs';
 import { awaitExport, list as listDownloads } from './export-check.mjs';
+import { checkFixtureCards } from './fixture-cards.mjs';
 import { collisionBytes, collisionNames, judgeCollision, judgePrint, pdfPages, SUMMARY_NAME } from './print-check.mjs';
 import { finishedAttempt } from './seed-attempt.mjs';
 
@@ -255,7 +257,7 @@ async function userLaunch() {
     await waitFor('a painted page', () => {
       image = display.shot();
       painted = stats(crop(image, window));
-      // The empty release catalogue is two lines of text; the fixtures fill the page.
+      // A release can have a sparse Home screen. The WebDriver phase checks its exact contents.
       return env.CONTENT === 'release' ? painted.colours > 8 && painted.foreground > 0.003 : painted.colours > 50 && painted.foreground > 0.02;
     }, 60_000, 150);
     result.timings.paintedMs = now() - started;
@@ -306,6 +308,7 @@ async function userLaunch() {
 // -- phases B and C: through WebDriver --------------------------------------------------------
 
 async function driven(label, body) {
+  const binary = env.LAUNCH_APPDIR ? path.join(env.LAUNCH_APPDIR, 'AppRun') : APPIMAGE;
   const port = 4444 + Math.floor(Math.random() * 500);
   const driverLog = [];
   const driver = spawn(`${KIT}/run`, ['WebKitWebDriver', `--port=${port}`, '--host=127.0.0.1'], {
@@ -318,7 +321,7 @@ async function driven(label, body) {
   try {
     await client.waitReady(20_000);
     const started = now();
-    await client.newSession({ 'webkitgtk:browserOptions': { binary: APPIMAGE, args: [] } }, { timeoutMs: 180_000 });
+    await client.newSession({ 'webkitgtk:browserOptions': { binary, args: [] } }, { timeoutMs: 180_000 });
     result.timings[`${label}SessionMs`] = now() - started;
     await client.setTimeouts({ script: 30_000, pageLoad: 60_000, implicit: 0 });
     await waitFor('the page to load', async () => (await client.execute('return document.readyState')) === 'complete', 30_000);
@@ -341,6 +344,23 @@ const downloads = path.join(env.HOME, 'Downloads');
 
 let importButton = null;   // where "Import an attempt file" sits once the page is scrolled to its end
 
+async function catalogueSession(client) {
+  if (env.CONTENT === 'release') {
+    try {
+      if (!env.EXPECTED_RELEASE) throw new Error('missing EXPECTED_RELEASE for the release launch');
+      const { verifyWindow } = await import('/source/app/scripts/desktop-ci/release.mjs');
+      const { expected } = JSON.parse(readFileSync(env.EXPECTED_RELEASE, 'utf8'));
+      await verifyWindow(client, 'appimage', OUT, expected);
+      check('page: the packaged release catalogue and rendered content match', true);
+    } catch (error) {
+      check('page: the packaged release catalogue and rendered content match', false, error.message);
+    }
+  } else {
+    const { pass, cards } = await checkFixtureCards(client);
+    check('page: both fixture exams are listed', pass, cards);
+  }
+}
+
 async function firstSession(client) {
   importButton = await client.execute(`const button = document.querySelector('input[type=file]')?.previousElementSibling;
     if (!button) return null;
@@ -351,28 +371,13 @@ async function firstSession(client) {
   const page = await client.execute(`return {
     href: location.href, origin: self.origin, secure: isSecureContext, title: document.title,
     agent: navigator.userAgent, width: innerWidth, height: innerHeight,
-    text: document.body.innerText, fonts: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family + ' ' + f.weight + ' ' + f.style),
+    fonts: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family + ' ' + f.weight + ' ' + f.style),
   }`);
   result.page = { href: page.href, origin: page.origin, agent: page.agent, inner: `${page.width}x${page.height}`, fontsLoaded: page.fonts.length };
   check('page: origin is tauri://localhost', page.origin === 'tauri://localhost' && page.href === 'tauri://localhost/', { href: page.href, origin: page.origin });
   check('page: secure context', page.secure === true);
   check('page: document title is Practice Exam', page.title === TITLE, page.title);
-  if (env.CONTENT === 'release') {
-    if (env.EXPECTED_RELEASE) {
-      const { verifyWindow } = await import('/source/app/scripts/desktop-ci/release.mjs');
-      const { expected } = JSON.parse(readFileSync(env.EXPECTED_RELEASE, 'utf8'));
-      try {
-        await verifyWindow(client, 'appimage', OUT, expected);
-        check('page: the packaged release catalogue and rendered content match', true);
-      } catch (error) {
-        check('page: the packaged release catalogue and rendered content match', false, error.message);
-      }
-    } else {
-      check('page: the empty release catalogue is reported', /Available practice exams/.test(page.text) && /could not be loaded/.test(page.text) && !/Fixture exam/.test(page.text), page.text.slice(0, 200));
-    }
-  } else {
-    check('page: both fixture exams are listed', /Fixture exam, mini/.test(page.text) && /Fixture exam, full/.test(page.text));
-  }
+  await catalogueSession(client);
   check('page: vendored fonts are loaded', page.fonts.length > 0, page.fonts);
 
   // Keys typed at the display server (xdotool, XTEST) must reach a focused field.
@@ -652,7 +657,9 @@ result.appimage = { file: path.basename(APPIMAGE), bytes: statSync(APPIMAGE).siz
 let failure = null;
 try {
   await userLaunch();
-  if (!env.LAUNCH_APPDIR) {
+  if (env.LAUNCH_APPDIR) {
+    await driven('catalogue', catalogueSession);
+  } else {
     await driven('first', firstSession);
     await driven('second', secondSession);
     await fileChooser();

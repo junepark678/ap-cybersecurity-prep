@@ -1,2 +1,7 @@
 # Ordered exam ids for the app. Maintained by the orchestrator after council clearance.
-exams: []
+exams:
+  - exam-1
+  - exam-2
+  - exam-3
+  - exam-4
+  - exam-5
