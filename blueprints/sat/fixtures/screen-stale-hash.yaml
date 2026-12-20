@@ -1,0 +1,7 @@
+base: sat-1
+target: screen
+description: "A row cites a hash the inventory no longer has."
+edits:
+  - {op: replace, path: "/rounds/0/adjudications/0/hashes/0", value: "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"}
+expect:
+  - {rule: "screen integrity", where: "reviews/sat/batch/screen round 1/sat-d-0001"}

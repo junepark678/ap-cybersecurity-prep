@@ -1,0 +1,8 @@
+base: sat-1
+target: evidence
+history: true
+description: "An earlier round's path ll names an item of another form."
+edits:
+  - {op: replace, path: "/rounds/0/paths/0/item_ids/0", value: sat-2-r1-q01}
+expect:
+  - {rule: "evidence paths", where: "sat-1/evidence round 1/path ll"}

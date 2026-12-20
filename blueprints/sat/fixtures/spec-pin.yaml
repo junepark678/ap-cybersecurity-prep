@@ -1,0 +1,6 @@
+base: sat-1
+description: "A recorded spec object id that is not the certified one."
+edits:
+  - {op: replace, path: "/spec/0/blob", value: "0000000000000000000000000000000000000000"}
+expect:
+  - {rule: "spec pin", where: sat-1/spec}

@@ -1,4 +1,4 @@
-"""Command line for `apcy blueprint check`, `apcy blueprint conform` and `apcy keys check`."""
+"""Command line for `apcy blueprint check`, `conform`, `sat ...` and `apcy keys check`."""
 
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ from apcy.drafted import (
     reading_mean_violations,
 )
 from apcy.rulelib import Violation
+from apcy.sat_cli import sat_main
 
 
 def _report(command: str, problems: list[str], ok_detail: str) -> int:
@@ -133,7 +134,9 @@ def keys_command(argv: list[str]) -> int:
 def blueprint_main(argv: list[str]) -> int:
     if argv and argv[0] == "bc":
         return bc_main(argv[1:])
+    if argv and argv[0] == "sat":
+        return sat_main(argv[1:])
     if not argv or argv[0] not in ("check", "conform"):
-        print("usage: apcy blueprint {check|conform} ...", file=sys.stderr)
+        print("usage: apcy blueprint {check|conform|bc|sat} ...", file=sys.stderr)
         return 2
     return (check_command if argv[0] == "check" else conform_command)(argv[1:])

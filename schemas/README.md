@@ -14,6 +14,9 @@ Owned by milestone A0.3 (content and exam-package contracts). Store data schemas
 | `exam-package-questions.schema.json` | the same package without `answers`; what question screens may read |
 | `bc-blueprint.schema.json`, `bc-strands.schema.json`, `bc-profile-expectation.schema.json`, `bc-checks.schema.json`, `bc-projection.schema.json` | the Calculus BC form plan, strand index, profile expectation, check ledger and synthetic item projection (`blueprints/calculus-bc/`, `reviews/calculus-bc/`) |
 | `samples/` | valid and invalid package samples with their expected verdicts (`verdicts.json`) |
+| `sat-blueprint.schema.json` | one SAT practice-form blueprint (`blueprints/sat/sat-N.yaml`), closed at every depth |
+| `sat-review-blueprint.schema.json`, `sat-review-checks.schema.json`, `sat-review-screen.schema.json` | SAT freeze evidence, draft checks and the cross-form screening ledger under `reviews/sat/` |
+| `sat-authored.schema.json` | the authored item annotations read by `apcy blueprint sat conform` |
 | `registry.schema.json` | the scenario registry `registry/scenarios.yaml`: fictional artifacts per namespace |
 
 Field meanings and the rules `apcy validate` adds are in `docs/contracts.md`. Run `uv run apcy validate exams/fixtures schemas/samples` to check the fixtures and samples.

@@ -1,0 +1,7 @@
+base: sat-1
+description: "The break is removed."
+edits:
+  - {op: remove, path: "/plan/2"}
+expect:
+  - {rule: "plan shape", where: sat-1/plan}
+  - {rule: break, where: sat-1/plan}

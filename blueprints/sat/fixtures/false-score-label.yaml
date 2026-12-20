@@ -1,0 +1,6 @@
+base: sat-1
+description: "A scored tag on a slot: the schema is closed."
+edits:
+  - {op: "add", path: "/modules/0/slots/4/scored", value: true}
+expect:
+  - {rule: schema, where: "sat-1 modules[0].slots[4]"}

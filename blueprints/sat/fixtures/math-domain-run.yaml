@@ -1,0 +1,18 @@
+base: sat-1
+description: "Three consecutive Algebra slots at the start of m1."
+edits:
+  - {op: replace, path: "/modules/3/slots/1/domain", value: M-A}
+  - {op: replace, path: "/modules/3/slots/1/skill", value: M-A-02}
+  - {op: replace, path: "/modules/3/slots/2/domain", value: M-A}
+  - {op: replace, path: "/modules/3/slots/2/skill", value: M-A-02}
+expect:
+  - {rule: order, where: sat-1/m1/q03}
+  - {rule: "module domain", where: sat-1/m1}
+  - {rule: "path domain", where: "sat-1/path ll"}
+  - {rule: "path skill", where: "sat-1/path ll"}
+  - {rule: "path domain", where: "sat-1/path lu"}
+  - {rule: "path domain", where: "sat-1/path ul"}
+  - {rule: "path domain", where: "sat-1/path uu"}
+  - {rule: "path skill", where: "sat-1/path lu"}
+  - {rule: "path skill", where: "sat-1/path ul"}
+  - {rule: "path skill", where: "sat-1/path uu"}

@@ -1,0 +1,1 @@
+(function(r){r["cyber/1/fx-branch/answers/m2-upper"]=JSON.parse("{\"exam_hash\":\"7b622df12d950e07d1ce0fbe721a8634bdd622b78b3fc6596232703da73fd798\",\"exam_id\":\"cyber/1/fx-branch\",\"format\":1,\"kind\":\"answers\",\"payload\":{\"items\":{\"fx-branch-m2-upper-q01\":{\"key\":\"A\"}}},\"schema_version\":2}");})(self.APCY_DATA=self.APCY_DATA||{});

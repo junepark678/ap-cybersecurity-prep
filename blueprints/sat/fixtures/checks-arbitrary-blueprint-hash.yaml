@@ -1,0 +1,7 @@
+base: sat-1
+target: checks
+description: "The round names a digest that is not the blueprint's."
+edits:
+  - {op: replace, path: "/rounds/0/blueprint_hash", value: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}
+expect:
+  - {rule: "checks join", where: "sat-1/checks round 1"}
