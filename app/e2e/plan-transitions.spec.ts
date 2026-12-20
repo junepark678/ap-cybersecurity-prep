@@ -43,6 +43,99 @@ async function open(page: Page, appUrl: string) {
   return requests;
 }
 
+async function openBcToolPolicy(page: Page, appUrl: string, persistent = false) {
+  const { outputFiles: [script] } = await build({
+    entryPoints: [join(appRoot, 'e2e', 'support', 'bc-tool-policy.tsx')],
+    bundle: true, write: false, loader: { '.css': 'empty' }
+  });
+  await routePlans(page);
+  await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: script.text }));
+  await page.goto(persistent ? new URL('?persistent', appUrl).href : appUrl);
+}
+
+test('a persistent first part publishes only the empty calculator reset', async ({ page, appUrl }) => {
+  await openBcToolPolicy(page, appUrl, true);
+  await expect(page.getByRole('heading', { name: 'Part 1', exact: true })).toBeVisible();
+  expect(await page.evaluate(() => window.bcBoundary!.updates.map(update => update.rows))).toEqual([[]]);
+  expect(await savedPlans(page)).toHaveLength(1);
+});
+
+for (const persistence of ['delayed transaction', 'held Web Lock', 'quota failure'] as const) {
+  test(`calculator expiry withdraws access and discards queued work with a ${persistence}`, async ({ page, appUrl }) => {
+    if (persistence === 'delayed transaction') {
+      await page.addInitScript(() => Object.defineProperty(navigator, 'locks', { value: undefined }));
+    }
+    await openBcToolPolicy(page, appUrl, true);
+    const calculatorPolicy = page.getByLabel('Calculator policy');
+    await expect(page.getByRole('heading', { name: 'Part 1', exact: true })).toBeVisible();
+    await page.evaluate(async () => {
+      const { session } = window.bcBoundary!;
+      await session.dispatch({ type: 'begin' });
+      await session.dispatch({ type: 'review' });
+      await session.dispatch({ type: 'finish', confirmed: true });
+      await session.dispatch({ type: 'begin' });
+    });
+    await expect(calculatorPolicy).toHaveText('graphing / clear');
+
+    const result = await page.evaluate(async mode => {
+      const { session, calculator, updates, setTime } = window.bcBoundary!;
+      let release: (() => void) | undefined;
+      if (mode === 'held Web Lock') {
+        await new Promise<void>(resolve => {
+          void navigator.locks.request('apcy:v2:attempts', () => new Promise<void>(unlock => {
+            release = unlock;
+            resolve();
+          }));
+        });
+      }
+      const setItem = Storage.prototype.setItem;
+      if (mode === 'quota failure') {
+        Storage.prototype.setItem = function (key, value) {
+          if (key.startsWith('apcy:v2:attempt:')) throw new DOMException('full', 'QuotaExceededError');
+          setItem.call(this, key, value);
+        };
+        const phase = session.getState().phase;
+        if (phase.kind !== 'item') throw new Error('Expected the working part');
+        await session.dispatch({ type: 'mark', id: phase.id, marked: true });
+      }
+      try {
+        updates.length = 0;
+        setTime(session.getState().deadline!);
+        calculator.request([{ id: 'expiry', text: '6*7' }]);
+        const tick = session.dispatch({ type: 'tick' });
+        const modeAtDispatch = session.policy()?.tools.calculator.mode;
+        await Promise.resolve();
+        if (release) {
+          // Give the sitting a render turn while the storage lock still blocks the tick.
+          await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+        }
+        const accessWhileSaving = !!document.querySelector('[aria-label="Calculator policy"]');
+        release?.();
+        const saved = await tick;
+        return {
+          modeAtDispatch, accessWhileSaving, saved, rows: updates.flatMap(update => update.rows),
+          modeAfter: session.policy()?.tools.calculator.mode, phase: session.getState().phase.kind
+        };
+      } finally {
+        release?.();
+        Storage.prototype.setItem = setItem;
+      }
+    }, persistence);
+
+    expect(result.modeAtDispatch).toBe('off');
+    expect(result.rows).toEqual([]);
+    if (persistence === 'held Web Lock') expect(result.accessWhileSaving).toBe(false);
+    if (persistence === 'quota failure') {
+      expect(result.saved).toBe(false);
+      expect(result.modeAfter).toBe('off');
+      await expect(calculatorPolicy).toHaveCount(0);
+    } else {
+      expect(result.saved).toBe(true);
+      expect(result.phase).toBe('break');
+    }
+  });
+}
+
 test('BC fixture preserves independent attempts', async ({ page, appUrl }) => {
   await open(page, appUrl);
   const launch = page.getByRole('button', { name: 'Start Synthetic Four Part Timing Plan' });
@@ -65,14 +158,8 @@ for (const scale of [1, 2]) {
     test.use({ viewport: { width: 320, height: 420 }, deviceScaleFactor: scale });
 
     test('walks four timed parts with part-local tools and a read-only include', async ({ page, appUrl }) => {
-      const { outputFiles: [script] } = await build({
-        entryPoints: [join(appRoot, 'e2e', 'support', 'bc-tool-policy.tsx')],
-        bundle: true, write: false, loader: { '.css': 'empty' }
-      });
-      await routePlans(page);
-      await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: script.text }));
       await page.clock.install();
-      await page.goto(appUrl);
+      await openBcToolPolicy(page, appUrl);
 
       const calculator = page.getByLabel('Calculator policy');
       const reference = page.getByLabel('Reference policy');
