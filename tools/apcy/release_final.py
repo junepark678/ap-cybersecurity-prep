@@ -53,7 +53,7 @@ def _notices(root: Path) -> None:
         )
 
 
-def _candidates(root: Path) -> dict[str, str]:
+def _candidates(root: Path, raw: str | None = None) -> dict[str, str]:
     catalog = load_yaml(_file(root, "exams/released.yaml"))
     ids = catalog.get("exams") if isinstance(catalog, dict) else None
     if (
@@ -64,7 +64,8 @@ def _candidates(root: Path) -> dict[str, str]:
     ):
         raise ValueError("exams/released.yaml must list exactly exam-1 through exam-5")
 
-    raw = os.environ.get(CANDIDATES, "")
+    if raw is None:
+        raw = os.environ.get(CANDIDATES, "")
     if not raw.strip():
         raise ValueError(f"{CANDIDATES}: missing tracker hashes")
     hashes = load_json_text(raw, CANDIDATES)

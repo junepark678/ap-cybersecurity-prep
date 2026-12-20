@@ -50,6 +50,10 @@ function inspectMembers(file) {
   }
 }
 
+export function extractAppImage(file, bytes, root) {
+  run('unsquashfs', ['-strict-errors', '-no-progress', '-f', '-offset', squashOffset(bytes), '-d', root, file]);
+}
+
 export async function withPayload(file, bytes, kind, visit) {
   const temp = await mkdtemp(path.join(tmpdir(), 'bundle-scan-'));
   const root = path.join(temp, 'files');
@@ -57,7 +61,7 @@ export async function withPayload(file, bytes, kind, visit) {
     await mkdir(root);
     switch (kind) {
       case 'appimage':
-        run('unsquashfs', ['-strict-errors', '-no-progress', '-f', '-offset', squashOffset(bytes), '-d', root, file]);
+        extractAppImage(file, bytes, root);
         break;
       case 'gzip': {
         const name = path.basename(file).replace(/\.gz$/i, '') || 'payload';

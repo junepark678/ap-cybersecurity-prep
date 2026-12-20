@@ -42,6 +42,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
             "--proofs", type=Path, help="proof root (default build for builds and --final)"
         )
         command.add_argument("--final", action="store_true", help="require five approved exams")
+    candidate = commands.add_parser("candidate", help="record or verify a release candidate")
+    candidate.add_argument("--check", action="store_true", help="verify release/CANDIDATE.md")
+    candidate.add_argument("--bundle", type=Path, help="final release ZIP with a sibling folder")
+    candidate.add_argument("--desktop", type=Path, help="desktop-linux.sh evidence intake")
+    candidate.add_argument("--candidates", help="tracker JSON (defaults to APCY_SWEEP_CANDIDATES)")
+    candidate.add_argument("--evidence", type=Path, help="JSON manifest of successful local runs")
+    candidate.add_argument("--appimage", type=Path, help="AppImage to verify with --check")
 
 
 def _commit(root: Path) -> str:
@@ -220,24 +227,24 @@ def _write_zip(archive: Path, folder: Path, names: set[str]) -> None:
                 shutil.copyfileobj(source, member)
 
 
+def _zip_member_name(info: zipfile.ZipInfo) -> str:
+    name = info.orig_filename
+    _safe_name(name)
+    # Reject links, directories, encrypted members and alternate paths in extra fields.
+    kind = stat.S_IFMT(info.external_attr >> 16)
+    if kind not in (0, stat.S_IFREG) or info.external_attr & 16 or info.flag_bits & 1 or info.extra:
+        raise ValueError(f"unsafe ZIP member metadata: {name}")
+    return name
+
+
 def _check_zip(archive: Path, folder: Path, names: set[str]) -> None:
     _regular(archive)
     with zipfile.ZipFile(archive) as bundle:
         seen = set()
         for info in bundle.infolist():
-            name = info.orig_filename
-            _safe_name(name)
+            name = _zip_member_name(info)
             if name in seen or name not in names:
                 raise ValueError(f"duplicate or unexpected ZIP member: {name}")
-            # Reject links, directories, encrypted members and alternate paths in extra fields.
-            kind = stat.S_IFMT(info.external_attr >> 16)
-            if (
-                kind not in (0, stat.S_IFREG)
-                or info.external_attr & 16
-                or info.flag_bits & 1
-                or info.extra
-            ):
-                raise ValueError(f"unsafe ZIP member metadata: {name}")
             seen.add(name)
             path = folder / name
             if path.stat().st_size != info.file_size:
@@ -415,6 +422,11 @@ class Release:
 
 
 def main(args: argparse.Namespace) -> int:
+    if args.action == "candidate":
+        from apcy import release_candidate
+
+        return release_candidate.main(args)
+
     root = Path.cwd()
     try:
         proofs = (args.proofs or Path("build")).absolute()
