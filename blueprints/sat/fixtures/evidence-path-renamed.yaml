@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "The fourth path inventory is called zz, not uu."
+edits:
+  - {op: replace, path: "/rounds/0/paths/3/id", value: zz}
+expect:
+  - {rule: "evidence paths", where: "sat-1/evidence round 1"}

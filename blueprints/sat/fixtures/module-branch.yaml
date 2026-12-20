@@ -1,0 +1,7 @@
+base: sat-1
+description: "r2-upper is labelled as the lower branch."
+edits:
+  - {op: replace, path: "/modules/2/branch", value: lower}
+expect:
+  - {rule: "module shape", where: sat-1/r2-upper}
+  - {rule: "route alternative", where: "sat-1/plan[1]"}

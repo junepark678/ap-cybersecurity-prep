@@ -1,0 +1,10 @@
+base: sat-1
+description: "One m2-lower slot changes from spr to choice-4."
+edits:
+  - {op: replace, path: "/modules/4/slots/3/format", value: choice-4}
+expect:
+  - {rule: "twin slot", where: sat-1/m2-upper/q04}
+  - {rule: "path SPR", where: "sat-1/path ll"}
+  - {rule: "path equality", where: "sat-1/path lu"}
+  - {rule: "path SPR", where: "sat-1/path ul"}
+  - {rule: "path equality", where: "sat-1/path uu"}

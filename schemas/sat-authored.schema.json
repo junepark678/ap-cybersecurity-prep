@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/sat-authored.schema.json",
+  "title": "SAT authored item annotations",
+  "description": "The planning view of the drafted items of one SAT form, read by `apcy blueprint sat conform`: each item's reservation id and the annotations it claims. Prompts, options and keys are not part of it. A later issue (#370) joins compiled v2 packages to the blueprint.",
+  "type": "object",
+  "required": ["schema_version", "form", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "form": { "type": "string", "pattern": "^sat-[1-5]$" },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "module",
+        "number",
+        "domain",
+        "skill",
+        "difficulty",
+        "kind",
+        "pretest",
+        "stimulus",
+        "est_seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^sat-[1-5]-[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2}$" },
+        "module": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "maxLength": 20 },
+        "number": { "type": "integer", "minimum": 1, "maximum": 99 },
+        "domain": {
+          "enum": ["RW-I", "RW-C", "RW-E", "RW-S", "M-A", "M-AM", "M-PDA", "M-GT"]
+        },
+        "skill": { "type": "string", "pattern": "^(RW|M)-[A-Z]+-[0-9]{2}$" },
+        "difficulty": { "enum": ["easy", "medium", "hard"] },
+        "kind": {
+          "description": "choice for choice-4, numeric for spr.",
+          "enum": ["choice", "numeric"]
+        },
+        "pretest": { "type": "boolean" },
+        "scored": {
+          "description": "Optional compiled scoring tag; when present it must be the opposite of pretest.",
+          "type": "boolean"
+        },
+        "stimulus": {
+          "type": "object",
+          "required": ["kind", "graphic"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["text", "paired-text", "notes", "none", "context"] },
+            "graphic": {
+              "enum": [
+                "none",
+                "table",
+                "bar-graph",
+                "line-graph",
+                "data-display",
+                "figure",
+                "coordinate-graph"
+              ]
+            }
+          }
+        },
+        "est_seconds": { "type": "integer", "minimum": 1, "maximum": 3600 },
+        "subject_area": {
+          "enum": ["literature", "history-social-studies", "humanities", "science"]
+        },
+        "calculator_use": { "enum": ["none", "arithmetic", "graph", "fit"] },
+        "tools": {
+          "type": "object",
+          "required": ["calculator", "reference"],
+          "additionalProperties": false,
+          "properties": {
+            "calculator": {
+              "type": "object",
+              "required": ["mode", "onEnter"],
+              "additionalProperties": false,
+              "properties": {
+                "mode": { "enum": ["off", "scientific", "graphing", "switchable"] },
+                "onEnter": { "enum": ["keep", "clear"] }
+              }
+            },
+            "reference": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

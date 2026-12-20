@@ -1,0 +1,27 @@
+base: sat-1
+description: "Every m2-upper slot plans 130 seconds."
+edits:
+  - {op: replace, path: "/modules/5/slots/0/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/1/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/2/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/3/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/4/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/5/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/6/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/7/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/8/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/9/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/10/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/11/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/12/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/13/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/14/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/15/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/16/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/17/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/18/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/19/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/20/seconds", value: 130}
+  - {op: replace, path: "/modules/5/slots/21/seconds", value: 130}
+expect:
+  - {rule: timing, where: sat-1/m2-upper}

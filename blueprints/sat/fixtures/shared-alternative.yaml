@@ -1,0 +1,8 @@
+base: sat-1
+description: "Both Math alternatives point to m2-lower."
+edits:
+  - {op: replace, path: "/plan/4/upper", value: m2-lower}
+expect:
+  - {rule: "route alternative", where: "sat-1/plan[4]"}
+  - {rule: "module use", where: sat-1/plan}
+  - {rule: "path enumeration", where: sat-1/paths}

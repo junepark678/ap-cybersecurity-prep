@@ -1,0 +1,6 @@
+base: sat-1
+description: "The Reading and Writing route has no upper alternative."
+edits:
+  - {op: remove, path: "/plan/1/upper"}
+expect:
+  - {rule: schema, where: "sat-1 plan[1].upper"}

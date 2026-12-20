@@ -54,8 +54,8 @@ function fixture(form = 'fx-branch') {
 
 type Store = ReturnType<typeof createPlanAttempts>;
 
-function start(exam: OpenVersionedExam, store: Store, id = 'first') {
-  return createPlanSession({ exam, id, options, clock, persistence: store.start(exam, { id, examId: planIdentity(exam), examHash: exam.manifest.plan_hash, options }) });
+function start(exam: OpenVersionedExam, store: Store, id = 'first', observed = clock) {
+  return createPlanSession({ exam, id, options, clock: observed, persistence: store.start(exam, { id, examId: planIdentity(exam), examHash: exam.manifest.plan_hash, options }) });
 }
 
 async function restore(exam: OpenVersionedExam, store: Store, id = 'first', observed = clock) {
@@ -470,6 +470,40 @@ it('rejects edits and imports that would consume the plan’s transition headroo
     } }
   })).rejects.toThrow('Invalid attempt file');
 
+});
+
+it('imports a mid-part BC attempt with its remaining time and graphing state', async () => {
+  const exam = fixture('fx-bc-timed');
+  const store = createPlanAttempts(snapshotValidation, null);
+  let now = clock.now();
+  const observed = { now: () => now };
+  const session = start(exam, store, 'first', observed);
+  const calculator: CalculatorState = {
+    v: 1, angle: 'radians', mode: 'graphing', expressions: [{ id: 'row', text: 'x^2', visible: true }],
+    viewport: { x: [-1, 1], y: [-2, 2] }, tables: []
+  };
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+  expect(await finish(session)).toBe(true);
+  await session.dispatch({ type: 'begin' });
+  expect(await session.dispatch({ type: 'calculator', value: calculator })).toBe(true);
+  now += 12 * 60_000;
+  expect(await session.dispatch({ type: 'leave' })).toBe(true);
+
+  const fresh = createPlanAttempts(snapshotValidation, null);
+  await fresh.import(exam, parsePlanFile(store.export(exam, 'first')));
+  now += 60_000;
+  const reopened = await restore(exam, fresh, 'first', observed);
+  expect(await reopened.ready).toBe(true);
+  expect(await reopened.dispatch({ type: 'reopen' })).toBe(true);
+  expect(reopened.getState()).toMatchObject({ slot: 1, active: 'mcq-b', phase: { kind: 'item' }, tools: { calculator } });
+  expect(reopened.remaining()).toBe(26 * 60);
+  expect(reopened.policy()?.tools.calculator.mode).toBe('graphing');
+
+  expect(await finish(reopened)).toBe(true);
+  expect(await reopened.dispatch({ type: 'skipBreak' })).toBe(true);
+  expect(reopened.getState()).toMatchObject({ phase: { kind: 'intro', module: 'frq-a' } });
+  expect(reopened.getState().tools).toEqual({});
 });
 
 it('keeps the saved intro readable when Start would overflow the Date range', async () => {

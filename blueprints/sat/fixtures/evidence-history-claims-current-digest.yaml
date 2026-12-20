@@ -1,0 +1,8 @@
+base: sat-1
+target: evidence
+history: true
+description: "An earlier round claims the digest of the current blueprint."
+edits:
+  - {op: replace, path: "/rounds/0/blueprint_hash", value: "45c53567e7c8261cf619b7b29fe797b3b6dc0d7beaf103387315bc9b4a86f0db"}
+expect:
+  - {rule: "evidence hash", where: "sat-1/evidence round 1"}

@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "The round hashes another blueprint."
+edits:
+  - {op: replace, path: "/rounds/0/blueprint_hash", value: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}
+expect:
+  - {rule: "evidence hash", where: "sat-1/evidence round 1"}

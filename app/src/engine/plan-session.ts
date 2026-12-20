@@ -134,7 +134,7 @@ export async function recoverPlanRoute(exam: OpenVersionedExam, checkpoint: Rout
   return decision;
 }
 
-export function createPlanSession({ exam, id, options, clock, checkpoint, persistence }: {
+export function createPlanSession({ exam, id, options, clock, checkpoint, persistence, calculator: calculatorSession }: {
   exam: OpenVersionedExam; id: string; options: PlanOptions;
   clock: { now(): number }; checkpoint?: RouteCheckpointPort;
   persistence?: {
@@ -145,6 +145,8 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     owns(): boolean;
     transact?<T>(operation: () => T): T | Promise<T>;
   };
+  /** Calculator lifecycle hooks for losing access and entering a part. */
+  calculator?: { cancel(): void; reset(): void };
 }) {
   const { plan, plan_hash, profile } = exam.manifest;
   const modules = new Map(plan.modules.map(module => [module.id, module]));
@@ -221,6 +223,8 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       }
       case 'module': {
         const module = modules.get(part.module)!;
+        if (module.tools.calculator.onEnter === 'clear') calculatorSession?.reset();
+        else if (module.tools.calculator.mode === 'off') calculatorSession?.cancel();
         for (const mid of [...module.includes, module.id]) {
           if (!prompts.has(mid)) prompts.set(mid, await exam.questions(mid));
         }
@@ -313,6 +317,8 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const next = plan.slots[slot];
     const phase: Phase = next?.type === 'route' ? { kind: 'routePending', source: next.source } : { kind: 'loading' };
     const active = state.active;
+    // Invalidate queued results before publishing the lock or loading the next slot.
+    calculatorSession?.cancel();
     update({ phase, slot, deadline: anchor, active: null, locked: active ? [...state.locked, active] : state.locked });
     return job ? job.then(load) : load();
   }
@@ -415,6 +421,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       return retryingSave ? accept() : reject();
     }
     if (command.type === 'leave') {
+      calculatorSession?.cancel();
       const frozen = working && options.clockOnExit === 'freezes' && deadline !== null ? remainingMs(deadline, now) : null;
       update({ left: true, frozen });
       return accept();
@@ -437,6 +444,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     }
     if (phase.kind !== 'item' && phase.kind !== 'review') return reject();
     if (command.type === 'pause') {
+      calculatorSession?.cancel();
       update({ phase: { kind: 'unscheduledBreak', from: phase } });
       return accept();
     }

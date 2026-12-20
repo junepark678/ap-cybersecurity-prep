@@ -1,0 +1,8 @@
+base: sat-1
+target: evidence
+history: true
+description: "An earlier round lists no path inventory."
+edits:
+  - {op: replace, path: "/rounds/0/paths", value: []}
+expect:
+  - {rule: "evidence paths", where: "sat-1/evidence round 1"}

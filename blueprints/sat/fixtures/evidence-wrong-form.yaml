@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "The file belongs to another form."
+edits:
+  - {op: replace, path: "/form", value: sat-2}
+expect:
+  - {rule: "evidence rounds", where: sat-1/evidence}

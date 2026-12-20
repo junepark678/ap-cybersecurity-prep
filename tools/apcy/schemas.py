@@ -16,6 +16,11 @@ SCHEMA_VERSION = 1
 SCHEMA_NAMES = (
     "blueprint",
     "blueprint-vocab",
+    "sat-authored",
+    "sat-blueprint",
+    "sat-review-blueprint",
+    "sat-review-checks",
+    "sat-review-screen",
     "blocks",
     "common",
     "item",
