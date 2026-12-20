@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { calculatorText } from './calculator';
+import { calculatorLabText } from './calculator-lab';
 import { text } from './catalogue';
 
 // R14: no owner marks anywhere in the app's words. `apcy guard` refuses the spelled-out marks anywhere under app/,
@@ -20,5 +22,19 @@ describe('the text catalogue', () => {
   it('keeps the window title neutral', () => {
     expect(text.windowTitle).toBe('Practice Exam');
     expect(text.practiceExamTitle).toBe('Practice Exam {number}');
+  });
+});
+
+describe('the calculator words (#347)', () => {
+  // No vendor or exam-owner mark (the room protocol), and no claim about scores: the calculator only computes.
+  const VENDOR = /graphing calculator by|\bTI-?\d|casio|scor(e|ing)/i;
+  const all = Object.entries({ ...calculatorText, ...calculatorLabText });
+
+  it('carries no owner or vendor mark and no score claim', () => {
+    expect(all.filter(([, value]) => MARKS.test(value) || VENDOR.test(value))).toEqual([]);
+  });
+
+  it('names no sign-in, check-in, code, pledge or proctor step (R11)', () => {
+    expect(all.filter(([, value]) => ENTRY_STEPS.test(value))).toEqual([]);
   });
 });

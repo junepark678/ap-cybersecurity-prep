@@ -185,9 +185,17 @@ async function generateProfiles() {
     }
   }
   await visit(profileDir);
+  // One constant per profile, so a module that needs one profile can import it by name (#341). This does not keep the
+  // fixture profiles out of a release: whatever imports EXAM_PROFILES still bundles every profile (#434).
+  const name = id => `PROFILE_${id.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}`;
+  const constants = Object.values(profiles).map(profile =>
+    `export const ${name(profile.id)}: VersionedManifest['profile'] = ${JSON.stringify(profile, null, 2)};\n`).join('');
+  const map = Object.keys(profiles).map(id => `  ${JSON.stringify(id)}: ${name(id)},`).join('\n');
   return `/* ${HEADER} */
 import type { VersionedManifest } from './versioned-manifest';
-export const EXAM_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = ${JSON.stringify(profiles, null, 2)};
+${constants}export const EXAM_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = {
+${map}
+};
 `;
 }
 

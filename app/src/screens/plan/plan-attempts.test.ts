@@ -757,3 +757,36 @@ it.each(['Export', 'an oversized paste'])('preserves typing across %s while the 
     act(() => render(null, host));
   }
 });
+
+it.each(['import', 'local restore'])('rejects impossible SAT correct counts on %s without keys', async mode => {
+  const exam = fixture('fx-sat-routing');
+  const slot = exam.manifest.plan.slots[1];
+  if (slot.type !== 'route') throw new Error('Missing fixture route');
+  const keys = await exam.routeKeys('r1');
+  vi.mocked(exam.routeKeys).mockResolvedValue({ ...keys, rule: slot.rule });
+  const source = local();
+  const store = createPlanAttempts(snapshotValidation, source);
+  const session = start(exam, store);
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+  vi.mocked(exam.questions).mockRejectedValueOnce(new Error('offline'));
+  expect(await finish(session)).toBe(false);
+  const checkpoint = parsePlanFile(store.export(exam, 'first'));
+  expect(checkpoint.state.routes.r1.counts).toEqual({ correct: 0, scorable: 25 });
+  checkpoint.state.routes.r1 = {
+    ...checkpoint.state.routes.r1, branch: 'upper', counts: { correct: 15, scorable: 25 }
+  };
+
+  vi.mocked(exam.routeKeys).mockClear();
+  if (mode === 'import') {
+    const destination = createPlanAttempts(snapshotValidation, null);
+    await expect(destination.import(exam, parsePlanFile(serializePlanAttempt(checkpoint)))).rejects.toThrow('Invalid attempt file');
+    expect(destination.list()).toEqual([]);
+  } else {
+    const key = 'apcy:v2:attempt:first';
+    const stored = JSON.parse(source.getItem(key)!);
+    source.setItem(key, JSON.stringify({ ...stored, snapshot: checkpoint }));
+    await expect(restore(exam, createPlanAttempts(snapshotValidation, source))).rejects.toThrow('Invalid attempt file');
+  }
+  expect(exam.routeKeys).not.toHaveBeenCalled();
+});

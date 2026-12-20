@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import { Pill, Separator } from '../../components';
 import { useRadioFocus } from '../../components/focus';
-import type { PracticeOptions, QuestionPackage } from '../../engine';
+import { legacySubject } from '../../content/subject';
+import type { PracticeOptions, QuestionPackage, SectionId } from '../../engine';
 import { t, text } from '../../text/catalogue';
-import { chooseTiming, DEFAULT_CHOICES, partCount, practiceOptions, sectionMinutes, TIMINGS, type Timing } from './model';
+import { chooseTiming, DEFAULT_CHOICES, partContents, practiceOptions, sectionMinutes, TIMINGS, type Timing } from './model';
 import './Setup.css';
 
 export interface SetupProps {
@@ -75,9 +76,12 @@ export function SetupScreen({ title, pack, storageAvailable, earlierRunning, onB
       <section class="Setup__summary" aria-labelledby="setup-summary">
         <h2 class="Setup__heading" id="setup-summary">{text.setupSummary}</h2>
         <ul class="Setup__facts">
-          <li class="Setup__fact Setup__fact--I">{t('setupSectionI', { count: pack.section1.questions.length, duration: duration(minutes?.I) })}</li>
-          <li class="Setup__fact Setup__fact--break">{t('setupBreak', { minutes: pack.break_minutes })}</li>
-          <li class="Setup__fact Setup__fact--II">{t('setupSectionII', { count: partCount(pack), duration: duration(minutes?.II) })}</li>
+          {/* Each part and break in plan order, with what the part holds and its minutes under the chosen timing (#341). */}
+          {legacySubject(pack).steps.map((step, index) => step.kind === 'break'
+            ? <li key={index} class="Setup__fact Setup__fact--break">{t('setupBreak', { minutes: step.minutes })}</li>
+            : <li key={index} class={`Setup__fact Setup__fact--${step.parts[0].id}`}>{t('setupPart', {
+              title: t('sectionTitle', { label: step.label }), what: partContents(step.parts[0]),
+              duration: duration(minutes?.[step.parts[0].id as SectionId]) })}</li>)}
         </ul>
       </section>
 

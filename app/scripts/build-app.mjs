@@ -53,6 +53,27 @@ export async function buildApp({ release, loadExams }) {
     if (policy(graphHtml) !== policy(indexHtml)) throw new Error('gallery-graph.html must carry the same Content-Security-Policy meta as index.html');
     await writeFile(resolve(dist, 'gallery-graph.html'), graphHtml);
     await bundle('src/gallery/graph-lab.tsx', 'gallery-graph.js');
+
+    // The calculator lab (#347): the calculator workspace alone and in the exam frame, for the browser tests.
+    const calculatorHtml = await readFile('gallery-calculator.html', 'utf8');
+    if (policy(calculatorHtml) !== policy(indexHtml)) throw new Error('gallery-calculator.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-calculator.html'), calculatorHtml);
+    await bundle('src/gallery/calculator-lab.tsx', 'gallery-calculator.js');
+    // The plan lab (#341): the v2 fixture forms through the subject view, the frame and the score providers.
+    const planHtml = await readFile('gallery-plan.html', 'utf8');
+    if (policy(planHtml) !== policy(indexHtml)) throw new Error('gallery-plan.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-plan.html'), planHtml);
+    // Its forms: each v2 fixture's authored plan and keys, as one classic script (no uv or compile step here).
+    const labForms = {};
+    for (const form of ['fx-paper4', 'fx-branch']) {
+      const directory = resolve('..', 'exams/fixtures', form);
+      const keys = {};
+      for (const file of (await readdir(resolve(directory, 'keys'))).sort())
+        Object.assign(keys, JSON.parse(await readFile(resolve(directory, 'keys', file), 'utf8')));
+      labForms[form] = { plan: JSON.parse(await readFile(resolve(directory, 'plan.json'), 'utf8')), keys };
+    }
+    await writeFile(resolve(dist, 'gallery-plan-data.js'), `self.APCY_PLAN_LAB = ${JSON.stringify(labForms)};\n`);
+    await bundle('src/gallery/plan-lab.tsx', 'gallery-plan.js');
   }
 
   const exams = [];

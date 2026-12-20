@@ -1,12 +1,16 @@
 import { annotationScope, type AnnotationStore } from '../../annotations';
 import type { EngineState, OptionId, QuestionPackage } from '../../engine';
+import { LEGACY_LETTERS } from '../../content/subject';
 import type { ContentBlock } from '../../content/types';
 import { ratioOf } from '../../components/split';
 
 export type Question = QuestionPackage['section1']['questions'][number];
 
-/** The four choices, in the order they are drawn and read (UI-CHOICE-01, DEC-33: no fifth choice). */
-export const OPTION_IDS: readonly OptionId[] = ['A', 'B', 'C', 'D'];
+/**
+ * The choices in the order they are drawn and read (UI-CHOICE-01, DEC-33: no fifth choice): the legacy lens's profile
+ * (`cyber/1`) sets four options.
+ */
+export const OPTION_IDS = LEGACY_LETTERS as readonly OptionId[];
 
 /**
  * A block list of the package as the renderer types it. The package types are generated from the package schema,

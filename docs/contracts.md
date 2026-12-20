@@ -652,7 +652,16 @@ Typed and paper rubrics may carry scoring criteria and rationales.
 It emits `plan.js`, `questions/<module>.js`, `answers/<module>.js`, and
 `route-keys/<source>.js` as classic scripts registered under `APCY_DATA`. The manifest's `plan` carries
 module and item metadata. Questions carry the full prompts, answers carry the answer records,
-and `route-keys` carry the source's scored keys and rule.
+and `route-keys` carry the source's scored keys and rule. The SAT profile's `route_rules`
+maps each first-module ID to its local practice rule. Its `route_scorable` pins 25 scored
+Reading and Writing items and 20 scored Math items in their respective first modules.
+The compiler and loader check both the rules and the scorable counts. A numeric `key` can be a list of accepted response
+strings. Keys must be nonblank and have no leading or trailing whitespace. Routing v1
+trims only the response, using ECMAScript `trim()` semantics in the compiler and app.
+These include Unicode space separators such as U+00A0 and U+2003, the ECMAScript line
+terminators, tab, vertical tab, form feed, and U+FEFF. U+0085 is retained.
+The trimmed response is compared against the listed forms. #372 replaces it
+with the shared response grader.
 
 The semantic `plan_hash` is SHA-256 over the existing canonical JSON representation of the plan
 metadata, resolved profile, and all asset payloads. The manifest carries per-asset digests in `asset_hashes` and a
@@ -661,6 +670,21 @@ and validates metadata at open and each requested asset as it loads. Opening a p
 only `plan.js`. Engine callers select which module to open and when to request route keys and
 answers. The v1 compiler and legacy hash recipe remain unchanged.
 
+A catalogue row may also carry `program`, `program_title`, `edition`, `edition_title` and `number`
+(#341). A row without them reads as program `cyber`, edition `1`, and an `exam-N` id keeps N as its
+number, so the five legacy forms keep their order and names. Two rows may share a number only in
+different programs or editions; the app refuses the catalogue otherwise. Home chooses program, then
+edition, then form, and names a form with its program wherever the catalogue holds more than one.
+The app reads every form through a subject view (`app/src/content/subject.ts`): the legacy lens for
+v1 packages, the plan and resolved profile for v2. Its parts, tools, review grid, directions and score
+breakdown come from that view, never from fixed Cybersecurity counts. A v2 item's display number comes from
+its loaded question asset, as authored; items are told apart by their semantic ids. A score provider refuses
+a result map that lacks an item on the path, and a profile scoring with no plan provider yet (`cyber-70-30`)
+is reported as unsupported rather than drawn as another method's counts. The plan sitting (#339) does not draw
+through these components yet, so the development build's plan lab (`dist/gallery-plan.html`, never in a release)
+draws the v2 fixtures through the same frame, review grid, response placeholders and score providers, with
+review, movement and read-only access from #339's `modulePolicy`.
+
 To expose compiled plans in the browser shell, the catalogue script may register
 `APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,
 and `manifestHash`. Use the tuple identity for `id`, an app-relative directory under
@@ -668,7 +692,11 @@ and `manifestHash`. Use the tuple identity for `id`, an app-relative directory u
 opens plans with their own start and resume controls. Each sitting has a v2 snapshot
 under `apcy:v2:attempt:<id>` with its exact tuple identity and plan hash. A pending route's
 lock and responses are saved in that snapshot before the route keys load. The decision is
-saved there before opening branch questions. Claims and saves share a cross-window lock,
+saved there before opening branch questions. A pending route can finish from its immutable
+source responses after reload. A saved decision is reused without evaluation. The SAT decision
+contains only the branch, versioned rule, and correct and scorable counts. Restore and
+import check that the correct count cannot exceed the number of answered scorable source
+items, without loading the keys. Claims and saves share a cross-window lock,
 using IndexedDB transactions on browsers without Web Locks. The saved record carries
 its creation order for Resume numbering. During unload, the current owner can also
 save its clock high-water mark under `apcy:v2:clock:<id>:<owner>` so the next claim can

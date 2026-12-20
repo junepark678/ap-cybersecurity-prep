@@ -3,8 +3,8 @@ import type { QuestionPackage } from '../../engine';
 import { beneathBreak, useEngineState } from '../../shell/hooks';
 import { text } from '../../text/catalogue';
 import { Legend, PARTS_REVIEW_LEGEND, REVIEW_LEGEND } from './Legend';
-import { navigatorModel, sameNavigator, type GridCell } from './model';
-import { QuestionGrid } from './QuestionGrid';
+import { navigatorModel, sameNavigator, type GridCell, type NavigatorModel } from './model';
+import { GridGroups, QuestionGrid } from './QuestionGrid';
 import './navigator.css';
 
 /**
@@ -17,9 +17,17 @@ import './navigator.css';
  */
 export function ReviewPage({ questions, onChoose }: { questions: QuestionPackage; onChoose: (index: number, cell: GridCell) => void }) {
   const model = useEngineState(state => navigatorModel(beneathBreak(state), questions), sameNavigator);
+  if (!model) return null;
+  return <ReviewCard model={model} onChoose={onChoose} />;
+}
+
+/**
+ * The review page's content for any part's grid (#341): the same title, guidance, legend and cells whether the grid
+ * comes from a legacy section or a plan part. The title takes focus when it mounts.
+ */
+export function ReviewCard({ model, onChoose }: { model: NavigatorModel; onChoose: (index: number, cell: GridCell) => void }) {
   const title = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => { title.current?.focus({ preventScroll: true }); }, []);
-  if (!model) return null;
   return <div class={model.parts ? 'ReviewPage ReviewPage--parts' : 'ReviewPage'}>
     <h2 class="ReviewPage__title" ref={title} tabIndex={-1}>{text.reviewTitle}</h2>
     <p class="ReviewPage__guidance">{model.parts ? text.reviewGuidanceParts : text.reviewGuidance}</p>
@@ -30,6 +38,7 @@ export function ReviewPage({ questions, onChoose }: { questions: QuestionPackage
       </div>
       <QuestionGrid cells={model.cells} label={model.title} showCurrent={false}
         onChoose={cell => onChoose(cell.index, cell)} />
+      <GridGroups groups={model.groups} showCurrent={false} onChoose={cell => onChoose(cell.index, cell)} />
     </section>
   </div>;
 }
