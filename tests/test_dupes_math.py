@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 from apcy.dupes.bank import load_bank
 from apcy.dupes.checks import compare
-from apcy.dupes.normalize import normalize, normalize_math
+from apcy.dupes.normalize import normalize, normalize_formula
 from test_dupes import item, write_pack
 
 
@@ -17,40 +17,53 @@ from test_dupes import item, write_pack
     ("tex", "expected"),
     [
         ("3.5 + 12", "<n>+<n>"),  # numbers to a placeholder
-        ("2x^2 - 7x + 1", "<n><v>^<n>-<n><v>+<n>"),
-        ("f(t) = g(t)", "<v>(<v>)=<v>(<v>)"),  # single-letter names to a placeholder
-        ("dx/dt", "dx<div>dt"),  # a two-letter name is a word, not a variable
-        (r"\sin x", "sin<v>"),  # a command loses its backslash and keeps its name
-        ("x ^ 2 + 3 x", "<v>^<n>+<n><v>"),  # whitespace removed
-        (r"x^{2}+3x", "<v>^<n>+<n><v>"),
-        (r"\int_0^3 x^2\,dx", "int_<n>^<n><v>^<n>dx"),
-        (r"\sqrt{x+1}", "sqrt(<v>+<n>)"),  # a radicand keeps its extent
-        (r"\sqrt{x}+1", "sqrt(<v>)+<n>"),
+        ("2x^2 - 7x + 1", "<n><var>^<n>-<n><var>+<n>"),
+        ("f(t) = g(t)", "<var><var>=<var><var>"),  # names to a placeholder; (t) is one atom
+        (r"\sin x", "sin<var>"),  # a command loses its backslash and keeps its name
+        ("sin x", "sin<var>"),
+        ("x ^ 2 + 3 x", "<var>^<n>+<n><var>"),  # whitespace removed
+        (r"x^{2}+3x", "<var>^<n>+<n><var>"),
+        (r"\int_0^3 x^2\,dx", "int_<n>^<n><var>^<n><d>"),
+        (r"\sqrt{x+1}", "sqrt{<var>+<n>}"),  # a radicand keeps its extent
+        (r"\sqrt{x}+1", "sqrt<var>+<n>"),
     ],
 )
 def test_a_formula_is_reduced_to_its_shape(tex: str, expected: str) -> None:
-    assert normalize_math(tex) == expected
+    assert normalize_formula(tex) == expected
 
 
 @pytest.mark.parametrize(
     "variants",
     [
-        (
-            r"\frac{3x+2}{x-1}",
-            "(3x+2)/(x-1)",
-            "(3x+2)÷(x-1)",
-            r"(3x+2) \div (x-1)",
-            r"\dfrac{3x + 2}{x - 1}",
-        ),
+        # a quotient: infix, \frac, \dfrac, \div, ÷ and parentheses around a single atom (Opus J1)
+        (r"\frac{x}{3}", "x/3", "x÷3", r"x\div 3", r"\dfrac{x}{3}", "(x)/(3)", r"\frac x3"),
+        (r"\frac{3x+2}{x-1}", "(3x+2)/(x-1)", "(3x+2)÷(x-1)", r"(3x+2) \div (x-1)"),
         (r"\frac{3x+2}{x-1}", r"\frac{7t+9}{t-4}", "(5a+1)/(a-8)"),  # constants and letters
-        (r"\ln x", r"\log_e x", "ln x", r"\log_{e} x", r"\ln t"),
-        (r"\ln(x)", r"\log_e(x)", "ln(x)"),
-        (r"\frac{dy}{dx}", "(dy)/(dx)", "(dy)÷(dx)"),
+        (r"\frac12", r"\frac{1}{2}", "1/2", r"\frac{3}{5}"),  # unbraced \frac
+        # a letter beside a command is masked (Fable J1)
+        (r"x\ln x", r"t\ln t", r"x \ln x", r"y\log_e y"),
+        (r"3^n\sqrt{n}", r"5^k\sqrt{k}", r"2^m\sqrt{m}"),
+        (r"\lim_{x\to 0}", r"\lim_{t\to 5}", r"\lim_{h \to 2}"),
+        (r"\sum_{n=1}^{\infty} 2^n x", r"\sum_{k=1}^{\infty} 7^k t"),
+        # differentials are one token
+        (r"\int x\,dx", r"\int t\,dt", r"\int u \, d u"),
+        (r"\frac{dy}{dx}", r"\frac{dv}{dt}", "dy/dx"),
+        # Greek names are names
+        (r"\theta + 1", r"\alpha + 5", "x+2", r"\phi+9"),
+        (r"\int_0^{\pi} \sin\theta\,d\theta", r"\int_0^{\pi} \sin t\,dt"),
+        # inequalities need no spaces
+        ("x<y", "x < y", "a<b", "p  <  q"),
+        ("x>y", "x > y", "a>b"),
+        # the natural log is one function
+        (r"\ln x", r"\log_e x", "ln x", r"\log_{e} x", r"\ln t", "log_e x"),
+        (r"\ln(x)", r"\log_e(x)", "ln(x)", r"\ln x"),
         (r"2 \cdot x", "2*x", r"2 \times x", "5*t"),
     ],
 )
 def test_forms_of_one_expression_normalise_to_one_string(variants: tuple[str, ...]) -> None:
-    assert len({normalize_math(v) for v in variants}) == 1, [normalize_math(v) for v in variants]
+    assert len({normalize_formula(v) for v in variants}) == 1, [
+        normalize_formula(v) for v in variants
+    ]
 
 
 @pytest.mark.parametrize(
@@ -61,20 +74,21 @@ def test_forms_of_one_expression_normalise_to_one_string(variants: tuple[str, ..
         (r"\frac{x+1}{x-1}", "x+1-x-1"),
         (r"\sin x", r"\cos x"),
         (r"x^2", r"x+2"),
+        (r"\sqrt{x+1}", r"\sqrt{x}+1"),
+        ("x<y", "x>y"),
+        (r"\frac{x}{3}", r"\frac{3}{x}"),
     ],
 )
 def test_different_expressions_stay_different(first: str, second: str) -> None:
-    assert normalize_math(first) != normalize_math(second)
+    assert normalize_formula(first) != normalize_formula(second)
 
 
 def test_only_formulas_are_rewritten() -> None:
     inline = r"Find \(\frac{3x+2}{x-1}\) when the value is 5."
     other = r"Find \(\frac{7y+9}{y-4}\) when the value is 8."
-    assert normalize(inline).startswith("find (<n><v>+<n>)<div>(<v>-<n>) when")
-    assert normalize(inline).split(" when")[0] == normalize(other).split(" when")[0]
-    # prose outside a formula keeps its words and still masks its numbers as before
-    assert "the value is <n>" in normalize(inline)
-    assert normalize(r"The x and y of \[x^2 + 1\]") == "the x and y of <v>^<n>+<n>"
+    assert normalize(inline) == normalize(other)
+    assert normalize(inline).startswith("find (<n><var>+<n>)<div>(<var>-<n>) when")
+    assert normalize(r"The x and y of \[x^2 + 1\]") == "the x and y of <var>^<n>+<n>"
 
 
 def test_text_without_a_formula_is_read_as_before() -> None:
@@ -84,7 +98,8 @@ def test_text_without_a_formula_is_read_as_before() -> None:
 
 
 def test_literal_numbers_keep_constants_for_the_leak_search() -> None:
-    assert normalize_math("3x + 7", literal_numbers=True) == "3x+7"
+    assert normalize_formula("3x + 7", literal=True) == "3x+7"
+    assert "3x+7" in normalize(r"The key is \(3x + 7\).", literal_numbers=True)
 
 
 def math_item(exam: str, number: int, stem: str, options: list[str]) -> dict[str, Any]:

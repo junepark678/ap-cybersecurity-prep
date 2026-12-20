@@ -34,8 +34,10 @@ PLACEHOLDERS = (
     "hex",
     "port",
     "n",
-    "v",
+    "var",
     "div",
+    "ln",
+    "d",
 )
 
 _FILE_EXTENSIONS = (
@@ -238,93 +240,140 @@ _QUOTES = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'", "–": 
 # -- mathematics ---------------------------------------------------------------------------------
 #
 # Two Calculus BC questions that differ only in their constants, their letters or the way a
-# quotient is written are one question. Formulas sit between `\\(` and `\\)` (or `\\[` and
-# `\\]`), the notation of ADR 0005, and only those segments are rewritten, so prose and the
-# Cybersecurity banks are read as before. In a formula:
+# quotient is written are one question. Formulas sit between `\(` and `\)` (or `\[` and `\]`), the
+# notation of ADR 0005, and only those segments are rewritten, so prose and the Cybersecurity
+# banks are read as before. The tokenizer of candidate A (`normalize_formula`) is the base; a
+# formula becomes a string of tokens where:
 #
-# * every number becomes `<n>` and every single-letter name becomes `<v>`;
-# * `\\frac{a}{b}`, `a/b`, `a\\div b` and `a\u00f7b` become the same `(a)<div>(b)`;
-# * `\\sqrt{a}` becomes `sqrt(a)`, so its radicand keeps its extent;
-# * `\\ln`, `ln`, `\\log_e` and `log_e` become `ln` (a natural log is one function);
-# * `\\cdot`, `\\times` and `*` become `*`, and sizing commands and spacing are dropped;
-# * every other command loses its backslash (`\\sin` and `sin` agree), and all whitespace and
-#   braces are removed, so `x^{2}` and `x ^ 2` agree.
+# * every number is `<n>`, every single-letter or Greek name is `<var>`, and a differential
+#   (`dx`, `dt`, `d\theta`) is `<d>`;
+# * `\frac{a}{b}`, `\frac12`, `a/b`, `a\div b` and `a÷b` are one `a<div>b`, and parentheses or
+#   braces around a single atom are dropped, so `\frac{x}{3}` and `x/3` agree;
+# * `\ln`, `ln`, `\log_e` and `log_e` are one `<ln>`; `\log` stays `log`, a different function;
+# * `\cdot`, `\times` and `*` are `*`; sizing commands, spacing and whitespace are dropped, every
+#   other command loses its backslash (`\sin` and `sin` agree) and keeps its name, and a radicand
+#   keeps its braces (`\sqrt{x+1}` is not `\sqrt{x}+1`).
+#
+# Letters are masked token by token, so a letter beside a command (`x\ln x`, `3^n\sqrt{n}`,
+# `\lim_{x\to 0}`) is masked like any other, and `<` and `>` need no special case.
 
-_MATH_SEGMENT = re.compile(r"\\\((?P<inline>.+?)\\\)|\\\[(?P<display>.+?)\\\]", re.DOTALL)
-_FRACTIONS = ("\\dfrac", "\\tfrac", "\\frac")
-_SIZING = re.compile(r"\\(?:left|right|big|Big|bigg|Bigg)\b|\\[,:; !]|\\q?quad\b")
-_LOG_E = re.compile(r"(?<![A-Za-z])\\?log_\{?e\}?(?![A-Za-z])")
-_MATH_COMMAND = re.compile(r"\\([A-Za-z]+)")
-_MATH_NUMBER = re.compile(r"\d+(?:\.\d+)?")
-_MATH_LETTER = re.compile(r"(?<![A-Za-z<])[A-Za-z](?![A-Za-z>])")
+_FORMULA = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
+_FUNCTION_WORDS = (
+    "arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|sec|csc|cot|exp|log|lim|sqrt|sum|int|ln"
+)
+_MATH_TOKEN = re.compile(
+    r"\\?log_(?:\{e\}|e)(?![A-Za-z])"
+    r"|\\[A-Za-z]+|\\[,:;! ]"
+    rf"|(?:{_FUNCTION_WORDS})(?![a-z])"
+    r"|\d+(?:\.\d+)?|\.\d+|[A-Za-z]|[^\s]"
+)
+_FRACTION = re.compile(r"\\[dt]?frac(?=\{)")
+_BARE_FRACTION = re.compile(r"\\([dt]?frac)\s*([0-9A-Za-z])\s*([0-9A-Za-z])")
+_DROPPED = frozenset({r"\,", r"\:", r"\;", r"\!", "\\ ", r"\left", r"\right", r"\big", r"\Big"})
+_GREEK_NAMES = frozenset(
+    "alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi "
+    "rho sigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Sigma Upsilon "
+    "Phi Psi Omega".split()
+)
+_ATOM_PARENS = re.compile(r"\((<var>|<n>|<d>)\)|\{(<var>|<n>)\}")
 
 
-def _group(text: str, at: int) -> tuple[str, int] | None:
-    """The balanced `{...}` group starting at `at` (after blanks), and the index after it."""
-    while at < len(text) and text[at] == " ":
-        at += 1
-    if at >= len(text) or text[at] != "{":
+def _group_end(source: str, start: int) -> int | None:
+    if source[start : start + 1] != "{":
         return None
     depth = 0
-    for index in range(at, len(text)):
-        depth += {"{": 1, "}": -1}.get(text[index], 0)
-        if depth == 0:
-            return text[at + 1 : index], index + 1
+    for index in range(start, len(source)):
+        char = source[index]
+        if index and source[index - 1] == "\\":
+            continue
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return index
     return None
 
 
-def _fractions(text: str) -> str:
-    """`\\frac{a}{b}` (and `\\dfrac`, `\\tfrac`) as `(a)/(b)`, innermost last, until none remain."""
-    while True:
-        start = max(text.rfind(name) for name in _FRACTIONS)
-        if start < 0:
-            return text
-        name = next(n for n in _FRACTIONS if text.startswith(n, start))
-        top = _group(text, start + len(name))
-        bottom = _group(text, top[1]) if top else None
-        if top is None or bottom is None:
-            return text.replace(name, "frac")  # malformed: keep the word, never loop
-        text = f"{text[:start]}({top[0]})/({bottom[0]}){text[bottom[1] :]}"
+def _infix_fractions(source: str) -> str:
+    """`\\frac{a}{b}` as `(a)/(b)`, innermost first, keeping groups inside either operand."""
+    source = _BARE_FRACTION.sub(r"\\\1{\2}{\3}", source)
+    for match in reversed(list(_FRACTION.finditer(source))):
+        numerator = match.end()
+        close_top = _group_end(source, numerator)
+        if close_top is None:
+            continue
+        close_bottom = _group_end(source, close_top + 1)
+        if close_bottom is None:
+            continue
+        top = source[numerator + 1 : close_top]
+        bottom = source[close_top + 2 : close_bottom]
+        source = f"{source[: match.start()]}({top})/({bottom}){source[close_bottom + 1 :]}"
+    return source
 
 
-def _roots(text: str) -> str:
-    """`\\sqrt{a}` as `\\sqrt(a)`, so the radicand keeps its extent (`\\sqrt{x+1}` is not
-    `\\sqrt{x}+1`)."""
-    while True:
-        start = text.rfind("\\sqrt{")
-        if start < 0:
-            return text
-        body = _group(text, start + len("\\sqrt"))
-        if body is None:
-            return text.replace("\\sqrt{", "\\sqrt ")
-        text = f"{text[:start]}\\sqrt({body[0]}){text[body[1] :]}"
+def _is_name(token: str) -> bool:
+    return (len(token) == 1 and token.isalpha()) or (
+        token.startswith("\\") and token[1:] in _GREEK_NAMES
+    )
 
 
-def normalize_math(tex: str, *, literal_numbers: bool = False) -> str:
-    """The comparison form of one formula (see the notes above). `literal_numbers` keeps numbers
-    and letters as written, for the leak search; the other rules still apply."""
-    text = unicodedata.normalize("NFKC", tex).replace("\u2212", "-").replace("\u00f7", "/")
-    text = _SIZING.sub(" ", text)
-    text = _roots(_fractions(text))
-    text = _LOG_E.sub("ln", text)
-    text = re.sub(r"\\(?:cdot|times)\b", "*", text)
-    text = re.sub(r"\\div\b", "/", text)
-    text = _MATH_COMMAND.sub(lambda match: match.group(1).lower(), text)
-    text = text.replace("\\", " ")
-    if not literal_numbers:
-        text = _MATH_NUMBER.sub("<n>", text)
-        text = _MATH_LETTER.sub("<v>", text)
-    text = text.replace("/", "<div>")
-    return re.sub(r"[\s{}]+", "", text)
+def normalize_formula(source: str, *, literal: bool = False) -> str:
+    """The comparison form of one delimited TeX formula (see the notes above).
+
+    `literal` keeps numbers and names as written, for the leak search; every other rule applies.
+    """
+    source = re.sub(r"(\\[A-Za-z]+)\s+(?=[A-Za-z])", r"\1 ", source)
+    source = _infix_fractions(source.replace("÷", "/").replace("\u2212", "-"))
+    tokens = [t for t in _MATH_TOKEN.findall(source) if not t.isspace() or t == "\\ "]
+    output: list[str] = []
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        index += 1
+        if token in _DROPPED:
+            continue
+        if token in ("/", r"\div"):
+            output.append("<div>")
+        elif token in ("ln", r"\ln") or re.fullmatch(r"\\?log_(?:\{e\}|e)", token):
+            output.append("ln" if literal else "<ln>")
+        elif token in (r"\cdot", r"\times", "*"):
+            output.append("*")
+        elif token[0].isdigit() or (token[0] == "." and len(token) > 1):
+            output.append(token if literal else "<n>")
+        elif token == "d" and index < len(tokens) and _is_name(tokens[index]):
+            output.append("d" + tokens[index].lstrip("\\") if literal else "<d>")
+            index += 1
+        elif _is_name(token):
+            output.append(token.lstrip("\\") if literal else "<var>")
+        elif token.startswith("\\") and len(token) > 1 and token[1].isalpha():
+            output.append(token[1:])
+        else:
+            output.append(token)
+    text = "".join(output)
+    previous = None
+    while previous != text:  # parentheses around one atom add nothing: ((x)) is x
+        previous = text
+        text = _ATOM_PARENS.sub(lambda m: m.group(1) or m.group(2), text)
+    return text
 
 
-def _math_segments(text: str, literal_numbers: bool) -> str:
-    def replace(match: re.Match[str]) -> str:
-        inline = match.group("inline")
-        body = inline if inline is not None else match.group("display")
-        return f" {normalize_math(body, literal_numbers=literal_numbers)} "
-
-    return _MATH_SEGMENT.sub(replace, text)
+def _math_segments(text: str, masks: RegistryMasks | None, literal_numbers: bool) -> str | None:
+    """The text with each formula normalised and the prose around it normalised as before, or
+    None when the text holds no formula."""
+    if not _FORMULA.search(text):
+        return None
+    pieces: list[str] = []
+    cursor = 0
+    for match in _FORMULA.finditer(text):
+        pieces.append(
+            normalize(text[cursor : match.start()], masks, literal_numbers=literal_numbers)
+        )
+        body = match[1] if match[1] is not None else match[2]
+        pieces.append(normalize_formula(body, literal=literal_numbers))
+        cursor = match.end()
+    pieces.append(normalize(text[cursor:], masks, literal_numbers=literal_numbers))
+    return " ".join(piece for piece in pieces if piece)
 
 
 def _fold(value: str) -> str:
@@ -372,7 +421,9 @@ def normalize(
     uses it so that a key naming port 443 is not turned into "any port".
     """
     text = unicodedata.normalize("NFKC", text).translate(_QUOTES)
-    text = _math_segments(text, literal_numbers)
+    pieces = _math_segments(text, masks, literal_numbers)
+    if pieces is not None:
+        return pieces
     if masks is not None:
         text = masks.pattern.sub(lambda m: masks.placeholders[_fold(m[0])], text)
     text = _ROLE_NAME.sub(
