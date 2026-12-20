@@ -352,7 +352,7 @@ Drafted keys obey the run length, run count, periodic pattern and set uniform ke
 
 ## Calculus BC blueprints
 
-Owned by BCD0.3 (#354). Calculus BC forms are planned in `blueprints/calculus-bc/` under rules written in `docs/drafting/calculus-bc-blueprint-rules.md`, with the values in `tools/apcy/bc_blueprint_constants.py` (each marked as a spec fact, a practice assumption or derived). This is separate from the Cybersecurity blueprints above, whose schemas, files and defaults are unchanged. Four closed schemas describe the records; the files are read by `apcy blueprint bc ...` only.
+Owned by BCD0.3 (#354). Calculus BC forms are planned in `blueprints/calculus-bc/` under rules written in `docs/drafting/calculus-bc-blueprint-rules.md`, with the values in `tools/apcy/bc_blueprint_constants.py` (each marked as a spec fact, a practice assumption or derived). This is separate from the Cybersecurity blueprints above, whose schemas, files and defaults are unchanged. Five closed schemas describe the records (the fifth, `bc-projection`, is below); the files are read by `apcy blueprint bc ...` only.
 
 ### Form blueprint (`schemas/bc-blueprint.schema.json`)
 
@@ -390,7 +390,11 @@ Per free-response plan: `number` (1 to 6), `id`, `module` (`frq-a` or `frq-b`), 
 | `rows` | `item`, `part`, `response_format`, `item_hash`, `author`, `key`, `key_value`, `reference_answer`, `points`, `solves`, `machine`, `screens`, `status` and `adjudication`. |
 | `findings` | `id`, `item`, `kind`, `status` and `summary`. |
 
-A solve has `solver`, `blind`, `sealed_sha256`, `answer`, `value`, `method`, `seconds` and `agrees`. A point of a free-response row has `id`, `reference` and `solvers`. The `machine` record has `kind`, `reference`, `methods`, `agreement`, `rounded`, `truncated`, `margin_ok`, `calc_path` and `result`. The `screens` are `duplicate`, `clues`, `figure`, `scope` and `time`, each with `result` and `detail`. An `adjudication` has `id`, `outcome`, `by`, `date`, `rationale` and `supersedes_hash`. A ledger holds no key text beyond the letter, no solution and no rubric.
+A solve has `solver`, `blind`, `sealed_sha256`, `item_hash` (the hash of the item version it solved), `answer`, `value`, `method`, `seconds` and `agrees`. A point of a free-response row has `id`, `reference` and `solvers`. The `machine` record has `kind`, `reference`, `methods`, `agreement`, `rounded`, `truncated`, `margin_ok`, `calc_path` and `result`. The `screens` are `duplicate`, `clues`, `figure`, `scope` and `time`, each with `result` and `detail`. An `adjudication` has `id`, `outcome`, `by`, `date`, `rationale` and `supersedes_hash`. A ledger holds no key text beyond the letter, no solution and no rubric.
+
+### Synthetic projection (`schemas/bc-projection.schema.json`)
+
+The input of `bc conform` and `bc keys`: `schema_version`, `revision`, `program`, `edition`, `form` and `items`. A multiple-choice item has `id`, `number`, `module`, `unit`, `strand`, `skill_group`, `representation`, `figure`, `family`, `context`, `calculator` (`class`, `ops`, `features`), `answer_form`, `check`, `difficulty`, `option_order`, `key` and four `options` (`id`, `text`); a free-response item has `id`, `number`, `module`, `scope`, `theme`, `setting` and `parts` (`part`, `strand`, `calculator`, `answer_form`, `check`, `points` of `id` and `skill_group`). The schema is closed, so an unknown field, a boolean `schema_version`, a null option text or an id of the other response kind is a `projection` violation and not a crash.
 
 ### Commands
 

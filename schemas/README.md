@@ -12,7 +12,7 @@ Owned by milestone A0.3 (content and exam-package contracts). Store data schemas
 | `exam-manifest.schema.json` | timings, directions and counts of one exam |
 | `exam-package.schema.json` | the package the app loads, with its `answers` object |
 | `exam-package-questions.schema.json` | the same package without `answers`; what question screens may read |
-| `bc-blueprint.schema.json`, `bc-strands.schema.json`, `bc-profile-expectation.schema.json`, `bc-checks.schema.json` | the Calculus BC form plan, strand index, profile expectation and check ledger (`blueprints/calculus-bc/`, `reviews/calculus-bc/`) |
+| `bc-blueprint.schema.json`, `bc-strands.schema.json`, `bc-profile-expectation.schema.json`, `bc-checks.schema.json`, `bc-projection.schema.json` | the Calculus BC form plan, strand index, profile expectation, check ledger and synthetic item projection (`blueprints/calculus-bc/`, `reviews/calculus-bc/`) |
 | `samples/` | valid and invalid package samples with their expected verdicts (`verdicts.json`) |
 | `registry.schema.json` | the scenario registry `registry/scenarios.yaml`: fictional artifacts per namespace |
 

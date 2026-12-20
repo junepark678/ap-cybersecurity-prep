@@ -104,9 +104,18 @@ CALCULATOR_CLASSES_BY_MODULE = {
     "frq-a": ("neutral", "active"),
     "frq-b": ("none",),
 }
-# FACT bc-tech.md:22-26: plot, zero, derivative at a point, definite integral; the table of values
-# is a practice-design capability. `evaluate` is ADR 0004 section 2, `intersect` and `extremum`
-# are ADR 0004 section 3 (#349). R3 adopts these eight, each on one expression in x in radians.
+# FACT bc-tech.md:22-25, 28-29: the explicit minimum capability set of a graphing calculator. The
+# spec lists these four; every other operation below is a practice choice.
+CALCULATOR_SPEC_MINIMUM = ("plot", "root", "derivative", "integral")
+# FACT bc-tech.md:26, 28-32: the table of function values is a practice-design capability, not an
+# official minimum calculator feature.
+CALCULATOR_SPEC_PRACTICE_DESIGN = ("table",)
+# PRACTICE (#354 R3): the operations a slot or part may list beyond the spec's list. `evaluate` is
+# ADR 0004 section 2; `intersect` and `extremum` are ADR 0004 section 3 (#349). Each works on one
+# expression in x in radians.
+CALCULATOR_PRACTICE_OPS = ("evaluate", "intersect", "extremum")
+# PRACTICE (#354 R3): the eight-operation vocabulary the blueprint accepts: the spec's four, the
+# practice-design table and the three practice operations above. A test proves it is their union.
 CALCULATOR_OPS = (
     "evaluate",
     "plot",
@@ -117,6 +126,29 @@ CALCULATOR_OPS = (
     "derivative",
     "integral",
 )
+# FACT docs/decisions/0004-offline-calculator.md:30: one calculator job is bounded to 100,000
+# evaluation steps; a limit failure is `limitExceeded` or `budgetExceeded`. An active item whose
+# intended path would hit either is rejected, as for the other failure codes below.
+ADR_STEP_BUDGET = 100_000
+# FACT docs/decisions/0004-offline-calculator.md:34: failure codes an active item must never
+# produce on its intended path.
+ADR_REJECTED_CODES = (
+    "budgetExceeded",
+    "limitExceeded",
+    "noRoot",
+    "notConverged",
+    "undefinedInInterval",
+)
+# FACT docs/decisions/0004-offline-calculator.md:40: the corpus tolerances of the operations a
+# blueprint may list: simple root coordinate 1e-8, extremum coordinate 1e-6, derivative 1e-8
+# relative, integral 1e-9. They are comparison targets for selected regular cases, not promises
+# about every input.
+ADR_TOLERANCES = {
+    "root": "1e-8",
+    "extremum": "1e-6",
+    "derivative": "1e-8",
+    "integral": "1e-9",
+}
 # PRACTICE (#354 R3, BC-A17): the one feature a slot may name.
 CALCULATOR_FEATURES = ("user-function",)
 # PRACTICE (#354 R3): values that always fail, with the reason printed. The tool limits come from
@@ -157,8 +189,10 @@ FRQ_A_ACTIVE_PARTS = 2
 FRQ_A_ACTIVE_POINTS = 4
 FRQ_A_OP_GROUPS = (("derivative",), ("root", "intersect"), ("extremum",))
 FRQ_A_OP_GROUPS_MIN = 2
-# FACT bc-tech.md:34-37: a response that uses a calculator result shows the setup and the value, so
-# a part using one of these operations has a `setup` point.
+# PRACTICE (#354 R3, local choice): a part using one of these three operations has a `setup` rubric
+# point. The spec only says a response that relies on a calculator result shows the setup and the
+# value (FACT bc-tech.md:34-37); it names no operation, and which operations carry a setup point is
+# this blueprint's decision. `evaluate`, `derivative`, `extremum`, `plot` and `table` carry none.
 FRQ_SETUP_OPS = ("integral", "root", "intersect")
 # PRACTICE (#354 R3): an improper integral is never calculator work, so its strand is class none.
 IMPROPER_STRAND = "u6-improper"

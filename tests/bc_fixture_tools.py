@@ -132,7 +132,7 @@ DIAGNOSTIC = re.compile(r"^(?P<where>.*): (?P<rule>[^:]+): measured ")
 
 
 def parse_diagnostics(text: str) -> list[tuple[str, str]]:
-    """The (rule, location) pairs of the `<where>: <rule>: measured ...` lines of a command's output."""
+    """The (rule, location) pairs of the `<where>: <rule>: measured ...` lines of command output."""
     pairs = []
     for line in text.splitlines():
         match = DIAGNOSTIC.match(line)
@@ -141,7 +141,9 @@ def parse_diagnostics(text: str) -> list[tuple[str, str]]:
     return pairs
 
 
-def check_command_output(case: dict[str, Any], stderr: str, command: str | None = None) -> list[str]:
+def check_command_output(
+    case: dict[str, Any], stderr: str, command: str | None = None
+) -> list[str]:
     """`check_expectation` for the diagnostics a command line printed."""
 
     class Printed:
