@@ -1,0 +1,185 @@
+schema_version: 1
+form: sat-3
+rounds:
+  - revision: 1
+    blueprint_hash: "553ff679b553bd9e988fb38b63b601e2f6334c70aafd0e8df1725e37bc782a21"
+    date: "2026-12-21"
+    reviewer_model: gpt-6.3-astra
+    report: reviews/sat/blueprint-freeze-r1-review.md
+    slots:
+      - {id: sat-3-r1-q01, module: r1, number: 1, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "df9c893adc273233414bbc01cdb638d183ef1b18755a2185c3d14a6e3ba33ed4"}
+      - {id: sat-3-r1-q02, module: r1, number: 2, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "a85d8acd4ecdf73d969fcef96387f1506de29239c9942a90a5ee0eb2bc646a17"}
+      - {id: sat-3-r1-q03, module: r1, number: 3, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "80557f90b1c511fa212afa70a67362df12af377dbeae44eb3ca8a25ef0241c8a"}
+      - {id: sat-3-r1-q04, module: r1, number: 4, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "b1e69a257d01e601f9f9142816d88d9d9c5f38bfd56b13ddab3ca36c46c52b3e"}
+      - {id: sat-3-r1-q05, module: r1, number: 5, skill: RW-C-02, kind: choice, pretest: false, slot_hash: "0253cca5d54f387ae8e383160c54b8d821894deb5076086884946055db7ddb4c"}
+      - {id: sat-3-r1-q06, module: r1, number: 6, skill: RW-C-02, kind: choice, pretest: false, slot_hash: "6a0948fcbe00af2453c3497e0cd5d28fc98231c200fb96fee168044cbb5a017d"}
+      - {id: sat-3-r1-q07, module: r1, number: 7, skill: RW-C-02, kind: choice, pretest: false, slot_hash: "49d2c022d3ffd8dbab5048a146462c8b83286884cb5646a459ddc0c4752e7cd5"}
+      - {id: sat-3-r1-q08, module: r1, number: 8, skill: RW-C-03, kind: choice, pretest: true, slot_hash: "455f77a3209e12ac7a9acc23bded87a6cac6d3c7926253094e94cb7c9122da41"}
+      - {id: sat-3-r1-q09, module: r1, number: 9, skill: RW-I-01, kind: choice, pretest: false, slot_hash: "3e0ffcb7b0cf4b2af659b7c01ae3e9356840555fea65659364812733262c68cd"}
+      - {id: sat-3-r1-q10, module: r1, number: 10, skill: RW-I-01, kind: choice, pretest: false, slot_hash: "26a80d50e339a292fc5ace5ae1a176004ae63eabde34b31acc248c7f1bf57cf2"}
+      - {id: sat-3-r1-q11, module: r1, number: 11, skill: RW-I-03, kind: choice, pretest: false, slot_hash: "e328b6cb2fef6373c940e56fbf35e8294ca0164093b9614166f58b103254dcc0"}
+      - {id: sat-3-r1-q12, module: r1, number: 12, skill: RW-I-03, kind: choice, pretest: false, slot_hash: "118983a1d4ae4716f69750c7b44b369aa4b216fd4bff4af1e9b10dfb5cdff3d6"}
+      - {id: sat-3-r1-q13, module: r1, number: 13, skill: RW-I-03, kind: choice, pretest: false, slot_hash: "03c8c30784bed7091725871fd257c8d319b099617cca4bfdddfb96670726117f"}
+      - {id: sat-3-r1-q14, module: r1, number: 14, skill: RW-I-02, kind: choice, pretest: false, slot_hash: "65b637e588be18b28f1a20b77ff9675a7c66ec15cf393d151d695611c48129d2"}
+      - {id: sat-3-r1-q15, module: r1, number: 15, skill: RW-I-02, kind: choice, pretest: false, slot_hash: "8c9b3e30592ef414b7c33c0555f7dd5f8961a1204af2927dbd383c30a5ae237f"}
+      - {id: sat-3-r1-q16, module: r1, number: 16, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "68b23ee41738293deb1053c305fbb6c093356eb6acabae1eb111b48f51ee3aca"}
+      - {id: sat-3-r1-q17, module: r1, number: 17, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "abe38fba1b1efb9777d82f70553437f7050d233533d54d4e07e7d087334793a9"}
+      - {id: sat-3-r1-q18, module: r1, number: 18, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "8565a7b329ff7698ea0b90b8958a33afd2544e40d56a3ebd29674b9674c4b445"}
+      - {id: sat-3-r1-q19, module: r1, number: 19, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "0625e463452d12c0622306aeb8cb9713e0a249b2cb5dec40ec75273b96cad1df"}
+      - {id: sat-3-r1-q20, module: r1, number: 20, skill: RW-S-02, kind: choice, pretest: false, slot_hash: "335739571ee4b24d2880b9ba4c33abdb4d725824dddd9d9e201a5210b1210631"}
+      - {id: sat-3-r1-q21, module: r1, number: 21, skill: RW-S-02, kind: choice, pretest: false, slot_hash: "bbf909248e8572a6202b552ef3f984b1f251f63bf0c19166a7b5da1bbde7245f"}
+      - {id: sat-3-r1-q22, module: r1, number: 22, skill: RW-S-02, kind: choice, pretest: false, slot_hash: "d3a8cf72f9821e4d67d0164e9f8ba7d114968feaf0dd8bbdba152cf4b11b6249"}
+      - {id: sat-3-r1-q23, module: r1, number: 23, skill: RW-E-02, kind: choice, pretest: false, slot_hash: "9fa19db1d98ccc14961f81eceb33081050a235223eef070ebdee852e63cee080"}
+      - {id: sat-3-r1-q24, module: r1, number: 24, skill: RW-E-02, kind: choice, pretest: false, slot_hash: "91dbe53fc9803632b0940e9b328ed0a00eedecd6da88cdbf79e459513dfb83cc"}
+      - {id: sat-3-r1-q25, module: r1, number: 25, skill: RW-E-01, kind: choice, pretest: true, slot_hash: "84bdc4661cef4b8a4ab97642d5694434242358fac6c389dd782a4cd351adda8a"}
+      - {id: sat-3-r1-q26, module: r1, number: 26, skill: RW-E-01, kind: choice, pretest: false, slot_hash: "ad904c593b95c1eb838944d5111a9c85f15da8c249eeb569843e7962ffb64c4b"}
+      - {id: sat-3-r1-q27, module: r1, number: 27, skill: RW-E-01, kind: choice, pretest: false, slot_hash: "7f0211e1910cb4777a83502eab0aae588d95b87ede8815d7ced8e38963bdc708"}
+      - {id: sat-3-r2-lower-q01, module: r2-lower, number: 1, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "a3430d8d91aa5f9e8592693607743f5790df33ee7ce01959da7bac995a18b0d7"}
+      - {id: sat-3-r2-lower-q02, module: r2-lower, number: 2, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "65ce64423b58bfdbb3d28083c1123526dda6237652e13dfe8f3115472310f26b"}
+      - {id: sat-3-r2-lower-q03, module: r2-lower, number: 3, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "56e6203488a078274c4b467b3c323d1846cb85988dca146edf3c433a608e6aba"}
+      - {id: sat-3-r2-lower-q04, module: r2-lower, number: 4, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "2ef2c8aa5178044272f69e29b3201bd27b54354937303165c2484fdac7e7c09a"}
+      - {id: sat-3-r2-lower-q05, module: r2-lower, number: 5, skill: RW-C-02, kind: choice, pretest: false, slot_hash: "0518c2a3b515d295c79efb0876f51b322bf9a0fa30f143352ef8519798117120"}
+      - {id: sat-3-r2-lower-q06, module: r2-lower, number: 6, skill: RW-C-02, kind: choice, pretest: false, slot_hash: "85e4a35daf6fd66207c382a613f35eb8b1a2aa74a1bada1642ade8e617b47456"}
+      - {id: sat-3-r2-lower-q07, module: r2-lower, number: 7, skill: RW-C-03, kind: choice, pretest: false, slot_hash: "1c1a9396dd8766fd1e4f90a673dfc22ec6639e0983ce0d869e56a255b3008765"}
+      - {id: sat-3-r2-lower-q08, module: r2-lower, number: 8, skill: RW-I-01, kind: choice, pretest: false, slot_hash: "4ae0f20bb79cbdd6ea7d2afe1a8d2a462a35161a27884a9c17b30fc658cc1cde"}
+      - {id: sat-3-r2-lower-q09, module: r2-lower, number: 9, skill: RW-I-01, kind: choice, pretest: false, slot_hash: "a74d4b37c40112d7f971f1c4ef3869b9b6ed741d2bc51f39f60673f54fa67547"}
+      - {id: sat-3-r2-lower-q10, module: r2-lower, number: 10, skill: RW-I-03, kind: choice, pretest: false, slot_hash: "f1ccadadf9d93840b0675ee6e744037b7b40e886e116da49b60fc2f5fdeeddc7"}
+      - {id: sat-3-r2-lower-q11, module: r2-lower, number: 11, skill: RW-I-03, kind: choice, pretest: false, slot_hash: "6da81d65f6503c27acee6b9e1383fd06fc6afe6112ec65922efb355ab3252e73"}
+      - {id: sat-3-r2-lower-q12, module: r2-lower, number: 12, skill: RW-I-03, kind: choice, pretest: false, slot_hash: "24f81b52201aeef974cae89b96c3acf921258b827eabe175618e5dc2a212d225"}
+      - {id: sat-3-r2-lower-q13, module: r2-lower, number: 13, skill: RW-I-02, kind: choice, pretest: false, slot_hash: "7d979591adca19549867f7ae490ee187b42f55bf5c5190e643c3479161c4b8de"}
+      - {id: sat-3-r2-lower-q14, module: r2-lower, number: 14, skill: RW-I-02, kind: choice, pretest: true, slot_hash: "b7e70eff2f2966a97904975aac9606f13ba980fa3520c42806f15222b8a31f83"}
+      - {id: sat-3-r2-lower-q15, module: r2-lower, number: 15, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "9411ff9295ca90660e973ba953f05467505af8030a0fb1618ac5ffef8b5a8423"}
+      - {id: sat-3-r2-lower-q16, module: r2-lower, number: 16, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "c2423362f1259b96a531473e05691056ec9bd6f248753a76e98d1024e5d29559"}
+      - {id: sat-3-r2-lower-q17, module: r2-lower, number: 17, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36"}
+      - {id: sat-3-r2-lower-q18, module: r2-lower, number: 18, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "4f477f8bbc22915c7ce33628c95a78fe7671cd333fa603719990527a64db639a"}
+      - {id: sat-3-r2-lower-q19, module: r2-lower, number: 19, skill: RW-S-02, kind: choice, pretest: false, slot_hash: "3acfa803bb584e56771774d29131bda4a2a2a15e35de921a51c1ed72619700fe"}
+      - {id: sat-3-r2-lower-q20, module: r2-lower, number: 20, skill: RW-S-02, kind: choice, pretest: false, slot_hash: "f57debd19c52fc6d764d43602f94f8e3a0d16c096deac3195612d2cd30b506fb"}
+      - {id: sat-3-r2-lower-q21, module: r2-lower, number: 21, skill: RW-S-02, kind: choice, pretest: true, slot_hash: "d89c4cc87aa6b566afa0c5b15de4b80b927212aca661aeb63dcf21cfd8ef47a8"}
+      - {id: sat-3-r2-lower-q22, module: r2-lower, number: 22, skill: RW-E-02, kind: choice, pretest: false, slot_hash: "5c45c1bb4296f9f9ba1da87460b2ff3364b695ddf61aef1d547e79279e05ca6a"}
+      - {id: sat-3-r2-lower-q23, module: r2-lower, number: 23, skill: RW-E-02, kind: choice, pretest: false, slot_hash: "153ad44ea03c90d2a084b06d72a083b37969b556389ed1c28b44a6e0d8d46ba9"}
+      - {id: sat-3-r2-lower-q24, module: r2-lower, number: 24, skill: RW-E-02, kind: choice, pretest: false, slot_hash: "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850"}
+      - {id: sat-3-r2-lower-q25, module: r2-lower, number: 25, skill: RW-E-01, kind: choice, pretest: false, slot_hash: "6aafb05afcacd967f9b9c1b79c2e5090e3b16a0d6a9b021a4c970096f8ac293a"}
+      - {id: sat-3-r2-lower-q26, module: r2-lower, number: 26, skill: RW-E-01, kind: choice, pretest: false, slot_hash: "9188ecba96561542c29e42883524de4ec0fcb99b31c1a796574e22d6515feef5"}
+      - {id: sat-3-r2-lower-q27, module: r2-lower, number: 27, skill: RW-E-01, kind: choice, pretest: false, slot_hash: "08ede90d4dd993269a3f57eb87c41fd9b142eae0bfcaa620cd8a76695a594511"}
+      - {id: sat-3-r2-upper-q01, module: r2-upper, number: 1, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "dc528e9b65de30899d3294851db6becc9fe59406d850ffc73dfc72ed09984ee3"}
+      - {id: sat-3-r2-upper-q02, module: r2-upper, number: 2, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "1af153cc1dd41684e769c96ba288a10eb906b10b2c095516cd1f35994a9f611d"}
+      - {id: sat-3-r2-upper-q03, module: r2-upper, number: 3, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "4937242ae94476d80df1a0592ad3144e77633e111388955c01256259f3e1a7c5"}
+      - {id: sat-3-r2-upper-q04, module: r2-upper, number: 4, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "ef501308f01e94fa9de5419619a8b1d7694e41ddad8f3a1ee6f4f3a05106239c"}
+      - {id: sat-3-r2-upper-q05, module: r2-upper, number: 5, skill: RW-C-02, kind: choice, pretest: false, slot_hash: "655a97c264225fb516a00baf8b66c62f33fa83c03419c87da8185fb1560a31ea"}
+      - {id: sat-3-r2-upper-q06, module: r2-upper, number: 6, skill: RW-C-02, kind: choice, pretest: false, slot_hash: "049ff079f7f9df988b72e05d6c28c8e5c66063a697898e6ee58cd5c1344fcdc1"}
+      - {id: sat-3-r2-upper-q07, module: r2-upper, number: 7, skill: RW-C-03, kind: choice, pretest: false, slot_hash: "8fac03aedf9f2c837c4f4a47a639fdcf686da6d7a141b5d7b83b4d885f06a26e"}
+      - {id: sat-3-r2-upper-q08, module: r2-upper, number: 8, skill: RW-I-01, kind: choice, pretest: false, slot_hash: "0aeafe90c6988322c58513eaf81388b2ad4e140e15c665ced1c596fd1e748858"}
+      - {id: sat-3-r2-upper-q09, module: r2-upper, number: 9, skill: RW-I-01, kind: choice, pretest: false, slot_hash: "ec3923ccd902b847026fe27d121d572f1242876e7bdcfe8b2d2ca7f435574678"}
+      - {id: sat-3-r2-upper-q10, module: r2-upper, number: 10, skill: RW-I-03, kind: choice, pretest: false, slot_hash: "edca633d52e1a828477f2b5004035b1130284320f0c5420b87cbd7b65fb115a3"}
+      - {id: sat-3-r2-upper-q11, module: r2-upper, number: 11, skill: RW-I-03, kind: choice, pretest: false, slot_hash: "ae4b54714151ab5bc4603d692cd3bfe103e1da1932a640a7b9ab3428a4858c64"}
+      - {id: sat-3-r2-upper-q12, module: r2-upper, number: 12, skill: RW-I-03, kind: choice, pretest: false, slot_hash: "a8872887cd18f2e149d7a84b9241e5e1844821835c20e71de2f951956ab4e979"}
+      - {id: sat-3-r2-upper-q13, module: r2-upper, number: 13, skill: RW-I-02, kind: choice, pretest: false, slot_hash: "e2251a039b7ea9d793e2eff5866204a0613790e349b9928c1bacc9a3069d4bdf"}
+      - {id: sat-3-r2-upper-q14, module: r2-upper, number: 14, skill: RW-I-02, kind: choice, pretest: true, slot_hash: "c2e8ae04029488980a03ecaf8f955036294ce74ac16b3dd8285a840da318b346"}
+      - {id: sat-3-r2-upper-q15, module: r2-upper, number: 15, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "9fa40de21a28de9631362acd49f108939524a24c6c5d3c06ac426862ab7d2e93"}
+      - {id: sat-3-r2-upper-q16, module: r2-upper, number: 16, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "cd4d380bd3a584f873907d13c3d1854670cd940a0280350edee71041f5a26fa6"}
+      - {id: sat-3-r2-upper-q17, module: r2-upper, number: 17, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c"}
+      - {id: sat-3-r2-upper-q18, module: r2-upper, number: 18, skill: RW-S-01, kind: choice, pretest: false, slot_hash: "1cd9b7e3d3ddecb1333bc5370318098360ad88d0dadb03bf8867a7e289352747"}
+      - {id: sat-3-r2-upper-q19, module: r2-upper, number: 19, skill: RW-S-02, kind: choice, pretest: false, slot_hash: "d1c3633ae216b7a23498e1ff882957b31a8e14b885caedb3fdd398324f63f0f4"}
+      - {id: sat-3-r2-upper-q20, module: r2-upper, number: 20, skill: RW-S-02, kind: choice, pretest: false, slot_hash: "63bec9b2bed96d29e3ee18e475ff39ec374d112cc289c44613443d533acf7e16"}
+      - {id: sat-3-r2-upper-q21, module: r2-upper, number: 21, skill: RW-S-02, kind: choice, pretest: true, slot_hash: "5c4efe0812fb211f3f2753963be2c088f4d2844d8b6f3ee4664ea63661ef49af"}
+      - {id: sat-3-r2-upper-q22, module: r2-upper, number: 22, skill: RW-E-02, kind: choice, pretest: false, slot_hash: "29e93ab3679ef2f51f7e52de11d6c861985474be092770a85f3cb131d0e06004"}
+      - {id: sat-3-r2-upper-q23, module: r2-upper, number: 23, skill: RW-E-02, kind: choice, pretest: false, slot_hash: "a1937acba8dde035dfd10077904c59239fd8a4ac28b5c764090aada8f2df7e77"}
+      - {id: sat-3-r2-upper-q24, module: r2-upper, number: 24, skill: RW-E-02, kind: choice, pretest: false, slot_hash: "f0136802df096048695c06ccd9c5ac1e149600050ea14017d674fe049bcc2b2e"}
+      - {id: sat-3-r2-upper-q25, module: r2-upper, number: 25, skill: RW-E-01, kind: choice, pretest: false, slot_hash: "63e47b508caa45a3022c6655441c2da4330982aab6ed2c6cc5076b0b112a94c1"}
+      - {id: sat-3-r2-upper-q26, module: r2-upper, number: 26, skill: RW-E-01, kind: choice, pretest: false, slot_hash: "728aa220c79417d2d0595789f95a22775ce76da4c8ed4034538a021482058e30"}
+      - {id: sat-3-r2-upper-q27, module: r2-upper, number: 27, skill: RW-E-01, kind: choice, pretest: false, slot_hash: "def58ed920f0c4885d2afe241c455e6d862d7c94d10a5a967f12253e704c5683"}
+      - {id: sat-3-m1-q01, module: m1, number: 1, skill: M-A-03, kind: choice, pretest: false, slot_hash: "b42a274d19b3a4ebb675f1b37a53840b07a75f743c292e5f8c730c489570b7ed"}
+      - {id: sat-3-m1-q02, module: m1, number: 2, skill: M-AM-03, kind: choice, pretest: false, slot_hash: "b3c42b8b91ce38741dcb618ffc984cd28b2ca01fe7f627917c4a4110ae4c3c33"}
+      - {id: sat-3-m1-q03, module: m1, number: 3, skill: M-PDA-05, kind: choice, pretest: false, slot_hash: "22750b1828d8a22ec2167d41ffd00e2a826f5ddd1f12a05199650a1dd1e62e80"}
+      - {id: sat-3-m1-q04, module: m1, number: 4, skill: M-GT-04, kind: choice, pretest: true, slot_hash: "cf6ddd32a3ab67b2fd67056a4df08d05e91c2acc437cbfcbc979be62e0e0a88c"}
+      - {id: sat-3-m1-q05, module: m1, number: 5, skill: M-A-04, kind: numeric, pretest: false, slot_hash: "5141533fff74dcc0e63caf3d830a867cb6ecfcc3891c05ec8ddfb226db2a7576"}
+      - {id: sat-3-m1-q06, module: m1, number: 6, skill: M-AM-04, kind: numeric, pretest: false, slot_hash: "bad566d684d0e6f1fc48f62189aab474c2268ff108fb38f0c42013006fed2310"}
+      - {id: sat-3-m1-q07, module: m1, number: 7, skill: M-A-05, kind: choice, pretest: false, slot_hash: "e111ace13dd028bd9ce9947ff397dea0b1b4f9759c373bca36ea4421a92d5cc9"}
+      - {id: sat-3-m1-q08, module: m1, number: 8, skill: M-AM-01, kind: choice, pretest: false, slot_hash: "1a0fd65d013c97630cb5583867c4cc044a6116e47989e162d1ae09fc24f9fd5b"}
+      - {id: sat-3-m1-q09, module: m1, number: 9, skill: M-PDA-07, kind: choice, pretest: false, slot_hash: "57bce249cb646aa95db6246535c768c7faead25cb17739fb2e2331ec950ae075"}
+      - {id: sat-3-m1-q10, module: m1, number: 10, skill: M-A-01, kind: choice, pretest: false, slot_hash: "6d00157f7338f541677bd34bb00614bab71b85d3301b6e6a259a55876ba95e56"}
+      - {id: sat-3-m1-q11, module: m1, number: 11, skill: M-GT-01, kind: numeric, pretest: false, slot_hash: "d46e92afeaa83b74f93c33564bb88ac7c454d2fbf7aeeb62568fd647f9898bbf"}
+      - {id: sat-3-m1-q12, module: m1, number: 12, skill: M-AM-02, kind: choice, pretest: false, slot_hash: "46b068949ae9153c94e28e6268a824109e44977fe5c408cd020252f7d86a813b"}
+      - {id: sat-3-m1-q13, module: m1, number: 13, skill: M-A-02, kind: choice, pretest: false, slot_hash: "a5c3e51d02ee41873aa51f0bff0e5f3d97e612466543f5739372bbb5d925fcf8"}
+      - {id: sat-3-m1-q14, module: m1, number: 14, skill: M-PDA-01, kind: numeric, pretest: false, slot_hash: "a01033c3702f45a6df4f139b1c8dd65f806273fc1d2d6da6b0448215a643ee15"}
+      - {id: sat-3-m1-q15, module: m1, number: 15, skill: M-AM-04, kind: choice, pretest: false, slot_hash: "720b3567f71b50ecd750a192d3871a6b8fe8b1db1a43688a4ec3da44810c9df2"}
+      - {id: sat-3-m1-q16, module: m1, number: 16, skill: M-A-03, kind: choice, pretest: false, slot_hash: "6282f4e763e848814374d01671330d55be9e5108a42fd1651f758a627333ab4f"}
+      - {id: sat-3-m1-q17, module: m1, number: 17, skill: M-AM-01, kind: numeric, pretest: false, slot_hash: "1dd0d2707a4504c6be555458e91088abae60af5eb79c5680ba7ae877874dd454"}
+      - {id: sat-3-m1-q18, module: m1, number: 18, skill: M-A-04, kind: numeric, pretest: true, slot_hash: "ec2d05699f27eb2974534328f5b4bf1d9c2f4ab5eb9bcac03369286a50a055cc"}
+      - {id: sat-3-m1-q19, module: m1, number: 19, skill: M-GT-03, kind: choice, pretest: false, slot_hash: "b278f082f088a05947d0d7132635ba0d88968734d9d8f508bded165758856187"}
+      - {id: sat-3-m1-q20, module: m1, number: 20, skill: M-PDA-04, kind: choice, pretest: false, slot_hash: "dc900cdb09414276463d90ddc2f0238781cff6000e04905aad1646d2e185c454"}
+      - {id: sat-3-m1-q21, module: m1, number: 21, skill: M-AM-02, kind: choice, pretest: false, slot_hash: "014f203850ed8c55d2262740e13fd6472a17ff33eb533c6c8b5fdf5e4bcf6c36"}
+      - {id: sat-3-m1-q22, module: m1, number: 22, skill: M-A-02, kind: choice, pretest: false, slot_hash: "342a346c29f449919978b7d0ae1d7186d39e3270065857548f473e792d5ef59a"}
+      - {id: sat-3-m2-lower-q01, module: m2-lower, number: 1, skill: M-AM-03, kind: choice, pretest: false, slot_hash: "1dc0663bc93c2627e440e89628511d3a6345bb486eeb25d786d9093bc69b5498"}
+      - {id: sat-3-m2-lower-q02, module: m2-lower, number: 2, skill: M-A-03, kind: choice, pretest: false, slot_hash: "eec1f3a2f84e811b24adbde719320ded0ec94c0da3972fd84b5283895d8915ed"}
+      - {id: sat-3-m2-lower-q03, module: m2-lower, number: 3, skill: M-GT-03, kind: choice, pretest: false, slot_hash: "624200045688b42ed334c0f0d1cf8ca76ecc1dfc7b30877286dc09253dc92b7f"}
+      - {id: sat-3-m2-lower-q04, module: m2-lower, number: 4, skill: M-PDA-06, kind: choice, pretest: true, slot_hash: "4b973a6c8d6e43c6e43b4acbd2d96b499e78064789b865459b8d93cc31ea6617"}
+      - {id: sat-3-m2-lower-q05, module: m2-lower, number: 5, skill: M-AM-04, kind: choice, pretest: false, slot_hash: "b19f26f517f41bb05a3eff5d6e81d8d351b95df3f752fe38570b3b6d029fe882"}
+      - {id: sat-3-m2-lower-q06, module: m2-lower, number: 6, skill: M-A-04, kind: numeric, pretest: false, slot_hash: "d882c5d385dd0a5574b9baabd69c4fa15126ccb58de0e412dc867a53b3bd6ebc"}
+      - {id: sat-3-m2-lower-q07, module: m2-lower, number: 7, skill: M-AM-01, kind: numeric, pretest: false, slot_hash: "434231d51811ea16cc32897b4de7f7b5dc1b4a93be873bf7accf043dffe6590d"}
+      - {id: sat-3-m2-lower-q08, module: m2-lower, number: 8, skill: M-A-05, kind: choice, pretest: false, slot_hash: "3a1adae064a180b5e8419692d5fcd1ee784c17783fa72fcf44d8dd8dd3097786"}
+      - {id: sat-3-m2-lower-q09, module: m2-lower, number: 9, skill: M-GT-04, kind: choice, pretest: false, slot_hash: "c11b385afa4565b1d48f54bcf011e9707389e26e75421634cd0661bd6e3454ca"}
+      - {id: sat-3-m2-lower-q10, module: m2-lower, number: 10, skill: M-AM-02, kind: choice, pretest: false, slot_hash: "77d2788a6dbf12c1f565b76259631ef1970826d1597a50f5481a12bf7e00b49c"}
+      - {id: sat-3-m2-lower-q11, module: m2-lower, number: 11, skill: M-PDA-02, kind: choice, pretest: false, slot_hash: "f46af6ca0089c79a4f98f837082a47b84e916b14dff264e09ba24aaaaff124b8"}
+      - {id: sat-3-m2-lower-q12, module: m2-lower, number: 12, skill: M-A-01, kind: choice, pretest: false, slot_hash: "7677ec312633aa9a8c974c852c6f1e19006e9634bc74ab48c93d19d6836631b3"}
+      - {id: sat-3-m2-lower-q13, module: m2-lower, number: 13, skill: M-AM-04, kind: choice, pretest: true, slot_hash: "070f2623948898e4ac669ad6d14970deb014a5d7b3f5a91bda358884d7ac9d9a"}
+      - {id: sat-3-m2-lower-q14, module: m2-lower, number: 14, skill: M-GT-01, kind: choice, pretest: false, slot_hash: "e908206c8fb003edaee38cd63032d708d2431b3d5dfe9c751b080b32189158db"}
+      - {id: sat-3-m2-lower-q15, module: m2-lower, number: 15, skill: M-A-02, kind: choice, pretest: false, slot_hash: "58dba462b38179d9fb90ec71615bb67bb6d4e34930736c9463a0c1fbfc94e49f"}
+      - {id: sat-3-m2-lower-q16, module: m2-lower, number: 16, skill: M-AM-01, kind: choice, pretest: false, slot_hash: "3bbcf2768ff2e27cbc60377d8b67252f3d2432cb44618cb528a4e48ef6e86651"}
+      - {id: sat-3-m2-lower-q17, module: m2-lower, number: 17, skill: M-A-04, kind: numeric, pretest: false, slot_hash: "d34632d080345b39269f29ce33b122f6392be3d78e93a6a2c58f85da950d5b1b"}
+      - {id: sat-3-m2-lower-q18, module: m2-lower, number: 18, skill: M-AM-02, kind: numeric, pretest: false, slot_hash: "68e2728043fe7e6488664c26e079ba7b68beef510ed83d97096e2ac2d99d8870"}
+      - {id: sat-3-m2-lower-q19, module: m2-lower, number: 19, skill: M-PDA-03, kind: numeric, pretest: false, slot_hash: "ceb6712ac3b380b1ee914260c475b0337317677fbef711a3bacf53b439d8ffdd"}
+      - {id: sat-3-m2-lower-q20, module: m2-lower, number: 20, skill: M-GT-02, kind: choice, pretest: false, slot_hash: "fe079e209a0aad84f72b93c6c39677f9f752a25ba5b7389e17e1e3b87081c8f1"}
+      - {id: sat-3-m2-lower-q21, module: m2-lower, number: 21, skill: M-A-01, kind: choice, pretest: false, slot_hash: "380bf62198acec2ac566d73cfaa522f9b83a5332c8288667cd6d74c05b97f652"}
+      - {id: sat-3-m2-lower-q22, module: m2-lower, number: 22, skill: M-AM-02, kind: choice, pretest: false, slot_hash: "036dcc5db7ee2c3cc9c819a0d097eafe357cee15fea85f07741ccdc93533eb87"}
+      - {id: sat-3-m2-upper-q01, module: m2-upper, number: 1, skill: M-AM-03, kind: choice, pretest: false, slot_hash: "831612456a5ee6cfbc11a6f94df38ad440fc7dc504542b452e2c79c9dbbb1429"}
+      - {id: sat-3-m2-upper-q02, module: m2-upper, number: 2, skill: M-A-03, kind: choice, pretest: false, slot_hash: "71cb064b23e661e795d34c32e80d123a5db5e728b20a83a0e31503b6a8b3038a"}
+      - {id: sat-3-m2-upper-q03, module: m2-upper, number: 3, skill: M-GT-03, kind: choice, pretest: false, slot_hash: "2ee15ad8dbc8e548de7acb7165257054c80d5572917837c10426d2f3cec5423a"}
+      - {id: sat-3-m2-upper-q04, module: m2-upper, number: 4, skill: M-PDA-06, kind: choice, pretest: true, slot_hash: "c03ee75adadb2d94154978214b7f5f366a629093e1a0f4cee3c0e9ca07c2614d"}
+      - {id: sat-3-m2-upper-q05, module: m2-upper, number: 5, skill: M-AM-04, kind: choice, pretest: false, slot_hash: "cc16443bb5550026626edb2640e129eb9c34a2d8874c79a0c60335a731c80a4d"}
+      - {id: sat-3-m2-upper-q06, module: m2-upper, number: 6, skill: M-A-04, kind: numeric, pretest: false, slot_hash: "519f46ae2921759c8466448f2d74704f19ec530c3cc719512623eee401224cd0"}
+      - {id: sat-3-m2-upper-q07, module: m2-upper, number: 7, skill: M-AM-01, kind: numeric, pretest: false, slot_hash: "c5ecc56c27761b16ac9930a014615ad70ca59408cff2df29aee23deb5c0d2dda"}
+      - {id: sat-3-m2-upper-q08, module: m2-upper, number: 8, skill: M-A-05, kind: choice, pretest: false, slot_hash: "b2bd64dc5cf70849c5bb2ef50b5f7e9c67caaf2b5d2c2fb1bd9b607878baac81"}
+      - {id: sat-3-m2-upper-q09, module: m2-upper, number: 9, skill: M-GT-04, kind: choice, pretest: false, slot_hash: "302e08c1203b2b4e219c1fc7a06f25c735fa848e1880f2fc4bf18ebf7cd3a33d"}
+      - {id: sat-3-m2-upper-q10, module: m2-upper, number: 10, skill: M-AM-02, kind: choice, pretest: false, slot_hash: "025df273e82a635566fa21a28b0214bced77042cf63f72278c31905c393d9090"}
+      - {id: sat-3-m2-upper-q11, module: m2-upper, number: 11, skill: M-PDA-02, kind: choice, pretest: false, slot_hash: "45a66689669e90f27d31ce6beb28c6a11ca0f6cbd6da3ba8ac9dbf0df6bb5748"}
+      - {id: sat-3-m2-upper-q12, module: m2-upper, number: 12, skill: M-A-01, kind: choice, pretest: false, slot_hash: "390a11e4180520eb5c514d7c6efd6f5660d144beb94ad33e3728202ea0c6eead"}
+      - {id: sat-3-m2-upper-q13, module: m2-upper, number: 13, skill: M-AM-04, kind: choice, pretest: true, slot_hash: "0aaff20954f82464bac7f8f2314a7391c91e85a61f0750dc126973faf2a8edd7"}
+      - {id: sat-3-m2-upper-q14, module: m2-upper, number: 14, skill: M-GT-01, kind: choice, pretest: false, slot_hash: "f6b7a6da0e1187331349eb4ac81a70f0a21af802d28884391631e52c959a1b93"}
+      - {id: sat-3-m2-upper-q15, module: m2-upper, number: 15, skill: M-A-02, kind: choice, pretest: false, slot_hash: "a113fb76ebd540583b4fb24933d46d2e97a9337ff7a13e5de25c0151155a41a9"}
+      - {id: sat-3-m2-upper-q16, module: m2-upper, number: 16, skill: M-AM-01, kind: choice, pretest: false, slot_hash: "e810f5730205de33f96264962f67922d21ddcf801734ea05bf36fc925f16d29f"}
+      - {id: sat-3-m2-upper-q17, module: m2-upper, number: 17, skill: M-A-04, kind: numeric, pretest: false, slot_hash: "d00a6d052c71e2adcef526b9ed93824505444401c2d3137371d126d4e9f65a78"}
+      - {id: sat-3-m2-upper-q18, module: m2-upper, number: 18, skill: M-AM-02, kind: numeric, pretest: false, slot_hash: "9726fce3c39ebfc4e10663b6cc283ae0337885a1af66aa8af79695057cf7ca10"}
+      - {id: sat-3-m2-upper-q19, module: m2-upper, number: 19, skill: M-PDA-03, kind: numeric, pretest: false, slot_hash: "434e6124d117628c5c7abb4b89d00eecb6a75f45cf632c5141b0a524c812bd56"}
+      - {id: sat-3-m2-upper-q20, module: m2-upper, number: 20, skill: M-GT-02, kind: choice, pretest: false, slot_hash: "37d6e3cb5359e2c2bf5b8b465ac608b7a5a3611d79a2f6eec5abacbb2f45dc16"}
+      - {id: sat-3-m2-upper-q21, module: m2-upper, number: 21, skill: M-A-01, kind: choice, pretest: false, slot_hash: "7a66b23e03514d7a9eb5183a1fdeab2e93bd13914ad342d71954e93235a53707"}
+      - {id: sat-3-m2-upper-q22, module: m2-upper, number: 22, skill: M-AM-02, kind: choice, pretest: false, slot_hash: "b82f4d7c8bd161bf1ea5a7c30fec862355fd27c9507c5f9dfe72b402f40cc3d2"}
+    paths:
+      - id: ll
+        item_ids: [sat-3-r1-q01, sat-3-r1-q02, sat-3-r1-q03, sat-3-r1-q04, sat-3-r1-q05, sat-3-r1-q06, sat-3-r1-q07, sat-3-r1-q08, sat-3-r1-q09, sat-3-r1-q10, sat-3-r1-q11, sat-3-r1-q12, sat-3-r1-q13, sat-3-r1-q14, sat-3-r1-q15, sat-3-r1-q16, sat-3-r1-q17, sat-3-r1-q18, sat-3-r1-q19, sat-3-r1-q20, sat-3-r1-q21, sat-3-r1-q22, sat-3-r1-q23, sat-3-r1-q24, sat-3-r1-q25, sat-3-r1-q26, sat-3-r1-q27, sat-3-r2-lower-q01, sat-3-r2-lower-q02, sat-3-r2-lower-q03, sat-3-r2-lower-q04, sat-3-r2-lower-q05, sat-3-r2-lower-q06, sat-3-r2-lower-q07, sat-3-r2-lower-q08, sat-3-r2-lower-q09, sat-3-r2-lower-q10, sat-3-r2-lower-q11, sat-3-r2-lower-q12, sat-3-r2-lower-q13, sat-3-r2-lower-q14, sat-3-r2-lower-q15, sat-3-r2-lower-q16, sat-3-r2-lower-q17, sat-3-r2-lower-q18, sat-3-r2-lower-q19, sat-3-r2-lower-q20, sat-3-r2-lower-q21, sat-3-r2-lower-q22, sat-3-r2-lower-q23, sat-3-r2-lower-q24, sat-3-r2-lower-q25, sat-3-r2-lower-q26, sat-3-r2-lower-q27, sat-3-m1-q01, sat-3-m1-q02, sat-3-m1-q03, sat-3-m1-q04, sat-3-m1-q05, sat-3-m1-q06, sat-3-m1-q07, sat-3-m1-q08, sat-3-m1-q09, sat-3-m1-q10, sat-3-m1-q11, sat-3-m1-q12, sat-3-m1-q13, sat-3-m1-q14, sat-3-m1-q15, sat-3-m1-q16, sat-3-m1-q17, sat-3-m1-q18, sat-3-m1-q19, sat-3-m1-q20, sat-3-m1-q21, sat-3-m1-q22, sat-3-m2-lower-q01, sat-3-m2-lower-q02, sat-3-m2-lower-q03, sat-3-m2-lower-q04, sat-3-m2-lower-q05, sat-3-m2-lower-q06, sat-3-m2-lower-q07, sat-3-m2-lower-q08, sat-3-m2-lower-q09, sat-3-m2-lower-q10, sat-3-m2-lower-q11, sat-3-m2-lower-q12, sat-3-m2-lower-q13, sat-3-m2-lower-q14, sat-3-m2-lower-q15, sat-3-m2-lower-q16, sat-3-m2-lower-q17, sat-3-m2-lower-q18, sat-3-m2-lower-q19, sat-3-m2-lower-q20, sat-3-m2-lower-q21, sat-3-m2-lower-q22]
+        presented: 98
+        scored: 90
+        pretests: [sat-3-r1-q08, sat-3-r1-q25, sat-3-r2-lower-q14, sat-3-r2-lower-q21, sat-3-m1-q04, sat-3-m1-q18, sat-3-m2-lower-q04, sat-3-m2-lower-q13]
+        minutes: 134
+      - id: lu
+        item_ids: [sat-3-r1-q01, sat-3-r1-q02, sat-3-r1-q03, sat-3-r1-q04, sat-3-r1-q05, sat-3-r1-q06, sat-3-r1-q07, sat-3-r1-q08, sat-3-r1-q09, sat-3-r1-q10, sat-3-r1-q11, sat-3-r1-q12, sat-3-r1-q13, sat-3-r1-q14, sat-3-r1-q15, sat-3-r1-q16, sat-3-r1-q17, sat-3-r1-q18, sat-3-r1-q19, sat-3-r1-q20, sat-3-r1-q21, sat-3-r1-q22, sat-3-r1-q23, sat-3-r1-q24, sat-3-r1-q25, sat-3-r1-q26, sat-3-r1-q27, sat-3-r2-lower-q01, sat-3-r2-lower-q02, sat-3-r2-lower-q03, sat-3-r2-lower-q04, sat-3-r2-lower-q05, sat-3-r2-lower-q06, sat-3-r2-lower-q07, sat-3-r2-lower-q08, sat-3-r2-lower-q09, sat-3-r2-lower-q10, sat-3-r2-lower-q11, sat-3-r2-lower-q12, sat-3-r2-lower-q13, sat-3-r2-lower-q14, sat-3-r2-lower-q15, sat-3-r2-lower-q16, sat-3-r2-lower-q17, sat-3-r2-lower-q18, sat-3-r2-lower-q19, sat-3-r2-lower-q20, sat-3-r2-lower-q21, sat-3-r2-lower-q22, sat-3-r2-lower-q23, sat-3-r2-lower-q24, sat-3-r2-lower-q25, sat-3-r2-lower-q26, sat-3-r2-lower-q27, sat-3-m1-q01, sat-3-m1-q02, sat-3-m1-q03, sat-3-m1-q04, sat-3-m1-q05, sat-3-m1-q06, sat-3-m1-q07, sat-3-m1-q08, sat-3-m1-q09, sat-3-m1-q10, sat-3-m1-q11, sat-3-m1-q12, sat-3-m1-q13, sat-3-m1-q14, sat-3-m1-q15, sat-3-m1-q16, sat-3-m1-q17, sat-3-m1-q18, sat-3-m1-q19, sat-3-m1-q20, sat-3-m1-q21, sat-3-m1-q22, sat-3-m2-upper-q01, sat-3-m2-upper-q02, sat-3-m2-upper-q03, sat-3-m2-upper-q04, sat-3-m2-upper-q05, sat-3-m2-upper-q06, sat-3-m2-upper-q07, sat-3-m2-upper-q08, sat-3-m2-upper-q09, sat-3-m2-upper-q10, sat-3-m2-upper-q11, sat-3-m2-upper-q12, sat-3-m2-upper-q13, sat-3-m2-upper-q14, sat-3-m2-upper-q15, sat-3-m2-upper-q16, sat-3-m2-upper-q17, sat-3-m2-upper-q18, sat-3-m2-upper-q19, sat-3-m2-upper-q20, sat-3-m2-upper-q21, sat-3-m2-upper-q22]
+        presented: 98
+        scored: 90
+        pretests: [sat-3-r1-q08, sat-3-r1-q25, sat-3-r2-lower-q14, sat-3-r2-lower-q21, sat-3-m1-q04, sat-3-m1-q18, sat-3-m2-upper-q04, sat-3-m2-upper-q13]
+        minutes: 134
+      - id: ul
+        item_ids: [sat-3-r1-q01, sat-3-r1-q02, sat-3-r1-q03, sat-3-r1-q04, sat-3-r1-q05, sat-3-r1-q06, sat-3-r1-q07, sat-3-r1-q08, sat-3-r1-q09, sat-3-r1-q10, sat-3-r1-q11, sat-3-r1-q12, sat-3-r1-q13, sat-3-r1-q14, sat-3-r1-q15, sat-3-r1-q16, sat-3-r1-q17, sat-3-r1-q18, sat-3-r1-q19, sat-3-r1-q20, sat-3-r1-q21, sat-3-r1-q22, sat-3-r1-q23, sat-3-r1-q24, sat-3-r1-q25, sat-3-r1-q26, sat-3-r1-q27, sat-3-r2-upper-q01, sat-3-r2-upper-q02, sat-3-r2-upper-q03, sat-3-r2-upper-q04, sat-3-r2-upper-q05, sat-3-r2-upper-q06, sat-3-r2-upper-q07, sat-3-r2-upper-q08, sat-3-r2-upper-q09, sat-3-r2-upper-q10, sat-3-r2-upper-q11, sat-3-r2-upper-q12, sat-3-r2-upper-q13, sat-3-r2-upper-q14, sat-3-r2-upper-q15, sat-3-r2-upper-q16, sat-3-r2-upper-q17, sat-3-r2-upper-q18, sat-3-r2-upper-q19, sat-3-r2-upper-q20, sat-3-r2-upper-q21, sat-3-r2-upper-q22, sat-3-r2-upper-q23, sat-3-r2-upper-q24, sat-3-r2-upper-q25, sat-3-r2-upper-q26, sat-3-r2-upper-q27, sat-3-m1-q01, sat-3-m1-q02, sat-3-m1-q03, sat-3-m1-q04, sat-3-m1-q05, sat-3-m1-q06, sat-3-m1-q07, sat-3-m1-q08, sat-3-m1-q09, sat-3-m1-q10, sat-3-m1-q11, sat-3-m1-q12, sat-3-m1-q13, sat-3-m1-q14, sat-3-m1-q15, sat-3-m1-q16, sat-3-m1-q17, sat-3-m1-q18, sat-3-m1-q19, sat-3-m1-q20, sat-3-m1-q21, sat-3-m1-q22, sat-3-m2-lower-q01, sat-3-m2-lower-q02, sat-3-m2-lower-q03, sat-3-m2-lower-q04, sat-3-m2-lower-q05, sat-3-m2-lower-q06, sat-3-m2-lower-q07, sat-3-m2-lower-q08, sat-3-m2-lower-q09, sat-3-m2-lower-q10, sat-3-m2-lower-q11, sat-3-m2-lower-q12, sat-3-m2-lower-q13, sat-3-m2-lower-q14, sat-3-m2-lower-q15, sat-3-m2-lower-q16, sat-3-m2-lower-q17, sat-3-m2-lower-q18, sat-3-m2-lower-q19, sat-3-m2-lower-q20, sat-3-m2-lower-q21, sat-3-m2-lower-q22]
+        presented: 98
+        scored: 90
+        pretests: [sat-3-r1-q08, sat-3-r1-q25, sat-3-r2-upper-q14, sat-3-r2-upper-q21, sat-3-m1-q04, sat-3-m1-q18, sat-3-m2-lower-q04, sat-3-m2-lower-q13]
+        minutes: 134
+      - id: uu
+        item_ids: [sat-3-r1-q01, sat-3-r1-q02, sat-3-r1-q03, sat-3-r1-q04, sat-3-r1-q05, sat-3-r1-q06, sat-3-r1-q07, sat-3-r1-q08, sat-3-r1-q09, sat-3-r1-q10, sat-3-r1-q11, sat-3-r1-q12, sat-3-r1-q13, sat-3-r1-q14, sat-3-r1-q15, sat-3-r1-q16, sat-3-r1-q17, sat-3-r1-q18, sat-3-r1-q19, sat-3-r1-q20, sat-3-r1-q21, sat-3-r1-q22, sat-3-r1-q23, sat-3-r1-q24, sat-3-r1-q25, sat-3-r1-q26, sat-3-r1-q27, sat-3-r2-upper-q01, sat-3-r2-upper-q02, sat-3-r2-upper-q03, sat-3-r2-upper-q04, sat-3-r2-upper-q05, sat-3-r2-upper-q06, sat-3-r2-upper-q07, sat-3-r2-upper-q08, sat-3-r2-upper-q09, sat-3-r2-upper-q10, sat-3-r2-upper-q11, sat-3-r2-upper-q12, sat-3-r2-upper-q13, sat-3-r2-upper-q14, sat-3-r2-upper-q15, sat-3-r2-upper-q16, sat-3-r2-upper-q17, sat-3-r2-upper-q18, sat-3-r2-upper-q19, sat-3-r2-upper-q20, sat-3-r2-upper-q21, sat-3-r2-upper-q22, sat-3-r2-upper-q23, sat-3-r2-upper-q24, sat-3-r2-upper-q25, sat-3-r2-upper-q26, sat-3-r2-upper-q27, sat-3-m1-q01, sat-3-m1-q02, sat-3-m1-q03, sat-3-m1-q04, sat-3-m1-q05, sat-3-m1-q06, sat-3-m1-q07, sat-3-m1-q08, sat-3-m1-q09, sat-3-m1-q10, sat-3-m1-q11, sat-3-m1-q12, sat-3-m1-q13, sat-3-m1-q14, sat-3-m1-q15, sat-3-m1-q16, sat-3-m1-q17, sat-3-m1-q18, sat-3-m1-q19, sat-3-m1-q20, sat-3-m1-q21, sat-3-m1-q22, sat-3-m2-upper-q01, sat-3-m2-upper-q02, sat-3-m2-upper-q03, sat-3-m2-upper-q04, sat-3-m2-upper-q05, sat-3-m2-upper-q06, sat-3-m2-upper-q07, sat-3-m2-upper-q08, sat-3-m2-upper-q09, sat-3-m2-upper-q10, sat-3-m2-upper-q11, sat-3-m2-upper-q12, sat-3-m2-upper-q13, sat-3-m2-upper-q14, sat-3-m2-upper-q15, sat-3-m2-upper-q16, sat-3-m2-upper-q17, sat-3-m2-upper-q18, sat-3-m2-upper-q19, sat-3-m2-upper-q20, sat-3-m2-upper-q21, sat-3-m2-upper-q22]
+        presented: 98
+        scored: 90
+        pretests: [sat-3-r1-q08, sat-3-r1-q25, sat-3-r2-upper-q14, sat-3-r2-upper-q21, sat-3-m1-q04, sat-3-m1-q18, sat-3-m2-upper-q04, sat-3-m2-upper-q13]
+        minutes: 134
+    findings: []
+    content_count: 0
+    solve_count: 0
+    screen_status: no-content
