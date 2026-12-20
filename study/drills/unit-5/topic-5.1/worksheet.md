@@ -4,15 +4,15 @@ Choose one answer for each question.
 
 ## Question 1
 
-<p>Which weakness can let a long piece of input overwrite data in the memory just beyond the space set aside for it?</p>
+<p>A program crashes while storing a long caption in a fixed amount of memory. Which finding links the crash to a buffer overflow?</p>
 
-<p><strong>A.</strong> A database treats field contents as instructions.</p>
+<p><strong>A.</strong> The program shortens the caption to fit before copying it.</p>
 
-<p><strong>B.</strong> A browser runs a script saved in a comment.</p>
+<p><strong>B.</strong> The program rejects the caption before copying any of its text.</p>
 
-<p><strong>C.</strong> A program writes past the end of a buffer.</p>
+<p><strong>C.</strong> The program copies part of the caption past the reserved space.</p>
 
-<p><strong>D.</strong> A server accepts a request outside the intended folder.</p>
+<p><strong>D.</strong> The program copies the caption up to the last byte of the space.</p>
 
 ## Question 2
 

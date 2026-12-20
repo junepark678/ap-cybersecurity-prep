@@ -2,26 +2,26 @@
 
 Seed 3 · 12 problems · [Worksheet](seed-03-12.md)
 
-1. **`cross-site scripting`** · The value contains a script tag.
+1. **`label value — script tag`** · The value contains a script tag.
 
-2. **`SQL injection`** · A quote accompanies a database keyword.
+2. **`section value — quote and database keyword`** · A quote accompanies a database keyword.
 
-3. **`cross-site scripting`** · The value contains a script tag.
+3. **`section value — script tag`** · The value contains a script tag.
 
-4. **`SQL injection`** · A quote accompanies a database keyword.
+4. **`code value — quote and database keyword`** · A quote accompanies a database keyword.
 
-5. **`no indicator`** · Ordinary words, a plain path and a normal request size.
+5. **`7,549 bytes — below the cutoff`** · Compare request_bytes (451) with 8,000. The first line gives response bytes. Ordinary words, a plain path and a normal request size.
 
-6. **`cross-site scripting`** · The value contains a script tag.
+6. **`code value — script tag`** · The value contains a script tag.
 
-7. **`directory traversal`** · The GET path steps up a directory.
+7. **`request path — parent step in a GET request`** · The GET path steps up a directory.
 
-8. **`directory traversal`** · The GET path steps up a directory.
+8. **`request path — parent step in a GET request`** · The GET path steps up a directory.
 
-9. **`directory traversal`** · The GET path steps up a directory.
+9. **`request path — parent step in a GET request`** · The GET path steps up a directory.
 
-10. **`cross-site scripting`** · The value contains a script tag.
+10. **`term value — script tag`** · The value contains a script tag.
 
-11. **`SQL injection`** · A quote accompanies a database keyword.
+11. **`label value — quote and database keyword`** · A quote accompanies a database keyword.
 
-12. **`buffer overflow`** · The request reached 11743 bytes.
+12. **`3,743 bytes — above the cutoff`** · Compare request_bytes (11,743) with 8,000. The first line gives response bytes. Check whether the program writes past a buffer when handling that input.

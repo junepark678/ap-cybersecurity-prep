@@ -6,7 +6,6 @@ import shutil
 import subprocess
 import sys
 from dataclasses import replace
-from itertools import combinations
 from pathlib import Path
 
 import pytest
@@ -16,7 +15,7 @@ from apcy.content_lint import check_registry, safety
 from apcy.drills.model import Reject
 from apcy.drills.network import read
 from apcy.study import framework_ids
-from apcy.verify.helpers import firewall, permissions
+from apcy.verify.helpers import permissions
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -102,22 +101,33 @@ def test_overwritten_change_is_redundant():
         drills.KINDS["chmod"].solve(line + "\nchmod o-wx,o=r lessons.bin")
 
 
-def test_swap_rejects_multiple_or_missing_correct_choices():
+@pytest.mark.parametrize("seed", [1, 61, 1729])
+def test_rule_swap_never_offers_a_list_of_swaps(seed):
+    sheet, _ = (data.decode() for data in drills.pages("rule-swap", seed, 12).values())
+    problems = re.split(r"^## Problem \d+\n\n", sheet, flags=re.M)[1:]
+    assert len(problems) == 12
+    for problem in problems:
+        problem = problem.partition("\n\n[Check your answers]")[0].rstrip()
+        _, _, task = problem.rpartition("\n\n")
+        assert re.fullmatch(r"Move rule \d+ immediately before rule \d+\.", task)
+        assert problem.count("Move rule ") == 1
+        assert "↔" not in problem
+
+
+def test_reorder_rejects_missing_invalid_or_ineffective_moves():
     drill = drills.KINDS["rule-swap"]
     text, _ = drill.problems(61, 1)[0]
-    table = text.partition("\n\nTry separately")[0]
+    table, _, _ = text.rpartition("\n\n")
     packet, rules = read(table)
-    before = firewall.evaluate(rules, packet)
-    flips, same = [], []
-    for i, j in combinations(range(len(rules)), 2):
-        order = rules.copy()
-        order[i], order[j] = order[j], order[i]
-        changed = firewall.evaluate(order, packet).action != before.action
-        (flips if changed else same).append(f"{rules[i].number} ↔ {rules[j].number}")
-    assert len(flips) >= 2
-    for n in (0, 2):
-        with pytest.raises(Reject, match=f"found {n}"):
-            drill.solve(table + "\n\nTry separately — " + ", ".join(flips[:n] + same[: 4 - n]))
+    _, second, third = [rule.number for rule in rules if rule.matches(packet)]
+    with pytest.raises(Reject, match="one row move"):
+        drill.solve(table)
+    with pytest.raises(Reject, match="invalid rule labels"):
+        drill.solve(f"{table}\n\nMove rule 0 immediately before rule {second}.")
+    with pytest.raises(Reject, match="move toward the top"):
+        drill.solve(f"{table}\n\nMove rule {second} immediately before rule {third}.")
+    with pytest.raises(Reject, match="deciding rule must change"):
+        drill.solve(f"{table}\n\nMove rule {third} immediately before rule {second}.")
 
 
 def test_login_tie_and_irrelevant_window():
@@ -146,15 +156,31 @@ def test_request_allows_neutral_but_rejects_ambiguous_and_unredacted_data():
     drill = drills.KINDS["request-class"]
     neutral = (
         '[14/Jun/2026:11:20:00] "GET /shelf HTTP/1.1" 200 312\n'
-        "field=term value=[poetry] request_bytes=200"
+        "field=term value=[poetry] request_bytes=200\n\n"
+        "Is the original request below, at or above the oversized cutoff? "
+        "Give the difference in bytes."
     )
-    assert drill.solve(neutral).answer == "no indicator"
+    assert drill.solve(neutral).answer == "7,800 bytes — below the cutoff"
+    at_cutoff = neutral.replace("bytes=200", "bytes=8000")
+    assert drill.solve(at_cutoff).answer == "0 bytes — at the cutoff"
     with pytest.raises(Reject, match="found 0"):
         drill.solve(neutral.replace("bytes=200", "bytes=4000"))
     with pytest.raises(Reject, match="found 2"):
         drill.solve(mutate("request-class", neutral))
     with pytest.raises(Reject, match="isolated"):
         drill.solve(neutral.replace("poetry", "unclassified"))
+
+
+def test_request_rejects_a_suspicion_the_printed_clue_does_not_support():
+    drill = drills.KINDS["request-class"]
+    text = (
+        '[14/Jun/2026:11:20:00] "GET /shelf/../[omitted] HTTP/1.1" 400 312\n'
+        "field=term value=[poetry] request_bytes=200\n\n"
+        "Name the field and cite the clue that supports suspected directory traversal."
+    )
+    assert drill.solve(text).answer == "request path — parent step in a GET request"
+    with pytest.raises(Reject, match="task does not match the evidence"):
+        drill.solve(text.replace("directory traversal", "cross-site scripting"))
 
 
 def run(monkeypatch, *args):
