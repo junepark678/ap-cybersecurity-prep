@@ -22,6 +22,10 @@
   .Home__heading { margin: 0; font-size: 22px; font-weight: var(--weight-medium); line-height: 28px; }
   .Home__sectionLead { margin: 6px 0 16px; color: var(--colour-disabled-ink); font-size: var(--type-control); line-height: 20px; }
 
+  /* Program and edition choices (#341): drawn only when the catalogue holds more than one of either. */
+  .Home__choices { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0 0 16px; }
+  .Home__choices .Segmented { min-width: 0; max-width: 100%; }
+
   .ExamList, .AttemptList { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
   .ExamCard { padding: 20px 24px; border: 1px solid var(--colour-divider); border-radius: var(--radius-popup); background: var(--colour-page); }
   .ExamCard__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }

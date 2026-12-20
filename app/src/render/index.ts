@@ -2,3 +2,4 @@
 export { Blocks, blocksWithSeparateStops, RENDERERS, type BlocksProps, type BlocksVariant } from './Blocks';
 export { figureUrl, planBlocks, planRuns, planText, type PlannedBlock, type Run } from './plan';
 export * from './dom-contract';
+export { PlanBlocks, type PlanBlock } from './PlanBlocks';
