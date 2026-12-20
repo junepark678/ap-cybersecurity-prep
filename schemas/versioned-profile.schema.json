@@ -39,6 +39,10 @@
         "weighted-rubric"
       ]
     },
+    "route_scorable": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+    },
     "route_rules": {
       "type": "object",
       "additionalProperties": { "$ref": "versioned-plan.schema.json#/$defs/rule" }

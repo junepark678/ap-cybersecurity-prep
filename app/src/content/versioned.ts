@@ -1,3 +1,4 @@
+import { validNumericKey } from '../contracts/route-keys';
 import { EXAM_PROFILES } from './generated/profiles';
 import {
   validateVersionedAnswersShape, validateVersionedManifestShape, validateVersionedPlanShape,
@@ -81,7 +82,10 @@ function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
     else {
       if (source.items.some(item => item.kind === 'typed' || item.kind === 'paper'))
         report('route.source-kind', `modules.${source.id}.items`);
-      if (slot.rule.threshold < 1 || slot.rule.threshold > source.items.filter(isScorable).length)
+      const scorable = source.items.filter(isScorable).length;
+      if (profile.route_scorable && scorable !== profile.route_scorable[slot.source])
+        report('route.scorable', `${path}.source`);
+      if (slot.rule.threshold < 1 || slot.rule.threshold > scorable)
         report('route.threshold', `${path}.rule.threshold`);
     }
     const lower = modules.get(slot.lower);
@@ -165,7 +169,7 @@ function sameMembers(record: object, expected: Iterable<string>): boolean {
 function validKey(item: Item, key: string | string[], optionCount: number): boolean {
   if (item.kind === 'choice')
     return typeof key === 'string' && key.length === 1 && key >= 'A' && key.charCodeAt(0) < 65 + optionCount;
-  return (typeof key === 'string' ? [key] : key).every(form => /[^ \t\n\r\f\v]/.test(form));
+  return validNumericKey(key);
 }
 
 export class VersionedDataError extends Error {

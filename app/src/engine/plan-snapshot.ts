@@ -1,4 +1,4 @@
-import { modulePolicy, partAt, type OpenVersionedExam, type RouteDecision } from './plan';
+import { modulePolicy, partAt, validRouteDecision, type OpenVersionedExam, type RouteDecision } from './plan';
 import { validCalculator, validPlanChoice, validPlanResponse, type PlanOptions, type PlanState } from './plan-session';
 import { minute } from './time';
 import { fields, isBoundedPlanJson, maxPlanJsonValues, record, validClock } from './validation';
@@ -101,19 +101,9 @@ export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): valu
     const decision = route && Object.prototype.hasOwnProperty.call(routes, route.source) ? routes[route.source] : undefined;
     const part = partAt(plan.slots, i, decision);
     if (decision !== undefined) {
-      const sat = plan.profile === 'sat/1';
-      if (!(sat ? fields(decision, 'branch', 'rule', 'counts') : fields(decision, 'branch', 'rule')) ||
-          !fields(decision.rule, 'kind', 'v', 'threshold') || part.kind !== 'module')
-        return false;
-      if (sat) {
-        const source = plan.modules.find(module => module.id === route!.source)!;
-        const scorable = source.items.filter(item => !item.pretest && (item.kind === 'choice' || item.kind === 'numeric')).length;
-        const { counts } = decision;
-        if (!counts || !fields(counts, 'correct', 'scorable') || counts.scorable !== scorable ||
-            !Number.isInteger(counts.correct) || counts.correct < 0 || counts.correct > scorable ||
-            (counts.correct >= route!.rule.threshold) !== (decision.branch === 'upper')) return false;
-      }
-      expectedRoutes.push(route!.source);
+      if (!route || !validRouteDecision(plan.profile, route, modules.get(route.source)!, decision,
+        id => items[id]?.response)) return false;
+      expectedRoutes.push(route.source);
     }
     if (i < slot) {
       if (part.kind === 'routePending') return false;

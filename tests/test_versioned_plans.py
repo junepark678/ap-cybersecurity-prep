@@ -240,3 +240,41 @@ def test_sat_compiler_pins_profile_rules_and_listed_forms(tmp_path: Path) -> Non
     write_json(plan_file, plan)
     with pytest.raises(ValueError, match="route.profile"):
         compile_plan(plan_file.parent, tmp_path / "rejected")
+
+
+def test_compiler_uses_ecmascript_whitespace_for_listed_route_keys(tmp_path: Path) -> None:
+    source = tmp_path / "sat"
+    shutil.copytree(ROOT / "exams/fixtures/fx-sat-routing", source)
+    keys_file = source / "keys" / "m1.json"
+    keys = json.loads(keys_file.read_text())
+    vectors = json.loads((ROOT / "tests/fixtures/plans/route-key-whitespace.json").read_text())
+    for case in vectors:
+        character = case["character"]
+        for form in [character, f"{character}1/2", f"1/2{character}"]:
+            keys["fx-sat-routing-m1-q01"]["key"] = [form]
+            write_json(keys_file, keys)
+            if case["whitespace"]:
+                with pytest.raises(ValueError, match="keys.mismatch"):
+                    compile_plan(source, tmp_path / "compiled")
+            else:
+                compile_plan(source, tmp_path / "compiled")
+
+
+@pytest.mark.parametrize("mid,number", [("r1", 25), ("m1", 20)])
+def test_sat_compiler_rejects_a_reduced_scorable_count(
+    tmp_path: Path, mid: str, number: int
+) -> None:
+    source = tmp_path / "sat"
+    shutil.copytree(ROOT / "exams/fixtures/fx-sat-routing", source)
+    plan_file = source / "plan.json"
+    plan = json.loads(plan_file.read_text())
+    module = next(module for module in plan["modules"] if module["id"] == mid)
+    item = module["items"][number - 1]
+    item["pretest"] = True
+    write_json(plan_file, plan)
+    keys_file = source / "keys" / f"{mid}.json"
+    keys = json.loads(keys_file.read_text())
+    del keys[item["id"]]
+    write_json(keys_file, keys)
+    with pytest.raises(ValueError, match="route.scorable"):
+        compile_plan(source, tmp_path / "compiled")

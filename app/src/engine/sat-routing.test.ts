@@ -2,11 +2,16 @@ import { afterEach, expect, it, vi } from 'vitest';
 import type { RouteCheckpointPort } from './plan-session';
 import * as plan from './plan';
 import { minute } from './time';
-import { finishPart, planFixture } from '../testing/plan-fixture';
+import { finishPart, planFixture, readRepoJson } from '../testing/plan-fixture';
 
 afterEach(() => vi.restoreAllMocks());
 
 it('matches only the listed numeric forms and exact choice keys', () => {
+  const cases: { character: string; whitespace: boolean }[] =
+    readRepoJson('tests/fixtures/plans/route-key-whitespace.json');
+  for (const { character, whitespace } of cases) {
+    expect(plan.routeKeyMatches('numeric', ['1/2'], `${character}1/2${character}`)).toBe(whitespace);
+  }
   const forms = ['0.5', '.5', '1/2'];
   for (const form of forms) expect(plan.routeKeyMatches('numeric', forms, ` ${form} `)).toBe(true);
   // #372 will replace v1 listed-form matching with the shared response grader.
@@ -108,4 +113,25 @@ it.each([14, 15])('recovers a failed decision save with %i locked correct respon
   expect(exam.routeKeys).toHaveBeenCalledTimes(2);
   expect(exam.answers).not.toHaveBeenCalled();
   expect(evaluate).toHaveBeenCalledTimes(25);
+});
+
+it.each([
+  ['missing counts', 'upper', undefined],
+  ['branch contradicts counts', 'upper', { correct: 0, scorable: 25 }],
+  ['count exceeds scorable', 'upper', { correct: 999, scorable: 25 }],
+  ['extra count fields', 'lower', { correct: 0, scorable: 25, extra: 1 }],
+  ['fractional count', 'lower', { correct: 0.5, scorable: 25 }]
+] as const)('rejects a standalone SAT checkpoint with %s without evaluating', async (_case, branch, counts) => {
+  const decision = { branch, rule: { kind: 'min-correct', v: 1, threshold: 15 }, ...(counts && { counts }) };
+  const { start, exam, checkpoint } = planFixture('fx-sat-routing', {}, {
+    read: () => decision,
+    write: vi.fn()
+  });
+  const session = start();
+  expect(await session.ready).toBe(false);
+  expect(session.getState()).toMatchObject({ phase: { kind: 'routePending', source: 'r1' }, locked: ['r1'], error: true });
+  expect(await session.dispatch({ type: 'begin' })).toBe(false);
+  expect(exam.questions).toHaveBeenCalledExactlyOnceWith('r1');
+  expect(exam.routeKeys).not.toHaveBeenCalled();
+  expect(checkpoint.write).not.toHaveBeenCalled();
 });

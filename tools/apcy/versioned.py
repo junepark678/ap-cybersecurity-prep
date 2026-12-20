@@ -18,6 +18,11 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSET_KINDS = ("questions", "answers", "route-keys")
 SCRIPT_PREFIX = "(function(r){r["
 SCRIPT_SUFFIX = ");})(self.APCY_DATA=self.APCY_DATA||{});\n"
+# ECMAScript WhiteSpace and LineTerminator, including every Unicode Zs code point.
+JS_TRIM_CHARS = (
+    "\u0009\u000b\u000c\u0020\u00a0\u1680\u2000\u2001\u2002\u2003\u2004"
+    "\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000\ufeff\u000a\u000d\u2028\u2029"
+)
 SUMMARY_FIELDS = ("id", "kind", "pretest", "subject")
 
 Diagnostic = tuple[str, str, str]
@@ -174,7 +179,13 @@ def _validate_semantics(plan: dict, profile: dict) -> list[Diagnostic]:
                     f"modules.{source['id']}.items",
                     "route source cannot contain typed or paper items",
                 )
-            if not 1 <= slot["rule"]["threshold"] <= sum(map(_scorable, source["items"])):
+            scorable = sum(map(_scorable, source["items"]))
+            expected_scorable = profile.get("route_scorable")
+            if expected_scorable is not None and scorable != expected_scorable.get(slot["source"]):
+                report(
+                    "route.scorable", f"{path}.source", "source scorable count differs from profile"
+                )
+            if not 1 <= slot["rule"]["threshold"] <= scorable:
                 report(
                     "route.threshold",
                     f"{path}.rule.threshold",
@@ -241,7 +252,7 @@ def _module_answers(source: Path, module: dict, profile: dict) -> dict:
                 or (
                     item["kind"] == "numeric"
                     and any(
-                        not form.strip(" \t\n\r\f\v")
+                        not form or form != form.strip(JS_TRIM_CHARS)
                         for form in ([key] if isinstance(key, str) else key)
                     )
                 )

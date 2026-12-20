@@ -35,5 +35,9 @@
       "v": 1,
       "threshold": 12
     }
+  },
+  "route_scorable": {
+    "r1": 25,
+    "m1": 20
   }
 }
