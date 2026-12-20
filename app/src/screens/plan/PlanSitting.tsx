@@ -2,14 +2,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import type { createPlanSession, PlanCommand, PlanItemState } from '../../engine/plan-session';
 import type { VersionedQuestions } from '../../content/generated/versioned-questions';
-import { isAnswered } from '../../engine/validation';
+import { isAnswered, maxPlanStringLength, maxTypedResponseLength } from '../../engine/validation';
 import { formatClock } from '../../engine/time';
 import { text, t } from '../../text/catalogue';
 import './plan.css';
 
 export type PlanSession = ReturnType<typeof createPlanSession>;
 type Policy = NonNullable<ReturnType<PlanSession['policy']>>;
-type Send = (command: PlanCommand) => void;
+type Send = (command: PlanCommand) => Promise<boolean>;
 
 const COLUMN_HEADER = 'col';
 const NUMERIC_INPUT = 'decimal';
@@ -22,6 +22,13 @@ function Prompt({ item, value, writable, send }: {
   const response = value.response;
   const typed = response && typeof response === 'object'
     ? response.paragraphs.map(paragraph => paragraph.runs.map(run => run.text).join('')).join('\n') : '';
+  function respondToInput(input: HTMLInputElement | HTMLTextAreaElement, next: PlanItemState['response'], previous: string) {
+    const attempted = input.value;
+    void respond(next).then(ok => {
+      if (!ok && input.value === attempted) input.value = previous;
+    });
+  }
+
   return <section>
     {!writable && <p>{text.planReadOnly}</p>}
     {item.stem.map((block, index) => {
@@ -49,13 +56,17 @@ function Prompt({ item, value, writable, send }: {
     </fieldset>}
     {item.kind === 'numeric' && <label>{text.planResponse}
       <input type="text" inputMode={NUMERIC_INPUT} readOnly={!writable} value={typeof response === 'string' ? response : ''}
-        onInput={event => respond(event.currentTarget.value)} />
+        maxLength={maxPlanStringLength} aria-describedby="plan-response-limit"
+        onInput={event => respondToInput(event.currentTarget, event.currentTarget.value, typeof response === 'string' ? response : '')} />
+      <small id="plan-response-limit">{t('planResponseLimit', { limit: maxPlanStringLength.toLocaleString('en-US') })}</small>
     </label>}
     {item.kind === 'typed' && <label>{text.planResponse}
-      <textarea readOnly={!writable} value={typed} onInput={event => respond({
-        v: 1, paragraphs: event.currentTarget.value.split('\n').map(line =>
-          ({ indent: 0, runs: line ? [{ text: line, marks: [] }] : [] }))
-      })} />
+      <textarea readOnly={!writable} value={typed} maxLength={maxTypedResponseLength} aria-describedby="plan-response-limit"
+        onInput={event => respondToInput(event.currentTarget, {
+          v: 1, paragraphs: event.currentTarget.value.split('\n').map(line =>
+            ({ indent: 0, runs: line ? [{ text: line, marks: [] }] : [] }))
+        }, typed)} />
+      <small id="plan-response-limit">{t('planResponseLimit', { limit: maxTypedResponseLength.toLocaleString('en-US') })}</small>
     </label>}
     {item.kind === 'paper' && <label>
       <input type="checkbox" disabled={!writable} checked={response === true} onChange={event => respond(event.currentTarget.checked)} />
@@ -111,7 +122,16 @@ export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
     else takeover.current?.focus();
   }, [screen, owns]);
 
-  const send: Send = command => { void session.dispatch(command); };
+  const [editRejected, setEditRejected] = useState(false);
+  const send: Send = async command => {
+    const ok = await session.dispatch(command);
+    if (command.type === 'respond' || command.type === 'mark' || command.type === 'eliminate') {
+      const held = !!session.getState().saveFailed;
+      setEditRejected(!ok && !held && session.owns());
+      return ok || held;
+    }
+    return ok;
+  };
   const remaining = session.remaining();
   const partName = t('planModule', { number: state.visited.length });
   const title = left ? session.title : item ? t('planQuestion', { number: item.number }) :
@@ -128,6 +148,7 @@ export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
       <span aria-hidden="true">{text.timeRemaining} </span>{formatClock(remaining)}
     </p>}
     {notice && <p role="status">{notice}</p>}
+    {editRejected && owns && <p role="alert">{text.planEditRejected}</p>}
     {!owns && <p role="alert" tabIndex={-1} ref={takeover}>{text.planTakenOver}</p>}
     {!owns ? null : left ? <button type="button" onClick={() => send({ type: 'reopen' })}>{t('planResume', { title: session.title })}</button> : <>
       {!state.error && <>

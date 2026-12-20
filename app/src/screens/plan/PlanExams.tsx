@@ -1,11 +1,13 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { createVersionedDataLoader, type VersionedCatalogueEntry } from '../../content/versioned';
-import { inspectPlanSnapshot } from '../../engine/plan-snapshot';
+import { fitsPlanSnapshot, inspectPlanSnapshot } from '../../engine/plan-snapshot';
 import { createPlanSession, type PlanOptions } from '../../engine/plan-session';
 import { downloadAttempt } from '../../storage';
 import { createPlanAttempts, newPlanId, readPlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
 import { text, t } from '../../text/catalogue';
 import { PlanSitting, type PlanSession } from './PlanSitting';
+
+const snapshotValidation = { inspect: inspectPlanSnapshot, fits: fitsPlanSnapshot };
 
 interface Entry extends VersionedCatalogueEntry { title: string }
 
@@ -35,7 +37,7 @@ const timings = [
 
 export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () => void }) {
   const [loader] = useState(createVersionedDataLoader);
-  const [store] = useState(() => createPlanAttempts(inspectPlanSnapshot));
+  const [store] = useState(() => createPlanAttempts(snapshotValidation));
   const [sessions, setSessions] = useState(() => store.list());
   const [exportActive, setExportActive] = useState<() => void>();
   const [notice, setNotice] = useState('');
@@ -62,7 +64,7 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
       const id = savedId ?? newPlanId();
       const options: PlanOptions = { timing, allowEarlyEnd: timing === 'untimed' || allowEarlyEnd, clockOnExit: 'runs' };
       const restored = savedId ? await store.open(exam, id) : null;
-      const persistence = restored ?? store.start({ id, examId: entry.id, examHash: entry.hash, options });
+      const persistence = restored ?? store.start(exam, { id, examId: entry.id, examHash: entry.hash, options });
       const session = createPlanSession({
         exam, id, options: restored?.options ?? options, clock: Date, persistence
       });
@@ -76,7 +78,9 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
         void session.ready.then(() => session.dispatch({ type: 'reopen' }));
       }
       if (restored?.calculatorReset) setNotice(text.planCalculatorReset);
-      setExportActive(() => () => downloadAttempt(serializePlanAttempt(persistence.snapshot(session.getState()))));
+      setExportActive(() => async () => {
+        downloadAttempt(serializePlanAttempt(persistence.snapshot(await session.stateAfterEdits())));
+      });
       refresh();
       setActive(session);
     } catch {

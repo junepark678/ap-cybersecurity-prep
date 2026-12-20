@@ -315,3 +315,76 @@ for (const lifecycle of ['visibilitychange', 'pagehide'] as const) {
     await expect(timer).toHaveText(beforeReload);
   });
 }
+
+test('Retry reopens IndexedDB after a transient open failure', async ({ page, appUrl }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'locks', { value: undefined });
+    const open = IDBFactory.prototype.open;
+    let fail = true;
+    IDBFactory.prototype.open = function (name, version) {
+      if (name !== 'apcy:v2:attempts' || !fail) return open.call(this, name, version);
+      fail = false;
+      const request = { error: new DOMException('Temporary failure', 'UnknownError'), onerror: () => {} };
+      queueMicrotask(() => request.onerror());
+      return request as unknown as IDBOpenDBRequest;
+    };
+  });
+  await open(page, appUrl);
+  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+  await expect(page.getByRole('alert')).toContainText('Could not prepare this part');
+  await page.getByRole('button', { name: 'Retry' }).press('Enter');
+  await startPart(page);
+  await page.getByRole('checkbox', { name: 'Mark for review' }).check();
+  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+  await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+  await expect(page.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
+});
+
+test('Export includes a mark queued behind a held Web Lock', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+  await startPart(page);
+  await page.evaluate(() => new Promise<void>(held => {
+    void navigator.locks.request('apcy:v2:attempts', () => new Promise<void>(release => {
+      window.addEventListener('release-plan-lock', () => release(), { once: true });
+      held();
+    }));
+  }));
+
+  const download = page.waitForEvent('download');
+  try {
+    await page.getByRole('checkbox', { name: 'Mark for review' }).check();
+    await page.getByRole('button', { name: 'Export', exact: true }).click();
+    expect(Object.values((await savedPlans(page))[0].snapshot.state.items)).not.toContainEqual(
+      expect.objectContaining({ marked: true })
+    );
+  } finally {
+    await page.evaluate(() => window.dispatchEvent(new Event('release-plan-lock')));
+  }
+  const path = await (await download).path();
+  const exported = JSON.parse(await readFile(path!, 'utf8'));
+  expect(Object.values(exported.snapshot.state.items)).toContainEqual(expect.objectContaining({ marked: true }));
+});
+
+test('an oversized numeric response preserves the previous value on resume', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+  await startPart(page);
+  await finish(page);
+  await startPart(page);
+  await finish(page);
+  await page.getByRole('button', { name: 'Skip Break' }).press('Enter');
+  await startPart(page);
+
+  const response = page.getByRole('textbox');
+  await expect(response).toHaveAccessibleDescription('Up to 64,000 characters.');
+  await response.fill('0.125');
+  await response.evaluate((input: HTMLInputElement) => {
+    input.value = '1'.repeat(64_001);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(page.getByRole('alert')).toContainText('Check the response length');
+  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+  await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+  await expect(response).toHaveValue('0.125');
+});

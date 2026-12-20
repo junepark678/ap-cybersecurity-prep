@@ -4,8 +4,10 @@ import type { OpenVersionedExam } from '../../engine/plan';
 import { createPlanSession, type CalculatorState, type PlanOptions } from '../../engine/plan-session';
 import { local } from '../../testing/local-storage';
 import { response } from '../../testing/session-fixtures';
-import { inspectPlanSnapshot, planIdentity } from '../../engine/plan-snapshot';
+import { fitsPlanSnapshot, inspectPlanSnapshot, planIdentity } from '../../engine/plan-snapshot';
 import { createPlanAttempts, maxPlanFileBytes, parsePlanFile, readPlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
+
+const snapshotValidation = { inspect: inspectPlanSnapshot, fits: fitsPlanSnapshot };
 
 const options: PlanOptions = { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'freezes' };
 const clock = { now: () => 1000 };
@@ -14,6 +16,11 @@ function deferred<T = void>() {
   let resolve!: (value: T) => void;
   const promise = new Promise<T>(done => { resolve = done; });
   return { promise, resolve };
+}
+
+function countValues(value: unknown): number {
+  return 1 + (value && typeof value === 'object'
+    ? Object.values(value).reduce<number>((sum, child) => sum + countValues(child), 0) : 0);
 }
 
 function fixture(form = 'fx-branch') {
@@ -41,7 +48,7 @@ function fixture(form = 'fx-branch') {
 type Store = ReturnType<typeof createPlanAttempts>;
 
 function start(exam: OpenVersionedExam, store: Store, id = 'first') {
-  return createPlanSession({ exam, id, options, clock, persistence: store.start({ id, examId: planIdentity(exam), examHash: exam.manifest.plan_hash, options }) });
+  return createPlanSession({ exam, id, options, clock, persistence: store.start(exam, { id, examId: planIdentity(exam), examHash: exam.manifest.plan_hash, options }) });
 }
 
 async function restore(exam: OpenVersionedExam, store: Store, id = 'first', observed = clock) {
@@ -57,7 +64,7 @@ async function finish(session: ReturnType<typeof start>) {
 it.each(['before commit', 'after commit'])('recovers %s and repeatedly restores without rescoring a committed choice', async interruption => {
   const source = local();
   const exam = fixture();
-  const store = createPlanAttempts(inspectPlanSnapshot, source);
+  const store = createPlanAttempts(snapshotValidation, source);
   const session = start(exam, store);
   expect(await session.ready).toBe(true);
   await session.dispatch({ type: 'begin' });
@@ -75,13 +82,13 @@ it.each(['before commit', 'after commit'])('recovers %s and repeatedly restores 
   expect(pending.state.phase.kind).toBe('routePending');
   expect(pending.state.locked).toEqual(['r1']);
   expect(Object.keys(pending.state.routes)).toEqual(interruption === 'before commit' ? [] : ['r1']);
-  const restored = await restore(exam, createPlanAttempts(inspectPlanSnapshot, source));
+  const restored = await restore(exam, createPlanAttempts(snapshotValidation, source));
   expect(await restored.ready).toBe(true);
   expect(restored.getState().phase).toEqual({ kind: 'intro', module: 'r2-upper' });
   expect(restored.getState().items[first.id]).toMatchObject({
     response: 'A', marked: true, annotations: { note: 'Keep' }
   });
-  const repeated = await restore(exam, createPlanAttempts(inspectPlanSnapshot, source));
+  const repeated = await restore(exam, createPlanAttempts(snapshotValidation, source));
   expect(await repeated.ready).toBe(true);
   expect(repeated.getState()).toEqual(restored.getState());
   expect(exam.routeKeys).toHaveBeenCalledTimes(interruption === 'before commit' ? 2 : 1);
@@ -111,7 +118,7 @@ it('isolates two q01 items and rejects an exact-hash snapshot offered to a diffe
   const other = fixture();
   first.manifest.plan.modules[0].items[0].id = other.manifest.plan.modules[0].items[0].id = 'q01';
   other.manifest.plan.form = 'other-form';
-  const store = createPlanAttempts(inspectPlanSnapshot, null);
+  const store = createPlanAttempts(snapshotValidation, null);
   const a = start(first, store);
   const b = start(other, store, 'second');
   await Promise.all([a.ready, b.ready]);
@@ -130,10 +137,10 @@ it('isolates two q01 items and rejects an exact-hash snapshot offered to a diffe
 it('a second owner supersedes the first without replaying its edits', async () => {
   const source = local();
   const exam = fixture();
-  const older = start(exam, createPlanAttempts(inspectPlanSnapshot, source));
+  const older = start(exam, createPlanAttempts(snapshotValidation, source));
   await older.ready;
   await older.dispatch({ type: 'begin' });
-  const latest = await restore(exam, createPlanAttempts(inspectPlanSnapshot, source));
+  const latest = await restore(exam, createPlanAttempts(snapshotValidation, source));
   await latest.ready;
   const id = exam.manifest.plan.modules[0].items[0].id;
   expect(older.owns()).toBe(false);
@@ -144,7 +151,7 @@ it('a second owner supersedes the first without replaying its edits', async () =
 });
 
 it('memory-only export and import preserve typed work, a frozen clock and calculator source state', async () => {
-  const store = createPlanAttempts(inspectPlanSnapshot, null);
+  const store = createPlanAttempts(snapshotValidation, null);
   const exam = fixture('fx-paper4');
   const session = start(exam, store);
   const calculator: CalculatorState = {
@@ -163,7 +170,7 @@ it('memory-only export and import preserve typed work, a frozen clock and calcul
   await session.dispatch({ type: 'leave' });
 
   const file = parsePlanFile(store.export(exam, 'first'));
-  const fresh = createPlanAttempts(inspectPlanSnapshot, null);
+  const fresh = createPlanAttempts(snapshotValidation, null);
   expect(fresh.list()).toEqual([]);
   await fresh.import(exam, file);
   const reopened = await restore(exam, fresh, 'first', { now: () => 2500 });
@@ -183,9 +190,9 @@ it('memory-only export and import preserve typed work, a frozen clock and calcul
 it('keeps a quota-failed edit exportable and retries its write before routing', async () => {
   const exam = fixture();
   const source = local();
-  const store = createPlanAttempts(inspectPlanSnapshot, source);
+  const store = createPlanAttempts(snapshotValidation, source);
   const id = 'first';
-  const persistence = store.start({ id, examId: planIdentity(exam), examHash: exam.manifest.plan_hash, options });
+  const persistence = store.start(exam, { id, examId: planIdentity(exam), examHash: exam.manifest.plan_hash, options });
   const session = createPlanSession({ exam, id, options, clock, persistence });
   await session.ready;
   await session.dispatch({ type: 'begin' });
@@ -229,8 +236,8 @@ it('queues an overlapping Resume behind a route commit and refuses decision roll
     queue = result.then(() => undefined, () => undefined);
     return result;
   };
-  const a = createPlanAttempts(inspectPlanSnapshot, source, lock);
-  const b = createPlanAttempts(inspectPlanSnapshot, source, lock);
+  const a = createPlanAttempts(snapshotValidation, source, lock);
+  const b = createPlanAttempts(snapshotValidation, source, lock);
   const session = start(exam, a);
   await session.ready;
   await session.dispatch({ type: 'begin' });
@@ -263,7 +270,7 @@ it('queues an overlapping Resume behind a route commit and refuses decision roll
 });
 
 it('opens the new slot when a restored prompt retry spans expiry', async () => {
-  const store = createPlanAttempts(inspectPlanSnapshot, null);
+  const store = createPlanAttempts(snapshotValidation, null);
   const exam = fixture();
   const session = start(exam, store);
   await session.ready;
@@ -298,7 +305,7 @@ it('opens the new slot when a restored prompt retry spans expiry', async () => {
 it('flushes the clock high-water mark before restoring with a backwards clock', async () => {
   const source = local();
   const exam = fixture();
-  const store = createPlanAttempts(inspectPlanSnapshot, source);
+  const store = createPlanAttempts(snapshotValidation, source);
   const session = start(exam, store);
   await session.ready;
   await session.dispatch({ type: 'begin' });
@@ -310,7 +317,7 @@ it('flushes the clock high-water mark before restoring with a backwards clock', 
   now = 3000;
   await restored.dispatch({ type: 'flush' });
 
-  const reloaded = await restore(exam, createPlanAttempts(inspectPlanSnapshot, source), 'first', { now: () => now });
+  const reloaded = await restore(exam, createPlanAttempts(snapshotValidation, source), 'first', { now: () => now });
   await reloaded.ready;
   await reloaded.dispatch({ type: 'tick' });
   expect(reloaded.getState().now).toBe(5000);
@@ -321,7 +328,7 @@ it('rejects oversized files before reading and preserves work when nested data e
   const text = vi.fn(async () => '{}');
   await expect(readPlanFile({ size: maxPlanFileBytes + 1, text })).rejects.toThrow('too large');
   expect(text).not.toHaveBeenCalled();
-  const store = createPlanAttempts(inspectPlanSnapshot, null);
+  const store = createPlanAttempts(snapshotValidation, null);
   const exam = fixture('fx-paper4');
   const session = start(exam, store);
   await session.ready;
@@ -329,7 +336,7 @@ it('rejects oversized files before reading and preserves work when nested data e
   const saved = store.export(exam, 'first');
   const item = exam.manifest.plan.modules[0].items[0].id;
   const deep = Array.from({ length: 30 }).reduce<unknown>(value => [value], null);
-  const wide = Object.fromEntries(Array.from({ length: 50_000 }, (_, i) => [i, null]));
+  const wide = Object.fromEntries(Array.from({ length: 60_000 }, (_, i) => [i, null]));
   for (const payload of [deep, wide, 'x'.repeat(64_001)]) {
     const incoming = parsePlanFile(saved);
     incoming.id = 'imported';
@@ -350,10 +357,110 @@ it('rejects oversized files before reading and preserves work when nested data e
 it('keeps attempt numbering stable when storage enumerates keys in reverse', async () => {
   const source = local();
   const exam = fixture();
-  const store = createPlanAttempts(inspectPlanSnapshot, source);
+  const store = createPlanAttempts(snapshotValidation, source);
   await start(exam, store, 'z-first').ready;
   await start(exam, store, 'a-second').ready;
   const reversed = { ...source, length: source.length, key: (i: number) => [...source.raw.keys()].reverse()[i] ?? null };
-  const reloaded = createPlanAttempts(inspectPlanSnapshot, reversed);
+  const reloaded = createPlanAttempts(snapshotValidation, reversed);
   expect(reloaded.list().map(row => row.id)).toEqual(['z-first', 'a-second']);
+});
+
+it('keeps the highest synchronous observation while clock flushes wait for the lock', async () => {
+  const source = local();
+  const exam = fixture();
+  let blocked: ReturnType<typeof deferred> | undefined;
+  const store = createPlanAttempts(snapshotValidation, source, operation =>
+    blocked ? blocked.promise.then(operation) : operation());
+  await start(exam, store).ready;
+  let now = 1000;
+  const session = await restore(exam, store, 'first', { now: () => now });
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+
+  const gate = blocked = deferred();
+  now += 6000;
+  const higher = session.dispatch({ type: 'flush' });
+  now -= 4000;
+  const lower = session.dispatch({ type: 'flush' });
+  expect([...source.raw].find(([key]) => key.startsWith('apcy:v2:clock:'))?.[1]).toBe('7000');
+  expect(parsePlanFile(store.export(exam, 'first')).state.now).toBe(1000);
+  const copied = local();
+  for (const [key, value] of source.raw) copied.raw.set(key, value);
+  const recovered = await restore(exam, createPlanAttempts(snapshotValidation, copied), 'first', { now: () => now });
+  expect(await recovered.ready).toBe(true);
+  expect(recovered.getState().now).toBe(7000);
+  gate.resolve(undefined);
+  blocked = undefined;
+  await Promise.all([higher, lower]);
+  expect(parsePlanFile(store.export(exam, 'first')).state.now).toBe(7000);
+
+  const reloaded = await restore(exam, store, 'first', { now: () => now });
+  await reloaded.ready;
+  await reloaded.dispatch({ type: 'tick' });
+  expect(reloaded.getState().now).toBe(7000);
+});
+
+it('rejects a 64,001-character numeric edit and reopens the last saved response', async () => {
+  const exam = fixture();
+  const item = exam.manifest.plan.modules[0].items[0];
+  item.kind = 'numeric';
+  const store = createPlanAttempts(snapshotValidation, local());
+  const session = start(exam, store);
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+  const value = '1'.repeat(64_000);
+  expect(await session.dispatch({ type: 'respond', id: item.id, value })).toBe(true);
+  expect(await session.dispatch({ type: 'respond', id: item.id, value: value + '1' })).toBe(false);
+  expect(await session.dispatch({ type: 'leave' })).toBe(true);
+
+  const reopened = await restore(exam, store);
+  expect(await reopened.ready).toBe(true);
+  expect(reopened.getState().items[item.id].response).toBe(value);
+});
+
+it('reopens a 50,000-value import after review, finish and route growth', async () => {
+  const exam = fixture();
+  const store = createPlanAttempts(snapshotValidation, local());
+  const session = start(exam, store);
+  await session.ready;
+  await session.dispatch({ type: 'begin' });
+  const item = exam.manifest.plan.modules[0].items[0].id;
+  const snapshot = parsePlanFile(store.export(exam, 'first'));
+  snapshot.id = 'large';
+  snapshot.state.items[item].annotations = Array(50_000 - countValues(snapshot) - 1).fill(null);
+  expect(countValues(snapshot)).toBe(50_000);
+  await store.import(exam, snapshot);
+  const imported = await restore(exam, store, 'large');
+  await imported.ready;
+  expect(await finish(imported)).toBe(true);
+  expect(countValues(parsePlanFile(store.export(exam, 'large')))).toBeGreaterThan(50_000);
+  const reopened = await restore(exam, store, 'large');
+  expect(await reopened.ready).toBe(true);
+  expect(reopened.getState().phase.kind).toBe('intro');
+  expect(reopened.getState().items[item].annotations).toEqual(snapshot.state.items[item].annotations);
+  const anotherStore = createPlanAttempts(snapshotValidation, null);
+  await anotherStore.import(exam, parsePlanFile(store.export(exam, 'large')));
+  expect((await anotherStore.open(exam, 'large')).initial.phase.kind).toBe('intro');
+});
+
+it('rejects edits and imports that would consume the plan’s transition headroom', async () => {
+  const exam = fixture();
+  const store = createPlanAttempts(snapshotValidation, local());
+  const imported = start(exam, store, 'large');
+  await imported.ready;
+  await imported.dispatch({ type: 'begin' });
+  const item = exam.manifest.plan.modules[0].items[0].id;
+  const snapshot = parsePlanFile(store.export(exam, 'large'));
+  const largeEdit = Array(59_999 - countValues(snapshot) - 1).fill(null);
+  const before = store.export(exam, 'large');
+  expect(await imported.dispatch({ type: 'annotate', id: item, payload: largeEdit })).toBe(false);
+  const largeBytes = Array(6).fill('\0'.repeat(64_000));
+  expect(await imported.dispatch({ type: 'annotate', id: item, payload: largeBytes })).toBe(false);
+  expect(store.export(exam, 'large')).toBe(before);
+  await expect(store.import(exam, {
+    ...snapshot, id: 'over-budget', state: { ...snapshot.state, items: {
+      ...snapshot.state.items, [item]: { ...snapshot.state.items[item], annotations: largeEdit }
+    } }
+  })).rejects.toThrow('Invalid attempt file');
+
 });

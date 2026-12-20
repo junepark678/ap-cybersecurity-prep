@@ -1,7 +1,7 @@
 import { modulePolicy, partAt, type OpenVersionedExam } from './plan';
 import { validCalculator, validPlanChoice, validPlanResponse, type PlanOptions, type PlanState } from './plan-session';
 import { minute } from './time';
-import { fields, isBoundedPlanJson, record, validClock } from './validation';
+import { fields, isBoundedPlanJson, maxPlanJsonValues, record, validClock } from './validation';
 
 export interface PlanSnapshot {
   version: 2;
@@ -15,6 +15,57 @@ export interface PlanSnapshot {
 export function planIdentity({ manifest }: OpenVersionedExam) {
   const { program, edition, form } = manifest.plan;
   return [program, edition, form].join('/');
+}
+
+const jsonBytes = (value: unknown) => new TextEncoder().encode(JSON.stringify(value)).length;
+const emptyItemBytes = jsonBytes({ response: null, marked: false, eliminated: [] });
+
+export function fitsPlanSnapshot(snapshot: PlanSnapshot, fileBytesLeft: number, exam?: OpenVersionedExam) {
+  if (!exam) return fileBytesLeft >= 0 && isBoundedPlanJson(snapshot);
+  const { plan } = exam.manifest;
+  const { phase, slot, visited, locked, routes, active, now, deadline, frozen, left } = snapshot.state;
+  const remaining = new Set<string>();
+  // Budget for the largest phase (a paused item) and replace the current
+  // metadata's byte cost with a bound for its largest representation.
+  const position = phase.kind === 'unscheduledBreak' ? phase.from : phase;
+  const phaseValues = 1 + Object.keys(position).length + (phase.kind === 'unscheduledBreak' ? 2 : 0);
+  let values = 5 - phaseValues;
+  let bytes = 256 - jsonBytes({ phase, slot, active, now, deadline, frozen, left });
+  let phaseIdBytes = 0;
+  for (const entry of plan.slots.slice(slot)) {
+    if (entry.type === 'module') remaining.add(entry.module);
+    if (entry.type === 'route') {
+      remaining.add(entry.lower);
+      remaining.add(entry.upper);
+      phaseIdBytes = Math.max(phaseIdBytes, jsonBytes(entry.source));
+      if (!Object.prototype.hasOwnProperty.call(routes, entry.source)) {
+        values += 6;
+        bytes += jsonBytes(entry.source) + jsonBytes({ branch: 'lower', rule: entry.rule }) + 2;
+      }
+    }
+  }
+  for (const module of plan.modules) {
+    if (!remaining.has(module.id)) continue;
+    const moduleBytes = jsonBytes(module.id);
+    phaseIdBytes = Math.max(phaseIdBytes, moduleBytes);
+    if (!locked.includes(module.id)) {
+      values++;
+      bytes += moduleBytes + 1;
+    }
+    for (const item of module.items) {
+      const itemBytes = jsonBytes(item.id);
+      phaseIdBytes = Math.max(phaseIdBytes, itemBytes);
+      if (!visited.includes(module.id)) {
+        values += 4;
+        bytes += itemBytes + emptyItemBytes + 2;
+      }
+    }
+    if (!visited.includes(module.id)) {
+      values++;
+      bytes += moduleBytes + 1;
+    }
+  }
+  return fileBytesLeft >= bytes + 2 * phaseIdBytes && isBoundedPlanJson(snapshot, maxPlanJsonValues - values);
 }
 
 export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): value is PlanSnapshot {

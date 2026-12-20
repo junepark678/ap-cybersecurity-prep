@@ -1,5 +1,5 @@
 import type { OpenVersionedExam } from '../engine/plan';
-import type { inspectPlanSnapshot, PlanSnapshot } from '../engine/plan-snapshot';
+import type { fitsPlanSnapshot, inspectPlanSnapshot, PlanSnapshot } from '../engine/plan-snapshot';
 import type { PlanState } from '../engine/plan-session';
 import { fields } from './files';
 import { probeLocalStorage } from './index';
@@ -25,11 +25,22 @@ function browserLock(): Lock | undefined {
   // is unavailable. All persistent writers must enter the same transaction.
   let database: Promise<IDBDatabase> | undefined;
   return async operation => {
-    database ??= new Promise((resolve, reject) => {
-      const request = indexedDB.open(lockName, 1);
+    database ??= new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open(lockName);
       request.onupgradeneeded = () => { request.result.createObjectStore('mutex'); };
       request.onerror = () => reject(request.error);
-      request.onsuccess = () => resolve(request.result);
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onclose = () => { database = undefined; };
+        db.onversionchange = () => {
+          db.close();
+          database = undefined;
+        };
+        resolve(db);
+      };
+    }).catch(error => {
+      database = undefined;
+      throw error;
     });
     const db = await database;
     return new Promise((resolve, reject) => {
@@ -60,8 +71,9 @@ export function serializePlanAttempt(snapshot: PlanSnapshot) {
   return JSON.stringify({ format, version: 2, examId: snapshot.examId, examHash: snapshot.examHash, snapshot });
 }
 
+const byteLength = (json: string) => new TextEncoder().encode(json).length;
 export function parsePlanFile(json: string): PlanSnapshot {
-  if (new TextEncoder().encode(json).length > maxPlanFileBytes) throw new Error('Attempt file is too large');
+  if (byteLength(json) > maxPlanFileBytes) throw new Error('Attempt file is too large');
   const file = JSON.parse(json);
   if (!fields(file, ['format', 'version', 'examId', 'examHash', 'snapshot']) || file.format !== format || file.version !== 2 ||
       file.snapshot?.version !== 2 || file.examId !== file.snapshot.examId || file.examHash !== file.snapshot.examHash)
@@ -69,7 +81,10 @@ export function parsePlanFile(json: string): PlanSnapshot {
   return file.snapshot;
 }
 
-export function createPlanAttempts(inspect: typeof inspectPlanSnapshot, source?: Local | null, lock?: Lock) {
+export function createPlanAttempts({ inspect, fits }: {
+  inspect: typeof inspectPlanSnapshot; fits: typeof fitsPlanSnapshot;
+}, source?: Local | null, lock?: Lock) {
+  const fileBytesLeft = (snapshot: PlanSnapshot) => maxPlanFileBytes - byteLength(serializePlanAttempt(snapshot));
   if (source === undefined) {
     lock ??= browserLock();
     source = lock ? probeLocalStorage() : null;
@@ -116,7 +131,7 @@ export function createPlanAttempts(inspect: typeof inspectPlanSnapshot, source?:
     }, 0) + 1;
   }
 
-  function bind(header: Header & Pick<PlanSnapshot, 'options'>, expected: string | null,
+  function bind(exam: OpenVersionedExam, header: Header & Pick<PlanSnapshot, 'options'>, expected: string | null,
       initial?: PlanState) {
     const { id, examId, examHash, options } = header;
     const owner = newPlanId();
@@ -129,6 +144,10 @@ export function createPlanAttempts(inspect: typeof inspectPlanSnapshot, source?:
       ({ version: 2, id, examId, examHash, options, state: { ...state, error: false } });
     return {
       initial, transact, snapshot,
+      fitsEdit(state: PlanState) {
+        const next = snapshot(state);
+        return fits(next, fileBytesLeft(next), exam);
+      },
       owns,
       flushClock(now: number) {
         // Unload can interrupt an asynchronous lock request. Use an
@@ -136,8 +155,10 @@ export function createPlanAttempts(inspect: typeof inspectPlanSnapshot, source?:
         if (source && expected !== null && owns()) source.setItem(clock, String(now));
       },
       save(state: PlanState) {
+        const next = snapshot(state);
+        if (!fits(next, Infinity)) throw new Error('Attempt exceeds the snapshot budget');
         if (expected === null) order = nextOrder();
-        expected = write(id, { owner, order, snapshot: snapshot(state) }, expected);
+        expected = write(id, { owner, order, snapshot: next }, expected);
       }
     };
   }
@@ -152,8 +173,8 @@ export function createPlanAttempts(inspect: typeof inspectPlanSnapshot, source?:
         } catch { return []; }
       }).sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
     },
-    start(header: Header & Pick<PlanSnapshot, 'options'>) {
-      return bind(header, null);
+    start(exam: OpenVersionedExam, header: Header & Pick<PlanSnapshot, 'options'>) {
+      return bind(exam, header, null);
     },
     async open(exam: OpenVersionedExam, id: string) {
       return transact(() => {
@@ -164,7 +185,7 @@ export function createPlanAttempts(inspect: typeof inspectPlanSnapshot, source?:
         const lastObserved = Number(source?.getItem(key) ?? 0);
         const initial = !snapshot.state.left && Number.isSafeInteger(lastObserved) && lastObserved <= 8_640_000_000_000_000 &&
             lastObserved > snapshot.state.now ? { ...snapshot.state, now: lastObserved } : snapshot.state;
-        const binding = bind(snapshot, raw, initial);
+        const binding = bind(exam, snapshot, raw, initial);
         binding.save(initial);
         try { source?.removeItem(key); } catch { /* The previous owner is no longer used. */ }
         return { ...binding, calculatorReset, options: snapshot.options, initial };
@@ -174,6 +195,7 @@ export function createPlanAttempts(inspect: typeof inspectPlanSnapshot, source?:
       const { snapshot } = inspect(exam, value);
       // A portable file carries no revision, so an ID collision is a conflict.
       const portable = value as PlanSnapshot;
+      if (!fits(portable, fileBytesLeft(portable), exam)) throw new Error('Invalid attempt file');
       await transact(() => write(snapshot.id, { owner: newPlanId(), order: nextOrder(), snapshot: portable }, null));
     },
     export(exam: OpenVersionedExam, id: string) {

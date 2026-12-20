@@ -83,6 +83,8 @@ export const text = {
   planPaper: 'I completed this question on paper',
   planPreparing: 'Preparing the next part…',
   planTakenOver: 'This attempt was resumed in another window. You can export the work held in this window or leave the attempt.',
+  planResponseLimit: 'Up to {limit} characters.',
+  planEditRejected: 'Could not apply this edit. Check the response length or try a smaller edit.',
   planSaveError: 'Could not save this attempt. Your work is held in this window. Retry saving or export a copy.',
   planLoadError: 'Could not prepare this part. Your work is held.',
   planCalculatorReset: 'Calculator settings were reset because their saved version is unsupported.',
