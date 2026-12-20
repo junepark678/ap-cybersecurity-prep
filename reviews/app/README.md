@@ -1,5 +1,20 @@
 # Browser review for [#99][gate]
 
+## Final acceptance at `rc-1`
+
+**Accepted.** Fable and Astra each reviewed release candidate `rc-1` independently and accepted it: [Fable](fable-rc1.md) and [Astra](astra-rc1.md). The candidate is product commit [`b06755f`][rc1], recorded in `release/CANDIDATE.md`. Neither review leaves a finding open.
+
+- **Requirements:** all 314 UI requirement IDs are covered. 311 are asserted in both HTTP engines. The other 3 are recorded manual checks under the [orchestrator rulings][rulings] (F4).
+- **Decisions:** all 64 are covered, including R2, R10, R11 and R17.
+- **`app` at `rc-1`:** 1,561 of 1,561 unit tests and 15 of 15 Node tests passed.
+- **`app-e2e` at `rc-1`:** `chromium-http` and `webkit-http` each had 609 passed and 5 skipped; `chromium-file` had 8 passed; no test failed or was flaky.
+- **Desktop:** the Linux launch matrix passed 14 of 14 rows (318 checks), and the smoke run passed 46 of 46 checks.
+- **Sweep:** both reviewers re-ran the five-exam release sweep at `rc-1`: 1,610 of 1,610 rows.
+- **Rulings:** keyboard coverage for Annotate is partial, as specified (F10). Following the Linux-only scope, Linux evidence stands in for the Windows and macOS checks (F1/F2).
+
+The sections below record the earlier review history.
+
+
 **Gate open.** The [merged browser recheck](browser-66061ed.md) covers
 [`66061ed`][merge] after [#225][logs], [#226][warning], [#227][coverage],
 [#228][record], [#235][recheck] and [#243][marks]. The offline fixture run
@@ -79,3 +94,5 @@ the reviewers' evidence. No screenshots or build artifacts are included.
 [platforms]: https://github.com/junepark678/ap-cybersecurity-prep/issues/133
 [native]: ../../docs/decisions/0002-tauri-desktop-shell.md#7-testing
 [annotation]: ../../specs/ui/decisions.md#reading-and-annotation
+[rc1]: https://github.com/junepark678/ap-cybersecurity-prep/commit/b06755f29361850a8ab27b9c5cc7943c43bd2cab
+[rulings]: https://github.com/junepark678/ap-cybersecurity-prep/issues/99#issuecomment-7879018489
