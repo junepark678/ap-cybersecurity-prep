@@ -147,4 +147,32 @@
     font-size: var(--type-reading); }
   .Response__lead { margin: 0; font-size: var(--type-reading); font-weight: var(--weight-medium); }
   .Response__hint { margin: 0; max-width: 60ch; color: var(--colour-disabled-ink); font-size: var(--type-control); line-height: 20px; }
+
+  /*
+   * Numeric entry (#372, own design). The field and its character count share a row that wraps under 320 px; the rules
+   * open under their button; the preview and any format problem follow the field. A problem shows by a warning mark,
+   * words and a heavier border, never by colour alone. An answer longer than the field scrolls inside it and is never
+   * cut short.
+   */
+  .Response--numeric { width: 100%; }
+  .Response__guide { display: grid; gap: 4px; justify-items: start; }
+  .Response__rules { margin: 0; padding: 8px 12px 8px 28px; max-width: 60ch; border-left: 3px solid var(--colour-divider);
+    font-size: var(--type-control); line-height: 20px; }
+  .Response__rules[hidden] { display: none; }
+  .Response__rules li + li { margin-top: 4px; }
+  .Response__entry { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; max-width: 100%; }
+  .Response__field--numeric { width: 10ch; min-width: 0; max-width: 100%; box-sizing: content-box; letter-spacing: 0.04em; }
+  .Response--numeric[data-state="invalid"] .Response__field--numeric { border-width: 2px; border-color: var(--colour-danger);
+    padding: 5px 9px; }
+  .Response__field--numeric[readonly] { background: var(--colour-sheet-body); border-style: dashed; }
+  .Response__count { color: var(--colour-disabled-ink); font-size: var(--type-control); line-height: 20px;
+    font-variant-numeric: tabular-nums; }
+  .Response__count[data-over] { color: var(--colour-danger); font-weight: var(--weight-medium); }
+  .Response__feedback { display: grid; align-content: center; min-height: 48px; }
+  .Response__preview { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
+  .Response__previewLabel { color: var(--colour-disabled-ink); font-size: var(--type-control); }
+  .Response__previewValue { font-size: var(--type-reading); }
+  .Response__status { display: flex; align-items: flex-start; gap: 6px; margin: 0; max-width: 60ch; color: var(--colour-danger);
+    font-size: var(--type-control); font-weight: var(--weight-medium); line-height: 20px; }
+  .Response__statusIcon { flex: none; width: 16px; height: 16px; margin-top: 2px; }
 }
