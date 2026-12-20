@@ -194,7 +194,11 @@ def close(actual, expected, tolerance):
     tol_kind = tolerance["kind"]
     tol_key = "coordinate" if tol_kind == "coordinate-and-residual" else "value"
     tol = D(tolerance[tol_key])
-    limit = tol * max(D(1), abs(D(str(actual)))) if tol_kind == "relative" else tol
+    if tol_kind == "relative":
+        assert actual != 0, "relative tolerance requires a nonzero oracle value"
+        limit = tol * abs(D(str(actual)))
+    else:
+        limit = tol
     return abs(actual - D(str(expected))) <= limit
 
 
@@ -208,6 +212,43 @@ REQUIRED_CASE_IDS = {
     "cusp-derivative", "quadratic-two-distinct-x", "rank-deficient-linear-fit",
 }
 REQUIRED_FIELDS = {"id", "op", "input", "expected", "tolerance", "derivation"}
+EXPECTED_KEYS = {
+    "elementary-precedence": {"value"},
+    "degrees-sine": {"value"},
+    "golden-ratio": {"value"},
+    "positive-sqrt-root": {"value"},
+    "tangent-root": {"value"},
+    "cos-fixed-point": {"value"},
+    "cubic-root": {"value"},
+    "exp-equation-positive": {"value"},
+    "exp-equation-negative": {"value"},
+    "cubic-derivative": {"value"},
+    "exp-square-derivative": {"value"},
+    "square-integral": {"value"},
+    "gaussian-integral": {"value"},
+    "linear-fit-three": {"slope", "intercept"},
+    "linear-fit-five": {"slope", "intercept", "r2"},
+    "odd-rational-power": {"value"},
+    "quadratic-large-offset-fit": {"center", "a", "b", "c"},
+    "incomplete-expression": {"error"},
+    "operator-without-left-operand": {"error"},
+    "negative-square-root": {"error"},
+    "pole-root": {"error"},
+    "pole-integral": {"error"},
+    "cusp-derivative": {"error"},
+    "quadratic-two-distinct-x": {"error"},
+    "rank-deficient-linear-fit": {"error"},
+}
+EXPECTED_ERROR_KEYS = {
+    "incomplete-expression": {"code", "offset"},
+    "operator-without-left-operand": {"code", "offset"},
+    "negative-square-root": {"code"},
+    "pole-root": {"code"},
+    "pole-integral": {"code"},
+    "cusp-derivative": {"code"},
+    "quadratic-two-distinct-x": {"code"},
+    "rank-deficient-linear-fit": {"code"},
+}
 OP_TOLERANCES = {
     "evaluate": ("relative", "1e-12"),
     "root": ("absolute", "1e-8"),
@@ -223,6 +264,9 @@ def assert_pinned_corpus(cases):
     assert set(ids) == REQUIRED_CASE_IDS
     for case in cases:
         assert set(case) == REQUIRED_FIELDS, case["id"]
+        assert set(case["expected"]) == EXPECTED_KEYS[case["id"]], case["id"]
+        if case["id"] in EXPECTED_ERROR_KEYS:
+            assert set(case["expected"]["error"]) == EXPECTED_ERROR_KEYS[case["id"]], case["id"]
         if case["id"] == "tangent-root":
             assert case["tolerance"] == {
                 "kind": "coordinate-and-residual", "coordinate": "1e-6", "residual": "1e-8"
@@ -242,6 +286,8 @@ def test_numeric_oracle_matches_every_positive_record():
                 continue
             actual = positive_value(case)
             tolerance = case["tolerance"]
+            if tolerance.get("kind") == "relative":
+                assert all(value != 0 for value in actual.values()), case["id"]
             for key, expected in case["expected"].items():
                 assert close(actual[key], expected, tolerance), (
                     case["id"], key, str(actual[key]), expected, tolerance
