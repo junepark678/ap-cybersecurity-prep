@@ -307,6 +307,10 @@ def test_nested_heading_productions():
         study.append(source, "# " + heading)
         assert study.titles[destination(source)] == expected
         assert any(part["t"] in {"Math", "Strong"} for part in study.inlines)
+    linked = StudyDocument("proof", (source,), {source: "proof"})
+    linked.append(source, r"# Comparing [**\(x^2\)**](#comparing-x2)")
+    assert linked.titles[destination(source)] == "Comparing x^2"
+    assert linked.links == [("proof", destination(source, "comparing-x2"))]
     with pytest.raises(ValueError, match="math.unsupported"):
         StudyDocument("proof", (source,), {source: "proof"}).append(
             source, r"# Comparing **\(\color{red}{x}\)**"

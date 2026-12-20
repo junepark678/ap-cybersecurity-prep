@@ -284,7 +284,8 @@ class StudyDocument(Document):
             self.line(r"\newpage")
         anchor = destination(source)
         self.anchors.add(anchor)
-        self.titles[anchor] = self.heading_label(nodes[0].children[0])[0]
+        title_heading = self.heading_label(nodes[0].children[0])
+        self.titles[anchor] = title_heading[0]
         self.line(rf"\studyanchor{{{anchor}}}")
         slugs = {}
         in_unit = False
@@ -297,7 +298,9 @@ class StudyDocument(Document):
             in_unit = self.drill and node.tag == "h2"
             if in_unit:
                 self.line(r"\begin{unit}")
-            heading, label = self.heading_label(node.children[0])
+            heading, label = (
+                title_heading if node is nodes[0] else self.heading_label(node.children[0])
+            )
             slug = _unique_slug(_slug(heading), slugs)
             anchor = destination(source, slug)
             self.anchors.add(anchor)
