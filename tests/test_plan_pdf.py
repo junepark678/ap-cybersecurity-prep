@@ -370,5 +370,32 @@ def test_study_delimiters_match_split_math(display):
         assert expected == [(display, tex, len("Compare "))], name
         children = MARKDOWN.parseInline(markdown)[0].children
         assert [
-            (token.meta["display"], token.content) for token in children if token.type == "print_math"
+            (token.meta["display"], token.content)
+            for token in children if token.type == "print_math"
         ] == [(block, content) for block, content, _ in expected], name
+
+
+def test_study_print_production_inventory(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from apcy.pdf.study import MARKDOWN
+    from markdown_it.tree import SyntaxTreeNode
+    from print_productions import productions
+
+    source = Path("inventory.md")
+    study = StudyDocument("inventory", (source,), {source: "inventory"})
+    study.append(source, "# Study math production inventory")
+    for opener, closer in ((r"\(", r"\)"), (r"\[", r"\]")):
+        for tex in productions().values():
+            # Exercise the inline grammar even for the entry with a blank line in the formula.
+            node = SyntaxTreeNode(MARKDOWN.parseInline(f"{opener}{tex}{closer}")).children[0]
+            study.line(study.inlines_for(node), r"\par")
+
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    typeset("study-productions", study, work, tmp_path, "a4", version)
+    report = Report()
+    inspect(tmp_path / "study-productions.pdf", "a4", study, report)
+    assert not report.failures, report.json()
+    assert "Missing character" not in (tmp_path / "study-productions.log").read_text()

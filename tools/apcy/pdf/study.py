@@ -15,6 +15,7 @@ from markdown_it.tree import SyntaxTreeNode as Node
 from apcy.drill_bank import SHEETS
 from apcy.drills import collection
 from apcy.framework_constants import TOPICS_PER_UNIT
+from apcy.mathtex import MathProblem, scan_math_span
 from apcy.pdf.blocks import Document, Record, svg_graphic, text
 from apcy.pdf.heading_math import heading_linear
 from apcy.pdf.plan import formula
@@ -25,18 +26,18 @@ _INLINE_WRAPPERS = {
     "sup": "Superscript", "sub": "Subscript", "span": "Span",
     "superscript": "Superscript", "subscript": "Subscript",
 }
-_MATH = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
 
 
 def _math_inline(state, silent: bool) -> bool:
-    match = _MATH.match(state.src, state.pos, state.posMax)
-    if match is None:
+    span = scan_math_span(state.src, state.pos, state.posMax)
+    if span is None or isinstance(span, MathProblem):
         return False
+    display, tex, end = span
     if not silent:
         token = state.push("print_math", "", 0)
-        token.content = match[1] if match[1] is not None else match[2]
-        token.meta["display"] = match[2] is not None
-    state.pos = match.end()
+        token.content = tex
+        token.meta["display"] = display
+    state.pos = end
     return True
 
 

@@ -73,6 +73,13 @@ class _PrintParser(_Parser):
         self.emit(self.at - 1, "}")
         return value
 
+    def root_index(self) -> None:
+        start = len(self.output)
+        super().root_index()
+        # TeX's optional argument scanner stops at the first ungrouped ].
+        self.output.insert(start + 1, (self.output[start][0], "{"))
+        self.output.insert(len(self.output) - 1, (self.output[-1][0], "}"))
+
     def argument(self, what: str) -> None:
         kind, name, start, _ = self.peek()
         bare = (kind, name) != ("char", "{")
