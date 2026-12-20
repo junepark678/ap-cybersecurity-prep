@@ -357,40 +357,101 @@ def test_grouped_overflow_names_item(tmp_path, left):
     assert not (tmp_path / "grouped.pdf").exists()
 
 
-@pytest.mark.parametrize("display", [False, True], ids=["inline", "display"])
-def test_study_delimiters_match_split_math(display):
+def _study_document(body):
+    source = Path("inventory.md")
+    study = StudyDocument("inventory", (source,), {source: "inventory"})
+    study.append(source, body)
+    return study
+
+
+def _math_records(doc):
+    return [record for record in doc.inlines if record["t"] == "Math"]
+
+
+def _paper_math(markdown):
     from apcy.mathtex import split_math
-    from apcy.pdf.study import MARKDOWN
+
+    return [
+        record
+        for display, tex, _ in split_math(markdown)
+        for record in formula(tex, display=display)
+        if record["t"] == "Math"
+    ]
+
+
+@pytest.mark.parametrize("display", [False, True], ids=["inline", "display"])
+def test_study_append_matches_paper_corpus(display):
     from print_productions import productions
 
     opener, closer = (r"\[", r"\]") if display else (r"\(", r"\)")
+    mismatches = []
     for name, tex in productions().items():
-        markdown = f"Compare {opener}{tex}{closer} here."
-        expected = split_math(markdown)
-        assert expected == [(display, tex, len("Compare "))], name
-        children = MARKDOWN.parseInline(markdown)[0].children
-        assert [
-            (token.meta["display"], token.content)
-            for token in children if token.type == "print_math"
-        ] == [(block, content) for block, content, _ in expected], name
+        markdown = f"# Study\n\nCompare {opener}{tex}{closer} here."
+        if _math_records(_study_document(markdown)) != _paper_math(markdown):
+            mismatches.append(name)
+    assert not mismatches
+
+
+@pytest.mark.parametrize("display", [False, True], ids=["inline", "display"])
+@pytest.mark.parametrize("breaks", ["\n", "\n\n"], ids=["newline", "blank-line"])
+def test_study_append_preserves_multiline_corpus(display, breaks):
+    from print_productions import productions
+
+    opener, closer = (r"\[", r"\]") if display else (r"\(", r"\)")
+    cases = [tex for tex in productions().values() if "\n" in tex]
+    assert cases
+    for tex in [*cases, "a\n+x"]:
+        # Remove any indentation after the break so a leading + can introduce a list.
+        variant = tex.replace("\n\n", "\n").replace("\n ", "\n").replace("\n", breaks)
+        markdown = f"# Study\n\n{opener}{variant}{closer}"
+        assert _math_records(_study_document(markdown)) == _paper_math(markdown)
+
+
+@pytest.mark.parametrize("context", ["{}", "- {}", "## {}", "| Given |\n| --- |\n| {} |"],
+                         ids=["paragraph", "list", "heading", "table"])
+@pytest.mark.parametrize("bad", [r"\[x\)y\]", r"\(x\[y\]z\)", r"\[x", r"\(x", r"\]", r"\[x\(y\)z\]"])
+def test_study_append_rejects_paper_delimiter_errors(bad, context):
+    from apcy.mathtex import MathProblem, split_math
+
+    markdown = "# Study\n\n" + context.format(bad)
+    problem = split_math(markdown)
+    assert isinstance(problem, MathProblem)
+    assert problem.code == "math.delimiter"
+    with pytest.raises(ValueError) as error:
+        _study_document(markdown)
+    assert str(error.value).endswith(f"{problem.code}: {problem.detail}")
+
+
+@pytest.mark.parametrize("body", [r"- Given \(x+1\).", r"> Given \[x+1\].",
+                                  "| Given |\n| --- |\n" + r"| \(x\mid A\) |"],
+                         ids=["list", "quote", "table"])
+def test_study_append_preserves_math_in_container(body):
+    markdown = "# Study\n\n" + body
+    assert _math_records(_study_document(markdown)) == _paper_math(markdown)
+
+
+def test_study_append_keeps_literal_code():
+    literal = r"\[x\)y\]"
+    study = _study_document(
+        f"# Study\n\nCode `{literal}`.\n\n~~~text\n{literal}\n\n+x\n~~~\n\n"
+        + r"Then \(x\)."
+    )
+    assert study.literals == [literal, "", "+x"]
+    assert _math_records(study) == [{"t": "Math", "c": [{"t": "InlineMath"}, "x"]}]
 
 
 def test_study_print_production_inventory(tmp_path):
     if not os.environ.get("APCY_PDF_PROOFS"):
         pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
-    from apcy.pdf.study import MARKDOWN
-    from markdown_it.tree import SyntaxTreeNode
     from print_productions import productions
 
-    source = Path("inventory.md")
-    study = StudyDocument("inventory", (source,), {source: "inventory"})
-    study.append(source, "# Study math production inventory")
-    for opener, closer in ((r"\(", r"\)"), (r"\[", r"\]")):
-        for tex in productions().values():
-            # Exercise the inline grammar even for the entry with a blank line in the formula.
-            node = SyntaxTreeNode(MARKDOWN.parseInline(f"{opener}{tex}{closer}")).children[0]
-            study.line(study.inlines_for(node), r"\par")
-
+    markdown = "# Study math production inventory\n\n" + "\n\n".join(
+        f"{opener}{tex}{closer}"
+        for opener, closer in ((r"\(", r"\)"), (r"\[", r"\]"))
+        for tex in productions().values()
+    )
+    study = _study_document(markdown)
+    assert _math_records(study) == _paper_math(markdown)
     work = tmp_path / "work"
     work.mkdir()
     version = prepare(ROOT, set(), work)
