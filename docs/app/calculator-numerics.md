@@ -33,7 +33,7 @@ documented limitations below; for them a plausible wrong number is possible.
 | --- | --- |
 | `notConverged` | A derivative whose estimates do not settle, whose one-sided slopes disagree or diverge (corner, cusp, jump, vertical tangent), or whose function sits on an offset too large to resolve it. An integral that does not converge: an unresolved or divergent endpoint, a pole that no sample lands on, more than 300 intervals, or a node that rounds onto a limit. |
 | `undefinedInInterval` | A sample strictly inside the integration interval has no value: the expression is undefined there (`invalidDomain`, `divisionByZero` or `overflow` at that sample), including an exactly representable pole found when a leaf has shrunk to a few doubles. |
-| `illConditioned` | The interval has too little binary64 resolution for its position (no distinct interior samples, as for a subnormal width), a nonzero result is lost in final scaling, or the evaluator reports a trigonometric argument too large to be meaningful. |
+| `illConditioned` | The interval has too little binary64 resolution for its position (no distinct interior samples, as for a subnormal width), a nonzero integral result is lost in final scaling, or the evaluator reports a trigonometric argument too large to be meaningful. |
 | `overflow` | The integral or the derivative itself is too large to represent (the scaled calculation can succeed where its result does not fit). No infinity is ever published. |
 | `limitExceeded` | More than `LIMITS.maxCalculusDepth` (4) derivatives and integrals active at once, through user functions too. |
 | `budgetExceeded` | The job ran out of evaluation steps (ADR 0004: 100,000 per job, shared by every nested sample). |
@@ -64,8 +64,12 @@ outside the function's domain (`derivative(sqrt(x),0)`) reports that sample's ow
 * **Scaling.** Ordinates are divided by a common power of two and widths carried as a mantissa and an exponent
   before anything is differenced or summed, so a huge integrand over a subnormal width, or limits near the
   largest double, neither overflow nor underflow on the way to a representable answer
-  (`integral(1/x, 1e308, 1.5e308)` is ln 1.5). A result that does not fit is `overflow`; a nonzero result lost
-  below the smallest double is `illConditioned`.
+  (`integral(1/x, 1e308, 1.5e308)` is ln 1.5). A result that does not fit is `overflow`. Underflow is treated
+  differently by the two operations: a **nonzero integral** that is lost, or is rounded onto the sparse
+  subnormals with more than 1e-9 relative loss in the final conversion, is `illConditioned`; a **nonzero
+  derivative** whose scaled value, converted back, differs from it by more than 1e-8 relative is `notConverged`
+  (a derivative is an estimate that has not settled to the tolerance in the caller's units, not an interval that
+  cannot be resolved), and a derivative that is certified zero is never taken from subnormal ordinates.
 
 ## Derivatives
 
@@ -147,36 +151,55 @@ Adaptive Gauss-Kronrod (7, 15) with the standard QUADPACK QK15 nodes and weights
   the parameter s* of the smoothstep map (0.43% of s for a whole panel's leaf). The map is quadratic there, so the
   physical offset is `S(0.00427) = 5.46e-5` of the panel's width, or 2.73e-5 of the interval when a panel is half
   of it; the parameter-space and the physical displacement are different numbers and only the physical one is
-  the length of the gap. A jump in that gap is seen by neither rule, and a leaf that looks smooth
-  would be accepted with a wrong value (`floor(x + 0.749)` on [0, 1] was 0.75 for 0.749). Before an answer is
-  accepted, every leaf is therefore checked once at each of its interior edges (not the outer limits, which are
-  never sampled): a sample is taken 2^-30 of the edge-to-node gap inside the edge (the neighbouring double if
-  rounding would put it on the edge; this is 2^-30 of the physical edge-to-node distance, not of the parameter),
-  and compared with the nearest nodes in two ways. First, a difference from the nearest node above 16 times the
-  variation between the two nearest nodes plus 8ε of the largest ordinate. Second, because smooth variation can
-  cover a step from that comparison (`floor(x + 0.749) + 8*x` on [0, 1] was 4.75 for 4.749, and a similar
-  fraction of the `floor(x+c) + a*x` and `floor(x+c) + sin(b*x)` families), the residual from the line through
-  the two nearest nodes, extended to the probe: above 16 times the curvature the third node shows (the second
-  divided difference times the product of the probe's distances from the two nodes) plus 8ε of the largest
-  ordinate times `1 + 2|t|` (`t` the probe's distance from the nearest node in node spacings). Either one takes
-  the difference to hide a step, and its area (that difference times the gap, in the same scaled units) is added to both error channels of the leaf, so
-  the ordinary worst-first refinement resumes and narrows the gap until the step is seen by a node. Each leaf is
-  checked once, so a smooth integral costs at most two more samples per leaf. The 300-leaf and 100,000-step limits
-  are unchanged. This is pinned by a sweep of 999 single jumps, `floor(x + k/1000)` for k = 1 to 999 on [0, 1], all
-  within 1e-8 of k/1000 (`calculus-guards.test.ts`), and by corpus rows cc75 to cc77.
+  the length of the gap. A jump in that gap is seen by neither rule, and a leaf that looks smooth would be
+  accepted with a wrong value (`floor(x + 0.749)` on [0, 1] was 0.75 for 0.749). Before an answer is accepted,
+  every leaf is therefore checked once at each of its edges, by one probe sample per edge. Any one check that
+  finds a step adds its area (the residual times the physical gap, in the same scaled units) to both error
+  channels of the leaf, so that the ordinary worst-first refinement resumes and narrows the gap until a node
+  sees the step. Each leaf is checked once, so a smooth integral costs at most two more samples per leaf, and the
+  300-leaf and 100,000-step limits are unchanged. The probe samples are strict interior points like all others.
+  * **Interior edges** (between two leaves). The probe is 2^-30 of the physical edge-to-node distance inside the
+    edge (the neighbouring double if rounding would put it on the edge) and is compared with the nearest nodes
+    in three ways, any one of which flags a step. (1) *Variation:* its difference from the nearest node exceeds
+    16 times the variation between the two nearest nodes plus 8ε of the largest ordinate. (2) *Line:* smooth
+    variation can cover a step from (1) (`floor(x + 0.749) + 8*x` on [0, 1] was 4.75 for 4.749), so the residual
+    from the line through the two nearest nodes, extended to the probe, exceeds 16 times the curvature the third
+    node shows (the second divided difference times the product of the probe's distances from the two nodes)
+    plus 8ε of the largest ordinate times `1 + 2|t|` (`t` the probe's distance from the nearest node in node
+    spacings). (3) *Neville:* a quadratic, exponential or oscillating term of size 1e3 to 1e4 beside a jump of 1
+    can still stay inside the line check's curvature allowance (`floor(x + 0.749) + 5000*x^2` was 1667.4167 for
+    1667.4157, with the line residual 0.92 under an allowance of 1.22), so the seven nearest nodes are
+    extrapolated to the probe by Neville's scheme and the probe's residual from the seven-node value must exceed
+    16 times the difference between the six-node and the seven-node estimates, plus 16 times the line check's
+    rounding allowance.
+  * **Outer gaps** (between the outer limit and the nearest node, 2.73e-5 of the interval for `[a, b]` split in
+    two halves). The limit itself is never sampled; the probe is 1/1024 of the physical gap inside it. (a) *A
+    plateau:* if the three nearest ordinates agree exactly (`floor(x + 0.00002)` on [0, 1] was 0 for 0.00002;
+    `floor(x + 0.99998)` was 1 for 0.99998), the variation check (1) applies. (b) *A smooth outer gap:* if the
+    six- and seven-node extrapolations agree to 1e-6 of the largest ordinate, the Neville check (3) applies,
+    which catches a step beside a smooth term (`floor(x + 0.99998) + 100*x`). Where the extrapolation is not
+    consistent, an outer gap is not probed, because there the integrand may be singular at the limit (`1/sqrt(x)`,
+    `ln(x)`) and a comparison with an extrapolation of a diverging function would never settle.
+  The guards are pinned by a sweep of 999 single jumps, `floor(x + k/1000)` for k = 1 to 999 on [0, 1]
+  (`calculus-guards.test.ts`), by the round-2 families `floor(x+c) + a*x` (162 cases) and `floor(x+c) +
+  sin(b*x)` (60 cases), by the width × ordinate-scale sweep of `calculus-sweeps.test.ts` (widths 0.01, 1, 100;
+  scales 1e-6, 1, 1e6; 90 plain, 360 each for linear, quadratic and exponential mixtures, 720 oscillatory, 36
+  outer-gap and 36 outer-gap mixtures, plus the five exact reproductions of review round 3), and by corpus rows
+  cc75 to cc77.
 * **Resolution.** If the starting grid has repeated or endpoint-rounded nodes (a subnormal width, an interval
   narrower than the spacing of its own position) the result is `illConditioned`:
   `integral(1e300, 0, 1e-320)` is a correct value or `illConditioned`, never a corrupted number. The check also
   covers the final conversion: the scaled result, converted back to the caller's binary64 and then to the working
-  scale again, must agree with the unrounded one to 1e-9, or the result is `illConditioned`. A result that
+  scale again, must agree with the unrounded one to 1e-9, or the integral is `illConditioned` (a derivative
+  that fails the same round trip at 1e-8 is `notConverged`, above). A result that
   rounds onto the sparse subnormals loses more than that (`integral(1e-10, 0, 3e-314)*1e308` would be 4.9e-16 for
   3e-16).
 * **Cost.** A smooth integral takes 31 samples (30 for the two panels, one for `m`) up to a few hundred, plus at
   most two edge-guard samples per leaf; the worst case is `1 + 2·15 + 298·30` = 8,971 samples, at most 1,196 guard
   samples and at most 129 for a terminal scan. That is about 41,000 evaluator steps for a four-node body, so a body
   of more than about ten nodes, or a nested calculation, reaches the shared 100,000-step budget first and returns
-  `budgetExceeded`. `sin(100*x)` on [0, 10] (159 periods) takes about 8,900 samples (280 leaves, about 54,000
-  evaluator steps); ten times the frequency needs more than 300 leaves and returns `notConverged`.
+  `budgetExceeded`. `sin(100*x)` on [0, 10] (159 periods) takes 9,001 samples (282 leaves, 54,299
+  evaluator steps with the Neville and outer-gap guards; 281 leaves and 54,082 steps at the previous head `c44dc5ba`); ten times the frequency needs more than 300 leaves and returns `notConverged`.
 
 ## Documented limitations
 
@@ -189,6 +212,11 @@ cannot detect.
   symmetry on every tested panel, a removable hole, or near-coincident corners. `integral(exp(-(x-300)^2), -1000, 1000)`
   returns 0 although the integral is √π, and `integral(exp(x-1e9), 0, 1e9)` returns 0 although it is 1. **Split
   the interval at a known narrow feature.**
+* **A step in an outer gap where the integrand is not consistent.** A jump within about 2.7e-5 of an end of
+  the interval, beside a term that the seven nearest nodes cannot extrapolate (a singular end, a large oscillation
+  there), is not probed: it costs at most the step times the 2.73e-5 gap. A jump within 1/1024 of the gap (2.7e-8
+  of the interval) of the limit lies between the limit and the probe and is not seen by it either; its area is
+  at most 2.7e-8 of the step. Split the interval at the jump.
 * **Weak singularities and weak poles.** A pole whose contribution is far below the tolerance on a much larger
   smooth term (`5 + 1e-12/x` on [0, 1]) may be reported as the smooth term's integral or as `notConverged`.
   Slowly converging improper endpoints (`1/x^0.9` on [0, 1]) report `notConverged` rather than a number.
@@ -216,13 +244,15 @@ Every sample of the expression is a cooperative evaluator walk, and the work bet
 constant: five rows of a small table, or one pair of Gauss-Kronrod rules and a scan of at most 300 leaves. So the
 scheduler's slice limit and cancellation bound of ADR 0004 (8 ms, 50 ms) hold for calculus the same as for
 arithmetic: a new request or `cancel` stops the job at its next step, and nothing it computed is published or
-cached. Measured with the real clock after the edge guard (Node, one job at a time, cold then warm): the 280-leaf
-`sin(100*x)` integral took 53,877 steps, the longest stretch between two yields was 0.98 ms cold and 0.17 ms
-warm, and the longest slice 8.01 ms cold and 7.86 ms warm; `floor(3*x)` on [0, 2.5] (191 leaves, 36,760 steps)
-0.19 ms and 7.90 ms; the over-budget nested integral (150,748 steps) 0.60 ms and 7.90 ms cold, and once 1.9 ms and
-8.08 ms warm (a single slow step, probably a garbage collection); across the 999 single-jump integrals the longest
-slice was 5.3 ms. A single step cannot be interrupted, so a slice can end one step past the limit (8.01 to 8.08 ms
-above), and a wall-clock ceiling is therefore the slice limit plus one step, not a guarantee.
+cached. Measured with the real clock after the Neville and outer-gap guards (Node, one job at a time; the machine was
+loaded, so the figures are medians of 7 runs, with the best run in brackets): the 282-leaf `sin(100*x)` integral
+(54,299 steps) had a longest stretch between two yields of 1.4 ms (0.26 ms) and a longest slice of 7.82 ms
+(7.72 ms); `floor(3*x)` on [0, 2.5] (191 leaves, 36,772 steps) 0.28 ms (0.20 ms) and 7.82 ms (7.76 ms);
+`floor(x+0.749)+5000*x^2` (21 leaves, 9,707 steps) 0.13 ms and 4.9 ms; the over-budget nested integral (150,746
+steps) 0.35 ms (0.25 ms) and 8.00 ms (7.99 ms); across the 999 single-jump integrals the median longest slice
+was 2.7 ms and the maximum 6.3 ms. A single step cannot be interrupted, so a slice can end one step past the
+limit (7.99 to 8.13 ms above), and a wall-clock ceiling is therefore the slice limit plus one step, not a
+guarantee.
 Nesting is bounded (`LIMITS.maxCalculusDepth`) because each nested calculus call is one more generator on the call
 stack. No worker is used.
 

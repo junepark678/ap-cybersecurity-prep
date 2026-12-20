@@ -624,8 +624,47 @@ function* evaluateLeaf(
   };
 }
 
+/**
+ * The value at `probe` that the seven nodes of the leaf nearest to its edge extrapolate to, by Neville's scheme, and
+ * the one the six nearest give; `size` is the largest ordinate used (the rounding scale). Null when two nodes
+ * coincide in the scaled differences.
+ */
+function extrapolate(
+  leaf: Leaf, upper: boolean, probe: number, scale: (value: number) => number
+): { seven: number; six: number; size: number } | null {
+  const count = 7;
+  const last = leaf.xs.length - 1;
+  const offsets: number[] = [];
+  const table: number[] = [];
+  let size = 0;
+  for (let index = 0; index < count; index += 1) {
+    const x = leaf.xs[upper ? last - index : index]!;
+    offsets.push(scalb(x - probe, -leaf.panel.exponent));
+    const value = scale(leaf.fs[upper ? last - index : index]!);
+    table.push(value);
+    size = Math.max(size, Math.abs(value));
+  }
+  let six = NaN;
+  for (let order = 1; order < count; order += 1) {
+    for (let index = 0; index + order < count; index += 1) {
+      const span = offsets[index]! - offsets[index + order]!;
+      if (span === 0) return null;
+      table[index] = (offsets[index]! * table[index + 1]! - offsets[index + order]! * table[index]!) / span;
+    }
+    if (order === count - 2) six = table[0]!;
+  }
+  // The six-node estimate above is the first of the two tableau entries at order 5.
+  return Number.isFinite(table[0]!) && Number.isFinite(six) ? { seven: table[0]!, six, size } : null;
+}
+
 /** An edge difference is suspicious when it exceeds this multiple of the variation between the two nearest nodes. */
 const GUARD_VARIATION_FACTOR = 16;
+/** The probe of an outer gap sits this fraction of the gap inside the limit, never on it. */
+const OUTER_PROBE_FRACTION = 1 / 1024;
+/** An outer gap that is not a plateau is probed only if the six- and seven-node extrapolations agree to this fraction. */
+const OUTER_RELIABILITY = 1e-6;
+/** The Neville check flags a residual above this many times its own error scale. */
+const GUARD_NEVILLE_FACTOR = 16;
 /** The guard sample sits this fraction of the edge-to-node gap inside the edge. */
 const GUARD_DISPLACEMENT = 2 ** -30;
 /** Rounding allowance of the guard's comparison, in units of epsilon times the largest ordinate compared. */
@@ -646,16 +685,28 @@ function* guardEdges(context: Context, leaf: Leaf): Generator<void, boolean> {
   let hidden = 0;
   for (const upper of [false, true]) {
     const edge = upper ? high : low;
-    if (upper ? edge >= context.hi : edge <= context.lo) continue; // an outer limit: never sampled
+    const outer = upper ? edge >= context.hi : edge <= context.lo; // an outer limit: itself never sampled
     const near = upper ? leaf.xs[last]! : leaf.xs[0]!;
     // Not positive only if rounding has put the nearest node on or past the edge: nothing to check.
     const edgeToNode = upper ? edge - near : near - edge;
     if (!(edgeToNode > 0)) continue;
-    let probe = upper ? edge - edgeToNode * GUARD_DISPLACEMENT : edge + edgeToNode * GUARD_DISPLACEMENT;
+    const ordinates = (index: number): number => leaf.fs[upper ? last - index : index]!;
+    // An outer gap is probed where the integrand shows a plateau (the three nearest ordinates agree exactly, as of
+    // floor, a constant or a step function), and where the seven nearest nodes extrapolate consistently (a smooth
+    // function, whose step in the gap the extrapolation can then see). Anywhere else the integrand may be singular
+    // at the limit, and a probe near it would be compared with an extrapolation of a function that diverges.
+    const plateau = ordinates(0) === ordinates(1) && ordinates(1) === ordinates(2);
+    let probe = outer
+      ? (upper ? edge - edgeToNode * OUTER_PROBE_FRACTION : edge + edgeToNode * OUTER_PROBE_FRACTION)
+      : (upper ? edge - edgeToNode * GUARD_DISPLACEMENT : edge + edgeToNode * GUARD_DISPLACEMENT);
     if (upper ? probe >= edge : probe <= edge) probe = fromOrdinal(ordinal(edge) + (upper ? -1n : 1n)); // the representable neighbour
     if (!(probe > context.lo && probe < context.hi) || (upper ? probe <= near : probe >= near)) continue;
-    const value = yield* interiorSample(context.fn, probe, context.span);
     const scale = (v: number): number => scalb(v, -leaf.sampleExponent);
+    if (outer && !plateau) {
+      const reliable = extrapolate(leaf, upper, probe, scale);
+      if (!reliable || Math.abs(reliable.six - reliable.seven) > OUTER_RELIABILITY * reliable.size) continue;
+    }
+    const value = yield* interiorSample(context.fn, probe, context.span);
     const nearest = scale(upper ? leaf.fs[last]! : leaf.fs[0]!);
     const second = scale(upper ? leaf.fs[last - 1]! : leaf.fs[1]!);
     const probed = scale(value);
@@ -664,6 +715,11 @@ function* guardEdges(context: Context, leaf: Leaf): Generator<void, boolean> {
     const allowance = GUARD_ROUNDOFF_UNITS * EPSILON * Math.max(Math.abs(probed), Math.abs(nearest), Math.abs(second));
     let step = 0;
     if (difference > GUARD_VARIATION_FACTOR * variation + allowance) step = difference;
+    if (outer && plateau) {
+      if (step > 0) hidden += step * scalb(edgeToNode, -leaf.panel.exponent);
+      continue;
+    }
+    if (outer) step = 0; // a smooth outer gap is judged by the extrapolation below alone
     // Smooth variation can hide a step from that comparison (a jump of 1 on a slope of 8 differs from the nearest
     // node by about the same as the slope alone does). Against the line through the two nearest nodes, with the
     // curvature that the third node shows as the allowance, only a step is left.
@@ -677,7 +733,18 @@ function* guardEdges(context: Context, leaf: Leaf): Generator<void, boolean> {
     const d12 = unit(x1, x2);
     const d23 = unit(x2, x3);
     const d13 = unit(x1, x3);
-    if (d12 !== 0 && d23 !== 0 && d13 !== 0) {
+    // Smooth variation of higher order can still hide a step from a line with one curvature allowance (a quadratic
+    // or an exponential term of size 1e3 to 1e4 beside a jump of 1). The seven nearest nodes extrapolate to the
+    // probe by Neville's scheme; the difference between the six-node and the seven-node estimate is the error
+    // scale, and a residual far beyond it (plus the rounding allowance, for which the line check's allowance
+    // is the unit) can only be a step.
+    const neville = extrapolate(leaf, upper, probe, scale);
+    if (neville) {
+      const noiseSeven = GUARD_NEVILLE_FACTOR * GUARD_ROUNDOFF_UNITS * EPSILON * neville.size * (1 + 2 * Math.abs(unit(probe, x1) / (d12 || Infinity)));
+      const residual = Math.abs(probed - neville.seven);
+      if (residual > GUARD_NEVILLE_FACTOR * Math.abs(neville.six - neville.seven) + noiseSeven) step = Math.max(step, residual);
+    }
+    if (!outer && d12 !== 0 && d23 !== 0 && d13 !== 0) {
       const t = unit(probe, x1) / d12; // the probe's distance from the nearest node, in node spacings
       const slope1 = (f1 - f2) / d12;
       const slope2 = (f2 - f3) / d23;
