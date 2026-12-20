@@ -18,6 +18,7 @@ from apcy.pdf import default_output, render
 from apcy.study import main as study_main
 from apcy.validate import main as validate_main
 from apcy.verify import main as verify_main
+from apcy.versioned import compile_main as compile_plan_main
 
 
 def main() -> None:
@@ -32,6 +33,10 @@ def main() -> None:
     compile_parser.add_argument("exam_dir", type=Path)
     compile_parser.add_argument("-o", "--output", type=Path)
     compile_parser.add_argument("--check", action="store_true")
+    plan_parser = subparsers.add_parser(
+        "compile-plan", help="validate and compile a schema-v2 exam plan"
+    )
+    plan_parser.add_argument("args", nargs=argparse.REMAINDER)
     pdf = subparsers.add_parser("render", help="typeset and check an exam or the study collection")
     pdf.add_argument("target", type=Path, metavar="EXAM_DIR|study")
     pdf.add_argument("-o", "--output", type=Path)
@@ -98,6 +103,8 @@ def main() -> None:
         if arguments.check:
             compile_args.append("--check")
         raise SystemExit(assemble_main(compile_args))
+    if arguments.command == "compile-plan":
+        raise SystemExit(compile_plan_main(arguments.args))
     if arguments.command == "hash":
         raise SystemExit(hash_main(arguments.args))
     if arguments.command == "validate":

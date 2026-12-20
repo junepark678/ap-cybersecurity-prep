@@ -465,6 +465,30 @@ One entry per line; blank lines and `#` comments are ignored; a missing file fai
 
 ## Review ledger
 
+## Versioned exam plans
+
+The `versioned-plan.schema.json` contract uses `schema_version: 2` and identifies content by
+`program`, `edition`, and `form`; `profile` selects the policy record, and `scoring` is one of
+`cyber-70-30`, `raw-tallies`, or `weighted-rubric`. `slots` is a finite sequence of module,
+`skippable` break, and `module` records. A route names its `source`, `lower` and `upper` modules, and
+the versioned `min-correct` `rule` with a positive `threshold`.
+
+Each `modules` entry has an `id`, `minutes`, `directions`, `review` scope, earlier-module
+`includes`, `tools`, and `items`. The `calculator` `mode` is `off`, `scientific`, `graphing`, or
+`switchable`; `onEnter` is `keep` or `clear`, and `reference` is a boolean. Item `kind` is one of
+`choice`, `numeric`, `typed`, or `paper`; `number`, `stem`, optional `options`, `pretest`, and
+`response`, and profile-owned `subject` define its prompt. Blocks support `text`, inline or display TeX in `tex`, table
+`columns` and `rows`, and declarative diagram `data` with required `alt` text. The `type` field
+selects each closed block or slot variant. Profiles own subject taxonomies, choice `options`
+taxonomy values in `subject`, choice `options` counts, and form-size limits.
+
+`apcy compile-plan` validates the complete plan and key files before writing output. Question
+assets omit keys and rationales. Route-key assets contain only the source module's keys and rule;
+the compiled plan hash covers the plan and resolved keys using sorted, compact UTF-8 JSON and
+SHA-256. `tools/apcy/versioned.py` is authoritative at compile time; the app's generated
+`validateVersionedPlanShape` and defensive semantic checks reject malformed packages at load
+time. The v1 compiler and its legacy hash recipe remain unchanged.
+
 `reviews/<exam>/ledger.yaml` records the council's review rounds. `reviews/batch/ledger.yaml` records batch diversity rounds. Both use strict YAML with unique keys. The schemas are `review-ledger.schema.json` and `review-batch-ledger.schema.json`. The [review brief](drafting/review-brief.md) gives the rubric, report format and example entries. Only the exam records feed content hashes. Editing reviews leaves all hashes unchanged.
 
 ### Exam ledger

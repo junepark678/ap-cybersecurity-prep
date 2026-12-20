@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "program": "cyber",
+  "edition": "1",
+  "form": "fx-paper4",
+  "profile": "cyber/1",
+  "title": "Synthetic Paper Four",
+  "scoring": "cyber-70-30",
+  "slots": [
+    {
+      "type": "module",
+      "module": "m1"
+    },
+    {
+      "type": "module",
+      "module": "m2"
+    },
+    {
+      "type": "break",
+      "minutes": 10,
+      "skippable": true
+    },
+    {
+      "type": "module",
+      "module": "m3"
+    },
+    {
+      "type": "module",
+      "module": "m4"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "minutes": 62,
+      "directions": [
+        "Read each prompt carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-paper4-m1-q01",
+          "kind": "paper",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt with inline math."
+            },
+            {
+              "type": "math-inline",
+              "tex": "a^2+b^2=c^2",
+              "alt": "a squared plus b squared equals c squared"
+            },
+            {
+              "type": "math-display",
+              "tex": "x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+              "alt": "Quadratic formula"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "State",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "ready",
+                  "true"
+                ]
+              ],
+              "alt": "A two-column state table"
+            },
+            {
+              "type": "diagram",
+              "kind": "flow",
+              "alt": "A request moves from client to server",
+              "data": {
+                "nodes": [
+                  {
+                    "id": "client",
+                    "label": "Client"
+                  },
+                  {
+                    "id": "server",
+                    "label": "Server"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "client",
+                    "to": "server"
+                  }
+                ]
+              }
+            }
+          ],
+          "options": [],
+          "pretest": true,
+          "subject": "synthetic",
+          "response": "paper"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "minutes": 38,
+      "directions": [
+        "Read each prompt carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "graphing",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-paper4-m2-q01",
+          "kind": "typed",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 1."
+            }
+          ],
+          "pretest": true,
+          "subject": "synthetic",
+          "response": "structured"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "minutes": 30,
+      "directions": [
+        "Read each prompt carefully."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "graphing",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-paper4-m3-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 1."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": true,
+          "subject": "synthetic",
+          "response": "text"
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "minutes": 60,
+      "directions": [
+        "Read each prompt carefully."
+      ],
+      "review": "module",
+      "includes": [
+        "m1",
+        "m2"
+      ],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "keep"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-paper4-m4-q01",
+          "kind": "paper",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 1."
+            }
+          ],
+          "options": [],
+          "pretest": true,
+          "subject": "synthetic",
+          "response": "paper"
+        }
+      ]
+    }
+  ]
+}
