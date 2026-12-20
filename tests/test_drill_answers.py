@@ -93,7 +93,7 @@ def contains(source, ip):
 
 
 def network(kind, text):
-    body, _, choices = text.partition("\n\nTry separately — ")
+    body, _, task = text.rpartition("\n\n") if kind == "rule-swap" else (text, "", "")
     packet, _, columns, separator, *lines = body.splitlines()
     way, proto, _, port, _, addr = packet.split()
     rows = [[v.strip() for v in line.strip("|").split("|")] for line in lines]
@@ -114,25 +114,15 @@ def network(kind, text):
     first = next(iter(matches))
     assert first != order[0] and set(matches.values()) == {"Allow", "Deny"}
     if kind == "packet-trace":
-        assert not choices
         return [f"rule {first} — {matches[first]}"]
-    pairs = choices.split(", ")
-    assert len(matches) >= 3 and len(set(pairs)) == len(pairs) == 4
-    answers = []
-    unchanged_action = False
-    for pair in pairs:
-        a, b = pair.split(" ↔ ")
-        i, j = order.index(a), order.index(b)
-        assert i < j
-        trial = order.copy()
-        trial[i], trial[j] = trial[j], trial[i]
-        winner = next(number for number in trial if number in matches)
-        if matches[winner] != matches[first]:
-            answers.append(f"rules {a} and {b} — {matches[winner]}")
-        elif first != winner:
-            unchanged_action = True
-    assert unchanged_action
-    return answers
+    assert len(matches) >= 3
+    moving, target = re.fullmatch(r"Move rule (\d+) immediately before rule (\d+)\.", task).groups()
+    assert order.index(target) < order.index(moving)
+    order.remove(moving)
+    order.insert(order.index(target), moving)
+    winner = next(number for number in order if number in matches)
+    assert winner != first
+    return [f"before: rule {first} — {matches[first]} / after: rule {winner} — {matches[winner]}"]
 
 
 def login(text):
@@ -170,22 +160,41 @@ def login(text):
 
 
 def request(text):
-    line, fields = text.splitlines()
+    line, fields, blank, task = text.splitlines()
+    assert not blank
     row = logs.parse_row(line, "web_log_compact")
     path = row.fields["path"]
     assert re.fullmatch(r"/[a-z]+(?:(?:/\.\.)+/\[omitted\])?", path)
-    values, raw = re.fullmatch(r"field=\w+ value=\[([^\]]+)\] request_bytes=(\d+)", fields).groups()
+    field, values, raw = re.fullmatch(
+        r"field=(\w+) value=\[([^\]]+)\] request_bytes=(\d+)", fields
+    ).groups()
     tokens = set(values.split(", "))
     size = int(raw)
     assert size < 2000 or size >= 8000
     assert all(re.fullmatch(r"""[a-z]+|['"]|OR|WHERE|IN|FROM|<script>""", t) for t in tokens)
-    signals = {
-        "SQL injection": tokens & {"'", '"'} and tokens & {"OR", "WHERE", "IN", "FROM"},
-        "cross-site scripting": "<script>" in tokens,
-        "directory traversal": row.fields["method"] == "GET" and "../" in path,
-        "buffer overflow": size >= 8000,
+    sql = tokens & {"'", '"'} and tokens & {"OR", "WHERE", "IN", "FROM"}
+    script = "<script>" in tokens
+    traversal = row.fields["method"] == "GET" and "../" in path
+    assert sum(map(bool, (sql, script, traversal, size >= 8000))) <= 1
+    if task.startswith("Is the original request"):
+        assert task == (
+            "Is the original request below, at or above the oversized cutoff? "
+            "Give the difference in bytes."
+        )
+        assert not (sql or script or traversal)
+        if size == 8000:
+            return ["0 bytes — at the cutoff"]
+        relation = "above" if size > 8000 else "below"
+        return [f"{abs(8000 - size):,} bytes — {relation} the cutoff"]
+    prompt = re.fullmatch(r"Name the field and cite the clue that supports suspected (.+)\.", task)
+    answers = {
+        "SQL injection": (sql, f"{field} value — quote and database keyword"),
+        "cross-site scripting": (script, f"{field} value — script tag"),
+        "directory traversal": (traversal, "request path — parent step in a GET request"),
     }
-    return [label for label, present in signals.items() if present] or ["no indicator"]
+    present, answer = answers[prompt[1]]
+    assert present
+    return [answer]
 
 
 def exchange(text):
@@ -258,7 +267,7 @@ def rendered(markdown):
         if token.type == "inline" and table is not None:
             if token.content.startswith(("Inbound ", "Outbound ")):
                 table.extend([token.content, ""])
-            elif token.content.startswith("Try separately"):
+            elif token.content.startswith("Move rule "):
                 table.extend(["", token.content])
             elif cells is not None:
                 cells.append(token.content)

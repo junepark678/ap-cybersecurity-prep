@@ -25,9 +25,9 @@ Change the seed for another set. Choose a different parent directory with
 | `chmod` | Predict the new mode and identify every changed class. | 5.2.D |
 | `file-access` | Find a caller's rights or list the classes that grant one right. | 5.2.D |
 | `packet-trace` | Identify the first matching rule and its action. | 3.4.B, 4.3.D |
-| `rule-swap` | Find the one swap among four choices that changes the action. | 3.4.B, 4.3.D |
+| `rule-swap` | Give the first matching rule and action before and after a stated row move. | 3.4.B, 4.3.D |
 | `login-window` | Count failures for each source and interpret the busiest source's evidence. | 4.2.B, 4.4.D |
-| `request-class` | Interpret a redacted request, including cases with no indicator. | 5.6.E |
+| `request-class` | Cite evidence for a named suspicion or compare original request bytes with the oversized cutoff. | 5.6.E |
 | `key-exchange` | Name both keys for each of two confidential messages. | 5.3.A, 5.4.A |
 | `keyspace` | Compare sizes, count keys, estimate guesses or add bits for an exact factor. | 5.4.B |
 
@@ -37,9 +37,9 @@ Change the seed for another set. Choose a different parent directory with
   owns the file uses the owner triplet even when also in the file's group.
   Some commands combine changes with commas. Apply them left to right.
   The worksheets explain the additional `=` notation for replacing a triplet.
-- In a rule table, compare the final actions. A new deciding row can give
-  the same action. Test each proposed exchange on the original table.
-  There may be other effective swaps outside the four choices.
+- In a rule table, trace the original order first. Then move the stated row
+  with its label, keep the other rows in order and trace again. A new
+  deciding row can give the same action.
   The procedural tables extend the calibrated network format in two columns.
   Direction can be ALL (both directions) and the destination port can be
   an inclusive range. These variations give practice matching packet fields
@@ -51,9 +51,11 @@ Change the seed for another set. Choose a different parent directory with
   breach. Without that information, report insufficient evidence for those
   multi-account cases. The exercise sets its own burst threshold.
 - Request values appear as isolated tokens. A parent path stops at
-  `[omitted]`. Compare the original request byte count with the limits on
-  the sheet. The response size is a separate field. An indicator supports
-  a suspected attempt and cannot establish success.
+  `[omitted]`. For a named suspicion, identify the field and the clue it
+  contains. For a size question, say whether the original request is below,
+  at or above the cutoff and give the difference in bytes. The response size
+  is a separate field. An indicator supports a suspected attempt. Confirming
+  success requires more evidence.
 - For keyspace questions, use one hypothetical algorithm throughout.
   Estimate average guesses as half of all possible keys.
 
