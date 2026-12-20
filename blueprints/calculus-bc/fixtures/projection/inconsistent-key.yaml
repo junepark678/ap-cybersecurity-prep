@@ -1,0 +1,7 @@
+# The key of question 1 differs from the planned key (D); the options are untouched.
+base: projection
+commands: [conform, keys]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].key", value: A}
+expect:
+  - {rule: "slot match (key)", where: "bc-1-mcq-a-q01"}

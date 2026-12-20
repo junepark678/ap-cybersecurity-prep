@@ -13,10 +13,12 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 |---|---|
 | `app-icon.svg` | Application icon: identifies the practice app on the desktop, in the taskbar and in installers. |
 | `accessibility.svg` | Assistive Technology: opens the view aids, such as the line reader. |
+| `backspace.svg` | Delete back: removes the character before the caret, or the selected characters. |
 | `battery.svg` | Battery: shows device charge in a status readout. |
 | `bold.svg` | Bold: makes the selected response text bold. |
 | `bookmark.svg` | Mark for Review: toggles the review mark on a question; outline when unmarked, filled when marked. |
 | `break.svg` | Unscheduled Break: starts a break while the section clock keeps running. |
+| `calculator.svg` | Calculator: opens the calculator a section's tool policy allows. |
 | `check.svg` | Check: the tick inside a checked checkbox. |
 | `chevron-down.svg` | Chevron down: shows that a menu or panel opens downward or can be closed. |
 | `chevron-left.svg` | Chevron left: points to the previous item. |
@@ -29,6 +31,8 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `cut.svg` | Cut: moves the selected response text to the clipboard. |
 | `eliminator.svg` | Option Eliminator: switches answer-elimination mode on and off for the question. |
 | `exit.svg` | Exit the Exam: leaves the attempt so that it can be resumed later. |
+| `eye-off.svg` | Hidden: the entry's result is hidden; pressing shows it again. |
+| `eye.svg` | Shown: the entry's result is shown; pressing hides it. |
 | `flag.svg` | Flag: marks an item that needs the student's attention in a list or summary. |
 | `grip.svg` | Grip: the handle of a draggable divider between two panes. |
 | `help.svg` | Help: opens the help view. |
@@ -39,11 +43,15 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `more.svg` | More: opens the menu of further tools and options. |
 | `paste.svg` | Paste: inserts the clipboard text at the caret. |
 | `pencil.svg` | Annotate: highlights the selected text and opens a note for it. |
+| `plus.svg` | Add: adds a new empty entry, such as a calculator expression. |
 | `redo.svg` | Redo: reapplies the change that was undone. |
+| `reference.svg` | Reference: opens the reference sheet a section's tool policy allows. |
+| `return.svg` | Next entry: finishes the current entry and moves to the next one, adding it if needed. |
 | `special-characters.svg` | Special characters: opens the picker of symbols to insert at the caret. |
 | `strike.svg` | Eliminate choice: crosses out one answer choice while elimination mode is on. |
 | `subscript.svg` | Subscript: lowers the selected response text. |
 | `superscript.svg` | Superscript: raises the selected response text. |
+| `trash.svg` | Delete: removes the entry; undo brings it back. |
 | `unanswered.svg` | No answer: stands for a question or part that has no answer yet. |
 | `underline.svg` | Underline: underlines the selected response text or a saved highlight. |
 | `undo.svg` | Undo: reverses the last change to the response. |

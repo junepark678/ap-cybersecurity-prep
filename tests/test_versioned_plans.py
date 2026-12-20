@@ -424,3 +424,105 @@ def test_compile_checks_readable_documents_after_load_failures(tmp_path: Path) -
         "rubric.duplicate-criterion keys.m1/fx-branch-m1-q02/scoring/criteria/1/id",
     ):
         assert diagnostic in result.stdout
+
+
+@pytest.mark.parametrize("source,scorable", [("r1", 25), ("m1", 20)])
+@pytest.mark.parametrize(
+    "edge,valid", [("zero", False), ("above", False), ("one", True), ("all", True)]
+)
+def test_sat_threshold_range(source: str, scorable: int, edge: str, valid: bool) -> None:
+    plan = json.loads((ROOT / "exams/fixtures/fx-sat-routing/plan.json").read_text())
+    route = next(slot for slot in plan["slots"] if slot.get("source") == source)
+    route["rule"]["threshold"] = {"zero": 0, "above": scorable + 1, "one": 1, "all": scorable}[edge]
+    assert (validate_plan(plan) == []) is valid
+
+
+def test_sat_compiler_pins_profile_rules_and_listed_forms(tmp_path: Path) -> None:
+    source = ROOT / "exams/fixtures/fx-sat-routing"
+    output = tmp_path / "compiled"
+    compile_plan(source, output)
+    manifest = read_script(output / "plan.js")["payload"]
+    for mid, threshold, scorable in [("r1", 15, 25), ("m1", 12, 20)]:
+        route = read_script(output / f"route-keys/{mid}.js")["payload"]
+        assert route["rule"] == manifest["profile"]["route_rules"][mid]
+        assert route["rule"]["threshold"] == threshold
+        assert len(route["keys"]) == scorable
+    assert route["keys"]["fx-sat-routing-m1-q01"] == ["0.5", ".5", "1/2"]
+    shutil.copytree(source, tmp_path / "wrong-rule")
+    plan_file = tmp_path / "wrong-rule/plan.json"
+    plan = json.loads(plan_file.read_text())
+    plan["slots"][1]["rule"]["threshold"] = 14
+    write_json(plan_file, plan)
+    with pytest.raises(ValueError, match="route.profile"):
+        compile_plan(plan_file.parent, tmp_path / "rejected")
+
+
+def test_compiler_uses_ecmascript_whitespace_for_listed_route_keys(tmp_path: Path) -> None:
+    source = tmp_path / "sat"
+    shutil.copytree(ROOT / "exams/fixtures/fx-sat-routing", source)
+    keys_file = source / "keys" / "m1.json"
+    keys = json.loads(keys_file.read_text())
+    vectors = json.loads((ROOT / "tests/fixtures/plans/route-key-whitespace.json").read_text())
+    for case in vectors:
+        character = case["character"]
+        for form in [character, f"{character}1/2", f"1/2{character}"]:
+            keys["fx-sat-routing-m1-q01"]["key"] = [form]
+            write_json(keys_file, keys)
+            if case["whitespace"]:
+                with pytest.raises(ValueError, match="keys.mismatch"):
+                    compile_plan(source, tmp_path / "compiled")
+            else:
+                compile_plan(source, tmp_path / "compiled")
+
+
+@pytest.mark.parametrize("mid,number", [("r1", 25), ("m1", 20)])
+def test_sat_compiler_rejects_a_reduced_scorable_count(
+    tmp_path: Path, mid: str, number: int
+) -> None:
+    source = tmp_path / "sat"
+    shutil.copytree(ROOT / "exams/fixtures/fx-sat-routing", source)
+    plan_file = source / "plan.json"
+    plan = json.loads(plan_file.read_text())
+    module = next(module for module in plan["modules"] if module["id"] == mid)
+    item = module["items"][number - 1]
+    item["pretest"] = True
+    write_json(plan_file, plan)
+    keys_file = source / "keys" / f"{mid}.json"
+    keys = json.loads(keys_file.read_text())
+    del keys[item["id"]]
+    write_json(keys_file, keys)
+    with pytest.raises(ValueError, match="route.scorable"):
+        compile_plan(source, tmp_path / "compiled")
+
+
+def test_sat_compiler_collects_route_and_listed_key_diagnostics(tmp_path: Path) -> None:
+    source = tmp_path / "sat"
+    shutil.copytree(ROOT / "exams/fixtures/fx-sat-routing", source)
+    plan_file = source / "plan.json"
+    plan = json.loads(plan_file.read_text())
+    index, route = next(
+        (i, slot) for i, slot in enumerate(plan["slots"]) if slot.get("source") == "r1"
+    )
+    route["rule"]["kind"] += "\ud800"
+    route["rule"]["threshold"] -= 1
+    plan_file.write_text(json.dumps(plan))
+
+    keys_file = source / "keys/m1.json"
+    keys = json.loads(keys_file.read_text())
+    keys["fx-sat-routing-m1-q01"]["key"] = ["\ud800\u00a0", "1/2\u00a0", "\ufeff.5"]
+    keys_file.write_text(json.dumps(keys))
+
+    assert [(code, path) for code, path, _ in validate_plan(plan)] == [
+        ("unicode.invalid", f"$/slots/{index}/rule/kind"),
+    ]
+    result = _compile_cli(source, tmp_path / "compiled")
+    assert result.returncode == 1
+    assert [line.split(": ", 1)[0] for line in result.stdout.splitlines()] == [
+        "keys.mismatch keys.m1/fx-sat-routing-m1-q01/key/1",
+        "keys.mismatch keys.m1/fx-sat-routing-m1-q01/key/2",
+        f"route.profile $/slots/{index}/rule/threshold",
+        f"unicode.invalid $/slots/{index}/rule/kind",
+        "unicode.invalid keys.m1/fx-sat-routing-m1-q01/key/0",
+    ]
+    assert not result.stderr
+    assert not (tmp_path / "compiled").exists()

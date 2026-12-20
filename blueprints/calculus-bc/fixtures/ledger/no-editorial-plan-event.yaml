@@ -1,0 +1,6 @@
+# A ledger with no independent editorial plan check.
+base: ledger
+edits:
+  - {op: set, path: "events", value: []}
+expect:
+  - {rule: "ledger event", where: "bc-1 events"}

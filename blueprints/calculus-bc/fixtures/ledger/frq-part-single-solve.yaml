@@ -1,0 +1,8 @@
+# A free-response part needs two solves (the point results of the dropped solve go with it).
+base: ledger
+edits:
+  - {op: delete, path: "rows[item=bc-1-frq-a-q01].solves[1]"}
+  - {op: delete, path: "rows[item=bc-1-frq-a-q01].points[0].solvers[1]"}
+  - {op: delete, path: "rows[item=bc-1-frq-a-q01].points[1].solvers[1]"}
+expect:
+  - {rule: "ledger solve count", where: "bc-1 bc-1-frq-a-q01/a"}

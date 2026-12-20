@@ -36,6 +36,31 @@ export function isJson(value: unknown, ancestors = new Set<unknown>()): boolean 
   return valid;
 }
 
+export const maxPlanJsonValues = 60_000;
+export const maxPlanStringLength = 64_000;
+export const maxTypedResponseLength = 20_000;
+
+/** V2 portable payload budget. Leave the legacy V1 validator unchanged. */
+export function isBoundedPlanJson(value: unknown, maxValues = maxPlanJsonValues): boolean {
+  let entriesLeft = maxValues;
+  const ancestors = new Set<unknown>();
+  function visit(node: unknown, depth: number): boolean {
+    if (depth > 24 || --entriesLeft < 0) return false;
+    if (typeof node === 'string') return node.length <= maxPlanStringLength;
+    if (node === null || typeof node === 'boolean') return true;
+    if (typeof node !== 'object') return Number.isFinite(node);
+    if (ancestors.has(node) || !(Array.isArray(node) || record(node))) return false;
+    const keys = Object.keys(node);
+    if (keys.length > entriesLeft || (Array.isArray(node) &&
+        (keys.length !== node.length || keys.some((key, i) => key !== String(i))))) return false;
+    ancestors.add(node);
+    const valid = keys.every(key => key.length <= maxPlanStringLength && visit((node as Record<string, unknown>)[key], depth + 1));
+    ancestors.delete(node);
+    return valid;
+  }
+  return visit(value, 0);
+}
+
 export const text = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
 const bool = (v: unknown) => typeof v === 'boolean';
 export const option = (v: unknown): v is OptionId => v === 'A' || v === 'B' || v === 'C' || v === 'D';
@@ -73,7 +98,7 @@ export function validResponse(doc: ResponseDoc): boolean {
       length += run.text.length;
     }
   }
-  return length <= 20_000;
+  return length <= maxTypedResponseLength;
 }
 
 export function isAnswered(doc: ResponseDoc): boolean {

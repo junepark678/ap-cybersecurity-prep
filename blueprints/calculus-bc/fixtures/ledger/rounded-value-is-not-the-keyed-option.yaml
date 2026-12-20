@@ -1,0 +1,6 @@
+# The rounded reference is not the value of the keyed option.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].key_value", value: '2.619'}
+expect:
+  - {rule: "ledger rounding", where: "bc-1 bc-1-mcq-b-q07"}

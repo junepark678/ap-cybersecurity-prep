@@ -23,13 +23,32 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSET_KINDS = ("questions", "answers", "route-keys")
 SCRIPT_PREFIX = "(function(r){r["
 SCRIPT_SUFFIX = ");})(self.APCY_DATA=self.APCY_DATA||{});\n"
+# ECMAScript WhiteSpace and LineTerminator, including every Unicode Zs code point.
+JS_TRIM_CHARS = (
+    "\u0009\u000b\u000c\u0020\u00a0\u1680\u2000\u2001\u2002\u2003\u2004"
+    "\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000\ufeff\u000a\u000d\u2028\u2029"
+)
 SUMMARY_FIELDS = ("id", "kind", "pretest", "subject")
 
 Diagnostic = tuple[str, str, str]
 
 
 def _shape(name: str, value: Any) -> list[Diagnostic]:
+    schema = validator(name)
+
     def locate(error: ValidationError) -> Iterator[Diagnostic]:
+        if error.validator == "anyOf":
+            matching = [
+                index
+                for index, branch in enumerate(error.validator_value)
+                if isinstance(branch.get("type"), str)
+                and schema.is_type(error.instance, branch["type"])
+            ]
+            if len(matching) == 1:
+                for child in error.context:
+                    if child.schema_path[0] == matching[0]:
+                        yield from locate(child)
+                return
         # For discriminated unions, report the selected branch's field errors.
         if error.validator == "oneOf" and isinstance(error.instance, dict):
             for index, branch in enumerate(error.validator_value):
@@ -51,9 +70,7 @@ def _shape(name: str, value: Any) -> list[Diagnostic]:
             return
         yield "schema.invalid", _pointer(error.absolute_path), error.message
 
-    return sorted(
-        diagnostic for error in validator(name).iter_errors(value) for diagnostic in locate(error)
-    )
+    return sorted(diagnostic for error in schema.iter_errors(value) for diagnostic in locate(error))
 
 
 def _pointer(parts: Any) -> str:
@@ -149,10 +166,12 @@ def _scorable(item: dict) -> bool:
     return item.get("kind") in ("choice", "numeric") and not item.get("pretest", False)
 
 
-def _check_plan(plan: Any) -> tuple[list[Diagnostic], dict | None]:
+def _check_plan(plan: Any, *, pin_routes: bool = False) -> tuple[list[Diagnostic], dict | None]:
     errors = _shape("versioned-plan", plan)
     profile = _profile(_object(plan), errors)
     errors.extend(_validate_semantics(_object(plan), profile))
+    if pin_routes and profile and "route_rules" in profile:
+        errors.extend(_route_profile_errors(_object(plan), profile["route_rules"]))
     return _collect(plan, errors), profile
 
 
@@ -342,21 +361,30 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                         f"$/modules/{source_index}/items",
                         "route source cannot contain typed or paper items",
                     )
+                if isinstance(source.get("items"), list):
+                    # Count usable items and bound the contribution of unusable items.
+                    known_items = [
+                        item
+                        for item in items
+                        if item.get("kind") in ("choice", "numeric", "typed", "paper")
+                        and isinstance(item.get("pretest", False), bool)
+                    ]
+                    minimum = sum(map(_scorable, known_items))
+                    maximum = minimum + len(items) - len(known_items)
+                    expected = profile.get("route_scorable") if profile else None
+                    if expected is not None:
+                        expected_count = expected.get(name)
+                        if expected_count is None or not minimum <= expected_count <= maximum:
+                            report(
+                                "route.scorable",
+                                f"{path}/source",
+                                "source scorable count differs from profile",
+                            )
+                else:
+                    maximum = None
                 threshold = _object(slot.get("rule")).get("threshold")
                 if isinstance(threshold, (int, float)) and not isinstance(threshold, bool):
-                    # Unusable items may still count toward the threshold.
-                    maximum = sum(
-                        _scorable(item)
-                        or item.get("kind") not in ("choice", "numeric", "typed", "paper")
-                        or (
-                            item.get("kind") in ("choice", "numeric")
-                            and not isinstance(item.get("pretest", False), bool)
-                        )
-                        for item in items
-                    )
-                    if threshold < 1 or (
-                        isinstance(source.get("items"), list) and threshold > maximum
-                    ):
+                    if threshold < 1 or (maximum is not None and threshold > maximum):
                         report(
                             "route.threshold",
                             f"{path}/rule/threshold",
@@ -371,6 +399,36 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                     path,
                     "alternatives must match in minutes, item count and tools",
                 )
+    return errors
+
+
+def _route_profile_errors(plan: dict, rules: dict) -> list[Diagnostic]:
+    errors: list[Diagnostic] = []
+    message = "plan routes must match profile rules"
+    slots = plan.get("slots")
+    routes = {}
+    complete = isinstance(slots, list)
+    for index, value in enumerate(_array(slots)):
+        slot = _object(value)
+        source = slot.get("source")
+        if slot.get("type") == "route" and _text(source):
+            routes[source] = (index, slot.get("rule"))
+        elif slot.get("type") not in ("module", "break"):
+            complete = False
+    for source, (index, rule) in routes.items():
+        path = f"$/slots/{index}"
+        if source not in rules:
+            errors.append(("route.profile", f"{path}/source", message))
+        elif not isinstance(rule, dict):
+            errors.append(("route.profile", f"{path}/rule", message))
+        else:
+            expected = rules[source]
+            for field in rule.keys() | expected.keys():
+                if field not in rule or field not in expected or rule[field] != expected[field]:
+                    errors.append(("route.profile", path + _pointer(["rule", field])[1:], message))
+    if complete:
+        for source in rules.keys() - routes.keys():
+            errors.append(("route.profile", "$/slots", f"{message}: missing route from {source}"))
     return errors
 
 
@@ -464,14 +522,20 @@ def _answer_errors(
             path = root + _pointer([iid, "key"])[1:]
             kind = item.get("kind")
             if _scorable(item):
-                if "key" not in answer or (
-                    isinstance(key, str)
-                    and (
-                        not key.strip(" \t\n\r\f\v")
-                        or (kind == "choice" and (len(key) != 1 or key not in choice_keys))
-                    )
-                ):
-                    errors.append(("keys.mismatch", path, "missing or invalid key"))
+                message = "missing or invalid key"
+                if "key" not in answer:
+                    errors.append(("keys.mismatch", path, message))
+                elif kind == "choice":
+                    if not isinstance(key, str) or len(key) != 1 or key not in choice_keys:
+                        errors.append(("keys.mismatch", path, message))
+                elif isinstance(key, (str, list)):
+                    forms = [key] if isinstance(key, str) else key
+                    for index, form in enumerate(forms):
+                        if isinstance(form, str) and (
+                            not form or form != form.strip(JS_TRIM_CHARS)
+                        ):
+                            location = f"{path}/{index}" if isinstance(key, list) else path
+                            errors.append(("keys.mismatch", location, message))
             elif kind in ("choice", "numeric", "typed", "paper") and "key" in answer:
                 errors.append(("keys.mismatch", path, "item does not accept a key"))
     return _collect(answers, errors, root)
@@ -494,7 +558,7 @@ def _package(source: Path) -> tuple[dict, dict]:
     loaded, plan = load_document(source / "plan.json", "$")
     profile = None
     if loaded:
-        plan_errors, profile = _check_plan(plan)
+        plan_errors, profile = _check_plan(plan, pin_routes=True)
         errors.extend(plan_errors)
     module_rows = _object(plan).get("modules")
     modules = {

@@ -1,0 +1,7 @@
+# Both polar slots (29 and 40) are replaced by other Unit 9 strands: the unit counts still add up but the form has no polar question.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=29].strand", value: u9-parametric-second}
+  - {op: set, path: "slots[number=40].strand", value: u9-parametric-arc-length}
+expect:
+  - {rule: "required strand group", where: "bc-1 group polar"}

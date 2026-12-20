@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/bc-strands.schema.json",
+  "title": "Calculus BC strand index",
+  "description": "blueprints/calculus-bc/strands.yaml: the project-owned strand index the BC blueprints plan on. Shape only, closed at every depth; the certified spec states no topic list, so a strand carries a topic id only where bc-draft.md names one.",
+  "type": "object",
+  "required": ["schema_version", "revision", "strands"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "revision": { "type": "string", "pattern": "^bc-[0-9]{4}-r[0-9]+$" },
+    "strands": { "type": "array", "items": { "$ref": "#/$defs/strand" } }
+  },
+  "$defs": {
+    "strand": {
+      "type": "object",
+      "required": ["id", "unit", "scope", "label", "topic_ids", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^u(?:[1-9]|10)-[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 40 },
+        "unit": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "scope": { "enum": ["ab", "bc-only"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "topic_ids": {
+          "description": "Topic numbers the certified spec states for this strand; empty otherwise.",
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[0-9]{1,2}\\.[0-9]{1,2}$" }
+        },
+        "basis": {
+          "description": "A spec line range such as bc-draft.md:105-107, `unit-label` (the unit placement follows the unit titles in the spec) or `general-knowledge` (a placement a certified topic index could confirm or move).",
+          "type": "string",
+          "pattern": "^(?:bc-draft\\.md:[0-9]+(?:-[0-9]+)?|unit-label|general-knowledge)$"
+        }
+      }
+    }
+  }
+}

@@ -63,6 +63,9 @@ export const text = {
   annotate: 'Annotate',
   more: 'More',
   questionPosition: 'Question {number} of {total}',
+  // #341: an authored number that is not the question's place in its part keeps the place apart, so the count never
+  // reads as an impossible position.
+  questionPositionAuthored: 'Question {number} ({ordinal} of {total})',
   back: 'Back',
   next: 'Next',
   planHeading: 'Versioned practice exams',
@@ -81,11 +84,20 @@ export const text = {
   planUnmarked: 'Not marked for review',
   planResponse: 'Response',
   planPaper: 'I completed this question on paper',
+  planLocalRouting: 'A local practice rule selected this module using your responses in the previous module of this section.',
   planPreparing: 'Preparing the next part…',
+  planTakenOver: 'This attempt was resumed in another window. You can export the work held in this window or leave the attempt.',
+  planResponseLimit: 'Up to {limit} characters.',
+  planExportWaiting: 'Some edits are still waiting to be applied. Retry export to include them.',
+  planExportRetry: 'Retry Export',
+  planEditRejected: 'Could not apply this edit. Check the response length or try a smaller edit.',
+  planSaveError: 'Could not save this attempt. Accepted edits are held in this window. Retry saving or export a copy.',
   planLoadError: 'Could not prepare this part. Your work is held.',
+  planCalculatorReset: 'Calculator settings were reset because their saved version is unsupported.',
   planOpenError: 'Could not open this exam.',
   planFinished: 'Practice exam complete',
   planLeave: 'Leave Attempt',
+  planResumeNumbered: 'Resume {title} ({number})',
   planResume: 'Resume {title}',
   planStart: 'Start {title}',
   planStandard: 'Standard time',
@@ -99,6 +111,20 @@ export const text = {
   examContent: 'Exam content',
   examFooter: 'Exam footer',
   timeRemaining: 'Time remaining',
+  // Subject-aware parts (#341): a part's title from its profile label, and the tools a plan module allows.
+  sectionTitle: 'Section {label}',
+  toolCalculator: 'Calculator',
+  toolReference: 'Reference',
+  toolPanel: '{tool} for {section}',
+  calculatorScientific: 'scientific',
+  calculatorGraphing: 'graphing',
+  calculatorSwitchable: 'scientific or graphing',
+  calculatorAllowed: '{section} allows a {mode} calculator. The calculator itself is not part of this build yet.',
+  referenceAllowed: '{section} allows the reference sheet. The sheet itself is not part of this build yet.',
+  toolsNoCalculator: 'No calculator is available in this section.',
+  toolsCalculator: 'This section permits a {mode} calculator. The calculator itself is not part of this build yet.',
+  toolsReference: 'This section permits the reference sheet. The sheet itself is not part of this build yet.',
+  toolsIncludes: 'Earlier prompts from {parts} appear in this section to read. They cannot be changed here.',
   // The timer (#82): Hide and Show (DEC-23), the five-minute notice (DEC-24) and the time-up hand-off (UI-TIMER-20).
   showTimer: 'Show',
   timerHidden: 'Timer hidden',
@@ -111,6 +137,20 @@ export const text = {
   markForReview: 'Mark for Review',
   optionEliminator: 'Option Eliminator',
   answerChoices: 'Answer choices',
+  // Response placeholders for plan items (#341): numeric entry is kept exactly as typed (#372 owns its rules), and
+  // paper work has a completion flag (ADR 0003 section 3). Our own wording.
+  numericName: 'Your answer to question {number}',
+  numericHint: 'Type your answer. It is kept exactly as you type it.',
+  paperLead: 'Work this question on paper.',
+  paperHint: 'Nothing is typed for this question. When your written work is finished, mark it done so the review page shows it as answered.',
+  paperDone: 'I have finished this question on paper',
+  typedPending: 'The response box for this question opens when this form can be sat.',
+  includedFrom: 'From {section}, to read only',
+  // An included prompt named with its own part, since two earlier parts can both have a prompt 1 (#341).
+  planIncludeFrom: 'Earlier prompt {number} from {section}',
+  paperReadOnlyLead: 'This question was worked on paper in an earlier section.',
+  paperReadOnlyHint: 'It is shown here to read. Its done mark stays as it was left and cannot be changed here.',
+  diagramEdge: '{from} to {to}',
 
   // The split layout (#79): the divider between the panes, and the set label over a shared stimulus (DEC-38, DEC-39).
   resizePanes: 'Resize panes',
@@ -140,6 +180,7 @@ export const text = {
   cellAnswered: 'answered',
   cellUnanswered: 'no answer',
   cellMarked: 'marked for review',
+  cellReadOnly: 'read only',
   cellCurrent: 'open now',
   // Section II's parts menu and review page (#92): DEC-59 to DEC-61. The S9 guidance is DEC-44's.
   sectionParts: '{section} Parts',
@@ -227,6 +268,15 @@ export const text = {
   defaultSourcesII: 'Read the sources on the left and keep them open while you write on the right.',
   // Home (S0), our own screen under R11 and R14 (DEC-18, DEC-29, B3.1 attempts and privacy).
   practiceExamTitle: 'Practice Exam {number}',
+  // Programs and editions (#341). A one-program catalogue shows neither choice and no program name.
+  programLegacy: 'Cybersecurity',
+  editionTitle: 'Edition {edition}',
+  qualifiedForm: '{program}: {form}',
+  qualifiedFormEdition: '{program}, {edition}: {form}',
+  homeProgram: 'Program',
+  homeEdition: 'Edition',
+  homeFormsIn: 'Practice exams in {program}',
+  homeFormsInEdition: 'Practice exams in {program}, {edition}',
   homePrivacy: 'Everything you do here stays on this device. There is no account, and the app sends nothing anywhere.',
   homeStorage: 'Attempts are saved in this app’s own storage on this device. Export an attempt to keep a copy somewhere else.',
   storageUnavailable: 'Saving is unavailable in this window. Your work is kept in memory only and is lost when the window closes. Export each attempt to keep it.',
@@ -313,9 +363,19 @@ export const text = {
   // Setup (S1), our own screen under R11 (DEC-18, DEC-19, B3.1 setup and clocks).
   setupLead: 'Check what this sitting holds, enter a name and choose how to practise.',
   setupSummary: 'This sitting',
-  setupSectionI: 'Section I: {count} multiple-choice questions, {duration}',
   setupBreak: 'Break: {minutes} minutes, which you can skip',
-  setupSectionII: 'Section II: {count} written parts, {duration}',
+  setupPart: '{title}: {what}, {duration}',
+  kindChoice: '{count} multiple-choice questions',
+  kindChoiceOne: '1 multiple-choice question',
+  kindNumeric: '{count} numeric-entry questions',
+  kindNumericOne: '1 numeric-entry question',
+  kindPaper: '{count} questions answered on paper',
+  kindPaperOne: '1 question answered on paper',
+  kindTyped: '{count} typed responses',
+  kindTypedOne: '1 typed response',
+  kindParts: '{count} written parts',
+  listPair: '{first} and {second}',
+  listMore: '{rest}, and {last}',
   durationMinutes: '{minutes} minutes',
   durationUntimed: 'untimed',
   setupName: 'Name or alias',
@@ -376,6 +436,25 @@ export const text = {
   summaryComposite: 'Composite',
   summaryCompositeValue: '{value}%',
   summaryFormula: '70 × {correct}/{mcq} + 30 × {points}/{criteria}: Section I weighs 70% and Section II 30%.',
+  // Score breakdowns of plan profiles (#341): raw tallies and rubric points only, with no weighting or scale.
+  summaryKeyed: 'Questions with a key',
+  summaryRubric: 'Rubric-scored work',
+  summaryFinishRubric: 'Judge every criterion to see your rubric points. A criterion you have not judged counts as unscored, not as zero.',
+  summaryNoRubric: 'This form has no rubric-scored work.',
+  summaryPretest: 'Pretest questions are left out of every count.',
+  summaryBySection: 'Keyed questions by section',
+  summaryColumnSection: 'Section',
+  summaryBySubject: 'Keyed questions by subject',
+  summaryColumnSubject: 'Subject',
+  summaryNoKeyed: 'No keyed questions',
+  summaryUnclassified: 'No subject given',
+  summaryRubricMissing: '{count} questions have no rubric yet, so their points are left out.',
+  summaryRubricMissingOne: '1 question has no rubric yet, so its points are left out.',
+  summaryRubricSubtotal: 'Subtotal: {points}/{total} points from the criteria that exist',
+  summaryRubricWithheld: 'The rubric total is withheld until every response has a rubric and every criterion is judged.',
+  summaryScoringTitle: 'Scoring',
+  summaryUnsupported: 'Not shown for this form',
+  summaryUnsupportedComposite: 'This form names the 70/30 composite, which this app works out only for the two-section forms so far. No counts are shown under its name.',
   summaryTime: 'Time used',
   summarySectionShort: 'Section {section}',
   summaryTimeUsed: '{used} of {allowed}',
@@ -621,6 +700,7 @@ export const text = {
   catalogueDuplicateId: 'the exam id {id} is listed more than once',
   catalogueVersion: 'the catalogue version {version} is not supported; expected {expected}',
   cataloguePathsSame: 'the questions file and the answers file must be different files',
+  catalogueDuplicateNumber: 'the form number {number} is listed more than once in program {program}, edition {edition}',
 
   // Exam data loading: one message per way a data file can be refused (ADR 0001 section 4).
   invalidMetadata: '(invalid value)',
@@ -693,4 +773,11 @@ export const text = {
 
 export function t<K extends keyof typeof text>(id: K, values: Record<string, string | number> = {}): string {
   return text[id].replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
+}
+
+/** "A", "A and B", "A, B, and C", in the catalogue's own words (#341). */
+export function listOf(values: readonly string[]): string {
+  if (values.length < 2) return values[0] ?? '';
+  if (values.length === 2) return t('listPair', { first: values[0], second: values[1] });
+  return t('listMore', { rest: values.slice(0, -1).join(', '), last: values[values.length - 1] });
 }

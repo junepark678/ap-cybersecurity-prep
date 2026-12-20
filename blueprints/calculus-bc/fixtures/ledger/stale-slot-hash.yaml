@@ -1,0 +1,6 @@
+# A slot changed after the inventory recorded its hash.
+base: ledger
+edits:
+  - {op: set, path: "inventory[id=bc-1-mcq-a-q02].slot_sha256", value: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+expect:
+  - {rule: "ledger slot hash", where: "bc-1 bc-1-mcq-a-q02"}

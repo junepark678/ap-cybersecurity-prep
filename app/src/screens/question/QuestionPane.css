@@ -67,11 +67,12 @@
   .QuestionPane__stimulus + .QuestionPane__stem { margin-top: var(--block-gap); }
 
   /* UI-QCOL-04: 21 px from the last stem line to the first choice; UI-CHOICE-04: 15 px between choices. */
+  /* #341: one row per option letter (the profile's option count, set by the component), four under the legacy lens. */
   .Choices {
-    position: relative; display: grid; grid-auto-flow: column; grid-template: repeat(4, auto) / minmax(0, 1fr) 0;
+    position: relative; display: grid; grid-auto-flow: column; grid-template: repeat(var(--choice-rows, 4), auto) / minmax(0, 1fr) 0;
     row-gap: var(--choice-gap); margin-top: var(--stem-to-choices);
   }
-  /* The four radio rows and their separate buttons share grid tracks. The second column takes no space,
+  /* The radio rows and their separate buttons share grid tracks. The second column takes no space,
      so the buttons sit in the reserved gutter without changing a choice's width or wrapping. */
   .Choices__group { display: contents; }
   .ChoiceControl { align-self: center; justify-self: start; margin-left: var(--choice-control-gap); }
@@ -138,4 +139,12 @@
     left: calc(-1 * var(--strike-overhang)); right: calc(-1 * var(--strike-overhang));
     height: var(--strike-thickness); background: var(--colour-ink); pointer-events: none;
   }
+  /* Response placeholders for plan items (#341): a labelled field kept as typed, a paper done mark, a typed notice. */
+  .Response { display: grid; gap: 8px; justify-items: start; margin-top: var(--block-gap); font-family: var(--font-ui); }
+  .Response__label { font-size: var(--type-reading); font-weight: var(--weight-medium); }
+  .Response__field { width: min(18em, 100%); min-height: 40px; padding: 6px 10px; border: 1px solid var(--colour-ink);
+    border-radius: 4px; color: var(--colour-ink); background: var(--colour-page); font-family: var(--font-code);
+    font-size: var(--type-reading); }
+  .Response__lead { margin: 0; font-size: var(--type-reading); font-weight: var(--weight-medium); }
+  .Response__hint { margin: 0; max-width: 60ch; color: var(--colour-disabled-ink); font-size: var(--type-control); line-height: 20px; }
 }

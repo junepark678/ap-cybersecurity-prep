@@ -8,6 +8,7 @@ import { t, text } from '../../text/catalogue';
 import { NO_FILTERS, reviewItems, scoringModel, summaryModel, type ReviewFilters } from './model';
 import { Review } from './Review';
 import { Scoring } from './Scoring';
+import { cyberBreakdown } from './breakdown';
 import { Summary } from './Summary';
 import './Results.css';
 
@@ -65,6 +66,8 @@ export function ResultsScreen({ questions, answers, form, saveStatus, file, onRe
   useLayoutEffect(() => { heading.current?.focus(); }, []);
 
   const summary = useMemo(() => summaryModel(attempt, results, questions), [attempt, results, questions]);
+  // The legacy lens's provider (#341): cyber-70-30 over the engine's own results.
+  const breakdown = useMemo(() => cyberBreakdown(summary), [summary]);
   const items = useMemo(() => reviewItems(attempt, questions, answers), [attempt, questions, answers]);
   const parts = useMemo(() => scoringModel(attempt, results, questions, answers), [attempt, results, questions, answers]);
   const decide = (criterion: string, value: Decision) => { dispatch({ type: 'scoreCriterion', criterion, value }); };
@@ -102,7 +105,7 @@ export function ResultsScreen({ questions, answers, form, saveStatus, file, onRe
     <div class="Results__body">
       <SaveNotice status={saveStatus} file={file} onRetry={onRetrySave} />
       <section {...tabPanel(VIEWS, 'summary', view)} class="Results__panel Results__panel--summary">
-        <Summary model={summary} onScoring={() => openView('scoring')} />
+        <Summary breakdown={breakdown} onScoring={() => openView('scoring')} />
       </section>
       <section {...tabPanel(VIEWS, 'review', view)} class="Results__panel Results__panel--review">
         {view === 'review' ? <Review items={items} store={attempt.annotations} filters={filters} onFilters={next => { setFilters(next); }}

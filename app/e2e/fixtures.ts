@@ -18,7 +18,8 @@ type Fixtures = {
   /**
    * Saves a full-page screenshot (given a locator, a screenshot of that element; given 'viewport', of the window as
    * it stands, which is how a fixed modal layer reads) as
-   * `<out>/screenshots/<project>/<spec>--<name>.png` and returns its path.
+   * `<out>/screenshots/<project>/<spec>--<name>.png` (`--repeat-<n>` before `.png` in a repeat of the test) and
+   * returns its path.
    */
   shot: (name: string, target?: Locator | 'viewport') => Promise<string>;
 };
@@ -45,7 +46,9 @@ export const test = base.extend<Fixtures & Options>({
   shot: async ({ page }, use, testInfo) => {
     await use(async (name: string, target?: Locator | 'viewport') => {
       const directory = join(outDir(), 'screenshots', slug(testInfo.project.name));
-      const path = join(directory, `${slug(testInfo.file.split('/').pop()!.replace(/\.spec\.ts$/, ''))}--${slug(name)}.png`);
+      // A repeat of the test (--repeat-each) writes its own file; within one run of a test a name is still used once.
+      const repeat = testInfo.repeatEachIndex ? `--repeat-${testInfo.repeatEachIndex}` : '';
+      const path = join(directory, `${slug(testInfo.file.split('/').pop()!.replace(/\.spec\.ts$/, ''))}--${slug(name)}${repeat}.png`);
       if (existsSync(path)) throw new Error(`Screenshot name collision: ${path} was already written in this run`);
       mkdirSync(directory, { recursive: true });
       if (target === 'viewport') await page.screenshot({ path });

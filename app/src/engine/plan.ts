@@ -1,12 +1,13 @@
 import type { VersionedAnswers, VersionedManifest, VersionedQuestions, VersionedRouteKeys } from '../content/types';
 import type { SectionId } from './types';
+import { fields } from './validation';
 
 type Plan = VersionedManifest['plan'];
 export type Module = Plan['modules'][number];
 export type Slot<M extends string = string> = { type: 'module'; module: M } |
   Extract<Plan['slots'][number], { type: 'break' | 'route' }>;
 export type Route = Extract<Slot, { type: 'route' }>;
-export type RouteDecision = { branch: 'lower' | 'upper'; rule: Route['rule'] };
+export type RouteDecision = { branch: 'lower' | 'upper'; rule: Route['rule']; counts?: { correct: number; scorable: number } };
 
 export type Part<M extends string = string> = { kind: 'module'; module: M } |
   { kind: 'break'; minutes: number } | { kind: 'routePending'; route: Route } | { kind: 'finished' };
@@ -15,6 +16,40 @@ export function sameRule(rule: unknown, expected: Route['rule']): boolean {
   if (!rule || typeof rule !== 'object') return false;
   const { kind, v, threshold } = rule as Partial<Route['rule']>;
   return kind === expected.kind && v === expected.v && threshold === expected.threshold;
+}
+
+export function isRouteScorable(item: Module['items'][number]): boolean {
+  return (item.kind === 'choice' || item.kind === 'numeric') && !item.pretest;
+}
+
+export function validRouteDecision(
+  profile: Plan['profile'], route: Route, source: Module, value: unknown,
+  responseFor?: (id: string) => unknown
+): value is RouteDecision {
+  const sat = profile === 'sat/1';
+  if (!(sat ? fields(value, 'branch', 'rule', 'counts') : fields(value, 'branch', 'rule'))) return false;
+  const { branch, rule, counts } = value as RouteDecision;
+  if ((branch !== 'lower' && branch !== 'upper') ||
+      !fields(rule, 'kind', 'v', 'threshold') || !sameRule(rule, route.rule)) return false;
+  if (!sat) return true;
+
+  const scored = source.items.filter(isRouteScorable);
+  if (!counts || !fields(counts, 'correct', 'scorable') || counts.scorable !== scored.length ||
+      !Number.isInteger(counts.correct) || counts.correct < 0 || counts.correct > counts.scorable ||
+      (branch === 'upper') !== (counts.correct >= route.rule.threshold)) return false;
+  if (!responseFor) return true;
+  const answered = scored.filter(({ id }) => {
+    const response = responseFor(id);
+    return typeof response === 'string' && !!response.trim();
+  }).length;
+  return counts.correct <= answered;
+}
+
+/** Routing v1 compares against listed forms. #372 replaces it with the shared response grader. */
+export function routeKeyMatches(kind: string, key: string | string[], response?: string): boolean {
+  if (kind === 'choice') return typeof key === 'string' && response === key;
+  const trimmed = response?.trim();
+  return !!trimmed && (Array.isArray(key) ? key.includes(trimmed) : key === trimmed);
 }
 
 export function partAt(slots: readonly Slot[], index: number, decision?: unknown): Part {

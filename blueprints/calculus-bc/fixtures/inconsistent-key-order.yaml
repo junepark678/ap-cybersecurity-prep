@@ -1,0 +1,6 @@
+# A numeric slot declares a free option order, so the key could be balanced by reordering.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=2].option_order", value: free}
+expect:
+  - {rule: "option order", where: "bc-1 slot 2"}
