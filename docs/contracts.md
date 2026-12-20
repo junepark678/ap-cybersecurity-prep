@@ -648,6 +648,10 @@ item IDs to answer records. These records can carry a key, a `rationale`, and sc
 and `criteria`. Scored choice and numeric items require keys.
 Typed and paper rubrics may carry scoring criteria and rationales.
 
+Every string in a versioned package, including plan text, metadata, and answer records, must be
+well-formed Unicode and encode as UTF-8. Unpaired UTF-16 surrogates are invalid whether they
+arrive as JSON escapes or in an in-memory record; validation reports their field location.
+
 `apcy compile-plan SOURCE -o OUTPUT` validates the complete package before it stages output.
 It emits `plan.js`, `questions/<module>.js`, `answers/<module>.js`, and
 `route-keys/<source>.js` as classic scripts registered under `APCY_DATA`. The manifest's `plan` carries
