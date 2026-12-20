@@ -37,7 +37,10 @@ export const mathSpeech = {
   piecewise: 'piecewise: {body}; end piecewise',
   caseWhen: '{value}, if {condition}',
   caseOtherwise: '{value}, {condition}',
-  /** A condition authored with its own punctuation first (`\text{, otherwise}`) follows its value directly. */
+  /**
+   * A condition authored with its own punctuation first (`\text{, otherwise}`) follows its value directly, unless a
+   * digit follows the mark (`\text{.5}`): that condition takes caseWhen.
+   */
   caseAttached: '{value}{condition}',
   bar: '{base} bar',
   hat: '{base} hat',

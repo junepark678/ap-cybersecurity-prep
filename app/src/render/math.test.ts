@@ -196,6 +196,11 @@ describe('spoken text', () => {
     ['\\begin{cases} 1 & \\, \\mathrm{when} \\; x = 0 \\\\ 2 & x \\ne 0 \\end{cases}', 'piecewise: 1, when x equals 0; 2, if x is not equal to 0; end piecewise'],
     // A condition authored with its own punctuation follows its value directly, with no "if".
     ['\\begin{cases} 0 & x < 0 \\\\ 1 & \\text{, otherwise} \\end{cases}', 'piecewise: 0, if x is less than 0; 1, otherwise; end piecewise'],
+    // A mark with a digit straight after it opens a number or a ratio, not a clause, so it is not run into the value.
+    ['\\begin{cases} 1 & \\text{.5} < x \\\\ 0 & \\text{otherwise} \\end{cases}', 'piecewise: 1, if .5 is less than x; 0, otherwise; end piecewise'],
+    ['\\begin{cases} 1 & \\text{,5} < x \\\\ 0 & \\text{otherwise} \\end{cases}', 'piecewise: 1, if ,5 is less than x; 0, otherwise; end piecewise'],
+    ['\\begin{cases} 1 & \\text{:5} \\\\ 0 & \\text{otherwise} \\end{cases}', 'piecewise: 1, if :5; 0, otherwise; end piecewise'],
+    ['\\begin{cases} 1 & \\text{.}5 < x \\\\ 0 & \\text{otherwise} \\end{cases}', 'piecewise: 1, if . 5 is less than x; 0, otherwise; end piecewise'],
     // Identifiers that name Object.prototype members read as their letters.
     ['\\mathrm{constructor} + \\mathrm{toString}', 'constructor plus toString'],
     ['\\mathrm{hasOwnProperty}', 'hasOwnProperty'],
@@ -271,6 +276,11 @@ describe('linear fallback', () => {
     ['\\begin{cases} 0 & \\text{if } x < 0 \\\\ 1 & \\text{otherwise} \\end{cases}', '{ 0 if x < 0; 1 otherwise }'],
     ['\\begin{cases} 1 & \\mathrm{when} \\; x = 0 \\\\ 2 & x \\ne 0 \\end{cases}', '{ 1 when x = 0; 2 if x != 0 }'],
     ['\\begin{cases} 0 & x < 0 \\\\ 1 & \\text{, otherwise} \\end{cases}', '{ 0 if x < 0; 1, otherwise }'],
+    // A mark with a digit straight after it, in its text or the next item, opens a number: never 1.5 for "1 if .5".
+    ['\\begin{cases} 1 & \\text{.5} < x \\\\ 0 & \\text{otherwise} \\end{cases}', '{ 1 if .5 < x; 0 otherwise }'],
+    ['\\begin{cases} 1 & \\text{,5} < x \\\\ 0 & \\text{otherwise} \\end{cases}', '{ 1 if ,5 < x; 0 otherwise }'],
+    ['\\begin{cases} 1 & \\text{:5} \\\\ 0 & \\text{otherwise} \\end{cases}', '{ 1 if :5; 0 otherwise }'],
+    ['\\begin{cases} 1 & \\text{.}5 < x \\\\ 0 & \\text{otherwise} \\end{cases}', '{ 1 if .5 < x; 0 otherwise }'],
     // Text is one unit only when it is one word or number; anything else is bracketed like any compound.
     ['\\frac{1}{\\text{m/s}}', '1/(m/s)'],
     ['\\frac{1}{\\text{x+y}}', '1/(x+y)'],

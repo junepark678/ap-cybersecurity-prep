@@ -158,8 +158,10 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
     above, of".
   - A case whose condition opens with its own word, authored as text (`\text{if } x < 0`, `\text{otherwise}`,
     `\mathrm{when}`), gets no added "if". Nor does one whose text opens with punctuation (`\text{, otherwise}`),
-    which follows its value directly: "1, otherwise" and `1, otherwise`. The speech and the linear text decide this
-    alike, from the tree.
+    which follows its value directly: "1, otherwise" and `1, otherwise`. A mark with a digit straight after it in the
+    condition's linear text opens a number or a ratio, not a clause (`\text{.5}`, `\text{,5}`, `\text{:5}`,
+    `\text{.}5`), so it gets an "if" like any other condition: "1, if .5 is less than x" and `1 if .5 < x`, never
+    `1.5 < x`. The speech and the linear text decide this alike, from the tree and the condition's linear text.
   - Authored text is one word only when it is letters and digits, or a decimal number: `T_{\text{max}}` is "capital T
     sub max", but `v_{\text{m/s}}` ends with "end sub".
   - Each script is spoken once, so speech takes time in proportion to the formula's size at any nesting depth.

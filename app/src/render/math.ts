@@ -267,12 +267,14 @@ function leading(node: MathNode): MathNode | undefined {
  * How a case's condition follows its value. Authored text that opens with punctuation (`\text{, otherwise}`) follows
  * the value directly; text that opens with its own word (`\text{if } x > 0`, `\text{otherwise}`, `\mathrm{when}`)
  * follows after a space. Neither the speech nor the linear form adds an "if" before either; any other condition gets
- * one. Read from the tree, so both forms decide alike.
+ * one. A mark with a digit straight after it in the condition's linear text (`\text{.5}`, `\text{,5}`, `\text{:5}`,
+ * `\text{.}5`) opens a number or ratio, not a clause: written straight after the value it would make `1.5` of "1 if
+ * .5", so it gets an "if" too. Read from the tree and the condition's linear text, so both forms decide alike.
  */
-function conditionLead(condition: MathNode): 'attached' | 'worded' | 'if' {
+function conditionLead(condition: MathNode, written: string): 'attached' | 'worded' | 'if' {
   const first = leading(condition);
   if (!first || !(first.t === 'mtext' || (first.t === 'mi' && first.normal))) return 'if';
-  if (/^\s*[,;:.]/.test(first.text)) return 'attached';
+  if (/^\s*[,;:.]/.test(first.text) && !/^.\p{Nd}/u.test(written)) return 'attached';
   return mathConditionWords.includes(/^\s*([A-Za-z]+)/.exec(first.text)?.[1]?.toLowerCase() ?? '') ? 'worded' : 'if';
 }
 const CASE_SPEECH = { attached: mathSpeech.caseAttached, worded: mathSpeech.caseOtherwise, if: mathSpeech.caseWhen } as const;
@@ -283,7 +285,7 @@ function speakTable(node: Extract<MathNode, { t: 'table' }>, context: Context): 
       const valueText = say(value, context);
       if (!condition) return valueText;
       const conditionText = say(condition, context);
-      return fillMath(CASE_SPEECH[conditionLead(condition)], { value: valueText, condition: conditionText });
+      return fillMath(CASE_SPEECH[conditionLead(condition, linear(condition).trim())], { value: valueText, condition: conditionText });
     }).join('; ');
     return fillMath(mathSpeech.piecewise, { body });
   }
@@ -382,8 +384,9 @@ export function linear(node: MathNode): string {
       if (node.env === 'cases') {
         const rows = node.rows.map(([value, condition]) => {
           if (!condition) return linear(value).trim();
-          const lead = conditionLead(condition);
-          return `${linear(value).trim()}${lead === 'attached' ? '' : lead === 'worded' ? ' ' : ' if '}${linear(condition).trim()}`;
+          const written = linear(condition).trim();
+          const lead = conditionLead(condition, written);
+          return `${linear(value).trim()}${lead === 'attached' ? '' : lead === 'worded' ? ' ' : ' if '}${written}`;
         });
         return `{ ${rows.join('; ')} }`;
       }
