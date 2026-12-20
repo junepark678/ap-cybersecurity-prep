@@ -422,7 +422,7 @@ def _check(tex: str) -> MathProblem | None:
 
 
 def check_tex(tex: str) -> MathProblem | None:
-    """The first problem with one formula, at a UTF-16 offset, or None when it is inside the subset."""
+    """The formula's first problem, at a UTF-16 offset, or None when it is inside the subset."""
     problem = _check(tex)
     if problem is None:
         return None
