@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -14,12 +15,13 @@ from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
 from apcy.assemble import _figure_sources, _records, artifacts_from_records
-from apcy.pdf import study
+from apcy.pdf import plan, study
 from apcy.pdf.blocks import Document
 from apcy.pdf.checks import FONTS, inspect
 from apcy.pdf.documents import documents
 from apcy.pdf.report import ERRORS, Report
 from apcy.pdf.student import PrivateMaterial
+from apcy.versioned import package_from_plan
 from apcy.yamlio import load_json
 
 TEMPLATE = Path(__file__).with_name("booklet.latex").resolve()
@@ -106,7 +108,9 @@ def typeset(name: str, doc: Document, work: Path, output: Path, paper: str, vers
 
 
 def is_study(root: Path) -> bool:
-    return root.name == "study" and not (root / "manifest.yaml").is_file()
+    return root.name == "study" and not any(
+        (root / name).is_file() for name in ("manifest.yaml", "plan.json")
+    )
 
 
 def default_output(root: Path, paper: str) -> Path:
@@ -118,18 +122,31 @@ def default_output(root: Path, paper: str) -> Path:
 
 def _reset(output: Path, stage: Path, outputs: list[str]) -> None:
     """Invalidate the published build before validation or external tool calls."""
-    if (output / "manifest.yaml").exists():
+    if any((output / name).exists() for name in ("manifest.yaml", "plan.json", "plan.js")):
         raise ValueError("use a separate output directory for PDFs")
-    other = "key.csv" if "sources.json" in outputs else "sources.json"
-    if (output / other).exists() or (stage / other).exists():
-        raise ValueError("use separate output directories for exam and study proofs")
+    other_evidence = {"key.csv", "sources.json", "print-plan.json"} - set(outputs)
+    if any((folder / name).exists() for folder in (output, stage) for name in other_evidence):
+        raise ValueError("use separate output directories for each kind of print proof")
+    if stage.is_symlink():
+        raise ValueError(f"refusing to write into symlink {stage}")
+    if "print-plan.json" in outputs:
+        # A revised plan can remove a module. Clear its reserved proof names too.
+        owned = re.compile(
+            r"(?:(?:booklet|sheet|review|routing)-[a-z0-9-]+|local-tally)\.(?:pdf|log)"
+        )
+        prior = {
+            path.name
+            for folder in (output, stage)
+            if (folder / "print-plan.json").is_file()
+            for path in folder.iterdir()
+            if owned.fullmatch(path.name)
+        }
+        outputs = [*outputs, *sorted(prior - set(outputs))]
     output.mkdir(exist_ok=True, parents=True)
     (output / "pages.json").unlink(missing_ok=True)
     (output / "render-check.json").unlink(missing_ok=True)
     for name in outputs:
         (output / name).unlink(missing_ok=True)
-    if stage.is_symlink():
-        raise ValueError(f"refusing to write into symlink {stage}")
     stage.mkdir(exist_ok=True)
     for name in ["pages.json", *outputs]:
         (stage / name).unlink(missing_ok=True)
@@ -142,8 +159,14 @@ def _run(
     check: bool,
     report: Report,
     sources: dict[str, tuple[Path, ...]],
+    versioned: tuple[dict, dict[str, plan.PlanDocument]] | None = None,
 ) -> list[dict]:
-    if sources:
+    if versioned:
+        manifest, books = versioned
+        figures = set()
+        canonical = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
+        evidence = proof / "print-plan.json"
+    elif sources:
         books = study.documents(root, sources)
         figures = {figure for doc in books.values() for figure in doc.figures}
         inputs = {source for paths in sources.values() for source in paths}
@@ -186,7 +209,8 @@ def _run(
         if not pdf.is_file():
             report.record("output", pdf.name, ValueError("missing PDF"))
             continue
-        pages.extend(inspect(pdf, paper, books[name] if sources else material, report))
+        checks = books[name] if versioned or sources else material
+        pages.extend(inspect(pdf, paper, checks, report))
     if check:
         with report.check("pages", "pages.json"):
             if load_json(proof / "pages.json") != {"pages": pages}:
@@ -201,13 +225,22 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
     print(f"{'Checking' if check else 'Rendering'} {root} ({paper}) in {output}", flush=True)
     try:
         sources = study.inventory(root) if is_study(root) else {}
-        outputs = ["sources.json" if sources else "key.csv"]
-        outputs.extend(name + ext for name in sources or DOCUMENTS for ext in (".log", ".pdf"))
+        is_plan = (root / "plan.json").is_file() and not sources
+        evidence = "print-plan.json" if is_plan else "sources.json" if sources else "key.csv"
+        outputs = [evidence]
+        if not is_plan:
+            outputs.extend(name + ext for name in sources or DOCUMENTS for ext in (".log", ".pdf"))
         if not check:
             _reset(output, proof, outputs)
+        versioned = None
         pages = []
         try:
-            pages = _run(root, proof, paper, check, report, sources)
+            if is_plan:
+                manifest, assets = package_from_plan(root)
+                books = plan.documents(manifest, assets)
+                outputs.extend(name + ext for name in books for ext in (".log", ".pdf"))
+                versioned = manifest, books
+            pages = _run(root, proof, paper, check, report, sources, versioned)
         except ERRORS as error:
             report.record("input", str(root), error)
         if not check:

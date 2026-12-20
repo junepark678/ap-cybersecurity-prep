@@ -102,6 +102,17 @@ $endif$
     inner sep=0pt,minimum size=5.2mm,font=\sffamily\footnotesize] (b) {#1};}
 \newcommand{\response}{\vskip12pt\labeltext{RESPONSE}\par
   {\color{line}\cleaders\vbox to 23pt{\vfil\hrule width \linewidth height .45pt}\vfill\kern0pt}}
+$if(planmath)$
+\usepackage{amsmath,unicode-math}
+\setcounter{MaxMatrixCols}{20}
+\setmathfont{latinmodern-math.otf}[Path={}]
+\newsavebox{\formulabox}
+\newcommand{\printformula}[1]{%
+  \par\smallskip\sbox{\formulabox}{#1}%
+  \centerline{\ifdim\wd\formulabox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\formulabox}}%
+  \else\usebox{\formulabox}\fi}\smallskip}
+$endif$
 \begin{document}
 \color{ink}\raggedright\raggedbottom
 $if(study)$

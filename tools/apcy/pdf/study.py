@@ -15,10 +15,27 @@ from markdown_it.tree import SyntaxTreeNode as Node
 from apcy.drill_bank import SHEETS
 from apcy.drills import collection
 from apcy.framework_constants import TOPICS_PER_UNIT
-from apcy.pdf.blocks import Document, Record, text
+from apcy.pdf.blocks import Document, Record, svg_graphic, text
+from apcy.pdf.plan import formula
 from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_files
 
+_MATH = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
+
+
+def _math_inline(state, silent: bool) -> bool:
+    match = _MATH.match(state.src, state.pos, state.posMax)
+    if match is None:
+        return False
+    if not silent:
+        token = state.push("print_math", "", 0)
+        token.content = match[1] if match[1] is not None else match[2]
+        token.meta["display"] = match[2] is not None
+    state.pos = match.end()
+    return True
+
+
 MARKDOWN = MarkdownIt("commonmark").enable("table")
+MARKDOWN.inline.ruler.before("escape", "print_math", _math_inline)
 
 
 def inventory(root: Path) -> dict[str, tuple[Path, ...]]:
@@ -81,6 +98,7 @@ class StudyDocument(Document):
         self.links: list[tuple[str, str]] = []
         self.anchors: set[str] = set()
         self.figures: set[str] = set()
+        self.has_math = False
         self.literals: list[str] = []
         self.titles: dict[str, str] = {}
         label = "Reference" if self.reference else "Study guide"
@@ -100,6 +118,8 @@ class StudyDocument(Document):
             "dense": {"t": "MetaBool", "c": self.name == "log-indicators"},
             "procedural": {"t": "MetaBool", "c": self.procedural},
         }
+        if self.has_math:
+            document["meta"]["planmath"] = {"t": "MetaBool", "c": True}
         return document
 
     def link(self, href: str, label: list[Record]) -> list[Record]:
@@ -113,31 +133,30 @@ class StudyDocument(Document):
         action = "/S /GoTo" if name == self.name else f"/S /GoToR /F ({name}.pdf)"
         return [raw(r"\studylink{" + action + f" /D ({anchor})" + "}{"), *label, raw("}")]
 
-    def inlines_for(self, node: Node) -> list[Record]:
+    def inlines_for(self, node: Node, *, in_cell: bool = False) -> list[Record]:
         result = []
         for child in node.children:
             if child.type == "text":
                 result.extend(text(child.content))
+            elif child.type == "print_math":
+                self.has_math = True
+                result.extend(formula(child.content, child.meta["display"] and not in_cell))
             elif child.type == "code_inline":
                 result.extend(text([{"code": child.content}]))
             elif child.type in {"softbreak", "hardbreak"}:
                 result.append({"t": "Space" if child.type == "softbreak" else "LineBreak"})
             elif child.type in {"em", "strong"}:
                 kind = "Emph" if child.type == "em" else "Strong"
-                result.append({"t": kind, "c": self.inlines_for(child)})
+                result.append({"t": kind, "c": self.inlines_for(child, in_cell=in_cell)})
             elif child.type == "link":
-                result.extend(self.link(child.attrs["href"], self.inlines_for(child)))
+                label = self.inlines_for(child, in_cell=in_cell)
+                result.extend(self.link(child.attrs["href"], label))
             elif child.type == "image":
                 image = posixpath.normpath(self.source.parent / child.attrs["src"])
                 if not re.fullmatch(r"assets/(?:[\w-]+/)*[\w-]+\.svg", image):
                     raise ValueError(f"invalid study figure {image}")
                 self.figures.add(image)
-                result.append(
-                    raw(
-                        r"\centerline{\includegraphics[width=.97\linewidth,height=72mm,"
-                        "keepaspectratio]{" + image + ".pdf}}"
-                    )
-                )
+                result.append(raw(svg_graphic(image, width=".97", height=72)))
             else:
                 raise ValueError(f"{self.source}: unsupported inline {child.type}")
         return result
@@ -178,7 +197,7 @@ class StudyDocument(Document):
             self.table(
                 [
                     [
-                        (c.content, self.inlines_for(c))
+                        (c.content, self.inlines_for(c, in_cell=True))
                         for cell in row.children
                         for c in cell.children
                     ]
