@@ -4,7 +4,7 @@ import type { VersionedQuestions } from '../content/generated/versioned-question
 import { planSubject, type Profile, type SubjectView } from '../content/subject';
 import { checkVersionedPlan } from '../content/versioned';
 import { readEntry } from '../contracts/numeric-entry';
-import { modulePolicy, routeKeyMatches, type Module } from '../engine/plan';
+import { modulePolicy, NUMERIC_GRADER, routeKeyMatches, type Module } from '../engine/plan';
 import { defaultPath, type PlanItemResult, type PlanScoreInput } from '../screens/results';
 
 /**
@@ -115,7 +115,7 @@ export function labScoreInput(form: LabForm, work: LabWork, judged: boolean): Pl
       const keyed = item.kind === 'choice' || item.kind === 'numeric';
       const given = item.kind === 'choice' ? work.choices[item.id] : work.numeric[item.id];
       const outcome = !keyed ? null : !given?.trim() ? 'blank'
-        : key?.key !== undefined && routeKeyMatches(item.kind, key.key, given) ? 'correct' : 'incorrect';
+        : key?.key !== undefined && routeKeyMatches(item.kind, key.key, given, NUMERIC_GRADER) ? 'correct' : 'incorrect';
       const criteria = key?.scoring?.criteria ?? [];
       const rubric = keyed || !criteria.length ? null : {
         criteria: criteria.length, decided: judged ? criteria.length : 0,

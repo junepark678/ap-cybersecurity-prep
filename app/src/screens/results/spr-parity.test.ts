@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EXAM_PROFILES } from '../../content/generated/profiles';
+import { NUMERIC_GRADER } from '../../engine/plan';
+import { numericGraderOf } from '../../engine/plan-session';
 import { finishPart, planFixture, readRepoJson } from '../../testing/plan-fixture';
 import { planResultsModel } from './plan-results';
 
@@ -47,8 +49,11 @@ async function sit(response: string | undefined) {
   const answers = await session.results();
   const questions = await session.reviewQuestions();
   const { visited, routes, items, decisions } = session.getState();
+  // A new attempt is graded by the shared grader in routing and in results alike.
+  expect(session.getState().numericGrader).toBe(NUMERIC_GRADER);
   const model = planResultsModel({
-    manifest: session.manifest, answers: new Map(answers!), questions: new Map(questions!), visited, routes, items, decisions
+    manifest: session.manifest, answers: new Map(answers!), questions: new Map(questions!), visited, routes, items, decisions,
+    numericGrader: numericGraderOf(session.getState())
   });
   const mathOne = [...model.input.results.values()].filter(result => result.item.id.startsWith(`${FORM}-m1-`));
   return { routed, items, mathOne };

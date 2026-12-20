@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Disclosure, Segmented, Tabs, tabIds, tabPanel } from '../../components';
 import type { VersionedAnswers, VersionedQuestions } from '../../content/types';
-import type { PlanSession, PlanState } from '../../engine/plan-session';
+import { numericGraderOf, type PlanSession, type PlanState } from '../../engine/plan-session';
 import { PlanBlocks } from '../../render';
 import { t, text } from '../../text/catalogue';
 import { planBreakdown } from './breakdown';
@@ -182,13 +182,14 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
   }, [session]);
 
   const { visited, routes, items, decisions } = state;
+  const numericGrader = numericGraderOf(state);
   const results = useMemo(() => {
     if (!loaded || loaded === 'failed') return loaded;
     try {
-      const model = planResultsModel({ manifest: session.manifest, ...loaded, visited, routes, items, decisions });
+      const model = planResultsModel({ manifest: session.manifest, ...loaded, visited, routes, items, decisions, numericGrader });
       return { model, breakdown: planBreakdown(model.input), questions: loaded.questions };
     } catch { return 'failed' as const; }
-  }, [session, loaded, visited, routes, items, decisions]);
+  }, [session, loaded, visited, routes, items, decisions, numericGrader]);
 
   if (results === null) return <p role="status">{text.planResultsLoading}</p>;
   if (results === 'failed') return <p role="alert">{text.planResultsError}</p>;

@@ -1,6 +1,6 @@
 import type { VersionedAnswers, VersionedManifest, VersionedQuestions } from '../../content/types';
 import { planSubject, type SubjectItem } from '../../content/subject';
-import { routeKeyMatches } from '../../engine/plan';
+import { routeKeyMatches, type NumericGrader } from '../../engine/plan';
 import { usableRubric } from '../../engine/rubric';
 import type { PlanDecisions, PlanItemState } from '../../engine/plan-session';
 import type { PlanItemResult, PlanScoreInput } from './breakdown';
@@ -51,6 +51,8 @@ export interface PlanResultsData {
   routes: Readonly<Record<string, { branch: 'lower' | 'upper' }>>;
   items: Readonly<Record<string, PlanItemState>>;
   decisions: PlanDecisions;
+  /** The attempt's numeric grader (`numericGraderOf`), the one its routes were counted with. */
+  numericGrader: NumericGrader;
 }
 
 /** The plan with each route replaced by the module the sitting took, so the subject view holds only what it sat. */
@@ -64,14 +66,17 @@ function sat(plan: Plan, routes: PlanResultsData['routes']): Plan {
   return { ...plan, slots: slots as Plan['slots'] };
 }
 
-function outcome(item: SubjectItem, response: PlanItemState['response'], key: string | string[] | undefined): Outcome {
+function outcome(
+  item: SubjectItem, response: PlanItemState['response'], key: string | string[] | undefined, grader: NumericGrader
+): Outcome {
   if (key === undefined || (typeof key === 'string' && !key.trim()) || (Array.isArray(key) && !key.length)) throw new RangeError(`No key for item ${item.id}`);
   const given = typeof response === 'string' ? response : '';
   // Nothing but white space is no answer, as the route decision counts it (`validRouteDecision`).
   if (!given.trim()) return 'blank';
-  // The response as typed, through the route rule's own comparison: a choice is its letter, and a numeric response is
-  // graded by the shared response grader (#372). A response the grader finds invalid is wrong, not blank.
-  return routeKeyMatches(item.kind, key, given) ? 'correct' : 'incorrect';
+  // The response as typed, through the route rule's own comparison under the attempt's grader: a choice is its letter,
+  // and a numeric response is graded by the shared response grader (#372), or by routing v1 in an attempt created
+  // before it. A response the grader finds invalid is wrong, not blank.
+  return routeKeyMatches(item.kind, key, given, grader) ? 'correct' : 'incorrect';
 }
 
 export function planResultsModel(data: PlanResultsData): PlanResultsModel {
@@ -96,7 +101,7 @@ export function planResultsModel(data: PlanResultsData): PlanResultsModel {
         continue;
       }
       if (item.kind === 'choice' || item.kind === 'numeric') {
-        results.set(item.id, { item, outcome: outcome(item, response, answerOf(item.id)?.key), rubric: null });
+        results.set(item.id, { item, outcome: outcome(item, response, answerOf(item.id)?.key, data.numericGrader), rubric: null });
         continue;
       }
       const criteria = usableRubric(answerOf(item.id));

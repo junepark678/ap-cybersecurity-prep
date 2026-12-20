@@ -26,10 +26,13 @@ const MINUS = '−';
 /** What the numeric field shows: nothing yet, a start still being typed, a format problem, or a readable answer. */
 export type NumericState = 'empty' | 'typing' | 'invalid' | 'valid';
 
+// No message names the character count: the count beside the field stays current, while the live region below it
+// changes only when the problem does, so typing past the limit is announced once and not on every keystroke.
 const PROBLEMS: Record<EntryProblem, keyof typeof text> = {
   space: 'numericProblemSpace', mixed: 'numericProblemMixed', comma: 'numericProblemComma',
   percent: 'numericProblemPercent', symbol: 'numericProblemSymbol', minus: 'numericProblemMinus',
-  unfinished: 'numericProblemUnfinished', shape: 'numericProblemShape', zero: 'numericProblemZero', long: 'numericProblemLong',
+  sign: 'numericProblemSign', unfinished: 'numericProblemUnfinished', room: 'numericProblemRoom',
+  shape: 'numericProblemShape', zero: 'numericProblemZero', long: 'numericProblemLong',
 };
 
 const GUIDE: (keyof typeof text)[] = [
@@ -38,13 +41,14 @@ const GUIDE: (keyof typeof text)[] = [
 ];
 
 /**
- * The field's state. An unfinished start ("3/", "-", "4.") is only a problem once the field loses focus, so the student
- * is not told off halfway through typing a fraction.
+ * The field's state. A start that one more digit finishes ("3/", "-", "4.") is only a problem once the field loses
+ * focus, so the student is not told off halfway through typing a fraction. A start with no character left to finish
+ * it ("1234/") is a problem at once.
  */
 export function numericState(check: EntryCheck, focused: boolean): NumericState {
   if (check.status === 'blank') return 'empty';
   if (check.status === 'valid') return 'valid';
-  return check.problem === 'unfinished' && focused ? 'typing' : 'invalid';
+  return (check.problem === 'unfinished' || check.problem === 'sign') && focused ? 'typing' : 'invalid';
 }
 
 /** The answer as it reads: a fraction stacked, with a true minus sign in front of a negative one. */
@@ -89,7 +93,7 @@ export function NumericResponse({ id, number, value, onInput, readOnly = false }
   const status = `${id}--status`;
   const rules = `${id}--guide`;
   const problem = state === 'invalid' && check.status === 'invalid'
-    ? readOnly ? text.numericGuideScoring : t(PROBLEMS[check.problem], { count: check.length, limit: check.limit })
+    ? readOnly ? text.numericGuideScoring : t(PROBLEMS[check.problem], { limit: check.limit })
     : '';
   const described = [hint, readOnly ? null : count, problem ? status : null].filter(Boolean).join(' ');
   return <div class="Response Response--numeric" data-kind={NUMERIC} data-state={state} data-readonly={readOnly ? '' : undefined}>

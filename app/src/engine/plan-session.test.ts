@@ -352,7 +352,7 @@ it('locks a recreated source before recovering pending responses and reuses the 
   expect(recreated.getState().items[id].response).toBe('A');
   unavailable = false;
   const identity = { attempt: 'first', examHash: 'fx-branch', source: 'r1' };
-  expect(await recoverPlanRoute(exam, checkpoint, identity)).toEqual({
+  expect(await recoverPlanRoute(exam, checkpoint, identity, recreated.getState().numericGrader!)).toEqual({
     branch: 'upper', rule: { kind: 'min-correct', v: 1, threshold: 2 }
   });
   vi.mocked(exam.routeKeys).mockClear();

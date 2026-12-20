@@ -1,4 +1,5 @@
 import { gradeEntry } from '../contracts/numeric-entry';
+import { legacyNumericMatch } from './legacy-numeric';
 import type { VersionedAnswers, VersionedManifest, VersionedQuestions, VersionedRouteKeys } from '../content/types';
 import type { SectionId } from './types';
 import { fields } from './validation';
@@ -47,12 +48,22 @@ export function validRouteDecision(
 }
 
 /**
- * Whether a response earns its key, for routing and for results alike. A choice is its letter exactly. A numeric
- * response is graded as typed by the shared response grader (#372), which replaced routing v1's comparison of the
- * trimmed text with listed forms.
+ * The numeric grading an attempt was created under, saved with it as `PlanState.numericGrader` and fixed for its life
+ * (ADR 0003: a branch decision is durable). 2 is the shared response grader (#372), which every new attempt uses. 1 is
+ * routing v1's comparison (`legacyNumericMatch`), for an attempt saved before #372, which carries no version at all.
  */
-export function routeKeyMatches(kind: string, key: string | string[], response?: string): boolean {
+export type NumericGrader = 1 | 2;
+export const NUMERIC_GRADER: NumericGrader = 2;
+export const LEGACY_NUMERIC_GRADER: NumericGrader = 1;
+
+/**
+ * Whether a response earns its key, for routing and for results alike, under the attempt's numeric grader. A choice is
+ * its letter exactly. A numeric response is graded as typed by the shared response grader (#372), or, in an attempt
+ * created before it, by routing v1's comparison, so that its saved route and its results still agree.
+ */
+export function routeKeyMatches(kind: string, key: string | string[], response: string | undefined, grader: NumericGrader): boolean {
   if (kind === 'choice') return typeof key === 'string' && response === key;
+  if (grader === LEGACY_NUMERIC_GRADER) return legacyNumericMatch(key, response);
   return gradeEntry(response, key) === 'correct';
 }
 

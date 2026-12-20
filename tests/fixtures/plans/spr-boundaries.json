@@ -21,7 +21,8 @@
       "cases": [
         ["-12.34", "correct"], ["12.34", "incorrect"], ["-617/50", "invalid:long"], ["--12.3", "invalid:minus"],
         ["12.34-", "invalid:minus"], ["1-2", "invalid:minus"], ["+12.3", "invalid:symbol"], ["−12.34", "invalid:symbol"],
-        ["-", "invalid:unfinished"], ["-12.340", "invalid:long"]
+        ["-", "invalid:sign"], ["-.", "invalid:unfinished"], ["-1234/", "invalid:room"], ["-1234.", "invalid:room"],
+        ["-12.340", "invalid:long"]
       ]
     },
     {
@@ -34,12 +35,12 @@
       ]
     },
     {
-      "rule": "length at the boundary for decimals and fractions",
-      "spec": "specs/sat/responses-and-scoring.md:16-17,20",
+      "rule": "length at the boundary for decimals and fractions; a value cut off at four places is accepted in any form",
+      "spec": "specs/sat/responses-and-scoring.md:16-17,20,23-25",
       "key": "-1/999",
       "cases": [
         ["-1/999", "correct"], ["1/999", "incorrect"], ["-2/1998", "invalid:long"], ["-.0010", "correct"],
-        ["-0.001", "correct"], ["-.001", "incorrect"], ["-.0011", "incorrect"], ["-0.0010", "invalid:long"]
+        ["-0.001", "correct"], ["-.001", "correct"], ["-.0011", "incorrect"], ["-0.0010", "invalid:long"], ["-.0009", "incorrect"]
       ]
     },
     {
@@ -66,7 +67,7 @@
       ]
     },
     {
-      "rule": "truncation and rounding: a long decimal is accepted only when it fills the space",
+      "rule": "truncation and rounding: a decimal too long for the space is cut off or rounded at the most places that fit, never fewer",
       "spec": "specs/sat/responses-and-scoring.md:23-25,32-34; docs/clean-room/wall-log.md:70",
       "key": "4.37682",
       "cases": [
@@ -75,12 +76,12 @@
       ]
     },
     {
-      "rule": "truncation and rounding of a repeating fraction, with and without the leading zero",
+      "rule": "truncation and rounding of a repeating fraction: four places fit once the zero before the point is left out",
       "spec": "specs/sat/responses-and-scoring.md:23-25,51-54",
       "key": "5/7",
       "cases": [
         ["5/7", "correct"], ["10/14", "correct"], ["15/21", "correct"], [".7142", "correct"], [".7143", "correct"],
-        ["0.714", "correct"], ["0.715", "incorrect"], [".714", "incorrect"], ["0.71", "incorrect"], [".7144", "incorrect"],
+        ["0.714", "incorrect"], ["0.715", "incorrect"], [".714", "incorrect"], ["0.71", "incorrect"], [".7144", "incorrect"],
         ["0.7142", "invalid:long"], ["00.71", "incorrect"]
       ]
     },
@@ -89,7 +90,7 @@
       "spec": "specs/sat/responses-and-scoring.md:16,23-25,36",
       "key": "-5/7",
       "cases": [
-        ["-5/7", "correct"], ["-.7142", "correct"], ["-.7143", "correct"], ["-0.714", "correct"], ["-0.715", "incorrect"],
+        ["-5/7", "correct"], ["-.7142", "correct"], ["-.7143", "correct"], ["-0.714", "incorrect"], ["-0.715", "incorrect"],
         ["-.714", "incorrect"], ["-0.71", "incorrect"], [".7142", "incorrect"], ["-0.7142", "invalid:long"]
       ]
     },
@@ -98,8 +99,8 @@
       "spec": "specs/sat/responses-and-scoring.md:23-25",
       "key": ["0.43625", "-0.43625"],
       "cases": [
-        [".4362", "correct"], [".4363", "correct"], ["0.436", "correct"], ["0.437", "incorrect"], [".4364", "incorrect"],
-        ["-.4362", "correct"], ["-.4363", "correct"], ["-0.436", "correct"], ["-.4361", "incorrect"]
+        [".4362", "correct"], [".4363", "correct"], ["0.436", "incorrect"], ["0.437", "incorrect"], [".4364", "incorrect"],
+        ["-.4362", "correct"], ["-.4363", "correct"], ["-0.436", "incorrect"], ["-.4361", "incorrect"]
       ]
     },
     {
@@ -111,11 +112,11 @@
       ]
     },
     {
-      "rule": "a decimal that fits only without its leading zero may be entered cut off at full length",
-      "spec": "specs/sat/responses-and-scoring.md:23-25",
+      "rule": "a decimal that fits without its leading zero is exact, and is not approximated",
+      "spec": "specs/sat/responses-and-scoring.md:20,23-25",
       "key": "0.4375",
       "cases": [
-        [".4375", "correct"], ["7/16", "correct"], ["0.437", "correct"], ["0.438", "correct"], ["0.44", "incorrect"],
+        [".4375", "correct"], ["7/16", "correct"], ["0.437", "incorrect"], ["0.438", "incorrect"], ["0.44", "incorrect"],
         ["0.4375", "invalid:long"]
       ]
     },
@@ -125,16 +126,16 @@
       "key": "1234.56",
       "cases": [
         ["1234", "correct"], ["1235", "correct"], ["1233", "incorrect"], ["123", "incorrect"], ["1234.5", "invalid:long"],
-        ["1234.", "invalid:unfinished"], ["01234", "incorrect"]
+        ["1234.", "invalid:room"], ["1234/", "invalid:room"], ["01234", "correct"], ["123.", "invalid:unfinished"]
       ]
     },
     {
-      "rule": "rounding that carries into the whole part",
-      "spec": "specs/sat/responses-and-scoring.md:23-25",
+      "rule": "rounding that carries into the whole part: the rounded value, at the places the key leaves, in any form that fits",
+      "spec": "specs/sat/responses-and-scoring.md:20,23-25",
       "key": "9.99996",
       "cases": [
-        ["9.999", "correct"], ["10.00", "correct"], ["10.0", "incorrect"], ["10", "incorrect"], ["9.99", "incorrect"],
-        ["10.000", "invalid:long"]
+        ["9.999", "correct"], ["10.00", "correct"], ["10.0", "correct"], ["10", "correct"], ["20/2", "correct"],
+        ["9.99", "incorrect"], ["9.998", "incorrect"], ["10.01", "incorrect"], ["10.000", "invalid:long"]
       ]
     },
     {
@@ -145,6 +146,69 @@
         ["3", "correct"], ["-3", "correct"], ["2/3", "correct"], ["6/2", "correct"], ["-9/3", "correct"], ["3.0", "correct"],
         ["03", "correct"], [".6667", "correct"], ["-0.666", "incorrect"], ["1", "incorrect"], ["3.", "invalid:unfinished"],
         ["3 or -3", "invalid:space"], ["3,-3", "invalid:comma"]
+      ]
+    },
+    {
+      "rule": "a rounded carry is not a licence to round coarser: an exact decimal that fits is entered exactly (Astra round 1)",
+      "spec": "specs/sat/responses-and-scoring.md:20,23",
+      "key": "9.996",
+      "cases": [
+        ["9.996", "correct"], ["10.00", "incorrect"], ["10", "incorrect"], ["9.99", "incorrect"],
+        ["9.9960", "invalid:long"]
+      ]
+    },
+    {
+      "rule": "an exact decimal that fits is entered exactly, at the hundredths (Astra round 1)",
+      "spec": "specs/sat/responses-and-scoring.md:20,23",
+      "key": "99.95",
+      "cases": [
+        ["99.95", "correct"], ["100.0", "incorrect"], ["100", "incorrect"], ["99.9", "incorrect"],
+        ["1999/20", "invalid:long"]
+      ]
+    },
+    {
+      "rule": "a negative exact decimal that fits in six characters is entered exactly (Astra round 1)",
+      "spec": "specs/sat/responses-and-scoring.md:16,20,23,36",
+      "key": "-999.5",
+      "cases": [
+        ["-999.5", "correct"], ["-1000", "incorrect"], ["-999", "incorrect"], ["-1999/2", "invalid:long"],
+        ["999.5", "incorrect"]
+      ]
+    },
+    {
+      "rule": "a long decimal is rounded at the most places that fit, never at a coarser place (Astra round 1)",
+      "spec": "specs/sat/responses-and-scoring.md:23-25",
+      "key": "999.51",
+      "cases": [
+        ["999.5", "correct"], ["1000", "incorrect"], ["999", "incorrect"], ["999.6", "incorrect"],
+        ["1999/2", "invalid:long"]
+      ]
+    },
+    {
+      "rule": "a carry at two places: 99.996 rounds to 100.00, entered as 100.0 or 100",
+      "spec": "specs/sat/responses-and-scoring.md:20,23-25",
+      "key": "99.996",
+      "cases": [
+        ["99.99", "correct"], ["100.0", "correct"], ["100", "correct"], ["99.98", "incorrect"], ["99.9", "incorrect"],
+        ["100.00", "invalid:long"]
+      ]
+    },
+    {
+      "rule": "a small exact decimal that fits is exact: 0.0001 is .0001, never a zero",
+      "spec": "specs/sat/responses-and-scoring.md:20,23",
+      "key": "0.0001",
+      "cases": [
+        [".0001", "correct"], ["0.000", "incorrect"], ["-0.000", "incorrect"], ["0", "incorrect"],
+        ["0.0001", "invalid:long"]
+      ]
+    },
+    {
+      "rule": "a long decimal whose cut and rounded value is zero: zero in any form, with or without a minus sign",
+      "spec": "specs/sat/responses-and-scoring.md:18-20,23-25",
+      "key": "-0.00004",
+      "cases": [
+        ["0", "correct"], ["-0", "correct"], ["-.0000", "correct"], ["0.000", "correct"], ["0/7", "correct"],
+        ["-.0001", "incorrect"], ["-0.0000", "invalid:long"]
       ]
     },
     {

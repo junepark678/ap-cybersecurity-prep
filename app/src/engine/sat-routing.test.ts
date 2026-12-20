@@ -19,13 +19,27 @@ const BOUNDARY: [response: string | undefined, correct: boolean][] = [
 ];
 
 it('grades numeric responses with the shared grader and choice keys exactly', () => {
+  const grader = plan.NUMERIC_GRADER;
   for (const [response, correct] of BOUNDARY)
-    expect(plan.routeKeyMatches('numeric', LISTED, response), JSON.stringify(response)).toBe(correct);
+    expect(plan.routeKeyMatches('numeric', LISTED, response, grader), JSON.stringify(response)).toBe(correct);
   // A single key value accepts every equal form; the listed forms are no longer the whole of it.
-  expect(plan.routeKeyMatches('numeric', '1/2', '2/4')).toBe(true);
-  expect(plan.routeKeyMatches('numeric', '1/2', '.5')).toBe(true);
-  expect(plan.routeKeyMatches('choice', 'A', 'A')).toBe(true);
-  expect(plan.routeKeyMatches('choice', 'A', ' A ')).toBe(false);
+  expect(plan.routeKeyMatches('numeric', '1/2', '2/4', grader)).toBe(true);
+  expect(plan.routeKeyMatches('numeric', '1/2', '.5', grader)).toBe(true);
+  expect(plan.routeKeyMatches('choice', 'A', 'A', grader)).toBe(true);
+  expect(plan.routeKeyMatches('choice', 'A', ' A ', grader)).toBe(false);
+});
+
+it('keeps routing v1\'s comparison for an attempt created before the shared grader (ADR 0003)', () => {
+  const legacy = plan.LEGACY_NUMERIC_GRADER;
+  // v1 trims the response and compares it with the listed forms as text.
+  for (const form of LISTED) {
+    expect(plan.routeKeyMatches('numeric', LISTED, form, legacy)).toBe(true);
+    expect(plan.routeKeyMatches('numeric', LISTED, ` ${form} `, legacy)).toBe(true);
+  }
+  for (const response of ['2/4', '0.50', '  ', '', undefined])
+    expect(plan.routeKeyMatches('numeric', LISTED, response, legacy), JSON.stringify(response)).toBe(false);
+  expect(plan.routeKeyMatches('numeric', '1/2', '1/2', legacy)).toBe(true);
+  expect(plan.routeKeyMatches('choice', 'A', ' A ', legacy)).toBe(false);
 });
 
 type Session = ReturnType<ReturnType<typeof planFixture>['start']>;

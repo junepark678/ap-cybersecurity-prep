@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EXAM_PROFILES } from '../../content/generated/profiles';
+import { numericGraderOf } from '../../engine/plan-session';
 import { planFixture, readRepoJson } from '../../testing/plan-fixture';
 import { text } from '../../text/catalogue';
 import { planBreakdown } from './breakdown';
@@ -36,7 +37,8 @@ async function sat(route: 'lower' | 'upper') {
   const answers = await session.results();
   const questions = await session.reviewQuestions();
   const { visited, routes, items, decisions } = session.getState();
-  const model = planResultsModel({ manifest: session.manifest, answers: new Map(answers!), questions: new Map(questions!), visited, routes, items, decisions });
+  const model = planResultsModel({ manifest: session.manifest, answers: new Map(answers!), questions: new Map(questions!), visited, routes, items, decisions,
+    numericGrader: numericGraderOf(session.getState()) });
   return { model, breakdown: planBreakdown(model.input), visited, session };
 }
 

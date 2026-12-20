@@ -101,7 +101,7 @@ test('the field shows empty, typing, invalid and readable states, and keeps ever
   for (const [typed, problem] of [
     ['0.5 ', text.numericProblemSpace], ['1,5', text.numericProblemComma], ['50%', text.numericProblemPercent],
     ['$5', text.numericProblemSymbol], ['5-', text.numericProblemMinus], ['1.2.3', text.numericProblemShape],
-    ['1/0', text.numericProblemZero], ['123456', t('numericProblemLong', { count: 6, limit: 5 })],
+    ['1/0', text.numericProblemZero], ['123456', t('numericProblemLong', { limit: 5 })],
   ] as const) {
     await retype(page, ui.field, typed);
     await expect(ui.status, typed).toHaveText(problem);
@@ -110,6 +110,20 @@ test('the field shows empty, typing, invalid and readable states, and keeps ever
   }
   await expect(ui.count).toHaveText(t('numericCount', { count: 6, limit: 5 }));
   await expect(ui.count).toHaveAttribute('data-over', '');
+
+  // A start with no character left to finish it is a problem at once, even with focus (R3); a lone minus sign is still
+  // being typed while the field has focus, and asks for a number once it does not.
+  for (const typed of ['1234/', '1234.', '-1234/']) {
+    await retype(page, ui.field, typed);
+    await expect(ui.field).toBeFocused();
+    await expect(ui.response, typed).toHaveAttribute('data-state', 'invalid');
+    await expect(ui.status, typed).toHaveText(text.numericProblemRoom);
+  }
+  await retype(page, ui.field, '-');
+  await expect(ui.response).toHaveAttribute('data-state', 'typing');
+  await expect(ui.status).toHaveText('');
+  await page.keyboard.press('Tab');
+  await expect(ui.status).toHaveText(text.numericProblemSign);
 
   // A readable fraction: its preview stacks it and reads it out; nothing says whether it is right.
   await retype(page, ui.field, '2/4');
@@ -145,6 +159,35 @@ test('the field shows empty, typing, invalid and readable states, and keeps ever
   await page.keyboard.press('Space');
   await expect(ui.rules).toBeHidden();
   await expect(ui.field).toHaveValue('.5');
+});
+
+test('the live region announces the length problem once as the entry passes the limit, and clears it once', async ({ page, appUrl }) => {
+  await openLab(page, appUrl, `form=${FORM}`);
+  const ui = entry(page);
+  await retype(page, ui.field, '');
+  await expect(ui.status).toHaveText('');
+  // Every text the live region takes, in order, as the student types nine digits and deletes four.
+  await ui.status.evaluate(status => {
+    const log: string[] = [];
+    (window as unknown as { liveLog: string[] }).liveLog = log;
+    new MutationObserver(() => {
+      const now = status.textContent ?? '';
+      if (log[log.length - 1] !== now) log.push(now);
+    }).observe(status, { childList: true, subtree: true, characterData: true });
+  });
+  await page.keyboard.type('123456789');
+  await expect(ui.field).toHaveValue('123456789');
+  // The count beside the field keeps up; it is not in the live region.
+  await expect(ui.count).toHaveText(t('numericCount', { count: 9, limit: 5 }));
+  await expect(ui.status).toHaveText(t('numericProblemLong', { limit: 5 }));
+  for (let key = 0; key < 4; key++) await page.keyboard.press('Backspace');
+  await expect(ui.field).toHaveValue('12345');
+  await expect(ui.count).toHaveText(t('numericCount', { count: 5, limit: 5 }));
+  await expect(ui.status).toHaveText('');
+  expect(await page.evaluate(() => (window as unknown as { liveLog: string[] }).liveLog))
+    .toEqual([t('numericProblemLong', { limit: 5 }), '']);
+  expect(await ui.status.getAttribute('aria-live')).toBe('polite');
+  await expect(ui.count).not.toHaveAttribute('aria-live');
 });
 
 test('marks, moves, the review page, leaving and reopening keep the entry as typed, and other forms are untouched', async ({ page, appUrl, shot }) => {
@@ -283,7 +326,7 @@ for (const [name, viewport, scale] of [
       await expect(ui.field).toBeFocused();
       await expect(ui.field).toBeInViewport();
       await page.keyboard.type('12.345');
-      await expect(ui.status).toHaveText(t('numericProblemLong', { count: 6, limit: 5 }));
+      await expect(ui.status).toHaveText(t('numericProblemLong', { limit: 5 }));
       for (const part of [ui.guide, ui.count, ui.status, ui.field]) {
         await part.scrollIntoViewIfNeeded();
         await expect(part).toBeInViewport({ ratio: 1 });

@@ -6,7 +6,10 @@
  *
  * Rules, restated from `specs/sat/responses-and-scoring.md`: an entry is at most five characters, or six with a
  * leading minus sign; it is an integer, a decimal or a fraction of whole numbers; any form with the key's exact value
- * is accepted; a decimal that fills the space, cut off or rounded at its last place, is accepted.
+ * is accepted (lines 16-20). "If a decimal answer is longer than the available space, enter as many digits as fit,
+ * either truncated or rounded" (lines 23-25): so when the answer, written out as a decimal, does not fit, the oracle
+ * writes its digits one place at a time until the next would not fit, and accepts every form of the value cut off
+ * there, or rounded there half away from zero (the digits of the magnitude rounded up on a 5 or more).
  */
 
 export interface OracleKey { num: number; den: number }
@@ -45,19 +48,18 @@ function roundUp(whole: string, digits: string): { whole: string; digits: string
   return { whole: all.slice(0, all.length - digits.length), digits: all.slice(all.length - digits.length) };
 }
 
-/** Every entry string the rules accept for the key. */
-export function acceptedEntries(key: OracleKey): Set<string> {
-  if (!Number.isInteger(key.num) || !Number.isInteger(key.den) || key.den <= 0 || Math.abs(key.num) > 1e9 || key.den > 1e9)
-    throw new RangeError('The oracle takes a small fraction with a positive denominator');
-  const accepted = new Set<string>();
-  const zero = key.num === 0;
-  const magnitude = Math.abs(key.num);
-  // Zero has no sign; every other key has its own.
-  const signs = zero ? ['', '-'] : [key.num < 0 ? '-' : ''];
-  const add = (text: string, sign: string) => { if (text.length <= limitFor(sign)) accepted.add(text); };
-  const expansion = longDivision(magnitude, key.den, 12);
+/** A decimal as it is shortest written: no zero before the point of a value below one, and no point without digits. */
+const shortest = (whole: string, digits: string) => digits ? `${whole === '0' ? '' : whole}.${digits}` : whole;
 
-  for (const sign of signs) {
+/**
+ * Adds every string within the limit whose value is the magnitude num/den with the given sign: its decimal with any
+ * leading zeros and any trailing zeros, and every fraction of whole numbers equal to it, with any leading zeros. Zero
+ * has no sign, so it is written with and without a minus sign.
+ */
+function writeValue(accepted: Set<string>, negative: boolean, num: number, den: number) {
+  const add = (text: string, sign: string) => { if (text.length <= limitFor(sign)) accepted.add(text); };
+  const expansion = longDivision(num, den, 12);
+  for (const sign of num === 0 ? ['', '-'] : [negative ? '-' : '']) {
     const room = limitFor(sign) - sign.length;
     // Exact decimals and integers: the terminating expansion, any leading zeros, any trailing zeros.
     if (expansion.exact !== null) {
@@ -74,32 +76,38 @@ export function acceptedEntries(key: OracleKey): Set<string> {
     }
     // Exact fractions: every denominator that leaves room for a slash and a numerator digit, every numerator that makes
     // the value, and their leading zeros.
-    for (let den = 1; String(den).length <= room - 2; den++) {
-      if ((magnitude * den) % key.den !== 0) continue;
-      const num = String((magnitude * den) / key.den);
-      for (const top of padded(num, room))
-        for (const bottom of padded(String(den), room - top.length - 1)) add(`${sign}${top}/${bottom}`, sign);
+    for (let bottom = 1; String(bottom).length <= room - 2; bottom++) {
+      if ((num * bottom) % den !== 0) continue;
+      const top = String((num * bottom) / den);
+      for (const numerator of padded(top, room))
+        for (const denominator of padded(String(bottom), room - numerator.length - 1)) add(`${sign}${numerator}/${denominator}`, sign);
     }
   }
+}
 
-  // Cut-off and rounded decimals that fill the space: for each count of places, the expansion's digits as they stand
-  // and rounded up when the next digit is 5 or more, each with and without a lone leading zero.
-  for (let places = 0; places <= 5; places++) {
-    const cut = { whole: expansion.whole, digits: expansion.digits.slice(0, places) };
-    const forms = [cut];
-    if (Number(expansion.digits[places]) >= 5) forms.push(roundUp(cut.whole, cut.digits));
-    for (const { whole, digits } of forms) {
-      const isZero = /^0*$/.test(whole + digits);
-      for (const sign of isZero ? ['', '-'] : [key.num < 0 ? '-' : '']) {
-        const limit = limitFor(sign);
-        const written = places === 0 ? [sign + whole] : [`${sign}${whole}.${digits}`, ...(whole === '0' ? [`${sign}.${digits}`] : [])];
-        for (const text of written) {
-          // Full: at the limit with digits after the point; a whole number with no room for a point and a digit.
-          if (places > 0 ? text.length === limit : text.length + 2 > limit && text.length <= limit) accepted.add(text);
-        }
-      }
-    }
-  }
+/** Every entry string the rules accept for the key. */
+export function acceptedEntries(key: OracleKey): Set<string> {
+  if (!Number.isInteger(key.num) || !Number.isInteger(key.den) || key.den <= 0 || Math.abs(key.num) > 1e9 || key.den > 1e9)
+    throw new RangeError('The oracle takes a small fraction with a positive denominator');
+  const accepted = new Set<string>();
+  const negative = key.num < 0;
+  const magnitude = Math.abs(key.num);
+  writeValue(accepted, negative, magnitude, key.den);
+
+  // The answer written out as a decimal. One that ends, and fits as written, is entered exactly and never shortened.
+  const room = limitFor('');
+  const expansion = longDivision(magnitude, key.den, 12);
+  if (expansion.exact !== null && shortest(expansion.whole, expansion.digits.slice(0, expansion.exact)).length <= room)
+    return accepted;
+
+  // As many digits as fit: write one more place at a time until the next would not fit.
+  let places = 0;
+  while (shortest(expansion.whole, expansion.digits.slice(0, places + 1)).length <= room) places++;
+  const cut = { whole: expansion.whole, digits: expansion.digits.slice(0, places) };
+  const shortened = [cut];
+  if (Number(expansion.digits[places]) >= 5) shortened.push(roundUp(cut.whole, cut.digits));
+  // Each shortened value is accepted in every form that fits, like the exact one: 10.000 as 10.00, 10.0 or 10.
+  for (const { whole, digits } of shortened) writeValue(accepted, negative, Number(whole + digits), 10 ** digits.length);
   return accepted;
 }
 
