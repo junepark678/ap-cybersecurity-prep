@@ -20,11 +20,20 @@ const allowed = {
   assets: []
 };
 
+// ADR 0004 section 1: the calculator core (src/calculator/) is pure TypeScript and imports nothing of ours outside
+// itself; its workspace (src/calculator/ui/) draws with the shared primitives and the text catalogue. The core
+// never imports the workspace.
+const CALCULATOR_UI = ['components', 'text', 'styles', 'assets'];
+
 function permits(from, to, typeOnly) {
   const [source, screen] = from.split('/');
   const [target, otherScreen, ...rest] = to.split('/');
   // Tests use Node helpers outside src and can consume shared testing fixtures.
   if (target === '..' || target === 'testing') return from.endsWith('.test') || (source === 'testing' && target === 'testing');
+  if (source === 'calculator') {
+    if (target === 'calculator') return screen === 'ui' || otherScreen !== 'ui';
+    return screen === 'ui' && CALCULATOR_UI.includes(target);
+  }
   if (source === 'screens' && target === 'screens') return screen === otherScreen;
   if (source === target) return true;
   if (source === 'shell' && target === 'screens') return !rest.length || rest.join('/') === 'index';
@@ -61,7 +70,7 @@ export default {
       } else if (/^prosemirror-/.test(specifier)) {
         forbidden = source !== 'editor';
       } else if (/^preact(?:\/|$)/.test(specifier)) {
-        forbidden = ['engine', 'annotations'].includes(source);
+        forbidden = ['engine', 'annotations'].includes(source) || (source === 'calculator' && from.split('/')[1] !== 'ui');
       }
       if (forbidden) context.report({ node, messageId: 'boundary', data: { from, specifier } });
     }
