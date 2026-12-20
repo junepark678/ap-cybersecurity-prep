@@ -52,6 +52,25 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          package_json_file: app/package.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: app/.node-version
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182
+        with:
+          version: '0.11.29'
+          enable-cache: true
+      - name: Install the locked Python tools
+        run: uv sync --locked --python 3.12
+      - name: Install dependencies for release inventory discovery
+        working-directory: app
+        run: pnpm install --frozen-lockfile
+      - name: Reproduce reviewed page inventories when required for clearance
+        run: bash .github/render-release.sh
       - name: Restore the kept desktop inputs
         run: |
           inputs="$RUNNER_TEMP/desktop-inputs"
