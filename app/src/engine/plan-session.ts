@@ -602,6 +602,8 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
   return {
     id, title: plan.title, dispatch, owns: () => persistence?.owns() ?? true, ready: load(), getState: () => state, policy,
     timer,
+    /** The options the attempt was begun with, as saved with it: a restored or imported attempt keeps its own. */
+    options: Object.freeze({ ...options }) as Readonly<PlanOptions>,
     /** Hide or show the digits (DEC-23). Refused in the five-minute state, where the timer stays shown (DEC-24). */
     setTimerHidden(hidden: boolean) {
       const shown = timer();

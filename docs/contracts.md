@@ -724,13 +724,26 @@ movement by item id and read-only access from #339's `modulePolicy`. "Question N
 a read-only included prompt is named by its own section ("Earlier prompt 1 from Section 3"). Its intro, break,
 unscheduled break, routing and loading, load error with Retry, leave and resume, and finished pages are drawn from the
 subject view, and its stems, choices and directions through the #342 renderer. The session keeps the timer's Hide state
-and the five-minute notice for the open section in memory only. Highlights in a plan sitting are deferred to #452,
+and the five-minute notice for the open section in memory only. Each prompt and the review page open at the top of the
+content band; a redraw of the same one, such as a timer tick, keeps the scroll. A section's intro, the scheduled break
+and the unscheduled break offer Export and Leave Attempt after their own Start, Skip Break or Resume Testing, which
+stay first; a section still loading or being routed offers Export only. Leave Attempt from the frame or the
+unscheduled break asks first, worded by the attempt's own clock policy as saved with it: a timed clock that keeps
+running, one that stops until Resume (`clockOnExit: 'freezes'`, as an imported attempt may carry), or an untimed
+section. While a save is failing, every way out (Leave Attempt, and Back to Home from the results) waits for Retry,
+and Export stays offered, so no accepted edit or judgment is closed unsaved. The sitting's warnings stack in one
+column, each in full view with its action. Where the plan store keeps attempts in this window only, the left page and
+Home's card say so and point to Export, never to this device. Home opens one form at a time: while a legacy form's
+questions load, no other launch is offered, and a plan launch supersedes a load still outstanding. A plan's request
+to focus its Choose or Resume on return Home is used once. Highlights in a plan sitting are deferred to #452,
 which decides their anchor and storage format: until then the frame draws no Annotate control for a plan sitting, its
 More menu has no annotate row and the annotate shortcut does nothing there. A legacy sitting keeps Annotate. The
 development build's plan lab (`dist/gallery-plan.html`, never in a release) still draws the v2 fixtures through the
 same components.
 
-A finished plan sitting shows its results through the same summary and score provider (#361). For
+A finished plan sitting shows its results through the same summary and score provider (#361). Its rubric criteria
+and worked answers are drawn through the #342 renderer, so their formulas read as MathML (ADR 0005); the student's own
+response stays plain text. For
 `weighted-rubric`, a written question's rubric is the `scoring.criteria` of its answers record: its points must add up to
 `scoring.points`, or the question reads as having no rubric and is left out of every total, never counted as zero. Each
 criterion is judged Earned (all of its points), Not earned or, until judged, Unjudged, and an unjudged criterion is not
@@ -756,8 +769,14 @@ and labs.
 
 The build generates `exams/catalog.js` (`app/scripts/plan-catalogue.mjs`). Beside the legacy catalogue it registers
 `APCY_DATA.planCatalogue`, a list of entries with `id`, `title`, `directory`, `hash`,
-and `manifestHash`, and optionally `profile` and `sections`. Use the tuple identity for `id`, an app-relative directory under
-`exams/`, `plan_hash` for `hash`, and `manifest_hash` for `manifestHash`. A development build installs and lists the
+and `manifestHash`, and optionally `profile`, `sections`, `program_title`, `edition_title` and `number`. Use the tuple
+identity for `id`, an app-relative directory under `exams/`, `plan_hash` for `hash`, and `manifest_hash` for
+`manifestHash`. The display names come from the build's display input for its plans, which `planDisplay` checks: each
+program's `title` and its editions' titles by edition id, and a form's `number`; a blank title, a number that is not a
+whole number from 1, or two listed forms of one program and edition with the same number fail the build. Home names
+what the input leaves out by its fallback: the program or edition id, and the form's own plan title where it has no
+number. The development fixtures' input (`app/e2e/fixtures/plans/catalogue.json`) titles every program and edition and
+numbers no fixture, so each fixture is listed by its plan title. A development build installs and lists the
 compiled fixture plans; a release lists only plans whose profile is release-allowlisted, reports each one it leaves
 out, and with no plan to list writes the legacy file byte for byte, with no `planCatalogue`. The app also drops an entry
 whose profile the build does not carry. Home lists each plan as a card after the legacy forms of its program and edition
@@ -776,7 +795,9 @@ save its clock high-water mark under `apcy:v2:clock:<id>:<owner>` so the next cl
 reconcile it even if the page closes before the full snapshot write completes.
 Version 2 `apcy-attempt` JSON files contain
 the snapshot and the same identity and hash. Import requires an unused attempt ID and
-the exact installed form. The v2 importer checks the 2 MiB file limit before reading.
+the exact installed form. Home checks a chosen file's size before reading it: a file over the 2 MiB limit is refused
+unread, except that its first 64 bytes are read to tell a legacy (version 1) file, which has no limit and is imported
+as before, from any other. A file within the limit is read once and imported by the store its version names.
 V2 snapshots allow at most 24 levels below the root and 60,000 JSON values, including
 array entries and object member values. Strings and object keys are capped at 64,000
 UTF-16 code units each. Numeric responses use the same limit and typed responses

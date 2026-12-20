@@ -80,6 +80,8 @@ export interface PlanFormInput {
   edition_title?: string;
   number?: number;
   sections?: number;
+  /** The plan store keeps attempts in this window only, as when storage is unavailable: the card says so. */
+  memoryOnly?: boolean;
   attempts: readonly { id: string; number: number }[];
 }
 
@@ -244,7 +246,9 @@ function planCard(plan: PlanFormInput, programs: ProgramChoice[]): ExamCard {
     id: plan.id, title, name: title, program: plan.program, edition: plan.edition,
     questions: plan.sections === undefined ? text.planCardKind : plan.sections === 1 ? text.planCardMetaOne : t('planCardMeta', { count: plan.sections }),
     status: count ? 'inProgress' : 'notStarted',
-    statusText: !count ? text.examNotStarted : count === 1 ? text.planCardOne : t('planCardSome', { count }),
+    statusText: !count ? text.examNotStarted : plan.memoryOnly
+      ? count === 1 ? text.planCardMemoryOne : t('planCardMemorySome', { count })
+      : count === 1 ? text.planCardOne : t('planCardSome', { count }),
     finished: [],
     plan: { attempts: plan.attempts.map(attempt => ({ id: attempt.id, label: t('planResumeNumbered', { title: plan.title, number: attempt.number }) })) },
   };

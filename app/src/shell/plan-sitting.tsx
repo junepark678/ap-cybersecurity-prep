@@ -19,7 +19,7 @@ import { Choices, NumericResponse, PaperResponse, TypedResponse, type Question }
 import { t, text } from '../text/catalogue';
 import {
   activePart, includedName, nextEnds, ownerOf, planBreak, planDirectionLines, planEarlyEnd, planFrameView, planIntroTime,
-  planNavigatorGrid, planReviewGrid, routed, sectionHeading, sittingSubject, type PlanPolicy, type PlanQuestion,
+  planLeaveWords, planNavigatorGrid, planReviewGrid, routed, sectionHeading, sittingSubject, type PlanPolicy, type PlanQuestion,
 } from './plan-frame';
 
 /** What the shell gives the sitting to draw its results with: the session, its state and the way to judge a criterion. */
@@ -43,6 +43,8 @@ export interface PlanSittingProps {
   onExport?: () => Promise<boolean>;
   /** A note about how the attempt opened, such as calculator settings that were reset. */
   notice?: string;
+  /** The attempt is kept in this window only, as when storage is unavailable: the pages say so rather than "this device". */
+  memoryOnly?: boolean;
   /**
    * A stand-in drawn above the open prompt for the part's tool policy, for a harness whose calculator panel is
    * developed separately (#347, #350). The frame's own policy tools are drawn either way.
@@ -223,6 +225,15 @@ function PlanItemPane({ session, state, policy, send, refuse }: {
 const directionsContent = (lines: readonly string[], scope: string) =>
   <PlanBlocks blocks={paragraphs(lines)} scope={scope} variant="directions" class="Directions__blocks" />;
 
+/** Leaving's confirmation, worded by the attempt's own clock policy (`planLeaveWords`). */
+function LeaveConfirm({ minutes, session, onCancel, onConfirm }: {
+  minutes: number | null; session: PlanSession; onCancel: () => void; onConfirm: () => void;
+}) {
+  const words = planLeaveWords(minutes, session.options.clockOnExit);
+  return <Confirm title={text.exitTitle} acknowledge={words.acknowledge} confirm={text.planMoreLeave}
+    before={<><p>{text.exitResume}</p><p>{words.clock}</p></>} onCancel={onCancel} onConfirm={onConfirm} />;
+}
+
 /** A confirmation with an acknowledgment that enables its action: the unscheduled break and leaving (#86's pattern). */
 function Confirm({ title, before, acknowledge, confirm, onCancel, onConfirm }: {
   title: string; before?: ComponentChildren; acknowledge: string; confirm: string; onCancel: () => void; onConfirm: () => void;
@@ -246,7 +257,7 @@ type Dialogs = 'pause' | 'leave' | 'end' | null;
  * loading and routing, a part that could not load, leaving, a takeover and the finished results each have their own
  * screen. Every move is a command to #339's plan session, which decides it: the frame only draws the session's state.
  */
-export function PlanSittingScreen({ session, title, results, onLeave, onExport, notice, tools }: PlanSittingProps) {
+export function PlanSittingScreen({ session, title, results, onLeave, onExport, notice, tools, memoryOnly = false }: PlanSittingProps) {
   const state = useSessionState(session);
   useTicker(session);
   const owns = session.owns();
@@ -264,6 +275,13 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
   // A new screen starts with every panel and dialog closed.
   const [panel, setPanel] = useScreenState<Panel>(screen, null);
   const [dialog, setDialog] = useScreenState<Dialogs>(screen, null);
+  // Each prompt and the review page open at the top of the content band, as a legacy question does; a redraw of the
+  // same screen, such as each tick of the timer, leaves the place the student scrolled to.
+  const content = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const band = content.current;
+    if (band) { band.scrollTop = 0; band.scrollLeft = 0; }
+  }, [screen]);
   useEffect(() => {
     if (panel !== 'more') return undefined;
     const outside = (event: Event) => {
@@ -293,16 +311,31 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
     setExportStatus(await onExport?.() ? 'idle' : 'retry');
   }
   const leave = () => { void session.dispatch({ type: 'leave' }); };
-  const exportAction = onExport ? <PlanAction disabled={exportStatus === 'waiting'} onClick={() => { void exportAttempt(); }}>
-    {exportStatus === 'retry' ? text.planExportRetry : text.exportAttempt}
-  </PlanAction> : null;
-  const alerts = <>
-    {notice ? <PlanAlert message={notice} /> : null}
-    {editRejected && owns && !left ? <PlanAlert message={text.planEditRejected} /> : null}
-    {state.saveFailed && owns && !left && !state.error ? <PlanAlert message={text.planSaveError}
-      onRetry={() => { void send({ type: 'retry' }); }} /> : null}
-    {exportStatus === 'retry' ? <PlanAlert message={text.planExportWaiting} /> : null}
+  // While a save is failing, leaving would close the only copy of the accepted work: the session refuses it, and every
+  // way out waits for Retry. Export stays offered throughout.
+  const holding = owns && state.saveFailed === true;
+  /** A page action; on the dark break pages, an outlined pill on the dark. */
+  const action = (dark: boolean, label: string, disabled: boolean, onClick: () => void) => dark
+    ? <Pill variant="on-dark" size="nav" disabled={disabled} onClick={onClick}>{label}</Pill>
+    : <PlanAction disabled={disabled} onClick={onClick}>{label}</PlanAction>;
+  const exportLabel = exportStatus === 'retry' ? text.planExportRetry : text.exportAttempt;
+  const exportOn = (dark: boolean) => onExport ? action(dark, exportLabel, exportStatus === 'waiting', () => { void exportAttempt(); }) : null;
+  const exportAction = exportOn(false);
+  /** Export and Leave Attempt after a page's own way on (Start, Skip Break, Resume Testing), which stays first. */
+  const pageActions = (dark: boolean, onLeaveAttempt: () => void) => <>
+    {exportOn(dark)}
+    {action(dark, text.planMoreLeave, holding, onLeaveAttempt)}
   </>;
+  const shown = {
+    notice: !!notice, rejected: editRejected && owns && !left, save: holding && !left && !state.error, export: exportStatus === 'retry',
+  };
+  // One stack of warnings, each in full view with its action, however many show at once.
+  const alerts = shown.notice || shown.rejected || shown.save || shown.export ? <div class="PlanAlerts">
+    {shown.notice ? <PlanAlert message={notice!} /> : null}
+    {shown.rejected ? <PlanAlert message={text.planEditRejected} /> : null}
+    {shown.save ? <PlanAlert message={text.planSaveError} onRetry={() => { void send({ type: 'retry' }); }} /> : null}
+    {shown.export ? <PlanAlert message={text.planExportWaiting} /> : null}
+  </div> : null;
 
   if (!owns) return <PlanPage form={title} heading={title} screen={SCREENS.takeover} actions={<>
     {exportAction}
@@ -318,25 +351,29 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
     {exportAction}
     <PlanAction onClick={onLeave}>{text.planHome}</PlanAction>
   </>}>
-    <p class="PlanPage__text">{text.planLeftLead}</p>
+    <p class="PlanPage__text">{memoryOnly ? text.planLeftLeadMemory : text.planLeftLead}</p>
     {alerts}
   </PlanPage>;
 
   if (state.error) return <PlanPage form={title} heading={sectionHeading(subject, state) ?? title} screen={SCREENS.error} actions={<>
     <PlanAction primary onClick={() => { void send({ type: 'retry' }); }}>{text.planRetry}</PlanAction>
     {exportAction}
-    <PlanAction onClick={leave}>{text.planMoreLeave}</PlanAction>
+    <PlanAction disabled={holding} onClick={leave}>{text.planMoreLeave}</PlanAction>
   </>}>
     <p class="PlanPage__text" role="alert">{state.saveFailed ? text.planSaveError : text.planLoadError}</p>
     {alerts}
   </PlanPage>;
 
+  // While a section loads or is routed, Export stays offered; leaving waits until the section is ready or has failed.
   if (phase.kind === 'loading' || phase.kind === 'routePending') {
     const routing = phase.kind === 'routePending';
-    return <PlanPage form={title} heading={sectionHeading(subject, state) ?? title} screen={phase.kind} busy>
+    return <PlanPage form={title} heading={sectionHeading(subject, state) ?? title} screen={phase.kind} busy
+      actions={state.saveFailed || exportAction ? <>
+        {state.saveFailed ? <PlanAction primary onClick={() => { void send({ type: 'retry' }); }}>{text.planRetry}</PlanAction> : null}
+        {exportAction}
+      </> : undefined}>
       <p class="PlanPage__text" role="status">{routing ? text.planRouting : text.planLoadingPart}</p>
       {state.saveFailed ? <p class="PlanPage__text" role="alert">{text.planSaveError}</p> : null}
-      {state.saveFailed ? <div class="PlanPage__actions"><PlanAction primary onClick={() => { void send({ type: 'retry' }); }}>{text.planRetry}</PlanAction></div> : null}
     </PlanPage>;
   }
 
@@ -350,7 +387,10 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
         </div>
         <div class="Results__actions">
           {exportAction}
-          <PlanAction primary onClick={() => { void session.dispatch({ type: 'leave' }).finally(onLeave); }}>{text.planHome}</PlanAction>
+          {/* Home only once the session has left the attempt: a judgment whose save failed is not lost by going. */}
+          <PlanAction primary disabled={holding} onClick={() => {
+            void session.dispatch({ type: 'leave' }).then(ok => { if (ok) onLeave(); });
+          }}>{text.planHome}</PlanAction>
         </div>
       </div>
     </header>
@@ -364,12 +404,13 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
     const remaining = session.remaining();
     const model = planBreak(subject, state, remaining);
     return <>
-      <BreakScreen model={model} onContinue={() => { void send({ type: model.ended ? 'continue' : 'skipBreak' }); }} />
+      <BreakScreen model={model} onContinue={() => { void send({ type: model.ended ? 'continue' : 'skipBreak' }); }}
+        actions={pageActions(true, leave)} />
       {alerts}
     </>;
   }
 
-  if (!policy || !part) return <PlanPage form={title} heading={sectionHeading(subject, state) ?? title} screen={SCREENS.waiting} busy>
+  if (!policy || !part) return <PlanPage form={title} heading={sectionHeading(subject, state) ?? title} screen={SCREENS.waiting} busy actions={exportAction ?? undefined}>
     <p class="PlanPage__text" role="status">{text.planLoadingPart}</p>
   </PlanPage>;
 
@@ -377,15 +418,18 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
     <PartIntro title={partTitle(part)} time={planIntroTime(policy.minutes)} timed={policy.minutes !== null}
       lead={routed(state) ? text.planLocalRouting : null} startDisabled={state.saveFailed}
       directions={directionsContent(planDirectionLines(subject, part, policy.minutes !== null), `intro-${part.id}`)}
-      onStart={() => { void send({ type: 'begin' }); }} />
+      onStart={() => { void send({ type: 'begin' }); }} actions={pageActions(false, leave)} />
     {alerts}
   </>;
 
-  if (phase.kind === 'unscheduledBreak') return <>
-    <UnscheduledBreakView section={partTitle(part)} seconds={session.remaining()} formatClock={formatClock}
-      onResume={() => { void send({ type: 'continue' }); }} />
+  // The section's clock is still the working one here, so leaving asks first, as it does from the frame. The dialog and
+  // the warnings are drawn inside the break's own layer, which covers the window.
+  if (phase.kind === 'unscheduledBreak') return <UnscheduledBreakView section={partTitle(part)} seconds={session.remaining()}
+    formatClock={formatClock} onResume={() => { void send({ type: 'continue' }); }} actions={pageActions(true, () => setDialog('leave'))}>
+    {dialog === 'leave' ? <LeaveConfirm minutes={policy.minutes} session={session} onCancel={() => setDialog(null)}
+      onConfirm={() => { setDialog(null); leave(); }} /> : null}
     {alerts}
-  </>;
+  </UnscheduledBreakView>;
 
   if (!working) return null;
   const onReview = phase.kind === 'review';
@@ -416,7 +460,7 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
       id: 'export', icon: 'copy' as const, label: exportStatus === 'retry' ? text.planExportRetry : text.planMoreExport,
       disabled: exportStatus === 'waiting', onSelect: () => { focusMore(); setPanel(null); void exportAttempt(); },
     }] : []),
-    { id: 'leave', icon: 'exit', label: text.planMoreLeave, onSelect: choose('leave') },
+    { id: 'leave', icon: 'exit', label: text.planMoreLeave, disabled: holding, onSelect: choose('leave') },
   ];
   const overlay = panel === 'directions' ? <DirectionsScrim onPress={() => setPanel(null)} />
     : dialog === 'end' && earlyEnd ? <EarlyEndDialog model={earlyEnd} onCancel={() => setDialog(null)}
@@ -424,8 +468,7 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
     : dialog === 'pause' ? <Confirm title={untimed ? text.ubkTitleUntimed : text.ubkTitle} acknowledge={untimed ? text.ubkAcknowledgeUntimed : text.ubkAcknowledge}
       confirm={text.ubkConfirm} before={<p>{text.ubkDevice}</p>} onCancel={() => { setDialog(null); focusMore(); }}
       onConfirm={() => { setDialog(null); void send({ type: 'pause' }); }} />
-    : dialog === 'leave' ? <Confirm title={text.exitTitle} acknowledge={untimed ? text.exitAcknowledgeUntimed : text.exitAcknowledge}
-      confirm={text.planMoreLeave} before={<><p>{text.exitResume}</p><p>{untimed ? text.exitClockUntimed : text.exitClock}</p></>}
+    : dialog === 'leave' ? <LeaveConfirm minutes={policy.minutes} session={session}
       onCancel={() => { setDialog(null); focusMore(); }} onConfirm={() => { setDialog(null); leave(); }} />
     : null;
   const toolPolicy: ToolPolicy = {
@@ -434,7 +477,7 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
   };
   return <>
     {/* No Annotate until plan highlights have their anchor and storage format (#452): no control, menu row or shortcut. */}
-    <ExamFrame model={model} onCommand={onCommand} annotate={false}
+    <ExamFrame model={model} onCommand={onCommand} annotate={false} contentRef={content}
       controls={{
         directionsOpen: panel === 'directions', onDirections: () => toggle('directions'),
         toolOpen: open ? open.id : null, onTool: id => toggle(id),

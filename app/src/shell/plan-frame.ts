@@ -3,7 +3,7 @@
 // sends a command; the sitting (plan-sitting.tsx) draws these and turns the frame's commands into session commands.
 import { planSubject, type SubjectPart, type SubjectView } from '../content/subject';
 import { isAnswered } from '../engine';
-import type { PlanItemState, PlanSession, PlanState } from '../engine/plan-session';
+import type { PlanItemState, PlanOptions, PlanSession, PlanState } from '../engine/plan-session';
 import {
   formatClock, partTitle, partTools, planDirections, questionPosition, type BreakModel, type EarlyEndModel, type FrameView
 } from '../screens/frame';
@@ -131,6 +131,17 @@ export function planEarlyEnd(session: Pick<PlanSession, 'manifest'>, state: Pick
   const body = last ? untimed ? 'planEarlyEndBodyUntimedLast' : 'planEarlyEndBodyTimedLast'
     : untimed ? 'planEarlyEndBodyUntimed' : 'planEarlyEndBodyTimed';
   return { title: t('earlyEndTitle', { section }), body: t(body, { section }), lock: text.earlyEndLock, acknowledgment: t('earlyEndCheckbox', { section }) };
+}
+
+/**
+ * What leaving says about the open section's clock, from the attempt's own options as saved with it (a restored or
+ * imported attempt keeps its policy): a timed clock that keeps running, one that stops while the attempt is left
+ * (`clockOnExit: 'freezes'`), or none when the section is untimed. The session freezes exactly these: a timed section.
+ */
+export function planLeaveWords(minutes: number | null, clockOnExit: PlanOptions['clockOnExit']): { clock: string; acknowledge: string } {
+  if (minutes === null) return { clock: text.exitClockUntimed, acknowledge: text.exitAcknowledgeUntimed };
+  return clockOnExit === 'freezes' ? { clock: text.exitClockFrozen, acknowledge: text.exitAcknowledgeFrozen }
+    : { clock: text.exitClock, acknowledge: text.exitAcknowledge };
 }
 
 /**

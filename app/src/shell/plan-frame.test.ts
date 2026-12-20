@@ -3,7 +3,7 @@ import { finishPart, planFixture } from '../testing/plan-fixture';
 import { t, text } from '../text/catalogue';
 import {
   activePart, nextEnds, planAnswered, planBreak, planDirectionLines, planEarlyEnd, planFrameView, planIntroTime,
-  planNavigatorGrid, planReviewGrid, routed, sectionHeading, sittingSubject,
+  planLeaveWords, planNavigatorGrid, planReviewGrid, routed, sectionHeading, sittingSubject,
 } from './plan-frame';
 
 type Fixture = ReturnType<typeof planFixture>;
@@ -32,6 +32,16 @@ function view(session: Awaited<ReturnType<typeof toLastPart>>) {
 }
 
 describe('the framed plan sitting models (#435)', () => {
+  it('words leaving by the attempt\'s own clock policy: a clock that runs, one that stops while away, or none', () => {
+    const untimed = { clock: text.exitClockUntimed, acknowledge: text.exitAcknowledgeUntimed };
+    expect(planLeaveWords(38, 'runs')).toEqual({ clock: text.exitClock, acknowledge: text.exitAcknowledge });
+    expect(planLeaveWords(38, 'freezes')).toEqual({ clock: text.exitClockFrozen, acknowledge: text.exitAcknowledgeFrozen });
+    expect(planLeaveWords(null, 'runs')).toEqual(untimed);
+    expect(planLeaveWords(null, 'freezes')).toEqual(untimed);
+    // The frozen words make no claim that time is lost while away.
+    expect(text.exitClockFrozen).not.toMatch(/count against|keeps running/);
+  });
+
   it('reads an item not loaded yet as number 0, and a loaded one as authored', async () => {
     const session = planFixture('fx-paper4').start();
     await session.ready;

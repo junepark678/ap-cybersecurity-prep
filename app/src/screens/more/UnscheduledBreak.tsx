@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { Pill } from '../../components';
 import { t, text } from '../../text/catalogue';
@@ -24,10 +25,13 @@ export function UnscheduledBreak({ formatClock }: { formatClock: (seconds: numbe
 
 /**
  * The unscheduled break drawn from its values alone, for any part (#435): the part's full title, its seconds left
- * (null when untimed) and the one control, which returns to the screen the break was taken from. Resume takes focus.
+ * (null when untimed) and Resume, which returns to the screen the break was taken from and takes focus. A plan sitting
+ * adds its own `actions` after Resume (Export and Leave Attempt), and draws its dialog and warnings as `children`, inside
+ * the break's layer, so they show over it.
  */
-export function UnscheduledBreakView({ section, seconds, formatClock, onResume }: {
+export function UnscheduledBreakView({ section, seconds, formatClock, onResume, actions, children }: {
   section: string; seconds: number | null; formatClock: (seconds: number) => string; onResume: () => void;
+  actions?: ComponentChildren; children?: ComponentChildren;
 }) {
   const resume = useRef<HTMLButtonElement>(null);
   useEffect(() => { resume.current?.focus({ preventScroll: true }); }, []);
@@ -46,6 +50,8 @@ export function UnscheduledBreakView({ section, seconds, formatClock, onResume }
         <li>{untimed ? text.breakBulletUntimed : text.breakBulletTime}</li>
       </ul>
       <Pill variant="attention" size="resume" buttonRef={resume} onClick={onResume}>{text.breakResume}</Pill>
+      {actions ? <div class="UnscheduledBreak__actions">{actions}</div> : null}
     </div>
+    {children}
   </div>;
 }

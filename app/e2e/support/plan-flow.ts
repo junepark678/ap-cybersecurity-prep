@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { expect, type Page } from '@playwright/test';
-import { readCompiledPlan } from '../../scripts/plan-catalogue.mjs';
+import { FIXTURE_DISPLAY, readCompiledPlan, readPlanDisplay } from '../../scripts/plan-catalogue.mjs';
 import { appRoot } from './paths';
 
 // The versioned-form flow of #435 as a student meets it: Home lists the form, Choose opens its setup, Begin opens the
@@ -11,10 +11,12 @@ export const planFixtures = join(appRoot, 'e2e', 'fixtures', 'plans');
 
 export interface PlanEntry {
   id: string; title: string; directory: string; hash: string; manifestHash: string; profile: string; sections: number;
+  program_title?: string; edition_title?: string; number?: number;
 }
 
-/** A compiled fixture's plan catalogue entry, as the development build lists it. */
-export const planEntry = (form: string): Promise<PlanEntry> => readCompiledPlan(join(planFixtures, form), `exams/${form}`);
+/** A compiled fixture's plan catalogue entry, as the development build lists it: named by the fixtures' display input. */
+export const planEntry = async (form: string): Promise<PlanEntry> =>
+  readCompiledPlan(join(planFixtures, form), `exams/${form}`, await readPlanDisplay(join(appRoot, FIXTURE_DISPLAY)));
 
 /**
  * Serve a plan catalogue of `entries` alone and their forms' assets from the compiled fixtures. Returns the asset

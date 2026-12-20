@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { AttemptSnapshot, PracticeOptions } from '../../engine';
 import { formTitle } from '../../content/exam-catalogue';
 import { entryFor, readRepoJson } from '../../content/test-support';
-import { text } from '../../text/catalogue';
+import { t, text } from '../../text/catalogue';
 import { FakeClock, FIXTURE_EPOCH, practice } from '../../testing/session-fixtures';
 import { full, harness, mini } from '../../testing/session-support';
 import { formatClock, homeModel, previewAttempt, resolveSelection, type AttemptEntry } from './model';
@@ -191,6 +191,20 @@ describe('program, edition and form as separate choices (#341)', () => {
     expect(a.plan!.attempts).toEqual([{ id: 'a2', label: 'Resume Versioned A (2)' }, { id: 'a1', label: 'Resume Versioned A (1)' }]);
     expect([a, b, c].every(card => card.finished.length === 0)).toBe(true);
     expect(fullEntry.title).toBe(model.exams.find(exam => exam.id === 'fx-full')!.name);
+  });
+
+  it('says a memory-only window keeps a versioned form\'s attempts only while it is open, never on this device (#435)', () => {
+    const plans = [
+      { id: 'plan-a', title: 'Versioned A', program: 'cyber', edition: '1', attempts: [{ id: 'a1', number: 1 }], memoryOnly: true },
+      { id: 'plan-b', title: 'Versioned B', program: 'cyber', edition: '1', attempts: [{ id: 'b1', number: 2 }, { id: 'b2', number: 3 }], memoryOnly: true },
+      { id: 'plan-c', title: 'Versioned C', program: 'cyber', edition: '1', attempts: [], memoryOnly: true },
+    ];
+    const model = homeModel({ exams: [fullEntry], entries: [], packages, now: FIXTURE_EPOCH, plans });
+    const [a, b, c] = model.exams.slice(1);
+    expect([a.statusText, b.statusText, c.statusText]).toEqual([text.planCardMemoryOne, t('planCardMemorySome', { count: 2 }), text.examNotStarted]);
+    for (const card of [a, b]) expect(card.statusText).not.toMatch(/on this device/);
+    const saved = homeModel({ exams: [fullEntry], entries: [], packages, now: FIXTURE_EPOCH, plans: plans.map(plan => ({ ...plan, memoryOnly: false })) });
+    expect(saved.exams.slice(1, 3).map(card => card.statusText)).toEqual([text.planCardOne, t('planCardSome', { count: 2 })]);
   });
 
   it('puts a versioned form of a new program or edition last, named by its program and edition there (#435)', () => {

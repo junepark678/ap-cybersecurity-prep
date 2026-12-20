@@ -32,6 +32,12 @@ import { startTicker } from './ticker';
 import { openablePlans, readPlanCatalogue } from '../content/plan-catalogue';
 import { EXAM_PROFILES } from '../content/generated/profiles';
 import { isPlanFile, usePlanHost, type PlanHost } from './plan-host';
+import { maxPlanFileBytes } from '../storage/plan-attempts';
+
+/** How much of an attempt file over the version 2 limit Home reads to tell a legacy file from any other. */
+const FILE_HEAD_BYTES = 64;
+/** The start of a legacy attempt file as the legacy export writes it, whitespace allowed: its format, then version 1. */
+const LEGACY_FILE_HEAD = /^\uFEFF?\s*\{\s*"format"\s*:\s*"apcy-attempt"\s*,\s*"version"\s*:\s*1\s*[,}]/;
 
 /** The context menu (ADR 0002 section 3): suppressed in a sitting except inside a response box (B3.5, docs/app/editor.md). */
 function useContextMenuPolicy() {
@@ -308,10 +314,13 @@ function Home({ session, plans }: { session: WindowSession; plans?: PlanHost }) 
     return resolveSelection(model.programs, session.homeSelection(), examId);
   });
   const select = (next: HomeSelection) => { session.selectHome(next); setSelection(next); };
-  // Back from a plan setup or sitting: list the form's program and edition and focus its Choose or Resume.
+  // Back from a plan setup or sitting: list the form's program and edition and focus its Choose or Resume. The request
+  // is taken once, so a later return to Home from anything else (a legacy setup, say) is not sent to the plan again.
   const planFocus = plans?.focus;
   useEffect(() => {
-    if (!planFocus || planFocus.kind === 'heading') return;
+    if (!planFocus) return;
+    plans!.focusTaken();
+    if (planFocus.kind === 'heading') return;
     const card = model.exams.find(exam => planFocus.kind === 'plan' ? exam.plan?.attempts.some(row => row.id === planFocus.id) : exam.id === planFocus.id);
     if (card) select({ program: card.program, edition: card.edition });
     setFocus(planFocus);
@@ -327,15 +336,29 @@ function Home({ session, plans }: { session: WindowSession; plans?: PlanHost }) 
     return row && attempt && { examId: attempt.examId, examHash: attempt.examHash, record: row.identity };
   };
 
+  // One form opens at a time: while a legacy form's questions load, every other launch on Home waits (see `busy`
+  // below), and a plan launch supersedes a load still outstanding, whose setup then never opens.
+  const launch = useRef(0);
   function choose(examId: string) {
     const exam = session.entry(examId);
     if (!exam) return;
     setNotice(null);
     setLoadingExam(examId);
+    const ticket = ++launch.current;
     session.ensureQuestions(exam).then(
-      () => { setLoadingExam(null); session.engine.dispatch({ type: 'openSetup', examId }); },
-      () => setLoadingExam(null));
+      () => {
+        if (ticket !== launch.current) return;
+        setLoadingExam(null);
+        session.engine.dispatch({ type: 'openSetup', examId });
+      },
+      () => { if (ticket === launch.current) setLoadingExam(null); });
   }
+  /** A plan launch: any legacy load still outstanding is superseded first. */
+  const superseding = <A extends unknown[]>(open: ((...args: A) => void) | undefined) => open && ((...args: A) => {
+    launch.current++;
+    setLoadingExam(null);
+    open(...args);
+  });
   function resume(id: string) {
     setNotice(null);
     const expected = identity(id);
@@ -369,20 +392,31 @@ function Home({ session, plans }: { session: WindowSession; plans?: PlanHost }) 
     setFocus(status === 'saved' && pending && session.saves.ownsSavedRecord(returnRecord.id)
       ? { kind: 'attempt', id: returnRecord.id } : { kind: 'heading' });
   }
+  /**
+   * A chosen attempt file, read once. A version 2 file is a versioned form's attempt (#340), imported by the plan store
+   * and bounded at 2 MiB, so a file over that size is refused before it is read: only its first bytes are, to tell a
+   * legacy (version 1) file, which has no bound and is imported as before, from any other.
+   */
   async function importFile(file: File): Promise<ImportOutcome> {
+    const unreadable = { kind: 'error' as const, message: text.importUnreadableFile };
+    if (plans && file.size > maxPlanFileBytes) {
+      let head: string;
+      try { head = await file.slice(0, FILE_HEAD_BYTES).text(); } catch { return unreadable; }
+      if (!LEGACY_FILE_HEAD.test(head)) return { kind: 'error', message: text.importTooLarge };
+    }
     let json: string;
-    try { json = await file.text(); } catch { return { kind: 'error', message: text.importUnreadableFile }; }
-    // A version 2 file is a versioned form's attempt (#340): the plan store imports it.
-    if (plans && isPlanFile(json)) return plans.importFile(file);
+    try { json = await file.text(); } catch { return unreadable; }
+    if (plans && file.size <= maxPlanFileBytes && isPlanFile(json)) return plans.importJson(json);
     return session.importAttempt(json);
   }
 
   return <HomeScreen model={model} storageAvailable={session.storageAvailable}
     saveFailed={session.saveStatus() === 'failed'}
     budgetWarning={!!usage && (usage.overBudget || usage.largeAttempts.length > 0)}
-    notice={notice} loadingExam={loadingExam ?? plans?.loading ?? null} examErrors={examErrors} busy={busy || !!plans?.loading} focus={focus}
+    notice={notice} loadingExam={loadingExam ?? plans?.loading ?? null} examErrors={examErrors}
+    busy={busy || !!plans?.loading || loadingExam !== null} focus={focus}
     selection={selection} onSelect={select}
-    onChoose={choose} onResume={resume} onResults={results} onChoosePlan={plans?.choose} onResumePlan={plans?.resume}
+    onChoose={choose} onResume={resume} onResults={results} onChoosePlan={superseding(plans?.choose)} onResumePlan={superseding(plans?.resume)}
     records={byId} onDelete={id => session.deleteAttempt(byId.get(id)!.identity)}
     onImport={importFile} onRetrySave={retrySave} />;
 }

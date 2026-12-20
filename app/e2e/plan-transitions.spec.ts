@@ -16,7 +16,7 @@ const entries: PlanEntry[] = [];
 const PAPER = 'Synthetic Paper Four';
 const BRANCH = 'Synthetic Branching Plan';
 const BC = 'Synthetic Four Part Timing Plan';
-const BC_PROGRAM = 'calculus-bc';
+const BC_PROGRAM = 'Calculus BC';
 
 test.beforeAll(async () => {
   for (const form of forms) entries.push(await planEntry(form));

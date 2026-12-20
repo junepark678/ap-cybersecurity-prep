@@ -9,7 +9,7 @@ import type { HomeFocus, ImportOutcome, PlanFormInput } from '../screens/home';
 import { PlanResults } from '../screens/results';
 import { PlanSetup, type PlanChoices } from '../screens/setup';
 import { downloadAttempt } from '../storage';
-import { createPlanAttempts, newPlanId, readPlanFile, serializePlanAttempt } from '../storage/plan-attempts';
+import { createPlanAttempts, newPlanId, parsePlanFile, serializePlanAttempt } from '../storage/plan-attempts';
 import { text } from '../text/catalogue';
 import { PlanSittingScreen } from './plan-sitting';
 
@@ -53,11 +53,16 @@ export function usePlanHost(entries: readonly PlanCatalogueEntry[]) {
   const refresh = () => setSaved(store.list());
   /** Back to Home, with focus on the control that opened what is closing. */
   const home = (target: HomeFocus) => { refresh(); setView(null); setFocus(target); };
+  /** Home has moved focus where it was asked to: the request is spent, so it cannot move focus again on a later visit. */
+  const focusTaken = () => setFocus(null);
 
-  /** The forms Home lists, each with its saved attempts numbered as the store orders every attempt. */
+  /**
+   * The forms Home lists, each with its saved attempts numbered as the store orders every attempt, and whether the store
+   * keeps them in this window only.
+   */
   const forms: PlanFormInput[] = entries.map(form => ({
     id: form.id, title: form.title, program: form.program, edition: form.edition, program_title: form.program_title,
-    edition_title: form.edition_title, number: form.number, sections: form.sections,
+    edition_title: form.edition_title, number: form.number, sections: form.sections, memoryOnly: store.memoryOnly,
     attempts: saved.flatMap((attempt, index) => attempt.examId === form.id && attempt.examHash === form.hash ? [{ id: attempt.id, number: index + 1 }] : []),
   }));
 
@@ -124,10 +129,13 @@ export function usePlanHost(entries: readonly PlanCatalogueEntry[]) {
     void opening(formId, async form => sit(form, await loader.open(form), null, attemptId));
   }
 
-  /** A version 2 attempt file: imported for the exact installed form it names, or refused. */
-  async function importFile(file: File): Promise<ImportOutcome> {
+  /**
+   * A version 2 attempt file's text, which Home read once after checking the file's size against the 2 MiB limit:
+   * imported for the exact installed form it names, or refused.
+   */
+  async function importJson(json: string): Promise<ImportOutcome> {
     try {
-      const snapshot = await readPlanFile(file);
+      const snapshot = parsePlanFile(json);
       const form = entries.find(item => item.id === snapshot.examId && item.hash === snapshot.examHash);
       if (!form) throw new Error('This exact form is unavailable');
       await store.import(await loader.open(form), snapshot);
@@ -143,9 +151,10 @@ export function usePlanHost(entries: readonly PlanCatalogueEntry[]) {
       onBack={() => home({ kind: 'choose', id: view.entry.id })} onBegin={begin} />
     : view?.kind === 'sitting'
       ? <PlanSittingScreen key={view.session.id} session={view.session} title={view.entry.title} notice={view.notice} onExport={view.onExport}
+        memoryOnly={store.memoryOnly}
         results={results => <PlanResults {...results} />} onLeave={() => home({ kind: 'plan', id: view.session.id })} />
       : null;
-  return { forms, screen, loading, errors, focus, choose, resume, importFile, memoryOnly: store.memoryOnly };
+  return { forms, screen, loading, errors, focus, focusTaken, choose, resume, importJson, memoryOnly: store.memoryOnly };
 }
 
 export type PlanHost = ReturnType<typeof usePlanHost>;

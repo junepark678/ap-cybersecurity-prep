@@ -2,7 +2,11 @@ import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import developmentProfiles from '../src/content/generated/profiles.development.json';
-import { catalogueScript, FIXTURE_PLANS, planCatalogue, readCompiledPlan, scriptJson } from './plan-catalogue.mjs';
+import { readPlanCatalogue } from '../src/content/plan-catalogue';
+import { homeModel } from '../src/screens/home/model';
+import {
+  catalogueScript, FIXTURE_PLANS, planCatalogue, planDisplay, readCompiledPlan, readPlanDisplay, scriptJson,
+} from './plan-catalogue.mjs';
 
 const fixtures = resolve(import.meta.dirname, '../e2e/fixtures/plans');
 const run = (script: string) => {
@@ -27,6 +31,44 @@ describe('the build-generated plan catalogue (#435)', () => {
       expect(entry.manifestHash).toMatch(/^[a-f0-9]{64}$/);
       expect(entry.title.trim()).not.toBe('');
     }
+  });
+
+  it('gives a generated numbered form the program and edition titles of the build\'s display input, which Home shows', async () => {
+    const display = planDisplay({
+      programs: { 'calculus-bc': { title: 'Calculus BC', editions: { 'may-2027': 'May 2027' } } },
+      forms: { 'fx-bc-timed': { number: 1 } },
+    });
+    const generated = await readCompiledPlan(resolve(fixtures, 'fx-bc-timed'), 'exams/fx-bc-timed', display);
+    expect(generated).toMatchObject({ id: 'calculus-bc/may-2027/fx-bc-timed', program_title: 'Calculus BC', edition_title: 'May 2027', number: 1 });
+    // Through the catalogue script, the app's reader and Home's model, as a student meets it.
+    const [entry] = readPlanCatalogue(run(catalogueScript({ schema_version: 1, exams: [] }, [generated])).planCatalogue);
+    const model = homeModel({ exams: [], entries: [], packages: () => undefined, now: 0, plans: [{ ...entry, attempts: [] }] });
+    expect(model.programs.map(program => [program.title, program.editions.map(edition => [edition.title, edition.exams.map(exam => exam.title)])]))
+      .toEqual([['Calculus BC', [['May 2027', ['Practice Exam 1']]]]]);
+  });
+
+  it('names every development fixture\'s program and edition in words, and leaves the fixtures unnumbered', async () => {
+    const display = await readPlanDisplay(resolve(fixtures, 'catalogue.json'));
+    const entries = await Promise.all(FIXTURE_PLANS.map(form => readCompiledPlan(resolve(fixtures, form), `exams/${form}`, display)));
+    for (const entry of entries) {
+      const [program, edition] = entry.id.split('/');
+      expect(entry.program_title, entry.id).toMatch(/^[A-Z][A-Za-z ,]+$/);
+      expect(entry.program_title).not.toBe(program);
+      expect(entry.edition_title, entry.id).toMatch(/^[A-Z][A-Za-z0-9 ]+$/);
+      expect(entry.edition_title).not.toBe(edition);
+      // A fixture is listed by its own plan title: Home's fallback for a form with no number.
+      expect(entry.number, entry.id).toBeUndefined();
+    }
+  });
+
+  it('refuses display input that does not fit, and a number used twice in one program and edition', async () => {
+    for (const bad of [
+      { programs: { cyber: { title: ' ' } } }, { programs: { cyber: { editions: { 1: '' } } } }, { forms: { 'fx-math': { number: 0 } } },
+      { forms: { 'fx-math': { number: 1.5 } } }, { programs: { 'Not Kebab': { title: 'X' } } }, { extra: true }, [],
+    ]) expect(() => planDisplay(bad), JSON.stringify(bad)).toThrow();
+    const display = planDisplay({ forms: { 'fx-paper4': { number: 1 }, 'fx-branch': { number: 1 } } });
+    const entries = await Promise.all(['fx-paper4', 'fx-branch'].map(form => readCompiledPlan(resolve(fixtures, form), `exams/${form}`, display)));
+    expect(() => planCatalogue(entries, { release: false, developmentProfiles })).toThrow(/cyber\/1.*number 1/);
   });
 
   it('lists every plan in a development build and only release-allowlisted profiles in a release (#446)', () => {

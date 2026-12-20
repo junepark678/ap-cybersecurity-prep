@@ -120,6 +120,8 @@ export const text = {
   planCardKind: 'Versioned form',
   planCardSome: '{count} attempts saved on this device',
   planCardOne: '1 attempt saved on this device',
+  planCardMemorySome: '{count} attempts kept in this window only, until it closes',
+  planCardMemoryOne: '1 attempt kept in this window only, until it closes',
   planBreakOver: '{section} is over.',
   planBreakNote: 'At 0:00, or when you select Skip Break, {section} opens.',
   planBreakNoteEnd: 'At 0:00, or when you select Skip Break, the exam goes on.',
@@ -134,6 +136,7 @@ export const text = {
   planLoadingPart: 'Opening this section…',
   planLeftHeading: 'You left this attempt',
   planLeftLead: 'Your work is kept on this device. Resume to go on from where you left off, or go back to Home.',
+  planLeftLeadMemory: 'Your work is kept in this window only and is lost when it closes. Export the attempt to keep a copy, Resume to go on from where you left off, or go back to Home.',
   planHome: 'Back to Home',
   planMoreExport: 'Export Attempt',
   planMoreLeave: 'Leave Attempt',
@@ -390,6 +393,7 @@ export const text = {
   importDone: 'The attempt file was imported.',
   importDoneMemory: 'The attempt file was imported into memory only. It is not saved on this device.',
   importUnreadableFile: 'The chosen file could not be read.',
+  importTooLarge: 'This attempt file is too large to import. The limit is 2 MiB.',
 
   // Setup (S1), our own screen under R11 (DEC-18, DEC-19, B3.1 setup and clocks).
   setupLead: 'Check what this sitting holds, enter a name and choose how to practise.',
@@ -773,6 +777,8 @@ export const text = {
   exitClockUntimed: 'This section is untimed, so no working time is lost while you are away.',
   exitAcknowledge: 'I understand that the clock keeps running after I leave.',
   exitAcknowledgeUntimed: 'I understand that I am leaving this attempt for now.',
+  exitClockFrozen: 'If you leave now, this section’s clock stops until you resume, and the time it has left is kept.',
+  exitAcknowledgeFrozen: 'I understand that the clock stops until I resume this attempt.',
 
   // The exam catalogue (exams/catalog.js): what is shown when it is present but not usable.
   catalogueInvalid: 'The exam catalogue is invalid at {path}: {reason}.',

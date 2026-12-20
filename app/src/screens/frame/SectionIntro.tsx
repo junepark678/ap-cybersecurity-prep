@@ -41,13 +41,15 @@ export interface PartIntroProps {
   /** Start waits, as while the part's prompts are unavailable or a save is outstanding. */
   startDisabled?: boolean;
   onStart: () => void;
+  /** Further page actions after Start, which stays the first: a plan sitting's Export and Leave Attempt (#435). */
+  actions?: ComponentChildren;
 }
 
 /**
  * A plan part's intro (#435): the legacy intro's page for any part of a versioned plan. The title takes focus when it
  * opens, so the change of screen is announced; the part's clock waits in the session until Start sends `begin`.
  */
-export function PartIntro({ title, time, timed, directions, lead, startDisabled = false, onStart }: PartIntroProps) {
+export function PartIntro({ title, time, timed, directions, lead, startDisabled = false, onStart, actions }: PartIntroProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); }, [title]);
   return <main class="SectionIntro SectionIntro--part" aria-labelledby={INTRO_TITLE}>
@@ -59,6 +61,7 @@ export function PartIntro({ title, time, timed, directions, lead, startDisabled 
       {timed && <p class="SectionIntro__note">{text.introClockNote}</p>}
       <div class="SectionIntro__actions">
         <Pill variant="primary" size="nav" disabled={startDisabled} onClick={onStart}>{text.introStart}</Pill>
+        {actions}
       </div>
     </div>
   </main>;
