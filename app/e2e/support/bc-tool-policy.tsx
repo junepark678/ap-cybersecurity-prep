@@ -7,17 +7,6 @@ import { PlanSitting } from '../../src/screens/plan/PlanSitting';
 import { createLocalStorage } from '../../src/storage';
 import { createPlanAttempts } from '../../src/storage/plan-attempts';
 
-export interface BoundaryHarness {
-  session: ReturnType<typeof createPlanSession>;
-  calculator: CalculatorSession;
-  updates: SessionUpdate[];
-  setTime(value: number): void;
-}
-
-declare global {
-  interface Window { bcBoundary?: BoundaryHarness }
-}
-
 // Use the sitting's real tool slot while the calculator panel is developed separately.
 const { planCatalogue } = (self as unknown as { APCY_DATA: { planCatalogue: VersionedCatalogueEntry[] } }).APCY_DATA;
 const entry = planCatalogue.find(({ id }) => id === 'calculus-bc/may-2027/fx-bc-timed')!;

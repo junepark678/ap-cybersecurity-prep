@@ -136,6 +136,50 @@ for (const persistence of ['delayed transaction', 'held Web Lock', 'quota failur
   });
 }
 
+test('a failed early finish leaves graphing available after Retry and Back', async ({ page, appUrl }) => {
+  await openBcToolPolicy(page, appUrl, true);
+  const calculatorPolicy = page.getByLabel('Calculator policy');
+  await expect(page.getByRole('heading', { name: 'Part 1', exact: true })).toBeVisible();
+  await page.evaluate(async () => {
+    const { session } = window.bcBoundary!;
+    await session.dispatch({ type: 'begin' });
+    await session.dispatch({ type: 'review' });
+    await session.dispatch({ type: 'finish', confirmed: true });
+    await session.dispatch({ type: 'begin' });
+  });
+  await expect(calculatorPolicy).toHaveText('graphing / clear');
+  await page.getByRole('button', { name: 'Review', exact: true }).press('Enter');
+  const before = await savedPlans(page);
+
+  await page.evaluate(() => {
+    const quota = Object.assign(window, { quotaFull: true }) as Window & { quotaFull: boolean };
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (quota.quotaFull && key.startsWith('apcy:v2:attempt:')) throw new DOMException('full', 'QuotaExceededError');
+      setItem.call(this, key, value);
+    };
+  });
+  await page.getByRole('button', { name: 'End Part', exact: true }).press('Enter');
+  await page.getByRole('button', { name: 'Confirm End Part' }).press('Enter');
+  await expect(page.getByRole('alert')).toContainText('Could not save this attempt');
+  expect(await savedPlans(page)).toEqual(before);
+
+  await page.evaluate(() => { (window as Window & { quotaFull?: boolean }).quotaFull = false; });
+  await page.getByRole('button', { name: 'Retry' }).press('Enter');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Back', exact: true }).press('Enter');
+  await expect(page.getByRole('heading', { name: 'Question 13' })).toBeVisible();
+  await expect(page.getByRole('timer', { name: 'Time remaining' })).toContainText('38:00');
+  await expect(calculatorPolicy).toHaveText('graphing / clear');
+  expect(await page.evaluate(async () => window.bcBoundary!.session.dispatch({
+    type: 'calculator', value: {
+      v: 1, angle: 'radians', mode: 'graphing', expressions: [{ id: 'row', text: 'x^2', visible: true }],
+      viewport: { x: [-1, 1], y: [-2, 2] }, tables: []
+    }
+  }))).toBe(true);
+  expect((await savedPlans(page))[0].snapshot.state.tools.calculator.expressions).toEqual([{ id: 'row', text: 'x^2', visible: true }]);
+});
+
 test('BC fixture preserves independent attempts', async ({ page, appUrl }) => {
   await open(page, appUrl);
   const launch = page.getByRole('button', { name: 'Start Synthetic Four Part Timing Plan' });

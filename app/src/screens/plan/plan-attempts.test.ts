@@ -3,10 +3,11 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
-import { expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { OpenVersionedExam } from '../../engine/plan';
 import { createPlanSession, type CalculatorState, type PlanOptions } from '../../engine/plan-session';
 import { fitsPlanSnapshot, inspectPlanSnapshot, planIdentity } from '../../engine/plan-snapshot';
+import { minute } from '../../engine/time';
 import { maxTypedResponseLength } from '../../engine/validation';
 import { createPlanAttempts, maxPlanFileBytes, parsePlanFile, readPlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
 import { local } from '../../testing/local-storage';
@@ -504,6 +505,141 @@ it('imports a mid-part BC attempt with its remaining time and graphing state', a
   expect(await reopened.dispatch({ type: 'skipBreak' })).toBe(true);
   expect(reopened.getState()).toMatchObject({ phase: { kind: 'intro', module: 'frq-a' } });
   expect(reopened.getState().tools).toEqual({});
+});
+
+describe('BC calculator access follows the saved attempt', () => {
+  const graphing: CalculatorState = {
+    v: 1, angle: 'radians', mode: 'graphing', expressions: [{ id: 'row', text: 'x^2', visible: true }],
+    viewport: { x: [-1, 1], y: [-2, 2] }, tables: []
+  };
+
+  function attempt() {
+    const exam = fixture('fx-bc-timed');
+    const source = local();
+    let held: ReturnType<typeof deferred<void>> | undefined;
+    const store = createPlanAttempts(snapshotValidation, source, operation => held ? held.promise.then(operation) : operation());
+    let now = 1000;
+    const calculator = { cancel: vi.fn(), reset: vi.fn() };
+    const persistence = store.start(exam, { id: 'first', examId: planIdentity(exam), examHash: exam.manifest.plan_hash, options });
+    const session = createPlanSession({ exam, id: 'first', options, clock: { now: () => now }, persistence, calculator });
+    const working = source.setItem.getMockImplementation()!;
+    return {
+      exam, store, session, calculator,
+      mode: () => session.policy()?.tools.calculator.mode,
+      setTime: (value: number) => { now = value; },
+      fillStorage: () => source.setItem.mockImplementation(() => { throw new DOMException('full', 'QuotaExceededError'); }),
+      freeStorage: () => source.setItem.mockImplementation(working),
+      holdLock: () => { held = deferred<void>(); return () => { const gate = held!; held = undefined; gate.resolve(); }; },
+      async enterMcqB() {
+        await session.ready;
+        await session.dispatch({ type: 'begin' });
+        await session.dispatch({ type: 'review' });
+        await session.dispatch({ type: 'finish', confirmed: true });
+        await session.dispatch({ type: 'begin' });
+        expect(session.getState()).toMatchObject({ active: 'mcq-b', phase: { kind: 'item' } });
+        calculator.cancel.mockClear();
+        calculator.reset.mockClear();
+      }
+    };
+  }
+
+  it('restores graphing when a failed early finish is retried and the student goes back', async () => {
+    const { exam, store, session, calculator, mode, fillStorage, freeStorage, enterMcqB } = attempt();
+    await enterMcqB();
+    expect(await session.dispatch({ type: 'calculator', value: graphing })).toBe(true);
+    expect(await session.dispatch({ type: 'review' })).toBe(true);
+    fillStorage();
+    expect(await session.dispatch({ type: 'finish', confirmed: true })).toBe(false);
+    expect(calculator.cancel).toHaveBeenCalledTimes(1);
+    expect(session.getState()).toMatchObject({ saveFailed: true, slot: 1, active: 'mcq-b', phase: { kind: 'review' } });
+
+    freeStorage();
+    expect(await session.dispatch({ type: 'retry' })).toBe(true);
+    expect(await session.dispatch({ type: 'back' })).toBe(true);
+    expect(session.getState()).toMatchObject({ saveFailed: false, phase: { kind: 'item' } });
+    expect(session.remaining()).toBe(38 * 60);
+    expect(mode()).toBe('graphing');
+    expect(await session.dispatch({ type: 'calculator', value: { ...graphing, expressions: [] } })).toBe(true);
+
+    // The live session agrees with a fresh reload of what it saved.
+    const reloaded = createPlanSession({ exam, id: 'first', options, clock: { now: () => 1000 }, persistence: await store.open(exam, 'first') });
+    expect(reloaded.policy()?.tools.calculator.mode).toBe(mode());
+  });
+
+  it('keeps graphing withdrawn through a quota failure at expiry until the advance is saved', async () => {
+    const { session, calculator, mode, setTime, fillStorage, freeStorage, enterMcqB } = attempt();
+    await enterMcqB();
+    fillStorage();
+    setTime(1000 + 38 * minute);
+    const ticking = session.dispatch({ type: 'tick' });
+    expect(calculator.cancel).toHaveBeenCalledTimes(1);
+    expect(mode()).toBe('off');
+    expect(await ticking).toBe(false);
+    expect(mode()).toBe('off');
+    expect(session.getState()).toMatchObject({ saveFailed: true, active: 'mcq-b', phase: { kind: 'item' } });
+    expect(await session.dispatch({ type: 'calculator', value: graphing })).toBe(false);
+
+    freeStorage();
+    expect(await session.dispatch({ type: 'retry' })).toBe(true);
+    expect(session.getState()).toMatchObject({ saveFailed: false, locked: ['mcq-a', 'mcq-b'], phase: { kind: 'break' } });
+    expect(mode()).toBeUndefined();
+  });
+
+  it('closes graphing while a finish waits for the lock and reopens it if an earlier command wins', async () => {
+    const { session, calculator, mode, enterMcqB, holdLock } = attempt();
+    await enterMcqB();
+    expect(await session.dispatch({ type: 'review' })).toBe(true);
+    const release = holdLock();
+    const pausing = session.dispatch({ type: 'pause' });
+    const finishing = session.dispatch({ type: 'finish', confirmed: true });
+    expect(mode()).toBe('off');
+    expect(calculator.cancel).toHaveBeenCalledTimes(1);
+    release();
+    expect(await pausing).toBe(true);
+    expect(await finishing).toBe(false);
+    expect(session.getState()).toMatchObject({ slot: 1, phase: { kind: 'unscheduledBreak' } });
+    expect(mode()).toBe('graphing');
+  });
+
+  it('closes graphing for a finish that waits for the lock and then saves', async () => {
+    const { session, mode, enterMcqB, holdLock } = attempt();
+    await enterMcqB();
+    expect(await session.dispatch({ type: 'review' })).toBe(true);
+    const release = holdLock();
+    const finishing = session.dispatch({ type: 'finish', confirmed: true });
+    expect(mode()).toBe('off');
+    release();
+    expect(await finishing).toBe(true);
+    expect(session.getState().phase.kind).toBe('break');
+  });
+
+  it('cancels queued work for a pause and a leave whose save fails without withdrawing graphing', async () => {
+    const { session, calculator, mode, fillStorage, freeStorage, enterMcqB } = attempt();
+    await enterMcqB();
+    fillStorage();
+    for (const type of ['pause', 'leave'] as const) {
+      calculator.cancel.mockClear();
+      expect(await session.dispatch({ type })).toBe(false);
+      expect(calculator.cancel).toHaveBeenCalledTimes(1);
+      expect(session.getState()).toMatchObject({ saveFailed: true, left: false, phase: { kind: 'item' } });
+      expect(mode()).toBe('graphing');
+      freeStorage();
+      expect(await session.dispatch({ type: 'retry' })).toBe(true);
+      fillStorage();
+    }
+  });
+
+  it('resets the calculator for the first part before an initial save that fails, then again on Retry', async () => {
+    const { session, calculator, fillStorage, freeStorage } = attempt();
+    fillStorage();
+    expect(await session.ready).toBe(false);
+    expect(calculator.reset).toHaveBeenCalledTimes(1);
+    expect(session.getState()).toMatchObject({ saveFailed: true, phase: { kind: 'loading' } });
+    freeStorage();
+    expect(await session.dispatch({ type: 'retry' })).toBe(true);
+    expect(session.getState()).toMatchObject({ saveFailed: false, phase: { kind: 'intro', module: 'mcq-a' } });
+    expect(calculator.reset).toHaveBeenCalledTimes(2);
+  });
 });
 
 it('keeps the saved intro readable when Start would overflow the Date range', async () => {

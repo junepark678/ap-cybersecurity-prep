@@ -163,8 +163,8 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
   let observedNow = state.now;
   let savedNow = persistence?.initial?.now;
   let dispatchDepth = 0;
-  // Calculator access closes at the boundary even if the attempt cannot be saved yet.
-  let withdrawnCalculatorSlot: number | undefined;
+  // Confirmed finishes whose save has not settled, by slot. Each closes calculator access until it settles.
+  const finishing: number[] = [];
 
   function notify() {
     for (const listener of listeners) listener();
@@ -172,6 +172,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
 
   function publish(next: PlanState) {
     state = freeze(next);
+    syncCalculator();
     if (!dispatchDepth) notify();
   }
 
@@ -204,7 +205,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const access = modulePolicy(module, modules, options, position);
     return {
       ...access,
-      tools: withdrawnCalculatorSlot === state.slot
+      tools: calculatorClosed()
         ? { ...access.tools, calculator: { ...access.tools.calculator, mode: 'off' as const } }
         : access.tools,
       review: access.review?.map(item => ({
@@ -318,22 +319,39 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     return job;
   }
 
-  function withdrawCalculator() {
-    if (withdrawnCalculatorSlot === state.slot) return;
-    withdrawnCalculatorSlot = state.slot;
-    calculatorSession?.cancel();
-    publish({ ...state });
+  const expiredAt = (now: number) => {
+    const { left, phase, deadline } = state;
+    return !left && deadline !== null && now >= deadline &&
+      (phase.kind === 'item' || phase.kind === 'review' || phase.kind === 'unscheduledBreak');
+  };
+
+  /**
+   * Calculator access is derived from the session state, so it matches what reloading the saved attempt
+   * would give. The only difference is a boundary observed but not yet saved: the deadline has passed on
+   * this slot (it stays closed until the advance is saved, so a failed save cannot reopen it) or a
+   * confirmed finish is waiting on its save (it reopens if the finish does not take effect).
+   */
+  const calculatorClosed = () => finishing.includes(state.slot) || expiredAt(observedNow);
+
+  // Queued calculator work is invalidated on each open-to-closed edge, whichever change caused it.
+  let closed = false;
+  function syncCalculator() {
+    const now = calculatorClosed();
+    if (now && !closed) calculatorSession?.cancel();
+    closed = now;
+  }
+
+  // Close access synchronously, ahead of any persistence await.
+  function closeCalculator(boundary: () => void) {
+    const open = !closed;
+    boundary();
+    if (open) publish({ ...state });
   }
 
   function observeCalculatorExpiry(now: number) {
-    const { left, phase, deadline } = state;
-    if (!left && deadline !== null && now >= deadline &&
-        (phase.kind === 'item' || phase.kind === 'review' || phase.kind === 'unscheduledBreak')) {
-      observedNow = now;
-      withdrawCalculator();
-      return true;
-    }
-    return false;
+    if (!expiredAt(now)) return false;
+    closeCalculator(() => { observedNow = now; });
+    return true;
   }
 
   function advance(anchor: number) {
@@ -341,7 +359,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     const next = plan.slots[slot];
     const phase: Phase = next?.type === 'route' ? { kind: 'routePending', source: next.source } : { kind: 'loading' };
     const active = state.active;
-    withdrawCalculator();
+    if (!calculatorClosed()) calculatorSession?.cancel();
     update({ phase, slot, deadline: anchor, active: null, locked: active ? [...state.locked, active] : state.locked });
     return job ? job.then(load) : load();
   }
@@ -375,9 +393,8 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       }
     }
     const finishingSlot = command.type === 'finish' && command.confirmed && !state.left &&
-      !state.error && !state.saveFailed && !job && withdrawnCalculatorSlot !== state.slot && policy()?.finish
-      ? state.slot : undefined;
-    if (finishingSlot !== undefined) withdrawCalculator();
+      !state.error && !state.saveFailed && !job && policy()?.finish ? state.slot : undefined;
+    if (finishingSlot !== undefined) closeCalculator(() => { finishing.push(finishingSlot); });
     // Keep the lock over synchronous state changes only. Asset loads can wait
     // independently, including while a deadline advances to a new slot.
     const clockCommand = command.type === 'tick' || command.type === 'flush';
@@ -410,11 +427,11 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       if (!state.saveFailed) publish({ ...state, saveFailed: true });
       return false;
     } finally {
-      // A command already queued under the lock may have made this finish ineligible.
-      if (finishingSlot !== undefined && state.slot === finishingSlot && !state.saveFailed &&
-          !observeCalculatorExpiry(observedNow)) {
-        withdrawnCalculatorSlot = undefined;
-        publish({ ...state });
+      // The finish saved, or it did not take effect (a queued command won, or the save failed) and the
+      // student is still on this slot: access follows the state again unless the deadline has passed.
+      if (finishingSlot !== undefined) {
+        finishing.splice(finishing.indexOf(finishingSlot), 1);
+        if (state.slot === finishingSlot) publish({ ...state });
       }
     }
   }
