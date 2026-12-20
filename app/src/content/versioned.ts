@@ -1,70 +1,281 @@
-import { validateVersionedPlanShape } from './generated/validators';
 import { EXAM_PROFILES } from './generated/profiles';
-import type { VersionedPlan } from './generated/versioned-plan';
+import {
+  validateVersionedAnswersShape, validateVersionedManifestShape, validateVersionedPlanShape,
+  validateVersionedQuestionsShape, validateVersionedRouteKeysShape
+} from './generated/validators';
+import type { VersionedManifest } from './generated/versioned-manifest';
+import { ENVELOPE_FORMAT, scriptSource, type ExamDataSource } from './loader';
 
 export interface VersionedProblem { code: string; path: string }
 
-/** Defensive runtime checks for v2 plans; Python remains authoritative during compilation. */
-export function checkVersionedPlan(value: unknown): VersionedProblem[] {
-  if (!validateVersionedPlanShape(value)) {
-    const error = validateVersionedPlanShape.errors?.[0];
-    return [{ code: 'schema.invalid', path: error?.instancePath.replace(/\//g, '.') || '$' }];
-  }
-  const plan = value as VersionedPlan;
+type Plan = VersionedManifest['plan'];
+type Profile = VersionedManifest['profile'];
+type Item = Plan['modules'][number]['items'][number];
+type Route = Extract<Plan['slots'][number], { type: 'route' }>;
+type AssetKind = keyof VersionedManifest['asset_hashes'];
+
+function isScorable(item: Item): boolean {
+  return (item.kind === 'choice' || item.kind === 'numeric') && !item.pretest;
+}
+
+function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
   const problems: VersionedProblem[] = [];
-  const profile = EXAM_PROFILES[plan.profile as keyof typeof EXAM_PROFILES];
-  if (!profile) return [{ code: 'profile.unknown', path: 'profile' }];
-  if (plan.form.startsWith('exam-')) problems.push({ code: 'form.reserved', path: 'form' });
-  const itemCount = plan.modules.reduce((count, module) => count + module.items.length, 0);
-  if (itemCount > profile.max_form_items) problems.push({ code: 'profile.form-size', path: 'modules' });
-  for (const module of plan.modules) for (const [index, item] of module.items.entries()) {
-    if (item.kind === 'choice' && item.options?.length !== profile.option_count)
-      problems.push({ code: 'profile.option-count', path: `modules.${module.id}.items[${index}].options` });
-    if (item.subject && !(profile.subjects as readonly string[]).includes(item.subject))
-      problems.push({ code: 'profile.subject', path: `modules.${module.id}.items[${index}].subject` });
-  }
+  const report = (code: string, path: string) => { problems.push({ code, path }); };
   const modules = new Map(plan.modules.map(module => [module.id, module]));
-  if (modules.size !== plan.modules.length) problems.push({ code: 'module.duplicate-id', path: 'modules' });
-  const uses = new Map<string, number>();
-  const itemIds = new Set<string>();
-  const routeAlternatives = new Set<string>();
-  for (const slot of plan.slots) {
+  if (modules.size !== plan.modules.length) report('module.duplicate-id', 'modules');
+  if (/^exam-[0-9]+$/.test(plan.form)) report('form.reserved', 'form');
+  if (plan.modules.reduce((count, module) => count + module.items.length, 0) > profile.max_form_items)
+    report('profile.form-size', 'modules');
+
+  const positions = new Map<string, number>();
+  const alternatives = new Set<string>();
+  for (const [index, slot] of plan.slots.entries()) {
     const ids = slot.type === 'module' ? [slot.module] : slot.type === 'route' ? [slot.lower, slot.upper] : [];
-    for (const id of ids) uses.set(id, (uses.get(id) ?? 0) + 1);
-    if (slot.type === 'route') { routeAlternatives.add(slot.lower); routeAlternatives.add(slot.upper); }
-  }
-  for (const module of plan.modules) {
-    if (uses.get(module.id) !== 1) problems.push({ code: uses.has(module.id) ? 'module.duplicate' : 'module.orphan', path: `modules.${module.id}` });
-    for (const [index, item] of module.items.entries()) {
-      const expectedId = new RegExp(`^${plan.form}-${module.id}-q[0-9]{2,3}$`);
-      if (!expectedId.test(item.id)) problems.push({ code: 'item.id', path: `modules.${module.id}.items[${index}].id` });
-      if (itemIds.has(item.id)) problems.push({ code: 'item.duplicate', path: `modules.${module.id}.items[${index}].id` });
-      itemIds.add(item.id);
+    if (slot.type === 'route') {
+      alternatives.add(slot.lower);
+      alternatives.add(slot.upper);
+    }
+    for (const id of ids) {
+      if (!modules.has(id)) report('module.unknown', `slots[${index}]`);
+      if (positions.has(id)) report('module.duplicate', `modules.${id}`);
+      positions.set(id, index);
     }
   }
+
+  const seenItems = new Set<string>();
+  for (const module of plan.modules) {
+    const path = `modules.${module.id}`;
+    const position = positions.get(module.id);
+    if (position === undefined) report('module.orphan', path);
+    for (const included of module.includes) {
+      const target = positions.get(included);
+      if (!modules.has(included) || alternatives.has(included) || target === undefined || position === undefined || target >= position)
+        report('module.includes', `${path}.includes`);
+    }
+    const { calculator, reference } = module.tools;
+    if (!profile.policies.review.includes(module.review)) report('profile.policy', `${path}.review`);
+    if (!profile.policies.calculator.includes(calculator.mode)) report('profile.policy', `${path}.calculator`);
+    if (!profile.policies.onEnter.includes(calculator.onEnter)) report('profile.policy', `${path}.onEnter`);
+    if (!profile.policies.reference.includes(reference)) report('profile.policy', `${path}.reference`);
+
+    const expectedId = new RegExp(`^${plan.form}-${module.id}-q[0-9]{2,3}$`);
+    for (const item of module.items) {
+      const itemPath = `${path}.items.${item.id}`;
+      if (!expectedId.test(item.id)) report('item.id', itemPath);
+      if (seenItems.has(item.id)) report('item.duplicate', itemPath);
+      if (item.subject !== undefined && !profile.subjects.includes(item.subject))
+        report('profile.subject', itemPath);
+      seenItems.add(item.id);
+    }
+  }
+
   for (const [index, slot] of plan.slots.entries()) {
     if (slot.type !== 'route') continue;
-    const source = modules.get(slot.source);
-    const lower = modules.get(slot.lower);
-    const upper = modules.get(slot.upper);
-    if (!source || !lower || !upper) { problems.push({ code: 'module.unknown', path: `slots[${index}]` }); continue; }
+    const path = `slots[${index}]`;
     const previous = plan.slots[index - 1];
     if (!previous || previous.type !== 'module' || previous.module !== slot.source)
-      problems.push({ code: 'route.adjacency', path: `slots[${index}].source` });
-    const count = source.items.filter(item => item.kind !== 'typed' && item.kind !== 'paper' && !item.pretest).length;
-    if (slot.rule.threshold < 1 || slot.rule.threshold > count) problems.push({ code: 'route.threshold', path: `slots[${index}].rule.threshold` });
-    if (source.items.some(item => item.kind === 'typed' || item.kind === 'paper'))
-      problems.push({ code: 'route.source-kind', path: `modules.${source.id}.items` });
-    if (lower.minutes !== upper.minutes) problems.push({ code: 'route.alternatives', path: `slots[${index}].minutes` });
-    if (lower.items.length !== upper.items.length) problems.push({ code: 'route.alternatives', path: `slots[${index}].items` });
-    if (JSON.stringify(lower.tools) !== JSON.stringify(upper.tools)) problems.push({ code: 'route.alternatives', path: `slots[${index}].tools` });
-  }
-  const fixed = plan.slots.filter(slot => slot.type === 'module').map(slot => slot.module);
-  for (const module of plan.modules) for (const included of module.includes) {
-    const target = fixed.indexOf(included);
-    const current = fixed.indexOf(module.id);
-    if (!modules.has(included) || routeAlternatives.has(included) || target < 0 || current < 0 || target >= current)
-      problems.push({ code: 'module.includes', path: `modules.${module.id}.includes` });
+      report('route.adjacency', `${path}.source`);
+    const source = modules.get(slot.source);
+    if (!source) report('module.unknown', `${path}.source`);
+    else {
+      if (source.items.some(item => item.kind === 'typed' || item.kind === 'paper'))
+        report('route.source-kind', `modules.${source.id}.items`);
+      if (slot.rule.threshold < 1 || slot.rule.threshold > source.items.filter(isScorable).length)
+        report('route.threshold', `${path}.rule.threshold`);
+    }
+    const lower = modules.get(slot.lower);
+    const upper = modules.get(slot.upper);
+    if (lower && upper && (
+      lower.minutes !== upper.minutes || lower.items.length !== upper.items.length ||
+      lower.tools.calculator.mode !== upper.tools.calculator.mode ||
+      lower.tools.calculator.onEnter !== upper.tools.calculator.onEnter ||
+      lower.tools.reference !== upper.tools.reference
+    )) report('route.alternatives', path);
   }
   return problems;
+}
+
+/** Validate an authoring plan with the same semantic rules used for compiled metadata. */
+export function checkVersionedPlan(value: unknown): VersionedProblem[] {
+  if (!validateVersionedPlanShape(value)) {
+    return (validateVersionedPlanShape.errors ?? []).map(error => ({
+      code: 'schema.invalid',
+      path: error.instancePath.replace(/\/(\d+)/g, '[$1]').replace(/\//g, '.') || '$'
+    }));
+  }
+  const profile = knownProfile(value.profile);
+  if (!profile) return [{ code: 'profile.invalid', path: 'profile' }];
+  const problems = checkPlanSemantics(value, profile);
+  for (const module of value.modules) for (const item of module.items) {
+    if (item.kind === 'choice' && item.options?.length !== profile.option_count)
+      problems.push({ code: 'profile.option-count', path: `modules.${module.id}.items.${item.id}` });
+  }
+  return problems;
+}
+
+function knownProfile(id: string): Profile | undefined {
+  if (Object.prototype.hasOwnProperty.call(EXAM_PROFILES, id)) return EXAM_PROFILES[id];
+}
+
+// Contract objects have ASCII member names, including the schema-checked module and item IDs.
+// Serialize members directly so ECMAScript's ordering of integer-like names cannot affect the hash.
+function canonical(value: unknown): string {
+  if (typeof value === 'string') return JSON.stringify(value.normalize('NFC'));
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value !== null && typeof value === 'object') {
+    const normalized = new Map(Object.entries(value).map(([key, item]) => [key.normalize('NFC'), item]));
+    return `{${[...normalized.keys()].sort().map(key => `${JSON.stringify(key)}:${canonical(normalized.get(key))}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+async function digest(value: unknown): Promise<string> {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical(value)));
+  return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function sameMembers(record: object, expected: Iterable<string>): boolean {
+  const names = new Set(expected);
+  const keys = Object.keys(record);
+  return keys.length === names.size && keys.every(key => names.has(key));
+}
+
+function validKey(item: Item, key: string, optionCount: number): boolean {
+  return item.kind === 'choice'
+    ? key.length === 1 && key >= 'A' && key.charCodeAt(0) < 65 + optionCount
+    : /[^ \t\n\r\f\v]/.test(key);
+}
+
+export class VersionedDataError extends Error {
+  constructor(readonly code: string, readonly path: string) {
+    super(`${code}: ${path}`);
+    this.name = 'VersionedDataError';
+  }
+}
+
+export interface VersionedCatalogueEntry {
+  /** Catalogue identity in program/edition/form order. */
+  id: string;
+  /** Directory containing plan.js and the three asset directories. */
+  directory: string;
+  /** Semantic hash of the complete package, including assets that may never be requested. */
+  hash: string;
+  /** Pins the metadata and per-file digests for lazy verification. */
+  manifestHash: string;
+}
+
+/** Open metadata first, then load a single module asset at the engine's request. */
+export function createVersionedDataLoader(source: ExamDataSource = scriptSource()) {
+  const lanes = new Map<string, Promise<unknown>>();
+
+  function read(entry: VersionedCatalogueEntry, kind: 'plan' | AssetKind, mid?: string): Promise<unknown> {
+    const file = mid === undefined ? kind : `${kind}/${mid}`;
+    const key = `${entry.id}/${file}`;
+    const path = `${entry.directory}/${file}.js`;
+    const load = (lanes.get(key) ?? Promise.resolve()).then(async () => {
+      try {
+        const raw = await source.load(path, key);
+        if (raw === null || typeof raw !== 'object' || Array.isArray(raw))
+          throw new VersionedDataError('envelope.shape', file);
+        const envelope = raw as Record<string, unknown>;
+        if (envelope.format !== ENVELOPE_FORMAT || envelope.schema_version !== 2 ||
+            envelope.exam_id !== entry.id || envelope.kind !== kind)
+          throw new VersionedDataError('envelope.mismatch', file);
+        if (envelope.exam_hash !== entry.hash) throw new VersionedDataError('hash.mismatch', file);
+        return envelope.payload;
+      } finally {
+        source.forget(key);
+      }
+    });
+    const tail = load.then(() => undefined, () => undefined);
+    lanes.set(key, tail);
+    void tail.then(() => { if (lanes.get(key) === tail) lanes.delete(key); });
+    return load;
+  }
+
+  return {
+    async open(request: VersionedCatalogueEntry) {
+      const entry = { ...request };
+      const manifest = await read(entry, 'plan');
+      if (!validateVersionedManifestShape(manifest)) throw new VersionedDataError('schema.invalid', 'plan');
+      const { manifest_hash, ...manifestBody } = manifest;
+      const { plan, profile, plan_hash, asset_hashes } = manifestBody;
+      if (plan_hash !== entry.hash || manifest_hash !== entry.manifestHash || await digest(manifestBody) !== manifest_hash)
+        throw new VersionedDataError('hash.mismatch', 'plan');
+      if (`${plan.program}/${plan.edition}/${plan.form}` !== entry.id)
+        throw new VersionedDataError('identity.mismatch', 'plan');
+      const expectedProfile = knownProfile(plan.profile);
+      if (!expectedProfile || canonical(profile) !== canonical(expectedProfile))
+        throw new VersionedDataError('profile.invalid', 'profile');
+      const [problem] = checkPlanSemantics(plan, profile);
+      if (problem) throw new VersionedDataError(problem.code, problem.path);
+      const modules = new Map(plan.modules.map(module => [module.id, module]));
+      const routes = new Map(plan.slots.filter((slot): slot is Route => slot.type === 'route').map(route => [route.source, route]));
+      if (!sameMembers(asset_hashes.questions, modules.keys()) || !sameMembers(asset_hashes.answers, modules.keys()) ||
+          !sameMembers(asset_hashes['route-keys'], routes.keys()))
+        throw new VersionedDataError('asset.inventory', 'plan');
+
+      function moduleFor(mid: string) {
+        const module = modules.get(mid);
+        if (!module) throw new VersionedDataError('module.unknown', mid);
+        return module;
+      }
+
+      async function verifyAsset(kind: AssetKind, mid: string, value: unknown) {
+        if (await digest(value) !== asset_hashes[kind][mid])
+          throw new VersionedDataError('asset.hash', `${kind}/${mid}`);
+      }
+
+      return {
+        manifest: structuredClone(manifest),
+        async questions(mid: string) {
+          const module = moduleFor(mid);
+          const value = await read(entry, 'questions', mid);
+          if (!validateVersionedQuestionsShape(value)) throw new VersionedDataError('schema.invalid', `questions/${mid}`);
+          const summaries = value.items.map(({ id, kind, pretest, subject }) => ({
+            id, kind, ...(pretest === undefined ? {} : { pretest }), ...(subject === undefined ? {} : { subject })
+          }));
+          if (canonical(summaries) !== canonical(module.items) ||
+              value.items.some(item => item.kind === 'choice' && item.options?.length !== profile.option_count))
+            throw new VersionedDataError('questions.mismatch', mid);
+          await verifyAsset('questions', mid, value);
+          return value;
+        },
+        async answers(mid: string) {
+          const module = moduleFor(mid);
+          const value = await read(entry, 'answers', mid);
+          if (!validateVersionedAnswersShape(value)) throw new VersionedDataError('schema.invalid', `answers/${mid}`);
+          const items = new Map(module.items.map(item => [item.id, item]));
+          if (Object.keys(value.items).some(id => !items.has(id))) throw new VersionedDataError('keys.mismatch', mid);
+          for (const item of module.items) {
+            const key = value.items[item.id]?.key;
+            if (isScorable(item) ? key === undefined || !validKey(item, key, profile.option_count) : key !== undefined)
+              throw new VersionedDataError('keys.mismatch', item.id);
+          }
+          const route = routes.get(mid);
+          if (route) {
+            const keys = Object.fromEntries(Object.entries(value.items).filter(([, answer]) => answer.key !== undefined)
+              .map(([id, answer]) => [id, answer.key]));
+            if (await digest({ rule: route.rule, keys }) !== asset_hashes['route-keys'][mid])
+              throw new VersionedDataError('route.keys-mismatch', mid);
+          }
+          await verifyAsset('answers', mid, value);
+          return value;
+        },
+        async routeKeys(mid: string) {
+          const route = routes.get(mid);
+          if (!route) throw new VersionedDataError('route.unknown', mid);
+          const value = await read(entry, 'route-keys', mid);
+          if (!validateVersionedRouteKeysShape(value)) throw new VersionedDataError('schema.invalid', `route-keys/${mid}`);
+          const scored = moduleFor(mid).items.filter(isScorable);
+          if (canonical(route.rule) !== canonical(value.rule) ||
+              !sameMembers(value.keys, scored.map(item => item.id)) ||
+              scored.some(item => !validKey(item, value.keys[item.id], profile.option_count)))
+            throw new VersionedDataError('route.keys-mismatch', mid);
+          await verifyAsset('route-keys', mid, value);
+          return value;
+        }
+      };
+    }
+  };
 }

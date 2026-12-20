@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import shutil
@@ -11,313 +10,346 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from jsonschema import Draft202012Validator, RefResolver
+from apcy.package import sha256_hex
+from apcy.schemas import validator
+from apcy.yamlio import LoadError, load_json
 
 ROOT = Path(__file__).resolve().parents[2]
+ASSET_KINDS = ("questions", "answers", "route-keys")
+SCRIPT_PREFIX = "(function(r){r["
+SCRIPT_SUFFIX = ");})(self.APCY_DATA=self.APCY_DATA||{});\n"
+SUMMARY_FIELDS = ("id", "kind", "pretest", "subject")
+
+Diagnostic = tuple[str, str, str]
 
 
-def _canonical(value: Any) -> bytes:
-    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
-
-
-def _validator() -> Draft202012Validator:
-    schema_dir = ROOT / "schemas"
-    schemas = {}
-    for path in schema_dir.glob("*.schema.json"):
-        schema = json.loads(path.read_text(encoding="utf-8"))
-        schemas[schema["$id"]] = schema
-    schema = schemas["https://apcy.invalid/schemas/versioned-plan.schema.json"]
-    resolver = RefResolver.from_schema(schema, store=schemas)
-    return Draft202012Validator(schema, resolver=resolver)
-
-
-def validate_plan(plan: Any) -> list[tuple[str, str, str]]:
-    """Return stable (code, path, message) diagnostics; an empty list means valid."""
-    errors: list[tuple[str, str, str]] = []
-    if not isinstance(plan, dict):
-        return [("schema.type", "$", "expected object")]
-    for error in sorted(
-        _validator().iter_errors(plan), key=lambda e: (list(e.absolute_path), e.message)
-    ):
-        path = "$" + "".join(
-            f".{part}" if isinstance(part, str) else f"[{part}]" for part in error.absolute_path
+def _shape(name: str, value: Any) -> list[Diagnostic]:
+    return sorted(
+        (
+            "schema.invalid",
+            "$"
+            + "".join(
+                f".{part}" if isinstance(part, str) else f"[{part}]" for part in error.absolute_path
+            ),
+            error.message,
         )
-        errors.append(("schema.invalid", path, error.message))
-    for index, slot in enumerate(plan.get("slots", [])):
-        if (
-            isinstance(slot, dict)
-            and slot.get("type") == "route"
-            and isinstance(slot.get("rule"), dict)
-            and isinstance(slot["rule"].get("threshold"), int)
-            and slot["rule"]["threshold"] < 1
-        ):
-            errors.append(
-                (
-                    "route.threshold",
-                    f"slots[{index}].rule.threshold",
-                    "threshold must be positive",
-                )
-            )
+        for error in validator(name).iter_errors(value)
+    )
+
+
+def _profile(plan: dict) -> dict:
+    path = (ROOT / "profiles" / plan["profile"]).with_suffix(".json")
+    if not path.is_file():
+        raise ValueError(f"unknown profile {plan['profile']}")
+    profile = load_json(path)
+    _require_valid(_shape("versioned-profile", profile))
+    profile = _integer_values(profile)
+    if profile["id"] != plan["profile"]:
+        raise ValueError(f"profile ID disagrees with {plan['profile']}")
+    return profile
+
+
+def _scorable(item: dict) -> bool:
+    return item["kind"] in {"choice", "numeric"} and not item.get("pretest", False)
+
+
+def validate_plan(plan: Any) -> list[Diagnostic]:
+    """Return stable (code, path, message) diagnostics; an empty list means valid."""
+    errors = _shape("versioned-plan", plan)
     if errors:
         return errors
+    try:
+        profile = _profile(plan)
+    except (ValueError, LoadError) as error:
+        return [("profile.invalid", "profile", str(error))]
+    return _validate_semantics(plan, profile)
+
+
+def _validate_semantics(plan: dict, profile: dict) -> list[Diagnostic]:
+    errors = []
+
+    def report(code: str, path: str, message: str) -> None:
+        errors.append((code, path, message))
 
     modules = {module["id"]: module for module in plan["modules"]}
     if len(modules) != len(plan["modules"]):
-        errors.append(("module.duplicate-id", "modules", "module ids must be unique"))
-    if plan["form"].startswith("exam-"):
-        errors.append(("form.reserved", "form", "exam-N ids are reserved for legacy packages"))
-    profile_path = ROOT / "profiles" / Path(*plan["profile"].split("/")).with_suffix(".json")
-    if not profile_path.is_file():
-        errors.append(("profile.unknown", "profile", f"unknown profile {plan['profile']}"))
-        profile = {"option_count": 4, "max_form_items": 200}
-    else:
-        profile = json.loads(profile_path.read_text(encoding="utf-8"))
-    form_size = sum(len(module["items"]) for module in plan["modules"])
-    if form_size > profile["max_form_items"]:
-        errors.append(("profile.form-size", "modules", "form exceeds profile item limit"))
-    for module in plan["modules"]:
-        for index, item in enumerate(module["items"]):
-            if item["kind"] == "choice" and len(item.get("options", [])) != profile["option_count"]:
-                errors.append(
-                    (
-                        "profile.option-count",
-                        f"modules.{module['id']}.items[{index}].options",
-                        "option count differs from profile",
-                    )
-                )
-            if item.get("subject") is not None and item["subject"] not in profile["subjects"]:
-                errors.append(
-                    (
-                        "profile.subject",
-                        f"modules.{module['id']}.items[{index}].subject",
-                        "subject is not defined by the selected profile",
-                    )
-                )
-    uses: dict[str, int] = {}
-    seen_items: set[str] = set()
-    for module in plan["modules"]:
-        mid = module["id"]
-        for item in module["items"]:
-            if not re.fullmatch(
-                rf"{re.escape(plan['form'])}-{re.escape(module['id'])}-q[0-9]{{2,3}}", item["id"]
-            ):
-                errors.append(
-                    (
-                        "item.id",
-                        f"modules.{module['id']}.items.{item['id']}",
-                        "item id must be <form>-<module>-qNN",
-                    )
-                )
-            if item["id"] in seen_items:
-                errors.append(
-                    (
-                        "item.duplicate",
-                        f"modules.{mid}.items.{item['id']}",
-                        "item used more than once",
-                    )
-                )
-            seen_items.add(item["id"])
-    module_order = [slot["module"] for slot in plan["slots"] if slot["type"] == "module"]
-    route_alts = {
-        name
-        for slot in plan["slots"]
-        if slot["type"] == "route"
-        for name in (slot["lower"], slot["upper"])
-    }
-    for slot in plan["slots"]:
-        names = (
-            [slot["module"]]
-            if slot["type"] == "module"
-            else ([slot["lower"], slot["upper"]] if slot["type"] == "route" else [])
-        )
+        report("module.duplicate-id", "modules", "module IDs must be unique")
+    if re.fullmatch(r"exam-[0-9]+", plan["form"]):
+        report("form.reserved", "form", "exam-N IDs are reserved for legacy packages")
+    if sum(len(module["items"]) for module in plan["modules"]) > profile["max_form_items"]:
+        report("profile.form-size", "modules", "form exceeds profile item limit")
+
+    positions: dict[str, int] = {}
+    alternatives = set()
+    for index, slot in enumerate(plan["slots"]):
+        names = []
+        if slot["type"] == "module":
+            names = [slot["module"]]
+        elif slot["type"] == "route":
+            names = [slot["lower"], slot["upper"]]
+            alternatives.update(names)
         for name in names:
-            uses[name] = uses.get(name, 0) + 1
             if name not in modules:
-                errors.append(("module.unknown", "slots", f"unknown module {name}"))
-    for mid in modules:
-        if uses.get(mid, 0) != 1:
-            code = "module.orphan" if uses.get(mid, 0) == 0 else "module.duplicate"
-            errors.append((code, f"modules.{mid}", "module must be used exactly once"))
-    for slot_index, slot in enumerate(plan["slots"]):
-        if slot["type"] != "route":
-            continue
-        if slot["source"] not in modules:
-            errors.append(
-                ("module.unknown", f"slots[{slot_index}].source", "unknown route source module")
-            )
-            continue
-        if slot_index == 0 or plan["slots"][slot_index - 1] != {
-            "type": "module",
-            "module": slot["source"],
-        }:
-            errors.append(
-                (
-                    "route.adjacency",
-                    f"slots[{slot_index}].source",
-                    "route must immediately follow its source module",
-                )
-            )
-        for branch in (slot["lower"], slot["upper"]):
-            module = modules.get(branch)
-            if module is None:
-                continue
-            scoreable = sum(
-                item["kind"] not in {"typed", "paper"} and not item.get("pretest", False)
-                for item in modules[slot["source"]]["items"]
-            )
-            if slot["rule"]["threshold"] > scoreable:
-                errors.append(
-                    (
-                        "route.threshold",
-                        f"slots[{slot_index}].rule.threshold",
-                        "threshold exceeds source scorable count",
-                    )
-                )
-            if (
-                module["minutes"] != modules[slot["lower"]]["minutes"]
-                or module["minutes"] != modules[slot["upper"]]["minutes"]
-            ):
-                errors.append(
-                    ("route.alternatives", f"slots[{slot_index}]", "alternatives differ in minutes")
-                )
-            if len(module["items"]) != len(modules[slot["lower"]]["items"]) or len(
-                module["items"]
-            ) != len(modules[slot["upper"]]["items"]):
-                errors.append(
-                    (
-                        "route.alternatives",
-                        f"slots[{slot_index}]",
-                        "alternatives differ in item count",
-                    )
-                )
-            if (
-                module["tools"] != modules[slot["lower"]]["tools"]
-                or module["tools"] != modules[slot["upper"]]["tools"]
-            ):
-                errors.append(
-                    ("route.alternatives", f"slots[{slot_index}]", "alternatives differ in tools")
-                )
-        source = modules.get(slot["source"])
-        if source and any(item["kind"] in {"typed", "paper"} for item in source["items"]):
-            errors.append(
-                (
-                    "route.source-kind",
-                    f"modules.{slot['source']}.items",
-                    "route source cannot contain typed or paper items",
-                )
-            )
-        if slot["rule"]["threshold"] < 1:
-            errors.append(
-                (
-                    "route.threshold",
-                    f"slots[{slot_index}].rule.threshold",
-                    "threshold must be positive",
-                )
-            )
+                report("module.unknown", f"slots[{index}]", f"unknown module {name}")
+            if name in positions:
+                report("module.duplicate", f"modules.{name}", "module must be used exactly once")
+            positions[name] = index
+
+    seen_items = set()
     for mid, module in modules.items():
-        position = module_order.index(mid) if mid in module_order else len(module_order)
+        path = f"modules.{mid}"
+        if mid not in positions:
+            report("module.orphan", path, "module must be used exactly once")
         for included in module["includes"]:
             if (
                 included not in modules
-                or included in route_alts
-                or included not in module_order
-                or module_order.index(included) >= position
+                or included in alternatives
+                or positions.get(included, len(plan["slots"])) >= positions.get(mid, -1)
             ):
-                errors.append(
-                    (
-                        "module.includes",
-                        f"modules.{mid}.includes",
-                        f"includes must name an earlier fixed module: {included}",
-                    )
+                report(
+                    "module.includes",
+                    f"{path}.includes",
+                    f"includes must name an earlier fixed module: {included}",
+                )
+        tools = module["tools"]
+        policies = {
+            "review": module["review"],
+            "calculator": tools["calculator"]["mode"],
+            "onEnter": tools["calculator"]["onEnter"],
+            "reference": tools["reference"],
+        }
+        for field, value in policies.items():
+            if value not in profile["policies"][field]:
+                report(
+                    "profile.policy", f"{path}.{field}", "policy is not permitted by the profile"
+                )
+        for item in module["items"]:
+            iid = item["id"]
+            item_path = f"{path}.items.{iid}"
+            if not re.fullmatch(rf"{plan['form']}-{mid}-q[0-9]{{2,3}}", iid):
+                report("item.id", item_path, "item ID must be <form>-<module>-qNN")
+            if iid in seen_items:
+                report("item.duplicate", item_path, "item used more than once")
+            seen_items.add(iid)
+            if item["kind"] == "choice" and len(item.get("options", [])) != profile["option_count"]:
+                report("profile.option-count", item_path, "option count differs from profile")
+            if "subject" in item and item["subject"] not in profile["subjects"]:
+                report("profile.subject", item_path, "subject is not defined by the profile")
+
+    for index, slot in enumerate(plan["slots"]):
+        if slot["type"] != "route":
+            continue
+        path = f"slots[{index}]"
+        source = modules.get(slot["source"])
+        if source is None:
+            report("module.unknown", f"{path}.source", "unknown route source module")
+        if index == 0 or plan["slots"][index - 1] != {"type": "module", "module": slot["source"]}:
+            report(
+                "route.adjacency",
+                f"{path}.source",
+                "route must immediately follow its source module",
+            )
+        if source is not None:
+            if any(item["kind"] in {"typed", "paper"} for item in source["items"]):
+                report(
+                    "route.source-kind",
+                    f"modules.{source['id']}.items",
+                    "route source cannot contain typed or paper items",
+                )
+            if not 1 <= slot["rule"]["threshold"] <= sum(map(_scorable, source["items"])):
+                report(
+                    "route.threshold",
+                    f"{path}.rule.threshold",
+                    "threshold exceeds source scorable count or is below one",
+                )
+        lower, upper = modules.get(slot["lower"]), modules.get(slot["upper"])
+        if lower is not None and upper is not None:
+            if (lower["minutes"], len(lower["items"]), lower["tools"]) != (
+                upper["minutes"],
+                len(upper["items"]),
+                upper["tools"],
+            ):
+                report(
+                    "route.alternatives",
+                    path,
+                    "alternatives must match in minutes, item count and tools",
                 )
     return sorted(set(errors))
 
 
-def compile_plan(source: Path, output: Path) -> str:
-    plan = json.loads((source / "plan.json").read_text(encoding="utf-8"))
-    errors = validate_plan(plan)
+def _require_valid(errors: list[Diagnostic]) -> None:
     if errors:
         raise ValueError("\n".join(f"{code} {path}: {message}" for code, path, message in errors))
-    module_ids = {module["id"] for module in plan["modules"]}
-    keys: dict[str, Any] = {}
-    for mid in module_ids:
-        path = source / "keys" / f"{mid}.json"
-        if path.exists():
-            keys[mid] = json.loads(path.read_text(encoding="utf-8"))
-        module = next(m for m in plan["modules"] if m["id"] == mid)
-        scorable = [
-            item
-            for item in module["items"]
-            if item["kind"] in {"choice", "numeric"} and not item.get("pretest", False)
-        ]
-        answer_map = keys.get(mid, {})
-        if not isinstance(answer_map, dict):
-            raise ValueError(f"keys.mismatch keys.{mid}: expected an item-to-answer object")
-        if scorable:
-            expected = {item["id"] for item in scorable}
-            if set(answer_map) != expected:
-                raise ValueError(
-                    f"keys.mismatch keys.{mid}: keys must match scorable items exactly"
-                )
-            for item in scorable:
-                answer = answer_map[item["id"]]
-                valid = (
-                    isinstance(answer, str) and answer in {"A", "B", "C", "D"}
-                    if item["kind"] == "choice"
-                    else isinstance(answer, str) and bool(answer.strip())
-                )
-                if not valid:
-                    raise ValueError(
-                        f"keys.mismatch keys.{mid}.{item['id']}: answer is invalid for item kind"
-                    )
-        elif answer_map:
-            raise ValueError(f"keys.mismatch keys.{mid}: non-scorable module has answer keys")
-    profile_path = ROOT / "profiles" / Path(*plan["profile"].split("/")).with_suffix(".json")
-    profile = json.loads(profile_path.read_text(encoding="utf-8"))
-    semantic = {"plan": plan, "profile": profile, "keys": keys}
-    digest = hashlib.sha256(_canonical(semantic)).hexdigest()
-    package = {"plan": plan, "profile": profile, "plan_hash": digest}
-    output.parent.mkdir(parents=True, exist_ok=True)
-    staging = Path(tempfile.mkdtemp(prefix=".apcy-plan-", dir=output.parent))
+
+
+def _integer_values(value: Any) -> Any:
+    if isinstance(value, float):
+        return int(value)
+    if isinstance(value, list):
+        return [_integer_values(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _integer_values(item) for key, item in value.items()}
+    return value
+
+
+def _module_answers(source: Path, module: dict, profile: dict) -> dict:
+    mid = module["id"]
+    path = source / "keys" / f"{mid}.json"
+    answers = load_json(path) if path.exists() else {}
     try:
-        (staging / "plan.json").write_bytes(
-            json.dumps(package, sort_keys=True, indent=2, ensure_ascii=False).encode() + b"\n"
-        )
-        for module in plan["modules"]:
-            mid = module["id"]
-            payload = {k: v for k, v in module.items() if k != "items"}
-            payload["items"] = [
-                {k: v for k, v in item.items() if k not in {"key", "rationale"}}
-                for item in module["items"]
-            ]
-            (staging / "questions").mkdir(exist_ok=True)
-            (staging / "questions" / f"{mid}.json").write_bytes(
-                json.dumps(payload, sort_keys=True, indent=2, ensure_ascii=False).encode() + b"\n"
-            )
-            if mid in keys:
-                (staging / "answers").mkdir(exist_ok=True)
-                answer_payload = {"keys": keys[mid]}
-                (staging / "answers" / f"{mid}.json").write_bytes(
-                    json.dumps(
-                        answer_payload, sort_keys=True, indent=2, ensure_ascii=False
-                    ).encode()
-                    + b"\n"
-                )
-        for slot in plan["slots"]:
-            if slot["type"] == "route":
-                source_id = slot["source"]
-                route = {"rule": slot["rule"], "keys": keys.get(source_id, {})}
-                (staging / "route-keys").mkdir(exist_ok=True)
-                (staging / "route-keys" / f"{source_id}.json").write_bytes(
-                    json.dumps(route, sort_keys=True, indent=2, ensure_ascii=False).encode() + b"\n"
-                )
-        if output.exists():
-            shutil.rmtree(output)
-        staging.replace(output)
+        _require_valid(_shape("versioned-answers", {"items": answers}))
+    except ValueError as error:
+        raise ValueError(f"keys.mismatch keys.{mid}: {error}") from error
+    expected = {item["id"]: item for item in module["items"]}
+    if answers.keys() - expected.keys():
+        raise ValueError(f"keys.mismatch keys.{mid}: answer names an unknown item")
+
+    choice_keys = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[: profile["option_count"]]
+    for iid, item in expected.items():
+        answer = answers.get(iid, {})
+        key = answer.get("key")
+        if _scorable(item):
+            if (
+                key is None
+                or not key.strip(" \t\n\r\f\v")
+                or (item["kind"] == "choice" and (len(key) != 1 or key not in choice_keys))
+            ):
+                raise ValueError(f"keys.mismatch keys.{mid}.{iid}: missing or invalid key")
+        elif key is not None:
+            raise ValueError(f"keys.mismatch keys.{mid}.{iid}: item does not accept a key")
+    return {"items": _integer_values(answers)}
+
+
+def _package(source: Path) -> tuple[dict, dict]:
+    plan = load_json(source / "plan.json")
+    _require_valid(_shape("versioned-plan", plan))
+    plan = _integer_values(plan)
+    try:
+        profile = _profile(plan)
+    except (LoadError, ValueError) as error:
+        raise ValueError(f"profile.invalid profile: {error}") from error
+    _require_valid(_validate_semantics(plan, profile))
+    module_ids = {module["id"] for module in plan["modules"]}
+    for path in sorted((source / "keys").glob("*.json")):
+        if path.stem not in module_ids:
+            raise ValueError(f"keys.mismatch keys.{path.stem}: unknown module")
+    metadata = {**plan, "modules": []}
+    assets: dict[str, dict] = {kind: {} for kind in ASSET_KINDS}
+    for module in plan["modules"]:
+        mid = module["id"]
+        summaries = [
+            {key: item[key] for key in SUMMARY_FIELDS if key in item} for item in module["items"]
+        ]
+        metadata["modules"].append({**module, "items": summaries})
+        assets["questions"][mid] = {"items": module["items"]}
+        assets["answers"][mid] = _module_answers(source, module, profile)
+    for slot in plan["slots"]:
+        if slot["type"] == "route":
+            mid = slot["source"]
+            keys = {
+                iid: answer["key"]
+                for iid, answer in assets["answers"][mid]["items"].items()
+                if "key" in answer
+            }
+            assets["route-keys"][mid] = {"rule": slot["rule"], "keys": keys}
+    semantic = {"plan": metadata, "profile": profile, "assets": assets}
+    manifest = {
+        "plan": metadata,
+        "profile": profile,
+        "plan_hash": sha256_hex(semantic),
+        "asset_hashes": {
+            kind: {mid: sha256_hex(payload) for mid, payload in modules.items()}
+            for kind, modules in assets.items()
+        },
+    }
+    return {**manifest, "manifest_hash": sha256_hex(manifest)}, assets
+
+
+def _script(path: Path, key: str, kind: str, manifest: dict, payload: dict) -> None:
+    plan = manifest["plan"]
+    identity = "/".join(plan[field] for field in ("program", "edition", "form"))
+    envelope = {
+        "format": 1,
+        "schema_version": 2,
+        "kind": kind,
+        "exam_id": identity,
+        "exam_hash": manifest["plan_hash"],
+        "payload": payload,
+    }
+    data = json.dumps(envelope, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    path.write_text(
+        f"{SCRIPT_PREFIX}{json.dumps(f'{identity}/{key}')}]=JSON.parse({json.dumps(data)}{SCRIPT_SUFFIX}",
+        encoding="utf-8",
+    )
+
+
+def _owned_output(output: Path) -> bool:
+    """Only replace an empty directory or the exact script inventory of a prior package."""
+    if output.is_symlink() or not output.is_dir():
+        return False
+    if not any(output.iterdir()):
+        return True
+    try:
+        script = (output / "plan.js").read_text(encoding="utf-8")
+        if not script.startswith(SCRIPT_PREFIX) or not script.endswith(SCRIPT_SUFFIX):
+            return False
+        raw = script.removesuffix(SCRIPT_SUFFIX).split("]=JSON.parse(", 1)[1]
+        manifest = json.loads(json.loads(raw))["payload"]
+        if _shape("versioned-manifest", manifest):
+            return False
+    except (OSError, IndexError, ValueError, KeyError, TypeError):
+        return False
+    expected = {Path("plan.js"), *(Path(kind) for kind in ASSET_KINDS)}
+    for kind, modules in manifest["asset_hashes"].items():
+        expected.update(Path(kind, f"{mid}.js") for mid in modules)
+    found = {entry.relative_to(output): entry for entry in output.rglob("*")}
+    return found.keys() == expected and all(
+        not entry.is_symlink()
+        and (entry.is_dir() if relative.name in ASSET_KINDS else entry.is_file())
+        for relative, entry in found.items()
+    )
+
+
+def compile_plan(source: Path, output: Path) -> str:
+    source = source.resolve()
+    output = output.absolute()
+    destination = output.resolve()
+    if source == destination or destination in source.parents:
+        raise ValueError("output cannot be the authoring directory or an ancestor")
+    manifest, assets = _package(source)
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    lock = output.parent / f".{output.name}.apcy-lock"
+    lock.mkdir()
+    staging = None
+    try:
+        staging = Path(tempfile.mkdtemp(prefix=".apcy-plan-", dir=output.parent))
+        new = staging / "new"
+        new.mkdir()
+        _script(new / "plan.js", "plan", "plan", manifest, manifest)
+        for kind, modules in assets.items():
+            (new / kind).mkdir()
+            for mid, payload in modules.items():
+                _script(new / kind / f"{mid}.js", f"{kind}/{mid}", kind, manifest, payload)
+        backup = staging / "previous"
+        if output.exists() or output.is_symlink():
+            if not _owned_output(output):
+                raise ValueError("output contains files outside a prior compiled package")
+            output.rename(backup)
+        try:
+            new.rename(output)
+        except OSError:
+            if backup.exists():
+                backup.rename(output)
+            raise
+        if backup.exists():
+            shutil.rmtree(backup)
     finally:
-        if staging.exists():
+        # Leave the backup recoverable if restoring it also failed.
+        if staging is not None and not (staging / "previous").exists():
             shutil.rmtree(staging)
-    return digest
+        lock.rmdir()
+    return manifest["plan_hash"]
 
 
 def compile_main(argv: list[str] | None = None) -> int:
@@ -327,7 +359,7 @@ def compile_main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         digest = compile_plan(args.plan_dir, args.output)
-    except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
+    except (OSError, ValueError, LoadError) as error:
         print(str(error))
         return 1
     print(digest)

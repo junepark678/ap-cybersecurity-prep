@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/versioned-manifest.schema.json",
+  "type": "object",
+  "required": [
+    "plan",
+    "profile",
+    "asset_hashes",
+    "manifest_hash",
+    "plan_hash"
+  ],
+  "properties": {
+    "plan": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "program",
+        "edition",
+        "form",
+        "profile",
+        "title",
+        "slots",
+        "modules"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "versioned-plan.schema.json#/properties/schema_version"
+        },
+        "program": {
+          "$ref": "versioned-plan.schema.json#/properties/program"
+        },
+        "edition": {
+          "$ref": "versioned-plan.schema.json#/properties/edition"
+        },
+        "form": {
+          "$ref": "versioned-plan.schema.json#/properties/form"
+        },
+        "profile": {
+          "$ref": "versioned-plan.schema.json#/properties/profile"
+        },
+        "title": {
+          "$ref": "versioned-plan.schema.json#/properties/title"
+        },
+        "slots": {
+          "$ref": "versioned-plan.schema.json#/properties/slots"
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "minutes",
+              "directions",
+              "review",
+              "includes",
+              "tools",
+              "items"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "versioned-plan.schema.json#/$defs/module/properties/id"
+              },
+              "minutes": {
+                "$ref": "versioned-plan.schema.json#/$defs/module/properties/minutes"
+              },
+              "directions": {
+                "$ref": "versioned-plan.schema.json#/$defs/module/properties/directions"
+              },
+              "review": {
+                "$ref": "versioned-plan.schema.json#/$defs/module/properties/review"
+              },
+              "includes": {
+                "$ref": "versioned-plan.schema.json#/$defs/module/properties/includes"
+              },
+              "tools": {
+                "$ref": "versioned-plan.schema.json#/$defs/module/properties/tools"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "kind"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2,3}$"
+                    },
+                    "kind": {
+                      "enum": [
+                        "choice",
+                        "numeric",
+                        "typed",
+                        "paper"
+                      ]
+                    },
+                    "pretest": {
+                      "type": "boolean"
+                    },
+                    "subject": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile": {
+      "$ref": "versioned-profile.schema.json"
+    },
+    "asset_hashes": {
+      "type": "object",
+      "required": [
+        "questions",
+        "answers",
+        "route-keys"
+      ],
+      "properties": {
+        "questions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "answers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "route-keys": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "manifest_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "plan_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

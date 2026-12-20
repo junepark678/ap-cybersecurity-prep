@@ -3,9 +3,8 @@
   "program": "cyber",
   "edition": "1",
   "form": "Bad Form",
-  "profile": "cyber/1",
+  "profile": "fixture-branch/1",
   "title": "Synthetic Branching Plan",
-  "scoring": "raw-tallies",
   "slots": [
     {
       "type": "module",
@@ -39,7 +38,7 @@
       "rule": {
         "kind": "min-correct",
         "v": 1,
-        "threshold": 1
+        "threshold": 2
       }
     }
   ],
@@ -327,6 +326,44 @@
           "id": "fx-branch-m1-q02",
           "kind": "choice",
           "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Choose the synthetic response for item 2."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-m1-q03",
+          "kind": "choice",
+          "number": 3,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Choose the synthetic response for item 3."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
+        },
+        {
+          "id": "fx-branch-m1-q04",
+          "kind": "choice",
+          "number": 4,
           "stem": [
             {
               "type": "paragraph",

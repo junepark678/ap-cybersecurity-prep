@@ -1,0 +1,14 @@
+{
+  "fx-paper4-m2-q01": {
+    "scoring": {
+      "points": 1,
+      "criteria": [
+        {
+          "id": "state",
+          "text": "Identifies the state.",
+          "points": 1
+        }
+      ]
+    }
+  }
+}

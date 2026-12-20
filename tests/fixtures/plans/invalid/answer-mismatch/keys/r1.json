@@ -1,3 +1,5 @@
 {
-  "wrong-id": "A"
+  "wrong-id": {
+    "key": "A"
+  }
 }

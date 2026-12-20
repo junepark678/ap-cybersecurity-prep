@@ -3,9 +3,8 @@
   "program": "cyber",
   "edition": "1",
   "form": "fx-paper4",
-  "profile": "cyber/1",
+  "profile": "fixture-paper/1",
   "title": "Synthetic Paper Four",
-  "scoring": "cyber-70-30",
   "slots": [
     {
       "type": "module",
@@ -104,7 +103,6 @@
             }
           ],
           "options": [],
-          "pretest": true,
           "subject": "synthetic",
           "response": "paper"
         }
@@ -136,7 +134,6 @@
               "text": "Synthetic prompt 1."
             }
           ],
-          "pretest": true,
           "subject": "synthetic",
           "response": "structured"
         }
@@ -160,21 +157,14 @@
       "items": [
         {
           "id": "fx-paper4-m3-q01",
-          "kind": "choice",
+          "kind": "numeric",
           "number": 1,
           "stem": [
             {
               "type": "paragraph",
-              "text": "Synthetic prompt 1."
+              "text": "Enter one eighth as a decimal."
             }
           ],
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "pretest": true,
           "subject": "synthetic",
           "response": "text"
         }
@@ -210,7 +200,6 @@
             }
           ],
           "options": [],
-          "pretest": true,
           "subject": "synthetic",
           "response": "paper"
         }

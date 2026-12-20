@@ -25,6 +25,12 @@ SCHEMA_NAMES = (
     "exam-package",
     "exam-package-questions",
     "registry",
+    "versioned-plan",
+    "versioned-profile",
+    "versioned-manifest",
+    "versioned-questions",
+    "versioned-answers",
+    "versioned-route-keys",
 )
 
 
