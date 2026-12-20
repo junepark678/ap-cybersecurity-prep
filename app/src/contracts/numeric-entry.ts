@@ -7,9 +7,13 @@
  *   the decimal point, minus sign and fraction slash each count as a character;
  * - mixed numbers, commas, percent signs, currency signs (wall log F5) and spaces (a local assumption) are rejected;
  * - an entry whose value equals an accepted value is correct, in any form that fits;
- * - only a decimal answer longer than the space may be approximated (lines 23-25): its value cut off toward zero, or
- *   rounded half away from zero, at as many decimal places as fit after its whole part, is also correct, in any form
- *   that fits; a value cut or rounded at fewer places is not (wall log X5 and F14: "the rejection example governs").
+ * - only a decimal answer that fits in no written form may be approximated (lines 23-25): "enter as many digits as
+ *   fit, either truncated or rounded". Each form the key's whole part allows has its own count of places: a value below
+ *   one may be written with its zero before the point (0.666, three places) or without it (.6666, four places), and
+ *   the zero is one of the digits that fit. The value cut off toward zero, or rounded half away from zero, at a form's
+ *   places is correct when the entry is written in that form, with trailing zeros dropped if it likes (10 for 9.99996,
+ *   which rounds to 10.000), or as an integer or a fraction; a value cut or rounded at fewer places than the entry's own
+ *   form allows is not (.666 for 2/3; wall log X5 and F14: "the rejection example governs").
  *
  * The answer key holds exact values (an integer, decimal or fraction of any length). The grader works on those exact
  * values with whole-number arithmetic: it never evaluates an expression, never converts to floating point and applies
@@ -37,6 +41,12 @@ export type EntryProblem =
 /** An exact value: `n / d` with `d` positive. Not necessarily in lowest terms. */
 export interface ExactValue { readonly n: bigint; readonly d: bigint }
 
+/**
+ * How a decimal below one is written: `bare` without a zero before the point (".6666"), `zero` with one, or with
+ * padding zeros ("0.666", "00.67"). The two forms leave different room for decimal places.
+ */
+export type DecimalLead = 'bare' | 'zero';
+
 export type EntryCheck =
   | { status: 'blank'; length: number; limit: number }
   | { status: 'invalid'; problem: EntryProblem; length: number; limit: number }
@@ -44,6 +54,8 @@ export type EntryCheck =
     status: 'valid'; form: EntryForm; negative: boolean; length: number; limit: number; value: ExactValue;
     /** Digits after the decimal point; 0 for an integer or a fraction. */
     places: number;
+    /** A decimal whose whole part is empty or only zeros: which of the two forms it is written in. */
+    lead?: DecimalLead;
     /** A fraction's numerator and denominator digits, as typed. */
     numerator?: string; denominator?: string;
   };
@@ -74,7 +86,7 @@ const pow10 = (places: number) => TEN ** BigInt(places);
 const abs = (value: bigint) => value < 0n ? -value : value;
 
 interface Numeral {
-  negative: boolean; form: EntryForm; value: ExactValue; places: number;
+  negative: boolean; form: EntryForm; value: ExactValue; places: number; lead?: DecimalLead;
   numerator?: string; denominator?: string;
 }
 
@@ -90,6 +102,7 @@ function numeral(text: string): Numeral | null {
       value: { n: sign * BigInt(numerator), d: BigInt(denominator) } };
   if (decimals !== undefined)
     return { negative, form: 'decimal', places: decimals.length,
+      ...(/^0*$/.test(whole) ? { lead: whole ? 'zero' as const : 'bare' as const } : {}),
       value: { n: sign * BigInt(whole + decimals), d: pow10(decimals.length) } };
   return { negative, form: 'integer', places: 0, value: { n: sign * BigInt(integer), d: 1n } };
 }
@@ -119,9 +132,10 @@ export function readEntry(raw: string): EntryCheck {
   }
   if (read.value.d === 0n) return invalid('zero');
   if (length > limit) return invalid('long');
-  const { form, negative, value, places, numerator, denominator } = read;
+  const { form, negative, value, places, lead, numerator, denominator } = read;
   return {
     status: 'valid', form, negative, length, limit, value, places,
+    ...(lead ? { lead } : {}),
     ...(form === 'fraction' ? { numerator, denominator } : {})
   };
 }
@@ -150,9 +164,9 @@ const wholeDigits = (value: ExactValue) => {
 };
 
 /**
- * Whether the exact value, written as a decimal in its shortest form, fits the space: no padding zero, no trailing
- * zero, and no zero before the point of a value below one (".4375"). A value that needs more than four decimal places
- * never fits, and one that does not end at all (2/3) is not a decimal answer of any length.
+ * Whether the exact value, written as a decimal, fits the space in any form: its shortest is without padding or
+ * trailing zeros, and without the zero before the point of a value below one (".4375"). A value that needs more than
+ * four decimal places never fits, and one that does not end at all (2/3) is not a decimal answer of any length.
  */
 function decimalFits(value: ExactValue): boolean {
   const room = ENTRY_LIMIT;
@@ -165,31 +179,47 @@ function decimalFits(value: ExactValue): boolean {
   return false;
 }
 
-/**
- * How many decimal places fit after the whole part (cut off toward zero) and the point: four below one (".6667"),
- * none once a point and a digit no longer fit (1234.56 is entered as a whole number). The sign has its own character.
- */
-const placesThatFit = (value: ExactValue) => Math.max(0, ENTRY_LIMIT - wholeDigits(value) - 1);
+/** A value the key also accepts, and the written form it belongs to: none when the key's whole part is not zero. */
+export interface Approximation { readonly value: ExactValue; readonly lead?: DecimalLead }
 
 /**
- * The approximate values a key also accepts (lines 23-25 and 51-54): none when its exact decimal fits the space;
- * otherwise the value cut off toward zero and the value rounded half away from zero, both at the most places that fit.
- * They are values, not spellings: 9.99996 rounded at three places is 10.000, which is entered as 10.00 or any equal
- * form that fits. A value cut or rounded at fewer places (4.37 for 4.37682) is never accepted.
+ * The written forms the key's whole part (cut off toward zero) allows, and the decimal places each leaves after the
+ * whole part and the point. Below one: four without the zero (".6667"), three with it ("0.667"). Otherwise one form,
+ * with none once a point and a digit no longer fit (1234.56 is entered as a whole number). The sign has its own
+ * character, so it changes nothing.
  */
-export function keyApproximations(value: ExactValue): ExactValue[] {
-  if (decimalFits(value)) return [];
-  const places = placesThatFit(value);
-  const sign = value.n < 0n ? -1n : 1n;
-  const scaled = abs(value.n) * pow10(places);
-  const cut = scaled / value.d;
-  const rounded = (2n * scaled + value.d) / (2n * value.d);
-  const d = pow10(places);
-  return cut === rounded ? [{ n: sign * cut, d }] : [{ n: sign * cut, d }, { n: sign * rounded, d }];
+function forms(value: ExactValue): { places: number; lead?: DecimalLead }[] {
+  const whole = wholeDigits(value);
+  if (whole === 0) return [{ places: ENTRY_LIMIT - 1, lead: 'bare' }, { places: ENTRY_LIMIT - 2, lead: 'zero' }];
+  return [{ places: Math.max(0, ENTRY_LIMIT - whole - 1) }];
 }
 
-const matches = (entry: ExactValue, key: ExactValue) =>
-  same(entry, key) || keyApproximations(key).some(value => same(entry, value));
+/**
+ * The approximate values a key also accepts (lines 23-25 and 51-54): none when its exact decimal fits the space in any
+ * form; otherwise, for each written form, the value cut off toward zero and the value rounded half away from zero at
+ * that form's places. They are values: 9.99996 rounded at three places is 10.000, entered as 10.00, 10.0 or 10. A value
+ * cut or rounded at fewer places than its form allows (4.37 for 4.37682, .666 for 2/3) is never accepted.
+ */
+export function keyApproximations(value: ExactValue): Approximation[] {
+  if (decimalFits(value)) return [];
+  const sign = value.n < 0n ? -1n : 1n;
+  return forms(value).flatMap(({ places, lead }) => {
+    const scaled = abs(value.n) * pow10(places);
+    const d = pow10(places);
+    const cut = scaled / value.d;
+    const rounded = (2n * scaled + value.d) / (2n * value.d);
+    return (cut === rounded ? [cut] : [cut, rounded]).map(units => ({ value: { n: sign * units, d }, ...(lead ? { lead } : {}) }));
+  });
+}
+
+/**
+ * An entry earns a key when its value is the key's, or is an approximation in a form the entry is written in: a
+ * decimal below one in the same form (with or without its zero), and any other entry, a whole number, a fraction or a
+ * decimal with a nonzero whole part, in any form.
+ */
+const matches = (entry: Extract<EntryCheck, { status: 'valid' }>, key: ExactValue) =>
+  same(entry.value, key) || keyApproximations(key).some(({ value, lead }) =>
+    same(entry.value, value) && (!lead || !entry.lead || lead === entry.lead));
 
 /** The accepted values of a numeric key: one value, or a list of values any of which is correct. */
 export function keyValues(key: string | readonly string[]): ExactValue[] {
@@ -211,5 +241,5 @@ export function gradeEntry(raw: string | null | undefined, key: string | readonl
   const values = keyValues(key);
   const entry = readEntry(raw ?? '');
   if (entry.status !== 'valid') return entry.status;
-  return values.some(value => matches(entry.value, value)) ? 'correct' : 'incorrect';
+  return values.some(value => matches(entry, value)) ? 'correct' : 'incorrect';
 }

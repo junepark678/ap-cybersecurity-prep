@@ -148,7 +148,7 @@ export const text = {
   numericGuideOne: 'Enter one answer, even if more than one would be right.',
   numericGuideLimit: 'Use up to 5 characters, or 6 when the answer starts with a minus sign. A decimal point, a fraction slash and a minus sign each count as a character.',
   numericGuideFraction: 'Write a fraction with a slash, such as 9/4 or -5/12. Any equal fraction that fits will do; it does not have to be in lowest terms.',
-  numericGuideDecimal: 'Only a decimal too long to fit may be cut off or rounded, and then at the last place that fits. For 0.40786, enter .4078 or .4079, leaving out the 0 before the point; 0.407 and 0.41 stop too soon.',
+  numericGuideDecimal: 'Only a decimal too long to fit may be cut off or rounded, and then at the last place that fits. For 0.40786, enter .4078 or .4079, or 0.407 or 0.408 with the 0 before the point; .407 and 0.41 stop too soon.',
   numericGuideMixed: 'Write a mixed number such as 2 1/4 as 9/4 or 2.25.',
   numericGuideSymbols: 'Leave out spaces, commas, percent signs and currency signs.',
   numericGuideScoring: 'An answer that breaks these rules cannot be scored as correct.',

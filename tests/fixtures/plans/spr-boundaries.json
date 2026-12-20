@@ -76,12 +76,12 @@
       ]
     },
     {
-      "rule": "truncation and rounding of a repeating fraction: four places fit once the zero before the point is left out",
+      "rule": "truncation and rounding of a repeating fraction: four places without the zero before the point, three with it",
       "spec": "specs/sat/responses-and-scoring.md:23-25,51-54",
       "key": "5/7",
       "cases": [
         ["5/7", "correct"], ["10/14", "correct"], ["15/21", "correct"], [".7142", "correct"], [".7143", "correct"],
-        ["0.714", "incorrect"], ["0.715", "incorrect"], [".714", "incorrect"], ["0.71", "incorrect"], [".7144", "incorrect"],
+        ["0.714", "correct"], ["0.715", "incorrect"], [".714", "incorrect"], ["0.71", "incorrect"], [".7144", "incorrect"],
         ["0.7142", "invalid:long"], ["00.71", "incorrect"]
       ]
     },
@@ -90,7 +90,7 @@
       "spec": "specs/sat/responses-and-scoring.md:16,23-25,36",
       "key": "-5/7",
       "cases": [
-        ["-5/7", "correct"], ["-.7142", "correct"], ["-.7143", "correct"], ["-0.714", "incorrect"], ["-0.715", "incorrect"],
+        ["-5/7", "correct"], ["-.7142", "correct"], ["-.7143", "correct"], ["-0.714", "correct"], ["-0.715", "incorrect"],
         ["-.714", "incorrect"], ["-0.71", "incorrect"], [".7142", "incorrect"], ["-0.7142", "invalid:long"]
       ]
     },
@@ -99,8 +99,35 @@
       "spec": "specs/sat/responses-and-scoring.md:23-25",
       "key": ["0.43625", "-0.43625"],
       "cases": [
-        [".4362", "correct"], [".4363", "correct"], ["0.436", "incorrect"], ["0.437", "incorrect"], [".4364", "incorrect"],
-        ["-.4362", "correct"], ["-.4363", "correct"], ["-0.436", "incorrect"], ["-.4361", "incorrect"]
+        [".4362", "correct"], [".4363", "correct"], ["0.436", "correct"], ["0.437", "incorrect"], [".4364", "incorrect"],
+        [".436", "incorrect"], ["-.4362", "correct"], ["-.4363", "correct"], ["-0.436", "correct"], ["-.4361", "incorrect"]
+      ]
+    },
+    {
+      "rule": "a value below one in both written forms: .dddd at four places, 0.ddd at three; fewer than a form allows is not accepted",
+      "spec": "specs/sat/responses-and-scoring.md:18,23-25",
+      "key": "2/3",
+      "cases": [
+        [".6666", "correct"], [".6667", "correct"], ["0.666", "correct"], ["0.667", "correct"], ["2/3", "correct"],
+        ["0.66", "incorrect"], [".666", "incorrect"], ["0.67", "incorrect"], ["00.67", "incorrect"], ["0.6667", "invalid:long"]
+      ]
+    },
+    {
+      "rule": "a negative value below one in both written forms, in six characters",
+      "spec": "specs/sat/responses-and-scoring.md:16,18,23-25",
+      "key": "-2/3",
+      "cases": [
+        ["-.6666", "correct"], ["-.6667", "correct"], ["-0.666", "correct"], ["-0.667", "correct"], ["-2/3", "correct"],
+        ["-.666", "incorrect"], ["-0.67", "incorrect"], [".6667", "incorrect"], ["-0.6667", "invalid:long"]
+      ]
+    },
+    {
+      "rule": "a decimal below one that fits in neither form: cut off and rounded in each",
+      "spec": "specs/sat/responses-and-scoring.md:18,23-25",
+      "key": "0.43759",
+      "cases": [
+        [".4375", "correct"], [".4376", "correct"], ["0.437", "correct"], ["0.438", "correct"], [".437", "incorrect"],
+        ["0.44", "incorrect"], [".4377", "incorrect"], ["0.4376", "invalid:long"]
       ]
     },
     {
@@ -112,7 +139,7 @@
       ]
     },
     {
-      "rule": "a decimal that fits without its leading zero is exact, and is not approximated",
+      "rule": "a decimal that fits in any form (here without its leading zero) is exact, and is not approximated",
       "spec": "specs/sat/responses-and-scoring.md:20,23-25",
       "key": "0.4375",
       "cases": [

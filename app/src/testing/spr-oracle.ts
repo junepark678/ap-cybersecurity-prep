@@ -7,9 +7,11 @@
  * Rules, restated from `specs/sat/responses-and-scoring.md`: an entry is at most five characters, or six with a
  * leading minus sign; it is an integer, a decimal or a fraction of whole numbers; any form with the key's exact value
  * is accepted (lines 16-20). "If a decimal answer is longer than the available space, enter as many digits as fit,
- * either truncated or rounded" (lines 23-25): so when the answer, written out as a decimal, does not fit, the oracle
- * writes its digits one place at a time until the next would not fit, and accepts every form of the value cut off
- * there, or rounded there half away from zero (the digits of the magnitude rounded up on a 5 or more).
+ * either truncated or rounded" (lines 23-25): so when the answer, written out as a decimal, fits in no form, the oracle
+ * takes each way of writing it the whole part allows (below one, with the zero before the point and without it), writes
+ * its digits in that form one place at a time until the next would not fit, and accepts the value cut off there, or
+ * rounded there half away from zero (the digits of the magnitude rounded up on a 5 or more), written in that same form
+ * with any trailing zeros, or as a whole number or a fraction.
  */
 
 export interface OracleKey { num: number; den: number }
@@ -51,12 +53,16 @@ function roundUp(whole: string, digits: string): { whole: string; digits: string
 /** A decimal as it is shortest written: no zero before the point of a value below one, and no point without digits. */
 const shortest = (whole: string, digits: string) => digits ? `${whole === '0' ? '' : whole}.${digits}` : whole;
 
+/** How a decimal below one is written: without the zero before its point, or with it (and any padding zeros). */
+type Lead = 'bare' | 'zero';
+
 /**
- * Adds every string within the limit whose value is the magnitude num/den with the given sign: its decimal with any
- * leading zeros and any trailing zeros, and every fraction of whole numbers equal to it, with any leading zeros. Zero
- * has no sign, so it is written with and without a minus sign.
+ * Adds every string within the limit whose value is the magnitude num/den with the given sign: as a whole number with
+ * any leading zeros, as a decimal with any leading and trailing zeros, and as every fraction of whole numbers equal to
+ * it, with any leading zeros. With `lead`, a decimal below one is written only in that form. Zero has no sign, so it
+ * is written with and without a minus sign.
  */
-function writeValue(accepted: Set<string>, negative: boolean, num: number, den: number) {
+function writeValue(accepted: Set<string>, negative: boolean, num: number, den: number, lead?: Lead) {
   const add = (text: string, sign: string) => { if (text.length <= limitFor(sign)) accepted.add(text); };
   const expansion = longDivision(num, den, 12);
   for (const sign of num === 0 ? ['', '-'] : [negative ? '-' : '']) {
@@ -64,10 +70,11 @@ function writeValue(accepted: Set<string>, negative: boolean, num: number, den: 
     // Exact decimals and integers: the terminating expansion, any leading zeros, any trailing zeros.
     if (expansion.exact !== null) {
       const fractionDigits = expansion.digits.slice(0, expansion.exact);
-      const wholes = padded(expansion.whole, room);
-      if (expansion.whole === '0') wholes.push('');
+      const padding = padded(expansion.whole, room);
+      if (!fractionDigits) for (const whole of padding) add(sign + whole, sign);
+      const below = expansion.whole === '0';
+      const wholes = !below ? padding : lead === 'bare' ? [''] : lead === 'zero' ? padding : [...padding, ''];
       for (const whole of wholes) {
-        if (!fractionDigits && whole) add(sign + whole, sign);
         for (let zeros = 0; whole.length + 1 + fractionDigits.length + zeros <= room; zeros++) {
           const tail = fractionDigits + '0'.repeat(zeros);
           if (tail) add(`${sign}${whole}.${tail}`, sign);
@@ -100,14 +107,20 @@ export function acceptedEntries(key: OracleKey): Set<string> {
   if (expansion.exact !== null && shortest(expansion.whole, expansion.digits.slice(0, expansion.exact)).length <= room)
     return accepted;
 
-  // As many digits as fit: write one more place at a time until the next would not fit.
-  let places = 0;
-  while (shortest(expansion.whole, expansion.digits.slice(0, places + 1)).length <= room) places++;
-  const cut = { whole: expansion.whole, digits: expansion.digits.slice(0, places) };
-  const shortened = [cut];
-  if (Number(expansion.digits[places]) >= 5) shortened.push(roundUp(cut.whole, cut.digits));
-  // Each shortened value is accepted in every form that fits, like the exact one: 10.000 as 10.00, 10.0 or 10.
-  for (const { whole, digits } of shortened) writeValue(accepted, negative, Number(whole + digits), 10 ** digits.length);
+  // Each way of writing the whole part: below one, ".ddd" and "0.ddd"; otherwise the whole part as it is.
+  const ways: { whole: string; lead?: Lead }[] = expansion.whole === '0'
+    ? [{ whole: '', lead: 'bare' }, { whole: '0', lead: 'zero' }] : [{ whole: expansion.whole }];
+  for (const { whole: written, lead } of ways) {
+    // As many digits as fit in this form: write one more place at a time until the next would not fit.
+    let places = 0;
+    while (`${written}.${expansion.digits.slice(0, places + 1)}`.length <= room) places++;
+    const cut = { whole: expansion.whole, digits: expansion.digits.slice(0, places) };
+    const shortened = [cut];
+    if (Number(expansion.digits[places]) >= 5) shortened.push(roundUp(cut.whole, cut.digits));
+    // Each shortened value in this form, with trailing zeros or without, or as a whole number or a fraction: 10.000
+    // as 10.00, 10.0 or 10.
+    for (const { whole, digits } of shortened) writeValue(accepted, negative, Number(whole + digits), 10 ** digits.length, lead);
+  }
   return accepted;
 }
 

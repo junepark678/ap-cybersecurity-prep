@@ -40,9 +40,10 @@ describe('the specification\'s own invented examples (responses-and-scoring.md l
 });
 
 // Astra's round 1 on #451 (R1): rounding at a coarser place than the key leaves, which the entry-based rule accepted
-// once a carry lengthened the whole part. Worked by hand from lines 23-25: an exact decimal that fits is entered exactly,
-// and a longer one is cut off or rounded at the places that fit after its whole part.
-describe('approximations come from the key, never from the entry (Astra round 1, R1)', () => {
+// once a carry lengthened the whole part. Worked by hand from lines 23-25: an exact decimal that fits in any form is
+// entered exactly; a longer one is cut off or rounded at the places each written form of the key leaves, and a value
+// below one has two forms, ".dddd" and "0.ddd", since the zero before the point is one of the digits that fit.
+describe('approximations come from the key, per written form, never from the entry (Astra round 1, R1)', () => {
   it.each([
     // 9.996 fits as written (five characters), so nothing else is accepted.
     ['9.996', '10.00', 'incorrect'], ['9.996', '9.996', 'correct'], ['9.996', '10', 'incorrect'],
@@ -54,21 +55,32 @@ describe('approximations come from the key, never from the entry (Astra round 1,
     ['999.51', '1000', 'incorrect'], ['999.51', '999.5', 'correct'], ['999.51', '999', 'incorrect'],
     // 9.99996 does not fit; one whole digit leaves three places: 9.999 cut off, 10.000 rounded, which is 10.00 as entered.
     ['9.99996', '10.00', 'correct'], ['9.99996', '9.999', 'correct'], ['9.99996', '10', 'correct'], ['9.99996', '9.99', 'incorrect'],
-    // A value below one leaves four places once its zero is left out, so three places are too few.
-    ['2/3', '.6667', 'correct'], ['2/3', '.6666', 'correct'], ['2/3', '0.667', 'incorrect'], ['2/3', '0.666', 'incorrect'],
+    // 2/3: four places without the zero, three with it; fewer than its own form allows is not accepted.
+    ['2/3', '.6666', 'correct'], ['2/3', '.6667', 'correct'], ['2/3', '0.666', 'correct'], ['2/3', '0.667', 'correct'],
+    ['2/3', '2/3', 'correct'], ['2/3', '0.66', 'incorrect'], ['2/3', '.666', 'incorrect'], ['2/3', '0.67', 'incorrect'],
+    // -2/3: the sign has its own character, so the same places in six characters.
+    ['-2/3', '-.6666', 'correct'], ['-2/3', '-.6667', 'correct'], ['-2/3', '-0.666', 'correct'], ['-2/3', '-0.667', 'correct'],
+    ['-2/3', '-.666', 'incorrect'], ['-2/3', '-0.67', 'incorrect'], ['-2/3', '.6667', 'incorrect'],
+    // 0.4375 fits as .4375, so only exact values are accepted.
+    ['0.4375', '.4375', 'correct'], ['0.4375', '7/16', 'correct'], ['0.4375', '0.437', 'incorrect'], ['0.4375', '0.438', 'incorrect'],
+    // 0.43759 fits in neither form: .4375 or .4376 without the zero, 0.437 or 0.438 with it.
+    ['0.43759', '.4375', 'correct'], ['0.43759', '.4376', 'correct'], ['0.43759', '0.437', 'correct'], ['0.43759', '0.438', 'correct'],
+    ['0.43759', '.437', 'incorrect'], ['0.43759', '0.44', 'incorrect'], ['0.43759', '.4377', 'incorrect'],
     // 0.0001 fits as .0001; zero is no approximation of it.
     ['0.0001', '.0001', 'correct'], ['0.0001', '0.000', 'incorrect'], ['0.0001', '-0.000', 'incorrect'],
   ])('key %s, entry %s: %s', (key, entry, expected) => expect(gradeEntry(entry, key)).toBe(expected));
 
-  it('lists the cut-off and rounded values of a key, or none when it fits', () => {
-    const list = (key: string) => keyApproximations(keyValue(key)!).map(({ n, d }) => `${n}/${d}`);
+  it('lists the cut-off and rounded values of a key for each written form, or none when it fits', () => {
+    const list = (key: string) => keyApproximations(keyValue(key)!)
+      .map(({ value: { n, d }, lead }) => `${n}/${d}${lead ? ` ${lead}` : ''}`);
     expect(list('9.996')).toEqual([]);
     expect(list('.4375')).toEqual([]);
+    expect(list('0.0001')).toEqual([]);
     expect(list('9.99996')).toEqual(['9999/1000', '10000/1000']);
     expect(list('999.51')).toEqual(['9995/10']);
-    expect(list('-2/3')).toEqual(['-6666/10000', '-6667/10000']);
+    expect(list('-2/3')).toEqual(['-6666/10000 bare', '-6667/10000 bare', '-666/1000 zero', '-667/1000 zero']);
     expect(list('1234.56')).toEqual(['1234/1', '1235/1']);
-    expect(list('-0.43625')).toEqual(['-4362/10000', '-4363/10000']);
+    expect(list('-0.43625')).toEqual(['-4362/10000 bare', '-4363/10000 bare', '-436/1000 zero']);
   });
 });
 
@@ -78,7 +90,9 @@ describe('the format check a field shows', () => {
     expect(readEntry('-')).toEqual({ status: 'invalid', problem: 'sign', length: 1, limit: 6 });
     expect(readEntry(' -1')).toMatchObject({ status: 'invalid', problem: 'space', limit: 5 });
     expect(readEntry('3/8')).toMatchObject({ status: 'valid', form: 'fraction', numerator: '3', denominator: '8', length: 3 });
-    expect(readEntry('-.6666')).toMatchObject({ status: 'valid', form: 'decimal', negative: true, places: 4 });
+    expect(readEntry('-.6666')).toMatchObject({ status: 'valid', form: 'decimal', negative: true, places: 4, lead: 'bare' });
+    expect(readEntry('00.67')).toMatchObject({ status: 'valid', form: 'decimal', places: 2, lead: 'zero' });
+    expect(readEntry('10.00')).not.toHaveProperty('lead');
     expect(readEntry('12')).toMatchObject({ status: 'valid', form: 'integer', places: 0 });
     // An emoji is one character to the reader, not two UTF-16 units.
     expect(readEntry('1\u{1F600}')).toMatchObject({ status: 'invalid', problem: 'symbol', length: 2 });
@@ -154,9 +168,14 @@ describe('keys', () => {
 // The cross-check: over every string of digits, points and slashes up to five characters, with and without a leading
 // minus, the grader accepts exactly what the oracle writes out. The keys cover signs, fractions, terminating and
 // repeating decimals, ties, carries, whole numbers, zero, a whole part too long for a decimal place, exact decimals that
-// fit only just (Astra's round 1), a value whose approximation is zero, and a carry past the largest entry.
+// fit only just (Astra's round 1), values below one in both written forms, a carry from below one, trailing zeros a
+// shortened value may drop, a value whose approximation is zero, and a carry past the largest entry.
 const ORACLE_KEYS: [string, OracleKey][] = [
   ['1/2', { num: 1, den: 2 }],
+  ['2/3', { num: 2, den: 3 }],
+  ['0.43759', { num: 43759, den: 100000 }],
+  ['0.99996', { num: 99996, den: 100000 }],
+  ['0.43009', { num: 43009, den: 100000 }],
   ['9.996', { num: 9996, den: 1000 }],
   ['99.95', { num: 9995, den: 100 }],
   ['-999.5', { num: -9995, den: 10 }],
@@ -199,8 +218,11 @@ describe('cross-check against an independent oracle', () => {
 
   it('agrees with examples worked by hand', () => {
     const hand: [OracleKey, string[], string[]][] = [
-      [{ num: 2, den: 3 }, ['2/3', '4/6', '02/3', '2/03', '10/15', '20/30', '.6666', '.6667'],
-        ['0.666', '0.667', '0.67', '.667', '0.6666', '200/300', '2/3.0']],
+      [{ num: 2, den: 3 }, ['2/3', '4/6', '02/3', '2/03', '10/15', '20/30', '.6666', '.6667', '0.666', '0.667'],
+        ['0.66', '.666', '0.67', '.667', '00.67', '0.6666', '200/300', '2/3.0']],
+      [{ num: -2, den: 3 }, ['-.6666', '-.6667', '-0.666', '-0.667'], ['-.666', '-0.67', '.6667']],
+      [{ num: 4375, den: 10000 }, ['.4375', '7/16'], ['0.437', '0.438']],
+      [{ num: 43759, den: 100000 }, ['.4375', '.4376', '0.437', '0.438'], ['.437', '0.44']],
       [{ num: -1234, den: 100 }, ['-12.34'], ['-617/50', '12.34', '-12.3']],
       [{ num: 123456, den: 100 }, ['1234', '1235', '01234'], ['123', '1234.5', '1234.6']],
       [{ num: 9996, den: 1000 }, ['9.996'], ['10.00', '10', '9.99']],
