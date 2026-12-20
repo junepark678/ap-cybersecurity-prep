@@ -212,12 +212,13 @@ def test_failed_swap_restores_existing_package(
 
 
 def test_fx_bc_score_has_six_rubrics_and_a_current_compiled_copy(tmp_path: Path) -> None:
-    # #361: 42 keyed questions and six written ones whose 16 criteria are worth 19 points, all synthetic.
+    # #361: 42 keyed and six written questions; 16 criteria worth 19 points; all synthetic.
     form = ROOT / "exams/fixtures/fx-bc-score"
     plan = json.loads((form / "plan.json").read_text())
     modules = {module["id"]: module for module in plan["modules"]}
     assert plan["profile"] == "calculus-bc/1"
-    assert [len(modules[m]["items"]) for m in ("mcq-a", "mcq-b", "frq-a", "frq-b")] == [29, 13, 2, 4]
+    counts = [len(modules[m]["items"]) for m in ("mcq-a", "mcq-b", "frq-a", "frq-b")]
+    assert counts == [29, 13, 2, 4]
     written = [item["id"] for m in ("frq-a", "frq-b") for item in modules[m]["items"]]
     criteria: list[int] = []
     for module in ("frq-a", "frq-b"):
