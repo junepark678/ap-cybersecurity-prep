@@ -475,22 +475,29 @@ def param_values(item: dict[str, Any]) -> dict[str, Fraction]:
 def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
     """The strings of a figure spec that carry its mathematics, by label: curve, field and polar
     expressions (`curves.<id>.expr`, `field.expr`, `polar.expr`), the polar interval
-    (`polar.theta.0`, `polar.theta.1`), the axis of revolution (`axis.x`, `axis.y`) and the bounds
-    of a shaded region (`region.from`, `region.to`). Drawing extents (a curve's domain, the
+    (`polar.theta.0`, `polar.theta.1`), the axis of revolution (`axis.x`, `axis.y`), the bounds
+    of a shaded region (`region.from`, `region.to`) and the text of each label a student reads
+    (`curves.<id>.label`, `polar.label`, `axis.label`). Drawing extents (a curve's domain, the
     window) are not here: they say how much is drawn, not what the problem is."""
     out: dict[str, str] = {}
     for curve in spec.get("curves", []):
         if "expr" in curve:
             out[f"curves.{curve['id']}.expr"] = str(curve["expr"])
+        if "label" in curve:
+            out[f"curves.{curve['id']}.label"] = str(curve["label"]["text"])
     if "field" in spec:
         out["field.expr"] = str(spec["field"]["expr"])
     if "polar" in spec:
         out["polar.expr"] = str(spec["polar"]["expr"])
         for index, value in enumerate(spec["polar"]["theta"]):
             out[f"polar.theta.{index}"] = str(value)
+        if "label" in spec["polar"]:
+            out["polar.label"] = str(spec["polar"]["label"]["text"])
     for name in ("x", "y"):
         if name in (spec.get("axis") or {}):
             out[f"axis.{name}"] = str(spec["axis"][name])
+    if "label" in (spec.get("axis") or {}):
+        out["axis.label"] = str(spec["axis"]["label"])
     if "region" in spec:
         out["region.from"] = str(spec["region"]["from"])
         out["region.to"] = str(spec["region"]["to"])
@@ -547,12 +554,18 @@ def stem_units(item: dict[str, Any]) -> list[tuple[str, str]]:
 
 def _matches(unit: str, wanted: str) -> list[tuple[int, int]]:
     """Where `wanted` stands in the unit: a template that begins with a math delimiter must equal a
-    whole formula (so `y = -2 - 2` is not `y = -2`), any other text is found as a phrase."""
+    whole formula (so `y = -2 - 2` is not `y = -2`); any other text is found as a phrase that
+    begins at the start of the unit, after a space or after `(`, and ends at the end of the unit
+    or before one of `.,;:?!)` (before a space too, when the template itself ends in one of
+    those), so `7 feet per second.` is not found in `7 feet per second squared.`."""
     if wanted.startswith(("\\(", "\\[")):
         return [(m.start(), m.end()) for m in FORMULA_SPAN.finditer(unit) if m.group(0) == wanted]
+    closers = ".,;:?!)" + (" " if wanted[-1] in ".,;:?!)" else "")
     found, start = [], unit.find(wanted)
     while start >= 0:
-        found.append((start, start + len(wanted)))
+        end = start + len(wanted)
+        if (start == 0 or unit[start - 1] in " (") and (end == len(unit) or unit[end] in closers):
+            found.append((start, end))
         start = unit.find(wanted, start + 1)
     return found
 
@@ -567,9 +580,10 @@ def binding_problems(
     table cell is `<block>.rows.<row>.<column>`) or anywhere if there is no `at`; in the figure it
     must be the whole input named by `at`; in the calculator path it must be a whole expression.
     Then every
-    number of the stem lies inside a matched binding, every figure input with a number has a
-    binding of its own label, and every param is used by a binding: a role swap (two params with
-    other values), a changed level, bound or axis, or an extra term in a formula fails here.
+    number of the stem lies inside a matched binding, every cell of a table is bound whole, every
+    figure input and label has a binding of its own name, and every param is used by a binding: a
+    role swap (two params with other values), a changed level, bound, axis, unit or direction,
+    a relocated equation, or an extra term in a formula fails here.
     """
     where = item["id"]
     found: list[Violation] = []
@@ -616,8 +630,8 @@ def binding_problems(
                 covered[u] += spans
         elif kind == "figure":
             at = binding.get("at", "")
-            if figure is None or figure.get(at) != wanted:
-                have = None if figure is None else figure.get(at)
+            have = None if figure is None or at not in figure else _unit(figure[at])
+            if have != wanted:
                 found.append(
                     Violation(
                         "item binding",
@@ -648,14 +662,25 @@ def binding_problems(
                         "every number of the stem written by a binding",
                     )
                 )
+    for u, (address, unit) in enumerate(units):
+        if ".columns." in address or ".rows." in address:
+            if (0, len(unit)) not in covered[u]:
+                found.append(
+                    Violation(
+                        "item binding",
+                        f"{where} {address}",
+                        f"table cell {unit!r} is not written whole by a binding",
+                        "every cell of a table bound whole, headers included",
+                    )
+                )
     for at, text in (figure or {}).items():
-        if NUMBER_TOKEN.search(text) and at not in figure_ok:
+        if at not in figure_ok:
             found.append(
                 Violation(
                     "item binding",
                     where,
                     f"figure input {at} ({text!r}) is in no binding",
-                    "every figure input with a number bound by its label",
+                    "every figure input and label bound by its name",
                 )
             )
     for name in sorted(set(values) - used):
@@ -663,6 +688,24 @@ def binding_problems(
             Violation("item binding", f"{where} {name}", "a param no binding uses", "a binding")
         )
     return found
+
+
+def task_problems(item: dict[str, Any]) -> list[Violation]:
+    """The operation the question asks for is one literal phrase of the stem (`task`), found whole
+    (phrase boundaries as in `_matches`). A changed task word ("maximum" to "minimum", "dy/dx" to
+    "dx/dy", "converge" to "converge absolutely") fails here; the machine check of the item
+    asserts the same phrase as a constant, so a change of both fails there."""
+    task = _unit(item["task"])
+    if any(_matches(unit, task) for _, unit in stem_units(item)):
+        return []
+    return [
+        Violation(
+            "item task",
+            item["id"],
+            f"{task!r} is not a phrase of the stem",
+            "the task phrase written whole in the stem",
+        )
+    ]
 
 
 def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
@@ -713,7 +756,7 @@ def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
                     "a param that the stem or the figure writes",
                 )
             )
-    return found + binding_problems(item, values, figure)
+    return found + binding_problems(item, values, figure) + task_problems(item)
 
 
 def skeleton_rules(items: list[dict[str, Any]]) -> list[Violation]:

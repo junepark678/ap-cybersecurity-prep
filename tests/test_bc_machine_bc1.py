@@ -14,6 +14,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import bc_hand_mutations as hand
 import bc_machine_bc1 as machine
 import bc_machine_lib as lib
 import bc_mutations as mutations
@@ -348,3 +349,51 @@ def test_rounding_helpers() -> None:
 def test_the_premature_rounding_rule_rejects_a_value_near_a_distractor() -> None:
     assert machine.premature_rounding_ok(10.0, [20.0, 3.0], 10.1)
     assert not machine.premature_rounding_ok(10.0, [11.0, 3.0], 10.8)
+
+
+# -- hand-made mutations (second review of #355): the boundary of what is checked mechanically -----
+
+
+def run_hand_case(case: Any, workdir: Path) -> tuple[bool, bool]:
+    """Apply a hand-made case to the copy of the pilot in `workdir`; return (the gate refused it,
+    the machine check refused it). A figure that cannot be drawn is refused by both."""
+    from apcy import bc_blueprint as bp
+    from apcy import bc_figures
+
+    key = next(k for k in machine.CHECKS if k.endswith(f"q{case.question}"))
+    item = machine.load(key)
+    spec_path = workdir / item["figure"]["spec"] if "figure" in item else None
+    spec = yaml.safe_load(spec_path.read_text(encoding="utf-8")) if spec_path else None
+    for edit in case.edits:
+        edit(item, spec)
+    (workdir / f"{key}.yaml").write_text(
+        yaml.safe_dump(item, sort_keys=False, allow_unicode=True, width=2000), encoding="utf-8"
+    )
+    if spec_path is not None:
+        spec_path.write_text(
+            yaml.safe_dump(spec, sort_keys=False, allow_unicode=True, width=2000), encoding="utf-8"
+        )
+        try:
+            bc_figures.render_file(spec_path, workdir / item["figure"]["svg"])
+        except bc_figures.FigureError:
+            return True, True
+    form, _ = bp.load_form(Path("blueprints/calculus-bc/bc-1.yaml"))
+    loaded, problems = bc_items.load_form_items(workdir.parent, "bc-1")
+    gate = bool(problems) or bool(bc_items.check_form(form, loaded, workdir))
+    try:
+        machine.CHECKS[key]()
+    except machine.CheckFailure:
+        return gate, True
+    return gate, False
+
+
+@pytest.mark.parametrize("case", hand.cases(), ids=lambda c: f"q{c.question} {c.label}")
+def test_a_hand_made_mutation_is_refused_where_the_boundary_says(case: Any, workdir: Path) -> None:
+    gate, refused = run_hand_case(case, workdir)
+    if case.gate == "blind":
+        # The wording no mechanical check reads: this is the boundary, written down in
+        # docs/contracts.md. The independent blind solve and the editorial check catch it.
+        assert not gate and not refused
+    else:
+        assert refused, "the machine check accepts it"
+        assert gate or case.gate == "machine", "`bc items check` accepts it"

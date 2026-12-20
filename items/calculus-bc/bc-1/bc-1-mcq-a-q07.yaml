@@ -91,4 +91,6 @@ skeleton: >-
 params:
   shift: 1
 bindings:
+  - {in: stem, text: 'A slope field for a differential equation \(\frac{dy}{dx} = g(x, y)\) is shown.'}
   - {in: figure, at: field.expr, text: 'x*(y-<<shift>>)'}
+task: 'Which of the following could be the differential equation?'

@@ -91,8 +91,7 @@ scenario:
   setting: film set lighting rig
   objects: [camera dolly, spotlight, vertical mast, steel cable, horizontal track]
 bindings:
-  - {in: stem, text: 'at <<dolly_speed>> feet per second'}
-  - {in: stem, text: 'the dolly is <<dolly_distance>> feet from the foot of the mast'}
-  - {in: stem, text: 'the spotlight is <<height>> feet above it'}
-  - {in: stem, text: 'fixed anchor on the track, <<anchor_distance>> feet from the foot of the mast'}
-  - {in: stem, text: 'decreasing at <<cable_rate>> feet per second'}
+  - {in: stem, text: 'moving away from the foot of a vertical mast at <<dolly_speed>> feet per second.'}
+  - {in: stem, text: 'At one instant the dolly is <<dolly_distance>> feet from the foot of the mast and the spotlight is <<height>> feet above it.'}
+  - {in: stem, text: 'A steel cable joins the spotlight to a fixed anchor on the track, <<anchor_distance>> feet from the foot of the mast, and the length of the cable is decreasing at <<cable_rate>> feet per second.'}
+task: 'At that instant, at what rate, in feet per second, is the distance between the dolly and the spotlight increasing?'

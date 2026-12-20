@@ -620,10 +620,15 @@ def test_b_q04_states_the_strongest_true_bound_and_no_exact_count(
     assert "strongest" in item["stem"][0]["text"]
     text = " ".join(b["text"] for b in item["solution"])
     assert " only " not in f" {text} " and not any(" only " in f" {o} " for o in options.values())
-    # "exactly three" is shown not to be forced; it is not excluded as impossible
-    assert "exactly three is not guaranteed" in " ".join(text.split())
-    assert "five solutions" in " ".join(text.split())
-    assert "exactly four" in " ".join(text.split())
+    # "exactly three" and "at most three" are shown not to be forced; neither is excluded as
+    # impossible, and each distractor is one error (P8 of the second review of #355: option D
+    # used to combine a reversed bound with a miscount)
+    assert options["D"] == "There are at most three distinct solutions."
+    flat = " ".join(text.split())
+    assert "neither exactly three nor at most three is guaranteed" in flat
+    assert "five solutions" in flat
+    assert "four" not in " ".join(o for k, o in options.items() if k == "D")
+    assert item["distractors"][2]["error"] == "lower-bound-read-as-upper-bound"
 
 
 # -- hashes ------------------------------------------------------------------------------------

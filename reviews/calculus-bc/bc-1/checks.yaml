@@ -271,7 +271,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-a-q10
   response_format: choice-4
-  item_hash: 5f3aff66f8905b5ca98dc92fb2491835118a9a6b08fe08e25b4b240c2cace6b0
+  item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -310,7 +310,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-a-q18
   response_format: choice-4
-  item_hash: 554cd6b0f72f200933aedaac4d0ff3af6e214395706e96bdb7da32237fd9d8cf
+  item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -391,7 +391,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q04
   response_format: choice-4
-  item_hash: 68fe6b82ab776c2b2ceb6520f5ff177da79ee7091e6f0ce34c548a6bef97fd2a
+  item_hash: efa7910f83f62b6fbf48fb4bad8f47e9372333748dc79d0f3c558b3b556ed093
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -414,9 +414,9 @@ rows:
         from the BC fields) found no pair at or above the report limit (0.50) and no leak candidate.
     clues:
       result: clear
-      detail: The four statements have one shape and one length, differing only in "at least" or "exactly"
-        and in the count; no option reuses a word of the stem that the others lack, and the pairs "at
-        least" and "exactly" are each a named misreading.
+      detail: The four statements have one shape and one length, differing only in "at least", "exactly"
+        or "at most" and in the count; no option reuses a word of the stem that the others lack, and each
+        of "exactly", "at most" and the count one higher is a single named misreading.
     figure:
       result: n/a
       detail: no figure

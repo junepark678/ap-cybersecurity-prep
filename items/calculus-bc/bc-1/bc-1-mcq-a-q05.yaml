@@ -97,6 +97,8 @@ params:
   power: 2
   scale: 24
 bindings:
-  - {in: stem, text: '\([<<lo>>, <<hi>>]\)'}
-  - {in: stem, text: '\((<<lo>>, <<hi>>)\)'}
+  - {in: stem, text: 'The graph of \(f''\), the derivative of a function \(f\) that is continuous on the closed interval \([<<lo>>, <<hi>>]\), is shown.'}
+  - {in: stem, text: 'At what value of \(x\) in the open interval \((<<lo>>, <<hi>>)\) does \(f\) have a relative maximum?'}
   - {in: figure, at: curves.fprime.expr, text: '-x*(x-<<zero_a>>)*(x-<<zero_b>>)^<<power>>/<<scale>>'}
+  - {in: figure, at: curves.fprime.label, text: 'y = f′(x)'}
+task: 'does \(f\) have a relative maximum?'

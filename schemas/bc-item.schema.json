@@ -18,7 +18,8 @@
     "distractors",
     "skeleton",
     "params",
-    "bindings"
+    "bindings",
+    "task"
   ],
   "additionalProperties": false,
   "properties": {
@@ -195,6 +196,12 @@
         "$ref": "#/$defs/param"
       },
       "description": "The numeric inputs the stem and the figure use, by name; the machine check reads them from here."
+    },
+    "task": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 300,
+      "description": "The operation the question asks for, as one literal phrase of the stem (a whole clause, such as the final question). `bc items check` finds it whole in the stem and the machine check of the item asserts the same text as a constant, so a changed task word fails."
     },
     "bindings": {
       "type": "array",

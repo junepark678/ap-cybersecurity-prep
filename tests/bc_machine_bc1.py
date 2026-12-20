@@ -70,11 +70,27 @@ def spec_of(item: dict[str, Any]) -> dict[str, Any]:
     return yaml.safe_load((ITEMS / item["figure"]["spec"]).read_text(encoding="utf-8"))
 
 
-def inputs(item: dict[str, Any], *names: str) -> list[Fraction]:
+Binding = tuple[str, str, str]
+
+
+def bound(kind: str, text: str, at: str = "") -> Binding:
+    return (kind, at, text)
+
+
+def inputs(item: dict[str, Any], *names: str, task: str, bindings: list[Binding]) -> list[Fraction]:
     """The params `names` of the item, after the validator's own check of the params against the
-    stem and the figure (a number that is changed in one place and not the other fails here)."""
+    stem and the figure (a number that is changed in one place and not the other fails here).
+
+    `task` and `bindings` are constants of the check: the operation the question asks for, and
+    the templates that give every number its role. The record must carry exactly these, so an
+    edit of the stem that is made consistently in its template (a task word, an equation moved
+    or exchanged, a unit, a direction, an extra binding) fails here and not only in the
+    validator (second review of #355)."""
     problems = bc_items.param_problems(item, ITEMS)
     need(not problems, "; ".join(f"{p.where}: {p.measured}" for p in problems))
+    need(item["task"] == task, f"the task is {item['task']!r}, not {task!r}")
+    have = sorted((b["in"], b.get("at", ""), b["text"]) for b in item["bindings"])
+    need(have == sorted(bindings), f"the bindings differ from the ones this check reads: {have}")
     values = bc_items.param_values(item)
     missing = [n for n in names if n not in values]
     need(not missing, f"{item['id']} has no param {', '.join(missing)}")
@@ -113,8 +129,17 @@ def record(
     return out
 
 
-def option_number(text: str) -> Fraction:
-    return Fraction(bc_items.plain_option(text))
+def numeric_options(item: dict[str, Any]) -> dict[str, Fraction]:
+    """The numbers the options state, written alike: plain decimals with one count of decimal
+    places in every option, so `2.20` beside `3.0` (the same number with a trailing zero) is not
+    an option."""
+    texts = {k: bc_items.plain_option(v) for k, v in item["options"].items()}
+    need(
+        all(re.fullmatch(r"-?\d+(\.\d+)?", t) for t in texts.values()),
+        f"the options are not plain numbers: {texts}",
+    )
+    need(len({len(t.partition(".")[2]) for t in texts.values()}) == 1, f"decimals differ: {texts}")
+    return {k: Fraction(t) for k, t in texts.items()}
 
 
 def keyed(item: dict[str, Any], matching: list[str]) -> None:
@@ -141,11 +166,47 @@ def poly_eval(coeffs: list[Fraction], x: Fraction) -> Fraction:
     return total
 
 
+Q05_TASK = r"does \(f\) have a relative maximum?"
+Q05_BINDINGS = [
+    bound(
+        "stem",
+        r"The graph of \(f'\), the derivative of a function \(f\) that is continuous on the closed "
+        r"interval \([<<lo>>, <<hi>>]\), is shown.",
+    ),
+    bound(
+        "stem",
+        r"At what value of \(x\) in the open interval \((<<lo>>, <<hi>>)\) does \(f\) have a "
+        r"relative maximum?",
+    ),
+    bound(
+        "figure",
+        "-x*(x-<<zero_a>>)*(x-<<zero_b>>)^<<power>>/<<scale>>",
+        "curves.fprime.expr",
+    ),
+    bound("figure", "y = f\u2032(x)", "curves.fprime.label"),
+]
+
+
+def written(value: Any) -> Fraction:
+    """A coordinate of a figure spec (an integer or a quoted decimal) as an exact number."""
+    return Fraction(str(value))
+
+
 def check_q05() -> dict[str, Any]:
     """f'(x) = -x (x - a) (x - b)^p / k, the curve of the figure, rebuilt from the params."""
     item = load("bc-1-mcq-a-q05")
-    lo, hi, a, b, power, scale = inputs(item, "lo", "hi", "zero_a", "zero_b", "power", "scale")
-    options = {k: option_number(v) for k, v in item["options"].items()}
+    lo, hi, a, b, power, scale = inputs(
+        item,
+        "lo",
+        "hi",
+        "zero_a",
+        "zero_b",
+        "power",
+        "scale",
+        task=Q05_TASK,
+        bindings=Q05_BINDINGS,
+    )
+    options = numeric_options(item)
     expr = f"-x*(x-{num(a)})*(x-{num(b)})^{num(power)}/{num(scale)}"
     spec = spec_of(item)
     need(spec["curves"][0]["expr"] == expr, f"the figure's function is not {expr}")
@@ -155,6 +216,21 @@ def check_q05() -> dict[str, Any]:
     for root, times in ((Fraction(0), 1), (a, 1), (b, int(power))):
         for _ in range(times):
             fprime = poly_mul(fprime, [-root, Fraction(1)])
+
+    # The marked points of the figure are on the graph of f' exactly (no grid tolerance): the end
+    # points and the three zeros, every one filled, so a zero cannot move along the axis, leave
+    # the axis or become a hollow point.
+    marks = spec["points"]
+    need(
+        sorted(written(m["x"]) for m in marks) == sorted([lo, Fraction(0), a, b, hi]),
+        "the marked points are the two end points and the three zeros of f'",
+    )
+    for mark in marks:
+        need(mark["curve"] == "fprime" and mark["mark"] == "filled", f"mark {mark}")
+        need(
+            written(mark["y"]) == poly_eval(fprime, written(mark["x"])),
+            f"the point at x = {mark['x']} is not on the graph of f'",
+        )
 
     # Method 1: exact sign chart. The zeros of f' are found by exact search over the integers
     # inside the interval, the sign of f' is taken at the midpoint of each gap, and a relative
@@ -240,9 +316,19 @@ def described_signs(text: str) -> dict[tuple[int, int], int]:
     return out
 
 
+Q07_TASK = "Which of the following could be the differential equation?"
+Q07_BINDINGS = [
+    bound(
+        "stem",
+        r"A slope field for a differential equation \(\frac{dy}{dx} = g(x, y)\) is shown.",
+    ),
+    bound("figure", "x*(y-<<shift>>)", "field.expr"),
+]
+
+
 def check_q07() -> dict[str, Any]:
     item = load("bc-1-mcq-a-q07")
-    (shift,) = inputs(item, "shift")
+    (shift,) = inputs(item, "shift", task=Q07_TASK, bindings=Q07_BINDINGS)
     equations = q07_options(shift)
     need(spec_of(item)["field"]["expr"] == f"x*(y-{num(shift)})", "the figure's field")
     for letter, (text, _) in equations.items():
@@ -277,10 +363,22 @@ def check_q07() -> dict[str, Any]:
 # -- q18: interval of convergence -----------------------------------------------------------------
 
 
+Q18_TASK = r"For which values of \(x\) does the series converge?"
+Q18_BINDINGS = [
+    bound(
+        "stem",
+        r"\(\sum_{n=<<start>>}^{\infty} "
+        r"\frac{(<<coefficient>>x + <<offset>>)^n}{n \cdot <<base>>^n}\)",
+    ),
+]
+
+
 def check_q18() -> dict[str, Any]:
     """The series sum_{n=1} (a x + b)^n / (n c^n)."""
     item = load("bc-1-mcq-a-q18")
-    start, a, b, c = inputs(item, "start", "coefficient", "offset", "base")
+    start, a, b, c = inputs(
+        item, "start", "coefficient", "offset", "base", task=Q18_TASK, bindings=Q18_BINDINGS
+    )
     need(start == 1, "the check reads the series from n = 1")
 
     def term(x: Fraction, n: int) -> Fraction:
@@ -371,12 +469,41 @@ def check_q18() -> dict[str, Any]:
 # -- q23: related rates ---------------------------------------------------------------------------
 
 
+Q23_TASK = (
+    "At that instant, at what rate, in feet per second, is the distance between the dolly and "
+    "the spotlight increasing?"
+)
+Q23_BINDINGS = [
+    bound(
+        "stem", "moving away from the foot of a vertical mast at <<dolly_speed>> feet per second."
+    ),
+    bound(
+        "stem",
+        "At one instant the dolly is <<dolly_distance>> feet from the foot of the mast and the "
+        "spotlight is <<height>> feet above it.",
+    ),
+    bound(
+        "stem",
+        "A steel cable joins the spotlight to a fixed anchor on the track, <<anchor_distance>> "
+        "feet from the foot of the mast, and the length of the cable is decreasing at "
+        "<<cable_rate>> feet per second.",
+    ),
+]
+
+
 def check_q23() -> dict[str, Any]:
     item = load("bc-1-mcq-a-q23")
     speed, dist, height, anchor, rate = inputs(
-        item, "dolly_speed", "dolly_distance", "height", "anchor_distance", "cable_rate"
+        item,
+        "dolly_speed",
+        "dolly_distance",
+        "height",
+        "anchor_distance",
+        "cable_rate",
+        task=Q23_TASK,
+        bindings=Q23_BINDINGS,
     )
-    options = {k: option_number(v) for k, v in item["options"].items()}
+    options = numeric_options(item)
 
     # Method 1, exact: implicit differentiation of L^2 = anchor^2 + y^2 gives the rate of the
     # height from the cable, then of s^2 = x^2 + y^2 gives the rate of the separation.
@@ -467,10 +594,39 @@ def calculator_path_value(
     return gauss_kronrod(bc_calc_expr.compile_expr(last["expr"]), float(last["from"]), typed)
 
 
+B09_TASK = "What is the volume, in cubic units, of the solid generated?"
+B09_BINDINGS = [
+    bound(
+        "stem",
+        r"Let \(R\) be the region in the first quadrant bounded by the \(y\)-axis and the graphs "
+        r"of \(y = e^{x/<<exp_divisor>>}\) and \(y = <<line_intercept>> - x\), as shown.",
+    ),
+    bound("stem", r"Region \(R\) is revolved about the line \(y = <<axis_offset>>\)."),
+    bound("figure", "<<line_intercept>>-x", "curves.upper.expr"),
+    bound("figure", "exp(x/<<exp_divisor>>)", "curves.lower.expr"),
+    bound("figure", "y = <<line_intercept>> - x", "curves.upper.label"),
+    bound("figure", "y = e^(x/<<exp_divisor>>)", "curves.lower.label"),
+    bound("figure", "<<axis_offset>>", "axis.y"),
+    bound("figure", "line y = <<axis_offset>>", "axis.label"),
+    bound("figure", "<<region_from>>", "region.from"),
+    bound("figure", "intersection", "region.to"),
+    bound("path", "exp(x/<<exp_divisor>>)"),
+    bound("path", "<<line_intercept>>-x"),
+]
+
+
 def check_b_q09() -> dict[str, Any]:
     """The region between y = e^(x/d) and y = c - x, revolved about y = k."""
     item = load("bc-1-mcq-b-q09")
-    d, c, k, a = inputs(item, "exp_divisor", "line_intercept", "axis_offset", "region_from")
+    d, c, k, a = inputs(
+        item,
+        "exp_divisor",
+        "line_intercept",
+        "axis_offset",
+        "region_from",
+        task=B09_TASK,
+        bindings=B09_BINDINGS,
+    )
     options = decimal_options(item)
     df, cf, kf, af = float(d), float(c), float(k), float(a)
     # The region the figure shades is the one integrated below: its upper and lower curves are the
@@ -484,10 +640,22 @@ def check_b_q09() -> dict[str, Any]:
     need(Fraction(str(region["from"])) == a, f"the region starts at {region['from']}, not {a}")
     need(region["to"] == "intersection", "the region ends where the curves meet")
     need(Fraction(str(spec["axis"]["y"])) == k and "x" not in spec["axis"], "the figure's axis")
-    need(
-        (a == 0) == ("bounded by the \\(y\\)-axis" in " ".join(bc_items.stem_texts(item))),
-        "the stem names the y-axis as the left edge exactly when the region starts at x = 0",
-    )
+    need(a == 0, "the stem names the y-axis as the left edge, so the region starts at x = 0")
+    # Every marked point is on its curve (to 1e-9, the spec writes ten decimals), filled, and at the
+    # start of the region or the end of the curve's drawn domain; the edge points of both curves
+    # and the start of the region are all marked.
+    domains = {c_["id"]: [written(v) for v in c_["domain"]] for c_ in spec["curves"]}
+    shown = {"upper": lambda x: float(c) - x, "lower": lambda x: math.exp(x / float(d))}
+    marked = sorted((m["curve"], written(m["x"])) for m in spec["points"])
+    wanted = sorted((cid, x) for cid, ends in domains.items() for x in {*ends, a})
+    need(marked == wanted, f"the marked points {marked} are not the start and the ends {wanted}")
+    for mark in spec["points"]:
+        need(mark["mark"] == "filled", f"mark {mark} is not filled")
+        at = float(written(mark["x"]))
+        need(
+            abs(float(written(mark["y"])) - shown[mark["curve"]](at)) < 1e-9,
+            f"the point at x = {mark['x']} is not on its curve",
+        )
 
     def curve(x: float) -> float:
         return math.exp(x / df)
@@ -543,10 +711,39 @@ def check_b_q09() -> dict[str, Any]:
     return result
 
 
+B11_TASK = (
+    "What is the area of the region enclosed by the large loop, including the points inside the "
+    "small loop?"
+)
+B11_BINDINGS = [
+    bound(
+        "stem",
+        r"The graph of the polar curve \(r = <<base>> + <<amplitude>>\cos\theta\) for "
+        r"\(<<theta_start>> \le \theta \le <<periods>>\pi\) is shown.",
+    ),
+    bound("stem", "The curve has a large loop that contains a small loop."),
+    bound("figure", "<<base>>+<<amplitude>>*cos(x)", "polar.expr"),
+    bound("figure", "<<theta_start>>", "polar.theta.0"),
+    bound("figure", "<<periods>>*pi", "polar.theta.1"),
+    bound("figure", "r = <<base>> + <<amplitude>> cos \u03b8", "polar.label"),
+    bound("path", "<<base>>+<<amplitude>>*cos(x)"),
+    bound("path", "(<<base>>+<<amplitude>>*cos(x))^2"),
+]
+
+
 def check_b_q11() -> dict[str, Any]:
     """The polar curve r = a + b cos(theta), and the area of the loop that contains the other."""
     item = load("bc-1-mcq-b-q11")
-    a, b, start, periods = inputs(item, "base", "amplitude", "theta_start", "periods")
+    a, b, start, periods = inputs(
+        item, "base", "amplitude", "theta_start", "periods", task=B11_TASK, bindings=B11_BINDINGS
+    )
+    # The pilot draws exactly one turn, 0 to 2 pi: both loops are traced once, and every marked
+    # angle (0, pi / 2, pi, 3 pi / 2) lies in the range. A shorter or longer range changes what
+    # the figure shows, so it is not a binding to vary but a fact of this item.
+    need(
+        start == 0 and periods == 2,
+        f"the range is {num(start)} to {num(periods)} pi, not 0 to 2 pi",
+    )
     options = decimal_options(item)
     af, bf = float(a), float(b)
     spec = spec_of(item)["polar"]
@@ -557,6 +754,14 @@ def check_b_q11() -> dict[str, Any]:
 
     def r(theta: float) -> float:
         return af + bf * math.cos(theta)
+
+    angles = {"0": 0.0, "pi/2": PI / 2, "pi": PI, "3*pi/2": 3 * PI / 2}
+    marks = spec_of(item)["points"]
+    need(sorted(str(m["theta"]) for m in marks) == sorted(angles), "the marked angles")
+    for mark in marks:
+        theta = angles[str(mark["theta"])]
+        need(mark["mark"] == "filled", f"mark {mark} is not filled")
+        need(abs(float(written(mark["r"])) - r(theta)) < 1e-9, f"the point at {mark['theta']}")
 
     # Method 1: bisection for the first zero of r, then adaptive Gauss-Kronrod on the area
     # integral (1/2) * 2 * integral of r^2 from 0 to the zero, the large loop being symmetric.
@@ -606,16 +811,56 @@ def check_b_q11() -> dict[str, Any]:
 # -- editorial items ------------------------------------------------------------------------------
 
 
+Q10_TASK = "Which of the following statements describes the series?"
+Q10_BINDINGS = [
+    bound(
+        "stem",
+        r"\(\sum_{n=<<start>>}^{\infty} (-1)^{n+<<sign_offset>>} "
+        r"\frac{n}{n^<<power>> + <<shift>>}\)",
+    ),
+]
+# The four statements, whole: a check that reads a part of an option ("approach 0") accepts
+# "approach 0.5", and one that drops a word ("absolutely") accepts a second true option.
+Q10_STATEMENTS = {
+    "A": "The series converges absolutely, since the absolute values of its terms approach 0 and "
+    "eventually decrease.",
+    "B": "The series diverges, since the absolute values of its terms increase from the first term "
+    "to the second.",
+    "C": "The series diverges, since the series of the absolute values of its terms behaves like a "
+    "divergent harmonic series.",
+    "D": "The series converges conditionally, since the alternating series test applies but the "
+    "series of absolute values diverges.",
+}
+
+
 def check_q10() -> dict[str, Any]:
     """Supporting sanity check of the alternating-series statement; the check is editorial.
     The series is sum (-1)^(n + s) n / (n^p + h) from n = 1."""
     item = load("bc-1-mcq-a-q10")
-    start, sign_offset, power, shift = inputs(item, "start", "sign_offset", "power", "shift")
-    terms = {n: Fraction(n) / (Fraction(n) ** int(power) + shift) for n in range(int(start), 2000)}
-    first = int(start)
-    # The absolute values increase from the first term to the second (option B's premise is
-    # false only because a finite number of early terms does not matter), then decrease from
-    # the second term on, and approach 0.
+    start, sign_offset, power, shift = inputs(
+        item,
+        "start",
+        "sign_offset",
+        "power",
+        "shift",
+        task=Q10_TASK,
+        bindings=Q10_BINDINGS,
+    )
+    need(
+        all(v.denominator == 1 for v in (start, sign_offset, power, shift)),
+        "the start, the sign offset, the power and the shift are integers",
+    )
+    first, s0, p0 = int(start), int(sign_offset), int(power)
+    need(p0 >= 2 and shift > 0, "the power is at least 2 and the shift is positive")
+    terms = {n: Fraction(n) / (Fraction(n) ** p0 + shift) for n in range(first, 2000)}
+    # The terms alternate in sign: (-1)^(n + s) with an integer offset s.
+    signed = {n: (-1) ** (n + s0) * t for n, t in terms.items()}
+    need(
+        all(signed[n] * signed[n + 1] < 0 for n in range(first, 1999)), "the signs do not alternate"
+    )
+    # The absolute values increase from the first term to the second (option B's premise: a
+    # finite number of early terms does not matter), then decrease from the second term on, and
+    # approach 0.
     need(terms[first] < terms[first + 1], "the terms do not increase from the first to the second")
     need(
         all(terms[n + 1] < terms[n] for n in range(first + 1, 1999)),
@@ -626,14 +871,42 @@ def check_q10() -> dict[str, Any]:
     need(all(n * t >= Fraction(1, 2) for n, t in terms.items() if n > first), "absolute divergence")
     # The statements about the terms are the facts just checked: they approach 0, they increase
     # from the first term to the second, they decrease from the second, and the series of absolute
-    # values diverges (a comparison with the harmonic series).
+    # values diverges (a comparison with the harmonic series); so the series converges, by the
+    # alternating series test, and not absolutely: it converges conditionally. Each option is
+    # compared whole, after the whitespace is collapsed.
     options = item["options"]
-    need("approach 0" in options["A"] and "eventually decrease" in options["A"], "option A")
-    need("increase from the first term to the second" in options["B"], "option B")
-    need("harmonic" in options["C"] and "diverges" in options["C"], "option C")
-    need("converges conditionally" in options["D"], "option D")
+    for letter, statement in Q10_STATEMENTS.items():
+        need(
+            " ".join(options[letter].split()) == statement, f"option {letter} is not {statement!r}"
+        )
     keyed(item, ["D"])
     return record("none")
+
+
+B04_TASK = (
+    "Which of the following is the strongest statement about the number of distinct solutions "
+    "that must be true?"
+)
+B04_BINDINGS = [
+    bound(
+        "stem",
+        r"The function \(f\) is continuous on the closed interval \([<<x_0>>, <<x_4>>]\).",
+        "0",
+    ),
+    bound(
+        "stem",
+        r"Consider the solutions of \(f(x) = <<level>>\) in the open interval "
+        r"\((<<x_0>>, <<x_4>>)\).",
+        "0",
+    ),
+    bound("stem", r"\(x\)", "1.columns.0"),
+    bound("stem", r"\(f(x)\)", "1.rows.0.0"),
+    *[
+        bound("stem", rf"\(<<{v}_{i}>>\)", at)
+        for i in range(5)
+        for v, at in (("x", f"1.columns.{i + 1}"), ("f", f"1.rows.0.{i + 1}"))
+    ],
+]
 
 
 def check_b_q04() -> dict[str, Any]:
@@ -641,7 +914,7 @@ def check_b_q04() -> dict[str, Any]:
     asks for the solutions of f(x) = level, and the sign changes are those of f(x) - level."""
     item = load("bc-1-mcq-b-q04")
     names = [f"{v}_{i}" for v in "xf" for i in range(5)]
-    *values, level = inputs(item, *names, "level")
+    *values, level = inputs(item, *names, "level", task=B04_TASK, bindings=B04_BINDINGS)
     xs, fs = values[:5], values[5:]
     table = item["stem"][1]
     need(
@@ -677,11 +950,13 @@ def check_b_q04() -> dict[str, Any]:
         "A": ("at least", guaranteed),
         "B": ("exactly", guaranteed),
         "C": ("at least", guaranteed + 1),
-        "D": ("exactly", guaranteed + 1),
+        "D": ("at most", guaranteed),
     }
 
     def forced(kind: str, count: int) -> bool:
-        return all(n >= count if kind == "at least" else n == count for n in possible)
+        holds = {"at least": lambda n: n >= count, "exactly": lambda n: n == count}
+        holds["at most"] = lambda n: n <= count
+        return all(holds[kind](n) for n in possible)
 
     for letter, (kind, count) in statements.items():
         need(

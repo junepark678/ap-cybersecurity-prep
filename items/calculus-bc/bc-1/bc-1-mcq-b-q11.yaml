@@ -102,10 +102,12 @@ params:
   theta_start: 0
   periods: 2
 bindings:
-  - {in: stem, text: '\(r = <<base>> + <<amplitude>>\cos\theta\)'}
-  - {in: stem, text: '\(<<theta_start>> \le \theta \le <<periods>>\pi\)'}
+  - {in: stem, text: 'The graph of the polar curve \(r = <<base>> + <<amplitude>>\cos\theta\) for \(<<theta_start>> \le \theta \le <<periods>>\pi\) is shown.'}
+  - {in: stem, text: 'The curve has a large loop that contains a small loop.'}
   - {in: figure, at: polar.expr, text: '<<base>>+<<amplitude>>*cos(x)'}
   - {in: figure, at: polar.theta.0, text: '<<theta_start>>'}
   - {in: figure, at: polar.theta.1, text: '<<periods>>*pi'}
+  - {in: figure, at: polar.label, text: 'r = <<base>> + <<amplitude>> cos θ'}
   - {in: path, text: '<<base>>+<<amplitude>>*cos(x)'}
   - {in: path, text: '(<<base>>+<<amplitude>>*cos(x))^2'}
+task: 'What is the area of the region enclosed by the large loop, including the points inside the small loop?'

@@ -97,13 +97,16 @@ params:
   axis_offset: -2
   region_from: 0
 bindings:
-  - {in: stem, text: '\(y = e^{x/<<exp_divisor>>}\)'}
-  - {in: stem, text: '\(y = <<line_intercept>> - x\)'}
-  - {in: stem, text: '\(y = <<axis_offset>>\)'}
+  - {in: stem, text: 'Let \(R\) be the region in the first quadrant bounded by the \(y\)-axis and the graphs of \(y = e^{x/<<exp_divisor>>}\) and \(y = <<line_intercept>> - x\), as shown.'}
+  - {in: stem, text: 'Region \(R\) is revolved about the line \(y = <<axis_offset>>\).'}
   - {in: figure, at: curves.upper.expr, text: '<<line_intercept>>-x'}
   - {in: figure, at: curves.lower.expr, text: 'exp(x/<<exp_divisor>>)'}
+  - {in: figure, at: curves.upper.label, text: 'y = <<line_intercept>> - x'}
+  - {in: figure, at: curves.lower.label, text: 'y = e^(x/<<exp_divisor>>)'}
   - {in: figure, at: axis.y, text: '<<axis_offset>>'}
+  - {in: figure, at: axis.label, text: 'line y = <<axis_offset>>'}
   - {in: figure, at: region.from, text: '<<region_from>>'}
   - {in: figure, at: region.to, text: 'intersection'}
   - {in: path, text: 'exp(x/<<exp_divisor>>)'}
   - {in: path, text: '<<line_intercept>>-x'}
+task: 'What is the volume, in cubic units, of the solid generated?'

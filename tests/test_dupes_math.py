@@ -66,6 +66,13 @@ def test_a_formula_is_reduced_to_its_shape(tex: str, expected: str) -> None:
         (r"\log_e x", r"\log _e x", r"\log_ e x", r"\log_{ e } x", r"\log _{e} t", r"\ln x"),
         (r"x^{2}", r"x ^ {2}", r"x^ 2", "x^2"),
         (r"\sqrt{x+1}", r"\sqrt {x+1}", r"\sqrt{ t + 5 }"),
+        # a braced base needs no space before the next letter, and a fraction takes a braced
+        # group or one atom for each argument, alone (P7 of the second review of #355)
+        (r"\log_{e} x", r"\log_{e}x", r"\log_e x", r"\log_{e}t", r"\ln x", r"\ln t"),
+        (r"x\log_{e}x", r"x \log_{e} x", r"x\ln x"),
+        (r"\frac{x}{3}", r"\frac{x}3", r"\frac x{3}", r"\frac x3", r"\frac{ x }3", "x/3"),
+        (r"\frac{3x+2}{x-1}", r"\frac{3x+2}{x-1}", "(3x+2)/(x-1)"),
+        (r"\frac{1}{x}", r"\frac 1x", r"\frac1{x}", r"\frac{1} x"),
         # one way to write each comparison
         (r"x \le y", r"x \leq y", r"a\leq b", r"p \le q"),
         (r"x \ge y", r"x \geq y", r"a\geq b"),
@@ -231,6 +238,26 @@ def test_a_derivative_duplicate_with_added_spaces_is_found(tmp_path: Path) -> No
         r"For \(g(t) = \frac {7t+9} {t-4} + \log _e t\) with \(1 \leq t \leq 4\), what is "
         r"\(g'(2)\)?",
         [r"\(\frac {1} {t}\)", r"\(\log _e t\)", r"\(t ^ {2}\)", r"\(\frac{t} {3}\)"],
+    )
+    (finding,) = scan(tmp_path, first, second)
+    assert finding.score == 1.0
+
+
+def test_a_duplicate_with_a_tight_log_base_and_mixed_fractions_is_found(tmp_path: Path) -> None:
+    """P7: `\\log_{e}x` and `\\frac{x}3` differ from the spaced forms only in typing, and the
+    respaced derivative fixture scored 0.455 when the base was followed by a letter."""
+    first = math_item(
+        "exam-1",
+        1,
+        r"For \(f(x) = \frac{3x+2}{x-1} + \log_e x\) with \(1 \le x \le 4\), what is \(f'(2)\)?",
+        [r"\(\frac{1}{x}\)", r"\(\log_e x\)", r"\(x^{2}\)", r"\(\frac{x}{3}\)"],
+    )
+    second = math_item(
+        "exam-2",
+        1,
+        r"For \(g(t) = \frac{7t+9}{t-4} + \log_{e}t\) with \(1 \leq t \leq 4\), what is "
+        r"\(g'(2)\)?",
+        [r"\(\frac 1t\)", r"\(\log_{e}t\)", r"\(t^{2}\)", r"\(\frac{t}3\)"],
     )
     (finding,) = scan(tmp_path, first, second)
     assert finding.score == 1.0

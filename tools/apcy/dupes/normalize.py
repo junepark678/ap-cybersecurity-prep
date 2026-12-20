@@ -262,13 +262,13 @@ _FUNCTION_WORDS = (
     "arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|sec|csc|cot|exp|log|lim|sqrt|sum|int|ln"
 )
 _MATH_TOKEN = re.compile(
-    r"\\?log_(?:\{e\}|e)(?![A-Za-z])"
+    r"\\?log_\{e\}|\\?log_e(?![A-Za-z])"
     r"|\\[A-Za-z]+|\\[,:;! ]"
     rf"|(?:{_FUNCTION_WORDS})(?![a-z])"
     r"|\d+(?:\.\d+)?|\.\d+|[A-Za-z]|[^\s]"
 )
-_FRACTION = re.compile(r"\\[dt]?frac(?=\{)")
-_BARE_FRACTION = re.compile(r"\\([dt]?frac)\s*([0-9A-Za-z])\s*([0-9A-Za-z])")
+_FRACTION = re.compile(r"\\[dt]?frac(?![A-Za-z])")
+_ATOM = re.compile(r"\s*(\\[A-Za-z]+|[0-9A-Za-z])")
 _DROPPED = frozenset({r"\,", r"\:", r"\;", r"\!", "\\ ", r"\left", r"\right", r"\big", r"\Big"})
 _GREEK_NAMES = frozenset(
     "alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi "
@@ -296,20 +296,29 @@ def _group_end(source: str, start: int) -> int | None:
     return None
 
 
+def _argument(source: str, start: int) -> tuple[str, int] | None:
+    """The argument of a `\\frac` that begins at `start`: a braced group or a single atom (a digit,
+    a letter or a command such as `\\pi`), each independently of the other argument. Returns its
+    text and the index after it."""
+    while source[start : start + 1].isspace():
+        start += 1
+    if source[start : start + 1] == "{":
+        end = _group_end(source, start)
+        return (source[start + 1 : end], end + 1) if end is not None else None
+    atom = _ATOM.match(source, start)
+    return (atom.group(1), atom.end()) if atom else None
+
+
 def _infix_fractions(source: str) -> str:
-    """`\\frac{a}{b}` as `(a)/(b)`, innermost first, keeping groups inside either operand."""
-    source = _BARE_FRACTION.sub(r"\\\1{\2}{\3}", source)
+    """`\\frac{a}{b}` as `(a)/(b)`, innermost first, keeping groups inside either operand. Each
+    argument is a braced group or a single atom on its own, so `\\frac{x}3`, `\\frac x{3}`,
+    `\\frac 12` and `\\frac{x}{3}` agree."""
     for match in reversed(list(_FRACTION.finditer(source))):
-        numerator = match.end()
-        close_top = _group_end(source, numerator)
-        if close_top is None:
+        top = _argument(source, match.end())
+        bottom = _argument(source, top[1]) if top else None
+        if top is None or bottom is None:
             continue
-        close_bottom = _group_end(source, close_top + 1)
-        if close_bottom is None:
-            continue
-        top = source[numerator + 1 : close_top]
-        bottom = source[close_top + 2 : close_bottom]
-        source = f"{source[: match.start()]}({top})/({bottom}){source[close_bottom + 1 :]}"
+        source = f"{source[: match.start()]}({top[0]})/({bottom[0]}){source[bottom[1] :]}"
     return source
 
 

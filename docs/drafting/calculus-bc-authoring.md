@@ -58,6 +58,7 @@ closed schema `schemas/bc-item.schema.json`. It holds, in this order:
 | `skeleton` | one sentence naming the structure of the solution with every constant removed (see below). |
 | `params` | the numeric inputs of the stem and the figure, by name (see below). |
 | `bindings` | where each param is written: templates matched whole in the stem, the figure or the calculator path (see below). |
+| `task` | the operation the question asks for: one literal phrase of the stem, found whole (see below). |
 
 A number outside a formula is never written with an ASCII hyphen as its minus: a negative table cell is
 `\(-3\)` (or U+2212), and `bc items check` fails `item minus` on a bare `-3` (a hyphen is not a minus
@@ -123,10 +124,38 @@ write, and the machine check of the item reads its inputs from it, not from a co
     figure inputs, so `region.from` is a param (`region_from`) that the machine check integrates from;
   * `in: path`: a whole expression of the calculator path.
 
-  The validator then requires that every number of the stem lies inside a matched binding, that every
-  figure input with a number has a binding at its label, and that every param is used by a binding.
-  A role swap of two params (q18's coefficient 2 and base 3), a changed level, bound or axis, and an
-  extra term in a formula are therefore refused by `bc items check` itself, before any recomputation.
+  A phrase is found only at its boundaries: it begins at the start of the text, after a space or
+  after `(`, and ends at the end of the text or before `.,;:?!)` (before a space too, when the
+  template itself ends in one of those). Bind a **whole clause or sentence**, not a fragment, so the
+  units, the direction and the roles it names are bound with the number:
+  `moving away from the foot of a vertical mast at <<dolly_speed>> feet per second.` is not found
+  when the stem says `toward`, `feet per minute` or `feet per second squared`, and
+  `Region \(R\) is revolved about the line \(y = <<axis_offset>>\).` is not found when the axis and
+  the boundary line exchange their equations.
+
+  The validator then requires that every number of the stem lies inside a matched binding, that
+  **every cell of a table is bound whole** (the headers `\(x\)` and `\(f(x)\)` too, with `at`), that
+  every figure input **and every label** (`curves.<id>.label`, `polar.label`, `axis.label`) has a
+  binding of its own name (a label with a number is built from params, `y = <<line_intercept>> - x`),
+  and that every param is used by a binding. A role swap of two params (q18's coefficient 2 and base
+  3), a changed level, bound or axis, an exchanged or relocated equation, a changed unit or
+  direction, and an extra term in a formula are therefore refused by `bc items check` itself, before
+  any recomputation.
+* **The task** (`task`, rule `item task`). The operation the question asks for is one literal phrase
+  of the stem, a whole clause such as `does \(f\) have a relative maximum?`, found by the same
+  boundary rule. Write the stem so that the task is a clause of its own (q10: `Consider the series
+  ...  Which of the following statements describes the series?`, with the series in a formula of
+  its own). The machine check asserts the same text as a constant, so `maximum` to `minimum`, `dy/dx`
+  to `dx/dy`, `converge` to `converge absolutely` and `outer loop` to `inner loop` fail in the
+  validator, and fail in the check when the task and the stem change together.
+* **Expected bindings.** Each machine check also holds the item's bindings as constants (`inputs()`
+  takes `task=` and `bindings=`), and the record must carry exactly that set: an edit of the stem
+  and its template together, or an extra binding added to cover a new number (`In <<year>> ...`),
+  is a failure of the check and not only of the validator.
+* **Incidental numbers.** A year, a question number or any number that is not part of the
+  mathematics is a number the checks must read. Leave it out (question numbering stays out of the
+  stem: write `On a film set`, not `Question 23. On a film set`), or make it a param with its own
+  binding and a check that reads it.
   Each item also states what its question asks for as a param when a number could change the
   answer without being a coefficient: b-q04's `level` is the `0` of `f(x) = 0`, and its sign
   changes are those of `f(x)` minus the level.
@@ -135,14 +164,31 @@ write, and the machine check of the item reads its inputs from it, not from a co
   are compared with the setup it integrates, and the calculator-path strings are rebuilt from the
   params. A change of the stem and the params together that moves the answer fails against the
   options.
+* **Figure geometry.** The machine check compares each marked point with the mathematics, exactly or
+  to 1e-9, with no grid tolerance: q05's marks are the end points and the three zeros of f', every
+  one on the graph and filled; b-q09's marks are the start of the region and the ends of both
+  curves, on their curves; b-q11's marks are at 0, pi/2, pi and 3 pi/2 on the curve, and its range is
+  exactly 0 to 2 pi (both loops traced once, every marked angle inside).
+* **The statements of an option** that a check reads are compared whole (q10: the four statements
+  are constants, each compared after the whitespace is collapsed; the power, the shift and the sign
+  offset are integers and the signs of the terms alternate), so `approach 0.5` for `approach 0`, a
+  dropped `absolutely` and a changed sign each fail. Numeric options are plain numbers with one count
+  of decimal places.
+* **The boundary of the mechanical checks** is in `docs/contracts.md` ("What the checks guard"):
+  numbers, the roles of expressions, units, directions, answer-critical figure geometry and labels,
+  the option text a check reads and one bound task phrase are guarded by bindings and machine checks;
+  all other natural-language wording is guarded by the independent blind solve and the editorial
+  check. `tests/bc_hand_mutations.py` holds the hand-made edits (with the gate that must refuse each).
 * **The generic guard** (`tests/bc_mutations.py`, run for every check in `machine.CHECKS`, and for
   every pilot item against the validator in `tests/test_bc_items.py`): each number of the stem, the
   options and the figure's mathematics is replaced, one occurrence at a time, by a number that is no
   param and by the value of every other param, and every pair of params with different values is
-  swapped. Every mutant must fail; a mutant that passes is a number nobody binds. It runs over
+  swapped; each token also gains a decimal tail (`0` to `0.5`) and a trailing zero (`1` to `10`), the
+  formulas of every pair of stem places are exchanged, and each word of the task is deleted.
+  Every mutant must fail; a mutant that passes is a number, a role or a word nobody binds. It runs over
   `machine.CHECKS`, so the next 34 items are covered when their checks are added. Options are
-  checked by the machine check only (a prose option such as "approach 0" is tied to the fact the
-  check computes).
+  checked by the machine check only (a prose option such as q10's is compared whole with the
+  statement the check holds).
 * Not covered: a number that the stem states in words ("twice"), and a number the solution derives.
 
 ### Applied settings: the scenario registry (decision D2, #336)

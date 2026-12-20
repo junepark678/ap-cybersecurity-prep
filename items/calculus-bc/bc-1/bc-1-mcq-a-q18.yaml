@@ -26,8 +26,8 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      For which values of \(x\) does the series \(\sum_{n=1}^{\infty} \frac{(2x + 1)^n}{n \cdot
-      3^n}\) converge?
+      Consider the series \(\sum_{n=1}^{\infty} \frac{(2x + 1)^n}{n \cdot 3^n}\). For which values
+      of \(x\) does the series converge?
 options:
   A: '\((-2, 1]\)'
   B: '\([-2, 1)\)'
@@ -80,3 +80,4 @@ params:
   base: 3
 bindings:
   - {in: stem, text: '\(\sum_{n=<<start>>}^{\infty} \frac{(<<coefficient>>x + <<offset>>)^n}{n \cdot <<base>>^n}\)'}
+task: 'For which values of \(x\) does the series converge?'

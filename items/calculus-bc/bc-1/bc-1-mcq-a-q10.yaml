@@ -26,8 +26,8 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      Which of the following statements describes the series \(\sum_{n=1}^{\infty} (-1)^{n+1}
-      \frac{n}{n^2 + 4}\)?
+      Consider the series \(\sum_{n=1}^{\infty} (-1)^{n+1} \frac{n}{n^2 + 4}\). Which of the
+      following statements describes the series?
 options:
   A: The series converges absolutely, since the absolute values of its terms approach 0 and eventually decrease.
   B: The series diverges, since the absolute values of its terms increase from the first term to the second.
@@ -83,3 +83,4 @@ params:
   shift: 4
 bindings:
   - {in: stem, text: '\(\sum_{n=<<start>>}^{\infty} (-1)^{n+<<sign_offset>>} \frac{n}{n^<<power>> + <<shift>>}\)'}
+task: 'Which of the following statements describes the series?'
