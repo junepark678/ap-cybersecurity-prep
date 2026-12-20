@@ -77,9 +77,12 @@ This product includes software developed by Carnegie Mellon University.
 
 ## AppImage runtime
 
-The AppImage starts from the pinned [type-2 runtime](app/scripts/desktop-alpine/runtime-policy.json),
-which links these components statically. Their notices are in
-`usr/share/doc/practice-exam/appimage-runtime/` inside the AppImage.
+The AppImage starts from a pinned type-2 runtime, which links these
+components statically. Its policy is
+[runtime-policy.json](app/scripts/desktop-alpine/runtime-policy.json) in the
+repository. Inside the AppImage, the notices are in
+`usr/share/doc/practice-exam/appimage-runtime/`, with the same policy as
+`usr/share/doc/practice-exam/appimage-runtime/components.json`.
 
 | Component | Version | Licence |
 | --- | --- | --- |

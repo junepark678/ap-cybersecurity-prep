@@ -1,6 +1,7 @@
 """Check the notice index against the source tree without installing the app."""
 
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -103,10 +104,17 @@ def test_appimage_notices():
     alpine = APP / "scripts/desktop-alpine"
     script = (alpine / "licenses.sh").read_text(encoding="utf-8")
     doc = "usr/share/doc/practice-exam/"
-    assert f"DOC=$A/{doc.rstrip('/')}" in script
-    for name in ("ALPINE-PACKAGES.tsv", "THIRD-PARTY-LICENSES.txt", "appimage-runtime/"):
-        assert f'"$DOC/{name.rstrip("/")}' in script
-        assert f"`{name}`" in NOTICE or f"`{doc}{name}`" in NOTICE
+    assert re.search(rf"^DOC=\$A/{re.escape(doc.rstrip('/'))}$", script, re.M)
+    # Each name NOTICE.md gives must be the exact destination of a copy.
+    destinations = {
+        "ALPINE-PACKAGES.tsv": '"$DOC/ALPINE-PACKAGES.tsv"',
+        "THIRD-PARTY-LICENSES.txt": '"$DOC/THIRD-PARTY-LICENSES.txt"',
+        "appimage-runtime/": '"$DOC/appimage-runtime/$notice"',
+        "appimage-runtime/components.json": '"$DOC/appimage-runtime/components.json"',
+    }
+    for name, destination in destinations.items():
+        assert re.search(rf"^\s*cp\b.* {re.escape(destination)}$", script, re.M), name
+        assert f"`{name}`" in NOTICE or f"`{doc}{name}`" in NOTICE, name
     # licenses.sh copies this line into the packaged Flite notice.
     advert = "This product includes software developed by Carnegie Mellon University."
     assert advert in NOTICE.splitlines()
