@@ -13,8 +13,8 @@ The row table is [fable-rc1-items.csv](fable-rc1-items.csv), 1,710 rows. It is p
 | Repository | `junepark678/ap-cybersecurity-prep` |
 | Tag | `rc-1` (annotated tag object `d03e1a2603ce760d7e7ada56af49bf657ad3cffd`) |
 | Commit | `b06755f29361850a8ab27b9c5cc7943c43bd2cab` |
-| Bundle | `/home/june/.cache/apcy-rc1/release.zip` |
-| AppImage | `/home/june/.cache/apcy-rc1/Practice_Exam-release-x86_64.AppImage` |
+| Bundle | `<artifacts>/release.zip` |
+| AppImage | `<artifacts>/Practice_Exam-release-x86_64.AppImage` |
 
 ### Checksums before and after
 
@@ -24,7 +24,7 @@ The row table is [fable-rc1-items.csv](fable-rc1-items.csv), 1,710 rows. It is p
 | SHA-256 of `release.zip` | `f0569ace313b5e506076a1fc798953e723f79ca904cca6b1ed24740fc035adcf` | `f0569ace313b5e506076a1fc798953e723f79ca904cca6b1ed24740fc035adcf` |
 | SHA-256 of the AppImage | `8317d72b28071d624b8ff9ac6ff52064fafc00d087bdc92cb2ffa692df6dd74f` | `8317d72b28071d624b8ff9ac6ff52064fafc00d087bdc92cb2ffa692df6dd74f` |
 
-The two sets are identical. They equal the values in the brief and in `release/CANDIDATE.md` on branch `release/rc-1` (commit `64e7c1ab`). Nothing was written into `/home/june/.cache/apcy-rc1`. The bundle was inspected through a copy in my scratch folder.
+The two sets are identical. They equal the values in the brief and in `release/CANDIDATE.md` on branch `release/rc-1` (commit `64e7c1ab`). Nothing was written into `<artifacts>`. The bundle was inspected through a copy in my scratch folder.
 
 ### Exam hashes
 
@@ -55,8 +55,8 @@ The generated worksheets in the repository are the ones shipped: the seed lists 
 
 | Reference | Path | SHA-256 |
 | --- | --- | --- |
-| AP Cybersecurity Course and Exam Description, 192 PDF pages | `/home/june/Downloads/ap-cybersecurity-course-and-exam-description.pdf` | `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da` |
-| Text extraction of the same document, 7,946 lines | `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/ceb.txt` | `cca540e8f9e29f4eaada9f57526d525fd26616f118b1ec2056dfa2421975392c` |
+| AP Cybersecurity Course and Exam Description, 192 PDF pages | `<course-description.pdf>` | `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da` |
+| Text extraction of the same document, 7,946 lines | `<scratch>/ceb.txt` | `cca540e8f9e29f4eaada9f57526d525fd26616f118b1ec2056dfa2421975392c` |
 
 No reference is a clone, so there are no reference commits. No reference code was built, installed or run. `discovery-ced.md` in the same folder was not needed and was not read.
 

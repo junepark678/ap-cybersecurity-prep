@@ -6,7 +6,7 @@ Across seven projects I found **0 blocking, 1 should-review and 7 notes**. A100-
 
 ## Release identity and reference inventory
 
-I read #100 including the ADR 0002 scope change and checked the release record at `64e7c1a:release/CANDIDATE.md`. I ran the tag lookup and SHA-256 checks before inspection and again after it. The two sets are identical and match the record. The files under `/home/june/.cache/apcy-rc1/` were only hashed. This comparison uses the tagged source, with no need to open or unpack either binary. I never built, installed or executed reference code. All analysis scripts and intermediate data stayed in private scratch space outside the repository.
+I read #100 including the ADR 0002 scope change and checked the release record at `64e7c1a:release/CANDIDATE.md`. I ran the tag lookup and SHA-256 checks before inspection and again after it. The two sets are identical and match the record. The files under `<artifacts>/` were only hashed. This comparison uses the tagged source, with no need to open or unpack either binary. I never built, installed or executed reference code. All analysis scripts and intermediate data stayed in private scratch space outside the repository.
 
 | Check | Before | After |
 |---|---|---|
@@ -14,7 +14,7 @@ I read #100 including the ADR 0002 scope change and checked the release record a
 | `release.zip` | `f0569ace313b5e506076a1fc798953e723f79ca904cca6b1ed24740fc035adcf` | `f0569ace313b5e506076a1fc798953e723f79ca904cca6b1ed24740fc035adcf` |
 | `Practice_Exam-release-x86_64.AppImage` | `8317d72b28071d624b8ff9ac6ff52064fafc00d087bdc92cb2ffa692df6dd74f` | `8317d72b28071d624b8ff9ac6ff52064fafc00d087bdc92cb2ffa692df6dd74f` |
 
-All reference paths resolve under `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/`. Discovery pointers were `discovery-bluebook-ui.md:37–41` and `discovery-bluebook-flow.md:110,152`. I used the three checkouts specified for #100, verified HEADs and checked tracked reference bytes against their Git blob IDs.
+All reference paths resolve under `<scratch>/`. Discovery pointers were `discovery-bluebook-ui.md:37–41` and `discovery-bluebook-flow.md:110,152`. I used the three checkouts specified for #100, verified HEADs and checked tracked reference bytes against their Git blob IDs.
 
 | ID | Checkout | Commit | Licence evidence |
 |---|---|---|---|

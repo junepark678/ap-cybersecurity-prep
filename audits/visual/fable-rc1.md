@@ -11,7 +11,7 @@ report gives facts, measurements and classes only.
 | Audited commit | `b06755f29361850a8ab27b9c5cc7943c43bd2cab` |
 | Tag | `rc-1` |
 | Candidate record | `release/CANDIDATE.md` in commit `64e7c1ab99906dbb6c0046d5991a81e9e1df28b4` (branch `release/rc-1`) |
-| Private artifacts | `/home/june/.cache/apcy-rc1` (read in place or through scratch copies; never written) |
+| Private artifacts | `<artifacts>` (read in place or through scratch copies; never written) |
 | Audit date | 2026-12-20 |
 | Auditor | Fable (Claude), dirty-room comparison auditor |
 
@@ -34,9 +34,9 @@ or this report, and no reference code was built, installed or run.
 
 | Reference | Path | Notes |
 |---|---|---|
-| Reference screenshots (31 PNG files) | `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/bluebook-refs/` | 20 captures of the real exam app and its guides, and 11 `clone-ggsno-*.png` icon files |
-| Discovery note, screens | `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/discovery-bluebook-ui.md` | read in full |
-| Discovery note, flow | `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/discovery-bluebook-flow.md` | read in full |
+| Reference screenshots (31 PNG files) | `<scratch>/bluebook-refs/` | 20 captures of the real exam app and its guides, and 11 `clone-ggsno-*.png` icon files |
+| Discovery note, screens | `<scratch>/discovery-bluebook-ui.md` | read in full |
+| Discovery note, flow | `<scratch>/discovery-bluebook-flow.md` | read in full |
 | Third-party clone | `ggsno/Digital-SAT-simulator-client`, commit `5d8e07c5` (as recorded in the screens discovery note, source S12) | only its 11 icon PNGs in the screenshots folder were looked at; no clone source was at a named path and none was read |
 
 ### 1.3 Our side
@@ -44,13 +44,13 @@ or this report, and no reference code was built, installed or run.
 | Material | Where |
 |---|---|
 | Clean spec | `specs/ui/shell-and-section-1.md`, `specs/ui/flow-tools-section-2.md`, `specs/ui/decisions.md` at rc-1 |
-| Screens | kept e2e screenshots, `/home/june/.cache/apcy-rc1/app-e2e/chromium-http/screenshots/` (555 files); no new run was made |
+| Screens | kept e2e screenshots, `<artifacts>/app-e2e/chromium-http/screenshots/` (555 files); no new run was made |
 | Own artwork | `app/src/assets/own/` (37 icons and 2 artwork drawings) |
 | Text catalogue | `app/src/text/catalogue.ts`, `gallery.ts`, `block-gallery.ts`, `editor-lab.ts`, `symbols.ts` |
-| Built web files | `/home/june/.cache/apcy-rc1/app/release-dist` (71 files) and `app/dist` |
+| Built web files | `<artifacts>/app/release-dist` (71 files) and `app/dist` |
 | Release bundle | scratch copy of `release.zip` (191 members, 172 PDFs) |
 | Desktop package | scratch copy of the AppImage, unpacked (1,308 files) |
-| Desktop evidence | `/home/june/.cache/apcy-rc1/desktop/matrix/*/result.json` |
+| Desktop evidence | `<artifacts>/desktop/matrix/*/result.json` |
 
 ### 1.4 Method and parameters
 

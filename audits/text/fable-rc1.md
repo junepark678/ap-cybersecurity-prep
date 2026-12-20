@@ -45,8 +45,8 @@ given. The report contains no reference images and no reference code blocks.
 | Tag | `rc-1` |
 | Commit | `b06755f29361850a8ab27b9c5cc7943c43bd2cab` |
 | Branch of this report | `audit/102-fable`, created at `rc-1` |
-| Bundle | `/home/june/.cache/apcy-rc1/release.zip` |
-| AppImage | `/home/june/.cache/apcy-rc1/Practice_Exam-release-x86_64.AppImage` |
+| Bundle | `<artifacts>/release.zip` |
+| AppImage | `<artifacts>/Practice_Exam-release-x86_64.AppImage` |
 
 ### 1.2 Checksums before and after
 
@@ -58,7 +58,7 @@ given. The report contains no reference images and no reference code blocks.
 
 **The three values taken after the audit are identical to the three taken before it.**
 
-Nothing was written into `/home/june/.cache/apcy-rc1`. Artifacts were read
+Nothing was written into `<artifacts>`. Artifacts were read
 through copies in a private scratch folder:
 
 - a copy of `release.zip` (same SHA-256), unzipped to 191 files; a recursive
@@ -73,9 +73,9 @@ through copies in a private scratch folder:
 
 | Reference | Path | SHA-256 |
 |---|---|---|
-| Course and exam description, PDF, 192 pages, "Effective Fall 2026" | `/home/june/Downloads/ap-cybersecurity-course-and-exam-description.pdf` | `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da` |
-| Layout text extract of the same PDF | `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/ceb.txt` | `cca540e8f9e29f4eaada9f57526d525fd26616f118b1ec2056dfa2421975392c` |
-| Discovery notes on the same PDF | `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/discovery-ced.md` | `21ec08c13d3cab26e50d378fcb00e43ac390d4ee6aae6313a385fbb33bb3742f` |
+| Course and exam description, PDF, 192 pages, "Effective Fall 2026" | `<course-description.pdf>` | `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da` |
+| Layout text extract of the same PDF | `<scratch>/ceb.txt` | `cca540e8f9e29f4eaada9f57526d525fd26616f118b1ec2056dfa2421975392c` |
+| Discovery notes on the same PDF | `<scratch>/discovery-ced.md` | `21ec08c13d3cab26e50d378fcb00e43ac390d4ee6aae6313a385fbb33bb3742f` |
 
 No clone was used. No reference code was built, installed or run. Reference
 pages are cited as `pN`, the PDF page number, with the objective or knowledge

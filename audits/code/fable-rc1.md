@@ -33,7 +33,7 @@ Whether any similarity below is lawful is the owner's decision. This report give
 | Commit audited | `b06755f29361850a8ab27b9c5cc7943c43bd2cab` |
 | Tag | `rc-1` |
 | Candidate record | `release/CANDIDATE.md` in `64e7c1ab99906dbb6c0046d5991a81e9e1df28b4` (branch `release/rc-1`) |
-| Private artifacts | `/home/june/.cache/apcy-rc1` (never written to) |
+| Private artifacts | `<artifacts>` (never written to) |
 | Audit branch | `audit/100-fable`, created from `rc-1` |
 
 ### Checksums before and after
@@ -48,7 +48,7 @@ The two sets are identical, and they equal the expected values in the brief and 
 
 ### References
 
-All three are Git checkouts under `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/clones/`. Each working tree was clean, with no untracked files.
+All three are Git checkouts under `<scratch>/clones/`. Each working tree was clean, with no untracked files.
 
 | Project | Path under `clones/` | Origin | Commit | Tracked files | Licence | Resemblance found |
 |---|---|---|---|---:|---|---|

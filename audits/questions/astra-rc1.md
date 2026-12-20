@@ -4,7 +4,7 @@ Independent dirty-room comparison for #103. **250 blocking rows in seven groups*
 
 ## Candidate and references
 
-I checked out `rc-1` in the prepared worktree. The release record is `release/CANDIDATE.md` at `64e7c1ab99906dbb6c0046d5991a81e9e1df28b4`. Both sets below are identical and match that record. The first row is the dereferenced commit. The next two are SHA-256 digests under `/home/june/.cache/apcy-rc1/`. I read those two files only for hashing. I inspected the versioned question content, with no build or execution of either artifact or any reference.
+I checked out `rc-1` in the prepared worktree. The release record is `release/CANDIDATE.md` at `64e7c1ab99906dbb6c0046d5991a81e9e1df28b4`. Both sets below are identical and match that record. The first row is the dereferenced commit. The next two are SHA-256 digests under `<artifacts>/`. I read those two files only for hashing. I inspected the versioned question content, with no build or execution of either artifact or any reference.
 
 | Object | Before | After |
 |---|---|---|
@@ -24,9 +24,9 @@ I recomputed each exam hash using the candidate's `tools/apcy/package.py` functi
 
 Reference material was local. No reference clones were involved.
 
-- `/home/june/Downloads/ap-cybersecurity-course-and-exam-description.pdf`, SHA-256 `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da`. Page numbers below are printed. Add seven for one-based PDF pages. MCQs 1–22 occupy pp. 149–158, the FRQ pp. 158–166, the key p. 167, repeated prompts and models pp. 169–170 and the 14 scoring pages pp. 171–184.
-- `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/ceb.txt`. Fresh Poppler layout extraction of PDF pp. 156–191 was byte-identical to the corresponding text slice. Some rendered details were absent in both, including lists in Q1, Q21, Q22 and source 6. I supplemented the text with in-memory 190 dpi page renders and Tesseract, page segmentation mode 6, on all these pages except blank PDF p. 175. OCR is a second reading and can miss details.
-- `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/discovery-ced.md`, used for the sample index and structural cross-check. The PDF controls page references.
+- `<course-description.pdf>`, SHA-256 `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da`. Page numbers below are printed. Add seven for one-based PDF pages. MCQs 1–22 occupy pp. 149–158, the FRQ pp. 158–166, the key p. 167, repeated prompts and models pp. 169–170 and the 14 scoring pages pp. 171–184.
+- `<scratch>/ceb.txt`. Fresh Poppler layout extraction of PDF pp. 156–191 was byte-identical to the corresponding text slice. Some rendered details were absent in both, including lists in Q1, Q21, Q22 and source 6. I supplemented the text with in-memory 190 dpi page renders and Tesseract, page segmentation mode 6, on all these pages except blank PDF p. 175. OCR is a second reading and can miss details.
+- `<scratch>/discovery-ced.md`, used for the sample index and structural cross-check. The PDF controls page references.
 
 ## How to read the results
 

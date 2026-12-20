@@ -18,9 +18,9 @@ The before and after values are identical. Both agree with the candidate record 
 |release.zip SHA-256|f0569ace313b5e506076a1fc798953e723f79ca904cca6b1ed24740fc035adcf|f0569ace313b5e506076a1fc798953e723f79ca904cca6b1ed24740fc035adcf|
 |Practice_Exam-release-x86_64.AppImage SHA-256|8317d72b28071d624b8ff9ac6ff52064fafc00d087bdc92cb2ffa692df6dd74f|8317d72b28071d624b8ff9ac6ff52064fafc00d087bdc92cb2ffa692df6dd74f|
 
-- The candidate archives are under `/home/june/.cache/apcy-rc1/`. I inspected only private temporary copies and their extractions. I did not execute any reference code or modify the candidate.
-- The primary reference was `/home/june/Downloads/ap-cybersecurity-course-and-exam-description.pdf` (SHA-256 `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da`). All reference pages are 1-based physical PDF pages, including front matter.
-- I used `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/ceb.txt` as a complementary layout extraction and `/tmp/claude-1000/-home-june-ap-cy/d4bdb68c-0949-4167-9f7b-754db5d2e322/scratchpad/discovery-ced.md` as a navigation aid. Only the description and its extractions counted as reference prose. No external reference clone was used.
+- The candidate archives are under `<artifacts>/`. I inspected only private temporary copies and their extractions. I did not execute any reference code or modify the candidate.
+- The primary reference was `<course-description.pdf>` (SHA-256 `169ac424ba436754de71c2ba2e09541eb43bfaf170435f39f4cec55c67c597da`). All reference pages are 1-based physical PDF pages, including front matter.
+- I used `<scratch>/ceb.txt` as a complementary layout extraction and `<scratch>/discovery-ced.md` as a navigation aid. Only the description and its extractions counted as reference prose. No external reference clone was used.
 - I used issue #102 and the assigned brief. R1 applies to this post-build comparison. R5 separates named identifiers from prose. Exam and drill question content belongs to #103. This report includes their directions, explanations and answer evidence, with exam review text included to cover expressions visible only through the builds.
 
 ## Method
