@@ -108,7 +108,8 @@ The writer checks the exam hashes and latest batch ledger round, inspects both
 artifact file lists (using Node and `unsquashfs` for the AppImage), and writes
 `release/CANDIDATE.md`. The sibling file list digest is the SHA-256 of the ZIP's
 verified `MANIFEST.json`. Check mode uses the ledger at the recorded commit and
-allows later changes under `reviews/` and to `release/CANDIDATE.md`. Both modes
+allows later changes under `reviews/` and `audits/` and to `release/CANDIDATE.md`,
+because review records and the read-only audits of the candidate land after it. Both modes
 reject untracked product paths. Repository ignore rules exempt generated
 outputs. Every source in the study inventory must be tracked at the candidate
 commit, even if an ignore rule covers its path. With `--bundle`, check mode

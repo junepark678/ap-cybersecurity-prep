@@ -261,11 +261,16 @@ def _git(root: Path, *args: str) -> bytes:
     return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=root)
 
 
+# Review records and the read-only comparison audits run on a staged candidate,
+# so their reports land after it without changing the product.
+RECORD_DIRS = (b"reviews/", b"audits/")
+
+
 def _product_paths(paths: bytes) -> list[bytes]:
     return [
         name
         for name in paths.split(b"\0")
-        if name and name != RECORD.encode() and not name.startswith(b"reviews/")
+        if name and name != RECORD.encode() and not name.startswith(RECORD_DIRS)
     ]
 
 

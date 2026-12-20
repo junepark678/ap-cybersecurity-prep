@@ -227,7 +227,9 @@ def test_creates_checkable_record_and_allows_later_review_records(staged, monkey
     invoke(monkeypatch, "candidate", *tree.options, "--candidates", json.dumps(tree.hashes))
     write_json(tree.root / LEDGER, {"rounds": []})
     (tree.root / "reviews/acceptance.md").write_text("Synthetic acceptance evidence\n")
-    commit(tree.root, "Record candidate and review results")
+    (tree.root / "audits/text").mkdir(parents=True, exist_ok=True)
+    (tree.root / "audits/text/recheck.md").write_text("Synthetic audit report\n")
+    commit(tree.root, "Record candidate, review and audit results")
     shutil.rmtree(tree.build)
     invoke(monkeypatch, "candidate", "--check", "--bundle", tree.bundle, "--appimage", tree.image)
     assert tree.record.read_bytes() == original
@@ -246,11 +248,12 @@ def test_check_rejects_nonancestor_commit(staged, monkeypatch, capsys):
     assert "not HEAD or an ancestor" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("move", [False, True])
+@pytest.mark.parametrize("move", [None, "reviews", "audits"])
 def test_check_rejects_product_changes(staged, monkeypatch, capsys, move):
     product = staged.root / "product.txt"
     if move:
-        product.rename(staged.root / "reviews/product.txt")
+        (staged.root / move).mkdir(exist_ok=True)
+        product.rename(staged.root / move / "product.txt")
     else:
         product.write_text("Changed product\n")
     commit(staged.root, "Product changed")
@@ -311,6 +314,8 @@ def test_allows_untracked_records_and_generated_output(tree, monkeypatch):
     (tree.root / "build/study/generated.pdf").touch()
     (tree.root / "build/study/.gitignore").touch()
     (tree.root / "reviews/untracked.md").touch()
+    (tree.root / "audits").mkdir(exist_ok=True)
+    (tree.root / "audits/untracked.md").touch()
     invoke(monkeypatch, "candidate", *tree.options)
     invoke(monkeypatch, "candidate", "--check")
 
