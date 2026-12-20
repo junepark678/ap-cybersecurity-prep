@@ -73,7 +73,7 @@ async function expectInView(locator: Locator, page: Page): Promise<void> {
 const PRESETS = {
   lines: {
     expressions: ['f(x)=2x+1', 'g(x)=-0.5x+3', 'h(x)=4'],
-    facts: [/Drawn as one piece\. Roots at x = -0\.5\./, /Drawn as one piece\. Roots at x = 6\./, /Drawn as one piece\. No roots in view\./]
+    facts: [/Appears as one piece at this zoom\. Roots at x = -0\.5\./, /Appears as one piece at this zoom\. Roots at x = 6\./, /Appears as one piece at this zoom\. No sign change or touch of zero found in view\./]
   },
   quadratics: {
     expressions: ['f(x)=x^2-3', 'g(x)=-(x-2)^2+4', 'h(x)=0.5x^2+x-4'],
@@ -81,7 +81,7 @@ const PRESETS = {
   },
   curvature: {
     expressions: ['f(x)=sin(40x)', 'g(x)=x^3-6x', 'h(x)=1/(1+25x^2)'],
-    facts: [/Drawn as one piece\. Roots at x = .*and more that are not listed\./, /Roots at x = -2\.44949, 0, 2\.44949\./, /Drawn as one piece\. No roots in view\./]
+    facts: [/Appears as one piece at this zoom\. Roots at x = .*and more that are not listed\./, /Roots at x = -2\.44949, 0, 2\.44949\./, /Appears as one piece at this zoom\. No sign change or touch of zero found in view\./]
   },
   roots: {
     expressions: ['f(x)=x^3-4x', 'g(x)=sin(x)', 'h(x)=x^2-2'],
@@ -89,12 +89,12 @@ const PRESETS = {
   },
   domain: {
     expressions: ['f(x)=sqrt(x)', 'g(x)=ln(x)', 'h(x)=sqrt(9-x^2)'],
-    facts: [/Drawn as one piece\. The curve breaks near x = 0\./, /Drawn as one piece\. The curve breaks near x = 0\..*Roots at x = 1\./, /Drawn as one piece\. The curve breaks near x = -3, 3\./]
+    facts: [/Appears as one piece at this zoom\. The curve breaks near x = 0\./, /Appears as one piece at this zoom\. The curve breaks near x = 0\..*Roots at x = 1\./, /Appears as one piece at this zoom\. The curve breaks near x = -3, 3\./]
   },
   asymptotes: {
     expressions: ['f(x)=1/x', 'g(x)=tan(x)', 'h(x)=1/(x-2)^2'],
     facts: [
-      /Drawn in 2 separate pieces\. The curve breaks near x = 0\. .*No roots in view\./,
+      /Drawn in 2 separate pieces\. The curve breaks near x = 0\. .*No sign change or touch of zero found in view\./,
       /Drawn in 7 separate pieces\. The curve breaks near x = -7\.854, -4\.712, -1\.571, 1\.571, 4\.712, 7\.854\..*Roots at x = -9\.42478, -6\.28319, -3\.14159, 0, 3\.14159, 6\.28319, 9\.42478\./,
       /Drawn in 2 separate pieces\. The curve breaks near x = 2\./
     ]
@@ -321,7 +321,7 @@ test.describe('graph panel: what a curve claims (review findings of #348)', () =
     await setView(page, { x0: '-5000', x1: '5000', y0: '-5000', y1: '5000' }, 'Showing x from -5000 to 5000 and y from -5000 to 5000.');
     const facts = legend(page).nth(1).locator('.Graph__facts');
     await expect(facts).toContainText('The curve breaks near x = 0.');
-    await expect(facts).toContainText('No roots in view.');
+    await expect(facts).toContainText('No sign change or touch of zero found in view.');
     await expect(facts).not.toContainText('Roots at');
     await snap(page, 'pole-no-root');
   });
@@ -344,10 +344,10 @@ test.describe('graph panel: what a curve claims (review findings of #348)', () =
     await rowField(page, 1).fill('floor(x)/20');
     const facts = legend(page).nth(0).locator('.Graph__facts');
     await expect(facts).toContainText('Drawn in 20 separate pieces.');
-    await expect(facts).not.toContainText('one piece');
+    await expect(facts).not.toContainText('Appears as one piece');
     await rowField(page, 1).fill('sin(1/x)');
     await expect(facts).toContainText('The curve breaks near x = 0.');
-    await expect(facts).not.toContainText('Drawn as one piece');
+    await expect(facts).not.toContainText('Appears as one piece');
     await snap(page, 'jump-legend');
   });
 
@@ -543,43 +543,78 @@ test.describe('graph panel: keyboard and focus', () => {
     expect(await ring(page.locator('.Graph__tableWrap'))).toBe('solid 3px');
   });
 
-  test('answers a key press within 50 ms and finishes redrawing within 250 ms (ADR 0004 targets, provisional)', async ({ page, appUrl }) => {
-    await openLab(page, appUrl, 'preset=asymptotes');
+  test('answers a key press before any sampling slice, and redraws in slices of 8 ms or less within 250 ms, counted not timed (ADR 0004 targets)', async ({ page, appUrl }) => {
+    // `?probe=1` gives the panel a scheduler and a clock that count: 5 microseconds a read, however busy the machine is. What is
+    // asserted is what the code does (the order of events, the work in each slice, the work in all of them), never how long the host took.
+    await openLab(page, appUrl, 'preset=asymptotes&probe=1');
     await canvas(page).focus();
-    const timings = await page.evaluate(async () => {
+    const runs = await page.evaluate(async () => {
+      const probe = (window as unknown as { __graphProbe: { slices: number[]; events: string[] } }).__graphProbe;
       const element = document.querySelector('canvas.Graph__canvas') as HTMLCanvasElement;
       const status = document.querySelector('.Graph__view')!;
-      const results: { feedback: number; refreshed: number }[] = [];
+      const results: { order: string[]; slices: number[]; finished: boolean }[] = [];
       for (const key of ['ArrowRight', 'ArrowLeft', '+', '-']) {
-        const result = await new Promise<{ feedback: number; refreshed: number }>(resolve => {
-          let feedback = -1;
+        probe.slices.length = 0;
+        probe.events.length = 0;
+        const text = status.textContent;
+        const result = await new Promise<{ order: string[]; slices: number[]; finished: boolean }>(resolve => {
           let drawing = false;
-          const start = performance.now();
-          const text = status.textContent;
-          // `done` counts only after the status line has changed and the graph has been seen drawing (data-render
-          // pending) for that change: a `done` left over from the previous picture is not a refresh. A render that
-          // never starts is reported as a very late one rather than hanging the test.
-          const finish = (refreshed: number): void => { watch.disconnect(); clearTimeout(giveUp); resolve({ feedback, refreshed }); };
-          const giveUp = setTimeout(() => finish(Number.POSITIVE_INFINITY), 3000);
+          const finish = (finished: boolean): void => { watch.disconnect(); clearTimeout(giveUp); resolve({ order: [...probe.events], slices: [...probe.slices], finished }); };
+          const giveUp = setTimeout(() => finish(false), 10_000);
           const watch = new MutationObserver(() => {
-            if (feedback < 0 && status.textContent !== text) feedback = performance.now() - start;
-            if (feedback < 0) return;
+            if (status.textContent !== text && !probe.events.includes('status')) probe.events.push('status');
             if (element.dataset.render === 'pending') drawing = true;
-            else if (drawing && element.dataset.render === 'done') finish(performance.now() - start);
+            else if (drawing && element.dataset.render === 'done') finish(true);
           });
           watch.observe(status, { childList: true, characterData: true, subtree: true });
           watch.observe(element, { attributes: true });
           element.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
         });
         results.push(result);
-        await new Promise(resolve => setTimeout(resolve, 50));
+        await new Promise(resolve => setTimeout(resolve, 20));
       }
       return results;
     });
-    for (const timing of timings) {
-      expect(timing.feedback).toBeLessThan(50);
-      expect(timing.refreshed).toBeLessThan(250);
+    for (const run of runs) {
+      expect(run.finished).toBe(true);
+      // The new bounds are on the screen before the first slice of the new sampling has run.
+      expect(run.order[0]).toBe('status');
+      // Every turn of the scheduler: one read of the counted clock to start, one per step, so no more than the budget's worth plus a step.
+      const budget = 8 / 0.005;
+      for (const slice of run.slices) expect(slice).toBeLessThanOrEqual(budget + 3);
+      // All of it, in counted time: 250 ms is 50,000 reads.
+      expect(run.slices.reduce((total, slice) => total + slice, 0)).toBeLessThan(250 / 0.005);
     }
+  });
+
+  test('cancels by the next slice: a new bound drops the sampling in progress at its next turn, and nothing from it reaches the screen', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, 'preset=asymptotes&probe=1');
+    await canvas(page).focus();
+    const after = await page.evaluate(async () => {
+      const probe = (window as unknown as { __graphProbe: { slices: number[]; events: string[] } }).__graphProbe;
+      const element = document.querySelector('canvas.Graph__canvas') as HTMLCanvasElement;
+      const key = (name: string): void => { element.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true })); };
+      probe.slices.length = 0;
+      key('ArrowRight');
+      // Let the first sampling run a few slices, then move again while it is still going.
+      for (let wait = 0; wait < 500 && probe.slices.length < 3; wait += 1) await new Promise(resolve => setTimeout(resolve, 1));
+      const mark = probe.slices.length;
+      key('ArrowRight');
+      await new Promise<void>(resolve => {
+        const watch = new MutationObserver(() => { if (element.dataset.render === 'done') { watch.disconnect(); resolve(); } });
+        watch.observe(element, { attributes: true });
+        setTimeout(resolve, 10_000);
+      });
+      return { before: mark, slices: probe.slices.slice(mark) };
+    });
+    expect(after.before).toBeGreaterThanOrEqual(1);
+    // The turn the old sampling had queued reads nothing (it is dropped before it starts); every turn after it is the new one's.
+    const empty = after.slices.findIndex(reads => reads > 0);
+    expect(empty).toBeGreaterThanOrEqual(0);
+    expect(empty).toBeLessThanOrEqual(1);
+    expect(after.slices.slice(0, empty).every(reads => reads === 0)).toBe(true);
+    await expect(summary(page)).toContainText('Showing x from -6 to 14');
+    await settled(page);
   });
 });
 
@@ -762,5 +797,149 @@ test.describe('graph panel: leaving and reopening', () => {
     await button(page, 'Zoom in').click();
     await settled(page);
     await expect(summary(page)).toContainText('x from -6.66667 to 6.66667');
+  });
+});
+
+/** Resizes the window until the plot area is `columns` pixel columns wide (the canvas is 78 pixels wider than its plot). */
+async function fitColumns(page: Page, columns: number): Promise<void> {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const width = await canvas(page).evaluate(element => element.clientWidth);
+    if (width === columns + 78) return;
+    const viewport = page.viewportSize()!;
+    await page.setViewportSize({ width: viewport.width + (columns + 78 - width), height: viewport.height });
+    await settled(page);
+  }
+  expect(await canvas(page).evaluate(element => element.clientWidth)).toBe(columns + 78);
+}
+
+test.describe('graph panel: nothing is claimed that was not settled (round 3 of #348)', () => {
+  test('says where sin(1/x) and tan(x) over a hundred million units could not be resolved, at several widths (M6, F-J1, A-J6)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const facts = legend(page).nth(0).locator('.Graph__facts');
+    await rowField(page, 1).fill('sin(1/x)');
+    for (const columns of [800, 825, 850]) {
+      await fitColumns(page, columns);
+      await expect(facts).toContainText('Too fine to resolve near x =');
+      await expect(facts).not.toContainText('Roots at x =');
+      await expect(facts).not.toContainText('No sign change or touch of zero found in view.');
+      await expect(facts).toContainText('The curve breaks near x = 0.');
+    }
+    await fitColumns(page, 850);
+    await snap(page, 'sin-1-over-x-850');
+    await rowField(page, 1).fill('tan(x)');
+    await setView(page, { x0: '-1e8', x1: '1e8', y0: '-10', y1: '10' }, 'Showing x from -100000000 to 100000000 and y from -10 to 10.');
+    for (const columns of [800, 825, 850]) {
+      await fitColumns(page, columns);
+      await expect(facts).toContainText(/Too (fine to resolve|coarse to read)/);
+      await expect(facts).not.toContainText('Roots at x =');
+    }
+  });
+
+  test('draws no line across any pole of 1/sin(x) over x of +-200 at 800 columns (A-J2)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await rowField(page, 1).fill('1/sin(x)');
+    await setView(page, { x0: '-200', x1: '200', y0: '-10', y1: '10' }, 'Showing x from -200 to 200 and y from -10 to 10.');
+    await fitColumns(page, 800);
+    const view = { x0: -200, x1: 200, y0: -10, y1: 10 };
+    // 1/sin(x) never comes within 1 of zero, so a line across a pole, which has to pass through zero, shows as curve colour on the axis (a tight colour match keeps the y axis itself out).
+    const from = await pointIn(page, view, -200, 0.4), to = await pointIn(page, view, 200, -0.4);
+    expect(await countColour(page, { x0: from.x, y0: from.y, x1: to.x, y1: to.y }, BLUE, 12)).toBe(0);
+    await snap(page, 'one-over-sin-800');
+  });
+
+  test('says a curve that touches zero has that root: (x - 1)^2 and x^2 at two widths (F-J3)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const facts = legend(page).nth(0).locator('.Graph__facts');
+    for (const [text, root] of [['(x-1)^2', '1'], ['x^2', '0'], ['(x-pi)^2', '3.14159']] as const) {
+      await rowField(page, 1).fill(text);
+      for (const columns of [800, 850]) {
+        await fitColumns(page, columns);
+        await expect(facts).toHaveText(`Appears as one piece at this zoom. Roots at x = ${root}.`);
+      }
+    }
+    await rowField(page, 1).fill('(x-1)^2');
+    await snap(page, 'touching-root');
+  });
+
+  test('keeps the leading digits of y labels in view: y from 100000000 to 100000000.2 (A-J4)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await setView(page, { x0: '-1', x1: '1', y0: '1e8', y1: '100000000.2' }, 'Showing x from -1 to 1 and y from 100000000 to 100000000.2.');
+    // Nothing is drawn against the left edge of the canvas, where a label wider than its margin would be cut: its first two columns of pixels are blank.
+    const ink = await canvas(page).evaluate(element => {
+      const target = element as HTMLCanvasElement;
+      const scale = target.width / target.clientWidth;
+      const { data } = target.getContext('2d')!.getImageData(0, 0, Math.ceil(2 * scale), target.height);
+      let dark = 0;
+      for (let at = 0; at < data.length; at += 4) if (data[at]! < 200 && data[at + 1]! < 200 && data[at + 2]! < 200) dark += 1;
+      return dark;
+    });
+    expect(ink).toBe(0);
+    await snap(page, 'tall-labels');
+  });
+
+  test('keeps five names apart at the right-hand ends of curves that end together, at 320 pixels (A-M8)', async ({ page, appUrl }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await openLab(page, appUrl);
+    for (const [index, text] of ['9.99', '9.95', '-9.9'].entries()) await rowField(page, index + 1).fill(text);
+    await page.getByRole('button', { name: 'Add row', exact: true }).click();
+    await page.getByRole('button', { name: 'Add row', exact: true }).click();
+    await rowField(page, 4).fill('-9.95');
+    await rowField(page, 5).fill('-9.99');
+    await settled(page);
+    await expect(legend(page)).toHaveCount(5);
+    await canvas(page).scrollIntoViewIfNeeded();
+    await snap(page, 'five-labels-320');
+  });
+
+  test('reads x and y precisely when only x is zoomed deeply: 1 + x on [0, 1e-9] has a different y at every trace position, and the next root is found (A-J5)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await rowField(page, 1).fill('1+x');
+    await setView(page, { x0: '0', x1: '1e-9', y0: '0', y1: '2' }, 'Showing x from 0 to 1e-9 and y from 0 to 2.');
+    const slider = page.getByRole('slider', { name: 'Trace position' });
+    await slider.focus();
+    const reads: string[] = [];
+    for (let step = 0; step < 3; step += 1) {
+      await expect(readout(page)).toContainText('y1: x = ');
+      reads.push(await readout(page).innerText());
+      await page.keyboard.press('ArrowRight');
+      await expect(readout(page)).not.toHaveText(reads[reads.length - 1]!);
+    }
+    const ys = reads.map(text => /y = ([0-9.e-]+)\./.exec(text)?.[1]);
+    expect(new Set(ys).size).toBe(3);
+    for (const y of ys) expect(y).toMatch(/^1\.0000000/);
+    await rowField(page, 1).fill('x-8e-10');
+    await field(page, 'x').fill('5.1e-10');
+    await field(page, 'x').press('Enter');
+    await button(page, 'Next root').click();
+    await expect(readout(page)).toContainText('x = 8e-10');
+  });
+
+  test('forgets an invalid bound once the view moves on, and does not bring it back on returning to the same bounds', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await field(page, 'x min').fill('abc');
+    await button(page, 'Apply bounds').click();
+    await expect(page.getByRole('alert').filter({ hasText: 'x min' })).toBeVisible();
+    await button(page, 'Pan right').click();
+    await expect(summary(page)).toContainText('Showing x from -8 to 12');
+    await button(page, 'Pan left').click();
+    await expect(summary(page)).toContainText('Showing x from -10 to 10');
+    await expect(field(page, 'x min')).toHaveValue('-10');
+    await expect(page.getByRole('alert').filter({ hasText: 'x min' })).toHaveCount(0);
+  });
+
+  test('reads the trace in a job, so a heavy hidden row never holds the page (A-J3)', async ({ page, appUrl }) => {
+    await openLab(page, appUrl, 'preset=mixed&probe=1');
+    // Rows that name rows: a doubling chain whose preparation is tens of thousands of steps.
+    await rowField(page, 1).fill('x');
+    await rowField(page, 2).fill('q0(x)=x');
+    await rowField(page, 3).fill('q1(x)=q0(x)+q0(x)');
+    for (let row = 4; row <= 8; row += 1) {
+      if (row > 3) await page.getByRole('button', { name: 'Add row', exact: true }).click();
+      await rowField(page, row).fill(`q${row - 2}(x)=q${row - 3}(x)+q${row - 3}(x)`);
+    }
+    await settled(page);
+    await expect(readout(page)).toContainText('y1: x = ');
+    const slices = await page.evaluate(() => (window as unknown as { __graphProbe: { slices: number[] } }).__graphProbe.slices);
+    for (const reads of slices) expect(reads).toBeLessThanOrEqual(8 / 0.005 + 3);
   });
 });

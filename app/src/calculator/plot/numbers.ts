@@ -27,6 +27,20 @@ export function formatNumber(value: number, digits = 6): string {
 export const formatAt = (value: number, resolution: number): string => formatNumber(value, digitsFor(value, resolution));
 
 /**
+ * A list of x as text with the digits the view's resolution calls for, and more where neighbours would still read alike:
+ * poles at 100000.00005 and 100000.00015 never both read 100000.
+ */
+export function formatDistinct(values: readonly number[], resolution: number): string[] {
+  const base = values.map(value => digitsFor(value, resolution));
+  let strings: string[] = [];
+  for (let extra = 0; extra <= 9; extra += 1) {
+    strings = values.map((value, index) => formatNumber(value, Math.min(15, base[index]! + extra)));
+    if (values.every((value, index) => index === 0 || value === values[index - 1] || strings[index] !== strings[index - 1])) break;
+  }
+  return strings;
+}
+
+/**
  * One column of values as text with the fewest digits (at least six) at which neighbours that differ still read
  * differently, so a table never shows 1000000 twice for 1000000.2 and 1000000.4.
  */

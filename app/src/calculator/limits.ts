@@ -19,7 +19,7 @@ export const LIMITS = {
   maxSteps: 100_000,
   /**
    * Evaluation steps one function may spend in one graph job (ADR 0004 amendment, section 4). The 100,000 of
-   * `maxSteps` is sized for a row; a plot samples one function at hundreds of x, so it has its own, larger cap.
+   * `maxSteps` is sized for a row; a plot samples one function at hundreds of x, so it has a separate cap of the same size.
    */
   plotFunctionSteps: 100_000,
   /** Evaluation steps all functions together may spend in one graph job (ADR 0004 amendment, section 4). */

@@ -174,7 +174,7 @@ describe('labels that follow the zoom and the width', () => {
     const ends = [['f(x)', dataY(247.64)], ['g(x)', dataY(234.69868447196555)], ['h(x)', dataY(249.63125)]] as const;
     const entries = ends.map(([label, y], index) => ({
       id: `r${index}`, label, text: label, failure: null, reason: 'plotted' as const,
-      curve: { id: `r${index}`, label, segments: [[9, y, 10, y]], roots: [], rootsLimited: false, breaks: [], unresolved: [], coarse: false, failure: null }
+      curve: { id: `r${index}`, label, segments: [[9, y, 10, y]], roots: [], rootsLimited: false, breaks: [], unresolved: [], zeroSpans: [], coarse: false, failure: null }
     }));
     const { ctx, calls } = recorder();
     // A hang fails by never returning: coming back is the main assertion, and the three names are a line apart.
@@ -183,5 +183,49 @@ describe('labels that follow the zoom and the width', () => {
     expect(ys).toHaveLength(3);
     expect(ys[1]! - ys[0]!).toBeGreaterThanOrEqual(14);
     expect(ys[2]! - ys[1]!).toBeGreaterThanOrEqual(14);
+  });
+
+  it('never prints a y label wider than its margin: y from 100000000 to 100000000.2 measures its labels from a round number (A-J4)', () => {
+    const tall = { xMin: -1, xMax: 1, yMin: 1e8, yMax: 1e8 + 0.2 };
+    const { ctx, calls } = recorder();
+    drawGraph(ctx, { size: { width: 320, height: 300 }, view: tall, entries: [], styleIndex: [], trace: null, fontFamily: 'sans-serif' });
+    const texts = calls.filter(call => call.name === 'fillText').map(call => ({ text: String(call.args[0]), at: call.args[1] as number }));
+    // Every label that stands in the margin to the left of the plot ends at its edge and fits (7 px a character in the recorder).
+    const inMargin = texts.filter(label => label.at === MARGINS.left - 6);
+    expect(inMargin.length).toBeGreaterThanOrEqual(3);
+    for (const label of inMargin) expect(label.text.length * 7, label.text).toBeLessThanOrEqual(MARGINS.left - 8);
+    expect(inMargin.map(label => label.text)).toEqual(expect.arrayContaining(['0', '0.1', '0.2']));
+    expect(texts.map(label => label.text)).toContain('y labels are + 100000000');
+  });
+
+  it('prints no offset note for an ordinary view, and the labels as they were', () => {
+    const { ctx, calls } = recorder();
+    drawGraph(ctx, { size, view, entries: [], styleIndex: [], trace: null, fontFamily: 'sans-serif' });
+    expect(labelsOf(calls).some(label => label.startsWith('y labels are'))).toBe(false);
+  });
+});
+
+describe('names at the right-hand ends of curves that end together at the top and the bottom (A-M8)', () => {
+  it('lifts a stack at the bottom without dragging the names at the top with it: y of 9.99, 9.95, -9.9, -9.95, -9.99 on 320 x 240', () => {
+    const small = { width: 320, height: 240 };
+    const entries = [['a', 9.99], ['b', 9.95], ['c', -9.9], ['d', -9.95], ['e', -9.99]].map(([label, y], index) => ({
+      id: `r${index}`, label: label as string, text: label as string, failure: null, reason: 'plotted' as const,
+      curve: { id: `r${index}`, label: label as string, segments: [[9, y as number, 10, y as number]], roots: [], rootsLimited: false, breaks: [], unresolved: [], zeroSpans: [], coarse: false, failure: null }
+    }));
+    const { ctx, calls } = recorder();
+    drawGraph(ctx, { size: small, view, entries: entries as never, styleIndex: [0, 1, 2, 3, 4], trace: null, fontFamily: 'sans-serif' });
+    const placed = calls.filter(call => call.name === 'fillText' && ['a', 'b', 'c', 'd', 'e'].includes(String(call.args[0])))
+      .map(call => ({ text: String(call.args[0]), x: call.args[1] as number, y: call.args[2] as number }))
+      .sort((p, q) => p.text.localeCompare(q.text));
+    expect(placed).toHaveLength(5);
+    for (const a of placed) for (const b of placed) if (a.text < b.text) expect(Math.abs(a.y - b.y), `${a.text} and ${b.text}`).toBeGreaterThanOrEqual(14);
+    // The two at the top stay at the top (the first line, then one line below it) and the three at the bottom stay at the bottom.
+    const top = MARGINS.top + 14;
+    expect(placed[0]!.y).toBe(top);
+    expect(placed[1]!.y).toBe(top + 14);
+    const bottom = MARGINS.top + plotRectOf(small).height - 2;
+    expect(placed[4]!.y).toBe(bottom);
+    expect(placed[3]!.y).toBe(bottom - 14);
+    expect(placed[2]!.y).toBe(bottom - 28);
   });
 });

@@ -8,10 +8,10 @@ const VIEW: Viewport = { xMin: -10, xMax: 10, yMin: -10, yMax: 10 };
 const COLUMNS = 800;
 const HEIGHT = 500;
 
-function curveOf(text: string, view: Viewport = VIEW, columns = COLUMNS, height = HEIGHT): { curve: Curve; steps: number } {
+function curveOf(text: string, view: Viewport = VIEW, columns = COLUMNS, height = HEIGHT, allowed?: number): { curve: Curve; steps: number } {
   const fn = compileFunction({ id: 'f', text }, 0, 'radians');
   if (!fn.ok) throw new Error(`cannot compile ${text}: ${JSON.stringify(fn.failure)}`);
-  const job = sampleFunction(fn, { view, columns, height });
+  const job = sampleFunction(fn, { view, columns, height }, allowed === undefined ? undefined : { remaining: allowed });
   let steps = 0;
   for (let step = job.next(); ; step = job.next()) {
     if (step.done) return { curve: step.value, steps };
@@ -343,6 +343,17 @@ describe('a root is believed only when it is one (ADR 0004 section 4: do not tre
     expect(Math.abs(tall[0]! - 0.0123)).toBeLessThan(1e-12);
   });
 
+  it('does not report a root where a jump leaves one end already near zero: floor(x) - 1e-7 on y in [-1000, 1000] jumps from -1e-7 to 1 at x = 1 (A-J1)', () => {
+    const view: Viewport = { xMin: -10, xMax: 10, yMin: -1000, yMax: 1000 };
+    for (const columns of [160, 288, 601, 800, 850, 1000, 1203]) {
+      const { curve } = curveOf('floor(x)-1e-7', view, columns, 400);
+      expect(curve.roots, `${columns} columns`).toEqual([]);
+      expect(curve.breaks, `${columns} columns`).toEqual([1]);
+    }
+    // The same jump with the near-zero end on the right: floor(x) + 1e-7 - 1 is 1e-7 - 1 before 1 and 1e-7 from 1 on.
+    expect(curveOf('floor(x)+1e-7-1', view, 800, 400).curve.roots).toEqual([]);
+  });
+
   it('cuts a jump that changes sign, however small, instead of reporting a root: floor(x)/1000 - 0.0005 jumps over zero at 1', () => {
     // Its other 18 jumps are a fortieth of a pixel and keep the curve in one piece; the one over zero, at 1, is not a crossing.
     const { curve } = curveOf('floor(x)/1000-0.0005');
@@ -395,10 +406,19 @@ describe('a column that runs out of work keeps the smooth branch (J2)', () => {
     });
   });
 
-  it('never declares a break because it ran out of work: a jump needs the finest halving, and an interval left alone is a chord', () => {
+  it('never declares a break because it ran out of work: a jump needs the finest halving, and an interval left alone is unresolved', () => {
     const { curve } = curveOf('sin(5000x)');
     expect(curve.breaks).toEqual([]);
     expect(curve.coarse).toBe(true);
+  });
+
+  it('pins that on a curve that is not coarse: sin(40x) with 40,000 steps runs out in places, lists them, and has no break', () => {
+    // Not coarse, so its lists are not emptied: a leftover interval tagged as a jump would show up here as a break.
+    const { curve } = curveOf('sin(40x)', VIEW, COLUMNS, HEIGHT, 40_000);
+    expect(curve.coarse).toBe(false);
+    expect(curve.breaks).toEqual([]);
+    expect(curve.unresolved.length).toBeGreaterThan(0);
+    expect(curve.segments.length).toBeGreaterThan(1);
   });
 });
 
@@ -410,11 +430,25 @@ describe('jumps too small for a column to show, and places too fine to resolve',
     expect(curve.unresolved).toEqual([]);
   });
 
-  it('breaks sin(1/x) at 0 and lists where it is too fine, instead of drawing across', () => {
-    const { curve } = curveOf('sin(1/x)');
-    expect(curve.breaks).toContain(0);
-    expect(curve.segments.length).toBeGreaterThanOrEqual(2);
-    for (const segment of curve.segments) expect(segment[0]! <= 0 && segment[segment.length - 2]! >= 0).toBe(false);
+  it('breaks sin(1/x) at 0 and lists where it is too fine, instead of drawing across (F-J1, A-J6)', () => {
+    // 308 and 800 columns put an x of the grid on 0 itself (undefined), 850 and 1141 put none there: the interval next to the hole is never one chord.
+    for (const columns of [160, 308, 800, 850, 1141]) {
+      const { curve } = curveOf('sin(1/x)', VIEW, columns);
+      expect(curve.breaks, `${columns} columns`).toContain(0);
+      expect(curve.unresolved.length, `${columns} columns`).toBeGreaterThan(0);
+      expect(curve.segments.length, `${columns} columns`).toBeGreaterThanOrEqual(2);
+      for (const segment of curve.segments) expect(segment[0]! <= 0 && segment[segment.length - 2]! >= 0, `${columns} columns`).toBe(false);
+      // Nothing drawn next to 0 is a chord over many oscillations: each edge there is withheld, or its middle is on the curve (within 3 px).
+      for (const segment of curve.segments) {
+        for (let at = 2; at < segment.length; at += 2) {
+          const x0 = segment[at - 2]!, x1 = segment[at]!;
+          if (Math.abs(x0) < 0.03 && Math.abs(x1) < 0.03) {
+            const chordMiddle = (segment[at - 1]! + segment[at + 1]!) / 2;
+            expect(Math.abs(Math.sin(2 / (x0 + x1)) - chordMiddle) * (HEIGHT / 20), `${columns} columns, edge ${x0}..${x1}`).toBeLessThan(3);
+          }
+        }
+      }
+    }
   });
 
   it('says the sampling is too coarse, and lists no root or break, for tan(x) on x in [-1e8, 1e8]', () => {
@@ -423,6 +457,20 @@ describe('jumps too small for a column to show, and places too fine to resolve',
     expect(curve.roots).toEqual([]);
     expect(curve.breaks).toEqual([]);
     expect(curve.failure).toBeNull();
+  });
+
+  it('never lists tan(x) on x in [-1e8, 1e8] as settled, at any width (M6): it is coarse, or says where it is unresolved', () => {
+    for (const columns of [160, 288, 320, 601, 800, 825, 850, 1000, 1045, 1141, 1203]) {
+      const { curve } = curveOf('tan(x)', { xMin: -1e8, xMax: 1e8, yMin: -10, yMax: 10 }, columns);
+      expect(curve.coarse || curve.unresolved.length > 0, `${columns} columns`).toBe(true);
+    }
+  });
+
+  it('never lists sin(1/x) on the default view as settled, at any width (M6)', () => {
+    for (const columns of [160, 288, 320, 601, 800, 825, 850, 1000, 1045, 1141, 1203]) {
+      const { curve } = curveOf('sin(1/x)', VIEW, columns);
+      expect(curve.coarse || curve.unresolved.length > 0, `${columns} columns`).toBe(true);
+    }
   });
 
   it('does not call an ordinary curve coarse: sin(40x), 1/x, floor(x) and tan(x) on the default view', () => {
@@ -483,7 +531,7 @@ describe('the step budget (ADR 0004 section 1, amended for plots)', () => {
     expect(step.value.segments).toEqual([]);
   });
 
-  it('keeps what it has, and says it is coarse, when the steps run out after every column was sampled', () => {
+  it('says it is coarse, and draws nothing it cannot vouch for, when the steps run out after every column was sampled', () => {
     const fn = compileFunction({ id: 'f', text: 'sin(5000x)' }, 0, 'radians');
     if (!fn.ok) throw new Error('compile');
     const allowance = { remaining: 6000 }; // the 801 samples cost about 4,800 of the 4,200 the first pass may spend... of the first 70%
@@ -491,7 +539,7 @@ describe('the step budget (ADR 0004 section 1, amended for plots)', () => {
     let step = job.next();
     while (!step.done) step = job.next();
     expect(step.value.failure).toBeNull();
-    expect(step.value.segments.length).toBeGreaterThan(0);
+    expect(step.value.segments).toEqual([]);
     expect(step.value.coarse).toBe(true);
     expect(allowance.remaining).toBeGreaterThanOrEqual(0);
   });
@@ -518,5 +566,80 @@ describe('the step budget (ADR 0004 section 1, amended for plots)', () => {
     let step = job.next();
     while (!step.done) step = job.next();
     expect(LIMITS.plotFunctionSteps - allowance.remaining).toBeLessThanOrEqual(LIMITS.plotFunctionSteps);
+  });
+});
+
+describe('round 3 of #348: only what was settled is drawn or listed', () => {
+  /** Edges whose chord meets the view and which run across x = `at`. */
+  const bridges = (curve: Curve, at: number, view: Viewport): string[] => {
+    const found: string[] = [];
+    for (const segment of curve.segments) {
+      for (let index = 2; index < segment.length; index += 2) {
+        const x0 = segment[index - 2]!, y0 = segment[index - 1]!, x1 = segment[index]!, y1 = segment[index + 1]!;
+        const visible = Math.min(y0, y1) <= view.yMax && Math.max(y0, y1) >= view.yMin;
+        if (visible && x0 < at && at < x1) found.push(`${x0}..${x1} (${y0} to ${y1})`);
+      }
+    }
+    return found;
+  };
+
+  it('never bridges a pole of 1/sin(x) over x of +-200 at 800 x 400, whatever steps it has (A-J2)', () => {
+    const view: Viewport = { xMin: -200, xMax: 200, yMin: -10, yMax: 10 };
+    for (const allowed of [100_000, 40_000, 15_000]) {
+      const { curve } = curveOf('1/sin(x)', view, 800, 400, allowed);
+      for (let k = Math.ceil(-200 / Math.PI) + 1; k * Math.PI < 200 - 1; k += 1) expect(bridges(curve, k * Math.PI, view), `pole ${k} pi, ${allowed} steps`).toEqual([]);
+      // What could not be settled is said so, or every pole is a listed break.
+      expect(curve.coarse || curve.unresolved.length > 0 || curve.breaks.length >= 126, `${allowed} steps`).toBe(true);
+    }
+    // With the steps it is given, the branches between the poles are drawn.
+    expect(curveOf('1/sin(x)', view, 800, 400).curve.segments.length).toBeGreaterThan(100);
+  });
+
+  it('never bridges a pole of 8/sin(x) over x of +-1000 either (A-J2)', () => {
+    const view: Viewport = { xMin: -1000, xMax: 1000, yMin: -10, yMax: 10 };
+    const { curve } = curveOf('8*1/sin(x)', view, 800, 400);
+    for (let k = -318; k <= 318; k += 1) expect(bridges(curve, k * Math.PI, view), `pole ${k} pi`).toEqual([]);
+    expect(curve.coarse || curve.unresolved.length > 0).toBe(true);
+  });
+
+  it('reports a root of tan(x) at 0, and a floor(x) zero stretch from 0, and not rounding noise (-3e-21, 9e-16)', () => {
+    expect(curveOf('tan(x)', VIEW, 601).curve.roots).toContain(0);
+    expect(curveOf('tan(x)', VIEW, 601).curve.roots.every(root => root === 0 || Math.abs(root) > 1e-3)).toBe(true);
+    const { curve } = curveOf('floor(x)', VIEW, 1203);
+    expect(curve.roots).toEqual([]);
+    expect(curve.zeroSpans).toHaveLength(1);
+    expect(curve.zeroSpans[0]![0]).toBe(0);
+    expect(curve.zeroSpans[0]![1]).toBeGreaterThan(0.9);
+    expect(curve.zeroSpans[0]![1]).toBeLessThan(1.0000001);
+  });
+
+  it('reports a flat run of zeros as a stretch, not as one root at its first sample: floor(x)/100 at 601 columns', () => {
+    const { curve } = curveOf('floor(x)/100', VIEW, 601);
+    expect(curve.roots).toEqual([]);
+    expect(curve.zeroSpans).toHaveLength(1);
+    expect(curve.zeroSpans[0]![0]).toBeGreaterThanOrEqual(0);
+    expect(curve.zeroSpans[0]![0]).toBeLessThan(0.1);
+    expect(curve.zeroSpans[0]![1]).toBeGreaterThan(0.9);
+  });
+
+  it('finds the roots a curve touches without crossing: (x-1)^2, x^2-2x+1, x^2 and (x-pi)^2 at every width (F-J3)', () => {
+    for (const [text, root] of [['(x-1)^2', 1], ['x^2-2x+1', 1], ['x^2', 0], ['(x-pi)^2', Math.PI], ['1000*(x-2)^2', 2], ['(x+3)^4', -3]] as const) {
+      for (const columns of [160, 288, 320, 601, 800, 825, 850, 1000, 1045, 1141, 1203]) {
+        const { curve } = curveOf(text, VIEW, columns);
+        expect(curve.roots.length, `${text} at ${columns} columns`).toBe(1);
+        expect(Math.abs(curve.roots[0]! - root), `${text} at ${columns} columns`).toBeLessThan(1e-4);
+      }
+    }
+  });
+
+  it('does not make a touching root of a curve that only comes close: x^2 + 0.001 and (x-1)^2 + 1e-9', () => {
+    for (const text of ['x^2+0.001', '(x-1)^2+1e-9', '1+sin(x)^2']) {
+      for (const columns of [288, 800, 1203]) expect(curveOf(text, VIEW, columns).curve.roots, `${text} at ${columns} columns`).toEqual([]);
+    }
+  });
+
+  it('keeps two touching roots apart when a crossing lies between them: x^2 (x - 2)^2 (x - 1)', () => {
+    const { curve } = curveOf('x^2*(x-2)^2*(x-1)', { xMin: -1, xMax: 3, yMin: -2, yMax: 2 }, 800);
+    expect(curve.roots.map(root => Math.round(root * 1e6) / 1e6)).toEqual([0, 1, 2]);
   });
 });

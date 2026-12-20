@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LIMITS } from '../limits';
 import { compileAll } from './compile';
-import { LatestJob, plotJob, tableJob, type PlotEntry } from './jobs';
+import { LatestJob, plotJob, tableJob, traceJob, type PlotEntry, type TraceResult } from './jobs';
 import type { Viewport } from './viewport';
 
 /**
@@ -62,7 +62,7 @@ describe('graph refresh', () => {
     expect(result).not.toBeNull();
     expect(result!.map(entry => entry.reason)).toEqual(['plotted', 'plotted', 'plotted']);
     expect(sim.time).toBeLessThan(250);
-    expect(sim.time).toBeLessThan(LIMITS.sliceMs * 20); // and in practice a handful of slices
+    expect(sim.time).toBeLessThan(LIMITS.sliceMs * 25); // and in practice a couple of dozen slices, ten times a step's real cost
   });
 
   it('keeps every slice within the 8 ms budget plus one step, so the page gets control back between slices', () => {
@@ -172,10 +172,11 @@ describe('worst cases stay responsive', () => {
 });
 
 describe('the step budget of a graph job (ADR 0004 section 4, amended)', () => {
-  it('caps every function at plotFunctionSteps and the whole job at plotJobSteps', () => {
+  it('caps every function at plotFunctionSteps and the whole job at plotJobSteps, however many rows ask for more', () => {
     const sim = simulation();
     const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
-    const heavy = texts(...Array.from({ length: 8 }, (_, index) => `sin(${4000 + index}x)`));
+    // Twelve rows that each want far more than a twelfth of the job: none can be allowed more than that, and none starves another.
+    const heavy = texts(...Array.from({ length: 12 }, (_, index) => `sin(${40 + index}x)`));
     let result: PlotEntry[] | null = null;
     runner.start(sim.meter(plotJob(heavy, spec())), entries => { result = entries; });
     sim.runAll();
@@ -183,10 +184,74 @@ describe('the step budget of a graph job (ADR 0004 section 4, amended)', () => {
     // The budget counts node visits; the scheduler sees one yield per evaluation, which is at most about 1.5 times that
     // (measured 300,009 yields for 200,000 visits). The bound here is the budget with that factor, and no more.
     expect(sim.steps).toBeLessThanOrEqual(LIMITS.plotJobSteps * 1.6);
-    expect(sim.steps).toBeGreaterThan(LIMITS.plotJobSteps);
-    // The functions that fit keep curves, and those that came after the budget was gone say so instead of drawing nothing.
-    const reasons = result!.map(entry => entry.reason);
-    expect(reasons[0]).toBe('plotted');
+    expect(result!.map(entry => entry.reason)).toEqual(Array.from({ length: 12 }, () => 'plotted'));
+  });
+
+  it('shares the job evenly: a plain row after costly ones still gets its curve (sin(100x), tan(50x), x^2-3, x on the default view)', () => {
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    let result: PlotEntry[] | null = null;
+    runner.start(sim.meter(plotJob(texts('sin(100x)', 'tan(50x)', 'x^2-3', 'x'), spec())), entries => { result = entries; });
+    sim.runAll();
+    expect(result!.map(entry => entry.reason)).toEqual(['plotted', 'plotted', 'plotted', 'plotted']);
+    expect(result![2]!.curve!.roots).toHaveLength(2);
+    expect(result![3]!.curve!.roots).toEqual([0]);
+  });
+
+  it('does not let rows that each spend their whole allowance leave the last, plain row without a curve (4 x sin(40x), then x^2-3) (F-J2)', () => {
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    let result: PlotEntry[] | null = null;
+    runner.start(sim.meter(plotJob(texts('sin(40x)', 'sin(41x)', 'sin(42x)', 'sin(43x)', 'x^2-3'), spec())), entries => { result = entries; });
+    sim.runAll();
+    // A greedy budget gives the first four up to plotFunctionSteps each, which leaves the fifth none ("too long to finish").
+    expect(result!.map(entry => entry.reason)).toEqual(['plotted', 'plotted', 'plotted', 'plotted', 'plotted']);
+    expect(result![4]!.curve!.roots).toHaveLength(2);
+    expect(result![4]!.curve!.coarse).toBe(false);
+  });
+
+  it('does the same for rows that are plainly too fine to draw (4 x tan(20x), then x^2-3) (F-J2)', () => {
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    let result: PlotEntry[] | null = null;
+    runner.start(sim.meter(plotJob(texts('tan(20x)', 'tan(21x)', 'tan(22x)', 'tan(23x)', 'x^2-3'), spec())), entries => { result = entries; });
+    sim.runAll();
+    expect(result!.map(entry => entry.reason)).toEqual(['plotted', 'plotted', 'plotted', 'plotted', 'plotted']);
+    expect(result![4]!.curve!.roots).toHaveLength(2);
+  });
+
+  it('hands what a cheap row does not spend on to the rows after it (sin(x), cos(x), x/100 over x of +-3000)', () => {
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    let result: PlotEntry[] | null = null;
+    const view: Viewport = { xMin: -3000, xMax: 3000, yMin: -2, yMax: 2 };
+    runner.start(sim.meter(plotJob(texts('sin(x)', 'cos(x)', 'x/100'), spec(view))), entries => { result = entries; });
+    sim.runAll();
+    expect(result!.map(entry => entry.reason)).toEqual(['plotted', 'plotted', 'plotted']);
+  });
+
+  it('stops working on a plainly coarse function, so eight of them cost little and none leaves a row without a curve', () => {
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    const heavy = texts(...Array.from({ length: 8 }, (_, index) => `sin(${4000 + index}x)`), 'x^2-3');
+    let result: PlotEntry[] | null = null;
+    runner.start(sim.meter(plotJob(heavy, spec())), entries => { result = entries; });
+    sim.runAll();
+    expect(result!.map(entry => entry.reason)).toEqual(Array.from({ length: 9 }, () => 'plotted'));
+    for (const entry of result!.slice(0, 8)) expect(entry.curve!.coarse).toBe(true);
+    expect(result![8]!.curve!.roots).toHaveLength(2);
+    expect(sim.steps).toBeLessThan(LIMITS.plotJobSteps / 2);
+  });
+
+  it('gives a row no steps, and says so, only when the job has none left to share', () => {
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    // 400 rows cannot exist (32 at most), but the share of a job with none left is zero: the arithmetic is what is checked.
+    const rows = texts(...Array.from({ length: 32 }, () => 'sin(40x)'));
+    let result: PlotEntry[] | null = null;
+    runner.start(sim.meter(plotJob(rows, spec())), entries => { result = entries; });
+    sim.runAll();
+    expect(sim.steps).toBeLessThanOrEqual(LIMITS.plotJobSteps * 1.6);
     for (const entry of result!.filter(entry => entry.reason === 'failure')) expect(entry.failure!.code).toBe('budgetExceeded');
   });
 
@@ -207,5 +272,57 @@ describe('the step budget of a graph job (ADR 0004 section 4, amended)', () => {
     runner.start(sim.meter(plotJob(texts('2+', 'x'), spec())), entries => { result = entries; });
     sim.runAll();
     expect(result!.map(entry => entry.reason)).toEqual(['failure', 'plotted']);
+  });
+});
+
+describe('reading the trace happens in slices (A-J3)', () => {
+  /** Hidden functions that each call the one before twice, and a hidden value that uses the last: preparing them costs tens of thousands of steps. */
+  const doubling = (): ReturnType<typeof compileAll> => compileAll([
+    { id: 'q0', text: 'q0(x)=x', visible: false },
+    ...Array.from({ length: 13 }, (_, index) => ({ id: `q${index + 1}`, text: `q${index + 1}(x)=q${index}(x)+q${index}(x)`, visible: false })),
+    { id: 'z', text: 'z=q13(1)', visible: false },
+    { id: 'row', text: 'x+z-z' }
+  ], 'radians');
+
+  it('prepares the rows a function names, and reads it, a slice at a time, never all at once', () => {
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    const fn = doubling().find(candidate => candidate.ok)!;
+    if (!fn.ok) throw new Error('compile');
+    let result: TraceResult | null = null;
+    runner.start(sim.meter(traceJob(fn, 2, 0.1)), read => { result = read; });
+    sim.runAll();
+    expect(result).not.toBeNull();
+    expect(result!.value).toBe(2);
+    expect(result!.next).toBeCloseTo(2.1, 12);
+    // Work worth many slices, none longer than the budget plus one step: the page is never held for the whole of it.
+    expect(sim.steps).toBeGreaterThan(50_000);
+    expect(sim.slices.length).toBeGreaterThan(10);
+    expect(longest(sim.slices)).toBeLessThanOrEqual(LIMITS.sliceMs + STEP_MS);
+  });
+
+  it('is dropped when the trace moves on, and publishes nothing for the old position', () => {
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    const fn = doubling().find(candidate => candidate.ok)!;
+    if (!fn.ok) throw new Error('compile');
+    const published: number[] = [];
+    runner.start(sim.meter(traceJob(fn, 2, 0.1)), read => { if (typeof read.value === 'number') published.push(read.value); });
+    sim.run(3);
+    runner.start(sim.meter(traceJob(fn, 3, 0.1)), read => { if (typeof read.value === 'number') published.push(read.value); });
+    sim.runAll();
+    expect(published).toEqual([3]);
+  });
+
+  it('reports why a function has no value, instead of a number', () => {
+    const fn = compileAll([{ id: 'r', text: 'ln(x)' }], 'radians')[0]!;
+    if (!fn.ok) throw new Error('compile');
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    let result: TraceResult | null = null;
+    runner.start(sim.meter(traceJob(fn, -1, 0.1)), read => { result = read; });
+    sim.runAll();
+    expect(typeof result!.value).toBe('object');
+    expect(result!.next).toBeUndefined();
   });
 });

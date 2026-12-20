@@ -1,4 +1,4 @@
-import { clamp } from './numbers';
+import { clamp, formatNumber, tidy, tidyFine } from './numbers';
 import type { PlotEntry } from './jobs';
 import { ticksFor, tickLabel, type Ticks } from './ticks';
 import { xToPx, yToPx, type PlotRect, type Viewport } from './viewport';
@@ -148,16 +148,34 @@ function drawAxes(ctx: Context2D, view: Viewport, rect: PlotRect, fontFamily: st
   }
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'right';
-  // Labels with many digits (a view a thousandth tall far from zero) are set smaller before they would leave the margin.
-  const widest = Math.max(0, ...yTicks.values.map(value => ctx.measureText(tickLabel(value, yTicks.step)).width));
-  if (widest > left - 8) ctx.font = `${Math.max(9, Math.floor(12 * (left - 8) / widest))}px ${fontFamily}`;
-  for (const value of yTicks.values) {
+  // Labels with many digits (a view a thousandth tall far from zero) are set smaller before they would leave the margin; if
+  // even the smallest type does not fit (y from 100000000 to 100000000.2), the labels are measured from a round number
+  // and that number is named once, beside the y: nothing is ever cut off at the edge of the canvas.
+  const room = left - 8;
+  let yLabels = yTicks.values.map(value => tickLabel(value, yTicks.step));
+  const widest = (size: number): number => {
+    ctx.font = `${size}px ${fontFamily}`;
+    return Math.max(0, ...yLabels.map(label => ctx.measureText(label).width));
+  };
+  const fitted = (): number => {
+    const wide = widest(12);
+    return wide > room ? Math.max(Y_LABEL_SMALLEST, Math.floor(12 * room / wide)) : 12;
+  };
+  let offset: number | null = null;
+  let labelSize = fitted();
+  if (widest(labelSize) > room) {
+    offset = yOffsetOf(view);
+    yLabels = yTicks.values.map(value => tickLabel(tidyFine(value - offset!), yTicks.step));
+    labelSize = fitted();
+  }
+  ctx.font = `${labelSize}px ${fontFamily}`;
+  for (const [index, value] of yTicks.values.entries()) {
     const at = top + Math.round(yToPx(view, rect, value)) + 0.5;
     ctx.beginPath();
     ctx.moveTo(left, at);
     ctx.lineTo(left + rect.width, at);
     ctx.stroke();
-    ctx.fillText(tickLabel(value, yTicks.step), left - 6, at);
+    ctx.fillText(yLabels[index]!, left - 6, at);
   }
   // The axes themselves, where they cross the view.
   ctx.strokeStyle = PAINT.axis;
@@ -185,6 +203,26 @@ function drawAxes(ctx: Context2D, view: Viewport, rect: PlotRect, fontFamily: st
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
   ctx.fillText('y', 4, 0);
+  if (offset !== null) {
+    // Below the x labels, at the lower left: the upper left is where the top y label stands.
+    ctx.font = `12px ${fontFamily}`;
+    ctx.fillStyle = PAINT.text;
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(`y labels are ${offset < 0 ? '-' : '+'} ${formatNumber(Math.abs(offset), 15)}`, left, top + rect.height + MARGINS.bottom + 2);
+  }
+}
+
+/** The smallest type size of a y label. */
+const Y_LABEL_SMALLEST = 9;
+
+/**
+ * A round number near the middle of the view's y, a power of ten or two above its height, so that what is left of each
+ * tick (`y - offset`) is a small number with the few digits the view can tell apart.
+ */
+function yOffsetOf(view: Viewport): number {
+  const span = view.yMax - view.yMin;
+  const unit = 10 ** (Math.ceil(Math.log10(span)) + 1);
+  return tidy(Math.round((view.yMin + view.yMax) / 2 / unit) * unit);
 }
 
 function drawCurve(ctx: Context2D, view: Viewport, rect: PlotRect, entry: PlotEntry, style: CurveStyle): void {
@@ -239,16 +277,25 @@ function drawEndLabels(ctx: Context2D, rect: PlotRect, labels: readonly EndLabel
     }
     placed.push({ text: label.text, colour: label.colour, left, right: left + width, y, align: nearEdge ? 'right' : 'left', anchor });
   }
-  // A stack pushed past the bottom edge is lifted back inside, keeping its order.
-  const overflow = Math.max(0, ...placed.map(label => label.y - bottom));
+  // A label pushed past the bottom edge is lifted back inside, and so is whatever it was stacked on, from the bottom up: each
+  // group of overlapping names moves by what it needs, so a stack at the bottom never drags the names at the top with it.
+  // Whole pixels still (a limit is a place minus a whole label height), so the lifting ends.
+  for (let index = placed.length - 1; index >= 0; index -= 1) {
+    const label = placed[index]!;
+    let limit = bottom;
+    for (let after = index + 1; after < placed.length; after += 1) {
+      const other = placed[after]!;
+      if (label.left < other.right && label.right > other.left) limit = Math.min(limit, other.y - LABEL_HEIGHT);
+    }
+    label.y = Math.max(top, Math.min(label.y, limit));
+  }
   for (const label of placed) {
-    const y = clamp(label.y - overflow, top, bottom);
     ctx.textAlign = label.align;
     ctx.strokeStyle = PAINT.halo;
     ctx.lineWidth = 4;
-    ctx.strokeText(label.text, label.anchor, y);
+    ctx.strokeText(label.text, label.anchor, label.y);
     ctx.fillStyle = label.colour;
-    ctx.fillText(label.text, label.anchor, y);
+    ctx.fillText(label.text, label.anchor, label.y);
   }
 }
 

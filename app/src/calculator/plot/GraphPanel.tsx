@@ -6,7 +6,7 @@ import { compileAll, type CompiledFunction, type PlotFunction } from './compile'
 import { CURVE_STYLES, curveStyle, drawGraph, MARGINS, plotRectOf, type CanvasSize } from './draw';
 import { factsOf } from './facts';
 import { parseNumber } from './input';
-import { browserScheduler, LatestJob, plotJob, tableJob, type PlotEntry } from './jobs';
+import { browserScheduler, LatestJob, plotJob, tableJob, traceJob, type PlotEntry, type TraceResult } from './jobs';
 import { clamp, digitsFor, formatAt, formatColumn, formatNumber, niceStep, snapToStep, tidy, tidyFine } from './numbers';
 import { tableOf, withTable, type PlotState } from './state';
 import {
@@ -69,6 +69,7 @@ const boundsMessage = (problem: BoundsProblem, axis: 'x' | 'y'): string => {
 };
 
 interface PlotResult { readonly signature: string; readonly key: string; readonly entries: readonly PlotEntry[] }
+interface TraceRead { readonly key: string; readonly result: TraceResult }
 interface TableResult { readonly signature: string; readonly spec: TableSpec; readonly rows: readonly TableRow[] }
 
 export function GraphPanel(props: GraphPanelProps) {
@@ -82,7 +83,9 @@ export function GraphPanel(props: GraphPanelProps) {
   if (!defaults.current) defaults.current = { schedule: browserScheduler(), now: () => performance.now() };
   const schedule = props.schedule ?? defaults.current.schedule;
   const now = props.now ?? defaults.current.now;
-  const jobs = useMemo(() => ({ plot: new LatestJob({ schedule, now }), table: new LatestJob({ schedule, now }) }), [schedule, now]);
+  const jobs = useMemo(() => ({
+    plot: new LatestJob({ schedule, now }), table: new LatestJob({ schedule, now }), trace: new LatestJob({ schedule, now })
+  }), [schedule, now]);
 
   // Functions are compiled once per distinct input; the compiled form holds no state, so jobs may share it.
   const signature = JSON.stringify([functions.map(fn => [fn.id, fn.text, fn.visible !== false]), angle]);
@@ -168,11 +171,31 @@ export function GraphPanel(props: GraphPanelProps) {
   const traceStep = niceStep((view.xMax - view.xMin) / 100, 'down');
   // Digits follow the step and the span, so a view a thousandth wide at x = 1000 reads 1000.0005, not 1000.
   const traceXText = (x: number): string => formatAt(x, traceStep);
-  const traceYText = (y: number): string => formatNumber(y, digitsFor(y, (view.yMax - view.yMin) / 1000));
   const traceFn = plottable.find(fn => fn.id === traceId) ?? plottable[0] ?? null;
   const traceX = traceAt ?? snapToStep((view.xMin + view.xMax) / 2, traceStep);
   const traceEntry = traceFn ? entries.find(entry => entry.id === traceFn.id) ?? null : null;
-  const traceValue = useMemo(() => (traceFn ? traceFn.valueAt(traceX) : null), [traceFn, traceX]);
+  // The value is read in a job, never during a render: the rows the function names can be many, and the first reading
+  // prepares them all. What was read for another x or function is not shown.
+  const [traceRead, setTraceRead] = useState<TraceRead | null>(null);
+  const traceKey = traceFn ? `${signature}|${traceFn.id}|${traceX}|${traceStep}` : '';
+  useEffect(() => {
+    if (!active || !traceFn) {
+      jobs.trace.cancel();
+      return;
+    }
+    jobs.trace.start(traceJob(traceFn, traceX, traceStep), result => setTraceRead({ key: traceKey, result }));
+    return () => jobs.trace.cancel();
+  }, [jobs, traceFn, traceX, traceStep, active, signature]);
+  const traced = traceRead && traceRead.key === traceKey ? traceRead.result : null;
+  const traceValue = traced ? traced.value : null;
+  // Digits of y follow the view's height, and also the change of y between neighbouring trace positions: with only x
+  // zoomed (1 + x on [0, 1e-9]) the view says nothing about it, and two positions would read the same.
+  const traceYText = (y: number): string => {
+    const viewResolution = (view.yMax - view.yMin) / 1000;
+    const next = traced?.next;
+    const change = next === undefined ? 0 : Math.abs(next - y);
+    return formatNumber(y, digitsFor(y, change > 0 ? Math.min(viewResolution, change / 4) : viewResolution));
+  };
   const traceStyleIndex = traceFn ? styleIndexOf(traceFn.id) : 0;
   const moveTrace = (x: number): void => {
     setTraceAt(clamp(x, -BOUND_LIMIT, BOUND_LIMIT));
@@ -181,7 +204,8 @@ export function GraphPanel(props: GraphPanelProps) {
   };
   const stepRoot = (direction: 1 | -1): void => {
     const roots = traceEntry?.curve?.roots ?? [];
-    const margin = 1e-9 * Math.max(1, Math.abs(traceX));
+    // A root that is the trace's own x (to rounding) is not the next one; the margin is that rounding, or a millionth of the view.
+    const margin = Math.max(Math.abs(traceX) * 2 ** -45, (view.xMax - view.xMin) * 1e-6);
     const found = direction === 1 ? roots.find(root => root > traceX + margin) : [...roots].reverse().find(root => root < traceX - margin);
     if (found === undefined) {
       setTraceNote(graphText.traceNoRoot);
@@ -196,7 +220,8 @@ export function GraphPanel(props: GraphPanelProps) {
     if (!traceFn) return graphText.traceNone;
     if (traceNote) return traceNote;
     const x = traceXText(traceX);
-    if (typeof traceValue !== 'number') return graphLine('traceUndefined', { name: traceFn.label, x, reason: traceValue!.message });
+    if (traceValue === null) return graphLine('traceBusy', { name: traceFn.label, x });
+    if (typeof traceValue !== 'number') return graphLine('traceUndefined', { name: traceFn.label, x, reason: traceValue.message });
     let line = graphLine('traceValue', { name: traceFn.label, x, y: traceYText(traceValue) });
     if (traceX < view.xMin) line += graphText.traceLeft;
     else if (traceX > view.xMax) line += graphText.traceRight;
@@ -230,7 +255,7 @@ export function GraphPanel(props: GraphPanelProps) {
       size, view, entries, styleIndex: entries.map(entry => styleIndexOf(entry.id)),
       trace: marker, fontFamily: getComputedStyle(canvas).fontFamily
     });
-  }, [size, viewKey, plot, signature, traceFn, traceValue, traceX, traceStyleIndex, traceStep]);
+  }, [size, viewKey, plot, signature, traceFn, traceValue, traced, traceX, traceStyleIndex, traceStep]);
 
   // Pointer: drag pans, a click without movement traces, Control with the wheel zooms about the pointer.
   const drag = useRef<{ x: number; y: number; startX: number; startY: number; moved: boolean } | null>(null);
@@ -295,6 +320,8 @@ export function GraphPanel(props: GraphPanelProps) {
   // What was typed belongs to the view it was typed against: it is read back only while that view is the current one, so
   // a zoom or pan never leaves old text in a field, and nothing an effect does later can overwrite what is typed after it.
   const [draftState, setDraftState] = useState<BoundsDraft | null>(null);
+  // A draft that was typed against a view the person has since left is dropped, so it does not come back when they return to the same bounds.
+  useEffect(() => { setDraftState(draft => (draft && draft.key !== viewKey ? null : draft)); }, [viewKey]);
   const drafts = draftState && draftState.key === viewKey ? draftState.values : draftsOf(view);
   const boundsErrors = draftState && draftState.key === viewKey ? draftState.errors : NO_BOUNDS_ERRORS;
   const applyBounds = (event: Event): void => {
@@ -389,7 +416,7 @@ export function GraphPanel(props: GraphPanelProps) {
           </span>
           <span class="Graph__name">{fn.label}</span>
           <code class="Graph__expression">{fn.text}</code>
-          <span class="Graph__facts">{curve ? factsOf(curve) : entry?.failure ? failureText(entry.failure) : fn.ok ? '' : unplottableText(fn)}</span>
+          <span class="Graph__facts">{curve ? factsOf(curve, view, columns) : entry?.failure ? failureText(entry.failure) : fn.ok ? '' : unplottableText(fn)}</span>
         </li>;
       })}
       {plottable.length === 0 && compiled.every(fn => !fn.ok && fn.reason === 'blank') && <li class="Graph__empty">{graphText.noFunctions}</li>}

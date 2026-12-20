@@ -2,7 +2,7 @@ import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import '../styles/index.css';
 import './graph-lab.css';
-import { GraphPanel, restorePlotState, defaultPlotState, type PlotFunction, type PlotState, type Viewport } from '../calculator/plot';
+import { browserScheduler, GraphPanel, restorePlotState, defaultPlotState, type PlotFunction, type PlotState, type Viewport } from '../calculator/plot';
 import { graphLabText } from '../text/graph-lab';
 import { graphLab } from './graph-lab-data';
 
@@ -13,6 +13,9 @@ import { graphLab } from './graph-lab-data';
  *
  * `?attempt=<id>` picks the attempt (default `attempt-1`), `?preset=<name>` its starting rows. Closing the calculator
  * unmounts the panel; reopening reads the saved record again, so what returns is what was stored, never what was in memory.
+ * `?probe=1` swaps the panel's scheduler and clock for ones that count: the clock advances 5 microseconds on every read
+ * (the cost the unit tests charge a step) instead of with time, and `window.__graphProbe` records, per scheduler turn, how
+ * many reads it made. Responsiveness is then checked by what the code does, which a busy machine cannot change.
  */
 interface Stored {
   readonly v: 1;
@@ -56,6 +59,30 @@ function save(attempt: string, stored: Stored): void {
 
 const params = new URLSearchParams(location.search);
 const PRESET = params.get('preset') ?? 'mixed';
+
+/** What a job costs a step, in counted milliseconds: ten times its real cost, as in the unit tests. */
+const COUNTED_STEP_MS = 0.005;
+
+interface ProbeData { slices: number[]; events: string[] }
+
+/** A scheduler and clock that count (see above), or nothing when the page was not opened with `?probe=1`. */
+function makeProbe(): { schedule: (task: () => void) => void; now: () => number } | null {
+  if (!params.has('probe')) return null;
+  const inner = browserScheduler();
+  const data: ProbeData = { slices: [], events: [] };
+  (window as unknown as { __graphProbe: ProbeData }).__graphProbe = data;
+  let reads = 0;
+  return {
+    now: () => { reads += 1; return reads * COUNTED_STEP_MS; },
+    schedule: task => inner(() => {
+      const before = reads;
+      data.events.push('slice');
+      task();
+      data.slices.push(reads - before);
+    })
+  };
+}
+const PROBE = makeProbe();
 
 function Lab() {
   const [attempt, setAttempt] = useState(params.get('attempt') ?? 'attempt-1');
@@ -117,7 +144,7 @@ function Lab() {
         </fieldset>
         <GraphPanel
           key={attempt}
-          functions={functions} angle={stored.angle} state={plotState}
+          functions={functions} angle={stored.angle} state={plotState} schedule={PROBE?.schedule} now={PROBE?.now}
           onStateChange={next => update({ ...stored, viewport: next.viewport, tables: next.tables })}
         />
       </div>
