@@ -1,3 +1,4 @@
+import { canFinishEarly, legacyPart } from './plan';
 import type {
   Attempt, Command, Dependencies, EngineState, OptionId, Phase, QuestionPackage, RejectReason
 } from './types';
@@ -92,7 +93,7 @@ function work(a: Attempt, state: EngineState, phase: Work, c: Command, events: E
       return navigate(a, state, phase, c, events);
     case 'endSection':
       if (phase.kind !== 'review') return 'wrongPhase';
-      if (a.options.timing !== 'untimed' && !a.options.allowEarlyEnd) return 'notAllowedByOptions';
+      if (!canFinishEarly(a.options)) return 'notAllowedByOptions';
       if (c.confirmed !== true) return 'needsConfirmation';
       state.phase = end(a, phase, 'command', events);
       return;
@@ -188,10 +189,11 @@ export function applyCommand(state: EngineState, c: Command, now: number, events
   }
   if (!a) return 'wrongPhase';
   if (c.type === 'skipBreak' || c.type === 'resumeAfterBreak') {
-    if (a.sections.II.status !== 'notStarted') return;
+    const next = legacyPart(a.options.breakMinutes, 'break');
+    if (next.kind !== 'module' || a.sections[next.module].status !== 'notStarted') return;
     if (phase.kind !== 'break' || (c.type === 'resumeAfterBreak' && !phase.ended)) return 'wrongPhase';
     a.break.skipped = !phase.ended;
-    state.phase = begin(a, 'II', phase, events);
+    state.phase = begin(a, next.module, phase, events);
     return;
   }
   if (c.type === 'exitToHome' && (phase.kind === 'sectionIntro' ||
@@ -201,7 +203,8 @@ export function applyCommand(state: EngineState, c: Command, now: number, events
     return;
   }
   if (phase.kind === 'sectionIntro' && c.type === 'beginSection') {
-    state.phase = begin(a, 'I', phase, events);
+    const first = legacyPart(a.options.breakMinutes);
+    if (first.kind === 'module') state.phase = begin(a, first.module, phase, events);
     return;
   }
   if (phase.kind === 'unscheduledBreak' && c.type === 'endUnscheduledBreak') {

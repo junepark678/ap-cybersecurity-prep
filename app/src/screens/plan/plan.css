@@ -1,0 +1,33 @@
+@layer screens {
+  .PlanSitting {
+    max-inline-size: 48rem;
+    margin-inline: auto;
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .PlanSitting nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  .PlanSitting button {
+    border: 1px solid currentColor;
+    border-radius: .25rem;
+    padding: .5rem .75rem;
+    margin-block: .25rem;
+  }
+
+  .PlanSitting label {
+    display: block;
+    margin-block: .5rem;
+  }
+
+  .PlanSitting :is(textarea, input[type="text"], fieldset) {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .PlanSitting__table { overflow: auto; }
+}

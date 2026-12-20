@@ -1,4 +1,5 @@
 import { partLetters, type EngineState, type QuestionPackage, type SectionId } from '../../engine';
+import { canFinishEarly } from '../../engine/plan';
 import { t, text } from '../../text/catalogue';
 import { timerModel, type TimerModel } from './timer-model';
 
@@ -45,8 +46,7 @@ export function frameModel(state: EngineState, questions: QuestionPackage): Fram
   const id = phase.section;
   const base = { section: id, title: TITLES[id], timer: timerModel(attempt.sections[id]), studentName: attempt.studentName };
   if (phase.kind === 'review') {
-    const { timing, allowEarlyEnd } = attempt.options;
-    return { ...base, position: null, review: true, back: true, next: timing === 'untimed' || allowEarlyEnd };
+    return { ...base, position: null, review: true, back: true, next: canFinishEarly(attempt.options) };
   }
   if (id === 'II') {
     const letters = partLetters(questions);
@@ -59,11 +59,4 @@ export function frameModel(state: EngineState, questions: QuestionPackage): Fram
   return { ...base, position: { number, total, label: t('questionPosition', { number, total }) }, review: false, back: phase.index > 0, next: true };
 }
 
-/**
- * DEC-22: total minutes, unpadded, then two digits of seconds ("80:00", "60:00", "59:59", "0:07"). The engine has
- * already rounded positive time up to a whole second and floored it at zero.
- */
-export function formatClock(seconds: number): string {
-  const whole = Math.max(0, Math.ceil(seconds));
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
-}
+export { formatClock } from '../../engine/time';
