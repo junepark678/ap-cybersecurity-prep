@@ -17,8 +17,12 @@ export function NoScale() {
   return <p class="Results__noScale" role="note">{text.resultsNoScale}</p>;
 }
 
-function TallyCell({ row, kind }: { row: TallyRow; kind: string }) {
-  return <td class="Tally__value" {...figure(`${kind}-${row.id}`)}>{t('summaryTally', { correct: row.correct, total: row.total })}</td>;
+/** A row's count, or the table's words for nothing to count (a plan section of written work only, #341). */
+const tally = (counts: { correct: number; total: number }, empty: string | null) =>
+  !counts.total && empty !== null ? empty : t('summaryTally', { correct: counts.correct, total: counts.total });
+
+function TallyCell({ row, kind, empty = null }: { row: TallyRow & { figure?: string }; kind: string; empty?: string | null }) {
+  return <td class="Tally__value" {...figure(row.figure ?? `${kind}-${row.id}`)}>{tally(row, empty)}</td>;
 }
 
 function GroupRows({ row, table }: { row: BreakdownRow; table: BreakdownTable }) {
@@ -33,7 +37,7 @@ function GroupRows({ row, table }: { row: BreakdownRow; table: BreakdownTable })
             label={row.childrenName ?? row.label}>{text.summarySkills}</Disclosure> : null}
         </div>
       </th>
-      <TallyCell row={row} kind={table.kind} />
+      <TallyCell row={row} kind={table.kind} empty={table.empty} />
     </tr>
     {row.children.map(child => <tr key={child.id} class="Tally__skill" {...data(table.childKind, child.id)} id={rowId(child.id)}
       hidden={!open}><th scope={ROW}>{child.label}</th><TallyCell row={child} kind={table.childKind} /></tr>)}
@@ -47,9 +51,10 @@ function TallyTable({ table }: { table: BreakdownTable }) {
     <table class="Tally" {...data('table', table.id)}>
       <thead><tr><th scope={COL}>{table.column}</th><th scope={COL} class="Tally__num">{text.summaryColumnCorrect}</th></tr></thead>
       {table.grouped ? table.rows.map(row => <GroupRows key={row.id} row={row} table={table} />)
-        : <tbody>{table.rows.map(row => <tr key={row.id} data-row={row.id}><th scope={ROW}>{row.label}</th><TallyCell row={row} kind={table.kind} /></tr>)}</tbody>}
+        : <tbody>{table.rows.map(row => <tr key={row.id} data-row={row.id}><th scope={ROW}>{row.label}</th>
+          <TallyCell row={row} kind={table.kind} empty={table.empty} /></tr>)}</tbody>}
       <tfoot><tr><th scope={ROW}>{text.summaryAll}</th>
-        <td class="Tally__value" {...figure(`${table.id}-total`)}>{t('summaryTally', table.total)}</td></tr></tfoot>
+        <td class="Tally__value" {...figure(`${table.id}-total`)}>{tally(table.total, table.empty)}</td></tr></tfoot>
     </table>
   </section>;
 }

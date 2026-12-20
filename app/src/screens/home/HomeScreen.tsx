@@ -82,8 +82,21 @@ export function HomeScreen(props: HomeProps) {
   const [pendingFocus, setPendingFocus] = useState<HomeFocus>(focus);
   useEffect(() => { setPendingFocus(focus); }, [focus]);
   useEffect(() => { setImportNotice(null); }, [notice]);
+  // The program and edition listed (#341); computed here because the focus effect below reads it.
+  const chosen = resolveSelection(model.programs, props.selection ?? null);
   useEffect(() => {
     if (!pendingFocus) return;
+    // A finished attempt is listed under its own form's card, so one of another program or edition (an import, say)
+    // has no row on screen: list its program and edition first, and focus the row once it is drawn. An attempt that
+    // still has no row to land on sends focus to the heading, so focus never jumps to it later.
+    if (pendingFocus.kind === 'attempt' && !pendingFocus.record && !targets.current.has(`attempt:${pendingFocus.id}`)) {
+      const card = model.exams.find(exam => exam.finished.some(row => row.id === pendingFocus.id));
+      if (card && props.onSelect && (card.program !== chosen?.program || card.edition !== chosen?.edition)) {
+        props.onSelect({ program: card.program, edition: card.edition });
+        return;
+      }
+      if (props.records.has(pendingFocus.id)) { heading.current?.focus(); setPendingFocus(null); return; }
+    }
     // A refresh can replace a row between requesting focus and this effect.
     if (pendingFocus.kind === 'attempt' && pendingFocus.record) {
       const current = props.records.get(pendingFocus.id);
@@ -220,12 +233,13 @@ export function HomeScreen(props: HomeProps) {
 
   // Program, edition and form are separate choices (#341). A catalogue of one program and one edition shows the forms
   // alone, exactly as before; otherwise a program choice and, where that program has several, an edition choice.
-  const chosen = resolveSelection(model.programs, props.selection ?? null);
   const program = model.programs.find(item => item.id === chosen?.program);
   const edition = program?.editions.find(item => item.id === chosen?.edition);
   const single = model.programs.length <= 1 && (program?.editions.length ?? 0) <= 1;
   const select = (next: Partial<HomeSelection>) => {
     const resolved = resolveSelection(model.programs, { program: next.program ?? chosen?.program ?? '', edition: next.edition ?? '' });
+    // The student's own choice settles focus where they made it: no earlier request may take it later.
+    setPendingFocus(null);
     if (resolved) props.onSelect?.(resolved);
   };
   const choice = (items: readonly { id: string; title: string }[]) => items.map(item => ({ value: item.id, label: item.title }));

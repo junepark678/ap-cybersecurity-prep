@@ -4,7 +4,7 @@ import { beneathBreak, useEngineState } from '../../shell/hooks';
 import { text } from '../../text/catalogue';
 import { Legend, PARTS_REVIEW_LEGEND, REVIEW_LEGEND } from './Legend';
 import { navigatorModel, sameNavigator, type GridCell, type NavigatorModel } from './model';
-import { QuestionGrid } from './QuestionGrid';
+import { GridGroups, QuestionGrid } from './QuestionGrid';
 import './navigator.css';
 
 /**
@@ -38,6 +38,7 @@ export function ReviewCard({ model, onChoose }: { model: NavigatorModel; onChoos
       </div>
       <QuestionGrid cells={model.cells} label={model.title} showCurrent={false}
         onChoose={cell => onChoose(cell.index, cell)} />
+      <GridGroups groups={model.groups} showCurrent={false} onChoose={cell => onChoose(cell.index, cell)} />
     </section>
   </div>;
 }

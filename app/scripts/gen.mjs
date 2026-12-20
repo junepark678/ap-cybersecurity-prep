@@ -185,8 +185,8 @@ async function generateProfiles() {
     }
   }
   await visit(profileDir);
-  // One constant per profile, so a bundle keeps only the profiles it names: the app reads the legacy lens alone and
-  // a release build carries no fixture profile (#341).
+  // One constant per profile, so a module that needs one profile can import it by name (#341). This does not keep the
+  // fixture profiles out of a release: whatever imports EXAM_PROFILES still bundles every profile (#434).
   const name = id => `PROFILE_${id.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}`;
   const constants = Object.values(profiles).map(profile =>
     `export const ${name(profile.id)}: VersionedManifest['profile'] = ${JSON.stringify(profile, null, 2)};\n`).join('');

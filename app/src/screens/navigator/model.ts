@@ -1,4 +1,4 @@
-import { legacySubject, type SubjectItem, type SubjectPart } from '../../content/subject';
+import { legacySubject, type SubjectItem, type SubjectPart, type SubjectView } from '../../content/subject';
 import { isAnswered, type EngineState, type QuestionPackage } from '../../engine';
 import { t, text } from '../../text/catalogue';
 
@@ -16,7 +16,14 @@ export interface GridCell {
   marked: boolean;
   /** The question open on screen (UI-NAV-07: the marker above and the underline); never on the review page (DEC-45). */
   current: boolean;
+  /** A plan item's semantic id (#341): numbers may repeat, so a plan host navigates by this. */
+  id?: string;
+  /** A prompt of an earlier part, shown to read and never changed here (ADR 0003 section 5). */
+  readOnly?: boolean;
 }
+
+/** The read-only cells of one earlier part a plan part includes, drawn as their own grid under the part's own. */
+export interface GridGroup { title: string; cells: GridCell[] }
 
 /**
  * What the navigator popover (B1.5) and the review pages show, read from the engine state alone: Section I's
@@ -30,6 +37,8 @@ export interface NavigatorModel {
   cells: GridCell[];
   /** The open question's or part's index on a working screen; null on the review page. */
   currentIndex: number | null;
+  /** A plan part's included earlier parts, one read-only grid each; empty for a legacy section. */
+  groups?: GridGroup[];
 }
 
 /** Cells per grid row (UI-NAV-07, DEC-43): ten, in question order, with no set grouping. */
@@ -53,6 +62,39 @@ export function partGrid(part: SubjectPart, work: ItemWork, currentIndex: number
   return { title: t(parts ? 'sectionParts' : 'sectionQuestions', { section }), parts, cells, currentIndex };
 }
 
+/** One prompt a plan part's policy makes visible, as #339's `modulePolicy` lists it. */
+export interface VisibleEntry { id: string; module: string; writable: boolean }
+
+/**
+ * The grid of the prompts a plan part's policy makes visible (#341, from #339's `modulePolicy`): its own items as the
+ * part's grid, then each included earlier part's items as a read-only grid of their own, titled by that part. Cells
+ * carry the authored number and the semantic id; `current` names the prompt open on screen, or null on review.
+ */
+export function visibleGrid(subject: SubjectView, part: SubjectPart, visible: readonly VisibleEntry[], work: ItemWork, current: string | null): NavigatorModel {
+  const itemOf = (entry: VisibleEntry) => {
+    const owner = subject.parts.get(entry.module)!;
+    return { owner, item: owner.items.find(item => item.id === entry.id)! };
+  };
+  const cellsOf = (entries: readonly VisibleEntry[]): GridCell[] => entries.map((entry, index) => {
+    const { owner, item } = itemOf(entry);
+    return {
+      number: item.number, index, id: entry.id, answered: work.answered(item), marked: owner.marks && work.marked(item),
+      current: entry.id === current, ...(entry.writable ? {} : { readOnly: true }),
+    };
+  });
+  const cells = cellsOf(visible.filter(entry => entry.writable));
+  const included = [...new Set(visible.filter(entry => !entry.writable).map(entry => entry.module))];
+  const at = cells.findIndex(cell => cell.current);
+  return {
+    title: t('sectionQuestions', { section: t('sectionTitle', { label: part.label }) }), parts: false, cells,
+    currentIndex: at < 0 ? null : at,
+    groups: included.map(module => ({
+      title: t('includedFrom', { section: t('sectionTitle', { label: subject.parts.get(module)!.label }) }),
+      cells: cellsOf(visible.filter(entry => entry.module === module && !entry.writable)),
+    })),
+  };
+}
+
 /**
  * The grid for the working screens and review page of either section, or null elsewhere. In Section I answered means
  * a choice is selected and a mark counts whatever the answer (DEC-37). Section II lists its lettered parts
@@ -74,6 +116,8 @@ export function navigatorModel(state: Readonly<EngineState>, questions: Question
 export function sameNavigator(a: NavigatorModel | null, b: NavigatorModel | null): boolean {
   if (a === b) return true;
   if (!a || !b || a.title !== b.title || a.parts !== b.parts || a.currentIndex !== b.currentIndex || a.cells.length !== b.cells.length) return false;
+  // A legacy section has no included groups; a plan grid with them is always drawn afresh.
+  if (a.groups?.length || b.groups?.length) return false;
   return a.cells.every((cell, i) => {
     const other = b.cells[i];
     return cell.number === other.number && cell.letter === other.letter && cell.answered === other.answered &&
@@ -91,6 +135,7 @@ export function gridRows<T>(cells: T[]): T[][] {
 /** What a screen reader hears for a cell: its number or part letter and every active state (DEC-42, DEC-60). */
 export function cellLabel(cell: GridCell, showCurrent: boolean): string {
   const states: string[] = [cell.answered ? text.cellAnswered : text.cellUnanswered];
+  if (cell.readOnly) states.push(text.cellReadOnly);
   if (cell.marked) states.push(text.cellMarked);
   if (showCurrent && cell.current) states.push(text.cellCurrent);
   const name = cell.letter ? t('cellPart', { part: cell.letter }) : t('cellQuestion', { number: cell.number });

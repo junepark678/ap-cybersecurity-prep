@@ -79,7 +79,10 @@ export function optionLetters(count: number): string[] {
   return Array.from({ length: count }, (_, index) => String.fromCharCode(65 + index));
 }
 
-/** The legacy lens's profile, imported alone so the app bundle carries no other profile (no fixture in a release). */
+/**
+ * The legacy lens's profile, imported by its own name so this module needs no other profile. That alone does not keep
+ * the fixture profiles out of a release bundle: anything that imports `EXAM_PROFILES` still carries all of them (#434).
+ */
 const LEGACY: Profile = PROFILE_CYBER_1;
 
 /** The legacy lens's option letters, from the `cyber/1` profile's option count (A to D). */
@@ -120,9 +123,15 @@ export function legacySubject(pack: ExamQuestions): SubjectView {
   return result;
 }
 
-function planPart(module: Module, label: string): SubjectPart {
-  const items: SubjectItem[] = module.items.map((item, index) =>
-    ({ id: item.id, kind: item.kind, number: index + 1, pretest: item.pretest === true, subject: item.subject ?? null }));
+/** A plan item's display number, read from its loaded question asset (the manifest carries none). */
+export interface QuestionNumber { id: string; number: number }
+
+function planPart(module: Module, label: string, numbers: ReadonlyMap<string, number>): SubjectPart {
+  const items: SubjectItem[] = module.items.map(item => {
+    const number = numbers.get(item.id);
+    if (number === undefined) throw new RangeError(`No question asset gives a number for item ${item.id}`);
+    return { id: item.id, kind: item.kind, number, pretest: item.pretest === true, subject: item.subject ?? null };
+  });
   return {
     id: module.id, label, minutes: module.minutes, items, kinds: distinct(items.map(item => item.kind)),
     cells: 'number', marks: true, review: module.review, calculator: module.tools.calculator.mode,
@@ -131,11 +140,14 @@ function planPart(module: Module, label: string): SubjectPart {
 }
 
 /**
- * A v2 manifest's plan in slot order. Parts are numbered by their position on the path, so both alternatives of a
- * route share a label; a module's item numbers restart at 1 (ADR 0003 section 2: labels may repeat).
+ * A v2 manifest's plan in slot order, with each item's display number from its loaded question asset, as #339's
+ * sitting shows it. Parts are numbered by their position on the path, so both alternatives of a route share a label.
+ * Item numbers are the author's and may repeat across parts and branches (ADR 0003 section 2); items are told apart by
+ * their semantic ids. Every item on the plan needs its question: the manifest has no numbers to fall back on.
  */
-export function planSubject(manifest: Pick<VersionedManifest, 'plan' | 'profile'>): SubjectView {
+export function planSubject(manifest: Pick<VersionedManifest, 'plan' | 'profile'>, questions: Iterable<QuestionNumber>): SubjectView {
   const { plan, profile } = manifest;
+  const numbers = new Map([...questions].map(question => [question.id, question.number]));
   const modules = new Map(plan.modules.map(module => [module.id, module]));
   const steps: SubjectStep[] = [];
   let position = 0;
@@ -143,7 +155,7 @@ export function planSubject(manifest: Pick<VersionedManifest, 'plan' | 'profile'
     if (slot.type === 'break') { steps.push({ kind: 'break', minutes: slot.minutes }); continue; }
     const ids = slot.type === 'module' ? [slot.module] : [slot.lower, slot.upper];
     const label = String(++position);
-    steps.push({ kind: 'part', label, parts: ids.map(id => planPart(modules.get(id)!, label)) });
+    steps.push({ kind: 'part', label, parts: ids.map(id => planPart(modules.get(id)!, label, numbers)) });
   }
   return view(profile, steps);
 }

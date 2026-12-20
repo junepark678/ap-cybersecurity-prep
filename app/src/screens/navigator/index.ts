@@ -3,7 +3,8 @@
 export { Navigator, NavigatorPopover, useNavigatorState } from './Navigator';
 export { ReviewCard, ReviewPage } from './ReviewPage';
 export { Legend, NAVIGATOR_LEGEND, PARTS_LEGEND } from './Legend';
-export { QuestionGrid } from './QuestionGrid';
+export { GridGroups, QuestionGrid } from './QuestionGrid';
 export {
-  navigatorModel, partGrid, sameNavigator, cellLabel, moveInGrid, gridRows, ROW_LENGTH, type GridCell, type ItemWork, type NavigatorModel
+  navigatorModel, partGrid, visibleGrid, sameNavigator, cellLabel, moveInGrid, gridRows, ROW_LENGTH, type GridCell, type GridGroup,
+  type ItemWork, type NavigatorModel, type VisibleEntry
 } from './model';

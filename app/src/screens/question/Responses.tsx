@@ -20,14 +20,16 @@ export interface NumericResponseProps {
   number: number;
   value: string;
   onInput: (value: string) => void;
+  /** An earlier part's prompt shown to read (ADR 0003 section 5): the answer shows and cannot change. */
+  readOnly?: boolean;
 }
 
-export function NumericResponse({ id, number, value, onInput }: NumericResponseProps) {
+export function NumericResponse({ id, number, value, onInput, readOnly = false }: NumericResponseProps) {
   const hint = `${id}--hint`;
   return <div class="Response Response--numeric" data-kind={NUMERIC}>
     <label class="Response__label" for={id}>{t('numericName', { number })}</label>
     <input class="Response__field" id={id} type={TEXT} inputMode={DECIMAL} autoComplete={OFF} spellcheck={false}
-      aria-describedby={hint} value={value}
+      aria-describedby={hint} value={value} readOnly={readOnly}
       onInput={event => onInput((event.currentTarget as HTMLInputElement).value)} />
     <p class="Response__hint" id={hint}>{text.numericHint}</p>
   </div>;
@@ -36,13 +38,15 @@ export function NumericResponse({ id, number, value, onInput }: NumericResponseP
 export interface PaperResponseProps {
   done: boolean;
   onDone: (done: boolean) => void;
+  /** An earlier part's prompt shown to read: the done mark shows and cannot change. */
+  readOnly?: boolean;
 }
 
-export function PaperResponse({ done, onDone }: PaperResponseProps) {
+export function PaperResponse({ done, onDone, readOnly = false }: PaperResponseProps) {
   return <div class="Response Response--paper" data-kind={PAPER}>
     <p class="Response__lead">{text.paperLead}</p>
     <p class="Response__hint">{text.paperHint}</p>
-    <Checkbox checked={done} onChange={onDone}>{text.paperDone}</Checkbox>
+    <Checkbox checked={done} disabled={readOnly} onChange={onDone}>{text.paperDone}</Checkbox>
   </div>;
 }
 

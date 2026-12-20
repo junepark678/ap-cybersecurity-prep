@@ -5,5 +5,8 @@
     color: var(--colour-disabled-ink); }
   .PlanLab__included .PlanBlocks + .PlanBlocks { margin-top: var(--block-gap); }
   .PlanLab__choices { margin-top: var(--block-gap); }
+  /* An included prompt opened to read (#339's modulePolicy): the bar names it read only where Mark for Review sits. */
+  .PlanLab__readOnly { align-self: center; margin-left: 16px; font-family: var(--font-ui); font-size: var(--type-control);
+    font-weight: var(--weight-medium); color: var(--colour-disabled-ink); }
   .PlanLab__problem { padding: 32px; }
 }

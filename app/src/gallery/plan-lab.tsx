@@ -8,14 +8,14 @@ import { PlanBlocks } from '../render';
 import {
   DirectionsPanel, DirectionsScrim, ExamFrame, partTitle, partTools, planDirections, ToolPanel, type FrameTool, type FrameView
 } from '../screens/frame';
-import { NavigatorPopover, partGrid, ReviewCard, type GridCell } from '../screens/navigator';
+import { NavigatorPopover, ReviewCard, visibleGrid, type GridCell, type VisibleEntry } from '../screens/navigator';
 import { ChoiceGroup, NumericResponse, PaperResponse, TypedPending, type Question } from '../screens/question';
 import { planBreakdown, Summary } from '../screens/results';
 import type { SubjectPart } from '../content/subject';
 import { t, text } from '../text/catalogue';
 import { planLabText } from '../text/plan-lab';
 import {
-  answered, emptyWork, labForm, labPath, labScoreInput, STORAGE_PREFIX, type LabForm, type LabItem, type LabWork
+  answered, emptyWork, labAccess, labForm, labPath, labScoreInput, STORAGE_PREFIX, type LabForm, type LabItem, type LabWork
 } from './plan-lab-model';
 
 /**
@@ -26,7 +26,9 @@ import {
  *
  * `?form=fx-paper4` (default) or `fx-branch` picks the form; `?view=results` shows the breakdown, and `&judged=1`
  * judges every rubric criterion as earned. Work is kept per form in local storage, so leaving and reopening a form,
- * or opening the other, changes nothing.
+ * or opening the other, changes nothing. Movement, the review page and read-only access follow #339's `modulePolicy`:
+ * a part with review "none" has no review page, "all" lists the included prompts too, and an included prompt opens to
+ * read only. The lab moves forward from part to part; like a sitting, it never reopens a part it has left.
  */
 
 const storageKey = (form: string) => `${STORAGE_PREFIX}${form}`;
@@ -60,8 +62,8 @@ const asQuestion = (item: LabItem, number: number) => ({
     [String.fromCharCode(65 + index), [{ type: 'paragraph', text: option }]])),
 }) as unknown as Question;
 
-function Response({ form, item, number, work, update }: {
-  form: LabForm; item: LabItem; number: number; work: LabWork; update: (change: (work: LabWork) => LabWork) => void;
+function Response({ form, item, number, work, update, readOnly }: {
+  form: LabForm; item: LabItem; number: number; work: LabWork; update: (change: (work: LabWork) => LabWork) => void; readOnly: boolean;
 }) {
   const press = useRef<{ x: number; y: number } | null>(null);
   const elements = useRef<(HTMLDivElement | null)[]>([]);
@@ -71,7 +73,7 @@ function Response({ form, item, number, work, update }: {
     const selected = (work.choices[item.id] ?? null) as OptionId | null;
     const index = selected ? letters.indexOf(selected) : -1;
     return <div class="PlanLab__choices">
-      <ChoiceGroup question={asQuestion(item, number)} exam={form.id} selected={selected} letters={letters} press={press}
+      <ChoiceGroup question={asQuestion(item, number)} exam={form.id} selected={selected} letters={letters} readOnly={readOnly} press={press}
         stop={focused ?? Math.max(0, index)} focusChoice={next => elements.current[next]?.focus()} onFocusChoice={setFocused}
         onLeave={() => setFocused(null)} choiceRef={(at, element) => { elements.current[at] = element; }}
         onChoose={option => update(current => {
@@ -83,32 +85,44 @@ function Response({ form, item, number, work, update }: {
     </div>;
   }
   if (item.kind === 'numeric') return <NumericResponse id={`numeric-${item.id}`} number={number} value={work.numeric[item.id] ?? ''}
-    onInput={value => update(current => ({ ...current, numeric: { ...current.numeric, [item.id]: value } }))} />;
-  if (item.kind === 'paper') return <PaperResponse done={work.paper[item.id] === true}
+    readOnly={readOnly} onInput={value => update(current => ({ ...current, numeric: { ...current.numeric, [item.id]: value } }))} />;
+  if (item.kind === 'paper') return <PaperResponse done={work.paper[item.id] === true} readOnly={readOnly}
     onDone={done => update(current => ({ ...current, paper: { ...current.paper, [item.id]: done } }))} />;
   return <TypedPending />;
 }
 
-function ItemPane({ form, part, index, work, update }: {
-  form: LabForm; part: SubjectPart; index: number; work: LabWork; update: (change: (work: LabWork) => LabWork) => void;
+/** A visible prompt's part and subject item: its own part's, or the earlier part's it is included from. */
+function visibleItem(form: LabForm, entry: VisibleEntry) {
+  const owner = form.subject.parts.get(entry.module)!;
+  return { owner, subjectItem: owner.items.find(item => item.id === entry.id)! };
+}
+
+/**
+ * The open prompt. One of the part's own is answered here, under the earlier parts it includes; an included one
+ * (`writable` false in #339's policy) is shown alone, to read, with its answer fixed.
+ */
+function ItemPane({ form, part, entry, work, update }: {
+  form: LabForm; part: SubjectPart; entry: VisibleEntry; work: LabWork; update: (change: (work: LabWork) => LabWork) => void;
 }) {
-  const subjectItem = part.items[index];
-  const item = form.items.get(subjectItem.id)!;
+  const { writable } = entry;
+  const { owner, subjectItem } = visibleItem(form, entry);
+  const item = form.items.get(entry.id)!;
   const marked = work.marks[item.id] === true;
+  const name = writable ? t('questionLabel', { number: subjectItem.number }) : t('planInclude', { number: subjectItem.number });
   return <div class="QuestionColumn PlanLab__column">
-    <IncludedParts form={form} part={part} />
-    <section class="QuestionPane" aria-label={t('questionLabel', { number: subjectItem.number })} data-question={subjectItem.number}
-      data-kind={item.kind}>
+    {writable ? <IncludedParts form={form} part={part} /> : null}
+    <section class="QuestionPane" aria-label={name} data-question={subjectItem.number} data-item={item.id}
+      data-kind={item.kind} data-readonly={writable ? undefined : ''}>
       <div class="QuestionBar">
         <span class="QuestionBar__number" aria-hidden="true">{subjectItem.number}</span>
-        {part.marks ? <span class="QuestionBar__mark">
+        {!writable ? <span class="PlanLab__readOnly">{text.planReadOnly}</span> : owner.marks ? <span class="QuestionBar__mark">
           <TextButton icon="bookmark" iconFilled={marked} pressed={marked}
             onClick={() => update(current => ({ ...current, marks: { ...current.marks, [item.id]: !marked } }))}>{text.markForReview}</TextButton>
         </span> : null}
       </div>
       <Separator placement="bar" />
       <div class="QuestionPane__stem"><PlanBlocks blocks={item.stem} scope={['stem', item.id].join('-')} exam={form.id} /></div>
-      <Response key={item.id} form={form} item={item} number={subjectItem.number} work={work} update={update} />
+      <Response key={item.id} form={form} item={item} number={subjectItem.number} work={work} update={update} readOnly={!writable} />
     </section>
   </div>;
 }
@@ -125,53 +139,62 @@ function Sitting({ form }: { form: LabForm }) {
   const stack = stackOf(form);
   const at = Math.max(0, stack.findIndex(part => part.id === work.part));
   const part = stack[at];
-  const index = Math.min(work.index, part.items.length - 1);
+  const access = labAccess(form, part.id, work);
+  const { index, onReview } = access;
+  const current = access.items[index];
   const tools = partTools(part);
   const itemWork = {
     answered: (item: { id: string; kind: LabItem['kind'] }) => answered(work, item.id, item.kind),
     marked: (item: { id: string }) => work.marks[item.id] === true,
   };
-  const grid = partGrid(part, itemWork, work.review ? null : index);
+  // The review page lists what the policy's review scope holds; the navigator, every prompt the part makes visible.
+  const reviewGrid = access.review ? visibleGrid(form.subject, part, access.review, itemWork, null) : null;
+  const jumpGrid = visibleGrid(form.subject, part, access.items, itemWork, onReview ? null : current.id);
   const go = (next: Partial<LabWork>) => {
     setTool(null);
     setNavigator(false);
-    setWork(current => ({ ...current, ...next }));
+    setWork(previous => ({ ...previous, ...next }));
   };
+  const goTo = (id: string) => go({ index: access.items.findIndex(item => item.id === id), review: false });
+  const nextPart = at < stack.length - 1 ? stack[at + 1].id : null;
+  const own = part.items.length;
+  const shown = visibleItem(form, current).subjectItem;
   const model: FrameView = {
     section: part.id, title: partTitle(part), timer: null, studentName: planLabText.student,
-    position: work.review ? null : { number: index + 1, total: part.items.length,
-      label: t('questionPosition', { number: part.items[index].number, total: part.items.length }) },
-    review: work.review, back: work.review || index > 0 || at > 0, next: true, partsMenu: false, tools,
+    position: onReview ? null : {
+      number: index + 1, total: access.items.length,
+      label: current.writable ? t('questionPosition', { number: shown.number, total: own }) : t('planInclude', { number: shown.number }),
+    },
+    review: onReview, back: !!access.previous,
+    next: onReview ? nextPart !== null : !!access.next || access.nextReview || nextPart !== null, partsMenu: false, tools,
   };
   const onCommand = (command: { type: string }) => {
     if (command.type === 'back') {
-      if (work.review) go({ review: false, index: part.items.length - 1 });
-      else if (index > 0) go({ index: index - 1 });
-      else if (at > 0) go({ part: stack[at - 1].id, review: true });
+      if (access.previous) goTo(access.previous.id);
     } else if (command.type === 'next') {
-      if (!work.review && index < part.items.length - 1) go({ index: index + 1 });
-      else if (!work.review) go({ review: true });
-      else if (at < stack.length - 1) go({ part: stack[at + 1].id, index: 0, review: false });
+      if (!onReview && access.next) goTo(access.next.id);
+      else if (!onReview && access.nextReview) go({ review: true });
+      else if (nextPart !== null) go({ part: nextPart, index: 0, review: false });
     }
   };
   const open = tools.find(entry => entry.id === tool) ?? null;
   return <ExamFrame model={model} onCommand={onCommand}
     controls={{
       directionsOpen: directions, onDirections: () => setDirections(value => !value),
-      toolOpen: open ? open.id : null, onTool: id => setTool(current => current === id ? null : id),
+      toolOpen: open ? open.id : null, onTool: id => setTool(value => value === id ? null : id),
       navigatorOpen: navigator, onNavigator: () => setNavigator(value => !value),
       questionButton: button => { pill.current = button; },
       onEndSection: () => onCommand({ type: 'next' }),
     }}
     directionsPanel={directions ? <DirectionsPanel section={part.id} title={model.title} exam={form.id}
-      blocks={planDirections(part, form.subject)} onClose={() => setDirections(false)} /> : null}
+      blocks={planDirections(part, form.subject, { timed: model.timer !== null })} onClose={() => setDirections(false)} /> : null}
     toolPanel={open ? <ToolPanel tool={open} section={model.title} onClose={() => setTool(null)} /> : null}
-    navigatorPopover={navigator ? <NavigatorPopover model={grid} onClose={() => setNavigator(false)}
-      onChoose={(cell: GridCell) => go({ index: cell.index, review: false })} onReview={() => go({ review: true })} /> : null}
+    navigatorPopover={navigator ? <NavigatorPopover model={jumpGrid} onClose={() => setNavigator(false)}
+      onChoose={(cell: GridCell) => goTo(cell.id!)} onReview={reviewGrid ? () => go({ review: true }) : undefined} /> : null}
     overlay={directions ? <DirectionsScrim onPress={() => setDirections(false)} /> : null}>
-    {work.review
-      ? <ReviewCard model={grid} onChoose={next => go({ index: next, review: false })} />
-      : <ItemPane form={form} part={part} index={index} work={work} update={update} />}
+    {onReview && reviewGrid
+      ? <ReviewCard model={reviewGrid} onChoose={(_, cell) => goTo(cell.id!)} />
+      : <ItemPane form={form} part={part} entry={current} work={work} update={update} />}
   </ExamFrame>;
 }
 

@@ -24,7 +24,12 @@ export interface BreakdownCard {
   emphasis: boolean;
 }
 
-export interface BreakdownRow extends TallyRow { children: TallyRow[]; childrenName: string | null }
+export interface BreakdownRow extends TallyRow {
+  children: TallyRow[];
+  childrenName: string | null;
+  /** The row's `data-figure` where `{kind}-{id}` will not do (a row standing for items with no subject). */
+  figure?: string;
+}
 
 export interface BreakdownTable {
   /** `data-table`, and the total figure's name before `-total`. */
@@ -39,6 +44,8 @@ export interface BreakdownTable {
   grouped: boolean;
   rows: BreakdownRow[];
   total: { correct: number; total: number };
+  /** Shown in place of 0/0 for a row or total with nothing to count; null where every row has questions (legacy). */
+  empty: string | null;
 }
 
 export interface BreakdownTime { id: string; label: string; text: string; how: string | null }
@@ -96,9 +103,9 @@ export function cyberBreakdown(model: SummaryModel): ScoreBreakdown {
     })),
     tables: [
       { id: 'units', headingId: 'summary-units', heading: text.summaryByUnit, column: text.summaryColumnUnit, kind: 'unit', childKind: 'unit',
-        grouped: false, rows: model.units.map(flat), total },
+        grouped: false, rows: model.units.map(flat), total, empty: null },
       { id: 'categories', headingId: 'summary-skills', heading: text.summaryBySkill, column: text.summaryColumnCategory, kind: 'category',
-        childKind: 'skill', grouped: true, total,
+        childKind: 'skill', grouped: true, total, empty: null,
         rows: model.categories.map(row => ({ ...row, children: row.skills, childrenName: t('summarySkillsName', { category: row.label }) })) },
     ],
   };
@@ -119,6 +126,7 @@ export interface PlanScoreInput {
   subject: SubjectView;
   /** The part ids the attempt sat, in order (one alternative per route). */
   path: readonly string[];
+  /** A result for every item of every part on the path: a provider refuses a map that lacks one. */
   results: ReadonlyMap<string, PlanItemResult>;
 }
 
@@ -133,6 +141,7 @@ function keyedTally(items: readonly PlanItemResult[]) {
 
 function keyedCard(id: string, title: string, items: readonly PlanItemResult[]): BreakdownCard {
   const tally = keyedTally(items);
+  if (!tally.total) return card(id, title, figure(`${id}-correct`, text.summaryNoKeyed));
   return card(id, title, figure(`${id}-correct`, t('summaryCorrect', tally)), {
     facts: [
       figure(`${id}-incorrect`, tally.incorrect === 1 ? text.summaryIncorrectOne : t('summaryIncorrect', { count: tally.incorrect })),
@@ -141,37 +150,51 @@ function keyedCard(id: string, title: string, items: readonly PlanItemResult[]):
   });
 }
 
-/** The parts on the attempt's path, each with its results, in path order. */
+/**
+ * The parts on the attempt's path, each with its results, in path order. A part the subject does not have, or an item
+ * on the path with no result, is refused: counting without it would shrink a denominator, or let a rubric look
+ * finished, without a word on screen.
+ */
 function sat(input: PlanScoreInput) {
-  return input.path.flatMap(id => {
+  return input.path.map(id => {
     const part = input.subject.parts.get(id);
-    if (!part) return [];
-    return [{ part, results: part.items.flatMap(item => { const result = input.results.get(item.id); return result ? [result] : []; }) }];
+    if (!part) throw new RangeError(`The path names part ${id}, which the subject does not have`);
+    return {
+      part, results: part.items.map(item => {
+        const result = input.results.get(item.id);
+        if (!result) throw new RangeError(`No result for item ${item.id} on the path`);
+        return result;
+      }),
+    };
   });
 }
 
-/** The keyed items by the profile's subject taxonomy, in the profile's order (then any other subject an item names). */
+/** A plan table's row: 0/0 reads as "No keyed questions" through the table's `empty` text. */
+const tallyRow = (id: string, label: string, tally: { correct: number; total: number }, figureName?: string): BreakdownRow =>
+  ({ ...flat({ id, label, correct: tally.correct, total: tally.total }), ...(figureName ? { figure: figureName } : {}) });
+
+/**
+ * The keyed items by the profile's subject taxonomy, in the profile's order (then any other subject an item names),
+ * then a row for keyed items that name no subject, so the rows always add up to the total.
+ */
 function subjectTable(input: PlanScoreInput, results: readonly PlanItemResult[]): BreakdownTable {
   const keyed = results.filter(result => isKeyed(result.item) && !result.item.pretest);
   const named = keyed.flatMap(result => result.item.subject === null ? [] : [result.item.subject]);
   const ids = [...new Set([...input.subject.subjects, ...named])];
-  const rows = ids.map(id => {
-    const tally = keyedTally(keyed.filter(result => result.item.subject === id));
-    return flat({ id, label: id, correct: tally.correct, total: tally.total });
-  });
+  const rows = ids.map(id => tallyRow(id, id, keyedTally(keyed.filter(result => result.item.subject === id))));
+  const unclassified = keyed.filter(result => result.item.subject === null);
+  // The empty id cannot be a subject (the plan schema requires one character), so this row never meets a real one.
+  if (unclassified.length) rows.push(tallyRow('', text.summaryUnclassified, keyedTally(unclassified), 'subjects-unclassified'));
   const total = keyedTally(keyed);
   return { id: 'subjects', headingId: 'summary-subjects', heading: text.summaryBySubject, column: text.summaryColumnSubject,
-    kind: 'subject', childKind: 'subject', grouped: false, rows, total: { correct: total.correct, total: total.total } };
+    kind: 'subject', childKind: 'subject', grouped: false, rows, total: { correct: total.correct, total: total.total }, empty: text.summaryNoKeyed };
 }
 
 function sectionTable(parts: ReturnType<typeof sat>): BreakdownTable {
-  const rows = parts.map(({ part, results }) => {
-    const tally = keyedTally(results);
-    return flat({ id: part.label, label: t('sectionTitle', { label: part.label }), correct: tally.correct, total: tally.total });
-  });
+  const rows = parts.map(({ part, results }) => tallyRow(part.label, t('sectionTitle', { label: part.label }), keyedTally(results)));
   const total = keyedTally(parts.flatMap(({ results }) => results));
   return { id: 'sections', headingId: 'summary-sections', heading: text.summaryBySection, column: text.summaryColumnSection,
-    kind: 'section', childKind: 'section', grouped: false, rows, total: { correct: total.correct, total: total.total } };
+    kind: 'section', childKind: 'section', grouped: false, rows, total: { correct: total.correct, total: total.total }, empty: text.summaryNoKeyed };
 }
 
 const pretestNote = (results: readonly PlanItemResult[]) => results.some(result => result.item.pretest) ? [text.summaryPretest] : [];
@@ -189,8 +212,9 @@ export function rawTallies(input: PlanScoreInput): ScoreBreakdown {
 
 /**
  * weighted-rubric: keyed items as a count, and rubric work as points weighted by each criterion's own points. The
- * points stay withheld until every criterion is judged, as the legacy rule does: an unjudged criterion is unscored, not
- * zero. Work with no rubric yet is named, never counted.
+ * total stays withheld until every written response has a rubric and every criterion is judged, as the legacy rule
+ * does: an unjudged criterion is unscored, not zero. While a response has no rubric, the points of the criteria that
+ * do exist show as a subtotal, named as one, never as the total.
  */
 export function weightedRubric(input: PlanScoreInput): ScoreBreakdown {
   const parts = sat(input);
@@ -204,15 +228,19 @@ export function weightedRubric(input: PlanScoreInput): ScoreBreakdown {
   const decided = rubrics.reduce((sum, rubric) => sum + rubric.decided, 0);
   const possible = rubrics.reduce((sum, rubric) => sum + rubric.possible, 0);
   const missingNote = missing ? [figure('rubric-missing', missing === 1 ? text.summaryRubricMissingOne : t('summaryRubricMissing', { count: missing }))] : [];
+  const points = rubrics.reduce((sum, rubric) => sum + rubric.points, 0);
+  const scored = figure('rubric-scored', t('summaryScored', { scored: decided, total: criteria }));
   if (!written.length) cards.push(card('rubric', text.summaryRubric, figure(null, text.summaryNoRubric), { pending: true }));
-  else if (!criteria || decided < criteria) cards.push(card('rubric', text.summaryRubric,
-    figure('rubric-scored', t('summaryScored', { scored: decided, total: criteria })), {
-      pending: true, notes: [...(criteria ? [figure(null, text.summaryFinishRubric)] : []), ...missingNote],
+  else if (!criteria || decided < criteria) cards.push(card('rubric', text.summaryRubric, scored, {
+    pending: true, notes: [...(criteria ? [figure(null, text.summaryFinishRubric)] : []), ...missingNote],
+  }));
+  else if (missing) cards.push(card('rubric', text.summaryRubric,
+    figure('rubric-subtotal', t('summaryRubricSubtotal', { points, total: possible })), {
+      pending: true, notes: [scored, ...missingNote, figure(null, text.summaryRubricWithheld)],
     }));
-  else cards.push(card('rubric', text.summaryRubric,
-    figure('rubric-points', t('summaryPoints', { points: rubrics.reduce((sum, rubric) => sum + rubric.points, 0), total: possible })), {
-      notes: [figure('rubric-scored', t('summaryScored', { scored: decided, total: criteria })), ...missingNote],
-    }));
+  else cards.push(card('rubric', text.summaryRubric, figure('rubric-points', t('summaryPoints', { points, total: possible })), {
+    notes: [scored],
+  }));
   const tables = results.some(result => isKeyed(result.item)) ? [sectionTable(parts), subjectTable(input, results)] : [];
   return { scoring: 'weighted-rubric', notes: pretestNote(results), times: [], cards, tables };
 }
@@ -223,13 +251,24 @@ export const PLAN_PROVIDERS: Readonly<Record<Exclude<Scoring, 'cyber-70-30'>, (i
   'weighted-rubric': weightedRubric,
 };
 
-/** The breakdown of a plan sitting under its profile's scoring. */
+/**
+ * A plan form whose profile names a scoring no plan provider has yet. cyber-70-30 needs the legacy engine's two
+ * sections; a plan marks out neither, so its composite cannot be worked out. The summary says so and shows no counts,
+ * rather than another method's counts under this one's name.
+ */
+export function unsupportedBreakdown(scoring: Scoring): ScoreBreakdown {
+  return {
+    scoring, notes: [], times: [], tables: [],
+    cards: [card('unsupported', text.summaryScoringTitle, figure('scoring-unsupported', text.summaryUnsupported), {
+      pending: true, notes: [figure('scoring-unsupported-note', text.summaryUnsupportedComposite)],
+    })],
+  };
+}
+
+/** The breakdown of a plan sitting under its profile's scoring, or the statement that it has no provider yet. */
 export function planBreakdown(input: PlanScoreInput): ScoreBreakdown {
   const scoring = input.subject.scoring;
-  if (scoring === 'cyber-70-30') {
-    // No plan sitting feeds 70/30 results to this provider yet; its keyed and rubric work show as raw tallies.
-    return { ...rawTallies(input), scoring };
-  }
+  if (scoring === 'cyber-70-30') return unsupportedBreakdown(scoring);
   return PLAN_PROVIDERS[scoring](input);
 }
 

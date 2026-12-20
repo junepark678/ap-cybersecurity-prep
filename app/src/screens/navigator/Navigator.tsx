@@ -6,7 +6,7 @@ import { useDispatch, useEngineState } from '../../shell/hooks';
 import { text } from '../../text/catalogue';
 import { Legend, NAVIGATOR_LEGEND, PARTS_LEGEND } from './Legend';
 import { navigatorModel, sameNavigator, type GridCell, type NavigatorModel } from './model';
-import { QuestionGrid } from './QuestionGrid';
+import { GridGroups, QuestionGrid } from './QuestionGrid';
 import './navigator.css';
 
 /**
@@ -70,11 +70,12 @@ export function Navigator({ questions, onClose, onJump }: {
 }
 
 /**
- * The navigator popover drawn from a grid model (#341): the legacy sitting passes the engine's grid, a plan part its
- * own `partGrid`. A cell or Go to Review Page closes it first, then calls back.
+ * The navigator popover drawn from a grid model (#341): the legacy sitting passes the engine's grid, a plan part the
+ * grid of what its policy makes visible. A cell or Go to Review Page closes it first, then calls back. With no
+ * `onReview` the part has no review page (review "none"), so Go to Review Page is not offered.
  */
 export function NavigatorPopover({ model, onClose, onChoose, onReview }: {
-  model: NavigatorModel; onClose: () => void; onChoose: (cell: GridCell) => void; onReview: () => void;
+  model: NavigatorModel; onClose: () => void; onChoose: (cell: GridCell) => void; onReview?: () => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const latest = useRef(onClose);
@@ -131,12 +132,16 @@ export function NavigatorPopover({ model, onClose, onChoose, onReview }: {
         leave(true);
         onChoose(cell);
       }} />
-      <div class="Navigator__foot">
+      <GridGroups groups={model.groups} showCurrent onChoose={cell => {
+        leave(true);
+        onChoose(cell);
+      }} />
+      {onReview ? <div class="Navigator__foot">
         <Pill variant="outlined" size="review" onClick={() => {
           leave(false);
           onReview();
         }}>{text.goToReview}</Pill>
-      </div>
+      </div> : null}
     </div>
   </Popover>;
 }

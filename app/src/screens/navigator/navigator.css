@@ -25,6 +25,9 @@
   /* UI-NAV-05, UI-NAV-06: the legend row between two hairlines. */
   .Navigator__legend { flex: none; margin-top: 14px; padding: 14px 0; border-top: 1px solid var(--colour-divider); border-bottom: 1px solid var(--colour-divider); }
   .Navigator .QuestionGrid { flex: 0 1 auto; min-height: 0; }
+  /* #341: an included earlier part's read-only grid under the part's own, titled by that part. */
+  .GridGroup { display: flex; flex-direction: column; min-height: 0; margin-top: 12px; }
+  .GridGroup__title { margin: 0 0 8px; font-size: var(--type-control); font-weight: var(--weight-medium); line-height: 20px; }
   /* UI-NAV-10: Go to Review Page centred under the grid. */
   .Navigator__foot { display: flex; flex: none; justify-content: center; margin-top: 19px; }
 

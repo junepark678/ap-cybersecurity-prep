@@ -24,10 +24,12 @@ export function defaultDirections(section: SectionId, pack: QuestionPackage): Co
 }
 
 /**
- * A plan part's directions (#341): the module's own directions, then what its tool policy allows and which earlier
- * parts it shows to read (ADR 0003 section 5), then the five-minute timer change every timed part shares (DEC-24).
+ * A plan part's directions (#341): the module's own directions, then what its tool policy permits and which earlier
+ * parts it shows to read (ADR 0003 section 5). A permitted tool is named as permitted and as not yet in this build,
+ * since the calculator and the reference sheet belong to later issues. The five-minute timer change (DEC-24) is
+ * described only when the part is sat with a timer.
  */
-export function planDirections(part: SubjectPart, subject: SubjectView): ContentBlock[] {
+export function planDirections(part: SubjectPart, subject: SubjectView, sitting: { timed: boolean }): ContentBlock[] {
   const lines = [...(part.directions ?? [])];
   lines.push(part.calculator === 'off' ? text.toolsNoCalculator : t('toolsCalculator', { mode: calculatorMode(part.calculator) }));
   if (part.reference) lines.push(text.toolsReference);
@@ -35,7 +37,7 @@ export function planDirections(part: SubjectPart, subject: SubjectView): Content
     const titles = part.includes.map(id => partTitle(subject.parts.get(id)!));
     lines.push(t('toolsIncludes', { parts: listOf(titles) }));
   }
-  lines.push(text.defaultTimer);
+  if (sitting.timed) lines.push(text.defaultTimer);
   return lines.map(paragraph);
 }
 

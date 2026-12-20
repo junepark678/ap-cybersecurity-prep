@@ -1,8 +1,9 @@
 import { EXAM_PROFILES } from '../content/generated/profiles';
 import type { VersionedManifest } from '../content/generated/versioned-manifest';
 import type { VersionedQuestions } from '../content/generated/versioned-questions';
-import { planSubject, type SubjectView } from '../content/subject';
+import { planSubject, type Profile, type SubjectView } from '../content/subject';
 import { checkVersionedPlan } from '../content/versioned';
+import { modulePolicy, type Module } from '../engine/plan';
 import { defaultPath, type PlanItemResult, type PlanScoreInput } from '../screens/results';
 
 /**
@@ -15,7 +16,11 @@ export type LabItem = VersionedQuestions['items'][number];
 type Key = { key?: string; scoring?: { points: number; criteria: { id: string; points: number }[] } };
 export type Keys = Record<string, Key>;
 
-export interface LabSource { plan: unknown; keys: Keys }
+/**
+ * One lab form's data. `profile` is for test data only: a profile the committed set does not have (five options, say),
+ * which the plan is then checked against. The build never writes one.
+ */
+export interface LabSource { plan: unknown; keys: Keys; profile?: Profile }
 
 /** The fixture forms the development build writes to gallery-plan-data.js: each authored plan with its merged keys. */
 export function labSources(): Record<string, LabSource> {
@@ -26,6 +31,8 @@ export interface LabForm {
   id: string;
   title: string;
   subject: SubjectView;
+  /** The plan's modules, for #339's `modulePolicy`. */
+  modules: ReadonlyMap<string, Module>;
   items: ReadonlyMap<string, LabItem>;
   keys: Keys;
 }
@@ -34,19 +41,21 @@ export interface LabForm {
 export function labForm(id: string, sources = labSources()): LabForm | { problems: string[] } | null {
   const source = Object.prototype.hasOwnProperty.call(sources, id) ? sources[id] : undefined;
   if (!source) return null;
-  const problems = checkVersionedPlan(source.plan);
+  const profiles = source.profile ? { ...EXAM_PROFILES, [source.profile.id]: source.profile } : EXAM_PROFILES;
+  const problems = checkVersionedPlan(source.plan, profiles);
   if (problems.length) return { problems: problems.map(problem => problem.code) };
   const plan = source.plan as VersionedManifest['plan'] & { title: string };
-  const subject = planSubject({ plan, profile: EXAM_PROFILES[plan.profile] });
-  // The authored plan carries each item's stem and options beside the summary the manifest keeps.
-  const authored = (source.plan as { modules: { items: LabItem[] }[] }).modules;
-  const items = new Map(authored.flatMap(module => module.items.map(item => [item.id, item] as const)));
-  return { id, title: plan.title, subject, items, keys: source.keys };
+  // The authored plan carries each item's question (stem, options and display number) beside the manifest's summary.
+  const authored = (source.plan as { modules: { items: LabItem[] }[] }).modules.flatMap(module => module.items);
+  const subject = planSubject({ plan, profile: profiles[plan.profile] }, authored);
+  const items = new Map(authored.map(item => [item.id, item] as const));
+  return { id, title: plan.title, subject, modules: new Map(plan.modules.map(module => [module.id, module])), items, keys: source.keys };
 }
 
 /** The lab's own record of the work on one form. */
 export interface LabWork {
   part: string;
+  /** The open prompt's place among those the part's policy makes visible: its own items, then included ones. */
   index: number;
   review: boolean;
   choices: Record<string, string>;
@@ -74,6 +83,23 @@ export function answered(work: LabWork, id: string, kind: LabItem['kind']): bool
  * route; #339 owns routing).
  */
 export const labPath = defaultPath;
+
+/** The lab sits every part untimed, so a policy's minutes and early finish never limit it. */
+const LAB_OPTIONS = { timing: 'untimed', allowEarlyEnd: true } as const;
+
+/**
+ * Where the lab stands in a part, by #339's `modulePolicy`: the prompts the part makes visible (its own, then those of
+ * the parts it includes, read only), whether it has a review page and what it lists, and the moves from here. A
+ * saved review position in a part with review "none" opens the prompt instead.
+ */
+export function labAccess(form: LabForm, part: string, work: Pick<LabWork, 'index' | 'review'>) {
+  const module = form.modules.get(part)!;
+  const { items, review } = modulePolicy(module, form.modules, LAB_OPTIONS, null);
+  const index = Math.min(Math.max(0, work.index), items.length - 1);
+  const onReview = work.review && review !== null;
+  const access = modulePolicy(module, form.modules, LAB_OPTIONS, onReview ? { kind: 'review' } : { kind: 'item', id: items[index].id });
+  return { ...access, index, onReview };
+}
 
 /**
  * The provider input for the lab's work. Choices are compared with their key; a numeric answer is compared as typed,

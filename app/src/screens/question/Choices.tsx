@@ -23,6 +23,8 @@ export interface ChoicesProps {
   onEliminate?: (option: OptionId, eliminated: boolean) => void;
   /** The choice letters in order: the profile's option count (#341). The legacy lens's four by default. */
   letters?: readonly OptionId[];
+  /** An earlier part's prompt shown to read (#341, ADR 0003 section 5): the choices show the answer and take none. */
+  readOnly?: boolean;
 }
 
 export interface ChoiceGroupProps extends ChoicesProps {
@@ -35,6 +37,9 @@ export interface ChoiceGroupProps extends ChoicesProps {
   onLeave: () => void;
   choiceRef?: (index: number, element: HTMLDivElement | null) => void;
 }
+
+/** The custom property the choice grid reads for its row count: one row per option letter (#341). */
+const CHOICE_ROWS = '--choice-rows';
 
 /** True while the student has text selected inside `element`: a drag to select words for Annotate is not a choice. */
 function selectingTextIn(element: HTMLElement): boolean {
@@ -65,7 +70,7 @@ function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; stru
  * then its text. Keep the buttons after the radio group in the DOM so Tab reaches the selected answer first
  * even when it is B, C or D. The grid aligns each control with its choice regardless of how many lines it wraps.
  */
-export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
+export function ChoiceGroup({ question, annotations = {}, editing, exam, selected, onChoose, eliminated = [], eliminatorMode = false, onEliminate, letters = OPTION_IDS, readOnly, stop, focusChoice, onFocusChoice, onLeave, choiceRef, press }: ChoiceGroupProps) {
   const onKeyDown = (index: number, option: OptionId) => (event: KeyboardEvent) => {
     // A nested scrolling table owns its own navigation keys.
     if (event.target !== event.currentTarget) return;
@@ -77,7 +82,7 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
     } else if (isChooseKey(event) && !event.shiftKey) {
       // Space would scroll the band and Enter could repeat: both only choose, once per press.
       event.preventDefault();
-      if (!event.repeat) onChoose(option);
+      if (!event.repeat && !readOnly) onChoose(option);
     }
   };
   const rows = letters.map(option => {
@@ -88,7 +93,7 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
     });
     return { option, scope, content, stops };
   });
-  const group = <div class="Choices__group" role="radiogroup" aria-label={t('answerChoices')}
+  const group = <div class="Choices__group" role="radiogroup" aria-label={t('answerChoices')} aria-readonly={readOnly ? 'true' : undefined}
     onFocusOut={(event: FocusEvent) => {
       // Leaving the group: the next Tab into it lands on the selected choice again.
       if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) onLeave();
@@ -111,6 +116,7 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
             // Browsers can retain highlighted text through the next click.
             const dragged = start && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 2;
             if ((dragged || event.detail > 1) && selectingTextIn(event.currentTarget as HTMLElement)) return;
+            if (readOnly) return;
             // Choosing a struck choice restores and selects it in one action (DEC-35); the screen sends one command.
             onChoose(option);
           }}>
@@ -123,7 +129,8 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
       </div>;
     })}
   </div>;
-  return <div class="Choices" {...{ [CONTROLS_ATTRIBUTE]: '' }}>
+  // The grid has a row per letter, so the controls column always starts beside A however many options the profile sets.
+  return <div class="Choices" style={{ [CHOICE_ROWS]: String(letters.length) }} {...{ [CONTROLS_ATTRIBUTE]: '' }}>
     {group}
     {eliminatorMode && onEliminate ? letters.map(option =>
       <ChoiceControl key={option} option={option} struck={eliminated.includes(option)} onEliminate={onEliminate} />) : null}

@@ -9,10 +9,13 @@ export type PlanBlock = VersionedQuestions['items'][number]['stem'][number];
 type MathBlock = Extract<PlanBlock, { type: 'math-inline' | 'math-display' }>;
 type DiagramBlock = Extract<PlanBlock, { type: 'diagram' }>;
 
-/** Paragraphs and tables have the same shape as the legacy blocks, so the shared renderer draws them. */
+/**
+ * Paragraphs and tables have the same shape as the legacy blocks, so the shared renderer draws them. A table's authored
+ * `alt` becomes its caption, which the renderer shows above the table and uses as the table's accessible name.
+ */
 function legacyShape(block: PlanBlock): ContentBlock | null {
   if (block.type === 'paragraph') return { type: 'paragraph', text: block.text };
-  if (block.type === 'table') return { type: 'table', columns: block.columns, rows: block.rows };
+  if (block.type === 'table') return { type: 'table', columns: block.columns, rows: block.rows, ...(block.alt ? { caption: block.alt } : {}) };
   return null;
 }
 

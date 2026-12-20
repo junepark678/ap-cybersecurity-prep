@@ -1,3 +1,4 @@
+import type { VNode } from 'preact';
 import { describe, expect, it } from 'vitest';
 import { displayComposite, type OptionId } from '../../engine';
 import { legacySubject, type SubjectItem } from '../../content/subject';
@@ -6,6 +7,30 @@ import { practice, response } from '../../testing/session-fixtures';
 import { full, harness, mini } from '../../testing/session-support';
 import { cyberBreakdown, planBreakdown, PLAN_PROVIDERS, rawTallies, weightedRubric, type PlanItemResult } from './breakdown';
 import { summaryModel } from './model';
+import { Summary } from './Summary';
+
+type Json = Record<string, any>;
+/** The elements and strings a summary draws, without a DOM: a component is drawn by calling it, as Preact does. */
+function walk(node: unknown, visit: (node: VNode<Json> | string) => void): void {
+  if (Array.isArray(node)) { node.forEach(child => walk(child, visit)); return; }
+  if (typeof node === 'string' || typeof node === 'number') { visit(String(node)); return; }
+  if (!node || typeof node !== 'object') return;
+  const vnode = node as VNode<Json>;
+  if (typeof vnode.type === 'function') { walk((vnode.type as (props: Json) => unknown)(vnode.props), visit); return; }
+  visit(vnode);
+  walk(vnode.props?.children, visit);
+}
+/** Each `data-figure` the summary draws, with its text. */
+function drawn(tree: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  walk(tree, node => {
+    if (typeof node === 'string' || !node.props?.['data-figure']) return;
+    const words: string[] = [];
+    walk(node.props.children, child => { if (typeof child === 'string') words.push(child); });
+    out[node.props['data-figure']] = words.join('');
+  });
+  return out;
+}
 
 /** Each six fx-full questions key B C A B C A; this script answers B, C, blank, B, D, A: 40 right, 10 wrong, 10 blank. */
 const SCRIPT = 'BC-BDA'.repeat(10);
@@ -114,6 +139,77 @@ describe('the plan providers', () => {
     expect(pending.tables).toEqual([]);
     const judged = weightedRubric(input([{ item: item('a', 'paper'), outcome: null, rubric: rubric(2) }]));
     expect(judged.cards[0].figure).toMatchObject({ name: 'rubric-points', pending: false, text: t('summaryPoints', { points: 2, total: 3 }) });
+  });
+
+  it('counts keyed items that name no subject in their own row, so the subject rows add up to the total (R5)', () => {
+    const breakdown = rawTallies(input([
+      { item: item('a', 'choice'), outcome: 'correct', rubric: null },
+      { item: item('b', 'choice', false, null), outcome: 'correct', rubric: null },
+      { item: item('c', 'numeric', false, null), outcome: 'incorrect', rubric: null },
+    ]));
+    const subjects = breakdown.tables.find(table => table.id === 'subjects')!;
+    expect(subjects.rows.map(row => [row.label, row.correct, row.total, row.figure])).toEqual([
+      ['synthetic', 1, 1, undefined], [text.summaryUnclassified, 1, 2, 'subjects-unclassified']]);
+    expect(subjects.rows.reduce((sum, row) => sum + row.total, 0)).toBe(subjects.total.total);
+    expect(drawn(Summary({ breakdown, onScoring: () => {} }))).toMatchObject({
+      'subject-synthetic': '1/1', 'subjects-unclassified': '1/2', 'subjects-total': '2/3' });
+  });
+
+  it('refuses a result map that lacks an item on the path, rather than shrinking a denominator (R6)', () => {
+    const complete = input([
+      { item: item('a', 'choice'), outcome: 'correct', rubric: null },
+      { item: item('b', 'paper'), outcome: null, rubric: { criteria: 1, decided: 1, points: 1, possible: 1 } },
+    ]);
+    const lacking = { ...complete, results: new Map([...complete.results].filter(([id]) => id !== 'b')) };
+    expect(() => rawTallies(lacking)).toThrow(/No result for item b/);
+    expect(() => weightedRubric(lacking)).toThrow(/No result for item b/);
+    expect(() => planBreakdown(lacking)).toThrow(/No result for item b/);
+    expect(() => rawTallies({ ...complete, path: ['p', 'gone'] })).toThrow(/part gone/);
+  });
+
+  it('shows a named subtotal, never the total, while a written response has no rubric, even with every criterion judged (R6)', () => {
+    const judged = { criteria: 2, decided: 2, points: 2, possible: 3 };
+    const breakdown = weightedRubric(input([
+      { item: item('a', 'paper'), outcome: null, rubric: judged },
+      { item: item('b', 'paper'), outcome: null, rubric: null },
+    ]));
+    const card = breakdown.cards.find(entry => entry.id === 'rubric')!;
+    expect(card.figure).toMatchObject({ name: 'rubric-subtotal', pending: true, text: t('summaryRubricSubtotal', { points: 2, total: 3 }) });
+    expect(card.notes.map(note => note.name)).toEqual(['rubric-scored', 'rubric-missing', null]);
+    expect(card.notes.map(note => note.text)).toContain(text.summaryRubricWithheld);
+    expect(JSON.stringify(breakdown)).not.toContain('rubric-points');
+    const complete = weightedRubric(input([{ item: item('a', 'paper'), outcome: null, rubric: judged }]));
+    expect(complete.cards[0].figure).toMatchObject({ name: 'rubric-points', pending: false, text: t('summaryPoints', { points: 2, total: 3 }) });
+  });
+
+  it('reports cyber-70-30 on a plan form as unsupported, with no counts under its name (R9)', () => {
+    const plain = input([{ item: item('a', 'choice'), outcome: 'correct', rubric: null }]);
+    const breakdown = planBreakdown({ ...plain, subject: { ...plain.subject, scoring: 'cyber-70-30' } });
+    expect(breakdown.scoring).toBe('cyber-70-30');
+    expect(breakdown.tables).toEqual([]);
+    expect(breakdown.cards.map(card => [card.id, card.figure.name, card.figure.text, card.figure.pending])).toEqual([
+      ['unsupported', 'scoring-unsupported', text.summaryUnsupported, true]]);
+    expect(breakdown.cards[0].notes.map(note => note.text)).toEqual([text.summaryUnsupportedComposite]);
+    expect(breakdown.cards[0].facts).toEqual([]);
+    expect(JSON.stringify(breakdown)).not.toMatch(/correct|criteria|points/);
+  });
+
+  it('labels its tables as keyed-question counts and says "No keyed questions" in place of 0/0 (judgment call e)', () => {
+    const results: PlanItemResult[] = [
+      { item: item('a', 'choice'), outcome: 'correct', rubric: null },
+      { item: item('b', 'paper'), outcome: null, rubric: null },
+    ];
+    const view = input(results);
+    const written = { ...view.subject.parts.get('p')!, id: 'q', label: '2', items: [results[1].item] };
+    const keyed = { ...view.subject.parts.get('p')!, items: [results[0].item] };
+    const breakdown = rawTallies({ ...view, path: ['p', 'q'], subject: { ...view.subject, parts: new Map([['p', keyed], ['q', written]]) } });
+    const sections = breakdown.tables.find(table => table.id === 'sections')!;
+    expect([sections.heading, text.summaryBySubject]).toEqual(['Keyed questions by section', 'Keyed questions by subject']);
+    expect(sections.empty).toBe(text.summaryNoKeyed);
+    const figures = drawn(Summary({ breakdown, onScoring: () => {} }));
+    expect(figures).toMatchObject({ 'section-1': '1/1', 'section-2': text.summaryNoKeyed, 'sections-total': '1/1' });
+    expect(Object.values(figures)).not.toContain('0/0');
+    expect(breakdown.cards[1].figure.text).toBe(text.summaryNoKeyed);
   });
 
   it('has a provider for each plan scoring, and none names a scale', () => {

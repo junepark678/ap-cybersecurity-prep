@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../components';
 import { isKey } from '../../components/focus';
-import { cellLabel, gridRows, moveInGrid, ROW_LENGTH, type GridCell, type GridKey } from './model';
+import { cellLabel, gridRows, moveInGrid, ROW_LENGTH, type GridCell, type GridGroup, type GridKey } from './model';
 
 const KEYS: GridKey[] = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
 
@@ -62,10 +62,10 @@ export function QuestionGrid({ cells, label, showCurrent, autoFocusCurrent = fal
     {gridRows(cells).map((row, r) => <div class="QuestionGrid__row" role="row" key={r}>
       {row.map(cell => {
         const here = showCurrent && cell.current;
-        return <div class="QuestionGrid__slot" role="gridcell" key={cell.number}>
+        return <div class="QuestionGrid__slot" role="gridcell" key={cell.index}>
           {here ? <Icon icon="location" class="QuestionGrid__here" /> : null}
           <button type="button" data-index={cell.index}
-            class={['QuestionCell', cell.answered ? 'QuestionCell--answered' : 'QuestionCell--blank', cell.marked && 'QuestionCell--marked', here && 'QuestionCell--current', cell.letter && 'QuestionCell--part'].filter(Boolean).join(' ')}
+            class={['QuestionCell', cell.answered ? 'QuestionCell--answered' : 'QuestionCell--blank', cell.marked && 'QuestionCell--marked', here && 'QuestionCell--current', cell.letter && 'QuestionCell--part', cell.readOnly && 'QuestionCell--readOnly'].filter(Boolean).join(' ')}
             data-part={cell.letter}
             tabIndex={cell.index === focusable ? 0 : -1}
             data-autofocus={autoFocusCurrent && here ? '' : undefined}
@@ -80,4 +80,15 @@ export function QuestionGrid({ cells, label, showCurrent, autoFocusCurrent = fal
       })}
     </div>)}
   </div>;
+}
+
+/**
+ * A plan part's included earlier parts (#341, ADR 0003 section 5): each one's prompts as a read-only grid of its own
+ * under the part's grid, titled by that part, so repeated numbers stay apart. A legacy section has none.
+ */
+export function GridGroups({ groups = [], showCurrent, onChoose }: { groups?: readonly GridGroup[]; showCurrent: boolean; onChoose: (cell: GridCell) => void }) {
+  return <>{groups.map(group => <div class="GridGroup" key={group.title}>
+    <h4 class="GridGroup__title">{group.title}</h4>
+    <QuestionGrid cells={group.cells} label={group.title} showCurrent={showCurrent} onChoose={onChoose} />
+  </div>)}</>;
 }
