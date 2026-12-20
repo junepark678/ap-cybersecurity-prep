@@ -97,6 +97,30 @@ def test_print_fonts():
     assert sorted(files) == font_files(fonts)
 
 
+def test_appimage_notices():
+    # The Alpine and Rust inventories are too long to list, so NOTICE.md
+    # names the files the notice gate packs into the AppImage.
+    alpine = APP / "scripts/desktop-alpine"
+    script = (alpine / "licenses.sh").read_text(encoding="utf-8")
+    doc = "usr/share/doc/practice-exam/"
+    assert f"DOC=$A/{doc.rstrip('/')}" in script
+    for name in ("ALPINE-PACKAGES.tsv", "THIRD-PARTY-LICENSES.txt", "appimage-runtime/"):
+        assert f'"$DOC/{name.rstrip("/")}' in script
+        assert f"`{name}`" in NOTICE or f"`{doc}{name}`" in NOTICE
+    # licenses.sh copies this line into the packaged Flite notice.
+    advert = "This product includes software developed by Carnegie Mellon University."
+    assert advert in NOTICE.splitlines()
+
+    policy = json.loads((alpine / "runtime-policy.json").read_text(encoding="utf-8"))
+    runtime, *components = policy["components"]
+    assert runtime["name"] == "runtime"
+    assert runtime["version"].startswith(policy["revision"])
+    expected = [["`runtime`", policy["revision"], runtime["licence"]]] + [
+        [f"`{c['name']}`", c["version"], c["licence"]] for c in components
+    ]
+    assert rows("AppImage runtime") == expected
+
+
 def test_notice_links():
     tokens = MarkdownIt().enable("table").parse(NOTICE)
     targets = {
