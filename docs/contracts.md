@@ -688,8 +688,9 @@ review, movement and read-only access from #339's `modulePolicy`.
 `app/scripts/gen.mjs` generates one named constant per profile, the full development profile map, and
 `profiles.development.json`, the ids outside the explicit release allowlist (`cyber/1` and `calculus-bc/1`).
 The release build defines `__APCY_RELEASE__` while bundling and retains only the allowlisted map. The checker
-loads the generated development-only id list and rejects profile object definitions for those ids in `app.js`;
-plain comparisons against an id remain valid. This catches any development-only profile regardless of its name.
+loads the generated development-only id list and matches literal `id:"…"` definitions as esbuild emits them.
+Profile ids supplied by variables are not detected, and an unrelated object literal with a matching `id` is a
+known false positive; plain comparisons against an id remain valid. The check applies regardless of profile name.
 Vitest leaves the flag undefined and development builds define it as false, retaining the full map for fixture plans
 and labs.
 
