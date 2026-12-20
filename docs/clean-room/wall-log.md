@@ -41,6 +41,6 @@ The following dispositions close the remaining notes without changing the review
 Astra and Fable certified both Calculus spec files independently, and each wrote three rounds of reports: [Astra r1](../../audits/wall/calculus-X-r1.md), [r2](../../audits/wall/calculus-X-r2.md), [r3](../../audits/wall/calculus-X-r3.md); [Fable r1](../../audits/wall/calculus-F-r1.md), [r2](../../audits/wall/calculus-F-r2.md), [r3](../../audits/wall/calculus-F-r3.md).
 
 - `specs/calculus/bc-tech.md` was certified by both in round 1 on main at `b7f1634`, with Git object ID `d7976c7c298ce642587b221613d846a6dde0f329`. Its bytes have not changed since.
-- `specs/calculus/bc-draft.md` was returned in rounds 1 and 2 and revised in #421. Both certifiers then certified the reviewed revision `e56634a`, Git object ID `1f8926927e63abef64bd7af8423ac8d3936de1b5`. Main at `5cf1a9a` carries the same object ID.
+- `specs/calculus/bc-draft.md` was returned by both certifiers in round 1. In round 2 Fable certified it and Astra returned it. It was then revised in #421. Both certifiers then certified the reviewed revision `e56634a`, Git object ID `1f8926927e63abef64bd7af8423ac8d3936de1b5`. Main at `5cf1a9a` carries the same object ID.
 
 The non-blocking notes in the reports leave the certified files unchanged. The [protocol](protocol.md) requires fresh certification whenever either file changes.
