@@ -201,11 +201,23 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
     print(f"{'Checking' if check else 'Rendering'} {root} ({paper}) in {output}", flush=True)
     try:
         discovery_errors: list[LoadError | OSError] = []
-        sources = study.inventory(root, errors=discovery_errors) if is_study(root) else {}
-        outputs = ["sources.json" if sources else "key.csv"]
+        collection = is_study(root)
+        fixed_names: set[str] = set()
+        sources = (
+            study.inventory(root, errors=discovery_errors, fixed_names=fixed_names)
+            if collection else {}
+        )
+        manifest = "sources.json" if collection else "key.csv"
+        outputs = [manifest]
         outputs.extend(name + ext for name in sources or DOCUMENTS for ext in (".log", ".pdf"))
         if not check:
-            _reset(output, proof, outputs)
+            cleanup_names = (
+                sorted(fixed_names | study.previous_reference_names(output))
+                if collection else DOCUMENTS
+            )
+            cleanup = [manifest]
+            cleanup.extend(name + ext for name in cleanup_names for ext in (".log", ".pdf"))
+            _reset(output, proof, cleanup)
         pages = []
         for error in discovery_errors:
             report.record("input", str(root), error)
@@ -221,8 +233,8 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
                     (proof / name).replace(output / name)
                 if not any(proof.iterdir()):
                     proof.rmdir()
-                manifest = json.dumps({"pages": pages}, indent=2) + "\n"
-                (output / "pages.json").write_text(manifest, encoding="utf-8")
+                page_manifest = json.dumps({"pages": pages}, indent=2) + "\n"
+                (output / "pages.json").write_text(page_manifest, encoding="utf-8")
     except ERRORS as error:
         report.record("output", str(output), error)
     report.print()

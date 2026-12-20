@@ -13,7 +13,13 @@ from xml.etree import ElementTree
 
 import pytest
 from apcy.pdf import default_output, is_study, render
-from apcy.pdf.study import StudyDocument, destination, documents, inventory
+from apcy.pdf.study import (
+    StudyDocument,
+    destination,
+    documents,
+    inventory,
+    previous_reference_names,
+)
 from apcy.pdf.study_checks import check_bounds, check_links, check_literals
 from apcy.study import guide_files
 
@@ -72,11 +78,15 @@ def test_missing_drill_invalidates_old_build_without_touching_other_files(tmp_pa
 
 
 @pytest.mark.parametrize("failure", ["dangling", "directory", "loop"])
-def test_bad_reference_invalidates_previous_proofs(tmp_path, capsys, failure):
+@pytest.mark.parametrize("published", [True, False], ids=["published-reference", "new-reference"])
+def test_bad_reference_invalidates_previous_proofs(tmp_path, capsys, failure, published):
     root = tmp_path / "study"
     shutil.copytree(ROOT, root)
-    bad = root / "reference/permissions.md"
-    bad.unlink()
+    old_reference = root / "reference/permissions.md"
+    digest = hashlib.sha256(old_reference.read_bytes()).hexdigest()
+    bad = old_reference if published else root / "reference/keep.md"
+    if published:
+        bad.unlink()
     if failure == "directory":
         bad.mkdir()
     else:
@@ -85,17 +95,27 @@ def test_bad_reference_invalidates_previous_proofs(tmp_path, capsys, failure):
     output.mkdir()
     previous = {
         "pages.json": b'{"pages": []}',
-        "sources.json": b"{}",
+        "sources.json": json.dumps({"reference/permissions.md": digest}).encode(),
         "render-check.json": b'{"failures": 0, "checks": []}',
         "plan.pdf": b"prior proof",
         "permissions.pdf": b"prior reference proof",
         "keep.txt": b"unrelated file",
     }
-    for name, content in previous.items():
+    unrelated = {
+        "keep.pdf": b"unrelated PDF",
+        "keep.log": b"unrelated log",
+        "failed/keep.pdf": b"unrelated staged PDF",
+    }
+    (output / "failed").mkdir()
+    for name, content in (previous | unrelated).items():
         (output / name).write_bytes(content)
 
     assert render(root, output, "a4", True) == 1
-    assert {path.name: path.read_bytes() for path in output.iterdir()} == previous
+    assert {
+        path.relative_to(output).as_posix(): path.read_bytes()
+        for path in output.rglob("*")
+        if path.is_file()
+    } == previous | unrelated
     assert str(bad) in capsys.readouterr().err
 
     assert render(root, output, "a4", False) == 1
@@ -104,6 +124,25 @@ def test_bad_reference_invalidates_previous_proofs(tmp_path, capsys, failure):
         assert not (output / name).exists()
     assert json.loads((output / "render-check.json").read_text())["failures"] == 1
     assert (output / "keep.txt").read_bytes() == previous["keep.txt"]
+    for name, content in unrelated.items():
+        path = output / name
+        assert path.exists(), name
+        assert path.read_bytes() == content
+
+
+@pytest.mark.parametrize(
+    ("published", "sources"),
+    [
+        (False, {"reference/keep.md": "a" * 64}),
+        (True, {"reference/keep.md": "bad digest"}),
+        (True, {"reference/../keep.md": "a" * 64}),
+    ],
+)
+def test_invalid_reference_inventory_confers_no_cleanup_ownership(tmp_path, published, sources):
+    if published:
+        (tmp_path / "pages.json").write_text('{"pages": []}')
+    (tmp_path / "sources.json").write_text(json.dumps(sources))
+    assert previous_reference_names(tmp_path) == set()
 
 
 def test_cross_document_fragments_and_pdf_annotations(tmp_path):

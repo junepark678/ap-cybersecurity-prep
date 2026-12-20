@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import posixpath
 import re
+import stat
 from pathlib import Path
 from urllib.parse import unquote
 from xml.etree import ElementTree
@@ -17,13 +19,17 @@ from apcy.drills import collection
 from apcy.framework_constants import TOPICS_PER_UNIT
 from apcy.pdf.blocks import Document, Record, text
 from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_candidates, guide_files
-from apcy.yamlio import LoadError, read_guide_text
+from apcy.yamlio import LoadError, load_json_text, read_guide_text
 
 MARKDOWN = MarkdownIt("commonmark").enable("table")
+_REFERENCE_NAME = re.compile(r"[a-z0-9-]+")
 
 
 def inventory(
-    root: Path, *, errors: list[LoadError | OSError] | None = None
+    root: Path,
+    *,
+    errors: list[LoadError | OSError] | None = None,
+    fixed_names: set[str] | None = None,
 ) -> dict[str, tuple[Path, ...]]:
     """Map each output stem to its source pages in print order, including skipped seeds."""
     books = {name: (Path(name + ".md"),) for name in ("plan", "checklist", "glossary")}
@@ -33,6 +39,8 @@ def inventory(
             topic = f"topic-{unit}.{number}"
             folder = Path(f"drills/unit-{unit}") / topic
             books[topic] = tuple(folder / sheet for sheet in SHEETS)
+    if fixed_names is not None:
+        fixed_names.update(books)
     try:
         references = guide_candidates(root / "reference", missing_ok=True)
     except (LoadError, OSError) as error:
@@ -40,20 +48,59 @@ def inventory(
             raise
         errors.append(error)
         references = []
-    # Preserve names of unreadable entries so their previous proofs are invalidated.
     for source in references:
-        # Only allow safe, distinct names into the output cleanup list. The inventory
-        # comparison after cleanup rejects any source we cannot map to a booklet.
-        if re.fullmatch(r"[a-z0-9-]+", source.stem) and source.stem not in books:
+        # The inventory comparison rejects sources we cannot map to a booklet.
+        if _REFERENCE_NAME.fullmatch(source.stem) and source.stem not in books:
             books[source.stem] = (source.relative_to(root),)
     for page in collection():
         if not page.stem.endswith("-answers"):
             sheet = Path("drills/generated") / page
-            books[f"{page.parent.name}-{page.stem}"] = (
-                sheet,
-                sheet.with_name(sheet.stem + "-answers.md"),
-            )
+            name = f"{page.parent.name}-{page.stem}"
+            books[name] = (sheet, sheet.with_name(sheet.stem + "-answers.md"))
+            if fixed_names is not None:
+                fixed_names.add(name)
     return books
+
+
+def previous_reference_names(output: Path) -> set[str]:
+    """Recover reference output ownership from the last completed publication."""
+    path = output / "sources.json"
+    try:
+        if not stat.S_ISREG((output / "pages.json").lstat().st_mode):
+            return set()
+        with open(
+            path,
+            encoding="utf-8",
+            opener=lambda name, flags: os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK),
+        ) as file:
+            if not stat.S_ISREG(os.fstat(file.fileno()).st_mode):
+                return set()
+            data = load_json_text(file.read(), path)
+    except (OSError, ValueError, RecursionError, LoadError):
+        return set()
+    if not isinstance(data, dict):
+        return set()
+    names: set[str] = set()
+    for source, digest in data.items():
+        relative = Path(source)
+        if (
+            relative.is_absolute()
+            or not relative.parts
+            or relative.as_posix() != source
+            or ".." in relative.parts
+            or "\x00" in source
+            or not isinstance(digest, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", digest)
+        ):
+            return set()
+        if (
+            len(relative.parts) > 1
+            and relative.parts[0] == "reference"
+            and relative.suffix == ".md"
+            and _REFERENCE_NAME.fullmatch(relative.stem)
+        ):
+            names.add(relative.stem)
+    return names
 
 
 def destination(source: Path, fragment: str = "") -> str:
