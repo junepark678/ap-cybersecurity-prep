@@ -263,7 +263,7 @@ topics:
             depth: taught
           - id: 5.2.C.3
             source_page: 133
-            paraphrase: "Rule-based access control (RuBAC) is usually layered over another model. On every access attempt it checks a set of rules and grants or refuses the requested type of access, so a condition such as a working-hours limit can turn away a subject that the underlying model would authorize."
+            paraphrase: "Rule-based access control (RuBAC) can refuse a subject that the underlying model would let in: a rule that accepts requests only from devices on the company network, for instance, turns away an authorized user signing in from home. This works because RuBAC is usually layered over another model and checks its set of rules on every access attempt, granting or refusing the requested type of access."
             terms: ["RuBAC", "rule-based access control"]
             commands: []
             depth: taught
@@ -637,7 +637,7 @@ topics:
         essential_knowledge:
           - id: 5.5.B.1
             source_page: 147
-            paraphrase: "Semicolons, double quotes and single quotes are examples of control characters, the special characters an application normally places around user input while processing it. If the typed text itself contains them, that processing can be disrupted."
+            paraphrase: "Typing certain characters into an input field can break the way an application handles that input. These are control characters: special characters the application itself normally puts around user input while processing it, so when they arrive inside the input, the processing can go wrong. Quote marks, single or double, are the classic case, and a semicolon can do the same."
             terms:
               - control character
               - single quote
@@ -717,8 +717,7 @@ topics:
             depth: taught
           - id: 5.6.B.3
             source_page: 149
-            paraphrase: Legal or regulatory monitoring requirements can differ from one category of data to another,
-              for example between financial, healthcare, educational and private records.
+            paraphrase: "Which monitoring a law or regulation demands depends on what kind of data is involved: patient charts kept by a clinic, for example, can fall under different monitoring requirements from the card payments a shop processes."
             terms:
               - data classification
             commands: []
@@ -738,9 +737,7 @@ topics:
             depth: taught
           - id: 5.6.C.2
             source_page: 149
-            paraphrase: Retrospective log review and digest checks surface evidence only after the event. Automated
-              log analysis, decoys and some DLP tools can instead alert defenders while an attack is under way,
-              when stepping in can still limit harm.
+            paraphrase: "Defenders can limit harm only if they learn of an attack while it is still under way. Watching live activity, automated log analysis and some DLP tools can raise such an alert, and so can a decoy the moment someone interacts with it. Checking digests and reviewing logs after the fact are retrospective: whatever they find, they find only once the event is over."
             terms:
               - real-time detection
               - retrospective analysis

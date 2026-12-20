@@ -365,8 +365,8 @@ def test_annotated_numbers_match_the_excerpts() -> None:
         hs.parse_digest_rows(_rows(fence)) for family, fence in _log_fences() if family == "digests"
     ]
     empty = hs.digest("sha256", b"")
-    assert baseline == {"testfile": hs.digest("sha256", TEST_FILE), "empty": empty}
-    assert current == {"testfile": hs.digest("sha256", CHANGED_FILE), "empty": baseline["empty"]}
+    assert baseline == {"soundclip": hs.digest("sha256", TEST_FILE), "empty": empty}
+    assert current == {"soundclip": hs.digest("sha256", CHANGED_FILE), "empty": baseline["empty"]}
 
 
 def test_excerpts_use_only_study_scenario_artifacts() -> None:

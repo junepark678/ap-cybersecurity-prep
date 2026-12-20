@@ -213,7 +213,7 @@ SHA256          F4AE84CD28DC4CD787D782195F4CE745C24EB333BAF4E022315AFFBACE92D867
 
 ## Hash properties [coverage: EK-4.2.A.1, EK-4.2.A.2, EK-4.2.A.3, EK-4.2.A.4]
 
-Whatever goes in, a one-letter note or a whole disk image, a cryptographic hash function returns an output of one set length. That output is called a hash, checksum or message digest, which is why the function is also called a message digest function. The same deterministic steps run on every input, and no key is involved. SHA-256 is the one you will run most often here, and SHA-512 is its longer relative. MD5 and SHA-1 still turn up in older systems, but both are deprecated, as the note below the table explains.
+Whatever goes in, a one-letter note or a whole disk image, a cryptographic hash function returns an output of one set length. This sheet mostly calls that output a digest, short for message digest, and from that name comes the function's other title, message digest function. `Get-FileHash` labels the same value Hash, and download pages often call it a checksum. The same deterministic steps run on every input, and no key is involved. SHA-256 is the one you will run most often here, and SHA-512 is its longer relative. MD5 and SHA-1 still turn up in older systems, but both are deprecated, as the note below the table explains.
 
 | Property | What it means | Why it matters |
 |---|---|---|
@@ -240,19 +240,19 @@ A digest check looks back at changes. In this runnable example, `touch` updates 
 
 ```sh runnable
 touch empty
-openssl enc -aes-128-cbc -e -a -nosalt -K 000102030405060708090a0b0c0d0e0f -iv 00000000000000000000000000000000 -in empty -out testfile
-sha256sum testfile
-touch testfile
-chmod 600 testfile
-sha256sum testfile
-openssl enc -aes-128-cbc -e -a -nosalt -K 000102030405060708090a0b0c0d0e0f -iv 00000000000000000000000000000001 -in empty -out testfile
-sha256sum testfile
+openssl enc -aes-128-cbc -e -a -nosalt -K 000102030405060708090a0b0c0d0e0f -iv 00000000000000000000000000000000 -in empty -out soundclip
+sha256sum soundclip
+touch soundclip
+chmod 600 soundclip
+sha256sum soundclip
+openssl enc -aes-128-cbc -e -a -nosalt -K 000102030405060708090a0b0c0d0e0f -iv 00000000000000000000000000000001 -in empty -out soundclip
+sha256sum soundclip
 ```
 
 ```text expected-output
-f4ae84cd28dc4cd787d782195f4ce745c24eb333baf4e022315affbace92d867  testfile
-f4ae84cd28dc4cd787d782195f4ce745c24eb333baf4e022315affbace92d867  testfile
-924066d62f3a26724f315b2130b8b1eaace9492e2ee455346a46e290559cb1c6  testfile
+f4ae84cd28dc4cd787d782195f4ce745c24eb333baf4e022315affbace92d867  soundclip
+f4ae84cd28dc4cd787d782195f4ce745c24eb333baf4e022315affbace92d867  soundclip
+924066d62f3a26724f315b2130b8b1eaace9492e2ee455346a46e290559cb1c6  soundclip
 ```
 
 The first two digests match because metadata operations leave the file bytes alone. The third differs because the content changed.

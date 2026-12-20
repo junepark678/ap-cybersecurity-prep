@@ -30,14 +30,14 @@ topics:
             classification: "MAC flooding is the named example of eavesdropping (sniffing)."
           - id: "3.1.A.3"
             source_page: 77
-            paraphrase: "In DNS poisoning, the named example of credential harvesting, the adversary poses as an authoritative name server (NS) and plants a bogus record in a DNS server. Browsers that trust the record land on a malicious copy of a real login site, where users enter genuine credentials that the adversary collects and reuses."
+            paraphrase: "A user can type the right site name and still hand real credentials to an adversary. Browsers trust the answers they get from the domain name system (DNS), so when a DNS server holds a false DNS record for that name, the browser is sent to a malicious imitation of the genuine login page, and whatever is typed there is collected for reuse. The false record gets in when the adversary impersonates an authoritative name server (NS). The course gives this attack, DNS poisoning, as its example of credential harvesting."
             terms: ["domain name system (DNS)", "DNS poisoning", "authoritative name server (NS)", "DNS record", "credential harvesting"]
             commands: []
             depth: taught
             classification: "DNS poisoning is the named example of credential harvesting."
           - id: "3.1.A.4"
             source_page: 77
-            paraphrase: "Any denial of service (DoS) leaves a resource unavailable to authorized users, and one in which many devices strike a single target together is a distributed denial of service (DDoS). A smurf attack is a DoS made of ICMP (Internet Control Message Protocol) traffic. Requests carrying the victim's forged address go to the network's broadcast address, the gateway relays them to every device, and every device replies to the victim, whose legitimate messages can be crowded out by the flood."
+            paraphrase: "In a smurf attack the victim is buried under ICMP (Internet Control Message Protocol) replies it never asked for. The adversary forges the victim's address as the sender of ICMP requests and sends them to a broadcast address; the gateway hands each request on to every device on that network, and each device answers the victim. One forged request thus comes back as many replies, enough to crowd out the victim's legitimate messages. Any attack that leaves a resource unavailable to its authorized users is a denial of service (DoS), and when many devices strike one target together it is a distributed denial of service (DDoS)."
             terms: ["smurf attack", "Internet Control Message Protocol (ICMP)", "broadcast address", "denial of service (DoS)", "distributed denial of service (DDoS)"]
             commands: []
             depth: taught
@@ -113,7 +113,7 @@ topics:
             depth: taught
           - id: "3.1.C.4"
             source_page: 79
-            paraphrase: "A network is at high risk when an adversary could easily do significant damage, for example by launching a DoS attack, impersonating a legitimate device or capturing traffic."
+            paraphrase: "What makes a network high risk is little effort paired with significant damage: an adversary could do real harm without much difficulty. Capturing traffic as it passes is one such route. Others go after availability, such as knocking a service offline with a DoS attack, or after trust, such as spoofing a legitimate device so the adversary is accepted in its place."
             terms: ["high risk", "capture traffic", "spoofing", "DoS"]
             commands: []
             depth: taught
@@ -283,7 +283,7 @@ topics:
             depth: taught
           - id: "3.4.A.4"
             source_page: 85
-            paraphrase: "A next-generation firewall (NGFW) can prevent intrusions, inspect packets deeply and filter by application type, on top of the stateless and stateful filtering that every firewall provides."
+            paraphrase: "A next-generation firewall (NGFW) keeps stateless and stateful filtering and adds abilities of two kinds. Some widen what it can see: deep packet inspection looks past the basic headers, and filtering can go by application type. Another changes what it can do, since intrusion prevention lets it act against an attack."
             terms: ["next-generation firewall (NGFW)", "intrusion prevention", "deep packet inspection", "application filtering"]
             commands: []
             depth: taught
@@ -294,7 +294,7 @@ topics:
         essential_knowledge:
           - id: "3.4.B.1"
             source_page: 85
-            paraphrase: "Network administrators write the rule set, called an access control list (ACL), that a firewall consults when it decides what to do with outbound and inbound traffic."
+            paraphrase: "Whether a firewall permits or denies an inbound or outbound packet comes down to its access control list (ACL): the rules in that list decide, and network administrators are the ones who write them."
             terms: ["access control list (ACL)", "rule", "inbound", "outbound", "permit", "deny"]
             commands: []
             depth: taught
@@ -389,7 +389,7 @@ topics:
             classification: "A NIDS only alerts and does not itself stop an attack."
           - id: "3.5.A.3"
             source_page: 89
-            paraphrase: "Like an IDS, a NIPS (network intrusion prevention system) analyzes traffic, but it can also act to stop or limit an attack, for example by rejecting certain protocols, blocking specific IP or MAC addresses, or closing ports."
+            paraphrase: "When its analysis of network traffic points to an attack, a NIPS (network intrusion prevention system) does something about it, halting the attack or reducing its effect. It might shut the port an attack is using, refuse a protocol outright, or cut off traffic from one particular IP address or MAC address."
             terms: ["network intrusion prevention system (NIPS)", "close port", "block IP address", "block MAC address", "reject protocol"]
             commands: []
             depth: taught

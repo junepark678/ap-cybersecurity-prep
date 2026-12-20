@@ -100,7 +100,7 @@ topics:
         essential_knowledge:
           - id: "1.2.B.1"
             source_page: 42
-            paraphrase: "Names of pets and relatives, and dates the owner cares about, turn up in passwords again and again. So does one common pattern: a word or two, followed by a two-digit number that is often a year, with a symbol at the end. These habits make passwords predictable."
+            paraphrase: "Most people build a password the same predictable way: a word or two, then a two-digit number, then a special character tacked on the end. The pieces usually come from the owner's own life, so the word is often a child's or a pet's name and the number is often a year that matters to them, such as the year they were born or married. Personally significant dates like these make passwords easier to guess."
             terms: ["password pattern", "special character", "personally significant date"]
             commands: []
             depth: taught
@@ -239,7 +239,7 @@ topics:
             depth: taught
           - id: "1.4.A.6"
             source_page: 47
-            paraphrase: "An adversary can ask an AI-powered coding assistant to search a very large code base for vulnerabilities, to bend existing application code toward malicious ends or to draft new malware."
+            paraphrase: "An AI-powered coding assistant can help an adversary at two stages. First it can comb a very large code base for vulnerabilities to exploit. Then it can help build the attack, either by drafting new malware or by reworking existing application code to serve malicious purposes."
             terms: ["AI-enhanced coding tool", "malware", "vulnerability", "code base"]
             commands: []
             depth: taught
@@ -255,7 +255,7 @@ topics:
             depth: taught
           - id: "1.4.B.2"
             source_page: 47
-            paraphrase: "Switch on multifactor authentication (MFA). If a cloned voice gets past voice-based login, the adversary still has to supply the second authentication factor that MFA requires."
+            paraphrase: "A cloned voice may be good enough to fool voice authentication, so a voice should never be the only thing between an adversary and an account. With multifactor authentication (MFA) turned on, passing the voice check is not enough: the login still waits for a second authentication factor that the adversary does not have."
             terms: ["multifactor authentication (MFA)", "voice authentication", "second authentication factor"]
             commands: []
             depth: taught
@@ -278,11 +278,11 @@ topics:
     learning_objectives:
       - id: "1.5.A"
         source_page: 48
-        paraphrase: "Describe the ways AI tools help defenders protect data, applications and networks."
+        paraphrase: "Describe how AI tools help defenders keep data safe, both directly and by hardening the networks and applications around it."
         essential_knowledge:
           - id: "1.5.A.1"
             source_page: 48
-            paraphrase: "Before any AI-proposed change to security settings takes effect, a knowledgeable security technician must vet it. The tools' part is to review existing settings, such as firewall rules and access controls, and suggest safer ones."
+            paraphrase: "An AI tool can look over a system's existing security configuration, say which ports a server leaves open or who may open a shared folder, and suggest safer settings. None of those suggestions should take effect until a knowledgeable security technician has checked it."
             terms: ["security configuration", "firewall rules", "access controls", "security technician"]
             commands: []
             depth: taught

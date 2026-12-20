@@ -37,8 +37,7 @@ topics:
             depth: taught
           - id: 4.1.A.3
             source_page: 102
-            paraphrase: Battery power and a smaller size than a PC set mobile devices apart, as with a smartwatch, a
-              tablet or a phone.
+            paraphrase: "A mobile device is a computer built to be carried: it runs on a battery and is smaller than a PC. An e-reader, a handheld game console and a fitness band all count."
             terms:
               - handheld computer
               - mobile computer
@@ -211,13 +210,12 @@ topics:
         essential_knowledge:
           - id: 4.2.A.1
             source_page: 106
-            paraphrase: "A cryptographic hash function, also called a message digest function, returns a binary string of one constant length for binary input of any size, always by the same fixed steps. That output is the hash, also called the message digest or checksum. Algorithms named in the course include the Secure Hash Algorithm (SHA) members SHA-512 and SHA-256, the legacy password digest NTHash, RIPEMD-160, and the deprecated SHA-1 and MD5."
+            paraphrase: "Feed a cryptographic hash function binary input of any size and it runs the same fixed steps to return a binary string of one constant length. That string is the hash. Checksum is a common name for it as well, and where it is called a message digest, the function that makes it becomes a message digest function. The algorithms to know are SHA-256 and SHA-512 from the Secure Hash Algorithm (SHA) family, SHA-1 and MD5, both deprecated, and NTHash, a legacy digest for stored passwords."
             terms:
               - message digest function
               - SHA-512
               - SHA-256
               - NTHash
-              - RIPEMD-160
               - SHA-1
               - MD5
               - hash output
@@ -551,8 +549,7 @@ topics:
             hands_on: Read and adjust ordered host firewall rules.
           - id: 4.3.D.4
             source_page: 116
-            paraphrase: A rule can match on the application, protocol or service involved, or on the IP address
-              or port at either the source or the destination end.
+            paraphrase: "A rule picks out traffic by where it travels or by what it is. For where, it can name an IP address or a port at the source end or the destination end. For what, it can name anything from the protocol up through the service to the application itself."
             terms:
               - IP address
               - port
@@ -598,9 +595,7 @@ topics:
             depth: taught
           - id: 4.4.A.4
             source_page: 117
-            paraphrase: A program installed without approval, a service that should not be running or an unfamiliar
-              process is a host-based indicator. Such indicators show up in system settings, activity logs and
-              authentication logs.
+            paraphrase: "A host keeps its own evidence. In its logs, both activity and authentication, and in its system settings, a defender can find host-based indicators: something running that should not be, such as an unfamiliar process or a service that ought to be off, or a program someone installed without approval."
             terms:
               - host-based IoC
             commands: []
