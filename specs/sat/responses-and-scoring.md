@@ -11,13 +11,22 @@ locators.
   multiple choice and the remainder use student-produced responses (SPR).
 - An SPR answer is typed into a response field. More than one numeric response
   can be mathematically valid for an item, although a student enters one.
-- The current public SPR overview establishes a typed response field and that
-  multiple answers may be correct. It does not specify the complete current
-  digital input grammar, character/precision limits, or equivalence algorithm.
+- The official entry has a maximum of five characters for positive values and
+  six for negative values, with the minus sign using one character. Accepted
+  forms include integers, decimals, and fractions using a slash. Do not enter
+  mixed numbers, commas, spaces, or percent signs. A fraction must be reduced
+  enough to fit the entry limit. Equivalent mathematical forms are accepted.
+- If an exact value cannot fit, a decimal may be rounded or truncated to four
+  decimal places, provided the entered value rounds to the required answer at
+  the precision requested by the item.
 
-Do not import historic paper answer-grid constraints as facts about the
-current digital input. Until the current digital entry contract is verified,
-the validation behavior below is explicitly a local practice assumption.
+Invented examples (not source examples): with answer 3/8, `0.375` and `3/8`
+are accepted; `0.37` is rejected when exact equality is required. With answer
+`-2.5`, `-5/2` is accepted; `-02.5` is rejected for exceeding the negative
+character limit. With an instruction to round to the nearest hundredth and
+answer 4.27, `4.2667` is accepted and `4.2649` is rejected. Truncating the
+invented value 7/6 to four decimal places gives `1.1666`, equivalent at the
+requested hundredth place to `1.17`.
 
 ### Official score reporting
 
@@ -32,13 +41,8 @@ the validation behavior below is explicitly a local practice assumption.
 
 ## Local practice assumptions
 
-- Store a single canonical expected numeric value for each SPR item. Permit
-  equivalent integer, reduced fraction, or finite decimal forms when their
-  mathematical values are exactly equal; do not accept tolerance-based
-  rounding unless the item explicitly gives a rounding instruction.
-- If the prompt explicitly requests rounding, compare against the requested
-  rounded result using the stated place/value. If none is stated, require an
-  exact value. Use authored examples with invented numbers to test this rule.
+- Store each valid equivalent SPR response for an item. Apply the official
+  entry grammar, length and rounding rules above.
 - Score each local item as 1 for a correct response and 0 otherwise. Do not
   claim that summing these points reproduces the official scaled score.
 - Report local raw results by section and optionally by domain, clearly
@@ -56,8 +60,6 @@ the validation behavior below is explicitly a local practice assumption.
 - The exact public score conversion for any live form is unavailable. Official
   score equivalence, route thresholds, and score precision cannot be
   reproduced from this specification.
-- The current public web overview does not settle digital SPR treatment of
-  negative values, notation syntax, leading/trailing zeros, rounding tolerance,
-  fraction syntax, or entry length. Confirm these from a current first-party
-  instruction source before claiming compatibility; otherwise retain the
-  clearly labeled local acceptance policy.
+- The official directions do not specify a generalized floating-point
+  tolerance. Compare using exact equivalence unless the item explicitly
+  requires rounding or truncation; then apply the requested precision.
