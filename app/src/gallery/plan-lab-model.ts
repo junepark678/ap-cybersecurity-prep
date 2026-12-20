@@ -3,7 +3,8 @@ import type { VersionedManifest } from '../content/generated/versioned-manifest'
 import type { VersionedQuestions } from '../content/generated/versioned-questions';
 import { planSubject, type Profile, type SubjectView } from '../content/subject';
 import { checkVersionedPlan } from '../content/versioned';
-import { modulePolicy, type Module } from '../engine/plan';
+import { readEntry } from '../contracts/numeric-entry';
+import { modulePolicy, NUMERIC_GRADER, routeKeyMatches, type Module } from '../engine/plan';
 import { defaultPath, type PlanItemResult, type PlanScoreInput } from '../screens/results';
 
 /**
@@ -13,7 +14,7 @@ import { defaultPath, type PlanItemResult, type PlanScoreInput } from '../screen
  */
 
 export type LabItem = VersionedQuestions['items'][number];
-type Key = { key?: string; scoring?: { points: number; criteria: { id: string; points: number }[] } };
+type Key = { key?: string | string[]; scoring?: { points: number; criteria: { id: string; points: number }[] } };
 export type Keys = Record<string, Key>;
 
 /**
@@ -73,7 +74,7 @@ export const STORAGE_PREFIX = 'apcy-plan-lab:';
 /** Whether an item holds work: a choice, a non-blank numeric answer, or a paper item marked done. */
 export function answered(work: LabWork, id: string, kind: LabItem['kind']): boolean {
   if (kind === 'choice') return id in work.choices;
-  if (kind === 'numeric') return /\S/.test(work.numeric[id] ?? '');
+  if (kind === 'numeric') return readEntry(work.numeric[id] ?? '').status !== 'blank';
   if (kind === 'paper') return work.paper[id] === true;
   return false;
 }
@@ -102,9 +103,9 @@ export function labAccess(form: LabForm, part: string, work: Pick<LabWork, 'inde
 }
 
 /**
- * The provider input for the lab's work. Choices are compared with their key; a numeric answer is compared as typed,
- * trimmed, with its key (a placeholder: #372 owns the numeric grammar). Rubric criteria are all judged earned when
- * `judged` is set, and none are judged otherwise, so both of the rubric's states can be shown.
+ * The provider input for the lab's work, by the comparison routing and results use (`routeKeyMatches`): a choice is its
+ * letter, and a numeric answer is graded as typed by the shared response grader (#372). Rubric criteria are all judged
+ * earned when `judged` is set, and none are judged otherwise, so both of the rubric's states can be shown.
  */
 export function labScoreInput(form: LabForm, work: LabWork, judged: boolean): PlanScoreInput {
   const results = new Map<string, PlanItemResult>();
@@ -112,8 +113,9 @@ export function labScoreInput(form: LabForm, work: LabWork, judged: boolean): Pl
     for (const item of form.subject.parts.get(id)!.items) {
       const key = form.keys[item.id];
       const keyed = item.kind === 'choice' || item.kind === 'numeric';
-      const given = item.kind === 'choice' ? work.choices[item.id] : (work.numeric[item.id] ?? '').trim();
-      const outcome = !keyed ? null : !given ? 'blank' : given === key?.key ? 'correct' : 'incorrect';
+      const given = item.kind === 'choice' ? work.choices[item.id] : work.numeric[item.id];
+      const outcome = !keyed ? null : !given?.trim() ? 'blank'
+        : key?.key !== undefined && routeKeyMatches(item.kind, key.key, given, NUMERIC_GRADER) ? 'correct' : 'incorrect';
       const criteria = key?.scoring?.criteria ?? [];
       const rubric = keyed || !criteria.length ? null : {
         criteria: criteria.length, decided: judged ? criteria.length : 0,

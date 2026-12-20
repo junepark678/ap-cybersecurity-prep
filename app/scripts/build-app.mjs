@@ -72,7 +72,8 @@ export async function buildApp({ release, loadExams }) {
     await writeFile(resolve(dist, 'gallery-plan.html'), planHtml);
     // Its forms: each v2 fixture's authored plan and keys, as one classic script (no uv or compile step here).
     const labForms = {};
-    for (const form of ['fx-paper4', 'fx-branch']) {
+    // fx-sat-routing carries the SAT profile's student-produced responses (#372).
+    for (const form of ['fx-paper4', 'fx-branch', 'fx-sat-routing']) {
       const directory = resolve('..', 'exams/fixtures', form);
       const keys = {};
       for (const file of (await readdir(resolve(directory, 'keys'))).sort())
