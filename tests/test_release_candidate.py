@@ -74,6 +74,16 @@ def tree(tmp_path, monkeypatch):
     git(root, "config", "user.name", "Synthetic")
     git(root, "config", "user.email", "synthetic@example.invalid")
     shutil.copyfile(ROOT / ".gitignore", root / ".gitignore")
+    study = root / "study"
+    for sources in archive.pdf.study.inventory(study).values():
+        for source in sources:
+            path = study / source
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("Synthetic study source\n")
+    tracked_reference = study / "reference/build/tracked.md"
+    tracked_reference.parent.mkdir(parents=True)
+    tracked_reference.write_text("Study reference tracked at the candidate commit\n")
+    git(root, "add", "-f", str(tracked_reference))
     write_json(root / "exams/released.yaml", {"exams": FORMS})
     for exam in FORMS:
         for row in sorted(FIXTURE.rglob("*")):
@@ -264,12 +274,15 @@ def repack(tree):
 
 
 @pytest.mark.parametrize("mode", ["write", "check"])
-@pytest.mark.parametrize("ignore", ["none", "local", "untracked"])
+@pytest.mark.parametrize("ignore", ["none", "local", "untracked", "repository"])
 def test_rejects_untracked_study_input(tree, monkeypatch, capsys, mode, ignore):
     if mode == "check":
         invoke(monkeypatch, "candidate", *tree.options)
-    extra = tree.root / "study/reference/extra.md"
-    extra.parent.mkdir(parents=True)
+    source = (
+        "study/reference/build/extra.md" if ignore == "repository" else "study/reference/extra.md"
+    )
+    extra = tree.root / source
+    extra.parent.mkdir(parents=True, exist_ok=True)
     extra.write_text("Untracked study booklet source\n")
     if ignore == "local":
         (tree.root / ".git/info/exclude").write_text("study/reference/extra.md\n")
@@ -285,7 +298,12 @@ def test_rejects_untracked_study_input(tree, monkeypatch, capsys, mode, ignore):
     else:
         args = ("--check",)
     invoke(monkeypatch, "candidate", *args, status=1)
-    assert "untracked product" in capsys.readouterr().err
+    error = (
+        f"study input not tracked at the candidate commit: {source}"
+        if ignore == "repository"
+        else "untracked product"
+    )
+    assert error in capsys.readouterr().err
 
 
 def test_allows_untracked_records_and_generated_output(tree, monkeypatch):
@@ -371,7 +389,29 @@ def test_check_hashes_packaged_member_bytes(staged, monkeypatch, capsys, name):
     repack(staged)
     refresh_bundle_record(staged)
     invoke(monkeypatch, "candidate", "--check", "--bundle", staged.bundle, status=1)
-    assert "differs from the candidate record" in capsys.readouterr().err
+    assert f"/{name}: SHA-256 differs from the manifest" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("same_size", [True, False])
+def test_check_verifies_study_pdf_bytes_against_zip_manifest(
+    staged, monkeypatch, capsys, same_size
+):
+    pdf = staged.build / "study/plan.pdf"
+    pdf.write_bytes(b"x" * (pdf.stat().st_size + (0 if same_size else 1)))
+    repack(staged)
+    refresh_bundle_record(staged)
+    invoke(
+        monkeypatch,
+        "candidate",
+        "--check",
+        "--bundle",
+        staged.bundle,
+        "--appimage",
+        staged.image,
+        status=1,
+    )
+    field = "SHA-256" if same_size else "size"
+    assert f"study/plan.pdf: {field} differs from the manifest" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize(
@@ -456,11 +496,38 @@ def refresh_bundle_record(tree):
             "podman run browser-image pnpm exec playwright test",
             "requires container image digests",
         ),
+        (
+            "app-e2e",
+            {},
+            "printf preparing && /usr/bin/docker container run browser-image",
+            "requires container image digests",
+        ),
     ],
 )
 def test_requires_matching_container_evidence(
     tree, monkeypatch, capsys, mode, job, images, command, error
 ):
+    args = change_run(tree, monkeypatch, mode, job, images, command)
+    invoke(monkeypatch, "candidate", *args, status=1)
+    assert error in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("mode", ["write", "check"])
+@pytest.mark.parametrize(
+    "command",
+    [
+        "docker --version && pnpm -C app test",
+        "podman run --help && pnpm -C app test",
+        "pnpm -C app test -- --filter docker run",
+        "printf '%s\\n' '&& docker run sample'",
+    ],
+)
+def test_host_run_allows_container_tool_queries_and_arguments(tree, monkeypatch, mode, command):
+    args = change_run(tree, monkeypatch, mode, "app", {}, command)
+    invoke(monkeypatch, "candidate", *args)
+
+
+def change_run(tree, monkeypatch, mode, job, images, command):
     if mode == "write":
         data = json.loads(tree.evidence.read_bytes())
         data["runs"][job]["images"] = images
@@ -482,8 +549,7 @@ def test_requires_matching_container_evidence(
                 break
         tree.record.write_text("".join(lines))
         args = ("--check",)
-    invoke(monkeypatch, "candidate", *args, status=1)
-    assert error in capsys.readouterr().err
+    return args
 
 
 @pytest.mark.parametrize("defect", ["tracker", "ledger", "evidence"])

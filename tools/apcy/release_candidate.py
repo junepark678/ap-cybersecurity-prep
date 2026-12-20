@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -32,9 +33,8 @@ RUNS = {
     "desktop-bundle": "desktop-bundle",
 }
 CONTAINER_RUNS = {"pdf", "release", "desktop-smoke", "desktop-bundle"}
-CONTAINER_COMMAND = re.compile(
-    r"(?:^|[\s/;&|])(?:docker|podman|nerdctl|apptainer|singularity|render-release\.sh)(?=\s|$)"
-)
+SHELL_WORD = re.compile(r"""[;&|()]+|(?:\\.|'[^']*'|"(?:[^"\\]|\\.)*"|[^\s;&|()'"\\])+""")
+SHELL_ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
 TOOLS = ("Python", "uv", "Node", "pnpm", "Rust", "Playwright", "TeX image", "Alpine image")
 DESKTOP_DIGESTS = {
     "AppImage SHA-256": release_desktop._PACKAGE,
@@ -97,6 +97,42 @@ def _counts(value) -> bool:
     )
 
 
+def _image_invocation(words: list[str]) -> bool:
+    for index, word in enumerate(words):
+        if word not in {"env", "command", "time"} and not SHELL_ASSIGNMENT.match(word):
+            break
+    else:
+        return False
+
+    executable, *args = (word.strip("'\"") for word in words[index:])
+    name = Path(executable).name
+    if name in {"docker", "podman", "nerdctl"}:
+        if args[:1] in (["container"], ["compose"]):
+            args = args[1:]
+        actions = {"run"}
+    elif name in {"apptainer", "singularity"}:
+        actions = {"run", "exec", "shell"}
+    else:
+        return False
+    return len(args) > 1 and args[0] in actions and args[1] != "--help"
+
+
+def _runs_image(command: str) -> bool:
+    # Keep quoted and escaped words intact so arguments cannot start a new command.
+    words = []
+    for match in SHELL_WORD.finditer(command):
+        word = match[0]
+        if word.startswith("#"):
+            break
+        if word[0] in ";&|()":
+            if _image_invocation(words):
+                return True
+            words.clear()
+        else:
+            words.append(word)
+    return _image_invocation(words)
+
+
 def _run(value: dict, name: str, tools: dict) -> None:
     if not (
         _text(value["command"])
@@ -106,7 +142,7 @@ def _run(value: dict, name: str, tools: dict) -> None:
     ):
         raise ValueError(f"{name}: invalid command, image digests, result counts or log SHA-256")
     images = value["images"]
-    if not images and (name in CONTAINER_RUNS or CONTAINER_COMMAND.search(value["command"])):
+    if not images and (name in CONTAINER_RUNS or _runs_image(value["command"])):
         raise ValueError(f"{name}: requires container image digests")
     if name == "pdf" and tools["TeX image"] not in images.values():
         raise ValueError("pdf: images must include the recorded TeX image")
@@ -290,6 +326,24 @@ def _same_product(root: Path, head: str, commit: str) -> None:
         )
     ):
         raise ValueError("untracked product paths in the checkout")
+    _check_study_inputs(root, commit)
+
+
+def _check_study_inputs(root: Path, commit: str) -> None:
+    study = Path("study")
+    tracked = set(
+        _git(root, "ls-tree", "-r", "--name-only", "-z", commit, "--", study.as_posix()).split(
+            b"\0"
+        )
+    )
+    sources = {
+        study / path
+        for group in archive.pdf.study.inventory(root / study).values()
+        for path in group
+    }
+    for path in sorted(sources):
+        if os.fsencode(path) not in tracked:
+            raise ValueError(f"study input not tracked at the candidate commit: {path}")
 
 
 def _exam_hashes(root: Path) -> dict[str, str]:
@@ -434,19 +488,37 @@ def _check_bundle_members(bundle: zipfile.ZipFile, details: dict, hashes: dict) 
     ):
         raise ValueError("bundle manifest final flag, commit or exam hashes differ from the record")
 
-    entries = manifest["files"]
-    listed = {row["name"]: row for row in entries}
-    if len(listed) != len(entries) or listed.keys() != members.keys() - {archive.MANIFEST}:
+    entries = manifest.get("files")
+    if not isinstance(entries, list):
+        raise ValueError("bundle manifest files must be a list")
+    listed = {}
+    for row in entries:
+        _object(row, ("name", "size", "sha256"), "bundle manifest file")
+        name = row["name"]
+        if (
+            not isinstance(name, str)
+            or name in listed
+            or type(row["size"]) is not int
+            or row["size"] < 0
+            or not council._is_hash(row["sha256"])
+        ):
+            raise ValueError("invalid or duplicate bundle manifest file row")
+        listed[name] = row
+    if listed.keys() != members.keys() - {archive.MANIFEST}:
         raise ValueError("bundle manifest file list differs from the ZIP members")
+
     desktop = f"desktop/desktop-{details['Commit']}-Linux-x86_64"
     for field, filename in DESKTOP_DIGESTS.items():
         name = f"{desktop}/{filename}"
-        info = members[name]
-        if listed[name] != {"name": name, "size": info.file_size, "sha256": details[field]}:
+        if name not in listed or listed[name]["sha256"] != details[field]:
             raise ValueError(f"packaged {field} differs between the manifest and candidate record")
+    for name, row in listed.items():
+        info = members[name]
+        if info.file_size != row["size"]:
+            raise ValueError(f"{name}: size differs from the manifest")
         with bundle.open(info) as member:
-            if hashlib.file_digest(member, "sha256").hexdigest() != details[field]:
-                raise ValueError(f"packaged {field} differs from the candidate record")
+            if hashlib.file_digest(member, "sha256").hexdigest() != row["sha256"]:
+                raise ValueError(f"{name}: SHA-256 differs from the manifest")
 
 
 def _write(root: Path, text: str) -> None:

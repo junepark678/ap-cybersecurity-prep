@@ -102,11 +102,12 @@ artifact file lists (using Node and `unsquashfs` for the AppImage), and writes
 `release/CANDIDATE.md`. The sibling file list digest is the SHA-256 of the ZIP's
 verified `MANIFEST.json`. Check mode uses the ledger at the recorded commit and
 allows later changes under `reviews/` and to `release/CANDIDATE.md`. Both modes
-reject untracked product paths and respect repository ignore rules for
-generated outputs. With `--bundle`, check mode verifies the ZIP manifest and
-checks the packaged AppImage, notices, inventory and verification report
-against the record. With `--appimage`, it also verifies the standalone file
-using that same AppImage digest.
+reject untracked product paths. Repository ignore rules exempt generated
+outputs. Every source in the study inventory must be tracked at the candidate
+commit, even if an ignore rule covers its path. With `--bundle`, check mode
+verifies every ZIP member against the manifest and checks the packaged AppImage,
+notices, inventory and verification report against the record. With `--appimage`,
+it verifies the standalone file using that same AppImage digest.
 
 ## Read the evidence
 
