@@ -193,16 +193,48 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   point inside a formula.
 - **Highlights.** A highlight paints the whole formula as one mark. A quotation reads the formula's spoken text.
 - **Stale anchors.** A stored anchor whose end falls inside a formula is stale and paints nothing.
-- **Choices.** Highlighting never selects a choice, and answers load only with the results. The goal is that no
-  gesture that selects text inside a choice changes the answer. A plain click and the keyboard still choose at once,
-  with no wait for a second click.
-  - Built now: a drag that leaves text selected inside a choice does not choose it. A double or triple click that
-    does puts back the answer, and the choice's strike, from before its first click. The question screen's choices,
-    the plan lab's choices and the formula lab's labelled radios share this (`clickChoice` in
-    `app/src/annotations/selection.ts`).
-  - Known gaps, tracked in #447: a second press released outside the choice; very short drags and Shift-click
-    extensions; the live PlanSitting's native labels, until #435 or #447; and a `detail: 0` click blocked by a
-    stale pointer start.
+- **Choices.** Highlighting never selects a choice, and answers load only with the results. No pointer gesture that
+  selects text inside a choice changes the answer or the choice's strike. A plain click and the keyboard still choose
+  at once, with no wait for a second click. #447 settled the rule below.
+  - **The whole gesture decides.** `choiceGestures` in `app/src/annotations/choice-gesture.ts` listens on the document,
+    in the capture phase, for `pointerdown`, `pointerup` and `click`. It sees every press, release and click before
+    any choice does, wherever the release lands.
+    - A press records the choice under it, that choice's answer and strike, and the document selection.
+    - The press has selected text if the selection holds text, differs from the selection at the press, and reaches
+      into the press's choice. This is judged at the release and again at the click that follows it. Pixel distance
+      plays no part, so a 1 px drag across a character boundary and a Shift-click that extends a selection both count.
+    - The clicks of a double or triple click are one gesture while they stay on one choice. The click's `detail`
+      counts them. Once any press of the gesture has selected text, the choice is put back to the answer and strike
+      from before the gesture's first press, once, and none of the gesture's clicks choose. The rule is the same when
+      the click lands on the choice and when it lands on a common ancestor because the release was elsewhere.
+    - A click with `detail` 0 (assistive technology or a script) always chooses, whatever pointer state is left over.
+      A press still held when it arrives ends without effect: its click neither chooses nor puts anything back.
+    - `pointercancel`, the window's `blur` and `visibilitychange` forget an unfinished press and gesture.
+    - The keyboard (Space, arrow keys) never reaches the rule. A double click that selects nothing, on the letter, is
+      two clicks as before. Read-only choices choose nothing and put nothing back.
+  - **Contract for a choice component.** On every render, bind the choice's element with
+    `choiceGestures.bind(element, { state, restore })`. `state` returns the answer and strike now. `restore(before)`
+    puts them back and leaves a state that already equals `before` alone. In the click handler, choose only when
+    `choiceGestures.chooses(event)`. For a native label or radio inside the choice, the rule also cancels a refused
+    click, so the control does not activate. Nothing else is needed per screen. `ChoiceGroup` does this, so every
+    screen that draws it gets the rule: the question screen, the plan lab, and #435's framed sitting. The formula
+    lab's labels bind the same way.
+  - **Transient state.** A plain click must choose at once, so the first click of a double or triple click chooses.
+    The choice's `aria-checked` and selected style flip for the length of the gesture, and flip back when a later press
+    selects text. No live region on these screens announces an answer, so nothing speaks the intermediate one. A
+    screen reader could still voice the radio's checked state if the choice had focus. No screen reader was available
+    to check speech.
+  - **Limits.**
+    - The live `PlanSitting`'s native labels (R21 of #447) keep their old behaviour until #435 replaces that page with
+      `ChoiceGroup`.
+    - A press whose release is never followed by a click is judged but not acted on. Chromium and WebKit always send
+      that click, to the common ancestor when needed, so this does not arise in the engines we test.
+    - Chromium itself skips a label's activation when the click ends a text selection inside the label. WebKit does
+      not. The rule gives both engines the same result.
+    - Playwright's WebKit on Linux does not extend a selection from the stem into a choice by Shift-click. It
+      collapses the selection, so that Shift-click is a plain click and chooses. Inside one choice it does extend,
+      and the rule applies.
+    - Touch and pen presses go through the same listeners but are untested. The app targets desktop pointers.
 
 These rules live in `app/src/render/dom-contract.ts` (`data-apcy-atom`, `data-apcy-say`) and
 `app/src/render/highlights.tsx`.
