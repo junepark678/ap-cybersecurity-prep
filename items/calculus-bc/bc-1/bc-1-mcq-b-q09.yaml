@@ -95,3 +95,15 @@ params:
   exp_divisor: 2
   line_intercept: 6
   axis_offset: -2
+  region_from: 0
+bindings:
+  - {in: stem, text: '\(y = e^{x/<<exp_divisor>>}\)'}
+  - {in: stem, text: '\(y = <<line_intercept>> - x\)'}
+  - {in: stem, text: '\(y = <<axis_offset>>\)'}
+  - {in: figure, at: curves.upper.expr, text: '<<line_intercept>>-x'}
+  - {in: figure, at: curves.lower.expr, text: 'exp(x/<<exp_divisor>>)'}
+  - {in: figure, at: axis.y, text: '<<axis_offset>>'}
+  - {in: figure, at: region.from, text: '<<region_from>>'}
+  - {in: figure, at: region.to, text: 'intersection'}
+  - {in: path, text: 'exp(x/<<exp_divisor>>)'}
+  - {in: path, text: '<<line_intercept>>-x'}

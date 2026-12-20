@@ -48,7 +48,7 @@ options:
   A: '\(6.837\)'
   B: '\(13.352\)'
   C: '\(26.263\)'
-  D: '\(53.407\)'
+  D: '\(27.144\)'
 key: C
 solution:
   - type: paragraph
@@ -71,18 +71,19 @@ distractors:
   - option: A
     error: integrated-r-instead-of-r-squared
     note: >-
-      Used the formula for a length, integrating r from 0 to c, instead of one half of r squared
-      over the whole loop.
+      Integrated r from 0 to c, with no square, instead of using one half of r squared for the
+      area of a polar region.
   - option: B
     error: integrated-over-half-the-period
     note: >-
       Integrated one half of r squared from 0 to pi, which takes in part of the small loop and
       stops at the polar axis instead of at the pole.
   - option: D
-    error: omitted-the-factor-one-half
+    error: second-pole-crossing-as-the-limit
     note: >-
-      Integrated r squared from 0 to 2 pi without the factor 1/2, which also counts the small
-      loop and doubles the area.
+      Took the upper limit of the integral of r squared as 2 pi - c, the second time the curve
+      passes through the pole, instead of c, which adds the part of the curve that runs back
+      through the small loop.
 calculator_path:
   - op: root
     expr: "2+3*cos(x)"
@@ -100,3 +101,11 @@ params:
   amplitude: 3
   theta_start: 0
   periods: 2
+bindings:
+  - {in: stem, text: '\(r = <<base>> + <<amplitude>>\cos\theta\)'}
+  - {in: stem, text: '\(<<theta_start>> \le \theta \le <<periods>>\pi\)'}
+  - {in: figure, at: polar.expr, text: '<<base>>+<<amplitude>>*cos(x)'}
+  - {in: figure, at: polar.theta.0, text: '<<theta_start>>'}
+  - {in: figure, at: polar.theta.1, text: '<<periods>>*pi'}
+  - {in: path, text: '<<base>>+<<amplitude>>*cos(x)'}
+  - {in: path, text: '(<<base>>+<<amplitude>>*cos(x))^2'}

@@ -81,25 +81,12 @@ def inputs(item: dict[str, Any], *names: str) -> list[Fraction]:
     return [values[n] for n in names]
 
 
-def stem_text(item: dict[str, Any]) -> str:
-    """The stem as one string, whitespace collapsed (a folded YAML line break is one space)."""
-    return " ".join(" ".join(bc_items.stem_texts(item)).split())
-
-
-def written(item: dict[str, Any], *formulas: str) -> None:
-    """Each formula, rebuilt from the params, is written in the stem."""
-    text = stem_text(item)
-    for formula in formulas:
-        need(formula in text, f"the stem does not write {formula!r}")
-
-
 def num(value: Fraction) -> str:
     """A param as the stem writes it: an integer or a plain decimal."""
-    if value.denominator == 1:
-        return str(value.numerator)
-    text = f"{float(value):.10f}".rstrip("0")
-    need(Fraction(text) == value, f"{value} has no finite decimal form")
-    return text
+    try:
+        return bc_items.number_text(value)
+    except ValueError as error:
+        raise CheckFailure(str(error)) from error
 
 
 def record(
@@ -163,7 +150,6 @@ def check_q05() -> dict[str, Any]:
     spec = spec_of(item)
     need(spec["curves"][0]["expr"] == expr, f"the figure's function is not {expr}")
     need([Fraction(v) for v in spec["curves"][0]["domain"]] == [lo, hi], "the figure's domain")
-    written(item, f"[{num(lo)}, {num(hi)}]", f"({num(lo)}, {num(hi)})")
 
     fprime = [-1 / scale]
     for root, times in ((Fraction(0), 1), (a, 1), (b, int(power))):
@@ -204,11 +190,11 @@ def check_q05() -> dict[str, Any]:
     # Each distractor is a named error and not a maximum: A is the zero where f' goes from
     # negative to positive, B the highest point of the graph of f' (found on a grid of 1/100 over
     # the whole interval; it is not a zero), D the zero where f' touches the axis.
-    need(options["A"] in chart and chart[options["A"]][0] < 0 < chart[options["A"]][1], "A")
+    need(chart.get(options["A"], (0, 0))[0] < 0 < chart.get(options["A"], (0, 0))[1], "A")
     heights = [poly_eval(fprime, x) for x in xs]
     peak = xs[heights.index(max(heights))]
     need(options["B"] == peak and peak not in zeros, f"B should be the peak of f' ({peak})")
-    need(chart[options["D"]] == (-1, -1), "D should touch the axis without a sign change")
+    need(chart.get(options["D"]) == (-1, -1), "D should touch the axis without a sign change")
     return record("exact", num(by_chart[0]), ["sign-chart-exact", "antiderivative-grid-scan"], "0")
 
 
@@ -296,11 +282,6 @@ def check_q18() -> dict[str, Any]:
     item = load("bc-1-mcq-a-q18")
     start, a, b, c = inputs(item, "start", "coefficient", "offset", "base")
     need(start == 1, "the check reads the series from n = 1")
-    written(
-        item,
-        rf"\sum_{{n={num(start)}}}^{{\infty}} "
-        rf"\frac{{({num(a)}x + {num(b)})^n}}{{n \cdot {num(c)}^n}}",
-    )
 
     def term(x: Fraction, n: int) -> Fraction:
         return (a * x + b) ** n / (n * c**n)
@@ -396,14 +377,6 @@ def check_q23() -> dict[str, Any]:
         item, "dolly_speed", "dolly_distance", "height", "anchor_distance", "cable_rate"
     )
     options = {k: option_number(v) for k, v in item["options"].items()}
-    written(
-        item,
-        f"at {num(speed)} feet per second",
-        f"the dolly is {num(dist)} feet from the foot of the mast",
-        f"the spotlight is {num(height)} feet above it",
-        f"fixed anchor on the track, {num(anchor)} feet from the foot of the mast",
-        f"decreasing at {num(rate)} feet per second",
-    )
 
     # Method 1, exact: implicit differentiation of L^2 = anchor^2 + y^2 gives the rate of the
     # height from the cable, then of s^2 = x^2 + y^2 gives the rate of the separation.
@@ -469,48 +442,52 @@ def numeric_record(
     )
 
 
-def calculator_path_value(item: dict[str, Any], expected: list[list[str]]) -> float:
+def calculator_path_value(
+    item: dict[str, Any], first_step: list[str], integrand: str, lower: str
+) -> float:
     """Follow the item's calculator path with its exact strings: a root or intersection first,
     then an integral to the three-decimal key. The strings are the ADR 0004 expressions a student
-    would type, and each must equal the one rebuilt from the params (`expected`: the expressions of
-    the first step, then the integrand), so this is the check that they are right, short of the
-    calculator UI (which keeps `calc_path` pending until the practice calculator exists)."""
+    would type, and each must equal the one rebuilt from the params (`first_step`: the expressions
+    of the first step; `integrand` and the `lower` limit of the integral), so this is the check
+    that they are right, short of the calculator UI (which keeps `calc_path` pending until the
+    practice calculator exists)."""
     first, last = item["calculator_path"]
     interval = [float(v) for v in first["interval"]]
+    given = first["exprs"] if first["op"] == "intersect" else [first["expr"]]
+    need(given == first_step, f"calculator path {given} is not {first_step}")
+    need(last["expr"] == integrand, f"calculator path {last['expr']} is not {integrand}")
+    need(last["from"] == lower, f"calculator path starts at {last['from']}, not {lower}")
+    compiled = [bc_calc_expr.compile_expr(t) for t in given]
     if first["op"] == "intersect":
-        need(
-            first["exprs"] == expected[0], f"calculator path {first['exprs']} is not {expected[0]}"
-        )
-        f, g = (bc_calc_expr.compile_expr(t) for t in first["exprs"])
-        point = bisect(lambda x: f(x) - g(x), *interval)
+        point = bisect(lambda x: compiled[0](x) - compiled[1](x), *interval)
     else:
-        need(
-            [first["expr"]] == expected[0], f"calculator path {first['expr']} is not {expected[0]}"
-        )
-        point = bisect(bc_calc_expr.compile_expr(first["expr"]), *interval)
-    need(last["expr"] == expected[1][0], f"calculator path {last['expr']} is not {expected[1][0]}")
+        point = bisect(compiled[0], *interval)
     typed = float(last["to"])
     need(abs(point - typed) < 5e-7, f"the typed limit {typed} is not the root {point}")
-    integrand = bc_calc_expr.compile_expr(last["expr"])
-    return gauss_kronrod(integrand, float(last["from"]), typed)
+    return gauss_kronrod(bc_calc_expr.compile_expr(last["expr"]), float(last["from"]), typed)
 
 
 def check_b_q09() -> dict[str, Any]:
     """The region between y = e^(x/d) and y = c - x, revolved about y = k."""
     item = load("bc-1-mcq-b-q09")
-    d, c, k = inputs(item, "exp_divisor", "line_intercept", "axis_offset")
+    d, c, k, a = inputs(item, "exp_divisor", "line_intercept", "axis_offset", "region_from")
     options = decimal_options(item)
-    df, cf, kf = float(d), float(c), float(k)
-    written(
-        item,
-        rf"y = e^{{x/{num(d)}}}",
-        rf"y = {num(c)} - x",
-        rf"y = -{num(-k)}" if k < 0 else rf"y = {num(k)}",
-    )
+    df, cf, kf, af = float(d), float(c), float(k), float(a)
+    # The region the figure shades is the one integrated below: its upper and lower curves are the
+    # line and the exponential, it starts at x = a and ends where they meet, and the axis of
+    # revolution is y = k. (Opened by the J2 finding: `region.from` was in no check.)
     spec = spec_of(item)
-    need(spec["curves"][0]["expr"] == f"{num(c)}-x", "the figure's line")
-    need(spec["curves"][1]["expr"] == f"exp(x/{num(d)})", "the figure's curve")
-    need(Fraction(str(spec["axis"]["y"])) == k, "the figure's axis")
+    curves = {curve["id"]: curve["expr"] for curve in spec["curves"]}
+    region = spec["region"]
+    need(curves[region["upper"]] == f"{num(c)}-x", "the figure's upper curve is not the line")
+    need(curves[region["lower"]] == f"exp(x/{num(d)})", "the figure's lower curve")
+    need(Fraction(str(region["from"])) == a, f"the region starts at {region['from']}, not {a}")
+    need(region["to"] == "intersection", "the region ends where the curves meet")
+    need(Fraction(str(spec["axis"]["y"])) == k and "x" not in spec["axis"], "the figure's axis")
+    need(
+        (a == 0) == ("bounded by the \\(y\\)-axis" in " ".join(bc_items.stem_texts(item))),
+        "the stem names the y-axis as the left edge exactly when the region starts at x = 0",
+    )
 
     def curve(x: float) -> float:
         return math.exp(x / df)
@@ -519,19 +496,20 @@ def check_b_q09() -> dict[str, Any]:
         return cf - x
 
     # Method 1: washers about y = k, bisection for the intersection, adaptive Gauss-Kronrod.
-    c1 = bisect(lambda x: curve(x) - line(x), 0.0, cf)
-    washers = PI * gauss_kronrod(lambda x: (line(x) - kf) ** 2 - (curve(x) - kf) ** 2, 0.0, c1)
+    c1 = bisect(lambda x: curve(x) - line(x), af, cf)
+    washers = PI * gauss_kronrod(lambda x: (line(x) - kf) ** 2 - (curve(x) - kf) ** 2, af, c1)
 
     # Method 2: shells about y = k over the height y, Newton for the intersection, Romberg. The
-    # region at height y spans x from 0 to d ln y (below the meeting height) or to c - y (above).
+    # region at height y spans x from a to d ln y (below the meeting height) or to c - y (above),
+    # for y from the curve at a to the line at a.
     c2 = newton(lambda x: curve(x) - line(x), lambda x: curve(x) / df + 1, 2.0)
-    top = line(c2)
+    top, floor, ceiling = line(c2), curve(af), line(af)
     shells = (
         2
         * PI
         * (
-            romberg(lambda y: (y - kf) * df * math.log(y), 1.0, top)
-            + romberg(lambda y: (y - kf) * (cf - y), top, cf)
+            romberg(lambda y: (y - kf) * (df * math.log(y) - af), floor, top)
+            + romberg(lambda y: (y - kf) * (cf - y - af), top, ceiling)
         )
     )
     result = numeric_record(
@@ -541,17 +519,16 @@ def check_b_q09() -> dict[str, Any]:
     outer, inner = num(c - k), num(-k)
     typed = calculator_path_value(
         item,
-        [
-            [f"exp(x/{num(d)})", f"{num(c)}-x"],
-            [f"pi*(({outer}-x)^2-(exp(x/{num(d)})+{inner})^2)"],
-        ],
+        [f"exp(x/{num(d)})", f"{num(c)}-x"],
+        f"pi*(({outer}-x)^2-(exp(x/{num(d)})+{inner})^2)",
+        num(a),
     )
     need(rounded_text(typed) == bc_items.plain_option(item["options"][item["key"]]), "path")
 
     # The distractors reproduce their named errors.
-    wrong_square = PI * gauss_kronrod(lambda x: (line(x) - curve(x)) ** 2, 0.0, c1)
-    about_x_axis = PI * gauss_kronrod(lambda x: line(x) ** 2 - curve(x) ** 2, 0.0, c1)
-    wrong_inner = PI * gauss_kronrod(lambda x: (line(x) - kf) ** 2 - (curve(x) + kf) ** 2, 0.0, c1)
+    wrong_square = PI * gauss_kronrod(lambda x: (line(x) - curve(x)) ** 2, af, c1)
+    about_x_axis = PI * gauss_kronrod(lambda x: line(x) ** 2 - curve(x) ** 2, af, c1)
+    wrong_inner = PI * gauss_kronrod(lambda x: (line(x) - kf) ** 2 - (curve(x) + kf) ** 2, af, c1)
     named = {"A": wrong_square, "B": about_x_axis, "D": wrong_inner}
     for letter, value in named.items():
         need(rounded_text(value) == bc_items.plain_option(item["options"][letter]), f"{letter}")
@@ -559,7 +536,7 @@ def check_b_q09() -> dict[str, Any]:
 
     # Rounding the meeting point to three places first must not move a solver to a distractor.
     early = PI * gauss_kronrod(
-        lambda x: (line(x) - kf) ** 2 - (curve(x) - kf) ** 2, 0.0, round_half(c1)
+        lambda x: (line(x) - kf) ** 2 - (curve(x) - kf) ** 2, af, round_half(c1)
     )
     others = [v for letter, v in options.items() if letter != item["key"]]
     need(premature_rounding_ok(options[item["key"]], others, early), "premature rounding")
@@ -572,11 +549,6 @@ def check_b_q11() -> dict[str, Any]:
     a, b, start, periods = inputs(item, "base", "amplitude", "theta_start", "periods")
     options = decimal_options(item)
     af, bf = float(a), float(b)
-    written(
-        item,
-        rf"r = {num(a)} + {num(b)}\cos\theta",
-        rf"{num(start)} \le \theta \le {num(periods)}\pi",
-    )
     spec = spec_of(item)["polar"]
     need(spec["expr"] == f"{num(a)}+{num(b)}*cos(x)", "the figure's curve")
     need(
@@ -608,16 +580,19 @@ def check_b_q11() -> dict[str, Any]:
     need(relative_gap(by_quadrature, third) < 1e-9, "Newton and Romberg disagree")
 
     typed = calculator_path_value(
-        item, [[f"{num(a)}+{num(b)}*cos(x)"], [f"({num(a)}+{num(b)}*cos(x))^2"]]
+        item,
+        [f"{num(a)}+{num(b)}*cos(x)"],
+        f"({num(a)}+{num(b)}*cos(x))^2",
+        num(start),
     )
     need(rounded_text(typed) == bc_items.plain_option(item["options"][item["key"]]), "path")
 
     # The distractors reproduce their named errors: A integrates r, not r^2; B one half of r^2
-    # from 0 to pi; D r^2 from 0 to 2 pi, without the one half.
+    # from 0 to pi; D r^2 up to 2 pi - c, the second crossing of the pole, not c.
     length = gauss_kronrod(r, 0.0, zero)
     half_period = gauss_kronrod(lambda t: r(t) ** 2, 0.0, PI) / 2
-    whole = gauss_kronrod(lambda t: r(t) ** 2, 0.0, 2 * PI)
-    for letter, value in {"A": length, "B": half_period, "D": whole}.items():
+    other_crossing = gauss_kronrod(lambda t: r(t) ** 2, 0.0, 2 * PI - zero)
+    for letter, value in {"A": length, "B": half_period, "D": other_crossing}.items():
         need(rounded_text(value) == bc_items.plain_option(item["options"][letter]), f"{letter}")
     keyed(item, [k for k, v in options.items() if rounded_text(by_quadrature) == f"{v:.3f}"])
 
@@ -636,11 +611,6 @@ def check_q10() -> dict[str, Any]:
     The series is sum (-1)^(n + s) n / (n^p + h) from n = 1."""
     item = load("bc-1-mcq-a-q10")
     start, sign_offset, power, shift = inputs(item, "start", "sign_offset", "power", "shift")
-    written(
-        item,
-        rf"\sum_{{n={num(start)}}}^{{\infty}} (-1)^{{n+{num(sign_offset)}}} "
-        rf"\frac{{n}}{{n^{num(power)} + {num(shift)}}}",
-    )
     terms = {n: Fraction(n) / (Fraction(n) ** int(power) + shift) for n in range(int(start), 2000)}
     first = int(start)
     # The absolute values increase from the first term to the second (option B's premise is
@@ -654,15 +624,24 @@ def check_q10() -> dict[str, Any]:
     need(terms[1999] < Fraction(1, 1000), "the terms approach 0")
     # n * a_n >= 1/2 from the second term on, so the terms compare with the harmonic series.
     need(all(n * t >= Fraction(1, 2) for n, t in terms.items() if n > first), "absolute divergence")
-    need(item["key"] == "D", "planned key")
+    # The statements about the terms are the facts just checked: they approach 0, they increase
+    # from the first term to the second, they decrease from the second, and the series of absolute
+    # values diverges (a comparison with the harmonic series).
+    options = item["options"]
+    need("approach 0" in options["A"] and "eventually decrease" in options["A"], "option A")
+    need("increase from the first term to the second" in options["B"], "option B")
+    need("harmonic" in options["C"] and "diverges" in options["C"], "option C")
+    need("converges conditionally" in options["D"], "option D")
+    keyed(item, ["D"])
     return record("none")
 
 
 def check_b_q04() -> dict[str, Any]:
-    """Supporting sanity check of the tabular IVT statement; the check is editorial."""
+    """Supporting sanity check of the tabular IVT statement; the check is editorial. The question
+    asks for the solutions of f(x) = level, and the sign changes are those of f(x) - level."""
     item = load("bc-1-mcq-b-q04")
     names = [f"{v}_{i}" for v in "xf" for i in range(5)]
-    values = inputs(item, *names)
+    *values, level = inputs(item, *names, "level")
     xs, fs = values[:5], values[5:]
     table = item["stem"][1]
     need(
@@ -673,22 +652,23 @@ def check_b_q04() -> dict[str, Any]:
         [bc_items.plain_option(cell) for cell in table["rows"][0][1:]] == [num(v) for v in fs],
         "the table's f values",
     )
-    written(item, rf"[{num(xs[0])}, {num(xs[-1])}]", rf"({num(xs[0])}, {num(xs[-1])})")
+    need(xs == sorted(set(xs)), "the x values increase")
+    heights = [f - level for f in fs]
 
     def sign_changes(points: list[tuple[Fraction, Fraction]]) -> int:
         return sum(1 for (_, p), (_, q) in zip(points, points[1:], strict=False) if p * q < 0)
 
-    points = list(zip(xs, fs, strict=True))
+    points = list(zip(xs, heights, strict=True))
     guaranteed = sign_changes(points)
-    # The piecewise-linear function through the table has exactly `guaranteed` zeros. Adding a
-    # dip across the axis in the middle of a subinterval without a sign change gives two more,
-    # so no count other than the guaranteed minimum is forced, and "at least that many" is the
-    # strongest true statement.
+    # The piecewise-linear function through the table has exactly `guaranteed` solutions of
+    # f(x) = level. Adding a dip across the level in the middle of a subinterval without a sign
+    # change gives two more, so no count other than the guaranteed minimum is forced, and "at
+    # least that many" is the strongest true statement.
     flat = [i for i in range(4) if points[i][1] * points[i + 1][1] > 0]
     need(flat, "the table has no subinterval without a sign change to dip in")
     i = flat[0]
     middle = (xs[i] + xs[i + 1]) / 2
-    dipped = sorted([*points, (middle, -fs[i] / abs(fs[i]))])
+    dipped = sorted([*points, (middle, -heights[i] / abs(heights[i]))])
     possible = {guaranteed, sign_changes(dipped)}
     need(possible == {guaranteed, guaranteed + 2}, f"zero counts {possible}")
     words = {3: "three", 4: "four"}

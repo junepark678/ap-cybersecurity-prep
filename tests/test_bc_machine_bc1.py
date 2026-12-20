@@ -9,13 +9,16 @@ from __future__ import annotations
 
 import copy
 import math
-import re
+import shutil
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import bc_machine_bc1 as machine
 import bc_machine_lib as lib
+import bc_mutations as mutations
 import pytest
+import yaml
 from apcy import bc_items
 from apcy.yamlio import load_yaml
 
@@ -172,30 +175,108 @@ def test_a_figure_function_that_differs_from_the_params_fails(
         machine.check_q05()
 
 
-def first_number_replaced(data: dict) -> None:
-    """Replace the first number of the first paragraph (an interval end, a speed) by 99."""
-    block = next(b for b in data["stem"] if b["type"] == "paragraph")
-    block["text"] = re.sub(r"(?<![\w.])\d+(\.\d+)?", "99", block["text"], count=1)
+@pytest.fixture
+def workdir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A copy of the pilot records the checks read (`machine.ITEMS`), so a mutated figure spec is
+    written without touching the repository."""
+    work = tmp_path / "bc-1"
+    shutil.copytree(machine.ITEMS, work)
+    monkeypatch.setattr(machine, "ITEMS", work)
+    return work
 
 
-@pytest.mark.parametrize(
-    ("item_id", "check"),
-    [
-        ("bc-1-mcq-a-q05", "check_q05"),
-        ("bc-1-mcq-a-q10", "check_q10"),
-        ("bc-1-mcq-a-q18", "check_q18"),
-        ("bc-1-mcq-a-q23", "check_q23"),
-        ("bc-1-mcq-b-q04", "check_b_q04"),
-        ("bc-1-mcq-b-q09", "check_b_q09"),
-        ("bc-1-mcq-b-q11", "check_b_q11"),
-    ],
-)
-def test_every_check_fails_when_a_stem_number_is_changed(
-    monkeypatch: pytest.MonkeyPatch, item_id: str, check: str
+@pytest.mark.parametrize("item_id", sorted(machine.CHECKS))
+def test_every_mutation_of_a_number_or_a_role_fails_the_machine_check(
+    item_id: str, workdir: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    mutate(monkeypatch, item_id, first_number_replaced)
+    """The generic D3 guard (second round, J1 and J2): each number of the stem, the options and the
+    figure's mathematics is replaced by a number that is no param and by every other param's value,
+    and every pair of params with different values is swapped. Every mutant must fail the check
+    itself, not only the hash pin. A mutant that passes is a number the item does not bind."""
+    item = machine.load(item_id)
+    spec_path = workdir / item["figure"]["spec"] if "figure" in item else None
+    spec = yaml.safe_load(spec_path.read_text(encoding="utf-8")) if spec_path else None
+    current: dict[str, Any] = {}
+    monkeypatch.setattr(machine, "load", lambda name: copy.deepcopy(current[name]))
+    escaped, crashed, count = [], [], 0
+    for label, changed, changed_spec in mutations.mutants(item, spec, options=True):
+        count += 1
+        current[item_id] = changed
+        if spec_path is not None:
+            spec_path.write_text(yaml.safe_dump(changed_spec, sort_keys=False), encoding="utf-8")
+        try:
+            getattr(machine, machine.CHECKS[item_id].__name__)()
+        except machine.CheckFailure:
+            continue
+        except Exception as error:  # noqa: BLE001 - a crash is reported, never counted as caught
+            crashed.append(f"{label}: {type(error).__name__}: {error}")
+            continue
+        escaped.append(label)
+    assert count >= 1
+    assert crashed == [] and escaped == [], (escaped[:12], crashed[:5])
+
+
+def test_j1_a_changed_level_in_the_stem_fails_the_b_q04_check(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """J1: `f(x) = 0` became `f(x) = 5`, a number the table already holds, and the old check
+    passed. The level is the param `level`, the stem must write `f(x) = 0` whole, and the sign
+    changes are those of f(x) minus the level."""
+    assert machine.load("bc-1-mcq-b-q04")["params"]["level"] == 0
+
+    def stem_only(data: dict) -> None:
+        data["stem"][0]["text"] = data["stem"][0]["text"].replace("f(x) = 0", "f(x) = 5")
+
+    mutate(monkeypatch, "bc-1-mcq-b-q04", stem_only)
+    with pytest.raises(machine.CheckFailure, match="binding"):
+        machine.check_b_q04()
+
+
+def test_j1_a_consistent_level_of_5_changes_the_count_and_fails_the_options(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def both(data: dict) -> None:
+        stem_only = data["stem"][0]["text"].replace("f(x) = 0", "f(x) = 5")
+        data["stem"][0]["text"] = stem_only
+        data["params"]["level"] = 5
+
+    mutate(monkeypatch, "bc-1-mcq-b-q04", both)
     with pytest.raises(machine.CheckFailure):
-        getattr(machine, check)()
+        machine.check_b_q04()
+
+
+def test_j2_a_region_start_changed_with_the_svg_regenerated_fails_the_b_q09_check(
+    workdir: Path,
+) -> None:
+    """J2, mutation 1: `region.from` 0 -> 1 with the SVG re-rendered (the volume becomes 90.095).
+    The figure no longer says what the integral below integrates."""
+    from apcy import bc_figures
+
+    spec_path = workdir / "figures/bc-1-mcq-b-q09.fig.yaml"
+    spec = yaml.safe_load(spec_path.read_text(encoding="utf-8"))
+    spec["region"]["from"] = 1
+    spec_path.write_text(yaml.safe_dump(spec, sort_keys=False), encoding="utf-8")
+    (workdir / "figures/bc-1-mcq-b-q09.svg").write_text(
+        bc_figures.render(bc_figures.load_spec(spec_path)), encoding="utf-8"
+    )
+    with pytest.raises(machine.CheckFailure, match="region"):
+        machine.check_b_q09()
+
+
+def test_j2_an_axis_written_as_a_longer_formula_fails_the_b_q09_check(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """J2, mutation 2: `y = -2` -> `y = -2 - 2` in the stem (the volume becomes 319.439). The
+    binding matches the whole formula, not a substring."""
+
+    def change(data: dict) -> None:
+        text = data["stem"][0]["text"]
+        assert "y = -2" in text
+        data["stem"][0]["text"] = text.replace("y = -2", "y = -2 - 2")
+
+    mutate(monkeypatch, "bc-1-mcq-b-q09", change)
+    with pytest.raises(machine.CheckFailure, match="binding"):
+        machine.check_b_q09()
 
 
 def test_q07_fails_when_the_figure_field_is_not_the_param(monkeypatch: pytest.MonkeyPatch) -> None:

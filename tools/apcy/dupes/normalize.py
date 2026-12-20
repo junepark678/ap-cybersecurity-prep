@@ -275,6 +275,7 @@ _GREEK_NAMES = frozenset(
     "rho sigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Sigma Upsilon "
     "Phi Psi Omega".split()
 )
+_ALIASES = {r"\leq": r"\le", r"\geq": r"\ge"}  # one way to write each comparison
 _ATOM_PARENS = re.compile(r"\((<var>|<n>|<d>)\)|\{(<var>|<n>)\}")
 
 
@@ -324,12 +325,15 @@ def normalize_formula(source: str, *, literal: bool = False) -> str:
     `literal` keeps numbers and names as written, for the leak search; every other rule applies.
     """
     source = re.sub(r"(\\[A-Za-z]+)\s+(?=[A-Za-z])", r"\1 ", source)
+    # Whitespace beside a script mark or a brace changes nothing (`\frac {x}{3}`, `\frac{x} {3}`,
+    # `\log _e x`), and it must not hide the group or the base of a log from the rules below.
+    source = re.sub(r"\s+(?=[_^{}])|(?<=[_^{])\s+", "", source)
     source = _infix_fractions(source.replace("÷", "/").replace("\u2212", "-"))
     tokens = [t for t in _MATH_TOKEN.findall(source) if not t.isspace() or t == "\\ "]
     output: list[str] = []
     index = 0
     while index < len(tokens):
-        token = tokens[index]
+        token = _ALIASES.get(tokens[index], tokens[index])
         index += 1
         if token in _DROPPED:
             continue

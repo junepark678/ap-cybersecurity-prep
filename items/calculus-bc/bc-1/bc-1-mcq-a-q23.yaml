@@ -90,3 +90,9 @@ params:
 scenario:
   setting: film set lighting rig
   objects: [camera dolly, spotlight, vertical mast, steel cable, horizontal track]
+bindings:
+  - {in: stem, text: 'at <<dolly_speed>> feet per second'}
+  - {in: stem, text: 'the dolly is <<dolly_distance>> feet from the foot of the mast'}
+  - {in: stem, text: 'the spotlight is <<height>> feet above it'}
+  - {in: stem, text: 'fixed anchor on the track, <<anchor_distance>> feet from the foot of the mast'}
+  - {in: stem, text: 'decreasing at <<cable_rate>> feet per second'}

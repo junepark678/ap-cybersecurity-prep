@@ -56,7 +56,7 @@ SLOT_FIELDS = (
     "planned_key",
 )
 # The part of ADR 0005 that BC items use. A command outside it is refused here, before the real
-# parser (`apcy compile-plan`, once #436 lands) can judge it.
+# parser (`apcy compile-plan`) can judge it.
 MATH_COMMANDS = frozenset(
     "frac dfrac tfrac sqrt left right sum int prod lim text mathrm langle rangle lvert rvert "
     "sin cos tan sec csc cot arcsin arccos arctan sinh cosh tanh ln log exp max min "
@@ -152,7 +152,7 @@ def math_problems(text: str) -> list[str]:
     Inline formulas sit between `\\(` and `\\)`, display formulas between `\\[` and `\\]`; outside
     them a backslash followed by a letter is a command that was meant to be in a formula, and a
     dollar sign is not a delimiter. This is a preflight of the subset BC items use, not the
-    parser: `apcy compile-plan` is the authority once the math contract (#436) is merged.
+    parser: `apcy compile-plan` is the authority.
     """
     found: list[str] = []
     if "$" in text:
@@ -472,19 +472,197 @@ def param_values(item: dict[str, Any]) -> dict[str, Fraction]:
     return {name: Fraction(str(value)) for name, value in item["params"].items()}
 
 
-def figure_inputs(spec: dict[str, Any]) -> list[str]:
-    """The strings of a figure spec that carry the numbers of its function: curve, field and polar
-    expressions, the polar interval and the axis of revolution."""
-    texts = [str(c["expr"]) for c in spec.get("curves", []) if "expr" in c]
+def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
+    """The strings of a figure spec that carry its mathematics, by label: curve, field and polar
+    expressions (`curves.<id>.expr`, `field.expr`, `polar.expr`), the polar interval
+    (`polar.theta.0`, `polar.theta.1`), the axis of revolution (`axis.x`, `axis.y`) and the bounds
+    of a shaded region (`region.from`, `region.to`). Drawing extents (a curve's domain, the
+    window) are not here: they say how much is drawn, not what the problem is."""
+    out: dict[str, str] = {}
+    for curve in spec.get("curves", []):
+        if "expr" in curve:
+            out[f"curves.{curve['id']}.expr"] = str(curve["expr"])
     if "field" in spec:
-        texts.append(str(spec["field"]["expr"]))
+        out["field.expr"] = str(spec["field"]["expr"])
     if "polar" in spec:
-        texts.append(str(spec["polar"]["expr"]))
-        texts += [str(t) for t in spec["polar"]["theta"]]
-    axis = spec.get("axis")
-    if axis:
-        texts += [str(axis[k]) for k in ("x", "y") if k in axis]
-    return texts
+        out["polar.expr"] = str(spec["polar"]["expr"])
+        for index, value in enumerate(spec["polar"]["theta"]):
+            out[f"polar.theta.{index}"] = str(value)
+    for name in ("x", "y"):
+        if name in (spec.get("axis") or {}):
+            out[f"axis.{name}"] = str(spec["axis"][name])
+    if "region" in spec:
+        out["region.from"] = str(spec["region"]["from"])
+        out["region.to"] = str(spec["region"]["to"])
+    return out
+
+
+def figure_inputs(spec: dict[str, Any]) -> list[str]:
+    return list(figure_input_map(spec).values())
+
+
+PLACEHOLDER = re.compile(r"<<([a-z][a-z0-9_]*)>>")
+
+
+def number_text(value: Fraction) -> str:
+    """A param as the stem writes it: an integer, or a decimal without trailing zeros."""
+    if value.denominator == 1:
+        return str(value.numerator)
+    text = f"{float(value):.10f}".rstrip("0")
+    if Fraction(text) != value:
+        raise ValueError(f"{value} has no finite decimal form")
+    return text
+
+
+def render_binding(template: str, values: dict[str, Fraction]) -> str:
+    """The template with each `<<name>>` replaced by the param's canonical written form."""
+    return PLACEHOLDER.sub(lambda m: number_text(values[m.group(1)]), template)
+
+
+def _unit(text: str) -> str:
+    """Whitespace collapsed and U+2212 read as a minus, so a folded line and a typographic minus
+    match the template."""
+    return " ".join(text.replace("\u2212", "-").split())
+
+
+def stem_units(item: dict[str, Any]) -> list[tuple[str, str]]:
+    """The stem as (address, text) units a binding is matched in: each paragraph or math block (its
+    block index, math wrapped in its delimiters) and each table cell (`<block>.columns.<i>` and
+    `<block>.rows.<row>.<column>`)."""
+    units: list[tuple[str, str]] = []
+    for b, block in enumerate(item["stem"]):
+        kind = block["type"]
+        if kind == "paragraph":
+            units.append((str(b), _unit(block["text"])))
+        elif kind == "math-inline":
+            units.append((str(b), _unit(f"\\({block['tex']}\\)")))
+        elif kind == "math-display":
+            units.append((str(b), _unit(f"\\[{block['tex']}\\]")))
+        elif kind == "table":
+            units += [(f"{b}.columns.{i}", _unit(t)) for i, t in enumerate(block["columns"])]
+            for r, row in enumerate(block["rows"]):
+                units += [(f"{b}.rows.{r}.{c}", _unit(t)) for c, t in enumerate(row)]
+    return units
+
+
+def _matches(unit: str, wanted: str) -> list[tuple[int, int]]:
+    """Where `wanted` stands in the unit: a template that begins with a math delimiter must equal a
+    whole formula (so `y = -2 - 2` is not `y = -2`), any other text is found as a phrase."""
+    if wanted.startswith(("\\(", "\\[")):
+        return [(m.start(), m.end()) for m in FORMULA_SPAN.finditer(unit) if m.group(0) == wanted]
+    found, start = [], unit.find(wanted)
+    while start >= 0:
+        found.append((start, start + len(wanted)))
+        start = unit.find(wanted, start + 1)
+    return found
+
+
+def binding_problems(
+    item: dict[str, Any], values: dict[str, Fraction], figure: dict[str, str] | None
+) -> list[Violation]:
+    """Each param has a place (decision D3, #336; the J1 and J2 findings of the second round).
+
+    A binding is a template with `<<name>>` for the number. In the stem it must be a complete
+    formula (a template that starts with `\\(` or `\\[`) or a phrase, in the unit `at` names (a
+    table cell is `<block>.rows.<row>.<column>`) or anywhere if there is no `at`; in the figure it
+    must be the whole input named by `at`; in the calculator path it must be a whole expression.
+    Then every
+    number of the stem lies inside a matched binding, every figure input with a number has a
+    binding of its own label, and every param is used by a binding: a role swap (two params with
+    other values), a changed level, bound or axis, or an extra term in a formula fails here.
+    """
+    where = item["id"]
+    found: list[Violation] = []
+    units = stem_units(item)
+    covered: list[list[tuple[int, int]]] = [[] for _ in units]
+    figure_ok: set[str] = set()
+    used: set[str] = set()
+    expressions: set[str] = set()
+    for step in item.get("calculator_path", []):
+        expressions.update(str(e) for e in [step.get("expr"), *step.get("exprs", [])] if e)
+    for index, binding in enumerate(item["bindings"]):
+        label = f"{where} binding {index + 1}"
+        names = PLACEHOLDER.findall(binding["text"])
+        unknown = [n for n in names if n not in values]
+        if unknown:
+            found.append(
+                Violation("item binding", label, f"no param {', '.join(unknown)}", "a known param")
+            )
+            continue
+        used.update(names)
+        try:
+            wanted = _unit(render_binding(binding["text"], values))
+        except ValueError as error:
+            found.append(Violation("item binding", label, str(error), "a finite decimal"))
+            continue
+        kind = binding["in"]
+        if kind == "stem":
+            at = binding.get("at")
+            hits = [
+                (u, _matches(unit, wanted) if at in (None, address) else [])
+                for u, (address, unit) in enumerate(units)
+            ]
+            if not any(spans for _, spans in hits):
+                where_ = "the stem" if at is None else f"stem unit {at}"
+                found.append(
+                    Violation(
+                        "item binding",
+                        label,
+                        f"{wanted!r} is not written in {where_}",
+                        "the formula or phrase the params give, whole",
+                    )
+                )
+            for u, spans in hits:
+                covered[u] += spans
+        elif kind == "figure":
+            at = binding.get("at", "")
+            if figure is None or figure.get(at) != wanted:
+                have = None if figure is None else figure.get(at)
+                found.append(
+                    Violation(
+                        "item binding",
+                        label,
+                        f"figure input {at!r} is {have!r}, the params give {wanted!r}",
+                        "the whole input",
+                    )
+                )
+            else:
+                figure_ok.add(at)
+        elif wanted not in expressions:
+            found.append(
+                Violation(
+                    "item binding",
+                    label,
+                    f"{wanted!r} is not an expression of the calculator path",
+                    "a whole expression of the path",
+                )
+            )
+    for u, (_, unit) in enumerate(units):
+        for token in NUMBER_TOKEN.finditer(unit):
+            if not any(a <= token.start() and token.end() <= b for a, b in covered[u]):
+                found.append(
+                    Violation(
+                        "item binding",
+                        where,
+                        f"{token.group(0)} in the stem ({unit[:40]!r}) is in no binding",
+                        "every number of the stem written by a binding",
+                    )
+                )
+    for at, text in (figure or {}).items():
+        if NUMBER_TOKEN.search(text) and at not in figure_ok:
+            found.append(
+                Violation(
+                    "item binding",
+                    where,
+                    f"figure input {at} ({text!r}) is in no binding",
+                    "every figure input with a number bound by its label",
+                )
+            )
+    for name in sorted(set(values) - used):
+        found.append(
+            Violation("item binding", f"{where} {name}", "a param no binding uses", "a binding")
+        )
+    return found
 
 
 def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
@@ -494,7 +672,8 @@ def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
     negative number is matched by its absolute value (`-3`, `\\(-3\\)` and U+2212 are `3`).
     Every number in the stem and in the figure's expressions must be a param, and every param must
     be written in the stem or the figure. So a changed coefficient, in the stem or in a param,
-    fails here, and the machine checks read their inputs from the same map.
+    fails here, and the machine checks read their inputs from the same map. `bindings` then fix
+    the role of each number (see `binding_problems`).
     """
     where = item["id"]
     try:
@@ -504,10 +683,12 @@ def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
     wanted = {abs(v) for v in values.values()}
     in_stem = numeric_tokens(stem_texts(item))
     in_figure: set[Fraction] = set()
+    figure: dict[str, str] | None = None
     if "figure" in item:
         spec_path = base / item["figure"]["spec"]
         try:
-            in_figure = numeric_tokens(figure_inputs(load_yaml(spec_path)))
+            figure = figure_input_map(load_yaml(spec_path))
+            in_figure = numeric_tokens(list(figure.values()))
         except (LoadError, KeyError, TypeError):
             return []  # the figure rules report an unreadable spec
     found = []
@@ -532,7 +713,7 @@ def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
                     "a param that the stem or the figure writes",
                 )
             )
-    return found
+    return found + binding_problems(item, values, figure)
 
 
 def skeleton_rules(items: list[dict[str, Any]]) -> list[Violation]:

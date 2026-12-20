@@ -81,3 +81,5 @@ params:
   sign_offset: 1
   power: 2
   shift: 4
+bindings:
+  - {in: stem, text: '\(\sum_{n=<<start>>}^{\infty} (-1)^{n+<<sign_offset>>} \frac{n}{n^<<power>> + <<shift>>}\)'}

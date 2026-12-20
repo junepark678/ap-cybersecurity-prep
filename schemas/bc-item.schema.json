@@ -17,7 +17,8 @@
     "methods",
     "distractors",
     "skeleton",
-    "params"
+    "params",
+    "bindings"
   ],
   "additionalProperties": false,
   "properties": {
@@ -194,9 +195,40 @@
         "$ref": "#/$defs/param"
       },
       "description": "The numeric inputs the stem and the figure use, by name; the machine check reads them from here."
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+        "$ref": "#/$defs/binding"
+      },
+      "description": "Where each param is written: a template with <<name>> in place of the number, which the stem, the figure or the calculator path must contain whole."
     }
   },
   "$defs": {
+    "binding": {
+      "type": "object",
+      "required": ["in", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "in": {
+          "enum": ["stem", "figure", "path"],
+          "description": "stem: a complete formula (when the text starts with a math delimiter) or a phrase of the stem; figure: the whole figure input named by `at`; path: a whole calculator-path expression."
+        },
+        "at": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_.-]*(?![\\s\\S])",
+          "maxLength": 60,
+          "description": "With `in: figure`, required: the figure input, such as curves.upper.expr, field.expr, polar.theta.1, axis.y or region.from. With `in: stem`, optional: the unit of the stem (a block index, or a table cell such as 1.rows.0.2) the text must be written in."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      }
+    },
     "slug": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\\s\\S])",

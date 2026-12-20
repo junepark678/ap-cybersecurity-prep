@@ -60,6 +60,15 @@ def test_a_formula_is_reduced_to_its_shape(tex: str, expected: str) -> None:
         (r"\ln x", r"\log_e x", "ln x", r"\log_{e} x", r"\ln t", "log_e x"),
         (r"\ln(x)", r"\log_e(x)", "ln(x)", r"\ln x"),
         (r"2 \cdot x", "2*x", r"2 \times x", "5*t"),
+        # whitespace beside a brace or a script mark changes nothing (second-round J3)
+        (r"\frac{x}{3}", r"\frac {x}{3}", r"\frac{x} {3}", r"\frac { x } { 3 }", r"\dfrac {t} {5}"),
+        (r"\frac{3x+2}{x-1}", r"\frac {3x+2} {x-1}", r"\frac{ 3x + 2 }{ x - 1 }"),
+        (r"\log_e x", r"\log _e x", r"\log_ e x", r"\log_{ e } x", r"\log _{e} t", r"\ln x"),
+        (r"x^{2}", r"x ^ {2}", r"x^ 2", "x^2"),
+        (r"\sqrt{x+1}", r"\sqrt {x+1}", r"\sqrt{ t + 5 }"),
+        # one way to write each comparison
+        (r"x \le y", r"x \leq y", r"a\leq b", r"p \le q"),
+        (r"x \ge y", r"x \geq y", r"a\geq b"),
     ],
 )
 def test_forms_of_one_expression_normalise_to_one_string(variants: tuple[str, ...]) -> None:
@@ -204,3 +213,24 @@ def test_an_explanation_that_reaches_another_bc_stem_is_reported(tmp_path: Path)
 
 def test_the_pilot_records_have_no_duplicate_pair() -> None:
     assert compare(bc_bank().units) == []
+
+
+def test_a_derivative_duplicate_with_added_spaces_is_found(tmp_path: Path) -> None:
+    """Second-round J3: the same question typed with spaces beside the braces and the script marks
+    scored 0.366 and was not reported. It is the same question again, so it scores 1.0."""
+    first = math_item(
+        "exam-1",
+        1,
+        r"For \(f(x) = \frac{3x+2}{x-1} + \log_e x\) with \(1 \le x \le 4\), what is "
+        r"\(f'(2)\)?",
+        [r"\(\frac{1}{x}\)", r"\(\log_e x\)", r"\(x^{2}\)", r"\(\frac{x}{3}\)"],
+    )
+    second = math_item(
+        "exam-2",
+        1,
+        r"For \(g(t) = \frac {7t+9} {t-4} + \log _e t\) with \(1 \leq t \leq 4\), what is "
+        r"\(g'(2)\)?",
+        [r"\(\frac {1} {t}\)", r"\(\log _e t\)", r"\(t ^ {2}\)", r"\(\frac{t} {3}\)"],
+    )
+    (finding,) = scan(tmp_path, first, second)
+    assert finding.score == 1.0

@@ -57,6 +57,7 @@ closed schema `schemas/bc-item.schema.json`. It holds, in this order:
 | `scenario` | on an `applied` slot only: `setting`, `objects` and, if a person is named, `people`; each is registered in `registry/scenarios.yaml` under the namespace of the form (see below) and used by one question only (rule BC-A18). |
 | `skeleton` | one sentence naming the structure of the solution with every constant removed (see below). |
 | `params` | the numeric inputs of the stem and the figure, by name (see below). |
+| `bindings` | where each param is written: templates matched whole in the stem, the figure or the calculator path (see below). |
 
 A number outside a formula is never written with an ASCII hyphen as its minus: a negative table cell is
 `\(-3\)` (or U+2212), and `bc items check` fails `item minus` on a bare `-3` (a hyphen is not a minus
@@ -80,7 +81,8 @@ records passes `bc conform` and `bc keys`. It adds four rules from the #355 coun
   half or a double, a whole unit for a sum or a difference; an integer set is compared exactly). Such
   a set lets a solver find the key from the arithmetic of the options alone (the first draft of
   b-q11 had D - A = C and B = C / 2). Replace the option with a named error that is not so related.
-* **`item params`**, **`item skeleton`** and **`item registry`**: the three conventions below.
+* **`item params`**, **`item binding`**, **`item skeleton`** and **`item registry`**: the conventions
+  below.
 
 ### Solution skeletons
 
@@ -106,12 +108,41 @@ write, and the machine check of the item reads its inputs from it, not from a co
   `expr`, the polar interval, the axis of revolution), and requires each to be the absolute value of a
   param; and it requires every param to be written in the stem or the figure. A coefficient changed in
   the stem, in the figure or in the params alone is therefore a violation, before any recomputation.
-* **The machine check** (`tests/bc_machine_bc1.py`) calls the same validator, rebuilds the formula
-  of the stem (or the figure's expression, or the calculator-path strings) from the params, requires
-  that exact text in the record, and computes the answer from the params. A change of the stem and the
-  params together that moves the answer fails against the options. The mutation tests are in
-  `tests/test_bc_machine_bc1.py`: q18's `2x + 1` becomes `8x + 1` in the stem only, in the param
-  only, and in both, and each fails the check itself, not only the hash pin.
+* **Bindings** (rule `item binding`, second round of #355). A number's *value* is not its *role*:
+  `f(x) = 0` changed to `f(x) = 5` leaves every number a param (the table already holds a 5), and
+  `y = -2` changed to `y = -2 - 2` leaves every number a param too. So each item carries
+  `bindings`, a list of templates in which `<<name>>` stands for a param, each saying where its
+  numbers are written:
+  * `in: stem`, with a template that starts with `\(` or `\[`: a **complete formula** of the stem
+    (`\(y = <<axis_offset>>\)` is not matched by `y = -2 - 2`); with any other template: a phrase
+    (`at <<dolly_speed>> feet per second`). An optional `at` names the stem unit (a block index, or a
+    table cell `1.rows.0.3`) so the table's cells are bound by position;
+  * `in: figure`, with `at` the figure input: the **whole** input must equal the template
+    (`curves.upper.expr`, `field.expr`, `polar.expr`, `polar.theta.0`, `axis.y`, `region.from`,
+    `region.to`; `figure_input_map` in `bc_items.py` lists them). The bounds of a shaded region are
+    figure inputs, so `region.from` is a param (`region_from`) that the machine check integrates from;
+  * `in: path`: a whole expression of the calculator path.
+
+  The validator then requires that every number of the stem lies inside a matched binding, that every
+  figure input with a number has a binding at its label, and that every param is used by a binding.
+  A role swap of two params (q18's coefficient 2 and base 3), a changed level, bound or axis, and an
+  extra term in a formula are therefore refused by `bc items check` itself, before any recomputation.
+  Each item also states what its question asks for as a param when a number could change the
+  answer without being a coefficient: b-q04's `level` is the `0` of `f(x) = 0`, and its sign
+  changes are those of `f(x)` minus the level.
+* **The machine check** (`tests/bc_machine_bc1.py`) calls the same validator through `inputs()`, and
+  computes the answer from the params: the figure's upper and lower curves, its bounds and its axis
+  are compared with the setup it integrates, and the calculator-path strings are rebuilt from the
+  params. A change of the stem and the params together that moves the answer fails against the
+  options.
+* **The generic guard** (`tests/bc_mutations.py`, run for every check in `machine.CHECKS`, and for
+  every pilot item against the validator in `tests/test_bc_items.py`): each number of the stem, the
+  options and the figure's mathematics is replaced, one occurrence at a time, by a number that is no
+  param and by the value of every other param, and every pair of params with different values is
+  swapped. Every mutant must fail; a mutant that passes is a number nobody binds. It runs over
+  `machine.CHECKS`, so the next 34 items are covered when their checks are added. Options are
+  checked by the machine check only (a prose option such as "approach 0" is tied to the fact the
+  check computes).
 * Not covered: a number that the stem states in words ("twice"), and a number the solution derives.
 
 ### Applied settings: the scenario registry (decision D2, #336)
@@ -244,7 +275,10 @@ formula as a list of tokens, not by rewriting text, and joins them without white
 * `\ln`, `ln`, `\log_e` and `log_e` become one `<ln>` token; `\log` stays `log`, a different function;
 * `\cdot`, `\times` and `*` become `*`; `\sqrt{a}` keeps the braces of a radicand longer than one
   atom, so its extent is kept;
-* a comparison is spaced the same way (`x<y`, `x < y` and `a<b` agree); sizing commands, spacing and
+* a comparison is spaced the same way (`x<y`, `x < y` and `a<b` agree), and `\le`/`\leq` and
+  `\ge`/`\geq` are one comparison each; whitespace beside a brace or a script mark is dropped
+  before fractions and logs are read (`\frac {x}{3}`, `\frac{x} {3}` and `\log _e x` are the
+  unspaced forms); sizing commands, spacing and
   braces are dropped, every other command loses its backslash, and all whitespace is removed
   (`x^{2}`, `x ^ 2` and `x^2` agree).
 

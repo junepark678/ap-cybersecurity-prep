@@ -674,8 +674,23 @@ def _machine_rules(
         found.append(Violation("ledger machine", where, f"calc_path {machine['calc_path']}", "n/a"))
     if source["answer_form"] == K.DECIMAL_FORM and machine["kind"] == "numeric":
         found += _rounding_rules(where, row, machine, reference)
-    if source["answer_form"] == EXACT_NUMBER_FORM and machine["kind"] == "numeric" and "key" in row:
-        found += _exact_key_rules(where, row, reference, machine)
+    if source["answer_form"] == EXACT_NUMBER_FORM and "key" in row:
+        if machine["kind"] == "exact":
+            # An exact check names its answer as a number too (`3`, `2.2`): the keyed option is
+            # compared with it like a numeric reference (a q05 row keyed `4` against `3` fails).
+            reference = parse_decimal(machine["reference"])
+            if reference is None:
+                found.append(
+                    Violation(
+                        "ledger reference",
+                        where,
+                        f"reference {machine['reference']!r}",
+                        "a finite decimal number",
+                        "an exact-number answer has a numeric reference",
+                    )
+                )
+        if machine["kind"] in ("numeric", "exact"):
+            found += _exact_key_rules(where, row, reference, machine)
     return found
 
 

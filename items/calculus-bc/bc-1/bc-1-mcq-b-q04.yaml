@@ -91,3 +91,18 @@ params:
   f_2: 1
   f_3: -2
   f_4: 4
+  level: 0
+bindings:
+  - {in: stem, text: '\([<<x_0>>, <<x_4>>]\)'}
+  - {in: stem, text: '\((<<x_0>>, <<x_4>>)\)'}
+  - {in: stem, text: '\(f(x) = <<level>>\)'}
+  - {in: stem, at: 1.columns.1, text: '\(<<x_0>>\)'}
+  - {in: stem, at: 1.rows.0.1, text: '\(<<f_0>>\)'}
+  - {in: stem, at: 1.columns.2, text: '\(<<x_1>>\)'}
+  - {in: stem, at: 1.rows.0.2, text: '\(<<f_1>>\)'}
+  - {in: stem, at: 1.columns.3, text: '\(<<x_2>>\)'}
+  - {in: stem, at: 1.rows.0.3, text: '\(<<f_2>>\)'}
+  - {in: stem, at: 1.columns.4, text: '\(<<x_3>>\)'}
+  - {in: stem, at: 1.rows.0.4, text: '\(<<f_3>>\)'}
+  - {in: stem, at: 1.columns.5, text: '\(<<x_4>>\)'}
+  - {in: stem, at: 1.rows.0.5, text: '\(<<f_4>>\)'}

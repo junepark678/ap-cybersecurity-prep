@@ -472,7 +472,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q11
   response_format: choice-4
-  item_hash: 93d30c8c39ce843409543c14e613c8968f168d43453220514720e72ad4efdf30
+  item_hash: d89b51227bb86c369fbdd984578fa39b0b10e1936eb4af57d2c882163696afca
   author:
     model: claude-sonnet-5-5
     family: claude

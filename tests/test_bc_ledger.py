@@ -751,3 +751,50 @@ def test_the_complete_flag_fails_the_committed_pilot_ledger(
     capsys.readouterr()
     assert blueprint_main(["bc", "ledger", ledger, "--complete"]) == 1
     assert "ledger complete" in capsys.readouterr().err
+
+
+# -- the keyed option of an exact-number row is compared with the exact reference ---------------
+
+
+@pytest.mark.parametrize(
+    ("item", "reference"), [("bc-1-mcq-a-q05", "3"), ("bc-1-mcq-a-q23", "2.2")]
+)
+def test_an_exact_row_is_held_to_its_key_value(
+    item: str,
+    reference: str,
+    form: bp.Form,
+    strands: bp.Strands,
+    blueprint_sha: str,
+) -> None:
+    """Opus and Fable: the comparison ran for `kind: numeric` only, so a q05 row whose
+    `key_value` was `4` or `5` and whose reference was `3` passed."""
+    import copy
+
+    committed = load_yaml(Path("reviews/calculus-bc/bc-1/checks.yaml"))
+    assert "ledger exact key" not in rules_of(
+        led.check_ledger(committed, form, strands, blueprint_sha, None)
+    )
+    for wrong in ("4", "5", "3.5"):
+        data = copy.deepcopy(committed)
+        row = next(r for r in data["rows"] if r["item"] == item)
+        assert row["machine"]["kind"] == "exact" and row["machine"]["reference"] == reference
+        row["key_value"] = wrong
+        found = led.check_ledger(data, form, strands, blueprint_sha, None)
+        assert "ledger exact key" in rules_of(found), wrong
+    data = copy.deepcopy(committed)
+    del next(r for r in data["rows"] if r["item"] == item)["key_value"]
+    assert "ledger exact key" in rules_of(
+        led.check_ledger(data, form, strands, blueprint_sha, None)
+    )
+
+
+def test_an_exact_number_row_needs_a_numeric_reference(
+    form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    import copy
+
+    data = copy.deepcopy(load_yaml(Path("reviews/calculus-bc/bc-1/checks.yaml")))
+    row = next(r for r in data["rows"] if r["item"] == "bc-1-mcq-a-q05")
+    row["machine"]["reference"] = "C"
+    found = led.check_ledger(data, form, strands, blueprint_sha, None)
+    assert "ledger reference" in rules_of(found)

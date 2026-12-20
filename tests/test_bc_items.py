@@ -361,6 +361,91 @@ def test_an_item_without_params_or_skeleton_fails_the_schema(
         assert schema_violations(BASE / "x.yaml", "bc-item", item), field
 
 
+@pytest.mark.parametrize("name", PILOT)
+def test_the_gate_itself_refuses_every_changed_number_and_role_swap(
+    name: str, items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    """The generic D3 guard, in `bc items check` and not only in pytest's machine checks: every
+    number of the stem and of the figure's mathematics is replaced by a number that is no param
+    and by every other param's value, and every pair of params with other values is swapped; the
+    validator refuses each mutant. (Options are held by the machine check, see
+    `test_bc_machine_bc1.py`.)"""
+    import bc_mutations
+
+    item = items[name]
+    base = tmp_path / "bc-1"
+    shutil.copytree(BASE, base)
+    spec_path = base / item["figure"]["spec"] if "figure" in item else None
+    spec = yaml.safe_load(spec_path.read_text(encoding="utf-8")) if spec_path else None
+    assert bc_items.param_problems(item, base) == []
+    escaped, count = [], 0
+    for label, changed, changed_spec in bc_mutations.mutants(item, spec, options=False):
+        count += 1
+        if spec_path is not None:
+            spec_path.write_text(yaml.safe_dump(changed_spec, sort_keys=False), encoding="utf-8")
+        if not bc_items.param_problems(changed, base):
+            escaped.append(label)
+    assert count >= 1 and escaped == [], escaped[:10]
+
+
+def test_a_role_swap_is_a_binding_violation(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    """q18 with the coefficient 2 and the base 3 exchanged: every number is still a param."""
+    item = mutated(items, "bc-1-mcq-a-q18", params__coefficient=3, params__base=2)
+    found = check(form, item)
+    assert "item binding" in rules(found) and "item params" not in rules(found)
+
+
+def test_a_param_that_no_binding_uses_fails(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    item = copy.deepcopy(items["bc-1-mcq-b-q09"])
+    item["bindings"] = [b for b in item["bindings"] if "<<region_from>>" not in b["text"]]
+    found = [v for v in check(form, item) if v.rule == "item binding"]
+    assert any("region_from" in v.where and "no binding uses" in v.measured for v in found)
+    assert any("figure input region.from" in v.measured for v in found)
+
+
+def test_a_stem_number_outside_every_binding_fails(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    """A number that is a param's value, written where no binding says what it is."""
+    text = items["bc-1-mcq-a-q23"]["stem"][0]["text"].replace("is 9 feet from", "is 12 feet from")
+    found = check(form, mutated(items, "bc-1-mcq-a-q23", stem__0__text=text))
+    assert any(v.rule == "item binding" for v in found)
+
+
+@pytest.mark.parametrize(
+    ("name", "old", "new"),
+    [
+        ("bc-1-mcq-b-q04", "f(x) = 0", "f(x) = 5"),  # J1
+        ("bc-1-mcq-b-q09", "y = -2", "y = -2 - 2"),  # J2, mutation 2
+    ],
+)
+def test_the_second_round_stem_mutations_fail_the_gate(
+    name: str, old: str, new: str, form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    text = items[name]["stem"][0]["text"]
+    assert old in text
+    found = check(form, mutated(items, name, stem__0__text=text.replace(old, new)))
+    assert "item binding" in rules(found)
+
+
+def test_a_region_bound_changed_in_the_figure_fails_the_gate(
+    items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    """J2, mutation 1: `region.from` 0 -> 1 (the SVG re-rendered, the volume becomes 90.095)."""
+    base = tmp_path / "bc-1"
+    shutil.copytree(BASE, base)
+    spec = base / "figures/bc-1-mcq-b-q09.fig.yaml"
+    spec.write_text(
+        spec.read_text(encoding="utf-8").replace("from: 0", "from: 1"), encoding="utf-8"
+    )
+    found = bc_items.param_problems(items["bc-1-mcq-b-q09"], base)
+    assert any("region.from" in v.measured for v in found)
+
+
 # -- solution skeletons (candidate A's convention) ----------------------------------------------
 
 

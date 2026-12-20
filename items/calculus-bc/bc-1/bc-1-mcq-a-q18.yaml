@@ -78,3 +78,5 @@ params:
   coefficient: 2
   offset: 1
   base: 3
+bindings:
+  - {in: stem, text: '\(\sum_{n=<<start>>}^{\infty} \frac{(<<coefficient>>x + <<offset>>)^n}{n \cdot <<base>>^n}\)'}

@@ -79,8 +79,8 @@ distractors:
   - option: B
     error: peak-of-the-derivative-graph
     note: >-
-      Chose the x-value where the graph of f' is highest, which is where f is steepest, not where
-      f has a maximum.
+      Chose the x-value where the graph of f' is highest, which is where f increases fastest, not
+      where f has a maximum.
   - option: D
     error: touch-without-sign-change
     note: >-
@@ -96,3 +96,7 @@ params:
   zero_b: 5
   power: 2
   scale: 24
+bindings:
+  - {in: stem, text: '\([<<lo>>, <<hi>>]\)'}
+  - {in: stem, text: '\((<<lo>>, <<hi>>)\)'}
+  - {in: figure, at: curves.fprime.expr, text: '-x*(x-<<zero_a>>)*(x-<<zero_b>>)^<<power>>/<<scale>>'}

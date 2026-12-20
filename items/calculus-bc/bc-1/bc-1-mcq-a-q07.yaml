@@ -90,3 +90,5 @@ skeleton: >-
   of the slope at a few other points.
 params:
   shift: 1
+bindings:
+  - {in: figure, at: field.expr, text: 'x*(y-<<shift>>)'}
