@@ -43,7 +43,7 @@ Freeze the existing v1 Cybersecurity package and persistence contract, add a v2 
 
 **Ruling.** Ship plan, per-module questions, minimal route-key assets and per-module answer assets as separate classic-script assets. A route rule is `{kind: "min-correct", v: 1, threshold}`. Blanks count wrong and pretest items are excluded. Reject threshold 0 or a threshold greater than the source's scorable item count. Alternatives for one route must match in minutes, item count and tools. The profile selects one of the closed scoring values in §3.
 
-**Reason.** Only routing needs keys before results, and the rule is deterministic and versioned. #338 owns compiler/loader validation; #339 owns route evaluation; #371 owns certified thresholds and remains open for real values.
+**Reason.** Only routing needs keys before results, and the rule is deterministic and versioned. The Python validator in `tools/` is authoritative at compile time; the app loader mirrors the same rules defensively at load time. #338 owns both validators; #339 owns route evaluation; #371 owns certified thresholds and remains open for real values.
 
 ## 7. Durable route commit and access
 
@@ -62,16 +62,16 @@ Freeze the existing v1 Cybersecurity package and persistence contract, add a v2 
 **Ruling.** Maintain these synthetic contract fixtures:
 
 - `exam-1`: legacy lens fixture with existing item IDs, 60 choices in 80 minutes, a 10-minute skippable break, 50-minute typed section, 14 decisions and `cyber-70-30`; retain its recorded hash.
-- `fx-paper4`: four modules of 62/38/30/60 minutes, calculator off/on/on/off, with a break after module two; earlier paper prompts are included read-only in the final module while that module's disabled calculator policy applies.
-- `fx-branch`: two sections, each a module followed by a route; alternatives route by threshold 2 of 3 scored items. Two correct selects `upper`, one selects `lower`; blanks are wrong and pretest is excluded. Exercise all four paths and omit unvisited items from diagnostics.
+- `fx-paper4`: four modules of 62/38/30/60 minutes, calculator `off`/`graphing`/`graphing`/`off`, with a break after module two; earlier paper prompts are included read-only in the final module while that module's disabled calculator policy applies.
+- `fx-branch`: `r1 → r2-lower | r2-upper → break → m1 → m2-lower | m2-upper`; alternatives route by threshold 2 of 3 scored items. Two correct selects `upper`, one selects `lower`; blanks are wrong and pretest is excluded. All four paths cross the inter-section break; omit unvisited items from diagnostics.
 
-These timings, routes and policies are synthetic and provisional until #353/#366 certify real formats.
+These timings, routes and policies are synthetic and provisional; the real BC calculator policy remains unresolved until #353, and #366 certifies real formats.
 
 **Reason.** The fixtures cover legacy, paper/reopening, and branching contracts without asserting unverified real exam structure. #338 owns fixtures and validation; #353/#366 own certification.
 
 ## 10. Rejection contract
 
-**Ruling.** Reject duplicate IDs in scope, duplicate module/item use, orphan or unreachable modules/alternatives, cycles, skipped slots, incomplete/overlapping branches, threshold 0 or above scorable count, a route source containing `typed` or `paper`, alternatives with different minutes/item count/tools, unknown policies or calculator modes (including `cas`), `schema_version: 3`, keys inside question assets, mismatched keys or hashes, a snapshot in a branch without a committed route, and regressing locks. Import rejection preserves existing work. An invalid fixture form alone becomes unavailable.
+**Ruling.** Reject duplicate IDs in scope, duplicate module/item use, orphan or unreachable modules/alternatives, cycles, skipped slots, incomplete/overlapping branches, threshold 0 or above scorable count, a route source containing `typed` or `paper`, alternatives with different minutes/item count/tools, an `includes` target that is a route alternative (`lower`/`upper`), a later module or an unknown module ID, unknown policies or calculator modes (including `cas`), `schema_version: 3`, keys inside question assets, mismatched keys or hashes, a snapshot in a branch without a committed route, and regressing locks. Import rejection preserves existing work. An invalid fixture form alone becomes unavailable.
 
 **Reason.** These checks keep plans deterministic, prevent premature answer-key access and avoid destructive import behavior. #338 owns package validation; #339 owns runtime invariants; #340 owns safe import/restore.
 
@@ -115,6 +115,7 @@ Rejected: copy `fx-branch` and set threshold 5 when the source has 3 scored item
 | v1 legacy lens and v1 write-back | decided | §1; no migration write; old hashes remain fixed | #340, evidence #409 |
 | `typed` and `ResponseDoc` | decided | §3; preserves existing typed response representation | #338/#341–#343 |
 | `includes` read-only scope | decided | §5; governed by later module clock/tools | #338/#339 |
+| `includes` target validation | decided | §10; reject route alternatives, later modules and unknown module IDs | #338 |
 | BC use of `includes` | unresolved | Depends on certified BC contract; do not infer a route | #353 |
 | Calculator/reference policies | decided for contract | §5 field shape; active module governs access | #338/#339/#350 |
 | BC calculator boundaries | unresolved | Await certified BC specification | #353 |
