@@ -1,0 +1,7 @@
+# A Unit 10 slot moves to Unit 6: Unit 10 falls below its certified band.
+base: bc-1
+edits:
+  - {op: set, path: "slots[number=24].unit", value: 6}
+  - {op: set, path: "slots[number=24].strand", value: u6-algebraic-prep}
+expect:
+  - {rule: "unit band", where: "bc-1 unit 10"}

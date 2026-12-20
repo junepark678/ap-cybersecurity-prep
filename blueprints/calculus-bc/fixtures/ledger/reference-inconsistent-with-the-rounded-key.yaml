@@ -1,0 +1,6 @@
+# The reference is 2.718..., yet the rounded, truncated and keyed values are 2.618.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].machine.reference", value: "2.71828182845"}
+expect:
+  - {rule: "ledger rounding", where: "bc-1 bc-1-mcq-b-q07"}

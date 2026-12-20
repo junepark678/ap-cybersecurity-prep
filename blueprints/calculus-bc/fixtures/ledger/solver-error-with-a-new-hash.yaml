@@ -1,0 +1,9 @@
+# A solver-error outcome leaves the item as it was, so it carries no superseded hash.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].solves[1]", value: {agrees: false, answer: A, blind: true, item_hash: e3b0d4a78f04158b1244188c2662d793f7d89fc98749de0ce248facaf0d27b59, method: fixture method, sealed_sha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef, seconds: 210, solver: {family: fixture-c, model: fixture-solver-c}, value: null}}
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].solves[2]", value: {agrees: true, answer: C, blind: true, item_hash: e3b0d4a78f04158b1244188c2662d793f7d89fc98749de0ce248facaf0d27b59, method: fixture method, sealed_sha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef, seconds: 210, solver: {family: fixture-d, model: fixture-solver-d}, value: null}}
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].status", value: adjudicated}
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].adjudication", value: {by: [fixture-adjudicator], date: '2026-12-21', id: bc-1-A001, outcome: solver-error, rationale: fixture, supersedes_hash: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}}
+expect:
+  - {rule: "ledger outcome", where: "bc-1 bc-1-mcq-b-q07 adjudication bc-1-A001"}

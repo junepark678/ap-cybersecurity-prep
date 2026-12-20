@@ -1,0 +1,7 @@
+# A boolean where the schema version is a number.
+base: projection
+commands: [conform, keys]
+edits:
+  - {op: set, path: "schema_version", value: true}
+expect:
+  - {rule: "projection", where: "projection schema_version"}

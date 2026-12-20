@@ -1,0 +1,7 @@
+# The reference solution does not earn one of its own rubric points.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-frq-a-q01].points[1].reference", value: false}
+  - {op: set, path: "rows[item=bc-1-frq-a-q01].points[1].solvers", value: [false, false]}
+expect:
+  - {rule: "ledger point", where: "bc-1 bc-1-frq-a-q01/a point a2"}

@@ -1,0 +1,6 @@
+# The certified topic id of logistic models removed.
+base: strands
+edits:
+  - {op: set, path: "strands[id=u7-logistic].topic_ids", value: []}
+expect:
+  - {rule: "strand index", where: "strands.yaml strand u7-logistic"}

@@ -1,0 +1,6 @@
+# Question 6 must be built on series.
+base: bc-1
+edits:
+  - {op: set, path: "frq[number=6].theme", value: polar}
+expect:
+  - {rule: "frq series", where: "bc-1 frq 6"}

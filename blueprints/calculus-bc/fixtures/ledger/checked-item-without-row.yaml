@@ -1,0 +1,6 @@
+# An item marked checked has no row.
+base: ledger
+edits:
+  - {op: set, path: "inventory[id=bc-1-mcq-a-q02].state", value: checked}
+expect:
+  - {rule: "ledger row coverage", where: "bc-1 bc-1-mcq-a-q02"}
