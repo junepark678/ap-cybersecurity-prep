@@ -6,90 +6,31 @@ import re
 import string
 from itertools import batched
 
-from apcy.mathtex import MathProblem, check_tex, explicit_prime_scripts, split_math
+from apcy.mathprint import print_math
+from apcy.mathtex import MathProblem, split_math
 from apcy.pdf.blocks import Document, Record, text
-
-_TEXT = re.compile(r"\\text\{([^}]*)\}")
-_ESCAPE = str.maketrans({
-    "#": r"\#", "&": r"\&", "_": r"\_", "%": r"\%",
-    "^": r"\textasciicircum{}", "~": r"\textasciitilde{}",
-})
+from apcy.pdf.math import literal_math_text
 
 
-def _literal_math_text(value: str) -> str:
-    # Keep arbitrary authored Unicode legible even if the text face lacks a glyph.
-    return "".join(
-        char.translate(_ESCAPE) if ord(char) < 128 else
-        rf"\iffontchar\font{ord(char)} {char}\else [U+{ord(char):04X}]\fi"
-        for char in value
-    )
-
-
-_BREAKS = {
-    "+", "-", "=", "<", ">", r"\lt", r"\gt", r"\le", r"\leq", r"\ge", r"\geq",
-    r"\ne", r"\neq", r"\approx", r"\equiv", r"\sim", r"\simeq", r"\cong",
-    r"\propto", r"\pm", r"\mp",
-}
-_MATH_TOKEN = re.compile(r"\\[A-Za-z]+|\\.|\S")
-
-
-def _display_segments(tex: str) -> list[str]:
-    """Split only at binary operators outside delimiters, arguments and environments."""
-    depth = groups = fenced = environment = 0
-    skip_delimiter = False
-    cuts = [0]
-    operand = False
-    for match in _MATH_TOKEN.finditer(tex):
-        token = match[0]
-        if skip_delimiter:
-            skip_delimiter = False
-            continue
-        if token in {r"\left", r"\right"}:
-            fenced += 1 if token == r"\left" else -1
-            skip_delimiter = True
-        elif token in {r"\begin", r"\end"}:
-            environment += 1 if token == r"\begin" else -1
-        elif token in {"{", "}"}:
-            groups += 1 if token == "{" else -1
-        elif not (groups or fenced or environment):
-            if token in {"(", "["}:
-                depth += 1
-            elif token in {")", "]"}:
-                depth -= 1
-            elif not depth and token in _BREAKS and operand:
-                cuts.append(match.start())
-        if token not in {"{", r"\left"}:
-            operand = token not in _BREAKS and token not in {"(", "[", "_", "^", ",", "/", "*"}
-    if len(cuts) == 1:
-        return []
-    return [tex[start:end] for start, end in zip(cuts, cuts[1:] + [len(tex)], strict=True)]
-
-
-def _tex_math(tex: str) -> str:
-    tex = explicit_prime_scripts(re.sub(r"[\t\r\n]+", " ", tex))
-    # The subset allows these characters literally inside text. TeX does not.
-    tex = _TEXT.sub(lambda match: r"\text{" + _literal_math_text(match[1]) + "}", tex)
-    tex = re.sub(r"\\(lt|gt)(?![A-Za-z])", lambda m: {"lt": "<", "gt": ">"}[m[1]], tex)
-    return re.sub(r"\\setminus(?![A-Za-z])", r"\\smallsetminus", tex)
-
-
-def formula(tex: str, display: bool = False) -> list[Record]:
-    if problem := check_tex(tex):
-        raise ValueError(f"{problem.code} at {problem.at}: {problem.detail}")
+def formula(tex: str, display: bool = False, *, owner: str = "unlabelled formula") -> list[Record]:
+    parsed = print_math(tex, lambda value: literal_math_text(value, owner))
     if display:
         atoms = []
-        for index, segment in enumerate(_display_segments(tex)):
-            normalized = _tex_math("{}" + segment if index else segment)
-            atoms.append(r"\formulaatom{\(\displaystyle " + normalized + r"\)}")
+        if parsed.breaks:
+            starts = (0, *parsed.breaks)
+            ends = (*parsed.breaks, len(parsed.tex))
+            for start, end in zip(starts, ends, strict=True):
+                fragment = ("{}" if start else "") + parsed.tex[start:end]
+                atoms.append(r"\formulaatom{\(\displaystyle " + fragment + r"\)}")
         return [
             {"t": "RawInline", "c": ["latex", r"\printformula{"]},
-            {"t": "Math", "c": [{"t": "InlineMath"}, r"\displaystyle " + _tex_math(tex)]},
+            {"t": "Math", "c": [{"t": "InlineMath"}, r"\displaystyle " + parsed.tex]},
             {"t": "RawInline", "c": ["latex", "}{" + "".join(atoms) + "}"]},
         ]
-    return [{"t": "Math", "c": [{"t": "InlineMath"}, _tex_math(tex)]}]
+    return [{"t": "Math", "c": [{"t": "InlineMath"}, parsed.tex]}]
 
 
-def runs(value: str, *, in_cell: bool = False) -> list[Record]:
+def runs(value: str, *, in_cell: bool = False, owner: str = "unlabelled formula") -> list[Record]:
     parts = split_math(value)
     if isinstance(parts, MathProblem):
         raise ValueError(parts.detail)
@@ -97,7 +38,7 @@ def runs(value: str, *, in_cell: bool = False) -> list[Record]:
     start = 0
     for display, tex, at in parts:
         result.extend(text(value[start:at]))
-        result.extend(formula(tex, display and not in_cell))
+        result.extend(formula(tex, display and not in_cell, owner=owner))
         start = at + len(tex) + 4
     result.extend(text(value[start:]))
     return result
@@ -107,6 +48,7 @@ class PlanDocument(Document):
     def __init__(self, title: str, section: str, heading: str):
         super().__init__(title, section, heading)
         self.references: list[str] = []
+        self.owner = section
 
     def check_references(self, content: str) -> None:
         # Poppler may insert whitespace at line wraps or leave a continuation arrow.
@@ -122,7 +64,7 @@ class PlanDocument(Document):
         return result
 
     def paragraph(self, value: str) -> None:
-        self.line(runs(value), r"\par")
+        self.line(runs(value, owner=self.owner), r"\par")
 
     def plan_blocks(self, blocks: list[Record]) -> None:
         for block in blocks:
@@ -130,13 +72,13 @@ class PlanDocument(Document):
             if kind == "paragraph":
                 self.paragraph(block["text"])
             elif kind.startswith("math-"):
-                self.line(formula(block["tex"], kind == "math-display"))
+                self.line(formula(block["tex"], kind == "math-display", owner=self.owner))
             elif kind == "table":
                 if "alt" in block:
                     self.line(r"\capline{TABLE}{", text(block["alt"]), "}")
                 self.grid_rows(
                     [1] * len(block["columns"]),
-                    ([runs(cell, in_cell=True) for cell in row]
+                    ([runs(cell, in_cell=True, owner=self.owner) for cell in row]
                      for row in [block["columns"], *block["rows"]]),
                 )
             elif kind == "diagram":
@@ -150,7 +92,7 @@ class PlanDocument(Document):
                     next_steps = "Leads to " + ", ".join(targets) if targets else "End of diagram"
                     self.line(
                         r"\begin{unit}\hairline\labeltext{Step ", text(str(number)),
-                        r"}\par{}", runs(node["label"]), r"\par{}",
+                        r"}\par{}", runs(node["label"], owner=self.owner), r"\par{}",
                         text(next_steps), r"\par\end{unit}",
                     )
             else:
@@ -159,6 +101,7 @@ class PlanDocument(Document):
 
 def _label(doc: PlanDocument, item: Record) -> None:
     doc.references.append(item["id"])
+    doc.owner = item["id"]
     doc.line(r"\def\formulaowner{" + item["id"] + "}")
     doc.line(r"\question{" + str(item["number"]) + "}", text(item["id"]), r"\par")
 
@@ -167,7 +110,7 @@ def _prompt(doc: PlanDocument, item: Record) -> None:
     _label(doc, item)
     doc.plan_blocks(item["stem"])
     for letter, option in zip(string.ascii_uppercase, item.get("options", [])):
-        doc.line(rf"\choice{{{letter}}}", runs(option), r"\par")
+        doc.line(rf"\choice{{{letter}}}", runs(option, owner=doc.owner), r"\par")
 
 
 def _booklet(doc: PlanDocument, module: Record, questions: dict, items: list[Record]) -> None:

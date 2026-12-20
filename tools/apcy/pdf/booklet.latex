@@ -106,6 +106,9 @@ $if(planmath)$
 \usepackage{amsmath,unicode-math}
 \setcounter{MaxMatrixCols}{20}
 \setmathfont{latinmodern-math.otf}[Path={}]
+\tracinglostchars=3
+\directlua{dofile("glyphs.lua")}
+\newcommand{\printmathchar}[1]{{\fontspec[Path={}]{latinmodern-math.otf}\char#1\relax}}
 \newcommand{\planresponse}{%
   \par
   \ifdim\dimexpr\pagegoal-\pagetotal\relax<216pt\newpage\fi
@@ -114,6 +117,7 @@ $if(planmath)$
 \newsavebox{\formulaline}
 \newsavebox{\formulapart}
 \newcommand{\formulaowner}{unlabelled formula}
+\everymath\expandafter{\the\everymath\typeout{APCY math: \formulaowner}}
 \newcommand{\formulaoverflow}[1]{%
   \PackageError{apcy}{Display overflow for \formulaowner:
     \the\wd#1\space at natural size, \the\linewidth\space available at minimum scale .75}{}}

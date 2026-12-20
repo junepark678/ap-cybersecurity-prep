@@ -19,6 +19,7 @@ from apcy.pdf import plan, study
 from apcy.pdf.blocks import Document
 from apcy.pdf.checks import FONTS, inspect
 from apcy.pdf.documents import documents
+from apcy.pdf.math import cmap, resolved_math_font
 from apcy.pdf.report import ERRORS, Report
 from apcy.pdf.student import PrivateMaterial
 from apcy.versioned import package_from_plan
@@ -38,6 +39,7 @@ DOCUMENTS = (
 
 def prepare(root: Path, package: dict | set[str], work: Path) -> list[int]:
     (work / "fonts").symlink_to(FONTS.resolve(), target_is_directory=True)
+    shutil.copyfile(TEMPLATE.with_name("glyphs.lua"), work / "glyphs.lua")
     config = work / "fonts.conf"
     config.write_text(
         '<fontconfig><dir prefix="relative">fonts</dir>'
@@ -62,11 +64,22 @@ def prepare(root: Path, package: dict | set[str], work: Path) -> list[int]:
             for char in "".join(label.itertext()):
                 if not char.isspace() and char not in rendered:
                     raise ValueError(f"{source}: missing SVG character U+{ord(char):04X}")
+    return _pandoc_version()
+
+
+def _pandoc_version() -> list[int]:
     version = subprocess.check_output(["pandoc", "-f", "markdown", "-t", "json"], input=b"")
     return json.loads(version)["pandoc-api-version"]
 
 
-def typeset(name: str, doc: Document, work: Path, output: Path, paper: str, version: list[int]):
+def _pandoc_input(doc: Document, version: list[int]) -> bytes:
+    return json.dumps(doc.pandoc(version)).encode()
+
+
+def typeset(
+    name: str, doc: Document, work: Path, output: Path, paper: str, version: list[int],
+    *, projection: bytes | None = None,
+):
     subprocess.run(
         [
             "pandoc",
@@ -82,7 +95,7 @@ def typeset(name: str, doc: Document, work: Path, output: Path, paper: str, vers
             "-o",
             name + ".tex",
         ],
-        input=json.dumps(doc.pandoc(version)).encode(),
+        input=projection if projection is not None else _pandoc_input(doc, version),
         cwd=work,
         check=True,
     )
@@ -105,7 +118,8 @@ def typeset(name: str, doc: Document, work: Path, output: Path, paper: str, vers
     if result.returncode:
         lines = result.stdout.decode(errors="replace").splitlines()
         error = next((line for line in lines if line.startswith("! ")), "")
-        detail = "\n".join([error, *lines[-15:]])
+        owner = next((line for line in reversed(lines) if line.startswith("APCY math: ")), "")
+        detail = "\n".join([owner, error, *lines[-15:]])
         raise ValueError(f"LuaLaTeX failed for {name}. See {output}/{name}.log\n" + detail)
 
 
@@ -160,9 +174,13 @@ def _renderer_hashes() -> dict[str, str]:
     paths = {p.name: p for pattern in ("*.latex", "*.lua") for p in root.glob(pattern)}
     paths["booklet.latex"] = TEMPLATE
     paths.update({f"fonts/{p.name}": p for p in FONTS.glob("*.otf")})
-    font = subprocess.check_output(["kpsewhich", "latinmodern-math.otf"], text=True).strip()
-    paths["tex/latinmodern-math.otf"] = Path(font)
-    return {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in paths.items()}
+    paths["tex/latinmodern-math.otf"] = resolved_math_font()
+    hashes = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in paths.items()}
+    for name, path in paths.items():
+        if path.suffix == ".otf":
+            codepoints = ",".join(map(str, sorted(cmap(path)))).encode()
+            hashes[f"cmap/{name}"] = hashlib.sha256(codepoints).hexdigest()
+    return hashes
 
 
 def _plan_inventory(books: dict[str, plan.PlanDocument]) -> list[str]:
@@ -195,6 +213,7 @@ def _run(
     sources: dict[str, tuple[Path, ...]],
     versioned: tuple[dict, dict[str, plan.PlanDocument]] | None = None,
 ) -> list[dict]:
+    projections = {}
     if versioned:
         manifest, books = versioned
         figures = set()
@@ -202,7 +221,14 @@ def _run(
         if check:
             with report.check("inventory", str(proof)):
                 _check_plan_inventory(proof, inventory)
-        data = {**manifest, "renderer_hashes": _renderer_hashes(), "inventory": inventory}
+        version = _pandoc_version()
+        projections = {name: _pandoc_input(doc, version) for name, doc in books.items()}
+        data = {
+            **manifest, "renderer_hashes": _renderer_hashes(), "inventory": inventory,
+            "projections": {
+                name: hashlib.sha256(payload).hexdigest() for name, payload in projections.items()
+            },
+        }
         canonical = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
         evidence = proof / "print-plan.json"
     elif sources:
@@ -233,7 +259,10 @@ def _run(
             # Each TeX job has a unique basename. Share the read-only fonts and figures.
             with ThreadPoolExecutor(max_workers=4 if sources else 1) as pool:
                 jobs = {
-                    name: pool.submit(typeset, name, doc, work, proof, paper, version)
+                    name: pool.submit(
+                        typeset, name, doc, work, proof, paper, version,
+                        **({"projection": projections[name]} if versioned else {}),
+                    )
                     for name, doc in books.items()
                 }
                 for name, job in jobs.items():

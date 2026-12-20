@@ -30,6 +30,7 @@ def productions():
         "upright": r"\mathrm {dy}",
         "blackboard": r"\mathbb {R}",
         "text specials": r"""\text {50% #1 & _ ^ ~ < > | " ' * + = / , : ; ! ?}""",
+        "space before literal brace": r"\text {50% off}",
         "temperature": r"\text{20°C}",
         "units": r"\text{μm}",
         "blackboard text": r"\text{ℝ}",

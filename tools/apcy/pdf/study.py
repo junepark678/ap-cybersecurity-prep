@@ -20,6 +20,11 @@ from apcy.pdf.heading_math import heading_linear
 from apcy.pdf.plan import formula
 from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_files
 
+_INLINE_WRAPPERS = {
+    "em": "Emph", "strong": "Strong", "s": "Strikeout", "strikeout": "Strikeout",
+    "sup": "Superscript", "sub": "Subscript", "span": "Span",
+    "superscript": "Superscript", "subscript": "Subscript",
+}
 _MATH = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
 
 
@@ -143,15 +148,18 @@ class StudyDocument(Document):
                 result.extend(text(TAG.sub("", child.content) if heading else child.content))
             elif child.type == "print_math":
                 self.has_math = True
-                result.extend(formula(child.content, child.meta["display"] and not in_cell))
+                result.extend(formula(
+                    child.content, child.meta["display"] and not in_cell, owner=str(self.source)
+                ))
             elif child.type == "code_inline":
                 result.extend(text([{"code": child.content}]))
             elif child.type in {"softbreak", "hardbreak"}:
                 result.append({"t": "Space" if child.type == "softbreak" else "LineBreak"})
-            elif child.type in {"em", "strong"}:
-                kind = "Emph" if child.type == "em" else "Strong"
+            elif child.type in _INLINE_WRAPPERS:
+                kind = _INLINE_WRAPPERS[child.type]
                 children = self.inlines_for(child, in_cell=in_cell, heading=heading)
-                result.append({"t": kind, "c": children})
+                content = [["", [], []], children] if kind == "Span" else children
+                result.append({"t": kind, "c": content})
             elif child.type == "link":
                 label = self.inlines_for(child, in_cell=in_cell, heading=heading)
                 result.extend(self.link(child.attrs["href"], label))
@@ -166,16 +174,29 @@ class StudyDocument(Document):
         return result
 
     def heading_label(self, node: Node) -> tuple[str, list[Record]]:
-        if not any(child.type == "print_math" for child in node.children):
+        terminal = {"print_math", "text", "code_inline", "image", "softbreak", "hardbreak"}
+
+        def leaves(parent: Node):
+            for child in parent.children:
+                if child.type in terminal:
+                    yield child
+                else:
+                    yield from leaves(child)
+
+        pieces = list(leaves(node))
+        if not any(child.type == "print_math" for child in pieces):
             plain = _plain_text(node.token)
             return plain, text(TAG.sub("", plain).strip())
         parts = []
-        for child in node.children:
+        for child in pieces:
             if child.type == "print_math":
-                parts.append(heading_linear(child.content))
+                try:
+                    parts.append(heading_linear(child.content))
+                except ValueError as error:
+                    raise ValueError(f"{self.source}: {error}") from None
             elif child.type in {"text", "code_inline", "image"}:
                 parts.append(child.content)
-            elif child.type in {"softbreak", "hardbreak"}:
+            else:
                 parts.append(" ")
         plain = "".join(parts)
         label = TAG.sub("", plain).strip()

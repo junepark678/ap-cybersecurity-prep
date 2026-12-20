@@ -91,7 +91,11 @@ def test_entire_notation_corpus_prints(tmp_path):
                     with pytest.raises(ValueError, match=r"math\."):
                         formula(tex)
                 else:
-                    doc.line(formula(tex, display=True))
+                    if "😊" in tex:
+                        with pytest.raises(ValueError, match=r"U\+1F60A"):
+                            formula(tex)
+                    else:
+                        doc.line(formula(tex, display=True))
     for row in json.loads((shared / "math-print-corpus.json").read_text()):
         doc.line(formula(row["tex"], display=True))
     for tex in (r"A\setminus B", "y'_1^2", "x +\n\n y"):
@@ -152,7 +156,7 @@ def test_study_heading_validates_math_and_uses_linear_destination():
     study.append(source, "# Comparing \\(x^2\\) and \\(x^3\\)\n\nA comparison.")
     assert study.titles[destination(source)] == "Comparing x^2 and x^3"
     assert destination(source, "comparing-x2-and-x3") in study.anchors
-    assert [node["c"][1] for node in study.inlines if node["t"] == "Math"] == ["x^2", "x^3"]
+    assert [node["c"][1] for node in study.inlines if node["t"] == "Math"] == ["x^{2}", "x^{3}"]
     with pytest.raises(ValueError, match="math.unsupported"):
         study.append(source, r"# Unsupported \(\color{red}{x}\)")
 
@@ -275,6 +279,12 @@ def test_print_production_inventory(tmp_path):
     inspect(tmp_path / "productions.pdf", "a4", doc, report)
     assert not report.failures, report.json()
     assert "Missing character" not in (tmp_path / "productions.log").read_text()
+    extracted = subprocess.check_output(
+        ["pdftotext", tmp_path / "productions.pdf", "-"], text=True
+    )
+    for literal in ("20°C", "μm", "ℝ", "50% off"):
+        assert literal in extracted
+    assert "[U+" not in extracted
 
 
 def test_long_grouped_productions_have_no_breaks():
@@ -323,3 +333,19 @@ def test_check_rejects_changed_pandoc_projection(tmp_path, monkeypatch):
         patch.setattr(pdf.plan, "_worksheet", altered)
         assert pdf.render(source, proof, "a4", check=False) == 0
     assert pdf.render(source, proof, "a4", check=True) == 1
+
+
+@pytest.mark.parametrize("left", [r"\lfloor", r"\lVert", "|"])
+def test_grouped_overflow_names_item(tmp_path, left):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from print_productions import unbreakable
+
+    doc = PlanDocument("Practice", "Width", "Grouped display")
+    doc.line(r"\def\formulaowner{practice-q07}", formula(unbreakable()[left], display=True))
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    with pytest.raises(ValueError, match="Display overflow for practice-q07"):
+        typeset("grouped", doc, work, tmp_path, "a4", version)
+    assert not (tmp_path / "grouped.pdf").exists()
