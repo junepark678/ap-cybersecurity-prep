@@ -23,15 +23,22 @@ export function finish<T>(job: Generator<void, T>): T {
 /**
  * Drives a step-wise computation cooperatively on the main thread (ADR 0004 section 1).
  *
- * `job` yields once per step: an evaluation step, or a unit of planning (parsing a row, linking a row).
- * A slice runs steps until one more step of the longest length seen in this slice would pass
- * `LIMITS.sliceMs` on the clock, then hands control back through `schedule`. So a slice is at most the
- * budget when its steps are about the same length, and never longer than the budget plus the amount by
- * which one step overshoots the longest earlier step of the slice (a slice always runs at least one step,
- * since a step cannot be split). The clock is read after every step, so even a single expensive row is cut
- * into slices. Whether the job is still current is checked after every step too, so a cancelled job stops at
- * its next step (microseconds, far inside the 50 ms bound) and a job that stops is never resumed, never calls
- * `onDone` and publishes nothing. The first slice is scheduled, never run inline, so the caller returns at once.
+ * `job` yields once per step: an evaluation step (a node visited, an operator applied, a function body left,
+ * a task dropped while a failure unwinds), or a unit of planning (parsing a row, linking a row). A slice runs
+ * steps until one more step of the longest length seen in this slice would pass `LIMITS.sliceMs` on the
+ * clock, then hands control back through `schedule`.
+ *
+ * A single step cannot be preempted: JavaScript cannot interrupt it, so a slice always runs at least one step
+ * and can end one step past the budget (the last step may be longer than any before it). Steps differ in cost
+ * (a node visit is cheaper than a factorial), but each is constant-cost by design: bounded by a fixed
+ * constant, a few microseconds, never by the size of the job. The evaluator spends one step on each unit of
+ * work instead of running a chain of them together (see `evaluateNode`), and its builtins loop a fixed number
+ * of times at most. So the overshoot is one such constant, and a slice is within `sliceMs` plus that
+ * constant, by construction; the clock only measures it. The clock is read after every step, so even a single
+ * expensive row is cut into slices. Whether the job is still current is checked after every step too, so a
+ * cancelled job stops at its next step (microseconds, far inside the 50 ms bound) and a job that stops is
+ * never resumed, never calls `onDone` and publishes nothing. The first slice is scheduled, never run inline,
+ * so the caller returns at once.
  */
 export function drive<T>(job: Generator<void, T>, options: DriveOptions<T>): void {
   const { schedule, now, isCurrent, onDone } = options;

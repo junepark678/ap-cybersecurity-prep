@@ -32,6 +32,7 @@ export interface ComputedRow { readonly result: RowResult; readonly binding: Bin
 /**
  * Computes one row. A generator so that a long computation can be paused: it yields once per evaluation
  * step, and the scheduler decides whether to keep going (see scheduler.ts). Failures become values.
+ * Every step is constant-cost by design (see `evaluateNode`), which is what lets the scheduler bound a slice.
  */
 export function* evaluateRow(row: AnalyzedRow, ctx: EvalContext): Generator<void, ComputedRow> {
   const parsed = row.parsed;
@@ -90,32 +91,44 @@ type Task =
   | { readonly kind: 'leave'; readonly call: CallNode };
 
 /**
- * Evaluates a syntax tree. Costs one step per node and yields after each, so callers can pause between steps.
+ * Evaluates a syntax tree, one bounded step at a time. Every task popped from the stack is its own step and
+ * is followed by a yield, so callers can pause between any two: visiting a node (which also spends one unit of
+ * the job's budget), applying an operator or call to its operands, leaving a user function's body, and, when
+ * a failure unwinds, each task dropped from the stack. The budget counts only visits (ADR 0004: one step per
+ * node visited); an apply or a leave always follows a visit already paid for, so they cannot run unbounded.
+ *
+ * A step is constant-cost by design, never proportional to the size of the job: it pushes or pops at most
+ * `LIMITS.maxNodes` operands, and the numeric work inside it has a fixed bound (`factorial` multiplies at most
+ * 169 times, `reduce` runs Euclid's algorithm on a double, at most about 1,500 rounds). No step loops over
+ * the stack or the tree. That is the premise of the scheduler's slice bound: a single step cannot be preempted.
  *
  * The tree is walked with an explicit task stack and value stack, never by recursion: a user function's body
  * is just more tasks, so nesting (up to 256 nodes deep, in up to 32 functions calling one another) costs heap,
- * not call-stack frames, and every yield is a single generator resume.
+ * not call-stack frames. A chain of thousands of pending applications is therefore thousands of steps, not one.
  */
 function* evaluateNode(root: Node, rootScope: Scope, ctx: EvalContext): Generator<void, number> {
   const tasks: Task[] = [{ kind: 'visit', node: root, scope: rootScope }];
   const values: number[] = [];
   try {
     for (let task = tasks.pop(); task; task = tasks.pop()) {
-      if (task.kind === 'leave') continue;
-      if (task.kind === 'apply') {
+      if (task.kind === 'visit') {
+        spend(ctx, task.node.span);
+        yield;
+        visit(task.node, task.scope, tasks, values, ctx);
+      } else if (task.kind === 'apply') {
+        yield;
         apply(task.node, task.scope, tasks, values, ctx);
-        continue;
+      } else {
+        yield; // the end of a user function's body: nothing to compute, but the unwind is a step of its own
       }
-      spend(ctx, task.node.span);
-      yield;
-      visit(task.node, task.scope, tasks, values, ctx);
     }
   } catch (error) {
     if (!(error instanceof CalcFailure)) throw error;
     // A failure inside a function body is reported where the call is, because that is the text the user is
-    // looking at; one wrapper per enclosing call, innermost first.
+    // looking at; one wrapper per enclosing call, innermost first. Each task dropped here is a step too.
     let failure = error;
     for (let task = tasks.pop(); task; task = tasks.pop()) {
+      yield;
       if (task.kind === 'leave') failure = new CalcFailure(failure.code, task.call.span, `In ${task.call.name}: ${failure.message}`);
     }
     throw failure;
@@ -169,7 +182,7 @@ function apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: E
       const args = values.splice(values.length - node.args.length);
       const builtin = BUILTINS.get(node.name);
       if (builtin) {
-        values.push(guarded(node.span, () => builtin.apply(args, ctx.angle)));
+        values.push(guarded(node.span, () => builtin.apply(args, ctx.angle), node.args));
         return;
       }
       const binding = ctx.bindingFor(node.name);
@@ -207,12 +220,18 @@ function applyBinary(node: BinaryNode, left: number, right: number): number {
   }
 }
 
-/** Runs numeric code, turning its domain failures and non-finite results into failures located at `span`. */
-function guarded(span: Span, compute: () => number): number {
+/**
+ * Runs numeric code, turning its domain failures and non-finite results into failures located at `span`, or at
+ * the span of the call argument the failure names (`MathFailure.argument`), when `args` are given.
+ */
+function guarded(span: Span, compute: () => number, args: readonly Node[] = []): number {
   try {
     return finite(compute(), span);
   } catch (error) {
-    if (error instanceof MathFailure) throw new CalcFailure(error.code, span, error.message);
+    if (error instanceof MathFailure) {
+      const argument = error.argument === undefined ? undefined : args[error.argument];
+      throw new CalcFailure(error.code, argument ? argument.span : span, error.message);
+    }
     throw error;
   }
 }

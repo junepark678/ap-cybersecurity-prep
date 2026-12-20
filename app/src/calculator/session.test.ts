@@ -218,6 +218,23 @@ describe('slices of at most 8 ms of work', () => {
     expect(computed.filter(id => id === 'out')).toHaveLength(1); // one row, cut up mid-row
   });
 
+  it('keeps slices within the budget plus one constant step when step costs differ inside a slice', () => {
+    // Constant-cost steps of different sizes: seven cheap steps, then a dearer one, so the longest step seen so
+    // far understates the next (the case that makes a slice overshoot). Nothing costs more than 3 ms here.
+    const costs = [1, 1, 1, 1, 1, 1, 1, 3, 2, 1, 3, 1, 1, 2];
+    const sim = simulation(step => costs[step % costs.length]!);
+    const engine = new RowEngine();
+    let result: readonly RowOutput[] | null = null;
+    drive(sim.meter(wholeRequest(engine, expensive())), { schedule: sim.schedule, now: sim.now, isCurrent: () => true, onDone: output => { result = output; } });
+    sim.runAll();
+    expect(result!.find(row => row.id === 'out')!.result).toEqual({ value: 8192 });
+    const maxStep = Math.max(...costs);
+    expect(sim.slices.length).toBeGreaterThan(1000);
+    expect(longest(sim.slices)).toBeLessThanOrEqual(LIMITS.sliceMs + maxStep); // at most one step past the budget
+    expect(longest(sim.slices)).toBeGreaterThan(LIMITS.sliceMs); // and the overshoot really does happen here
+    expect(sim.slices.filter(slice => slice > LIMITS.sliceMs).length).toBeGreaterThan(0);
+  });
+
   it('a step longer than the budget runs alone in its slice; it cannot be split', () => {
     const sim = simulation(step => step === 3 ? 20 : 5); // 5 ms steps fill a slice alone: one more would pass 8 ms
     const job = (function* () { for (let n = 0; n < 8; n += 1) yield; return 'done'; })();

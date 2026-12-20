@@ -30,9 +30,9 @@ export const BUILTINS: ReadonlyMap<string, BuiltinFunction> = new Map<string, Bu
   ['exp', unary(Math.exp)],
   ['ln', unary(x => Math.log(positive(x, 'ln')))],
   ['log', unary(x => Math.log10(positive(x, 'log')))],
-  ['sin', unary((x, angle) => angle === 'degrees' ? sinDegrees(x) : Math.sin(x), true)],
-  ['cos', unary((x, angle) => angle === 'degrees' ? cosDegrees(x) : Math.cos(x), true)],
-  ['tan', unary((x, angle) => angle === 'degrees' ? tanDegrees(x) : tanRadians(x), true)],
+  ['sin', unary((x, angle) => (reliableAngle(x, angle, 'sin'), angle === 'degrees' ? sinDegrees(x) : Math.sin(x)), true)],
+  ['cos', unary((x, angle) => (reliableAngle(x, angle, 'cos'), angle === 'degrees' ? cosDegrees(x) : Math.cos(x)), true)],
+  ['tan', unary((x, angle) => (reliableAngle(x, angle, 'tan'), angle === 'degrees' ? tanDegrees(x) : tanRadians(x)), true)],
   ['asin', unary((x, angle) => fromRadians(Math.asin(unitInterval(x, 'asin')), angle), true)],
   ['acos', unary((x, angle) => fromRadians(Math.acos(unitInterval(x, 'acos')), angle), true)],
   ['atan', unary((x, angle) => fromRadians(Math.atan(x), angle), true)],
@@ -99,20 +99,41 @@ function tanDegrees(degrees: number): number {
 }
 
 // pi/2 as two doubles (fdlibm's pio2_1 and pio2_1t): HALF_PI_HIGH has 33 significant bits, so a whole number
-// below 2^20 times it is exact, and the remainder after subtracting both parts is accurate to far below one ulp.
+// up to 2^20 times it is exact, and the remainder after subtracting both parts is accurate to far below one ulp.
 const HALF_PI_HIGH = 1.57079632673412561417e+00;
 const HALF_PI_LOW = 6.07710050650619224932e-11;
-const TAN_POLE_LIMIT = 2 ** 20;
+const RELIABLE_QUARTER_TURNS = 2 ** 20;
+const RELIABLE_RADIANS = RELIABLE_QUARTER_TURNS * HALF_PI_HIGH; // about 1.647 million
+const RELIABLE_DEGREES = RELIABLE_QUARTER_TURNS * 90; // the same angle, 94,371,840 degrees
+
+/**
+ * Where the angle of sin, cos and tan stops being trustworthy, the same angle in both modes: 2^20 quarter
+ * turns, that is |x| < about 1.647 million radians or 94,371,840 degrees. Past it, one ulp of the argument
+ * is above 2e-10 radians, the two-part pi/2 above can no longer separate an odd multiple (a pole of tan) from
+ * its neighbours, and a returned number, such as a finite tan at 1048577*pi/2, could not be trusted. The
+ * argument is then reported as `illConditioned`, at the argument's own span, not answered with a number.
+ *
+ * This is fix (b) of review round 2 (R10), chosen over (a), a three-part pi/2 with a capped range: (a) would
+ * still need a cap, a third constant to verify, and a reduction to maintain, and no exam problem needs an
+ * angle this large; (b) is one shared guard, and failing loudly is what ADR 0004 asks of a result that cannot
+ * be established. The limit applies to sin and cos too so the three functions agree on what is supported.
+ */
+function reliableAngle(x: number, angle: Angle, name: string): void {
+  if (Math.abs(x) < (angle === 'degrees' ? RELIABLE_DEGREES : RELIABLE_RADIANS)) return;
+  const unit = angle === 'degrees' ? 'degrees' : 'radians';
+  const limit = (angle === 'degrees' ? RELIABLE_DEGREES : Math.floor(RELIABLE_RADIANS)).toLocaleString('en-US');
+  throw new MathFailure('illConditioned', `${name} of an angle this large is ill-conditioned: use an angle below ${limit} ${unit}.`, 0);
+}
 
 /**
  * Radian tan. The double nearest pi/2 is not pi/2, so Math.tan answers about 1.6e16 there instead of failing.
  * An argument within two ulps of an odd multiple of pi/2 (the closest a double can get, however the user
- * wrote it, such as `3pi/2`) is a pole. Beyond |x| of about 1.6 million the multiples cannot be told apart
- * from rounding, and the plain value is returned.
+ * wrote it, such as `3pi/2`) is a pole. `reliableAngle` has already limited |x| to where the split constant
+ * is exact, so the multiple of pi/2 below is never too large for it.
  */
 function tanRadians(x: number): number {
   const multiple = Math.round(x / (Math.PI / 2));
-  if (Math.abs(multiple) % 2 === 1 && Math.abs(multiple) < TAN_POLE_LIMIT) {
+  if (Math.abs(multiple) % 2 === 1) {
     const distance = (x - multiple * HALF_PI_HIGH) - multiple * HALF_PI_LOW;
     if (Math.abs(distance) <= 2 * ulp(x)) throw new MathFailure('invalidDomain', 'tan is undefined at odd multiples of pi/2.');
   }
@@ -133,7 +154,10 @@ function nthRoot(x: number, n: number): number {
   return n === 3 ? Math.cbrt(x) : Math.pow(x, 1 / n);
 }
 
-/** `n!` for a whole number n >= 0. 171! no longer fits in a double. */
+/**
+ * `n!` for a whole number n >= 0. 171! no longer fits in a double. The loop runs at most 169 times, a fixed
+ * bound, so a factorial is one evaluator step without yielding per iteration (see `evaluateNode`).
+ */
 export function factorial(n: number): number {
   if (!Number.isInteger(n) || n < 0) throw new MathFailure('invalidDomain', 'Factorial needs a whole number that is not negative.');
   if (n > 170) throw new MathFailure('overflow', 'The factorial is too large to represent.');
@@ -162,6 +186,7 @@ export function power(base: number, exponent: number, rational: Rational | null)
   return Math.pow(base, exponent);
 }
 
+/** Lowest terms by Euclid's algorithm: at most about 1,500 rounds for any double, so a fixed bound, one step. */
 export function reduce(numerator: number, denominator: number): Rational {
   let a = Math.abs(numerator);
   let b = Math.abs(denominator);

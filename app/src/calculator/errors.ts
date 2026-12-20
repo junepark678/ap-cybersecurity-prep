@@ -15,9 +15,12 @@ export class CalcFailure extends Error {
   }
 }
 
-/** Raised by the numeric helpers, which know nothing about syntax; the evaluator adds the span. */
+/**
+ * Raised by the numeric helpers, which know nothing about syntax; the evaluator adds the span: the whole call,
+ * or the argument at index `argument` when the helper blames one argument.
+ */
 export class MathFailure extends Error {
-  constructor(readonly code: ErrorCode, message: string) {
+  constructor(readonly code: ErrorCode, message: string, readonly argument?: number) {
     super(message);
     this.name = 'MathFailure';
   }

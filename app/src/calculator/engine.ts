@@ -164,8 +164,9 @@ export class RecomputeJob {
   }
 
   /**
-   * Computes the invalidated rows. Yields once per evaluation step and once after each row; returns the
-   * snapshot of every row, cached rows included. The step budget (ADR 0004) is shared by the whole job.
+   * Computes the invalidated rows. Yields once per evaluation step (every visit, application and unwind is
+   * its own constant-cost step, which cannot be preempted: see scheduler.ts) and once after each row; returns
+   * the snapshot of every row, cached rows included. The step budget (ADR 0004) is shared by the whole job.
    */
   *run(): Generator<void, readonly RowOutput[]> {
     const { model, angle } = this;

@@ -189,6 +189,44 @@ describe('trigonometry and inverse trigonometry', () => {
     expectClose(valueOf(evaluateExpression('tan(-1)')), -1.5574077246549023);
   });
 
+  describe('the reliable angle range of sin, cos and tan (2^20 quarter turns, ill-conditioned beyond it)', () => {
+    const RADIANS = Math.floor(2 ** 20 * 1.57079632673412561417); // 1,647,099: the last whole number inside the range
+    const DEGREES = 2 ** 20 * 90; // 94,371,840 degrees, the same angle
+
+    it.each(['sin', 'cos', 'tan'])('radians: %s answers inside the range and is ill-conditioned from its edge on, at the argument', name => {
+      for (const argument of [String(RADIANS), `-${RADIANS}`, '1647099.3279']) {
+        expect(isValue(evaluateExpression(`${name}(${argument})`, 'radians')), `${name}(${argument})`).toBe(true);
+      }
+      for (const argument of ['1647100', '-1647100', '1e6*2', '1048577*pi/2', '1e10']) {
+        const text = `${name}(${argument})`;
+        expectFailure(evaluateExpression(text, 'radians'), 'illConditioned', { start: name.length + 1, end: text.length - 1 });
+      }
+    });
+
+    it.each(['sin', 'cos', 'tan'])('degrees: %s answers inside the range and is ill-conditioned from its edge on, at the argument', name => {
+      for (const argument of [String(DEGREES - 1), `-${DEGREES - 1}`, '1e6']) {
+        expect(isValue(evaluateExpression(`${name}(${argument})`, 'degrees')), `${name}(${argument})`).toBe(true);
+      }
+      for (const argument of [String(DEGREES), `-${DEGREES}`, '1e9', String(DEGREES + 90)]) {
+        const text = `${name}(${argument})`;
+        expectFailure(evaluateExpression(text, 'degrees'), 'illConditioned', { start: name.length + 1, end: text.length - 1 });
+      }
+    });
+
+    it('radians: tan one multiple past the old cutoff is no longer a finite number, and just inside it is a pole or a value', () => {
+      expectFailure(evaluateExpression('tan(1048577*pi/2)'), 'illConditioned', { start: 4, end: 16 });
+      expectFailure(evaluateExpression('tan(1048575*pi/2)'), 'invalidDomain', { start: 0, end: 17 }); // 2^20 - 1: inside, an odd multiple
+      expectFailure(evaluateExpression('tan(1048573*pi/2)'), 'invalidDomain', { start: 0, end: 17 });
+      expect(isValue(evaluateExpression('tan(1048574*pi/2)'))).toBe(true); // an even multiple: tan is about 0
+    });
+
+    it('reports the argument span inside a larger expression and a user function, and not the whole call', () => {
+      expectFailure(evaluateExpression('1+sin( 3e9 )*2'), 'illConditioned', { start: 7, end: 10 });
+      const [, use] = evaluateRows([{ id: 'f', text: 'f(x)=cos(x)' }, { id: 'u', text: 'f(2e9)' }]);
+      expect(use!.result).toMatchObject({ code: 'illConditioned', span: { start: 0, end: 6 } }); // the failure is reported at the call
+    });
+  });
+
   it('degrees: a tiny argument stays tiny instead of rounding to a whole period', () => {
     const tiny = 1e-14 * Math.PI / 180;
     expectClose(valueOf(evaluateExpression('sin(1e-14)', 'degrees')), Math.sin(tiny));
