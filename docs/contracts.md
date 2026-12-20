@@ -700,6 +700,15 @@ display (half away from zero, one decimal), withheld until every criterion of ev
 local practice estimate and never converted to a 1–5 score. A question's own points show as soon as its criteria are all
 judged. Feedback by subject uses each item's `subject`, because a v2 item carries no unit or skill.
 
+`app/scripts/gen.mjs` generates one named constant per profile, the full development profile map, and
+`profiles.development.json`, the ids outside the explicit release allowlist (`cyber/1` and `calculus-bc/1`).
+The release build defines `__APCY_RELEASE__` while bundling and retains only the allowlisted map. The checker
+loads the generated development-only id list and matches literal `id:"…"` definitions as esbuild emits them.
+Profile ids supplied by variables are not detected, and an unrelated object literal with a matching `id` is a
+known false positive; plain comparisons against an id remain valid. The check applies regardless of profile name.
+Vitest leaves the flag undefined and development builds define it as false, retaining the full map for fixture plans
+and labs.
+
 To expose compiled plans in the browser shell, the catalogue script may register
 `APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,
 and `manifestHash`. Use the tuple identity for `id`, an app-relative directory under
