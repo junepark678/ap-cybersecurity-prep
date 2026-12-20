@@ -121,7 +121,7 @@ Flow evidence and open practice decisions, checked 2026-12-21:
 | Navigation within a part | The live May 2027 exam pages describe the section parts but do not establish whether students can navigate among questions within a part. | Decide whether within-part navigation is supported. |
 | Revisit earlier FRQs across parts | The live May 2027 exam pages do not state whether an earlier FRQ can be reopened after moving to another part. | Decide whether cross-part question revisiting is supported. |
 | Calculator access restoration | The live May 2027 exam pages specify calculator-required and calculator-not-permitted parts, but do not say whether calculator access returns when revisiting a calculator-required question after leaving its part. | Decide calculator state separately from question revisit behavior; do not infer restoration from revisit access. |
-| Accommodations | The Fall 2020 CED (p. 202) documents accessible technology for blind or visually impaired students and says exam use requires an accommodation request. The live 2026-27 notice/page does not give detailed accommodation behavior. | Specify local accessibility features and any accommodation workflow. |
+| Accommodations | The Fall 2020 CED (printed p. 198, PDF p. 203) documents accessible technology for blind or visually impaired students and says exam use requires an accommodation request. The live 2026-27 notice/page does not give detailed accommodation behavior. | Specify local accessibility features and any accommodation workflow. |
 
 Any practice-form choices about exact per-unit counts, item-level skill
 assignment, scoring rubrics, or calculator interface behavior are assumptions
