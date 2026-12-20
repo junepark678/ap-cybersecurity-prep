@@ -16,13 +16,15 @@ from apcy.drill_bank import SHEETS
 from apcy.drills import collection
 from apcy.framework_constants import TOPICS_PER_UNIT
 from apcy.pdf.blocks import Document, Record, text
-from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_files
-from apcy.yamlio import read_guide_text
+from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_candidates, guide_files
+from apcy.yamlio import LoadError, read_guide_text
 
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 
 
-def inventory(root: Path) -> dict[str, tuple[Path, ...]]:
+def inventory(
+    root: Path, *, errors: list[LoadError | OSError] | None = None
+) -> dict[str, tuple[Path, ...]]:
     """Map each output stem to its source pages in print order, including skipped seeds."""
     books = {name: (Path(name + ".md"),) for name in ("plan", "checklist", "glossary")}
     for unit, count in enumerate(TOPICS_PER_UNIT, 1):
@@ -31,7 +33,15 @@ def inventory(root: Path) -> dict[str, tuple[Path, ...]]:
             topic = f"topic-{unit}.{number}"
             folder = Path(f"drills/unit-{unit}") / topic
             books[topic] = tuple(folder / sheet for sheet in SHEETS)
-    for source in guide_files(root / "reference", missing_ok=True):
+    try:
+        references = guide_candidates(root / "reference", missing_ok=True)
+    except (LoadError, OSError) as error:
+        if errors is None:
+            raise
+        errors.append(error)
+        references = []
+    # Preserve names of unreadable entries so their previous proofs are invalidated.
+    for source in references:
         # Only allow safe, distinct names into the output cleanup list. The inventory
         # comparison after cleanup rejects any source we cannot map to a booklet.
         if re.fullmatch(r"[a-z0-9-]+", source.stem) and source.stem not in books:

@@ -354,24 +354,31 @@ def guide_artifacts(path: Path) -> Iterator[Segment]:
             yield Segment(field, rendered, inline_code=tuple(spans))
 
 
-def guide_files(
-    path: Path, *, missing_ok: bool = False, errors: list[str] | None = None
-) -> list[Path]:
+def guide_candidates(path: Path, *, missing_ok: bool = False) -> list[Path]:
+    """List candidate names without requiring discovered entries to be readable."""
     try:
         root = guide_stat(path, allow_directory=True)
     except LoadError as error:
         if missing_ok and isinstance(error.__cause__, FileNotFoundError) and not path.is_symlink():
             return []
+        raise
+    if not stat.S_ISDIR(root.st_mode):
+        return [path]
+    return sorted(item for item in path.rglob("*.md") if item.name.lower() != "readme.md")
+
+
+def guide_files(
+    path: Path, *, missing_ok: bool = False, errors: list[str] | None = None
+) -> list[Path]:
+    try:
+        candidates = guide_candidates(path, missing_ok=missing_ok)
+    except (LoadError, OSError) as error:
         if errors is None:
             raise
         errors.append(str(error))
         return []
-    if not stat.S_ISDIR(root.st_mode):
-        return [path]
     files = []
-    for item in sorted(path.rglob("*.md")):
-        if item.name.lower() == "readme.md":
-            continue
+    for item in candidates:
         try:
             guide_stat(item)
         except LoadError as error:
@@ -389,8 +396,11 @@ def _link_errors(guide: Guide) -> list[str]:
         destination = raw.strip()
         if _EXTERNAL.match(destination):
             continue
-        target, _, fragment = destination.partition("#")
-        target = unquote(target)
+        encoded_target, _, fragment = destination.partition("#")
+        target = unquote(encoded_target)
+        if "\x00" in target:
+            errors.append(f"broken link or image: {encoded_target}")
+            continue
         fragment = unquote(fragment)
         local = guide.path.parent / target if target else guide.path
         if target.startswith("/"):

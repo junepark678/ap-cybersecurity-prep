@@ -354,7 +354,7 @@ def guide_stat(path: Path, *, allow_directory: bool = False) -> os.stat_result:
     try:
         result = os.stat(path)
         _check_guide_mode(path, result.st_mode, allow_directory)
-    except OSError as error:
+    except (OSError, RuntimeError, ValueError) as error:
         raise LoadError(path, f"cannot read file: {error}", kind=LoadErrorKind.OS) from error
     return result
 

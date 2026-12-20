@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 from collections import Counter
@@ -68,6 +69,41 @@ def test_missing_drill_invalidates_old_build_without_touching_other_files(tmp_pa
     before = sorted(output.rglob("*"))
     assert render(root, output, "a4", True) == 1
     assert sorted(output.rglob("*")) == before
+
+
+@pytest.mark.parametrize("failure", ["dangling", "directory", "loop"])
+def test_bad_reference_invalidates_previous_proofs(tmp_path, capsys, failure):
+    root = tmp_path / "study"
+    shutil.copytree(ROOT, root)
+    bad = root / "reference/permissions.md"
+    bad.unlink()
+    if failure == "directory":
+        bad.mkdir()
+    else:
+        bad.symlink_to("missing.md" if failure == "dangling" else bad.name)
+    output = tmp_path / "proofs"
+    output.mkdir()
+    previous = {
+        "pages.json": b'{"pages": []}',
+        "sources.json": b"{}",
+        "render-check.json": b'{"failures": 0, "checks": []}',
+        "plan.pdf": b"prior proof",
+        "permissions.pdf": b"prior reference proof",
+        "keep.txt": b"unrelated file",
+    }
+    for name, content in previous.items():
+        (output / name).write_bytes(content)
+
+    assert render(root, output, "a4", True) == 1
+    assert {path.name: path.read_bytes() for path in output.iterdir()} == previous
+    assert str(bad) in capsys.readouterr().err
+
+    assert render(root, output, "a4", False) == 1
+    assert str(bad) in capsys.readouterr().err
+    for name in ("pages.json", "sources.json", "plan.pdf", "permissions.pdf"):
+        assert not (output / name).exists()
+    assert json.loads((output / "render-check.json").read_text())["failures"] == 1
+    assert (output / "keep.txt").read_bytes() == previous["keep.txt"]
 
 
 def test_cross_document_fragments_and_pdf_annotations(tmp_path):

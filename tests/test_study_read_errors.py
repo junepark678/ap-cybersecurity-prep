@@ -11,6 +11,7 @@ import pytest
 from apcy.cli import main
 from apcy.study import validate_guide
 from apcy.study_glossary import render_glossary
+from apcy.yamlio import LoadError, LoadErrorKind, guide_stat
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -203,3 +204,36 @@ def test_markdown_named_directory_discovers_guides(tmp_path: Path, command: str)
         assert "guide questions=1" in result.stdout
     else:
         assert "study run-examples passed" in result.stdout
+
+
+def test_linked_lint_rejects_encoded_nul(tmp_path, monkeypatch, capsys):
+    source = tmp_path / "source.md"
+    source.write_text(
+        "---\nunit: 1\ntitle: Source\ntopics: []\n---\n[Here](n%00ul.md#test)\n",
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(tmp_path)
+    assert invoke_cli(monkeypatch, "study", "lint", str(source)) == 1
+    errors = capsys.readouterr().err
+    assert "broken link or image: n%00ul.md" in errors
+    assert "\x00" not in errors
+    assert "Traceback" not in errors
+
+
+def test_guide_stat_classifies_nul_path(tmp_path):
+    with pytest.raises(LoadError, match="embedded null") as error:
+        guide_stat(tmp_path / "n\x00ul.md")
+    assert error.value.kind == LoadErrorKind.OS
+
+
+def test_dupes_reports_failed_guide_only_once(tmp_path, monkeypatch, capsys):
+    path = tmp_path / "bad/unit-1.md"
+    path.parent.mkdir()
+    path.write_bytes(b"# Guide\n\xff")
+    monkeypatch.chdir(tmp_path)
+    assert invoke_cli(
+        monkeypatch, "dupes", "--cross-bank", "--guides", str(path.parent), "--guides", str(path)
+    ) == 1
+    errors = capsys.readouterr().err
+    assert errors.count(f"{path}:2: cannot decode UTF-8 at byte offset 8") == 1
+    assert "Traceback" not in errors

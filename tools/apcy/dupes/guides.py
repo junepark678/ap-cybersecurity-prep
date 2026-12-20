@@ -116,8 +116,8 @@ def load_guides(bank: Bank, roots: list[Path] | None, masks: RegistryMasks | Non
                     ) from error
                 if key in seen:
                     continue
-                _read(path, bank, masks)
                 seen.add(key)
+                _read(path, bank, masks)
             except LoadError as error:
                 bank.errors.append(f"{path}: cannot read guide: {error}")
     if bank.guide_count and not bank.exam_count:

@@ -20,7 +20,7 @@ from apcy.pdf.checks import FONTS, inspect
 from apcy.pdf.documents import documents
 from apcy.pdf.report import ERRORS, Report
 from apcy.pdf.student import PrivateMaterial
-from apcy.yamlio import load_json
+from apcy.yamlio import LoadError, load_json
 
 TEMPLATE = Path(__file__).with_name("booklet.latex").resolve()
 DOCUMENTS = (
@@ -200,16 +200,20 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
     proof = output if check else output / "failed"
     print(f"{'Checking' if check else 'Rendering'} {root} ({paper}) in {output}", flush=True)
     try:
-        sources = study.inventory(root) if is_study(root) else {}
+        discovery_errors: list[LoadError | OSError] = []
+        sources = study.inventory(root, errors=discovery_errors) if is_study(root) else {}
         outputs = ["sources.json" if sources else "key.csv"]
         outputs.extend(name + ext for name in sources or DOCUMENTS for ext in (".log", ".pdf"))
         if not check:
             _reset(output, proof, outputs)
         pages = []
-        try:
-            pages = _run(root, proof, paper, check, report, sources)
-        except ERRORS as error:
+        for error in discovery_errors:
             report.record("input", str(root), error)
+        if not report.failures:
+            try:
+                pages = _run(root, proof, paper, check, report, sources)
+            except ERRORS as error:
+                report.record("input", str(root), error)
         if not check:
             (output / "render-check.json").write_text(report.json(), encoding="utf-8")
             if not report.failures:
