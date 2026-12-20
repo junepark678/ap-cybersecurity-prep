@@ -162,8 +162,8 @@ function draft(input: RowInput, index: number, parse: (text: string) => ParseOut
   const parsed = outcome.row;
   if (parsed.kind === 'blank') return { ...base, kind: 'blank', parsed, staticFailure: null };
   // A function's parameter is not a reference to any row: it shadows a row of the same name.
-  const scope = parsed.kind === 'function' ? parsed.parameter : null;
-  const references = collectReferences(parsed.expression, scope);
+  const shadowed = parsed.kind === 'function' ? [parsed.parameter] : [];
+  const references = collectReferences(parsed.expression, shadowed);
   return {
     ...base, kind: parsed.kind, parsed, references, staticFailure: null,
     defines: parsed.kind === 'variable' || parsed.kind === 'function' ? parsed.name : null,
@@ -171,28 +171,35 @@ function draft(input: RowInput, index: number, parse: (text: string) => ParseOut
   };
 }
 
-function collectReferences(node: Node, parameter: string | null, into: Reference[] = []): Reference[] {
+/**
+ * `shadowed` lists the names that are not rows here: a function's parameter and, inside the expression of a
+ * derivative or an integral, `x` as well. The enclosing names stay visible there, only `x` is added.
+ */
+function collectReferences(node: Node, shadowed: readonly string[], into: Reference[] = []): Reference[] {
   switch (node.type) {
     case 'number': break;
     case 'name':
-      if (node.name !== parameter && !CONSTANTS.has(node.name)) {
+      if (!shadowed.includes(node.name) && !CONSTANTS.has(node.name)) {
         into.push({ name: node.name, span: node.span, isCall: false, argumentCount: 0, callSpan: node.span, shadowed: false });
       }
       break;
     case 'unary':
     case 'factorial':
-      collectReferences(node.operand, parameter, into);
+      collectReferences(node.operand, shadowed, into);
       break;
     case 'binary':
-      collectReferences(node.left, parameter, into);
-      collectReferences(node.right, parameter, into);
+      collectReferences(node.left, shadowed, into);
+      collectReferences(node.right, shadowed, into);
       break;
     case 'call':
       into.push({
         name: node.name, span: node.nameSpan, isCall: true, argumentCount: node.args.length, callSpan: node.span,
-        shadowed: node.name === parameter
+        shadowed: shadowed.includes(node.name)
       });
-      for (const arg of node.args) collectReferences(arg, parameter, into);
+      for (let index = 0; index < node.args.length; index += 1) {
+        const calculusExpression = index === 0 && (node.name === 'derivative' || node.name === 'integral');
+        collectReferences(node.args[index]!, calculusExpression ? [...shadowed, 'x'] : shadowed, into);
+      }
       break;
   }
   return into;
