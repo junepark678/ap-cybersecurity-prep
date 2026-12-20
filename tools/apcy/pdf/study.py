@@ -17,7 +17,7 @@ from apcy.drills import collection
 from apcy.framework_constants import TOPICS_PER_UNIT
 from apcy.pdf.blocks import Document, Record, text
 from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_files
-from apcy.yamlio import read_utf8_text
+from apcy.yamlio import read_guide_text
 
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 
@@ -31,7 +31,7 @@ def inventory(root: Path) -> dict[str, tuple[Path, ...]]:
             topic = f"topic-{unit}.{number}"
             folder = Path(f"drills/unit-{unit}") / topic
             books[topic] = tuple(folder / sheet for sheet in SHEETS)
-    for source in guide_files(root / "reference"):
+    for source in guide_files(root / "reference", missing_ok=True):
         # Only allow safe, distinct names into the output cleanup list. The inventory
         # comparison after cleanup rejects any source we cannot map to a booklet.
         if re.fullmatch(r"[a-z0-9-]+", source.stem) and source.stem not in books:
@@ -258,7 +258,7 @@ def documents(root: Path, books: dict[str, tuple[Path, ...]]) -> dict[str, Study
     for name, paths in books.items():
         doc = StudyDocument(name, paths, names)
         for path in paths:
-            doc.append(path, read_utf8_text(root / path))
+            doc.append(path, read_guide_text(root / path))
         result[name] = doc
     files = {path.relative_to(root) for path in guide_files(root)}
     if files != names.keys():

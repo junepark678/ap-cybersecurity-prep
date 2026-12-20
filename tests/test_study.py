@@ -788,5 +788,7 @@ def test_reference_checks_do_not_replace_guide_coverage(tmp_path, monkeypatch):
     )
     assert main(["lint"]) == 1
     assert main(["run-examples"]) == 1
+    # An explicit study root must exist. An empty guide bank still ignores references.
+    (tmp_path / "study/guides").mkdir()
     assert main(["lint", "study/guides"]) == 0
     assert main(["run-examples", "study/guides"]) == 0

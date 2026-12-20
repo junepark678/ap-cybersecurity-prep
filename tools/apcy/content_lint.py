@@ -407,7 +407,7 @@ def scenario_content(
     else:
         directories = [study_only]
     for guides in directories:
-        for path in guide_files(guides):
+        for path in guide_files(guides, missing_ok=study_only is None, errors=errors):
             try:
                 segments = list(guide_artifacts(path))
             except (LoadError, OSError, UnicodeError, yaml.YAMLError, ValueError) as exc:

@@ -11,8 +11,11 @@ Differences from plain ``yaml.safe_load``:
 
 from __future__ import annotations
 
+import errno
 import json
+import os
 import re
+import stat
 from enum import StrEnum
 from pathlib import Path
 from typing import Any
@@ -335,6 +338,39 @@ def load_any(path: Path) -> Any:
     if path.suffix == ".json":
         return load_json(path)
     return load_yaml(path)
+
+
+def _check_guide_mode(path: Path, mode: int, allow_directory: bool) -> None:
+    if stat.S_ISDIR(mode):
+        if allow_directory:
+            return
+        raise IsADirectoryError(errno.EISDIR, os.strerror(errno.EISDIR), path)
+    if not stat.S_ISREG(mode):
+        raise OSError(errno.EINVAL, "not a regular file", path)
+
+
+def guide_stat(path: Path, *, allow_directory: bool = False) -> os.stat_result:
+    """Follow symlinks and classify a guide path before reading or resolving it."""
+    try:
+        result = os.stat(path)
+        _check_guide_mode(path, result.st_mode, allow_directory)
+    except OSError as error:
+        raise LoadError(path, f"cannot read file: {error}", kind=LoadErrorKind.OS) from error
+    return result
+
+
+def read_guide_text(path: Path) -> str:
+    guide_stat(path)
+    try:
+        # If the path changes after stat, opening a replacement FIFO must still not block.
+        with open(
+            path, "rb", opener=lambda name, flags: os.open(name, flags | os.O_NONBLOCK)
+        ) as file:
+            _check_guide_mode(path, os.fstat(file.fileno()).st_mode, allow_directory=False)
+            raw = file.read()
+    except OSError as error:
+        raise LoadError(path, f"cannot read file: {error}", kind=LoadErrorKind.OS) from error
+    return decode_utf8_bytes(raw, path)
 
 
 def read_utf8_text(path: Path) -> str:

@@ -2,6 +2,8 @@
 
 import errno
 import os
+import signal
+import subprocess
 import sys
 from pathlib import Path
 
@@ -10,8 +12,24 @@ from apcy.cli import main
 from apcy.study import validate_guide
 from apcy.study_glossary import render_glossary
 
+ROOT = Path(__file__).resolve().parents[1]
 
-@pytest.fixture(params=["missing", "directory", "permission", "dangling"])
+
+@pytest.fixture(autouse=True)
+def prevent_blocking_reads():
+    def timeout(_signum, _frame):
+        pytest.fail("guide read blocked")
+
+    previous = signal.signal(signal.SIGALRM, timeout)
+    signal.alarm(20)
+    try:
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+@pytest.fixture(params=["missing", "directory", "permission", "dangling", "loop", "fifo"])
 def unreadable_guide(tmp_path: Path, request: pytest.FixtureRequest) -> tuple[Path, str, str]:
     path = tmp_path / "study/guides/unit-1.md"
     path.parent.mkdir(parents=True)
@@ -29,6 +47,12 @@ def unreadable_guide(tmp_path: Path, request: pytest.FixtureRequest) -> tuple[Pa
         request.addfinalizer(lambda: path.chmod(0o644))
     elif case == "dangling":
         path.symlink_to("absent.md")
+    elif case == "loop":
+        path.symlink_to(path.name)
+        code = errno.ELOOP
+    elif case == "fifo":
+        os.mkfifo(path)
+        return path, "not a regular file", case
     return path, os.strerror(code), case
 
 
@@ -126,3 +150,56 @@ def test_pdf_study_reports_guide_os_error(
     captured = capsys.readouterr()
     assert str(path) in captured.out + captured.err
     assert diagnostic in captured.out + captured.err
+
+
+@pytest.mark.parametrize("case", ["loop", "fifo"])
+@pytest.mark.parametrize("command", ["run-examples", "lint", "dupes"])
+def test_explicit_special_guide_reports_os_error(tmp_path: Path, case: str, command: str) -> None:
+    path = tmp_path / "unit-1.md"
+    if case == "loop":
+        path.symlink_to(path.name)
+        diagnostic = os.strerror(errno.ELOOP)
+    else:
+        os.mkfifo(path)
+        diagnostic = "not a regular file"
+
+    args = ["dupes", "--cross-bank", "--guides"] if command == "dupes" else ["study", command]
+    result = subprocess.run(
+        [sys.executable, "-m", "apcy.cli", *args, str(path)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+    assert result.returncode == 1
+    assert str(path) in result.stderr
+    assert diagnostic in result.stderr
+    assert "Traceback" not in result.stderr
+
+
+@pytest.mark.parametrize("command", ["run-examples", "dupes"])
+def test_markdown_named_directory_discovers_guides(tmp_path: Path, command: str) -> None:
+    directory = tmp_path / "unit-draft.md"
+    directory.mkdir()
+    (directory / "unit-1.md").write_text(
+        "**Check yourself**\n\n1. Which log records an error?\n", encoding="utf-8"
+    )
+    if command == "dupes":
+        args = ["dupes", "--cross-bank", str(ROOT / "exams/fixtures/fx-mini"), "--guides"]
+    else:
+        args = ["study", "run-examples"]
+    result = subprocess.run(
+        [sys.executable, "-m", "apcy.cli", *args, str(directory)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert not result.stderr
+    if command == "dupes":
+        assert "guide questions=1" in result.stdout
+    else:
+        assert "study run-examples passed" in result.stdout

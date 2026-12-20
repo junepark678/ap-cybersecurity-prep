@@ -12,6 +12,7 @@ import difflib
 import getpass
 import re
 import shlex
+import stat
 import subprocess
 import sys
 import tempfile
@@ -29,9 +30,10 @@ from apcy.example_grammar import validate_argv
 from apcy.yamlio import (
     LoadError,
     LoadErrorKind,
+    guide_stat,
     load_safe_yaml,
     load_safe_yaml_text,
-    read_utf8_text,
+    read_guide_text,
 )
 
 STUDY_PATHS = (Path("study/guides"), Path("study/reference"))
@@ -176,7 +178,7 @@ def _is_closed(fence: Token, lines: list[str]) -> bool:
 
 def parse_guide(path: Path) -> Guide:
     try:
-        text = read_utf8_text(path)
+        text = read_guide_text(path)
     except LoadError as exc:
         label = (
             "invalid UTF-8" if exc.kind == LoadErrorKind.DECODE else "cannot read guide"
@@ -315,7 +317,7 @@ def _guide_children(inline: Token) -> Iterator[Token]:
 
 def guide_artifacts(path: Path) -> Iterator[Segment]:
     """Keep code spans in their sentence so file verbs still apply across Markdown runs."""
-    text = read_utf8_text(path)
+    text = read_guide_text(path)
     front = _FRONT.match(text)
     offset = 0
     if front:
@@ -352,10 +354,33 @@ def guide_artifacts(path: Path) -> Iterator[Segment]:
             yield Segment(field, rendered, inline_code=tuple(spans))
 
 
-def guide_files(path: Path) -> list[Path]:
-    if path.suffix.lower() == ".md" or path.is_file():
+def guide_files(
+    path: Path, *, missing_ok: bool = False, errors: list[str] | None = None
+) -> list[Path]:
+    try:
+        root = guide_stat(path, allow_directory=True)
+    except LoadError as error:
+        if missing_ok and isinstance(error.__cause__, FileNotFoundError) and not path.is_symlink():
+            return []
+        if errors is None:
+            raise
+        errors.append(str(error))
+        return []
+    if not stat.S_ISDIR(root.st_mode):
         return [path]
-    return sorted(item for item in path.rglob("*.md") if item.name.lower() != "readme.md")
+    files = []
+    for item in sorted(path.rglob("*.md")):
+        if item.name.lower() == "readme.md":
+            continue
+        try:
+            guide_stat(item)
+        except LoadError as error:
+            if errors is None:
+                raise
+            errors.append(str(error))
+        else:
+            files.append(item)
+    return files
 
 
 def _link_errors(guide: Guide) -> list[str]:
@@ -445,9 +470,9 @@ def _parse_block(content: str, directory: Path) -> list[list[str]]:
     return commands
 
 
-def run_examples(path: Path) -> list[str]:
+def run_examples(path: Path, *, missing_ok: bool = False) -> list[str]:
     errors: list[str] = []
-    for guide_path in guide_files(path):
+    for guide_path in guide_files(path, missing_ok=missing_ok, errors=errors):
         guide = parse_guide(guide_path)
         issue = guide.front_matter_error
         if issue and issue.kind != "front-matter":
@@ -510,7 +535,9 @@ def normalize_output(output: str) -> str:
     return output
 
 
-def coverage(path: Path, root: Path, require_full: bool) -> tuple[str, list[str]]:
+def coverage(
+    path: Path, root: Path, require_full: bool, *, missing_ok: bool = False
+) -> tuple[str, list[str]]:
     try:
         known_los, known_eks = framework_ids(root)
     except FrameworkError as exc:
@@ -518,7 +545,7 @@ def coverage(path: Path, root: Path, require_full: bool) -> tuple[str, list[str]
     mapped: dict[str, list[str]] = {key: [] for key in known_los | known_eks}
     units: dict[str, list[str]] = {}
     problems: list[str] = []
-    for guide_path in guide_files(path):
+    for guide_path in guide_files(path, missing_ok=missing_ok, errors=problems):
         guide = parse_guide(guide_path)
         if guide.front_matter_error:
             problems.append(f"{guide_path}: {guide.front_matter_error.message}")
@@ -555,7 +582,7 @@ def main(argv: list[str] | None = None) -> int:
     lint = sub.add_parser("lint")
     lint.add_argument("path", nargs="?")
     cov = sub.add_parser("coverage")
-    cov.add_argument("path", nargs="?", default="study/guides")
+    cov.add_argument("path", nargs="?")
     cov.add_argument("--require-full", action="store_true")
     cov.add_argument("--root", default=".")
     run = sub.add_parser("run-examples")
@@ -587,17 +614,22 @@ def main(argv: list[str] | None = None) -> int:
             los, eks = set(), set()
             errors.append(str(exc))
         for path in paths:
-            for guide in guide_files(path):
+            for guide in guide_files(path, missing_ok=args.path is None, errors=errors):
                 errors.extend(validate_guide(guide, los, eks))
     elif args.action == "coverage":
-        report, errors = coverage(Path(args.path), Path(args.root), args.require_full)
+        report, errors = coverage(
+            Path(args.path or STUDY_PATHS[0]),
+            Path(args.root),
+            args.require_full,
+            missing_ok=args.path is None,
+        )
         output = Path(args.root) / "build/coverage.md"
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(report, encoding="utf-8")
         print(f"Wrote {output}")
     else:
         for path in paths:
-            errors.extend(run_examples(path))
+            errors.extend(run_examples(path, missing_ok=args.path is None))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
