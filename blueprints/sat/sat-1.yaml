@@ -1,0 +1,229 @@
+schema_version: 1
+blueprint_version: 1
+program: sat
+edition: "1"
+form: sat-1
+spec:
+  - {file: specs/sat/blueprint.md, blob: "8bbf0180858a9112ac172eeababe0157325a6b39"}
+  - {file: specs/sat/calculator.md, blob: "ae48b8033529e726ac40fcf68cf86910a5f50346"}
+  - {file: specs/sat/responses-and-scoring.md, blob: "f54e18f244f3e90d8e71aab41740cc71630d77db"}
+plan:
+  - {type: module, module: r1}
+  - {type: route, source: r1, lower: r2-lower, upper: r2-upper, rule: {kind: min-correct, v: 1}, scorable: 25}
+  - {type: break, minutes: 10, skippable: true}
+  - {type: module, module: m1}
+  - {type: route, source: m1, lower: m2-lower, upper: m2-upper, rule: {kind: min-correct, v: 1}, scorable: 20}
+modules:
+  - id: r1
+    section: rw
+    stage: 1
+    branch: null
+    minutes: 32
+    review: module
+    includes: []
+    tools: {calculator: {mode: "off", onEnter: keep}, reference: false}
+    mix: [9, 10, 8]
+    slots:
+      - {id: sat-1-r1-q01, number: 1, domain: RW-C, skill: RW-C-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 45}
+      - {id: sat-1-r1-q02, number: 2, domain: RW-C, skill: RW-C-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 55}
+      - {id: sat-1-r1-q03, number: 3, domain: RW-C, skill: RW-C-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 55}
+      - {id: sat-1-r1-q04, number: 4, domain: RW-C, skill: RW-C-01, difficulty: medium, pretest: true, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 55}
+      - {id: sat-1-r1-q05, number: 5, domain: RW-C, skill: RW-C-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 65}
+      - {id: sat-1-r1-q06, number: 6, domain: RW-C, skill: RW-C-02, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 60}
+      - {id: sat-1-r1-q07, number: 7, domain: RW-C, skill: RW-C-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 70}
+      - {id: sat-1-r1-q08, number: 8, domain: RW-C, skill: RW-C-03, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: paired-text, graphic: none}, subject_area: humanities, seconds: 95}
+      - {id: sat-1-r1-q09, number: 9, domain: RW-I, skill: RW-I-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 60}
+      - {id: sat-1-r1-q10, number: 10, domain: RW-I, skill: RW-I-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 80}
+      - {id: sat-1-r1-q11, number: 11, domain: RW-I, skill: RW-I-03, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 70}
+      - {id: sat-1-r1-q12, number: 12, domain: RW-I, skill: RW-I-03, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: table}, subject_area: science, seconds: 90}
+      - {id: sat-1-r1-q13, number: 13, domain: RW-I, skill: RW-I-03, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: bar-graph}, subject_area: science, seconds: 100}
+      - {id: sat-1-r1-q14, number: 14, domain: RW-I, skill: RW-I-02, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 70}
+      - {id: sat-1-r1-q15, number: 15, domain: RW-I, skill: RW-I-02, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 90}
+      - {id: sat-1-r1-q16, number: 16, domain: RW-S, skill: RW-S-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 35}
+      - {id: sat-1-r1-q17, number: 17, domain: RW-S, skill: RW-S-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 45}
+      - {id: sat-1-r1-q18, number: 18, domain: RW-S, skill: RW-S-01, difficulty: hard, pretest: true, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 55}
+      - {id: sat-1-r1-q19, number: 19, domain: RW-S, skill: RW-S-02, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 35}
+      - {id: sat-1-r1-q20, number: 20, domain: RW-S, skill: RW-S-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 45}
+      - {id: sat-1-r1-q21, number: 21, domain: RW-S, skill: RW-S-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 45}
+      - {id: sat-1-r1-q22, number: 22, domain: RW-S, skill: RW-S-02, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 55}
+      - {id: sat-1-r1-q23, number: 23, domain: RW-E, skill: RW-E-02, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 40}
+      - {id: sat-1-r1-q24, number: 24, domain: RW-E, skill: RW-E-02, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 60}
+      - {id: sat-1-r1-q25, number: 25, domain: RW-E, skill: RW-E-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: notes, graphic: none}, subject_area: humanities, seconds: 65}
+      - {id: sat-1-r1-q26, number: 26, domain: RW-E, skill: RW-E-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: notes, graphic: none}, subject_area: science, seconds: 75}
+      - {id: sat-1-r1-q27, number: 27, domain: RW-E, skill: RW-E-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: notes, graphic: none}, subject_area: history-social-studies, seconds: 85}
+  - id: r2-lower
+    section: rw
+    stage: 2
+    branch: lower
+    minutes: 32
+    review: module
+    includes: []
+    tools: {calculator: {mode: "off", onEnter: keep}, reference: false}
+    mix: [14, 10, 3]
+    slots:
+      - {id: sat-1-r2-lower-q01, number: 1, domain: RW-C, skill: RW-C-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 45}
+      - {id: sat-1-r2-lower-q02, number: 2, domain: RW-C, skill: RW-C-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 45}
+      - {id: sat-1-r2-lower-q03, number: 3, domain: RW-C, skill: RW-C-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 55}
+      - {id: sat-1-r2-lower-q04, number: 4, domain: RW-C, skill: RW-C-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 65}
+      - {id: sat-1-r2-lower-q05, number: 5, domain: RW-C, skill: RW-C-02, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 60}
+      - {id: sat-1-r2-lower-q06, number: 6, domain: RW-C, skill: RW-C-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 70}
+      - {id: sat-1-r2-lower-q07, number: 7, domain: RW-C, skill: RW-C-03, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: paired-text, graphic: none}, subject_area: humanities, seconds: 85}
+      - {id: sat-1-r2-lower-q08, number: 8, domain: RW-I, skill: RW-I-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 60}
+      - {id: sat-1-r2-lower-q09, number: 9, domain: RW-I, skill: RW-I-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 70}
+      - {id: sat-1-r2-lower-q10, number: 10, domain: RW-I, skill: RW-I-03, difficulty: easy, pretest: true, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 70}
+      - {id: sat-1-r2-lower-q11, number: 11, domain: RW-I, skill: RW-I-03, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: line-graph}, subject_area: science, seconds: 80}
+      - {id: sat-1-r2-lower-q12, number: 12, domain: RW-I, skill: RW-I-03, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: table}, subject_area: science, seconds: 90}
+      - {id: sat-1-r2-lower-q13, number: 13, domain: RW-I, skill: RW-I-02, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 70}
+      - {id: sat-1-r2-lower-q14, number: 14, domain: RW-I, skill: RW-I-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 80}
+      - {id: sat-1-r2-lower-q15, number: 15, domain: RW-S, skill: RW-S-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 35}
+      - {id: sat-1-r2-lower-q16, number: 16, domain: RW-S, skill: RW-S-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 35}
+      - {id: sat-1-r2-lower-q17, number: 17, domain: RW-S, skill: RW-S-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 45}
+      - {id: sat-1-r2-lower-q18, number: 18, domain: RW-S, skill: RW-S-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 55}
+      - {id: sat-1-r2-lower-q19, number: 19, domain: RW-S, skill: RW-S-02, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 35}
+      - {id: sat-1-r2-lower-q20, number: 20, domain: RW-S, skill: RW-S-02, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 35}
+      - {id: sat-1-r2-lower-q21, number: 21, domain: RW-S, skill: RW-S-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 45}
+      - {id: sat-1-r2-lower-q22, number: 22, domain: RW-E, skill: RW-E-02, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 40}
+      - {id: sat-1-r2-lower-q23, number: 23, domain: RW-E, skill: RW-E-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 50}
+      - {id: sat-1-r2-lower-q24, number: 24, domain: RW-E, skill: RW-E-02, difficulty: medium, pretest: true, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 50}
+      - {id: sat-1-r2-lower-q25, number: 25, domain: RW-E, skill: RW-E-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: notes, graphic: none}, subject_area: science, seconds: 65}
+      - {id: sat-1-r2-lower-q26, number: 26, domain: RW-E, skill: RW-E-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: notes, graphic: none}, subject_area: history-social-studies, seconds: 75}
+      - {id: sat-1-r2-lower-q27, number: 27, domain: RW-E, skill: RW-E-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: notes, graphic: none}, subject_area: humanities, seconds: 85}
+  - id: r2-upper
+    section: rw
+    stage: 2
+    branch: upper
+    minutes: 32
+    review: module
+    includes: []
+    tools: {calculator: {mode: "off", onEnter: keep}, reference: false}
+    mix: [3, 10, 14]
+    slots:
+      - {id: sat-1-r2-upper-q01, number: 1, domain: RW-C, skill: RW-C-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 45}
+      - {id: sat-1-r2-upper-q02, number: 2, domain: RW-C, skill: RW-C-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 55}
+      - {id: sat-1-r2-upper-q03, number: 3, domain: RW-C, skill: RW-C-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 65}
+      - {id: sat-1-r2-upper-q04, number: 4, domain: RW-C, skill: RW-C-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 65}
+      - {id: sat-1-r2-upper-q05, number: 5, domain: RW-C, skill: RW-C-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 70}
+      - {id: sat-1-r2-upper-q06, number: 6, domain: RW-C, skill: RW-C-02, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 80}
+      - {id: sat-1-r2-upper-q07, number: 7, domain: RW-C, skill: RW-C-03, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: paired-text, graphic: none}, subject_area: humanities, seconds: 95}
+      - {id: sat-1-r2-upper-q08, number: 8, domain: RW-I, skill: RW-I-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 70}
+      - {id: sat-1-r2-upper-q09, number: 9, domain: RW-I, skill: RW-I-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 80}
+      - {id: sat-1-r2-upper-q10, number: 10, domain: RW-I, skill: RW-I-03, difficulty: easy, pretest: true, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 70}
+      - {id: sat-1-r2-upper-q11, number: 11, domain: RW-I, skill: RW-I-03, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: line-graph}, subject_area: science, seconds: 90}
+      - {id: sat-1-r2-upper-q12, number: 12, domain: RW-I, skill: RW-I-03, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: table}, subject_area: science, seconds: 100}
+      - {id: sat-1-r2-upper-q13, number: 13, domain: RW-I, skill: RW-I-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: literature, seconds: 80}
+      - {id: sat-1-r2-upper-q14, number: 14, domain: RW-I, skill: RW-I-02, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 90}
+      - {id: sat-1-r2-upper-q15, number: 15, domain: RW-S, skill: RW-S-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 35}
+      - {id: sat-1-r2-upper-q16, number: 16, domain: RW-S, skill: RW-S-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 45}
+      - {id: sat-1-r2-upper-q17, number: 17, domain: RW-S, skill: RW-S-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 55}
+      - {id: sat-1-r2-upper-q18, number: 18, domain: RW-S, skill: RW-S-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 55}
+      - {id: sat-1-r2-upper-q19, number: 19, domain: RW-S, skill: RW-S-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 45}
+      - {id: sat-1-r2-upper-q20, number: 20, domain: RW-S, skill: RW-S-02, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 55}
+      - {id: sat-1-r2-upper-q21, number: 21, domain: RW-S, skill: RW-S-02, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 55}
+      - {id: sat-1-r2-upper-q22, number: 22, domain: RW-E, skill: RW-E-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: science, seconds: 50}
+      - {id: sat-1-r2-upper-q23, number: 23, domain: RW-E, skill: RW-E-02, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: history-social-studies, seconds: 60}
+      - {id: sat-1-r2-upper-q24, number: 24, domain: RW-E, skill: RW-E-02, difficulty: hard, pretest: true, format: choice-4, stimulus: {kind: text, graphic: none}, subject_area: humanities, seconds: 60}
+      - {id: sat-1-r2-upper-q25, number: 25, domain: RW-E, skill: RW-E-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: notes, graphic: none}, subject_area: science, seconds: 75}
+      - {id: sat-1-r2-upper-q26, number: 26, domain: RW-E, skill: RW-E-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: notes, graphic: none}, subject_area: history-social-studies, seconds: 85}
+      - {id: sat-1-r2-upper-q27, number: 27, domain: RW-E, skill: RW-E-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: notes, graphic: none}, subject_area: humanities, seconds: 85}
+  - id: m1
+    section: math
+    stage: 1
+    branch: null
+    minutes: 35
+    review: module
+    includes: []
+    tools: {calculator: {mode: switchable, onEnter: clear}, reference: true}
+    mix: [7, 8, 7]
+    slots:
+      - {id: sat-1-m1-q01, number: 1, domain: M-A, skill: M-A-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 55}
+      - {id: sat-1-m1-q02, number: 2, domain: M-AM, skill: M-AM-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: none, graphic: coordinate-graph}, calculator_use: none, seconds: 55}
+      - {id: sat-1-m1-q03, number: 3, domain: M-PDA, skill: M-PDA-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: context, graphic: none}, calculator_use: arithmetic, seconds: 55}
+      - {id: sat-1-m1-q04, number: 4, domain: M-GT, skill: M-GT-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: none, graphic: figure}, calculator_use: arithmetic, seconds: 55}
+      - {id: sat-1-m1-q05, number: 5, domain: M-A, skill: M-A-02, difficulty: easy, pretest: false, format: spr, stimulus: {kind: context, graphic: coordinate-graph}, calculator_use: none, seconds: 60}
+      - {id: sat-1-m1-q06, number: 6, domain: M-AM, skill: M-AM-02, difficulty: easy, pretest: false, format: spr, stimulus: {kind: context, graphic: none}, calculator_use: none, seconds: 60}
+      - {id: sat-1-m1-q07, number: 7, domain: M-A, skill: M-A-03, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 55}
+      - {id: sat-1-m1-q08, number: 8, domain: M-AM, skill: M-AM-03, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: graph, seconds: 90}
+      - {id: sat-1-m1-q09, number: 9, domain: M-PDA, skill: M-PDA-02, difficulty: medium, pretest: false, format: spr, stimulus: {kind: context, graphic: none}, calculator_use: arithmetic, seconds: 95}
+      - {id: sat-1-m1-q10, number: 10, domain: M-A, skill: M-A-04, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: context, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m1-q11, number: 11, domain: M-AM, skill: M-AM-04, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m1-q12, number: 12, domain: M-GT, skill: M-GT-02, difficulty: medium, pretest: false, format: spr, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 95}
+      - {id: sat-1-m1-q13, number: 13, domain: M-A, skill: M-A-05, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m1-q14, number: 14, domain: M-PDA, skill: M-PDA-03, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: context, graphic: data-display}, calculator_use: arithmetic, seconds: 90}
+      - {id: sat-1-m1-q15, number: 15, domain: M-AM, skill: M-AM-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m1-q16, number: 16, domain: M-A, skill: M-A-02, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m1-q17, number: 17, domain: M-AM, skill: M-AM-02, difficulty: hard, pretest: false, format: spr, stimulus: {kind: none, graphic: none}, calculator_use: graph, seconds: 110}
+      - {id: sat-1-m1-q18, number: 18, domain: M-A, skill: M-A-03, difficulty: hard, pretest: true, format: spr, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 110}
+      - {id: sat-1-m1-q19, number: 19, domain: M-GT, skill: M-GT-03, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: figure}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m1-q20, number: 20, domain: M-PDA, skill: M-PDA-04, difficulty: hard, pretest: true, format: choice-4, stimulus: {kind: context, graphic: data-display}, calculator_use: fit, seconds: 105}
+      - {id: sat-1-m1-q21, number: 21, domain: M-AM, skill: M-AM-04, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m1-q22, number: 22, domain: M-A, skill: M-A-04, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+  - id: m2-lower
+    section: math
+    stage: 2
+    branch: lower
+    minutes: 35
+    review: module
+    includes: []
+    tools: {calculator: {mode: switchable, onEnter: clear}, reference: true}
+    mix: [10, 9, 3]
+    slots:
+      - {id: sat-1-m2-lower-q01, number: 1, domain: M-AM, skill: M-AM-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: none, graphic: coordinate-graph}, calculator_use: none, seconds: 55}
+      - {id: sat-1-m2-lower-q02, number: 2, domain: M-A, skill: M-A-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 55}
+      - {id: sat-1-m2-lower-q03, number: 3, domain: M-GT, skill: M-GT-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: context, graphic: figure}, calculator_use: arithmetic, seconds: 55}
+      - {id: sat-1-m2-lower-q04, number: 4, domain: M-PDA, skill: M-PDA-05, difficulty: easy, pretest: false, format: spr, stimulus: {kind: context, graphic: data-display}, calculator_use: none, seconds: 60}
+      - {id: sat-1-m2-lower-q05, number: 5, domain: M-AM, skill: M-AM-02, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: context, graphic: none}, calculator_use: none, seconds: 55}
+      - {id: sat-1-m2-lower-q06, number: 6, domain: M-A, skill: M-A-02, difficulty: easy, pretest: false, format: spr, stimulus: {kind: context, graphic: coordinate-graph}, calculator_use: none, seconds: 60}
+      - {id: sat-1-m2-lower-q07, number: 7, domain: M-AM, skill: M-AM-03, difficulty: easy, pretest: false, format: spr, stimulus: {kind: none, graphic: none}, calculator_use: graph, seconds: 60}
+      - {id: sat-1-m2-lower-q08, number: 8, domain: M-A, skill: M-A-03, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 55}
+      - {id: sat-1-m2-lower-q09, number: 9, domain: M-GT, skill: M-GT-02, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 55}
+      - {id: sat-1-m2-lower-q10, number: 10, domain: M-AM, skill: M-AM-04, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 55}
+      - {id: sat-1-m2-lower-q11, number: 11, domain: M-A, skill: M-A-04, difficulty: medium, pretest: false, format: spr, stimulus: {kind: context, graphic: none}, calculator_use: none, seconds: 95}
+      - {id: sat-1-m2-lower-q12, number: 12, domain: M-PDA, skill: M-PDA-06, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: context, graphic: none}, calculator_use: arithmetic, seconds: 90}
+      - {id: sat-1-m2-lower-q13, number: 13, domain: M-AM, skill: M-AM-01, difficulty: medium, pretest: true, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m2-lower-q14, number: 14, domain: M-GT, skill: M-GT-03, difficulty: medium, pretest: true, format: choice-4, stimulus: {kind: none, graphic: figure}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m2-lower-q15, number: 15, domain: M-A, skill: M-A-05, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m2-lower-q16, number: 16, domain: M-AM, skill: M-AM-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: graph, seconds: 90}
+      - {id: sat-1-m2-lower-q17, number: 17, domain: M-A, skill: M-A-01, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m2-lower-q18, number: 18, domain: M-AM, skill: M-AM-04, difficulty: medium, pretest: false, format: spr, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 95}
+      - {id: sat-1-m2-lower-q19, number: 19, domain: M-PDA, skill: M-PDA-07, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: context, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m2-lower-q20, number: 20, domain: M-GT, skill: M-GT-04, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m2-lower-q21, number: 21, domain: M-A, skill: M-A-05, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m2-lower-q22, number: 22, domain: M-AM, skill: M-AM-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+  - id: m2-upper
+    section: math
+    stage: 2
+    branch: upper
+    minutes: 35
+    review: module
+    includes: []
+    tools: {calculator: {mode: switchable, onEnter: clear}, reference: true}
+    mix: [3, 9, 10]
+    slots:
+      - {id: sat-1-m2-upper-q01, number: 1, domain: M-AM, skill: M-AM-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: none, graphic: coordinate-graph}, calculator_use: none, seconds: 55}
+      - {id: sat-1-m2-upper-q02, number: 2, domain: M-A, skill: M-A-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 55}
+      - {id: sat-1-m2-upper-q03, number: 3, domain: M-GT, skill: M-GT-01, difficulty: easy, pretest: false, format: choice-4, stimulus: {kind: context, graphic: figure}, calculator_use: arithmetic, seconds: 55}
+      - {id: sat-1-m2-upper-q04, number: 4, domain: M-PDA, skill: M-PDA-05, difficulty: medium, pretest: false, format: spr, stimulus: {kind: context, graphic: data-display}, calculator_use: none, seconds: 95}
+      - {id: sat-1-m2-upper-q05, number: 5, domain: M-AM, skill: M-AM-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: context, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m2-upper-q06, number: 6, domain: M-A, skill: M-A-02, difficulty: medium, pretest: false, format: spr, stimulus: {kind: context, graphic: coordinate-graph}, calculator_use: none, seconds: 95}
+      - {id: sat-1-m2-upper-q07, number: 7, domain: M-AM, skill: M-AM-03, difficulty: medium, pretest: false, format: spr, stimulus: {kind: none, graphic: none}, calculator_use: graph, seconds: 95}
+      - {id: sat-1-m2-upper-q08, number: 8, domain: M-A, skill: M-A-03, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m2-upper-q09, number: 9, domain: M-GT, skill: M-GT-02, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m2-upper-q10, number: 10, domain: M-AM, skill: M-AM-04, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 90}
+      - {id: sat-1-m2-upper-q11, number: 11, domain: M-A, skill: M-A-04, difficulty: medium, pretest: false, format: spr, stimulus: {kind: context, graphic: none}, calculator_use: none, seconds: 95}
+      - {id: sat-1-m2-upper-q12, number: 12, domain: M-PDA, skill: M-PDA-06, difficulty: medium, pretest: false, format: choice-4, stimulus: {kind: context, graphic: none}, calculator_use: arithmetic, seconds: 90}
+      - {id: sat-1-m2-upper-q13, number: 13, domain: M-AM, skill: M-AM-01, difficulty: hard, pretest: true, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m2-upper-q14, number: 14, domain: M-GT, skill: M-GT-03, difficulty: hard, pretest: true, format: choice-4, stimulus: {kind: none, graphic: figure}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m2-upper-q15, number: 15, domain: M-A, skill: M-A-05, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m2-upper-q16, number: 16, domain: M-AM, skill: M-AM-02, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: graph, seconds: 105}
+      - {id: sat-1-m2-upper-q17, number: 17, domain: M-A, skill: M-A-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m2-upper-q18, number: 18, domain: M-AM, skill: M-AM-04, difficulty: hard, pretest: false, format: spr, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 110}
+      - {id: sat-1-m2-upper-q19, number: 19, domain: M-PDA, skill: M-PDA-07, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: context, graphic: none}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m2-upper-q20, number: 20, domain: M-GT, skill: M-GT-04, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m2-upper-q21, number: 21, domain: M-A, skill: M-A-05, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+      - {id: sat-1-m2-upper-q22, number: 22, domain: M-AM, skill: M-AM-01, difficulty: hard, pretest: false, format: choice-4, stimulus: {kind: none, graphic: none}, calculator_use: none, seconds: 105}
+paths:
+  - {id: ll, modules: [r1, r2-lower, m1, m2-lower]}
+  - {id: lu, modules: [r1, r2-lower, m1, m2-upper]}
+  - {id: ul, modules: [r1, r2-upper, m1, m2-lower]}
+  - {id: uu, modules: [r1, r2-upper, m1, m2-upper]}
+totals: {authored: 147, rw: 81, math: 66, pretest: 12, path_presented: 98, path_scored: 90, path_minutes: 134}
