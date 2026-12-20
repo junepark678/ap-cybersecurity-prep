@@ -18,11 +18,11 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
-    "revision": { "type": "string", "pattern": "^bc-[0-9]{4}-r[0-9]+$" },
+    "revision": { "type": "string", "pattern": "^bc-[0-9]{4}-r[0-9]+(?![\\s\\S])" },
     "package_version": { "type": "integer", "const": 2 },
-    "program": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 },
-    "edition": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 },
-    "scoring": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$", "maxLength": 40 },
+    "program": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 40 },
+    "edition": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 40 },
+    "scoring": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*(?![\\s\\S])", "maxLength": 40 },
     "options": {
       "type": "array",
       "items": { "enum": ["A", "B", "C", "D"] },
@@ -30,7 +30,7 @@
       "uniqueItems": true
     },
     "modules": { "type": "array", "items": { "$ref": "#/$defs/module" } },
-    "break_after": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$", "maxLength": 20 }
+    "break_after": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*(?![\\s\\S])", "maxLength": 20 }
   },
   "$defs": {
     "module": {
@@ -38,7 +38,7 @@
       "required": ["id", "kind", "count", "minutes", "weight_tenths", "calculator"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$", "maxLength": 20 },
+        "id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*(?![\\s\\S])", "maxLength": 20 },
         "kind": { "enum": ["choice", "paper"] },
         "count": { "type": "integer", "minimum": 1, "maximum": 99 },
         "minutes": { "type": "integer", "minimum": 1, "maximum": 999 },
