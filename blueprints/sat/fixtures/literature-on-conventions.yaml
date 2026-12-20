@@ -1,0 +1,6 @@
+base: sat-1
+description: "Literature on a conventions slot."
+edits:
+  - {op: replace, path: "/modules/0/slots/15/subject_area", value: literature}
+expect:
+  - {rule: "subject area", where: sat-1/r1/q16}

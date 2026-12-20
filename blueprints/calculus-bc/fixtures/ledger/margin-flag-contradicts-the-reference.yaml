@@ -1,0 +1,8 @@
+# margin_ok is true but 1000 x the reference lies 1e-8 from a multiple of 0.5.
+base: ledger
+edits:
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].machine.reference", value: "2.61850000001"}
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].machine.rounded", value: "2.619"}
+  - {op: set, path: "rows[item=bc-1-mcq-b-q07].key_value", value: "2.619"}
+expect:
+  - {rule: "ledger rounding", where: "bc-1 bc-1-mcq-b-q07"}

@@ -1,0 +1,6 @@
+# A shared-unit AB strand relabelled BC-only.
+base: strands
+edits:
+  - {op: set, path: "strands[id=u5-concavity].scope", value: bc-only}
+expect:
+  - {rule: "strand index", where: "strands.yaml strand u5-concavity"}

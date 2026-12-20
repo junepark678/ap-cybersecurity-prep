@@ -1,0 +1,7 @@
+# A multiple-choice item that carries a free-response id.
+base: projection
+commands: [conform, keys]
+edits:
+  - {op: set, path: "items[id=bc-1-mcq-a-q01].id", value: bc-1-frq-a-q01}
+expect:
+  - {rule: "projection", where: "projection items[0](bc-1-frq-a-q01).id"}

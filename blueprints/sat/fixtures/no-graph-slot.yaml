@@ -1,0 +1,7 @@
+base: sat-1
+description: "No graph calculator use in m1."
+edits:
+  - {op: replace, path: "/modules/3/slots/7/calculator_use", value: none}
+  - {op: replace, path: "/modules/3/slots/16/calculator_use", value: none}
+expect:
+  - {rule: "calculator use", where: sat-1/m1}

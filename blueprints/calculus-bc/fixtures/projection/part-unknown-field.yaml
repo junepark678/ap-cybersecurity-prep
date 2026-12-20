@@ -1,0 +1,7 @@
+# A part with a field that is not part of the projection.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-frq-a-q01].parts[part=a].seconds", value: 180}
+expect:
+  - {rule: "projection", where: "projection items[5](bc-1-frq-a-q01).parts[0]"}

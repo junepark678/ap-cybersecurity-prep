@@ -1,0 +1,13 @@
+base: sat-1
+description: "One r2-upper slot moves from RW-E-02 to RW-C-01."
+edits:
+  - {op: replace, path: "/modules/2/slots/21/domain", value: RW-C}
+  - {op: replace, path: "/modules/2/slots/21/skill", value: RW-C-01}
+expect:
+  - {rule: "twin slot", where: sat-1/r2-upper/q22}
+  - {rule: "path equality", where: "sat-1/path ul"}
+  - {rule: order, where: sat-1/r2-upper/q22}
+  - {rule: "module domain", where: sat-1/r2-upper}
+  - {rule: "path domain", where: "sat-1/path ul"}
+  - {rule: "path domain", where: "sat-1/path uu"}
+  - {rule: "path equality", where: "sat-1/path uu"}

@@ -1,0 +1,6 @@
+base: sat-1
+description: "m1 names a CAS calculator mode."
+edits:
+  - {op: replace, path: "/modules/3/tools/calculator/mode", value: cas}
+expect:
+  - {rule: schema, where: "sat-1 modules[3].tools.calculator.mode"}

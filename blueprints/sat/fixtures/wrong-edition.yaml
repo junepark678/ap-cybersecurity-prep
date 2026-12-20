@@ -1,0 +1,6 @@
+base: sat-1
+description: "Edition 2."
+edits:
+  - {op: replace, path: "/edition", value: "2"}
+expect:
+  - {rule: "form id", where: sat-1}

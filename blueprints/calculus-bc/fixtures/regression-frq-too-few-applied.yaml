@@ -1,0 +1,7 @@
+# At least two free-response questions need an applied setting (bc-draft.md:26-27).
+base: bc-1
+edits:
+  - {op: set, path: "frq[number=1].setting", value: none}
+  - {op: set, path: "frq[number=2].setting", value: none}
+expect:
+  - {rule: "frq setting", where: "bc-1 frq"}

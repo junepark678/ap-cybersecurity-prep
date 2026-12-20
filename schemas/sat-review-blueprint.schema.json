@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/sat-review-blueprint.schema.json",
+  "title": "SAT blueprint freeze evidence",
+  "description": "reviews/sat/<form>/blueprint.yaml: one round per frozen blueprint revision, with a hash of every slot and every path inventory. Structure only; `apcy blueprint sat check --reviews` recomputes the rows from the blueprint. Review evidence stays out of package hashes.",
+  "type": "object",
+  "required": ["schema_version", "form", "rounds"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "form": { "type": "string", "pattern": "^sat-[1-5]$" },
+    "rounds": { "type": "array", "items": { "$ref": "#/$defs/round" } }
+  },
+  "$defs": {
+    "round": {
+      "type": "object",
+      "required": [
+        "revision",
+        "blueprint_hash",
+        "date",
+        "reviewer_model",
+        "report",
+        "slots",
+        "paths",
+        "findings",
+        "content_count",
+        "solve_count",
+        "screen_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "revision": { "type": "integer", "minimum": 1, "maximum": 999 },
+        "blueprint_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "reviewer_model": { "type": "string", "pattern": "^\\S(.*\\S)?$", "maxLength": 100 },
+        "report": {
+          "description": "A repository-relative Markdown path.",
+          "type": "string",
+          "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9._/-]*\\.md$",
+          "maxLength": 200
+        },
+        "slots": { "type": "array", "items": { "$ref": "#/$defs/slot_row" } },
+        "paths": { "type": "array", "items": { "$ref": "#/$defs/path_row" } },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "content_count": { "type": "integer", "minimum": 0, "maximum": 99999 },
+        "solve_count": { "type": "integer", "minimum": 0, "maximum": 99999 },
+        "screen_status": { "enum": ["no-content", "clear", "open"] }
+      }
+    },
+    "slot_row": {
+      "type": "object",
+      "required": ["id", "module", "number", "skill", "kind", "pretest", "slot_hash"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^sat-[1-5]-[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2}$" },
+        "module": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "maxLength": 20 },
+        "number": { "type": "integer", "minimum": 1, "maximum": 99 },
+        "skill": { "type": "string", "pattern": "^(RW|M)-[A-Z]+-[0-9]{2}$" },
+        "kind": {
+          "description": "choice for choice-4, numeric for spr.",
+          "enum": ["choice", "numeric"]
+        },
+        "pretest": { "type": "boolean" },
+        "slot_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "path_row": {
+      "type": "object",
+      "required": ["id", "item_ids", "presented", "scored", "pretests", "minutes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z]{2}$" },
+        "item_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^sat-[1-5]-[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2}$" }
+        },
+        "presented": { "type": "integer", "minimum": 0, "maximum": 99999 },
+        "scored": { "type": "integer", "minimum": 0, "maximum": 99999 },
+        "pretests": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^sat-[1-5]-[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2}$" }
+        },
+        "minutes": { "type": "integer", "minimum": 0, "maximum": 99999 }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "item", "criterion", "summary", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$", "maxLength": 40 },
+        "item": {
+          "description": "An item id, a path id or a form id.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "maxLength": 60
+        },
+        "criterion": {
+          "description": "A criterion 1 to 9 for council rounds, or plan in planning evidence.",
+          "enum": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "plan"]
+        },
+        "summary": { "type": "string", "pattern": "^\\S(.*\\S)?$", "maxLength": 2000 },
+        "status": { "enum": ["open", "disputed", "fixed", "withdrawn"] }
+      }
+    }
+  }
+}

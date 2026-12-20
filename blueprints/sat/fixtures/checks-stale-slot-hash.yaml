@@ -1,0 +1,7 @@
+base: sat-1
+target: checks
+description: "A covered row carries a slot hash of an older slot."
+edits:
+  - {op: replace, path: "/rounds/0/covered_items/0/slot_hash", value: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}
+expect:
+  - {rule: "checks join", where: "sat-1/checks round 1/sat-1-r1-q01"}

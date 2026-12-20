@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "The round names no report."
+edits:
+  - {op: replace, path: "/rounds/0/report", value: ""}
+expect:
+  - {rule: schema, where: "sat-1/evidence rounds[0].report"}

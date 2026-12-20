@@ -1,0 +1,11 @@
+base: sat-1
+description: "Domain RW-I on a RW-C-01 slot."
+edits:
+  - {op: replace, path: "/modules/0/slots/0/domain", value: RW-I}
+expect:
+  - {rule: taxonomy, where: sat-1/r1/q01}
+  - {rule: "module domain", where: sat-1/r1}
+  - {rule: "path domain", where: "sat-1/path ll"}
+  - {rule: "path domain", where: "sat-1/path lu"}
+  - {rule: "path domain", where: "sat-1/path ul"}
+  - {rule: "path domain", where: "sat-1/path uu"}

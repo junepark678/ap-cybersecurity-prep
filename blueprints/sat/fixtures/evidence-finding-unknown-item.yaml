@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "A finding about an item that no slot reserves."
+edits:
+  - {op: "add", path: "/rounds/0/findings/-", value: {id: "F-9", item: sat-1-r1-q99, criterion: plan, summary: "Names a reservation that does not exist.", status: open}}
+expect:
+  - {rule: "finding reference", where: "sat-1/evidence round 1/F-9"}
