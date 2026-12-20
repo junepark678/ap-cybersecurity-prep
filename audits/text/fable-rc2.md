@@ -415,3 +415,199 @@ None.
 - The verdict thresholds in section 1.4 are mine. A different cut-off would
   move lines between "resolved" and "partly resolved"; the measurements in
   section 2.4 are given so the owner can apply another one.
+
+## Re-check after #331 (8de68421)
+
+Room: ROOM-DIRTY-AUDIT, read-only, same auditor. This section covers only the
+lines changed by #331 and measures them with the method, normalization and
+thresholds of sections 1.4 and 1.5 above. It proposes no wording.
+
+### R.1 Result in brief
+
+| Severity | Count | Classes |
+|---|--:|---|
+| blocking | 0 | – |
+| should-review | 0 | – |
+| note | 3 | index lines that moved toward the statement's order 1 · residue inside resolved lines 1 · expected matches 1 |
+
+- **No changed line has a shared prose run of six or more words.** Before the
+  change the same lines had seven such runs (10, 9, 8, 7, 6, 6 in the index and
+  6 in the sheet). The longest prose run on a changed line is now 4 words.
+- **No changed line newly tracks a source statement** in wording: by the rule
+  of section 1.4 none is "not resolved", and none gained shared wording.
+- Five index lines moved toward their statement's *order* while their wording
+  moved away (note `fable-rc2-A12`). One of them, `unit-2.yaml:250`, crosses a
+  numeric threshold (LCS 0.54).
+- Of 25 rows: **19 resolved, 4 partly resolved, 0 not resolved**, and 2 lines
+  for which I had raised nothing at rc-2. One of those two still has nothing to
+  file; the other is one of the five in note `A12`.
+- rc-2 findings `A01`, `A02`, `A03` (as to the runs) and `A05` are resolved.
+
+### R.2 What was checked
+
+| Item | Value |
+|---|---|
+| Checked commit | `8de6842180f1c2b44d8ac81a1e2027fd522d8ada` (`integrate/rc2`, PR #331) |
+| Base | `f107890f`. Its `specs/` and `study/` trees equal those of the rc-2 audited commit `d598909` (`git diff d598909 f107890f -- specs study` is empty), so the "rc-2" values below are the values in section 2. |
+| Scope | `git diff f107890f 8de68421 -- specs/framework study/reference study/checklist.md`: 8 files, 37 changed lines. 21 knowledge paraphrases and 1 objective line in the index, the `terms:` list under EK 4.2.A.1, 1 checklist line, 1 prose line and 10 command or output lines in the crypto sheet, 3 lines in the log sheet. |
+| Branch | `audit/rc2-317-fable`, created at the checked commit |
+| HEAD before and after | `8de6842180f1c2b44d8ac81a1e2027fd522d8ada` both times; the only commit on top is the one that adds this section |
+| References | The three files of section 1.3, same SHA-256 values, re-verified today |
+| Tools | The rc-2 scripts, re-run unchanged apart from the commit range. They reproduce the rc-2 values of sections 2.2 to 2.4 for every line below. |
+| Date | 2026-12-20 |
+
+Columns in R.3: *Run* is the longest exact word run shared with the same-code
+statement; a whole-reference scan of the changed lines found nothing longer on
+any line. *In order* is the count of the statement's words that appear in our
+line in the same order. *Sequence* was counted as at rc-2: by reading, and only
+where the order measures support it (every line counted for sequence at rc-2
+had LCS of 0.42 or more; here LCS or LCS-src of 0.40 or more).
+
+### R.3 One row per changed line
+
+Values are rc-2 → now. "rc-2" is the status and finding id from sections 2 and 6.
+
+#### Framework index
+
+| Our location | Code | rc-2 | Run | LCS | LCS-src | Share ≥3 | In order | Verdict | What was seen |
+|---|---|---|---|---|---|---|---|---|---|
+| `unit-1.yaml:103` | EK 1.2.B.1, p42 | resolved; none raised | 4 → 4 | 0.41 → 0.35 | 0.27 → 0.39 | 0.14 → 0.13 | 16 → 21 of 55 | **new: note** (`A12`) | The three habits now come in the statement's order (the pattern came last at rc-2). Names and dates are folded into the pattern as the origin of its parts, with our own instances. The pattern sentence is as close to its source item as it was (F 0.53 → 0.50; 15 → 14 of 35 words in order). Run: "a two-digit number". |
+| `unit-1.yaml:242` | EK 1.4.A.6, p47 | resolved; A07 | 3 → 4 | 0.33 → 0.33 | 0.32 → 0.41 | 0.10 → 0.09 | 10 → 11 of 29 | **resolved** | Three sentences in two stages. The three uses are in neither the statement's order nor its reverse. Run: "existing application code to". |
+| `unit-1.yaml:258` | EK 1.4.B.2, p47 | partly; A06 | 3 → 4 | 0.47 → 0.30 | 0.43 → 0.38 | 0.22 → 0.13 | 10 → 12 of 34 | **resolved** | The cloned-voice condition now leads and the instruction follows. Run: the term "a second authentication factor". |
+| `unit-1.yaml:281`; `study/checklist.md:26` | LO 1.5.A, p48 | resolved; A07 | 2 → 1 | 0.40 → 0.31 | 0.36 → 0.36 | 0.00 → 0.00 | 5 → 5 of 15 | **resolved** | Own structure: one object as the end, the other two as means. No longer the reverse of the statement's list. Content-word containment 0.70 → 0.46. The checklist line equals the index line (string match). |
+| `unit-1.yaml:285` | EK 1.5.A.1, p48 | partly; A03 | 6 → 4 | 0.30 → 0.27 | 0.33 → 0.33 | 0.28 → 0.09 | 9 → 9 of 31 | **resolved** | The filed 6-word run is gone and the two list items are replaced by our own instances. The two sentences are now in the statement's order (swapped at rc-2); no measure is near a threshold. Run: "a knowledgeable security technician", there at rc-2. |
+| `unit-2.yaml:228` | EK 2.1.E.5, p59 | not resolved; A01 | 4 → 3 | 0.67 → 0.22 | 0.50 → 0.25 | 0.32 → 0.05 | 17 → 15 of 42 | **resolved** | The three facts are no longer in the statement's order. The three strategies are named with our own verbs in a different order. |
+| `unit-2.yaml:250` | EK 2.1.F.2, p60 | resolved; A07 | 4 → 4 | 0.29 → 0.54 | 0.13 → 0.27 | 0.29 → 0.15 | 11 → 14 of 72 | **partly resolved** (`A12`) | No longer mirrored: the three types are now in the statement's own order, and LCS rose over the 0.45 threshold. It stands one hundredth under the "not resolved" line of 0.55. The framing is ours (two types named for a space, the third set apart) and none of the statement's example lists is used. Run: "the physical space and". |
+| `unit-2.yaml:546` | EK 2.4.C.1, p69 | not resolved; A01 | 5 → 4 | 0.66 → 0.26 | 0.56 → 0.26 | 0.24 → 0.11 | 24 → 12 of 54 | **resolved** | Footage after a breach now comes first and live watching second, which is not the statement's order. The 5-word run is gone. The second sentence still follows the statement's breach sentence clause by clause (F 0.46; 9 of its 22 words in order; run "once a physical breach", there at rc-2). |
+| `unit-3.yaml:33` | EK 3.1.A.3, p77 | not resolved; A01 | 8 → 5 | 0.58 → 0.25 | 0.42 → 0.29 | 0.28 → 0.21 | 26 → 20 of 76 | **resolved** | Opens from the user's side; the impersonation and the attack's name come last. The 8-word run is cut back to the term with its abbreviation, "an authoritative name server (NS)" (Term). |
+| `unit-3.yaml:40` | EK 3.1.A.4, p77 | partly; A03 | 6 → 6 | 0.45 → 0.41 | 0.35 → 0.40 | 0.39 → 0.26 | 33 → 38 of 104 | **partly resolved** (`A12`) | The filed 6-word prose run is gone. The 6 that remains is the spelled-out abbreviation "a distributed denial of service (DDoS)" (Term, as at rc-2). The attack and its steps now lead and both definitions close the line, so five of the statement's six sentences are met in their order; at rc-2 the definitions led. LCS-src and the in-order count rose. |
+| `unit-3.yaml:116` | EK 3.1.C.4, p79 | partly; A06, A07 | 4 → 4 | 0.50 → 0.24 | 0.22 → 0.22 | 0.25 → 0.11 | 11 → 12 of 63 | **resolved** | Three sentences grouped by what each route attacks; neither the statement's order nor its reverse. Run: "spoofing a legitimate device" (the listed term replaced our earlier verb). |
+| `unit-3.yaml:286` | EK 3.4.A.4, p85 | partly; A06 | 5 → 5 | 0.47 → 0.39 | 0.45 → 0.60 | 0.39 → 0.27 | 10 → 17 of 31 | **partly resolved** (`A12`) | The three added features are regrouped, are no longer in the statement's order, and LCS is under 0.45. But the base filtering moved from the end of the line to the front, where the statement has it, and the first sentence follows the statement's first half (sentence LCS 0.64, F 0.45). 17 of the statement's 31 words now appear in order (55%; 32% at rc-2). Nearly all of them are the names of the five things the statement lists. Run: the term "a next-generation firewall (NGFW)". |
+| `unit-3.yaml:297` | EK 3.4.B.1, p85 | not resolved; A01 | 9 → 4 | 0.69 → 0.26 | 0.61 → 0.28 | 0.33 → 0.12 | 15 → 9 of 26 | **resolved** | Inverted: the decision first, then the list, then who writes it. The only run left is the term "access control list (ACL)". |
+| `unit-3.yaml:392` | EK 3.5.A.3, p89 | partly; A03, A07 | 7 → 4 | 0.46 → 0.31 | 0.35 → 0.29 | 0.38 → 0.08 | 19 → 12 of 49 | **resolved** | The 7-word run is gone. The three actions are reworded and in neither the statement's order nor its reverse. Run: the system's spelled-out name. |
+| `unit-4.yaml:40` | EK 4.1.A.3, p102 | resolved; none raised | 2 → 2 | 0.25 → 0.18 | 0.14 → 0.14 | 0.00 → 0.00 | 3 → 4 of 29 | **new: nothing to file** | Own definition and three own examples, none of them the statement's. |
+| `unit-4.yaml:213` (was :214) and the `terms:` list below it | EK 4.2.A.1, p106 | partly; A02 | 10 → 4 | 0.44 → 0.36 | 0.40 → 0.35 | 0.18 → 0.17 | 28 → 25 of 70 | **resolved** | The 10-word opening run is gone; the function's second name now comes after the output's names and by its own route. Five of the statement's six algorithm names remain, in our own order and grouping; the sixth is removed from the paraphrase and from `terms:`. Residue: the output's three names still arrive in the statement's order, spread over two sentences. Runs: "a cryptographic hash function" and "a message digest function" (terms with an article), "called a message digest". |
+| `unit-4.yaml:552` (was :554) | EK 4.3.D.4, p116 | resolved; A07 | 2 → 2 | 0.25 → 0.32 | 0.19 → 0.38 | 0.00 → 0.00 | 8 → 8 of 25 | **resolved** | Split into "where" and "what". The fields are in neither the statement's order nor its reverse. |
+| `unit-4.yaml:598` (was :601) | EK 4.4.A.4, p117 | resolved; A07 | 3 → 2 | 0.28 → 0.26 | 0.13 → 0.15 | 0.09 → 0.00 | 7 → 10 of 54 | **resolved** | Places first, indicators second. The three places are in neither the statement's order nor its reverse. |
+| `unit-5.yaml:266` | EK 5.2.C.3, p133 | partly; A06 | 5 → 5 | 0.45 → 0.33 | 0.22 → 0.22 | 0.26 → 0.21 | 22 → 19 of 109 | **resolved** | Effect and our own example first, mechanism second. The working-hours condition kept at rc-2 is replaced by a different condition. The verb-phrase run is broken; the 5 that remains is the model's name with its abbreviation (Term). |
+| `unit-5.yaml:640` | EK 5.5.B.1, p147 | resolved; A07 | 2 → 2 | 0.17 → 0.29 | 0.17 → 0.42 | 0.00 → 0.00 | 6 → 16 of 41 | **partly resolved** (`A12`) | No longer mirrored: the three characters are now in the statement's own order, with the two quotes grouped. The opening sentence is ours and the definition is turned around. Every numeric measure is under its threshold, but each one rose (in-order words 15% → 39%). |
+| `unit-5.yaml:720` | EK 5.6.B.3, p149 | resolved; A07 | 3 → 3 | 0.31 → 0.14 | 0.22 → 0.17 | 0.13 → 0.08 | 5 → 6 of 30 | **resolved** | The four category names are replaced by two concrete cases of our own. |
+| `unit-5.yaml:740` (was :741) | EK 5.6.C.2, p149 | resolved; A07 | 3 → 3 | 0.26 → 0.16 | 0.20 → 0.17 | 0.24 → 0.11 | 9 → 10 of 52 | **resolved** | Purpose first, live tools second, retrospective checks last. The tools are in neither the statement's order nor its reverse. |
+
+Summary over the 21 knowledge lines: median LCS 0.44 → 0.29; median share ≥3
+0.24 → 0.11; lines with LCS of 0.45 or more, 10 → 1; with LCS of 0.55 or more,
+4 → 0; with a run of 6 or more against their own statement, 6 → 1 (the Term run
+at `unit-3.yaml:40`); longest run 10 → 6. LCS rose on 3 lines (`unit-2.yaml:250`,
+`unit-4.yaml:552`, `unit-5.yaml:640`), LCS-src on 8, and the longest run on 2
+(3 → 4 both). Our lines grew from a median of 34 to 54 words, which lowers LCS
+and share ≥3 by itself; LCS-src and the in-order count do not depend on our
+length and are given for that reason.
+
+#### Reference sheets
+
+| Our location | Reference | rc-2 | Measurement | Verdict | What was seen |
+|---|---|---|---|---|---|
+| `study/reference/crypto-and-hashing.md:216` | p106, EK 4.2.A.1 | partly; A02 | Run 6 → 4; LCS 0.27 → 0.21; share ≥3 0.14 → 0.06; in order 18 → 16 of 70 | **resolved** | The naming sentence is replaced by two sentences of their own shape. "also called a message digest function" (6) and "checksum or message digest" (4) are gone. The names now arrive in a different order, each tied to where the reader meets it. Against any reference sentence the two new sentences reach F 0.37 and 0.27; their longest shared runs are 3 words (the term "message digest function") and 2. The 4 that remains is "a cryptographic hash function" in the first sentence, which did not change. |
+| `study/reference/crypto-and-hashing.md:243–249`, `:253–255` | p150, the hash command example under EK 5.6.D.2 | A05 | File-name match 2 words → 0; Cmd run 6 → 6 | **resolved** | The file name is now the sheet's own name from its other blocks. It does not occur in the reference (0 hits in both extractions). The old name has 0 hits in `study/` and `specs/`. The Cmd run at `:243` and `:248`, "openssl enc -aes-128-cbc -e", is the command form and did not change. |
+| `study/reference/log-indicators.md:166`, `:173`, `:177` | the same | A05 | No run of 4 or more | **resolved** | The same rename in the exhibit and in its reading. |
+
+#### Count of rows
+
+| Group | Rows | Resolved | Partly resolved | Not resolved | New (none raised at rc-2) |
+|---|--:|--:|--:|--:|--:|
+| Index knowledge lines | 21 | 15 | 4 | 0 | 2 |
+| Objective line with its checklist line | 1 | 1 | 0 | 0 | 0 |
+| Reference sheets | 3 | 3 | 0 | 0 | 0 |
+| **All** | **25** | **19** | **4** | **0** | **2** |
+
+### R.4 Shared runs on the changed lines
+
+Runs with at least one word on a changed line, hyphens split, whole reference.
+
+| Changed lines in | Side | Words | Longest run | Longest outside terms and commands | Runs ≥6 | Cmd | Term | Prose | **Outside** |
+|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| Framework index | before | 849 | 10 (Prose) | 10 | 7 | 0 | 1 | 6 | **6** |
+| Framework index | after | 1,287 | 6 (Term) | 4 | 1 | 0 | 1 | 0 | **0** |
+| Reference sheets and checklist | before | 191 | 6 (Prose, Cmd) | 6 | 3 | 2 | 0 | 1 | **1** |
+| Reference sheets and checklist | after | 216 | 6 (Cmd) | 4 | 2 | 2 | 0 | 0 | **0** |
+
+Maximal runs of 4 or more on the added lines: index, 4 words: 16, 5: 4, 6: 1;
+sheets and checklist, 4: 1, 6: 2. Every run of 5 or more is a Term or Cmd run:
+"a distributed denial of service (DDoS)" (6), "an authoritative name server
+(NS)", "a next-generation firewall (NGFW)", "rule-based access control
+(RuBAC)" and "a denial of service (DoS)" (5 each), and the command form (6).
+
+**Answer to the brief's second question.** No changed line introduced a shared
+run of six or more words. Two lines gained one word on their longest run
+(3 → 4), both on a term or a short phrase beside one.
+
+### R.5 Nearest source sentence
+
+The 61 sentences on the changed prose lines were each paired with their closest
+sentence out of the same reference pool as section 5. F below 0.30 for 19, 0.30
+to 0.49 for 39, 0.50 or more for 3; longest run 0 to 2 words for 19, 3 or 4 for
+38, 5 or more for 4 (all four are the Term runs listed in R.4).
+
+The 10 sentences with F of 0.42 or more or a run of 5 or more were read:
+
+- 4 are driven by terms: the opening sentence of `unit-3.yaml:40` (F 0.52; the
+  shared words are the attack's and the protocol's names), the closing sentence
+  of `unit-1.yaml:103` (F 0.62 against a 7-word list item; the shared words are
+  the listed term and one noun), and the two sentences that carry the 5-word
+  Term runs at `unit-3.yaml:33` and `unit-5.yaml:266`.
+- 2 were as close at rc-2 and only changed position or a few words: the pattern
+  sentence at `unit-1.yaml:103` (F 0.56 in this pairing) and the breach
+  sentence at `unit-2.yaml:546` (F 0.46).
+- 2 are covered by the rows above: the first sentence of `unit-3.yaml:286`
+  (F 0.45) and the closing definition at `unit-3.yaml:40` (F 0.41, run 6 Term).
+- 2 state one fact in a frame of our own: the opening sentence of
+  `unit-3.yaml:33` (F 0.44, run 2, 2 of 12 words in order) and the last
+  sentence of `unit-2.yaml:228` (F 0.43, run 3, 8 of 15 words in order, most of
+  them function words).
+
+No sentence pairs with a statement other than its own code's above F 0.40.
+
+**Answer to the brief's second question, continued.** No changed line newly
+tracks a source statement in the sense of the rubric in section 1.5, a sentence
+that follows a source sentence in wording and order. What did change in the
+direction of the source is order only, in the five lines of note
+`fable-rc2-A12`.
+
+### R.6 Remaining problems
+
+Blocking: none. Should-review: none.
+
+| Id | Severity | Class | Our location | Reference location | Measurement | Description |
+|---|---|---|---|---|---|---|
+| fable-rc2-A12 | note | index lines that moved toward the statement's order | `specs/framework/unit-2.yaml:250` (EK 2.1.F.2); `unit-5.yaml:640` (EK 5.5.B.1); `unit-3.yaml:286` (EK 3.4.A.4); `unit-3.yaml:40` (EK 3.1.A.4); `unit-1.yaml:103` (EK 1.2.B.1) | the same-code statement: p60, p147, p85, p77, p42 | `:250` LCS 0.29 → 0.54. `:640` in-order words 6 → 16 of 41. `:286` in-order words 10 → 17 of 31, LCS-src 0.45 → 0.60. `:40` in-order words 33 → 38 of 104. `:103` in-order words 16 → 21 of 55. No run of 6 or more outside a term on any of them. | The rewrite removed the mirrored lists and the long shared phrases, and in these five lines it did so by putting items or facts back into the order the statement gives them. In the first two a short list that was the statement's list reversed is now the statement's list as it stands. In the third the opening clause moved to where the statement has it. In the fourth and fifth the facts run in the statement's sequence where they did not at rc-2. The wording of all five is their own, and the first three are partly a consequence of the terms the statement names. `:250` is the only one over a numeric threshold, and it is one hundredth under the line where section 1.4 would call it "not resolved". Listed so the owner can see the residue. If an own order is still wanted for the two lists, it needs to be neither the statement's order nor its reverse. |
+| fable-rc2-A13 | note | residue inside resolved lines | `specs/framework/unit-2.yaml:546`, second sentence; `unit-1.yaml:285`; `unit-4.yaml:213` | p69, p48, p106 | `:546` sentence F 0.46, run 4, 9 of 22 words in order. `:285` LCS 0.27, two sentences in the statement's order. `:213` LCS 0.36, five of six algorithm names kept. | Three small things left in lines that are otherwise resolved. One sentence of the camera line still follows its source sentence clause by clause, as it did at rc-2. The two sentences of the configuration-review line are now in the statement's order; a statement of two facts has only two orders, so this carries little weight. The hash line still gives the output's three names in the statement's order, over two sentences, and keeps five of the six algorithm names; these are what the statement requires a reader to know. |
+| fable-rc2-A14 | note | expected matches | R.4: 5 Term runs in the index, 2 Cmd runs in the crypto sheet | pp45, 77, 85, 133, 140 | Runs of 5 and 6 words | Spelled-out abbreviations with an article, and the command form up to its options. Names and a method of operation (Constraint 7). |
+
+### R.7 Status of the rc-2 findings after #331
+
+| rc-2 finding | Status |
+|---|---|
+| A01 (should-review), four index lines following their statement | **resolved**, all four (`unit-3.yaml:297`, `:33`; `unit-2.yaml:546`, `:228`) |
+| A02 (should-review), hash naming sentence in the sheet and the index | **resolved** in both; small residue in the index (`A13`) |
+| A03 (should-review), three source phrases introduced in the index | **resolved** as to all three phrases; `unit-3.yaml:40` stays partly resolved for sequence (`A12`) |
+| A04 (should-review), policy category examples in the unit 3 guide | not touched by #331; stands as reported |
+| A05 (should-review), example file name outside the fix list | **resolved** in both sheets |
+| A06 (note), nine partly resolved index lines | 4 changed: `unit-1.yaml:258`, `unit-3.yaml:116`, `unit-5.yaml:266` resolved; `unit-3.yaml:286` still partly resolved (`A12`). The other 5 were not touched. |
+| A07 (note), ten mirrored lists | all 10 changed; none is mirrored now. 8 are in neither the statement's order nor its reverse. 2 are in the statement's own order (`unit-2.yaml:250`, `unit-5.yaml:640`; `A12`). |
+| A08 to A11 (notes) | not touched by #331 |
+
+### R.8 Limits of this re-check
+
+- Only the lines changed by #331 in the three named paths were examined.
+  `tests/test_reference_crypto_logs.py` changed in the same commit and is
+  outside this area. Unchanged lines were not re-measured; the 5 untouched
+  lines of `A06` and findings `A04` and `A08` to `A11` keep their rc-2 status.
+- No release bundle or PDF was built or read.
+- The other auditor's reports and brief were not read.
+- Technical accuracy of the rewritten lines was not assessed. Several of them
+  replace the statement's own list items with our instances
+  (`unit-1.yaml:285`, `unit-4.yaml:40`, `unit-5.yaml:720`) or drop one
+  (`unit-4.yaml:213`); as with note `A09`, whether the index still records what
+  the statement requires is a question for the clean-room reviewer.
+- "Sequence" verdicts rest on my reading, supported by the order measures. The
+  measurements are given so the owner can apply another cut-off.
