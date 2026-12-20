@@ -16,8 +16,7 @@ stem:
     text: >-
       Cinderbay Kilns keeps 12 spare kiln stilts on an open shelf in its barrel store. Each costs
       $6 to replace. A kiln load fired on stilts is worth about $900. A guide stays with the weekly
-      tour past the shelf. On two open studio days a year, about 60 visitors a day pass it with no
-      staff present.
+      tour past the shelf. On two open studio days a year, visitors pass it with no staff present.
   - type: paragraph
     text: >-
       The risk register rates theft likelihood low when visitors can reach an item without staff
@@ -52,25 +51,24 @@ option_evidence:
     Visitors are alone with the shelf on two days, fewer than four, and the stilts cost $72, under
     $100. An unlikely theft of low-value items is low risk.
   D: >-
-    Likelihood counts days without staff, not guided tours or the 120 visitors a year. The two
-    open studio days are fewer than four, so likelihood is low.
+    Likelihood counts days without staff, not the weekly guided tours. The two open studio days
+    are fewer than four, so likelihood is low.
 misconception_tags:
   - low-ratings-raised-to-moderate
   - harm-from-dependent-asset
   - supervised-visits-counted
-  - visitor-count-for-days
 explanation:
   - type: paragraph
     text: >-
       Only the open studio days count toward likelihood, because a guide stays with each weekly
-      tour. Two days a year is fewer than four, so likelihood is low; the 60 visitors on each of
-      those days do not change the count of days. Harm depends on the cost of replacing what could
-      be taken: 12 stilts at $6 each is $72, under $100, so harm is low. The $900 kiln load is not
-      taken, so its value does not set the rating. A low-value item whose theft is unlikely is a
-      low physical risk, so the overall rating is low. Moderate risk describes an item worth little
-      in itself that gives a route to other resources, and stilts give no such route.
+      tour. Two days a year is fewer than four, so likelihood is low. Harm depends on the cost of
+      replacing what could be taken: 12 stilts at $6 each is $72, under $100, so harm is low. The
+      $900 kiln load is not taken, so its value does not set the rating. A low-value item whose
+      theft is unlikely is a low physical risk, so the overall rating is low. Moderate risk
+      describes an item worth little in itself that gives a route to other resources, and stilts
+      give no such route.
 difficulty: medium
-est_seconds: 74
+est_seconds: 72
 calibration_anchor: none
 novelty: original
 fingerprint:
