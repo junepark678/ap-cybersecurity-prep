@@ -1,0 +1,1119 @@
+schema_version: 1
+revision: bc-2027-r1
+program: calculus-bc
+edition: may-2027
+form: bc-5
+practice_split: [26, 8, 8]
+key_grid:
+  mcq-a: ABACDACDADCDCBDCBACADBDBBAACB
+  mcq-b: CBDAACCDDBBCA
+slots:
+  - number: 1
+    id: bc-5-mcq-a-q01
+    module: mcq-a
+    unit: 5
+    strand: u5-evt-critical
+    skill_group: "2.A-2.B"
+    representation: tabular
+    figure: none
+    family: general
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: easy
+    seconds: 75
+    option_order: natural-numeric
+    planned_key: A
+    fingerprint: {task_shape: analyze, given: table, concept: absolute-extremum-candidates-from-table}
+  - number: 2
+    id: bc-5-mcq-a-q02
+    module: mcq-a
+    unit: 10
+    strand: u10-geometric
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: algebraic
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: interval
+    check: exact
+    difficulty: easy
+    seconds: 75
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: solve-parameter, given: series-term, concept: geometric-convergence-values-of-x}
+  - number: 3
+    id: bc-5-mcq-a-q03
+    module: mcq-a
+    unit: 1
+    strand: u1-limit-algebraic
+    skill_group: "1.C-1.D"
+    representation: analytic
+    figure: none
+    family: logarithmic
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: medium
+    seconds: 120
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: classify, given: formula, concept: limit-existence-comparison}
+  - number: 4
+    id: bc-5-mcq-a-q04
+    module: mcq-a
+    unit: 5
+    strand: u5-graph-connections
+    skill_group: "2.C-2.E"
+    representation: graphical
+    figure: function-graph
+    family: general
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: medium
+    seconds: 120
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: analyze, given: graph-f, concept: sign-ordering-of-derivatives-from-graph}
+  - number: 5
+    id: bc-5-mcq-a-q05
+    module: mcq-a
+    unit: 4
+    strand: u4-lhospital
+    skill_group: "1.C-1.D"
+    representation: analytic
+    figure: none
+    family: logarithmic
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: medium
+    seconds: 120
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: classify, given: formula, concept: indeterminate-form-identification}
+  - number: 6
+    id: bc-5-mcq-a-q06
+    module: mcq-a
+    unit: 2
+    strand: u2-product-quotient
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: exponential
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: easy
+    seconds: 75
+    option_order: natural-numeric
+    planned_key: A
+    fingerprint: {task_shape: compute, given: formula, concept: quotient-rule-at-point-exponential}
+  - number: 7
+    id: bc-5-mcq-a-q07
+    module: mcq-a
+    unit: 10
+    strand: u10-series-operations
+    skill_group: "1.E-1.F"
+    representation: verbal
+    figure: none
+    family: trigonometric
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: expression
+    check: structural
+    difficulty: medium
+    seconds: 120
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: construct, given: words, concept: series-by-substitution-in-stated-series}
+  - number: 8
+    id: bc-5-mcq-a-q08
+    module: mcq-a
+    unit: 3
+    strand: u3-rule-selection
+    skill_group: "2.A-2.B"
+    representation: graphical
+    figure: function-graph
+    family: general
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: medium
+    seconds: 120
+    option_order: natural-numeric
+    planned_key: D
+    fingerprint: {task_shape: compute, given: graph-f, concept: composite-derivative-from-two-graphs}
+  - number: 9
+    id: bc-5-mcq-a-q09
+    module: mcq-a
+    unit: 1
+    strand: u1-continuity
+    skill_group: "3.B-3.D"
+    representation: verbal
+    figure: none
+    family: general
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: medium
+    seconds: 120
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: justify, given: words, concept: continuity-from-stated-limits}
+  - number: 10
+    id: bc-5-mcq-a-q10
+    module: mcq-a
+    unit: 5
+    strand: u5-concavity
+    skill_group: "3.B-3.D"
+    representation: tabular
+    figure: none
+    family: general
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: easy
+    seconds: 75
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: classify, given: sign-table, concept: second-derivative-test-from-table}
+  - number: 11
+    id: bc-5-mcq-a-q11
+    module: mcq-a
+    unit: 3
+    strand: u3-implicit
+    skill_group: "1.C-1.D"
+    representation: analytic
+    figure: none
+    family: trigonometric
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: expression
+    check: structural
+    difficulty: medium
+    seconds: 120
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: compute, given: implicit, concept: implicit-derivative-expression-trig}
+  - number: 12
+    id: bc-5-mcq-a-q12
+    module: mcq-a
+    unit: 6
+    strand: u6-algebraic-prep
+    skill_group: "1.C-1.D"
+    representation: analytic
+    figure: none
+    family: algebraic
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: setup
+    check: structural
+    difficulty: medium
+    seconds: 120
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: set-up, given: formula, concept: rewrite-by-completing-square}
+  - number: 13
+    id: bc-5-mcq-a-q13
+    module: mcq-a
+    unit: 7
+    strand: u7-logistic
+    skill_group: "2.A-2.B"
+    representation: graphical
+    figure: function-graph
+    family: general
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: medium
+    seconds: 120
+    option_order: natural-numeric
+    planned_key: C
+    fingerprint: {task_shape: analyze, given: graph-f, concept: logistic-parameters-from-solution-graph}
+  - number: 14
+    id: bc-5-mcq-a-q14
+    module: mcq-a
+    unit: 9
+    strand: u9-vector-calculus
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: logarithmic
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: medium
+    seconds: 120
+    option_order: natural-numeric
+    planned_key: B
+    fingerprint: {task_shape: compute, given: vector, concept: vector-position-at-time-exact}
+  - number: 15
+    id: bc-5-mcq-a-q15
+    module: mcq-a
+    unit: 8
+    strand: u8-arc-length
+    skill_group: "1.C-1.D"
+    representation: analytic
+    figure: none
+    family: trigonometric
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: setup
+    check: structural
+    difficulty: easy
+    seconds: 75
+    option_order: free
+    planned_key: D
+    fingerprint: {task_shape: set-up, given: formula, concept: arc-length-integral-setup}
+  - number: 16
+    id: bc-5-mcq-a-q16
+    module: mcq-a
+    unit: 6
+    strand: u6-partial-fractions
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: algebraic
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: hard
+    seconds: 170
+    option_order: natural-numeric
+    planned_key: C
+    fingerprint: {task_shape: compute, given: de, concept: partial-fractions-in-separable-solution}
+  - number: 17
+    id: bc-5-mcq-a-q17
+    module: mcq-a
+    unit: 2
+    strand: u2-differentiability
+    skill_group: "3.B-3.D"
+    representation: verbal
+    figure: none
+    family: general
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: medium
+    seconds: 120
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: justify, given: words, concept: differentiable-implies-continuous-reasoning}
+  - number: 18
+    id: bc-5-mcq-a-q18
+    module: mcq-a
+    unit: 10
+    strand: u10-alternating
+    skill_group: "2.A-2.B"
+    representation: tabular
+    figure: none
+    family: general
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: easy
+    seconds: 75
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: justify, given: table, concept: alternating-partial-sums-bracketing}
+  - number: 19
+    id: bc-5-mcq-a-q19
+    module: mcq-a
+    unit: 6
+    strand: u6-ftc-evaluate
+    skill_group: "1.E-1.F"
+    representation: tabular
+    figure: none
+    family: general
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: easy
+    seconds: 75
+    option_order: natural-numeric
+    planned_key: C
+    fingerprint: {task_shape: compute, given: table, concept: integral-from-antiderivative-table}
+  - number: 20
+    id: bc-5-mcq-a-q20
+    module: mcq-a
+    unit: 7
+    strand: u7-model-verify
+    skill_group: "3.E-3.G"
+    representation: analytic
+    figure: none
+    family: exponential
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: easy
+    seconds: 75
+    option_order: free
+    planned_key: A
+    fingerprint: {task_shape: justify, given: formula, concept: verify-solution-of-differential-equation}
+  - number: 21
+    id: bc-5-mcq-a-q21
+    module: mcq-a
+    unit: 8
+    strand: u8-area
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: exponential
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: medium
+    seconds: 120
+    option_order: natural-numeric
+    planned_key: D
+    fingerprint: {task_shape: compute, given: formula, concept: area-between-curves-exact}
+  - number: 22
+    id: bc-5-mcq-a-q22
+    module: mcq-a
+    unit: 9
+    strand: u9-polar-area-between
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: trigonometric
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: hard
+    seconds: 170
+    option_order: natural-numeric
+    planned_key: B
+    fingerprint: {task_shape: compute, given: polar, concept: polar-area-between-exact}
+  - number: 23
+    id: bc-5-mcq-a-q23
+    module: mcq-a
+    unit: 10
+    strand: u10-lagrange
+    skill_group: "3.B-3.D"
+    representation: analytic
+    figure: none
+    family: trigonometric
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: hard
+    seconds: 170
+    option_order: natural-numeric
+    planned_key: D
+    fingerprint: {task_shape: bound-error, given: formula, concept: lagrange-bound-maclaurin-trig}
+  - number: 24
+    id: bc-5-mcq-a-q24
+    module: mcq-a
+    unit: 6
+    strand: u6-accumulation-function
+    skill_group: "2.A-2.B"
+    representation: tabular
+    figure: none
+    family: general
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: medium
+    seconds: 120
+    option_order: natural-numeric
+    planned_key: B
+    fingerprint: {task_shape: compute, given: table, concept: accumulation-derivative-from-table}
+  - number: 25
+    id: bc-5-mcq-a-q25
+    module: mcq-a
+    unit: 9
+    strand: u9-parametric-derivative
+    skill_group: "2.C-2.E"
+    representation: graphical
+    figure: parametric-path
+    family: general
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: medium
+    seconds: 120
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: interpret, given: parametric, concept: direction-of-motion-from-parametric-graphs}
+  - number: 26
+    id: bc-5-mcq-a-q26
+    module: mcq-a
+    unit: 5
+    strand: u5-optimization
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: algebraic
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: medium
+    seconds: 120
+    option_order: natural-numeric
+    planned_key: A
+    fingerprint: {task_shape: compute, given: formula, concept: minimum-distance-point-to-curve}
+  - number: 27
+    id: bc-5-mcq-a-q27
+    module: mcq-a
+    unit: 9
+    strand: u9-parametric-arc-length
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: algebraic
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: hard
+    seconds: 170
+    option_order: natural-numeric
+    planned_key: A
+    fingerprint: {task_shape: compute, given: parametric, concept: parametric-arc-length-perfect-square}
+  - number: 28
+    id: bc-5-mcq-a-q28
+    module: mcq-a
+    unit: 6
+    strand: u6-improper
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: exponential
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: expression
+    check: structural
+    difficulty: hard
+    seconds: 170
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: compute, given: formula, concept: improper-integral-with-parameter}
+  - number: 29
+    id: bc-5-mcq-a-q29
+    module: mcq-a
+    unit: 10
+    strand: u10-comparison
+    skill_group: "3.B-3.D"
+    representation: analytic
+    figure: none
+    family: exponential
+    context: none
+    calculator: {class: none, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: medium
+    seconds: 120
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: justify, given: series-term, concept: direct-comparison-inequality-choice}
+  - number: 30
+    id: bc-5-mcq-b-q01
+    module: mcq-b
+    unit: 10
+    strand: u10-taylor-series
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: exponential
+    context: none
+    calculator: {class: active, ops: [integral, evaluate]}
+    response_format: choice-4
+    answer_form: decimal-3
+    check: numeric
+    difficulty: medium
+    seconds: 160
+    option_order: natural-numeric
+    planned_key: C
+    fingerprint: {task_shape: estimate, given: formula, concept: integral-approximated-by-series-terms}
+  - number: 31
+    id: bc-5-mcq-b-q02
+    module: mcq-b
+    unit: 2
+    strand: u2-average-vs-instant
+    skill_group: "1.E-1.F"
+    representation: verbal
+    figure: none
+    family: exponential
+    context: applied
+    calculator: {class: active, ops: [derivative, root]}
+    response_format: choice-4
+    answer_form: decimal-3
+    check: numeric
+    difficulty: easy
+    seconds: 110
+    option_order: natural-numeric
+    planned_key: B
+    fingerprint: {task_shape: compute, given: words, concept: average-rate-equals-instant-rate-time}
+  - number: 32
+    id: bc-5-mcq-b-q03
+    module: mcq-b
+    unit: 1
+    strand: u1-asymptotes
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: trigonometric
+    context: none
+    calculator: {class: active, ops: [table]}
+    response_format: choice-4
+    answer_form: decimal-3
+    check: numeric
+    difficulty: medium
+    seconds: 160
+    option_order: natural-numeric
+    planned_key: D
+    fingerprint: {task_shape: compute, given: formula, concept: limit-at-infinity-relative-growth}
+  - number: 33
+    id: bc-5-mcq-b-q04
+    module: mcq-b
+    unit: 3
+    strand: u3-chain
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: logarithmic
+    context: none
+    calculator: {class: active, ops: [derivative]}
+    response_format: choice-4
+    answer_form: decimal-3
+    check: numeric
+    difficulty: easy
+    seconds: 110
+    option_order: natural-numeric
+    planned_key: A
+    fingerprint: {task_shape: compute, given: formula, concept: chain-rule-numerical-composite}
+  - number: 34
+    id: bc-5-mcq-b-q05
+    module: mcq-b
+    unit: 4
+    strand: u4-linearization
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: exponential
+    context: none
+    calculator: {class: active, ops: [evaluate]}
+    response_format: choice-4
+    answer_form: decimal-3
+    check: numeric
+    difficulty: medium
+    seconds: 160
+    option_order: natural-numeric
+    planned_key: A
+    fingerprint: {task_shape: bound-error, given: formula, concept: linearization-error-size}
+  - number: 35
+    id: bc-5-mcq-b-q06
+    module: mcq-b
+    unit: 5
+    strand: u5-first-derivative
+    skill_group: "3.E-3.G"
+    representation: graphical
+    figure: derivative-graph
+    family: general
+    context: none
+    calculator: {class: neutral, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: medium
+    seconds: 160
+    option_order: free
+    planned_key: C
+    fingerprint: {task_shape: justify, given: graph-fprime, concept: first-derivative-test-justification}
+  - number: 36
+    id: bc-5-mcq-b-q07
+    module: mcq-b
+    unit: 8
+    strand: u8-net-change
+    skill_group: "2.A-2.B"
+    representation: tabular
+    figure: none
+    family: general
+    context: applied
+    calculator: {class: neutral, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: medium
+    seconds: 160
+    option_order: natural-numeric
+    planned_key: C
+    fingerprint: {task_shape: estimate, given: table, concept: accumulated-amount-from-rate-table}
+  - number: 37
+    id: bc-5-mcq-b-q08
+    module: mcq-b
+    unit: 9
+    strand: u9-planar-motion
+    skill_group: "1.E-1.F"
+    representation: verbal
+    figure: none
+    family: trigonometric
+    context: applied
+    calculator: {class: active, ops: [root, integral]}
+    response_format: choice-4
+    answer_form: decimal-3
+    check: numeric
+    difficulty: hard
+    seconds: 220
+    option_order: natural-numeric
+    planned_key: D
+    fingerprint: {task_shape: compute, given: words, concept: distance-until-time-of-given-speed}
+  - number: 38
+    id: bc-5-mcq-b-q09
+    module: mcq-b
+    unit: 6
+    strand: u6-integral-properties
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: trigonometric
+    context: none
+    calculator: {class: active, ops: [integral]}
+    response_format: choice-4
+    answer_form: decimal-3
+    check: numeric
+    difficulty: medium
+    seconds: 160
+    option_order: natural-numeric
+    planned_key: D
+    fingerprint: {task_shape: compute, given: formula, concept: symmetry-and-numerical-integral}
+  - number: 39
+    id: bc-5-mcq-b-q10
+    module: mcq-b
+    unit: 4
+    strand: u4-rate-meaning
+    skill_group: "3.E-3.G"
+    representation: graphical
+    figure: function-graph
+    family: general
+    context: applied
+    calculator: {class: neutral, ops: []}
+    response_format: choice-4
+    answer_form: statement
+    check: editorial
+    difficulty: medium
+    seconds: 160
+    option_order: free
+    planned_key: B
+    fingerprint: {task_shape: interpret, given: graph-f, concept: rate-interpretation-from-context-graph}
+  - number: 40
+    id: bc-5-mcq-b-q11
+    module: mcq-b
+    unit: 6
+    strand: u6-riemann
+    skill_group: "1.C-1.D"
+    representation: verbal
+    figure: none
+    family: general
+    context: applied
+    calculator: {class: neutral, ops: []}
+    response_format: choice-4
+    answer_form: exact-number
+    check: exact
+    difficulty: medium
+    seconds: 160
+    option_order: natural-numeric
+    planned_key: B
+    fingerprint: {task_shape: estimate, given: words, concept: left-sum-from-described-readings}
+  - number: 41
+    id: bc-5-mcq-b-q12
+    module: mcq-b
+    unit: 7
+    strand: u7-separable
+    skill_group: "1.C-1.D"
+    representation: verbal
+    figure: none
+    family: exponential
+    context: applied
+    calculator: {class: active, ops: [evaluate]}
+    response_format: choice-4
+    answer_form: decimal-3
+    check: numeric
+    difficulty: hard
+    seconds: 220
+    option_order: natural-numeric
+    planned_key: C
+    fingerprint: {task_shape: compute, given: words, concept: separable-model-predicted-value}
+  - number: 42
+    id: bc-5-mcq-b-q13
+    module: mcq-b
+    unit: 10
+    strand: u10-alt-error
+    skill_group: "1.E-1.F"
+    representation: analytic
+    figure: none
+    family: logarithmic
+    context: none
+    calculator: {class: active, ops: [evaluate]}
+    response_format: choice-4
+    answer_form: decimal-3
+    check: numeric
+    difficulty: hard
+    seconds: 220
+    option_order: natural-numeric
+    planned_key: A
+    fingerprint: {task_shape: bound-error, given: series-term, concept: alternating-error-numerical-bound}
+frq:
+  - number: 1
+    id: bc-5-frq-a-q01
+    module: frq-a
+    scope: ab-common
+    theme: accumulation
+    archetype: rate-table-and-model
+    setting: applied
+    representations: [tabular, analytic]
+    figure: none
+    response_format: paper
+    practice_points: [3, 2, 2, 2]
+    parts:
+      - part: a
+        strand: u6-riemann
+        calculator: {class: neutral, ops: []}
+        answer_form: exact-number
+        check: exact
+        method_named: false
+        seconds: 180
+        points:
+          - {id: a1, skill_group: "2.A-2.B", kind: procedure}
+          - {id: a2, skill_group: "1.E-1.F", kind: answer}
+      - part: b
+        strand: u8-net-change
+        calculator: {class: active, ops: [integral]}
+        answer_form: decimal-3
+        check: numeric
+        method_named: false
+        seconds: 180
+        points:
+          - {id: b1, skill_group: "1.C-1.D", kind: setup}
+          - {id: b2, skill_group: "4.A-4.E", kind: units}
+      - part: c
+        strand: u5-evt-critical
+        calculator: {class: active, ops: [root, integral]}
+        answer_form: statement
+        check: numeric
+        method_named: false
+        seconds: 270
+        points:
+          - {id: c1, skill_group: "1.C-1.D", kind: setup}
+          - {id: c2, skill_group: "3.B-3.D", kind: justification}
+          - {id: c3, skill_group: "3.E-3.G", kind: justification}
+      - part: d
+        strand: u2-average-vs-instant
+        calculator: {class: active, ops: [derivative]}
+        answer_form: decimal-3
+        check: numeric
+        method_named: false
+        seconds: 180
+        points:
+          - {id: d1, skill_group: "2.C-2.E", kind: procedure}
+          - {id: d2, skill_group: "4.A-4.E", kind: units}
+  - number: 2
+    id: bc-5-frq-a-q02
+    module: frq-a
+    scope: bc
+    theme: polar
+    archetype: polar-motion
+    setting: none
+    representations: [graphical]
+    figure: polar-curve
+    response_format: paper
+    practice_points: [5, 1, 2, 1]
+    parts:
+      - part: a
+        strand: u9-polar-derivative
+        calculator: {class: active, ops: [evaluate]}
+        answer_form: decimal-3
+        check: numeric
+        method_named: false
+        seconds: 270
+        points:
+          - {id: a1, skill_group: "1.E-1.F", kind: procedure}
+          - {id: a2, skill_group: "1.E-1.F", kind: procedure}
+          - {id: a3, skill_group: "1.E-1.F", kind: answer}
+      - part: b
+        strand: u9-polar-area
+        calculator: {class: active, ops: [integral]}
+        answer_form: decimal-3
+        check: numeric
+        method_named: false
+        seconds: 180
+        points:
+          - {id: b1, skill_group: "1.C-1.D", kind: setup}
+          - {id: b2, skill_group: "1.E-1.F", kind: answer}
+      - part: c
+        strand: u9-planar-motion
+        calculator: {class: active, ops: [derivative]}
+        answer_form: decimal-3
+        check: numeric
+        method_named: false
+        seconds: 180
+        points:
+          - {id: c1, skill_group: "2.A-2.B", kind: procedure}
+          - {id: c2, skill_group: "4.A-4.E", kind: units}
+      - part: d
+        strand: u9-polar-derivative
+        calculator: {class: neutral, ops: []}
+        answer_form: statement
+        check: editorial
+        method_named: false
+        seconds: 180
+        points:
+          - {id: d1, skill_group: "3.B-3.D", kind: justification}
+          - {id: d2, skill_group: "3.E-3.G", kind: justification}
+  - number: 3
+    id: bc-5-frq-b-q01
+    module: frq-b
+    scope: ab-common
+    theme: function-analysis
+    archetype: piecewise-defined-function
+    setting: none
+    representations: [analytic]
+    figure: none
+    response_format: paper
+    practice_points: [3, 1, 5, 0]
+    parts:
+      - part: a
+        strand: u1-continuity
+        calculator: {class: none, ops: []}
+        answer_form: exact-number
+        check: exact
+        method_named: false
+        seconds: 180
+        points:
+          - {id: a1, skill_group: "1.E-1.F", kind: procedure}
+          - {id: a2, skill_group: "3.B-3.D", kind: justification}
+      - part: b
+        strand: u2-differentiability
+        calculator: {class: none, ops: []}
+        answer_form: statement
+        check: editorial
+        method_named: false
+        seconds: 270
+        points:
+          - {id: b1, skill_group: "3.B-3.D", kind: justification}
+          - {id: b2, skill_group: "3.B-3.D", kind: justification}
+          - {id: b3, skill_group: "3.E-3.G", kind: justification}
+      - part: c
+        strand: u8-average-value
+        calculator: {class: none, ops: []}
+        answer_form: exact-number
+        check: exact
+        method_named: false
+        seconds: 180
+        points:
+          - {id: c1, skill_group: "2.C-2.E", kind: procedure}
+          - {id: c2, skill_group: "1.E-1.F", kind: answer}
+      - part: d
+        strand: u6-ftc-evaluate
+        calculator: {class: none, ops: []}
+        answer_form: exact-number
+        check: exact
+        method_named: false
+        seconds: 180
+        points:
+          - {id: d1, skill_group: "1.E-1.F", kind: procedure}
+          - {id: d2, skill_group: "3.E-3.G", kind: justification}
+  - number: 4
+    id: bc-5-frq-b-q02
+    module: frq-b
+    scope: ab-common
+    theme: differential-equation
+    archetype: exponential-change-context
+    setting: applied
+    representations: [verbal]
+    figure: none
+    response_format: paper
+    practice_points: [4, 1, 3, 1]
+    parts:
+      - part: a
+        strand: u7-model-verify
+        calculator: {class: none, ops: []}
+        answer_form: equation
+        check: structural
+        method_named: false
+        seconds: 270
+        points:
+          - {id: a1, skill_group: "2.C-2.E", kind: procedure}
+          - {id: a2, skill_group: "1.E-1.F", kind: procedure}
+          - {id: a3, skill_group: "3.E-3.G", kind: justification}
+      - part: b
+        strand: u7-exponential-model
+        calculator: {class: none, ops: []}
+        answer_form: expression
+        check: structural
+        method_named: false
+        seconds: 180
+        points:
+          - {id: b1, skill_group: "1.C-1.D", kind: setup}
+          - {id: b2, skill_group: "1.E-1.F", kind: answer}
+      - part: c
+        strand: u7-separable
+        calculator: {class: none, ops: []}
+        answer_form: exact-number
+        check: exact
+        method_named: false
+        seconds: 270
+        points:
+          - {id: c1, skill_group: "1.E-1.F", kind: procedure}
+          - {id: c2, skill_group: "3.E-3.G", kind: interpretation}
+          - {id: c3, skill_group: "3.B-3.D", kind: justification}
+      - part: d
+        strand: u4-rate-meaning
+        calculator: {class: none, ops: []}
+        answer_form: statement
+        check: editorial
+        method_named: false
+        seconds: 90
+        points:
+          - {id: d1, skill_group: "4.A-4.E", kind: units}
+  - number: 5
+    id: bc-5-frq-b-q03
+    module: frq-b
+    scope: bc
+    theme: parametric
+    archetype: parametric-nocalc-parts
+    setting: none
+    representations: [analytic]
+    figure: none
+    response_format: paper
+    practice_points: [5, 1, 2, 1]
+    parts:
+      - part: a
+        strand: u9-parametric-derivative
+        calculator: {class: none, ops: []}
+        answer_form: exact-number
+        check: exact
+        method_named: false
+        seconds: 180
+        points:
+          - {id: a1, skill_group: "1.E-1.F", kind: procedure}
+          - {id: a2, skill_group: "1.E-1.F", kind: answer}
+      - part: b
+        strand: u9-parametric-second
+        calculator: {class: none, ops: []}
+        answer_form: exact-number
+        check: exact
+        method_named: false
+        seconds: 180
+        points:
+          - {id: b1, skill_group: "1.E-1.F", kind: procedure}
+          - {id: b2, skill_group: "2.C-2.E", kind: procedure}
+      - part: c
+        strand: u6-parts
+        calculator: {class: none, ops: []}
+        answer_form: expression
+        check: structural
+        method_named: false
+        seconds: 270
+        points:
+          - {id: c1, skill_group: "1.C-1.D", kind: setup}
+          - {id: c2, skill_group: "1.E-1.F", kind: procedure}
+          - {id: c3, skill_group: "4.A-4.E", kind: notation}
+      - part: d
+        strand: u9-parametric-arc-length
+        calculator: {class: none, ops: []}
+        answer_form: setup
+        check: structural
+        method_named: false
+        seconds: 180
+        points:
+          - {id: d1, skill_group: "3.B-3.D", kind: justification}
+          - {id: d2, skill_group: "3.E-3.G", kind: justification}
+  - number: 6
+    id: bc-5-frq-b-q04
+    module: frq-b
+    scope: bc
+    theme: series
+    archetype: series-integral-approximation
+    setting: none
+    representations: [analytic]
+    figure: none
+    response_format: paper
+    practice_points: [1, 1, 6, 1]
+    parts:
+      - part: a
+        strand: u10-series-operations
+        calculator: {class: none, ops: []}
+        answer_form: expression
+        check: structural
+        method_named: false
+        seconds: 270
+        points:
+          - {id: a1, skill_group: "2.C-2.E", kind: procedure}
+          - {id: a2, skill_group: "1.E-1.F", kind: procedure}
+          - {id: a3, skill_group: "4.A-4.E", kind: notation}
+      - part: b
+        strand: u10-alt-error
+        calculator: {class: none, ops: []}
+        answer_form: exact-number
+        check: exact
+        method_named: false
+        seconds: 270
+        points:
+          - {id: b1, skill_group: "3.B-3.D", kind: justification}
+          - {id: b2, skill_group: "3.B-3.D", kind: justification}
+          - {id: b3, skill_group: "3.E-3.G", kind: justification}
+      - part: c
+        strand: u10-absolute-conditional
+        calculator: {class: none, ops: []}
+        answer_form: statement
+        check: editorial
+        method_named: false
+        seconds: 270
+        points:
+          - {id: c1, skill_group: "3.B-3.D", kind: justification}
+          - {id: c2, skill_group: "3.B-3.D", kind: justification}
+          - {id: c3, skill_group: "3.E-3.G", kind: justification}
