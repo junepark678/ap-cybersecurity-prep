@@ -34,3 +34,9 @@ Fable and Astra re-audited, independently, only what changed after `rc-1`: the c
 | `audits/questions/astra-rc2.md` | `d556fd273a02f388e800325d812c2a08e71d0002d996ba919259a8e4979ada14` |
 | `audits/questions/fable-rc2-items.csv` | `dd614e7ddb5e222fdd9a52cdcd6d70a70157932bc8ff0106728becbfd59cf264` |
 | `audits/questions/fable-rc2.md` | `d65721858badb921bfcdaf6d834bc27473e87a0600fbcd7f8abda138bdafa9c4` |
+
+## #331 re-check sections and the summary
+
+After the #317 follow-up (#331), both text auditors re-checked the rebuilt lines at `8de68421` and appended a section headed "Re-check after #331 (8de68421)" to their own rc-2 text report. Astra's is in `audits/text/astra-rc2.md` at `ea135ad`, and Fable's is in `audits/text/fable-rc2.md` at `33fc156`. Both merged unchanged, and neither needed any path replaced.
+
+`audits/SUMMARY.md` (#104) summarizes every audit for the repository owner: counts, findings, changes, acceptances, what was re-run for `rc-2`, and the environments. `audits/acceptance/` holds the two auditors' confirmations of it.
