@@ -2,6 +2,9 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectStyle, measure, type Box } from './harness.ts';
 import { questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
+import {
+  assistiveClick, characterMiddle, doubleClickReleasedAt, drag, onePixelDrag, outside, selectedText, selectionReaches, shiftClick,
+} from './support/choice-gestures.ts';
 import { REQUIRED_VIEWPORTS } from './viewports.ts';
 import { TOKENS } from '../src/styles/tokens.ts';
 import { t, text } from '../src/text/catalogue.ts';
@@ -321,6 +324,117 @@ test.describe('option eliminator at the 1909×951 shell reference viewport', () 
     expect((await storedRecord(page, ID))!.attempt!.questions[1], 'saved').toMatchObject({ selected: 'C', eliminated: ['B'] });
     await expect(v.choice('B')).toHaveClass(/Choice--eliminated/);
     await expect(v.choice('C')).toHaveAttribute('aria-checked', 'true');
+  });
+
+  test.describe('a gesture that selects text in a struck choice changes nothing (#447, ADR 0005 section 5)', () => {
+    type View = ReturnType<typeof view>;
+    /** C chosen and B struck, saved: where each gesture starts. */
+    async function struckB(page: Page, appUrl: string) {
+      const v = await openQuestion(page, appUrl);
+      await v.toggle.click();
+      await v.control('B').click();
+      await v.choice('C').click();
+      await savedQuestion(page, 1).toMatchObject({ selected: 'C', eliminated: ['B'] });
+      return v;
+    }
+    /** The answer and the strikes on screen, and as saved. */
+    async function expectState(page: Page, v: View, selected: string | null, eliminated: string[]) {
+      for (const letter of LETTERS) {
+        await expect(v.choice(letter), `${letter} checked`).toHaveAttribute('aria-checked', String(letter === selected));
+        if (eliminated.includes(letter)) await expect(v.choice(letter), `${letter} struck`).toHaveClass(/Choice--eliminated/);
+        else await expect(v.choice(letter), `${letter} not struck`).not.toHaveClass(/Choice--eliminated/);
+      }
+      await expect(page.locator('.ChoiceRow__strike')).toHaveCount(eliminated.length);
+      await savedQuestion(page, 1).toMatchObject({ selected, eliminated });
+    }
+    /** The same after a reload: what was saved is what the sitting reopens. */
+    async function expectAfterReload(page: Page, v: View, selected: string | null, eliminated: string[]) {
+      await page.reload();
+      await resumeFromHome(page, ID);
+      await expect(v.pane).toBeVisible();
+      expect((await storedRecord(page, ID))!.attempt!.questions[1], 'saved').toMatchObject({ selected, eliminated });
+      await expectState(page, v, selected, eliminated);
+    }
+    /** A point in B's first line of text, and one in the gap between B and C, outside every choice. */
+    async function points(page: Page, v: View) {
+      const run = await measure(v.run('B'));
+      const [b, c] = [await measure(v.choice('B')), await measure(v.choice('C'))];
+      const x = Math.round(run.x + 20);
+      const gap = { x, y: Math.round((bottom(b) + c.y) / 2) };
+      expect(await outside(page, gap, '.Choice'), 'the gap is outside every choice').toBe(true);
+      return { text: { x, y: Math.round(centreY(run)) }, gap };
+    }
+
+    test('a double click whose second press is released in the gap below the choice, after a reload too (R19)', async ({ page, appUrl }) => {
+      const v = await struckB(page, appUrl);
+      const { text, gap } = await points(page, v);
+      // The first click restores and selects B (DEC-35); the second selects a word and is dragged into the gap, so the
+      // click that ends the gesture lands on the group around the choices.
+      await doubleClickReleasedAt(page, text, gap);
+      expect(await selectionReaches(v.choice('B')), 'the double click selected text in B').toBe(true);
+      await expectState(page, v, 'C', ['B']);
+      await expectAfterReload(page, v, 'C', ['B']);
+      // A double click released on the choice still puts everything back, and a single click still chooses at once.
+      await v.run('B').dblclick();
+      await expectState(page, v, 'C', ['B']);
+      await page.mouse.click(5, 300);
+      await v.run('B').click();
+      await expect(v.choice('B'), 'no wait for a second click').toHaveAttribute('aria-checked', 'true', { timeout: 250 });
+      await expectState(page, v, 'B', []);
+    });
+
+    test('a 1 px drag across a character or a Shift-click that extends a selection, after a reload too (R20)', async ({ page, appUrl, browserName }) => {
+      const v = await struckB(page, appUrl);
+      // A 1 px drag across the middle of a character selects just that character.
+      await onePixelDrag(page, v.run('B'), 3);
+      expect(await selectedText(page), 'one character').toHaveLength(1);
+      expect(await selectionReaches(v.choice('B'))).toBe(true);
+      await expectState(page, v, 'C', ['B']);
+      // A Shift-click that extends a selection already in B.
+      const [from, to, further] = await Promise.all([1, 4, 10].map(index => characterMiddle(v.run('B'), index)));
+      await drag(page, { x: Math.round(from.x), y: from.y }, { x: Math.round(to.x), y: to.y });
+      const dragged = await selectedText(page);
+      await shiftClick(page, { x: Math.round(further.x), y: further.y });
+      expect((await selectedText(page)).length, 'the Shift-click extended the selection').toBeGreaterThan(dragged.length);
+      expect(await selectionReaches(v.choice('B'))).toBe(true);
+      await expectState(page, v, 'C', ['B']);
+      if (browserName === 'chromium') {
+        // Chromium also extends a selection in the stem into the choice. WebKit collapses it instead, so there the
+        // Shift-click is a plain click.
+        const stem = await measure(page.locator('.QuestionPane__stem'));
+        await drag(page, { x: Math.round(stem.x + 10), y: Math.round(stem.y + 8) }, { x: Math.round(stem.x + 80), y: Math.round(stem.y + 8) });
+        await shiftClick(page, { x: Math.round(further.x), y: further.y });
+        expect(await selectionReaches(v.choice('B')), 'the Shift-click extended the stem selection into B').toBe(true);
+        await expectState(page, v, 'C', ['B']);
+      }
+      await expectAfterReload(page, v, 'C', ['B']);
+      // A plain click still chooses at once while text a drag selected in the choice is highlighted.
+      await onePixelDrag(page, v.run('B'), 3);
+      await v.run('B').click({ position: { x: 4, y: 4 } });
+      await expectState(page, v, 'B', []);
+    });
+
+    test('assistive technology chooses even after a drag left text selected in the choice, after a reload too (R22)', async ({ page, appUrl }) => {
+      const v = await struckB(page, appUrl);
+      const { text, gap } = await points(page, v);
+      // A drag from B's text into the gap selects text in B; its click lands outside B and chooses nothing.
+      await drag(page, text, gap);
+      expect(await selectionReaches(v.choice('B'))).toBe(true);
+      await expectState(page, v, 'C', ['B']);
+      // Assistive technology activates B with that text still selected: a click with no count. It restores and selects
+      // B in one action (DEC-35).
+      await assistiveClick(v.choice('B'));
+      await expectState(page, v, 'B', []);
+      // An activation while a press is held chooses too, and that press's release chooses nothing after it.
+      const d = await characterMiddle(v.run('D'), 2);
+      await page.mouse.move(Math.round(d.x), d.y);
+      await page.mouse.down();
+      await page.mouse.move(Math.round(d.x) + 40, d.y, { steps: 4 });
+      await assistiveClick(v.choice('A'));
+      await page.mouse.up();
+      await expectState(page, v, 'A', []);
+      await expectAfterReload(page, v, 'A', []);
+    });
   });
 
   test('eliminating the selected choice clears the answer; striking another choice leaves it', {

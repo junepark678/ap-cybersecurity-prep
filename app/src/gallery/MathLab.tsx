@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import {
-  annotationsFor, captureSelection, choiceGesture, clickChoice, defaultStyle, firstOverlap, pressChoice, removeAnnotation,
-  saveAnnotation, type AnnotationStore,
+  annotationsFor, captureSelection, choiceGestures, defaultStyle, firstOverlap, removeAnnotation, saveAnnotation,
+  type AnnotationStore,
 } from '../annotations';
 import { SPLIT_RATIO, SplitPanes } from '../components';
 import type { VersionedAnswers } from '../content/generated/versioned-answers';
@@ -62,13 +62,13 @@ interface Split { ratio: number; onRatio: (ratio: number) => void }
 
 /**
  * One question: its directions and stem, and its choices or response field. A choice is a label around its radio, so
- * a click anywhere on it chooses; a drag, double click or triple click that selects words in it does not, as on the
- * question screen.
+ * a click anywhere on it chooses. Each label binds itself to the shared gesture rule (ADR 0005 section 5), as the
+ * question screen's choices do: a drag, Shift-click, double or triple click that selects words in it leaves the
+ * response as it was before the gesture's first press, and the rule cancels the label's own activation for it.
  */
 function Question({ step, attempt, layout, split, respond }: {
   step: Step; attempt: Attempt; layout: Layout; split: Split; respond: (value: string) => void;
 }) {
-  const gesture = useRef(choiceGesture<string>()).current;
   const layer = (scope: string) => ({ ...annotationsFor(attempt.store, scope), reopen: false });
   const response = attempt.responses[step.item.id] ?? '';
   const prompt = <div class="MathLab__prompt">
@@ -84,18 +84,9 @@ function Question({ step, attempt, layout, split, respond }: {
       {(step.item.options ?? []).map((option, index) => {
         const letter = LETTERS[index];
         return <label class="MathLab__option" key={letter} data-letter={letter}
-          onPointerDown={(event: PointerEvent) => pressChoice(gesture, event)}
-          onPointerCancel={() => { gesture.start = null; }}
-          onClick={(event: MouseEvent) => {
-            // The label passes its click on to its radio, and that click comes back here: it is not one of the gesture's.
-            if ((event.target as Element).localName === 'input') return;
-            const click = clickChoice(gesture, event, event.currentTarget as HTMLElement, response);
-            if (click.act === 'choose') return;
-            // Cancelling the label's click keeps its radio as it was and leaves the selection for the highlight button;
-            // a double or triple click also puts back the response its first click replaced.
-            event.preventDefault();
-            if (click.act === 'restore' && click.before !== response) respond(click.before);
-          }}>
+          ref={(element: HTMLLabelElement | null) => choiceGestures.bind<string>(element, {
+            state: () => response, restore: before => { if (before !== response) respond(before); },
+          })}>
           <input type="radio" name={step.item.id} value={letter} checked={response === letter} onChange={() => respond(letter)} />
           <span class="MathLab__letter" aria-hidden="true">{letter}</span>
           <VersionedBlocks blocks={paragraphs([option])} scope={scopeKey.choice(step, letter)} annotations={layer(scopeKey.choice(step, letter))} />

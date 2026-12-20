@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, recordCspViolations, test } from './fixtures.ts';
 import { repoRoot } from './support/paths.ts';
+import {
+  assistiveClick, characterMiddle, doubleClickReleasedAt, drag, onePixelDrag, outside, selectedText, selectionReaches, shiftClick,
+} from './support/choice-gestures.ts';
 import { paragraphs, planVersioned, visitVersionedRuns } from '../src/render/versioned-plan.ts';
 import type { VersionedBlock } from '../src/content/versioned.ts';
 import { mathLabText } from '../src/text/math-lab.ts';
@@ -555,6 +558,81 @@ test.describe('formulas in schema-v2 content', () => {
     await page.locator('#leave').click();
     await page.locator('#leave').click();
     await expect(radio('C')).toBeChecked();
+  });
+
+  test.describe('a gesture that selects text in a choice changes nothing (#447, ADR 0005 section 5)', () => {
+    const label = (page: Page, letter: string) => page.locator(`#screen label[data-letter="${letter}"]`);
+    const radio = (page: Page, letter: string) => page.locator(`#screen input[type="radio"][value="${letter}"]`);
+    const letterOf = (page: Page, letter: string) => label(page, letter).locator('.MathLab__letter');
+    /** The response on screen: the lab keeps it in the attempt, drawn again on reopening; there are no strikes. */
+    async function expectState(page: Page, selected: string) {
+      for (const letter of ['A', 'B', 'C', 'D']) {
+        if (letter === selected) await expect(radio(page, letter), `${letter} checked`).toBeChecked();
+        else await expect(radio(page, letter), `${letter} not checked`).not.toBeChecked();
+      }
+    }
+    /** The same after leaving the question screen and opening it again, which draws it from the attempt. */
+    async function expectAfterReopening(page: Page, selected: string) {
+      await page.locator('#leave').click();
+      await expect(page.locator('#screen')).toHaveCount(0);
+      await page.locator('#leave').click();
+      await expectState(page, selected);
+    }
+    /** C chosen: where each gesture starts. */
+    async function chosenC(page: Page, appUrl: string) {
+      await openLab(page, appUrl);
+      await radio(page, 'C').check();
+      await expectState(page, 'C');
+    }
+    /** B's letter, and a point in the gap between the B and C labels, outside every choice. */
+    async function points(page: Page) {
+      const middle = await characterMiddle(letterOf(page, 'B'), 0);
+      const [b, c] = [(await label(page, 'B').boundingBox())!, (await label(page, 'C').boundingBox())!];
+      const gap = { x: Math.round(middle.x), y: Math.round((b.y + b.height + c.y) / 2) };
+      expect(await outside(page, gap, 'label'), 'the gap is outside every choice').toBe(true);
+      return { letter: { x: Math.round(middle.x), y: middle.y }, gap };
+    }
+
+    test('a double click on a formula whose second press is released in the gap below the choice (R19)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { gap } = await points(page);
+      const numerator = (await label(page, 'B').locator('mfrac > :first-child').boundingBox())!;
+      await doubleClickReleasedAt(page, { x: Math.round(numerator.x + numerator.width / 2), y: Math.round(numerator.y + numerator.height / 2) }, gap);
+      expect(await selectionReaches(label(page, 'B')), 'the double click selected text in B').toBe(true);
+      await expectState(page, 'C');
+      await expectAfterReopening(page, 'C');
+    });
+
+    test('a 1 px drag across a character or a Shift-click that extends a selection (R20)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      await onePixelDrag(page, letterOf(page, 'B'), 0);
+      expect(await selectedText(page), 'the letter').toBe('B');
+      await expectState(page, 'C');
+      // A drag from B's letter over its formula, then a Shift-click past the formula, inside the label.
+      const { letter } = await points(page);
+      const formula = (await label(page, 'B').locator('mfrac').boundingBox())!;
+      await drag(page, { x: letter.x - 3, y: letter.y }, { x: Math.round(formula.x + formula.width / 2), y: letter.y });
+      const dragged = await selectedText(page);
+      await shiftClick(page, { x: Math.round(formula.x + formula.width + 30), y: letter.y });
+      expect((await selectedText(page)).length, 'the Shift-click extended the selection').toBeGreaterThan(dragged.length);
+      expect(await selectionReaches(label(page, 'B'))).toBe(true);
+      await expectState(page, 'C');
+      await expectAfterReopening(page, 'C');
+      // A single click still chooses at once.
+      await label(page, 'B').locator('mfrac > :first-child').click();
+      await expect(radio(page, 'B'), 'no wait for a second click').toBeChecked({ timeout: 250 });
+    });
+
+    test('assistive technology chooses even after a drag left text selected in the choice (R22)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { letter, gap } = await points(page);
+      await drag(page, { x: letter.x - 3, y: letter.y }, gap);
+      expect(await selectionReaches(label(page, 'B'))).toBe(true);
+      await expectState(page, 'C');
+      await assistiveClick(label(page, 'B'));
+      await expectState(page, 'B');
+      await expectAfterReopening(page, 'B');
+    });
   });
 
   test('answers load only with the results, which draw explanation and rubric formulas', async ({ page, appUrl, shot }) => {
