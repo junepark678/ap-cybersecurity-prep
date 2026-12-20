@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "comment": "Allowlist for unmodified Alpine packages bundled in the AppImage and loaded dynamically. GPL without a linking exception is deliberately absent; a package whose Alpine field includes it needs an override that says which licence covers the files actually shipped.",
+  "allowed": [
+    "MIT", "X11", "MIT-open-group", "ISC", "0BSD", "BSD-2-Clause", "BSD-3-Clause", "BSD-4-Clause", "Apache-2.0", "BSL-1.0", "Zlib",
+    "Libpng", "bzip2-1.0.6", "IJG", "FTL", "ICU", "Unicode-3.0", "HPND", "HPND-sell-variant", "SGI-B-2.0",
+    "Bitstream-Vera", "blessing", "Beerware", "AFL-2.1",
+    "LGPL-2.0-or-later", "LGPL-2.1-or-later", "LGPL-3.0-or-later",
+    "MPL-2.0", "MPL-1.1"
+  ],
+  "exceptions": {
+    "GCC-exception-3.1": ["GPL-3.0-or-later"],
+    "LLVM-exception": ["Apache-2.0"]
+  },
+  "packages": {
+    "libgcc": { "declared": "GPL-2.0-or-later AND LGPL-2.1-or-later", "applied": "GPL-3.0-or-later WITH GCC-exception-3.1", "basis": "GCC runtime library; Alpine's field is for the whole gcc source" },
+    "libstdc++": { "declared": "GPL-2.0-or-later AND LGPL-2.1-or-later", "applied": "GPL-3.0-or-later WITH GCC-exception-3.1", "basis": "GCC runtime library" },
+    "libatomic": { "declared": "GPL-2.0-or-later AND LGPL-2.1-or-later", "applied": "GPL-3.0-or-later WITH GCC-exception-3.1", "basis": "GCC runtime library" },
+    "llvm23-libs": { "declared": "Apache-2.0", "applied": "Apache-2.0 WITH LLVM-exception", "basis": "LLVM's licence; Alpine omits the exception" },
+    "eudev-libs": { "declared": "GPL-2.0-or-later", "applied": "LGPL-2.1-or-later", "basis": "only libudev.so.1 is shipped; libudev is LGPL-2.1-or-later, the GPL parts are the daemon and tools" },
+    "libelf": { "declared": "GPL-3.0-or-later AND ( GPL-2.0-or-later OR LGPL-3.0-or-later )", "applied": "LGPL-3.0-or-later", "basis": "only libelf.so.1 is shipped; elfutils libraries are GPL-2.0-or-later OR LGPL-3.0-or-later, GPL-3.0-or-later covers the tools" },
+    "libgcrypt": { "declared": "LGPL-2.1-or-later AND GPL-2.0-or-later", "applied": "LGPL-2.1-or-later", "basis": "only libgcrypt.so.20 is shipped; the GPL part is the tools and manual" },
+    "libgpg-error": { "declared": "GPL-2.0-or-later AND LGPL-2.1-or-later", "applied": "LGPL-2.1-or-later", "basis": "only libgpg-error.so.0 is shipped; the GPL part is the tools" },
+    "gst-plugins-base": { "declared": "GPL-2.0-or-later AND LGPL-2.0-or-later", "applied": "LGPL-2.0-or-later", "basis": "only the helper libraries WebKit links are shipped, no plugin and no tool" },
+    "xz-libs": { "declared": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later", "applied": "0BSD", "basis": "only liblzma.so.5 is shipped" },
+    "hyphen": { "declared": "GPL-2.0-or-later LGPL-2.0-or-later MPL-1.1", "applied": "LGPL-2.1-or-later OR MPL-1.1", "basis": "tri-licensed upstream (GPL/LGPL/MPL); Alpine lists the three without OR" },
+    "aom-libs": { "declared": "BSD-2-Clause AND custom", "applied": "BSD-2-Clause", "basis": "custom is the Alliance for Open Media Patent License 1.0, a patent grant that adds no condition on redistribution" },
+    "libmd": { "declared": "BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain", "applied": "BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware", "basis": "the remainder is public domain" },
+    "libxkbcommon": { "declared": "MIT AND MIT-open-group AND HPND AND HPND-sell-variant AND LicenseRef-digital-equipment-corporation", "applied": "MIT AND MIT-open-group AND HPND AND HPND-sell-variant", "basis": "the LicenseRef is an HPND-style Digital Equipment Corporation notice in the upstream LICENSE" },
+    "adwaita-icon-theme": { "declared": "LGPL-3.0-or-later OR CC-BY-SA-3.0", "applied": "LGPL-3.0-or-later", "basis": "elect the LGPL option; icons are data, unmodified" }
+  }
+}

@@ -1,0 +1,27 @@
+# Top-level Alpine packages for the AppImage build image (#132).
+# The resolved closure is pinned in apk.lock; this list only names the roots.
+# --- toolchain and packaging tools (never shipped)
+build-base
+rust
+cargo
+pkgconf
+squashfs-tools
+pax-utils
+file
+zstd
+# --- link-time and runtime roots (shipped closure is derived from the binaries)
+webkit2gtk-4.1-dev
+gtk+3.0-dev
+librsvg
+adwaita-icon-theme
+font-dejavu
+# --- optional graphics variant B (bundled Mesa llvmpipe)
+mesa-dri-gallium
+mesa-egl
+mesa-gbm
+mesa-gles
+mesa-gl
+# --- licence texts by SPDX identifier
+spdx-licenses-list
+spdx-licenses-json
+jq

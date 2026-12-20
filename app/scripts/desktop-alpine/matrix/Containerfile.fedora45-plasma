@@ -1,0 +1,8 @@
+# Off-screen KDE Plasma 6 session host (#132 launch matrix): KWin's virtual
+# Wayland backend with the Plasma shell, software rendering only. A desktop
+# session brings its own toolkits, so this host is not GTK-free; the probe's
+# mapping audit still requires that the app maps nothing from it.
+FROM registry.fedoraproject.org/fedora@sha256:16145613663a5e031a1c63d18496399a5a3479833d306c039d8f8c337cae66e3
+RUN dnf install -y --setopt=install_weak_deps=False kwin-wayland plasma-workspace plasma-desktop kactivitymanagerd kf6-kded spectacle \
+      mesa-dri-drivers mesa-libEGL mesa-libgbm libglvnd-gles libglvnd-egl libglvnd-opengl dbus-daemon dbus-tools xorg-x11-server-Xwayland strace procps-ng libatomic \
+      dejavu-sans-fonts breeze-icon-theme && dnf clean all

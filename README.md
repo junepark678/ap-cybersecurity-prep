@@ -50,47 +50,22 @@ PDFs, or start in the `pdf/` folder if you already have them.
 
 ## Open Practice Exam offline
 
-Open the static [release build](app/README.md#release-exam-packaging-96)
-in Chromium for local testing. If you have a
-[desktop build](docs/decisions/0002-tauri-desktop-shell.md) with exams included,
-install it from a trusted source before going offline.
+The Practice Exam desktop app is built on Alpine Linux and ships as a Linux x86-64 AppImage.
+Distribution approval is pending. The static web build supports development
+and tests. [Desktop build instructions](app/README.md#desktop-builds) ·
+[Native verification](docs/app/native-verification.md)
 
-### macOS Gatekeeper
+### Open the AppImage
 
-Open the disk image, drag **Practice Exam** to Applications and open it there.
-The planned build is ad-hoc signed and not notarized. Gatekeeper may block
-first launch. If you trust the file and your device policy allows it, look
-for **Open Anyway** in System Settings → Privacy & Security. Intel Macs remain
-untested.
+In the AppImage file's properties, allow it to run as a program, then open it.
+It includes WebKitGTK. Run it in a desktop session with D-Bus so the shell
+can enforce a single instance.
 
-### Windows SmartScreen
+### Linux graphics and DMA-BUF
 
-Open the `.exe` installer. SmartScreen may warn about an unknown publisher
-because the installer is unsigned. Check the file's origin before continuing.
-If you trust it and your device permits it, select **More info** and then
-**Run anyway**. Open **Practice Exam** from Start after installation.
-
-### Windows WebView2
-
-Windows 11 includes the WebView2 runtime. The installer's bootstrapper
-downloads and installs WebView2 only if it is missing. Only that step needs
-a network connection. The app uses the exam files on your device.
-
-### Linux AppImage and Debian package
-
-In the AppImage file's properties, allow it to run as a program, then open
-it. It includes WebKitGTK, so it runs on hosts without WebKitGTK installed.
-Alternatively, open the `.deb` in your package manager and install
-`libwebkit2gtk-4.1-0` and `libgtk-3-0` with it. Open **Practice Exam** from
-the applications menu. Use a single window, especially on systems without
-a D-Bus session bus, where another instance can start.
-
-### Linux DMA-BUF workaround
-
-If the window is blank or crashes on an NVIDIA or Wayland setup, try opening
-the app from a terminal. Put `WEBKIT_DISABLE_DMABUF_RENDERER=1` followed by
-a space before the path to the executable. This applies to that launch only.
-The app never sets it.
+The AppImage uses CPU painting by default, with WebKit compositing and DMA-BUF
+disabled. Set `PRACTICE_EXAM_RENDERER=gl` before launching from a terminal to
+try compositing with the bundled Mesa software renderer.
 
 ### Start a sitting and keep your work
 

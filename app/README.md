@@ -10,6 +10,8 @@ The orchestrator maintains [released.yaml](../exams/released.yaml). It lists `ex
 
 Install the repository tools with `make setup` at the repository root. The build uses `uv run --locked` and the same entry point as `apcy compile` in a temporary directory. It checks all five current hashes together because the batch decision covers all five. Every exam needs council clearance, and the latest batch rounds must approve that same set of hashes at every stage. If the decisions include page inventories, run `apcy render` for those exams in the [print environment](../docs/pdf.md) first. `node scripts/released.ts --renders` lists them. The app job reproduces them on a clean checkout. A missing or changed inventory blocks packaging.
 
+The Alpine desktop build passes its fresh compilation to a separate container stage.
+
 Only listed exams reach the catalogue, the attempt import metadata and the output directory. Each validated package must have 60 questions and 14 distinct one-point criteria. Its scripts are `exams/<id>.questions.js` and `exams/<id>.answers.js`. Only referenced SVGs are copied. The app loads answers at results, and anyone with the distribution can read them. Changing the embedded exams requires rebuilding the desktop app.
 
 The build reports the byte count and checks for development content, source maps and prohibited Python files. The PR job builds this tree separately from its development artifact. `pnpm exec vitest run scripts/release.test.ts` exercises the compiler and gates in temporary repositories with synthetic records. `node --test scripts/check-release-content.test.mjs` exercises the standalone content check.
@@ -39,7 +41,7 @@ Five additional tests per engine start on Home with Practice mode off. They answ
 
 The `app-sweep-<commit>` artifact contains `sweep/form-1.md` through `sweep/form-5.md` with relative PNG links, `sweep/report.json`, Playwright results, coverage and failure traces. Run both report commands even after a failed browser run. The report fails on missing, duplicate, stale or unexpected rows, missing or wrong-size captures, score or break mismatches and incomplete test runs. Record the commit, candidate hashes, `app`, `app-e2e` and sweep run links, counts and affected screenshot paths on the tracker. Link each failure to an issue before qualification. Route content findings to the authors through the council's changed-item rule and renderer findings to B1.2 (#77). After a fix, rerun the full matrix and link both runs.
 
-**Native smoke remains a separate requirement.** #132 must launch the production bundles built from the exact commit in `sweep/plan.json` and verify the five listed exams against that catalogue. Attach the platform run links and bundle identities alongside the browser evidence for #99, following [ADR 0002 §7](../docs/decisions/0002-tauri-desktop-shell.md#7-testing). Playwright WebKit supplies browser evidence only.
+**Native smoke remains a separate requirement.** #132 must launch the production AppImage built from the exact commit in `sweep/plan.json` and verify the five listed exams against that catalogue. Attach the local run evidence and the AppImage SHA-256 alongside the browser evidence for #99, following [ADR 0002 §7](../docs/decisions/0002-tauri-desktop-shell.md#7-testing). Playwright WebKit supplies browser evidence only.
 
 ## Tokens, fonts, icons and primitives (#73)
 
@@ -115,9 +117,9 @@ The `app-sweep-<commit>` artifact contains `sweep/form-1.md` through `sweep/form
 - The switch is the attempt's `lineReader` preference (`src/shell/reader.ts`). It starts off for each attempt, is kept through navigation and sections, and survives a reload. The single column draws the mask over the frame's content band through `ExamFrame`'s `contentRef` and `contentOverlay`, under the header, footer and panels. A split question's mask is drawn by `SplitPanes` (its `lineReader` property) over the active pane's scroll region alone, never over the divider or a pane's fixed header. The active pane is the one last pointed at or focused, the stimulus pane until then, and it is kept across the set. The gallery's "Line reader" section shows two stand-alone panes.
 - `src/shell/keys.ts` is the shell's key dispatcher. It listens on the window in the capture phase, ahead of every other key listener, and matches exact modifiers. It does nothing during IME composition, with AltGraph held, behind an `aria-modal` dialog, or from a typing field, and it supports the DEC-64 fallback, Control + comma then a key. A held prefix or chord acts once. A key it handles (a shortcut, the prefix, the key after the prefix) reaches no other listener, so Escape after the prefix only cancels it. The key after the prefix stays consumed, repeats included, until it is released. Focus moving to another element cancels an armed prefix. It never handles zoom keys, nor the keys the response editor owns.
 - The keymap (#87) is generated: `pnpm keymap` (`scripts/keymap.mjs`) reads the shortcut table of `specs/ui/flow-tools-section-2.md` section 8, the clipboard chords of DEC-63, the fallback table of DEC-64 and the chords ADR 0002 section 5 says no app can receive, and writes the committed `src/shell/hooks/keymap.generated.ts`: each action with its owner (shell, editor or host), its Windows-and-Linux and Mac chords by physical key, and its fallback key, plus the rows of More → Shortcuts. `node scripts/keymap.mjs --check` (the first step of `pnpm check`, and `keymap.test.ts`) fails when the specs and the file disagree, and the generator fails on any spec row it cannot place. `src/shell/sitting-keys.ts` binds each shell action to what its control on screen does, available exactly where that control is live (footer actions need an uncovered footer, question tools an uncovered content band, nothing changes a read-only sitting). In a typing field, the timer, region cycling and available navigation commands can run. The annotation sheet disables navigation. AltGraph and dead keys stay with the field. Behind a modal only the dialog's own shortcut runs (F1 closes Shortcuts, the help chord closes Help). F6 and Shift+F6 cycle the frame's `data-region` bands (`src/shell/regions.ts`; the annotation sheet stands in for the footer it covers). After Control + comma, a key naming a response-editor function goes to the focused editor as an `apcy-editor-command` event; the editor lab installs the same dispatcher. `e2e/keys.spec.ts` presses every binding on both platform styles, and each fallback, and checks the guards, the regions and the list.
-- Zoom is the host's page zoom (DEC-02). [docs/app/reading-aids.md](../docs/app/reading-aids.md) records the method, the steps and range per platform (not measurable before the desktop shell exists) and what is measured. `e2e/reader.spec.ts` checks 80%, 125%, 150% and 200% of a 1920×1080 and a 1280×768 window as effective CSS viewports at the matching device scale, in both browsers. Below the 960×540 floor the frame brings a focused control wholly into the window (`ExamFrame`, DEC-10), and the line reader keeps a band moved by the keyboard in it. Keyboard focus brings the whole outward ring into view in every box that scrolls the control (`revealWithRing`), and again when the window shrinks. `e2e/reader-focus.spec.ts` covers the focus and prefix regressions found on #88. `e2e/reader-split.spec.ts` checks the line reader on fx-full's first item set: the active pane, pointer and focus, keys, panels, typing fields, modal dialogs, chords and the same zoom sizes, in both browsers. `e2e/reader-more.spec.ts` turns the switch through More > Assistive Technology, Ctrl+L and the fallback with the real panel, the Exit dialog and the annotation sheet open. It checks that the mask stays under the panel, the dialogs, the timer's notice and the frame's controls, and that it ends at the top of the sheet. It also checks that focus keeps its whole ring in view across panes and as the window shrinks. Every reader spec reopens its seeded sitting from Home, on each load and reload.
+- Zoom is the host's page zoom (DEC-02). [docs/app/reading-aids.md](../docs/app/reading-aids.md) records the Linux WebKitGTK zoom steps and range. `e2e/reader.spec.ts` checks 80%, 125%, 150% and 200% of a 1920×1080 and a 1280×768 window as effective CSS viewports at the matching device scale, in both browsers. Below the 960×540 floor the frame brings a focused control wholly into the window (`ExamFrame`, DEC-10), and the line reader keeps a band moved by the keyboard in it. Keyboard focus brings the whole outward ring into view in every box that scrolls the control (`revealWithRing`), and again when the window shrinks. `e2e/reader-focus.spec.ts` covers the focus and prefix regressions found on #88. `e2e/reader-split.spec.ts` checks the line reader on fx-full's first item set: the active pane, pointer and focus, keys, panels, typing fields, modal dialogs, chords and the same zoom sizes, in both browsers. `e2e/reader-more.spec.ts` turns the switch through More > Assistive Technology, Ctrl+L and the fallback with the real panel, the Exit dialog and the annotation sheet open. It checks that the mask stays under the panel, the dialogs, the timer's notice and the frame's controls, and that it ends at the top of the sheet. It also checks that focus keeps its whole ring in view across panes and as the window shrinks. Every reader spec reopens its seeded sitting from Home, on each load and reload.
 
-Question and answer payloads are emitted as separate classic scripts. Answers are plainly readable in `dist/exams/*.answers.js`; they are loaded only when a future results view requests them and are not secret.
+Question and answer payloads are emitted as separate classic scripts. Answers are plainly readable in `dist/exams/*.answers.js`; they load on demand for Results and are not secret.
 
 ## Question navigator and review page (#80)
 
@@ -204,3 +206,45 @@ What the suite covers today, and what it does not:
 - Playwright's WebKit is not desktop evidence. The Tauri desktop smoke is B0.7.
 
 Seeded failures: `APCY_E2E_SEED_FAILURE=<project>` makes the named project fail (the workflow offers it as a manual input), and `APCY_E2E_SEED_NINTH=1` registers a ninth, untagged spec that `chromium-file` must not run (checked by `scripts/e2e-projects.test.ts`).
+
+## Desktop builds
+
+Practice Exam ships as a single x86-64 Linux AppImage. On a Linux build host
+with rootless Podman, configure the [kept input snapshot](scripts/desktop-alpine/README.md),
+then run the release build from `app/`.
+
+```sh
+pnpm desktop:build
+```
+
+The script writes `Practice_Exam-release-x86_64.AppImage` under
+`${APCY_DESKTOP_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/apcy-desktop-linux}/out`.
+The release profile is `dev.apcyprep.practice`. The web stage uses pinned Node
+26.15.0 and pnpm 12.29.0. Alpine 3.25.1 uses its Rust and Cargo 1.100.1 packages.
+The release stage verifies the approved catalogue with the
+[release compiler checks](#release-exam-packaging-96) when there are published
+exams. The current empty list displays the expected catalogue alert.
+
+Run the complete candidate gate from the repository root.
+
+```sh
+tools/desktop-linux.sh
+tools/desktop-linux.sh smoke
+tools/desktop-linux.sh test
+```
+
+This builds both AppImages, checks the package and locked Rust crate notices
+and exercises the [launch matrix](../docs/app/native-verification.md#alpine-appimage)
+and 46-check development smoke. The fixture AppImage uses the separate
+`dev.apcyprep.practice.dev` profile. The smoke and the normal app use a session
+bus for single-instance enforcement.
+
+For unbundled shell work, `pnpm desktop:dev-build` from `app/` still builds a
+development executable using the host's Rust and WebKitGTK development tools.
+`pnpm desktop:check-locks` checks lockfile drift in that developer path.
+`pnpm test:desktop` covers config, release content, no-Python guards,
+the [Rust notice gate](scripts/native-inventory.md) and the WebDriver harness.
+
+AppRun defaults to CPU painting and disables WebKit compositing and DMA-BUF.
+`PRACTICE_EXAM_RENDERER=gl` enables compositing using bundled Mesa. See the
+[native verification record](../docs/app/native-verification.md) for release trials.

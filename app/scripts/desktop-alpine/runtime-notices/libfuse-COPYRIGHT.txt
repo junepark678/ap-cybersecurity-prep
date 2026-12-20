@@ -1,0 +1,6 @@
+Copyright (C) 2001-2007  Miklos Szeredi <miklos@szeredi.hu>
+Copyright (C) 2005-2008 Csaba Henk <csaba.henk@creo.hu>
+Copyright (C) 2008       SUSE Linux Products GmbH
+Copyright (C) 2008       Tejun Heo <teheo@suse.de>
+Copyright (C) 2010  Miklos Szeredi <miklos@szeredi.hu>
+Copyright (C) 2019  Red Hat, Inc.

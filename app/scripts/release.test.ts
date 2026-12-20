@@ -29,13 +29,13 @@ afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 // No alternate production manifest flag. Run the real build from a temporary
 // app directory. Only code and dependencies are shared with the checkout.
-function runBuild(repo: string, out: string) {
+function runBuild(repo: string, out: string, env: NodeJS.ProcessEnv = {}) {
   const cwd = join(repo, 'app');
   mkdirSync(cwd, { recursive: true });
   for (const name of ['src', 'node_modules']) symlinkSync(join(app, name), join(cwd, name), 'junction');
   for (const file of ['index.html', 'package.json']) copyFileSync(join(app, file), join(cwd, file));
   return spawnSync(process.execPath, [join(app, 'scripts/build.mjs'), '--release'], {
-    cwd, encoding: 'utf8', env: { ...process.env, APCY_BUILD_OUT: out, APCY_RUST_NOTICES: join(root, 'notices.txt') }
+    cwd, encoding: 'utf8', env: { ...process.env, ...env, APCY_BUILD_OUT: out, APCY_RUST_NOTICES: join(root, 'notices.txt') }
   });
 }
 
@@ -237,3 +237,13 @@ it('rejects a linked figure directory before compile can follow it', async () =>
   symlinkSync(join(root, 'expected', ids[0], 'figures'), figures, 'junction');
   await expect(installedExams(true, repo)).rejects.toThrow(/symlink in canonical exam/);
 }, 30_000);
+
+it('runs the council check even when the old desktop handoff variable points to valid packages', () => {
+  const repo = repository('stale-desktop-packages');
+  rmSync(join(repo, 'reviews', ids[0], 'ledger.yaml'));
+  const out = join(repo, 'dist');
+  const result = runBuild(repo, out, { APCY_RELEASE_PACKAGES: join(root, 'expected') });
+  expect(result.status).not.toBe(0);
+  expect(result.stderr).toMatch(/missing astra approval or ledger hash mismatch/);
+  expect(existsSync(out)).toBe(false);
+}, 60_000);

@@ -1,0 +1,4 @@
+# Generated or built; never committed (ADR 0002 section 9).
+/target/
+/gen/
+/icons/

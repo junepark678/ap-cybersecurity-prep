@@ -30,6 +30,10 @@ export async function runReleaseTool(root: string, ids: string[], action: ['--re
 }
 
 if (import.meta.main) {
-  if (process.argv.length !== 3 || process.argv[2] !== '--renders') throw new Error('usage: node scripts/released.ts --renders');
-  console.log(await runReleaseTool(project, await releasedIds(project), ['--renders']));
+  const mode = process.argv[2];
+  if (process.argv.length !== 3 || !['--ids', '--renders'].includes(mode)) {
+    throw new Error('usage: node scripts/released.ts --ids|--renders');
+  }
+  const ids = await releasedIds(project);
+  console.log(mode === '--ids' ? ids.join(' ') : await runReleaseTool(project, ids, ['--renders']));
 }

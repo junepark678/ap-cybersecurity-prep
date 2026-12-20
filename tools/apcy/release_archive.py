@@ -341,7 +341,7 @@ class Release:
             raise ValueError("final release requires desktop installers")
         installers = _desktop(desktop, self.commit) if desktop.exists() else {}
         if self.final:
-            # desktop_files verifies the reports and agreement across OSes. At release
+            # desktop_files verifies the Linux AppImage reports. At release
             # time the embedded catalogues must also agree with the approved print set.
             reports = [path for path in installers.values() if path.name == "verification.json"]
             if not reports:
