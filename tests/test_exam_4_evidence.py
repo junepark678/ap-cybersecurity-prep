@@ -224,6 +224,12 @@ def edited(rules, example):
     ):
         number, proto, port, src, dst = found.groups()
         trial.append([number, "Allow", src, dst, "Outbound", port, proto])
+    # An altered rule keeps every printed field the example does not change.
+    if found := re.search(r"Change the port in rule (\d+) from (\w+) to (\w+)\.", example):
+        number, old, new = found.groups()
+        edit = next(r for r in trial if r[0] == number)
+        assert edit[5] == old, "example parse"
+        edit[5] = new
     assert trial != [list(r) for r in rules], "example parse"
     return trial
 
@@ -390,6 +396,8 @@ def test_exam_4_evidence(exam):
             "stale permission",
         ),
         (firewall, "Eii", "earn_examples", 3, "rule 105", "rule 195", "stale permission"),
+        (firewall, "Eii", "earn_examples", 4, "to 443", "to ALL", "stale permission"),
+        (firewall, "Eii", "earn_examples", 4, "from 4443", "from 443", "example parse"),
         (firewall, "Eiii", "prompt", 1, "row 9", "row 7", "unlisted time request"),
     ],
 )
@@ -440,3 +448,14 @@ def test_unlisted_allow_diagnosis_does_not_require_port_values(exam):
     assert "rule 130" in rule and "port" in rule and not re.search(r"\b4?443\b", rule)
     assert "The two port numbers are not required" in diagnosis["notes"]
     assert "E(ii) alone scores the corrected value" in diagnosis["notes"]
+
+
+def test_altered_rule_keeps_its_unstated_fields(exam):
+    repair = part(exam, "Eii")
+    bare = "Change the port in rule 130 from 4443 to 443."
+    assert bare in [inline_text(e) for e in repair["earn_examples"]], "bare port edit"
+    order = next(r for r in repair["no_earn_rules"] if r["id"] == "e-ii-order")["text"]
+    assert "fields of an added or altered rule" not in order
+    assert "omits a field of an added rule" in order
+    assert "An altered rule keeps every printed field" in repair["notes"]
+    assert "An added rule must give every field" in repair["notes"]

@@ -918,17 +918,18 @@ parts:
   - id: e-ii-open
     text: 'Leaves the port 4443 permission in rule 130, or widens the source, destination, port or protocol of any allow beyond its service in S6 rows 5 to 7, for example to ALL.'
   - id: e-ii-order
-    text: 'Numbers a required allow after rule 190, removes or alters rule 110 or 120 without an allow ahead of the deny that keeps its fields, or omits the rule number or fields of an added or altered rule.'
+    text: 'Numbers a required allow after rule 190, removes or alters rule 110 or 120 without an allow ahead of the deny that keeps its fields, omits the number of a rule it adds or alters, omits a field of an added rule, or alters a rule without giving the new value of each field it changes.'
   earn_examples:
   - 'Rule 130 should read: Allow, 10.54.20.15, 203.0.113.146, Outbound, 443, TCP. Rules 110, 120 and 190 stay as printed.'
   - 'Remove rule 130. Add rule 140 that allows outbound TCP 443 from 10.54.20.15 to 203.0.113.146.'
   - 'Remove rule 110. Add rule 105 that allows outbound UDP 53 from 10.54.20.15 to 10.54.0.1. Rule 130 should read: Allow, 10.54.20.15, 203.0.113.146, Outbound, 443, TCP.'
+  - 'Change the port in rule 130 from 4443 to 443.'
   no_earn_examples:
   - 'Add rule 140 that allows outbound TCP 443 from 10.54.20.15 to 203.0.113.146. Rule 130 stays.'
   - 'Rewrite rule 130 to allow outbound TCP on ALL ports from 10.54.20.15 to 203.0.113.146.'
   - 'Remove rule 130 and add rule 200 that allows outbound TCP 443 from 10.54.20.15 to 203.0.113.146.'
   - 'Remove rule 110. Rule 130 should read: Allow, 10.54.20.15, 203.0.113.146, Outbound, 443, TCP.'
-  notes: 'Judge the resulting table independently of E(i). Score the traffic the whole table allows, not which rule numbers survive. Rules the response does not mention stand as printed. Rules run in ascending number, so any new rule numbered below 190 sits ahead of the final deny. The closing paragraph of S6 limits each service to its source, destination, protocol and port. An added 443 allow alongside the printed rule 130 still admits port 4443, which S6 does not authorize.'
+  notes: 'Judge the resulting table independently of E(i). Score the traffic the whole table allows, not which rule numbers survive. Rules the response does not mention stand as printed. An altered rule keeps every printed field the response does not change, so a response that names the rule and gives the new value of each field it changes need not restate the others: changing the port in rule 130 from 4443 to 443 earns. An added rule must give every field. Rules run in ascending number, so any new rule numbered below 190 sits ahead of the final deny. The closing paragraph of S6 limits each service to its source, destination, protocol and port. An added 443 allow alongside the printed rule 130 still admits port 4443, which S6 does not authorize.'
   fingerprint:
     task_shape: construct
     concept: approved-destination-service
