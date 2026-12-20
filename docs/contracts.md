@@ -455,7 +455,15 @@ Writes `DIR/sat-N/blueprint.yaml` for all five forms from the manifests in `--ro
 `blueprints/sat`): a new record with one round, or one more round on an existing one. Every slot hash,
 path inventory and blueprint hash is computed, none typed; the date is an argument. It refuses
 manifests that fail `check`, refuses a revision whose round already exists (exit 1) and writes nothing
-unless all five records pass the evidence check. The output is deterministic.
+unless all five records pass the evidence check. The output is deterministic. An existing
+`blueprint.yaml` is validated against its schema (and its form) before any field is read; an empty,
+null, malformed or foreign file is reported and left untouched, never replaced. Findings that are
+`open` or `disputed` in the newest round are carried unchanged into the new round. The date must be a
+real calendar day written `YYYY-MM-DD`, and the reviewer and report are held to the whole string
+(one line, no control character, no outer space; a `.md` path), a rule `check` applies to every
+round of the three evidence files. Every destination is looked at first, each text is reloaded and
+compared with the validated record, and the files are then staged and moved into place together: a
+failure restores the earlier files, so a batch is all five or none.
 
 ### `apcy blueprint sat conform ITEMS... [--root DIR] [--complete [--subject rw|math]]`
 

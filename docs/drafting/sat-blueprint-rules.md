@@ -316,7 +316,13 @@ These paths avoid the legacy `reviews/*/ledger.yaml` lookup of `apcy council`. H
 writes `DIR/sat-N/blueprint.yaml` for all five forms from the manifests: a new file with one round, or
 one more round on an existing file. The date is an argument (no clock is read), the output is
 deterministic and byte-stable, and nothing is written unless all five records pass the evidence
-check.
+check. A batch is all five or none: every destination is checked first, each record is serialized,
+reloaded and compared with the validated one, and the files are staged and then moved into place,
+with a restore if a move fails. An existing file is validated before it is read, so an empty, null or
+foreign one is an error and is never overwritten, and a finding that is still `open` or `disputed`
+is carried unchanged into the new round (a closed one is not). Dates must be real days
+(`2028-02-29` is accepted, `2026-02-29` is not), and the reviewer and report strings are checked in
+full, not only by the schema pattern.
 
 `apcy blueprint sat check --reviews DIR` checks whichever of these files exist under `DIR` against
 the manifests, recomputing every row; it reports a stale slot hash, a missing or extra row, a wrong

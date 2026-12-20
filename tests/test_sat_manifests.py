@@ -18,6 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ROOT / "blueprints" / "sat"
 REVIEWS = ROOT / "reviews" / "sat"
 FORMS = [f"sat-{n}" for n in range(1, 6)]
+# The generation record, and the independent review once it is committed.
+REPORTS = {
+    "reviews/sat/blueprint-freeze-r1.md",
+    "reviews/sat/blueprint-freeze-r1-review.md",
+}
+REVIEWER_FIELDS = ("date", "reviewer_model", "report")
 GATE = "uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat"
 
 
@@ -57,6 +63,19 @@ def test_committed_manifests_pass_the_check_with_the_spec_pin(capsys) -> None:
 # -- the freeze evidence ------------------------------------------------------------------------
 
 
+def generated_fields_match(record: dict, entry: dict) -> bool:
+    """What the tooling computes, compared apart from what a person records.
+
+    The date, reviewer and report, and the findings, are the reviewer's. The findings are
+    validated by the evidence checker, not compared here.
+    """
+    free = {key: entry[key] for key in REVIEWER_FIELDS}
+    generated = E.freeze_round(record, **free)
+    return {k: v for k, v in entry.items() if k != "findings"} == {
+        k: v for k, v in generated.items() if k != "findings"
+    }
+
+
 @pytest.fixture(scope="module")
 def evidence() -> dict[str, dict]:
     return {name: load_yaml(REVIEWS / name / "blueprint.yaml") for name in FORMS}
@@ -82,8 +101,7 @@ def test_committed_evidence_is_exactly_what_the_tooling_writes(evidence) -> None
     for name, record in B.generate_all().items():
         rounds = evidence[name]["rounds"]
         assert len(rounds) == 1
-        free = {key: rounds[0][key] for key in ("date", "reviewer_model", "report")}
-        assert rounds[0] == E.freeze_round(record, **free)
+        assert generated_fields_match(record, rounds[0])
         assert (REVIEWS / name / "blueprint.yaml").read_text(encoding="utf-8") == E.dump_evidence(
             evidence[name]
         )
@@ -104,16 +122,15 @@ def test_the_freeze_rows_cover_every_slot_and_the_four_paths(evidence) -> None:
             assert path["scored"] + len(path["pretests"]) == 98
             assert len(set(path["item_ids"])) == 98
         assert (entry["content_count"], entry["solve_count"]) == (0, 0)
-        assert entry["screen_status"] == "no-content" and entry["findings"] == []
+        assert entry["screen_status"] == "no-content"
 
 
-def test_the_freeze_report_exists_and_makes_no_review_claim(evidence) -> None:
+def test_the_freeze_report_exists_and_is_the_same_for_the_five_forms(evidence) -> None:
     for name in FORMS:
         entry = evidence[name]["rounds"][-1]
         assert (ROOT / entry["report"]).is_file(), entry["report"]
-    assert {evidence[n]["rounds"][-1]["report"] for n in FORMS} == {
-        "reviews/sat/blueprint-freeze-r1.md"
-    }
+    assert {evidence[n]["rounds"][-1]["report"] for n in FORMS} <= REPORTS
+    assert len({evidence[n]["rounds"][-1]["report"] for n in FORMS}) == 1
 
 
 def test_the_freeze_check_is_a_registered_gate() -> None:
@@ -205,3 +222,27 @@ def test_a_stale_committed_row_would_be_caught() -> None:
     evidence = copy.deepcopy(load_yaml(REVIEWS / "sat-1" / "blueprint.yaml"))
     evidence["rounds"][0]["slots"][0]["slot_hash"] = hashlib.sha256(b"x").hexdigest()
     assert "evidence slots" in {v.rule for v in E.check_evidence(record, evidence)}
+
+
+def test_recording_the_independent_review_does_not_break_the_comparison(evidence) -> None:
+    """A real reviewer, date, report path and a closed finding leave every computed field valid."""
+    record = B.generate_all()["sat-1"]
+    reviewed = copy.deepcopy(evidence["sat-1"])
+    entry = reviewed["rounds"][0]
+    entry["reviewer_model"] = "independent-reviewer"
+    entry["date"] = "2026-12-22"
+    entry["report"] = "reviews/sat/blueprint-freeze-r1-review.md"
+    entry["findings"] = [
+        {
+            "id": "plan-1",
+            "item": "sat-1-r1-q01",
+            "criterion": "plan",
+            "summary": "A note.",
+            "status": "fixed",
+        }
+    ]
+    assert entry["report"] in REPORTS
+    assert generated_fields_match(record, entry)
+    assert E.check_evidence(record, reviewed) == []
+    entry["slots"][0]["slot_hash"] = hashlib.sha256(b"x").hexdigest()
+    assert not generated_fields_match(record, entry)

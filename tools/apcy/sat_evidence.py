@@ -16,6 +16,10 @@ hashes.
 
 from __future__ import annotations
 
+import copy
+import datetime
+import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +38,14 @@ PAIRED = {
 }
 UNRESOLVED = ("open", "disputed")
 CLOSED = ("fixed", "withdrawn")
+
+# The schema patterns use ``$``, which also matches before a trailing newline, and ``.``, which
+# matches a control character. The metadata of a round is therefore held to the whole string here.
+_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+_TEXT = re.compile(r"\S(.*\S)?")
+_REPORT = re.compile(r"(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9._/-]*\.md")
+
+ABSENT: Any = object()
 
 
 def blueprint_hash(record: dict[str, Any]) -> str:
@@ -162,7 +174,7 @@ def dump_evidence(evidence: dict[str, Any]) -> str:
 
 def append_freeze(
     record: dict[str, Any],
-    existing: dict[str, Any] | None,
+    existing: Any = ABSENT,
     *,
     date: str,
     reviewer_model: str,
@@ -170,23 +182,77 @@ def append_freeze(
 ) -> dict[str, Any]:
     """The evidence record after freezing `record`: a new file, or one more round on `existing`.
 
-    A revision is frozen once. An existing evidence whose newest round already carries the
-    blueprint's revision is refused (``ValueError``): a changed slot needs a bumped
-    ``blueprint_version`` and so a new round, and the earlier rounds stay as history.
+    `existing` is ``ABSENT`` when there is no file. Anything else is what the file parsed to, and
+    it is checked against the schema and the form before any field is read: a null, a list or a
+    round without its keys is a ``ValueError``, never a crash and never silently replaced. A
+    revision is frozen once: an existing newest round that already carries the blueprint's
+    revision (or a later one) is refused, because a changed slot needs a bumped
+    ``blueprint_version`` and so a new round, and the earlier rounds stay as history. Findings
+    that are still open or disputed in the newest round are carried, unchanged, into the new one.
     """
     fresh = freeze_round(record, date=date, reviewer_model=reviewer_model, report=report)
-    if existing is None:
+    if existing is ABSENT:
         return freeze_evidence(record, date=date, reviewer_model=reviewer_model, report=report)
-    rounds = existing.get("rounds", [])
+    problems = sort_violations(
+        schema_violations(Path("existing evidence"), "sat-review-blueprint", existing)
+    )
+    if problems:
+        raise ValueError(
+            f"{record['form']}: the existing evidence is not a valid record "
+            f"({len(problems)} problem(s), first: {problems[0]})"
+        )
+    if existing["form"] != record["form"]:
+        raise ValueError(
+            f"{record['form']}: the existing evidence is for {existing['form']}, not this form"
+        )
+    rounds = existing["rounds"]
     if rounds and rounds[-1]["revision"] >= record["blueprint_version"]:
         raise ValueError(
             f"{record['form']}: revision {rounds[-1]['revision']} is already frozen; "
             "bump blueprint_version for a new round"
         )
+    if rounds:
+        fresh["findings"] = [
+            copy.deepcopy(finding)
+            for finding in rounds[-1]["findings"]
+            if finding["status"] in UNRESOLVED
+        ]
     return {**existing, "rounds": [*rounds, fresh]}
 
 
+def _metadata_problem(field: str, value: str) -> str | None:
+    """Why `value` cannot be a round's `field`, or None. Whole-string rules, not the schema's."""
+    if field == "date":
+        try:
+            if _DATE.fullmatch(value):
+                datetime.date.fromisoformat(value)
+                return None
+        except ValueError:
+            pass
+        return "a real calendar day written YYYY-MM-DD"
+    if field == "report":
+        return None if _REPORT.fullmatch(value) else "a repository-relative .md path"
+    if _TEXT.fullmatch(value) and not any(unicodedata.category(c)[0] == "C" for c in value):
+        return None
+    return "one line of text with no control character and no outer space"
+
+
+def metadata_violations(
+    entry: dict[str, Any], where: str, rule: str = "evidence rounds"
+) -> list[Violation]:
+    """Violations of the date, reviewer and report of a round or an adjudication row."""
+    found = []
+    for field in ("date", "reviewer_model", "report"):
+        if field in entry:
+            problem = _metadata_problem(field, entry[field])
+            if problem:
+                found.append(Violation(rule, where, f"{field} {entry[field]!r}", problem))
+    return found
+
+
 def _ascending(label: str, rounds: list[dict[str, Any]], out: list[Violation]) -> None:
+    for index, entry in enumerate(rounds, start=1):
+        out += metadata_violations(entry, f"{label} round {index}")
     for index in range(1, len(rounds)):
         before, now = rounds[index - 1], rounds[index]
         if now["revision"] <= before["revision"]:
@@ -704,6 +770,7 @@ def check_screen(screen: Any, label: str = "reviews/sat/batch/screen") -> list[V
         hash_of = {row["id"]: row["hash"] for row in items}
         for row in entry["adjudications"]:
             here = f"{where}/{row['id']}"
+            out += metadata_violations(row, here, "screen integrity")
             if row["id"] in seen:
                 out.append(
                     Violation("screen integrity", here, "id repeated", "unique, never reused")
