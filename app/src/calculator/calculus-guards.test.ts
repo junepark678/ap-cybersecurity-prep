@@ -111,3 +111,84 @@ describe('R6: rounding at the bottom of the subnormal range is not mistaken for 
     expectValueOrCode('derivative(3e-316*x,0)*1e300', 3e-316 * 1e300, 1e-8, 'notConverged');
   });
 });
+
+/** Review round 2 (R8-R11). */
+
+describe('R8: smooth variation does not mask a jump in a leaf\'s end gap', () => {
+  const offsets = Array.from({ length: 27 }, (_, j) => Math.round((0.011 + 0.037 * j) * 1000) / 1000);
+
+  it('integrates floor(x+c)+a*x on [0, 1] for 27 values of c and slopes 1 to 32 (162 combinations)', () => {
+    const wrong: string[] = [];
+    for (const c of offsets) {
+      for (const a of [1, 2, 4, 8, 16, 32]) {
+        const text = `integral(floor(x+${c})+${a}*x,0,1)`;
+        const expected = c + a / 2;
+        const result = evaluateExpression(text);
+        if (isFailure(result) || Math.abs(valueOf(result) - expected) > 1e-8 * expected) wrong.push(`${text} -> ${isFailure(result) ? result.code : valueOf(result)} (expected ${expected})`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('integrates floor(x+c)+sin(b*x) on [0, 1] for 12 values of c and frequencies 5 to 100 (60 combinations)', () => {
+    const wrong: string[] = [];
+    for (const c of offsets.filter((_, index) => index % 2 === 0).slice(0, 11).concat([0.7499])) {
+      for (const b of [5, 10, 20, 50, 100]) {
+        const text = `integral(floor(x+${c})+sin(${b}*x),0,1)`;
+        const expected = c + (1 - Math.cos(b)) / b;
+        const result = evaluateExpression(text);
+        if (isFailure(result) || Math.abs(valueOf(result) - expected) > 1e-8 * (c + 1)) wrong.push(`${text} -> ${isFailure(result) ? result.code : valueOf(result)} (expected ${expected})`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it.each([
+    ['integral(floor(x+0.749)+8*x,0,1)', 4.749],
+    ['integral(floor(x+0.7499)+sin(50*x),0,1)', 0.7499 + (1 - Math.cos(50)) / 50]
+  ])('%s', (text, expected) => {
+    expect(Math.abs(valueOf(evaluateExpression(text)) - expected)).toBeLessThanOrEqual(1e-8 * expected);
+  });
+});
+
+describe('R9: truncation uncertainty does not hide a corner', () => {
+  it.each([
+    'derivative(1e10*x^2+1e8*abs(x)^5+abs(x)+10*x,0)',
+    'derivative(1e10*x^2+abs(x)+10*x,0)',
+    'derivative(1e12*x^2+1e9*abs(x)^3+abs(x)+10*x,0)'
+  ])('%s', text => {
+    expectCode(text, 'notConverged');
+  });
+
+  it('still differentiates the same curvature without the corner', () => {
+    expect(valueOf(evaluateExpression('derivative(1e10*x^2+1e8*abs(x)^5+10*x,0)'))).toBeCloseTo(10, 6);
+  });
+});
+
+describe('R10: a scaled derivative that loses precision converting back is not a number', () => {
+  it('derivative(1e-300*(x/1e17), 1e17)*1e308 is its value or notConverged', () => {
+    expectValueOrCode('derivative(1e-300*(x/1e17),1e17)*1e308', 1e-9, 1e-8, 'notConverged');
+  });
+
+  it('is never silently 0 or off for a family of exponents', () => {
+    const wrong: string[] = [];
+    for (let exponent = 15; exponent <= 30; exponent += 1) {
+      const text = `derivative(1e-300*(x/1e${exponent}),1e${exponent})*1e308`;
+      const result = evaluateExpression(text);
+      if (isFailure(result)) {
+        if (result.code !== 'notConverged') wrong.push(`${text} -> ${result.code}`);
+      } else if (Math.abs(valueOf(result) - 10 ** (8 - exponent)) > 1e-8 * 10 ** (8 - exponent)) wrong.push(`${text} -> ${valueOf(result)}`);
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('still returns a derivative that is small but fully precise', () => {
+    expect(valueOf(evaluateExpression('derivative(1e-300*x,1)*1e300'))).toBeCloseTo(1, 12);
+  });
+});
+
+describe('R11: a flat stencil of subnormal ordinates is not certified as a constant', () => {
+  it('derivative(1e-320*(1+x/1000), 0)*1e308 is its value or notConverged, never 0', () => {
+    expectValueOrCode('derivative(1e-320*(1+x/1000),0)*1e308', 1e-15, 1e-8, 'notConverged');
+  });
+});

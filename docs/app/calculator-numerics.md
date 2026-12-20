@@ -51,8 +51,9 @@ outside the function's domain (`derivative(sqrt(x),0)`) reports that sample's ow
   |f|. These are acceptance tests, written down separately from the internal error estimates, which only decide
   when to stop and never certify an answer.
 * **Convergence of an integral** (what the implementation checks): the summed error estimate of the integrand `E`
-  is at most `max(100 ε A, 1e-9 min(A, max(1, |I|)))` (the `100 ε A` floor is twice the `50 ε A` floor of each
-  leaf, which is what summing the floors of two leaves adds up to), where `A` is the integral of `|f|` and `I` the integral;
+  is at most `max(100 ε A, 1e-9 min(A, max(1, |I|)))` (each leaf's own error is floored at `50 ε Aᵢ`, and summing those floors over the leaves gives `50 ε A`;
+  the aggregate floor of `100 ε A` deliberately doubles that sum, so that a sum of floors is never what keeps a
+  smooth integral from converging), where `A` is the integral of `|f|` and `I` the integral;
   **and** the same samples, taken as the integrand less its value at the midpoint of the interval, have their own
   summed error at most 1e-9 of their own mass. The second test is what stops a constant offset (`20 + tan(x)`)
   from buying an allowance for an unresolved pole: the offset cancels in it.
@@ -83,23 +84,31 @@ Richardson extrapolation of central differences (Ridders' method) on a ladder of
 * **A row qualifies** when the central estimate `d` has error at most `1e-8 |d|` **and** each one-sided estimate
   converges on its own (its error) and agrees with `d` to within 1e-6 of the local slope scale
   `max(|d|, |right slope|, |left slope|)`; **and** the two extrapolated one-sided slopes agree with each other to
-  1e-6 of their own (extrapolated) size plus their two error estimates. The second test is separate because strong
-  smooth curvature inflates the raw slopes the first one is measured in (`1e9*x^2 + abs(x) + 10*x` at 0 has
-  one-sided slopes 9 and 11 under raw slopes of millions) and must not hide a corner. A cusp, a corner or a jump
+  1e-6 of their own (extrapolated) size plus 8 times the rounding allowance, **and nothing for truncation**. The
+  second test is separate because strong smooth curvature inflates the raw slopes the first one is measured in
+  (`1e9*x^2 + abs(x) + 10*x` at 0 has one-sided slopes 9 and 11 under raw slopes of millions), and a large
+  truncation spread must not be allowed to cover a gap between two sides that have each extrapolated to a
+  different value (`1e10*x^2 + 1e8*abs(x)^5 + abs(x) + 10*x` at 0 extrapolates to exactly 9 and 11 with spreads
+  of tens) and so hide a corner. A cusp, a corner or a jump
   fails because one side diverges or the two sides settle on different values.
 * **Result.** Two adjacent qualifying rows must agree to 1e-8; the finer one is returned. A derivative whose
   estimate is no larger than its own error, with that error at most 1e-10 (absolute), is certified as exactly 0
-  (`derivative(sin(x), pi/2)`); it needs both side tests too, and is never certified from subnormal ordinates
+  (`derivative(sin(x), pi/2)`); it needs both side tests too, and is never certified from subnormal ordinates, nor
+  is a flat stencil (below)
   (below about 2.2e-308 a double has fewer than 53 bits, and the rounding allowance carries the absolute spacing
   2^-1074 as its floor, so `derivative(1e-320*x, 0)` is `notConverged`, not a slope with a 20% error). Rows are
   reset by every miss. The scaled result is converted back to the caller's units and must still be finite:
-  `derivative(1e308*(1+2*x), 0)` is `overflow`, never an infinity.
+  `derivative(1e308*(1+2*x), 0)` is `overflow`, never an infinity. It must also survive the way back: the
+  result converted to the caller's binary64 and scaled again must agree with the working-scale value to 1e-8, or the
+  result is `notConverged` (`derivative(1e-300*(x/1e17), 1e17)` is 1e-317, a subnormal with 5e-7 relative
+  precision, and `…x/1e25…` would be 0, however accurate the working-scale estimate was).
 * **Flat stencils.** A stencil whose samples all equal `f(x)` (the pilot pair included) is believed constant only
   if **every row of the unbroken run so far was flat** (variation seen on a coarser row is not forgotten) and
   rounding of the samples could hide no slope above 1e-8, on two windows in a row: `floor(x)` at 0.5 and
   `max(x,0)` at -1 are 0, `derivative(5,1)` is 0, while `1e15 + sin(x)` (rounding hides the whole function), a
   pilot that differs from the centre, and `(1e12 + 1.1*x) - 1e12` or `(1e14 + x) - 1e14` at 1 (steps that become
-  flat only after coarse rows saw the staircase) are not flat. A function that is constant only from some step on
+  flat only after coarse rows saw the staircase) are not flat, and neither is a stencil with a subnormal ordinate
+  (`derivative(1e-320*(1+x/1000), 0)` is `notConverged`, as is the derivative of the constant `1e-320`). A function that is constant only from some step on
   (`floor(x)` at 0.99) is therefore `notConverged`, not 0.
 * **An offset that rounding cannot resolve** (`1e10 + x`, `1e15 + sin(x)`) fails with `notConverged`, never with a
   plausible 0. For `1e10 + x` the value 1 would need samples hundreds of units away, and stepping outward is what
@@ -134,14 +143,23 @@ Adaptive Gauss-Kronrod (7, 15) with the standard QUADPACK QK15 nodes and weights
   is unresolved there: `notConverged`. A divergent endpoint (`1/x` on [0, 1], `1/(1-x)` on [0, 1]) never
   converges, and a node that rounds onto a limit is a failure to resolve, never an endpoint value to integrate
   (`notConverged`). Principal values are never assigned: `1/x` on [-1, 1] is `undefinedInInterval`, not 0.
-* **Edge guard.** The outermost node of a leaf is a fraction of a percent of its width inside the leaf's end
-  (0.43% for a whole panel's leaf), so a jump in that gap is seen by neither rule, and a leaf that looks smooth
+* **Edge guard.** The outermost node of a leaf is a fraction of a percent of its width inside the leaf's end *in
+  the parameter s* of the smoothstep map (0.43% of s for a whole panel's leaf). The map is quadratic there, so the
+  physical offset is `S(0.00427) = 5.46e-5` of the panel's width, or 2.73e-5 of the interval when a panel is half
+  of it; the parameter-space and the physical displacement are different numbers and only the physical one is
+  the length of the gap. A jump in that gap is seen by neither rule, and a leaf that looks smooth
   would be accepted with a wrong value (`floor(x + 0.749)` on [0, 1] was 0.75 for 0.749). Before an answer is
   accepted, every leaf is therefore checked once at each of its interior edges (not the outer limits, which are
   never sampled): a sample is taken 2^-30 of the edge-to-node gap inside the edge (the neighbouring double if
-  rounding would put it on the edge), and compared with the nearest node. A difference above 16 times the
-  variation between the two nearest nodes plus 8ε of the largest ordinate is taken to hide a step, and its
-  area (that difference times the gap, in the same scaled units) is added to both error channels of the leaf, so
+  rounding would put it on the edge; this is 2^-30 of the physical edge-to-node distance, not of the parameter),
+  and compared with the nearest nodes in two ways. First, a difference from the nearest node above 16 times the
+  variation between the two nearest nodes plus 8ε of the largest ordinate. Second, because smooth variation can
+  cover a step from that comparison (`floor(x + 0.749) + 8*x` on [0, 1] was 4.75 for 4.749, and a similar
+  fraction of the `floor(x+c) + a*x` and `floor(x+c) + sin(b*x)` families), the residual from the line through
+  the two nearest nodes, extended to the probe: above 16 times the curvature the third node shows (the second
+  divided difference times the product of the probe's distances from the two nodes) plus 8ε of the largest
+  ordinate times `1 + 2|t|` (`t` the probe's distance from the nearest node in node spacings). Either one takes
+  the difference to hide a step, and its area (that difference times the gap, in the same scaled units) is added to both error channels of the leaf, so
   the ordinary worst-first refinement resumes and narrows the gap until the step is seen by a node. Each leaf is
   checked once, so a smooth integral costs at most two more samples per leaf. The 300-leaf and 100,000-step limits
   are unchanged. This is pinned by a sweep of 999 single jumps, `floor(x + k/1000)` for k = 1 to 999 on [0, 1], all
@@ -167,7 +185,7 @@ For a detected failure to resolve, the calculator returns the diagnostic above; 
 cannot detect.
 
 * **Features between samples.** No sampling method can see a spike between every node, a layer much narrower than
-  the first graded samples (2.7e-5 of a panel from its end), an exact alias of an oscillation, a pole hidden by
+  the first graded samples (2.73e-5 of the interval from its end when it is split in two, the physical position of the nearest node), an exact alias of an oscillation, a pole hidden by
   symmetry on every tested panel, a removable hole, or near-coincident corners. `integral(exp(-(x-300)^2), -1000, 1000)`
   returns 0 although the integral is √π, and `integral(exp(x-1e9), 0, 1e9)` returns 0 although it is 1. **Split
   the interval at a known narrow feature.**
@@ -186,7 +204,11 @@ cannot detect.
   when the error is below 1e-10, otherwise `notConverged`.
 * **Errors already in the expression.** The calculator differentiates and integrates the function it can evaluate in
   doubles: rounding or underflow inside the scalar expression (`(1e12 + x) - 1e12`, a staircase) is part of the
-  function. The contract allows its derivative to be 1 or `notConverged` and never 0.
+  function. The contract allows its derivative to be 1 or `notConverged` and never 0. A staircase that rounds
+  *consistently* defeats this: `derivative((1e12+1.001*x)-1e12, 1)` returns 1 for a true slope of 1.001 (a sweep of
+  coefficients found 267 such values in 5,994 cases), because every row sees the same quantised function. Only a
+  function whose scalar rounding is visible to the ladder fails; this one is a documented limitation of
+  differentiating a function that is already rounded, tracked with further adversarial probing in #351.
 
 ## Resource use and responsiveness
 
@@ -210,7 +232,8 @@ Run the calculator suite with `npx --no-install vitest run src/calculator` from 
 `calculus-contract.test.ts`, the procedural gates `calculus-scheduling.test.ts`), and the independent Python
 oracle with `uv run pytest -q tests/test_calculator_corpus.py tests/test_calculus_contract_corpus.py` from the
 repository root. Neither needs the network. `calculus-contract-baseline-c394eed7.json` records what the module
-returned for every corpus row before the contract was implemented. To repeat the calculus fixtures from a clean
+returned for corpus rows cc01 to cc74 before the contract was implemented (the later rows cc75 to cc77 were added
+after it and are not in it). To repeat the calculus fixtures from a clean
 checkout of a pushed commit, with networking disabled, and compare the output with a run in the working tree
 (`/path/to/app/node_modules` is an installed `app/node_modules`; the only step that touches the network is the
 clone, which happens before the isolated run):

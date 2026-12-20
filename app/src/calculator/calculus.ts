@@ -204,7 +204,7 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
     // A stencil in which every sample, the pilot pair included, equals f(x) is constant only if the rounding
     // of those samples is too fine to hide a slope: that has to hold on two windows in a row.
     if (equalRun >= WINDOW) {
-      if (pilotFlat && noise <= FLAT_RESOLUTION * scale) {
+      if (pilotFlat && !subnormalRun && noise <= FLAT_RESOLUTION * scale) {
         flatWindows += 1;
         if (flatWindows >= 2) return 0;
       } else flatWindows = 0;
@@ -230,7 +230,9 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
     // The extrapolated sides must also agree with each other, by their own (extrapolated) size and error: strong
     // smooth curvature inflates the raw slopes that `bound` is measured in, and must not hide a corner.
     const sideGap = Math.abs(rightValue - leftValue);
-    const sideAllowance = SIDE_TOLERANCE * Math.max(Math.abs(value), Math.abs(rightValue), Math.abs(leftValue)) + rightError + leftError;
+    // Only rounding is allowed here, not the truncation spread: a large spread would let two sides that have both
+    // extrapolated to different values (9 and 11) pass as one.
+    const sideAllowance = SIDE_TOLERANCE * Math.max(Math.abs(value), Math.abs(rightValue), Math.abs(leftValue)) + 8 * noise;
     const sidesAgree = sideGap <= sideAllowance;
     if (rightError <= bound && leftError <= bound && (sideGap > bound || !sidesAgree)) sidesDisagree = true;
 
@@ -245,6 +247,11 @@ export function* derivative(fn: Sample, x: number, span: Span): Generator<void, 
       const result = scalb(current.value, -scaleExponent);
       // The extrapolation is finite in the scaled units; converting back can still overflow.
       if (!Number.isFinite(result)) throw new CalcFailure('overflow', span, 'The derivative is too large to represent.');
+      // ... or underflow: a slope that rounds onto the sparse subnormals has lost more than the tolerance in that
+      // conversion alone, however accurate the working-scale estimate was.
+      if (Math.abs(scalb(result, scaleExponent) - current.value) > DERIVATIVE_TOLERANCE * Math.abs(current.value)) {
+        throw new CalcFailure('notConverged', span, 'The derivative is too small to be represented to the required accuracy.');
+      }
       return result;
     }
     candidate = current;
@@ -655,9 +662,32 @@ function* guardEdges(context: Context, leaf: Leaf): Generator<void, boolean> {
     const difference = Math.abs(probed - nearest);
     const variation = Math.abs(nearest - second);
     const allowance = GUARD_ROUNDOFF_UNITS * EPSILON * Math.max(Math.abs(probed), Math.abs(nearest), Math.abs(second));
-    if (difference > GUARD_VARIATION_FACTOR * variation + allowance) {
-      hidden += difference * scalb(edgeToNode, -leaf.panel.exponent);
+    let step = 0;
+    if (difference > GUARD_VARIATION_FACTOR * variation + allowance) step = difference;
+    // Smooth variation can hide a step from that comparison (a jump of 1 on a slope of 8 differs from the nearest
+    // node by about the same as the slope alone does). Against the line through the two nearest nodes, with the
+    // curvature that the third node shows as the allowance, only a step is left.
+    const at = (index: number): readonly [number, number] => upper
+      ? [leaf.xs[last - index]!, scale(leaf.fs[last - index]!)] as const
+      : [leaf.xs[index]!, scale(leaf.fs[index]!)] as const;
+    const [x1, f1] = at(0);
+    const [x2, f2] = at(1);
+    const [x3, f3] = at(2);
+    const unit = (a: number, b: number): number => scalb(a - b, -leaf.panel.exponent); // a difference of nearby abscissae, scaled
+    const d12 = unit(x1, x2);
+    const d23 = unit(x2, x3);
+    const d13 = unit(x1, x3);
+    if (d12 !== 0 && d23 !== 0 && d13 !== 0) {
+      const t = unit(probe, x1) / d12; // the probe's distance from the nearest node, in node spacings
+      const slope1 = (f1 - f2) / d12;
+      const slope2 = (f2 - f3) / d23;
+      const curvature = Math.abs((slope1 - slope2) / d13) * Math.abs(unit(probe, x1) * unit(probe, x2));
+      const predicted = f1 + (f1 - f2) * t;
+      const residual = Math.abs(probed - predicted);
+      const noise = GUARD_ROUNDOFF_UNITS * EPSILON * Math.max(Math.abs(probed), Math.abs(f1), Math.abs(f2), Math.abs(f3)) * (1 + 2 * Math.abs(t));
+      if (Number.isFinite(residual) && residual > GUARD_VARIATION_FACTOR * curvature + noise) step = Math.max(step, residual);
     }
+    if (step > 0) hidden += step * scalb(edgeToNode, -leaf.panel.exponent);
   }
   if (!(hidden > 0)) return false;
   const area = Math.min(hidden, 2 ** 1000);
