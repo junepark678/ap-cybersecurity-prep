@@ -359,7 +359,8 @@ def publish(session: Session, plan: Plan) -> None:
             if name not in session.forms:
                 os.mkdir(name, dir_fd=session.root)
                 created.append(name)
-                open_form(session, name)
+                if open_form(session, name) is None:
+                    raise FreezeError(f"{name}: disappeared after creation")
         staged = {
             name: staging.stage(name, text.encode("utf-8"), plan.prior[name].mode)
             for name, text in plan.texts.items()
@@ -384,6 +385,8 @@ def publish(session: Session, plan: Plan) -> None:
                     problems.append(f"could not close the directory {name}: {inner}")
             try:
                 os.rmdir(name, dir_fd=session.root)
+            except FileNotFoundError:
+                pass  # already gone: nothing left to clean
             except OSError as inner:
                 problems.append(f"could not remove the directory {name}: {inner}")
         tail = "; ".join(problems) if problems else "every file restored"

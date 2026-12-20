@@ -751,3 +751,42 @@ def test_a_failing_directory_removal_does_not_skip_the_others(
     no_traceback(err)
     assert sorted(calls) == FORMS, "each created directory was tried"
     assert sorted(p.name for p in reviews.iterdir() if p.is_dir()) == ["sat-1"]
+
+
+# R15: a directory that vanishes right after it is created is a refusal, with a full rollback
+
+
+@pytest.mark.parametrize("position", range(5), ids=FORMS)
+def test_a_directory_that_vanishes_after_creation_rolls_everything_back(
+    position, forms, tmp_path, capsys, monkeypatch
+) -> None:
+    committed = load_yaml(ROOT / "reviews" / "sat" / "sat-1" / "blueprint.yaml")["rounds"][0]
+    metadata = {
+        "date": committed["date"],
+        "model": committed["reviewer_model"],
+        "report": committed["report"],
+    }
+    reviews = tmp_path / "r"
+    real_mkdir, real_rmdir = os.mkdir, os.rmdir
+
+    def vanishing(path, *args, **kwargs):
+        real_mkdir(path, *args, **kwargs)
+        if path == FORMS[position]:
+            real_rmdir(path, dir_fd=kwargs["dir_fd"])
+
+    monkeypatch.setattr(os, "mkdir", vanishing)
+    status, _, err = freeze(capsys, forms, reviews, **metadata)
+    monkeypatch.setattr(os, "mkdir", real_mkdir)
+    assert status == 1 and f"{FORMS[position]}: disappeared after creation" in err, err
+    assert "every file restored" in err
+    no_traceback(err)
+    assert [p.name for p in reviews.iterdir()] == [".freeze.lock"]
+
+    assert freeze(capsys, forms, reviews, **metadata)[0] == 0
+    assert not leftovers(reviews)
+    written = {n: (reviews / n / "blueprint.yaml").read_bytes() for n in FORMS}
+    assert len(set(written.values())) == 5, "five distinct evidence files"
+    for name in FORMS:
+        shipped = load_yaml(ROOT / "reviews" / "sat" / name / "blueprint.yaml")
+        shipped["rounds"][0]["findings"] = []  # a recorded review may add findings
+        assert written[name] == E.dump_evidence(shipped).encode("utf-8"), name
