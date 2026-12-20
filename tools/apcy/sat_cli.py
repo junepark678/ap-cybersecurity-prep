@@ -15,10 +15,11 @@ from apcy import sat_blueprint_constants as K
 from apcy.blueprint import schema_violations
 from apcy.rulelib import Violation
 from apcy.sat_conform import SUBJECTS, conform, load_authored
-from apcy.sat_evidence import check_checks, check_evidence, check_screen
+from apcy.sat_evidence import check_checks, check_evidence, check_screen, metadata_violations
+from apcy.sat_freeze import FreezeError, freeze_session, plan_freeze, publish
 from apcy.yamlio import LoadError, load_yaml
 
-USAGE = "usage: apcy blueprint sat {check|generate|conform} ..."
+USAGE = "usage: apcy blueprint sat {check|generate|freeze|conform} ..."
 
 
 def _report(command: str, problems: list[Violation], ok_detail: str) -> int:
@@ -148,6 +149,61 @@ def generate_command(argv: list[str]) -> int:
     return 0
 
 
+def freeze_command(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="apcy blueprint sat freeze")
+    parser.add_argument("--root", default=str(B.BLUEPRINT_DIR), help="directory of the manifests")
+    parser.add_argument("--reviews", required=True, help="reviews/sat directory to write into")
+    parser.add_argument(
+        "--date", required=True, help="YYYY-MM-DD of the round (never read from a clock)"
+    )
+    parser.add_argument(
+        "--reviewer-model", required=True, help="who reviewed, as it should be recorded"
+    )
+    parser.add_argument("--report", required=True, help="repository-relative Markdown report path")
+    arguments = _parse(parser, argv)
+    if isinstance(arguments, int):
+        return arguments
+    root, reviews = Path(arguments.root), Path(arguments.reviews)
+    if not root.is_dir():
+        print(f"apcy blueprint sat freeze: {root} is not a directory", file=sys.stderr)
+        return 2
+    metadata = metadata_violations(
+        {
+            "date": arguments.date,
+            "reviewer_model": arguments.reviewer_model,
+            "report": arguments.report,
+        },
+        "arguments",
+    )
+    problems, _ = B.check_root(root, spec_root=B.REPO)
+    if problems or metadata:
+        for problem in B.sort_violations(problems) + metadata:
+            print(problem, file=sys.stderr)
+        what = "the manifests do not pass check" if problems else "the metadata is not valid"
+        print(f"apcy blueprint sat freeze: {what}; no file was written", file=sys.stderr)
+        return 1
+    try:
+        with freeze_session(reviews) as session:
+            plan = plan_freeze(
+                session, root, arguments.date, arguments.reviewer_model, arguments.report
+            )
+            if plan.errors:
+                for error in plan.errors:
+                    print(error, file=sys.stderr)
+                print(
+                    f"apcy blueprint sat freeze: {len(plan.errors)} problem(s); "
+                    "no file was written",
+                    file=sys.stderr,
+                )
+                return 1
+            publish(session, plan)
+    except (FreezeError, OSError) as error:
+        print(f"apcy blueprint sat freeze: {error}", file=sys.stderr)
+        return 1
+    print(f"apcy blueprint sat freeze: wrote {len(plan.texts)} file(s) to {reviews}")
+    return 0
+
+
 def conform_command(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="apcy blueprint sat conform")
     parser.add_argument("items", nargs="+", help="authored item records (schema sat-authored)")
@@ -214,8 +270,13 @@ def conform_command(argv: list[str]) -> int:
 
 
 def sat_main(argv: list[str]) -> int:
-    if not argv or argv[0] not in ("check", "generate", "conform"):
+    if not argv or argv[0] not in ("check", "generate", "freeze", "conform"):
         print(USAGE, file=sys.stderr)
         return 2
-    handler = {"check": check_command, "generate": generate_command, "conform": conform_command}
+    handler = {
+        "check": check_command,
+        "generate": generate_command,
+        "freeze": freeze_command,
+        "conform": conform_command,
+    }
     return handler[argv[0]](argv[1:])
