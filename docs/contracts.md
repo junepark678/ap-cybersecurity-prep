@@ -503,9 +503,12 @@ To expose compiled plans in the browser shell, the catalogue script may register
 `APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,
 and `manifestHash`. Use the tuple identity for `id`, an app-relative directory under
 `exams/`, `plan_hash` for `hash`, and `manifest_hash` for `manifestHash`. The shell
-opens plans with their own start and resume controls. During a sitting, only route
-transactions are saved durably. The full versioned snapshot and portable formats
-belong to #340.
+opens plans with their own start and resume controls. Each sitting has a v2 snapshot
+under `apcy:v2:attempt:<id>` with its exact tuple identity and plan hash. A pending route's
+lock and responses are saved in that snapshot before the route keys load. The decision is
+saved there before opening branch questions. Version 2 `apcy-attempt` JSON files contain
+the snapshot and the same identity and hash. Import requires an unused attempt ID and
+the exact installed form. The legacy snapshots, storage keys and exports stay at v1.
 
 ## Review ledger
 

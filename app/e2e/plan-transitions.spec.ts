@@ -47,6 +47,11 @@ async function startPart(page: Page) {
   await page.getByRole('button', { name: 'Start', exact: true }).press('Enter');
 }
 
+async function savedPlans(page: Page) {
+  return page.evaluate(() => Object.entries(localStorage)
+    .filter(([key]) => key.startsWith('apcy:v2:attempt:')).map(([, raw]) => JSON.parse(raw)));
+}
+
 test.describe('plan at 200% effective zoom in a narrow window', () => {
   // Same effective CSS viewport and device density representation as the reader zoom tests.
   test.use({ viewport: { width: 320, height: 420 }, deviceScaleFactor: 2 });
@@ -80,14 +85,24 @@ test.describe('plan at 200% effective zoom in a narrow window', () => {
     expect(metrics).toEqual({ viewport: 320, width: 320, scale: 2 });
     await page.getByRole('button', { name: 'Review', exact: true }).scrollIntoViewIfNeeded();
     await expect(page.getByRole('button', { name: 'Review', exact: true })).toBeInViewport();
+    const before = (await savedPlans(page))[0].snapshot;
+    await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+    await page.reload();
+    await page.getByRole('button', { name: 'Resume Synthetic Branching Plan (1)', exact: true }).press('Enter');
+    await expect(page.getByRole('heading', { name: 'Question 1' })).toBeFocused();
+    await expect(first).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
+    const after = (await savedPlans(page))[0].snapshot;
+    expect(after.state).toEqual({ ...before.state, now: after.state.now });
+    requests.length = 0;
     await shot('keyboard-at-200-percent', 'viewport');
     await finish(page);
     await expect(page.getByRole('heading', { name: 'Part 2' })).toBeFocused();
     expect(requests).toEqual([
-      'fx-branch/plan.js', 'fx-branch/questions/r1.js', 'fx-branch/route-keys/r1.js', 'fx-branch/questions/r2-upper.js'
+      'fx-branch/route-keys/r1.js', 'fx-branch/questions/r2-upper.js'
     ]);
-    const checkpoint = await page.evaluate(() => Object.entries(localStorage).find(([key]) => key.startsWith('apcy:v2:route:'))?.[1]);
-    expect(JSON.parse(checkpoint ?? 'null')).toEqual({ branch: 'upper', rule: { kind: 'min-correct', v: 1, threshold: 2 } });
+    const [saved] = await savedPlans(page);
+    expect(saved.snapshot.state.routes.r1).toEqual({ branch: 'upper', rule: { kind: 'min-correct', v: 1, threshold: 2 } });
   });
 });
 
@@ -109,6 +124,8 @@ test('reopening preserves work between independent attempts and includes are rea
   await expect(mark).not.toBeChecked();
   await leave.press('Enter');
 
+  const otherBefore = (await savedPlans(page)).find(row => Object.values(row.snapshot.state.items)
+    .every(item => !(item as { marked: boolean }).marked));
   await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)', exact: true }).press('Enter');
   await expect(done).toBeChecked();
   await expect(mark).toBeChecked();
@@ -125,6 +142,7 @@ test('reopening preserves work between independent attempts and includes are rea
   await expect(done).toBeChecked();
   await expect(done).toBeDisabled();
   await leave.press('Enter');
+  expect((await savedPlans(page)).find(row => row.snapshot.id === otherBefore.snapshot.id)).toEqual(otherBefore);
   await page.getByRole('button', { name: 'Resume Synthetic Paper Four (2)', exact: true }).press('Enter');
   await expect(done).toBeEnabled();
   await expect(done).not.toBeChecked();
@@ -168,4 +186,62 @@ test('timing controls, timer announcements and Resume stay consistent while open
     release();
   }
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
+});
+
+test('another tab claims the attempt and damaged imports preserve the saved work', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+  await startPart(page);
+  await page.getByRole('checkbox', { name: 'Mark for review' }).check();
+
+  const other = await page.context().newPage();
+  try {
+    await open(other, appUrl);
+    await other.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+    await expect(page.getByRole('alert')).toContainText('The saved attempt changed');
+    await expect(other.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
+    const download = other.waitForEvent('download');
+    await other.getByRole('button', { name: 'Export', exact: true }).click();
+    const path = await (await download).path();
+    const exported = JSON.parse(await readFile(path!, 'utf8'));
+    expect(exported).toMatchObject({ version: 2, examId: entries[1].id, examHash: entries[1].hash });
+    await other.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+
+    const before = await savedPlans(other);
+    const input = other.getByLabel('Import an attempt file');
+    const upload = (body: string) => input.setInputFiles({
+      name: 'practice-attempt.json', mimeType: 'application/json', buffer: Buffer.from(body)
+    });
+    await upload(JSON.stringify({ ...exported, version: 99 }));
+    await expect(other.getByRole('alert')).toBeVisible();
+    expect(await savedPlans(other)).toEqual(before);
+    await upload(JSON.stringify({ ...exported, snapshot: { ...exported.snapshot, id: 'imported' } }));
+    await expect(other.getByText('The attempt file was imported.')).toBeVisible();
+    expect((await savedPlans(other)).find(row => row.snapshot.id === before[0].snapshot.id)).toEqual(before[0]);
+    await other.getByRole('button', { name: 'Resume Synthetic Paper Four (2)' }).press('Enter');
+    await expect(other.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
+  } finally {
+    await other.close();
+  }
+});
+
+test('a damaged form leaves the other form available with storage blocked', async ({ page, appUrl }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() { throw new DOMException('Storage disabled for this test', 'SecurityError'); }
+    });
+  });
+  await open(page, appUrl);
+  await page.route('**/exams/fx-branch/plan.js', route => route.fulfill({
+    contentType: 'application/javascript', body: 'self.APCY_DATA["cyber/1/fx-branch/plan"] = {};'
+  }));
+  await expect(page.getByText(/Saving is unavailable in this window/)).toBeVisible();
+  await page.getByRole('button', { name: 'Start Synthetic Branching Plan' }).press('Enter');
+  await expect(page.getByRole('alert')).toHaveText('Could not open this exam.');
+  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+  await startPart(page);
+  await page.getByRole('checkbox', { name: 'Mark for review' }).check();
+  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+  await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+  await expect(page.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
 });

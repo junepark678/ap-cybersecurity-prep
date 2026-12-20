@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { createVersionedDataLoader, type VersionedCatalogueEntry } from '../../content/versioned';
+import { inspectPlanSnapshot } from '../../engine/plan-snapshot';
 import { createPlanSession, type PlanOptions } from '../../engine/plan-session';
-import { createLocalStorage } from '../../storage';
+import { downloadAttempt } from '../../storage';
+import { createPlanAttempts, newPlanId, parsePlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
 import { text, t } from '../../text/catalogue';
 import { PlanSitting, type PlanSession } from './PlanSitting';
 
@@ -25,44 +27,86 @@ export function readPlanCatalogue(value: unknown): Entry[] {
   });
 }
 
+const ATTEMPT_FILES = '.json,application/json';
+
 const timings = [
   ['standard', text.planStandard], ['extended', text.planExtended], ['untimed', text.planUntimed]
 ] as const;
 
 export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () => void }) {
   const [loader] = useState(createVersionedDataLoader);
-  const [store] = useState(createLocalStorage);
-  const [sessions, setSessions] = useState<PlanSession[]>([]);
+  const [store] = useState(() => createPlanAttempts(inspectPlanSnapshot));
+  const [sessions, setSessions] = useState(() => store.list());
+  const [exportActive, setExportActive] = useState<() => void>();
+  const [notice, setNotice] = useState('');
   const [active, setActive] = useState<PlanSession>();
   const [timing, setTiming] = useState<PlanOptions['timing']>('standard');
   const [allowEarlyEnd, setAllowEarlyEnd] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
     if (!active && sessions.length) heading.current?.focus();
   }, [active, sessions.length]);
 
-  async function start(entry: Entry) {
+  function refresh() {
+    const latest = store.list();
+    setSessions(previous => [...previous.filter(row => latest.some(saved => saved.id === row.id)),
+      ...latest.filter(row => !previous.some(saved => saved.id === row.id))]);
+  }
+
+  async function open(entry: Entry, savedId?: string) {
     setLoading(true);
-    setError(false);
+    setError('');
+    setNotice('');
     try {
       const exam = await loader.open(entry);
+      const id = savedId ?? newPlanId();
+      const options: PlanOptions = { timing, allowEarlyEnd: timing === 'untimed' || allowEarlyEnd, clockOnExit: 'runs' };
+      const restored = savedId ? store.open(exam, id) : null;
+      const persistence = restored ?? store.start({ id, examId: entry.id, examHash: entry.hash, options });
       const session = createPlanSession({
-        exam, id: crypto.randomUUID(), options: { timing, allowEarlyEnd: timing === 'untimed' || allowEarlyEnd, clockOnExit: 'runs' }, clock: Date,
-        checkpoint: store.routes
+        exam, id, options: restored?.options ?? options, clock: Date, persistence
       });
-      setSessions(previous => [...previous, session]);
+      // Pending routes can wait on assets. Show their progress with the sitting.
+      if (restored && restored.initial.phase.kind !== 'routePending' && restored.initial.phase.kind !== 'loading') {
+        await session.ready;
+        await session.dispatch({ type: restored.initial.left ? 'reopen' : 'tick' });
+      } else if (restored?.initial.left) {
+        void session.ready.then(() => session.dispatch({ type: 'reopen' }));
+      }
+      if (restored?.calculatorReset) setNotice(text.planCalculatorReset);
+      setExportActive(() => () => downloadAttempt(serializePlanAttempt(persistence.snapshot(session.getState()))));
+      refresh();
       setActive(session);
     } catch {
-      setError(true);
+      setError(text.planOpenError);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function importFile(file: File) {
+    setLoading(true);
+    setError('');
+    setNotice('');
+    try {
+      const snapshot = parsePlanFile(await file.text());
+      const entry = entries.find(entry => entry.id === snapshot.examId && entry.hash === snapshot.examHash);
+      if (!entry) throw new Error('This exact form is unavailable');
+      store.import(await loader.open(entry), snapshot);
+      refresh();
+      setNotice(store.memoryOnly ? text.importDoneMemory : text.importDone);
+    } catch {
+      setError(text.attemptInvalid);
     } finally {
       setLoading(false);
     }
   }
 
   return <>
-    {active ? <PlanSitting key={active.id} session={active} onLeave={() => setActive(undefined)} /> : <main class="PlanSitting">
+    {active ? <PlanSitting key={active.id} session={active} notice={notice} onExport={exportActive}
+      onLeave={() => { refresh(); setActive(undefined); }} /> : <main class="PlanSitting">
       <h1 ref={heading} tabIndex={-1}>{text.planHeading}</h1>
       <label>{text.planTiming}
         <select value={timing} onChange={event => setTiming(event.currentTarget.value as PlanOptions['timing'])}>
@@ -72,16 +116,28 @@ export function PlanExams({ entries, onHome }: { entries: Entry[]; onHome?: () =
       <label><input type="checkbox" checked={timing === 'untimed' || allowEarlyEnd} disabled={timing === 'untimed'}
         onChange={event => setAllowEarlyEnd(event.currentTarget.checked)} />
         {text.planEarly}</label>
-      {entries.map(entry => <button key={entry.id} type="button" disabled={loading} onClick={() => { void start(entry); }}>
+      {entries.map(entry => <button key={entry.id} type="button" disabled={loading} onClick={() => { void open(entry); }}>
         {t('planStart', { title: entry.title })}
       </button>)}
-      {error && <p role="alert">{text.planOpenError}</p>}
+      <label>{text.importAttempt}
+        <input type="file" accept={ATTEMPT_FILES} disabled={loading} onChange={event => {
+          const file = event.currentTarget.files?.[0];
+          event.currentTarget.value = '';
+          if (file) void importFile(file);
+        }} />
+      </label>
+      {store.memoryOnly && <p role="status">{text.storageUnavailable}</p>}
+      {notice && <p role="status">{notice}</p>}
+      {error && <p role="alert">{error}</p>}
     </main>}
     {!active && <nav class="PlanSitting" aria-label={text.home}>
-      {sessions.map((session, index) => <button key={session.id} type="button" disabled={loading} onClick={() => {
-        void session.dispatch({ type: 'reopen' });
-        setActive(session);
-      }}>{t('planResume', { title: session.title })} ({index + 1})</button>)}
+      {sessions.map((session, index) => {
+        const entry = entries.find(entry => entry.id === session.examId);
+        if (!entry) return null;
+        return <button key={session.id} type="button" disabled={loading} onClick={() => { void open(entry, session.id); }}>
+          {t('planResumeNumbered', { title: entry.title, number: index + 1 })}
+        </button>;
+      })}
       {onHome && <button type="button" disabled={loading} onClick={onHome}>{text.home}</button>}
     </nav>}
   </>;

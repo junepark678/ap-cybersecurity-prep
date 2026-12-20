@@ -68,9 +68,11 @@ function Prompt({ item, value, writable, send }: {
   </section>;
 }
 
-export function PlanSitting({ session, tools, onLeave }: {
+export function PlanSitting({ session, tools, notice, onExport, onLeave }: {
   session: PlanSession;
   onLeave: () => void;
+  onExport?: () => void;
+  notice?: string;
   tools?: (policy: { calculator?: Policy['tools']['calculator']; reference?: true }) => ComponentChildren;
 }) {
   const [state, setState] = useState(session.getState);
@@ -110,6 +112,7 @@ export function PlanSitting({ session, tools, onLeave }: {
     phase.kind === 'intro' ? partName : phase.kind === 'review' ? text.planReview :
     phase.kind === 'finished' ? text.planFinished : phase.kind === 'break' ? text.breakHeadingSecond :
     phase.kind === 'unscheduledBreak' ? text.breakHeading : text.planPreparing;
+  const owns = session.owns();
   const working = phase.kind === 'item' || phase.kind === 'review';
   const waiting = phase.kind === 'loading' || phase.kind === 'routePending';
   const announcement = !left && !working ? title : '';
@@ -119,7 +122,9 @@ export function PlanSitting({ session, tools, onLeave }: {
     {!left && remaining !== null && <p role="timer" aria-label={text.timeRemaining}>
       <span aria-hidden="true">{text.timeRemaining} </span>{formatClock(remaining)}
     </p>}
-    {left ? <button type="button" onClick={() => send({ type: 'reopen' })}>{t('planResume', { title: session.title })}</button> : <>
+    {notice && <p role="status">{notice}</p>}
+    {!owns && <p role="alert">{text.attemptConflict}</p>}
+    {!owns ? null : left ? <button type="button" onClick={() => send({ type: 'reopen' })}>{t('planResume', { title: session.title })}</button> : <>
       {phase.kind === 'intro' && policy && <>
         <p>{policy.minutes === null ? text.introUntimed : t('introTime', { time: formatClock(policy.minutes * 60) })}</p>
         {policy.directions.map(direction => <p key={direction}>{direction}</p>)}
@@ -165,7 +170,11 @@ export function PlanSitting({ session, tools, onLeave }: {
       </button>}
       {state.error && <><p role="alert">{text.planLoadError}</p>
         <button type="button" onClick={() => send({ type: 'retry' })}>{text.planRetry}</button></>}
-      {(!waiting || state.error) && <button type="button" onClick={() => { void session.dispatch({ type: 'leave' }).then(ok => { if (ok) onLeave(); }); }}>{text.planLeave}</button>}
     </>}
+    {onExport && <button type="button" onClick={onExport}>{text.exportAttempt}</button>}
+    {(!waiting || state.error || !owns) && <button type="button" onClick={() => {
+      if (!owns) onLeave();
+      else void session.dispatch({ type: 'leave' }).then(ok => { if (ok) onLeave(); });
+    }}>{text.planLeave}</button>}
   </main>;
 }

@@ -25,7 +25,7 @@ type Phase =
   | { kind: 'break'; deadline: number }
   | { kind: 'routePending'; source: string };
 
-interface PlanState {
+export interface PlanState {
   phase: Phase;
   slot: number;
   active: string | null;
@@ -33,10 +33,42 @@ interface PlanState {
   now: number;
   left: boolean;
   error: boolean;
+  frozen: number | null;
+  tools: PlanTools;
   visited: string[];
   locked: string[];
   items: Record<string, PlanItemState>;
   routes: Record<string, RouteDecision>;
+}
+
+export interface CalculatorState {
+  v: 1;
+  angle: 'degrees' | 'radians';
+  mode: 'scientific' | 'graphing';
+  expressions: { id: string; text: string; visible: boolean }[];
+  // The calculator UI owns the viewport and table layouts.
+  viewport: unknown;
+  tables: unknown;
+}
+
+export interface PlanTools { calculator?: CalculatorState }
+
+export function validCalculator(value: unknown): value is CalculatorState {
+  const c = value as CalculatorState;
+  return fields(c, 'v', 'angle', 'mode', 'expressions', 'viewport', 'tables') && c.v === 1 &&
+    (c.angle === 'degrees' || c.angle === 'radians') && (c.mode === 'scientific' || c.mode === 'graphing') &&
+    Array.isArray(c.expressions) && c.expressions.every(row => fields(row, 'id', 'text', 'visible') &&
+      typeof row.id === 'string' && !!row.id && typeof row.text === 'string' && typeof row.visible === 'boolean') &&
+    new Set(c.expressions.map(row => row.id)).size === c.expressions.length && isJson(c);
+}
+
+export const validPlanChoice = (value: unknown, count: number): value is string =>
+  typeof value === 'string' && /^[A-Z]$/.test(value) && value.charCodeAt(0) - 65 < count;
+
+export function validPlanResponse(kind: string, value: unknown, count: number) {
+  return value === null || (kind === 'choice' ? validPlanChoice(value, count) :
+    kind === 'numeric' ? typeof value === 'string' : kind === 'paper' ? typeof value === 'boolean' :
+      validResponse(value as ResponseDoc));
 }
 
 type Pending = { routePending: true; responses: Record<string, string> };
@@ -51,6 +83,7 @@ export interface RouteCheckpointPort {
 
 export type PlanCommand =
   | { type: 'begin' | 'tick' | 'retry' | 'next' | 'back' | 'review' | 'pause' | 'continue' | 'skipBreak' | 'leave' | 'reopen' }
+  | { type: 'calculator'; value: CalculatorState }
   | { type: 'go'; id: string }
   | { type: 'finish'; confirmed: boolean }
   | { type: 'respond'; id: string; value: Response }
@@ -100,21 +133,22 @@ export async function recoverPlanRoute(exam: OpenVersionedExam, checkpoint: Rout
   return decision;
 }
 
-export function createPlanSession({ exam, id, options, clock, checkpoint }: {
+export function createPlanSession({ exam, id, options, clock, checkpoint, persistence }: {
   exam: OpenVersionedExam; id: string; options: PlanOptions;
-  clock: { now(): number }; checkpoint: RouteCheckpointPort;
+  clock: { now(): number }; checkpoint?: RouteCheckpointPort;
+  persistence?: { initial?: PlanState; save(state: PlanState): void; owns(): boolean };
 }) {
   const { plan, plan_hash, profile } = exam.manifest;
   const modules = new Map(plan.modules.map(module => [module.id, module]));
   const prompts = new Map<string, Awaited<ReturnType<typeof exam.questions>>>();
   const listeners = new Set<() => void>();
   let job: Promise<boolean> | undefined;
-  let frozen: number | null = null;
-  let state: PlanState = freeze({
+  let state: PlanState = freeze(persistence?.initial ?? {
     phase: { kind: 'loading' }, slot: 0, active: null, deadline: null, now: clock.now(), left: false,
-    error: false, visited: [], locked: [], items: {}, routes: {}
+    error: false, frozen: null, tools: {}, visited: [], locked: [], items: {}, routes: {}
   });
 
+  if (persistence && !persistence.initial) persistence.save(state);
   let dispatchDepth = 0;
 
   function notify() {
@@ -122,7 +156,9 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
   }
 
   function update(delta: Partial<PlanState>) {
-    state = freeze({ ...state, ...delta });
+    const next = { ...state, ...delta };
+    if (Object.keys(delta).some(key => key !== 'now' && key !== 'error')) persistence?.save(next);
+    state = freeze(next);
     if (!dispatchDepth) notify();
   }
 
@@ -138,7 +174,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
     return {
       ...access,
       review: access.review?.map(item => ({
-        ...item, number: prompts.get(item.module)!.items.find(prompt => prompt.id === item.id)!.number
+        ...item, number: prompts.get(item.module)?.items.find(prompt => prompt.id === item.id)?.number ?? 0
       })) ?? null
     };
   }
@@ -158,9 +194,11 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
       }
       case 'module': {
         const module = modules.get(part.module)!;
-        if (!prompts.has(module.id)) prompts.set(module.id, await exam.questions(module.id));
+        for (const mid of [...module.includes, module.id]) {
+          if (!prompts.has(mid)) prompts.set(mid, await exam.questions(mid));
+        }
         const nextSlot = plan.slots[state.slot + 1];
-        const existing = nextSlot?.type === 'route' ? checkpoint.read(routeIdentity(module.id)) : null;
+        const existing = nextSlot?.type === 'route' ? checkpoint?.read(routeIdentity(module.id)) ?? null : null;
         const responses = record(existing) && Object.prototype.hasOwnProperty.call(existing, 'routePending')
           ? pendingResponses(existing, module) : {};
         const items = Object.fromEntries(module.items.map(({ id }) =>
@@ -176,7 +214,8 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
         }
         update({
           phase: { kind: 'intro', module: module.id }, active: module.id, deadline: null,
-          visited: [...state.visited, module.id], items: { ...state.items, ...items }
+          visited: [...state.visited, module.id], items: { ...state.items, ...items },
+          tools: module.tools.calculator.onEnter === 'clear' ? {} : state.tools
         });
         break;
       }
@@ -197,9 +236,22 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
   async function commitRoute(route: Route) {
     if (!state.locked.includes(route.source)) throw new Error('Route source is open');
     const identity = routeIdentity(route.source);
-    if (checkpoint.read(identity) === null) checkpoint.write(identity, null, pendingFor(route));
-    const decision = await recoverPlanRoute(exam, checkpoint, identity);
-    update({ routes: { ...state.routes, [route.source]: decision } });
+    if (persistence) {
+      // The pending phase and its locked responses are already saved together.
+      // Compare against that same record when committing the route.
+      const pending = pendingFor(route);
+      await recoverPlanRoute(exam, {
+        read: () => pending,
+        write: (_identity, _expected, decision) => {
+          if ('routePending' in decision) throw new Error('Expected a route decision');
+          update({ routes: { ...state.routes, [route.source]: decision } });
+        }
+      }, identity);
+    } else if (checkpoint) {
+      if (checkpoint.read(identity) === null) checkpoint.write(identity, null, pendingFor(route));
+      const decision = await recoverPlanRoute(exam, checkpoint, identity);
+      update({ routes: { ...state.routes, [route.source]: decision } });
+    } else throw new Error('Missing route storage');
   }
 
   async function openRoute(route: Route) {
@@ -212,7 +264,13 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
     job = Promise.resolve().then(async () => {
       update({ error: false });
       const slot = plan.slots[state.slot];
-      if (slot?.type === 'route') await openRoute(slot);
+      if (state.phase.kind !== 'loading' && state.phase.kind !== 'routePending') {
+        const visible = state.active ? modules.get(state.active)! : null;
+        for (const module of visible ? [...visible.includes, visible.id] : []) {
+          if (!prompts.has(module)) prompts.set(module, await exam.questions(module));
+        }
+        notify();
+      } else if (slot?.type === 'route') await openRoute(slot);
       else await openPart();
       return true;
     }).catch(() => {
@@ -239,7 +297,11 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
     // Publish the clock and any resulting transition together, even for a reentrant subscriber.
     dispatchDepth++;
     try {
+      if (persistence && !persistence.owns()) throw new Error('Attempt ownership changed');
       return apply(command);
+    } catch {
+      if (!state.error) update({ error: true });
+      return reject();
     } finally {
       dispatchDepth--;
       if (!dispatchDepth && before !== state) notify();
@@ -253,8 +315,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
     const { phase, deadline } = state;
     if (state.left) {
       if (command.type !== 'reopen') return reject();
-      update({ left: false, now, deadline: frozen === null ? deadline : now + frozen });
-      frozen = null;
+      update({ left: false, now, deadline: state.frozen === null ? deadline : now + state.frozen, frozen: null });
       return dispatch({ type: 'tick' });
     }
     if (now !== state.now) update({ now });
@@ -267,8 +328,8 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
     if (job) return reject();
     if (command.type === 'retry' && state.error) return load();
     if (command.type === 'leave') {
-      if (working && options.clockOnExit === 'freezes' && deadline !== null) frozen = remainingMs(deadline, now);
-      update({ left: true });
+      const frozen = working && options.clockOnExit === 'freezes' && deadline !== null ? remainingMs(deadline, now) : null;
+      update({ left: true, frozen });
       return accept();
     }
     if (phase.kind === 'break' && (command.type === 'skipBreak' || (command.type === 'continue' && now >= phase.deadline)))
@@ -307,14 +368,20 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
       update({ phase: { kind: 'item', id: destination.id } });
       return accept();
     }
+    if (command.type === 'calculator') {
+      const { mode } = access.tools.calculator;
+      if (!validCalculator(command.value) || mode === 'off' || (mode !== 'switchable' && mode !== command.value.mode))
+        return reject();
+      update({ tools: { calculator: structuredClone(command.value) } });
+      return accept();
+    }
     if (command.type !== 'respond' && command.type !== 'mark' && command.type !== 'eliminate' && command.type !== 'annotate') return reject();
     if (phase.kind !== 'item' || phase.id !== command.id) return reject();
     const item = access.current;
     if (!item?.writable) return reject();
     const saved = state.items[item.id];
     const next = { ...saved };
-    const validChoice = (value: unknown) => typeof value === 'string' &&
-      /^[A-Z]$/.test(value) && value.charCodeAt(0) - 65 < profile.option_count;
+    const validChoice = (value: unknown) => validPlanChoice(value, profile.option_count);
     if (command.type === 'annotate') {
       if (!isJson(command.payload)) return reject();
       next.annotations = structuredClone(command.payload);
@@ -328,9 +395,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
       if (command.eliminated && next.response === command.option) next.response = null;
     } else {
       const { value } = command;
-      const valid = value === null || (item.kind === 'choice' ? validChoice(value) :
-        item.kind === 'numeric' ? typeof value === 'string' : item.kind === 'paper' ? typeof value === 'boolean' : typeof value === 'object' && validResponse(value));
-      if (!valid) return reject();
+      if (!validPlanResponse(item.kind, value, profile.option_count)) return reject();
       next.response = structuredClone(value);
       next.eliminated = saved.eliminated.filter(option => option !== value);
     }
@@ -339,7 +404,7 @@ export function createPlanSession({ exam, id, options, clock, checkpoint }: {
   }
 
   return {
-    id, title: plan.title, dispatch, ready: load(), getState: () => state, policy,
+    id, title: plan.title, dispatch, owns: () => persistence?.owns() ?? true, ready: load(), getState: () => state, policy,
     question(itemId: string) {
       if (state.left || state.phase.kind !== 'item' || state.phase.id !== itemId) return undefined;
       const visible = policy()?.items.find(item => item.id === itemId);
