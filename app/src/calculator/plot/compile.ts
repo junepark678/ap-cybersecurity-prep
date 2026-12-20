@@ -84,7 +84,7 @@ class Definitions {
     const budget: Budget = { remaining: LIMITS.maxSteps };
     for (const index of this.model.order) {
       const row = this.model.rows[index]!;
-      const { binding } = yield* evaluateRow(row, { angle: this.angle, budget, bindingFor: name => bindings.get(name) });
+      const { binding } = yield* evaluateRow(row, { angle: this.angle, budget, nesting: { depth: 0 }, bindingFor: name => bindings.get(name) });
       if (binding && row.defines && this.model.definers.get(row.defines)?.length === 1) bindings.set(row.defines, binding);
     }
     this.bindings ??= bindings;
@@ -156,9 +156,9 @@ function plottable(
     const bindings = yield* definitions.ready();
     const { result } = direct
       ? yield* evaluateRow(bodyRow, {
-        angle, budget, bindingFor: key => (key === parameter ? { kind: 'value', value: x } : bindings.get(key))
+        angle, budget, nesting: { depth: 0 }, bindingFor: key => (key === parameter ? { kind: 'value', value: x } : bindings.get(key))
       })
-      : yield* evaluateRow(callRow(x), { angle, budget, bindingFor: key => bindings.get(key) });
+      : yield* evaluateRow(callRow(x), { angle, budget, nesting: { depth: 0 }, bindingFor: key => bindings.get(key) });
     if (isValue(result)) return result.value;
     if (isFailure(result)) return direct ? result : stripCall(result, name);
     return { code: 'syntax', span: { start: 0, end: input.text.length }, message: 'This row has no value.' };
