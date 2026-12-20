@@ -692,10 +692,25 @@ v1 packages, the plan and resolved profile for v2. Its parts, tools, review grid
 breakdown come from that view, never from fixed Cybersecurity counts. A v2 item's display number comes from
 its loaded question asset, as authored; items are told apart by their semantic ids. A score provider refuses
 a result map that lacks an item on the path, and a profile scoring with no plan provider yet (`cyber-70-30`)
-is reported as unsupported rather than drawn as another method's counts. The plan sitting (#339) does not draw
+is reported as unsupported rather than drawn as another method's counts. The plan sitting's questions (#339) do not draw
 through these components yet, so the development build's plan lab (`dist/gallery-plan.html`, never in a release)
 draws the v2 fixtures through the same frame, review grid, response placeholders and score providers, with
 review, movement and read-only access from #339's `modulePolicy`.
+
+A finished plan sitting shows its results through the same summary and score provider (#361). For
+`weighted-rubric`, a written question's rubric is the `scoring.criteria` of its answers record: its points must add up to
+`scoring.points`, or the question reads as having no rubric and is left out of every total, never counted as zero. Each
+criterion is judged Earned (all of its points), Not earned or, until judged, Unjudged, and an unjudged criterion is not
+zero. The `judge` command saves a judgment as `state.decisions[<item id>][<criterion id>]` (1 or 0) in the attempt's
+snapshot, so it travels with restore, export and import and belongs to that attempt alone. A snapshot validates
+decisions only for a finished sitting, only on written non-pretest items and only as 0 or 1; the criterion ids are
+checked against the answers when results open, and results that contradict their answers are refused rather than read
+around. A snapshot saved before judgments existed has no `decisions` and reads as nothing judged. The `calculus-bc/1`
+profile adds the practice composite: 50% of keyed correct over keyed total plus 50% of rubric points earned over rubric
+points possible, as a percentage of the practice composite. It is worked out from exact integer counts, rounded only for
+display (half away from zero, one decimal), withheld until every criterion of every written question is judged, labelled a
+local practice estimate and never converted to a 1–5 score. A question's own points show as soon as its criteria are all
+judged. Feedback by subject uses each item's `subject`, because a v2 item carries no unit or skill.
 
 `app/scripts/gen.mjs` generates one named constant per profile, the full development profile map, and
 `profiles.development.json`, the ids outside the explicit release allowlist (`cyber/1` and `calculus-bc/1`).

@@ -21,8 +21,8 @@ export function NoScale() {
 const tally = (counts: { correct: number; total: number }, empty: string | null) =>
   !counts.total && empty !== null ? empty : t('summaryTally', { correct: counts.correct, total: counts.total });
 
-function TallyCell({ row, kind, empty = null }: { row: TallyRow & { figure?: string }; kind: string; empty?: string | null }) {
-  return <td class="Tally__value" {...figure(row.figure ?? `${kind}-${row.id}`)}>{tally(row, empty)}</td>;
+function TallyCell({ row, kind, empty = null }: { row: TallyRow & { figure?: string; shown?: string }; kind: string; empty?: string | null }) {
+  return <td class="Tally__value" {...figure(row.figure ?? `${kind}-${row.id}`)}>{row.shown ?? tally(row, empty)}</td>;
 }
 
 function GroupRows({ row, table }: { row: BreakdownRow; table: BreakdownTable }) {
@@ -49,12 +49,12 @@ function TallyTable({ table }: { table: BreakdownTable }) {
   return <section class="Summary__table" aria-labelledby={table.headingId}>
     <h2 class="Summary__heading" id={table.headingId}>{table.heading}</h2>
     <table class="Tally" {...data('table', table.id)}>
-      <thead><tr><th scope={COL}>{table.column}</th><th scope={COL} class="Tally__num">{text.summaryColumnCorrect}</th></tr></thead>
+      <thead><tr><th scope={COL}>{table.column}</th><th scope={COL} class="Tally__num">{table.value ?? text.summaryColumnCorrect}</th></tr></thead>
       {table.grouped ? table.rows.map(row => <GroupRows key={row.id} row={row} table={table} />)
         : <tbody>{table.rows.map(row => <tr key={row.id} data-row={row.id}><th scope={ROW}>{row.label}</th>
           <TallyCell row={row} kind={table.kind} empty={table.empty} /></tr>)}</tbody>}
       <tfoot><tr><th scope={ROW}>{text.summaryAll}</th>
-        <td class="Tally__value" {...figure(`${table.id}-total`)}>{tally(table.total, table.empty)}</td></tr></tfoot>
+        <td class="Tally__value" {...figure(`${table.id}-total`)}>{table.totalShown ?? tally(table.total, table.empty)}</td></tr></tfoot>
     </table>
   </section>;
 }

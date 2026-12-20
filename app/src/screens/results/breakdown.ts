@@ -1,3 +1,4 @@
+import { practiceComposite } from '../../engine/composite';
 import { pathParts, type ResponseKind, type Scoring, type SubjectItem, type SubjectView } from '../../content/subject';
 import { t, text } from '../../text/catalogue';
 import { formatDuration, type Outcome, type SummaryModel, type TallyRow } from './model';
@@ -27,6 +28,8 @@ export interface BreakdownCard {
 export interface BreakdownRow extends TallyRow {
   children: TallyRow[];
   childrenName: string | null;
+  /** Shown in place of the row's tally, for a row whose figure is withheld or is progress toward one. */
+  shown?: string;
   /** The row's `data-figure` where `{kind}-{id}` will not do (a row standing for items with no subject). */
   figure?: string;
 }
@@ -46,6 +49,10 @@ export interface BreakdownTable {
   total: { correct: number; total: number };
   /** Shown in place of 0/0 for a row or total with nothing to count; null where every row has questions (legacy). */
   empty: string | null;
+  /** The value column's heading where it is not the keyed tables' "Correct" (rubric points). */
+  value?: string;
+  /** Shown in place of the total's tally while it is withheld. */
+  totalShown?: string;
 }
 
 export interface BreakdownTime { id: string; label: string; text: string; how: string | null }
@@ -211,10 +218,84 @@ export function rawTallies(input: PlanScoreInput): ScoreBreakdown {
 }
 
 /**
+ * The weights, in percent, of the profiles that combine their keyed questions and rubric points into one practice
+ * composite (#361): Calculus BC gives each half. A profile not named here shows no composite, as before.
+ */
+const COMPOSITE_WEIGHTS: Readonly<Record<string, { keyed: number; rubric: number }>> = {
+  'calculus-bc/1': { keyed: 50, rubric: 50 },
+};
+
+type Rubric = NonNullable<PlanItemResult['rubric']>;
+const settled = (rubric: Rubric) => rubric.decided === rubric.criteria;
+
+/** A row's points once every criterion behind it is judged, otherwise how far the judging has got. Never a partial total. */
+function rubricShown(rubrics: readonly Rubric[]): string {
+  const criteria = rubrics.reduce((sum, rubric) => sum + rubric.criteria, 0);
+  const decided = rubrics.reduce((sum, rubric) => sum + rubric.decided, 0);
+  if (decided < criteria) return t('summaryJudgedOf', { decided, total: criteria });
+  return t('summaryTally', { correct: rubrics.reduce((sum, rubric) => sum + rubric.points, 0), total: rubrics.reduce((sum, rubric) => sum + rubric.possible, 0) });
+}
+
+/**
+ * Rubric points per written question, then per subject. A question's points show as soon as its own criteria are all
+ * judged; the rows add up to the total only once every row is. Work with no rubric says so rather than counting as 0.
+ */
+function rubricTables(input: PlanScoreInput, parts: ReturnType<typeof sat>): BreakdownTable[] {
+  const written = parts.flatMap(({ part, results }) => results
+    .filter(result => !isKeyed(result.item) && !result.item.pretest).map(result => ({ part, result })));
+  if (!written.length) return [];
+  const rubrics = written.flatMap(({ result }) => result.rubric ? [result.rubric] : []);
+  const withheld = rubrics.length < written.length || !rubrics.every(settled);
+  const questions: BreakdownRow[] = written.map(({ part, result }) => ({
+    ...flat({ id: result.item.id, label: t('planQuestionIn', { part: t('planModule', { number: part.label }), number: result.item.number }),
+      correct: result.rubric?.points ?? 0, total: result.rubric?.possible ?? 0 }),
+    shown: result.rubric ? rubricShown([result.rubric]) : text.summaryNoRubricShort,
+  }));
+  const named = written.flatMap(({ result }) => result.item.subject === null ? [] : [result.item.subject]);
+  const ids = [...new Set([...input.subject.subjects, ...named])];
+  const subjectRows = (id: string | null, label: string, name?: string): BreakdownRow[] => {
+    const group = written.filter(({ result }) => result.item.subject === id);
+    if (!group.length) return [];
+    const own = group.flatMap(({ result }) => result.rubric ? [result.rubric] : []);
+    return [{ ...flat({ id: id ?? '', label, correct: 0, total: 0 }), ...(name ? { figure: name } : {}),
+      shown: own.length < group.length ? text.summaryNoRubricShort : rubricShown(own) }];
+  };
+  const bySubject = [...ids.flatMap(id => subjectRows(id, id)), ...subjectRows(null, text.summaryUnclassified, 'frq-subjects-unclassified')];
+  const total = { correct: rubrics.reduce((sum, rubric) => sum + rubric.points, 0), total: rubrics.reduce((sum, rubric) => sum + rubric.possible, 0) };
+  const totalShown = withheld ? (rubrics.length < written.length ? text.summaryNoRubricShort : rubricShown(rubrics)) : undefined;
+  return [
+    { id: 'frq', headingId: 'summary-frq', heading: text.summaryByQuestion, column: text.summaryColumnQuestion, kind: 'frq', childKind: 'frq',
+      grouped: false, rows: questions, total, empty: null, value: text.summaryColumnPoints, totalShown },
+    { id: 'frq-subjects', headingId: 'summary-frq-subjects', heading: text.summaryFrqBySubject, column: text.summaryColumnSubject,
+      kind: 'frq-subject', childKind: 'frq-subject', grouped: false, rows: bySubject, total, empty: null,
+      value: text.summaryColumnPoints, totalShown },
+  ];
+}
+
+/**
+ * The practice composite (#361): 50% of the keyed fraction plus 50% of the rubric fraction, as a percentage, worked
+ * out from exact integer counts and rounded only for display. Withheld until every criterion on every written
+ * question is judged. A local practice estimate: it is not converted to a 1–5 score and claims no official score.
+ */
+function compositeCard(weights: { keyed: number; rubric: number }, keyed: ReturnType<typeof keyedTally>,
+    rubric: { points: number; possible: number } | null): BreakdownCard {
+  const estimate = figure('composite-estimate', text.summaryEstimate);
+  const composite = rubric && practiceComposite({ correct: keyed.correct, total: keyed.total, earned: rubric.points, possible: rubric.possible });
+  if (!rubric || !composite) return card('composite', text.summaryPracticeComposite, figure('composite-withheld', text.summaryCompositeWithheld),
+    { pending: true, notes: [estimate] });
+  return card('composite', text.summaryPracticeComposite, figure('composite', t('summaryCompositeValue', { value: composite.display })), {
+    emphasis: true,
+    notes: [figure('formula', t('summaryRubricFormula', {
+      keyed: weights.keyed, rubric: weights.rubric, correct: keyed.correct, mcq: keyed.total, points: rubric.points, possible: rubric.possible })), estimate],
+  });
+}
+
+/**
  * weighted-rubric: keyed items as a count, and rubric work as points weighted by each criterion's own points. The
  * total stays withheld until every written response has a rubric and every criterion is judged, as the legacy rule
  * does: an unjudged criterion is unscored, not zero. While a response has no rubric, the points of the criteria that
- * do exist show as a subtotal, named as one, never as the total.
+ * do exist show as a subtotal, named as one, never as the total. A Calculus BC form, which has both keyed and written
+ * work, also shows the practice composite, under the same withholding. A question's own points show once its criteria are judged.
  */
 export function weightedRubric(input: PlanScoreInput): ScoreBreakdown {
   const parts = sat(input);
@@ -241,7 +322,14 @@ export function weightedRubric(input: PlanScoreInput): ScoreBreakdown {
   else cards.push(card('rubric', text.summaryRubric, figure('rubric-points', t('summaryPoints', { points, total: possible })), {
     notes: [scored],
   }));
-  const tables = results.some(result => isKeyed(result.item)) ? [sectionTable(parts), subjectTable(input, results)] : [];
+  const keyed = keyedTally(results.filter(result => isKeyed(result.item) && !result.item.pretest));
+  const weights = COMPOSITE_WEIGHTS[input.subject.profile];
+  if (weights && keyed.total && written.length)
+    cards.push(compositeCard(weights, keyed, !missing && criteria > 0 && decided === criteria ? { points, possible } : null));
+  const tables = [
+    ...(results.some(result => isKeyed(result.item)) ? [sectionTable(parts), subjectTable(input, results)] : []),
+    ...rubricTables(input, parts),
+  ];
   return { scoring: 'weighted-rubric', notes: pretestNote(results), times: [], cards, tables };
 }
 

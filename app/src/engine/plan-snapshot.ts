@@ -1,5 +1,6 @@
 import { modulePolicy, partAt, validRouteDecision, type OpenVersionedExam, type RouteDecision } from './plan';
 import { validCalculator, validPlanChoice, validPlanResponse, type PlanOptions, type PlanState } from './plan-session';
+import { criterionName, isWritten } from './rubric';
 import { minute } from './time';
 import { fields, isBoundedPlanJson, maxPlanJsonValues, record, validClock } from './validation';
 
@@ -74,6 +75,21 @@ export function fitsPlanSnapshot(snapshot: PlanSnapshot, fileBytesLeft: number, 
   return fileBytesLeft >= bytes + 2 * phaseIdBytes && isBoundedPlanJson(snapshot, maxPlanJsonValues - values);
 }
 
+/**
+ * Judgments belong to a finished sitting and to written items it visited. The criterion ids are checked against the
+ * answers when results open: the snapshot has only the plan, which does not name them.
+ */
+function validPlanDecisions(value: unknown, phase: string, expected: readonly { id: string; kind: string; pretest?: boolean }[]) {
+  if (value === undefined) return true;
+  if (!record(value)) return false;
+  const entries = Object.entries(value as Record<string, unknown>);
+  if (entries.length && phase !== 'finished') return false;
+  const written = new Set(expected.filter(isWritten).map(item => item.id));
+  return entries.every(([id, criteria]) => written.has(id) && record(criteria) && Object.keys(criteria as object).length > 0 &&
+    Object.entries(criteria as Record<string, unknown>).every(([criterion, decision]) =>
+      criterionName.test(criterion) && (decision === 0 || decision === 1)));
+}
+
 export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): value is PlanSnapshot {
   if (!fields(value, 'version', 'id', 'examId', 'examHash', 'options', 'state') || !isBoundedPlanJson(value)) return false;
   const { version, id, examId, examHash, options, state } = value as PlanSnapshot;
@@ -81,8 +97,11 @@ export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): valu
   if (version !== 2 || typeof id !== 'string' || !id.trim() || examId !== planIdentity(exam) || examHash !== plan_hash ||
       !fields(options, 'timing', 'allowEarlyEnd', 'clockOnExit') || !['standard', 'extended', 'untimed'].includes(options.timing) ||
       typeof options.allowEarlyEnd !== 'boolean' || !['runs', 'freezes'].includes(options.clockOnExit)) return false;
-  if (!fields(state, 'phase', 'slot', 'active', 'deadline', 'now', 'left', 'error', 'frozen', 'tools', 'visited', 'locked', 'items', 'routes'))
-    return false;
+  // A sitting saved before judgments existed has no `decisions`: it reads as nothing judged yet.
+  if (!record(state)) return false;
+  const names = ['phase', 'slot', 'active', 'deadline', 'now', 'left', 'error', 'frozen', 'tools', 'visited', 'locked', 'items', 'routes'];
+  const judged = Object.prototype.hasOwnProperty.call(state, 'decisions');
+  if (!fields(state, ...names, ...(judged ? ['decisions'] : []))) return false;
   const { phase, slot, active, deadline, now, left, error, frozen, tools, visited, locked, items, routes } = state;
   if (!record(phase) || !Number.isSafeInteger(slot) || slot < 0 || slot > plan.slots.length ||
       !validClock(now) || (deadline !== null && !validClock(deadline)) || typeof left !== 'boolean' || typeof error !== 'boolean' ||
@@ -152,6 +171,7 @@ export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): valu
   const expectedItems = expectedVisited.flatMap(id => modules.get(id)!.items);
   const choice = (value: unknown) => validPlanChoice(value, profile.option_count);
   const unstarted = phase.kind === 'intro' && active ? new Set(modules.get(active)!.items.map(item => item.id)) : null;
+  if (!validPlanDecisions(state.decisions, phase.kind, expectedItems)) return false;
   return fields(items, ...expectedItems.map(item => item.id)) && expectedItems.every(({ id, kind }) => {
     const item = items[id];
     return fields(item, 'response', 'marked', 'eliminated', ...(Object.prototype.hasOwnProperty.call(item ?? {}, 'annotations') ? ['annotations'] : [])) &&
@@ -185,6 +205,7 @@ function hasPlanClockHeadroom(exam: OpenVersionedExam, snapshot: PlanSnapshot) {
 export function inspectPlanSnapshot(exam: OpenVersionedExam, value: unknown, { importing = false } = {}) {
   if (!validPlanSnapshot(value, exam) || (importing && !hasPlanClockHeadroom(exam, value))) throw new Error('Invalid attempt file');
   const calculatorReset = !!value.state.tools.calculator && !validCalculator(value.state.tools.calculator);
-  const snapshot = calculatorReset ? { ...value, state: { ...value.state, tools: {} } } : value;
+  const reset = calculatorReset ? { ...value, state: { ...value.state, tools: {} } } : value;
+  const snapshot = reset.state.decisions ? reset : { ...reset, state: { ...reset.state, decisions: {} } };
   return { snapshot, calculatorReset };
 }

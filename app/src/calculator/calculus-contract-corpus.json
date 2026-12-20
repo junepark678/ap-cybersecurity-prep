@@ -1,0 +1,1462 @@
+[
+ {
+  "id": "cc01",
+  "expression": "derivative(exp(x),1)",
+  "sources": [
+   "astra-428#01",
+   "fable-428#D03"
+  ],
+  "outcome": "value",
+  "oracle": "e",
+  "expected": "2.71828182845904523536028747135",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "smooth",
+  "derivation": "d/dx e^x = e^x at 1 is e"
+ },
+ {
+  "id": "cc02",
+  "expression": "derivative(sin(x),pi)",
+  "sources": [
+   "astra-428#02",
+   "fable-428#D04"
+  ],
+  "outcome": "value",
+  "oracle": "neg-one",
+  "expected": "-1",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "trigonometric",
+  "derivation": "cos(pi) = -1"
+ },
+ {
+  "id": "cc03",
+  "expression": "derivative(x^2,1.1)",
+  "sources": [
+   "astra-428#03",
+   "fable-428#D05"
+  ],
+  "outcome": "value",
+  "oracle": "two-point-two",
+  "expected": "2.2",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "polynomial",
+  "derivation": "2x at 1.1"
+ },
+ {
+  "id": "cc04",
+  "expression": "derivative(1e10+x,1)",
+  "sources": [
+   "astra-428#04",
+   "fable-428#D22"
+  ],
+  "outcome": "value-or-failure",
+  "oracle": "one",
+  "expected": "1",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "codes": [
+   "notConverged"
+  ],
+  "ruling": "K3",
+  "gate": true,
+  "class": "large offset",
+  "derivation": "slope 1; never a wrong value"
+ },
+ {
+  "id": "cc05",
+  "expression": "derivative(1e9+abs(x),0)",
+  "sources": [
+   "astra-428#05",
+   "fable-428#D18"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "corner on offset",
+  "derivation": "one-sided slopes -1 and +1 on a large offset"
+ },
+ {
+  "id": "cc06",
+  "expression": "derivative(1e15+sin(x),1)",
+  "sources": [
+   "astra-428#06",
+   "fable-428#D19"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "offset hides the function",
+  "derivation": "ulp(1e15) = 0.125 hides sin(x)"
+ },
+ {
+  "id": "cc07",
+  "expression": "derivative(abs(x),0)",
+  "sources": [
+   "astra-428#07",
+   "fable-428#D15"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "corner",
+  "derivation": "one-sided slopes -1 and +1"
+ },
+ {
+  "id": "cc08",
+  "expression": "derivative(abs(x),1e-12)",
+  "sources": [
+   "astra-428#08",
+   "fable-428#D23"
+  ],
+  "outcome": "value-or-failure",
+  "oracle": "one",
+  "expected": "1",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "codes": [
+   "notConverged"
+  ],
+  "ruling": "K5",
+  "gate": true,
+  "class": "corner near x",
+  "derivation": "the corner is at 0, not at x; the true derivative is 1"
+ },
+ {
+  "id": "cc09",
+  "expression": "derivative(sqrt(abs(x)),0)",
+  "sources": [
+   "astra-428#09",
+   "fable-428#D17"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "cusp",
+  "derivation": "side slopes -inf and +inf"
+ },
+ {
+  "id": "cc10",
+  "expression": "derivative(x^(2/3),0)",
+  "sources": [
+   "astra-428#10",
+   "fable-428#D16"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "cusp",
+  "derivation": "side slopes -inf and +inf"
+ },
+ {
+  "id": "cc11",
+  "expression": "derivative(x^(1/3),0)",
+  "sources": [
+   "astra-428#11"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "vertical tangent",
+  "derivation": "vertical tangent: both side slopes +inf"
+ },
+ {
+  "id": "cc12",
+  "expression": "derivative(floor(x),1)",
+  "sources": [
+   "astra-428#12",
+   "fable-428#D20"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "jump",
+  "derivation": "jump of 1 at x"
+ },
+ {
+  "id": "cc13",
+  "expression": "derivative(floor(x),0.5)",
+  "sources": [
+   "astra-428#13",
+   "fable-428#D13"
+  ],
+  "outcome": "zero",
+  "oracle": "zero",
+  "expected": "0",
+  "tolerance": {
+   "kind": "exact",
+   "value": "0"
+  },
+  "gate": true,
+  "class": "locally constant",
+  "derivation": "constant on (0,1)"
+ },
+ {
+  "id": "cc14",
+  "expression": "derivative(max(x,0),-1)",
+  "sources": [
+   "astra-428#14",
+   "fable-428#D14"
+  ],
+  "outcome": "zero",
+  "oracle": "zero",
+  "expected": "0",
+  "tolerance": {
+   "kind": "exact",
+   "value": "0"
+  },
+  "gate": true,
+  "class": "locally constant",
+  "derivation": "constant on (-inf,0)"
+ },
+ {
+  "id": "cc15",
+  "expression": "derivative(exp(600*x),0)",
+  "sources": [
+   "astra-428#15",
+   "fable-428#D09"
+  ],
+  "outcome": "value",
+  "oracle": "six-hundred",
+  "expected": "600",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "large slope",
+  "derivation": "600 exp(0)"
+ },
+ {
+  "id": "cc16",
+  "expression": "derivative(x^1000,1)",
+  "sources": [
+   "astra-428#16",
+   "fable-428#D10"
+  ],
+  "outcome": "value",
+  "oracle": "thousand",
+  "expected": "1000",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "high power",
+  "derivation": "1000 * 1^999"
+ },
+ {
+  "id": "cc17",
+  "expression": "derivative(x*exp(-abs(x)),0)",
+  "sources": [
+   "astra-428#17",
+   "fable-428#D11"
+  ],
+  "outcome": "value",
+  "oracle": "one",
+  "expected": "1",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "C1 join",
+  "derivation": "(1-|x|) exp(-|x|) at 0 from both sides"
+ },
+ {
+  "id": "cc18",
+  "expression": "derivative(x*exp(-10000*x^2),0)",
+  "sources": [
+   "astra-428#18",
+   "fable-428#D12"
+  ],
+  "outcome": "value",
+  "oracle": "one",
+  "expected": "1",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "narrow feature",
+  "derivation": "(1-20000x^2) exp(-10000x^2) at 0"
+ },
+ {
+  "id": "cc19",
+  "expression": "derivative(x^3,2)",
+  "sources": [
+   "astra-428#19",
+   "fable-428#D01"
+  ],
+  "outcome": "value",
+  "oracle": "twelve",
+  "expected": "12",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "polynomial",
+  "derivation": "3x^2 at 2"
+ },
+ {
+  "id": "cc20",
+  "expression": "derivative(exp(x^2),1)",
+  "sources": [
+   "astra-428#20",
+   "fable-428#D02"
+  ],
+  "outcome": "value",
+  "oracle": "two-e",
+  "expected": "5.43656365691809047072057494271",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "composite",
+  "derivation": "2x exp(x^2) at 1"
+ },
+ {
+  "id": "cc21",
+  "expression": "derivative(ln(x),0.001)",
+  "sources": [
+   "astra-428#21"
+  ],
+  "outcome": "value",
+  "oracle": "thousand",
+  "expected": "1000",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "edge of domain",
+  "derivation": "1/x at 0.001"
+ },
+ {
+  "id": "cc22",
+  "expression": "derivative(sqrt(x),0.5)",
+  "sources": [
+   "astra-428#22"
+  ],
+  "outcome": "value",
+  "oracle": "inverse-sqrt-two",
+  "expected": "0.707106781186547524400844362105",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "edge of domain",
+  "derivation": "1/(2 sqrt(x)) = 1/sqrt(2) at 0.5"
+ },
+ {
+  "id": "cc23",
+  "expression": "derivative(sqrt(x),0)",
+  "sources": [
+   "astra-428#23",
+   "fable-428#D21"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "invalidDomain"
+  ],
+  "gate": true,
+  "class": "edge of domain",
+  "derivation": "sqrt is undefined left of 0"
+ },
+ {
+  "id": "cc24",
+  "expression": "derivative(sin(x),pi/2)",
+  "sources": [
+   "astra-428#24",
+   "fable-428#D07"
+  ],
+  "outcome": "zero",
+  "oracle": "zero",
+  "expected": "0",
+  "tolerance": {
+   "kind": "exact",
+   "value": "0"
+  },
+  "gate": true,
+  "class": "stationary point",
+  "derivation": "cos(pi/2) = 0"
+ },
+ {
+  "id": "cc25",
+  "expression": "derivative(exp(x),700)",
+  "sources": [
+   "astra-428#25"
+  ],
+  "outcome": "value",
+  "oracle": "exp-700",
+  "expected": "1.01423205473500450945532959523E+304",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "huge value",
+  "derivation": "e^700"
+ },
+ {
+  "id": "cc26",
+  "expression": "derivative(sin(x),30)",
+  "sources": [
+   "astra-428#26"
+  ],
+  "outcome": "value",
+  "angle": "degrees",
+  "oracle": "pi-sqrt3-over-360",
+  "expected": "0.0151149947019518154216173188137",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "degree mode",
+  "derivation": "(pi/180) cos(30 degrees) = pi sqrt(3) / 360"
+ },
+ {
+  "id": "cc27",
+  "expression": "derivative(1000+50*sin(x),2)",
+  "sources": [
+   "fable-428#D06"
+  ],
+  "outcome": "value",
+  "oracle": "fifty-cos-two",
+  "expected": "-20.8073418273571193498784114750",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "moderate offset",
+  "derivation": "50 cos(2)"
+ },
+ {
+  "id": "cc28",
+  "expression": "derivative((1e12+x)-1e12,1)",
+  "sources": [
+   "fable-428#D24"
+  ],
+  "outcome": "value-or-failure",
+  "oracle": "one",
+  "expected": "1",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "codes": [
+   "notConverged"
+  ],
+  "ruling": "K4",
+  "gate": true,
+  "class": "hidden cancellation",
+  "derivation": "slope 1 mathematically; the computed function is a staircase, but 0 is never acceptable"
+ },
+ {
+  "id": "cc29",
+  "expression": "integral(tan(x),-2,2)",
+  "sources": [
+   "astra-428#27",
+   "fable-428#I23"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged",
+   "undefinedInInterval"
+  ],
+  "ruling": "K8",
+  "gate": true,
+  "class": "symmetric poles",
+  "derivation": "poles at +-pi/2 each diverge; no principal value"
+ },
+ {
+  "id": "cc30",
+  "expression": "integral(20+tan(x),-2,2)",
+  "sources": [
+   "astra-428#28",
+   "fable-428#I25"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged",
+   "undefinedInInterval"
+  ],
+  "ruling": "K8",
+  "gate": true,
+  "class": "symmetric poles on an offset",
+  "derivation": "as above plus 20"
+ },
+ {
+  "id": "cc31",
+  "expression": "integral(x/(x^2-1),-2,2)",
+  "sources": [
+   "astra-428#29",
+   "fable-428#I24"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged",
+   "undefinedInInterval"
+  ],
+  "ruling": "K8",
+  "gate": true,
+  "class": "symmetric poles",
+  "derivation": "poles at +-1 each diverge"
+ },
+ {
+  "id": "cc32",
+  "expression": "integral(3+x/(x^2-1),-2,2)",
+  "sources": [
+   "astra-428#30",
+   "fable-428#I26"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged",
+   "undefinedInInterval"
+  ],
+  "ruling": "K8",
+  "gate": true,
+  "class": "symmetric poles on an offset",
+  "derivation": "as above plus 3"
+ },
+ {
+  "id": "cc33",
+  "expression": "integral(1e-12/x,0,1)",
+  "sources": [
+   "astra-428#31",
+   "fable-428#I27"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "pole at a limit, tiny scale",
+  "derivation": "1e-12 ln x diverges at 0"
+ },
+ {
+  "id": "cc34",
+  "expression": "integral(1/x,0,1)",
+  "sources": [
+   "astra-428#32",
+   "fable-428#I28"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "pole at a limit",
+  "derivation": "ln x diverges at 0"
+ },
+ {
+  "id": "cc35",
+  "expression": "integral(1/x,-1,1)",
+  "sources": [
+   "astra-428#33",
+   "fable-428#I22"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "undefinedInInterval"
+  ],
+  "gate": true,
+  "class": "pole sampled inside",
+  "derivation": "the centre sample is the pole"
+ },
+ {
+  "id": "cc36",
+  "expression": "integral(1/(x-0.1),0,1)",
+  "sources": [
+   "astra-428#34"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "undefinedInInterval"
+  ],
+  "gate": true,
+  "class": "pole inside",
+  "derivation": "pole at 0.1 inside; the terminal scan of representable doubles finds it"
+ },
+ {
+  "id": "cc37",
+  "expression": "integral(1/(1-x),0,1)",
+  "sources": [
+   "astra-428#35"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "pole at a limit",
+  "derivation": "-ln(1-x) diverges at 1"
+ },
+ {
+  "id": "cc38",
+  "expression": "integral(exp(-x),0,10000)",
+  "sources": [
+   "astra-428#36",
+   "fable-428#I16"
+  ],
+  "outcome": "value",
+  "oracle": "one-minus-exp-neg-10000",
+  "expected": "1.00000000000000000000000000000",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "mass at a limit",
+  "derivation": "1 - exp(-10000)"
+ },
+ {
+  "id": "cc39",
+  "expression": "integral(1+exp(-x),0,10000)",
+  "sources": [
+   "astra-428#37",
+   "fable-428#I18"
+  ],
+  "outcome": "value",
+  "oracle": "ten-thousand-one-minus-exp",
+  "expected": "10001.0000000000000000000000000",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "mass at a limit on an offset",
+  "derivation": "10000 + 1 - exp(-10000)"
+ },
+ {
+  "id": "cc40",
+  "expression": "integral(x^10000,0,1)",
+  "sources": [
+   "astra-428#38",
+   "fable-428#I17"
+  ],
+  "outcome": "value",
+  "oracle": "one-over-10001",
+  "expected": "0.0000999900009999000099990000999900",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "mass at a limit",
+  "derivation": "1/10001"
+ },
+ {
+  "id": "cc41",
+  "expression": "integral(1+x^10000,0,1)",
+  "sources": [
+   "astra-428#39",
+   "fable-428#I19"
+  ],
+  "outcome": "value",
+  "oracle": "one-plus-one-over-10001",
+  "expected": "1.00009999000099990000999900010",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "mass at a limit on an offset",
+  "derivation": "1 + 1/10001"
+ },
+ {
+  "id": "cc42",
+  "expression": "integral(floor(x),0,1)",
+  "sources": [
+   "astra-428#40",
+   "fable-428#I13"
+  ],
+  "outcome": "zero",
+  "oracle": "zero",
+  "expected": "0",
+  "tolerance": {
+   "kind": "exact",
+   "value": "0"
+  },
+  "gate": true,
+  "class": "jump at a limit",
+  "derivation": "floor is 0 on [0,1); a jump value at the limit has zero measure"
+ },
+ {
+  "id": "cc43",
+  "expression": "integral(ln(x),0,1)",
+  "sources": [
+   "astra-428#41",
+   "fable-428#I15"
+  ],
+  "outcome": "value",
+  "oracle": "neg-one",
+  "expected": "-1",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "logarithmic singularity at a limit",
+  "derivation": "x ln x - x"
+ },
+ {
+  "id": "cc44",
+  "expression": "integral(1/sqrt(x),0,1)",
+  "sources": [
+   "astra-428#42",
+   "fable-428#I33"
+  ],
+  "outcome": "value",
+  "oracle": "two",
+  "expected": "2",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "1e-9"
+  },
+  "ruling": "K6",
+  "gate": true,
+  "class": "algebraic singularity at a limit",
+  "derivation": "2 sqrt(x)"
+ },
+ {
+  "id": "cc45",
+  "expression": "integral(exp(-x^2),0,1)",
+  "sources": [
+   "astra-428#43",
+   "fable-428#I02"
+  ],
+  "outcome": "value",
+  "oracle": "gaussian-unit",
+  "expected": "0.746824132812427025399467436132",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "smooth, non-elementary",
+  "derivation": "sum (-1)^n / ((2n+1) n!), n = 0..54, 72 digits"
+ },
+ {
+  "id": "cc46",
+  "expression": "integral(x^2,0,1)",
+  "sources": [
+   "astra-428#44",
+   "fable-428#I01"
+  ],
+  "outcome": "value",
+  "oracle": "third",
+  "expected": "0.333333333333333333333333333333",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "smooth",
+  "derivation": "x^3/3"
+ },
+ {
+  "id": "cc47",
+  "expression": "integral(x,3,1)",
+  "sources": [
+   "astra-428#45",
+   "fable-428#I05"
+  ],
+  "outcome": "value",
+  "oracle": "neg-four",
+  "expected": "-4",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "reversed limits",
+  "derivation": "(1 - 9)/2"
+ },
+ {
+  "id": "cc48",
+  "expression": "integral(x,2,2)",
+  "sources": [
+   "astra-428#46",
+   "fable-428#I06"
+  ],
+  "outcome": "zero",
+  "oracle": "zero",
+  "expected": "0",
+  "tolerance": {
+   "kind": "exact",
+   "value": "0"
+  },
+  "gate": true,
+  "class": "equal limits",
+  "derivation": "equal limits: exactly 0, no sample"
+ },
+ {
+  "id": "cc49",
+  "expression": "integral(1/x,1e308,1.5e308)",
+  "sources": [
+   "astra-428#47",
+   "fable-428#I09"
+  ],
+  "outcome": "value",
+  "oracle": "ln-one-and-a-half",
+  "expected": "0.405465108108164381978013115464",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "limits near overflow",
+  "derivation": "ln 1.5"
+ },
+ {
+  "id": "cc50",
+  "expression": "integral(5e307,0,4)",
+  "sources": [
+   "astra-428#48",
+   "fable-428#I30"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "overflow"
+  ],
+  "gate": true,
+  "class": "result overflows",
+  "derivation": "2e308 exceeds the largest double"
+ },
+ {
+  "id": "cc51",
+  "expression": "integral(1e15*(3*x^2-1),0,1)",
+  "sources": [
+   "astra-428#49",
+   "fable-428#I08"
+  ],
+  "outcome": "zero",
+  "oracle": "zero",
+  "expected": "0",
+  "tolerance": {
+   "kind": "exact",
+   "value": "0"
+  },
+  "gate": true,
+  "class": "large scale, cancelling",
+  "derivation": "1e15 (x^3 - x) from 0 to 1"
+ },
+ {
+  "id": "cc52",
+  "expression": "integral(1e-12*x^2,0,1)",
+  "sources": [
+   "astra-428#50"
+  ],
+  "outcome": "value",
+  "oracle": "1e-12-third",
+  "expected": "3.33333333333333333333333333333E-13",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "small scale",
+  "derivation": "1e-12/3"
+ },
+ {
+  "id": "cc53",
+  "expression": "integral(1e300,0,1e-320)*1e20",
+  "sources": [
+   "astra-428#51"
+  ],
+  "outcome": "value-or-failure",
+  "oracle": "wide-offset-1e-320-scaled",
+  "expected": "0.999988867182683057917550966066",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-9"
+  },
+  "codes": [
+   "illConditioned"
+  ],
+  "ruling": "K7",
+  "gate": true,
+  "class": "subnormal width",
+  "derivation": "exact product of the binary64 values 1e300, 1e-320 (2024 * 2^-1074) and 1e20"
+ },
+ {
+  "id": "cc54",
+  "expression": "integral(1e300,0,1e-320)",
+  "sources": [
+   "fable-428#I10"
+  ],
+  "outcome": "value-or-failure",
+  "oracle": "wide-offset-1e-320",
+  "expected": "9.99988867182683057917550966066E-21",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-9"
+  },
+  "codes": [
+   "illConditioned"
+  ],
+  "ruling": "K7",
+  "gate": true,
+  "class": "subnormal width",
+  "derivation": "exact product of the binary64 values 1e300 and 1e-320 (2024 * 2^-1074)"
+ },
+ {
+  "id": "cc55",
+  "expression": "integral(1e300,0,1e-323)",
+  "sources": [
+   "astra-428#52",
+   "fable-428#I11"
+  ],
+  "outcome": "value-or-failure",
+  "oracle": "wide-offset-1e-323",
+  "expected": "9.88131291682493140234734156191E-24",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-9"
+  },
+  "codes": [
+   "illConditioned"
+  ],
+  "ruling": "K7",
+  "gate": true,
+  "class": "subnormal width",
+  "derivation": "exact product of the binary64 values 1e300 and 1e-323 (2 * 2^-1074)"
+ },
+ {
+  "id": "cc56",
+  "expression": "integral(1e300,0,1e-323)*1e20",
+  "sources": [
+   "astra-428#52"
+  ],
+  "outcome": "value-or-failure",
+  "oracle": "wide-offset-1e-323-scaled",
+  "expected": "0.000988131291682493140234734156191",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-9"
+  },
+  "codes": [
+   "illConditioned"
+  ],
+  "ruling": "K7",
+  "gate": true,
+  "class": "subnormal width",
+  "derivation": "as above times 1e20"
+ },
+ {
+  "id": "cc57",
+  "expression": "integral(sin(50*x),0,10)",
+  "sources": [
+   "astra-428#53"
+  ],
+  "outcome": "value",
+  "oracle": "sine-50",
+  "expected": "0.0376769854686295592433321080694",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "oscillation",
+  "derivation": "(1 - cos 500)/50, cosine Taylor after reduction mod 2 pi, 100 digits"
+ },
+ {
+  "id": "cc58",
+  "expression": "integral(sin(100*x),0,10)",
+  "sources": [
+   "astra-428#54",
+   "fable-428#I21"
+  ],
+  "outcome": "value",
+  "oracle": "sine-100",
+  "expected": "0.00437620923709297008921750773395",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-9"
+  },
+  "gate": true,
+  "class": "oscillation, 159 periods",
+  "derivation": "(1 - cos 1000)/100"
+ },
+ {
+  "id": "cc59",
+  "expression": "integral(sin(10000*x),0,10)",
+  "sources": [
+   "astra-428#55"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "too much structure",
+  "derivation": "about 16,000 periods cannot be resolved by 300 leaves"
+ },
+ {
+  "id": "cc60",
+  "expression": "integral(sin(1e9*x),0,1)",
+  "sources": [
+   "astra-428#58"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "illConditioned"
+  ],
+  "ruling": "K9",
+  "gate": true,
+  "class": "evaluator code survives",
+  "derivation": "the trigonometric argument exceeds the evaluator's limit"
+ },
+ {
+  "id": "cc61",
+  "expression": "integral(derivative(abs(x),x),-1,1)",
+  "sources": [
+   "astra-428#59"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged"
+  ],
+  "gate": true,
+  "class": "nested failure survives",
+  "derivation": "nested derivative at the corner fails with notConverged"
+ },
+ {
+  "id": "cc62",
+  "expression": "integral(x,0,)",
+  "sources": [
+   "astra-428#60",
+   "fable-428#I32"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "syntax"
+  ],
+  "gate": true,
+  "class": "malformed",
+  "derivation": "missing third argument"
+ },
+ {
+  "id": "cc63",
+  "expression": "integral(sin(x)/x,0,pi)",
+  "sources": [
+   "fable-428#I03"
+  ],
+  "outcome": "value",
+  "oracle": "sine-integral-pi",
+  "expected": "1.85193705198246617036105337016",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "1.9e-9"
+  },
+  "gate": true,
+  "class": "removable singularity at a limit",
+  "derivation": "Si(pi) series"
+ },
+ {
+  "id": "cc64",
+  "expression": "integral(sin(x),-pi,pi)",
+  "sources": [
+   "fable-428#I07"
+  ],
+  "outcome": "zero",
+  "oracle": "zero",
+  "expected": "0",
+  "tolerance": {
+   "kind": "exact",
+   "value": "0"
+  },
+  "gate": true,
+  "class": "cancelling smooth",
+  "derivation": "odd integrand"
+ },
+ {
+  "id": "cc65",
+  "expression": "integral(abs(x-1),0,3)",
+  "sources": [
+   "fable-428#I12"
+  ],
+  "outcome": "value",
+  "oracle": "two-and-a-half",
+  "expected": "2.5",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "2.5e-8"
+  },
+  "gate": true,
+  "class": "corner inside",
+  "derivation": "1/2 + 2"
+ },
+ {
+  "id": "cc66",
+  "expression": "integral(floor(x),0,2.5)",
+  "sources": [
+   "fable-428#I14"
+  ],
+  "outcome": "value",
+  "oracle": "two",
+  "expected": "2",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "2e-8"
+  },
+  "gate": true,
+  "class": "jumps inside",
+  "derivation": "0 + 1 + 2 * 0.5 = 2"
+ },
+ {
+  "id": "cc67",
+  "expression": "integral(exp(-x^2),-1000,1000)",
+  "sources": [
+   "fable-428#I20"
+  ],
+  "outcome": "value",
+  "oracle": "sqrt-pi",
+  "expected": "1.77245385090551602729816748334",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "1.8e-9"
+  },
+  "gate": true,
+  "class": "mass at the centre of a wide interval",
+  "derivation": "sqrt(pi) erf(1000) = sqrt(pi) to 1e-434000"
+ },
+ {
+  "id": "cc68",
+  "expression": "integral(1/(x-1)^2,0,3)",
+  "sources": [
+   "fable-428#I29"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "notConverged",
+   "undefinedInInterval"
+  ],
+  "ruling": "K8",
+  "gate": true,
+  "class": "even pole inside",
+  "derivation": "-1/(x-1) diverges at 1 (the antiderivative's false -1.5 is not the integral)"
+ },
+ {
+  "id": "cc69",
+  "expression": "integral(exp(x),0,1000)",
+  "sources": [
+   "fable-428#I31"
+  ],
+  "outcome": "failure",
+  "codes": [
+   "undefinedInInterval"
+  ],
+  "gate": true,
+  "class": "sample overflows",
+  "derivation": "exp overflows for x > 709.78"
+ },
+ {
+  "id": "cc70",
+  "expression": "integral(1/sqrt(1-x^2),0,1)",
+  "sources": [
+   "fable-428#I34"
+  ],
+  "outcome": "value-or-failure",
+  "oracle": "half-pi",
+  "expected": "1.57079632679489661923132169164",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "1.6e-8"
+  },
+  "codes": [
+   "notConverged"
+  ],
+  "ruling": "K6",
+  "gate": true,
+  "class": "algebraic singularity at a non-zero limit",
+  "derivation": "arcsin(1) = pi/2"
+ },
+ {
+  "id": "cc71",
+  "expression": "integral(exp(-(x-300)^2),-1000,1000)",
+  "sources": [
+   "fable-428#I36"
+  ],
+  "outcome": "limitation",
+  "gate": false,
+  "limitation": true,
+  "class": "narrow feature between samples",
+  "derivation": "sqrt(pi): the bump is 0.1% of the interval wide and can sit between samples"
+ },
+ {
+  "id": "cc72",
+  "expression": "integral(5+1e-12/x,0,1)",
+  "sources": [
+   "fable-428#I37"
+  ],
+  "outcome": "limitation",
+  "gate": false,
+  "limitation": true,
+  "class": "pole below tolerance",
+  "derivation": "5 + 1e-12 ln x diverges, below the tolerance on a background"
+ },
+ {
+  "id": "cc73",
+  "sources": [
+   "astra-428#56",
+   "fable-428#N1"
+  ],
+  "outcome": "structural-failure",
+  "rows": [
+   {
+    "id": "f1",
+    "text": "f1(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(t,0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f2",
+    "text": "f2(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f1(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f3",
+    "text": "f3(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f2(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f4",
+    "text": "f4(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f3(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f5",
+    "text": "f5(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f4(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f6",
+    "text": "f6(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f5(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f7",
+    "text": "f7(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f6(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f8",
+    "text": "f8(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f7(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f9",
+    "text": "f9(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f8(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f10",
+    "text": "f10(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f9(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f11",
+    "text": "f11(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f10(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f12",
+    "text": "f12(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f11(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f13",
+    "text": "f13(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f12(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f14",
+    "text": "f14(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f13(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f15",
+    "text": "f15(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f14(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f16",
+    "text": "f16(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f15(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f17",
+    "text": "f17(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f16(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f18",
+    "text": "f18(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f17(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f19",
+    "text": "f19(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f18(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f20",
+    "text": "f20(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f19(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f21",
+    "text": "f21(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f20(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f22",
+    "text": "f22(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f21(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f23",
+    "text": "f23(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f22(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f24",
+    "text": "f24(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f23(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f25",
+    "text": "f25(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f24(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f26",
+    "text": "f26(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f25(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f27",
+    "text": "f27(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f26(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f28",
+    "text": "f28(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f27(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f29",
+    "text": "f29(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f28(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f30",
+    "text": "f30(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f29(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "f31",
+    "text": "f31(t)=integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(integral(f30(t),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1),0,1)"
+   },
+   {
+    "id": "call",
+    "text": "f31(1)"
+   }
+  ],
+  "codes": [
+   "limitExceeded"
+  ],
+  "scheduled": true,
+  "gate": true,
+  "class": "nesting bound",
+  "derivation": "31 definitions of 31 nested integrals each, then f31(1): limitExceeded naming the bound, never a RangeError"
+ },
+ {
+  "id": "cc74",
+  "sources": [
+   "astra-428#57",
+   "fable-428#N2"
+  ],
+  "outcome": "structural-value",
+  "rows": [
+   {
+    "id": "t",
+    "text": "t=10"
+   },
+   {
+    "id": "f",
+    "text": "f(t)=integral(t*x,0,1)"
+   },
+   {
+    "id": "c",
+    "text": "f(4)"
+   }
+  ],
+  "oracle": "two",
+  "expected": "2",
+  "tolerance": {
+   "kind": "absolute",
+   "value": "1e-9"
+  },
+  "scheduled": true,
+  "gate": true,
+  "class": "parameter scope",
+  "derivation": "4 * integral of x on [0,1] = 2, whatever a global t holds"
+ },
+ {
+  "id": "cc75",
+  "expression": "integral(floor(3*x),0,2.5)",
+  "sources": [
+   "astra-428-impl-r1#R1"
+  ],
+  "outcome": "value",
+  "oracle": "floor-3x-on-two-and-a-half",
+  "expected": "8.16666666666666666666666666667",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "jumps inside, one in a leaf's end gap",
+  "derivation": "(0+1+2+3+4+5+6)/3 + 7 * (5/2 - 7/3) = 49/6; the jump at 1/3 lies between a node and a leaf edge"
+ },
+ {
+  "id": "cc76",
+  "expression": "integral(floor(x+0.749),0,1)",
+  "sources": [
+   "astra-428-impl-r1#R1"
+  ],
+  "outcome": "value",
+  "oracle": "jump-0.749",
+  "expected": "0.748999999999999999111821580300",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "single jump near a leaf edge",
+  "derivation": "floor(x + c) is 1 on [1 - c, 1]: the integral is c"
+ },
+ {
+  "id": "cc77",
+  "expression": "integral(floor(x+0.749)+x,0,1)",
+  "sources": [
+   "astra-428-impl-r1#R1"
+  ],
+  "outcome": "value",
+  "oracle": "jump-0.749-plus-half",
+  "expected": "1.24899999999999999911182158030",
+  "tolerance": {
+   "kind": "relative",
+   "value": "1e-8"
+  },
+  "gate": true,
+  "class": "single jump plus a smooth term",
+  "derivation": "c + 1/2"
+ }
+]

@@ -66,7 +66,7 @@ The catalogue tuple is `(calculus-bc, may-2027, bc-N)` for N from 1 to 5. A plan
 | `frq-a` | paper | 2 | 30 | 167 | graphing |
 | `frq-b` | paper | 4 | 60 | 333 | off |
 
-`profile.yaml` is an authoring expectation of exactly this table plus `scoring: weighted-rubric`, the four options and `break_after: mcq-b`. It is not a runtime registry entry and nothing reads it at run time. #358 compares its real profile to it when the two integrate. The break length, skipping, review, `includes` and reset policy are #358's and are not recorded. #361 owns scoring; the composite formula `35·a/29 + 15·b/13 + 16.7·c/18 + 33.3·d/36` (part sums of raw points, shown to a tenth) is only a recommendation for it and is not frozen here.
+`profile.yaml` is an authoring expectation of exactly this table plus `scoring: weighted-rubric`, the four options and `break_after: mcq-b`. It is not a runtime registry entry and nothing reads it at run time. #358 compares its real profile to it when the two integrate. The break length, skipping, review, `includes` and reset policy are #358's and are not recorded. #361 owns scoring; the composite formula `35·a/29 + 15·b/13 + 16.7·c/18 + 33.3·d/36` (part sums of raw points, shown to a tenth) was only a recommendation and is not frozen here. #361 settled on 50% of the pooled keyed fraction plus 50% of the pooled rubric fraction instead (`docs/contracts.md`).
 
 ## The files
 
