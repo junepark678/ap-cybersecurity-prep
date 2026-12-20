@@ -107,6 +107,17 @@ def margin_distance(value: Decimal) -> Decimal:
         return abs(scaled - nearest)
 
 
+def show_distance(distance: Decimal) -> str:
+    """A margin distance for a diagnostic, cut toward zero at twelve decimals and trimmed. Cutting
+    (never rounding) keeps a value just below the limit below it, so 0.04999999999999999999 reads
+    0.049999999999 and not 0.0500, which would hide why the check failed."""
+    with localcontext() as context:
+        context.prec = 2 * MAX_EXPONENT + 20
+        cut = distance.quantize(Decimal(1).scaleb(-12), rounding=ROUND_DOWN)
+    text = format(cut, "f")
+    return text.rstrip("0").rstrip(".") if "." in text else text
+
+
 def agreement_limit(reference: Decimal) -> Decimal:
     """The widest allowed disagreement of the methods: relative to the value, absolute below one."""
     with localcontext() as context:
@@ -153,6 +164,27 @@ def _needs_two(plan: dict[str, Any], part: dict[str, Any] | None, row: dict[str,
     if adjudication is not None and adjudication["outcome"] in K.REVISING_OUTCOMES:
         return True
     return any(not solve["agrees"] for solve in row["solves"])
+
+
+def skeleton_ledger(form: Form, strands: Strands, blueprint_sha256: str) -> dict[str, Any]:
+    """A ledger that follows `form` and holds no check yet: every slot `planned`, no event, no
+    row, no finding. This is how a ledger is started, and restarted when a revision changes a form.
+    It is never a passing ledger: with no editorial plan event `check_ledger` rejects it, and the
+    events that follow are written by the people or tools that actually ran the checks."""
+    return {
+        "schema_version": 1,
+        "protocol": K.PROTOCOL,
+        "revision": K.REVISION,
+        "form": form["form"],
+        "blueprint_sha256": blueprint_sha256,
+        "inventory": [
+            {"id": item, "slot_sha256": slot_sha256(record), "state": "planned"}
+            for item, record in item_records(form, strands).items()
+        ],
+        "events": [],
+        "rows": [],
+        "findings": [],
+    }
 
 
 def check_ledger(
@@ -728,8 +760,8 @@ def _rounding_rules(
             Violation(
                 "ledger rounding",
                 where,
-                f"margin_ok {machine['margin_ok']}, 1000 x value is {distance:.4f} from a "
-                "multiple of 0.5",
+                f"margin_ok {machine['margin_ok']}, 1000 x value is {show_distance(distance)} "
+                "from a multiple of 0.5",
                 f"true, with at least {K.STABILITY_MARGIN} to the nearest multiple of 0.5",
                 "the fourth decimal would decide between two answers; change the numbers",
             )

@@ -19,8 +19,8 @@
   "properties": {
     "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
     "protocol": { "const": "bc-checks/1" },
-    "revision": { "type": "string", "pattern": "^bc-[0-9]{4}-r[0-9]+$" },
-    "form": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 20 },
+    "revision": { "type": "string", "pattern": "^bc-[0-9]{4}-r[0-9]+(?![\\s\\S])" },
+    "form": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 20 },
     "blueprint_sha256": { "$ref": "#/$defs/sha256" },
     "inventory": { "type": "array", "items": { "$ref": "#/$defs/inventory_entry" } },
     "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
@@ -29,8 +29,8 @@
   },
   "$defs": {
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])" },
-    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
-    "item_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2}$" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])" },
+    "item_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2}(?![\\s\\S])" },
     "model": {
       "description": "A model or person that wrote or checked something: its id and its family. All sessions of one family count as one solver.",
       "type": "object",
@@ -38,7 +38,7 @@
       "additionalProperties": false,
       "properties": {
         "model": { "type": "string", "minLength": 1, "maxLength": 100 },
-        "family": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 }
+        "family": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 40 }
       }
     },
     "inventory_entry": {
@@ -67,7 +67,7 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^bc-[0-9]+-E[0-9]{3}$" },
+        "id": { "type": "string", "pattern": "^bc-[0-9]+-E[0-9]{3}(?![\\s\\S])" },
         "phase": { "enum": ["plan", "draft", "gate", "recheck"] },
         "kind": { "enum": ["structural", "editorial"] },
         "date": { "$ref": "#/$defs/date" },
@@ -78,10 +78,10 @@
         "report": {
           "description": "A repository-relative Markdown path, or null.",
           "type": ["string", "null"],
-          "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9._/-]*\\.md$",
+          "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9._/-]*\\.md(?![\\s\\S])",
           "maxLength": 200
         },
-        "findings": { "type": "array", "items": { "type": "string", "pattern": "^bc-[0-9]+-F[0-9]{3}$" } }
+        "findings": { "type": "array", "items": { "type": "string", "pattern": "^bc-[0-9]+-F[0-9]{3}(?![\\s\\S])" } }
       }
     },
     "solve": {
@@ -165,7 +165,7 @@
       "required": ["id", "outcome", "by", "date", "rationale", "supersedes_hash"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^bc-[0-9]+-A[0-9]{3}$" },
+        "id": { "type": "string", "pattern": "^bc-[0-9]+-A[0-9]{3}(?![\\s\\S])" },
         "outcome": {
           "enum": ["agree", "key-corrected", "item-revised", "solver-error", "slot-change", "withdrawn-replaced"]
         },
@@ -180,7 +180,7 @@
       "required": ["id", "reference", "solvers"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-d][1-4]$" },
+        "id": { "type": "string", "pattern": "^[a-d][1-4](?![\\s\\S])" },
         "reference": { "type": "boolean" },
         "solvers": { "type": "array", "items": { "type": "boolean" } }
       }
@@ -202,7 +202,7 @@
       "additionalProperties": false,
       "properties": {
         "item": { "$ref": "#/$defs/item_id" },
-        "part": { "type": "string", "pattern": "^[a-d]$" },
+        "part": { "type": "string", "pattern": "^[a-d](?![\\s\\S])" },
         "response_format": { "enum": ["choice-4", "paper"] },
         "item_hash": { "$ref": "#/$defs/sha256" },
         "author": { "$ref": "#/$defs/model" },
@@ -222,8 +222,8 @@
       "required": ["id", "item", "kind", "status", "summary"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^bc-[0-9]+-F[0-9]{3}$" },
-        "item": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 },
+        "id": { "type": "string", "pattern": "^bc-[0-9]+-F[0-9]{3}(?![\\s\\S])" },
+        "item": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 40 },
         "kind": {
           "enum": ["key", "ambiguity", "duplicate", "clue", "figure", "scope", "time", "rubric", "blueprint"]
         },
