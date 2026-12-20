@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { legacySubject, pathParts } from '../../content/subject';
-import { fixtureSubject } from '../../testing/plan-fixtures';
+import { fixtureSubject } from '../../testing/plan-fixture';
 import { t, text } from '../../text/catalogue';
 import { full } from '../../testing/session-support';
 import { defaultDirections, planDirections } from './directions';

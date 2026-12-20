@@ -7,8 +7,9 @@ import { finishPart, planFixture, readRepoJson } from '../testing/plan-fixture';
 afterEach(() => vi.restoreAllMocks());
 
 it('matches only the listed numeric forms and exact choice keys', () => {
-  const cases: { character: string; whitespace: boolean }[] =
-    readRepoJson('tests/fixtures/plans/route-key-whitespace.json');
+  const whitespaceFixture = readRepoJson('tests/fixtures/plans/route-key-whitespace.json');
+  if (!Array.isArray(whitespaceFixture)) throw new Error('route-key-whitespace fixture must be an array');
+  const cases: { character: string; whitespace: boolean }[] = whitespaceFixture;
   for (const { character, whitespace } of cases) {
     expect(plan.routeKeyMatches('numeric', ['1/2'], `${character}1/2${character}`)).toBe(whitespace);
   }
