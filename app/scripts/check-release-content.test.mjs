@@ -26,6 +26,8 @@ test('release requires an entry point and excludes development content at any de
     ['chunk.js', '//# sourceMappingURL=data:application/json;base64,e30='],
     ['chunk.css', '/*# sourceMappingURL=style.css.map */'],
     ['catalog.js', 'window.catalog = [{"id":"fixture-short"}]'],
+    ['app.js', 'const profile = "fixture-branch/1"'],
+    ['app.js', 'const profile = "fixture-paper/1"'],
     ['main.js', 'import("./gallery.js")'],
   ]) {
     const file = path.join(root, 'assets', name);

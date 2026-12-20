@@ -1,10 +1,22 @@
-import { readFileSync } from 'node:fs';
 import { expect, vi } from 'vitest';
 import { createPlanSession, type PlanOptions, type RouteCheckpointPort } from '../engine/plan-session';
 import type { OpenVersionedExam } from '../engine/plan';
+import { EXAM_PROFILES } from '../content/generated/profiles';
+import { planSubject, type SubjectView } from '../content/subject';
+import { readRepoJson } from '../content/test-support';
+export { readRepoJson } from '../content/test-support';
 
-export function readRepoJson(path: string) {
-  return JSON.parse(readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8'));
+type Json = Record<string, any>;
+type PlanOf = Parameters<typeof planSubject>[0]['plan'];
+
+/** A committed v2 fixture's authored plan (exams/fixtures/<form>/plan.json), as JSON a test may change. */
+export const fixturePlan = (form: string): Json => readRepoJson(`exams/fixtures/${form}/plan.json`);
+
+/** Build the authored plan through the subject view; item summaries also supply display numbers. */
+export function fixtureSubject(plan: Json | string): SubjectView {
+  const authored = typeof plan === 'string' ? fixturePlan(plan) : plan;
+  const questions = (authored.modules as Json[]).flatMap(module => module.items as { id: string; number: number }[]);
+  return planSubject({ plan: authored as PlanOf, profile: EXAM_PROFILES[authored.profile] }, questions);
 }
 
 export function planFixture(

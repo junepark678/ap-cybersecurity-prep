@@ -676,6 +676,13 @@ through these components yet, so the development build's plan lab (`dist/gallery
 draws the v2 fixtures through the same frame, review grid, response placeholders and score providers, with
 review, movement and read-only access from #339's `modulePolicy`.
 
+`app/scripts/gen.mjs` generates one named constant per profile and a full development profile map. The release
+build defines `__APCY_RELEASE__` while bundling; constant folding retains only the explicit release allowlist
+(`cyber/1` and `calculus-bc/1`), so the fixture profiles and their synthetic programs are absent from `app.js`.
+The profile names do not determine release membership. `check-release-content.mjs` rejects known fixture profile
+ids in the app bundle, and its tests exercise those failures. Vitest and development builds leave the flag false
+and retain the full map needed by fixture plans and labs.
+
 To expose compiled plans in the browser shell, the catalogue script may register
 `APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,
 and `manifestHash`. Use the tuple identity for `id`, an app-relative directory under

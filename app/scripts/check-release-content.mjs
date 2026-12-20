@@ -21,6 +21,9 @@ try {
         /["'\/](?:fx-|fixtures?(?=[\/._-]|\d)|gallery\.(?:html|m?js|css)\b)/i.test(text)) {
       throw new Error('development reference in release: ' + name);
     }
+    if (name === 'app.js' && text && /(?:fixture-branch\/1|fixture-paper\/1)/.test(text)) {
+      throw new Error('development profile in release: ' + name);
+    }
   }, { directory: rejectDevelopmentPath });
   if (!Object.hasOwn(files, 'index.html')) throw new Error('release missing index.html');
   console.log('check-release-content: release tree passed (' + Object.keys(files).length + ' files)');

@@ -190,12 +190,19 @@ async function generateProfiles() {
   const name = id => `PROFILE_${id.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}`;
   const constants = Object.values(profiles).map(profile =>
     `export const ${name(profile.id)}: VersionedManifest['profile'] = ${JSON.stringify(profile, null, 2)};\n`).join('');
-  const map = Object.keys(profiles).map(id => `  ${JSON.stringify(id)}: ${name(id)},`).join('\n');
+  // Release membership is an explicit policy list. The compile-time flag lets esbuild remove the development map
+  // and its profile constants from release bundles; profile naming alone never decides what ships.
+  const releaseIds = ['cyber/1', 'calculus-bc/1'];
+  for (const id of releaseIds) if (!profiles[id]) throw new Error(`Missing release profile ${id}`);
+  const mapFor = ids => ids.map(id => `  ${JSON.stringify(id)}: ${name(id)},`).join('\n');
+  const allMap = mapFor(Object.keys(profiles));
+  const releaseMap = mapFor(releaseIds);
   return `/* ${HEADER} */
 import type { VersionedManifest } from './versioned-manifest';
-${constants}export const EXAM_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = {
-${map}
-};
+declare const __APCY_RELEASE__: boolean | undefined;
+${constants}const DEVELOPMENT_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = {\n${allMap}\n};
+const RELEASE_PROFILES: Readonly<Record<string, VersionedManifest['profile']>> = {\n${releaseMap}\n};
+export const EXAM_PROFILES = typeof __APCY_RELEASE__ !== 'undefined' && __APCY_RELEASE__ ? RELEASE_PROFILES : DEVELOPMENT_PROFILES;
 `;
 }
 
