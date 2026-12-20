@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The file types the bundled GTK must recognise without help from the host
+     (#132): the image formats of its own icons, which gdk-pixbuf identifies
+     through this database before it picks a loader, and the attempt files the
+     import dialog filters on. The launcher points XDG_DATA_DIRS at the AppDir. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="image/png">
+    <comment>PNG image</comment>
+    <magic priority="50"><match type="string" value="\x89PNG\r\n\x1a\n" offset="0"/></magic>
+    <glob pattern="*.png"/>
+  </mime-type>
+  <mime-type type="image/jpeg">
+    <comment>JPEG image</comment>
+    <magic priority="50"><match type="string" value="\xff\xd8\xff" offset="0"/></magic>
+    <glob pattern="*.jpg"/>
+    <glob pattern="*.jpeg"/>
+  </mime-type>
+  <mime-type type="image/gif">
+    <comment>GIF image</comment>
+    <magic priority="50"><match type="string" value="GIF8" offset="0"/></magic>
+    <glob pattern="*.gif"/>
+  </mime-type>
+  <mime-type type="image/svg+xml">
+    <comment>SVG image</comment>
+    <sub-class-of type="application/xml"/>
+    <magic priority="80"><match type="string" value="&lt;svg" offset="0:1024"/></magic>
+    <root-XML namespaceURI="http://www.w3.org/2000/svg" localName="svg"/>
+    <glob pattern="*.svg"/>
+  </mime-type>
+  <mime-type type="application/xml">
+    <comment>XML document</comment>
+    <sub-class-of type="text/plain"/>
+    <magic priority="40"><match type="string" value="&lt;?xml" offset="0"/></magic>
+    <glob pattern="*.xml"/>
+  </mime-type>
+  <mime-type type="application/json">
+    <comment>JSON document</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.json"/>
+  </mime-type>
+  <mime-type type="application/pdf">
+    <comment>PDF document</comment>
+    <magic priority="50"><match type="string" value="%PDF-" offset="0"/></magic>
+    <glob pattern="*.pdf"/>
+  </mime-type>
+  <mime-type type="text/plain">
+    <comment>plain text document</comment>
+    <glob pattern="*.txt"/>
+  </mime-type>
+  <mime-type type="application/octet-stream">
+    <comment>unknown</comment>
+  </mime-type>
+  <mime-type type="inode/directory">
+    <comment>folder</comment>
+  </mime-type>
+</mime-info>

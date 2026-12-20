@@ -40,17 +40,7 @@ jobs:
         working-directory: app
         run: node scripts/keymap.mjs --check
       - name: Reproduce reviewed page inventories when required for clearance
-        shell: bash
-        run: |
-          renders=$(node app/scripts/released.ts --renders)
-          if [[ -n "$renders" ]]; then
-            mkdir -p build
-            docker build -t apcy-pdf -f .github/pdf.Dockerfile .github
-            for exam in $renders; do
-              docker run --rm -v "$PWD:/src:ro" -v "$PWD/build:/out" apcy-pdf \
-                uv run --locked apcy render "exams/$exam" -o "/out/$exam/pdf"
-            done
-          fi
+        run: bash .github/render-release.sh
       - name: Run independent app checks in parallel
         working-directory: app
         shell: bash

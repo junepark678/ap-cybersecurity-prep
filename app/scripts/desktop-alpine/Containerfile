@@ -1,0 +1,26 @@
+# Build image for the Alpine AppImage (#132). Built under rootless Podman by
+# tools/desktop-linux.sh with the apk cache folder bind-mounted at
+# /var/cache/apk, so the locked build needs no network.
+ARG ALPINE=docker.io/library/alpine@sha256:4982316723c1242097cdb63f1362899011d8f95168da8a619a774453b7d9e1c1
+FROM ${ALPINE}
+# LOCKED=1 (default): install exactly apk.lock from the cache, offline, and
+#   fail unless the result equals the lock, package for package.
+# LOCKED=0: resolve apk-world.txt against the mirrors, fill the cache and
+#   print a new lock (tools/desktop-linux.sh relock writes it back).
+ARG LOCKED=1
+COPY apk-world.txt apk.lock* apk-lock.awk /etc/apcy/
+RUN set -eu; \
+    lock() { awk -f /etc/apcy/apk-lock.awk /lib/apk/db/installed > /tmp/apk-installed; LC_ALL=C sort /tmp/apk-installed; }; \
+    ln -s /var/cache/apk /etc/apk/cache; \
+    if [ "$LOCKED" = 1 ]; then \
+      apk add --no-network --no-progress $(cut -d' ' -f1 /etc/apcy/apk.lock); \
+      lock > /tmp/apk-lock; cmp /tmp/apk-lock /etc/apcy/apk.lock; \
+    else \
+      apk update; \
+      apk add --no-progress $(grep -v '^#' /etc/apcy/apk-world.txt); \
+      apk list -I | sed -n 's/.*{\(.*\)}.*/\1/p' | sort -u > /tmp/origins; \
+      docs=$(for o in $(cat /tmp/origins); do apk search -e "$o-doc" | sed 's/-[0-9][^-]*-r[0-9]*$//'; done | sort -u); \
+      apk add --no-progress $docs; \
+      lock > /etc/apcy/apk.lock; \
+    fi; \
+    rm -f /etc/apk/cache /tmp/apk-installed /tmp/apk-lock

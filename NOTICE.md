@@ -60,10 +60,17 @@ with the Reserved Font Name “Source”.
 | Source Sans 3 | 3.052 | `SourceSans3-Regular.otf`, `SourceSans3-Bold.otf` | 2023 Adobe | OFL-1.1 |
 | Source Serif 4 | 4.005 | `SourceSerif4-Regular.otf`, `SourceSerif4-RegularIt.otf`, `SourceSerif4-Semibold.otf` | 2014–2023 Adobe | OFL-1.1 |
 
-## Desktop packages
+## Linux AppImage
 
-Issue #132 tracks the separate native inventory for Rust crates, bundled
-libraries and installer components described in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
-The web build can append supplied Rust notices to the full text. This index
-does not establish what a particular desktop package contains or grant
-distribution approval.
+The x86-64 Linux AppImage bundles unmodified Alpine Linux packages including
+musl, WebKitGTK, GTK, GLib, Mesa, LLVM and their runtime dependencies. The AppImage
+contains the package versions, source recipe commits and licence declarations in
+`usr/share/doc/practice-exam/ALPINE-PACKAGES.tsv`, with the standard SPDX texts
+and package-supplied notices alongside it. The web and locked Rust crate notices
+are in `THIRD-PARTY-LICENSES.txt`. The native review and release checks are
+recorded in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
+
+WebKitGTK links to Flite, the Carnegie Mellon speech synthesis library,
+distributed under BSD-4-Clause.
+
+This product includes software developed by Carnegie Mellon University.

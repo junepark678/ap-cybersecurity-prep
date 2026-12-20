@@ -1,0 +1,126 @@
+{
+  "sha256": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
+  "size": 944632,
+  "revision": "fedfad5",
+  "source": "https://github.com/AppImage/type2-runtime/tree/fedfad5",
+  "components": [
+    {
+      "name": "runtime",
+      "licence": "MIT",
+      "version": "fedfad51acc2860b2916a1eef32ba4a500ff31ef",
+      "source": {
+        "archive": "https://codeload.github.com/AppImage/type2-runtime/tar.gz/fedfad51acc2860b2916a1eef32ba4a500ff31ef",
+        "sha256": "e27ea3c837e9c660e1a9a2993b673ae93bbb53077330efba8654031e302d4e8e"
+      },
+      "notices": [
+        {
+          "file": "runtime-MIT.txt",
+          "member": "LICENSE",
+          "sha256": "aa154fc9070614bbe7921f89db11efd1dba7a1f3a41685958110e2230f9c0ca1"
+        }
+      ]
+    },
+    {
+      "name": "musl libc",
+      "licence": "MIT",
+      "version": "1.2.5",
+      "source": {
+        "archive": "https://musl.libc.org/releases/musl-1.2.5.tar.gz",
+        "sha256": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4"
+      },
+      "notices": [
+        {
+          "file": "musl-COPYRIGHT.txt",
+          "member": "COPYRIGHT",
+          "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+        }
+      ]
+    },
+    {
+      "name": "libfuse",
+      "licence": "LGPL-2.1-or-later",
+      "version": "3.15.0",
+      "source": {
+        "archive": "https://github.com/libfuse/libfuse/releases/download/fuse-3.15.0/fuse-3.15.0.tar.xz",
+        "sha256": "70589cfd5e1cff7ccd6ac91c86c01be340b227285c5e200baa284e401eea2ca0"
+      },
+      "notices": [
+        {
+          "file": "libfuse-LGPL2.txt",
+          "member": "LGPL2.txt",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "file": "libfuse-COPYRIGHT.txt",
+          "member": "lib/*.c",
+          "sha256": "0cfb962b65c32e4743756dc233c6a3907898a4982f3f822665f09d4f069ce23d"
+        }
+      ]
+    },
+    {
+      "name": "squashfuse",
+      "licence": "BSD-2-Clause",
+      "version": "0.5.2",
+      "source": {
+        "archive": "https://codeload.github.com/vasi/squashfuse/tar.gz/refs/tags/0.5.2",
+        "sha256": "db0238c5981dabbd80ee09ae15387f390091668ca060a7bc38047912491443d3"
+      },
+      "notices": [
+        {
+          "file": "squashfuse-LICENSE.txt",
+          "member": "LICENSE",
+          "sha256": "9e909cc8a8ba27b1a649c964cf9eda37de911f3138c2b64e6d2f01703904ac13"
+        }
+      ]
+    },
+    {
+      "name": "libzstd",
+      "licence": "BSD-3-Clause",
+      "version": "1.5.6",
+      "source": {
+        "archive": "https://github.com/facebook/zstd/releases/download/v1.5.6/zstd-1.5.6.tar.gz",
+        "sha256": "8c29e06cf42aacc1eafc4077ae2ec6c6fcb96a626157e0593d5e82a34fd403c1"
+      },
+      "notices": [
+        {
+          "file": "zstd-LICENSE.txt",
+          "member": "LICENSE",
+          "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+        }
+      ]
+    },
+    {
+      "name": "zlib",
+      "licence": "Zlib",
+      "version": "1.3.2",
+      "source": {
+        "archive": "https://zlib.net/fossils/zlib-1.3.2.tar.gz",
+        "sha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+      },
+      "notices": [
+        {
+          "file": "zlib-LICENSE.txt",
+          "member": "LICENSE",
+          "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+        }
+      ]
+    },
+    {
+      "name": "mimalloc",
+      "licence": "MIT",
+      "version": "2.1.7",
+      "source": {
+        "archive": "https://codeload.github.com/microsoft/mimalloc/tar.gz/refs/tags/v2.1.7",
+        "sha256": "0eed39319f139afde8515010ff59baf24de9e47ea316a315398e8027d198202d"
+      },
+      "notices": [
+        {
+          "file": "mimalloc-LICENSE.txt",
+          "member": "LICENSE",
+          "sha256": "19c99805e7a44a34b297a75d1edea9985e300066dfc024d5c99d4236d4573b5d"
+        }
+      ],
+      "listedInHelp": false
+    }
+  ]
+}

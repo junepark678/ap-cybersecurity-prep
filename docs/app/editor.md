@@ -114,8 +114,6 @@ context menu inside the box is the webview's native editing menu and outside the
 | Chromium 160.0.8195.19 (Playwright 1.66.0, Linux) | work once each, including read-only Copy | work | works with clipboard-read granted | not cancelled by the page | `e2e/editor.spec.ts` |
 | WebKit 27.2 (Playwright 1.66.0, Linux) | work once each, including read-only Copy | work | refused, with notice | not cancelled by the page | `e2e/editor.spec.ts` |
 | WebKitGTK 2.50.6 (Tauri, Linux X11) | work once each | work once each | works for the editor's own copies, refused with notice for an independent GTK owner | native editing menu | Linux development runs below |
-| WebView2 (Tauri, Windows) | pending | pending | pending | pending | B0.7 desktop smoke |
-| WKWebView (Tauri, macOS) | pending, including Edit menu shortcuts and undo exactly once | pending | pending | pending | B0.8 checklist |
 
 Playwright's WebKit covers browser behaviour only (ADR 0002 section 7).
 
@@ -143,4 +141,4 @@ were exercised in separate development builds based on `42e39f9`.
   on the toolbar (see [reading aids](reading-aids.md)).
 
 Refresh and Resume used the same profile. These runs did not cover process restarts, packaged builds,
-Wayland, physical keyboards, other layouts, desktop clipboard managers, Windows or macOS.
+Wayland, physical keyboards, other layouts or desktop clipboard managers.

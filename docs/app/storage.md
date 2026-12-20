@@ -282,6 +282,5 @@ only. It establishes no disk synchronization or power-loss guarantee.
 
 The same Linux development shell downloaded a finished attempt through
 its marked Blob hook. WebDriver selected the resulting file after reset
-and import restored the exact snapshot. Release builds, Windows and macOS
-were not tested here. The Windows kill test remains a release prerequisite
-under #133.
+and import restored the exact snapshot. This run covered the fixture build.
+See the [native verification record](native-verification.md) for release evidence.

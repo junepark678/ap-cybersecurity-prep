@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "Page zoom for the main window; nothing else is granted.",
+  "windows": ["main"],
+  "permissions": ["core:webview:allow-set-webview-zoom"]
+}

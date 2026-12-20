@@ -1,0 +1,4 @@
+# Clean launch host: Ubuntu 22.04, no GTK, no WebKitGTK (#132 launch matrix).
+FROM docker.io/library/ubuntu@sha256:9040fa528ca1bf83869d9572c53fa2047335e980ac5606774b369d3363d97591
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      xvfb xdotool x11-utils x11-apps dbus strace procps ca-certificates libatomic1 && rm -rf /var/lib/apt/lists/*

@@ -1,0 +1,131 @@
+import { shellHtml } from './shell-html.ts';
+import { checkFonts, readManifest } from './fonts.mjs';
+import { execFileSync } from 'node:child_process';
+import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { build } from 'esbuild';
+
+export async function buildApp({ release, loadExams }) {
+  // APCY_BUILD_OUT builds elsewhere (the build tests write a release build to a temporary directory).
+  const dist = resolve(process.env.APCY_BUILD_OUT ?? 'dist');
+  // ADR 0002 section 6: a release build fails before it writes anything unless every type role resolves to a vendored
+  // WOFF2 face whose bytes match the manifest. APCY_FONT_MANIFEST names another manifest (the seeded-failure test).
+  const fonts = checkFonts(readManifest().manifest, { release });
+  for (const problem of fonts.problems) console.warn(`build: font warning: ${problem}`);
+  const { packages, figures, define } = await loadExams();
+
+  await rm(dist, { recursive: true, force: true });
+  await mkdir(resolve(dist, 'exams'), { recursive: true });
+  const htmlPath = resolve(dist, 'index.html');
+  const indexHtml = shellHtml(process.cwd());
+  await writeFile(htmlPath, indexHtml);
+
+  // Font files are not bundled: app.css names them by a URL relative to itself, and they are copied below.
+  const bundle = (entry, outfile) => build({
+    define, metafile: release,
+    entryPoints: [entry], bundle: true, format: 'iife', target: ['es2020', 'safari16.4', 'chrome111'],
+    outfile: resolve(dist, outfile), minify: true, legalComments: 'none', external: ['fonts/*']
+  });
+  for (const { from, to } of fonts.copies) {
+    await mkdir(dirname(resolve(dist, to)), { recursive: true });
+    await copyFile(from, resolve(dist, to));
+  }
+
+  // The primitive gallery (#73) is a development page: built only without --release.
+  if (!release) {
+    const galleryHtml = await readFile('gallery.html', 'utf8');
+    const policy = html => /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/i.exec(html)?.[1];
+    if (!policy(galleryHtml) || policy(galleryHtml) !== policy(indexHtml)) throw new Error('gallery.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery.html'), galleryHtml);
+    await bundle('src/gallery.tsx', 'gallery.js');
+    // The content-block gallery (#77) draws the fixture exams with the content renderer; development builds only too.
+    const blocksHtml = await readFile('gallery-blocks.html', 'utf8');
+    if (policy(blocksHtml) !== policy(indexHtml)) throw new Error('gallery-blocks.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-blocks.html'), blocksHtml);
+    await bundle('src/gallery/blocks.tsx', 'gallery-blocks.js');
+    // The response-editor lab (#93): the editor on the real engine and storage adapter, for the browser tests.
+    const labHtml = await readFile('gallery-editor.html', 'utf8');
+    if (policy(labHtml) !== policy(indexHtml)) throw new Error('gallery-editor.html must carry the same Content-Security-Policy meta as index.html');
+    await writeFile(resolve(dist, 'gallery-editor.html'), labHtml);
+    await bundle('src/gallery/editor-lab.tsx', 'gallery-editor.js');
+  }
+
+  const exams = [];
+  for (const [index, source] of packages.entries()) {
+    const id = source.exam;
+    const { answers, ...questions } = source;
+    const encode = (key, kind, payload) => {
+      const envelope = { format: 1, kind, exam_id: id, exam_hash: source.exam_hash, schema_version: source.schema_version, payload };
+      const json = JSON.stringify(envelope).replace(/</g, '\\u003c').replace(/[\u007f-\uffff]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
+      return `(function(r){r[${JSON.stringify(key)}]=JSON.parse(${JSON.stringify(json)});})(self.APCY_DATA=self.APCY_DATA||{});\n`;
+    };
+    await writeFile(resolve(dist, 'exams', `${id}.questions.js`), encode(`${id}/questions`, 'questions', questions));
+    await writeFile(resolve(dist, 'exams', `${id}.answers.js`), encode(`${id}/answers`, 'answers', answers));
+    exams.push({ id, title: source.title, order: index, hash: source.exam_hash, question_count: source.section1.questions.length,
+      questions: `exams/${id}.questions.js`, answers: `exams/${id}.answers.js` });
+  }
+  for (const [name, bytes] of figures) {
+    const file = resolve(dist, 'exams', name);
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, bytes);
+  }
+  const catalogueJson = JSON.stringify({ schema_version: 1, exams }).replace(/</g, '\\u003c').replace(/[\u007f-\uffff]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
+  await writeFile(resolve(dist, 'exams/catalog.js'), `(function(r){r.catalog=JSON.parse(${JSON.stringify(catalogueJson)});})(self.APCY_DATA=self.APCY_DATA||{});\n`);
+
+  const allowedLicences = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', '0BSD']);
+  const { createRequire } = await import('node:module');
+  const { existsSync, realpathSync } = await import('node:fs');
+  const visited = new Set();
+  const notices = [];
+  // Found by directory rather than by `require.resolve('<name>/package.json')`: packages with an `exports` map that
+  // leaves out ./package.json (the ProseMirror packages) refuse that subpath.
+  function packageJsonOf(packageName, from) {
+    for (const base of [resolve('node_modules'), ...(createRequire(from).resolve.paths(packageName) ?? [])]) {
+      const file = resolve(base, packageName, 'package.json');
+      if (existsSync(file)) return realpathSync(file);
+    }
+    throw new Error(`Cannot find the package.json of runtime dependency ${packageName}`);
+  }
+  async function collectNotice(packageName, from = import.meta.url) {
+    const packageFile = packageJsonOf(packageName, from);
+    if (visited.has(packageFile)) return;
+    visited.add(packageFile);
+    const packageDir = resolve(packageFile, '..');
+    const metadata = JSON.parse(await readFile(packageFile, 'utf8'));
+    const license = typeof metadata.license === 'string' ? metadata.license : '';
+    if (!allowedLicences.has(license)) throw new Error(`Unapproved runtime licence for ${metadata.name}: ${license || 'missing'}`);
+    const licenseFile = (await readdir(packageDir)).find((name) => /^(licen[cs]e|copying)(\.|$)/i.test(name));
+    if (!licenseFile) throw new Error(`Missing licence text for ${metadata.name}`);
+    notices.push(`\n${metadata.name} ${metadata.version} (${license})\n${'='.repeat(metadata.name.length + String(metadata.version).length + license.length + 5)}\n${await readFile(resolve(packageDir, licenseFile), 'utf8')}`);
+    for (const dependency of Object.keys(metadata.dependencies ?? {}).sort()) await collectNotice(dependency, packageFile);
+  }
+  for (const dependency of Object.keys(JSON.parse(await readFile('package.json', 'utf8')).dependencies).sort()) await collectNotice(dependency);
+  // The vendored fonts travel as dist/fonts/<family>/ with their licence file; their notices are repeated here.
+  for (const family of Object.values(readManifest().manifest.roles)) {
+    const heading = `${family.family}, from ${family.source.package} ${family.source.version} (${family.licence}), fonts/${family.directory}/`;
+    notices.push(`\n${heading}\n${'='.repeat(heading.length)}\n${await readFile(resolve('src/assets/fonts', family.directory, family.licenceFile), 'utf8')}`);
+  }
+  if (release && process.env.APCY_RUST_NOTICES) {
+    const rust = await readFile(process.env.APCY_RUST_NOTICES, 'utf8');
+    if (!rust.trim()) throw new Error('Empty Rust notices');
+    notices.push(rust);
+  }
+  // Give Help the very same text even under file://, where a separate fetch cannot be relied on.
+  const noticeText = `Third-party software included in app.js.\n${notices.join('\n')}`;
+  await writeFile(resolve(dist, 'THIRD-PARTY-LICENSES.txt'), noticeText);
+  define.__LICENCE_NOTICES__ = JSON.stringify(noticeText);
+  const main = await bundle('src/main.tsx', 'app.js');
+  if (release) {
+    // Minification can erase the names of harness functions. Check imports too.
+    for (const name of Object.keys(main.metafile.inputs)) {
+      if (/(?:^|\/)(?:e2e|testing|fixtures|gallery)(?:\/|\.)|\.(?:test|spec)\.[jt]sx?$/.test(name))
+        throw new Error(`development input in release: ${name}`);
+    }
+    execFileSync(process.execPath, [resolve(import.meta.dirname, 'check-release-content.mjs'), dist], { stdio: 'inherit' });
+    let bytes = 0;
+    for (const file of await readdir(dist, { recursive: true, withFileTypes: true })) {
+      if (file.isFile()) bytes += (await stat(resolve(file.parentPath, file.name))).size;
+    }
+    console.log(`build: release dist/ ${bytes} bytes, ${exams.length} exams`);
+  }
+}

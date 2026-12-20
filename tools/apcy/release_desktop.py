@@ -1,40 +1,28 @@
-"""Read-only intake of the verified desktop-bundle artifacts from desktop.yml.
-
-B0.7 does the native extraction, installation and inspection on each OS. Here we
-bind the exact uploaded bytes to those reports. Like the release manifest, these
-checks require a trusted artifact source. They do not authenticate a CI run.
-"""
+"""Read-only intake of the Linux AppImage and its local verification reports."""
 
 import hashlib
-import mmap
 import re
 import stat
+from collections import Counter
 from pathlib import Path
 
 from apcy.yamlio import LoadError, load_json
 
-# Order is significant in bundles.mjs's verification.json.
-_ARTIFACTS = {
-    "Linux-x86_64": (["x86_64-unknown-linux-gnu"], ["deb", "appimage"]),
-    "macOS-universal": (["aarch64-apple-darwin", "x86_64-apple-darwin"], ["dmg", "zip"]),
-    "Windows-x86_64": (["x86_64-pc-windows-msvc"], ["nsis"]),
-}
-_PACKAGES = {
-    "deb": "Practice Exam_0.1.0_amd64.deb",
-    "appimage": "Practice Exam_0.1.0_amd64.AppImage",
-    "dmg": "Practice Exam_0.1.0_universal.dmg",
-    "zip": "Practice Exam.app.zip",
-    "nsis": "Practice Exam_0.1.0_x64-setup.exe",
-}
+_TARGET = "x86_64-alpine-linux-musl"
+_PACKAGE = "Practice_Exam-release-x86_64.AppImage"
+_RUNTIME_SHA = "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"
 _SHELL = {"name": "practice-exam", "version": "0.1.0"}
 _SHELL_ID = f"cargo:{_SHELL['name']}@{_SHELL['version']}"
 _NOTICES = "THIRD-PARTY-LICENSES.txt"
+_DOC = "usr/share/doc/practice-exam/"
+_APK_LOCK = Path(__file__).resolve().parents[2] / "app/scripts/desktop-alpine/apk.lock"
+_RUST_POLICY = _APK_LOCK.parents[1] / "native-inventory.policy.json"
 _RUST = b"RUST CRATES LINKED INTO THE DESKTOP SHELL\n"
-_MAC = {"dmg", "zip"}
-_LAUNCHERS = {"appimage", "nsis"}
-_WINDOWS_PHASES = (
-    "preflight driver launch listener ownership webview session window teardown".split()
-)
+_MANDATORY_CHECKS = {
+    "page: the packaged release catalogue and rendered content match",
+    "processes: program and both WebKit helpers run through the bundled loader",
+    "processes: no host library or executable code is mapped",
+}
 
 # A positive scan cannot report a path rejected by check-no-python-files.mjs.
 _PYTHON_PATH = re.compile(
@@ -83,39 +71,30 @@ def _entries(directory: Path, folders: set[str], files: set[str]) -> None:
             _require(stat.S_ISREG(mode) and mode & 0o444, f"expected readable regular file {path}")
 
 
-def _evidence_names(directory: Path, formats: list[str]) -> set[str]:
-    names = {"expected-page.json"}
-    for kind in formats:
-        if kind in _MAC:
-            names.update({f"{kind}-blank.png", f"{kind}-blank.txt"})
-            for launch in ("launch", "relaunch"):
-                prefix = f"{kind}-{launch}"
-                names.update(
-                    prefix + suffix for suffix in (".png", ".txt", "-ax.txt", "-window.txt")
-                )
-                # mac-launch.swift can zoom out up to three times for a full capture.
-                for step in range(1, 4):
-                    stem = f"{prefix}-zoom-{step}"
-                    if not (directory / (stem + ".png")).exists(follow_symlinks=False):
-                        break
-                    names.update({stem + ".png", stem + ".txt"})
-        else:
-            names.update(f"{kind}-{suffix}" for suffix in ("driver.log", "window.png", "page.json"))
-    if "deb" in formats:
-        names.update({"bundler-tools.sha256", "appimage-provenance.json"})
-    if "nsis" in formats:
-        names.add("nsis-session.json")
-    return names
-
-
-def _checksums(root: Path, formats: list[str]) -> dict[str, str]:
-    names = {_NOTICES, "verification.json"}
-    for kind in formats:
-        names.update({_PACKAGES[kind], f"{kind}-inventory.json", f"{kind}-verification.json"})
+def _checksums(root: Path) -> dict[str, str]:
+    names = {
+        _NOTICES,
+        _PACKAGE,
+        "verification.json",
+        "appimage-inventory.json",
+        "appimage-verification.json",
+    }
     _entries(root, {"evidence"}, names | {"SHA256SUMS"})
-    evidence = root / "evidence"
-    captures = _evidence_names(evidence, formats)
-    _entries(evidence, set(), captures)
+    captures = {
+        "expected-page.json",
+        "appimage-page.json",
+        "appimage-driver.log",
+        "appimage-window.png",
+        "appimage-build.json",
+        "embedded-check.json",
+        "release-data.json",
+        "alpine-packages.tsv",
+        "file-owners.tsv",
+        "matrix.json",
+        "notice-files.tsv",
+        "rust-crates.json",
+    }
+    _entries(root / "evidence", set(), captures)
     names.update(f"evidence/{name}" for name in captures)
 
     # Recreate install.mjs's sorted, LF-terminated list. No path provided by
@@ -129,24 +108,16 @@ def _checksums(root: Path, formats: list[str]) -> dict[str, str]:
     return hashes
 
 
-def _signature(path: Path, kind: str) -> None:
-    # The same container signatures as native-archive.mjs. Do not launch or mount.
+def _signature(path: Path) -> None:
     with path.open("rb") as stream:
-        with mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
-            if kind == "nsis":
-                valid = data[:2] == b"MZ" and data.find(b"\xef\xbe\xad\xdeNullsoftInst") >= 0
-            elif kind == "dmg":
-                valid = len(data) >= 512 and data[-512:-508] == b"koly"
-            elif kind == "deb":
-                valid = data[:21] == b"!<arch>\ndebian-binary"
-            elif kind == "appimage":
-                valid = data[:4] == b"\x7fELF" and data[8:11] == b"AI\x02"
-            else:
-                valid = data[:4] == b"PK\x03\x04"
-    _require(valid, f"invalid {kind} signature in {path.name}")
+        header = stream.read(11)
+    _require(
+        header[:4] == b"\x7fELF" and header[8:11] == b"AI\x02",
+        f"invalid AppImage signature in {path.name}",
+    )
 
 
-def _summary(root: Path, commit: str, targets: list[str], formats: list[str]) -> dict:
+def _summary(root: Path, commit: str) -> dict:
     report = _json(root / "verification.json")
     assets = report["embeddedAssets"]
     catalogue = report["catalogue"]
@@ -154,13 +125,15 @@ def _summary(root: Path, commit: str, targets: list[str], formats: list[str]) ->
         report
         == {
             "commit": commit,
-            "targets": targets,
-            "formats": formats,
-            "verified": [f"{kind}-verification.json" for kind in formats],
+            "targets": [_TARGET],
+            "formats": ["appimage"],
+            "verified": ["appimage-verification.json"],
             "catalogue": catalogue,
             "embeddedAssets": assets,
-        },
-        "wrong commit, targets, formats or verified reports in verification.json",
+            "inputManifest": report["inputManifest"],
+        }
+        and _hash(report["inputManifest"]),
+        "wrong commit, targets, formats, verified reports or input manifest in verification.json",
     )
     exams = catalogue["exams"]
     _require(
@@ -203,7 +176,7 @@ def _summary(root: Path, commit: str, targets: list[str], formats: list[str]) ->
     return report
 
 
-def _launches(root: Path, summary: dict, hashes: dict) -> None:
+def _launches(root: Path, summary: dict, hashes: dict, lock: bytes) -> None:
     evidence = root / "evidence"
     expected = _json(evidence / "expected-page.json")
     catalogue = summary["catalogue"]
@@ -221,42 +194,41 @@ def _launches(root: Path, summary: dict, hashes: dict) -> None:
         },
         "wrong expected-page.json",
     )
-    for kind in summary["formats"]:
-        if kind in _MAC:
-            for launch in ("launch", "relaunch"):
-                window = evidence / f"{kind}-{launch}-window.txt"
-                _require(
-                    window.read_text("utf-8").startswith(f"{launch} Practice Exam, pid "),
-                    f"invalid {window.name}",
-                )
-            continue
-        origin = "https://tauri.localhost" if kind == "nsis" else "tauri://localhost"
-        _require(
-            _json(evidence / f"{kind}-page.json") == {**expected, "origin": origin},
-            f"wrong {kind} launch page",
-        )
-        if kind == "nsis":
-            session = _json(evidence / "nsis-session.json")
-            _require(
-                session["application"] == "practice-exam.exe"
-                and session["errors"] == []
-                and [p["name"] for p in session["phases"]] == _WINDOWS_PHASES,
-                "failed NSIS session",
-            )
-        if kind == "appimage":
-            provenance = _json(evidence / "appimage-provenance.json")
-            _require(provenance["output"] == hashes[_PACKAGES[kind]], "wrong AppImage provenance")
-            tools = (evidence / "bundler-tools.sha256").read_text("utf-8").splitlines()
-            _require(
-                any(
-                    re.fullmatch(r"[a-f0-9]{64}  linuxdeploy-plugin-appimage[^/]*\.AppImage", line)
-                    for line in tools
-                ),
-                "missing AppImage bundler hash",
-            )
+    _require(
+        _json(evidence / "appimage-page.json") == {**expected, "origin": "tauri://localhost"},
+        "wrong AppImage launch page",
+    )
+    _require(
+        _json(evidence / "release-data.json")
+        == {"catalogue": catalogue, "expected": expected, "hashes": summary["embeddedAssets"]},
+        "release data differs from the embedded asset summary or expected page",
+    )
+    build = _json(evidence / "appimage-build.json")
+    _require(
+        build.keys() == {"appimage", "apkLock", "inputManifest", "runtime", "commit", "clean"}
+        and build["appimage"] == hashes[_PACKAGE]
+        and build["apkLock"] == hashlib.sha256(lock).hexdigest()
+        and build["commit"] == summary["commit"]
+        and build["clean"] is True
+        and build["inputManifest"] == summary["inputManifest"]
+        and build["runtime"] == _RUNTIME_SHA,
+        "wrong Alpine AppImage build evidence",
+    )
+    matrix = _json(evidence / "matrix.json")
+    checks = matrix["checks"]
+    _require(
+        matrix["appimage"]["sha256"] == hashes[_PACKAGE]
+        and matrix["appimage"]["file"] == _PACKAGE
+        and matrix["distro"] == "fedora45"
+        and matrix["session"] == "x11"
+        and matrix.get("passed") is True
+        and "error" not in matrix
+        and isinstance(checks, dict)
+        and _MANDATORY_CHECKS <= checks.keys()
+        and all(isinstance(row, dict) and row.get("pass") is True for row in checks.values()),
+        "wrong AppImage matrix evidence",
+    )
     for name in hashes:
-        if "-zoom-" in name:
-            _require("Choose" in expected["lines"], "unexpected macOS zoom capture")
         if name.endswith(".png"):
             with (root / name).open("rb") as stream:
                 _require(stream.read(8) == b"\x89PNG\r\n\x1a\n", f"invalid capture {name}")
@@ -276,43 +248,12 @@ def _tree(files: dict) -> None:
         )
 
 
-def _installation(kind: str, scan: dict, inputs: dict, notices: str) -> dict:
-    files, installed = scan["files"], scan["installed"]
-    _tree(files)
+def _installation(scan: dict, notices: str) -> dict:
+    payload, installed = scan["files"], scan["installed"]
+    _tree(payload)
     _tree(installed)
-    payload = files
-    roots = {"payload": files, "installed": installed}
-    if kind in _MAC:
-        prefix = "Practice Exam.app/"
-        payload = {
-            name[len(prefix) :]: value for name, value in files.items() if name.startswith(prefix)
-        }
-        _require("Contents/Info.plist" in payload, "missing macOS app")
-        native = "Contents/MacOS/practice-exam"
-    elif kind == "nsis":
-        native = "practice-exam.exe"
-        script = scan["nsis"]
-        _require(
-            script["name"] == "installer.nsi" and _hash(script["sha256"]), "missing NSIS script"
-        )
-        uninstall = inputs["uninstaller"]
-        _tree(uninstall["files"])
-        _require(
-            uninstall["name"] == "uninstall.exe"
-            and _hash(uninstall["sha256"])
-            and files["uninstall.exe"] == installed["uninstall.exe"] == uninstall["sha256"],
-            "invalid NSIS uninstaller",
-        )
-        for tree in ("payload", "installed"):
-            roots[tree + "/uninstall.exe!"] = uninstall["files"]
-    else:
-        native = "usr/bin/practice-exam"
-        if kind == "deb":
-            _tree(scan["control"])
-            _require("control" in scan["control"], "missing deb control metadata")
-            roots["deb/control"] = scan["control"]
-        else:
-            _require("AppRun" in files, "missing AppImage launcher")
+    _require("AppRun" in payload, "missing AppImage launcher")
+    native = "usr/bin/practice-exam"
 
     for tree in (payload, installed):
         _require(
@@ -323,8 +264,6 @@ def _installation(kind: str, scan: dict, inputs: dict, notices: str) -> dict:
         packed = [h for name, h in tree.items() if name.split("/")[-1] == _NOTICES]
         _require(packed == [notices], "packaged notices missing or changed")
 
-    # The scanner compares just the .app on macOS. Other DMG entries, such
-    # as the /Applications link, are inspected but never copied at install.
     changes = [
         key
         for key in sorted(payload.keys() | installed.keys())
@@ -343,7 +282,7 @@ def _installation(kind: str, scan: dict, inputs: dict, notices: str) -> dict:
             and _text(row["reason"]),
             f"invalid install difference for {key}",
         )
-    return roots
+    return {"payload": payload, "installed": installed}
 
 
 def _dependencies(names: list) -> None:
@@ -358,17 +297,16 @@ def _dependencies(names: list) -> None:
         )
 
 
-def _binaries(kind: str, scan: dict, inventory: dict, roots: dict) -> None:
+def _binaries(scan: dict, inventory: dict, roots: dict) -> None:
     owners = inventory["binaries"]
     native = scan["native"]["sha256"]
     _require(
         isinstance(owners, dict) and owners[native] == _SHELL_ID, "native binary not inventoried"
     )
     expected = {"native": native}
-    if kind in _LAUNCHERS:
-        launcher = scan["bundle"]["sha256"]
-        _require(owners[launcher].startswith("launcher:"), "unaccounted launcher")
-        expected["launcher"] = launcher
+    launcher = scan["bundle"]["sha256"]
+    _require(owners[launcher].startswith("launcher:"), "unaccounted launcher")
+    expected["launcher"] = launcher
     for root, files in roots.items():
         for path, digest in files.items():
             if digest in owners:
@@ -377,7 +315,6 @@ def _binaries(kind: str, scan: dict, inventory: dict, roots: dict) -> None:
                 r"\.(?:exe|dll|dylib|so(?:\.\d+)*)$", path, re.I
             ):
                 raise ValueError(f"unaccounted binary {path}")
-    binary_type = "Mach-O" if kind in _MAC else "PE" if kind == "nsis" else "ELF"
     binaries = scan["binaries"]
     _require(
         isinstance(binaries, dict)
@@ -390,14 +327,14 @@ def _binaries(kind: str, scan: dict, inventory: dict, roots: dict) -> None:
         _require(
             _hash(digest)
             and record["sha256"] == digest
-            and record["type"] == binary_type
+            and record["type"] == "ELF"
             and owners[digest] in inventory["runtime"],
             f"unaccounted binary {path}",
         )
         _dependencies(record["imports"])
 
 
-def _inventory(inventory: dict, targets: list[str], roots: dict) -> None:
+def _inventory(inventory: dict, roots: dict) -> None:
     _require(
         type(inventory["schema"]) is int
         and inventory["schema"] == 1
@@ -405,7 +342,9 @@ def _inventory(inventory: dict, targets: list[str], roots: dict) -> None:
         and inventory["shell"] == _SHELL,
         "wrong inventory schema, generator or shell",
     )
-    _require([row["target"] for row in inventory["targets"]] == targets, "wrong inventory targets")
+    _require(
+        [row["target"] for row in inventory["targets"]] == [_TARGET], "wrong inventory targets"
+    )
     crates = inventory["crates"]
     _require(
         crates["firstParty"] == [_SHELL]
@@ -474,21 +413,111 @@ def _inventory(inventory: dict, targets: list[str], roots: dict) -> None:
     _require(inventory["runtime"] == sorted(runtime), "runtime and inventory differ")
 
 
-def _package(
-    root: Path, kind: str, targets: list[str], hashes: dict, rust: str
-) -> tuple[dict, dict]:
-    name = _PACKAGES[kind]
-    _signature(root / name, kind)
-    inventory_name = f"{kind}-inventory.json"
+def _alpine(
+    root: Path, hashes: dict, lock: bytes, inventory: dict, files: dict, scan: dict
+) -> None:
+    evidence = root / "evidence"
+    for tree in files.values():
+        _require(
+            tree.get(_DOC + "ALPINE-PACKAGES.tsv") == hashes["evidence/alpine-packages.tsv"],
+            "packaged APK inventory changed",
+        )
+    locked = dict(line.split() for line in lock.decode().splitlines())
+    table = (evidence / "alpine-packages.tsv").read_text("utf-8").splitlines()
+    _require(
+        table[0] == "package\tversion\torigin\tlicense\taports_commit\turl\tfiles\tapk_checksum",
+        "invalid APK table header",
+    )
+    packages = {}
+    for line in table[1:]:
+        name, version, origin, licence, commit, url, count, checksum = line.split("\t")
+        _require(
+            all(map(_text, (name, version, origin, licence, commit, url)))
+            and name not in packages
+            and locked.get(f"{name}={version}") == checksum
+            and count.isascii()
+            and count.isdecimal()
+            and int(count) > 0,
+            "invalid or unlocked APK record",
+        )
+        packages[name] = (version, int(count))
+    _require(packages, "missing APK packages")
+
+    owners = {}
+    counts = Counter()
+    for line in (evidence / "file-owners.tsv").read_text("utf-8").splitlines():
+        path, owner = line.split("\t")
+        package = owner.removesuffix(" (generated)")
+        _require(
+            path in files["payload"]
+            and path in files["installed"]
+            and path not in owners
+            and (owner == "built" or package in packages),
+            "invalid APK ownership record",
+        )
+        owners[path] = owner
+        if owner != "built":
+            counts[package] += 1
+    _require(
+        counts == {name: record[1] for name, record in packages.items()}, "wrong APK owner counts"
+    )
+    for location, binary in scan["binaries"].items():
+        tree, _, path = location.partition("/")
+        if tree not in files:
+            continue
+        owner = owners[path]
+        component = inventory["binaries"][binary["sha256"]]
+        if owner == "built":
+            expected = {
+                "usr/bin/practice-exam": _SHELL_ID,
+                "AppRun": "library:apcy-launcher",
+                "usr/lib/libapcy-relocate.so": "library:apcy-launcher",
+            }.get(path)
+        else:
+            expected = f"library:apk:{owner}@{packages[owner][0]}"
+        _require(component == expected, f"wrong binary owner for {path}")
+
+    noticed = set()
+    for line in (evidence / "notice-files.tsv").read_text("utf-8").splitlines():
+        path, digest = line.split("\t")
+        _require(
+            path.startswith("licenses/")
+            and path not in noticed
+            and _hash(digest)
+            and all(tree.get(_DOC + path) == digest for tree in files.values()),
+            "packaged APK notice missing or changed",
+        )
+        noticed.add(path)
+    _require(noticed, "missing APK notice inventory")
+    for tree in files.values():
+        observed = {name.removeprefix(_DOC) for name in tree if name.startswith(_DOC + "licenses/")}
+        _require(
+            observed == noticed | {"licenses/flite/ADVERTISING.txt"},
+            "incomplete APK notice inventory",
+        )
+
+    rust = _json(evidence / "rust-crates.json")
+    _require(
+        rust["schema"] == 1
+        and rust["generator"] == "native-inventory-rust-notices"
+        and all(rust[key] == inventory[key] for key in ("shell", "crates", "targets"))
+        and all(rust["inputs"][key] == inventory["inputs"][key] for key in ("cargoLock", "notices"))
+        and rust["inputs"]["policy"] == hashlib.sha256(_RUST_POLICY.read_bytes()).hexdigest(),
+        "locked Rust inventory differs",
+    )
+
+
+def _package(root: Path, hashes: dict, rust: str, lock: bytes) -> None:
+    _signature(root / _PACKAGE)
+    inventory_name = "appimage-inventory.json"
     inventory = _json(root / inventory_name)
-    scan = _json(root / f"{kind}-verification.json")
-    # inspectNative's failure diagnostic still has 'payload', and lacks both
+    scan = _json(root / "appimage-verification.json")
+    # inspectNative's failure diagnostic lacks both
     # the bound inventory record and the reconciled installation differences.
     keys = set("kind bundle native inventory binaries files installed differences".split())
-    keys.update({"deb": {"control"}, "nsis": {"nsis"}}.get(kind, set()))
     _require(
-        scan.keys() == keys and scan["kind"] == inventory["format"] == kind,
-        f"missing or unverified {kind} report",
+        scan.keys() == keys and scan["kind"] == inventory["format"] == "appimage",
+        "missing or unverified AppImage report",
     )
     _require(
         inventory.keys()
@@ -496,31 +525,42 @@ def _package(
             "schema generator shell format targets runtime binaries differences "
             "crates components osProvided inputs".split()
         ),
-        f"invalid {kind} inventory",
+        "invalid AppImage inventory",
     )
     inputs = inventory["inputs"]
     fields = {"cargoLock", "policy", "notices", "native", "bundle"}
-    if kind == "nsis":
-        fields.add("uninstaller")
+    policies = (
+        _RUST_POLICY.read_bytes()
+        + _APK_LOCK.with_name("licence-policy.json").read_bytes()
+        + _APK_LOCK.with_name("runtime-policy.json").read_bytes()
+    )
     _require(
         inputs.keys() == fields
-        and scan["bundle"] == inputs["bundle"] == {"name": name, "sha256": hashes[name]}
+        and scan["bundle"] == inputs["bundle"] == {"name": _PACKAGE, "sha256": hashes[_PACKAGE]}
         and scan["inventory"] == {"name": inventory_name, "sha256": hashes[inventory_name]}
         and scan["native"] == inputs["native"]
         and scan["differences"] == inventory["differences"]
         and inputs["notices"] == rust
         and _hash(inputs["cargoLock"])
-        and _hash(inputs["policy"]),
-        f"{kind} report and inventory do not match package inputs",
+        and inputs["policy"] == hashlib.sha256(policies).hexdigest(),
+        "AppImage report and inventory do not match package inputs",
     )
-    roots = _installation(kind, scan, inputs, hashes[_NOTICES])
-    _inventory(inventory, targets, roots)
-    _binaries(kind, scan, inventory, roots)
-    return inputs, scan["installed"]
+    _require(
+        _json(root / "evidence/embedded-check.json")
+        == {
+            "native": scan["native"]["sha256"],
+            "releaseData": hashes["evidence/release-data.json"],
+        },
+        "embedding report does not match the native scan or release data",
+    )
+    roots = _installation(scan, hashes[_NOTICES])
+    _inventory(inventory, roots)
+    _binaries(scan, inventory, roots)
+    _alpine(root, hashes, lock, inventory, roots, scan)
 
 
 def desktop_files(directory: Path, commit: str) -> list[Path]:
-    """Return each file beneath the three unpacked artifacts, or raise ValueError."""
+    """Return each file beneath the verified Linux artifact, or raise ValueError."""
     where = directory
     try:
         _require(re.fullmatch("[a-f0-9]{40}", commit), "expected full lowercase commit SHA")
@@ -528,38 +568,24 @@ def desktop_files(directory: Path, commit: str) -> list[Path]:
             stat.S_ISDIR(directory.lstat().st_mode) and not directory.is_junction(),
             "expected a real desktop directory",
         )
-        folders = {f"desktop-{commit}-{suffix}" for suffix in _ARTIFACTS}
-        _entries(directory, folders, set())
-        paths = []
-        common = None
-        for suffix, (targets, formats) in _ARTIFACTS.items():
-            where = directory / f"desktop-{commit}-{suffix}"
-            hashes = _checksums(where, formats)
-            summary = _summary(where, commit, targets, formats)
-            _launches(where, summary, hashes)
-            notices = (where / _NOTICES).read_bytes()
-            web, marker, body = notices.partition(_RUST)
-            _require(
-                web.startswith(b"Third-party software included in app.js.\n")
-                and web.split(b"\n", 1)[1].strip()
-                and marker
-                and body.strip(),
-                "missing combined web and Rust notices",
-            )
-            rust = hashlib.sha256(marker + body).hexdigest()
-            # app.js embeds the platform's notices and can differ between OSes.
-            exams = {k: v for k, v in summary["embeddedAssets"].items() if k != "app.js"}
-            installed = {}
-            for kind in formats:
-                inputs, installed[kind] = _package(where, kind, targets, hashes, rust)
-                match = (summary["catalogue"], exams, inputs["cargoLock"], inputs["policy"])
-                _require(common is None or common == match, "inconsistent desktop build inputs")
-                common = match
-            # bundles.mjs archives the installed DMG app with ditto.
-            if "dmg" in installed:
-                _require(installed["dmg"] == installed["zip"], "DMG and archived app differ")
-            paths.extend(where / name for name in (*hashes, "SHA256SUMS"))
-        return sorted(paths)
+        name = f"desktop-{commit}-Linux-x86_64"
+        _entries(directory, {name}, set())
+        where = directory / name
+        hashes = _checksums(where)
+        summary = _summary(where, commit)
+        lock = _APK_LOCK.read_bytes()
+        _launches(where, summary, hashes, lock)
+        notices = (where / _NOTICES).read_bytes()
+        web, marker, body = notices.partition(_RUST)
+        _require(
+            web.startswith(b"Third-party software included in app.js.\n")
+            and web.split(b"\n", 1)[1].strip()
+            and marker
+            and body.strip(),
+            "missing combined web and Rust notices",
+        )
+        _package(where, hashes, hashlib.sha256(marker + body).hexdigest(), lock)
+        return sorted(where / name for name in (*hashes, "SHA256SUMS"))
     except (
         OSError,
         LoadError,
