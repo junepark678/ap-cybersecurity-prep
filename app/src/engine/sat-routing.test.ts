@@ -1,0 +1,138 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import type { RouteCheckpointPort } from './plan-session';
+import * as plan from './plan';
+import { minute } from './time';
+import { finishPart, planFixture, readRepoJson } from '../testing/plan-fixture';
+
+afterEach(() => vi.restoreAllMocks());
+
+it('matches only the listed numeric forms and exact choice keys', () => {
+  const whitespaceFixture = readRepoJson('tests/fixtures/plans/route-key-whitespace.json');
+  if (!Array.isArray(whitespaceFixture)) throw new Error('route-key-whitespace fixture must be an array');
+  const cases: { character: string; whitespace: boolean }[] = whitespaceFixture;
+  for (const { character, whitespace } of cases) {
+    expect(plan.routeKeyMatches('numeric', ['1/2'], `${character}1/2${character}`)).toBe(whitespace);
+  }
+  const forms = ['0.5', '.5', '1/2'];
+  for (const form of forms) expect(plan.routeKeyMatches('numeric', forms, ` ${form} `)).toBe(true);
+  // #372 will replace v1 listed-form matching with the shared response grader.
+  expect(plan.routeKeyMatches('numeric', forms, '2/4')).toBe(false);
+  expect(plan.routeKeyMatches('numeric', forms, '  ')).toBe(false);
+  expect(plan.routeKeyMatches('numeric', forms)).toBe(false);
+  expect(plan.routeKeyMatches('choice', 'A', 'A')).toBe(true);
+  expect(plan.routeKeyMatches('choice', 'A', ' A ')).toBe(false);
+});
+
+type Session = ReturnType<ReturnType<typeof planFixture>['start']>;
+const id = (mid: string, number: number) => `fx-sat-routing-${mid}-q${String(number).padStart(2, '0')}`;
+
+async function respond(session: Session, mid: string, count: number, first = 'A') {
+  expect(await session.dispatch({ type: 'begin' })).toBe(true);
+  for (let number = 1; number <= count; number++) {
+    expect(await session.dispatch({ type: 'respond', id: id(mid, number), value: number === 1 ? first : 'A' })).toBe(true);
+    expect(await session.dispatch({ type: 'next' })).toBe(true);
+  }
+}
+
+it.each([[14, 11], [14, 12], [15, 11], [15, 12], [16, 13]])(
+  'routes independently with %i Reading and Writing and %i Math correct', async (rw, math) => {
+    const { start, exam, setTime } = planFixture('fx-sat-routing');
+    const session = start();
+    await session.ready;
+    await respond(session, 'r1', rw);
+    await session.dispatch({ type: 'go', id: id('r1', 26) });
+    await session.dispatch({ type: 'respond', id: id('r1', 26), value: 'A' });
+    await finishPart(session);
+    const reading = rw >= 15 ? 'upper' : 'lower';
+    expect(session.getState().active).toBe(`r2-${reading}`);
+    await session.dispatch({ type: 'begin' });
+    await finishPart(session);
+    await session.dispatch({ type: 'skipBreak' });
+    await respond(session, 'm1', 12 + (math === 13 ? 1 : 0), math === 11 ? '2/4' : ' 1/2 ');
+    setTime(35 * minute);
+    expect(await session.dispatch({ type: 'tick' })).toBe(true);
+    const maths = math >= 12 ? 'upper' : 'lower';
+    expect(session.getState().active).toBe(`m2-${maths}`);
+    expect(session.getState().routes).toEqual({
+      r1: { branch: reading, rule: { kind: 'min-correct', v: 1, threshold: 15 }, counts: { correct: rw, scorable: 25 } },
+      m1: { branch: maths, rule: { kind: 'min-correct', v: 1, threshold: 12 }, counts: { correct: math, scorable: 20 } }
+    });
+    expect(vi.mocked(exam.questions).mock.calls.flat()).toEqual(['r1', `r2-${reading}`, 'm1', `m2-${maths}`]);
+    expect(vi.mocked(exam.routeKeys).mock.calls.flat()).toEqual(['r1', 'm1']);
+    expect(exam.answers).not.toHaveBeenCalled();
+    expect(await session.results()).toBeNull();
+    await session.dispatch({ type: 'begin' });
+    await finishPart(session);
+    await session.results();
+    expect(vi.mocked(exam.answers).mock.calls.flat()).toEqual(['r1', `r2-${reading}`, 'm1', `m2-${maths}`]);
+  }
+);
+
+it.each([14, 15])('recovers a failed decision save with %i locked correct responses', async correct => {
+  let stored: unknown = null;
+  let fail = true;
+  const port: RouteCheckpointPort = {
+    read: () => stored,
+    write(_key, expected, next) {
+      expect(stored).toEqual(expected);
+      if (fail && 'branch' in next) throw new Error('Interrupted decision save');
+      stored = structuredClone(next);
+    }
+  };
+  const uninterrupted = planFixture('fx-sat-routing').start();
+  await uninterrupted.ready;
+  await respond(uninterrupted, 'r1', correct);
+  await finishPart(uninterrupted);
+
+  const { start, exam } = planFixture('fx-sat-routing', {}, port);
+  const interrupted = start();
+  await interrupted.ready;
+  await respond(interrupted, 'r1', correct);
+  await interrupted.dispatch({ type: 'review' });
+  expect(await interrupted.dispatch({ type: 'finish', confirmed: true })).toBe(false);
+  expect(stored).toMatchObject({ routePending: true });
+  expect(interrupted.getState().locked).toEqual(['r1']);
+  expect(await interrupted.dispatch({ type: 'respond', id: id('r1', 1), value: 'B' })).toBe(false);
+  expect(exam.questions).toHaveBeenCalledExactlyOnceWith('r1');
+  fail = false;
+
+  const evaluate = vi.spyOn(plan, 'routeKeyMatches');
+  const resumed = start();
+  expect(await resumed.ready).toBe(true);
+  expect(resumed.getState().routes).toEqual(uninterrupted.getState().routes);
+  expect(resumed.getState().active).toBe(uninterrupted.getState().active);
+  expect(resumed.getState().items[id('r1', 1)].response).toBe('A');
+  expect(await resumed.dispatch({ type: 'respond', id: id('r1', 1), value: 'B' })).toBe(false);
+  expect(stored).toEqual(resumed.getState().routes.r1);
+  expect(exam.routeKeys).toHaveBeenCalledTimes(2);
+  expect(evaluate).toHaveBeenCalledTimes(25);
+  const committed = start();
+  expect(await committed.ready).toBe(true);
+  expect(committed.getState().routes).toEqual(resumed.getState().routes);
+  expect(committed.getState().locked).toEqual(['r1']);
+  expect(await committed.dispatch({ type: 'respond', id: id('r1', 1), value: 'B' })).toBe(false);
+  expect(exam.routeKeys).toHaveBeenCalledTimes(2);
+  expect(exam.answers).not.toHaveBeenCalled();
+  expect(evaluate).toHaveBeenCalledTimes(25);
+});
+
+it.each([
+  ['missing counts', 'upper', undefined],
+  ['branch contradicts counts', 'upper', { correct: 0, scorable: 25 }],
+  ['count exceeds scorable', 'upper', { correct: 999, scorable: 25 }],
+  ['extra count fields', 'lower', { correct: 0, scorable: 25, extra: 1 }],
+  ['fractional count', 'lower', { correct: 0.5, scorable: 25 }]
+] as const)('rejects a standalone SAT checkpoint with %s without evaluating', async (_case, branch, counts) => {
+  const decision = { branch, rule: { kind: 'min-correct', v: 1, threshold: 15 }, ...(counts && { counts }) };
+  const { start, exam, checkpoint } = planFixture('fx-sat-routing', {}, {
+    read: () => decision,
+    write: vi.fn()
+  });
+  const session = start();
+  expect(await session.ready).toBe(false);
+  expect(session.getState()).toMatchObject({ phase: { kind: 'routePending', source: 'r1' }, locked: ['r1'], error: true });
+  expect(await session.dispatch({ type: 'begin' })).toBe(false);
+  expect(exam.questions).toHaveBeenCalledExactlyOnceWith('r1');
+  expect(exam.routeKeys).not.toHaveBeenCalled();
+  expect(checkpoint.write).not.toHaveBeenCalled();
+});

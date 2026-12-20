@@ -1,0 +1,5 @@
+<!-- Function: Next entry: finishes the current entry and moves to the next one, adding it if needed. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25">
+  <path d="M19.5 5.5v5.75a2.5 2.5 0 0 1-2.5 2.5H5"/>
+  <path d="M9 9.5l-4.25 4.25L9 18"/>
+</svg>

@@ -151,6 +151,7 @@ test('a failed early finish leaves graphing available after Retry and Back', asy
   });
   await expect(calculatorPolicy).toHaveText('graphing / clear');
   await page.getByRole('button', { name: 'Review', exact: true }).press('Enter');
+  await expect(page.getByRole('heading', { name: 'Review', exact: true })).toBeFocused();
   const before = await savedPlans(page);
 
   await page.evaluate(() => {
