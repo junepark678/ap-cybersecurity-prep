@@ -433,7 +433,8 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
     reference: policy.tools.reference ? true : undefined,
   };
   return <>
-    <ExamFrame model={model} onCommand={onCommand}
+    {/* No Annotate until plan highlights have their anchor and storage format (#452): no control, menu row or shortcut. */}
+    <ExamFrame model={model} onCommand={onCommand} annotate={false}
       controls={{
         directionsOpen: panel === 'directions', onDirections: () => toggle('directions'),
         toolOpen: open ? open.id : null, onTool: id => toggle(id),

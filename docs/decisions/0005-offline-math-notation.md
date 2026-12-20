@@ -192,6 +192,9 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
 - **Selection.** A selection that starts or ends inside a formula moves outward to the formula's edge. The DOM has no
   point inside a formula.
 - **Highlights.** A highlight paints the whole formula as one mark. A quotation reads the formula's spoken text.
+  The legacy sitting highlights through these rules now. Highlights in a versioned plan sitting are deferred to #452,
+  which decides their anchor and storage format; until then the plan sitting draws no Annotate control, menu row or
+  shortcut (#435).
 - **Stale anchors.** A stored anchor whose end falls inside a formula is stale and paints nothing.
 - **Choices.** Highlighting never selects a choice, and answers load only with the results. The goal is that no
   gesture that selects text inside a choice changes the answer. A plain click and the keyboard still choose at once,

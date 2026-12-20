@@ -724,8 +724,11 @@ movement by item id and read-only access from #339's `modulePolicy`. "Question N
 a read-only included prompt is named by its own section ("Earlier prompt 1 from Section 3"). Its intro, break,
 unscheduled break, routing and loading, load error with Retry, leave and resume, and finished pages are drawn from the
 subject view, and its stems, choices and directions through the #342 renderer. The session keeps the timer's Hide state
-and the five-minute notice for the open section in memory only. The development build's plan lab
-(`dist/gallery-plan.html`, never in a release) still draws the v2 fixtures through the same components.
+and the five-minute notice for the open section in memory only. Highlights in a plan sitting are deferred to #452,
+which decides their anchor and storage format: until then the frame draws no Annotate control for a plan sitting, its
+More menu has no annotate row and the annotate shortcut does nothing there. A legacy sitting keeps Annotate. The
+development build's plan lab (`dist/gallery-plan.html`, never in a release) still draws the v2 fixtures through the
+same components.
 
 A finished plan sitting shows its results through the same summary and score provider (#361). For
 `weighted-rubric`, a written question's rubric is the `scoring.criteria` of its answers record: its points must add up to

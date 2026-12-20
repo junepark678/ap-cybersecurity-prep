@@ -2,7 +2,11 @@ import { join } from 'node:path';
 import { build } from 'esbuild';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
+import { pressCode } from './harness';
+import { modifiersOf, pagePlatform } from './support/keys';
 import { appRoot } from './support/paths';
+import { resumeFromHome, seedSitting, sittingRecord } from './support/sitting';
+import { KEY_ACTIONS } from '../src/shell/hooks/keymap.generated';
 import {
   backHome, choosePlan, endSection, leavePlan, openReview, planCard, planEntry, promptPane, questionButton, resumeButton,
   routePlans, savedPlans, startSection, type PlanEntry,
@@ -109,14 +113,60 @@ test('focus order in the frame: header tools, the content band, the prompt, the 
   await expect(promptPane(page)).toHaveAccessibleName('Question 1');
   const order: string[] = [];
   await page.getByRole('button', { name: 'Directions', exact: true }).focus();
-  for (let step = 0; step < 8; step++) {
+  for (let step = 0; step < 7; step++) {
     order.push(await page.evaluate(() => {
       const element = document.activeElement as HTMLElement;
       return element.getAttribute('aria-label') ?? element.getAttribute('role') ?? element.textContent!.trim();
     }));
     await page.keyboard.press('Tab');
   }
-  expect(order).toEqual(['Directions', 'Annotate', 'More', 'Exam content', 'Mark for Review', 'radio', 'Question 1 of 9', 'Next']);
+  expect(order).toEqual(['Directions', 'More', 'Exam content', 'Mark for Review', 'radio', 'Question 1 of 9', 'Next']);
+});
+
+test('a plan sitting has no Annotate until #452: no header control, no More row, and its shortcut does nothing', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  await begin(page, MATH);
+  await startSection(page);
+  await expect(promptPane(page)).toHaveAccessibleName('Question 1');
+  await expect(page.getByRole('button', { name: 'Annotate', exact: true })).toHaveCount(0);
+  await expect(page.locator('.ExamFrame__tool--annotate')).toHaveCount(0);
+  const more = page.getByRole('button', { name: 'More', exact: true });
+  await more.press('Enter');
+  const menu = page.getByRole('menu');
+  await expect(menu.getByRole('menuitem').first()).toBeVisible();
+  await expect(menu.getByRole('menuitem', { name: /annotat|highlight/i })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+  await expect(more).toBeFocused();
+
+  // With words of the stem selected, as a live Annotate would need, the shortcut and its fallback reach no handler:
+  // nothing opens, the selection and focus stay, and the attempt is unchanged.
+  await page.locator('.QuestionPane p').first().click({ clickCount: 3 });
+  const selected = await page.evaluate(() => getSelection()!.toString());
+  expect(selected.length).toBeGreaterThan(0);
+  const focused = () => page.evaluate(() => { const element = document.activeElement!; return `${element.tagName}.${element.className}`; });
+  const focusBefore = await focused();
+  const before = (await savedPlans(page))[0].snapshot.state.items;
+  const action = KEY_ACTIONS.find(item => item.id === 'annotate')!;
+  for (const chord of action[await pagePlatform(page)]) await pressCode(page, chord.code, modifiersOf(chord));
+  await pressCode(page, 'Comma', ['Control']);
+  await pressCode(page, action.fallback!);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('.AnnotationSheet')).toHaveCount(0);
+  expect(await page.evaluate(() => getSelection()!.toString())).toBe(selected);
+  expect(await focused()).toBe(focusBefore);
+  expect((await savedPlans(page))[0].snapshot.state.items).toEqual(before);
+});
+
+test('a legacy sitting keeps its Annotate control', async ({ page, appUrl }) => {
+  await seedSitting(page, sittingRecord({ id: 'e2e-legacy-annotate', index: 2 }));
+  await page.goto(appUrl);
+  await resumeFromHome(page, 'e2e-legacy-annotate');
+  await expect(page.locator('.ExamFrame')).toBeVisible();
+  const annotate = page.getByRole('button', { name: 'Annotate', exact: true });
+  await expect(annotate).toBeVisible();
+  await expect(annotate).toBeEnabled();
+  await expect(annotate).toHaveAttribute('aria-haspopup', 'dialog');
 });
 
 test('R21: a double click, triple click or drag over a choice\'s text never changes the saved answer', async ({ page, appUrl }) => {
