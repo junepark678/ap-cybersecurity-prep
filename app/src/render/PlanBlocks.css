@@ -1,0 +1,14 @@
+/*
+ * v2 stem placeholders (#341). Math shows its source in the code face until #342 typesets it; a diagram shows its
+ * description and edges as a list. Both wrap inside the pane at any zoom.
+ */
+@layer components {
+  .PlanBlocks { display: grid; gap: var(--block-gap); min-width: 0; color: var(--colour-ink); font-family: var(--font-reading);
+    font-size: var(--type-reading); line-height: var(--line-stem); overflow-wrap: anywhere; }
+  .PlanMath { display: inline-block; max-width: 100%; }
+  .PlanMath--display { display: block; padding: 8px 12px; border-left: 3px solid var(--colour-rule); }
+  .PlanMath__source { font-family: var(--font-code); white-space: pre-wrap; }
+  .PlanDiagram { margin: 0; padding: 12px 16px; border: 1px solid var(--colour-rule); border-radius: var(--radius-popup); }
+  .PlanDiagram__caption { margin: 0 0 6px; font-weight: var(--weight-medium); }
+  .PlanDiagram__edges { margin: 0; padding-left: 1.5em; }
+}

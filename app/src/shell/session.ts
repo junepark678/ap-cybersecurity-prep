@@ -1,6 +1,6 @@
 import { createEngine, type AttemptSnapshot, type Engine, type QuestionPackage, type Result } from '../engine';
 import { createExamDataLoader, type ExamDataLoader } from '../content/loader';
-import { formTitle } from '../content/exam-catalogue';
+import { qualifiedFormTitle } from '../content/exam-catalogue';
 import type { AttemptFile } from '../components';
 import type { CatalogueEntry, ExamAnswers } from '../content/types';
 import {
@@ -75,6 +75,9 @@ export interface WindowSession {
   saveStatus(id?: string): SaveStatus | null;
   /** The control home should focus next, set as a sitting or setup returns home. */
   returnFocus(): ReturnFocus;
+  /** The program and edition Home last listed (#341), kept for this window so leaving Home does not change it. */
+  homeSelection(): { program: string; edition: string } | null;
+  selectHome(selection: { program: string; edition: string }): void;
   /** Storage, package and save changes that the engine's own state does not show. */
   subscribe(listener: () => void): () => void;
   ensureQuestions(entry: CatalogueEntry): Promise<QuestionPackage>;
@@ -119,6 +122,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
   const notify = () => { for (const listener of [...listeners]) listener(); };
   let status: SaveStatus | null = store.available ? null : 'unavailable';
   let focus: ReturnFocus = null;
+  let selection: { program: string; edition: string } | null = null;
   /** The exam whose answers Results holds, and the answers, released when Results is left (ADR 0001 section 4). */
   let answersFor: CatalogueEntry | null = null;
   let held: ExamAnswers | null = null;
@@ -168,7 +172,7 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
 
   function attemptFile({ id, examId, studentName }: AttemptSnapshot['attempt'], json: () => string, copy?: number): AttemptFile {
     const exam = entry(examId);
-    return { id, examId, form: exam ? formTitle(exam) : text.recordUnknownForm, name: studentName, copy, download: () => download(json()) };
+    return { id, examId, form: exam ? qualifiedFormTitle(exam, exams) : text.recordUnknownForm, name: studentName, copy, download: () => download(json()) };
   }
 
   function recoveryFile(json: string, copy: number) {
@@ -229,6 +233,8 @@ export function createWindowSession(catalogue: readonly CatalogueEntry[], host: 
       return id && saves.read(id)?.phase.kind === 'finished' ? 'saved' : null;
     },
     returnFocus: () => focus,
+    homeSelection: () => selection,
+    selectHome(next) { selection = { ...next }; },
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     ensureQuestions,
     prepare,

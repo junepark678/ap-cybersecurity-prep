@@ -3,7 +3,7 @@
    * The question navigator (#80). UI-NAV-01: opens above the question pill, centred on it, its lower edge 4 px above
    * the footer rule; the pill's top is 38 - 37 / 2 px below the top of that rule (UI-FOOT-01, UI-FOOT-03).
    * UI-NAV-02, DEC-43: 492 px wide; 296 px tall with two rows, growing 53 px a row (508 px for 60 questions). The
-   * height is capped at the content band less 16 px, and then only the grid scrolls.
+   * height is capped at the content band less 16 px, and then only the grids' box scrolls.
    *
    * Vertical rhythm inside the 24 px padding (our layout, summing to 248 px with two rows): title row 24, legend band
    * 64 (14 above, two hairlines, 14 + 20 + 14), grid 53 a row plus 3 px of room for the focus ring, 19 above the
@@ -24,7 +24,17 @@
   .Navigator__close { position: absolute; top: 0; right: 0; display: flex; }
   /* UI-NAV-05, UI-NAV-06: the legend row between two hairlines. */
   .Navigator__legend { flex: none; margin-top: 14px; padding: 14px 0; border-top: 1px solid var(--colour-divider); border-bottom: 1px solid var(--colour-divider); }
-  .Navigator .QuestionGrid { flex: 0 1 auto; min-height: 0; }
+  /*
+   * #341 (R12): the part's grid and its included parts' grids scroll together in one box, which alone gives up height
+   * when the popover is capped, and never below one row. Each grid keeps whole rows. The box keeps 3 px either side
+   * for the focus ring, which its scrolling would otherwise clip; each grid keeps 3 px below.
+   */
+  .Navigator__grids { flex: 0 1 auto; min-height: calc(var(--nav-cell-pitch-y) + var(--focus-width)); overflow-y: auto;
+    margin: 0 calc(-1 * var(--focus-width)); padding: 0 var(--focus-width); }
+  .Navigator .QuestionGrid { overflow: visible; margin: 0; padding: 0 0 var(--focus-width); }
+  /* #341: an included earlier part's read-only grid under the part's own, titled by that part. */
+  .GridGroup { margin-top: 12px; }
+  .GridGroup__title { margin: 0 0 8px; font-size: var(--type-control); font-weight: var(--weight-medium); line-height: 20px; }
   /* UI-NAV-10: Go to Review Page centred under the grid. */
   .Navigator__foot { display: flex; flex: none; justify-content: center; margin-top: 19px; }
 

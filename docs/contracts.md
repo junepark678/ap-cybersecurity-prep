@@ -661,6 +661,21 @@ and validates metadata at open and each requested asset as it loads. Opening a p
 only `plan.js`. Engine callers select which module to open and when to request route keys and
 answers. The v1 compiler and legacy hash recipe remain unchanged.
 
+A catalogue row may also carry `program`, `program_title`, `edition`, `edition_title` and `number`
+(#341). A row without them reads as program `cyber`, edition `1`, and an `exam-N` id keeps N as its
+number, so the five legacy forms keep their order and names. Two rows may share a number only in
+different programs or editions; the app refuses the catalogue otherwise. Home chooses program, then
+edition, then form, and names a form with its program wherever the catalogue holds more than one.
+The app reads every form through a subject view (`app/src/content/subject.ts`): the legacy lens for
+v1 packages, the plan and resolved profile for v2. Its parts, tools, review grid, directions and score
+breakdown come from that view, never from fixed Cybersecurity counts. A v2 item's display number comes from
+its loaded question asset, as authored; items are told apart by their semantic ids. A score provider refuses
+a result map that lacks an item on the path, and a profile scoring with no plan provider yet (`cyber-70-30`)
+is reported as unsupported rather than drawn as another method's counts. The plan sitting (#339) does not draw
+through these components yet, so the development build's plan lab (`dist/gallery-plan.html`, never in a release)
+draws the v2 fixtures through the same frame, review grid, response placeholders and score providers, with
+review, movement and read-only access from #339's `modulePolicy`.
+
 To expose compiled plans in the browser shell, the catalogue script may register
 `APCY_DATA.planCatalogue` as a list of entries with `id`, `title`, `directory`, `hash`,
 and `manifestHash`. Use the tuple identity for `id`, an app-relative directory under
