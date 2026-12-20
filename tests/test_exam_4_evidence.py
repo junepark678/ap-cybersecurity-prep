@@ -193,12 +193,39 @@ def custody(exam):
 
 def first_match(rules, packet):
     # The exhibit uses only equality and ALL, with one explicit final deny.
-    for number, action, src, dst, direction, port, proto in rules:
+    for number, action, src, dst, direction, port, proto in sorted(rules, key=lambda r: int(r[0])):
         assert direction == "Outbound"
         fields = (src, dst, proto, port)
         if all(k in ("ALL", v) for k, v in zip(fields, packet, strict=True)):
             return number, action
     raise AssertionError("missing terminal rule")
+
+
+def edited(rules, example):
+    """Apply one printed E(ii) example to the rule table."""
+    trial = [list(r) for r in rules]
+    for number in re.findall(r"Remove rule (\d+)", example):
+        trial = [r for r in trial if r[0] != number]
+    if found := re.search(
+        r"Rule (\d+) should read: Allow, ([\d.]+), ([\d.]+), Outbound, (\w+), (\w+)\.", example
+    ):
+        number, src, dst, port, proto = found.groups()
+        trial = [r for r in trial if r[0] != number]
+        trial.append([number, "Allow", src, dst, "Outbound", port, proto])
+    if found := re.search(
+        r"Rewrite rule (\d+) to allow outbound (\w+) on ALL ports from ([\d.]+) to ([\d.]+)\.",
+        example,
+    ):
+        number, proto, src, dst = found.groups()
+        trial = [r for r in trial if r[0] != number]
+        trial.append([number, "Allow", src, dst, "Outbound", "ALL", proto])
+    if found := re.search(
+        r"Add rule (\d+) that allows outbound (\w+) (\d+) from ([\d.]+) to ([\d.]+)\.", example
+    ):
+        number, proto, port, src, dst = found.groups()
+        trial.append([number, "Allow", src, dst, "Outbound", port, proto])
+    assert trial != [list(r) for r in rules], "example parse"
+    return trial
 
 
 def firewall(exam):
@@ -213,15 +240,17 @@ def firewall(exam):
         "Port",
         "Protocol",
     ]
-    assert [r[0] for r in rules] == ["1", "2", "3", "4"]
+    assert [r[0] for r in rules] == ["110", "120", "130", "190"]
+    assert "ascending rule number" in table["caption"]
     assert rules[-1][1:] == ["Deny", "ALL", "ALL", "Outbound", "ALL", "ALL"]
     profile = blocks_text(blocks(exam, "S1", "paragraph"))
     host = re.search(r"cairn-kit \(([\d.]+)\)", profile)[1]
     assert host in blocks_text(blocks(exam, "S6", "paragraph"))
     required = [(host, dst, proto, port) for _, dst, proto, port in services["rows"]]
-    upload = required[2]
+    dns, clock, upload = required
     assert upload == (host, "203.0.113.146", "TCP", "443"), "upload service"
-    # E(i) asks for the rule meant for the upload and the one field that misses it.
+    assert clock == (host, "10.54.0.1", "UDP", "123"), "time service"
+    # E(i) names the rule written for the upload and the one field that departs from it.
     misses = {
         r[0]: [
             name
@@ -237,14 +266,14 @@ def firewall(exam):
         if r[1] == "Allow"
     }
     near = [number for number, fields in misses.items() if len(fields) == 1]
-    assert near == ["2"] and misses["2"] == ["port"], "intended rule"
-    # The service row, not the blocked packets, says which flow rule 2 was meant for.
+    assert near == ["130"] and misses["130"] == ["port"], "intended rule"
+    row_of = {r[0]: n for n, r in enumerate(rules, 1)}
     named = dict(enumerate(services["rows"], services["first_row"]))
     intent = [n for n, row in named.items() if row[0].startswith("Survey upload")]
     assert intent == [7] and tuple(named[7][1:]) == upload[1:], "upload evidence"
-    assert cited(exam, "Ei", "S6") == [int(near[0]), int(rules[-1][0]), *intent], "upload evidence"
-    assert "rule 2" in model(exam, "Ei") and "port field" in model(exam, "Ei")
-    packets, times = {}, {}
+    assert cited(exam, "Ei", "S6") == [row_of["130"], *intent], "upload evidence"
+    assert "Rule 130 let it through" in model(exam, "Ei") and "port field" in model(exam, "Ei")
+    packets, times, verdicts = {}, {}, {}
     for n, time, message in events(exam, "S5", "15"):
         verdict, src, dst, proto, port = re.fullmatch(
             r"\[UFW (ALLOW|BLOCK)\] IN= OUT=wlan0 SRC=(\S+) DST=(\S+) PROTO=(\w+) PORT=(\d+)",
@@ -253,57 +282,63 @@ def firewall(exam):
         assert src == host
         packets[n] = src, dst, proto, port
         times[n] = datetime.strptime(time, "%H:%M:%S")
-        action = first_match(rules, packets[n])[1]
-        assert action == {"ALLOW": "Allow", "BLOCK": "Deny"}[verdict], "logged verdict"
+        verdicts[n] = {"ALLOW": "Allow", "BLOCK": "Deny"}[verdict]
+        assert first_match(rules, packets[n])[1] == verdicts[n], "logged verdict"
     attempts = [n for n, pkt in packets.items() if pkt == upload]
-    assert attempts == cited(exam, "Ei", "S5") == [2, 4, 5], "upload rows"
+    assert attempts == [2, 4, 5], "upload rows"
     assert [(times[n] - times[2]).total_seconds() for n in attempts] == [0, 60, 180]
-    query = int(re.search(r"S5 row (\d+)", blocks_text(part(exam, "Eiii")["prompt"]))[1])
-    assert [query] == cited(exam, "Eiii", "S5") == [6], "unrelated packet"
-    for label, packet in (("Ei", upload), ("Eiii", packets[query])):
+    # Exactly one permitted connection falls outside the three authorized services.
+    unlisted = [n for n, pkt in packets.items() if verdicts[n] == "Allow" and pkt not in required]
+    assert unlisted == cited(exam, "Ei", "S5") == [6], "unlisted allow"
+    fallback = packets[6]
+    assert fallback[:3] == upload[:3] and fallback[3] != upload[3], "unlisted allow"
+    assert (times[6] - times[5]).total_seconds() == 1 and first_match(rules, fallback)[0] == "130"
+    # E(iii) asks about the blocked request to the second time server.
+    prompt = blocks_text(part(exam, "Eiii")["prompt"])
+    query = int(re.search(r"S5 row (\d+)", prompt)[1])
+    settings = blocks_text(blocks(exam, "S5", "paragraph"))
+    assert "list two time servers, 10.54.0.1 and 10.54.0.2" in settings, "clock settings"
+    assert query == 9 and packets[query] == (host, "10.54.0.2", "UDP", "123"), (
+        "unlisted time request"
+    )
+    answered = [n for n, pkt in packets.items() if pkt == clock and verdicts[n] == "Allow"]
+    assert answered == [3, 10] and cited(exam, "Eiii", "S5") == [3, query, 10], "time evidence"
+    assert cited(exam, "Eiii", "S6") == [row_of["120"], row_of["190"], 6], "time evidence"
+    assert first_match(rules, packets[query]) == ("190", "Deny")
+    for label, packet, expect in (("Ei", fallback, "allow"), ("Eiii", packets[query], "deny")):
         src, dst, proto, port = packet
         hook = part(exam, label)["verification"]
-        assert hook["hook"] == "frq.firewall-verdict" and hook["expect"] == "deny"
+        assert hook["hook"] == "frq.firewall-verdict" and hook["expect"] == expect
         assert hook["packet"] == f"Outbound {proto} port {port} from {src} to {dst}", "hook packet"
 
-    number, old, new = re.search(
-        r"In rule (\d+), replace port (\d+) with (\d+)", model(exam, "Eii")
+    number, new, old = re.search(
+        r"Rule (\d+) keeps .*? Its port becomes (\d+) in place of (\d+)\.", model(exam, "Eii")
     ).groups()
     fixed = deepcopy(rules)
     edit = next(r for r in fixed if r[0] == number)
-    assert number == "2" and edit[5] == old == "4443" and new == upload[-1], "repair"
+    assert number == "130" and edit[5] == old == fallback[3] and new == upload[-1], "repair"
     edit[5] = new
-    stale = (*upload[:-1], old)
-    assert first_match(rules, stale) == ("2", "Allow")
-    assert first_match(fixed, stale) == ("4", "Deny")
+    assert first_match(fixed, fallback) == ("190", "Deny")
     # Try every distinct value and a representative outside each field's set.
-    axes = [set(values) | {"other"} for values in zip(*required, stale, *packets.values())]
+    axes = [set(values) | {"other"} for values in zip(*required, *packets.values())]
     for axis, column in zip(axes, (2, 3, 6, 5), strict=True):
         axis.update(r[column] for r in rules if r[column] != "ALL")
 
     def permitted(rows):
         return {p for p in product(*axes) if first_match(rows, p)[1] == "Allow"}
 
+    assert permitted(rules) == {dns, clock, fallback}, "authorized services"
     assert permitted(fixed) == set(required), "authorized services"
-    # Two printed examples put the same allow before the deny. Only one deletes rule 2.
     repair = part(exam, "Eii")
-    for example, earns in (
-        (repair["earn_examples"][1], True),
-        (repair["no_earn_examples"][0], False),
-    ):
-        proto, port, src, dst = re.search(
-            r"outbound (\w+) (\d+) from ([\d.]+) to ([\d.]+)\.", example
-        ).groups()
-        inserted = ["new", "Allow", src, dst, "Outbound", port, proto]
-        trial = [r for r in rules[:-1] if f"Delete rule {r[0]}" not in example]
-        trial += [inserted, rules[-1]]
-        expected = set(required) if earns else set(required) | {stale}
-        assert permitted(trial) == expected, "stale permission"
+    for example in repair["earn_examples"]:
+        assert permitted(edited(rules, inline_text(example))) == set(required), "stale permission"
+    for example in repair["no_earn_examples"]:
+        assert permitted(edited(rules, inline_text(example))) != set(required), "failed repair"
     before = [first_match(rules, pkt)[0] for pkt in packets.values()]
     after = [first_match(fixed, pkt)[0] for pkt in packets.values()]
-    assert "".join(before) == "143444143" and "".join(after) == "123224143"
-    assert packets[query] == (host, "203.0.113.150", "TCP", "21")
-    assert first_match(fixed, packets[query]) == ("4", "Deny")
+    assert before == "110 190 120 190 190 130 190 110 190 120".split()
+    assert after == "110 130 120 130 130 190 190 110 190 120".split()
+    assert first_match(fixed, packets[query]) == ("190", "Deny")
     print(f"E  First matches {before} → {after}. Only {required} pass. {old} closed.")
 
 
@@ -332,14 +367,25 @@ def test_exam_4_evidence(exam):
         (custody, "S3", "table", 13, "Sol Arlen", "Kenji Foss", "handover"),
         (custody, "Cii", "earn_examples", 1, "go-r", "o-r", "chmod examples"),
         (firewall, "S5", "log", 4, "BLOCK", "ALLOW", "logged verdict"),
-        (firewall, "S5", "log", 6, "PORT=21", "PORT=22", "hook packet"),
-        (firewall, "S6", "table", 2, "10.54.20.15", "ALL", "authorized services"),
-        (firewall, "S6", "table", 2, "203.0.113.146", "203.0.113.147", "intended rule"),
+        (firewall, "S5", "log", 6, "PORT=4443", "PORT=443", "logged verdict"),
+        (firewall, "S5", "log", 10, "ALLOW", "BLOCK", "logged verdict"),
+        (firewall, "S5", "paragraph", 1, "10.54.0.1 and 10.54.0.2", "10.54.0.1", "clock settings"),
+        (firewall, "S6", "table", 3, "10.54.20.15", "ALL", "authorized services"),
+        (firewall, "S6", "table", 3, "203.0.113.146", "203.0.113.147", "intended rule"),
         (firewall, "S6", "table", 7, "443", "4443", "upload service"),
         (firewall, "S6", "table", 7, "Survey upload", "Report upload", "upload evidence"),
-        (firewall, "Eii", "model_response", 1, "with 443", "with 4443", "repair"),
-        (firewall, "Eii", "earn_examples", 2, "Delete rule 2", "Keep rule 2", "stale permission"),
-        (firewall, "Eiii", "prompt", 1, "row 6", "row 8", "unrelated packet"),
+        (firewall, "Ei", "verification", 0, "4443", "443", "hook packet"),
+        (firewall, "Eii", "model_response", 1, "becomes 443", "becomes 4443", "repair"),
+        (
+            firewall,
+            "Eii",
+            "earn_examples",
+            2,
+            "Remove rule 130",
+            "Keep rule 130",
+            "stale permission",
+        ),
+        (firewall, "Eiii", "prompt", 1, "row 9", "row 7", "unlisted time request"),
     ],
 )
 def test_exam_4_rejects_mutations(exam, replay, source, kind, index, before, after, reason):
@@ -358,7 +404,11 @@ def test_exam_4_rejects_mutations(exam, replay, source, kind, index, before, aft
     else:
         if kind == "log":
             target = blocks(changed, source, kind)[0]["rows"][index - 1]
-        elif kind == "code":
+        elif kind == "verification":
+            hook = part(changed, source)[kind]
+            hook["packet"] = hook["packet"].replace(before, after)
+            target = {"text": ""}
+        elif kind in ("code", "paragraph"):
             target = blocks(changed, source, kind)[0]
         else:
             target = part(changed, source)[kind][index - 1]
@@ -379,9 +429,9 @@ def test_method_and_comparison_location_are_scored_separately(exam):
     assert "alone scores where the guesses were compared" in location["notes"]
 
 
-def test_upload_diagnosis_does_not_require_port_values(exam):
+def test_unlisted_allow_diagnosis_does_not_require_port_values(exam):
     diagnosis = part(exam, "Ei")
     rule = diagnosis["earn_rules"][0]["text"]
-    assert "rule 2" in rule and "port" in rule and "443" not in rule
-    assert "E(ii) alone scores the port values" in diagnosis["notes"]
-    assert "the response gives the two port numbers in the wrong roles" in diagnosis["notes"]
+    assert "rule 130" in rule and "port" in rule and not re.search(r"\b4?443\b", rule)
+    assert "The two port numbers are not required" in diagnosis["notes"]
+    assert "E(ii) alone scores the corrected value" in diagnosis["notes"]

@@ -211,8 +211,11 @@ sources:
     text: >-
       On Sep 15 the laptop used the camp mast radio. The upload client tried to
       send the previous day's survey at 08:02 and retried twice in the next three
-      minutes. A technician also checked the clock and looked up the address of
-      the upload server. The firewall excerpt includes unrelated traffic.
+      minutes. After the third failure it made one attempt with its fallback port
+      setting. HQ reported that no survey arrived that day. The laptop's clock
+      settings list two time servers, 10.54.0.1 and 10.54.0.2. A technician also
+      checked the clock and looked up the address of the upload server. The
+      firewall excerpt includes unrelated traffic.
   - type: log
     caption: >-
       OUT identifies the outgoing interface. SRC and DST give the source and
@@ -229,19 +232,21 @@ sources:
     - n: 5
       text: 'Sep 15 08:05:12 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.20.15 DST=203.0.113.146 PROTO=TCP PORT=443'
     - n: 6
-      text: 'Sep 15 08:11:40 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.20.15 DST=203.0.113.150 PROTO=TCP PORT=21'
+      text: 'Sep 15 08:05:13 cairn-kit kernel: [UFW ALLOW] IN= OUT=wlan0 SRC=10.54.20.15 DST=203.0.113.146 PROTO=TCP PORT=4443'
     - n: 7
-      text: 'Sep 15 08:20:05 cairn-kit kernel: [UFW ALLOW] IN= OUT=wlan0 SRC=10.54.20.15 DST=10.54.0.1 PROTO=UDP PORT=53'
+      text: 'Sep 15 08:11:40 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.20.15 DST=203.0.113.150 PROTO=TCP PORT=21'
     - n: 8
-      text: 'Sep 15 08:20:12 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.20.15 DST=10.54.0.2 PROTO=UDP PORT=123'
+      text: 'Sep 15 08:20:05 cairn-kit kernel: [UFW ALLOW] IN= OUT=wlan0 SRC=10.54.20.15 DST=10.54.0.1 PROTO=UDP PORT=53'
     - n: 9
+      text: 'Sep 15 08:20:12 cairn-kit kernel: [UFW BLOCK] IN= OUT=wlan0 SRC=10.54.20.15 DST=10.54.0.2 PROTO=UDP PORT=123'
+    - n: 10
       text: 'Sep 15 08:21:00 cairn-kit kernel: [UFW ALLOW] IN= OUT=wlan0 SRC=10.54.20.15 DST=10.54.0.1 PROTO=UDP PORT=123'
 - id: S6
   title: Outbound rules and required services for cairn-kit
   kind: table
   blocks:
   - type: table
-    caption: 'Outbound rule table loaded on cairn-kit on Sep 14. Rules are checked in order and the first matching rule applies.'
+    caption: 'Outbound rule table loaded on cairn-kit on Sep 14. Rules are checked in ascending rule number, and the first matching rule applies.'
     columns:
     - Rule
     - Action
@@ -251,28 +256,28 @@ sources:
     - Port
     - Protocol
     rows:
-    - - '1'
+    - - '110'
       - Allow
       - 10.54.20.15
       - 10.54.0.1
       - Outbound
       - '53'
       - UDP
-    - - '2'
-      - Allow
-      - 10.54.20.15
-      - 203.0.113.146
-      - Outbound
-      - '4443'
-      - TCP
-    - - '3'
+    - - '120'
       - Allow
       - 10.54.20.15
       - 10.54.0.1
       - Outbound
       - '123'
       - UDP
-    - - '4'
+    - - '130'
+      - Allow
+      - 10.54.20.15
+      - 203.0.113.146
+      - Outbound
+      - '4443'
+      - TCP
+    - - '190'
       - Deny
       - ALL
       - ALL
@@ -834,43 +839,37 @@ parts:
   verb: Identify
   prompt:
   - type: paragraph
-    text: 'Identify one blocked survey upload by its S5 row number. Identify the S6 rule intended to allow it and the field in that rule that keeps the upload from matching it.'
+    text: 'One connection in S5 passed the firewall although S6 does not authorize it. Identify that connection by its S5 row number. Identify the S6 rule that let it through and the field in which that rule departs from the required service it was written for.'
   points: 1
   skill: 2.C
   lo:
   - 4.3.D
   evidence_rows:
   - source: S5
-    row: 2
-  - source: S5
-    row: 4
-  - source: S5
-    row: 5
+    row: 6
   - source: S6
-    row: 2
-  - source: S6
-    row: 4
+    row: 3
   - source: S6
     row: 7
   model_response:
   - type: paragraph
-    text: 'S5 row 4 records a blocked upload to 203.0.113.146 on TCP 443. S6 rule 2 is the allow for that server, but its port field lists 4443, so the upload falls through to the final deny in rule 4.'
+    text: 'S5 row 6 is an allowed TCP connection to the HQ upload server 203.0.113.146 on port 4443. Rule 130 let it through. That rule names the upload server, but its port field holds 4443 while S6 row 7 requires the upload on 443, so the rule admits a service S6 does not list.'
   earn_rules:
-  - id: e-i-port
-    text: 'Cites at least one of S5 rows 2, 4 or 5 as a blocked upload, identifies rule 2 as the rule intended to allow it and names the port as the field that does not match the upload.'
+  - id: e-i-unlisted-allow
+    text: 'Cites S5 row 6 as the permitted connection that S6 does not authorize, names rule 130 (S6 row 3) as the rule that allowed it and names the port as the field that differs from the survey upload service in S6 row 7.'
     points: 1
   no_earn_rules:
-  - id: e-i-deny
-    text: 'Names the final deny as the rule intended for the upload, or names a field other than the port.'
-  - id: e-i-other
-    text: 'Omits a supporting S5 row or cites an unrelated packet as the upload.'
+  - id: e-i-wrong-row
+    text: 'Gives a blocked row, such as an upload attempt in S5 row 2, 4 or 5, or an authorized DNS or time request in S5 row 1, 3, 8 or 10, as the unauthorized connection.'
+  - id: e-i-wrong-rule
+    text: 'Names rule 190 or another rule as the one that let the connection through, or names a field other than the port, such as the destination.'
   earn_examples:
-  - 'S5 row 5 was blocked. S6 rule 2 was meant to allow it, but the port in that rule is wrong.'
-  - 'The upload in S5 row 2 uses TCP 443. Rule 2 matches its source, destination and protocol, but its port, 4443, does not.'
+  - 'Row 6 in S5. Rule 130 allowed it. Its port is not the one S6 gives for the survey upload.'
+  - 'S5 row 6 went to 203.0.113.146 on 4443 and matched rule 130. S6 row 7 lists that server only for 443, so the port field in rule 130 is the mismatch.'
   no_earn_examples:
-  - 'S5 row 4 was blocked by rule 4, so rule 4 is wrong.'
-  - 'S5 row 6 is the failed upload because the rule uses the wrong address.'
-  notes: 'Score the diagnosis independently of any repair. One correct upload row suffices. E(ii) alone scores the port values. Credit the row, rule and field even if the response gives the two port numbers in the wrong roles. The packet check confirms denial under the printed table.'
+  - 'S5 row 2 got through under rule 130 because its port is wrong.'
+  - 'S5 row 6 was allowed by rule 130, whose destination should not be the HQ server.'
+  notes: 'Score E(i) independently of E(ii) and E(iii). The two port numbers are not required. E(ii) alone scores the corrected value. Accept the rule by number or as S6 row 3. A response that also discusses the blocked uploads earns when it gives row 6 as the unauthorized connection. The packet check confirms that rule 130 allows this connection under the printed table.'
   fingerprint:
     task_shape: locate
     concept: incorrect-service-port
@@ -879,16 +878,16 @@ parts:
   verification:
     kind: computed
     hook: frq.firewall-verdict
-    criterion: e-i-port
+    criterion: e-i-unlisted-allow
     source: S6
-    packet: Outbound TCP port 443 from 10.54.20.15 to 203.0.113.146
-    expect: deny
+    packet: Outbound TCP port 4443 from 10.54.20.15 to 203.0.113.146
+    expect: allow
 - part: E
   sub: ii
   verb: Describe
   prompt:
   - type: paragraph
-    text: 'Describe a repair to S6 that permits the required survey upload, removes the incorrect permission and preserves the other required services. Keep all unlisted traffic blocked. Specify the action, source, destination, direction, port, protocol and position of the corrected rule, explicitly or by reference to unchanged fields.'
+    text: 'Describe a change to the S6 rule table after which the outbound traffic it allows is exactly the three services that S6 authorizes. For each rule you add or alter, give its rule number and every field, or state which printed fields it keeps.'
   points: 1
   skill: 2.D
   lo:
@@ -910,24 +909,24 @@ parts:
     row: 7
   model_response:
   - type: paragraph
-    text: 'In rule 2, replace port 4443 with 443. Keep all other fields and the rule order unchanged.'
+    text: 'Rule 130 keeps Allow, source 10.54.20.15, destination 203.0.113.146, Outbound and TCP, and stays between rules 120 and 190. Its port becomes 443 in place of 4443. Rules 110, 120 and 190 are unchanged.'
   earn_rules:
-  - id: e-ii-rule
-    text: 'Replaces rule 2 or removes its incorrect permission and puts an equivalent allow before the final deny. The upload must be limited to outbound TCP 443 from 10.54.20.15 to 203.0.113.146. Preserve both required UDP services and deny everything else, including TCP 4443.'
+  - id: e-ii-upload-rule
+    text: 'Leaves one upload allow for outbound TCP 443 from 10.54.20.15 to 203.0.113.146, numbered before rule 190, with no permission left for port 4443. Keeps rules 110 and 120 so both UDP services still pass, and keeps the final deny. Accept an in-place port correction to rule 130 or a replacement rule with the same limits.'
     points: 1
   no_earn_rules:
-  - id: e-ii-broad
-    text: 'Leaves the 4443 permission in place, broadens a field such as source to ALL or opens any unlisted service.'
-  - id: e-ii-position
-    text: 'Puts the upload allow after the final deny, loses another required service or leaves the rule or its placement unspecified.'
+  - id: e-ii-open
+    text: 'Leaves the port 4443 permission in rule 130, or widens the source, destination, port or protocol beyond S6 row 7, for example to ALL.'
+  - id: e-ii-order
+    text: 'Numbers the upload allow after rule 190, removes or alters rule 110 or 120, or omits the rule number or fields of the upload allow.'
   earn_examples:
-  - 'Change only the port in rule 2 to 443.'
-  - 'Delete rule 2 and insert an allow immediately before the final deny for outbound TCP 443 from 10.54.20.15 to 203.0.113.146. Keep the other rules.'
+  - 'Rule 130 should read: Allow, 10.54.20.15, 203.0.113.146, Outbound, 443, TCP. Rules 110, 120 and 190 stay as printed.'
+  - 'Remove rule 130. Add rule 140 that allows outbound TCP 443 from 10.54.20.15 to 203.0.113.146.'
   no_earn_examples:
-  - 'Insert an allow between rules 3 and 4 for outbound TCP 443 from 10.54.20.15 to 203.0.113.146. Leave the existing rules intact.'
-  - 'Replace rule 2 with an allow for outbound TCP 443 from ALL sources to 203.0.113.146.'
-  - 'Delete rule 2 and add the required upload allow after rule 4.'
-  notes: 'Judge the resulting policy independently of E(i). The closing paragraph of S6 limits all three services. A port-only edit by reference retains the source, destination, protocol, action, direction and position. Adding the correct allow alone leaves an unauthorized service open.'
+  - 'Add rule 140 that allows outbound TCP 443 from 10.54.20.15 to 203.0.113.146. Rule 130 stays.'
+  - 'Rewrite rule 130 to allow outbound TCP on ALL ports from 10.54.20.15 to 203.0.113.146.'
+  - 'Remove rule 130 and add rule 200 that allows outbound TCP 443 from 10.54.20.15 to 203.0.113.146.'
+  notes: 'Judge the resulting table independently of E(i). Rules run in ascending number, so any new rule numbered below 190 sits ahead of the final deny. The closing paragraph of S6 limits each service to its source, destination, protocol and port. An added 443 allow alongside the printed rule 130 still admits port 4443, which S6 does not authorize.'
   fingerprint:
     task_shape: construct
     concept: approved-destination-service
@@ -941,54 +940,54 @@ parts:
   verb: Explain
   prompt:
   - type: paragraph
-    text: 'Starting with the printed S6 table, suppose the upload rule is corrected in place to match the required service exactly. All other rules and their order stay the same. Explain what happens to the connection in S5 row 6. Identify the deciding rule and explain why it applies first.'
+    text: 'The firewall blocked the time request in S5 row 9. Predict whether cairn-kit''s clock can stay synchronized while the S6 rules remain as printed. Then explain whether the rules should be changed to let the traffic in row 9 through.'
   points: 1
   skill: 2.C
   lo:
   - 4.3.D
   evidence_rows:
   - source: S5
-    row: 6
-  - source: S6
-    row: 1
+    row: 3
+  - source: S5
+    row: 9
+  - source: S5
+    row: 10
   - source: S6
     row: 2
   - source: S6
-    row: 3
-  - source: S6
     row: 4
   - source: S6
-    row: 7
+    row: 6
   model_response:
   - type: paragraph
-    text: 'S5 row 6 is still blocked. TCP 21 to 203.0.113.150 matches neither UDP rule nor the corrected upload to 203.0.113.146 on TCP 443. Rule 4 is the first match and denies it.'
+    text: 'The clock can stay synchronized. Rule 120 allows UDP 123 to 10.54.0.1, and S5 rows 3 and 10 show those requests passing. S6 row 6 names 10.54.0.1 as the only time destination, so the request to 10.54.0.2 in row 9 is not an authorized service. Rule 190 is meant to block it, and no allow should be added.'
   earn_rules:
-  - id: e-iii-still-denied
-    text: 'Predicts denial and identifies rule 4 or the final deny as the first match because the connection in S5 row 6 falls outside every allow, including the corrected upload.'
+  - id: e-iii-intended-block
+    text: 'Predicts that synchronization continues through 10.54.0.1, supported by S5 row 3 or 10 or by rule 120. Explains that S6 does not authorize time requests to 10.54.0.2, so the block in row 9 is intended and the rules should not admit that traffic.'
     points: 1
   no_earn_rules:
-  - id: e-iii-allowed
-    text: 'Says the connection would be allowed, for example because the change opens the HQ servers or outbound TCP in general.'
-  - id: e-iii-no-reason
-    text: 'Says it would be denied without a reason based on the rules, or because rule 2 still uses port 4443.'
+  - id: e-iii-outage
+    text: 'Predicts that the clock will fail, or recommends an allow for UDP 123 to 10.54.0.2 or to every time server.'
+  - id: e-iii-unsupported
+    text: 'Reaches the right conclusions without support: cites no allowed request to 10.54.0.1 or rule 120 for the prediction, or omits that S6 lists only 10.54.0.1 as the time destination.'
   earn_examples:
-  - 'Blocked by rule 4. The other two services use UDP and the corrected TCP permission covers 443, so none allows port 21.'
-  - 'The final deny still blocks it. No allow, even after the edit, has 203.0.113.150 as its destination.'
+  - 'Yes. S5 row 10 shows UDP 123 to 10.54.0.1 allowed less than a minute later. S6 row 6 lists only 10.54.0.1 for time, so 10.54.0.2 should stay blocked.'
+  - 'Time still works through rule 120 to 10.54.0.1. The second server is not one of the three authorized services, so the table should not change. The clock settings could drop 10.54.0.2.'
   no_earn_examples:
-  - 'Allowed because the repair enables outbound TCP.'
-  - 'Denied by rule 4 because the upload rule still uses port 4443.'
-  notes: 'Ignore the student''s E(i) and E(ii). Use the stated in-place correction. The packet check confirms the original denial. S6 authorizes only the listed services, and the correction still excludes this packet.'
+  - 'The clock will drift because row 9 was blocked. Add an allow for UDP 123 to 10.54.0.2.'
+  - 'The clock is fine and the block can stay, because a firewall is supposed to block traffic.'
+  notes: 'Score E(iii) independently of E(i) and E(ii). A correct upload repair leaves rules 120 and 190 unchanged. Naming rule 190 as the deciding rule is not required. Removing 10.54.0.2 from the clock settings is a sound extra step, not a requirement. A recommendation to admit 10.54.0.2 earns nothing even with a correct prediction. The packet check confirms the printed denial of row 9.'
   fingerprint:
     task_shape: predict
-    concept: unrelated-service-rejection
+    concept: unlisted-time-server-rejection
     evidence_kind: table-row
     direction: consequence
   verification:
     kind: computed
     hook: frq.firewall-verdict
-    criterion: e-iii-still-denied
+    criterion: e-iii-intended-block
     source: S6
-    packet: Outbound TCP port 21 from 10.54.20.15 to 203.0.113.150
+    packet: Outbound UDP port 123 from 10.54.20.15 to 10.54.0.2
     expect: deny
 assessed_lo:
 - 3.5.E
