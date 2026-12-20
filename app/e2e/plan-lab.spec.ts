@@ -6,7 +6,8 @@ import { expect, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { distDir } from './support/paths.ts';
 import {
-  assistiveClick, characterMiddle, doubleClickReleasedAt, drag, onePixelDrag, outside, selectedText, selectionReaches, shiftClick,
+  assistiveClick, characterMiddle, countedClick, doubleClickReleasedAt, drag, onePixelDrag, outside, selectedText, selectionReaches,
+  shiftClick,
 } from './support/choice-gestures.ts';
 import { t, text } from '../src/text/catalogue.ts';
 
@@ -289,6 +290,57 @@ test.describe('a gesture that selects text in a choice changes nothing (#447, AD
     await assistiveClick(choice(page, 'B'));
     await expectState(page, 'B');
     await expectAfterReload(page, 'B');
+  });
+
+  for (const [name, key, start] of [['Enter', 'Enter', 'C'], ['Space', 'Space', null]] as const) {
+    test(`${name} on the choice while a press that selects its text is held keeps that answer, after a reload too (R24)`, async ({ page, appUrl }) => {
+      // From C chosen, or (Space) from no answer at all.
+      if (start) await chosenC(page, appUrl);
+      else await openLab(page, appUrl, 'form=fx-branch');
+      await expectState(page, start);
+      // A press on B's letter held after a 1 px move across its middle, which selects it.
+      const middle = await characterMiddle(words(page, 'B'), 0);
+      await page.mouse.move(Math.floor(middle.x), middle.y);
+      await page.mouse.down();
+      await page.mouse.move(Math.floor(middle.x) + 1, middle.y);
+      expect(await selectedText(page), 'the held press selects B\'s letter').toBe('B');
+      await expect(choice(page, 'B'), 'the press focused B').toBeFocused();
+      await page.keyboard.press(key);
+      await expectState(page, 'B');
+      // The release ends a press begun before that answer: it puts nothing back.
+      await page.mouse.up();
+      await expectState(page, 'B');
+      await expectAfterReload(page, 'B');
+    });
+  }
+
+  test('assistive technology choosing between the clicks of a double click keeps its answer, after a reload too (R25)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const { text } = await points(page);
+    await page.mouse.click(text.x, text.y);
+    await expectState(page, 'B');
+    await assistiveClick(choice(page, 'A'));
+    await expectState(page, 'A');
+    await countedClick(page, 2);
+    await expectState(page, 'A');
+    expect(await selectionReaches(choice(page, 'B')), 'the double click selected B\'s letter').toBe(true);
+    await expectAfterReload(page, 'A');
+  });
+
+  test('assistive technology choosing during the second press keeps its answer through a third click, after a reload too (R25)', async ({ page, appUrl }) => {
+    await chosenC(page, appUrl);
+    const { text } = await points(page);
+    await page.mouse.click(text.x, text.y);
+    await expectState(page, 'B');
+    await page.mouse.down({ clickCount: 2 });
+    await assistiveClick(choice(page, 'A'));
+    await expectState(page, 'A');
+    await page.mouse.up({ clickCount: 2 });
+    await expectState(page, 'A');
+    await countedClick(page, 3);
+    await expectState(page, 'A');
+    expect(await selectionReaches(choice(page, 'B')), 'the triple click selected B\'s text').toBe(true);
+    await expectAfterReload(page, 'A');
   });
 });
 

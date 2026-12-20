@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { expect, recordCspViolations, test } from './fixtures.ts';
 import { repoRoot } from './support/paths.ts';
 import {
-  assistiveClick, characterMiddle, doubleClickReleasedAt, drag, onePixelDrag, outside, selectedText, selectionReaches, shiftClick,
+  assistiveClick, characterMiddle, countedClick, doubleClickReleasedAt, drag, onePixelDrag, outside, selectedText, selectionReaches,
+  shiftClick,
 } from './support/choice-gestures.ts';
 import { paragraphs, planVersioned, visitVersionedRuns } from '../src/render/versioned-plan.ts';
 import type { VersionedBlock } from '../src/content/versioned.ts';
@@ -637,6 +638,57 @@ test.describe('formulas in schema-v2 content', () => {
       await assistiveClick(label(page, 'B'));
       await expectState(page, 'B');
       await expectAfterReopening(page, 'B');
+    });
+
+    test('the click a label hands its radio is part of the same activation, so a double click still puts back the answer', async ({ page, appUrl, browserName }) => {
+      await chosenC(page, appUrl);
+      // Every click that reaches a radio, with its count.
+      await page.evaluate(() => {
+        const counts: number[] = [];
+        (window as unknown as { radioClicks: number[] }).radioClicks = counts;
+        document.addEventListener('click', event => { if ((event.target as Element).matches('input[type="radio"]')) counts.push(event.detail); }, true);
+      });
+      const radioClicks = () => page.evaluate(() => (window as unknown as { radioClicks: number[] }).radioClicks);
+      const { letter } = await points(page);
+      await page.mouse.click(letter.x, letter.y);
+      await expectState(page, 'B');
+      // WebKit hands the label's click to the radio as a click with no count, which alone would count as a change the
+      // gesture did not make. Chromium hands it on with the click's own count.
+      expect(await radioClicks(), 'the label handed its click to the radio').toEqual([browserName === 'webkit' ? 0 : 1]);
+      await countedClick(page, 2);
+      await expectState(page, 'C');
+      expect(await selectionReaches(label(page, 'B')), 'the double click selected the letter').toBe(true);
+      expect(await radioClicks(), 'the refused second click is not handed on').toHaveLength(1);
+      await expectAfterReopening(page, 'C');
+    });
+
+    test('assistive technology choosing between the clicks of a double click keeps its answer, after reopening too (R25)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { letter } = await points(page);
+      await page.mouse.click(letter.x, letter.y);
+      await expectState(page, 'B');
+      await assistiveClick(label(page, 'A'));
+      await expectState(page, 'A');
+      await countedClick(page, 2);
+      await expectState(page, 'A');
+      expect(await selectionReaches(label(page, 'B')), 'the double click selected B\'s letter').toBe(true);
+      await expectAfterReopening(page, 'A');
+    });
+
+    test('assistive technology choosing during the second press keeps its answer through a third click, after reopening too (R25)', async ({ page, appUrl }) => {
+      await chosenC(page, appUrl);
+      const { letter } = await points(page);
+      await page.mouse.click(letter.x, letter.y);
+      await expectState(page, 'B');
+      await page.mouse.down({ clickCount: 2 });
+      await assistiveClick(label(page, 'A'));
+      await expectState(page, 'A');
+      await page.mouse.up({ clickCount: 2 });
+      await expectState(page, 'A');
+      await countedClick(page, 3);
+      await expectState(page, 'A');
+      expect(await selectionReaches(label(page, 'B')), 'the triple click selected B\'s text').toBe(true);
+      await expectAfterReopening(page, 'A');
     });
   });
 

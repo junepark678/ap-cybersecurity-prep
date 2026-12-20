@@ -29,6 +29,7 @@ beforeEach(() => {
     const element = group.appendChild(document.createElement('div'));
     element.append(`Option ${letter} has words`);
     gestures.bind<string | null>(element, {
+      question: 'q1',
       state: () => answer,
       restore: before => { log.push(`restore ${before}`); answer = before; },
     });
@@ -82,7 +83,7 @@ describe('the choice gesture rule (ADR 0005 section 5)', () => {
     const event = tap('B', 1, () => select(textOf('B'), 3, textOf('B'), 4));
     expect(answer).toBe('C');
     expect(event.defaultPrevented, 'a native label inside would not activate').toBe(true);
-    expect(log, 'nothing was chosen, so putting back changes nothing').toEqual(['restore C']);
+    expect(log, 'a gesture whose first press selects has chosen nothing, so nothing is put back').toEqual([]);
   });
 
   it('chooses nothing when a Shift-click extends a selection into the choice (R20)', () => {
@@ -139,7 +140,7 @@ describe('the choice gesture rule (ADR 0005 section 5)', () => {
     release(host);
     click(host, 1);
     expect(answer).toBe('C');
-    expect(log).toEqual(['restore C']);
+    expect(log).toEqual([]);
   });
 
   it('treats a double click that selects nothing as two clicks', () => {
@@ -162,7 +163,7 @@ describe('the choice gesture rule (ADR 0005 section 5)', () => {
     // A second press counted with the first but landing on C, which selects there, is C's own gesture.
     tap('C', 2, () => select(textOf('C'), 7, textOf('C'), 10));
     expect(answer, 'B stays chosen').toBe('B');
-    expect(log).toEqual(['choose B', 'restore B']);
+    expect(log, 'C\'s gesture chose nothing before it selected').toEqual(['choose B']);
   });
 
   it('ignores a press that began outside every choice, even one dragged into a choice', () => {
@@ -200,7 +201,144 @@ describe('the choice gesture rule (ADR 0005 section 5)', () => {
     const overtaken = click(choices.B, 1);
     expect(answer).toBe('A');
     expect(overtaken.defaultPrevented).toBe(true);
-    expect(log).toEqual(['restore C', 'choose B', 'choose D', 'choose A']);
+    expect(log).toEqual(['choose B', 'choose D', 'choose A']);
+  });
+
+  describe('a change the gesture did not make (R24, R25)', () => {
+    /** A key on a choice chooses it: the choice group notes the change first. */
+    const key = (letter: string) => {
+      gestures.noteChange();
+      log.push(`key ${letter}`);
+      answer = answer === letter ? null : letter;
+    };
+
+    it('keeps a key\'s answer made while a selecting press is held (R24)', () => {
+      press(choices.B);
+      select(textOf('B'), 0, textOf('B'), 6);
+      key('B');
+      release(choices.B);
+      const event = click(choices.B, 1);
+      expect(answer).toBe('B');
+      expect(event.defaultPrevented).toBe(true);
+      // From no answer: Space mid-drag chooses B, and the release takes nothing back.
+      answer = null;
+      press(choices.D);
+      select(textOf('D'), 0, textOf('D'), 6);
+      key('D');
+      release(group);
+      click(group, 1);
+      expect(answer).toBe('D');
+      expect(log).toEqual(['key B', 'key D']);
+    });
+
+    it('keeps a key\'s answer made between the clicks of a double click', () => {
+      tap('B', 1);
+      key('A');
+      tap('B', 2, () => select(textOf('B'), 7, textOf('B'), 10));
+      expect(answer).toBe('A');
+      tap('B', 3, () => select(textOf('B'), 0, textOf('B'), textOf('B').length));
+      expect(answer).toBe('A');
+      expect(log).toEqual(['choose B', 'key A']);
+    });
+
+    it('keeps an activation with no count made between the presses of a gesture (R25)', () => {
+      tap('B', 1);
+      click(choices.A, 0);
+      expect(answer).toBe('A');
+      tap('B', 2, () => select(textOf('B'), 7, textOf('B'), 10));
+      expect(answer).toBe('A');
+      expect(log).toEqual(['choose B', 'choose A']);
+    });
+
+    it('keeps one made during the second press, and the third click chooses nothing either (R25)', () => {
+      tap('B', 1);
+      press(choices.B);
+      select(textOf('B'), 7, textOf('B'), 10);
+      click(choices.A, 0);
+      release(choices.B);
+      const second = click(choices.B, 2);
+      tap('B', 3, () => select(textOf('B'), 0, textOf('B'), textOf('B').length));
+      expect(answer).toBe('A');
+      expect(second.defaultPrevented).toBe(true);
+      expect(log).toEqual(['choose B', 'choose A']);
+    });
+
+    it('still lets a later counted click that selects nothing choose, as a click', () => {
+      tap('B', 1);
+      click(choices.A, 0);
+      tap('B', 2);
+      expect(answer).toBe('B');
+      expect(log).toEqual(['choose B', 'choose A', 'choose B']);
+    });
+  });
+
+  describe('the click a label hands to its own control (WebKit, `detail` 0)', () => {
+    let control: HTMLElement;
+    let label: HTMLElement;
+    beforeEach(() => {
+      // A label around a radio, as in the formula lab: checking the radio answers E, and checking it again keeps E.
+      label = group.appendChild(document.createElement('div'));
+      control = label.appendChild(document.createElement('span'));
+      label.append('Option E has words');
+      gestures.bind<string | null>(label, { question: 'q1', state: () => answer, restore: before => { log.push(`restore ${before}`); answer = before; } });
+      control.addEventListener('click', event => {
+        if (!gestures.chooses(event)) return;
+        log.push('check E');
+        answer = 'E';
+      });
+    });
+    const words = () => label.lastChild as Text;
+    /** A pointer click on the label's words, and the click WebKit then sends the radio, in the same task. */
+    function forwarded(detail: number, during?: () => void) {
+      press(label);
+      during?.();
+      release(label);
+      const event = click(words(), detail);
+      if (!event.defaultPrevented) click(control, 0);
+    }
+
+    it('is the same activation, so a double click that selects still puts back the answer', () => {
+      forwarded(1);
+      expect(answer).toBe('E');
+      forwarded(2, () => select(words(), 7, words(), 10));
+      expect(answer).toBe('C');
+      expect(log, 'the refused second click hands nothing on').toEqual(['check E', 'restore C']);
+    });
+
+    it('is a change of its own when it comes in a later task or on another choice', async () => {
+      forwarded(1);
+      await new Promise(resolve => { setTimeout(resolve); });
+      click(control, 0);
+      forwarded(2, () => select(words(), 7, words(), 10));
+      expect(answer, 'nothing put back over an activation of its own').toBe('E');
+      // In the same task as a click that went through, but on another choice: assistive technology choosing A is its
+      // own change too.
+      answer = 'C';
+      log = [];
+      document.getSelection()!.removeAllRanges();
+      press(label);
+      release(label);
+      click(words(), 1);
+      click(choices.A, 0);
+      forwarded(2, () => select(words(), 7, words(), 10));
+      expect(answer).toBe('A');
+      expect(log).toEqual(['choose A']);
+    });
+  });
+
+  it('forgets the press and gesture of a question that has gone, and only that question\'s (R26)', () => {
+    tap('B', 1);
+    expect(gestures.pending(), 'the gesture waits for a second click').toBe(true);
+    gestures.forget('q2');
+    expect(gestures.pending()).toBe(true);
+    gestures.forget('q1');
+    expect(gestures.pending()).toBe(false);
+    // The second press then starts a gesture of its own, which has chosen nothing to put back.
+    tap('B', 2, () => select(textOf('B'), 7, textOf('B'), 10));
+    expect(answer).toBe('B');
+    press(choices.D);
+    gestures.forget('q1');
+    expect(gestures.pending(), 'a held press is dropped too').toBe(false);
   });
 
   it('chooses on a counted click that no press began, such as a script\'s', () => {

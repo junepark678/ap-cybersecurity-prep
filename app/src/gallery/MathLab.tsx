@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'preact/hooks';
 import {
   annotationsFor, captureSelection, choiceGestures, defaultStyle, firstOverlap, removeAnnotation, saveAnnotation,
   type AnnotationStore,
@@ -71,6 +71,8 @@ function Question({ step, attempt, layout, split, respond }: {
 }) {
   const layer = (scope: string) => ({ ...annotationsFor(attempt.store, scope), reopen: false });
   const response = attempt.responses[step.item.id] ?? '';
+  // The same labels draw the next question, so an unfinished gesture is dropped when the question changes (#447).
+  useLayoutEffect(() => () => choiceGestures.forget(step.item.id), [step.item.id]);
   const prompt = <div class="MathLab__prompt">
     <section class="MathLab__directions" aria-label={text.directions}>
       <VersionedBlocks blocks={paragraphs(step.directions)} scope={scopeKey.directions(step.module)} variant="directions"
@@ -85,7 +87,7 @@ function Question({ step, attempt, layout, split, respond }: {
         const letter = LETTERS[index];
         return <label class="MathLab__option" key={letter} data-letter={letter}
           ref={(element: HTMLLabelElement | null) => choiceGestures.bind<string>(element, {
-            state: () => response, restore: before => { if (before !== response) respond(before); },
+            question: step.item.id, state: () => response, restore: before => { if (before !== response) respond(before); },
           })}>
           <input type="radio" name={step.item.id} value={letter} checked={response === letter} onChange={() => respond(letter)} />
           <span class="MathLab__letter" aria-hidden="true">{letter}</span>

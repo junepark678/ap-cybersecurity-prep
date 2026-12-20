@@ -10,7 +10,7 @@ import {
   type FrameView
 } from '../screens/frame';
 import { NavigatorPopover, ReviewCard, visibleGrid, type GridCell, type VisibleEntry } from '../screens/navigator';
-import { ChoiceGroup, NumericResponse, PaperResponse, TypedPending, type Question } from '../screens/question';
+import { ChoiceGroup, NumericResponse, PaperResponse, TypedPending, useChoiceGestureCleanup, type Question } from '../screens/question';
 import { planBreakdown, Summary } from '../screens/results';
 import type { SubjectPart } from '../content/subject';
 import { t, text } from '../text/catalogue';
@@ -68,6 +68,7 @@ function Response({ form, item, number, work, update, readOnly }: {
 }) {
   const elements = useRef<(HTMLDivElement | null)[]>([]);
   const [focused, setFocused] = useState<number | null>(null);
+  useChoiceGestureCleanup(form.id, number);
   if (item.kind === 'choice') {
     const letters = form.subject.letters as OptionId[];
     const selected = (work.choices[item.id] ?? null) as OptionId | null;

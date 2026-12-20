@@ -1,4 +1,4 @@
-import { useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { annotationScope, annotationsFor, choiceGestures, type AnnotationStore } from '../../annotations';
 import { Icon } from '../../components';
 import type { OptionId } from '../../engine';
@@ -40,6 +40,19 @@ export interface ChoiceGroupProps extends ChoicesProps {
   choiceRef?: (index: number, element: HTMLDivElement | null) => void;
 }
 
+/** The key a group's choices bind under for the gesture rule: their question in its exam. */
+const gestureQuestion = (exam: string, number: number) => `${exam}/${scopeId(number, 'choices')}`;
+
+/**
+ * Drop an unfinished gesture on a group's choices when the group goes away or shows another question (#447), so the
+ * shared rule keeps no element of a question that is gone and carries no gesture onto the next. `ChoiceGroup` stays
+ * free of hooks; whatever draws it calls this with the same exam and question number.
+ */
+export function useChoiceGestureCleanup(exam: string, number: number) {
+  const question = gestureQuestion(exam, number);
+  useLayoutEffect(() => () => choiceGestures.forget(question), [question]);
+}
+
 /** The custom property the choice grid reads for its row count: one row per option letter (#341). */
 const CHOICE_ROWS = '--choice-rows';
 
@@ -56,7 +69,10 @@ function ChoiceControl({ option, struck, onEliminate }: { option: OptionId; stru
   return <button type="button" data-control={option}
     class={struck ? 'TextButton TextButton--underlined ChoiceControl ChoiceControl--undo' : 'IconButton IconButton--plain IconButton--choice ChoiceControl'}
     aria-label={struck ? t('undoElimination', { letter: option }) : t('eliminateChoice', { letter: option })}
-    onClick={() => onEliminate(option, !struck)}>
+    onClick={() => {
+      choiceGestures.noteChange();
+      onEliminate(option, !struck);
+    }}>
     {struck ? <span class="TextButton__label">{text.undo}</span> : <Icon icon="strike" class="IconButton__icon" />}
   </button>;
 }
@@ -82,7 +98,9 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
     } else if (isChooseKey(event) && !event.shiftKey) {
       // Space would scroll the band and Enter could repeat: both only choose, once per press.
       event.preventDefault();
-      if (!event.repeat && !readOnly) onChoose(option);
+      if (event.repeat || readOnly) return;
+      choiceGestures.noteChange();
+      onChoose(option);
     }
   };
   /**
@@ -113,7 +131,9 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
       return <div key={option} class={`ChoiceRow${struck ? ' ChoiceRow--eliminated' : ''}`} data-row={option}>
         <div ref={(element: HTMLDivElement | null) => {
           choiceRef?.(index, element);
-          choiceGestures.bind<ChoiceBefore>(element, { state: () => ({ selected, struck }), restore: before => restore(option, before) });
+          choiceGestures.bind<ChoiceBefore>(element, {
+            question: gestureQuestion(exam, question.number), state: () => ({ selected, struck }), restore: before => restore(option, before),
+          });
         }}
           class={`Choice${checked ? ' Choice--selected' : ''}${struck ? ' Choice--eliminated' : ''}`} role="radio" aria-checked={checked}
           aria-labelledby={`${scope}--letter ${scope}--text`} aria-describedby={struck ? `${scope}--state` : undefined}
@@ -156,6 +176,7 @@ export function ChoiceGroup({ question, annotations = {}, editing, exam, selecte
 export function Choices(props: ChoicesProps) {
   const elements = useRef<(HTMLDivElement | null)[]>([]);
   const [focused, setFocused] = useState<number | null>(null);
+  useChoiceGestureCleanup(props.exam, props.question.number);
   const selectedIndex = props.selected ? (props.letters ?? OPTION_IDS).indexOf(props.selected) : -1;
   return <ChoiceGroup {...props}
     stop={focused ?? (selectedIndex >= 0 ? selectedIndex : 0)}

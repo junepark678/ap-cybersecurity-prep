@@ -66,5 +66,11 @@ export async function drag(page: Page, from: Point, to: Point) {
   await page.mouse.up();
 }
 
+/** The `count`th press and release of a double or triple click where the mouse is: it selects a word or a line. */
+export async function countedClick(page: Page, count: number) {
+  await page.mouse.down({ clickCount: count });
+  await page.mouse.up({ clickCount: count });
+}
+
 /** R22: the activation assistive technology sends, a click that counts no press and has no pointer position. */
 export const assistiveClick = (target: Locator) => target.dispatchEvent('click', { detail: 0 });

@@ -3,7 +3,7 @@ import { expect, test } from './fixtures.ts';
 import { checkRequirement, expectBox, expectNoHorizontalOverflow, expectStyle, measure, type Box } from './harness.ts';
 import { questionPackage, resumeFromHome, seedSitting, sittingRecord, storedRecord, type SittingOptions } from './support/sitting.ts';
 import {
-  assistiveClick, characterMiddle, doubleClickReleasedAt, drag, onePixelDrag, outside, selectedText, selectionReaches, shiftClick,
+  assistiveClick, characterMiddle, countedClick, doubleClickReleasedAt, drag, onePixelDrag, outside, selectedText, selectionReaches, shiftClick,
 } from './support/choice-gestures.ts';
 import { REQUIRED_VIEWPORTS } from './viewports.ts';
 import { TOKENS } from '../src/styles/tokens.ts';
@@ -446,6 +446,56 @@ test.describe('option eliminator at the 1909×951 shell reference viewport', () 
       await page.mouse.up();
       await expectState(page, v, 'A', ['B']);
       await expectAfterReload(page, v, 'A', ['B']);
+    });
+
+    for (const [name, key, start] of [['Enter', 'Enter', 'struck'], ['Space', 'Space', 'blank']] as const) {
+      test(`${name} on the choice while a press that selects its text is held keeps that answer, after a reload too (R24)`, async ({ page, appUrl }) => {
+        // From C chosen and B struck, or (Space) from no answer at all.
+        const v = start === 'struck' ? await struckB(page, appUrl) : await openQuestion(page, appUrl);
+        const [from, to] = await Promise.all([1, 4].map(index => characterMiddle(v.run('B'), index)));
+        await page.mouse.move(Math.round(from.x), from.y);
+        await page.mouse.down();
+        await page.mouse.move(Math.round(to.x), to.y, { steps: 4 });
+        expect(await selectionReaches(v.choice('B')), 'the held press selects text in B').toBe(true);
+        await expect(v.choice('B'), 'the press focused B').toBeFocused();
+        // The key restores and selects B (DEC-35), and the answer is saved before the press is released.
+        await page.keyboard.press(key);
+        await expectState(page, v, 'B', []);
+        // The release ends a press begun before that answer: it puts nothing back.
+        await page.mouse.up();
+        await expectState(page, v, 'B', []);
+        await expectAfterReload(page, v, 'B', []);
+      });
+    }
+
+    test('assistive technology choosing between the clicks of a double click keeps its answer, after a reload too (R25)', async ({ page, appUrl }) => {
+      const v = await struckB(page, appUrl);
+      const { text } = await points(page, v);
+      await page.mouse.click(text.x, text.y);
+      await expectState(page, v, 'B', []);
+      await assistiveClick(v.choice('A'));
+      await expectState(page, v, 'A', []);
+      // The second press selects a word in B. Putting back C and B's strike would undo the activation.
+      await countedClick(page, 2);
+      await expectState(page, v, 'A', []);
+      expect(await selectionReaches(v.choice('B')), 'the double click selected a word in B').toBe(true);
+      await expectAfterReload(page, v, 'A', []);
+    });
+
+    test('assistive technology choosing during the second press keeps its answer through a third click, after a reload too (R25)', async ({ page, appUrl }) => {
+      const v = await struckB(page, appUrl);
+      const { text } = await points(page, v);
+      await page.mouse.click(text.x, text.y);
+      await expectState(page, v, 'B', []);
+      await page.mouse.down({ clickCount: 2 });
+      await assistiveClick(v.choice('A'));
+      await expectState(page, v, 'A', []);
+      await page.mouse.up({ clickCount: 2 });
+      await expectState(page, v, 'A', []);
+      await countedClick(page, 3);
+      await expectState(page, v, 'A', []);
+      expect(await selectionReaches(v.choice('B')), 'the triple click selected B\'s line').toBe(true);
+      await expectAfterReload(page, v, 'A', []);
     });
   });
 
