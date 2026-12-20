@@ -75,6 +75,8 @@ for (const rw of [14, 15]) {
       // #372 will recognize the unlisted equivalent form through the shared grader.
       await respond(page, 'm1', 12, math === 12 ? ' 1/2 ' : '2/4');
       await finish(page);
+      // The routing and loading pages carry the section's heading too (#435): the intro's Start marks the module loaded.
+      await expect(button(page, 'Start')).toBeVisible();
       await expect(heading(page, 'Section 4')).toBeFocused();
 
       const maths = math === 12 ? 'upper' : 'lower';
@@ -123,6 +125,7 @@ test.describe('SAT module transition at 200% effective zoom', () => {
     await page.reload();
     requests.length = 0;
     await resume(page);
+    await expect(button(page, 'Start')).toBeVisible();
     await expect(heading(page, 'Section 2')).toBeFocused();
     expect(requests).toEqual(['plan.js', 'questions/r2-upper.js']);
     await page.keyboard.press('Tab');

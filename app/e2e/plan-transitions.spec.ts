@@ -293,6 +293,8 @@ test.describe('plan at 200% effective zoom in a narrow window', () => {
     requests.length = 0;
     await shot('keyboard-at-200-percent', 'viewport');
     await endSection(page);
+    // The routing and loading pages carry the section's heading too: the intro's Start marks the module loaded.
+    await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Section 2', exact: true })).toBeFocused();
     expect(requests).toEqual([
       'fx-branch/route-keys/r1.js', 'fx-branch/questions/r2-upper.js'

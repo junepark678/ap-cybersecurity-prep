@@ -108,6 +108,9 @@ export async function leavePlan(page: Page, { stay = false } = {}) {
 export async function backHome(page: Page) {
   await page.getByRole('button', { name: 'Back to Home', exact: true }).press('Enter');
   await expect(page.locator('.Home')).toBeVisible();
+  // Home moves focus to the control that opened what closed (the attempt's Resume, B3.1) once it is drawn. Wait for it
+  // to land, as a student sees it, before acting on Home: a key pressed earlier would follow focus to that control.
+  await expect(page.locator('.Home :focus')).toHaveCount(1);
 }
 
 /** A saved attempt's Resume control on its form's card, numbered in the order the attempts were made. */
