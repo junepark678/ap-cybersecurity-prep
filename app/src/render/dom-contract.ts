@@ -4,6 +4,10 @@
 //   [data-apcy-scope="<id>"]   one scope: a stem, an option, a stimulus, a source, a prompt, directions or an explanation
 //   [data-apcy-block="<path>"] one block of the scope ("0", "1", "2.0" for the first block of a message or excerpt body)
 //   [data-apcy-o="<start>"]    one run: an element whose only child is one text node, starting at that offset
+//   [data-apcy-o][data-apcy-atom="<source>"]
+//                              one atomic run (#342): a formula, whose model text is its source string and whose
+//                              drawing is MathML. A selection that starts or ends inside it takes the whole formula,
+//                              and no anchor may cut it; its `data-apcy-say` is the text quotations read aloud.
 //
 // A scope's text is its runs' text joined in document order, and an offset is a position in it (plan.ts). Everything
 // that is not a run (row numbers, the colon after a message header name, figure images) is drawn by CSS or is not
@@ -14,6 +18,10 @@ export const SCOPE_ATTRIBUTE = 'data-apcy-scope';
 export const ANNOTATIONS_ATTRIBUTE = 'data-apcy-annotations';
 export const BLOCK_ATTRIBUTE = 'data-apcy-block';
 export const OFFSET_ATTRIBUTE = 'data-apcy-o';
+/** On an atomic run: its model text, the formula's source exactly as the package holds it. */
+export const ATOM_ATTRIBUTE = 'data-apcy-atom';
+/** On an atomic run: what a quotation of it reads, in place of its source. */
+export const SAY_ATTRIBUTE = 'data-apcy-say';
 /** First run of a paragraph, cell, log row, list item or other structural unit. Adds no selectable text. */
 export const BREAK_ATTRIBUTE = 'data-apcy-break';
 /** On a saved highlight's keyboard stop: the order Enter or Space reopens (DEC-50). */
@@ -23,18 +31,23 @@ export const CONTROLS_ATTRIBUTE = 'data-apcy-controls';
 /** On every painted piece: the orders of the records covering it, earliest first, separated by spaces. */
 export const MARK_ATTRIBUTE = 'data-apcy-mark';
 
-export interface DomRun { element: Element; text: Text; start: number; end: number }
-export interface TextPoint { node: Text; offset: number }
+/** `text` is the run's text node, or null for an atomic run, whose `data` comes from its attribute. */
+export interface DomRun { element: Element; text: Text | null; data: string; spoken?: string; start: number; end: number }
+/** A DOM boundary point: inside a run's text, or just before or after an atomic run's element. */
+export interface TextPoint { node: Node; offset: number }
 export interface OffsetRange { start: number; end: number }
 
-/** A single-line quotation. Only structural breaks add spaces, never inline formatting or highlight boundaries. */
-export function passageText(runs: readonly { start: number; text: string; breakBefore: boolean }[], { start, end }: OffsetRange): string {
+/**
+ * A single-line quotation. Only structural breaks add spaces, never inline formatting or highlight boundaries. A run
+ * with `spoken` text (a formula) is quoted whole by those words.
+ */
+export function passageText(runs: readonly { start: number; text: string; breakBefore: boolean; spoken?: string }[], { start, end }: OffsetRange): string {
   let quote = '';
   for (const run of runs) {
     if (run.start >= end) break;
     if (run.start + run.text.length <= start) continue;
     if (run.breakBefore) quote += ' ';
-    quote += run.text.slice(Math.max(0, start - run.start), end - run.start);
+    quote += run.spoken ?? run.text.slice(Math.max(0, start - run.start), end - run.start);
   }
   return quote.replace(/\s+/g, ' ').trim();
 }
@@ -67,21 +80,41 @@ export function scopeOf(node: Node | null): Element | null {
   return null;
 }
 
-/** The scope's runs in document order. A run whose element does not hold exactly one text node is skipped. */
+/**
+ * The scope's runs in document order. A text run whose element does not hold exactly one text node is skipped, and so
+ * is anything inside an atomic run.
+ */
 export function runsOf(scope: Element): DomRun[] {
   const runs: DomRun[] = [];
+  let atom: Element | null = null;
   for (const element of Array.from(scope.querySelectorAll(`[${OFFSET_ATTRIBUTE}]`))) {
     if (scopeOf(element) !== scope) continue; // a run of a scope nested inside this one
+    if (atom?.contains(element)) continue;
     const start = Number(element.getAttribute(OFFSET_ATTRIBUTE));
+    if (!Number.isInteger(start)) continue;
+    const source = element.getAttribute(ATOM_ATTRIBUTE);
+    if (source !== null) {
+      atom = element;
+      if (source) runs.push({ element, text: null, data: source, spoken: element.getAttribute(SAY_ATTRIBUTE) ?? undefined, start, end: start + source.length });
+      continue;
+    }
     const text = element.firstChild;
-    if (!Number.isInteger(start) || element.childNodes.length !== 1 || !text || text.nodeType !== TEXT_NODE) continue;
-    runs.push({ element, text: text as Text, start, end: start + (text as Text).data.length });
+    if (element.childNodes.length !== 1 || !text || text.nodeType !== TEXT_NODE) continue;
+    runs.push({ element, text: text as Text, data: (text as Text).data, start, end: start + (text as Text).data.length });
   }
   return runs;
 }
 
 /** The scope's text, which offsets index into. */
-export const scopeText = (scope: Element): string => runsOf(scope).map((run) => run.text.data).join('');
+export const scopeText = (scope: Element): string => runsOf(scope).map((run) => run.data).join('');
+
+/** The boundary points just before and just after a run's text, or around an atomic run's element. */
+function edgeOf(run: DomRun, side: 'start' | 'end'): [Node, number] {
+  if (run.text) return [run.text, side === 'start' ? 0 : run.text.data.length];
+  const parent = run.element.parentNode!;
+  const index = Array.prototype.indexOf.call(parent.childNodes, run.element) as number;
+  return [parent, side === 'start' ? index : index + 1];
+}
 
 /** -1, 0 or 1 as boundary point (a, aOffset) is before, at or after boundary point (b, bOffset) in the document. */
 function compareBoundary(a: Node, aOffset: number, b: Node, bOffset: number): number {
@@ -98,23 +131,32 @@ function compareBoundary(a: Node, aOffset: number, b: Node, bOffset: number): nu
  * at the scope's edge. Null when no run lies in that direction.
  */
 export function offsetAt(scope: Element, node: Node, offset: number, bias: 'start' | 'end' = 'start', runs = runsOf(scope)): number | null {
-  for (const run of runs) if (run.text === node) return run.start + Math.min(Math.max(offset, 0), run.text.data.length);
+  for (const run of runs) {
+    if (run.text === node) return run.start + Math.min(Math.max(offset, 0), run.text.data.length);
+    // Inside a formula: a selection takes the whole of it, never part of its drawing.
+    if (!run.text && run.element.contains(node)) return bias === 'start' ? run.start : run.end;
+  }
   // A run element holds only its text node, so a point that is not in that text lies wholly before or after it.
   if (bias === 'start') {
-    for (const run of runs) if (compareBoundary(run.text, run.text.data.length, node, offset) > 0) return run.start;
+    for (const run of runs) if (compareBoundary(...edgeOf(run, 'end'), node, offset) > 0) return run.start;
     return null;
   }
   for (let index = runs.length - 1; index >= 0; index -= 1)
-    if (compareBoundary(runs[index].text, 0, node, offset) < 0) return runs[index].end;
+    if (compareBoundary(...edgeOf(runs[index], 'start'), node, offset) < 0) return runs[index].end;
   return null;
 }
 
 /** The DOM point of an offset: inside the run that holds it, preferring the next run at a boundary for `start`. */
 export function pointAt(scope: Element, offset: number, bias: 'start' | 'end' = 'start', runs = runsOf(scope)): TextPoint | null {
   const ordered = bias === 'start' ? runs : [...runs].reverse();
-  for (const run of ordered)
-    if (bias === 'start' ? offset >= run.start && offset < run.end : offset > run.start && offset <= run.end)
-      return { node: run.text, offset: offset - run.start };
+  for (const run of ordered) {
+    if (!(bias === 'start' ? offset >= run.start && offset < run.end : offset > run.start && offset <= run.end)) continue;
+    if (run.text) return { node: run.text, offset: offset - run.start };
+    // A formula has only its two edges as points; an offset inside it is no point at all.
+    if (offset !== (bias === 'start' ? run.start : run.end)) return null;
+    const [edge, at] = edgeOf(run, bias);
+    return { node: edge, offset: at };
+  }
   return null;
 }
 

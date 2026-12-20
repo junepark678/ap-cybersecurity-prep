@@ -66,7 +66,7 @@ it.each([
   expect(fresh.textContent).toBe(original);
   expect(painted(fresh, 1)).toBe(quote);
   expect(fresh.querySelector('[data-n] mark')).toBeNull();
-  for (const run of runsOf(fresh)) expect(original.slice(run.start, run.end)).toBe(run.text.data);
+  for (const run of runsOf(fresh)) expect(original.slice(run.start, run.end)).toBe(run.data);
   const restored = restoreAnchor(fresh, layer.records[0].anchor)!;
   expect(restored.toString()).toBe(quote);
   expect(select(restored)).toEqual(anchor);
@@ -137,11 +137,11 @@ it('rejects blank, collapsed, absent and read-only selections and clips in docum
   const other = document.createElement('div');
   document.body.append(other);
   const choice = draw(other, plain, annotationsFor({}, key.choice(1, 'A')), 'choice');
-  range.setEnd(runsOf(choice)[0].text, 3);
+  range.setEnd(runsOf(choice)[0].text!, 3);
   const clipped = { scope: stem, startBlock: '0', endBlock: '0', start: 0, end: plain[0].text.length };
   expect(select(range)).toEqual(clipped);
   expect(select(range, true)).toEqual(clipped);
-  range.setStart(runsOf(scope)[0].text, plain[0].text.length);
+  range.setStart(runsOf(scope)[0].text!, plain[0].text.length);
   expect(select(range)).toEqual({ ...clipped, scope: key.choice(1, 'A'), end: 3 });
   range.setStartBefore(scope);
   expect(select(range, true)).toEqual({ ...clipped, scope: key.choice(1, 'A'), end: 3 });
@@ -163,7 +163,7 @@ it('ignores response editors, notes and a stale document selection while the not
     range.selectNodeContents(field);
     expect(select(range)).toBeNull();
     // Crossing into an editor must not fall back to the otherwise eligible stem.
-    range.setStart(runsOf(scope)[0].text, 0);
+    range.setStart(runsOf(scope)[0].text!, 0);
     expect(select(range)).toBeNull();
     expect(select(range, true)).toBeNull();
   }

@@ -1,0 +1,425 @@
+import type { Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, recordCspViolations, test } from './fixtures.ts';
+import { repoRoot } from './support/paths.ts';
+import { paragraphs, planVersioned, visitVersionedRuns } from '../src/render/versioned-plan.ts';
+import type { VersionedBlock } from '../src/content/versioned.ts';
+import { mathLabText } from '../src/text/math-lab.ts';
+import { mathText } from '../src/text/math.ts';
+import { text } from '../src/text/catalogue.ts';
+
+/**
+ * Formulas of schema-v2 content (#342, ADR 0005) on the formula lab (dist/gallery-math.html, development builds), over
+ * HTTP in Chromium and WebKit. The lab opens the synthetic formula exam (exams/fixtures/fx-math, compiled into
+ * e2e/fixtures/plans/fx-math) through the versioned loader, so the data is the same on every run. Expected reading
+ * order comes from the source plan through the app's own planner, not from the browser. The file:// project checks the
+ * lab's fonts in offline-subset check 8.
+ */
+type Module = { id: string; directions: string[]; items: { id: string; kind: string; stem: VersionedBlock[]; options?: string[] }[] };
+const plan = JSON.parse(readFileSync(join(repoRoot, 'exams', 'fixtures', 'fx-math', 'plan.json'), 'utf8')) as { modules: Module[] };
+const steps = plan.modules.flatMap(module => module.items.map(item => ({ module, item })));
+/** The notation each question of the fixture exercises, and an element its drawing must contain. */
+const NOTATION: [string, string][] = [
+  ['fractions', 'mfrac'], ['radicals', 'mroot'], ['matrices', 'mtable'], ['limits', 'munder'], ['series', 'munderover'],
+  ['piecewise', 'mtable.Math__table--cases'], ['integrals', 'msubsup'], ['table', 'td math'], ['wide', 'mtable'], ['diagram', '.Flow math'],
+];
+const LAB_SIZE = { width: 1280, height: 768 };
+const NARROW = { width: 480, height: 800 };
+// ADR 0002: 200% webview zoom of a 1280 × 768 window is a 640 × 384 CSS viewport at device scale 2.
+const ZOOM = { width: 640, height: 384 };
+
+const rubric = (JSON.parse(readFileSync(join(repoRoot, 'exams', 'fixtures', 'fx-math', 'keys', 'm2.json'), 'utf8')) as
+  Record<string, { scoring: { criteria: { text: string }[] } }>)['fx-math-m2-q01'].scoring.criteria;
+
+/** Spoken text of every formula of some content, in document order, from the app's own planner. */
+function speechOf(blocks: readonly VersionedBlock[]): string[] {
+  const said: string[] = [];
+  visitVersionedRuns(planVersioned(blocks), run => { if (run.math) said.push(run.math.speech); });
+  return said;
+}
+/** Spoken text of every formula on a question screen, in document order: directions, stem, then each choice. */
+function expectedSpeech(index: number): string[] {
+  const { module, item } = steps[index];
+  return [paragraphs(module.directions), item.stem, ...(item.options ?? []).map(option => paragraphs([option]))].flatMap(speechOf);
+}
+
+function collectErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('pageerror', error => errors.push(error.message));
+  return errors;
+}
+/** Playwright hides the caret with a style sheet the page's policy refuses; WebKit logs that. It is the tool's, not the page's. */
+const pageErrors = (errors: string[]) => errors.filter(message => !/^Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline'/.test(message));
+
+/**
+ * Policy violations of the page itself. WebKit also reports the style sheet a screenshot injects, so each check covers
+ * what happened since the last screenshot, and a screenshot is taken only after a clean check.
+ */
+async function policyWatch(page: Page) {
+  const violations = await recordCspViolations(page);
+  let settled = 0;
+  return {
+    async clean(what: string) { expect((await violations()).slice(settled), `${what}: no policy violation`).toEqual([]); },
+    async shotTaken() { settled = (await violations()).length; },
+  };
+}
+
+async function openLab(page: Page, appUrl: string) {
+  await page.goto(new URL('gallery-math.html', appUrl).href);
+  await expect(page.locator('main.MathLab')).toHaveAttribute('data-ready', 'true');
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await expect(page.locator('#screen')).toHaveAttribute('data-item', steps[0].item.id);
+}
+async function goTo(page: Page, index: number) {
+  const screen = page.locator('#screen');
+  for (;;) {
+    const current = await screen.getAttribute('data-item');
+    const at = steps.findIndex(step => step.item.id === current);
+    if (at === index) break;
+    const next = at < index ? at + 1 : at - 1;
+    await page.locator(at < index ? '#next' : '#back').click();
+    await expect(screen).toHaveAttribute('data-item', steps[next].item.id);
+  }
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+}
+const setLayout = (page: Page, layout: 'column' | 'split') => page.locator(`#layout-toggle [data-value="${layout}"]`).click();
+
+/** What MathML layout must have done: fractions stacked, radicals drawn, limits under and over, tables in rows, fences stretched. */
+const layoutProblems = (page: Page) => page.evaluate(() => {
+  const problems: string[] = [];
+  const box = (element: Element) => element.getBoundingClientRect();
+  const kids = (element: Element) => Array.from(element.children);
+  const all = (selector: string) => Array.from(document.querySelectorAll(`#screen ${selector}, #results ${selector}`));
+  for (const math of all('math')) if (box(math).width < 4 || box(math).height < 4) problems.push(`empty formula ${math.getAttribute('aria-label')}`);
+  for (const fraction of all('mfrac')) {
+    const [num, den] = kids(fraction);
+    if (box(num).bottom > box(den).top + 1) problems.push('a fraction is not stacked');
+  }
+  for (const root of all('msqrt')) {
+    const left = Math.min(...kids(root).map(child => box(child).left));
+    if (left - box(root).left < 3) problems.push('a square root has no radical sign');
+  }
+  for (const root of all('mroot')) {
+    const [base, index] = kids(root);
+    if (box(index).left >= box(base).left || box(index).height >= box(base).height) problems.push('a root index is misplaced');
+  }
+  for (const under of all('math[displaystyle] munder')) {
+    const [base, script] = kids(under);
+    if (box(script).top < box(base).bottom - 2) problems.push(`a limit is not under ${base.textContent}`);
+  }
+  for (const both of all('math[displaystyle] munderover')) {
+    const [base, under, over] = kids(both);
+    if (box(under).top < box(base).bottom - 2 || box(over).bottom > box(base).top + 2) problems.push(`limits are not under and over ${base.textContent}`);
+  }
+  for (const scripts of all('msubsup')) {
+    const [base, sub, sup] = kids(scripts);
+    if (!(box(sub).top > box(sup).top) || box(sup).left < box(base).left) problems.push(`scripts of ${base.textContent} are not placed`);
+  }
+  for (const table of all('mtable')) {
+    const rows = kids(table).map(box);
+    for (let index = 1; index < rows.length; index += 1) if (rows[index].top < rows[index - 1].bottom - 1) problems.push('table rows overlap');
+    for (const fence of kids(table.parentElement!).filter(item => item.localName === 'mo' && item.getAttribute('stretchy') === 'true'))
+      if (box(fence).height < box(table).height * 0.8) problems.push(`fence ${fence.textContent} does not stretch`);
+  }
+  // An inline run is as wide as its formula: no gap before the next word (WebKit's preferred widths run wide).
+  for (const run of all('.Math--inline')) {
+    const math = run.querySelector('math');
+    if (math && Math.abs(box(run).width - box(math).width) > 1) problems.push(`${run.getAttribute('data-apcy-atom')} is ${(box(run).width - box(math).width).toFixed(1)}px wider than its formula`);
+  }
+  return problems;
+});
+
+/**
+ * Every formula is either wholly inside the box that frames it or inside a box that scrolls to it and takes focus. A
+ * scrolling box never starts a formula left of its own left edge, which no scrolling could reach.
+ */
+const clipping = (page: Page) => page.evaluate(() => {
+  const problems: string[] = [];
+  for (const atom of Array.from(document.querySelectorAll('#screen .Math, #results .Math'))) {
+    const name = atom.getAttribute('data-apcy-atom');
+    // An inline run's own box is a band of the text's height; the formula's box is the <math> inside it.
+    const box = (atom.querySelector('math') ?? atom).getBoundingClientRect();
+    let frame = atom.parentElement;
+    while (frame && frame !== document.body && getComputedStyle(frame).overflowX === 'visible' && getComputedStyle(frame).overflowY === 'visible') frame = frame.parentElement;
+    if (!frame || frame === document.body) continue;
+    const edge = frame.getBoundingClientRect();
+    const inner = { left: edge.left + frame.clientLeft, right: edge.left + frame.clientLeft + frame.clientWidth };
+    if (box.left + frame.scrollLeft < inner.left - 1) problems.push(`${name} starts left of ${frame.className}`);
+    if (box.right > inner.right + 1 && frame.scrollWidth <= frame.clientWidth) problems.push(`${name} is cut by ${frame.className}`);
+    if (getComputedStyle(frame).overflowY === 'hidden' && (box.top < edge.top - 1 || box.bottom > edge.bottom + 1)) problems.push(`${name} is cut vertically by ${frame.className}`);
+    if (frame.scrollWidth > frame.clientWidth + 1 && frame.tabIndex < 0) problems.push(`${frame.className} scrolls ${name} but takes no focus`);
+  }
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) problems.push('the page scrolls sideways');
+  return problems;
+});
+
+/** A mouse drag from the first character of a scope to the middle of one of its formulas. */
+async function dragIntoFormula(page: Page, scope: string, source: string) {
+  const root = page.locator(`[data-apcy-scope="${scope}"]`);
+  const from = (await root.locator('.Blocks__text').first().boundingBox())!;
+  const to = (await root.locator(atom(source)).boundingBox())!;
+  await page.mouse.move(from.x + 1, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
+  await page.mouse.up();
+}
+
+/** Select from inside one formula or text to inside another, as a drag would, by DOM points. */
+const selectBetween = (page: Page, from: string, fromOffset: number, to: string, toOffset: number) => page.evaluate(([a, aAt, b, bAt]) => {
+  const point = (selector: string) => {
+    const element = document.querySelector(selector);
+    if (!element) throw new Error(`No ${selector}`);
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const text = walker.nextNode();
+    if (!text) throw new Error(`No text in ${selector}`);
+    return text;
+  };
+  const range = document.createRange();
+  range.setStart(point(a), aAt);
+  range.setEnd(point(b), bAt);
+  const selection = document.getSelection()!;
+  selection.removeAllRanges();
+  selection.addRange(range);
+}, [from, fromOffset, to, toOffset] as const);
+const atom = (source: string) => `[data-apcy-atom="${source.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"]`;
+const painted = (page: Page, order: number) => page.locator(`[data-apcy-mark~="${order}"]`).evaluateAll(marks =>
+  marks.map(mark => mark.getAttribute('data-apcy-atom') ?? mark.textContent));
+
+/** The element with focus, named the way the test expects it. */
+const focused = (page: Page) => page.evaluate(() => {
+  const element = document.activeElement as HTMLElement | null;
+  if (!element || element === document.body) return 'body';
+  if (element.id) return `#${element.id}`;
+  const role = element.getAttribute('role');
+  if (role) return `${role}: ${element.getAttribute('aria-label') ?? ''}`;
+  const input = element as HTMLInputElement;
+  return input.type === 'radio' ? `radio ${input.value}` : element.localName;
+});
+async function walk(page: Page, presses: number) {
+  const seen: string[] = [];
+  for (let press = 0; press < presses; press += 1) {
+    await page.keyboard.press('Tab');
+    seen.push(await focused(page));
+    const box = await page.evaluate(() => {
+      const rect = document.activeElement!.getBoundingClientRect();
+      return { visible: rect.bottom > 0 && rect.right > 0 && rect.top < innerHeight && rect.left < innerWidth };
+    });
+    expect(box.visible, `${seen[seen.length - 1]} is in the window when focused`).toBe(true);
+  }
+  return seen;
+}
+
+test.describe('formulas in schema-v2 content', () => {
+  test.use({ viewport: LAB_SIZE, deviceScaleFactor: 1 });
+
+  test('every notation is laid out as MathML in the vendored math face and read in order', async ({ page, appUrl, shot }) => {
+    const errors = collectErrors(page);
+    const policy = await policyWatch(page);
+    await openLab(page, appUrl);
+    expect(await page.evaluate(() => document.fonts.check('16px "Noto Sans Math"'))).toBe(true);
+    for (const [index, [name, selector]] of NOTATION.entries()) {
+      await goTo(page, index);
+      const screen = page.locator('#screen');
+      await expect(screen.locator('.Math__fallback'), 'no formula falls back to text where MathML is laid out').toHaveCount(0);
+      expect(await screen.locator(selector).count(), `${name} draws ${selector}`).toBeGreaterThan(0);
+      expect(await screen.locator('math').evaluateAll(maths => maths.map(math => math.getAttribute('aria-label'))), `${name}: spoken text in reading order`)
+        .toEqual(expectedSpeech(index));
+      expect(await screen.locator('math').first().evaluate(math => getComputedStyle(math).fontFamily)).toMatch(/^"?Noto Sans Math"?,/);
+      expect(await layoutProblems(page), name).toEqual([]);
+      expect(await clipping(page), name).toEqual([]);
+      await policy.clean(name);
+      await shot(`notation-${index + 1}-${name}`);
+      await policy.shotTaken();
+    }
+    // The diagram reads its steps in order, each label with its formula.
+    const flow = page.locator('figure.Flow');
+    await expect(flow).toHaveAttribute('aria-label', /^Diagram: /);
+    await expect(flow.locator('li')).toHaveCount(4);
+    expect(await flow.locator('.Flow__label').evaluateAll(labels => labels.map(label => label.getAttribute('data-n')))).toEqual(['Step 1', 'Step 2', 'Step 3', 'Step 4']);
+    expect(pageErrors(errors)).toEqual([]);
+    await policy.clean('the diagram');
+  });
+
+  test('a drag through a formula highlights all of it, in a stem, a choice, a table and the directions', async ({ page, appUrl, shot }) => {
+    const requested: string[] = [];
+    page.on('request', request => requested.push(request.url()));
+    await openLab(page, appUrl);
+    // A real drag from the start of the stem to the middle of its inline formula.
+    const stem = page.locator('[data-apcy-scope="I:m:m1:fx-math-m1-q01:stem"]');
+    await dragIntoFormula(page, 'I:m:m1:fx-math-m1-q01:stem', '\\(\\frac{3}{4} + \\frac{1}{6}\\)');
+    await page.locator('#highlight').click();
+    expect(await painted(page, 1)).toEqual(['Simplify ', '\\(\\frac{3}{4} + \\frac{1}{6}\\)']);
+    await expect(stem.locator('mark.Math')).toHaveAttribute('data-apcy-mark', '1');
+    // Inside choice C's formula only: the whole formula, and highlighting never answers.
+    await selectBetween(page, '[data-apcy-scope$=":choice:C"] mn', 0, '[data-apcy-scope$=":choice:C"] mfrac > :last-child', 0);
+    await page.locator('#highlight').click();
+    expect(await painted(page, 2)).toEqual(['\\(\\dfrac{2}{5}\\)']);
+    await expect(page.locator('input[type="radio"]:checked')).toHaveCount(0);
+    // From the directions' text into its formula.
+    await selectBetween(page, '.MathLab__directions .Blocks__text', 'Give exact '.length, '.MathLab__directions mn', 0);
+    await page.locator('#highlight').click();
+    expect(await painted(page, 3)).toEqual(['values: write ', '\\(\\sqrt{2}\\)']);
+    await shot('highlight-stem-choice-directions');
+    // A formula in a table cell, on question 8.
+    await goTo(page, 7);
+    const cell = page.locator('[data-apcy-scope="I:m:m1:fx-math-m1-q08:stem"] td .Math').first();
+    const source = (await cell.getAttribute('data-apcy-atom'))!;
+    await selectBetween(page, `td ${atom(source)} mi, td ${atom(source)} mn`, 0, `td ${atom(source)} mi, td ${atom(source)} mn`, 1);
+    await page.locator('#highlight').click();
+    expect(await painted(page, 4)).toEqual([source]);
+    await expect(page.locator('#highlight-count')).toHaveAttribute('data-count', '4');
+    expect(await clipping(page)).toEqual([]);
+    await shot('highlight-table');
+    // Remove: a selection over the painted formula takes its highlight away.
+    await selectBetween(page, `td ${atom(source)} mi, td ${atom(source)} mn`, 0, `td ${atom(source)} mi, td ${atom(source)} mn`, 1);
+    await page.locator('#unhighlight').click();
+    await expect(page.locator('#highlight-count')).toHaveAttribute('data-count', '3');
+    expect(requested.filter(url => /\/answers\//.test(url)), 'no answers before the results').toEqual([]);
+  });
+
+  test('split panes keep formulas whole, scrollable and selectable', async ({ page, appUrl, shot }) => {
+    await openLab(page, appUrl);
+    await setLayout(page, 'split');
+    for (const index of [2, 5, 7, 8, 9]) {
+      await goTo(page, index);
+      await expect(page.locator('.SplitPanes')).toBeVisible();
+      expect(await page.locator('.SplitPanes__scroll--left math').count()).toBeGreaterThan(0);
+      expect(await layoutProblems(page), NOTATION[index][0]).toEqual([]);
+      expect(await clipping(page), NOTATION[index][0]).toEqual([]);
+      await shot(`split-${index + 1}-${NOTATION[index][0]}`);
+    }
+    // Highlights work across the divider's left pane as in one column.
+    await goTo(page, 5);
+    const cases = page.locator('.SplitPanes__scroll--left .Math--display').first();
+    const source = (await cases.getAttribute('data-apcy-atom'))!;
+    await selectBetween(page, `.SplitPanes__scroll--left ${atom(source)} mn`, 0, `.SplitPanes__scroll--left ${atom(source)} mn`, 1);
+    await page.locator('#highlight').click();
+    expect(await painted(page, 1)).toEqual([source]);
+    expect(await clipping(page)).toEqual([]);
+    await shot('split-highlight-piecewise');
+  });
+
+  test('a narrow window scrolls a wide formula in its own box, by keyboard too', async ({ page, appUrl, shot }) => {
+    await page.setViewportSize(NARROW);
+    await openLab(page, appUrl);
+    for (const index of [2, 5, 8]) {
+      await goTo(page, index);
+      expect(await layoutProblems(page), NOTATION[index][0]).toEqual([]);
+      expect(await clipping(page), NOTATION[index][0]).toEqual([]);
+      await shot(`narrow-${index + 1}-${NOTATION[index][0]}`);
+    }
+    const scroller = page.locator('#screen .Math__scroll[tabindex="0"]');
+    await expect(scroller).toHaveCount(1);
+    await expect(scroller).toHaveAttribute('role', 'region');
+    await expect(scroller).toHaveAttribute('aria-label', mathText.formulaScroll);
+    await expect(scroller, 'the hidden end is shaded').toHaveAttribute('data-overflow', 'end');
+    await scroller.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => scroller.evaluate(element => element.scrollLeft), 'Right scrolls the focused formula').toBeGreaterThan(0);
+    const atEnd = () => scroller.evaluate(element => element.scrollLeft + element.clientWidth >= element.scrollWidth - 1);
+    for (let press = 0; press < 40 && !(await atEnd()); press += 1) await page.keyboard.press('ArrowRight');
+    expect(await atEnd(), 'the keyboard reaches the formula\'s end').toBe(true);
+    await expect(scroller, 'at the end, the hidden start is shaded').toHaveAttribute('data-overflow', 'start');
+    await shot('narrow-wide-scrolled');
+    // A formula that fits takes no focus of its own.
+    await goTo(page, 0);
+    await expect(page.locator('#screen .Math__scroll[tabindex]')).toHaveCount(0);
+  });
+
+  test('leaving and reopening the question screen changes nothing, and attempts stay apart', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const screen = page.locator('#screen');
+    const snapshot = () => screen.evaluate(element => element.outerHTML);
+    const radio = (letter: string) => page.locator(`#screen input[type="radio"][value="${letter}"]`);
+    // Attempt 1: a response and a highlight over a formula on question 1.
+    await radio('A').check();
+    await dragIntoFormula(page, 'I:m:m1:fx-math-m1-q01:stem', '\\(\\frac{3}{4} + \\frac{1}{6}\\)');
+    await page.locator('#highlight').click();
+    await expect(page.locator('#highlight-count')).toHaveAttribute('data-count', '1');
+    const before = await snapshot();
+    // Leave the screen and come back.
+    await page.locator('#leave').click();
+    await expect(screen).toHaveCount(0);
+    await expect(page.locator('#screen-closed')).toHaveText(mathLabText.left);
+    await page.locator('#leave').click();
+    expect(await snapshot()).toBe(before);
+    // Move away and back.
+    await goTo(page, 4);
+    await goTo(page, 0);
+    expect(await snapshot()).toBe(before);
+    await expect(radio('A')).toBeChecked();
+    // Attempt 2 starts clean and keeps its own state.
+    await page.locator('#attempt-toggle [data-value="2"]').click();
+    await expect(page.locator('main.MathLab')).toHaveAttribute('data-attempt', '2');
+    await expect(page.locator('#screen mark')).toHaveCount(0);
+    await expect(page.locator('#screen input[type="radio"]:checked')).toHaveCount(0);
+    await expect(page.locator('#highlight-count')).toHaveAttribute('data-count', '0');
+    await radio('C').check();
+    // Back in attempt 1, nothing changed.
+    await page.locator('#attempt-toggle [data-value="1"]').click();
+    expect(await snapshot()).toBe(before);
+    await expect(page.locator('#highlight-count')).toHaveAttribute('data-count', '1');
+  });
+
+  test('answers load only with the results, which draw explanation and rubric formulas', async ({ page, appUrl, shot }) => {
+    const requested: string[] = [];
+    page.on('request', request => requested.push(new URL(request.url()).pathname));
+    await openLab(page, appUrl);
+    for (let index = 1; index < steps.length; index += 1) await goTo(page, index);
+    expect(requested.filter(path => /\/questions\/m[12]\.js$/.test(path))).toHaveLength(2);
+    expect(requested.filter(path => /\/answers\//.test(path)), 'no answer asset before the results').toEqual([]);
+    expect(await page.evaluate(() => Object.keys((window as unknown as { APCY_DATA?: object }).APCY_DATA ?? {}).filter(key => key.includes('/answers/')))).toEqual([]);
+    await page.locator('#results-toggle').click();
+    await expect(page.locator('#results-title')).toBeFocused();
+    expect(requested.filter(path => /\/answers\/m[12]\.js$/.test(path))).toHaveLength(2);
+    const results = page.locator('#results');
+    await expect(results.locator('.MathLab__result')).toHaveCount(steps.length);
+    expect(await results.locator('.MathLab__explanation math').count()).toBeGreaterThan(0);
+    await expect(results.locator('.MathLab__criterion')).toHaveCount(3);
+    expect(await results.locator('.MathLab__criterion math').evaluateAll(maths => maths.map(math => math.getAttribute('aria-label'))))
+      .toEqual(rubric.flatMap(criterion => speechOf(paragraphs([criterion.text]))));
+    await expect(results.locator('.Math__fallback')).toHaveCount(0);
+    expect(await layoutProblems(page)).toEqual([]);
+    expect(await clipping(page)).toEqual([]);
+    await shot('results-explanations-rubric');
+  });
+});
+
+test.describe('formulas at 200% zoom', () => {
+  test.use({ viewport: ZOOM, deviceScaleFactor: 2 });
+
+  test('every control and formula stays reachable by keyboard, in one column and split', async ({ page, appUrl, shot }) => {
+    const policy = await policyWatch(page);
+    await openLab(page, appUrl);
+    expect(await page.evaluate(() => window.devicePixelRatio), 'the device scale of 200% zoom').toBe(2);
+    await goTo(page, 5);
+    expect(await layoutProblems(page)).toEqual([]);
+    expect(await clipping(page)).toEqual([]);
+    await policy.clean('one column');
+    await shot('zoom-200-column-piecewise');
+    await policy.shotTaken();
+    await setLayout(page, 'split');
+    await goTo(page, 8);
+    expect(await layoutProblems(page)).toEqual([]);
+    expect(await clipping(page)).toEqual([]);
+    await policy.clean('split');
+    await shot('zoom-200-split-wide');
+    await policy.shotTaken();
+    // Focus order from Next: the question pane, the wide formula inside it, the divider, the answer pane, the choices.
+    await page.locator('#next').focus();
+    expect(await walk(page, 5)).toEqual([
+      `region: ${mathLabText.questionPane}`, `region: ${mathText.formulaScroll}`, `separator: ${text.resizePanes}`,
+      `region: ${mathLabText.answerPane}`, 'radio A',
+    ]);
+    await page.keyboard.press('ArrowDown');
+    expect(await focused(page)).toBe('radio B');
+    await expect(page.locator('#screen input[value="B"]')).toBeChecked();
+    // Back to the start: every header control is reached in order and is in the window when focused.
+    await page.locator('#layout-toggle [data-value="column"]').focus();
+    expect(await walk(page, 9)).toEqual(['button', 'button', 'button', '#highlight', '#unhighlight', '#leave', '#results-toggle', '#back', '#next']);
+    await policy.clean('the focus walk');
+    await shot('zoom-200-focus-header', 'viewport');
+  });
+});

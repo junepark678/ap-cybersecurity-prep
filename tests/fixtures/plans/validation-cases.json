@@ -36,5 +36,16 @@
   {"name": "bad-option-count", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "profile.option-count", "path": ["modules", 0, "items", 0, "options"], "value": ["A", "B"]},
   {"name": "unknown-subject", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "profile.subject", "path": ["modules", 0, "items", 0, "subject"], "value": "other"},
   {"name": "null-slots", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "schema.invalid", "path": ["slots"], "value": null},
-  {"name": "answer-fields-in-diagram", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "schema.invalid", "path": ["modules", 0, "items", 0, "stem"], "value": [{"type": "diagram", "kind": "flow", "alt": "Flow", "data": {"nodes": [{"id": "one", "label": "One", "key": "A", "rationale": "Answer"}], "edges": []}}]}
+  {"name": "answer-fields-in-diagram", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "schema.invalid", "path": ["modules", 0, "items", 0, "stem"], "value": [{"type": "diagram", "kind": "flow", "alt": "Flow", "data": {"nodes": [{"id": "one", "label": "One", "key": "A", "rationale": "Answer"}], "edges": []}}]},
+  {"name": "math-unsupported-command", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.unsupported", "path": ["modules", 0, "items", 0, "stem", 1, "tex"], "value": "\\mathcal{L}"},
+  {"name": "math-unbalanced-brace", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.syntax", "path": ["modules", 0, "items", 0, "stem", 1, "tex"], "value": "\\frac{1}{2"},
+  {"name": "math-unknown-environment", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.unsupported", "path": ["modules", 0, "items", 2, "stem", 1, "tex"], "value": "\\begin{align} x &= 1 \\end{align}"},
+  {"name": "math-too-deep", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.limit", "path": ["modules", 0, "items", 4, "stem", 1, "tex"], "value": "{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{x}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"},
+  {"name": "math-paragraph-unclosed", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.delimiter", "path": ["modules", 0, "items", 0, "stem", 0, "text"], "value": "Simplify \\(\\frac{3}{4}"},
+  {"name": "math-paragraph-stray-close", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.delimiter", "path": ["modules", 0, "items", 1, "stem", 0, "text"], "value": "Which \\) expression?"},
+  {"name": "math-directions", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.unsupported", "path": ["modules", 0, "directions", 0], "value": "Use \\(\\color{red}{x}\\)."},
+  {"name": "math-option", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.syntax", "path": ["modules", 0, "items", 0, "options", 1], "value": "\\(\\frac{1}\\)"},
+  {"name": "math-table-cell", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.unsupported", "path": ["modules", 0, "items", 7, "stem", 1, "rows", 0, 1], "value": "\\(\\href{x}{y}\\)"},
+  {"name": "math-table-column", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.delimiter", "path": ["modules", 0, "items", 7, "stem", 1, "columns", 0], "value": "\\[x"},
+  {"name": "math-diagram-label", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.unsupported", "path": ["modules", 1, "items", 0, "stem", 1, "data", "nodes", 0, "label"], "value": "\\(\\def\\x{1}\\)"}
 ]

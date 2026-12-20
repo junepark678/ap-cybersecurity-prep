@@ -33,7 +33,7 @@ export function captureSelection(selection: Selection | null): AnnotationTarget 
     const runs = runsOf(element);
     const offsets = rangeOffsets(element, range, runs);
     if (!offsets) continue;
-    const text = runs.map(run => run.text.data).join('');
+    const text = runs.map(run => run.data).join('');
     if (!validTextRange(text, offsets)) return null;
     const { start, end } = offsets;
     if (!text.slice(start, end).trim()) continue;
@@ -55,7 +55,7 @@ export function selectionAnchor(selection: Selection | null): Anchor | null {
 export function restoreAnchor(scope: Element, anchor: Anchor): Range | null {
   if (scope.getAttribute(ANNOTATIONS_ATTRIBUTE) !== anchor.scope) return null;
   const runs = runsOf(scope);
-  const text = runs.map(run => run.text.data).join('');
+  const text = runs.map(run => run.data).join('');
   if (!validTextRange(text, anchor) || !text.slice(anchor.start, anchor.end).trim()) return null;
   const range = rangeFor(scope, anchor.start, anchor.end, runs);
   if (!range || blockOf(range.startContainer) !== anchor.startBlock || blockOf(range.endContainer) !== anchor.endBlock) return null;

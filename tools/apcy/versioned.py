@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from apcy.mathtex import MathProblem, check_math_text, check_tex
 from apcy.package import sha256_hex
 from apcy.schemas import validator
 from apcy.yamlio import LoadError, load_json
@@ -47,6 +48,34 @@ def _profile(plan: dict) -> dict:
     if profile["id"] != plan["profile"]:
         raise ValueError(f"profile ID disagrees with {plan['profile']}")
     return profile
+
+
+def _math_fields(item: dict, item_path: str) -> list[tuple[str, MathProblem | None]]:
+    """Every formula-bearing field of an item with its diagnostic path (ADR 0005 section 3)."""
+    found = []
+    for index, block in enumerate(item["stem"]):
+        path = f"{item_path}.stem[{index}]"
+        if block["type"] == "paragraph":
+            found.append((f"{path}.text", check_math_text(block["text"])))
+        elif block["type"] in ("math-inline", "math-display"):
+            found.append((f"{path}.tex", check_tex(block["tex"])))
+        elif block["type"] == "table":
+            for column, cell in enumerate(block["columns"]):
+                found.append((f"{path}.columns[{column}]", check_math_text(cell)))
+            for row_index, row in enumerate(block["rows"]):
+                for column, cell in enumerate(row):
+                    found.append((f"{path}.rows[{row_index}][{column}]", check_math_text(cell)))
+        elif block["type"] == "diagram":
+            for node_index, node in enumerate(block["data"]["nodes"]):
+                label = check_math_text(node["label"])
+                found.append((f"{path}.data.nodes[{node_index}].label", label))
+    for index, option in enumerate(item.get("options", [])):
+        found.append((f"{item_path}.options[{index}]", check_math_text(option)))
+    return found
+
+
+def _math_message(problem: MathProblem) -> str:
+    return f"{problem.detail} at offset {problem.at}"
 
 
 def _scorable(item: dict) -> bool:
@@ -111,6 +140,10 @@ def _validate_semantics(plan: dict, profile: dict) -> list[Diagnostic]:
                     f"{path}.includes",
                     f"includes must name an earlier fixed module: {included}",
                 )
+        for index, line in enumerate(module["directions"]):
+            problem = check_math_text(line)
+            if problem is not None:
+                report(problem.code, f"{path}.directions[{index}]", _math_message(problem))
         tools = module["tools"]
         policies = {
             "review": module["review"],
@@ -135,6 +168,9 @@ def _validate_semantics(plan: dict, profile: dict) -> list[Diagnostic]:
                 report("profile.option-count", item_path, "option count differs from profile")
             if "subject" in item and item["subject"] not in profile["subjects"]:
                 report("profile.subject", item_path, "subject is not defined by the profile")
+            for field, problem in _math_fields(item, item_path):
+                if problem is not None:
+                    report(problem.code, field, _math_message(problem))
             for index, block in enumerate(item["stem"]):
                 if block["type"] != "diagram":
                     continue
@@ -230,6 +266,15 @@ def _module_answers(source: Path, module: dict, profile: dict) -> dict:
             raise ValueError(
                 f"rubric.duplicate-criterion keys.{mid}.{iid}: criterion IDs must be unique"
             )
+        texts = [("rationale", answer.get("rationale"))] + [
+            (f"criteria.{criterion['id']}", criterion["text"]) for criterion in criteria
+        ]
+        for field, text in texts:
+            problem = None if text is None else check_math_text(text)
+            if problem is not None:
+                raise ValueError(
+                    f"{problem.code} keys.{mid}.{iid}.{field}: {_math_message(problem)}"
+                )
         key = answer.get("key")
         if _scorable(item):
             if (
