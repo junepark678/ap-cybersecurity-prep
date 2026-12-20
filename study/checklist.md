@@ -23,7 +23,7 @@ Keep a personal copy. Tick a box when you can explain the idea and solve a relat
 - [ ] LO-1.3.C Describe personal habits that lower the exposure of private data on the internet and on wireless networks. [Guide](guides/unit-1.md#worked-example--inspect-a-network-name-coverage-lo-13c-ek-13c1) · [Topic 1.3 drills](drills/unit-1/topic-1.3/worksheet.md)
 - [ ] LO-1.4.A Explain how attackers put AI-powered tools to work so that their attacks become more effective. [Guide](guides/unit-1.md#when-a-familiar-voice-asks-for-something-unexpected-coverage-lo-14a-ek-14a1-ek-14a2) · [Topic 1.4 drills](drills/unit-1/topic-1.4/worksheet.md)
 - [ ] LO-1.4.B Explain what a person can do to blunt attacks that make use of AI. [Guide](guides/unit-1.md#worked-example--check-the-speaker-and-the-claim-separately-coverage-lo-14b-ek-14b1-ek-14b2) · [Topic 1.4 drills](drills/unit-1/topic-1.4/worksheet.md)
-- [ ] LO-1.5.A Describe the ways AI tools help defenders protect data, applications and networks. [Guide](guides/unit-1.md#who-should-review-a-proposed-change-coverage-lo-15a-ek-15a1-ek-15a2-ek-15a3) · [Topic 1.5 drills](drills/unit-1/topic-1.5/worksheet.md)
+- [ ] LO-1.5.A Describe how AI tools help defenders keep data safe, both directly and by hardening the networks and applications around it. [Guide](guides/unit-1.md#who-should-review-a-proposed-change-coverage-lo-15a-ek-15a1-ek-15a2-ek-15a3) · [Topic 1.5 drills](drills/unit-1/topic-1.5/worksheet.md)
 - [ ] LO-1.5.B Explain how AI assistance is making threat spotting and response quicker and less error-prone. [Guide](guides/unit-1.md#worked-example--test-the-warning-before-trusting-it-coverage-lo-15b-ek-15b1-ek-15b2-ek-15b3-ek-15b4) · [Topic 1.5 drills](drills/unit-1/topic-1.5/worksheet.md)
 
 ## Unit 2 · Securing Spaces

@@ -163,18 +163,18 @@ Sensitive data warrants closer monitoring. Monitoring requirements can differ fo
 Baseline, SHA-256:
 
 ```text log:digests
-testfile - f4ae84cd28dc4cd787d782195f4ce745c24eb333baf4e022315affbace92d867
+soundclip - f4ae84cd28dc4cd787d782195f4ce745c24eb333baf4e022315affbace92d867
 empty - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 ```
 
 Current, SHA-256:
 
 ```text log:digests
-testfile - 924066d62f3a26724f315b2130b8b1eaace9492e2ee455346a46e290559cb1c6
+soundclip - 924066d62f3a26724f315b2130b8b1eaace9492e2ee455346a46e290559cb1c6
 empty - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 ```
 
-- The two `testfile` digests differ. The measured contents changed. For `empty`, SHA-256 detected no difference between the two snapshots.
+- The two `soundclip` digests differ. The measured contents changed. For `empty`, SHA-256 detected no difference between the two snapshots.
 
 **Often confused with.** Approved edits or software updates. Before comparing values, verify the file identity, algorithm and trustworthiness of the baseline.
 
