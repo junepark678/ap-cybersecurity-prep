@@ -6,10 +6,10 @@ import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { deflateSync } from 'node:zlib';
 
 import { Assertions, Gap, formatResults, runChecks, summarise } from './kit.mjs';
 import { contentStats, decodePng } from './png.mjs';
+import { pngFromScanlines } from './png-writer.mjs';
 import * as probes from './probes.mjs';
 import { DEV_IDENTIFIER, RELEASE_IDENTIFIER, appFoldersIn, assertIsolated, createProfile, isInside } from './profile.mjs';
 import { trackDownloads } from './harness.mjs';
@@ -150,22 +150,6 @@ test('app data folders are listed by identifier prefix', (t) => {
 
 // -- png --------------------------------------------------------------------------------------------
 
-function crc32(buffer) {
-  let crc = ~0;
-  for (const byte of buffer) {
-    crc ^= byte;
-    for (let bit = 0; bit < 8; bit += 1) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
-  }
-  return ~crc >>> 0;
-}
-function chunk(type, data) {
-  const head = Buffer.alloc(8);
-  head.writeUInt32BE(data.length, 0);
-  head.write(type, 4, 'latin1');
-  const crc = Buffer.alloc(4);
-  crc.writeUInt32BE(crc32(Buffer.concat([head.subarray(4), data])));
-  return Buffer.concat([head, data, crc]);
-}
 /** Encode RGBA pixels with a chosen filter per row (0 none, 1 sub, 2 up, 4 paeth is not encoded here). */
 function makePng(width, height, pixel, { filter = 0, color = 6 } = {}) {
   const channels = color === 6 ? 4 : 3;
@@ -187,12 +171,7 @@ function makePng(width, height, pixel, { filter = 0, color = 6 } = {}) {
     rows.push(Buffer.from([filter]), encoded);
     previous = row;
   }
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(width, 0);
-  ihdr.writeUInt32BE(height, 4);
-  ihdr[8] = 8;
-  ihdr[9] = color;
-  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(Buffer.concat(rows))), chunk('IEND', Buffer.alloc(0))]);
+  return pngFromScanlines(width, height, channels, Buffer.concat(rows));
 }
 
 test('a blank window has one colour; a rendered page has many and a foreground', () => {
@@ -223,6 +202,18 @@ test('files that are not usable PNGs are rejected', () => {
   const bad = Buffer.from(good);
   bad[24] = 16; // bit depth 16
   assert.throws(() => decodePng(bad), /unsupported PNG/);
+});
+
+test('the PNG writer preserves dimensions and pixels across RGBA scanlines', () => {
+  const firstRow = [1, 2, 3, 0, 11, 12, 13, 127];
+  const secondRow = [21, 22, 23, 255, 31, 32, 33, 200];
+  const image = pngFromScanlines(2, 2, 4, Buffer.from([0, ...firstRow, 0, ...secondRow]));
+  assert.deepEqual(decodePng(image), {
+    width: 2,
+    height: 2,
+    channels: 4,
+    data: Buffer.from([...firstRow, ...secondRow]),
+  });
 });
 
 // -- kit --------------------------------------------------------------------------------------------

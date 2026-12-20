@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { citableIds, loadRequirementRecords, readRequirement } from '../e2e/support/requirements';
 import { decodePng } from '../e2e/support/png';
-import { deflateSync } from 'node:zlib';
+import { pngFromScanlines } from '../desktop-smoke/png-writer.mjs';
 
 const fixtures = resolve(import.meta.dirname, '..', 'e2e', 'fixtures');
 const temporary: string[] = [];
@@ -91,14 +91,15 @@ it('fills missing values without discarding the original property, unit or toler
 });
 
 describe('PNG decoder', () => {
-  const chunk = (type: string, body: Buffer) => {
-    const length = Buffer.alloc(4); length.writeUInt32BE(body.length);
-    return Buffer.concat([length, Buffer.from(type, 'latin1'), body, Buffer.alloc(4)]);
-  };
   const png = (width: number, rows: number[][], channels: 3 | 4) => {
-    const header = Buffer.alloc(13);
-    header.writeUInt32BE(width, 0); header.writeUInt32BE(rows.length, 4); header[8] = 8; header[9] = channels === 4 ? 6 : 2;
-    return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', header), chunk('IDAT', deflateSync(Buffer.from(rows.flat()))), chunk('IEND', Buffer.alloc(0))]);
+    const image = pngFromScanlines(width, rows.length, channels, Buffer.from(rows.flat()));
+    // Preserve these decoder fixtures' original zero checksums.
+    for (let offset = 8; offset < image.length;) {
+      const checksumOffset = offset + 8 + image.readUInt32BE(offset);
+      image.fill(0, checksumOffset, checksumOffset + 4);
+      offset = checksumOffset + 4;
+    }
+    return image;
   };
 
   it('undoes every filter type', () => {

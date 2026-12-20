@@ -371,7 +371,7 @@ for (const offline of [false, true]) {
     });
     await checkRequirement('UI-FLOW-08', async () => {
       // DEC-30 replaces submission and pending submission with a local finish in both cases.
-      await expect(u.completionStatus).toHaveText('Your answers are saved on this device.');
+      await expect(u.completionStatus).toHaveText(text.completionSaved);
       const finished = await saved(page, id);
       expect(finished.phase).toEqual({ kind: 'finished' });
       expect(finished.attempt!.sections.II).toMatchObject({ status: 'ended', endedBy: 'timeUp' });
