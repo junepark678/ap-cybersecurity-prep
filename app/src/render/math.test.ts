@@ -13,6 +13,13 @@ const node = (tex: string): MathNode => {
   if (!parsed.ok) throw new Error(`${tex}: ${parsed.problem.code} ${parsed.problem.detail}`);
   return parsed.node;
 };
+/** Characters that draw nothing, so `.` and `5` either side of one are drawn as `.5` all the same. */
+const INVISIBLE = [['U+200B', '\u200B'], ['U+2060', '\u2060'], ['U+00AD', '\u00AD'], ['U+200E', '\u200E']] as const;
+/** A case whose condition opens with a decimal point, an invisible character, then the digit, in one text or two. */
+const invisibleCases = (mark: string) => ({
+  joined: `\\begin{cases} 1 & \\text{.${mark}5} < x \\\\ 0 & \\text{otherwise} \\end{cases}`,
+  split: `\\begin{cases} 1 & \\text{.${mark}}5 < x \\\\ 0 & \\text{otherwise} \\end{cases}`,
+});
 const drawn = (tex: string, display = false) => mathElement(node(tex), { display, label: 'label' }) as VNode<Json>;
 
 /** Every element of a MathML tree, in document order, with its tag, props and child strings. */
@@ -206,6 +213,14 @@ describe('spoken text', () => {
     ['\\mathrm{hasOwnProperty}', 'hasOwnProperty'],
   ];
   for (const [tex, words] of cases) it(`reads ${tex}`, () => expect(speak(node(tex))).toBe(words));
+  // An invisible character between the decimal point and its digit does not part them: the condition still gets "if".
+  for (const [name, mark] of INVISIBLE) {
+    const { joined, split } = invisibleCases(mark);
+    it(`reads a condition with ${name} between a decimal point and its digit with an "if"`, () => {
+      expect(speak(node(joined))).toBe(`piecewise: 1, if .${mark}5 is less than x; 0, otherwise; end piecewise`);
+      expect(speak(node(split))).toBe(`piecewise: 1, if .${mark} 5 is less than x; 0, otherwise; end piecewise`);
+    });
+  }
 
   it('speaks and writes the deepest nesting the subset allows in linear time', () => {
     // 32 nested superscripts, subscripts and both: speaking a script twice per level would take 2^32 steps.
@@ -288,6 +303,14 @@ describe('linear fallback', () => {
     ['\\frac{3}{\\text{kg}} + \\frac{\\text{0.5}}{\\text{m/s}}', '3/kg + 0.5/(m/s)'],
   ];
   for (const [tex, text] of cases) it(`writes ${tex} as ${text}`, () => expect(linear(node(tex))).toBe(text));
+  // An invisible character between the decimal point and its digit does not part them: never 1.5 for "1 if .5".
+  for (const [name, mark] of INVISIBLE) {
+    const { joined, split } = invisibleCases(mark);
+    it(`writes a condition with ${name} between a decimal point and its digit after "if"`, () => {
+      expect(linear(node(joined))).toBe(`{ 1 if .${mark}5 < x; 0 otherwise }`);
+      expect(linear(node(split))).toBe(`{ 1 if .${mark}5 < x; 0 otherwise }`);
+    });
+  }
 
   it('writes every corpus formula in printable ASCII, apart from authored \\text and blackboard letters', () => {
     for (const { tex } of corpus.accept) {

@@ -20,7 +20,7 @@ script from the network, and works from `file://` and from the AppImage's WebKit
 **Ruling.** Use the engine's MathML Core layout. `app/src/content/math.ts` parses the subset into a small tree, and
 `app/src/render/math.ts` turns that tree into `<math>` elements with Preact's `h`. A token's text is always a child
 string, and every attribute value is one of that file's constants. So no content string can become markup, a style or
-an event handler. The renderer adds 34,116 bytes of minified JavaScript and 3,470 bytes of CSS. This was measured from
+an event handler. The renderer adds 34,209 bytes of minified JavaScript and 3,470 bytes of CSS. This was measured from
 esbuild's metafile over the formula lab's bundle, built with the options `app/scripts/build-app.mjs` gives every
 bundle, counting only the bytes of the renderer's own files. Of that JavaScript, the parser (`content/math.ts`) is
 12,623 bytes. It is already in `app.js`, because the versioned loader checks formulas. The rest arrives when a screen
@@ -161,7 +161,9 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
     which follows its value directly: "1, otherwise" and `1, otherwise`. A mark with a digit straight after it in the
     condition's linear text opens a number or a ratio, not a clause (`\text{.5}`, `\text{,5}`, `\text{:5}`,
     `\text{.}5`), so it gets an "if" like any other condition: "1, if .5 is less than x" and `1 if .5 < x`, never
-    `1.5 < x`. The speech and the linear text decide this alike, from the tree and the condition's linear text.
+    `1.5 < x`. A character that draws nothing (a default-ignorable code point such as U+200B, U+2060, U+00AD or
+    U+200E) between the mark and the digit does not part them. The speech and the linear text decide this alike,
+    from the tree and the condition's linear text.
   - Authored text is one word only when it is letters and digits, or a decimal number: `T_{\text{max}}` is "capital T
     sub max", but `v_{\text{m/s}}` ends with "end sub".
   - Each script is spoken once, so speech takes time in proportion to the formula's size at any nesting depth.

@@ -269,12 +269,14 @@ function leading(node: MathNode): MathNode | undefined {
  * follows after a space. Neither the speech nor the linear form adds an "if" before either; any other condition gets
  * one. A mark with a digit straight after it in the condition's linear text (`\text{.5}`, `\text{,5}`, `\text{:5}`,
  * `\text{.}5`) opens a number or ratio, not a clause: written straight after the value it would make `1.5` of "1 if
- * .5", so it gets an "if" too. Read from the tree and the condition's linear text, so both forms decide alike.
+ * .5", so it gets an "if" too. Characters that draw nothing (a zero-width space, a word joiner, a soft hyphen, a
+ * direction mark) do not part the mark from its digit, since they are drawn as `.5` all the same. Read from the tree
+ * and the condition's linear text, so both forms decide alike.
  */
 function conditionLead(condition: MathNode, written: string): 'attached' | 'worded' | 'if' {
   const first = leading(condition);
   if (!first || !(first.t === 'mtext' || (first.t === 'mi' && first.normal))) return 'if';
-  if (/^\s*[,;:.]/.test(first.text) && !/^.\p{Nd}/u.test(written)) return 'attached';
+  if (/^\s*[,;:.]/.test(first.text) && !/^.\p{Default_Ignorable_Code_Point}*\p{Nd}/u.test(written)) return 'attached';
   return mathConditionWords.includes(/^\s*([A-Za-z]+)/.exec(first.text)?.[1]?.toLowerCase() ?? '') ? 'worded' : 'if';
 }
 const CASE_SPEECH = { attached: mathSpeech.caseAttached, worded: mathSpeech.caseOtherwise, if: mathSpeech.caseWhen } as const;
