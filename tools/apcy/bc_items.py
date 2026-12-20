@@ -18,9 +18,11 @@ The conventions and their reasons are in docs/drafting/calculus-bc-authoring.md.
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import re
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +37,7 @@ from apcy.rulelib import Violation
 from apcy.yamlio import LoadError, load_yaml
 
 ITEMS_DIR = Path("items/calculus-bc")
+REGISTRY_PATH = Path("registry/scenarios.yaml")
 SLOT_FIELDS = (
     "number",
     "module",
@@ -64,6 +67,10 @@ MATH_COMMANDS = frozenset(
 MATH_SYMBOL_COMMANDS = frozenset(",:; {}|")
 MATH_LIMIT = 4000
 DECIMAL_OPTION = re.compile(r"^-?\d+\.\d{3}$")
+NUMERIC_FORMS = (K.DECIMAL_FORM, "exact-number")
+NUMBER_TOKEN = re.compile(r"(?<![A-Za-z0-9.])(?:\d+(?:\.\d+)?|\.\d+)")
+FORMULA_SPAN = re.compile(r"\\\(.*?\\\)|\\\[.*?\\\]", re.DOTALL)
+BARE_MINUS = re.compile(r"(?<![\w.)\]])-(?=\d)")
 OPTION_ID_ORDER = tuple(K.OPTION_LETTERS)
 
 
@@ -210,6 +217,15 @@ def _plain(text: str) -> str:
     return re.sub(r"\\[()\[\]]", "", text).strip()
 
 
+def plain_option(text: str) -> str:
+    """The number a numeric option states: one pair of math delimiters and a typographic minus
+    (U+2212) are taken off, so `\\(-3\\)` reads `-3`."""
+    stripped = text.strip()
+    if stripped.startswith("\\(") and stripped.endswith("\\)"):
+        stripped = stripped[2:-2].strip()
+    return stripped.replace("\u2212", "-")
+
+
 def check_item(item: dict[str, Any], slot: dict[str, Any] | None, base: Path) -> list[Violation]:
     """The rules of one item against its blueprint slot (None: the id names no slot)."""
     where = item["id"]
@@ -244,6 +260,8 @@ def check_item(item: dict[str, Any], slot: dict[str, Any] | None, base: Path) ->
     found += _option_rules(item, slot)
     found += _distractor_rules(item)
     found += _notation_rules(item)
+    found += _minus_rules(item)
+    found += param_problems(item, base)
     found += _figure_rules(item, slot, base)
     found += _calculator_rules(item, slot)
     found += _scenario_rules(item, slot)
@@ -257,6 +275,19 @@ def _option_rules(item: dict[str, Any], slot: dict[str, Any]) -> list[Violation]
     texts = [options[letter].strip() for letter in OPTION_ID_ORDER]
     if len(set(texts)) != 4:
         found.append(Violation("item options", where, "a repeated option", "four distinct options"))
+    if slot["answer_form"] in NUMERIC_FORMS:
+        for letter, text in zip(OPTION_ID_ORDER, texts, strict=True):
+            if not (text.startswith("\\(") and text.endswith("\\)")):
+                found.append(
+                    Violation(
+                        "item options",
+                        f"{where} {letter}",
+                        text,
+                        "a number inside \\( \\), so a minus sign is typeset as one",
+                    )
+                )
+        found += _dependent_option_rules(item)
+        texts = [plain_option(text) for text in texts]
     if slot["answer_form"] == K.DECIMAL_FORM:
         for letter, text in zip(OPTION_ID_ORDER, texts, strict=True):
             if not DECIMAL_OPTION.fullmatch(text):
@@ -304,6 +335,57 @@ def _option_rules(item: dict[str, Any], slot: dict[str, Any]) -> list[Violation]
     return found
 
 
+def option_numbers(item: dict[str, Any]) -> dict[str, Fraction] | None:
+    """The value of each option of a numeric item, or None when one is not a plain number."""
+    values: dict[str, Fraction] = {}
+    for letter in OPTION_ID_ORDER:
+        value = option_value(plain_option(item["options"][letter]))
+        if value is None:
+            return None
+        values[letter] = value
+    return values
+
+
+def _decimals(text: str) -> int:
+    return len(text.split(".")[1]) if "." in text else 0
+
+
+def _dependent_option_rules(item: dict[str, Any]) -> list[Violation]:
+    """No option is the sum, difference, half or double of another option or of two others, within
+    the precision the options are written to (decision log #336, review finding on b-q11): such a
+    set lets a solver find the key from the options' arithmetic alone."""
+    values = option_numbers(item)
+    if values is None:
+        return []
+    places = max(_decimals(plain_option(t)) for t in item["options"].values())
+    slack = Fraction(1, 10**places) if places else Fraction(0)
+    found: list[Violation] = []
+    for letter, value in values.items():
+        others = {k: v for k, v in values.items() if k != letter}
+        for first, other in others.items():
+            if abs(value - 2 * other) <= slack:
+                found.append(_dependent(item, letter, f"double of {first}"))
+            if abs(value - other / 2) <= slack:
+                found.append(_dependent(item, letter, f"half of {first}"))
+        for (a, x), (b, y) in itertools.combinations(others.items(), 2):
+            if abs(value - (x + y)) <= slack:
+                found.append(_dependent(item, letter, f"the sum of {a} and {b}"))
+            if abs(value - abs(x - y)) <= slack:
+                found.append(_dependent(item, letter, f"the difference of {a} and {b}"))
+    return found
+
+
+def _dependent(item: dict[str, Any], letter: str, relation: str) -> Violation:
+    return Violation(
+        "option relation",
+        f"{item['id']} {letter}",
+        f"option {letter} is {relation}",
+        "options not derivable from each other",
+        "misleading clue: replace one with a named error that is not a sum, difference, half or "
+        "double",
+    )
+
+
 def _distractor_rules(item: dict[str, Any]) -> list[Violation]:
     where = item["id"]
     named = [d["option"] for d in item["distractors"]]
@@ -338,6 +420,177 @@ def _notation_rules(item: dict[str, Any]) -> list[Violation]:
             found.append(
                 Violation("item math", f"{item['id']} {path}", problem, "ADR 0005 notation")
             )
+    return found
+
+
+def _minus_rules(item: dict[str, Any]) -> list[Violation]:
+    """A negative number outside a formula is written with U+2212 or inside \\( \\), never with
+    an ASCII hyphen (a table cell `-3` is read as a hyphen, not a minus)."""
+    found = []
+    for path, text in item_strings(item):
+        if path.startswith("options."):
+            continue
+        outside = FORMULA_SPAN.sub(" ", text)
+        if BARE_MINUS.search(outside):
+            found.append(
+                Violation(
+                    "item minus",
+                    f"{item['id']} {path}",
+                    "an ASCII hyphen before a digit outside a formula",
+                    "a minus sign written with U+2212 or inside \\( \\)",
+                )
+            )
+    return found
+
+
+def stem_texts(item: dict[str, Any]) -> list[str]:
+    """Everything a student reads in the stem that can carry a number: paragraphs, formulas and
+    table cells (the alt text of a table and the figure marker carry none)."""
+    texts: list[str] = []
+    for block in item["stem"]:
+        kind = block["type"]
+        if kind == "paragraph":
+            texts.append(block["text"])
+        elif kind in ("math-inline", "math-display"):
+            texts.append(block["tex"])
+        elif kind == "table":
+            texts += list(block["columns"])
+            texts += [cell for row in block["rows"] for cell in row]
+    return texts
+
+
+def numeric_tokens(texts: list[str]) -> set[Fraction]:
+    """The absolute value of every number written in the texts (`-3`, `\u22123` and `3` agree)."""
+    return {Fraction(token) for text in texts for token in NUMBER_TOKEN.findall(text)}
+
+
+def param_values(item: dict[str, Any]) -> dict[str, Fraction]:
+    return {name: Fraction(str(value)) for name, value in item["params"].items()}
+
+
+def figure_inputs(spec: dict[str, Any]) -> list[str]:
+    """The strings of a figure spec that carry the numbers of its function: curve, field and polar
+    expressions, the polar interval and the axis of revolution."""
+    texts = [str(c["expr"]) for c in spec.get("curves", []) if "expr" in c]
+    if "field" in spec:
+        texts.append(str(spec["field"]["expr"]))
+    if "polar" in spec:
+        texts.append(str(spec["polar"]["expr"]))
+        texts += [str(t) for t in spec["polar"]["theta"]]
+    axis = spec.get("axis")
+    if axis:
+        texts += [str(axis[k]) for k in ("x", "y") if k in axis]
+    return texts
+
+
+def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
+    """The numeric inputs of an item are its `params` and nothing else (decision D3, #336).
+
+    Written form: a number is written in decimal, without a plus sign or trailing zeros, and a
+    negative number is matched by its absolute value (`-3`, `\\(-3\\)` and U+2212 are `3`).
+    Every number in the stem and in the figure's expressions must be a param, and every param must
+    be written in the stem or the figure. So a changed coefficient, in the stem or in a param,
+    fails here, and the machine checks read their inputs from the same map.
+    """
+    where = item["id"]
+    try:
+        values = param_values(item)
+    except (ValueError, ZeroDivisionError):
+        return [Violation("item params", where, "a param that is not a number", "numbers")]
+    wanted = {abs(v) for v in values.values()}
+    in_stem = numeric_tokens(stem_texts(item))
+    in_figure: set[Fraction] = set()
+    if "figure" in item:
+        spec_path = base / item["figure"]["spec"]
+        try:
+            in_figure = numeric_tokens(figure_inputs(load_yaml(spec_path)))
+        except (LoadError, KeyError, TypeError):
+            return []  # the figure rules report an unreadable spec
+    found = []
+    for number in sorted(in_stem | in_figure):
+        if number not in wanted:
+            source = "the stem" if number in in_stem else "the figure"
+            found.append(
+                Violation(
+                    "item params",
+                    where,
+                    f"{float(number):g} is written in {source} and is no param",
+                    "every number of the stem and the figure in `params`",
+                )
+            )
+    for name, value in sorted(values.items()):
+        if abs(value) not in in_stem | in_figure:
+            found.append(
+                Violation(
+                    "item params",
+                    f"{where} {name}",
+                    f"{float(value):g} is written in neither the stem nor the figure",
+                    "a param that the stem or the figure writes",
+                )
+            )
+    return found
+
+
+def skeleton_rules(items: list[dict[str, Any]]) -> list[Violation]:
+    """No two questions share a solution skeleton: the cross-item screen reads them (a skeleton
+    is one sentence naming the structure of the solution with every constant removed)."""
+    seen: dict[str, str] = {}
+    found = []
+    for item in items:
+        key = " ".join(item["skeleton"].lower().split())
+        if key in seen and seen[key] != item["id"]:
+            found.append(
+                Violation(
+                    "item skeleton",
+                    item["id"],
+                    f"the skeleton of {seen[key]}",
+                    "a skeleton of its own",
+                )
+            )
+        seen.setdefault(key, item["id"])
+        if re.search(r"\d", item["skeleton"]):
+            found.append(
+                Violation(
+                    "item skeleton", item["id"], "a digit in the skeleton", "constants removed"
+                )
+            )
+    return found
+
+
+def registry_rules(items: list[dict[str, Any]], registry: Path) -> list[Violation]:
+    """Every applied setting, object and named person is registered under the form's namespace
+    (`bc-N` in registry/scenarios.yaml); the registry itself keeps one owner for each."""
+    try:
+        namespaces = load_yaml(registry)["namespaces"]
+    except (LoadError, KeyError, TypeError):
+        return [Violation("item registry", str(registry), "unreadable", "a scenario registry")]
+    found = []
+    for item in items:
+        scenario = item.get("scenario")
+        if scenario is None:
+            continue
+        namespace = item["form"]
+        pool = namespaces.get(namespace)
+        if pool is None:
+            found.append(Violation("item registry", item["id"], f"no namespace {namespace}", ""))
+            continue
+        wanted = (
+            ("settings", [scenario["setting"]]),
+            ("objects", scenario["objects"]),
+            ("people", scenario.get("people", [])),
+        )
+        for category, names in wanted:
+            known = {" ".join(n.casefold().split()) for n in pool.get(category, [])}
+            for name in names:
+                if " ".join(name.casefold().split()) not in known:
+                    found.append(
+                        Violation(
+                            "item registry",
+                            f"{item['id']} {category}",
+                            f"{name!r} is not registered in {namespace}",
+                            f"an entry of {namespace}.{category} in {registry}",
+                        )
+                    )
     return found
 
 
@@ -520,9 +773,16 @@ def scenario_rules(items: list[dict[str, Any]]) -> list[Violation]:
     return found
 
 
-def check_form(form: Form, items: dict[str, dict[str, Any]], base: Path) -> list[Violation]:
+def check_form(
+    form: Form,
+    items: dict[str, dict[str, Any]],
+    base: Path,
+    registry: Path | None = REGISTRY_PATH,
+    other_items: list[dict[str, Any]] | None = None,
+) -> list[Violation]:
     """Every rule over the item records of a form, including `conform` and `keys` over the
-    projection derived from them."""
+    projection derived from them, the registry (`registry` is None to skip it) and the skeletons
+    of the other forms' items (`other_items`)."""
     slots = {slot["id"]: slot for slot in form["slots"]}
     found: list[Violation] = []
     for item in items.values():
@@ -537,6 +797,9 @@ def check_form(form: Form, items: dict[str, dict[str, Any]], base: Path) -> list
             )
         found += check_item(item, slots.get(item["id"]), base)
     found += scenario_rules(list(items.values()))
+    found += skeleton_rules([*items.values(), *(other_items or [])])
+    if registry is not None:
+        found += registry_rules(list(items.values()), registry)
     if items:
         projected = projection(form, items)
         violations, _ = conform(projected, form, False)
@@ -617,7 +880,15 @@ def projection(form: Form, items: dict[str, dict[str, Any]]) -> dict[str, Any]:
                 "difficulty": slot["difficulty"],
                 "option_order": slot["option_order"],
                 "key": item["key"],
-                "options": [{"id": letter, "text": item["options"][letter]} for letter in "ABCD"],
+                "options": [
+                    {
+                        "id": letter,
+                        "text": plain_option(item["options"][letter])
+                        if slot["answer_form"] in NUMERIC_FORMS
+                        else item["options"][letter],
+                    }
+                    for letter in "ABCD"
+                ],
             }
         )
     return {

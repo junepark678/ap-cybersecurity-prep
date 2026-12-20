@@ -326,6 +326,9 @@ def items_command(argv: list[str]) -> int:
     action = argv[0]
     parser = _parser(f"items {action}")
     parser.add_argument("--items", default=str(bc_items.ITEMS_DIR), help="item records directory")
+    parser.add_argument(
+        "--registry", default=str(bc_items.REGISTRY_PATH), help="scenario registry (check)"
+    )
     parser.add_argument("form", help="bc-1 to bc-5")
     if action == "plan":
         parser.add_argument("-o", "--output", required=True, help="directory to write")
@@ -341,7 +344,14 @@ def items_command(argv: list[str]) -> int:
     if form is None:
         return _report(f"apcy blueprint bc items {action}", [str(v) for v in problems], "")
     if action == "check":
-        problems += bc_items.check_form(form, items, base)
+        others = [
+            item
+            for other in sorted(p.name for p in items_dir.iterdir() if p.is_dir())
+            if other != arguments.form
+            for item in bc_items.load_form_items(items_dir, other)[0].values()
+        ]
+        registry = Path(arguments.registry)
+        problems += bc_items.check_form(form, items, base, registry, others)
         return _report(
             "apcy blueprint bc items check", [str(v) for v in problems], f" ({len(items)} item(s))"
         )
