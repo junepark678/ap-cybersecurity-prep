@@ -1,13 +1,17 @@
 // Shared helpers for the content tests. Imported by tests only, never by the app.
 import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ENVELOPE_FORMAT, ExamDataError, type ExamDataSource, type ScriptEnvironment } from './loader';
 import type { CatalogueEntry } from './types';
 
 type Json = Record<string, any>;
 
-/** The repository root, found from this file so no test depends on a working directory or a home path. */
-export const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
+/**
+ * The repository root, found from this file so no test depends on a working directory or a home path. Resolved from
+ * the path as a string: a jsdom test's `URL` is not the one Node's `fileURLToPath` accepts.
+ */
+export const repoRoot = `${resolve(dirname(fileURLToPath(import.meta.url)), '../../..')}/`;
 
 export function readRepoJson(relative: string): Json {
   return JSON.parse(readFileSync(`${repoRoot}${relative}`, 'utf8')) as Json;

@@ -1,5 +1,7 @@
 import type { VersionedAnswers, VersionedManifest, VersionedQuestions } from '../../content/types';
 import { planSubject, type SubjectItem } from '../../content/subject';
+import { routeKeyMatches } from '../../engine/plan';
+import { usableRubric } from '../../engine/rubric';
 import type { PlanDecisions, PlanItemState } from '../../engine/plan-session';
 import type { PlanItemResult, PlanScoreInput } from './breakdown';
 import type { Outcome } from './model';
@@ -64,21 +66,12 @@ function sat(plan: Plan, routes: PlanResultsData['routes']): Plan {
 
 const text = (response: PlanItemState['response']) => typeof response === 'string' ? response.trim() : '';
 
-function outcome(item: SubjectItem, response: PlanItemState['response'], key: string | undefined): Outcome {
-  if (key === undefined || !key.trim()) throw new RangeError(`No key for item ${item.id}`);
+function outcome(item: SubjectItem, response: PlanItemState['response'], key: string | string[] | undefined): Outcome {
+  if (key === undefined || (typeof key === 'string' && !key.trim()) || (Array.isArray(key) && !key.length)) throw new RangeError(`No key for item ${item.id}`);
   const given = text(response);
   if (!given) return 'blank';
   // Numeric keys use exact text after trimming outer whitespace, as the route rule does. A choice is its letter.
-  return given === key.trim() ? 'correct' : 'incorrect';
-}
-
-/** A usable rubric: criteria whose points add up to the question's, and none empty. Anything else is no rubric. */
-function criteriaOf(answer: VersionedAnswers['items'][string] | undefined) {
-  const scoring = answer?.scoring;
-  const criteria = scoring?.criteria;
-  if (!scoring || !criteria || new Set(criteria.map(criterion => criterion.id)).size !== criteria.length) return null;
-  const total = criteria.reduce((sum, criterion) => sum + criterion.points, 0);
-  return Number.isSafeInteger(total) && total === scoring.points ? criteria : null;
+  return routeKeyMatches(item.kind, typeof key === 'string' ? key.trim() : key, given) ? 'correct' : 'incorrect';
 }
 
 export function planResultsModel(data: PlanResultsData): PlanResultsModel {
@@ -97,11 +90,16 @@ export function planResultsModel(data: PlanResultsData): PlanResultsModel {
     if (!part) throw new RangeError(`The sitting visited ${id}, which its plan does not have`);
     for (const item of part.items) {
       const response = data.items[item.id]?.response ?? null;
+      // A pretest item is not scored and has no key (the loader forbids one): it stays in the map, unscored, so a provider can say so.
+      if (item.pretest) {
+        results.set(item.id, { item, outcome: null, rubric: null });
+        continue;
+      }
       if (item.kind === 'choice' || item.kind === 'numeric') {
         results.set(item.id, { item, outcome: outcome(item, response, answerOf(item.id)?.key), rubric: null });
         continue;
       }
-      const criteria = item.pretest ? null : criteriaOf(answerOf(item.id));
+      const criteria = usableRubric(answerOf(item.id));
       const judged = data.decisions[item.id] ?? {};
       const views = criteria?.map<FrqCriterion>(criterion => ({
         id: criterion.id, text: criterion.text, points: criterion.points,
@@ -115,7 +113,7 @@ export function planResultsModel(data: PlanResultsData): PlanResultsModel {
         item, outcome: null,
         rubric: views ? { criteria: views.length, decided, points: earned, possible } : null
       });
-      if (!item.pretest) frqs.push({
+      frqs.push({
         item, part: part.label, module: id, criteria: views, possible, earned, decided,
         complete: !!views && decided === views.length, worked: answerOf(item.id)?.rationale ?? null, response
       });

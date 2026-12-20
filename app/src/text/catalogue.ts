@@ -466,6 +466,7 @@ export const text = {
   planQuestionIn: '{part}, question {number}',
   planResultsTitle: 'Results',
   planResultsLoading: 'Preparing your results…',
+  planResultsPending: 'Saving your judgment. The totals come back once it is saved.',
   planResultsError: 'These results could not be worked out from this attempt, so none are shown. Your answers and judgments are unchanged.',
   planResultsTabMark: 'Mark written questions',
   planMarkProgress: '{decided}/{total} criteria judged overall',

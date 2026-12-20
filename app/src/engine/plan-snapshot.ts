@@ -1,5 +1,6 @@
 import { modulePolicy, partAt, validRouteDecision, type OpenVersionedExam, type RouteDecision } from './plan';
 import { validCalculator, validPlanChoice, validPlanResponse, type PlanOptions, type PlanState } from './plan-session';
+import { criterionName, isWritten } from './rubric';
 import { minute } from './time';
 import { fields, isBoundedPlanJson, maxPlanJsonValues, record, validClock } from './validation';
 
@@ -74,8 +75,6 @@ export function fitsPlanSnapshot(snapshot: PlanSnapshot, fileBytesLeft: number, 
   return fileBytesLeft >= bytes + 2 * phaseIdBytes && isBoundedPlanJson(snapshot, maxPlanJsonValues - values);
 }
 
-const criterionName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
 /**
  * Judgments belong to a finished sitting and to written items it visited. The criterion ids are checked against the
  * answers when results open: the snapshot has only the plan, which does not name them.
@@ -85,7 +84,7 @@ function validPlanDecisions(value: unknown, phase: string, expected: readonly { 
   if (!record(value)) return false;
   const entries = Object.entries(value as Record<string, unknown>);
   if (entries.length && phase !== 'finished') return false;
-  const written = new Set(expected.filter(item => (item.kind === 'typed' || item.kind === 'paper') && !item.pretest).map(item => item.id));
+  const written = new Set(expected.filter(isWritten).map(item => item.id));
   return entries.every(([id, criteria]) => written.has(id) && record(criteria) && Object.keys(criteria as object).length > 0 &&
     Object.entries(criteria as Record<string, unknown>).every(([criterion, decision]) =>
       criterionName.test(criterion) && (decision === 0 || decision === 1)));
@@ -99,6 +98,7 @@ export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): valu
       !fields(options, 'timing', 'allowEarlyEnd', 'clockOnExit') || !['standard', 'extended', 'untimed'].includes(options.timing) ||
       typeof options.allowEarlyEnd !== 'boolean' || !['runs', 'freezes'].includes(options.clockOnExit)) return false;
   // A sitting saved before judgments existed has no `decisions`: it reads as nothing judged yet.
+  if (!record(state)) return false;
   const names = ['phase', 'slot', 'active', 'deadline', 'now', 'left', 'error', 'frozen', 'tools', 'visited', 'locked', 'items', 'routes'];
   const judged = Object.prototype.hasOwnProperty.call(state, 'decisions');
   if (!fields(state, ...names, ...(judged ? ['decisions'] : []))) return false;

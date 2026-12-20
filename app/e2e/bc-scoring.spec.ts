@@ -263,6 +263,50 @@ test.describe('judgments are part of the attempt', () => {
   });
 });
 
+test.describe('totals while a judgment is still being saved', () => {
+  // The attempt store writes under the Web Lock `apcy:v2:attempts`, so a held lock leaves a judgment unsaved and
+  // the sitting's own state unchanged. The summary must not go on showing totals the student has already changed.
+  const hold = (page: Page) => page.evaluate(() => new Promise<void>(held => {
+    void navigator.locks.request('apcy:v2:attempts', () => new Promise<void>(release => {
+      window.addEventListener('release-plan-lock', () => release(), { once: true });
+      held();
+    }));
+  }));
+  const release = (page: Page) => page.evaluate(() => window.dispatchEvent(new Event('release-plan-lock')));
+
+  for (const [name, choice, after] of [
+    ['clearing an earned decision', 'Unjudged', 'withheld'],
+    ['changing an earned decision to not earned', 'Not earned', '97.4%'],
+  ] as const) {
+    test(`${name} hides the totals at once, and shows only what the session accepted once the save lands`, async ({ page, appUrl, shot }) => {
+      await open(page, appUrl);
+      await importAttempt(page, finishedAttempt('held', (_, key) => key, judgedAll(1)));
+      await resume(page);
+      await expect(figure(page, 'composite')).toHaveText('100.0%');
+      await markTab(page).click();
+      await hold(page);
+      try {
+        // A click, not `check()`: the radio does not change until the save is accepted, which `check()` would wait for.
+        await decision(page, 'point-a', choice).click();
+        await page.getByRole('tab', { name: 'Summary' }).click();
+        await expect(figure(page, 'summary-pending')).toHaveText(text.planResultsPending);
+        for (const name of ['composite', 'composite-withheld', 'rubric-points', 'keyed-correct']) await expect(figure(page, name)).toHaveCount(0);
+        await expect(page.locator('[data-results="plan"]')).not.toContainText('100.0%');
+        await shot(`pending-summary-${choice === 'Unjudged' ? 'clear' : 'change'}`);
+        // Nothing has been saved while the lock is held.
+        expect((await savedAttempts(page))[0].snapshot.state.decisions[WRITTEN[0].id]['point-a']).toBe(1);
+      } finally {
+        await release(page);
+      }
+      await expect(figure(page, 'summary-pending')).toHaveCount(0);
+      if (after === 'withheld') await expect(figure(page, 'composite-withheld')).toBeVisible();
+      else await expect(figure(page, 'composite')).toHaveText(after);
+      const saved = (await savedAttempts(page))[0].snapshot.state.decisions['fx-bc-score-frq-a-q01'];
+      expect(saved['point-a']).toBe(choice === 'Unjudged' ? undefined : 0);
+    });
+  }
+});
+
 test.describe('keyboard and layout', () => {
   test('focus order: heading, the two views, the question tabs, then each criterion group in order, and nothing is trapped', async ({ page, appUrl }) => {
     await open(page, appUrl);

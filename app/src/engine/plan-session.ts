@@ -1,6 +1,7 @@
 import { validNumericKey } from '../contracts/route-keys';
 import type { ResponseDoc } from '../contracts/session';
 import { isRouteScorable, modulePolicy, partAt, routeKeyMatches, sameRule, validRouteDecision, type OpenVersionedExam, type Route, type RouteDecision } from './plan';
+import { isWritten, usableRubric } from './rubric';
 import { minute, remainingMs, seconds } from './time';
 import { fields, freeze, isBoundedPlanJson, maxPlanStringLength, record, validClock, validResponse } from './validation';
 
@@ -591,9 +592,11 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       if (state.left || state.phase.kind !== 'finished') return null;
       const answers = await Promise.all(state.visited.map(async mid => [mid, await exam.answers(mid)] as const));
       rubrics.clear();
-      for (const [, { items }] of answers) {
-        for (const [item, answer] of Object.entries(items)) {
-          if (answer.scoring?.criteria) rubrics.set(item, new Set(answer.scoring.criteria.map(criterion => criterion.id)));
+      // Only what the results model would show: a written, non-pretest item of a visited module with a usable rubric.
+      for (const [mid, { items }] of answers) {
+        for (const { id: item, ...planned } of plan.modules.find(module => module.id === mid)?.items ?? []) {
+          const criteria = isWritten(planned) ? usableRubric(items[item]) : null;
+          if (criteria) rubrics.set(item, new Set(criteria.map(criterion => criterion.id)));
         }
       }
       return answers;

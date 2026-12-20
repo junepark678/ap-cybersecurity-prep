@@ -25,9 +25,11 @@ const CHOICES = [
 
 /** Hooks for the browser tests: a figure's name, or a data attribute whose value is never shown. */
 const data = (name: string, value: string) => ({ [`data-${name}`]: value });
+const pendingKey = (id: string, criterion: string) => `${id}\u0000${criterion}`;
 const domId = (...parts: string[]) => parts.join('-');
 
 type Loaded = { answers: Map<string, VersionedAnswers>; questions: Map<string, VersionedQuestions> };
+type Shown = (id: string, criterion: string, decision: FrqCriterion['decision']) => FrqCriterion['decision'];
 type Judge = (id: string, criterion: string, value: 0 | 1 | null) => Promise<boolean>;
 
 function Response({ frq }: { frq: FrqView }) {
@@ -38,8 +40,8 @@ function Response({ frq }: { frq: FrqView }) {
   return written.trim() ? <p class="PlanMark__written">{written}</p> : <p>{text.planMarkNoResponse}</p>;
 }
 
-function Question({ frq, prompt, exam, onJudge }: {
-  frq: FrqView; prompt: VersionedQuestions['items'][number] | undefined; exam: string; onJudge: Judge;
+function Question({ frq, prompt, exam, onJudge, shown }: {
+  frq: FrqView; prompt: VersionedQuestions['items'][number] | undefined; exam: string; onJudge: Judge; shown: Shown;
 }) {
   const [worked, setWorked] = useState(false);
   const part = t('planModule', { number: frq.part });
@@ -67,7 +69,7 @@ function Question({ frq, prompt, exam, onJudge }: {
           </p>
           <Segmented name={domId('judge', key, criterion.id)} size={COMPACT} hideLegend
             legend={t('planMarkCriterionName', { number: index + 1, part, question: frq.item.number })}
-            options={CHOICES} value={toJudgment(criterion.decision)}
+            options={CHOICES} value={toJudgment(shown(key, criterion.id, criterion.decision))}
             onChange={judgment => { void onJudge(key, criterion.id, toDecision(judgment)); }} />
         </li>)}</ol>
         <p class="PlanMark__subtotal" role="status" {...data('figure', 'question-points')}>
@@ -87,9 +89,9 @@ function Question({ frq, prompt, exam, onJudge }: {
   </div>;
 }
 
-function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, onSummary }: {
+function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, shown, onSummary }: {
   frqs: FrqView[]; questions: Loaded['questions']; exam: string; state: PlanState; selected: string; onSelect: (id: string) => void;
-  onJudge: Judge; onSummary: () => void;
+  onJudge: Judge; shown: Shown; onSummary: () => void;
 }) {
   const criteria = frqs.reduce((sum, frq) => sum + (frq.criteria?.length ?? 0), 0);
   const decided = frqs.reduce((sum, frq) => sum + frq.decided, 0);
@@ -111,7 +113,7 @@ function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, on
           <span class="PlanMark__count">{t('planMarkTabCount', { decided: frq.decided, total: frq.criteria?.length ?? 0 })}</span></>
       }))} />
     {frqs.map(frq => <div key={frq.item.id} {...tabPanel(MARKS, frq.item.id, selected)}>
-      {frq.item.id === selected ? <Question frq={frq} prompt={promptOf(frq)} exam={exam} onJudge={onJudge} /> : null}
+      {frq.item.id === selected ? <Question frq={frq} prompt={promptOf(frq)} exam={exam} onJudge={onJudge} shown={shown} /> : null}
     </div>)}
   </div>;
 }
@@ -123,6 +125,27 @@ function Marking({ frqs, questions, exam, state, selected, onSelect, onJudge, on
  * totals, the practice composite among them, stay withheld until every criterion is judged.
  */
 export function PlanResults({ session, state, onJudge }: { session: PlanSession; state: PlanState; onJudge: Judge }) {
+  // A judgment is not part of the sitting until the session accepts it, and the save can take a while. Until every
+  // outstanding one has settled the totals could be of a decision the student has already changed, so they are not
+  // shown. The radio shows the choice meanwhile, so the control does not spring back; it follows the session once the
+  // save settles, which is also how a refused one reverts.
+  const [chosen, setChosen] = useState<Record<string, { value: 0 | 1 | null; count: number }>>({});
+  const pending = Object.keys(chosen).length > 0;
+  const judge: Judge = async (id, criterion, value) => {
+    const key = pendingKey(id, criterion);
+    setChosen(current => ({ ...current, [key]: { value, count: (current[key]?.count ?? 0) + 1 } }));
+    try { return await onJudge(id, criterion, value); }
+    finally {
+      setChosen(current => {
+        const { [key]: entry, ...rest } = current;
+        return entry && entry.count > 1 ? { ...current, [key]: { ...entry, count: entry.count - 1 } } : rest;
+      });
+    }
+  };
+  const shown = (id: string, criterion: string, decision: FrqCriterion['decision']) => {
+    const entry = chosen[pendingKey(id, criterion)];
+    return entry ? entry.value : decision;
+  };
   const [loaded, setLoaded] = useState<Loaded | 'failed' | null>(null);
   const [view, setView] = useState(SUMMARY);
   // Which written question is open stays with the results, so going to the summary and back returns to it.
@@ -136,7 +159,7 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
   }, [session]);
 
   const { visited, routes, items, decisions } = state;
-  const shown = useMemo(() => {
+  const results = useMemo(() => {
     if (!loaded || loaded === 'failed') return loaded;
     try {
       const model = planResultsModel({ manifest: session.manifest, ...loaded, visited, routes, items, decisions });
@@ -144,9 +167,9 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
     } catch { return 'failed' as const; }
   }, [session, loaded, visited, routes, items, decisions]);
 
-  if (shown === null) return <p role="status">{text.planResultsLoading}</p>;
-  if (shown === 'failed') return <p role="alert">{text.planResultsError}</p>;
-  const { model, breakdown, questions } = shown;
+  if (results === null) return <p role="status">{text.planResultsLoading}</p>;
+  if (results === 'failed') return <p role="alert">{text.planResultsError}</p>;
+  const { model, breakdown, questions } = results;
   const choose = (id: string) => {
     setView(id);
     document.getElementById(tabIds(VIEWS, id).tab)?.focus();
@@ -154,13 +177,15 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
   return <section class="PlanResults" aria-labelledby="plan-results-title" {...data('results', 'plan')}>
     <h2 id="plan-results-title">{text.planResultsTitle}</h2>
     <Tabs label={text.resultsViews} prefix={VIEWS} selected={view} onSelect={setView}
-      tabs={[{ id: SUMMARY, label: text.resultsTabSummary }, { id: MARK, label: text.planResultsTabMark }]} />
+      tabs={model.frqs.length ? [{ id: SUMMARY, label: text.resultsTabSummary }, { id: MARK, label: text.planResultsTabMark }]
+        : [{ id: SUMMARY, label: text.resultsTabSummary }]} />
     <section {...tabPanel(VIEWS, SUMMARY, view)} class="PlanResults__panel">
-      <Summary breakdown={breakdown} onScoring={() => choose(MARK)} />
+      {pending ? <p role="status" {...data('figure', 'summary-pending')}>{text.planResultsPending}</p>
+        : <Summary breakdown={breakdown} onScoring={() => { if (model.frqs.length) choose(MARK); }} />}
     </section>
-    <section {...tabPanel(VIEWS, MARK, view)} class="PlanResults__panel">
-      {view === MARK ? <Marking frqs={model.frqs} questions={questions} exam={session.manifest.plan.form} state={state} onJudge={onJudge} onSummary={() => choose(SUMMARY)}
+    {model.frqs.length ? <section {...tabPanel(VIEWS, MARK, view)} class="PlanResults__panel">
+      {view === MARK ? <Marking frqs={model.frqs} questions={questions} exam={session.manifest.plan.form} state={state} onJudge={judge} shown={shown} onSummary={() => choose(SUMMARY)}
         selected={model.frqs.some(frq => frq.item.id === question) ? question : model.frqs[0]?.item.id ?? ''} onSelect={setQuestion} /> : null}
-    </section>
+    </section> : null}
   </section>;
 }

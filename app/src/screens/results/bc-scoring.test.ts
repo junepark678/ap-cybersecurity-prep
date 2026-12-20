@@ -1,13 +1,17 @@
-import { describe, expect, it } from 'vitest';
+// @vitest-environment jsdom
+import { h, render } from 'preact';
+import { act } from 'preact/test-utils';
+import { afterEach, describe, expect, it } from 'vitest';
 import { EXAM_PROFILES } from '../../content/generated/profiles';
 import { readRepoJson } from '../../content/test-support';
 import type { OpenVersionedExam } from '../../engine/plan';
 import { createPlanSession, type PlanOptions } from '../../engine/plan-session';
-import { fitsPlanSnapshot, inspectPlanSnapshot, planIdentity } from '../../engine/plan-snapshot';
+import { fitsPlanSnapshot, inspectPlanSnapshot, planIdentity, validPlanSnapshot } from '../../engine/plan-snapshot';
 import { createPlanAttempts, parsePlanFile, serializePlanAttempt } from '../../storage/plan-attempts';
 import { local } from '../../testing/local-storage';
 import { t, text } from '../../text/catalogue';
 import { planBreakdown, type ScoreBreakdown } from './breakdown';
+import { PlanResults } from './PlanResults';
 import { planResultsModel } from './plan-results';
 
 // Six independently scored written questions and 42 keyed ones (#361), over the synthetic fx-bc-score form.
@@ -29,11 +33,16 @@ const POINTS: Record<string, Record<string, number>> = {
   [E]: { 'point-a': 1, 'point-b': 1, 'point-c': 1, 'point-d': 1 }, [F]: { 'point-a': 1, 'point-b': 2 },
 };
 
-function exam(): OpenVersionedExam {
+/** The form as authored, or with its answers changed by `alter` (a module's id and its answers, which it may edit). */
+function exam(alter?: (module: string, answers: Record<string, any>) => void): OpenVersionedExam {
   return {
     manifest: { plan, plan_hash: 'bc-score-hash', profile: EXAM_PROFILES['calculus-bc/1'] } as unknown as OpenVersionedExam['manifest'],
     questions: async module => ({ items: plan.modules.find(entry => entry.id === module)!.items }) as never,
-    answers: async module => ({ items: readRepoJson(`exams/fixtures/${FORM}/keys/${module}.json`) }) as never,
+    answers: async module => {
+      const items = readRepoJson(`exams/fixtures/${FORM}/keys/${module}.json`);
+      alter?.(module, items);
+      return { items } as never;
+    },
     routeKeys: async () => { throw new Error('This form has no route'); },
   };
 }
@@ -317,6 +326,19 @@ describe('judgments are part of the attempt', () => {
     expect(() => inspectPlanSnapshot(open, early)).toThrow('Invalid attempt file');
   });
 
+  it('answers false, and does not throw, for a snapshot whose state is not an object', async () => {
+    const open = exam();
+    const store = createPlanAttempts(snapshotValidation, local());
+    const session = start(open, store);
+    await sit(session, nothing);
+    const good = parsePlanFile(store.export(open, 'first'));
+    expect(validPlanSnapshot({ ...good }, open)).toBe(true);
+    for (const state of [null, undefined, [], 'finished', 7, true]) {
+      expect(() => validPlanSnapshot({ ...good, state }, open)).not.toThrow();
+      expect(validPlanSnapshot({ ...good, state }, open)).toBe(false);
+    }
+  });
+
   it('refuses results that contradict the answers: a judgment on a criterion the rubric lacks, or a keyed item with no key', async () => {
     const open = exam();
     const session = start(open, createPlanAttempts(snapshotValidation, local()));
@@ -328,6 +350,43 @@ describe('judgments are part of the attempt', () => {
     const answers = new Map(data.answers);
     answers.set('mcq-a', { items: {} });
     expect(() => planResultsModel({ ...data, answers, decisions: {} })).toThrow(/No key/);
+  });
+
+  it('takes judgments only where the results would show them: a usable rubric on a written question', async () => {
+    // A rubric whose points do not add up is no rubric to results, so a judgment on it is refused as well (it was once
+    // accepted, saved, and then failed the next time results were built).
+    const open = exam((module, answers) => {
+      if (module === 'frq-b') answers[F].scoring.points = 99;
+      // A keyed question that carries scoring metadata is still a keyed question.
+      if (module === 'mcq-a') answers[item('mcq-a-q01')].scoring = { points: 1, criteria: [{ id: 'point-a', text: 'Synthetic.', points: 1 }] };
+    });
+    const store = createPlanAttempts(snapshotValidation, local());
+    const session = start(open, store);
+    await sit(session, everyKey);
+    await load(session);
+    expect(await judge(session, F, 'point-a', 1)).toBe(false);
+    expect(await judge(session, item('mcq-a-q01'), 'point-a', 1)).toBe(false);
+    expect(await judge(session, E, 'point-a', 1)).toBe(true);
+    // What was refused left no trace, so the results still open and the saved attempt still restores.
+    expect(session.getState().decisions).toEqual({ [E]: { 'point-a': 1 } });
+    const { model, breakdown } = await modelOf(session);
+    expect(model.frqs.find(frq => frq.item.id === F)!.criteria).toBeNull();
+    expect(card(breakdown, 'composite').figure.name).toBe('composite-withheld');
+    const restored = await restore(open, store);
+    expect(await restored.ready).toBe(true);
+    expect(restored.getState().decisions).toEqual({ [E]: { 'point-a': 1 } });
+    expect((await modelOf(restored)).model.frqs).toHaveLength(6);
+  });
+
+  it('takes a judgment on nothing until the answers have been loaded, and on no item the sitting did not visit', async () => {
+    const open = exam();
+    const session = start(open, createPlanAttempts(snapshotValidation, local()));
+    await sit(session, everyKey);
+    expect(await judge(session, A, 'point-a', 1)).toBe(false);
+    await load(session);
+    expect(await judge(session, A, 'point-a', 1)).toBe(true);
+    expect(await judge(session, 'fx-bc-score-nowhere', 'point-a', 1)).toBe(false);
+    expect(await judge(session, A, 'point-a', 2 as never)).toBe(false);
   });
 
   it('names a question with no usable rubric rather than counting it as zero', async () => {
@@ -345,5 +404,87 @@ describe('judgments are part of the attempt', () => {
     expect(rowText(breakdown, 'frq', F)).toBe(text.summaryNoRubricShort);
     expect(card(breakdown, 'composite').figure.name).toBe('composite-withheld');
     expect(card(breakdown, 'rubric').notes.map(note => note.text)).toContain(t('summaryRubricMissingOne'));
+  });
+});
+
+describe('the totals while a judgment is still being saved', () => {
+  let host: HTMLElement | null = null;
+  afterEach(() => { if (host) render(null, host); host?.remove(); host = null; });
+
+  /** The results view over a sitting whose judgments are saved only when the test says so. */
+  async function show(session: ReturnType<typeof start>) {
+    host = document.body.appendChild(document.createElement('div'));
+    const held: { run: () => Promise<boolean>; resolve: (done: boolean) => void }[] = [];
+    const onJudge = (id: string, criterion: string, value: 0 | 1 | null) => new Promise<boolean>(resolve => {
+      held.push({ run: () => judge(session, id, criterion, value), resolve });
+    });
+    const paint = () => act(() => { render(h(PlanResults, { session, state: session.getState(), onJudge }), host!); });
+    await act(async () => { await paint(); });
+    for (let wait = 0; wait < 5; wait++) await act(async () => { await new Promise(done => setTimeout(done, 0)); });
+    return { held, paint };
+  }
+  const tab = (name: string) => [...host!.querySelectorAll<HTMLElement>('[role=tab]')].find(entry => entry.textContent!.startsWith(name))!;
+  const figure = (name: string) => host!.querySelector(`[data-figure="${name}"]`)?.textContent ?? null;
+  const settle = () => act(async () => { await new Promise(done => setTimeout(done, 0)); });
+  /** Choose a judgment for a criterion by its radio, as a student would. */
+  const choose = (question: string, criterion: string, value: 'earned' | 'not' | 'unjudged') => act(() => {
+    host!.querySelector<HTMLInputElement>(`[data-question="${question}"] [data-criterion="${criterion}"] input[value="${value}"]`)!.click();
+  });
+
+  async function fullyEarned() {
+    const session = start(exam(), createPlanAttempts(snapshotValidation, local()));
+    await sit(session, everyKey);
+    await load(session);
+    await judgeAll(session, () => 1);
+    return session;
+  }
+
+  it.each([
+    ['clearing an earned decision', 'unjudged', 'composite-withheld', null],
+    ['changing an earned decision to not earned', 'not', 'composite', '97.4%'],
+  ] as const)('hides the composite and the totals from the moment of %s, and shows what was accepted after it', async (_name, next, after, composite) => {
+    const session = await fullyEarned();
+    const { held, paint } = await show(session);
+    expect(figure('composite')).toBe('100.0%');
+    await act(() => { tab('Mark').click(); });
+    await choose(A, 'point-a', next);
+    expect(held).toHaveLength(1);
+    // Nothing has been accepted yet, so the session still says 100.0%: and the summary must not say so.
+    expect(session.getState().decisions[A]['point-a']).toBe(1);
+    await act(() => { tab('Summary').click(); });
+    for (const name of ['composite', 'composite-withheld', 'rubric-points', 'keyed-correct', 'rubric-scored']) expect(figure(name)).toBeNull();
+    expect(figure('summary-pending')).toBe(text.planResultsPending);
+    expect(host!.textContent).not.toContain('100.0%');
+
+    // The session accepts the command; the totals come back from the state it now holds.
+    held[0].resolve(await held[0].run());
+    await settle();
+    await paint();
+    await settle();
+    expect(figure('summary-pending')).toBeNull();
+    expect(figure(after)).not.toBeNull();
+    if (composite) expect(figure('composite')).toBe(composite);
+  });
+
+  it('keeps the totals hidden until every outstanding judgment has settled, and shows the old ones again if one is refused', async () => {
+    const session = await fullyEarned();
+    const { held, paint } = await show(session);
+    await act(() => { tab('Mark').click(); });
+    await choose(A, 'point-a', 'not');
+    await choose(A, 'point-b', 'not');
+    expect(held).toHaveLength(2);
+    await act(() => { tab('Summary').click(); });
+    held[0].resolve(await held[0].run());
+    await settle();
+    await paint();
+    expect(figure('composite')).toBeNull();
+    expect(figure('summary-pending')).not.toBeNull();
+    held[1].resolve(false);
+    await settle();
+    await paint();
+    await settle();
+    expect(figure('summary-pending')).toBeNull();
+    // 19 points less the one criterion that was accepted: 18/19 with all keyed right.
+    expect(figure('composite')).toBe('97.4%');
   });
 });
