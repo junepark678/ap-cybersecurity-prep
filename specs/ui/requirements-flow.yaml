@@ -2146,9 +2146,8 @@ requirements:
   area: FRQ
   kind: text
   statement: >-
-    A small grey caption, right-aligned above the row of controls, tells the student that the
-    response saves automatically. Write our own sentence; its function is to reassure the
-    student.
+    A small grey caption, right-aligned above the row of controls, reads
+    “We keep your work as you type.” It reassures students that their work is kept without any extra action.
   basis: documented
   source: CAP-EDITOR
   own_design: true

@@ -55,7 +55,7 @@ The results view (B3.7) draws a stored response with `<ResponseView doc={attempt
   read-only. At time-up (or when another window takes over) the binding switches it off, the toolbar is disabled
   except Copy, and the caption says the response can no longer be changed. An edit the engine refuses is rolled back
   to the stored response. Tab still reaches the box. Ctrl+A (Cmd+A on macOS) selects only that response for Copy.
-- **Saving.** The caption reads "Your response saves automatically." (DEC-58). While `attachStorage` reports `failed`
+- **Saving.** The caption reads "We keep your work as you type." (DEC-58). While `attachStorage` reports `failed`
   it becomes a warning, and it returns once a write succeeds. `unavailable` and `superseded` have their own warnings.
   The binding flushes storage when the box loses focus.
 - **Time-up.** `commitResponseInput()` drains pending DOM mutations, including unfinished composition input, even
