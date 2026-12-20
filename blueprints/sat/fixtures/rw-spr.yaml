@@ -1,0 +1,7 @@
+base: sat-1
+description: "A Reading and Writing slot as spr."
+edits:
+  - {op: replace, path: "/modules/0/slots/0/format", value: spr}
+expect:
+  - {rule: format, where: sat-1/r1/q01}
+  - {rule: "path SPR", where: "sat-1/path ll"}

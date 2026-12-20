@@ -1,0 +1,9 @@
+base: sat-1
+description: "r2-upper runs 34 minutes."
+edits:
+  - {op: replace, path: "/modules/2/minutes", value: 34}
+expect:
+  - {rule: "module minutes", where: sat-1/r2-upper}
+  - {rule: "alternative match", where: sat-1/r2-upper}
+  - {rule: "totals record", where: sat-1/totals}
+  - {rule: "path count", where: "sat-1/path ul"}

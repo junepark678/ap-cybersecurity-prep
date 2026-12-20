@@ -1,0 +1,10 @@
+base: sat-1
+description: "One m2-upper slot moves from M-A to M-AM; counts, format and tags still hold."
+edits:
+  - {op: replace, path: "/modules/5/slots/1/domain", value: M-AM}
+  - {op: replace, path: "/modules/5/slots/1/skill", value: M-AM-04}
+expect:
+  - {rule: "twin slot", where: sat-1/m2-upper/q02}
+  - {rule: "path domain", where: "sat-1/path lu"}
+  - {rule: "module domain", where: sat-1/m2-upper}
+  - {rule: "path equality", where: "sat-1/path lu"}

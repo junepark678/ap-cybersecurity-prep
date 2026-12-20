@@ -1,0 +1,10 @@
+base: sat-1
+description: "A Reading and Writing slot with domain RW-I and skill M-A-01."
+edits:
+  - {op: replace, path: "/modules/0/slots/0/domain", value: RW-I}
+  - {op: replace, path: "/modules/0/slots/0/skill", value: M-A-01}
+expect:
+  - {rule: taxonomy, where: sat-1/r1/q01}
+  - {rule: order, where: sat-1/r1/q01}
+  - {rule: "module domain", where: sat-1/r1}
+  - {rule: "path domain", where: "sat-1/path ll"}

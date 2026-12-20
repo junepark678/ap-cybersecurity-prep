@@ -1,0 +1,6 @@
+base: sat-1
+description: "A threshold inside the route rule."
+edits:
+  - {op: "add", path: "/plan/1/rule/threshold", value: 13}
+expect:
+  - {rule: schema, where: "sat-1 plan[1].rule"}

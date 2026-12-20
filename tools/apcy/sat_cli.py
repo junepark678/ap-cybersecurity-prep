@@ -1,0 +1,175 @@
+"""Command line of ``apcy blueprint sat check | generate | conform``.
+
+Exit codes: 0 ok, 1 violations, 2 bad usage. ``check`` never writes. Diagnostics print one per line
+in a deterministic order: rule group, then location.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from apcy import sat_blueprint as B
+from apcy import sat_blueprint_constants as K
+from apcy.rulelib import Violation
+from apcy.sat_conform import SUBJECTS, conform, load_authored
+from apcy.sat_evidence import check_checks, check_evidence, check_screen
+from apcy.yamlio import LoadError, load_yaml
+
+USAGE = "usage: apcy blueprint sat {check|generate|conform} ..."
+
+
+def _report(command: str, problems: list[Violation], ok_detail: str) -> int:
+    for problem in B.sort_violations(problems):
+        print(problem, file=sys.stderr)
+    if problems:
+        print(f"{command}: {len(problems)} problem(s)", file=sys.stderr)
+        return 1
+    print(f"{command}: ok{ok_detail}")
+    return 0
+
+
+def _parse(parser: argparse.ArgumentParser, argv: list[str]) -> argparse.Namespace | int:
+    try:
+        return parser.parse_args(argv)
+    except SystemExit as stop:
+        return stop.code if isinstance(stop.code, int) else 2
+
+
+def _check_reviews(root: Path, forms: dict[str, dict]) -> list[Violation]:
+    found: list[Violation] = []
+    for name, record in sorted(forms.items()):
+        for file, check in (("blueprint.yaml", check_evidence), ("checks.yaml", check_checks)):
+            path = root / name / file
+            if path.is_file():
+                try:
+                    found += check(record, load_yaml(path), f"{root.name}/{name}/{path.stem}")
+                except LoadError as error:
+                    found.append(
+                        Violation(
+                            "load", f"{name}/{path.stem}", "unreadable", "strict YAML", str(error)
+                        )
+                    )
+    screen = root / "batch" / "screen.yaml"
+    if screen.is_file():
+        try:
+            found += check_screen(load_yaml(screen))
+        except LoadError as error:
+            found.append(Violation("load", "batch/screen", "unreadable", "strict YAML", str(error)))
+    return found
+
+
+def check_command(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="apcy blueprint sat check")
+    parser.add_argument(
+        "--root", default=str(B.BLUEPRINT_DIR), help="directory of sat-1.yaml .. sat-5.yaml"
+    )
+    parser.add_argument(
+        "--reviews", help="reviews/sat directory: also check the evidence files found there"
+    )
+    parser.add_argument("--no-spec-pin", action="store_true", help="skip the specs/sat file test")
+    arguments = _parse(parser, argv)
+    if isinstance(arguments, int):
+        return arguments
+    root = Path(arguments.root)
+    if not root.is_dir():
+        print(f"apcy blueprint sat check: {root} is not a directory", file=sys.stderr)
+        return 2
+    reviews = Path(arguments.reviews) if arguments.reviews else None
+    if reviews is not None and not reviews.is_dir():
+        print(f"apcy blueprint sat check: {reviews} is not a directory", file=sys.stderr)
+        return 2
+    problems, read = B.check_root(root, spec_root=None if arguments.no_spec_pin else B.REPO)
+    if reviews is not None:
+        forms = {}
+        for number in range(1, K.FORMS + 1):
+            path = root / f"sat-{number}.yaml"
+            if path.is_file():
+                try:
+                    forms[f"sat-{number}"] = load_yaml(path)
+                except LoadError:
+                    continue
+        clean = {n: r for n, r in forms.items() if not B.check_form(r, stem=n, spec_root=None)}
+        problems += _check_reviews(reviews, clean)
+    return _report("apcy blueprint sat check", problems, f" ({read} form(s))")
+
+
+def generate_command(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="apcy blueprint sat generate")
+    parser.add_argument("directory", help="where to write sat-1.yaml .. sat-5.yaml")
+    arguments = _parse(parser, argv)
+    if isinstance(arguments, int):
+        return arguments
+    directory = Path(arguments.directory)
+    if directory.exists() and not directory.is_dir():
+        print(f"apcy blueprint sat generate: {directory} is not a directory", file=sys.stderr)
+        return 2
+    written = B.write_forms(directory)
+    print(f"apcy blueprint sat generate: wrote {len(written)} file(s) to {directory}")
+    return 0
+
+
+def conform_command(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="apcy blueprint sat conform")
+    parser.add_argument("items", nargs="+", help="authored item records (schema sat-authored)")
+    parser.add_argument("--root", default=str(B.BLUEPRINT_DIR), help="directory of the blueprints")
+    parser.add_argument("--complete", action="store_true", help="every item must be authored")
+    parser.add_argument("--subject", choices=SUBJECTS, help="with --complete: one section only")
+    arguments = _parse(parser, argv)
+    if isinstance(arguments, int):
+        return arguments
+    if arguments.subject and not arguments.complete:
+        print("apcy blueprint sat conform: --subject needs --complete", file=sys.stderr)
+        return 2
+    root = Path(arguments.root)
+    if not root.is_dir():
+        print(f"apcy blueprint sat conform: {root} is not a directory", file=sys.stderr)
+        return 2
+    problems: list[Violation] = []
+    count = 0
+    for name in arguments.items:
+        path = Path(name)
+        if not path.is_file():
+            print(f"apcy blueprint sat conform: {path} is not a file", file=sys.stderr)
+            return 2
+        authored, errors = load_authored(path)
+        problems += errors
+        if authored is None:
+            continue
+        form = authored.get("form") if isinstance(authored, dict) else None
+        blueprint = root / f"{form}.yaml"
+        if not isinstance(form, str) or not blueprint.is_file():
+            problems.append(
+                Violation("conform id", path.name, f"form {form!r}", f"a blueprint in {root}")
+            )
+            continue
+        try:
+            record = load_yaml(blueprint)
+        except LoadError as error:
+            problems.append(Violation("load", form, "unreadable", "strict YAML", str(error)))
+            continue
+        broken = B.check_form(record, stem=form, spec_root=B.REPO)
+        if broken:
+            problems += broken
+            continue
+        found, notices = conform(
+            record,
+            authored,
+            complete=arguments.complete,
+            subject=arguments.subject,
+            label=path.name,
+        )
+        for notice in notices:
+            print(f"notice: {notice}")
+        problems += found
+        count += 1
+    return _report("apcy blueprint sat conform", problems, f" ({count} record(s))")
+
+
+def sat_main(argv: list[str]) -> int:
+    if not argv or argv[0] not in ("check", "generate", "conform"):
+        print(USAGE, file=sys.stderr)
+        return 2
+    handler = {"check": check_command, "generate": generate_command, "conform": conform_command}
+    return handler[argv[0]](argv[1:])

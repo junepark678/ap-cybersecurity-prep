@@ -1,0 +1,7 @@
+base: sat-1
+target: evidence
+description: "A field the schema does not know."
+edits:
+  - {op: "add", path: "/rounds/0/waived", value: true}
+expect:
+  - {rule: schema, where: "sat-1/evidence rounds[0]"}

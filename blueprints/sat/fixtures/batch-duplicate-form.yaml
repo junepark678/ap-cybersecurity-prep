@@ -1,0 +1,7 @@
+base: sat-2
+batch: [sat-1]
+description: "Form sat-2 carries the modules of sat-1 under renamed ids."
+edits:
+  - {op: replace, path: "/modules", from_form: sat-1}
+expect:
+  - {rule: "form distinct", where: "sat-1, sat-2"}

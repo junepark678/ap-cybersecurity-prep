@@ -1,0 +1,11 @@
+base: sat-1
+description: "One pretest flag cleared in m2-upper."
+edits:
+  - {op: replace, path: "/modules/5/slots/12/pretest", value: false}
+expect:
+  - {rule: "pretest count", where: sat-1/m2-upper}
+  - {rule: "twin slot", where: sat-1/m2-upper/q13}
+  - {rule: "path count", where: "sat-1/path lu"}
+  - {rule: "totals record", where: sat-1/totals}
+  - {rule: "path domain", where: "sat-1/path lu"}
+  - {rule: "path equality", where: "sat-1/path lu"}

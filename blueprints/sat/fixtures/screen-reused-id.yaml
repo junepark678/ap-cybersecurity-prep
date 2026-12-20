@@ -1,0 +1,7 @@
+base: sat-1
+target: screen
+description: "A row id is used twice."
+edits:
+  - {op: replace, path: "/rounds/0/adjudications/1/id", value: sat-d-0001}
+expect:
+  - {rule: "screen integrity", where: "reviews/sat/batch/screen round 1/sat-d-0001"}

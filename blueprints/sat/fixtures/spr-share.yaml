@@ -1,0 +1,9 @@
+base: sat-1
+description: "Four more spr slots in m1."
+edits:
+  - {op: replace, path: "/modules/3/slots/0/format", value: spr}
+  - {op: replace, path: "/modules/3/slots/1/format", value: spr}
+  - {op: replace, path: "/modules/3/slots/2/format", value: spr}
+  - {op: replace, path: "/modules/3/slots/3/format", value: spr}
+expect:
+  - {rule: "path SPR", where: "sat-1/path ll"}

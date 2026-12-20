@@ -1,0 +1,8 @@
+base: sat-1
+description: "The M-PDA-04 slot as spr."
+edits:
+  - {op: replace, path: "/modules/3/slots/19/format", value: spr}
+expect:
+  - {rule: "SPR eligibility", where: sat-1/m1/q20}
+  - {rule: "calculator use", where: sat-1/m1/q20}
+  - {rule: "path SPR", where: sat-1/m1}

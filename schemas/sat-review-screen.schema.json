@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/sat-review-screen.schema.json",
+  "title": "SAT cross-form screening ledger",
+  "description": "reviews/sat/batch/screen.yaml: duplicate and misleading-clue adjudications across the whole bank. Structure only; the integrity rules (unique ids, status and decision pairing, inventory hash, pair count) are checked by `apcy blueprint sat check --reviews`.",
+  "type": "object",
+  "required": ["schema_version", "rounds"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "rounds": { "type": "array", "items": { "$ref": "#/$defs/round" } }
+  },
+  "$defs": {
+    "round": {
+      "type": "object",
+      "required": [
+        "revision",
+        "date",
+        "reviewer_model",
+        "inventory_hash",
+        "items",
+        "pair_count",
+        "detector_version",
+        "report",
+        "adjudications"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "revision": { "type": "integer", "minimum": 1, "maximum": 999 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "reviewer_model": { "type": "string", "pattern": "^\\S(.*\\S)?$", "maxLength": 100 },
+        "inventory_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "hash"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^sat-[1-5]-[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2}$" },
+              "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        },
+        "pair_count": { "type": "integer", "minimum": 0, "maximum": 999999 },
+        "detector_version": { "type": "integer", "minimum": 1, "maximum": 999 },
+        "report": {
+          "description": "A repository-relative Markdown path.",
+          "type": "string",
+          "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9._/-]*\\.md$",
+          "maxLength": 200
+        },
+        "adjudications": { "type": "array", "items": { "$ref": "#/$defs/adjudication" } }
+      }
+    },
+    "adjudication": {
+      "type": "object",
+      "required": [
+        "id",
+        "rule",
+        "items",
+        "hashes",
+        "evidence",
+        "score_ppm",
+        "status",
+        "decision",
+        "reason",
+        "reviewer_model",
+        "date",
+        "supersedes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^sat-d-[0-9]{4}$" },
+        "rule": {
+          "enum": [
+            "prompt-similarity",
+            "stimulus-similarity",
+            "option-multiset",
+            "math-template",
+            "fingerprint-match",
+            "stem-identical",
+            "key-leak",
+            "answer-phrase",
+            "internal-clue",
+            "manual"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": { "type": "string", "pattern": "^sat-[1-5]-[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2}$" }
+        },
+        "hashes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        },
+        "evidence": { "type": "string", "pattern": "^\\S(.*\\S)?$", "maxLength": 2000 },
+        "score_ppm": {
+          "description": "floor(1,000,000 x score); null for a finding with no score.",
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "status": { "enum": ["open", "disputed", "fixed", "withdrawn"] },
+        "decision": { "enum": ["pending", "rewrite", "rechecked", "false-positive"] },
+        "reason": { "type": "string", "pattern": "^\\S(.*\\S)?$", "maxLength": 2000 },
+        "reviewer_model": { "type": "string", "pattern": "^\\S(.*\\S)?$", "maxLength": 100 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "supersedes": { "type": ["string", "null"], "pattern": "^sat-d-[0-9]{4}$" }
+      }
+    }
+  }
+}

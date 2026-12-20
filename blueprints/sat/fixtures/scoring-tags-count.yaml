@@ -1,0 +1,10 @@
+base: sat-1
+description: "A third pretest flag in r1."
+edits:
+  - {op: replace, path: "/modules/0/slots/10/pretest", value: true}
+expect:
+  - {rule: "pretest count", where: sat-1/r1}
+  - {rule: "scorable record", where: "sat-1/plan[1]"}
+  - {rule: "totals record", where: sat-1/totals}
+  - {rule: "path count", where: "sat-1/path ll"}
+  - {rule: "path domain", where: "sat-1/path ll"}

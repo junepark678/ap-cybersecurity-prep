@@ -1,0 +1,9 @@
+base: sat-1
+description: "One m2-upper pretest flag moved to another slot; m2-lower keeps its position."
+edits:
+  - {op: replace, path: "/modules/5/slots/13/pretest", value: false}
+  - {op: replace, path: "/modules/5/slots/14/pretest", value: true}
+expect:
+  - {rule: "twin slot", where: sat-1/m2-upper/q14}
+  - {rule: "path domain", where: "sat-1/path lu"}
+  - {rule: "path equality", where: "sat-1/path lu"}
