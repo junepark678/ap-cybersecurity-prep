@@ -36,9 +36,11 @@ Scope: reviewed changed prose in `blueprint.md`, `responses-and-scoring.md`,
 and this record against the permitted references named above. The check found
 no copied sentences or source-tracking paraphrases; examples use invented
 numbers. Formulas appear only as standard facts. No artwork, screen text, or
-instructions were transferred. The longest exact overlaps are eight words:
-“Systems of two linear equations in two variables” and “Inference from sample
-statistics and margin of error.” These are official skill/domain labels used
-as identifiers. They are distinct from prose, where overlap is limited to
+instructions were transferred. Overlap is counted in consecutive
+whitespace-separated words, with a hyphenated term counted as one word. The
+longest exact overlap is nine words: the M-PDA-03 label “One-variable data
+(distributions and measures of center and spread)” (ten words if
+“One-variable” is split). The M-A-04 and M-PDA-06 labels each match eight
+words. These are official skill/domain labels used as identifiers. They are distinct from prose, where overlap is limited to
 short technical phrases. This is the author's #365 sanitizer self-check and
 is separate from any #366 certification.
