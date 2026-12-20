@@ -17,6 +17,13 @@ export const LIMITS = {
   maxDepth: 32,
   /** Evaluation steps (one per syntax node visited, user-function bodies included) per job. */
   maxSteps: 100_000,
+  /**
+   * Evaluation steps one function may spend in one graph job (ADR 0004 amendment, section 4). The 100,000 of
+   * `maxSteps` is sized for a row; a plot samples one function at hundreds of x, so it has its own, larger cap.
+   */
+  plotFunctionSteps: 100_000,
+  /** Evaluation steps all functions together may spend in one graph job (ADR 0004 amendment, section 4). */
+  plotJobSteps: 200_000,
   /** Longest stretch of computation between two yields to the scheduler, in milliseconds. */
   sliceMs: 8,
   /** Longest delay before a cancelled or superseded job stops computing, in milliseconds. */

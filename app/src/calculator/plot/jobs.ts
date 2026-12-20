@@ -1,3 +1,4 @@
+import { LIMITS } from '../limits';
 import { drive, type Clock, type Scheduler } from '../scheduler';
 import type { Failure } from '../types';
 import type { CompiledFunction } from './compile';
@@ -15,15 +16,33 @@ export interface PlotEntry {
   readonly reason: 'plotted' | 'blank' | 'notFunction' | 'failure';
 }
 
-/** Samples every function in turn. Yields once per evaluation step, so a scheduler can slice and cancel it. */
+/**
+ * Samples every function in turn. Yields once per evaluation step, so a scheduler can slice and cancel it. Each function
+ * spends at most `LIMITS.plotFunctionSteps`, and all of them together at most `LIMITS.plotJobSteps` (ADR 0004 section
+ * 4, amended): a function that needs more is reported as too expensive, and so is one that comes after the job's
+ * steps are gone, while the functions before it keep their curves.
+ */
 export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpec): Generator<void, PlotEntry[]> {
   const entries: PlotEntry[] = [];
+  let left = LIMITS.plotJobSteps;
+  const failed = (fn: CompiledFunction, failure: Failure): void => {
+    entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, failure, reason: 'failure' });
+  };
   for (const fn of functions) {
     if (!fn.ok) {
       entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, failure: fn.failure, reason: fn.reason });
       continue;
     }
-    const curve = yield* sampleFunction(fn, spec);
+    const broken = yield* fn.definition();
+    if (broken) { failed(fn, broken); continue; }
+    const allowance = { remaining: Math.min(LIMITS.plotFunctionSteps, left) };
+    const granted = allowance.remaining;
+    if (granted <= 0) {
+      failed(fn, { code: 'budgetExceeded', span: { start: 0, end: fn.text.length }, message: 'The calculation is too long to finish.' });
+      continue;
+    }
+    const curve = yield* sampleFunction(fn, spec, allowance);
+    left -= granted - allowance.remaining;
     entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: curve.failure ? null : curve, failure: curve.failure, reason: curve.failure ? 'failure' : 'plotted' });
   }
   return entries;

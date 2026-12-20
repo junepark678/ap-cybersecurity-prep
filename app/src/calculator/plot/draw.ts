@@ -1,7 +1,6 @@
 import { clamp } from './numbers';
 import type { PlotEntry } from './jobs';
-import { formatNumber } from './numbers';
-import { ticksFor, tickLabel } from './ticks';
+import { ticksFor, tickLabel, type Ticks } from './ticks';
 import { xToPx, yToPx, type PlotRect, type Viewport } from './viewport';
 
 /**
@@ -61,6 +60,8 @@ export interface TraceMarker {
   readonly y: number | undefined;
   readonly style: CurveStyle;
   readonly label: string;
+  /** The readout drawn beside the point, `f(x): (1.5, 2.25)`, with the digits the view calls for. */
+  readonly text: string;
 }
 
 export interface DrawInput {
@@ -88,9 +89,15 @@ export function drawGraph(ctx: Context2D, input: DrawInput): void {
   ctx.clip();
   ctx.lineJoin = 'round';
   ctx.lineCap = 'butt';
+  const labels: EndLabel[] = [];
   for (const [position, entry] of input.entries.entries()) {
-    if (entry.curve) drawCurve(ctx, view, rect, entry, curveStyle(input.styleIndex[position] ?? position), input.fontFamily);
+    if (!entry.curve) continue;
+    const style = curveStyle(input.styleIndex[position] ?? position);
+    drawCurve(ctx, view, rect, entry, style);
+    const end = lastVisible(entry.curve.segments, view);
+    if (end) labels.push({ text: entry.label, colour: style.colour, x: MARGINS.left + clamp(xToPx(view, rect, end.x), -DRAW_CLAMP, DRAW_CLAMP), y: MARGINS.top + clamp(yToPx(view, rect, end.y), -DRAW_CLAMP, DRAW_CLAMP) });
   }
+  drawEndLabels(ctx, rect, labels, input.fontFamily);
   if (input.trace) drawTrace(ctx, view, rect, input.trace, input.fontFamily);
   ctx.restore();
 
@@ -100,12 +107,26 @@ export function drawGraph(ctx: Context2D, input: DrawInput): void {
   ctx.strokeRect(MARGINS.left - 0.5, MARGINS.top - 0.5, rect.width + 1, rect.height + 1);
 }
 
+/**
+ * Tick positions with about `target` ticks, fewer when their labels (which grow with zoom depth: 1000.0005) would run
+ * into one another. The font must already be set on `ctx`.
+ */
+function fitTicks(ctx: Context2D, low: number, high: number, target: number, extent: number): Ticks {
+  for (let want = target; ; want -= 1) {
+    const ticks = ticksFor(low, high, want);
+    if (want <= 2) return ticks;
+    const widest = Math.max(0, ...ticks.values.map(value => ctx.measureText(tickLabel(value, ticks.step)).width));
+    // The last label is moved in from the edge when it is wider than the margin beside it, and needs that much more room.
+    if (widest + 14 + Math.max(0, widest / 2 - MARGINS.right + 1) <= ticks.step / (high - low) * extent) return ticks;
+  }
+}
+
 function drawAxes(ctx: Context2D, view: Viewport, rect: PlotRect, fontFamily: string): void {
   const left = MARGINS.left;
   const top = MARGINS.top;
-  const xTicks = ticksFor(view.xMin, view.xMax, Math.max(2, Math.floor(rect.width / 70)));
-  const yTicks = ticksFor(view.yMin, view.yMax, Math.max(2, Math.floor(rect.height / 45)));
   ctx.font = `12px ${fontFamily}`;
+  const xTicks = fitTicks(ctx, view.xMin, view.xMax, Math.max(2, Math.floor(rect.width / 70)), rect.width);
+  const yTicks = ticksFor(view.yMin, view.yMax, Math.max(2, Math.floor(rect.height / 45)));
   ctx.fillStyle = PAINT.text;
   ctx.strokeStyle = PAINT.grid;
   ctx.lineWidth = 1;
@@ -118,17 +139,25 @@ function drawAxes(ctx: Context2D, view: Viewport, rect: PlotRect, fontFamily: st
     ctx.moveTo(at, top);
     ctx.lineTo(at, top + rect.height);
     ctx.stroke();
-    ctx.fillText(tickLabel(value), at, top + rect.height + 6);
+    // A long label (1000.001) at the last tick would run off the canvas: it is set to end at the edge instead.
+    const text = tickLabel(value, xTicks.step);
+    const half = ctx.measureText(text).width / 2;
+    const edge = left + rect.width + MARGINS.right - 1;
+    ctx.textAlign = at + half > edge ? 'right' : at - half < 1 ? 'left' : 'center';
+    ctx.fillText(text, ctx.textAlign === 'right' ? Math.min(at + half, edge) : ctx.textAlign === 'left' ? Math.max(at - half, 1) : at, top + rect.height + 6);
   }
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'right';
+  // Labels with many digits (a view a thousandth tall far from zero) are set smaller before they would leave the margin.
+  const widest = Math.max(0, ...yTicks.values.map(value => ctx.measureText(tickLabel(value, yTicks.step)).width));
+  if (widest > left - 8) ctx.font = `${Math.max(9, Math.floor(12 * (left - 8) / widest))}px ${fontFamily}`;
   for (const value of yTicks.values) {
     const at = top + Math.round(yToPx(view, rect, value)) + 0.5;
     ctx.beginPath();
     ctx.moveTo(left, at);
     ctx.lineTo(left + rect.width, at);
     ctx.stroke();
-    ctx.fillText(tickLabel(value), left - 6, at);
+    ctx.fillText(tickLabel(value, yTicks.step), left - 6, at);
   }
   // The axes themselves, where they cross the view.
   ctx.strokeStyle = PAINT.axis;
@@ -158,7 +187,7 @@ function drawAxes(ctx: Context2D, view: Viewport, rect: PlotRect, fontFamily: st
   ctx.fillText('y', 4, 0);
 }
 
-function drawCurve(ctx: Context2D, view: Viewport, rect: PlotRect, entry: PlotEntry, style: CurveStyle, fontFamily: string): void {
+function drawCurve(ctx: Context2D, view: Viewport, rect: PlotRect, entry: PlotEntry, style: CurveStyle): void {
   const curve = entry.curve!;
   const px = (x: number): number => MARGINS.left + clamp(xToPx(view, rect, x), -DRAW_CLAMP, DRAW_CLAMP);
   const py = (y: number): number => MARGINS.top + clamp(yToPx(view, rect, y), -DRAW_CLAMP, DRAW_CLAMP);
@@ -173,21 +202,54 @@ function drawCurve(ctx: Context2D, view: Viewport, rect: PlotRect, entry: PlotEn
   }
   ctx.stroke();
   ctx.setLineDash([]);
-  const end = lastVisible(curve.segments, view);
-  if (!end) return;
-  // The curve's name at its right-hand end, so it can be told apart without its colour or dash.
+}
+
+/** A curve's name and where its right-hand visible end is, in canvas pixels. */
+interface EndLabel { readonly text: string; readonly colour: string; readonly x: number; readonly y: number }
+
+/** Height one end label takes, and the gap kept between two. */
+const LABEL_HEIGHT = 14;
+
+/**
+ * Each curve's name at its right-hand end, so it can be told apart without its colour or dash. Names that would
+ * overlap (two curves ending together, or a long name beside a short one) are stacked downwards, never printed over
+ * one another, and the stack is moved back up if it would leave the plot.
+ */
+function drawEndLabels(ctx: Context2D, rect: PlotRect, labels: readonly EndLabel[], fontFamily: string): void {
   ctx.font = `600 12px ${fontFamily}`;
   ctx.textBaseline = 'bottom';
-  const width = ctx.measureText(entry.label).width;
-  const nearEdge = px(end.x) + width + 10 > MARGINS.left + rect.width;
-  ctx.textAlign = nearEdge ? 'right' : 'left';
-  const x = px(end.x) + (nearEdge ? -6 : 6);
-  const y = clamp(py(end.y) - 6, MARGINS.top + 14, MARGINS.top + rect.height - 2);
-  ctx.strokeStyle = PAINT.halo;
-  ctx.lineWidth = 4;
-  ctx.strokeText(entry.label, x, y);
-  ctx.fillStyle = style.colour;
-  ctx.fillText(entry.label, x, y);
+  const right = MARGINS.left + rect.width;
+  const top = MARGINS.top + LABEL_HEIGHT;
+  const bottom = MARGINS.top + rect.height - 2;
+  const placed: { text: string; colour: string; left: number; right: number; y: number; align: CanvasTextAlign; anchor: number }[] = [];
+  for (const label of [...labels].sort((a, b) => a.y - b.y)) {
+    const width = ctx.measureText(label.text).width;
+    const nearEdge = label.x + width + 10 > right;
+    const anchor = label.x + (nearEdge ? -6 : 6);
+    const left = nearEdge ? anchor - width : anchor;
+    // Whole pixels, so `other.y + LABEL_HEIGHT` is exact: with fractions, y can sit 13.99999999999994 from a label,
+    // be moved to a value that rounds back to itself, and be moved again for ever.
+    let y = Math.round(clamp(label.y - 6, top, bottom));
+    // Move down past every label this one would touch; the list is short (at most eight curves).
+    for (let again = true; again;) {
+      again = false;
+      for (const other of placed) {
+        if (left < other.right && left + width > other.left && Math.abs(y - other.y) < LABEL_HEIGHT) { y = other.y + LABEL_HEIGHT; again = true; }
+      }
+    }
+    placed.push({ text: label.text, colour: label.colour, left, right: left + width, y, align: nearEdge ? 'right' : 'left', anchor });
+  }
+  // A stack pushed past the bottom edge is lifted back inside, keeping its order.
+  const overflow = Math.max(0, ...placed.map(label => label.y - bottom));
+  for (const label of placed) {
+    const y = clamp(label.y - overflow, top, bottom);
+    ctx.textAlign = label.align;
+    ctx.strokeStyle = PAINT.halo;
+    ctx.lineWidth = 4;
+    ctx.strokeText(label.text, label.anchor, y);
+    ctx.fillStyle = label.colour;
+    ctx.fillText(label.text, label.anchor, y);
+  }
 }
 
 /** The last point, going backwards through the pieces, that lies inside the view. */
@@ -226,7 +288,7 @@ function drawTrace(ctx: Context2D, view: Viewport, rect: PlotRect, trace: TraceM
   ctx.arc(x, y, 2, 0, Math.PI * 2);
   ctx.fillStyle = trace.style.colour;
   ctx.fill();
-  const text = `${trace.label}: (${formatNumber(trace.x)}, ${formatNumber(trace.y)})`;
+  const text = trace.text;
   ctx.font = `600 12px ${fontFamily}`;
   const width = ctx.measureText(text).width + 12;
   const flip = x + 12 + width > MARGINS.left + rect.width;

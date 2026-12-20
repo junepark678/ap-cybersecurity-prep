@@ -7,13 +7,13 @@ import { xToPx } from './viewport';
 
 /** A drawing context that records the calls the graph makes, in order. */
 function recorder() {
-  const calls: { name: string; args: unknown[] }[] = [];
+  const calls: { name: string; args: unknown[]; align?: unknown }[] = [];
   const target: Record<string, unknown> = { font: '', lineWidth: 1, fillStyle: '', strokeStyle: '', textAlign: 'left', textBaseline: 'top', lineJoin: 'miter', lineCap: 'butt' };
   const proxy = new Proxy(target, {
     get(object, name: string) {
       if (name in object) return object[name];
       if (name === 'measureText') return (text: string) => { calls.push({ name, args: [text] }); return { width: text.length * 7 }; };
-      return (...args: unknown[]) => { calls.push({ name, args }); };
+      return (...args: unknown[]) => { calls.push(name === 'fillText' ? { name, args, align: object.textAlign } : { name, args }); };
     },
     set(object, name: string, value) { object[name] = value; return true; }
   });
@@ -81,7 +81,7 @@ describe('drawing a curve', () => {
     if (!fn.ok) throw new Error('compile');
     const entries = finish(plotJob([fn], { view, columns: 600, height: rect.height }));
     const { ctx, calls } = recorder();
-    drawGraph(ctx, { size, view, entries, styleIndex: [0], trace: { x: 2, y: 4, style: curveStyle(0), label: 'y1' }, fontFamily: 'sans-serif' });
+    drawGraph(ctx, { size, view, entries, styleIndex: [0], trace: { x: 2, y: 4, style: curveStyle(0), label: 'y1', text: 'y1: (2, 4)' }, fontFamily: 'sans-serif' });
     expect(calls.some(call => call.name === 'arc')).toBe(true);
     expect(calls.filter(call => call.name === 'fillText').map(call => call.args[0])).toContain('y1: (2, 4)');
   });
@@ -99,5 +99,89 @@ describe('telling curves apart without colour', () => {
       return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
     };
     for (const { colour } of CURVE_STYLES) expect(1.05 / (luminance(colour) + 0.05), colour).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe('labels that follow the zoom and the width', () => {
+  const labelsOf = (calls: { name: string; args: unknown[] }[]) => calls.filter(call => call.name === 'fillText').map(call => String(call.args[0]));
+
+  it('prints distinct, exact tick labels for x from 1000 to 1000.001', () => {
+    const deep = { xMin: 1000, xMax: 1000.001, yMin: -1, yMax: 1 };
+    const { ctx, calls } = recorder();
+    drawGraph(ctx, { size, view: deep, entries: [], styleIndex: [], trace: null, fontFamily: 'sans-serif' });
+    const ticks = labelsOf(calls).filter(label => /^1000/.test(label));
+    expect(ticks.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(ticks).size).toBe(ticks.length);
+    expect(ticks).toEqual(['1000', '1000.0002', '1000.0004', '1000.0006', '1000.0008', '1000.001']);
+    // Nothing shown is cut to the whole number: the same label never stands for two ticks.
+    expect(ticks.filter(label => label === '1000').length).toBeLessThanOrEqual(1);
+  });
+
+  it('keeps the last x label inside the canvas: 1000.001 is set to end at the edge, not centred on it', () => {
+    const deep = { xMin: 1000, xMax: 1000.001, yMin: -1, yMax: 1 };
+    const { ctx, calls } = recorder();
+    drawGraph(ctx, { size, view: deep, entries: [], styleIndex: [], trace: null, fontFamily: 'sans-serif' });
+    const last = calls.find(call => call.name === 'fillText' && call.args[0] === '1000.001')!;
+    expect(last.align).toBe('right');
+    expect(last.args[1] as number).toBeLessThanOrEqual(size.width);
+    const first = calls.find(call => call.name === 'fillText' && call.args[0] === '1000')!;
+    expect(first.align).toBe('center');
+  });
+
+  it('keeps the tick labels of an ordinary view as they were', () => {
+    const { ctx, calls } = recorder();
+    drawGraph(ctx, { size, view, entries: [], styleIndex: [], trace: null, fontFamily: 'sans-serif' });
+    expect(labelsOf(calls)).toEqual(expect.arrayContaining(['-10', '-5', '0', '5', '10']));
+  });
+
+  it('thins the x ticks rather than let their labels touch, when the zoom makes the labels long', () => {
+    const deep = { xMin: 123456.789, xMax: 123456.7895, yMin: -1, yMax: 1 };
+    const { ctx, calls } = recorder();
+    drawGraph(ctx, { size: { width: 320, height: 300 }, view: deep, entries: [], styleIndex: [], trace: null, fontFamily: 'sans-serif' });
+    const xLabels = calls.filter(call => call.name === 'fillText' && call.args[2] as number > 250).map(call => ({ text: String(call.args[0]), at: call.args[1] as number }));
+    const ticks = xLabels.filter(label => /^123456/.test(label.text)).sort((a, b) => a.at - b.at);
+    for (let index = 1; index < ticks.length; index += 1) {
+      const gap = ticks[index]!.at - ticks[index - 1]!.at;
+      expect(gap, `${ticks[index - 1]!.text} and ${ticks[index]!.text}`).toBeGreaterThanOrEqual(ticks[index]!.text.length * 7);
+    }
+  });
+
+  it('stacks the names at the right-hand ends of curves that end together, so f(x) and h(x) are never printed over one another', () => {
+    const small = { width: 320, height: 300 };
+    const narrow = plotRectOf(small);
+    const entries = ['f(x)=x', 'g(x)=x+0.2', 'h(x)=x+0.4'].map((text, index) => {
+      const fn = compileFunction({ id: `r${index}`, text }, index, 'radians');
+      if (!fn.ok) throw new Error('compile');
+      return finish(plotJob([fn], { view, columns: Math.floor(narrow.width), height: narrow.height }))[0]!;
+    });
+    const { ctx, calls } = recorder();
+    drawGraph(ctx, { size: small, view, entries, styleIndex: [0, 1, 2], trace: null, fontFamily: 'sans-serif' });
+    const placed = calls.filter(call => call.name === 'fillText' && ['f(x)', 'g(x)', 'h(x)'].includes(String(call.args[0])))
+      .map(call => ({ text: String(call.args[0]), x: call.args[1] as number, y: call.args[2] as number }));
+    expect(placed.map(label => label.text).sort()).toEqual(['f(x)', 'g(x)', 'h(x)']);
+    for (const a of placed) for (const b of placed) {
+      if (a.text >= b.text) continue;
+      // Labels are 12px text drawn from their baseline: two that share a column of the page must be a line apart.
+      expect(Math.abs(a.y - b.y) >= 12 || Math.abs(a.x - b.x) >= 28, `${a.text} at (${a.x}, ${a.y}) and ${b.text} at (${b.x}, ${b.y})`).toBe(true);
+    }
+  });
+
+  it('terminates when a label lands a rounding error short of the one above it (a live hang in the asymptotes preset)', () => {
+    // The page measured 928 x 520, a plot of 850 x 472. These are the curve ends the browser had, as data y: their
+    // labels sit at 247.64, 234.69868447196555 and 249.63125 px, and h lands 13.99999999999994 below f's final place.
+    const plotHeight = 472;
+    const dataY = (px: number): number => 10 - (px - MARGINS.top) / plotHeight * 20;
+    const ends = [['f(x)', dataY(247.64)], ['g(x)', dataY(234.69868447196555)], ['h(x)', dataY(249.63125)]] as const;
+    const entries = ends.map(([label, y], index) => ({
+      id: `r${index}`, label, text: label, failure: null, reason: 'plotted' as const,
+      curve: { id: `r${index}`, label, segments: [[9, y, 10, y]], roots: [], rootsLimited: false, breaks: [], unresolved: [], coarse: false, failure: null }
+    }));
+    const { ctx, calls } = recorder();
+    // A hang fails by never returning: coming back is the main assertion, and the three names are a line apart.
+    drawGraph(ctx, { size: { width: 928, height: 520 }, view, entries: entries as never, styleIndex: [0, 1, 2], trace: null, fontFamily: 'sans-serif' });
+    const ys = calls.filter(call => call.name === 'fillText' && ['f(x)', 'g(x)', 'h(x)'].includes(String(call.args[0]))).map(call => call.args[2] as number).sort((a, b) => a - b);
+    expect(ys).toHaveLength(3);
+    expect(ys[1]! - ys[0]!).toBeGreaterThanOrEqual(14);
+    expect(ys[2]! - ys[1]!).toBeGreaterThanOrEqual(14);
   });
 });

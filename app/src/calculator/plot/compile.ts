@@ -1,14 +1,15 @@
-import type { Node, ParsedRow } from '../ast';
+import type { CallNode, ParsedRow } from '../ast';
 import { evaluateRow, type Binding, type Budget } from '../evaluator';
-import { BUILTINS, CONSTANTS } from '../functions';
 import { LIMITS } from '../limits';
-import { parseRow } from '../parser';
-import type { AnalyzedRow } from '../row-model';
-import { isFailure, isValue, type Angle, type Failure } from '../types';
+import { parseRow, type ParseOutcome } from '../parser';
+import { assertUniqueIds, planRowModel, type AnalyzedRow, type RowModel } from '../row-model';
+import { finish } from '../scheduler';
+import { isFailure, isValue, type Angle, type Failure, type Span } from '../types';
 
 /**
- * One function the graph is asked to draw. `text` is a row as the calculator accepts it: either `f(x)=x^2-3`, which
- * names the function and its variable, or a bare expression such as `x^2-3` in the variable `x`.
+ * One row of the calculator as the graph is given it: `f(x)=x^2-3` names a function, a bare expression such as `x^2-3`
+ * is a function of `x`, `a=2` is a value other rows may use. `visible: false` keeps a row out of the graph and the
+ * table, but not out of the names the other rows can use.
  */
 export interface PlotFunction { readonly id: string; readonly text: string; readonly visible?: boolean }
 
@@ -21,11 +22,17 @@ export interface PlottableFunction {
   readonly label: string;
   /**
    * Evaluates the function at `x`, one evaluation step per yield (the core's own steps, ADR 0004 section 1). Returns
-   * the number or the failure, never both. Spends from `budget`. Calls share no state, so jobs may interleave.
+   * the number or the failure, never both. Spends from `budget`. Calls share no state, so jobs may interleave. The
+   * first call also evaluates the rows the function names (`a=2`, `g(x)=...`), spending from its own `LIMITS.maxSteps`.
    */
   readonly evaluate: (x: number, budget: Budget) => Generator<void, number | Failure>;
   /** Evaluates at one point at once, with a fresh budget. For readouts, where one point costs microseconds. */
   readonly valueAt: (x: number) => number | Failure;
+  /**
+   * Why the function cannot be evaluated at any x (a row it names failed), or null. Evaluates the rows it names, once,
+   * the first time any function of the set is evaluated.
+   */
+  readonly definition: () => Generator<void, Failure | null>;
 }
 
 /** A row the graph cannot draw, and why. A blank row is skipped silently by callers. */
@@ -40,99 +47,122 @@ export interface UnplottableFunction {
 
 export type CompiledFunction = PlottableFunction | UnplottableFunction;
 
-/**
- * Evaluation steps one function may spend in one graph job (ADR 0004: the job budget bounds the work; the number
- * here is a judgment call, since the 100,000 of section 2 is sized for a row, not for thousands of samples).
- */
-export const STEPS_PER_FUNCTION = 1_500_000;
-
-const whole = (text: string): Failure['span'] => ({ start: 0, end: text.length });
+const HIDDEN = '@';
+const NOWHERE: Span = { start: 0, end: 0 };
 
 /**
- * Checks, without evaluating, that every name in `node` is the variable, a constant, a number the caller supplied or a
- * built-in called with a fitting number of arguments. The graph evaluates a body on its own, outside the row model, so
- * the checks the row model makes for rows are repeated here.
+ * The calculator's row model sees every bare expression as a one-parameter definition named `@<row>`. A name the
+ * calculator cannot spell, so no row can use or clash with it; the parameter is `x`, which shadows a row called `x`
+ * exactly as a function's own parameter does. This is how a graph resolves names through the row model (ADR 0004
+ * section 2: row references and user functions) without a change to the model or the evaluator.
  */
-function firstProblem(node: Node, variable: string, known: ReadonlySet<string>): Failure | null {
-  switch (node.type) {
-    case 'number': return null;
-    case 'name':
-      if (node.name === variable || CONSTANTS.has(node.name) || known.has(node.name)) return null;
-      if (BUILTINS.has(node.name)) return fail(node.span, `'${node.name}' is a function; write ${node.name}(...) to call it.`);
-      return fail(node.span, `Unknown name '${node.name}'. A graphed function can use x, pi, e and the functions of the calculator.`);
-    case 'unary':
-    case 'factorial': return firstProblem(node.operand, variable, known);
-    case 'binary': return firstProblem(node.left, variable, known) ?? firstProblem(node.right, variable, known);
-    case 'call': {
-      const builtin = BUILTINS.get(node.name);
-      if (!builtin) return fail(node.nameSpan, `Unknown function '${node.name}'.`);
-      if (node.args.length < builtin.minArgs || node.args.length > builtin.maxArgs) {
-        const expected = builtin.maxArgs === Infinity ? `at least ${builtin.minArgs}` : `${builtin.minArgs}`;
-        return { code: 'arity', span: node.span, message: `${node.name} takes ${expected} argument${builtin.minArgs === 1 ? '' : 's'}, not ${node.args.length}.` };
-      }
-      for (const argument of node.args) {
-        const problem = firstProblem(argument, variable, known);
-        if (problem) return problem;
-      }
-      return null;
-    }
-  }
-}
-
-const fail = (span: Failure['span'], message: string): Failure => ({ code: 'unknownName', span, message });
-
-/**
- * Prepares one row for graphing. Parsing and name checks happen here, once; evaluation reuses the core's step-wise
- * evaluator, so every sample is a number or a failure value, never an exception. `variables` are numbers the
- * caller supplies by name (for example the values of rows such as `a=2`); they are constants to the graph.
- */
-export function compileFunction(
-  input: PlotFunction, position: number, angle: Angle, variables: Readonly<Record<string, number>> = {}
-): CompiledFunction {
-  const fallback = `y${position + 1}`;
-  const unplottable = (reason: UnplottableFunction['reason'], failure: Failure | null, label = fallback): UnplottableFunction =>
-    ({ ok: false, id: input.id, text: input.text, label, reason, failure });
-  const outcome = parseRow(input.text);
-  if (!outcome.ok) return unplottable('failure', outcome.failure);
-  const parsed: ParsedRow = outcome.row;
-  if (parsed.kind === 'blank') return unplottable('blank', null);
-  if (parsed.kind === 'variable') return unplottable('notFunction', null, parsed.name);
-  const variable = parsed.kind === 'function' ? parsed.parameter : 'x';
-  const label = parsed.kind === 'function' ? `${parsed.name}(${parsed.parameter})` : fallback;
-  const problem = firstProblem(parsed.expression, variable, new Set(Object.keys(variables)));
-  if (problem) return unplottable('failure', problem, label);
-
-  const row: AnalyzedRow = {
-    index: 0, id: input.id, text: input.text, kind: 'expression', parsed: { kind: 'expression', expression: parsed.expression },
-    defines: null, references: [], usesAngle: true, dependencies: [], staticFailure: null
-  };
-  function* evaluate(x: number, budget: Budget): Generator<void, number | Failure> {
-    // The variable and the caller's numbers are looked up like row-defined values; the core's own lookup does the rest.
-    const bindingFor = (name: string): Binding | undefined => {
-      if (name === variable) return { kind: 'value', value: x };
-      const value = variables[name];
-      return value === undefined ? undefined : { kind: 'value', value };
+function bareAsDefinition(): (text: string) => ParseOutcome {
+  let row = 0;
+  return text => {
+    const name = `${HIDDEN}${row}`;
+    row += 1;
+    const outcome = parseRow(text);
+    if (!outcome.ok || outcome.row.kind !== 'expression') return outcome;
+    const parsed: ParsedRow = {
+      kind: 'function', name, nameSpan: NOWHERE, parameter: 'x', parameterSpan: NOWHERE, expression: outcome.row.expression
     };
-    const { result } = yield* evaluateRow(row, { angle, budget, bindingFor });
-    if (isValue(result)) return result.value;
-    if (isFailure(result)) return result;
-    return { code: 'syntax', span: whole(input.text), message: 'This row has no value.' };
-  }
-  const valueAt = (x: number): number | Failure => {
-    const job = evaluate(x, { remaining: LIMITS.maxSteps });
-    for (let step = job.next(); ; step = job.next()) if (step.done) return step.value;
+    return { ok: true, row: parsed };
   };
-  return { ok: true, id: input.id, text: input.text, label, evaluate, valueAt };
 }
 
-/** Compiles every visible function of `inputs`, keeping order and skipping rows marked hidden. */
-export function compileAll(
-  inputs: readonly PlotFunction[], angle: Angle, variables: Readonly<Record<string, number>> = {}
-): CompiledFunction[] {
+const isHidden = (row: AnalyzedRow): boolean => row.defines?.startsWith(HIDDEN) === true;
+
+/** The rows a graph job computes, once: the values and functions the plotted rows may name. */
+class Definitions {
+  private bindings: ReadonlyMap<string, Binding> | null = null;
+
+  constructor(private readonly model: RowModel, private readonly angle: Angle) {}
+
+  *ready(): Generator<void, ReadonlyMap<string, Binding>> {
+    if (this.bindings) return this.bindings;
+    const bindings = new Map<string, Binding>();
+    const budget: Budget = { remaining: LIMITS.maxSteps };
+    for (const index of this.model.order) {
+      const row = this.model.rows[index]!;
+      const { binding } = yield* evaluateRow(row, { angle: this.angle, budget, bindingFor: name => bindings.get(name) });
+      if (binding && row.defines && this.model.definers.get(row.defines)?.length === 1) bindings.set(row.defines, binding);
+    }
+    this.bindings ??= bindings;
+    return this.bindings;
+  }
+}
+
+const stripCall = (failure: Failure, name: string): Failure => {
+  const prefix = `In ${name}: `;
+  return failure.message.startsWith(prefix) ? { ...failure, message: failure.message.slice(prefix.length) } : failure;
+};
+
+/**
+ * Prepares the rows of a graph. Every row goes through the calculator's row model, hidden ones included, so a plotted
+ * `g(x)=f(x)+1` or `a*x` finds `f` and `a` the way any row does. Parsing and linking happen here, once (a few
+ * microseconds a row); evaluating the named rows waits for the first sample, inside a cooperative job.
+ * The result lists each visible row that is not blank, in order.
+ */
+export function compileAll(inputs: readonly PlotFunction[], angle: Angle): CompiledFunction[] {
+  assertUniqueIds(inputs);
+  const model = finish(planRowModel(inputs, bareAsDefinition()));
+  const definitions = new Definitions(model, angle);
   const result: CompiledFunction[] = [];
   for (const [position, input] of inputs.entries()) {
     if (input.visible === false) continue;
-    result.push(compileFunction(input, position, angle, variables));
+    const row = model.rows[position]!;
+    const fallback = `y${position + 1}`;
+    const unplottable = (reason: UnplottableFunction['reason'], failure: Failure | null, label = fallback): UnplottableFunction =>
+      ({ ok: false, id: input.id, text: input.text, label, reason, failure });
+    const parsed = row.parsed;
+    if (row.kind === 'blank') { result.push(unplottable('blank', null)); continue; }
+    if (parsed?.kind === 'variable') { result.push(unplottable('notFunction', null, parsed.name)); continue; }
+    const label = parsed?.kind === 'function' && !isHidden(row) ? `${parsed.name}(${parsed.parameter})` : fallback;
+    if (row.staticFailure || !parsed || !row.defines) { result.push(unplottable('failure', row.staticFailure, label)); continue; }
+    result.push(plottable(input, row, label, definitions, model, angle));
   }
   return result;
+}
+
+/** Compiles one row on its own: the other rows are not there to name. For tests and tools. */
+export function compileFunction(input: PlotFunction, position: number, angle: Angle): CompiledFunction {
+  const rows = Array.from({ length: position }, (_, index) => ({ id: `blank-${index}`, text: '', visible: false }));
+  return compileAll([...rows, input], angle).find(fn => fn.id === input.id)!;
+}
+
+function plottable(
+  input: PlotFunction, row: AnalyzedRow, label: string, definitions: Definitions, model: RowModel, angle: Angle
+): PlottableFunction {
+  const name = row.defines!;
+  const { parameter, expression } = row.parsed as Extract<ParsedRow, { kind: 'function' }>;
+  const analyzed = (parsed: ParsedRow): AnalyzedRow => ({
+    index: row.index, id: row.id, text: row.text, kind: 'expression', parsed,
+    defines: null, references: [], usesAngle: true, dependencies: [], staticFailure: null
+  });
+  // Normally the row's body is evaluated as it stands, with the parameter bound to x: no call, no extra steps. If a
+  // row also defines the parameter's name (`t=5` beside `f(t)=...`), other functions' bodies would see x there instead of
+  // the row, so the function is called by name instead, which scopes the parameter to its own body.
+  const direct = !model.definers.has(parameter);
+  const bodyRow = analyzed({ kind: 'expression', expression });
+  const callRow = (x: number): AnalyzedRow => {
+    const call: CallNode = { type: 'call', name, nameSpan: NOWHERE, span: NOWHERE, args: [{ type: 'number', value: x, span: NOWHERE }] };
+    return analyzed({ kind: 'expression', expression: call });
+  };
+  function* definition(): Generator<void, Failure | null> {
+    const binding = (yield* definitions.ready()).get(name);
+    return binding?.kind === 'error' ? binding.failure : null;
+  }
+  function* evaluate(x: number, budget: Budget): Generator<void, number | Failure> {
+    const bindings = yield* definitions.ready();
+    const { result } = direct
+      ? yield* evaluateRow(bodyRow, {
+        angle, budget, bindingFor: key => (key === parameter ? { kind: 'value', value: x } : bindings.get(key))
+      })
+      : yield* evaluateRow(callRow(x), { angle, budget, bindingFor: key => bindings.get(key) });
+    if (isValue(result)) return result.value;
+    if (isFailure(result)) return direct ? result : stripCall(result, name);
+    return { code: 'syntax', span: { start: 0, end: input.text.length }, message: 'This row has no value.' };
+  }
+  const valueAt = (x: number): number | Failure => finish(evaluate(x, { remaining: LIMITS.maxSteps }));
+  return { ok: true, id: input.id, text: input.text, label, evaluate, valueAt, definition };
 }

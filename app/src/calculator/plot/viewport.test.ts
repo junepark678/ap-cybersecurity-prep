@@ -137,8 +137,8 @@ describe('number text', () => {
     expect(step).toBe(5); // 20 / 8 = 2.5 rounds up to the next 1-2-5 step
     expect(values).toEqual([-10, -5, 0, 5, 10]);
     expect(values.every(value => value % step === 0 && value >= -10 && value <= 10)).toBe(true);
-    expect(tickLabel(0.30000000000000004)).toBe('0.3');
-    expect(tickLabel(2e7)).toBe('2e7');
-    expect(tickLabel(0.0005)).toBe('5e-4');
+    expect(tickLabel(0.30000000000000004, 0.1)).toBe('0.3');
+    expect(tickLabel(2e7, 5e6)).toBe('2e7');
+    expect(tickLabel(0.0005, 0.0001)).toBe('5e-4');
   });
 });

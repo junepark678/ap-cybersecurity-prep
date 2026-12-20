@@ -13,6 +13,9 @@ export const graphText = {
   rootsAt: 'Roots at x = {list}.',
   rootsMore: 'Roots at x = {list}, and more that are not listed.',
   noRoots: 'No roots in view.',
+  noRootsFound: 'No roots found in the parts that could be read.',
+  unresolvedAt: 'Too fine to resolve near x = {list}; it is drawn approximately there.',
+  tooCoarse: 'Too coarse to read at this zoom: the sampling cannot follow this curve, so no roots or breaks are listed. Zoom in.',
   blankRow: 'Empty row.',
   notFunction: '{name} is a value, not a function of x, so it is not graphed.',
   budget: 'This function is too expensive to draw completely.',
@@ -70,7 +73,7 @@ export const graphText = {
   tableUndefined: 'undefined',
   tableNone: 'There is no function to tabulate.',
   tableBadStart: 'Start x must be a number between -1e9 and 1e9.',
-  tableBadStep: 'Step must be a number between 1e-9 and 1e9.',
+  tableBadStep: 'Step must be a number from 1e-12 to 1e9 that gives every row a different x.',
   tableApplied: 'Table updated.',
   tableRegion: 'Table of values, scrollable'
 } as const;

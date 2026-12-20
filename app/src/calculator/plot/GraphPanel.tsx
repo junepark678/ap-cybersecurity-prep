@@ -4,10 +4,11 @@ import type { Clock, Scheduler } from '../scheduler';
 import type { Angle, Failure } from '../types';
 import { compileAll, type CompiledFunction, type PlotFunction } from './compile';
 import { CURVE_STYLES, curveStyle, drawGraph, MARGINS, plotRectOf, type CanvasSize } from './draw';
+import { factsOf } from './facts';
 import { parseNumber } from './input';
 import { browserScheduler, LatestJob, plotJob, tableJob, type PlotEntry } from './jobs';
-import { clamp, formatNumber, niceStep, snapToStep, tidy } from './numbers';
-import type { PlotState } from './state';
+import { clamp, digitsFor, formatAt, formatColumn, formatNumber, niceStep, snapToStep, tidy, tidyFine } from './numbers';
+import { tableOf, withTable, type PlotState } from './state';
 import {
   pageTable, tableForView, tableProblem, TABLE_LIMIT, TABLE_MIN_STEP, TABLE_ROWS, type TableRow, type TableSpec
 } from './table';
@@ -18,7 +19,7 @@ import './GraphPanel.css';
 
 /**
  * The calculator's graph (ADR 0004 section 4): several functions of x on labelled axes, with pan, zoom, reset, manual
- * bounds, tracing and a table of values. The panel is controlled: it draws `state` (the viewport and the table, the
+ * bounds, tracing and a table of values. The panel is controlled: it draws `state` (the `viewport` and `tables`, the
  * two things the calculator saves) and asks the owner to change it through `onStateChange`.
  *
  * Every number the canvas shows is also text: the legend lists each function's roots and breaks, the trace reads one
@@ -27,11 +28,13 @@ import './GraphPanel.css';
  * cancels the sampling still running, so a stale picture can never replace a newer one.
  */
 export interface GraphPanelProps {
-  /** The rows to graph, in order; blank rows and rows that are not functions of x are listed but not drawn. */
+  /**
+   * The calculator's rows, in order. Every row is resolved through the row model, so a function may use the values and
+   * functions of other rows (`a*x`, `g(x)=f(x)+1`), hidden rows included. Blank rows and rows that are not functions of
+   * x are listed but not drawn.
+   */
   readonly functions: readonly PlotFunction[];
   readonly angle?: Angle;
-  /** Numbers the functions may use by name, such as the values of rows `a=2`. */
-  readonly variables?: Readonly<Record<string, number>>;
   readonly state: PlotState;
   readonly onStateChange: (state: PlotState) => void;
   /** False while the calculator is hidden or unavailable: running work is cancelled and none is started. */
@@ -52,8 +55,6 @@ const NUMERIC_FIELD = { inputMode: 'decimal', autoComplete: 'off', spellCheck: f
 const SCOPE = { col: 'col', row: 'row' } as const;
 const RENDER = { pending: 'pending', done: 'done' } as const;
 
-const list = (values: readonly number[]): string => values.map(formatNumber).join(', ');
-
 function canvasHeightFor(width: number): number {
   return clamp(Math.round(width * 0.62), 240, 520);
 }
@@ -67,11 +68,11 @@ const boundsMessage = (problem: BoundsProblem, axis: 'x' | 'y'): string => {
   }
 };
 
-interface PlotResult { readonly signature: string; readonly entries: readonly PlotEntry[] }
+interface PlotResult { readonly signature: string; readonly key: string; readonly entries: readonly PlotEntry[] }
 interface TableResult { readonly signature: string; readonly spec: TableSpec; readonly rows: readonly TableRow[] }
 
 export function GraphPanel(props: GraphPanelProps) {
-  const { functions, angle = 'radians', variables, state, onStateChange, active = true } = props;
+  const { functions, angle = 'radians', state, onStateChange, active = true } = props;
   const ids = useId();
   const id = (name: string): string => `${ids}-${name}`;
   const view = state.viewport;
@@ -84,8 +85,8 @@ export function GraphPanel(props: GraphPanelProps) {
   const jobs = useMemo(() => ({ plot: new LatestJob({ schedule, now }), table: new LatestJob({ schedule, now }) }), [schedule, now]);
 
   // Functions are compiled once per distinct input; the compiled form holds no state, so jobs may share it.
-  const signature = JSON.stringify([functions.map(fn => [fn.id, fn.text, fn.visible !== false]), angle, variables ?? {}]);
-  const compiled = useMemo<CompiledFunction[]>(() => compileAll(functions, angle, variables ?? {}), [signature]);
+  const signature = JSON.stringify([functions.map(fn => [fn.id, fn.text, fn.visible !== false]), angle]);
+  const compiled = useMemo<CompiledFunction[]>(() => compileAll(functions, angle), [signature]);
   const plottable = useMemo(() => compiled.flatMap(fn => (fn.ok ? [fn] : [])), [compiled]);
   /** Position of a function among the rows given: its curve style, which does not change when other rows are hidden. */
   const styleIndexOf = (functionId: string): number => Math.max(0, functions.findIndex(fn => fn.id === functionId));
@@ -131,23 +132,22 @@ export function GraphPanel(props: GraphPanelProps) {
 
   // Sampling. A new viewport, function or size cancels the job still running and starts another.
   const [plot, setPlot] = useState<PlotResult | null>(null);
-  const [pending, setPending] = useState(true);
-  const viewKey = `${view.xMin}|${view.xMax}|${view.yMin}|${view.yMax}`;
+  const viewKey = viewKeyOf(view);
+  // What the picture in `plot` was sampled for. Pending is worked out from it in the same render that changes the view,
+  // never set afterwards by an effect: a status line that already shows the new bounds must not still say it is drawn.
+  const jobKey = `${signature}|${viewKey}|${columns}|${rect.height}`;
+  const pending = active && !(plot !== null && plot.key === jobKey);
   useEffect(() => {
     if (!active) {
       jobs.plot.cancel();
       return;
     }
-    setPending(true);
-    jobs.plot.start(plotJob(compiled, { view, columns, height: rect.height }), entries => {
-      setPlot({ signature, entries });
-      setPending(false);
-    });
+    jobs.plot.start(plotJob(compiled, { view, columns, height: rect.height }), entries => setPlot({ signature, key: jobKey, entries }));
     return () => jobs.plot.cancel();
   }, [jobs, compiled, viewKey, columns, rect.height, active]);
 
   const [tableResult, setTableResult] = useState<TableResult | null>(null);
-  const table = state.table;
+  const table = tableOf(state);
   useEffect(() => {
     if (!active) {
       jobs.table.cancel();
@@ -166,6 +166,9 @@ export function GraphPanel(props: GraphPanelProps) {
   const [traceDraft, setTraceDraft] = useState<string | null>(null);
   const [traceNote, setTraceNote] = useState('');
   const traceStep = niceStep((view.xMax - view.xMin) / 100, 'down');
+  // Digits follow the step and the span, so a view a thousandth wide at x = 1000 reads 1000.0005, not 1000.
+  const traceXText = (x: number): string => formatAt(x, traceStep);
+  const traceYText = (y: number): string => formatNumber(y, digitsFor(y, (view.yMax - view.yMin) / 1000));
   const traceFn = plottable.find(fn => fn.id === traceId) ?? plottable[0] ?? null;
   const traceX = traceAt ?? snapToStep((view.xMin + view.xMax) / 2, traceStep);
   const traceEntry = traceFn ? entries.find(entry => entry.id === traceFn.id) ?? null : null;
@@ -192,9 +195,9 @@ export function GraphPanel(props: GraphPanelProps) {
   const traceText = (() => {
     if (!traceFn) return graphText.traceNone;
     if (traceNote) return traceNote;
-    const x = formatNumber(traceX);
+    const x = traceXText(traceX);
     if (typeof traceValue !== 'number') return graphLine('traceUndefined', { name: traceFn.label, x, reason: traceValue!.message });
-    let line = graphLine('traceValue', { name: traceFn.label, x, y: formatNumber(traceValue) });
+    let line = graphLine('traceValue', { name: traceFn.label, x, y: traceYText(traceValue) });
     if (traceX < view.xMin) line += graphText.traceLeft;
     else if (traceX > view.xMax) line += graphText.traceRight;
     if (traceValue > view.yMax) line += graphText.traceAbove;
@@ -218,13 +221,16 @@ export function GraphPanel(props: GraphPanelProps) {
     if (!context) return;
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     const marker = traceFn && traceValue !== null
-      ? { x: traceX, y: typeof traceValue === 'number' ? traceValue : undefined, style: curveStyle(traceStyleIndex), label: traceFn.label }
+      ? {
+        x: traceX, y: typeof traceValue === 'number' ? traceValue : undefined, style: curveStyle(traceStyleIndex), label: traceFn.label,
+        text: typeof traceValue === 'number' ? `${traceFn.label}: (${traceXText(traceX)}, ${traceYText(traceValue)})` : ''
+      }
       : null;
     drawGraph(context, {
       size, view, entries, styleIndex: entries.map(entry => styleIndexOf(entry.id)),
       trace: marker, fontFamily: getComputedStyle(canvas).fontFamily
     });
-  }, [size, viewKey, plot, signature, traceFn, traceValue, traceX, traceStyleIndex]);
+  }, [size, viewKey, plot, signature, traceFn, traceValue, traceX, traceStyleIndex, traceStep]);
 
   // Pointer: drag pans, a click without movement traces, Control with the wheel zooms about the pointer.
   const drag = useRef<{ x: number; y: number; startX: number; startY: number; moved: boolean } | null>(null);
@@ -286,16 +292,18 @@ export function GraphPanel(props: GraphPanelProps) {
   };
 
   // Manual bounds. The text of a field is only parsed if the person changed it, so an untouched field keeps its exact number.
-  const [drafts, setDrafts] = useState<Record<Field, string>>(() => draftsOf(view));
-  const [boundsErrors, setBoundsErrors] = useState<{ messages: string[]; fields: Field[] }>({ messages: [], fields: [] });
-  useEffect(() => { setDrafts(draftsOf(view)); setBoundsErrors({ messages: [], fields: [] }); }, [viewKey]);
+  // What was typed belongs to the view it was typed against: it is read back only while that view is the current one, so
+  // a zoom or pan never leaves old text in a field, and nothing an effect does later can overwrite what is typed after it.
+  const [draftState, setDraftState] = useState<BoundsDraft | null>(null);
+  const drafts = draftState && draftState.key === viewKey ? draftState.values : draftsOf(view);
+  const boundsErrors = draftState && draftState.key === viewKey ? draftState.errors : NO_BOUNDS_ERRORS;
   const applyBounds = (event: Event): void => {
     event.preventDefault();
     const messages: string[] = [];
     const fields: Field[] = [];
     const values = { ...view };
     for (const field of FIELDS) {
-      if (drafts[field] === formatNumber(view[field])) continue;
+      if (drafts[field] === boundText(view, field)) continue;
       const parsed = parseNumber(drafts[field]);
       if (parsed.ok) values[field] = tidy(parsed.value);
       else {
@@ -312,47 +320,58 @@ export function GraphPanel(props: GraphPanelProps) {
         }
       }
     }
-    setBoundsErrors({ messages, fields });
-    if (messages.length) return;
+    if (messages.length) {
+      setDraftState({ key: viewKey, values: drafts, errors: { messages, fields } });
+      return;
+    }
     commitView(values);
-    setDrafts(draftsOf(values));
+    setDraftState({ key: viewKeyOf(values), values: draftsOf(values), errors: NO_BOUNDS_ERRORS });
     setNotice(graphText.boundsApplied);
   };
 
   // The table's own fields, handled the same way.
-  const [tableDraft, setTableDraft] = useState({ start: formatNumber(table.start), step: formatNumber(table.step) });
-  const [tableErrors, setTableErrors] = useState<string[]>([]);
-  useEffect(() => { setTableDraft({ start: formatNumber(table.start), step: formatNumber(table.step) }); setTableErrors([]); }, [table.start, table.step]);
-  const setTable = (next: TableSpec): void => onStateChange({ ...state, table: next });
+  const tableKey = `${table.start}|${table.step}`;
+  const tableTexts = { start: formatAt(table.start, table.step), step: formatNumber(table.step) };
+  const [tableDraftState, setTableDraftState] = useState<TableDraft | null>(null);
+  const tableDraft = tableDraftState && tableDraftState.key === tableKey ? tableDraftState.values : tableTexts;
+  const tableErrors = tableDraftState && tableDraftState.key === tableKey ? tableDraftState.errors : NO_TABLE_ERRORS;
+  const setTable = (next: TableSpec): void => onStateChange(withTable(state, next));
   const applyTable = (event: Event): void => {
     event.preventDefault();
     const errors: string[] = [];
     let { start, step } = table;
-    if (tableDraft.start !== formatNumber(table.start)) {
+    if (tableDraft.start !== tableTexts.start) {
       const parsed = parseNumber(tableDraft.start);
-      if (parsed.ok) start = tidy(parsed.value);
+      if (parsed.ok) start = tidyFine(parsed.value);
       else errors.push(graphText.tableBadStart);
     }
-    if (tableDraft.step !== formatNumber(table.step)) {
+    if (tableDraft.step !== tableTexts.step) {
       const parsed = parseNumber(tableDraft.step);
-      if (parsed.ok) step = tidy(parsed.value);
+      if (parsed.ok) step = tidyFine(parsed.value);
       else errors.push(graphText.tableBadStep);
     }
     const problem = errors.length ? null : tableProblem({ start, step });
     if (problem === 'start') errors.push(graphText.tableBadStart);
     else if (problem) errors.push(graphText.tableBadStep);
-    setTableErrors(errors);
-    if (errors.length) return;
+    if (errors.length) {
+      setTableDraftState({ key: tableKey, values: tableDraft, errors });
+      return;
+    }
     setTable({ start, step });
+    setTableDraftState({ key: `${start}|${step}`, values: { start: formatAt(start, step), step: formatNumber(step) }, errors: NO_TABLE_ERRORS });
     setNotice(graphText.tableApplied);
   };
 
   const ariaLabel = graphLine(plotted.length ? 'canvasLabel' : 'canvasLabelEmpty', {
     functions: plotted.map(entry => entry.label).join(', '),
-    xMin: formatNumber(view.xMin), xMax: formatNumber(view.xMax), yMin: formatNumber(view.yMin), yMax: formatNumber(view.yMax)
+    xMin: boundText(view, 'xMin'), xMax: boundText(view, 'xMax'), yMin: boundText(view, 'yMin'), yMax: boundText(view, 'yMax')
   });
   const tableCurrent = tableResult && tableResult.signature === signature && tableResult.spec.start === table.start && tableResult.spec.step === table.step
     ? tableResult.rows : null;
+  // Digits follow the step (x) and the neighbours (each column), so rows that differ never read alike.
+  const tableRowsNow = tableCurrent ?? [];
+  const xTexts = tableRowsNow.map(row => formatAt(row.x, table.step));
+  const valueTexts = plottable.map((_, column) => formatColumn(tableRowsNow.map(row => { const cell = row.cells[column]; return typeof cell === 'number' ? cell : undefined; })));
 
   return <section class="Graph" aria-labelledby={id('title')}>
     <h2 class="Graph__title" id={id('title')}>{graphText.title}</h2>
@@ -397,7 +416,7 @@ export function GraphPanel(props: GraphPanelProps) {
     </div>
     <p class="Graph__hint" id={id('hint')}>{graphText.canvasHint}</p>
     <p class="Graph__view" role="status">
-      {graphLine('viewSummary', { xMin: formatNumber(view.xMin), xMax: formatNumber(view.xMax), yMin: formatNumber(view.yMin), yMax: formatNumber(view.yMax) })}
+      {graphLine('viewSummary', { xMin: boundText(view, 'xMin'), xMax: boundText(view, 'xMax'), yMin: boundText(view, 'yMin'), yMax: boundText(view, 'yMax') })}
       {pending ? ` ${graphText.drawing}` : ''}
     </p>
     <p class="Graph__notice" role="status">{notice}</p>
@@ -424,7 +443,7 @@ export function GraphPanel(props: GraphPanelProps) {
         <span class="Graph__fieldLabel">{graphText.traceX}</span>
         <input
           class="Graph__input" type="text" disabled={!traceFn} {...NUMERIC_FIELD}
-          value={traceDraft ?? formatNumber(traceX)}
+          value={traceDraft ?? traceXText(traceX)}
           onInput={event => setTraceDraft(event.currentTarget.value)}
           onChange={event => {
             const parsed = parseNumber(event.currentTarget.value);
@@ -449,7 +468,7 @@ export function GraphPanel(props: GraphPanelProps) {
             class="Graph__input" type="text" {...NUMERIC_FIELD} value={drafts[field]}
             aria-invalid={boundsErrors.fields.includes(field) ? 'true' : undefined}
             aria-describedby={id('bounds-hint')}
-            onInput={event => setDrafts({ ...drafts, [field]: event.currentTarget.value })}
+            onInput={event => setDraftState({ key: viewKey, values: { ...drafts, [field]: event.currentTarget.value }, errors: boundsErrors })}
           />
         </label>)}
       </div>
@@ -464,12 +483,12 @@ export function GraphPanel(props: GraphPanelProps) {
         <label class="Graph__field">
           <span class="Graph__fieldLabel">{graphText.tableStart}</span>
           <input class="Graph__input" type="text" {...NUMERIC_FIELD} value={tableDraft.start}
-            onInput={event => setTableDraft({ ...tableDraft, start: event.currentTarget.value })} />
+            onInput={event => setTableDraftState({ key: tableKey, values: { ...tableDraft, start: event.currentTarget.value }, errors: tableErrors })} />
         </label>
         <label class="Graph__field">
           <span class="Graph__fieldLabel">{graphText.tableStep}</span>
           <input class="Graph__input" type="text" {...NUMERIC_FIELD} value={tableDraft.step}
-            onInput={event => setTableDraft({ ...tableDraft, step: event.currentTarget.value })} />
+            onInput={event => setTableDraftState({ key: tableKey, values: { ...tableDraft, step: event.currentTarget.value }, errors: tableErrors })} />
         </label>
         <button type="submit" class="Graph__button Graph__button--primary">{graphText.tableApply}</button>
         <button type="button" class="Graph__button" onClick={() => setTable(pageTable(table, -1))}>{graphText.tableEarlier}</button>
@@ -481,7 +500,7 @@ export function GraphPanel(props: GraphPanelProps) {
         ? <p class="Graph__empty">{graphText.tableNone}</p>
         : <div class="Graph__tableWrap" tabIndex={0} role="region" aria-label={graphText.tableRegion}>
           <table class="Graph__table" aria-busy={tableCurrent === null}>
-            <caption>{graphLine('tableCaption', { start: formatNumber(table.start), step: formatNumber(table.step) })}</caption>
+            <caption>{graphLine('tableCaption', { start: tableTexts.start, step: tableTexts.step })}</caption>
             <thead>
               <tr>
                 <th scope={SCOPE.col}>{graphText.tableX}</th>
@@ -489,9 +508,9 @@ export function GraphPanel(props: GraphPanelProps) {
               </tr>
             </thead>
             <tbody>
-              {(tableCurrent ?? []).map(row => <tr key={row.x}>
-                <th scope={SCOPE.row}>{formatNumber(row.x)}</th>
-                {row.cells.map((cell, index) => <td key={plottable[index]?.id ?? index}>{typeof cell === 'number' ? formatNumber(cell) : graphText.tableUndefined}</td>)}
+              {tableRowsNow.map((row, at) => <tr key={row.x}>
+                <th scope={SCOPE.row}>{xTexts[at]}</th>
+                {row.cells.map((cell, index) => <td key={plottable[index]?.id ?? index}>{typeof cell === 'number' ? valueTexts[index]?.[at] : graphText.tableUndefined}</td>)}
               </tr>)}
             </tbody>
           </table>
@@ -503,21 +522,25 @@ export function GraphPanel(props: GraphPanelProps) {
 /** The grey of a swatch for a row that has no curve. */
 const PLAIN = '#767676';
 
-function draftsOf(view: Viewport): Record<Field, string> {
-  return { xMin: formatNumber(view.xMin), xMax: formatNumber(view.xMax), yMin: formatNumber(view.yMin), yMax: formatNumber(view.yMax) };
+const viewKeyOf = (view: Viewport): string => `${view.xMin}|${view.xMax}|${view.yMin}|${view.yMax}`;
+
+/**
+ * A bound as text, with the digits its axis needs: a thousandth of the span is the finest difference shown, so x from
+ * 1000 to 1000.001 reads 1000 and 1000.001, not 1000 and 1000. Never fewer than six digits.
+ */
+function boundText(view: Viewport, field: Field): string {
+  const span = field.startsWith('x') ? view.xMax - view.xMin : view.yMax - view.yMin;
+  return formatNumber(view[field], digitsFor(view[field], span / 1000));
 }
 
-/** Text about a drawn curve: its pieces, breaks and roots, so none of it depends on seeing the canvas. */
-function factsOf(curve: NonNullable<PlotEntry['curve']>): string {
-  const parts: string[] = [];
-  const visible = curve.segments.length;
-  if (visible === 0) parts.push(graphText.nothingInView);
-  else parts.push(visible === 1 ? graphText.plottedOnePiece : graphLine('plottedPieces', { count: visible }));
-  if (curve.breaks.length) parts.push(graphLine('breaksAt', { list: list(curve.breaks.slice(0, 8)) + (curve.breaks.length > 8 ? ', ...' : '') }));
-  if (curve.roots.length) parts.push(graphLine(curve.rootsLimited ? 'rootsMore' : 'rootsAt', { list: list(curve.roots) }));
-  else if (visible > 0) parts.push(graphText.noRoots);
-  return parts.join(' ');
+function draftsOf(view: Viewport): Record<Field, string> {
+  return { xMin: boundText(view, 'xMin'), xMax: boundText(view, 'xMax'), yMin: boundText(view, 'yMin'), yMax: boundText(view, 'yMax') };
 }
+
+interface BoundsDraft { readonly key: string; readonly values: Record<Field, string>; readonly errors: { readonly messages: readonly string[]; readonly fields: readonly Field[] } }
+interface TableDraft { readonly key: string; readonly values: { readonly start: string; readonly step: string }; readonly errors: readonly string[] }
+const NO_BOUNDS_ERRORS = { messages: [], fields: [] } as const;
+const NO_TABLE_ERRORS: readonly string[] = [];
 
 function failureText(failure: Failure): string {
   return failure.code === 'budgetExceeded' ? graphText.budget : failure.message;

@@ -170,3 +170,42 @@ describe('worst cases stay responsive', () => {
     expect(sim.time - mark).toBeLessThan(LIMITS.cancelMs);
   });
 });
+
+describe('the step budget of a graph job (ADR 0004 section 4, amended)', () => {
+  it('caps every function at plotFunctionSteps and the whole job at plotJobSteps', () => {
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    const heavy = texts(...Array.from({ length: 8 }, (_, index) => `sin(${4000 + index}x)`));
+    let result: PlotEntry[] | null = null;
+    runner.start(sim.meter(plotJob(heavy, spec())), entries => { result = entries; });
+    sim.runAll();
+    expect(result).not.toBeNull();
+    // The budget counts node visits; the scheduler sees one yield per evaluation, which is at most about 1.5 times that
+    // (measured 300,009 yields for 200,000 visits). The bound here is the budget with that factor, and no more.
+    expect(sim.steps).toBeLessThanOrEqual(LIMITS.plotJobSteps * 1.6);
+    expect(sim.steps).toBeGreaterThan(LIMITS.plotJobSteps);
+    // The functions that fit keep curves, and those that came after the budget was gone say so instead of drawing nothing.
+    const reasons = result!.map(entry => entry.reason);
+    expect(reasons[0]).toBe('plotted');
+    for (const entry of result!.filter(entry => entry.reason === 'failure')) expect(entry.failure!.code).toBe('budgetExceeded');
+  });
+
+  it('lets one costly function use its allowance without starving a plain one that comes after it', () => {
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    let result: PlotEntry[] | null = null;
+    runner.start(sim.meter(plotJob(texts('sin(5000x)', 'x^2'), spec())), entries => { result = entries; });
+    sim.runAll();
+    expect(result!.map(entry => entry.reason)).toEqual(['plotted', 'plotted']);
+    expect(result![1]!.curve!.segments.length).toBe(1);
+  });
+
+  it('keeps a row that does not compile from taking any of the budget', () => {
+    const sim = simulation();
+    const runner = new LatestJob({ schedule: sim.schedule, now: sim.now });
+    let result: PlotEntry[] | null = null;
+    runner.start(sim.meter(plotJob(texts('2+', 'x'), spec())), entries => { result = entries; });
+    sim.runAll();
+    expect(result!.map(entry => entry.reason)).toEqual(['failure', 'plotted']);
+  });
+});

@@ -2,7 +2,7 @@ import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import '../styles/index.css';
 import './graph-lab.css';
-import { GraphPanel, restorePlotState, defaultPlotState, type PlotFunction, type PlotState, type TableSpec, type Viewport } from '../calculator/plot';
+import { GraphPanel, restorePlotState, defaultPlotState, type PlotFunction, type PlotState, type Viewport } from '../calculator/plot';
 import { graphLabText } from '../text/graph-lab';
 import { graphLab } from './graph-lab-data';
 
@@ -20,7 +20,7 @@ interface Stored {
   readonly mode: 'graph';
   readonly expressions: readonly { readonly id: string; readonly text: string; readonly visible: boolean }[];
   readonly viewport: Viewport;
-  readonly tables: readonly TableSpec[];
+  readonly tables: PlotState['tables'];
 }
 
 /** Attributes of a field that takes plain text. */
@@ -31,7 +31,7 @@ const keyOf = (attempt: string): string => `apcy.graphlab.${attempt}`;
 function fresh(preset: string): Stored {
   const plot = defaultPlotState();
   const rows = graphLab.presets[preset] ?? graphLab.presets.mixed!;
-  return { v: 1, angle: 'radians', mode: 'graph', expressions: rows.map((text, index) => ({ id: `row-${index + 1}`, text, visible: true })), viewport: plot.viewport, tables: [plot.table] };
+  return { v: 1, angle: 'radians', mode: 'graph', expressions: rows.map((text, index) => ({ id: `row-${index + 1}`, text, visible: true })), viewport: plot.viewport, tables: plot.tables };
 }
 
 /** Reads an attempt's record. Anything unreadable, or of another version, is replaced by the defaults and reported. */
@@ -41,10 +41,10 @@ function load(attempt: string, preset: string): { stored: Stored; reset: boolean
     if (raw === null) return { stored: fresh(preset), reset: false };
     const value = JSON.parse(raw) as Partial<Stored> | null;
     if (!value || value.v !== 1 || !Array.isArray(value.expressions)) return { stored: fresh(preset), reset: true };
-    const restored = restorePlotState(value.viewport, value.tables?.[0]);
+    const restored = restorePlotState(value.viewport, value.tables);
     const expressions = value.expressions.filter(row => typeof row?.id === 'string' && typeof row.text === 'string')
       .map(row => ({ id: row.id, text: row.text, visible: row.visible !== false }));
-    return { stored: { v: 1, angle: 'radians', mode: 'graph', expressions, viewport: restored.state.viewport, tables: [restored.state.table] }, reset: restored.reset };
+    return { stored: { v: 1, angle: 'radians', mode: 'graph', expressions, viewport: restored.state.viewport, tables: restored.state.tables }, reset: restored.reset };
   } catch {
     return { stored: fresh(preset), reset: true };
   }
@@ -62,7 +62,7 @@ function Lab() {
   const [open, setOpen] = useState(true);
   const [session, setSession] = useState(() => load(attempt, PRESET));
   const stored = session.stored;
-  const plotState: PlotState = { viewport: stored.viewport, table: stored.tables[0]! };
+  const plotState: PlotState = { viewport: stored.viewport, tables: stored.tables };
 
   const update = (next: Stored): void => {
     save(attempt, next);
@@ -118,7 +118,7 @@ function Lab() {
         <GraphPanel
           key={attempt}
           functions={functions} angle={stored.angle} state={plotState}
-          onStateChange={next => update({ ...stored, viewport: next.viewport, tables: [next.table] })}
+          onStateChange={next => update({ ...stored, viewport: next.viewport, tables: next.tables })}
         />
       </div>
       : <p class="GraphLab__closed">{graphLabText.closed}</p>}

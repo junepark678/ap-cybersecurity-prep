@@ -24,6 +24,8 @@ async function openLab(page: Page, appUrl: string, query = 'preset=mixed'): Prom
 }
 /** The graph has finished drawing: no sampling job is pending. */
 const settled = (page: Page) => expect(canvas(page)).toHaveAttribute('data-render', 'done');
+/** The table has its rows for the current start and step (aria-busy is false once they have arrived). */
+const tableSettled = (page: Page) => expect(page.locator('.Graph__table')).toHaveAttribute('aria-busy', 'false');
 const canvas = (page: Page) => page.locator('canvas.Graph__canvas');
 const legend = (page: Page) => page.getByRole('list', { name: 'Functions' }).getByRole('listitem');
 const summary = (page: Page) => page.locator('.Graph__view');
@@ -290,6 +292,108 @@ test.describe('graph panel: manual bounds', () => {
   });
 });
 
+const ORANGE: Colour = [176, 58, 0]; // the second function's colour (draw.ts CURVE_STYLES)
+
+/** Types bounds and applies them; the status line then states them and the graph has been redrawn for them. */
+async function setView(page: Page, bounds: { x0: string; x1: string; y0: string; y1: string }, stated: string): Promise<void> {
+  await field(page, 'x min').fill(bounds.x0);
+  await field(page, 'x max').fill(bounds.x1);
+  await field(page, 'y min').fill(bounds.y0);
+  await field(page, 'y max').fill(bounds.y1);
+  await button(page, 'Apply bounds').click();
+  await expect(summary(page)).toContainText(stated);
+  await settled(page);
+}
+const rowField = (page: Page, row: number) => page.getByLabel(`Row ${row}`, { exact: true });
+
+/** Where (x, y) lies in canvas CSS pixels for the given view. */
+async function pointIn(page: Page, view: { x0: number; x1: number; y0: number; y1: number }, x: number, y: number): Promise<{ x: number; y: number }> {
+  const { width, height } = await canvas(page).evaluate(element => ({ width: element.clientWidth, height: element.clientHeight }));
+  return {
+    x: MARGIN.left + (x - view.x0) / (view.x1 - view.x0) * (width - MARGIN.left - MARGIN.right),
+    y: MARGIN.top + (view.y1 - y) / (view.y1 - view.y0) * (height - MARGIN.top - MARGIN.bottom)
+  };
+}
+
+test.describe('graph panel: what a curve claims (review findings of #348)', () => {
+  test('does not list the pole of 1/x as a root when the view is thousands wide', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await setView(page, { x0: '-5000', x1: '5000', y0: '-5000', y1: '5000' }, 'Showing x from -5000 to 5000 and y from -5000 to 5000.');
+    const facts = legend(page).nth(1).locator('.Graph__facts');
+    await expect(facts).toContainText('The curve breaks near x = 0.');
+    await expect(facts).toContainText('No roots in view.');
+    await expect(facts).not.toContainText('Roots at');
+    await snap(page, 'pole-no-root');
+  });
+
+  test('keeps both branches of 1/x whole when the view is thousands of times wider than it is tall', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    const view = { x0: -1000, x1: 1003, y0: -1, y1: 1 };
+    await setView(page, { x0: '-1000', x1: '1003', y0: '-1', y1: '1' }, 'Showing x from -1000 to 1003 and y from -1 to 1.');
+    await expect(legend(page).nth(1).locator('.Graph__facts')).toContainText('Drawn in 2 separate pieces.');
+    // The right branch hugs y = 0 all the way out to x = 1003 and the left one all the way back; neither stops short.
+    for (const x of [-990, -600, -200, 200, 600, 990]) {
+      const at = await pointIn(page, view, x, 1 / x);
+      expect(await countColour(page, { x0: at.x - 6, y0: at.y - 4, x1: at.x + 6, y1: at.y + 4 }, ORANGE), `1/x near x = ${x}`).toBeGreaterThan(0);
+    }
+    await snap(page, 'coarse-zoom-branches');
+  });
+
+  test('says a jump a few pixels high is a jump, and does not call 1/sin-like noise one piece', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await rowField(page, 1).fill('floor(x)/20');
+    const facts = legend(page).nth(0).locator('.Graph__facts');
+    await expect(facts).toContainText('Drawn in 20 separate pieces.');
+    await expect(facts).not.toContainText('one piece');
+    await rowField(page, 1).fill('sin(1/x)');
+    await expect(facts).toContainText('The curve breaks near x = 0.');
+    await expect(facts).not.toContainText('Drawn as one piece');
+    await snap(page, 'jump-legend');
+  });
+
+  test('says the sampling is too coarse, and lists no roots, for tan(x) over a hundred million units', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await rowField(page, 1).fill('tan(x)');
+    await setView(page, { x0: '-1e8', x1: '1e8', y0: '-10', y1: '10' }, 'Showing x from -100000000 to 100000000 and y from -10 to 10.');
+    const facts = legend(page).nth(0).locator('.Graph__facts');
+    await expect(facts).toContainText('Too coarse to read at this zoom');
+    await expect(facts).not.toContainText('Roots at');
+    await expect(facts).not.toContainText('breaks near');
+  });
+
+  test('keeps the digits that tell points apart when the view is a thousandth wide at x = 1000', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await setView(page, { x0: '1000', x1: '1000.001', y0: '-1', y1: '1' }, 'Showing x from 1000 to 1000.001 and y from -1 to 1.');
+    await expect(canvas(page)).toHaveAccessibleName(/x from 1000 to 1000\.001, y from -1 to 1\./);
+    // The trace starts at the middle of the view, and reads it out with the digits that view can tell apart.
+    await expect(readout(page)).toContainText('x = 1000.0005,');
+    // The table over the same view: start 1000, step 0.0001 is ten rows of different x, not twenty-one 1000s.
+    await field(page, 'Start x').fill('1000');
+    await field(page, 'Step').fill('0.0001');
+    await button(page, 'Update table').click();
+    await tableSettled(page);
+    const heads = page.locator('.Graph__table tbody tr th');
+    await expect(heads.nth(0)).toHaveText('1000');
+    await expect(heads.nth(1)).toHaveText('1000.0001');
+    await expect(heads.nth(5)).toHaveText('1000.0005');
+    await expect(heads.nth(20)).toHaveText('1000.002');
+    const texts = await heads.allInnerTexts();
+    expect(new Set(texts).size).toBe(texts.length);
+    await snap(page, 'deep-zoom');
+  });
+
+  test('fits the table to a view only 1e-9 wide with a step that gives every row its own x', async ({ page, appUrl }) => {
+    await openLab(page, appUrl);
+    await setView(page, { x0: '0', x1: '1e-9', y0: '-1', y1: '1' }, 'Showing x from 0 to 1e-9 and y from -1 to 1.');
+    await button(page, 'Fit table to view').click();
+    await tableSettled(page);
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    const texts = await page.locator('.Graph__table tbody tr th').allInnerTexts();
+    expect(texts).toHaveLength(21);
+    expect(new Set(texts).size).toBe(21);
+  });
+});
+
 test.describe('graph panel: tracing', () => {
   test('moves along the curve by keyboard and reads every point out as text', async ({ page, appUrl }) => {
     await openLab(page, appUrl);
@@ -394,7 +498,7 @@ test.describe('graph panel: table of values', () => {
     await openLab(page, appUrl);
     await field(page, 'Step').fill('0');
     await button(page, 'Update table').click();
-    await expect(page.getByRole('alert').filter({ hasText: 'Step must be a number between 1e-9 and 1e9.' })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: 'Step must be a number from 1e-12 to 1e9 that gives every row a different x.' })).toBeVisible();
     await field(page, 'Step').fill('1');
     await field(page, 'Start x').fill('abc');
     await button(page, 'Update table').click();
@@ -449,11 +553,19 @@ test.describe('graph panel: keyboard and focus', () => {
       for (const key of ['ArrowRight', 'ArrowLeft', '+', '-']) {
         const result = await new Promise<{ feedback: number; refreshed: number }>(resolve => {
           let feedback = -1;
+          let drawing = false;
           const start = performance.now();
           const text = status.textContent;
+          // `done` counts only after the status line has changed and the graph has been seen drawing (data-render
+          // pending) for that change: a `done` left over from the previous picture is not a refresh. A render that
+          // never starts is reported as a very late one rather than hanging the test.
+          const finish = (refreshed: number): void => { watch.disconnect(); clearTimeout(giveUp); resolve({ feedback, refreshed }); };
+          const giveUp = setTimeout(() => finish(Number.POSITIVE_INFINITY), 3000);
           const watch = new MutationObserver(() => {
             if (feedback < 0 && status.textContent !== text) feedback = performance.now() - start;
-            if (feedback >= 0 && element.dataset.render === 'done') { watch.disconnect(); resolve({ feedback, refreshed: performance.now() - start }); }
+            if (feedback < 0) return;
+            if (element.dataset.render === 'pending') drawing = true;
+            else if (drawing && element.dataset.render === 'done') finish(performance.now() - start);
           });
           watch.observe(status, { childList: true, characterData: true, subtree: true });
           watch.observe(element, { attributes: true });
@@ -497,10 +609,12 @@ test.describe('graph panel: narrow window and zoom', () => {
       // The controls still work there.
       await button(page, 'Zoom in').click();
       await expect(summary(page)).toContainText('x from -6.66667 to 6.66667');
+      await settled(page);
       await field(page, 'x min').fill('-1');
       await field(page, 'x max').fill('1');
       await button(page, 'Apply bounds').click();
       await expect(summary(page)).toContainText('x from -1 to 1');
+      await settled(page);
       await canvas(page).focus();
       await page.keyboard.press('ArrowRight');
       await expect(summary(page)).toContainText('x from -0.8 to 1.2');
@@ -535,6 +649,8 @@ test.describe('graph panel: narrow window and zoom', () => {
 
     test('keeps the focused control inside the window while tabbing through every control', async ({ page, appUrl }) => {
       await openLab(page, appUrl);
+      // The table fills in after the graph: tabbing while rows are still arriving moves the layout under the focus.
+      await tableSettled(page);
       await button(page, 'Add row').focus();
       for (let step = 0; step < 25; step += 1) {
         await page.keyboard.press('Tab');
@@ -544,9 +660,12 @@ test.describe('graph panel: narrow window and zoom', () => {
         });
         expect(box.left).toBeGreaterThanOrEqual(-0.5);
         expect(box.right).toBeLessThanOrEqual(box.width + 0.5);
-        // Focusing scrolls the control into the window; part of a tall region may stay below it.
-        expect(box.top).toBeLessThan(box.height);
-        expect(box.bottom).toBeGreaterThan(0);
+        // Focusing scrolls the control into the window, and scrolling is asynchronous in WebKit: look again until it has.
+        // Part of a tall region may stay below the window.
+        await expect.poll(() => page.evaluate(() => {
+          const rect = document.activeElement!.getBoundingClientRect();
+          return rect.top < innerHeight && rect.bottom > 0;
+        }), { message: `control ${step} is in the window` }).toBe(true);
       }
     });
   });
