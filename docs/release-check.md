@@ -86,6 +86,11 @@ to `sha256:<digest>` values (empty for a host run), a `counts` object mapping
 result labels to nonnegative integers, a captured `exit_code` of zero and a
 `log` path relative to `artifact_dir`. Include image digests for every
 container run, including `pdf`, `release`, `desktop-smoke` and `desktop-bundle`.
+A command that names a container tool such as `docker`, `podman`, `buildah` or
+`apptainer` anywhere also needs digests, even as an argument or in quotes,
+because the check fails closed. Keep such names out of a host run's command.
+The check cannot see a launch inside a script, so those four runs need digests
+whatever their command says.
 The `pdf` digests must include the `TeX image` value. The content and guard rows
 carry the `verified-content` and `verified-guard` context names from local verification.
 

@@ -506,14 +506,22 @@ def refresh_bundle_record(tree):
             ("app-e2e", {}, command, "requires container image digests")
             for command in (
                 "podman --log-level=error run --rm browser pnpm test",
-                "podman --log-level error run --rm browser pnpm test",
                 "docker --context default run --rm browser pnpm test",
                 "docker compose -f ci.yml run --rm browser pnpm test",
                 "docker-compose -f ci.yml run --rm browser pnpm test",
                 "sudo -E podman run browser pnpm test",
-                'bash -lc "podman run browser pnpm test"',
-                "docker run --rm browser pnpm --help",
-                "docker run --name e2e --help browser",
+                "timeout 30s sh -c 'docker run --rm browser pnpm test'",
+                "env CI=1 bash -c 'podman run --rm browser pnpm test'",
+                "env -C ./docker docker run --rm browser pnpm test",
+                "sh -c 'if docker run --rm browser pnpm test; then echo ok; else exit 1; fi'",
+                "T=podman; $T run browser pnpm test",
+                "echo `podman run browser pnpm test`",
+                "podman-remote run browser pnpm test",
+                # Fail closed: naming a tool needs digests even when nothing launches.
+                "docker --version && pnpm -C app test",
+                "podman run --help && pnpm -C app test",
+                "pnpm -C app test -- --filter docker run",
+                "printf '%s\\n' '&& docker run sample'",
             )
         ),
     ],
@@ -530,16 +538,13 @@ def test_requires_matching_container_evidence(
 @pytest.mark.parametrize(
     "command",
     [
-        "docker --version && pnpm -C app test",
-        "podman run --help && pnpm -C app test",
-        "podman run --rm --help && pnpm -C app test",
-        "docker --context default run -it --name=e2e --help && pnpm -C app test",
-        "command -v docker && pnpm -C app test",
-        "pnpm -C app test -- --filter docker run",
-        "printf '%s\\n' '&& docker run sample'",
+        "pnpm -C app test",
+        "pnpm -C app test -- --filter dockerfile",
+        "cat .github/pdf.Dockerfile && pnpm -C app test",
+        "make -k check && uv run apcy guard",
     ],
 )
-def test_host_run_allows_container_tool_queries_and_arguments(tree, monkeypatch, mode, command):
+def test_host_run_allows_commands_without_container_tools(tree, monkeypatch, mode, command):
     args = change_run(tree, monkeypatch, mode, "app", {}, command)
     invoke(monkeypatch, "candidate", *args)
 
