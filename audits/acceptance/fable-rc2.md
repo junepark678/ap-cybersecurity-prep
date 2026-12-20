@@ -172,3 +172,102 @@ One extra check beyond the brief: `git diff --stat d598909 ffd41855 -- specs/ui 
 - I checked the other auditor's results only on the lines the summary cites for blocking findings, for check 3. I did not check the rest of the summary's statements about the other auditor's reports.
 - I did not re-run any sweep, council command or release check. Sections 3.2 to 3.5 and 4 of the summary are confirmed here only where they quote Fable's council and batch rounds.
 - I did not read the other auditor's confirmation.
+
+## Re-check of the applied corrections (77b353f8)
+
+**Final verdict: CONFIRM.**
+
+All 19 corrections are applied and the new text matches my reports. One wording slip remains in text that was added with correction 5. It changes no count, severity, outcome or link target; the replacement text is given below.
+
+### What was checked
+
+| Item | Value |
+|---|---|
+| Diff read | `git diff be62f0d5c201bc2c09d623bbf9f3db913bb2f20e 77b353f8 -- audits/SUMMARY.md` |
+| Summary checked | `audits/SUMMARY.md` at `6e40b41cc32bbb3e76e94b9ed60772dc696c9bb7`, 515 lines. It is identical to the file at `77b353f8` (`git diff 77b353f8 6e40b41c -- audits/SUMMARY.md` is empty). |
+| This file above this section | Identical to `fad697a6` (`git diff fad697a6 6e40b41c -- audits/acceptance/fable-rc2.md` is empty) |
+| Date | 2026-12-20 |
+
+"Now at" is the line of `audits/SUMMARY.md` at `6e40b41c`. Every new sentence about my reports was checked against the report line it cites.
+
+### My 19 corrections
+
+| # | Now at | Status | New text against my report |
+|--:|---|---|---|
+| 1 | 30 | Applied | Accurate (`code/fable-rc1.md` L298, L1085–1093). |
+| 2 | 37 | Applied | Accurate (`questions/fable-rc2.md` L19). |
+| 3 | 90 | Applied | Accurate. The line now also sets the ruling's wording beside my report's (`code/fable-rc2.md` L274–284). |
+| 4 | 127 | Applied | Accurate (`visual/fable-rc2.md` L20–21). |
+| 5 | 173 | Applied | The mark "added by #317" is accurate. The added words "of the #331 section" are not: see "Remaining inaccuracy". |
+| 6 | 179 | Applied | Accurate. |
+| 7 | 187 | Applied | Accurate (`text/fable-rc2.md` L365). |
+| 8 | 193, 264 | Applied | Accurate at both places (`text/fable-rc2.md` L159, L399–400). |
+| 9 | 204 | Applied | Accurate. The cell quotes the ruling as written and then states my finding (`text/fable-rc2.md` L364). |
+| 10 | 221, 361 | Applied | Accurate at both places (`text/fable-rc2.md` L601–602). |
+| 11 | 239 | Applied | Accurate. I checked the nine lines again in the R.3 table: seven resolved, `unit-5.yaml:640` partly resolved, `unit-1.yaml:103` a new note. |
+| 12 | 245 | Applied | Accurate. |
+| 13 | 255 | Applied | Accurate in both sentences (`text/fable-rc2.md` L25–31, L404–406). |
+| 14 | 265 | Applied | Accurate. The four lines and the 0.54, 0.45 and 0.55 figures match L480 and L582. |
+| 15 | 306, 344 | Applied | Accurate at both places (`questions/fable-rc1.md` L312). |
+| 16 | 335 | Applied | Accurate (`questions/fable-rc2.md` L92). |
+| 17 | 475 | Applied | Accurate (`visual/fable-rc1.md` L794–801). |
+| 18 | 503 | Applied | Accurate. The line also says that the #100 correction comment is worded more broadly than either report. |
+| 19 | 508 | Applied | Accurate. |
+
+### Items from my "not stated" list
+
+These were gaps, not corrections. All are now stated.
+
+| Item | Now at | Status | New text against my report |
+|---|---|---|---|
+| `fable-rc2-C03` outcome | 78, 92 | Stated | Accurate: a note, accepted as is, with no ruling specific to it. |
+| `fable-rc2-B01`, `B02` | 139 | Stated | Accurate (`visual/fable-rc2.md` L160–161). |
+| `fable-rc2-A06`, five unchanged lines | 267 | Stated | Accurate. The five lines are the right ones, and #331 changed the other four. |
+| `fable-rc2-A09` | 268 | Stated | Accurate (`text/fable-rc2.md` L374). |
+| "Could not do", code `rc-1` | 470 | Stated | Accurate (`code/fable-rc1.md` L2347–2350). |
+| "Could not do", code `rc-2` | 472 | Stated | Accurate (`code/fable-rc2.md` L354–355). |
+| "Could not do", screens `rc-1` | 475 | Stated | Accurate (`visual/fable-rc1.md` L799, L802). |
+| "Could not do", screens `rc-2` | 477 | Stated | Accurate (`visual/fable-rc2.md` L180). |
+| #331 re-check limits (R.8) | 483 | Stated | Accurate (`text/fable-rc2.md` L599–611). |
+| Line 3, "confirmed it" | 3 | Reworded | Accurate for my part: I confirmed with corrections, against `be62f0d5`, and this revision applies all 19. |
+
+### Rulings that I said misstated a finding of mine
+
+The summary now records each difference beside the ruling's reason. It does not change the rulings, and I did not ask it to.
+
+| # | Finding | Now at | Status |
+|--:|---|---|---|
+| 1 | `fable-rc2-C01`, "fixed signature" | 90 | Recorded, accurately. |
+| 2 | `fable-rc2-C02`, "short instructions" and the 6-word threshold | 91 | Recorded, accurately. "The 5-word one" is one sentence that stands in two strings (`:238` and `:584`), which fits F-09's count of three sentences. |
+| 3 | #101 F-02, "recorded as intended" | 132, 504 | Recorded, accurately (`visual/fable-rc1.md` L746). |
+| 4 | `fable-rc2-A04`, wording and selection | 204, 266 | Recorded, accurately. |
+| 5 | `fable-rc2-A12`, "under Fable's thresholds" | 265 | Recorded, accurately. |
+| 6 | #103 F-03, "step order" | 344 | Recorded, accurately. |
+| – | Line 241, whose conclusion it is | 243 | Recorded, accurately: the conclusion is the ruling's, and my report leaves the question to the clean-room reviewer (L607–611). |
+| – | Line 508, issue states | 513 | Updated: #101, #102 and #103 are now given as closed. |
+
+### Other edits in the diff
+
+I read every other changed line for statements about my reports. None misstates one.
+
+- **Line 348** (Exam 4 E(ii), an edit for the other auditor's correction). It describes my Q02 as a 5-word run shared by the earn example at `:926`, a clause of the notes at `:932` and the sample's model response. That matches `questions/fable-rc2.md` L249.
+- **Line 347.** "Fable's F-14 is classed none (identifiers), not theme only" matches my report.
+- **Line 358.** The 37 file pairs are now attributed to me by name (`code/fable-rc2.md` L21). Accurate.
+- **Line 488.** "Fable read 42 of the 240 regenerated problems in full" matches `questions/fable-rc2.md` L273.
+- The remaining edits concern the other auditor's reports, the sweep and the candidate record. I did not check those against their sources.
+
+### Remaining inaccuracy
+
+One, at line 173 (S-04 row, location cell).
+
+- **What it says:** `unit-3.yaml:103` was "re-checked at L150 of the #331 section".
+- **What my report says:** L150 is in section 2 of the `rc-2` delta re-audit, the #317 checklist. The #331 section starts at L419, and #331 did not change `unit-3.yaml:103`. The link itself lands on the right line.
+- **Replace** ``of the #331 section)`` **with** ``in the #317 checklist of the `rc-2` delta re-audit)``.
+
+The cell then reads: "`unit-3.md:87` (scanner); `unit-3.yaml:103` (added by #317; re-checked at [L150](https://github.com/junepark678/ap-cybersecurity-prep/blob/33fc1567bcdfc870977058d11162267d3eee3ba9/audits/text/fable-rc2.md#L150) in the #317 checklist of the `rc-2` delta re-audit)".
+
+### Limits of this re-check
+
+- I did not reopen any reference material.
+- I did not read the other auditor's confirmation. I saw the other auditor's corrections only as they appear in the diff of the summary.
+- I checked the new text against my own reports only. I did not re-check counts, links or outcomes that the diff left unchanged; those stand as confirmed above.
