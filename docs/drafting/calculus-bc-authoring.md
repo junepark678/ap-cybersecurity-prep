@@ -63,10 +63,10 @@ A number outside a formula is never written with an ASCII hyphen as its minus: a
 sign and a screen reader says "dash").
 
 Formulas are written as `\( ... \)` (inline) or `\[ ... \]` (display), the notation of ADR 0005
-(offline math notation, on branch `origin/me0-6-offline-math` until #436 lands). `bc items check` runs
+(offline math notation; the checker is `tools/apcy/mathtex.py`, merged with #436). `bc items check` runs
 a preflight of the subset BC items use (fractions, roots, sums, integrals, limits, the named
 functions, Greek letters, relations, `\left`/`\right`, spacing and primes). `apcy compile-plan` is the
-authority once the parser is merged.
+authority.
 
 `bc items check` also enforces: the key equals the planned key; four distinct options; decimal-3
 options have three places, differ by at least 0.01 and 0.5% of the key; a statement, expression or
@@ -313,8 +313,10 @@ have no home and no test.
 * **`params` match numbers by value.** A number repeated in a stem with two meanings (a 2 that is a
   coefficient and a 2 that is an exponent) is covered by one param; the check cannot tell them
   apart, and the machine check reads the formula from the stem to settle it.
-* **The notation parser.** `mathtex.py` (#436) is not on `main`; the preflight here is a subset check
-  and `compile-plan` is the authority once it merges.
+* **The notation parser.** `bc items check` keeps its own preflight of the subset BC items use (it
+  runs before a plan exists); `apcy compile-plan` on the plan source (`bc items plan`) is the authority
+  and runs the real checker `mathtex.py` (#436, merged) over every formula of the stems, options and
+  solutions. The pilot compiles.
 * **`calc_path`.** Stays `pending` for the two pilot items with a calculator path (b-q09, b-q11) until
   the practice calculator can run the keystrokes. The script checks the strings through the ADR 0004
   parser and an integrator, which proves the expressions and not the keystrokes.
