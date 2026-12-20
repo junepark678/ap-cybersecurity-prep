@@ -498,7 +498,7 @@ threshold.
 
 | File | Schema | Content |
 |---|---|---|
-| `reviews/sat/<form>/blueprint.yaml` | `sat-review-blueprint` | Freeze rounds. Committed for all five forms at revision 1; round 1 records generator and validator runs only, with no independent reviewer. |
+| `reviews/sat/<form>/blueprint.yaml` | `sat-review-blueprint` | Freeze rounds. Committed for all five forms at revision 1; round 1 names its independent reviewer, date and report (`reviews/sat/blueprint-freeze-r1-review.md`), and has no findings. It attests the plan only. |
 | `reviews/sat/<form>/checks.yaml` | `sat-review-checks` | Draft-stage rows for authored items. |
 | `reviews/sat/batch/screen.yaml` | `sat-review-screen` | The cross-form screening inventory and adjudications. Committed with `rounds: []` until items are drafted. |
 

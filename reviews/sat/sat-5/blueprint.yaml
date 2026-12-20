@@ -4,8 +4,8 @@ rounds:
   - revision: 1
     blueprint_hash: "f06b642d2bffdce8d3859bf80febb64fdb94b7ff657d19887268e7ca1a433aa4"
     date: "2026-12-21"
-    reviewer_model: "none: generator and validator runs only, no independent review"
-    report: reviews/sat/blueprint-freeze-r1.md
+    reviewer_model: gpt-6.3-astra
+    report: reviews/sat/blueprint-freeze-r1-review.md
     slots:
       - {id: sat-5-r1-q01, module: r1, number: 1, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "40fb5cd18a772130fdddd8281158ce3b1c407969bd9e4c28795276428011579b"}
       - {id: sat-5-r1-q02, module: r1, number: 2, skill: RW-C-01, kind: choice, pretest: false, slot_hash: "2667687d78ea2471c003e675daed5aea03c28e3d41ebe7004cd29b8a81b0adb0"}

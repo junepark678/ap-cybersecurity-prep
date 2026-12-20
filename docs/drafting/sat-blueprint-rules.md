@@ -269,10 +269,12 @@ The five manifests are committed (`blueprints/sat/sat-1.yaml` to `sat-5.yaml`) a
 1 and are frozen: they equal `apcy blueprint sat generate` byte for byte, and
 `tests/test_sat_manifests.py` regenerates them in memory and compares. Their freeze evidence is
 round 1 of `reviews/sat/sat-N/blueprint.yaml`, written by `apcy blueprint sat freeze`; no hash in it
-is typed by hand. The round's `reviewer_model` says it is generator and validator runs only, and its
-report (`reviews/sat/blueprint-freeze-r1.md`) states what was run. It is **not** an independent
-review and awards no content clearance: a person or an independent reviewer replaces `reviewer_model`,
-`date` and `report` with their own when they have reviewed the plan.
+is typed by hand. The generator run is recorded in `reviews/sat/blueprint-freeze-r1.md`. The round was
+then reviewed independently, and it names that reviewer (`gpt-6.3-astra`), the review date and the
+reviewer's own report (`reviews/sat/blueprint-freeze-r1-review.md`); it has no findings, because the
+findings of that review concerned the freeze writer, not the plan. The review attests the plan only
+and awards no content clearance: no authored item exists. A later revision gets a new round and
+its own review.
 
 At blueprint stage `reviews/sat/batch/screen.yaml` holds `rounds: []`, the valid empty state: no item
 exists, so there is no inventory, no pair and no adjudication yet. The first round arrives with the

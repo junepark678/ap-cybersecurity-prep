@@ -28,3 +28,5 @@ is awarded, and no finding was raised or closed.
 An independent plan review has not happened. When it does, the same round is updated with the
 reviewer's real `reviewer_model`, the review `date` and the path of that reviewer's own report in
 `report`, plus any `findings`. The numbers and hashes stay as generated.
+
+The independent review took place later, and its report is [`blueprint-freeze-r1-review.md`](blueprint-freeze-r1-review.md); the round records it as its `report`.
