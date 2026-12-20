@@ -11,22 +11,24 @@ locators.
   multiple choice and the remainder use student-produced responses (SPR).
 - An SPR answer is typed into a response field. More than one numeric response
   can be mathematically valid for an item, although a student enters one.
-- The official entry has a maximum of five characters for positive values and
-  six for negative values, with the minus sign using one character. Accepted
-  forms include integers, decimals, and fractions using a slash. Do not enter
-  mixed numbers, commas, spaces, or percent signs. A fraction must be reduced
-  enough to fit the entry limit. Equivalent mathematical forms are accepted.
-- If an exact value cannot fit, a decimal may be rounded or truncated to four
-  decimal places, provided the entered value rounds to the required answer at
-  the precision requested by the item.
+- The entry limit is five characters for a positive answer and six for a
+  negative answer; the decimal point and minus sign each count as characters.
+  Accepted forms include integers, decimals, and fractions using a slash. Do
+  not enter mixed numbers, commas, spaces, or percent signs. A fraction must
+  fit the character limit. Equivalent mathematical forms are accepted.
+- If a decimal answer is longer than the available space, enter as many digits
+  as fit, either truncated or rounded. The question need not specify which.
 
-Invented examples (not source examples): with answer 3/8, `0.375` and `3/8`
-are accepted; `0.37` is rejected when exact equality is required. With answer
-`-2.5`, `-5/2` is accepted; `-02.5` is rejected for exceeding the negative
-character limit. With an instruction to round to the nearest hundredth and
-answer 4.27, `4.2667` is accepted and `4.2649` is rejected. Truncating the
-invented value 7/6 to four decimal places gives `1.1666`, equivalent at the
-requested hundredth place to `1.17`.
+Invented examples (not source examples):
+
+| Case | Mathematical answer | Entry | chars | Result |
+|---|---:|---:|---:|---|
+| Fraction | 3/8 | `3/8` | 3 | accepted |
+| Truncated decimal | 3.1415926 | `3.141` | 5 | accepted |
+| Rounded decimal | 2.71849 | `2.718` | 5 | accepted |
+| Too-short decimal | 0.625 | `0.6` | 3 | rejected |
+| Mixed number | 1.5 | `1 1/2` | 5 | rejected |
+| Negative answer | -12.34 | `-12.34` | 6 | accepted |
 
 ### Official score reporting
 

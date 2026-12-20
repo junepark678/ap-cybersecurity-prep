@@ -36,6 +36,9 @@ Scope: reviewed changed prose in `blueprint.md`, `responses-and-scoring.md`,
 and this record against the permitted references named above. The check found
 no copied sentences or source-tracking paraphrases; examples use invented
 numbers. Formulas appear only as standard facts. No artwork, screen text, or
-instructions were transferred. The longest unavoidable exact technical-label
-overlap is “student-produced response” (3 words). This is the author's #365
-sanitizer self-check and is separate from any #366 certification.
+instructions were transferred. The longest exact overlaps are eight words:
+“Systems of two linear equations in two variables” and “Inference from sample
+statistics and margin of error.” These are official skill/domain labels used
+as identifiers. They are distinct from prose, where overlap is limited to
+short technical phrases. This is the author's #365 sanitizer self-check and
+is separate from any #366 certification.

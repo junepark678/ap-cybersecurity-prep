@@ -23,9 +23,10 @@ does not specify the routing threshold or live item pool.
 
 Reading and Writing uses one short text, or a pair of related short texts, for
 each question. A question may use an informational graphic alongside text.
-Stimuli are generally 25–150 words; paired texts together fall within that
-range. Each stimulus or pair supports one question. Common graphic forms
-include tables, bar graphs, and line graphs. Math uses discrete questions,
+Stimuli are generally 25–150 standardized words; count total characters and
+divide by six, counting a pair together. Each stimulus or pair supports one
+question. Permitted graphic types are tables, bar graphs, and line graphs.
+Math uses discrete questions,
 including four-choice multiple choice and student-produced response (SPR).
 Math contexts may include data displays, geometric figures, and coordinate
 graphs.
@@ -45,7 +46,7 @@ page and Assessment Framework v4 (September 2026), Appendix B, pp. 181–194.
 | RW-S | Standard English Conventions | 26% | RW-S-01 Boundaries; RW-S-02 Form, Structure, and Sense |
 | M-A | Algebra | 35% | M-A-01 Linear equations in one variable; M-A-02 Linear functions; M-A-03 Linear equations in two variables; M-A-04 Systems of two linear equations in two variables; M-A-05 Linear inequalities in one or two variables |
 | M-AM | Advanced Math | 35% | M-AM-01 Nonlinear functions; M-AM-02 Nonlinear equations in one variable; M-AM-03 Systems of equations in two variables; M-AM-04 Equivalent expressions |
-| M-PDA | Problem-Solving and Data Analysis | 15% | M-PDA-01 Ratios, rates, proportional relationships, and units; M-PDA-02 Percentages; M-PDA-03 One-variable data; M-PDA-04 Two-variable data; M-PDA-05 Probability and conditional probability; M-PDA-06 Inference from sample statistics and margin of error; M-PDA-07 Evaluating statistical claims |
+| M-PDA | Problem-Solving and Data Analysis | 15% | M-PDA-01 Ratios, rates, proportional relationships, and units; M-PDA-02 Percentages; M-PDA-03 abbreviated: One-variable data (distributions and measures of center and spread); M-PDA-04 abbreviated: Two-variable data (models and scatterplots); M-PDA-05 Probability and conditional probability; M-PDA-06 Inference from sample statistics and margin of error; M-PDA-07 abbreviated: Evaluating statistical claims (observational studies and experiments) |
 | M-GT | Geometry and Trigonometry | 15% | M-GT-01 Area and volume; M-GT-02 Lines, angles, and triangles; M-GT-03 Right triangles and trigonometry; M-GT-04 Circles |
 
 Domain shares are approximate and are not exact allocations for an individual
@@ -54,8 +55,8 @@ form.
 ## Math reference content
 
 The on-test reference sheet covers rectangle and triangle area, rectangular
-prism and cylinder volume, circle circumference and area, pyramid and cone
-volume, Pythagorean theorem, special right-triangle side ratios, 360 degrees
+prism, cylinder, pyramid, cone, and sphere volume, circle circumference and
+area, the Pythagorean theorem, special right-triangle side ratios, 360 degrees
 and 2π radians in a circle, and the 180-degree triangle angle sum. Standard
 mathematical facts may be used to express these rules in original authored
 content.
