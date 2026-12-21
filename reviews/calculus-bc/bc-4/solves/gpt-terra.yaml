@@ -1,0 +1,387 @@
+form: bc-4
+solver: gpt-terra
+answers:
+- item: bc-4-mcq-a-q01
+  item_hash: 114af6fba09336c6202d6d3113fd0fdfc3356b66cce0a6a77eb3921663f9f0bb
+  answer: C
+  value: null
+  method: Solving y′=2−y with y(0)=1 gives y=2−e^(−x), which increases toward 2.
+  seconds: 3
+- item: bc-4-mcq-a-q02
+  item_hash: ecf4df232c017838d6d2f50e71849dd812458b2acdc59e8d02bef928c6968e08
+  answer: A
+  value: null
+  method: The geometric series has first term 1/2 and ratio 1/2, so its sum is (1/2)/(1−1/2)=1.
+  seconds: 4
+- item: bc-4-mcq-a-q03
+  item_hash: 8b3df5ba0421734176d13619866c515bdf0252f8d380f67bb2f5d6c4dd077043
+  answer: C
+  value: null
+  method: By the chain rule, f′(x)=cos(2x³)·6x²=6x²cos(2x³).
+  seconds: 5
+- item: bc-4-mcq-a-q04
+  item_hash: 44b704a172b606d42517d88916b1a362ffb78c7c88bcb4517abb68f8bbe98016
+  answer: D
+  value: null
+  method: The width is Δx=2/n and the right endpoint is xᵢ=2i/n; sum sin(2i/n)·2/n and take the limit.
+  seconds: 3
+- item: bc-4-mcq-a-q05
+  item_hash: 8669ea1ef000167c5c0e04ee35ac51efdc6fa566612260af8edc5eadf8172bc9
+  answer: A
+  value: null
+  method: The secant slope is 0. f′(c)=2πcos(2πc)=0 at c=1/4, 3/4, 5/4, 7/4, giving 4 values.
+  seconds: 4
+- item: bc-4-mcq-a-q06
+  item_hash: dc19cf70699b26c037226e6710f3f07b248ef7e5a332c67112473052b33f7783
+  answer: A
+  value: null
+  method: f(x)=1/(x ln x) is positive, continuous and decreasing for x≥2; ∫₂ᵇ f(x)dx=ln(ln b)−ln(ln 2)→∞, so the series diverges.
+  seconds: 3
+- item: bc-4-mcq-a-q07
+  item_hash: c292deeddc7899343c1f66cbcfff02ec31c59e4f5e19bd9bc0849bb310492c07
+  answer: D
+  value: null
+  method: Adjacent line segments have unequal slopes at x=−2,−1,0,1,2, producing 5 corners; elsewhere the slopes exist.
+  seconds: 3
+- item: bc-4-mcq-a-q08
+  item_hash: 9a32bfea38250be75733daf27455c5855d67c54a19fec693bf09c33b43bae54c
+  answer: D
+  value: null
+  method: Continuity requires lim x→1− 3e^(x−1)=3 to equal f(1)=a; hence a=3.
+  seconds: 3
+- item: bc-4-mcq-a-q09
+  item_hash: 75b4b4d824e36807fb134e35722e5164a57abeb4ab7ee7b6f7e6df899cc9f61c
+  answer: B
+  value: null
+  method: f′(x)=1/√(1−x²); at x=3/5 this is 1/√(16/25)=5/4.
+  seconds: 4
+- item: bc-4-mcq-a-q10
+  item_hash: 3d22a33358e305cd17a391304ad6d4f72bc753e257a93b8f3e83cb6acc58821a
+  answer: C
+  value: null
+  method: The line is f(x)=1+2x, so its average is (1/4)∫₀⁴(1+2x)dx=(4+16)/4=5.
+  seconds: 4
+- item: bc-4-mcq-a-q11
+  item_hash: f851ea981ee827b923d37d22ff81be753f323500d33aad7b5fef22a54a5d78fd
+  answer: D
+  value: null
+  method: Both bounds cos x and 1 approach 1 as x→0⁺, so the squeeze theorem gives limit 1.
+  seconds: 3
+- item: bc-4-mcq-a-q12
+  item_hash: 3ce2034c9c84c59c55371e553b0931e3a186ea0535620eae6897f331a63a8c0b
+  answer: B
+  value: null
+  method: Separating gives ln|y|=3x+C, so y=Ce^(3x); y(0)=2 gives C=2 and y=2e^(3x).
+  seconds: 3
+- item: bc-4-mcq-a-q13
+  item_hash: a55582bbf0e49e68cf72858316d51aa273ccdb8f04aa588bdd5fb056aecd5060
+  answer: B
+  value: null
+  method: The alternating-series remainder has the sign of the first omitted term and magnitude less than 0.04, so S₆<S<S₆+0.04.
+  seconds: 4
+- item: bc-4-mcq-a-q14
+  item_hash: 32b026733478c85767e5178567101c0dfcd613d4f0c6c159e9d25aec2688d3bf
+  answer: C
+  value: null
+  method: For p≠1, ∫ₐ¹x^(−p)dx=(1−a^(1−p))/(1−p), finite as a→0⁺ exactly when p<1; p=1 diverges logarithmically.
+  seconds: 4
+- item: bc-4-mcq-a-q15
+  item_hash: bf027924159e95ceea6d4722e6cb96d1fb988b4bdc3f888663889b71308b55f0
+  answer: B
+  value: null
+  method: A horizontal tangent has f′(x)=3x²−48=0; x²=16, and the positive solution is x=4.
+  seconds: 4
+- item: bc-4-mcq-a-q16
+  item_hash: b360462adc12f69551bc401a392eaa94cc8b15944411e1d3c00869e39f85ef77
+  answer: B
+  value: null
+  method: Near (0,2), f(x)=√(4−x²); f′(0)=0 and f″(0)=−1/2<0, so the point is a local maximum.
+  seconds: 4
+- item: bc-4-mcq-a-q17
+  item_hash: 29ecb8bdccc5b67984ba77d85c14809596f5a2736b05e0a514189dbf29c9ba58
+  answer: D
+  value: null
+  method: The term ratio tends to |x|/4, giving |x|<4. At |x|=4 the magnitude ratio is 4(n+1)²/((2n+2)(2n+1))>1, so terms fail to approach 0; both endpoints diverge.
+  seconds: 4
+- item: bc-4-mcq-a-q18
+  item_hash: 3cea899293fa917efed45e965fb226e346fcef9f8a15f21db481c91d8daf781d
+  answer: C
+  value: null
+  method: The signs require decreasing on both sides of −1 with a horizontal tangent, then a minimum at 2 and increasing thereafter; graph C matches.
+  seconds: 4
+- item: bc-4-mcq-a-q19
+  item_hash: c6a1fa8371413dfe40481eb0f4251b9c33b76a13870eae2a3c64a0a7b3c216da
+  answer: A
+  value: null
+  method: Speed increases when velocity and acceleration have the same sign. On (3,6), v>0 and v′=1>0; on the other listed pieces their signs differ.
+  seconds: 3
+- item: bc-4-mcq-a-q20
+  item_hash: 1928f333bd265625f8f9097a7d14411fa59c21093e9fe3004f0a0c8663a9d1a0
+  answer: D
+  value: null
+  method: f′(x)=1−8/(x−5)=0 at x=13. It changes from negative to positive there, so x=13 is a relative minimum.
+  seconds: 3
+- item: bc-4-mcq-a-q21
+  item_hash: 35cffe5a47039565f2fa2f1b7404da7cde3a2de9e112ff887f4aa023d00de533
+  answer: B
+  value: null
+  method: Area=(1/2)∫₋π/₃^π/₃ 36cos²θ dθ=6π+9√3/4, so a+b=6+9/4=8.25.
+  seconds: 4
+- item: bc-4-mcq-a-q22
+  item_hash: b4529997e7a2e4645912fdc6be8a9942148a2c7debeeecc1336d6e2ddd4273f5
+  answer: A
+  value: null
+  method: Let u=x²+1, du=2x dx; the integral is 3∫₅¹⁰f(u)du=3(F(10)−F(5))=3(3−11)=−24.
+  seconds: 4
+- item: bc-4-mcq-a-q23
+  item_hash: 838ac6298ad46d127bb7ab20fa0e11a754d64888887ad416635407271c47aae3
+  answer: B
+  value: null
+  method: aₙ−bₙ=2aₙ−(aₙ+bₙ), so its series converges. If it converged absolutely, 2aₙ=(aₙ−bₙ)+(aₙ+bₙ) would also converge absolutely, a contradiction.
+  seconds: 4
+- item: bc-4-mcq-a-q24
+  item_hash: 8859200711d9a82e2f9750a215475e207eb563a3550810f31eb3656ac48dc92c
+  answer: C
+  value: null
+  method: By the mean value theorem, f(x)−f(1)=f′(c)(x−1). Strict decrease of f′ makes this less than f′(1)(x−1) for x on either side of 1, so f(x)<L(x).
+  seconds: 5
+- item: bc-4-mcq-a-q25
+  item_hash: e8780733cb98303d7276625c42546b8127ab10943eaa6b69ac3b4187c7f4efd5
+  answer: D
+  value: null
+  method: d²y/dx²=(y″x′−y′x″)/(x′)³=(5·2−3·1)/2³=7/8=0.875.
+  seconds: 4
+- item: bc-4-mcq-a-q26
+  item_hash: 796df5cd2db468d8b9d8dfdec26ffffdecbfca7b54a8197840ff356f8385a1b4
+  answer: A
+  value: null
+  method: Integration by parts gives ∫ln x dx=x ln x−x; evaluation from 2 to 7 yields 7ln7−2ln2−5, so k=−5.
+  seconds: 4
+- item: bc-4-mcq-a-q27
+  item_hash: 3877a0c2fe1748fb55ca13dd85a84bfa65ee755968ab99697218191ef106236e
+  answer: B
+  value: null
+  method: The series is sin(π/6)=1/2, so the expression equals 3+4(1/2)=5.
+  seconds: 4
+- item: bc-4-mcq-a-q28
+  item_hash: c144f9f9b4f4a4000eecbb864339a322a1885fa5e8ae1dbad8ec7d471b882975
+  answer: A
+  value: null
+  method: 'Implicit differentiation gives y′=−(2x+y)/(x+2y)=−4/5. Differentiating again: 2+2y′+2(y′)²+(x+2y)y″=0, so y″=−(2−8/5+32/25)/5=−42/125.'
+  seconds: 4
+- item: bc-4-mcq-a-q29
+  item_hash: e78bc6ada866fef8709b61fa0527911fc4502124ed9b4fb992964e09734c5c4a
+  answer: D
+  value: null
+  method: The solution is y=2eˣ−x−1, so y″=2eˣ>0. The Euler tangent estimate 1.2 lies below this concave-up curve at x=0.2.
+  seconds: 5
+- item: bc-4-mcq-b-q01
+  item_hash: 4907f6193f64d8538d344b2f385b76607a9a14657eb888be0e74e69aefb56b9e
+  answer: D
+  value: null
+  method: As x→2⁻, 1−1/(x−2)→+∞, and as x→2⁺ it tends to −∞; therefore x=2 is a vertical asymptote.
+  seconds: 3
+- item: bc-4-mcq-b-q02
+  item_hash: 1d36a8b77cc6b7b0f69c8160994170c1a36d86b6ec3b4c7227ff1bcd9a409df6
+  answer: A
+  value: null
+  method: Numerically f″ changes sign at x≈−2.090, −0.435, 0, 0.478, 2.297. Their f′ values are approximately 0.699, −0.063, 0, −0.100, 6.248; only one is below −0.08.
+  seconds: 16
+- item: bc-4-mcq-b-q03
+  item_hash: 1dd81c112749015fccf386c169b551ea52d049496ec89fff333d7fab16935168
+  answer: A
+  value: null
+  method: Arc length is ∫₀¹√((5)²+(eᵗ)²)dt≈5.3072345 m, which rounds to 5.307 m.
+  seconds: 8
+- item: bc-4-mcq-b-q04
+  item_hash: 5b8b92ee697b3170d6dd99ce19d2e2e606fff794b3951c351fb9c66372f00889
+  answer: C
+  value: null
+  method: Displacement is ∫₀^1.5 cos(t²)dt≈0.89918485, which rounds to 0.899.
+  seconds: 8
+- item: bc-4-mcq-b-q05
+  item_hash: f6f036d957b0902363e96b43909da3f5f9343136b3010b32ca18e843b5c960ae
+  answer: B
+  value: null
+  method: With h=0.625, T₄=h[(1+e^2.5)/2+e^.625+e^1.25+e^1.875]≈11.544159; exact integral e^2.5−1≈11.182494, so error≈0.362.
+  seconds: 11
+- item: bc-4-mcq-b-q06
+  item_hash: a56ae183fe1785cf9b3725e931445242bfee0dec327004cc5d595ffdde9926da
+  answer: B
+  value: null
+  method: 'The secant rate over [2,5] estimates the midpoint rate: (230−140)/(5−2)=30 trees per hour.'
+  seconds: 3
+- item: bc-4-mcq-b-q07
+  item_hash: 0894a296b2c27832e2723ecdc01bc56ad4a0ab863f3f1930c189d4977403659a
+  answer: C
+  value: null
+  method: If x=240tan θ, then dx/dt=240sec²θ·dθ/dt=240sec²(0.62)(0.18)≈65.218 m/s.
+  seconds: 6
+- item: bc-4-mcq-b-q08
+  item_hash: ce6411bbf007fdf7003b8c66caf6ee335ee1641357cdaeca405040deeb57f2b6
+  answer: D
+  value: null
+  method: Minimize speed²=(t−2)²+sin²t. Its derivative is 2(t−2+sin t cos t), with zero t≈2.483804; comparing endpoints gives the minimum at 2.484 s.
+  seconds: 8
+- item: bc-4-mcq-b-q09
+  item_hash: c3b353d6dafe346bf66ac746ffeb9d64fb54a80e5780e002cc923e6d245c88d4
+  answer: B
+  value: null
+  method: Net change=∫₀⁵(85+18t−6.01t²)dt=425+225−6.01(125/3)=399.583 accounts, to the nearest thousandth.
+  seconds: 4
+- item: bc-4-mcq-b-q10
+  item_hash: 4e806125d150cffcfc946805873c6b99e0efb9d8ca4d6a77faf04a18b3ec3147
+  answer: B
+  value: null
+  method: Using x=r cosθ, y=r sinθ and r′=2r, dy/dx=(2sinθ+cosθ)/(2cosθ−sinθ); at θ=0.22 this is ≈0.815.
+  seconds: 7
+- item: bc-4-mcq-b-q11
+  item_hash: 728622eb53cf2ce07a33d9ba374098fbe0a6d828484aef81b34d586ec3446e26
+  answer: D
+  value: null
+  method: The Taylor polynomial is 1−x²/2; it has vertex (0,1) and zeros x=±√2≈±1.41, matching curve D.
+  seconds: 4
+- item: bc-4-mcq-b-q12
+  item_hash: 18311379fd423a67c092f15bf881b66a9dd6ed2e21c75fa3bd7558f2f0f75885
+  answer: A
+  value: null
+  method: Set c=(∫₂⁴√(1+x³)dx)/(∫₂⁴x²dx)≈10.741587/(56/3)=0.575442, so c≈0.575.
+  seconds: 7
+- item: bc-4-mcq-b-q13
+  item_hash: 2d14016b219fcfd96bd2e43eedad04c65f931a5a6a70f09482f20551a0fe16b2
+  answer: C
+  value: null
+  method: The intersection solves 2ln(x+2)=x, giving x≈3.356694. Semicircle area is πd²/8; volume=(π/8)∫₀^3.356694[2ln(x+2)−x]²dx≈1.194.
+  seconds: 9
+- item: bc-4-frq-a-q01
+  part: a
+  item_hash: c04bec32253e2f33242090bc55e735589cf1cca3e2051e8dd0b0c4d93dda05a1
+  answer: b≈1.187665822; area≈1.800 square units
+  solution: Solve x+1.5=x⁵+0.35sin x numerically to obtain b≈1.1876658219808784. Area=∫₀ᵇ[(x+1.5)−(x⁵+0.35sin x)]dx=[x²/2+1.5x−x⁶/6+0.35cos x]₀ᵇ≈1.799862283=1.800 square units.
+  seconds: 10
+- item: bc-4-frq-a-q01
+  part: b
+  item_hash: 1fc250206e2e882fe05741fc31620e85b6cae4affe5831d451198e18da2cc790
+  answer: 13.874 cubic units
+  solution: The outer radius is f(x)=x+1.5 and the inner radius is g(x)=x⁵+0.35sin x. With b≈1.1876658219808784, V=π∫₀ᵇ[(x+1.5)²−(x⁵+0.35sin x)²]dx≈13.87420741=13.874 cubic units.
+  seconds: 11
+- item: bc-4-frq-a-q01
+  part: c
+  item_hash: 62735f8d3a8380f8f9e39a7db485ddd10c807606bae48eea6ada940f4733e109
+  answer: 0.731 cubic units
+  solution: For hypotenuse h=f(x)−g(x), each leg is h/√2 and triangle area is (1/2)(h/√2)²=h²/4. Thus V=(1/4)∫₀ᵇ[x+1.5−x⁵−0.35sin x]²dx≈0.731288375=0.731 cubic units, using b≈1.1876658219808784.
+  seconds: 9
+- item: bc-4-frq-a-q02
+  part: a
+  item_hash: 06c2433d3cd2d7cb49b4a9d5f2079b48749689e3151519b116905394daa35416
+  answer: dy/dx=(3t²−2cos t)/(1+2t)
+  solution: 'Differentiate the parametric equations: dx/dt=1+2t and dy/dt=3t²−2cos t. Since dx/dt>0 on 0≤t≤2, dy/dx=(dy/dt)/(dx/dt)=(3t²−2cos t)/(1+2t).'
+  seconds: 5
+- item: bc-4-frq-a-q02
+  part: b
+  item_hash: 92ee70b6cc8c4a6f35930a22d13015ac3b01103190d0410e71de50b038f5c648
+  answer: 10.497 meters
+  solution: Using x′(t)=1+2t and y′(t)=3t²−2cos t, arc length L=∫₀²√[(1+2t)²+(3t²−2cos t)²]dt≈10.497143944=10.497 meters.
+  seconds: 8
+- item: bc-4-frq-a-q02
+  part: c
+  item_hash: 3f0af7d6e7e54eb6cc38fb40aa32065bc4b42383589d4c47d9ac40c6c6ce4c76
+  answer: t=0.711
+  solution: A horizontal tangent requires y′=3t²−2cos t=0 while x′=1+2t>0. Numerically t≈0.710794688. Since y″=6t+2sin t>0 for 0<t≤2, y′ is strictly increasing; y′(0)=−2 and y′(2)>0, so this root exists and is unique.
+  seconds: 9
+- item: bc-4-frq-a-q02
+  part: d
+  item_hash: 7f59db4c7433780ea65e0d45f5242bbd624320341d099fcc776d033bc82919a9
+  answer: 0.909 m⁻¹
+  solution: d²y/dx²=[(6t+2sin t)(1+2t)−2(3t²−2cos t)]/(1+2t)³. At t=0.75 this equals 0.909436754≈0.909 m⁻¹, since both coordinates are measured in meters.
+  seconds: 7
+- item: bc-4-frq-b-q01
+  part: a
+  item_hash: 955bf1916c0a36cb687f8756e9b804e5fe35988832276b1d7163850cfb9791e1
+  answer: 26 liters
+  solution: Net change=∫₀⁵r(t)dt. The area from 0 to 2 is a trapezoid of area (2/2)(2+6)=8 liters; from 2 to 5 it is a rectangle of area 3·6=18 liters. Total change=8+18=26 liters.
+  seconds: 4
+- item: bc-4-frq-b-q01
+  part: b
+  item_hash: 7ab24553e70f20de127763ce8eb9a3e2181caa8504b8f5565d7f54725944917a
+  answer: 46 liters
+  solution: V(7)=12+∫₀⁷r(t)dt. From 0 to 5 the area is 8+18=26 liters. From 5 to 7 the rate falls linearly from 6 to 2, giving area (2/2)(6+2)=8 liters. Hence V(7)=12+26+8=46 liters.
+  seconds: 4
+- item: bc-4-frq-b-q01
+  part: c
+  item_hash: c0e858ef548e23bfc61fc2e10dba9c2536e00de3739f490266baa14dd877ee8f
+  answer: 35/8 liters per minute
+  solution: Average rate=(1/8)∫₀⁸r(t)dt. The areas are (2/2)(2+6)=8, 3·6=18, and (1/2)(3)(6)=9 liters, so the average is (8+18+9)/8=35/8 liters per minute.
+  seconds: 4
+- item: bc-4-frq-b-q01
+  part: d
+  item_hash: e341c4c4b0ba58ac9ac9690dae90f0f3c764729abb5b5709aa835eb7487d34f4
+  answer: (5,8); increasing at 4 L/min at t=6
+  solution: 'Because V′(t)=r(t), V is concave down where r decreases: the maximal open interval is (5,8). On that segment r(t)=6−2(t−5), so V′(6)=r(6)=4 liters per minute>0; the volume is increasing.'
+  seconds: 5
+- item: bc-4-frq-b-q02
+  part: a
+  item_hash: 353094f2b23f7739b39d1d8b96f01b6760b669c320f2739711ef617352f9bfc1
+  answer: f′(x)=2u+6−8/u²; decreasing on (3/2,2)
+  solution: Since du/dx=1, f′=2u+6−8/u²=2(u−1)(u+2)²/u². On I, u∈[1/2,3], so f′<0 exactly when u<1, or 3/2<x<2. Thus (3/2,2) is the maximal open decreasing interval in I.
+  seconds: 6
+- item: bc-4-frq-b-q02
+  part: b
+  item_hash: 841cb461843f35134e5ce332e51a071d6fcf58e32df0883f1ad89ca090487f31
+  answer: f″(x)=2+16/u³; concave down on (−1,1)
+  solution: Differentiating gives f″=2+16/u³=2(u+2)(u²−2u+4)/u³. The quadratic is always positive, so f″<0 precisely for −2<u<0, equivalent to −1<x<1. This is the maximal open concave-down interval in the domain.
+  seconds: 5
+- item: bc-4-frq-b-q02
+  part: c
+  item_hash: acb4f5c06ab3eddd08fa05df243d3204e0e7e4299057715ae8230dd917c9a58e
+  answer: 15 at x=2
+  solution: f is continuous on I. Its only critical point there is u=1, x=2; f(2)=1+6+8=15. At x=3/2, f=1/4+3+16=77/4; at x=4, f=9+18+8/3=89/3. Comparing these values gives absolute minimum 15 at x=2.
+  seconds: 5
+- item: bc-4-frq-b-q02
+  part: d
+  item_hash: e9871da4aff9d4f5495e12da13683ec11aa35fd7ab0c77c16e5ab5036130f95a
+  answer: x=1
+  solution: As x→1, u=x−1→0 and 8/u dominates the finite terms u²+6u. In particular f(x)→+∞ as x→1⁺ and f(x)→−∞ as x→1⁻, so x=1 is a vertical asymptote.
+  seconds: 4
+- item: bc-4-frq-b-q03
+  part: a
+  item_hash: 19ef9c88877bdc87b250df125283c193aa85291cec4c7b883fa07e816b0bc97e
+  answer: 2 weeks
+  solution: 'Separate: dP/[P(800−P)]=(ln 3/800)dt, giving ln[P/(800−P)]=(ln 3)t+C. P(0)=200 implies C=ln(1/3). At P=600, ln 3=(ln 3)t−ln 3, so t=2 weeks.'
+  seconds: 5
+- item: bc-4-frq-b-q03
+  part: b
+  item_hash: 01810fba43b4ec5729fbc3fb9e0ccc710a3c8e20dc1d83a772f81ba1044ab7e5
+  answer: ln|P/(800−P)|+C
+  solution: Partial fractions give 800/[P(800−P)]=1/P+1/(800−P). Integrating yields ln|P|−ln|800−P|+C=ln|P/(800−P)|+C. The constant can differ on (−∞,0), (0,800), and (800,∞).
+  seconds: 5
+- item: bc-4-frq-b-q03
+  part: c
+  item_hash: e61e35d2275f54fecdca19718867b5c0a34765fcfe04b695d80ae011881f9e8b
+  answer: 400 passengers
+  solution: The adoption rate as a function of P is (ln 3/800)P(800−P)=(ln 3/800)[160000−(P−400)²]. This downward-opening quadratic is greatest at P=400 passengers, a count reached by the solution starting at 200.
+  seconds: 4
+- item: bc-4-frq-b-q03
+  part: d
+  item_hash: 8f79968b28e2bdfe28af3401345206408f9ba9ee6a51d12acc70c8b3b42d4631
+  answer: The number approaches 800 passengers.
+  solution: The solution is P(t)=800/[1+3e^(−t ln 3)], obtained by separation and P(0)=200. As t→∞, e^(−t ln 3)→0, so P(t) increases toward the limiting count 800 passengers.
+  seconds: 4
+- item: bc-4-frq-b-q04
+  part: a
+  item_hash: 150bf261ec6c4f3573f77008bb1ce9443542570273b529e3d1f20dffa4b717ba
+  answer: f⁽ⁿ⁾(x)=(−1)ⁿ⁻¹(n−1)!/(1+x)ⁿ; P₃=x−x²/2+x³/3
+  solution: Successive derivatives are f′=(1+x)⁻¹, f″=−(1+x)⁻², f‴=2(1+x)⁻³. Differentiation multiplies by −n and raises the denominator power, giving f⁽ⁿ⁾=(−1)ⁿ⁻¹(n−1)!/(1+x)ⁿ by induction. At zero f(0)=0, f′(0)=1, f″(0)=−1, f‴(0)=2. Taylor coefficients f⁽ᵏ⁾(0)/k! give P₃=x−x²/2+x³/3.
+  seconds: 6
+- item: bc-4-frq-b-q04
+  part: b
+  item_hash: 882b53b069bff4688b71f58f3c06fccdbe172eb1218aca7a2bf930d45a4e505a
+  answer: (−1,1]
+  solution: The Taylor series is Σₙ₌₁∞(−1)ⁿ⁻¹xⁿ/n. The absolute term ratio tends to |x|, so R=1. At x=1, Σ(−1)ⁿ⁻¹/n converges by the alternating series test; at x=−1 it is −Σ1/n, which diverges. Therefore the interval is (−1,1].
+  seconds: 5
+- item: bc-4-frq-b-q04
+  part: c
+  item_hash: 1728b90fa0e574427120bc3abefd627e3c58a2b575af4c8851975ae7694a3565
+  answer: 1/64
+  solution: f⁽⁴⁾(x)=−6/(1+x)⁴, so on [0,1/2] its magnitude is at most 6, attained at x=0. Taylor’s remainder bound gives |f(1/2)−P₃(1/2)|≤(6/4!)(1/2)⁴=1/64.
+  seconds: 6
