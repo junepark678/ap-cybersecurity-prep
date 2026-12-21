@@ -58,7 +58,7 @@ methods:
 distractors:
   - {option: B, error: omit-circle-subtraction, note: 'Integrating one half the squared cardioid radius over the right half gives 8+3π, or 17.425, because the circle area is not subtracted.'}
   - {option: C, error: use-full-circle-bound, note: 'Integrating one half the squared cardioid radius over a full revolution gives 6π, or 18.850.'}
-  - {option: D, error: add-circle-area, note: 'Adding the circle semicircle area π to the correct area 8+π gives 8+5π, or 23.708.'}
+  - {option: D, error: add-circle-area, note: 'Adds the full radius-2 circle area, 4π, to the correct area 8+π, giving 8+5π, or 23.708.'}
 calculator_path:
   - op: intersect
     exprs: ["2+2*cos(x)", "2"]
@@ -68,6 +68,7 @@ calculator_path:
     expr: "0.5*((2+2*cos(x))^2-2^2)"
     from: "-pi/2"
     to: "pi/2"
+    reads: 8+π, approximately 11.141593
 skeleton: Find two polar intersections, then integrate one half the difference of the squared radii over the bounded angular interval.
 params: {base: 2, amplitude: 2, circle_radius: 2, theta_start: 0, turns: 2}
 bindings:
