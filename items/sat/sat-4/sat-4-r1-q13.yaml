@@ -76,7 +76,7 @@ figure:
   spec: figures/sat-4-r1-q13.fig.yaml
   svg: figures/sat-4-r1-q13.svg
   alt: 'Bar graph: Water lost from trays. The horizontal axis shows Plot condition, with the categories
-    Dry plots and Moist plots; the vertical axis shows Water lost (mL) from 0 to 50. It shows Covered
+    Dry and Moist; the vertical axis shows Water lost (mL) from 0 to 50. It shows Covered
     and Uncovered.'
-  long_description: 'Covered by plot condition: Dry plots: 18; Moist plots: 12. Uncovered by plot
-    condition: Dry plots: 42; Moist plots: 20.'
+  long_description: 'Covered by plot condition: Dry: 18; Moist: 12. Uncovered by plot
+    condition: Dry: 42; Moist: 20.'

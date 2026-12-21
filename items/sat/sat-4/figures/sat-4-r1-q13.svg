@@ -24,16 +24,16 @@
 <text x="54" y="66">50</text>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="90" y="280">Dry plots</text>
-<text x="146" y="280">Moist plots</text>
+<text x="90" y="280">Dry</text>
+<text x="146" y="280">Moist</text>
 </g>
-<rect class="bar" data-series="covered" data-category="Dry plots" data-value="18" x="72.64" y="190" width="17.36" height="72" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="covered" data-category="Dry" data-value="18" x="72.64" y="190" width="17.36" height="72" fill="#555555" stroke="#111111" stroke-width="1"/>
 <text class="value-label" x="81.32" y="185" text-anchor="middle" fill="#111111">18</text>
-<rect class="bar" data-series="covered" data-category="Moist plots" data-value="12" x="128.64" y="214" width="17.36" height="48" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="covered" data-category="Moist" data-value="12" x="128.64" y="214" width="17.36" height="48" fill="#555555" stroke="#111111" stroke-width="1"/>
 <text class="value-label" x="137.32" y="209" text-anchor="middle" fill="#111111">12</text>
-<rect class="bar" data-series="uncovered" data-category="Dry plots" data-value="42" x="90" y="94" width="17.36" height="168" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="uncovered" data-category="Dry" data-value="42" x="90" y="94" width="17.36" height="168" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
 <text class="value-label" x="98.68" y="89" text-anchor="middle" fill="#111111">42</text>
-<rect class="bar" data-series="uncovered" data-category="Moist plots" data-value="20" x="146" y="182" width="17.36" height="80" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="uncovered" data-category="Moist" data-value="20" x="146" y="182" width="17.36" height="80" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
 <text class="value-label" x="154.68" y="177" text-anchor="middle" fill="#111111">20</text>
 <text class="x-title" x="118" y="306" text-anchor="middle" fill="#111111">Plot condition</text>
 <text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Water lost (mL)</text>

@@ -5,8 +5,8 @@ title: Water lost from trays
 x_label: Plot condition
 y_label: Water lost (mL)
 categories:
-- Dry plots
-- Moist plots
+- Dry
+- Moist
 series:
 - id: covered
   label: Covered
