@@ -34,7 +34,7 @@ stem:
   - ['\(3\)', '\(7\)', '\(0.2\)']
   - ['\(6\)', '\(8\)', '\(1.1\)']
   - ['\(7\)', '\(10\)', '\(0.25\)']
-  alt: Table of values. x = f(x), f'(x); 3 = 7, 0.2; 6 = 8, 1.1; 7 = 10, 0.25.
+  alt: Table of values. x = 3, f(x) = 7, f'(x) = 0.2; x = 6, f(x) = 8, f'(x) = 1.1; x = 7, f(x) = 10, f'(x) = 0.25.
 - type: paragraph
   text: Let \(g\) be the inverse of \(f\). What is the value of \(g'(7)\)?
 options:

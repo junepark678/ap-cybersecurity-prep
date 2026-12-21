@@ -986,6 +986,13 @@ def table_alt(block: dict[str, Any]) -> str:
 
     head = [cell(c) for c in block["columns"]]
     rows = [[cell(c) for c in row] for row in block["rows"]]
+    number = re.compile(r"[+-]?(?:\d+(?:/\d+)?|(?:\d*\.\d+))")
+    if rows and all(number.fullmatch(row[0].replace("−", "-")) for row in rows):
+        named = [
+            ", ".join(f"{header} = {value}" for header, value in zip(head, row, strict=True))
+            for row in rows
+        ]
+        return "Table of values. " + "; ".join(named) + "."
     lines = [f"{line[0]} = {', '.join(line[1:])}" for line in [head, *rows]]
     return "Table of values. " + "; ".join(lines) + "."
 

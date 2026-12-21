@@ -49,7 +49,7 @@ calculator_path:
   - op: derivative
     expr: "ln(x+1)"
     at: "1"
-    reads: f'(x)=1/(x+1). At x=1, f'(1)=0.5.
+    reads: At x=1, f'(1)=0.5.
   - op: root
     expr: "1/(x+1)-ln(2)"
     interval: ["0", "1"]

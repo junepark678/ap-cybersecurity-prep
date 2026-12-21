@@ -29,7 +29,7 @@ stem:
       - ['1', '−12']
       - ['3', '−2']
       - ['5', '5']
-    alt: "Table of values. x = f''(x); 1 = −12; 3 = −2; 5 = 5."
+    alt: "Table of values. x = 1, f''(x) = −12; x = 3, f''(x) = −2; x = 5, f''(x) = 5."
   - type: paragraph
     text: "The linear Taylor polynomial for \\(f\\) centered at \\(x=1\\) is used to approximate \\(f(5)\\). What Lagrange error bound does the largest value of \\(|f''(x)|\\) on the interval give?"
 options:

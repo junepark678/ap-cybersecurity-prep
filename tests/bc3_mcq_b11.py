@@ -131,7 +131,7 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
     typed = (lo + hi) / 2
     need(abs(typed - answer) < 1e-10, "typed root and inverse solution disagree")
     need(
-        steps[0]["reads"] == "f'(x)=1/(x+1). At x=1, f'(1)=0.5.",
+        steps[0]["reads"] == "At x=1, f'(1)=0.5.",
         "derivative readout differs",
     )
     need(
