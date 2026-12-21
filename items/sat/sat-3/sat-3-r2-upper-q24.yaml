@@ -40,7 +40,7 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Even so,
+  A: Independently,
   B: Meanwhile,
   C: Taken together,
   D: For example,
@@ -59,8 +59,9 @@ rationale:
     neither source alone supports the stop-order conclusion, while the cards’ lack of dates limits
     claims about service changes.
 - type: paragraph
-  text: Choice A is incorrect. The conclusion depends on combining the directory’s location matches
-    with the cards’ sequence, rather than conceding a point despite an obstacle.
+  text: Choice A is incorrect. “Independently” suggests that the records establish the stop order
+    separately, but the directory supplies locations and the cards supply sequence; neither source
+    supports that conclusion alone.
 - type: paragraph
   text: Choice B is incorrect. The sentence combines evidence from two sources; it does not describe
     events occurring at the same time.
@@ -69,9 +70,9 @@ rationale:
     a preceding general statement.
 distractors:
 - option: A
-  error: concession-mismatch
-  note: The conclusion depends on combining the directory’s location matches with the cards’ sequence,
-    rather than conceding a point despite an obstacle.
+  error: independent-source-overclaim
+  note: “Independently” suggests that the records establish the stop order separately, but the directory
+    supplies locations and the cards supply sequence; neither source supports that conclusion alone.
 - option: B
   error: simultaneity-mismatch
   note: The sentence combines evidence from two sources; it does not describe events occurring at
