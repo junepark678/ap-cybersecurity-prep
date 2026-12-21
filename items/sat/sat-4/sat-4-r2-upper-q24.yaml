@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q24
+slot:
+  number: 24
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-selection
+  concept: comparative-conclusion
+  evidence_kind: two-pad-test
+  direction: weigh-overall-and-limitation
+passage:
+  kind: text
+  paragraphs:
+  - A robotics club tested two gripper pads on the same set of smooth blocks. The rubber pad held every
+    block during a slow lift but slipped on two during a faster lift. The felt pad slipped more often
+    at both speeds.______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Similarly, the rubber pad performed better overall, although lift speed still affected its grip.
+  B: Instead, the rubber pad performed better overall, although lift speed still affected its grip.
+  C: Thus, the rubber pad performed better overall, although lift speed still affected its grip.
+  D: For example, the rubber pad performed better overall, although lift speed still affected its grip.
+key: C
+support:
+  quotes:
+  - The felt pad slipped more often at both speeds.
+rationale:
+- type: paragraph
+  text: Choice C is correct. Thus introduces a conclusion that accounts for both the comparison and the
+    rubber pad's speed-dependent slips.
+- type: paragraph
+  text: Choice A is incorrect. The sentence draws a conclusion from the results instead of adding a parallel
+    test condition.
+- type: paragraph
+  text: Choice B is incorrect. No prior proposed action is being replaced; the data support an inference.
+- type: paragraph
+  text: Choice D is incorrect. The sentence summarizes comparative findings rather than supplying a particular
+    example.
+distractors:
+- option: A
+  error: similarity-transition
+  note: The sentence draws a conclusion from the results instead of adding a parallel test condition.
+- option: B
+  error: replacement-transition
+  note: No prior proposed action is being replaced; the data support an inference.
+- option: D
+  error: example-transition
+  note: The sentence summarizes comparative findings rather than supplying a particular example.
