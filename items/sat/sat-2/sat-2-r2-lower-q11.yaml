@@ -30,10 +30,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A food-science lab tested whether three storage liners slowed moisture loss from sliced apples.
-    Equal-weight slices from one batch were stored under the same temperature and airflow. The table
-    records each slice group's mass as a percentage of its starting mass; a higher percentage indicates
-    that more mass remained.
+  - A food-science lab tested two storage liners and an unlined control to see whether they slowed
+    moisture loss from sliced apples. Equal-weight slices from one batch were stored under the same
+    temperature and airflow. The table records each slice group's mass as a percentage of its starting
+    mass; a higher percentage indicates that more mass remained.
   table:
     columns:
     - Storage (days)

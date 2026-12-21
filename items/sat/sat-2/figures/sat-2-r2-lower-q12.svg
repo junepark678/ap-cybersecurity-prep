@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="374" height="380" viewBox="0 0 374 380" role="img" font-family="sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="380" viewBox="0 0 530 380" role="img" font-family="sans-serif" font-size="12">
 <title>Monthly bus rides before and during pilot</title>
-<rect width="374" height="380" fill="#ffffff"/>
+<rect width="530" height="380" fill="#ffffff"/>
 <g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="16" data-left="62" data-top="62" data-scale="16" data-count="2" data-catw="56">
 <text class="title" x="62" y="22" font-weight="bold" fill="#111111">Monthly bus rides before and during pilot</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
@@ -44,8 +44,8 @@
 <text class="x-title" x="118" y="362" text-anchor="middle" fill="#111111">Area</text>
 <text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Monthly rides (tens)</text>
 <rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="legend" x="80" y="40" fill="#111111">Before pilot</text>
-<rect class="swatch" x="180" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="legend" x="198" y="40" fill="#111111">During pilot</text>
+<text class="legend" x="80" y="40" fill="#111111">Before pilot (tens of rides)</text>
+<rect class="swatch" x="292" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="310" y="40" fill="#111111">During pilot (tens of rides)</text>
 </g>
 </svg>

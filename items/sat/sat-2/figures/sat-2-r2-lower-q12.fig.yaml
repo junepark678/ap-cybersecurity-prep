@@ -9,12 +9,12 @@ categories:
 - Outlying
 series:
 - id: before
-  label: Before pilot
+  label: Before pilot (tens of rides)
   values:
   - 12
   - 4
 - id: during
-  label: During pilot
+  label: During pilot (tens of rides)
   values:
   - 14
   - 12
