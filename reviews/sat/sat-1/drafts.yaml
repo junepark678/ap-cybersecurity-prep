@@ -6729,6 +6729,36 @@ editorial:
   - sat-1-F098
   - sat-1-F099
   - sat-1-F100
+- id: sat-1-E016
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r2-upper-q02
+  - sat-1-r2-upper-q03
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q12
+  - sat-1-r2-upper-q13
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q22
+  - sat-1-r2-upper-q23
+  - sat-1-r2-upper-q27
+  source_sha256: a41e572c0ddbfedaa628dbd54547789f9dcb29bdaa9373e15c504fab6e2f5097
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-eleven.md
+  findings:
+  - sat-1-F101
+  - sat-1-F102
+  - sat-1-F103
+  - sat-1-F104
+  - sat-1-F105
+  - sat-1-F106
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -7266,7 +7296,7 @@ findings:
 - id: sat-1-F081
   item: sat-1-r2-upper-q17
   kind: ambiguity
-  status: open
+  status: fixed
   summary: B can introduce the sister under discussion by supplementary apposition in 'Her sister, Odile,
     who lived abroad, kept hers for fifty years.' The number of sisters favors the integrated reading
     in C, but it does not make B ungrammatical.
@@ -7314,13 +7344,13 @@ findings:
 - id: sat-1-F088
   item: sat-1-r2-upper-q17
   kind: clue
-  status: open
+  status: fixed
   summary: Every distractor omits the closing comma after abroad. None pairs a correctly closed relative
     clause with an erroneous comma before Odile, so the intended restrictive-name decision is avoidable.
 - id: sat-1-F089
   item: sat-1-r2-upper-q17
   kind: duplicate
-  status: open
+  status: fixed
   summary: As offered, C17 reduces to choosing the closing comma before the main verb after a nonessential
     relative clause, the same decisive operation already tested by A18.
 - id: sat-1-F090
@@ -7332,20 +7362,20 @@ findings:
 - id: sat-1-F091
   item: sat-1-r2-upper-q17
   kind: clue
-  status: open
+  status: fixed
   summary: "Both comma choices have only one comma and the semicolon splits a subject from its verb. Students\
     \ can select C without reading the fact that Ilse has three sisters, bypassing the hard slot\u2019\
     s intended distinction between identifying and supplementary names."
 - id: sat-1-F092
   item: sat-1-r2-upper-q17
   kind: rationale
-  status: open
+  status: fixed
   summary: The explanation for D says a semicolon must join independent clauses. That wording also rules
     out semicolons in complex lists, a valid use tested by B18. Qualify the rule for this sentence boundary.
 - id: sat-1-F093
   item: sat-1-r2-upper-q02
   kind: provenance
-  status: open
+  status: fixed
   summary: The statement identifies an invented novel that the current passage never describes. Update
     the statement to identify the childhood account in this version.
 - id: sat-1-F094
@@ -7372,27 +7402,71 @@ findings:
 - id: sat-1-F097
   item: sat-1-r2-upper-q13
   kind: ambiguity
-  status: open
+  status: fixed
   summary: "The later draft postpones the opening without abandoning it. A can describe the same opening\
     \ plan carried out later, and \u201Cmore convincing\u201D fits the warning\u2019s greater effect.\
     \ Make A specify that the opening proceeds at the originally planned time."
 - id: sat-1-F098
   item: sat-1-r2-upper-q17
   kind: ambiguity
-  status: open
+  status: fixed
   summary: "The context can support a reading in which the relative clause identifies the journal by the\
     \ fifty-year detail and \u201COdile\u201D supplements a particular-sister reference. The rationale\
     \ treats three siblings as categorically excluding that reading."
 - id: sat-1-F099
   item: sat-1-r2-upper-q22
   kind: scope
-  status: open
+  status: fixed
   summary: "The fingerprint labels the task \u201Cstatement-followed-by-example\u201D and \u201Cexemplifies-distinction,\u201D\
     \ but the observed example precedes a conclusion. The example transition is a distractor."
 - id: sat-1-F100
   item: sat-1-r2-upper-q23
   kind: scope
-  status: open
+  status: fixed
   summary: "The keyed option asserts an absence of substantive changes while the source establishes an\
     \ absence of recorded changes. Keep \u201Cwere recorded\u201D in the answer and in the supporting\
     \ explanation."
+- id: sat-1-F101
+  item: sat-1-r2-upper-q06
+  kind: clue
+  status: open
+  summary: The last two sentences explicitly label what each piece of evidence does and state the later-defense
+    qualification in the same order as A. B and C reverse those explicit statements, and D contradicts
+    both explicit caveats. Remove the interpretive recap so the hard item requires readers to infer the
+    role of the evidence.
+- id: sat-1-F102
+  item: sat-1-r2-upper-q07
+  kind: rationale
+  status: open
+  summary: "The wall faces the route to the new market, but the chosen view includes the old canal and\
+    \ the new market itself. The keyed rationale says Ekwueme included the market route. Name the market\
+    \ as the feature she added and the route as the reason the wall\u2019s position mattered."
+- id: sat-1-F103
+  item: sat-1-r2-upper-q08
+  kind: scope
+  status: open
+  summary: "The fingerprint describes a choice of tradition over speed, but the current stem asks about\
+    \ the border\u2019s legibility and the passage leaves Teodor\u2019s decision open. Describe the distinction\
+    \ between the observed blur and what can be inferred from the comparison sample."
+- id: sat-1-F104
+  item: sat-1-r2-upper-q08
+  kind: rationale
+  status: open
+  summary: A stays within what the passage supports about the comparison cloth. The error tag calls this
+    an overreading, but the keyed rationale correctly excludes it because it addresses the comparison
+    cloth alone. Tag A as answering about the wrong sample.
+- id: sat-1-F105
+  item: sat-1-r2-upper-q12
+  kind: rationale
+  status: open
+  summary: D claims one-quarter of the reduction was lost when three-quarters was lost. Its distractor
+    note gives this comparison correctly, but the overstates-reversal tag gives the opposite diagnosis
+    and omits the incorrect initial reduction.
+- id: sat-1-F106
+  item: sat-1-r2-upper-q27
+  kind: ambiguity
+  status: open
+  summary: "In A and C, the wording \u2018because its report says members believed\u2019 places the report\u2019\
+    s statement inside the causal clause, creating a reading where that statement explains the decision.\
+    \ The stem specifically asks why the team acted. Place \u2018according to its report\u2019 parenthetically\
+    \ inside the clause so the team\u2019s belief is clearly the reason."

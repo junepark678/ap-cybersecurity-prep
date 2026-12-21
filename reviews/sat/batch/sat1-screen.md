@@ -146,3 +146,12 @@ objection. The journal item now requires distinguishing identifying
 and supplementary names. All three pairings of upper Reading questions
 22, 23 and 24 still ask for a concluding transition followed by an
 inference. These three findings require distinct transition tasks.
+
+## Revised pilot at f5186343
+
+Inventory `5aaae34c8e28b380435f97182de4f8a7b4883534179ec508dc72103acf6d396d`
+covers 147 items and 10,731 pairs. Of 444 hits, 416 retained their
+decisions. GPT-6.2 Sol cleared all 19 changed stem matches and nine
+other hits. All three previous disputes cleared. Students now illustrate
+a difference in recovery times, qualify evidence linking a speech to
+the wording of an ordinance, and apply a dictionary eligibility rule.
