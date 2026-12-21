@@ -88,7 +88,7 @@ parts:
       - id: b2
         skill_group: 1.E-1.F
         kind: answer
-        earns: 'Evaluates the length integral and gives \(10.497\).'
+        earns: 'Evaluates the length integral and gives \(10.497\) to three decimal places. A longer decimal answer is accepted if it rounds to this value to three decimal places.'
         not_earned: 'Gives an incorrect value, rounds to fewer than three decimal places, or omits the correct length integral.'
         methods: [parametric-speed-integral]
         depends: {rule: requires, point: b1}
@@ -151,7 +151,7 @@ parts:
       - id: c3
         skill_group: 3.E-3.G
         kind: justification
-        earns: 'Reports \(t=0.711\) or \(t=0.710\) from the correct equation and verifies that \(dx/dt\ne 0\) at the zero.'
+        earns: 'Reports \(t=0.711\) or \(t=0.710\) from the correct equation and verifies that \(dx/dt\ne 0\) at the zero. A longer decimal answer is accepted if it rounds to either listed value to three decimal places.'
         not_earned: 'Gives an incorrect parameter value or fails to establish a nonzero horizontal rate.'
         methods: [solve-parametric-tangent-condition]
         depends: {rule: requires, point: c1}
@@ -195,7 +195,7 @@ parts:
       - id: d2
         skill_group: 4.A-4.E
         kind: units
-        earns: 'Evaluates the correct setup and reports \(0.909\) inverse meters or an equivalent unit.'
+        earns: 'Evaluates the correct setup and reports \(0.909\) inverse meters or an equivalent unit. A longer decimal answer is accepted if it rounds to \(0.909\) to three decimal places.'
         not_earned: 'Reports an incorrect value, omits the units, or uses incorrect units.'
         methods: [parametric-second-derivative]
         depends: {rule: requires, point: d1}

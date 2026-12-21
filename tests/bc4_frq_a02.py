@@ -233,6 +233,11 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
             part["answer"]["value"] in point["examples"]["earning"]["response"],
             f"{point_id}: rounding example",
         )
+        need(
+            "longer decimal answer is accepted" in point["earns"].lower()
+            and "three decimal places" in point["earns"],
+            f"{point_id}: longer precision acceptance",
+        )
     d2 = d["rubric"][1]
     need(
         d2["units"] == "inverse meters"
