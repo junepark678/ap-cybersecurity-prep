@@ -24,14 +24,14 @@ stem:
   - type: paragraph
     text: 'A function f is differentiable at every point of the open interval \((0,1)\). Which statement must be true?'
 options:
-  A: 'The derivative f′ is continuous at every point of \((a,b)\).'
-  B: 'The function f is continuous at every point of \((a,b)\).'
-  C: 'The function f has a local maximum or minimum at every point of \((a,b)\).'
-  D: 'The function f is bounded on the entire interval \((a,b)\), even if the interval is unbounded.'
+  A: 'The derivative f′ is continuous at every point of \((0,1)\).'
+  B: 'The function f is continuous at every point of \((0,1)\).'
+  C: 'The function f has a local maximum or minimum at every point of \((0,1)\).'
+  D: 'The function f is bounded on the entire open interval \((0,1)\).'
 key: B
 solution:
   - type: paragraph
-    text: 'Differentiability at a point implies continuity there: if f′(c) exists, then f(x)−f(c)=((f(x)−f(c))/(x−c))(x−c) tends to f′(c)·0=0 as x approaches c. Applying this at every c in (a,b) proves f is continuous throughout the interval. Differentiability does not require the derivative to be continuous, and it does not force extrema or global boundedness.'
+    text: 'Differentiability at a point implies continuity there: if f′(c) exists, then f(x)−f(c)=((f(x)−f(c))/(x−c))(x−c) tends to f′(c)·0=0 as x approaches c. Applying this at every c in (0,1) proves f is continuous throughout the interval. Differentiability does not require the derivative to be continuous, and it does not force extrema or boundedness on an open interval.'
 methods:
   - name: derivative-definition-continuity
     summary: Use the derivative limit multiplied by x−c to show f(x)−f(c) tends to zero at each interior point c.

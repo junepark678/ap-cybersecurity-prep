@@ -36,7 +36,7 @@ methods:
   - name: separate-and-integrate
     summary: Separate variables, decompose the rational expression, and integrate between the given initial state and target state.
   - name: implicit-solution-difference
-    summary: Find the antiderivative of (y+1)/y² and evaluate its change from y=1 to y=2.
+    summary: Find the antiderivative of (y+1)/y² and evaluate its change from y=1 to y=3.
 distractors:
   - option: A
     error: reverse-reciprocal-antiderivative-sign

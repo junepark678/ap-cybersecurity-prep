@@ -26,11 +26,11 @@ stem:
   - type: table
     columns: ['n', 'S_n']
     rows:
-      - ['4', '\(2.4\)']
-      - ['5', '\(2.1\)']
-      - ['6', '\(2.3\)']
-      - ['7', '\(2.2\)']
-    alt: 'Table of values. n = 4, S_n = 2.4; n = 5, S_n = 2.1; n = 6, S_n = 2.3; n = 7, S_n = 2.2.'
+      - ['4', '\(2.1\)']
+      - ['5', '\(2.4\)']
+      - ['6', '\(2.2\)']
+      - ['7', '\(2.3\)']
+    alt: 'Table of values. n = 4, S_n = 2.1; n = 5, S_n = 2.4; n = 6, S_n = 2.2; n = 7, S_n = 2.3.'
 options:
   A: '\([2.2,2.3]\)'
   B: '\([2.1,2.4]\)'
@@ -39,7 +39,7 @@ options:
 key: A
 solution:
   - type: paragraph
-    text: 'For an alternating series with positive term magnitudes decreasing to zero, consecutive partial sums bracket the sum. The given monotonicity makes even-indexed partial sums lower bounds and odd-indexed partial sums upper bounds. In particular, S_7=2.2 ≤ sum ≤ S_6=2.3, so the sum lies in [2.2,2.3].'
+    text: 'For an alternating series with positive term magnitudes decreasing to zero, consecutive partial sums bracket the sum. The given monotonicity makes even-indexed partial sums lower bounds and odd-indexed partial sums upper bounds. In particular, S_6=2.2 ≤ sum ≤ S_7=2.3, so the sum lies in [2.2,2.3].'
 methods:
   - name: consecutive-partial-sums
     summary: Use consecutive partial sums at the end of the table as lower and upper bounds for the limiting sum.
@@ -58,13 +58,13 @@ distractors:
 skeleton: Use alternating partial sums and their parity to identify a guaranteed interval containing the limit.
 params:
   n0: 4
-  s0: 2.4
+  s0: 2.1
   n1: 5
-  s1: 2.1
+  s1: 2.4
   n2: 6
-  s2: 2.3
+  s2: 2.2
   n3: 7
-  s3: 2.2
+  s3: 2.3
 bindings:
   - {in: stem, at: '0', text: 'A convergent alternating series has partial sums S_n, and its terms alternate in sign with the even-indexed partial sums increasing and the odd-indexed partial sums decreasing. The table gives several partial sums. Which interval is guaranteed to contain the sum of the series?'}
   - {in: stem, at: 1.columns.0, text: n}
