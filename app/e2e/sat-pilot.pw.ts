@@ -88,12 +88,12 @@ for (const route of routes) {
         await page.clock.fastForward(recovery.deadline - await now() - 2_000);
         const live = await snapshot(page);
         expect(live.state.deadline).toBe(recovery.deadline);
-        expect(live.state.times.r1).toBeUndefined();
+        expect(live.state.times?.r1).toBeUndefined();
         await expect(reviewItems).toHaveCount(module.items.length);
         recovery.liveAt = await now();
         expect(recovery.liveAt).toBeLessThan(recovery.deadline);
         await page.clock.fastForward(recovery.deadline + 300 - await now());
-        await expect.poll(async () => (await snapshot(page)).state.times.r1?.endedBy).toBe('timeUp');
+        await expect.poll(async () => (await snapshot(page)).state.times?.r1?.endedBy).toBe('timeUp');
         recovery.expiredAt = await now();
         expect(recovery.expiredAt).toBeLessThan(recovery.deadline + 5_000);
       } else {
