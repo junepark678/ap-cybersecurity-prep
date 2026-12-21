@@ -27,41 +27,45 @@ slot:
     concept: sum-recognized-as-known-series
 stem:
 - type: paragraph
-  text: What is the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
+  text: What is \(3+4\) times the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
 options:
-  A: \(0.2\)
-  B: \(0.5\)
-  C: \(0.866\)
-  D: \(1.047\)
+  A: \(1\)
+  B: \(5\)
+  C: \(7\)
+  D: \(11\)
 key: B
 solution:
 - type: paragraph
   text: The Maclaurin series for \(\sin x\) is \(\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}\).
-    Substituting \(x=\pi/6\) gives the displayed series, so its sum is \(\sin(\pi/6)=1/2\).
+    Substituting \(x=\pi/6\) gives the displayed series, whose sum is \(\sin(\pi/6)=1/2\).
+    Therefore, \(3+4(1/2)=5\).
 methods:
 - name: recognize-sine-series
   summary: Match the odd powers, alternating signs, and factorial denominators to the Maclaurin series
-    for sine.
-- name: differentiate-series-pattern
-  summary: Compare the powers and factorials with the sine expansion, then substitute pi/6.
+    for sine, then evaluate at \(\pi/6\) and apply the affine expression.
+- name: verify-sine-initial-value-problem
+  summary: The convergent series satisfies \(y''=-y\), \(y(0)=0\), and \(y'(0)=1\), so it is
+    \(\sin x\); evaluate at \(\pi/6\), then compute \(3+4y\).
 distractors:
 - option: A
-  error: substitute-rounded-angle
-  note: Substitutes 0.2 for \(\pi/6\) and reports \(\sin(0.2)\approx0.2\).
+  error: reverse-alternating-signs
+  note: Starting the alternating signs with a negative term gives \(-\sin(\pi/6)=-1/2\), so \(3+4(-1/2)=1\).
 - option: C
-  error: confuse-sine-and-cosine
-  note: Uses \(\cos(\pi/6)=\sqrt{3}/2\) instead of \(\sin(\pi/6)=1/2\).
+  error: substitute-sine-maximum
+  note: Substitutes the maximum sine value \(1\) for \(\sin(\pi/6)\), giving \(3+4(1)=7\).
 - option: D
-  error: report-angle-rounded
-  note: Reports the angle \(\pi/3\) in radians, rounded to 1.047, instead of evaluating sine at \(\pi/6\).
+  error: confuse-sine-and-cosecant
+  note: Uses \(\csc(\pi/6)=2\) instead of \(\sin(\pi/6)=1/2\), giving \(3+4(2)=11\).
 skeleton: Recognize the Maclaurin series for sine and evaluate it at a familiar angle.
 params:
   start: 0
   angle_denominator: 6
   exponent_base: 2
   exponent_offset: 1
+  constant: 3
+  multiplier: 4
 bindings:
 - in: stem
   at: '0'
-  text: What is the sum of the series \(\sum_{n=<<start>>}^{\infty}\frac{(-1)^n(\pi/<<angle_denominator>>)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?
-task: What is the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
+  text: What is \(<<constant>>+<<multiplier>>\) times the sum of the series \(\sum_{n=<<start>>}^{\infty}\frac{(-1)^n(\pi/<<angle_denominator>>)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?
+task: What is \(3+4\) times the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
