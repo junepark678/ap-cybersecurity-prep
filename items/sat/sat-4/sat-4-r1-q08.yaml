@@ -24,8 +24,8 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: paired-response
-  concept: artwork-reception-across-adaptations
-  evidence_kind: rival-curatorial-priorities
+  concept: programming-play-across-versions
+  evidence_kind: contrasting-performance-history
   direction: qualify-and-extend
 passage:
   kind: paired-text
@@ -42,17 +42,14 @@ passage:
       but treating it as the complete account can hide how new audiences reshaped the work.
 stem:
 - type: paragraph
-  text: Based on the texts, how would the author of Text 2 most likely respond to the claim in Text
-    1 that labels should foreground original use?
+  text: Based on the texts, how would the author of Text 2 most likely respond to the view in Text
+    1?
 options:
-  A: The author would reject any mention of original use because ownership alone determines an object’s
-    value.
-  B: The author would agree that original use should lead because visitors need a practical explanation
-    before any other context.
-  C: The author would argue that ownership records matter only when they identify the object’s first
-    owner.
-  D: The author would accept original use as one part of a label but argue that later ownership
-    also changed what the object meant.
+  A: The play belongs in an account of its first staging; later versions belong in a separate account.
+  B: A radio adaptation matters more than a live performance because it reached listeners beyond
+    the town.
+  C: The play’s songs and props should be omitted because productions changed them over time.
+  D: A first performance belongs in the account, alongside later productions that altered the play.
 key: D
 support:
   quotes:
@@ -60,26 +57,26 @@ support:
     how new audiences reshaped the work.
 rationale:
 - type: paragraph
-  text: Choice D is correct. Text 2 says original use remains relevant and argues that treating
-    it as the whole story misses later shifts in value and status.
+  text: Choice D is correct. Text 2 keeps the original performance relevant while explaining that
+    the touring troupe cut songs and the radio version changed the ending.
 - type: paragraph
-  text: Choice A is incorrect. Text 2 explicitly says original use remains relevant; it disputes
-    making that use the main story.
+  text: Choice A is incorrect. Text 2 says the first performance is relevant but warns against treating
+    it as the complete account.
 - type: paragraph
-  text: Choice B is incorrect. That rationale follows Text 1, while Text 2 prioritizes tracing changing
-    ownership and meaning.
+  text: Choice B is incorrect. Text 2 reports a changed ending but does not rank radio above the
+    live production.
 - type: paragraph
-  text: Choice C is incorrect. Text 2 describes a path through households, markets, and collections,
-    not a focus limited to the first owner.
+  text: Choice C is incorrect. Text 2 notes that a touring troupe cut two songs; it does not recommend
+    removing the play’s songs and props from a program.
 distractors:
 - option: A
-  error: overstates-disagreement
-  note: Text 2 explicitly says original use remains relevant; it disputes making that use the main
-    story.
+  error: overstates-original-priority
+  note: Text 2 says the first performance is relevant but warns against treating it as the complete
+    account.
 - option: B
-  error: reverses-priority
-  note: That rationale follows Text 1, while Text 2 prioritizes tracing changing ownership and meaning.
+  error: unsupported-ranking
+  note: Text 2 reports a changed ending but does not rank radio above the live production.
 - option: C
-  error: unsupported-restriction
-  note: Text 2 describes a path through households, markets, and collections, not a focus limited
-    to the first owner.
+  error: reverses-implication
+  note: Text 2 notes that a touring troupe cut two songs; it does not recommend removing the play’s
+    songs and props from a program.

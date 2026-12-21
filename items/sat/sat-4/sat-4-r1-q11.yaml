@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-choice-from-constraints
-  concept: municipal-repair-revenue-distribution
+  concept: citywide-levy-guarantees-ward-shares
   evidence_kind: method-comparison
-  direction: appearance-over-speed
+  direction: coverage-over-speed
 passage:
   kind: text
   paragraphs:
@@ -37,7 +37,7 @@ passage:
     that a slower start was acceptable if outlying districts were included.
 stem:
 - type: paragraph
-  text: Which statement best explains the conservator's decision?
+  text: Which statement best explains why the assembly’s delegates chose the citywide levy?
 options:
   A: The assembly chose the market toll because it raised money sooner.
   B: Delegates postponed both plans until all street repairs were finished.
@@ -49,23 +49,24 @@ support:
   - delegates chose the levy after each ward received a guaranteed share for repairs
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The minutes give both the choice and its reason: each ward received
-    a guaranteed share, despite the levy taking longer to collect.'
+  text: Choice D is correct. The delegates chose the slower levy after each ward was guaranteed
+    a share of repair funds.
 - type: paragraph
-  text: Choice A is incorrect. Members rejected the faster proposal, whose revenue stayed in the
-    central district.
+  text: Choice A is incorrect. The toll was the faster proposal, but the delegates chose the levy.
 - type: paragraph
-  text: Choice B is incorrect. The minutes record a choice and planned work, not postponement until
-    completion.
+  text: Choice B is incorrect. The delegates selected a funding plan before repairs; no postponement
+    until completion is described.
 - type: paragraph
-  text: Choice C is incorrect. The adopted plan guaranteed funds to every ward.
+  text: Choice C is incorrect. The passage says each ward received a guaranteed share, not only
+    the central market district.
 distractors:
 - option: A
   error: reverses-choice
-  note: Members rejected the faster proposal, whose revenue stayed in the central district.
+  note: The toll was the faster proposal, but the delegates chose the levy.
 - option: B
   error: invented-sequence
-  note: The minutes record a choice and planned work, not postponement until completion.
+  note: The delegates selected a funding plan before repairs; no postponement until completion is
+    described.
 - option: C
   error: misstates-coverage
-  note: The adopted plan guaranteed funds to every ward.
+  note: The passage says each ward received a guaranteed share, not only the central market district.
