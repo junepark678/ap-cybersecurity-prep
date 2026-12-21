@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q08
+slot:
+  number: 8
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-motivation
+  concept: animal-care
+  evidence_kind: behavioral-evidence
+  direction: comfort-through-presence
+passage:
+  kind: text
+  paragraphs:
+  - In a coastal town, Mara volunteers at a tiny aquarium where the seal pool has no natural sunlight.
+    Each morning she opens the blinds in the adjoining office, though the glass wall admits only a pale
+    glow. She says the animals seem calmer when the room brightens. One afternoon, during a power outage,
+    the pool lights went dark; Mara stayed beside the glass and spoke softly until backup lighting returned.
+    The seals clustered near her, then resumed swimming.
+stem:
+- type: paragraph
+  text: What does Mara's response during the outage most strongly suggest?
+options:
+  A: She has been trained to repair the pool's electrical system herself.
+  B: She believes her presence can reassure the seals when their environment changes.
+  C: She considers the seals responsible for the aquarium's power failure.
+  D: She plans to move the seals into the adjoining office permanently.
+key: B
+support:
+  quotes:
+  - Mara stayed beside the glass and spoke softly
+rationale:
+- type: paragraph
+  text: Choice B is correct. Mara remains beside the pool and speaks softly while the seals cluster near
+    her, suggesting she thinks her presence can reassure them.
+- type: paragraph
+  text: Choice A is incorrect. Nothing indicates Mara has electrical training; she simply waits beside
+    the glass.
+- type: paragraph
+  text: Choice C is incorrect. The outage is presented as an event, not as something the seals caused.
+- type: paragraph
+  text: Choice D is incorrect. Opening blinds and waiting through an outage do not suggest relocating
+    the animals.
+distractors:
+- option: A
+  error: unsupported-inference
+  note: Nothing indicates Mara has electrical training; she simply waits beside the glass.
+- option: C
+  error: misattributed-cause
+  note: The outage is presented as an event, not as something the seals caused.
+- option: D
+  error: overextended-plan
+  note: Opening blinds and waiting through an outage do not suggest relocating the animals.

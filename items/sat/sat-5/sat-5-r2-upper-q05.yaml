@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: overall-structure
+  concept: survey-resolution-limitation
+  evidence_kind: aerial-and-transect-evidence
+  direction: coarse-view-to-significance
+passage:
+  kind: text
+  paragraphs:
+  - An ecologist explains that a marsh was first mapped from a low aircraft, whose images showed broad
+    patches of reeds separated by open water. Later, researchers walked transects and found narrow channels
+    threading through those patches. The ecologist then compares the maps with the transect notes, observing
+    that the channels connected pools used by several fish species. The passage ends by cautioning that
+    aerial images may conceal precisely the small features that matter most to movement through a habitat.
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It weighs two explanations for the marsh’s formation and selects the one supported by field evidence.
+  B: It presents the transect findings as disproving the aerial map’s account of where reeds grow.
+  C: It gives an example of fish movement, then recommends aerial mapping as the best way to track it.
+  D: It contrasts broad aerial mapping with field observations, then explains why the missed channels
+    matter.
+key: D
+support:
+  quotes:
+  - An ecologist explains that a marsh was first mapped from a low aircraft, whose images showed broad
+    patches of reeds separated by open water.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The text moves from broad aerial mapping to finer transect evidence, then
+    shows that the newly revealed channels connect fish-used pools and explains why missing such features
+    matters.
+- type: paragraph
+  text: Choice A is incorrect. The aircraft map and transects are survey methods, and no formation explanations
+    are proposed.
+- type: paragraph
+  text: Choice B is incorrect. The transects reveal channels within reed patches; they do not invalidate
+    the broad reed pattern.
+- type: paragraph
+  text: Choice C is incorrect. The channels matter to movement, but the conclusion warns that aerial images
+    can miss them.
+distractors:
+- option: A
+  error: mistakes-methods-for-theories
+  note: The aircraft map and transects are survey methods, and no formation explanations are proposed.
+- option: B
+  error: overstates-conflict
+  note: The transects reveal channels within reed patches; they do not invalidate the broad reed pattern.
+- option: C
+  error: reverses-implication
+  note: The channels matter to movement, but the conclusion warns that aerial images can miss them.
