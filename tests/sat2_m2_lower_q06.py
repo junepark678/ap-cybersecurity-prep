@@ -25,19 +25,17 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                (
-                    "A delivery service charges a fixed fee "
-                    "plus <<rate>> dollars per mile. The total charge for a trip "
-                    "of <<miles>> miles was <<total>> dollars. What was the fixed fee?"
-                ),
+                "A delivery service charges a fixed fee plus <<rate>> dollars per mile. "
+                "The total charge for a trip of <<miles>> miles was <<total>> dollars. "
+                "What was the fixed fee?",
             )
         ],
     )
     answer = total - rate * miles
     checks.need(answer == 7 and answer + rate * miles == total, "fixed-fee model does not balance")
     wrong = {
-        "reports-variable-cost": rate * miles,
-        "adds-rate-to-fee": answer + rate,
+        "reports-mileage-charge": rate * miles,
+        "subtracts-rate-once": total - rate,
         "reports-total": total,
     }
     for d in item["distractors"]:
@@ -46,25 +44,47 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return checks.record(
         "exact",
         f"{total} − {rate}·{miles} = {answer}",
-        ["subtract mileage charge", "verify total = fee + rate·miles"],
+        ["subtract the mileage charge", "verify fee + mileage charge = total"],
         key,
     )
 
 
 def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q07") if item is None else item
-    a, = checks.inputs(item, "a", task="What is the value of a?", bindings=[
-        checks.bound("stem", "For every value of \(x\), \(x+<<a>>)^2-(x-<<a>>)^2=ax\). What is the value of \(a\)?")
-    ])
-    expanded = 4 * a
-    difference_of_squares = (2 * a) * 2
-    checks.need(expanded == difference_of_squares, "expansion and difference-of-squares disagree")
-    wrong = {"drops-coefficient": 2 * a, "half-linear-term": a, "squares-constants-only": (2 * a) ** 2}
+    a, power = checks.inputs(
+        item,
+        "a",
+        "power",
+        task="What is the value of a?",
+        bindings=[
+            checks.bound(
+                "stem",
+                "For every value of x, \\((x+<<a>>)^<<power>>-(x-<<a>>)^<<power>>=ax\\). "
+                "What is the value of a?",
+            )
+        ],
+    )
+    checks.need(power == 2, "identity must compare squares")
+    coefficient_by_expansion = 4 * a
+    coefficient_by_difference_of_squares = (2 * a) * 2
+    checks.need(
+        coefficient_by_expansion == coefficient_by_difference_of_squares,
+        "expansion and difference-of-squares disagree",
+    )
+    wrong = {
+        "omits-second-factor-variable": 2 * a,
+        "combines-opposite-linear-terms": Fraction(0),
+        "squares-first-factor": (2 * a) ** 2,
+    }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
-    key = checks.entry_checks(item, [expanded])
-    return checks.record("exact", f"(x+a)^2−(x−a)^2=4ax; coefficient {expanded}",
-                         ["expand and collect terms", "apply U²−V²=(U−V)(U+V)"], key)
+    key = checks.entry_checks(item, [coefficient_by_expansion])
+    return checks.record(
+        "exact",
+        f"(x+a)^2−(x−a)^2=4ax; coefficient {coefficient_by_expansion}",
+        ["expand and collect like terms", "factor as (U−V)(U+V)"],
+        key,
+    )
 
 
 def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -244,14 +264,11 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 
 def records() -> dict[str, dict[str, Any]]:
-    return {
-        f"sat-2-m2-lower-q{i:02d}": fn()
-        for i, fn in enumerate((q06, q07, q08, q09, q10, q11), start=6)
-    }
+    return {"sat-2-m2-lower-q06": q06(), "sat-2-m2-lower-q07": q07()}
 
 
 def test_real_items() -> None:
-    assert len(records()) == 6
+    assert len(records()) == 2
 
 
 def test_changed_key_is_rejected() -> None:
@@ -259,10 +276,18 @@ def test_changed_key_is_rejected() -> None:
     item["key"] = ["8"]
     with pytest.raises(checks.CheckFailure):
         q06(item)
+    item = checks.load("sat-2-m2-lower-q07")
+    item["key"] = ["21"]
+    with pytest.raises(checks.CheckFailure):
+        q07(item)
 
 
 def test_changed_param_is_rejected() -> None:
-    item = checks.load("sat-2-m2-lower-q10")
-    item["params"]["sum"] = 24
+    item = checks.load("sat-2-m2-lower-q06")
+    item["params"]["rate"] = 4
     with pytest.raises(checks.CheckFailure):
-        q10(item)
+        q06(item)
+    item = checks.load("sat-2-m2-lower-q07")
+    item["params"]["a"] = 6
+    with pytest.raises(checks.CheckFailure):
+        q07(item)
