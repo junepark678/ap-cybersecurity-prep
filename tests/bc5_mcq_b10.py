@@ -32,8 +32,10 @@ def check_q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
             bound(
                 "stem",
                 (
-                    "The graph shows the amount \\(V(t)\\), in liters, of water in a reservoir "
-                    "\\(t\\) hours after a pump is switched on. What does the graph indicate "
+                    "The graph shows \\(V(t)=5-(t-2)^2\\), the amount of water in liters "
+                    "in a reservoir \\(t\\) hours after a pump is switched on. The horizontal "
+                    "axis is time \\(t\\) in hours, and the vertical axis is amount "
+                    "\\(V(t)\\) in liters. What does the graph indicate "
                     "about the amount of water at \\(t=<<time>>\\)?"
                 ),
                 "1",
@@ -70,10 +72,10 @@ def check_q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(
         item["options"]
         == {
-            "A": r"\(V(1)\) is positive and decreasing at an increasing rate.",
-            "B": r"\(V(1)\) is increasing, but its rate of increase is decreasing.",
-            "C": r"\(V(1)\) is negative and increasing.",
-            "D": r"\(V(1)\) is positive and constant near that time.",
+            "A": r"At \(t=1\), \(V(t)\) is positive and decreasing at an increasing rate.",
+            "B": r"At \(t=1\), \(V(t)\) is increasing, but its rate of increase is decreasing.",
+            "C": r"At \(t=1\), \(V(t)\) is negative and increasing.",
+            "D": r"At \(t=1\), \(V(t)\) is positive and constant near that time.",
         },
         "all graph interpretation choices",
     )

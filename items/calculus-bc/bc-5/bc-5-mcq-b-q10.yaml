@@ -23,17 +23,17 @@ slot:
 stem:
   - type: figure
   - type: paragraph
-    text: 'The graph shows the amount \(V(t)\), in liters, of water in a reservoir \(t\) hours after a pump is switched on. What does the graph indicate about the amount of water at \(t=1\)?'
+    text: 'The graph shows \(V(t)=5-(t-2)^2\), the amount of water in liters in a reservoir \(t\) hours after a pump is switched on. The horizontal axis is time \(t\) in hours, and the vertical axis is amount \(V(t)\) in liters. What does the graph indicate about the amount of water at \(t=1\)?'
 figure:
   spec: figures/bc-5-mcq-b-q10.fig.yaml
   svg: figures/bc-5-mcq-b-q10.svg
   alt: Graph of the curve V(t) on the interval from x = 0 to 4, with no marked points.
   long_description: Reading from left to right, the curve V(t) starts at (0, 1), rises to a high point at (2, 5) and falls to (4, 1).
 options:
-  A: '\(V(1)\) is positive and decreasing at an increasing rate.'
-  B: '\(V(1)\) is increasing, but its rate of increase is decreasing.'
-  C: '\(V(1)\) is negative and increasing.'
-  D: '\(V(1)\) is positive and constant near that time.'
+  A: 'At \(t=1\), \(V(t)\) is positive and decreasing at an increasing rate.'
+  B: 'At \(t=1\), \(V(t)\) is increasing, but its rate of increase is decreasing.'
+  C: 'At \(t=1\), \(V(t)\) is negative and increasing.'
+  D: 'At \(t=1\), \(V(t)\) is positive and constant near that time.'
 key: B
 solution:
   - type: paragraph
@@ -51,7 +51,7 @@ skeleton: Interpret the sign, slope, and concavity of a reservoir-volume graph a
 scenario: {setting: reservoir pump station, objects: [reservoir, pump]}
 params: {time: 1, quadratic: 1, peak: 2, height: 5}
 bindings:
-  - {in: stem, at: '1', text: 'The graph shows the amount \(V(t)\), in liters, of water in a reservoir \(t\) hours after a pump is switched on. What does the graph indicate about the amount of water at \(t=<<time>>\)?'}
+  - {in: stem, at: '1', text: 'The graph shows \(V(t)=5-(t-2)^2\), the amount of water in liters in a reservoir \(t\) hours after a pump is switched on. The horizontal axis is time \(t\) in hours, and the vertical axis is amount \(V(t)\) in liters. What does the graph indicate about the amount of water at \(t=<<time>>\)?'}
   - {in: figure, at: curves.v.expr, text: '-<<quadratic>>*(x-<<peak>>)^2+<<height>>'}
   - {in: figure, at: curves.v.label, text: 'V(t)'}
 task: What does the graph indicate about the amount of water at \(t=1\)?

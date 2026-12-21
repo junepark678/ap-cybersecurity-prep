@@ -23,10 +23,10 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      For the alternating power series for \(\arctan x\), use its
-      first \(3\) nonzero terms to approximate \(\arctan(0.9)\). The first
-      omitted term is \(x^7/7\). What is the maximum possible error, to the nearest
-      thousandth?
+      For \(\arctan(0.9)\), use the first \(3\) terms of its alternating
+      power series. The first omitted term is \(-x^7/7\); its magnitude is
+      \(x^7/7\). Give the alternating-series error bound to the nearest
+      thousandth.
 options:
   A: '\(0.068\)'
   B: '\(0.118\)'
@@ -59,6 +59,6 @@ calculator_path:
 skeleton: Bound the truncation error of an alternating arctangent series with the first omitted term.
 params: {argument: 0.9, term_count: 3, omitted_index: 7}
 bindings:
-  - {in: stem, at: '0', text: 'For the alternating power series for \(\arctan x\), use its first \(<<term_count>>\) nonzero terms to approximate \(\arctan(<<argument>>)\). The first omitted term is \(x^<<omitted_index>>/<<omitted_index>>\). What is the maximum possible error, to the nearest thousandth?'}
+  - {in: stem, at: '0', text: 'For \(\arctan(<<argument>>)\), use the first \(<<term_count>>\) terms of its alternating power series. The first omitted term is \(-x^<<omitted_index>>/<<omitted_index>>\); its magnitude is \(x^<<omitted_index>>/<<omitted_index>>\). Give the alternating-series error bound to the nearest thousandth.'}
   - {in: path, text: '<<argument>>^<<omitted_index>>/<<omitted_index>>'}
-task: What is the maximum possible error, to the nearest thousandth?
+task: Give the alternating-series error bound to the nearest thousandth.
