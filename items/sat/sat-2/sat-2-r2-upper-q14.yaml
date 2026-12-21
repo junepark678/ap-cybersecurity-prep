@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q14
+slot:
+  number: 14
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-response-to-coverage-gap
+  concept: community-archive-labeling
+  evidence_kind: participation-versus-representation
+  direction: targeted-review-provisional-status
+passage:
+  kind: text
+  paragraphs:
+  - A neighborhood archive digitized letters and invited residents to add searchable descriptions. The
+    coordinator expected broader participation to make the catalog more complete. After six months, descriptions
+    had doubled, yet many letters from one language community still had only generic labels. Volunteers
+    had mostly described documents they could read, and the archive had not recruited translators. The
+    coordinator postponed launch and arranged paid review by speakers of the underrepresented language.
+    She kept volunteer descriptions, marking which entries had not yet been checked.
+stem:
+- type: paragraph
+  text: Which inference about the coordinator’s response is best supported?
+options:
+  A: She concluded that volunteer participation had made the catalog less complete overall.
+  B: She removed volunteer descriptions because they were necessarily inaccurate.
+  C: She postponed launch because the catalog contained too many descriptions to search.
+  D: She sought targeted review because broader participation had not made the catalog complete.
+key: D
+support:
+  quotes:
+  - many letters from one language community still had only generic labels
+  - She kept volunteer descriptions, marking which entries had not yet been checked.
+rationale:
+- type: paragraph
+  text: Choice D follows from the remaining gap in descriptions for one language community. Paid review
+    addresses it, while keeping volunteer entries marked as unchecked preserves them provisionally.
+- type: paragraph
+  text: Choice A is incorrect. The passage identifies an uneven gap, not an overall decline in completeness.
+- type: paragraph
+  text: Choice B is incorrect. She kept those descriptions and marked their review status.
+- type: paragraph
+  text: Choice C is incorrect. The concern is missing specific descriptions, not an excessive number.
+distractors:
+- option: A
+  error: unsupported-overcorrection
+  note: The passage identifies an uneven gap, not an overall decline in completeness.
+- option: B
+  error: invented-rejection
+  note: She kept those descriptions and marked their review status.
+- option: C
+  error: wrong-cause
+  note: The concern is missing specific descriptions, not an excessive number.

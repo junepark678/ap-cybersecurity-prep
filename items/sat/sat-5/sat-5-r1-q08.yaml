@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q08
+slot:
+  number: 8
+  module: r1
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-response
+  concept: qualified-agreement
+  evidence_kind: claim-and-caveat
+  direction: combined-evidence
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - 'Text 1: Some libraries have begun lending household tools alongside books. Supporters argue that
+      a shared drill or sewing machine can serve many residents, reducing the need for each household
+      to buy and store an infrequently used item. They also note that staff can teach borrowers safe operation
+      during pickup.'
+  - label: Text 2
+    paragraphs:
+    - 'Text 2: Tool-lending programs can widen access, but a library should not assume that checkout alone
+      makes equipment usable. In a survey of borrowers, some people avoided unfamiliar tools even when
+      they were available. The library''s short demonstrations increased use, suggesting that instruction
+      is part of the service rather than an optional extra.'
+stem:
+- type: paragraph
+  text: How would the author of Text 2 most likely respond to the claim in Text 1 that shared tools reduce
+    the need for individual ownership?
+options:
+  A: The author would reject tool lending because staff cannot teach safe operation in every case.
+  B: The author would argue that some borrowers may prefer owning tools to sharing them.
+  C: The author would agree sharing can improve access and add that instruction can help borrowers use
+    tools.
+  D: The author would claim that demonstrations reduce tool use by making checkout slower.
+key: C
+support:
+  quotes:
+  - demonstrations increased use
+rationale:
+- type: paragraph
+  text: Choice C is correct. Text 2 accepts that tool lending can widen access but adds that availability
+    alone may not lead people to use unfamiliar equipment; demonstrations helped.
+- type: paragraph
+  text: Choice A is incorrect. Text 2 supports lending's potential and reports that demonstrations increased
+    use.
+- type: paragraph
+  text: Choice B is incorrect. The survey concerns some borrowers' hesitation, not a universal preference
+    for ownership.
+- type: paragraph
+  text: Choice D is incorrect. Text 2 says demonstrations increased use, not reduced it.
+distractors:
+- option: A
+  error: overstatement
+  note: Text 2 supports lending's potential and reports that demonstrations increased use.
+- option: B
+  error: unsupported
+  note: The survey concerns some borrowers' hesitation, not a universal preference for ownership.
+- option: D
+  error: reversal
+  note: Text 2 says demonstrations increased use, not reduced it.

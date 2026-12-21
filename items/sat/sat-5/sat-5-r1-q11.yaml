@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q11
+slot:
+  number: 11
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: museum-interpretation
+  concept: reframed-organization
+  evidence_kind: visitor-interviews
+  direction: connection-across-time
+passage:
+  kind: text
+  paragraphs:
+  - A museum’s audio guide once followed the order of its galleries, beginning with the oldest objects.
+    After visitors reported that they struggled to connect the displays, the museum reorganized the guide
+    around questions such as how people stored food or marked seasonal change. The objects themselves
+    did not move, and the historical dates remained available on labels. In follow-up interviews, visitors
+    more often described links between objects from distant periods, though they still disagreed about
+    which question was most interesting.
+stem:
+- type: paragraph
+  text: Which choice best states the central idea of the passage?
+options:
+  A: Visitors may have preferred the oldest objects and asked the museum to remove later ones.
+  B: The museum may have replaced historical dates with questions that had no single answer.
+  C: A new gallery arrangement may have made visitors agree about the most interesting topic.
+  D: Shared questions helped visitors connect objects across periods, though the collection stayed in
+    place.
+key: D
+support:
+  quotes:
+  - objects themselves did not move
+  - links between objects from distant periods
+rationale:
+- type: paragraph
+  text: Choice D is correct. The guide’s questions prompted visitors to describe cross-period links; the
+    objects stayed put and dates remained on labels.
+- type: paragraph
+  text: Choice A is incorrect. Nothing says visitors preferred the oldest objects or wanted later ones
+    removed.
+- type: paragraph
+  text: Choice B is incorrect. Dates remained on labels, and questions supplemented the guide’s organization.
+- type: paragraph
+  text: Choice C is incorrect. Interviewees continued to disagree about which question interested them
+    most.
+distractors:
+- option: A
+  error: interpretive-connection
+  note: Nothing says visitors preferred the oldest objects or wanted later ones removed.
+- option: B
+  error: false-preference
+  note: Dates remained on labels, and questions supplemented the guide’s organization.
+- option: C
+  error: retained-dates
+  note: Interviewees continued to disagree about which question interested them most.

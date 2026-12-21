@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q22
+slot:
+  number: 22
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-prepositional-complement
+  concept: gerund-after-preposition
+  evidence_kind: verb-form-and-context
+  direction: preserve-uncertainty
+passage:
+  kind: text
+  paragraphs:
+  - 'Poet and translator Asha Reed drafted a bilingual collection over several years. In early versions,
+    the English poems followed the source texts closely, while later drafts altered line breaks and images
+    to preserve rhythm for new readers. Reed''s revisions were deliberate: she wanted each translation
+    to sound natural in English without ______ the original poems'' uncertainty.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: flatten
+  B: to flatten
+  C: flattening
+  D: flattens
+key: C
+support:
+  convention: gerund-after-preposition
+rationale:
+- type: paragraph
+  text: Choice C is correct. Without is a preposition that takes a noun or gerund complement. Flattening
+    is parallel in form to the implied act of sounding natural and accurately describes erasing the source
+    poems' uncertainty.
+- type: paragraph
+  text: Choice A is incorrect. Without requires a noun or gerund complement here, not a bare base-form
+    verb.
+- type: paragraph
+  text: Choice B is incorrect. An infinitive does not serve as the complement of without in this construction;
+    a gerund is needed.
+- type: paragraph
+  text: Choice D is incorrect. Flattens is a finite verb and cannot complete the prepositional phrase
+    beginning with without.
+distractors:
+- option: A
+  error: bare-verb-after-preposition
+  note: Without requires a noun or gerund complement here, not a bare base-form verb.
+- option: B
+  error: infinitive-after-preposition
+  note: An infinitive does not serve as the complement of without in this construction; a gerund is needed.
+- option: D
+  error: finite-verb-fragment
+  note: Flattens is a finite verb and cannot complete the prepositional phrase beginning with without.

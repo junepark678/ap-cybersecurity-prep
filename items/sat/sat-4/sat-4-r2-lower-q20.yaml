@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q20
+slot:
+  number: 20
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: plural-subject
+  evidence_kind: present-tense
+  direction: verb-number
+passage:
+  kind: text
+  paragraphs:
+  - A university greenhouse tests how different light schedules affect basil seedlings. One tray receives
+    steady light for twelve hours, while another gets the same total light in shorter intervals. ______
+    leaf area twice a week and rotate the trays so that neither stays beside the warmer window. A temperature
+    sensor records conditions throughout the day. After a month, the class compares growth and checks
+    whether the interrupted schedule produced any visible differences. The instructor reminds students
+    that one trial cannot establish a general rule, especially if a few seedlings fail to sprout. Careful
+    notes about watering and light help explain variation between trays.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The students measures
+  B: The student measure
+  C: The students measure
+  D: The students is measuring
+key: C
+support:
+  quotes:
+  - One tray receives steady light for twelve hours, while another gets the same total light in shorter
+    intervals.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice C is correct.  because plural ‘students’ takes ‘measure.’
+- type: paragraph
+  text: Choice A is incorrect. The plural subject ‘students’ requires ‘measure’ without -s.
+- type: paragraph
+  text: Choice B is incorrect. The passage says the class members collectively take measurements; singular
+    ‘student’ changes that subject.
+- type: paragraph
+  text: Choice D is incorrect. The plural subject requires ‘are measuring,’ not singular ‘is measuring.’
+distractors:
+- option: A
+  error: subject-verb-number
+  note: The plural subject ‘students’ requires ‘measure’ without -s.
+- option: B
+  error: subject-number-shift
+  note: The passage says the class members collectively take measurements; singular ‘student’ changes
+    that subject.
+- option: D
+  error: subject-verb-agreement
+  note: The plural subject requires ‘are measuring,’ not singular ‘is measuring.’

@@ -1,0 +1,29 @@
+schema_version: 1
+id: sat-3-r2-upper-q12
+kind: line-graph
+title: Dawn oxygen in restored pond
+x_label: Day
+y_label: Dissolved oxygen (mg/L)
+categories:
+- Mon
+- Tue
+- Wed
+- Thu
+- Fri
+- Sat
+series:
+- id: oxygen
+  label: Oxygen
+  values:
+  - 8.4
+  - 7.8
+  - 7.1
+  - 7.3
+  - 6.5
+  - 5.9
+y:
+  min: 5
+  max: 9
+  step: 1
+scale: 24
+value_labels: true

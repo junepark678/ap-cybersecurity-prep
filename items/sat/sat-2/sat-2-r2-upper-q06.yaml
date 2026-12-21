@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q06
+slot:
+  number: 6
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: overall-structure
+  concept: memorial-purpose-dispute
+  evidence_kind: chronological-development
+  direction: unresolved-decision
+passage:
+  kind: text
+  paragraphs:
+  - 'An essay on public memorials first recounts how a riverside monument was designed to commemorate
+    workers who built a flood barrier. It then details an argument over a later plaque: some residents
+    want it to name the workers'' families, while others fear that adding names will make the monument''s
+    message less focused. The essay ends by noting that the city has delayed installation until it can
+    hold another public meeting. Taken together, these details show how the debate has unfolded.'
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It contrasts two monuments and argues that the newer one is more effective.
+  B: It presents a settled historical account and then lists unrelated city projects.
+  C: It moves from the monument's purpose to a dispute, then a pause.
+  D: It traces the plaque dispute from its origin to a final vote approving the addition.
+key: C
+support:
+  quotes:
+  - designed to commemorate workers
+  - fear that adding names will make the monument's message less focused
+  - delayed installation until it can hold another public meeting
+rationale:
+- type: paragraph
+  text: Choice C is correct. The essay establishes why the monument exists, describes disagreement over
+    a proposed addition to its message, and closes with the city's decision to postpone installation.
+- type: paragraph
+  text: Choice A is incorrect. Only one monument is discussed; the debate concerns a plaque added to it.
+- type: paragraph
+  text: Choice B is incorrect. The plaque debate remains unresolved, and no unrelated projects are mentioned.
+- type: paragraph
+  text: Choice D is incorrect. The city delayed installation pending another meeting rather than approving
+    the plaque.
+distractors:
+- option: A
+  error: invented-comparison
+  note: Only one monument is discussed; the debate concerns a plaque added to it.
+- option: B
+  error: misstates-resolution
+  note: The plaque debate remains unresolved, and no unrelated projects are mentioned.
+- option: D
+  error: false-finality
+  note: The city delayed installation pending another meeting rather than approving the plaque.
