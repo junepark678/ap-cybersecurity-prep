@@ -17,8 +17,8 @@ slot:
   subject_area: science
 provenance:
   author:
-    model: gpt-6-luna
-    family: openai
+    model: claude-sonnet-5-5
+    family: claude
   original: true
   statement: 'The experiment, the Maddox Memory Laboratory and every figure in the passage are invented
     for this form and written from the author''s own ideas; no published study, data set or text was consulted,

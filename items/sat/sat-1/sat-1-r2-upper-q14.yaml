@@ -17,8 +17,8 @@ slot:
   subject_area: history-social-studies
 provenance:
   author:
-    model: gpt-6-luna
-    family: openai
+    model: claude-sonnet-5-5
+    family: claude
   original: true
   statement: 'The teaching case, the republic of Sarnia, its guild and every date and price in the passage
     are invented for this form; no historical account, data set or published text was consulted, quoted

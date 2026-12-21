@@ -17,8 +17,8 @@ slot:
   subject_area: literature
 provenance:
   author:
-    model: gpt-6-luna
-    family: openai
+    model: claude-sonnet-5-5
+    family: claude
   original: true
   statement: 'The passage and its characters are invented for this form and written from the author''s
     own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit:
