@@ -20,48 +20,50 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
-    practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: independent-clause-boundary
+  concept: semicolon-between-research-steps
   evidence_kind: two-clause-syntax
   direction: complete-sentence
 passage:
   kind: text
   paragraphs:
-  - When an observatory replaced its scratched eyepiece, astronomers could distinguish the moon's edge more clearly
-    ______ the old lens had scattered light across the field of view.
+  - A spectrometer separates incoming light into wavelengths, allowing researchers to compare the
+    signatures of minerals in distant stars. To check whether a faint line was real, the team calibrated
+    the instrument before each session ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to Standard English?
 options:
-  A: ', the old lens'
-  B: ; the old lens
-  C: ', because the old lens'
-  D: ', and the old lens'
+  A: ', measurements from the same star were then compared across three nights'
+  B: ; measurements from the same star were then compared across three nights
+  C: ' measurements from the same star were then compared across three nights'
+  D: ': measurements from the same star were then compared across three nights'
 key: B
 support:
   quotes:
-  - the moon's edge appeared sharper. The old lens had scattered light
-  convention: semicolon-independent-clauses
+  - the team calibrated the instrument before each session
+  convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. Both clauses are independent, and the semicolon joins the closely related observations.
+  text: Choice B is correct. The material before and after the blank are independent clauses, so
+    the semicolon correctly separates the calibration procedure from the later comparison.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone creates a comma splice between the independent clauses.
+  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. Because makes the second clause dependent, leaving it without a complete main clause.
+  text: Choice C is incorrect. Without punctuation, the independent clauses run together.
 - type: paragraph
-  text: Choice D is incorrect. A dash here does not provide the sentence boundary required between these complete
-    clauses.
+  text: Choice D is incorrect. The second clause reports the next procedure rather than explaining
+    or specifying the calibration.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  note: A comma alone cannot join these two independent clauses.
 - option: C
-  error: fragment
-  note: Because makes the second clause dependent.
+  error: run-on
+  note: Without punctuation, the independent clauses run together.
 - option: D
-  error: boundary-mismatch
-  note: The two independent observations require a conventional clause boundary.
+  error: colon-misuse
+  note: The second clause reports the next procedure rather than explaining or specifying the calibration.

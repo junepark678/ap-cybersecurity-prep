@@ -20,50 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
-    practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: parallel-independent-clauses
+  concept: coordinate-parallel-field-measures
   evidence_kind: local-sentence-structure
   direction: coordinate-parallel-findings
 passage:
   kind: text
   paragraphs:
-  - In a small archive, a historian compared two versions of a port's customs ledger. One copy lists the fees charged
-    to incoming ships; the other records exemptions granted by the harbor council. Several entries appear in both
-    versions, but the totals differ. ______
+  - A field ecologist surveyed two marsh plots after spring flooding. One plot had been planted
+    with native sedges, while the other was left undisturbed. By midsummer, the planted plot had
+    fewer bare patches, but both plots supported similar numbers of dragonflies. The team recorded
+    vegetation cover at each visit ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The first ledger itemized the charges, the second documented the exemptions.
-  B: The first ledger itemized the charges; the second documented the exemptions.
-  C: The first ledger itemized the charges, and the second documented the exemptions.
-  D: The first ledger itemized the charges because the second documented the exemptions.
+  A: ', the dragonfly count was logged separately'
+  B: ' which the dragonfly count was logged separately'
+  C: ', and the dragonfly count was logged separately'
+  D: ' because the dragonfly count was logged separately'
 key: C
 support:
   quotes:
-  - A materials lab tested two coatings on wooden panels exposed to repeated dampness.
-  convention: independent-clause-semicolon
+  - The team recorded vegetation cover at each visit
+  convention: comma-and-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice C is correct. The comma and coordinating conjunction join two independent clauses describing the
-    ledgers in parallel.
+  text: Choice C is correct. The comma and coordinating conjunction join the two independent clauses
+    as parallel descriptions of what the team recorded.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone creates a comma splice.
+  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. Although a semicolon can join independent clauses, the prompt’s parallel comparison
-    is most clearly expressed with the coordinating conjunction supplied in C.
+  text: Choice B is incorrect. “Which” has no antecedent that can serve as the subject of the independent
+    clause.
 - type: paragraph
-  text: Choice D is incorrect. Because makes the second clause a cause, a relationship the passage does not establish.
+  text: Choice D is incorrect. “Because” subordinates the second clause and leaves no main clause
+    to complete the sentence.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join the independent clauses.
+  note: A comma alone cannot join the two independent clauses.
 - option: B
-  error: coordination
-  note: The passage presents parallel ledger functions; the coordinating conjunction makes that relationship explicit.
+  error: relative-clause-fragment
+  note: “Which” has no antecedent that can serve as the subject of the independent clause.
 - option: D
-  error: unsupported-causation
-  note: The second ledger’s function is not given as the cause of the first ledger’s contents.
+  error: subordinate-fragment
+  note: “Because” subordinates the second clause and leaves no main clause to complete the sentence.
