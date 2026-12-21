@@ -1,0 +1,75 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q24
+slot:
+  number: 24
+  module: mcq-a
+  unit: 6
+  strand: u6-accumulation-function
+  skill_group: '2.A-2.B'
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: compute, given: table, concept: accumulation-derivative-from-table}
+stem:
+  - type: paragraph
+    text: 'The table gives selected values of a continuous function (f). Define (G(x)=\int_{1}^{x}f(t)\,dt). What is (G′ (4))?'
+  - type: table
+    columns: ['\(x\)', '\(f(x)\)']
+    rows:
+      - ['\(1\)', '\(-2\)']
+      - ['\(2\)', '\(3\)']
+      - ['\(4\)', '\(5\)']
+      - ['\(6\)', '\(-1\)']
+    alt: 'Table of values. x = 1, f(x) = −2; x = 2, f(x) = 3; x = 4, f(x) = 5; x = 6, f(x) = −1.'
+options:
+  A: '\(3\)'
+  B: '\(5\)'
+  C: '\(7\)'
+  D: '\(-1\)'
+key: B
+solution:
+  - type: paragraph
+    text: 'By the Fundamental Theorem of Calculus, the derivative of the accumulation function is (G′(x)=f(x)). The table gives (f(4)=5), so (G′(4)=5).'
+methods:
+  - name: fundamental-theorem-accumulation
+    summary: Differentiate the accumulation function using the Fundamental Theorem of Calculus.
+  - name: read-integrand-value
+    summary: Read the integrand value at the input from the table.
+distractors:
+  - option: A
+    error: use-neighboring-row
+    note: Reads the value at x = 2 instead of x = 4.
+  - option: C
+    error: confuse-accumulation-and-derivative
+    note: Adds nearby table entries rather than using the integrand value at x = 4.
+  - option: D
+    error: use-last-row
+    note: Reads the value at x = 6 rather than the requested input x = 4.
+skeleton: Differentiate an accumulation function and read the integrand value from a table at the requested input.
+params:
+  lower_bound: 1
+  evaluation_point: 4
+  integrand_value: 5
+bindings:
+  - {in: stem, at: '0', text: 'The table gives selected values of a continuous function \\(f\\). Define \\(G(x)=\\int_{<<lower_bound>>}^{x}f(t)\\,dt\\). What is \\(G\\\' (<<evaluation_point>>)\\)?'}
+  - {in: stem, at: '1.columns.0', text: '\(x\)'}
+  - {in: stem, at: '1.columns.1', text: '\(f(x)\)'}
+  - {in: stem, at: '1.rows.0.0', text: '\(1\)'}
+  - {in: stem, at: '1.rows.0.1', text: '\(-2\)'}
+  - {in: stem, at: '1.rows.1.0', text: '\(2\)'}
+  - {in: stem, at: '1.rows.1.1', text: '\(3\)'}
+  - {in: stem, at: '1.rows.2.0', text: '\(<<evaluation_point>>\)'}
+  - {in: stem, at: '1.rows.2.1', text: '\(<<integrand_value>>\)'}
+  - {in: stem, at: '1.rows.3.0', text: '\(6\)'}
+  - {in: stem, at: '1.rows.3.1', text: '\(-1\)'}
+task: What is G′(4)?

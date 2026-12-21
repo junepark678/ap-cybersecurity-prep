@@ -1,0 +1,58 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q22
+slot:
+  number: 22
+  module: mcq-a
+  unit: 9
+  strand: u9-polar-area-between
+  skill_group: '1.E-1.F'
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: compute, given: polar, concept: polar-area-between-exact}
+stem:
+  - type: paragraph
+    text: 'The polar curves \(r=2\) and \(r=2\sqrt{2}\cos\theta\) intersect at \(\theta=\pm\frac{\pi}{4}\). What is the area inside \(r=2\sqrt{2}\cos\theta\) and outside \(r=2\)?'
+options:
+  A: '\(1\)'
+  B: '\(2\)'
+  C: '\(3\)'
+  D: '\(4\)'
+key: B
+solution:
+  - type: paragraph
+    text: 'On \(-\frac{\pi}{3}\le\theta\le\frac{\pi}{3}\), the outer radius is (4\cos\theta) and the inner radius is (2). Thus the area is \(\frac12\int_{-\pi/3}^{\pi/3}((2\sqrt{2}\cos\theta)^2-2^2)\,d\theta=4\int_{-\pi/4}^{\pi/4}\cos^2\theta\,d\theta-\pi=2\).'
+methods:
+  - name: polar-area-between-curves
+    summary: Integrate half the difference of squared outer and inner radii between intersection angles.
+  - name: symmetry-and-trigonometric-integral
+    summary: Use symmetry about the polar axis and the identity for cosine squared.
+distractors:
+  - option: A
+    error: subtract-cosine-contribution
+    note: Subtracts the inner region twice, leaving only the center contribution.
+  - option: C
+    error: omit-inner-radius
+    note: Uses the area of the outer disk sector without removing the inner disk sector.
+  - option: D
+    error: omit-one-half
+    note: Uses the full disk area for the inner circle instead of its portion in the bounded region.
+skeleton: Find the exact area between intersecting polar curves by integrating the difference of squared radii.
+params:
+  inner_radius: 2
+  outer_coefficient: 2
+  radical_factor: 2
+  intersection_denominator: 4
+bindings:
+  - {in: stem, at: '0', text: 'The polar curves \(r=<<inner_radius>>\) and \(r=<<outer_coefficient>>\sqrt{<<radical_factor>>}\cos\theta\) intersect at \(\theta=\pm\frac{\pi}{<<intersection_denominator>>}\). What is the area inside \(r=<<outer_coefficient>>\sqrt{<<radical_factor>>}\cos\theta\) and outside \(r=<<inner_radius>>\)?'}
+task: What is the area of the region inside r=4 cos θ and outside r=2?

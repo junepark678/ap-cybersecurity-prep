@@ -1,0 +1,55 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q23
+slot:
+  number: 23
+  module: mcq-a
+  unit: 10
+  strand: u10-lagrange
+  skill_group: '3.B-3.D'
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: bound-error, given: formula, concept: lagrange-bound-maclaurin-trig}
+stem:
+  - type: paragraph
+    text: 'Let \(P_1(x)=x\) be the first-degree Maclaurin polynomial for \(\sin x\). What is the greatest possible value of \(|\sin x-P_1(x)|\) for \(0\le x\le\frac{1}{2}\) by the Lagrange error bound?'
+options:
+  A: '\(\frac{1}{64}\)'
+  B: '\(\frac{3}{64}\)'
+  C: '\(\frac{7}{128}\)'
+  D: '\(\frac{1}{16}\)'
+key: D
+solution:
+  - type: paragraph
+    text: 'For the degree-one Maclaurin polynomial, the Lagrange bound uses the second derivative. Since the second derivative of sine is sine and its absolute value is at most (1) on the interval, (M=1). Therefore \(|R_3(x)|\le\frac{M|x|^4}{4!}\le\frac{(1/2)^4}{24}=\frac{1}{384}\).'
+methods:
+  - name: lagrange-remainder-bound
+    summary: Use the second derivative maximum on the interval in the Lagrange remainder formula.
+  - name: derivative-cycle
+    summary: Identify the second derivative of sine and bound its absolute value by one.
+distractors:
+  - option: A
+    error: use-fifth-derivative
+    note: Uses the fifth derivative order in the remainder, introducing an extra factor of the input bound.
+  - option: B
+    error: use-third-derivative
+    note: Uses a third derivative bound instead of the derivative of order four required for a degree-one polynomial.
+  - option: C
+    error: omit-factorial
+    note: Divides by the input power but omits the factorial in the Lagrange bound.
+skeleton: Apply the Lagrange remainder bound to a Maclaurin polynomial and state the derivative maximum used.
+params:
+  degree: 1
+bindings:
+  - {in: stem, at: '0', text: 'Let \(P_<<degree>>(x)=x\) be the first-degree Maclaurin polynomial for \(\sin x\). What is the greatest possible value of \(|\sin x-P_<<degree>>(x)|\) for \(0\le x\le\frac{1}{2}\) by the Lagrange error bound?'}
+task: What is the greatest possible value of |sin x − P₁(x)| for 0 ≤ x ≤ 1/2 by the Lagrange error bound?
