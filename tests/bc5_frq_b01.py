@@ -25,7 +25,8 @@ ASKS = {
     r"and state the corresponding value of \(f(<<a_join>>)\).",
     "b": r"Determine whether \(g\) is differentiable at \(x=<<b_join>>\).",
     "c": r"For \(h(x)=<<c_quad>>x^<<c_power>>-<<c_linear>>x\) on "
-    r"\([<<c_lower>>,<<c_upper>>]\), find the average value of \(h\).",
+    r"\([<<c_lower>>,<<c_upper>>]\), show the setup for finding the average value of \(h\), "
+    r"and state the exact average value.",
     "d": r"Evaluate \(\int_{<<d_lower>>}^{<<d_upper>>}(<<d_cube>>x^<<d_power>>"
     r"+<<d_constant>>)\,dx\) exactly, and identify an antiderivative used.",
 }
@@ -230,20 +231,33 @@ def _average(part: dict[str, Any], v: dict[str, Fraction]) -> dict[str, Any]:
     need(average == sampled_area / width, "c: FTC and Simpson quadrature disagree")
     need(
         part["answer"]
-        == {"text": rf"The average value of \(h\) is \({average}\).", "value": str(average)},
+        == {"text": rf"The exact average value of \(h\) is \({average}\).", "value": str(average)},
         "c: the reference must give the exact average",
     )
     need(p == q == 1, "c: the worked antiderivative is the monic cubic minus the monic quadratic")
+    c1, c2 = part["rubric"]
+    need(
+        "Shows the setup" in c1["earns"]
+        and "divided by its length" in c1["earns"]
+        and "Omits the normalization" in c1["not_earned"],
+        "c1: earning and not-earned clauses must distinguish the correct setup",
+    )
+    need(
+        "exactly to \\(32\\)" in c2["earns"]
+        and "incorrect nonzero divisor" in c2["earns"]
+        and "incorrect exact average" in c2["not_earned"],
+        "c2: earning and not-earned clauses must distinguish the exact evaluation",
+    )
     integral = rf"\int_{low}^{high}({quad}x^{power}-{linear}x)\,dx"
     normalization = rf"\frac{{1}}{{{width}}}"
-    delta = f"[({upper_terms[0]}-{upper_terms[1]})-{lower}]"
+    delta = f"[({upper_terms[0]}-{upper_terms[1]})-({lower_terms[0]}-{lower_terms[1]})]"
     _work(
         part,
         (
             f"[{low},{high}]",
             normalization + integral,
             "x^3-x^2",
-            f"{normalization}{delta}={average}",
+            f"{normalization}{delta}=\\frac{{100-4}}{{3}}={average}",
         ),
         ("polynomial is continuous", "average value", "antiderivative"),
     )
@@ -252,13 +266,22 @@ def _average(part: dict[str, Any], v: dict[str, Fraction]) -> dict[str, Any]:
     wrong_divisor = width**2
     need(wrong_divisor != width and area != 0, "c2: the examples must distinguish both evaluations")
     wrong_norm = rf"\frac{{1}}{{{wrong_divisor}}}"
+    endpoint_slip = (upper_terms[0] - upper_terms[1] - lower_terms[0]) / width
     _examples(
         part,
         {
             "c1": ((normalization + integral,), (integral,)),
             "c2": (
-                (f"{wrong_norm}{integral}={wrong_norm}{delta}={area / wrong_divisor}",),
-                (f"{normalization}{delta}={area}",),
+                (
+                    f"{wrong_norm}{integral}={wrong_norm}{delta}="
+                    rf"\frac{{{(area / wrong_divisor).numerator}}}"
+                    rf"{{{(area / wrong_divisor).denominator}}}",
+                ),
+                (
+                    f"{normalization}[({upper_terms[0]}-{upper_terms[1]})-"
+                    f"{lower_terms[0]}]="
+                    rf"\frac{{{endpoint_slip.numerator}}}{{{endpoint_slip.denominator}}}",
+                ),
             ),
         },
     )
@@ -394,7 +417,9 @@ def test_coordinated_domain_change_fails() -> None:
     [
         ("a", ("answer", "text"), "k=3", "k=4", "a: the reference"),
         ("b", ("answer", "text"), "is differentiable", "is discontinuous", "b: the editorial"),
-        ("c", ("answer", "value"), "2", "4", "c: the reference"),
+        ("c", ("answer", "value"), "32", "4", "c: the reference"),
+        ("c", ("rubric", 0, "earns"), "divided by its length", "divided by 2", "c1: earning"),
+        ("c", ("solution", 1, "text"), "100-4", "100-8", "c: the worked solution"),
         ("d", ("answer", "value"), "21", "19", "d: the reference"),
         ("b", ("solution", 1, "text"), "x+1", "x-1", "b: the worked solution"),
         ("d", ("solution", 0, "text"), "(1-2)", "(2-1)", "d: the worked solution"),
