@@ -23,7 +23,7 @@ slot:
 stem:
 - {type: paragraph, text: 'The graph of the smooth function \(f\) is shown.'}
 - {type: figure}
-- {type: paragraph, text: 'At x = −2 the curve is decreasing, at x = 0 it is increasing, and at x = 2 it is decreasing. Thus the tangent slopes are negative, positive, and negative, respectively.'}
+- {type: paragraph, text: 'The only horizontal tangents in the shown interval are at the two visible turning points.'}
 - {type: paragraph, text: 'What are the signs of the tangent slopes at x = −2, x = 0, and x = 2, in that order?'}
 figure:
   spec: figures/bc-5-mcq-a-q04.fig.yaml
@@ -49,7 +49,7 @@ skeleton: Read local increasing and decreasing behavior from a smooth function g
 params: {coefficient: 1, left: 2, center: 0, right: 2}
 bindings:
 - {in: stem, at: '0', text: 'The graph of the smooth function \(f\) is shown.'}
-- {in: stem, at: '2', text: 'At x = −<<left>> the curve is decreasing, at x = <<center>> it is increasing, and at x = <<right>> it is decreasing. Thus the tangent slopes are negative, positive, and negative, respectively.'}
+- {in: stem, at: '2', text: 'The only horizontal tangents in the shown interval are at the two visible turning points.'}
 - {in: stem, at: '3', text: 'What are the signs of the tangent slopes at x = −<<left>>, x = <<center>>, and x = <<right>>, in that order?'}
 - {in: figure, at: curves.f.expr, text: sin(<<coefficient>>*x)}
 - {in: figure, at: curves.f.label, text: y = f(x)}
