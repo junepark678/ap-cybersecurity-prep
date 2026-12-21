@@ -5888,5 +5888,323 @@ rows:
       detail: 'sealed blind solves belong to #370'
   solves: []
   status: drafted
-editorial: []
-findings: []
+editorial:
+- id: sat-1-E001
+  date: '2026-12-21'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r1-q01
+  - sat-1-r1-q02
+  - sat-1-r1-q03
+  - sat-1-r1-q04
+  - sat-1-r1-q05
+  - sat-1-r1-q06
+  - sat-1-r1-q07
+  - sat-1-r1-q08
+  - sat-1-r1-q09
+  - sat-1-r1-q10
+  - sat-1-r1-q11
+  - sat-1-r1-q12
+  - sat-1-r1-q13
+  - sat-1-r1-q14
+  - sat-1-r1-q15
+  - sat-1-r1-q16
+  - sat-1-r1-q17
+  - sat-1-r1-q18
+  - sat-1-r1-q19
+  - sat-1-r1-q20
+  - sat-1-r1-q21
+  - sat-1-r1-q22
+  - sat-1-r1-q23
+  - sat-1-r1-q24
+  - sat-1-r1-q25
+  - sat-1-r1-q26
+  - sat-1-r1-q27
+  - sat-1-r2-lower-q01
+  - sat-1-r2-lower-q02
+  - sat-1-r2-lower-q03
+  - sat-1-r2-lower-q04
+  - sat-1-r2-lower-q05
+  - sat-1-r2-lower-q06
+  - sat-1-r2-lower-q07
+  - sat-1-r2-lower-q08
+  - sat-1-r2-lower-q09
+  - sat-1-r2-lower-q10
+  - sat-1-r2-lower-q11
+  - sat-1-r2-lower-q12
+  - sat-1-r2-lower-q13
+  - sat-1-r2-lower-q14
+  - sat-1-r2-lower-q15
+  - sat-1-r2-lower-q16
+  - sat-1-r2-lower-q17
+  - sat-1-r2-lower-q18
+  - sat-1-r2-lower-q19
+  - sat-1-r2-lower-q20
+  - sat-1-r2-lower-q21
+  - sat-1-r2-lower-q22
+  - sat-1-r2-lower-q23
+  - sat-1-r2-lower-q24
+  - sat-1-r2-lower-q25
+  - sat-1-r2-lower-q26
+  - sat-1-r2-lower-q27
+  - sat-1-r2-upper-q01
+  - sat-1-r2-upper-q02
+  - sat-1-r2-upper-q03
+  - sat-1-r2-upper-q04
+  - sat-1-r2-upper-q05
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q09
+  - sat-1-r2-upper-q10
+  - sat-1-r2-upper-q11
+  - sat-1-r2-upper-q12
+  - sat-1-r2-upper-q13
+  - sat-1-r2-upper-q14
+  - sat-1-r2-upper-q15
+  - sat-1-r2-upper-q16
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q18
+  - sat-1-r2-upper-q19
+  - sat-1-r2-upper-q20
+  - sat-1-r2-upper-q21
+  - sat-1-r2-upper-q22
+  - sat-1-r2-upper-q23
+  - sat-1-r2-upper-q24
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q26
+  - sat-1-r2-upper-q27
+  source_sha256: af20c1a28d475b94499908795f44fe2461241cdbdc38ffb806e4f8420dd2adf7
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-first-round.md
+  findings:
+  - sat-1-F001
+  - sat-1-F002
+  - sat-1-F003
+  - sat-1-F004
+  - sat-1-F005
+  - sat-1-F006
+  - sat-1-F007
+  - sat-1-F008
+  - sat-1-F009
+- id: sat-1-E002
+  date: '2026-12-21'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m1-q01
+  - sat-1-m1-q02
+  - sat-1-m1-q03
+  - sat-1-m1-q04
+  - sat-1-m1-q05
+  - sat-1-m1-q06
+  - sat-1-m1-q07
+  - sat-1-m1-q08
+  - sat-1-m1-q09
+  - sat-1-m1-q10
+  - sat-1-m1-q11
+  - sat-1-m1-q12
+  - sat-1-m1-q13
+  - sat-1-m1-q14
+  - sat-1-m1-q15
+  - sat-1-m1-q16
+  - sat-1-m1-q17
+  - sat-1-m1-q18
+  - sat-1-m1-q19
+  - sat-1-m1-q20
+  - sat-1-m1-q21
+  - sat-1-m1-q22
+  - sat-1-m2-lower-q01
+  - sat-1-m2-lower-q02
+  - sat-1-m2-lower-q03
+  - sat-1-m2-lower-q04
+  - sat-1-m2-lower-q05
+  - sat-1-m2-lower-q06
+  - sat-1-m2-lower-q07
+  - sat-1-m2-lower-q08
+  - sat-1-m2-lower-q09
+  - sat-1-m2-lower-q10
+  - sat-1-m2-lower-q11
+  - sat-1-m2-lower-q12
+  - sat-1-m2-lower-q13
+  - sat-1-m2-lower-q14
+  - sat-1-m2-lower-q15
+  - sat-1-m2-lower-q16
+  - sat-1-m2-lower-q17
+  - sat-1-m2-lower-q18
+  - sat-1-m2-lower-q19
+  - sat-1-m2-lower-q20
+  - sat-1-m2-lower-q21
+  - sat-1-m2-lower-q22
+  - sat-1-m2-upper-q01
+  - sat-1-m2-upper-q02
+  - sat-1-m2-upper-q03
+  - sat-1-m2-upper-q04
+  - sat-1-m2-upper-q05
+  - sat-1-m2-upper-q06
+  - sat-1-m2-upper-q07
+  - sat-1-m2-upper-q08
+  - sat-1-m2-upper-q09
+  - sat-1-m2-upper-q10
+  - sat-1-m2-upper-q11
+  - sat-1-m2-upper-q12
+  - sat-1-m2-upper-q13
+  - sat-1-m2-upper-q14
+  - sat-1-m2-upper-q15
+  - sat-1-m2-upper-q16
+  - sat-1-m2-upper-q17
+  - sat-1-m2-upper-q18
+  - sat-1-m2-upper-q19
+  - sat-1-m2-upper-q20
+  - sat-1-m2-upper-q21
+  - sat-1-m2-upper-q22
+  source_sha256: cae30c97af6833ee094e6e097e5074a7b8452fc772a7b9bc4ec7ce0ad381045f
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/math-first-round.md
+  findings:
+  - sat-1-F010
+  - sat-1-F011
+  - sat-1-F012
+  - sat-1-F013
+  - sat-1-F014
+  - sat-1-F015
+  - sat-1-F016
+  - sat-1-F017
+  - sat-1-F018
+  - sat-1-F019
+  - sat-1-F020
+findings:
+- id: sat-1-F001
+  item: sat-1-r1-q24
+  kind: ambiguity
+  status: open
+  summary: ‘Accordingly’ can reasonably connect the price listings in sentence two to the combined record in sentence
+    three. Replace A with a transition that cannot express this result, or revise the bridge and rationale to establish
+    a single relationship.
+- id: sat-1-F002
+  item: sat-1-r1-q25
+  kind: rationale
+  status: open
+  summary: D says the reading room now shares the building with the archive, but the notes only say the building
+    now holds an archive. Keep D faithful to the notes if its intended flaw is relevance, or explain its unsupported
+    coexistence claim.
+- id: sat-1-F003
+  item: sat-1-r2-lower-q11
+  kind: figure
+  status: open
+  summary: Replace the gray square legend swatches with the actual solid/filled and dashed/open line symbols. Where
+    equal-value markers coincide, preserve visibility of both series with an overlay treatment and a single shared
+    value label.
+- id: sat-1-F004
+  item: sat-1-r2-lower-q14
+  kind: scope
+  status: open
+  summary: Replace ‘families that had moved in’ with a formulation about households headed by people who moved in
+    from outside the county. Align the rationale with the residence measure in the census returns.
+- id: sat-1-F005
+  item: sat-1-r2-upper-q02
+  kind: rationale
+  status: open
+  summary: Revise the explanation for B. Fanciful detail can be abundant and specific. Explain that the blank describes
+    the apparent precision responsible for the reviewers’ praise, while the reconstruction is disclosed afterward.
+- id: sat-1-F006
+  item: sat-1-r2-upper-q10
+  kind: scope
+  status: open
+  summary: Give the stationmaster a comparison showing dairy dominated shipments or narrow the claim to frequent
+    dairy shipping. As written, the lone cargo option can be chosen by topic and cannot substantiate the stated
+    predominance.
+- id: sat-1-F007
+  item: sat-1-r2-upper-q11
+  kind: figure
+  status: open
+  summary: Replace the gray square legend keys with the actual solid/filled and dashed/open line samples. The current
+    legend encodes series by a grayscale difference the plotted lines do not use.
+- id: sat-1-F008
+  item: sat-1-r2-upper-q11
+  kind: rationale
+  status: open
+  summary: B’s initial readings are accurate, but the graph does not establish that the storm surge had yet to arrive.
+    Remove that timing claim from B or acknowledge its lack of support in the explanation.
+- id: sat-1-F009
+  item: sat-1-r2-upper-q22
+  kind: ambiguity
+  status: open
+  summary: Both ‘For instance’ and ‘Nevertheless’ have clear antecedents. Replace B with a distractor that cannot
+    express contrast, or rewrite the opening so the example does not also rebut an earlier assertion.
+- id: sat-1-F010
+  item: sat-1-m1-q03
+  kind: provenance
+  status: open
+  summary: Correct the provenance statement from “orchard project” to “vineyard watering project” so it matches
+    the student stem and registered setting.
+- id: sat-1-F011
+  item: sat-1-m1-q16
+  kind: time
+  status: open
+  summary: The shortest route is one two-step linear equation and one substitution. Recalibrate the hard 105-second
+    estimate or add reasoning demand within linear-function composition.
+- id: sat-1-F012
+  item: sat-1-m1-q20
+  kind: rationale
+  status: open
+  summary: The slot specifies a fit, but its calculator path records two arithmetic checks. Add a regression result
+    with slope 3 and intercept 12, and retain the centroid test as a second way to select the correct option.
+- id: sat-1-F013
+  item: sat-1-m2-lower-q01
+  kind: clue
+  status: open
+  summary: Delete “exponential” from the stem to make the linear and quadratic alternatives competitive, or use
+    four exponential alternatives and make at least two share the initial value.
+- id: sat-1-F014
+  item: sat-1-m2-lower-q06
+  kind: figure
+  status: open
+  summary: Both stated marked heights, 15 and 7, fall between horizontal grid lines. Label the marked coordinates
+    or use one-kilometer grid subdivisions so the visual route supports exact extrapolation.
+- id: sat-1-F015
+  item: sat-1-m2-lower-q12
+  kind: ambiguity
+  status: open
+  summary: Specify the population mean of riders’ reported typical trip times in the stem, options and rationale.
+    This survey gives each rider equal weight through one self-reported value per rider.
+- id: sat-1-F016
+  item: sat-1-m2-upper-q06
+  kind: figure
+  status: open
+  summary: Label (3, 15) and (5, 21) or adjust the grid to show them at intersections. Both points fall between
+    labelled tick values and minor grid lines on both dimensions, weakening the visual route to an exact fee.
+- id: sat-1-F017
+  item: sat-1-m2-upper-q12
+  kind: rationale
+  status: open
+  summary: Use “plausibly within” or “within the reported confidence interval” in the choices and rationale. Explain
+    that 95% refers to repeated-sampling coverage, and remove the unsupported comparison of individual variability
+    in the distractor explanation.
+- id: sat-1-F018
+  item: sat-1-m2-upper-q14
+  kind: scope
+  status: open
+  summary: Derive the area step from the reference-sheet formula and right-triangle sine. Drop a perpendicular from
+    D to AC, equate 90 to half of AC times that height, then divide the height by AD.
+- id: sat-1-F019
+  item: sat-1-m2-upper-q19
+  kind: ambiguity
+  status: open
+  summary: Replace “larger than would be expected from random selection alone” with wording about sampling variability
+    in the estimated difference. Retain the distinction between district-level association and causal inference.
+- id: sat-1-F020
+  item: sat-1-m2-upper-q21
+  kind: rationale
+  status: open
+  summary: Give the direct bound 3x + y = 3(x + 2y) − 5y ≤ 42 and show (14, 0) satisfies all three constraints.
+    The existing vertex argument invokes an optimization rule without explaining it.
