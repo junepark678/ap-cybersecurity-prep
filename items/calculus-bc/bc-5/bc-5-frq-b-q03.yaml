@@ -15,7 +15,7 @@ slot:
 stem:
 - type: paragraph
   text: 'A curve is given parametrically by \(x=t^2+1\) and \(y=t^3-2t\), where \(0\leq t\leq 1\). Give exact answers and show your work.'
-params: {x_power: 2, x_offset: 1, y_power: 3, y_linear: 2, t_lower: 0, t_upper: 1, }
+params: {x_power: 2, x_offset: 1, y_power: 3, y_linear: 2, t_lower: 0, t_upper: 1}
 bindings:
 - {in: stem, text: 'A curve is given parametrically by \(x=t^<<x_power>>+<<x_offset>>\) and \(y=t^<<y_power>>-<<y_linear>>t\), where \(<<t_lower>>\leq t\leq <<t_upper>>\). Give exact answers and show your work.'}
 - {in: stem, text: 'Give exact answers and show your work.'}
@@ -25,73 +25,79 @@ parts:
   tags: {unit: 9, skill_groups: [1.E-1.F]}
   stem:
   - type: paragraph
-    text: 'Find \(dy/dx\) at the point corresponding to \(t=1\).'
-  task: 'Find \(dy/dx\) at the point corresponding to \(t=1\).'
-  skeleton: 'Use (dy/dt)/(dx/dt) and evaluate at the stated parameter.'
-  params: {a_t: 1}
+    text: 'At what parameter value does the curve have slope \(dy/dx=\frac{-5}{4}\)? Prove that this is the only such parameter value on the given interval.'
+  task: 'At what parameter value does the curve have slope \(dy/dx=\frac{-5}{4}\)? Prove that this is the only such parameter value on the given interval.'
+  skeleton: 'Form the parametric slope, solve for the target slope, and verify uniqueness on the portion with finite slope.'
+  params: {a_slope_num: -5, a_slope_den: 4}
   bindings:
-  - {in: stem, text: 'Find \(dy/dx\) at the point corresponding to \(t=<<a_t>>\).'}
-  answer: {text: '\(1/2\).', value: '1/2'}
+  - {in: stem, text: 'At what parameter value does the curve have slope \(dy/dx=\frac{<<a_slope_num>>}{<<a_slope_den>>}\)? Prove that this is the only such parameter value on the given interval.'}
+  answer: {text: '\(t=\frac{1}{2}\).', value: '1/2'}
   solution:
-  - {type: paragraph, text: '\(dx/dt=2t\) and \(dy/dt=3t^2-2\), so \(dy/dx=(3t^2-2)/(2t)\). At \(t=1\), this is \(1/2\).'}
-  methods: [{name: parametric-first-derivative, summary: 'Divide the derivative of y by the derivative of x and evaluate at the parameter.'}]
-  space: {pages: 1, fits: The two derivatives and substitution fit in a few lines.}
+  - type: paragraph
+    text: 'At \(t=0\), the velocity is \((0,-2)\), giving a vertical tangent. For \(0<t\leq 1\), the slope is \(\frac{dy}{dx}=\frac{3t^2-2}{2t}\).'
+  - type: paragraph
+    text: 'The equation \(\frac{3t^2-2}{2t}=-\frac{5}{4}\) is equivalent to \(6t^2+5t-4=(2t-1)(3t+4)=0\). Its roots are \(\frac{1}{2}\) and \(-\frac{4}{3}\). Only \(t=\frac{1}{2}\) lies in \((0,1]\).'
+  methods: [{name: parametric-first-derivative, summary: 'Set the parametric slope equal to the target and establish which parameter values satisfy the equation.'}]
+  space: {pages: 1, fits: The slope equation and root check fit in a few lines.}
   rubric:
   - id: a1
     skill_group: 1.E-1.F
     kind: procedure
-    earns: 'Forms \(dy/dt\)/\(dx/dt\) or an equivalent quotient with the derivatives correctly identified.'
-    not_earned: Uses the wrong quotient, omits a derivative, or gives only a value without a valid derivative setup.
+    earns: 'Uses the correct parametric slope \(\frac{3t^2-2}{2t}\) or an equivalent expression to form the target-slope equation. Also accept using the correct slope to verify that a candidate gives \(-\frac{5}{4}\) as part of a uniqueness argument.'
+    not_earned: Uses an incorrect slope or target value, gives a nonequivalent equation, or leaves the slope unconnected to the target.
     methods: [parametric-first-derivative]
     examples:
-      earning: {response: '\((3t^2-2)/(2t)\).', verdict: 'Earned: the quotient is \(dy/dt\) divided by \(dx/dt\).'}
-      not_earning: {response: '\((2t)/(3t^2-2)\).', verdict: 'Not earned: the quotient is \(dx/dt\) divided by \(dy/dt\).'}
+      earning: {response: '\(\frac{3t^2-2}{2t}=-\frac{5}{4}\).', verdict: 'Earned: the parametric derivative is equated to the target.'}
+      not_earning: {response: '\(\frac{2t}{3t^2-2}=-\frac{5}{4}\).', verdict: 'Not earned: the component derivatives are reversed.'}
   - id: a2
     skill_group: 1.E-1.F
     kind: answer
-    earns: 'Evaluates the derivative at \(t=1\) as \(1/2\).'
-    not_earned: Gives an incorrect value or leaves the derivative unevaluated at the requested parameter.
+    earns: 'Finds \(t=\frac{1}{2}\) and justifies uniqueness by filtering all roots to \((0,1]\) and accounting for the vertical tangent at \(t=0\), or by another valid uniqueness argument. Award follow-through for correctly finding the complete set of admissible solutions to a stated, coherent target-slope equation from a1 and respecting the actual parameter interval and the vertical tangent.'
+    not_earned: Gives a parameter without justifying that all admissible solutions have been found, includes an inadmissible root, or solves the carried equation incorrectly.
     depends: {rule: follows, point: a1}
     methods: [parametric-first-derivative]
     examples:
-      earning: {response: '\((3-2)/2=1/2\).', verdict: 'Earned: substitution gives the exact requested slope.'}
-      not_earning: {response: '\((3-2)/2=2\).', verdict: 'Not earned: the quotient is evaluated incorrectly.'}
+      earning: {response: '\((2t-1)(3t+4)=0\) gives \(t=\frac{1}{2}\) or \(t=-\frac{4}{3}\). The second root is outside the interval, and the tangent at \(t=0\) is vertical because the velocity is \((0,-2)\). Thus \(t=\frac{1}{2}\) is unique.', verdict: 'Earned: the roots and the endpoint with undefined slope are accounted for.'}
+      not_earning: {response: '\(t=\frac{1}{2}\) gives slope \(-\frac{5}{4}\).', verdict: 'Not earned: this verifies one solution without establishing uniqueness.'}
 - part: b
   slot: {strand: u9-parametric-second, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
   tags: {unit: 9, skill_groups: [1.E-1.F, 2.C-2.E]}
   stem:
   - type: paragraph
-    text: 'Find \(d^2y/dx^2\) at the point corresponding to \(t=1\).'
-  task: 'Find \(d^2y/dx^2\) at the point corresponding to \(t=1\).'
-  skeleton: 'Differentiate dy/dx with respect to t and divide by dx/dt.'
-  params: {b_t: 1}
+    text: 'Find \(d^2y/dx^2\) at the point where \(x=\frac{13}{9}\).'
+  task: 'Find \(d^2y/dx^2\) at the point where \(x=\frac{13}{9}\).'
+  skeleton: 'Locate the point in the parameter domain and apply the chain rule to the slope.'
+  params: {b_x_num: 13, b_x_den: 9}
   bindings:
-  - {in: stem, text: 'Find \(d^2y/dx^2\) at the point corresponding to \(t=<<b_t>>\).'}
-  answer: {text: '\(5/4\).', value: '5/4'}
+  - {in: stem, text: 'Find \(d^2y/dx^2\) at the point where \(x=\frac{<<b_x_num>>}{<<b_x_den>>}\).'}
+  answer: {text: '\(\frac{45}{16}\).', value: '45/16'}
   solution:
-  - {type: paragraph, text: '\(dy/dx=(3t^2-2)/(2t)=3t/2-1/t\). Thus \(d^2y/dx^2=(3/2+1/t^2)/(2t)\), which at \(t=1\) is \(5/4\).'}
-  methods: [{name: parametric-second-derivative, summary: 'Differentiate dy/dx with respect to t, then divide by dx/dt.'}]
-  space: {pages: 1, fits: The first derivative and one further derivative fit in a few lines.}
+  - type: paragraph
+    text: 'Since \(t\geq 0\) and \(t^2+1=\frac{13}{9}\), the corresponding parameter is \(t=\sqrt{\frac{13}{9}-1}=\frac{2}{3}\).'
+  - type: paragraph
+    text: 'On \(t>0\), the slope is \(\frac{dy}{dx}=\frac{3t}{2}-\frac{1}{t}\). Applying the chain rule gives \(\frac{d^2y}{dx^2}=\frac{1}{2t}\frac{d}{dt}\left(\frac{3t}{2}-\frac{1}{t}\right)=\frac{\frac{3}{2}+\frac{1}{t^2}}{2t}\). At \(t=\frac{2}{3}\), this equals \(\frac{\frac{3}{2}+\frac{9}{4}}{\frac{4}{3}}=\frac{45}{16}\).'
+  methods: [{name: parametric-second-derivative, summary: 'Identify the corresponding parameter and apply the chain rule to the slope, or invert the parametrization and differentiate the resulting function of x twice.'}]
+  space: {pages: 1, fits: The parameter conversion and second derivative fit in a few lines.}
   rubric:
   - id: b1
     skill_group: 1.E-1.F
     kind: procedure
-    earns: 'Uses \(d/dx=(1/(dx/dt))d/dt\) on \(dy/dx\), or an equivalent correct parametric second derivative formula.'
-    not_earned: Differentiates with respect to x without the parameter chain rule or uses an incorrect formula.
+    earns: 'Uses \(t=\frac{2}{3}\) from the given x-coordinate and applies \(\frac{d}{dx}=\frac{1}{dx/dt}\frac{d}{dt}\) to the correct slope. Also accept a correct setup for differentiating the equivalent Cartesian function twice at the given x-coordinate.'
+    not_earned: Uses a wrong evaluation point, uses an incorrect slope or second derivative rule, or omits the second differentiation.
     methods: [parametric-second-derivative]
     examples:
-      earning: {response: '\(d^2y/dx^2=(d/dt[(3t^2-2)/(2t)])/(2t)\).', verdict: 'Earned: the second derivative uses the parameter chain rule.'}
-      not_earning: {response: '\(d^2y/dx^2=d^2y/dt^2=6t\).', verdict: 'Not earned: the derivative is taken with respect to t only.'}
+      earning: {response: '\(t=\sqrt{\frac{13}{9}-1}=\frac{2}{3}\), and \(\frac{d^2y}{dx^2}=\frac{1}{2t}\frac{d}{dt}\left(\frac{3t^2-2}{2t}\right)\).', verdict: 'Earned: the parameter and the second derivative setup are correct.'}
+      not_earning: {response: '\(t=\frac{2}{3}\) and \(\frac{d^2y}{dx^2}=\frac{d^2y}{dt^2}=6t\).', verdict: 'Not earned: the second derivative setup differentiates y twice in the parameter.'}
   - id: b2
     skill_group: 2.C-2.E
     kind: procedure
-    earns: 'Correctly differentiates and evaluates the second derivative at \(t=1\) as \(5/4\).'
-    not_earned: Makes an algebra or substitution error, or leaves the result unevaluated.
+    earns: 'Carries out the differentiation and exact evaluation to obtain \(\frac{45}{16}\). Award follow-through for correctly carrying out a stated second derivative setup and evaluating it exactly when b1 used an incorrect but coherent derivative setup or an incorrect parameter at which that setup is defined.'
+    not_earned: Makes a new differentiation, substitution, or arithmetic error in the evaluation, or leaves it unevaluated.
     depends: {rule: follows, point: b1}
     methods: [parametric-second-derivative]
     examples:
-      earning: {response: '\((3/2+1)/2=5/4\).', verdict: 'Earned: differentiation and evaluation are correct.'}
-      not_earning: {response: '\((3/2+1)/2=3/4\).', verdict: 'Not earned: the arithmetic is incorrect.'}
+      earning: {response: 'Using my parameter \(t=\frac{1}{2}\), I obtain \(\frac{1}{2t}\left(\frac{3}{2}+\frac{1}{t^2}\right)=\frac{11}{2}\).', verdict: 'Earned: the differentiation and exact evaluation are correct for the carried parameter.'}
+      not_earning: {response: '\(\frac{\frac{3}{2}+\frac{9}{4}}{\frac{4}{3}}=\frac{9}{4}\).', verdict: 'Not earned: the final division is incorrect.'}
 - part: c
   slot: {strand: u6-parts, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
   tags: {unit: 6, skill_groups: [1.C-1.D, 1.E-1.F, 4.A-4.E]}
@@ -99,78 +105,84 @@ parts:
   - type: paragraph
     text: 'Use integration by parts to evaluate the signed integral \(\int y\,dx\) along the curve as t runs from 0 to 1. Show the integral in terms of t and give its exact value.'
   task: 'Use integration by parts to evaluate the signed integral \(\int y\,dx\) along the curve as t runs from 0 to 1. Show the integral in terms of t and give its exact value.'
-  skeleton: 'Substitute dx=(dx/dt)dt, then integrate by parts or evaluate the resulting polynomial integral.'
+  skeleton: 'Rewrite the signed integral in the parameter and apply integration by parts.'
   params: {c_lower: 0, c_upper: 1}
   bindings:
   - {in: stem, text: 'Use integration by parts to evaluate the signed integral \(\int y\,dx\) along the curve as t runs from <<c_lower>> to <<c_upper>>. Show the integral in terms of t and give its exact value.'}
-  answer: {text: '\(\int_0^1 (t^3-2t)(2t)\,dt=-14/15\).', value: '-14/15'}
+  answer: {text: '\(\int_0^1(t^3-2t)(2t)\,dt=-\frac{14}{15}\).', value: '-14/15'}
   solution:
-  - {type: paragraph, text: 'Since \(dx=2t\,dt\), the integral is \(\int_0^1(2t^4-4t^2)\,dt\). Integration by parts with \(u=y\), \(dv=dx\) gives the equivalent boundary expression \(xy|_0^1-\int_0^1 x(3t^2-2)\,dt\); evaluation gives \(2/5-4/3=-14/15\).'}
+  - type: paragraph
+    text: 'Since \(dx=2t\,dt\), the signed integral is \(\int_0^1(t^3-2t)(2t)\,dt\). Take \(u=t^3-2t\) and \(dv=2t\,dt\), so \(du=(3t^2-2)\,dt\) and \(v=t^2\).'
+  - type: paragraph
+    text: 'Integration by parts gives \(\left[t^2(t^3-2t)\right]_0^1-\int_0^1(3t^4-2t^2)\,dt=-1-\left(\frac{3}{5}-\frac{2}{3}\right)=-\frac{14}{15}\).'
   methods: [{name: parametric-integral-by-parts, summary: 'Rewrite the line integral using the parameter and apply integration by parts.'}]
   space: {pages: 1, fits: The substitution and one integration by parts evaluation fit on one page.}
   rubric:
   - id: c1
     skill_group: 1.C-1.D
     kind: setup
-    earns: 'Shows the setup by converting \(\int y\,dx\) to an integral in t using \(dx=(dx/dt)dt\), with correct bounds and integrand.'
-    not_earned: Omits \(dx/dt\), reverses or omits bounds, or uses y as the differential factor incorrectly.
+    earns: 'Shows the setup by converting \(\int y\,dx\) to an integral in t using \(dx=(dx/dt)\,dt\), with correct orientation, bounds, and integrand.'
+    not_earned: 'Omits \(dx/dt\), changes the orientation or bounds, omits the bounds, or uses y as the differential factor.'
     methods: [parametric-integral-by-parts]
-    setup: 'Convert the line integral to parameter form using \(dx=(dx/dt)dt\).'
+    setup: 'Convert the line integral to parameter form using \(dx=(dx/dt)\,dt\).'
     examples:
       earning: {response: '\(\int_0^1(t^3-2t)(2t)\,dt\).', verdict: 'Earned: the parametrization and differential are substituted correctly.'}
       not_earning: {response: '\(\int_0^1(t^3-2t)\,dt\).', verdict: 'Not earned: the factor \(dx/dt\) is missing.'}
   - id: c2
     skill_group: 1.E-1.F
     kind: procedure
-    earns: 'Evaluates the correct parameter integral exactly as \(-14/15\). If c1 contains an incorrect but coherent parameter integral, award follow-through for correctly integrating and evaluating that stated integral; this point assesses the evaluation, while c1 assesses the setup.'
+    earns: 'Evaluates the correct parameter integral exactly as \(-\frac{14}{15}\). Award follow-through for correctly integrating and evaluating a stated, coherent parameter integral from c1. Direct integration can earn this evaluation point.'
     not_earned: Gives an incorrect antiderivative or endpoint evaluation for the integral used, or leaves it unevaluated.
     depends: {rule: follows, point: c1}
     methods: [parametric-integral-by-parts]
     examples:
-      earning: {response: '\([2t^5/5-4t^3/3]_0^1=-14/15\).', verdict: 'Earned: the exact evaluation is correct.'}
-      not_earning: {response: '\([2t^5/5-2t^3]_0^1=-8/5\).', verdict: 'Not earned: the antiderivative of \(-4t^2\) is incorrect.'}
+      earning: {response: '\(\left[\frac{2t^5}{5}-\frac{4t^3}{3}\right]_0^1=-\frac{14}{15}\).', verdict: 'Earned: the exact evaluation is correct.'}
+      not_earning: {response: '\(\left[\frac{2t^5}{5}-2t^3\right]_0^1=-\frac{8}{5}\).', verdict: 'Not earned: the antiderivative of \(-4t^2\) is incorrect.'}
   - id: c3
     skill_group: 4.A-4.E
     kind: notation
-    earns: 'Shows any valid application of integration by parts in evaluating the requested integral, with the signs, boundary term, and differential correct for the chosen factors. This includes integrating one polynomial term by parts and integrating the other term directly; the identity need not be written specifically as \(\int y\,dx=xy|_0^1-\int x\,dy\).'
-    not_earned: Does not show integration by parts, or writes a boundary or integral term with an incorrect sign or differential.
+    earns: 'Shows a valid application of integration by parts in evaluating the requested integral, with the signs, boundary term, and differential correct for the chosen factors. Accept using integration by parts on one polynomial term and integrating the other term directly.'
+    not_earned: Uses only direct integration, gives no integration by parts step, or writes a boundary or integral term with an incorrect sign or differential.
     methods: [parametric-integral-by-parts]
     examples:
-      earning: {response: '\(\int_0^1 2t^4\,dt=[2t^5]_0^1-\int_0^1 8t^4\,dt=2/5\), and \(\int_0^1-4t^2\,dt=-4/3\).', verdict: 'Earned: this valid integration-by-parts evaluation of one polynomial term, together with direct integration of the other, gives the requested integral.'}
-      not_earning: {response: '\(\int y\,dx=xy|_0^1+\int x\,dy\).', verdict: 'Not earned: the integral term has the wrong sign.'}
+      earning: {response: '\(\int_0^1 2t^4\,dt=[2t^5]_0^1-\int_0^1 8t^4\,dt=\frac{2}{5}\), and \(\int_0^1-4t^2\,dt=-\frac{4}{3}\).', verdict: 'Earned: this uses integration by parts on one term and evaluates the other term directly.'}
+      not_earning: {response: '\(\int_0^1y\frac{dx}{dt}\,dt=[xy]_0^1+\int_0^1x\frac{dy}{dt}\,dt\).', verdict: 'Not earned: the integral term has the wrong sign.'}
 - part: d
   slot: {strand: u9-parametric-arc-length, calculator: {class: none, ops: []}, answer_form: setup, check: structural, method_named: false, seconds: 180}
   tags: {unit: 9, skill_groups: [3.B-3.D, 3.E-3.G]}
   stem:
   - type: paragraph
-    text: 'Write, but do not evaluate, an integral for the length of the curve from t=0 to t=1. Explain why the integrand is the speed.'
-  task: 'Write, but do not evaluate, an integral for the length of the curve from t=0 to t=1. Explain why the integrand is the speed.'
-  skeleton: 'Use the arc length formula for a parametric curve and identify the magnitude of its velocity vector.'
-  params: {d_lower: 0, d_upper: 1}
+    text: 'Write, but do not evaluate, an integral with respect to x for the length of the curve over \(\frac{3}{2}\leq x\leq 2\). Explain which parameter values trace this segment and how you obtain the integrand in x.'
+  task: 'Write, but do not evaluate, an integral with respect to x for the length of the curve over \(\frac{3}{2}\leq x\leq 2\). Explain which parameter values trace this segment and how you obtain the integrand in x.'
+  skeleton: 'Identify the interval that traces the segment and express the arc length differential in the horizontal coordinate.'
+  params: {d_x_lower_num: 3, d_x_lower_den: 2, d_x_upper: 2}
   bindings:
-  - {in: stem, text: 'Write, but do not evaluate, an integral for the length of the curve from t=<<d_lower>> to t=<<d_upper>>. Explain why the integrand is the speed.'}
-  answer: {text: '\(L=\int_0^1\sqrt{(2t)^2+(3t^2-2)^2}\,dt\). The integrand is the magnitude of the velocity vector \((dx/dt,dy/dt)\).'}
+  - {in: stem, text: 'Write, but do not evaluate, an integral with respect to x for the length of the curve over \(\frac{<<d_x_lower_num>>}{<<d_x_lower_den>>}\leq x\leq <<d_x_upper>>\). Explain which parameter values trace this segment and how you obtain the integrand in x.'}
+  answer: {text: '\(L=\int_{\frac{3}{2}}^2\sqrt{1+\left(\frac{3(x-1)-2}{2\sqrt{x-1}}\right)^2}\,dx\). The segment is traced once for \(\frac{1}{\sqrt{2}}\leq t\leq 1\).'}
   solution:
-  - {type: paragraph, text: 'For a parametric curve, speed is \(\sqrt{(dx/dt)^2+(dy/dt)^2}\). Here the derivatives are \(2t\) and \(3t^2-2\), so integrating speed over the parameter interval gives the stated arc length.'}
-  methods: [{name: parametric-arc-length, summary: 'Integrate the magnitude of the velocity vector over the parameter interval.'}]
-  space: {pages: 1, fits: The arc length setup and speed explanation fit in a few lines.}
+  - type: paragraph
+    text: 'The function \(x=t^2+1\) is strictly increasing on \([0,1]\), with inverse \(t=\sqrt{x-1}\). Substituting the x-endpoints gives \(t=\frac{1}{\sqrt{2}}\) and \(t=1\), so this parameter interval traces the segment once.'
+  - type: paragraph
+    text: 'The arc length differential is \(ds=\sqrt{(2t)^2+(3t^2-2)^2}\,dt\). On this segment \(dx=2t\,dt\) with \(2t>0\), so \(ds=\sqrt{1+\left(\frac{3t^2-2}{2t}\right)^2}\,dx\). Substituting \(t=\sqrt{x-1}\) gives \(L=\int_{\frac{3}{2}}^2\sqrt{1+\left(\frac{3(x-1)-2}{2\sqrt{x-1}}\right)^2}\,dx\).'
+  methods: [{name: parametric-arc-length, summary: 'Change the variable in the parametric arc length differential, or use the graph arc length formula after expressing y as a function of x.'}]
+  space: {pages: 1, fits: The limit conversion and arc length setup with justification fit in a few lines.}
   rubric:
   - id: d1
     skill_group: 3.B-3.D
     kind: justification
-    earns: 'Sets up the arc length as the integral of \(sqrt((dx/dt)^2+(dy/dt)^2)\) over 0 to 1, with the correct derivatives.'
-    not_earned: Uses an incorrect interval, omits a derivative, or gives an incorrect speed expression.
+    earns: 'Gives \(\int_{\frac{3}{2}}^2\sqrt{1+\left(\frac{3(x-1)-2}{2\sqrt{x-1}}\right)^2}\,dx\) or an equivalent arc length integral entirely in x.'
+    not_earned: Gives only a parameter integral, uses incorrect x-limits, or gives an incorrect integrand.
     methods: [parametric-arc-length]
     examples:
-      earning: {response: '\(\int_0^1\sqrt{(2t)^2+(3t^2-2)^2}\,dt\).', verdict: 'Earned: the correct speed is integrated over the stated interval.'}
-      not_earning: {response: '\(\int_0^1(2t+3t^2-2)\,dt\).', verdict: 'Not earned: speed is the magnitude of the velocity vector, not the sum of components.'}
+      earning: {response: '\(\int_{\frac{3}{2}}^2\sqrt{1+\frac{(3x-5)^2}{4(x-1)}}\,dx\).', verdict: 'Earned: the equivalent integrand is integrated over the stated x-interval.'}
+      not_earning: {response: '\(\int_{\frac{1}{\sqrt{2}}}^1\sqrt{(2t)^2+(3t^2-2)^2}\,dt\).', verdict: 'Not earned: the arc length integral is still in the parameter.'}
   - id: d2
     skill_group: 3.E-3.G
     kind: justification
-    earns: 'Explains that the integrand is speed, the magnitude of the velocity vector \((dx/dt,dy/dt)\), so its integral over the parameter interval gives distance traveled.'
-    not_earned: Calls the integrand speed without connecting it to the velocity magnitude, or describes signed displacement instead of length.
+    earns: 'Justifies that x increases on the parameter interval and maps the requested x-endpoints to \(\frac{1}{\sqrt{2}}\) and \(1\). Explains the x-integrand using the arc length differential and the change of variable, or using the slope of the equivalent graph. Award follow-through for a sound explanation that uses a carried slope arithmetic error in d1, provided the endpoint mapping and arc length rule are justified.'
+    not_earned: Gives no valid endpoint conversion, fails to justify that the segment is traced once, or gives no valid explanation for the length factor per unit x.
     depends: {rule: follows, point: d1}
     methods: [parametric-arc-length]
     examples:
-      earning: {response: 'The velocity is \((2t,3t^2-2)\), and its magnitude is the integrand, so integrating it gives curve length.', verdict: 'Earned: the speed interpretation is explicit.'}
-      not_earning: {response: 'The integrand is speed because it is under a square root.', verdict: 'Not earned: the velocity magnitude is not identified.'}
+      earning: {response: 'Since \(x=t^2+1\) is strictly increasing for \(t\geq0\), its inverse \(t=\sqrt{x-1}\) maps the endpoints to \(\frac{1}{\sqrt{2}}\) and \(1\). The graph satisfies \(ds=\sqrt{1+(dy/dx)^2}\,dx\). Use \(dy/dx=\frac{3t^2-2}{2t}\) with the inverse to obtain the factor in x.', verdict: 'Earned: the inverse accounts for the limits and converts the graph slope in the length factor.'}
+      not_earning: {response: 'The x-limits are the given numbers, and the integrand is speed.', verdict: 'Not earned: the response does not map the endpoints or derive the length factor per unit x.'}
