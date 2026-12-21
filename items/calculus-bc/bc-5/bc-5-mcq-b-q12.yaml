@@ -1,0 +1,64 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q12
+slot:
+  number: 41
+  module: mcq-b
+  unit: 7
+  strand: u7-separable
+  skill_group: "1.C-1.D"
+  representation: verbal
+  figure: none
+  family: exponential
+  context: applied
+  calculator: {class: active, ops: [evaluate]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: words, concept: separable-model-predicted-value}
+stem:
+  - type: paragraph
+    text: >-
+      At a commuter-card service desk, active-card count \(N\) satisfies
+      \(dN/dt=0.18N\). At \(t=0\), \(N=240\). How many active cards
+      does the model predict at \(t=3\) days, to the nearest thousandth?
+options:
+  A: '\(240.000\)'
+  B: '\(369.600\)'
+  C: '\(411.842\)'
+  D: '\(446.143\)'
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      Separating variables gives \(dN/N=0.18\,dt\), so
+      \(\ln(N/240)=0.18t\) and \(N(t)=240e^{0.18t}\). Evaluating the model at
+      \(t=3\) gives \(N(3)=240e^{0.54}\approx411.8416469\), which rounds to
+      \(411.842\) active cards.
+methods:
+  - {name: separate-and-evaluate, summary: 'Separate the exponential growth equation, apply the initial condition, and evaluate the resulting model at the requested time.'}
+distractors:
+  - {option: A, error: report-initial-value, note: Uses the initial card count without applying the growth over the three-day interval.}
+  - option: B
+    error: linearize-exponential-growth
+    note: 'Uses the first-order approximation exp(0.54) approximately 1+0.54, giving 240(1+0.54)=369.600 instead of evaluating the exponential model.'
+  - option: D
+    error: wrong-exponent-evaluation
+    note: 'Uses 0.62 as the exponent and evaluates 240*exp(0.62) approximately 446.143, instead of using 0.18*3=0.54.'
+calculator_path:
+  - op: evaluate
+    expr: 240*exp(0.18*3)
+    reads: The model value is approximately 411.841646924, which rounds to 411.842 active cards.
+skeleton: Solve a separable exponential growth model with an initial value, then evaluate the population at a specified time.
+params: {initial_count: 240, growth_rate: 0.18, elapsed_days: 3, start_time: 0}
+bindings:
+  - {in: stem, at: '0', text: 'At a commuter-card service desk, active-card count \(N\) satisfies \(dN/dt=<<growth_rate>>N\). At \(t=<<start_time>>\), \(N=<<initial_count>>\). How many active cards does the model predict at \(t=<<elapsed_days>>\) days, to the nearest thousandth?'}
+  - {in: path, text: '<<initial_count>>*exp(<<growth_rate>>*<<elapsed_days>>)'}
+task: How many active cards does the model predict at \(t=3\) days, to the nearest thousandth?
+scenario:
+  setting: commuter-card enrollment desk
+  objects: [active card accounts]
