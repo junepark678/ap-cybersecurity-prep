@@ -81,7 +81,7 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     key = checks.entry_checks(item, [coefficient_by_expansion])
     return checks.record(
         "exact",
-        f"(x+a)^2−(x−a)^2=4ax; coefficient {coefficient_by_expansion}",
+        f"x²+2({a})x+{a}²−(x²−2({a})x+{a}²)=4({a})x; coefficient {coefficient_by_expansion}",
         ["expand and collect like terms", "factor as (U−V)(U+V)"],
         key,
     )
@@ -187,7 +187,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     left, right = (Fraction(p["x"]) for p in spec["points"])
     checks.need([left, right] == [8, 15], "marked zero source data differs")
     checks.need(
-        spec["window"]["x"] == [6, 17] and spec["window"]["y"] == [-16, 20]
+        spec["window"]["x"] == [6, 18] and spec["window"]["y"] == [-16, 20]
         and int(svg.split('height="')[1].split('"')[0]) <= 520
         and int(svg.split('width="')[1].split('"')[0]) <= 520,
         "graph exceeds compact dimensions",
@@ -195,6 +195,11 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         (left + right) == total and left * right == product,
         "zero sum/product do not match polynomial",
+    )
+    checks.need(
+        spec["window"]["x"][1] - right >= 3
+        and 143 + len("(15, 0)") * 6 < int(svg.split('width="')[1].split('"')[0]),
+        "right intercept label is too close to or beyond the canvas edge",
     )
     checks.need(
         (left - left) * (left - right) == 0 and (right - left) * (right - right) == 0,
@@ -222,44 +227,42 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item,
         "students",
         "weeks",
-        task="Which conclusion is best supported?",
+        task="What is the value of pairing?",
         bindings=[
             checks.bound(
                 "stem",
                 (
-                    "A recreation center randomly assigns <<students>> adult volunteers to either "
-                    "a coached balance class or a self-guided class. After <<weeks>> weeks, the "
-                    "coached group has a higher average balance-test score. "
-                    "Which conclusion is best supported?"
+                    "A center pairs <<students>> adult volunteers by initial balance scores and "
+                    "randomly assigns one in each pair to coaching. After <<weeks>> weeks, "
+                    "coaching "
+                    "wins ten pairs, self-guided wins six, and eight tie. "
+                    "What is the value of pairing?"
                 ),
             )
         ],
     )
-    checks.need(students > 0 and weeks > 0, "study counts must be positive")
     checks.need(
-        item["key"] == "B",
-        "random assignment supports causation for the volunteers, not centerwide generalization",
+        students == 48 and weeks == 5,
+        "pair counts and time period differ from study",
+    )
+    checks.need(item["key"] == "B", "paired design purpose is keyed incorrectly")
+    checks.need(
+        "starting scores" in item["options"]["B"], "key does not identify baseline balance",
     )
     checks.need(
-        "causal effect" in item["options"]["B"] and "volunteers" in item["options"]["B"],
-        "key overstates or understates the inference",
-    )
-    checks.need(
-        "all students" not in item["options"]["A"]
-        and "everyone at the recreation center" in item["rationale"][1]["text"]
-        and "every volunteer" in item["options"]["C"]
-        and "cannot provide evidence" in item["options"]["D"],
-        "distractors do not express the stated inference errors",
+        "every other difference" in item["options"]["A"]
+        and "larger average score increase" in item["options"]["C"]
+        and "randomly sampled" in item["options"]["D"],
+        "distractors do not express distinct pairing errors",
     )
     return checks.record(
         "structural",
         (
-            "random assignment supports a causal comparison among volunteers; "
-            "sampling limits generalization"
+            "pairing controls baseline score differences; random assignment within pairs"
         ),
         [
-            "separate assignment from sampling",
-            "distinguish average effect from individual outcomes",
+            "compare participants with similar initial scores",
+            "separate pairing from random sampling and win counts from mean changes",
         ],
     )
 
@@ -310,3 +313,14 @@ def test_q10_changed_key_is_rejected() -> None:
     item["key"] = "A"
     with pytest.raises(checks.CheckFailure):
         q10(item)
+
+
+def test_q11_changed_key_and_param_are_rejected() -> None:
+    item = checks.load("sat-2-m2-lower-q11")
+    item["key"] = "A"
+    with pytest.raises(checks.CheckFailure):
+        q11(item)
+    item = checks.load("sat-2-m2-lower-q11")
+    item["params"]["students"] = 50
+    with pytest.raises(checks.CheckFailure):
+        q11(item)
