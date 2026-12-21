@@ -1,0 +1,165 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-frq-b-q01
+slot:
+  number: 3
+  module: frq-b
+  scope: ab-common
+  theme: function-analysis
+  archetype: piecewise-defined-function
+  setting: none
+  representations: [analytic]
+  figure: none
+  practice_points: [3, 1, 5, 0]
+stem:
+- type: paragraph
+  text: 'This question has 9 points. For each part, use only the function and interval stated in that part. Give exact answers and show enough work to justify them.'
+params: {points: 9}
+bindings:
+- {in: stem, text: 'This question has <<points>> points.'}
+parts:
+- part: a
+  slot: {strand: u1-continuity, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+  tags: {unit: 1, skill_groups: [1.E-1.F, 3.B-3.D]}
+  stem:
+  - type: paragraph
+    text: 'Let f(x)=x^2+1 when x<2, and let f(x)=kx-1 when x>=2. Find the value of k that makes f continuous at x=2, and state the common value f(2).'
+  task: 'Let f(x)=x^2+1 when x<2, and let f(x)=kx-1 when x>=2. Find the value of k that makes f continuous at x=2, and state the common value f(2).'
+  skeleton: Match the one-sided limit from the polynomial branch to the value of the linear branch at the joining point.
+  params: {}
+  bindings: []
+  answer: {text: 'Continuity requires \(2k-1=5\), so \(k=3\) and \(f(2)=5\).', value: '5'}
+  solution:
+  - {type: paragraph, text: 'The left-hand limit is \(\lim_{x\to 2^-}(x^2+1)=5\). The value at 2 is \(2k-1\), so continuity requires \(2k-1=5\). Thus \(k=3\) and the common value is \(5\).'}
+  methods: [{name: match-limit-and-value, summary: Evaluate the left-hand limit and set it equal to the branch value at the joining point.}]
+  space: {pages: 1, fits: The one-sided limit equation and the two requested values fit in a few lines.}
+  rubric:
+  - id: a1
+    skill_group: 1.E-1.F
+    kind: procedure
+    earns: 'Sets \(2k-1=5\) or an equivalent equation matching the left-hand limit to \(f(2)\), and obtains \(k=3\).'
+    not_earned: Uses a branch that does not define the left-hand limit, equates the wrong expressions, or gives an incorrect value of k.
+    methods: [match-limit-and-value]
+    examples:
+      earning: {response: '\(2k-1=2^2+1=5\), so \(k=3\).', verdict: 'Earned: the correct branch value is matched to the left-hand limit.'}
+      not_earning: {response: '\(2k-1=2\), so \(k=3/2\).', verdict: 'Not earned: the left-hand limit is not 2.'}
+  - id: a2
+    skill_group: 3.B-3.D
+    kind: justification
+    earns: 'States \(f(2)=5\) and explains that the left-hand limit equals the value at 2 for \(k=3\), establishing continuity.'
+    not_earned: Gives only k, gives the wrong common value, or asserts continuity without matching the limit and function value.
+    methods: [match-limit-and-value]
+    examples:
+      earning: {response: 'At \(k=3\), \(\lim_{x\to2^-}f(x)=5=f(2)\), so \(f\) is continuous at 2 and \(f(2)=5\).', verdict: 'Earned: the matching limit and value establish continuity.'}
+      not_earning: {response: '\(k=3\), therefore f is continuous.', verdict: 'Not earned: the common function value and equality with the limit are not shown.'}
+- part: b
+  slot: {strand: u2-differentiability, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
+  tags: {unit: 2, skill_groups: [3.B-3.D, 3.E-3.G]}
+  stem:
+  - type: paragraph
+    text: 'Let g(x)=x^2 when x<=1, and let g(x)=2x-1 when x>1. Determine whether g is differentiable at x=1. Justify your conclusion using continuity and the one-sided derivatives.'
+  task: 'Let g(x)=x^2 when x<=1, and let g(x)=2x-1 when x>1. Determine whether g is differentiable at x=1. Justify your conclusion using continuity and the one-sided derivatives.'
+  skeleton: Check the shared value, then compare the slopes of the two branches at the join.
+  params: {}
+  bindings: []
+  answer: {text: 'The function is continuous at 1 and its one-sided derivatives are both 2; therefore \(g\) is differentiable at 1.'}
+  solution:
+  - {type: paragraph, text: 'Both branches give the value 1 at the join, so \(g\) is continuous at 1. The derivative from the left is \(2x|_{x=1}=2\), and the derivative from the right is \(2\). Since these agree, \(g\) is differentiable at 1.'}
+  methods: [{name: one-sided-derivative-test, summary: Establish continuity at the point and compare the derivatives approached from the two sides.}]
+  space: {pages: 1, fits: The branch values and two one-sided derivatives fit within a short justification.}
+  rubric:
+  - id: b1
+    skill_group: 3.B-3.D
+    kind: justification
+    earns: 'Establishes continuity at 1 by showing both the value and the two-sided limit are 1.'
+    not_earned: Checks only one side, or reports continuity without showing the branch values or limits agree.
+    methods: [one-sided-derivative-test]
+    examples:
+      earning: {response: '\(g(1)=1\) and both branch limits at 1 are 1, so g is continuous there.', verdict: 'Earned: the value and both branch limits agree.'}
+      not_earning: {response: 'The left branch gives \(g(1)=1\), so g is continuous.', verdict: 'Not earned: the right-hand limit is not checked.'}
+  - id: b2
+    skill_group: 3.B-3.D
+    kind: justification
+    earns: 'Finds the left derivative as 2 and the right derivative as 2 at 1, and concludes the derivatives agree.'
+    not_earned: Gives only one one-sided derivative, or gives unequal or incorrect derivative values.
+    methods: [one-sided-derivative-test]
+    examples:
+      earning: {response: 'From the left \(g''(1^-)=2(1)=2\); from the right \(g''(1^+)=2\), so they agree.', verdict: 'Earned: both one-sided derivatives are correctly found.'}
+      not_earning: {response: 'The left derivative is \(2\), hence g is differentiable.', verdict: 'Not earned: agreement with the right derivative is not established.'}
+  - id: b3
+    skill_group: 3.E-3.G
+    kind: justification
+    earns: 'Concludes that \(g\) is differentiable at 1 because it is continuous there and its one-sided derivatives agree.'
+    not_earned: Gives the wrong conclusion or bases differentiability only on continuity or only on a derivative calculation.
+    methods: [one-sided-derivative-test]
+    examples:
+      earning: {response: 'Because g is continuous and both one-sided derivatives equal 2, g is differentiable at 1.', verdict: 'Earned: both conditions for the conclusion are stated.'}
+      not_earning: {response: 'g is continuous at 1, so it is differentiable there.', verdict: 'Not earned: continuity alone does not establish differentiability.'}
+- part: c
+  slot: {strand: u8-average-value, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+  tags: {unit: 8, skill_groups: [2.C-2.E, 1.E-1.F]}
+  stem:
+  - {type: paragraph, text: 'For h(x)=3x^2-2x on [0,2], find the average value of h.'}
+  task: 'For h(x)=3x^2-2x on [0,2], find the average value of h.'
+  skeleton: Divide the definite integral of the function by the interval length and evaluate exactly.
+  params: {}
+  bindings: []
+  answer: {text: 'The average value is \(\frac{1}{2}\int_0^2(3x^2-2x)\,dx=2\).', value: '2'}
+  solution:
+  - {type: paragraph, text: 'The average value on an interval of length 2 is \(\frac{1}{2}\int_0^2(3x^2-2x)\,dx\). An antiderivative is \(x^3-x^2\), so the value is \(\frac{1}{2}[(8-4)-0]=2\).'}
+  methods: [{name: average-value-integral, summary: Evaluate the integral over the interval and divide by its length.}]
+  space: {pages: 1, fits: 'The average-value setup, antiderivative, and exact result fit on one page.'}
+  rubric:
+  - id: c1
+    skill_group: 2.C-2.E
+    kind: procedure
+    earns: 'Sets up the average value as \(\frac{1}{2}\int_0^2(3x^2-2x)\,dx\) or an equivalent correct setup.'
+    not_earned: Omits division by the interval length or uses incorrect bounds or integrand.
+    methods: [average-value-integral]
+    setup: The response must show the integral over [0,2] divided by 2.
+    examples:
+      earning: {response: '\(h_{avg}=\frac{1}{2}\int_0^2(3x^2-2x)\,dx\).', verdict: 'Earned: the integral is divided by the interval length.'}
+      not_earning: {response: '\(\int_0^2(3x^2-2x)\,dx\).', verdict: 'Not earned: this is the integral, not the average value setup.'}
+  - id: c2
+    skill_group: 1.E-1.F
+    kind: answer
+    earns: 'Evaluates the stated average-value expression to \(2\).'
+    not_earned: Gives an incorrect evaluation or an unevaluated setup alone.
+    methods: [average-value-integral]
+    examples:
+      earning: {response: '\(\frac{1}{2}[(x^3-x^2)]_0^2=2\).', verdict: 'Earned: the antiderivative evaluation gives the exact average.'}
+      not_earning: {response: '\(\frac{1}{2}[(x^3-x^2)]_0^2=4\).', verdict: 'Not earned: the required division by 2 is not applied correctly.'}
+- part: d
+  slot: {strand: u6-ftc-evaluate, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+  tags: {unit: 6, skill_groups: [1.E-1.F, 3.E-3.G]}
+  stem:
+  - {type: paragraph, text: 'Evaluate \(\int_{-1}^{2}(4x^3+2)\,dx\) exactly, and identify an antiderivative used.'}
+  task: 'Evaluate \\(\\int_{-1}^{2}(4x^3+2)\\,dx\\) exactly, and identify an antiderivative used.'
+  skeleton: Find an antiderivative and apply the Fundamental Theorem of Calculus at the stated bounds.
+  params: {}
+  bindings: []
+  answer: {text: 'Using \(F(x)=x^4+2x\), the integral is \(20-1=19\).', value: '19'}
+  solution:
+  - {type: paragraph, text: 'An antiderivative is \(F(x)=x^4+2x\). By the Fundamental Theorem of Calculus, \(\int_{-1}^{2}(4x^3+2)\,dx=F(2)-F(-1)=(16+4)-(1-2)=19\).'}
+  methods: [{name: ftc-antiderivative, summary: Find an antiderivative and subtract its value at the lower limit from its value at the upper limit.}]
+  space: {pages: 1, fits: The antiderivative and two endpoint substitutions fit in a few lines.}
+  rubric:
+  - id: d1
+    skill_group: 1.E-1.F
+    kind: procedure
+    earns: 'Identifies \(F(x)=x^4+2x+C\) or an equivalent antiderivative of the integrand.'
+    not_earned: Gives an antiderivative with an incorrect power or coefficient, or gives none.
+    methods: [ftc-antiderivative]
+    examples:
+      earning: {response: '\(F(x)=x^4+2x\).', verdict: 'Earned: differentiating F gives the integrand.'}
+      not_earning: {response: '\(F(x)=4x^4+2x\).', verdict: 'Not earned: the derivative of the proposed antiderivative has the wrong coefficient.'}
+  - id: d2
+    skill_group: 3.E-3.G
+    kind: justification
+    earns: 'Applies \(F(2)-F(-1)\) and obtains \(19\).'
+    not_earned: Reverses the bounds, omits an endpoint, or reports an incorrect definite integral.
+    methods: [ftc-antiderivative]
+    examples:
+      earning: {response: '\(F(2)-F(-1)=20-1=19\).', verdict: 'Earned: the endpoints are applied in the correct order.'}
+      not_earning: {response: '\(F(-1)-F(2)=-19\).', verdict: 'Not earned: the upper endpoint value must be first.'}
