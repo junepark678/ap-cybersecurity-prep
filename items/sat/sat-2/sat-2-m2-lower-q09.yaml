@@ -36,15 +36,15 @@ rationale:
   text: Choice B is correct. By the Pythagorean theorem, c² = 9² + 12² = 81 + 144 = 225, so the positive
     length is c = 15. The sides are also a 3-4-5 triple scaled by 3, which gives 15.
 - type: paragraph
-  text: Choice A is incorrect. Averages the two leg lengths rather than using the Pythagorean theorem.
+  text: Choice A is incorrect. Averages the legs, (9 + 12)/2 = 10.5, then rounds down to 10.
 - type: paragraph
   text: Choice C is incorrect. Adds the leg lengths, which is not the hypotenuse length.
 - type: paragraph
   text: Choice D is incorrect. Calculates the sum of the squared legs but does not take its square root.
 distractors:
 - option: A
-  error: averages-legs
-  note: Averages the two leg lengths rather than using the Pythagorean theorem.
+  error: averages-legs-rounds-down
+  note: Averages the two legs (10.5) and rounds down to the nearest whole-number option, 10.
 - option: C
   error: adds-legs
   note: Adds the leg lengths, which is not the hypotenuse length.
