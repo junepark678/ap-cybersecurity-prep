@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q21
+slot:
+  number: 21
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: each-singular
+  evidence_kind: present-progressive
+  direction: auxiliary
+passage:
+  kind: text
+  paragraphs:
+  - A small museum is preparing an exhibit about household sewing before electric machines became common.
+    The curator has gathered fabric samples, pattern envelopes, and a hand-cranked machine from local
+    donors. ______ photographed from several angles, and its condition is recorded on a separate card.
+    The display will explain how people repaired garments and altered clothing to make it last longer.
+    A worktable will let visitors examine reproduction patterns without touching the originals. The curator
+    plans to include a short audio clip of a tailor describing a difficult repair. Together, these materials
+    will show that sewing required both practical skill and careful planning.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Each object are being
+  B: All object is being
+  C: Each object is being
+  D: Each object have been
+key: C
+support:
+  quotes:
+  - The curator has gathered fabric samples, pattern envelopes, and a hand-cranked machine from local
+    donors.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice C is correct.  because the singular subject ‘Each object’ takes ‘is being.’
+- type: paragraph
+  text: Choice A is incorrect. ‘Each object’ is singular and requires ‘is being.’
+- type: paragraph
+  text: Choice B is incorrect. ‘All’ in this construction requires plural ‘objects’ and a plural verb.
+- type: paragraph
+  text: Choice D is incorrect. The singular subject requires ‘has been,’ not plural ‘have been.’
+distractors:
+- option: A
+  error: subject-verb-number
+  note: ‘Each object’ is singular and requires ‘is being.’
+- option: B
+  error: determiner-number
+  note: ‘All’ in this construction requires plural ‘objects’ and a plural verb.
+- option: D
+  error: subject-verb-agreement
+  note: The singular subject requires ‘has been,’ not plural ‘have been.’

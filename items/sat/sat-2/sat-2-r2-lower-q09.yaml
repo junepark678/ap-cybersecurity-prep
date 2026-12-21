@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q09
+slot:
+  number: 9
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: causal-inference
+  concept: program-evaluation
+  evidence_kind: observational-comparison
+  direction: qualify-causal-claim
+passage:
+  kind: text
+  paragraphs:
+  - 'In one district, a municipal program offered small grants to storefronts that restored their original
+    signs. The program''s records show that participating shops were more likely than nonparticipants
+    to remain open three years later. Yet the comparison does not establish that sign restoration caused
+    the difference: shops able to complete an application may already have had steadier finances or more
+    committed owners. The records do suggest a useful question for future research—whether a modest public
+    investment can help preserve businesses that otherwise face pressure to close.'
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the passage?
+options:
+  A: Restoring original signs may have helped participating shops stay open.
+  B: Nonparticipating shops had less committed owners than participating shops.
+  C: The grant program had no effect on any shop's chance of remaining open.
+  D: The survival gap could reflect the program, differences among shops, or both.
+key: D
+support:
+  quotes:
+  - The program's records show that participating shops were more likely than nonparticipants to remain
+    open three years later.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The passage reports greater survival among participants but identifies preexisting
+    advantages as a possible confound, so it does not establish causation.
+- type: paragraph
+  text: Choice A is incorrect. The records show an association, and the passage explicitly cautions that
+    it does not establish causation.
+- type: paragraph
+  text: Choice B is incorrect. The passage offers owner commitment as a possible difference, not a measured
+    finding.
+- type: paragraph
+  text: Choice C is incorrect. The comparison cannot prove the effect was zero; it leaves the program's
+    contribution unresolved.
+distractors:
+- option: A
+  error: causal-certainty
+  note: The records show an association, and the passage explicitly cautions that it does not establish
+    causation.
+- option: B
+  error: unsupported-comparison
+  note: The passage offers owner commitment as a possible difference, not a measured finding.
+- option: C
+  error: unsupported-null
+  note: The comparison cannot prove the effect was zero; it leaves the program's contribution unresolved.

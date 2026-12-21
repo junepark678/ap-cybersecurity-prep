@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q27
+slot:
+  number: 27
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: problem-feature-effect
+  evidence_kind: design-purpose
+  direction: visitor-label
+passage:
+  kind: notes
+  lead: 'A design museum gathered these notes for its label:'
+  notes:
+  - The station's high arched ceiling made ordinary wall clocks difficult to see from the platforms.
+  - The clock face was enlarged and mounted above the central concourse.
+  - A ring of small lamps illuminated the numerals after sunset.
+  - The clock's maker also designed brass desk clocks for private homes.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to meet the museum's goal?
+options:
+  A: The station had a high arched ceiling; the maker also designed brass desk clocks for private homes.
+  B: Designers mounted the clock above the concourse; its lamps illuminated the numerals after sunset
+    for waiting travelers.
+  C: The enlarged face remained visible from platforms after sunset, when daylight no longer reached the
+    concourse.
+  D: An enlarged clock above the concourse, lit after sunset, made the time visible from platforms beneath
+    the station's high ceiling.
+key: D
+support:
+  quotes:
+  - The station's high arched ceiling made ordinary wall clocks difficult to see from the platforms.
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice D is correct. The label states the visibility problem and links two design features to
+    the travelers' ability to read the time from the platforms. The maker's other products do not explain
+    this clock's response to the station's challenge.
+- type: paragraph
+  text: Choice A is incorrect. This pairs the setting with an unrelated fact but says nothing about how
+    the clock helped travelers.
+- type: paragraph
+  text: Choice B is incorrect. This lists two features without explaining the visibility challenge they
+    addressed.
+- type: paragraph
+  text: Choice C is incorrect. This states an outcome but omits both why visibility was a problem and
+    what design features produced it.
+distractors:
+- option: A
+  error: irrelevant-detail
+  note: This pairs the setting with an unrelated fact but says nothing about how the clock helped travelers.
+- option: B
+  error: features-without-purpose
+  note: This lists two features without explaining the visibility challenge they addressed.
+- option: C
+  error: incomplete-explanation
+  note: This states an outcome but omits both why visibility was a problem and what design features produced
+    it.

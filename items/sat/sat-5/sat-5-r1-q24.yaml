@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: revise-for-audience-need
+  concept: survey-feedback
+  evidence_kind: definitions-and-navigation
+  direction: targeted-revision
+passage:
+  kind: text
+  paragraphs:
+  - 'A regional pension office introduced a short guide to help residents understand annual benefit statements.
+    The guide defines terms such as contribution and adjustment, then shows where a reader can find the
+    date and amount of each payment. In a follow-up survey, many residents said the definitions helped,
+    but some still had trouble locating a particular payment among the statement''s several sections.
+    The office should revise its guide to ______.
+
+    The survey suggests that the office should revise the guide to'
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: show more clearly how to locate a specific payment within the statement.
+  B: remove all definitions because residents could not locate payments.
+  C: add more terms without changing how the statement is organized.
+  D: replace payment dates and amounts with a general description of benefits.
+key: A
+support:
+  quotes:
+  - The survey suggests that the office should revise the guide to
+rationale:
+- type: paragraph
+  text: Choice A is correct. Residents found definitions helpful but still struggled to locate payments.
+    A clearer navigation explanation addresses the remaining difficulty.
+- type: paragraph
+  text: Choice B is incorrect. The survey says many residents found definitions helpful, so removing them
+    would discard a successful part of the guide.
+- type: paragraph
+  text: Choice C is incorrect. More definitions do not address the reported difficulty locating a payment.
+- type: paragraph
+  text: Choice D is incorrect. Readers need to locate a particular payment; removing its date and amount
+    would make that task harder.
+distractors:
+- option: B
+  error: overgeneralizes-feedback
+  note: The survey says many residents found definitions helpful, so removing them would discard a successful
+    part of the guide.
+- option: C
+  error: misses-navigation-need
+  note: More definitions do not address the reported difficulty locating a payment.
+- option: D
+  error: removes-needed-detail
+  note: Readers need to locate a particular payment; removing its date and amount would make that task
+    harder.

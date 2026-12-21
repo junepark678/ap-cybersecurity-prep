@@ -1,0 +1,91 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q27
+slot:
+  number: 27
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: compare-total-and-composition-with-limit
+  evidence_kind: notes-1-7
+  direction: report-pattern-without-causal-claim
+passage:
+  kind: notes
+  lead: 'A student is writing about an invented field project on nocturnal moths and has taken these notes:'
+  notes:
+  - At the reserve, volunteers surveyed moths on 12 nights in early summer and 12 nights in late summer.
+  - They used the same lamp model and ran each survey for two hours after sunset.
+  - The late-summer surveys recorded 18% fewer moths overall.
+  - 'The mix of species also shifted: three species were more frequent late in summer, while two were
+    less frequent.'
+  - Rain fell during four early-summer surveys and one late-summer survey.
+  - The project did not test whether weather or seasonal timing caused the changes.
+stem:
+- type: paragraph
+  text: Which choice best synthesizes the notes to compare the survey results while avoiding a causal
+    claim?
+options:
+  A: Because rain fell during four early-summer surveys but only one late-summer survey, the wetter early
+    period caused the late-summer count to fall by 18% and explains why the species mix changed across
+    the two sets of nights, despite identical survey length and equipment.
+  B: Late summer had 18% fewer moths because all five tracked species became less frequent, despite identical
+    weather on each of the 24 survey nights and the same lamp and two-hour protocol throughout; the notes
+    give no species-by-species totals.
+  C: Using the same lamp model for two hours after sunset on 12 nights in each period, volunteers at the
+    reserve recorded 18% fewer moths overall in late summer, though three species were more frequent and
+    two less frequent; the surveys did not establish whether seasonal timing or weather caused these differences.
+  D: With 12 two-hour surveys in each period, volunteers found different moths late in summer, proving
+    that the lamp model altered the species mix even though it stayed the same in both periods and each
+    survey began after sunset, as the protocol specified.
+key: C
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 6
+rationale:
+- type: paragraph
+  text: Choice C is correct. The sentence reports the comparable sampling effort, the overall decline,
+    the contrasting species-level changes, and the limits on causal interpretation.
+- type: paragraph
+  text: Choice A is incorrect. The project did not test whether weather caused the differences, and the
+    unequal rain counts cannot establish that explanation.
+- type: paragraph
+  text: Choice B is incorrect. Three species became more frequent, and rain occurred during different
+    numbers of survey nights, so neither assertion is supported.
+- type: paragraph
+  text: Choice D is incorrect. The observations show a shift but do not prove the lamp caused it; the
+    same lamp model and schedule were used in both periods.
+distractors:
+- option: A
+  error: unsupported-causal-claim
+  note: The project did not test whether weather caused the differences, and the unequal rain counts cannot
+    establish that explanation.
+- option: B
+  error: distorts-species-and-weather
+  note: Three species became more frequent, and rain occurred during different numbers of survey nights,
+    so neither assertion is supported.
+- option: D
+  error: unsupported-method-causation
+  note: The observations show a shift but do not prove the lamp caused it; the same lamp model and schedule
+    were used in both periods.

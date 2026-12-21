@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q02
+slot:
+  number: 2
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: greenhouse-light-adaptation
+  evidence_kind: purpose-specific-evidence
+  direction: separate-growth-from-tolerance
+passage:
+  kind: text
+  paragraphs:
+  - 'In a greenhouse, botanists compared seedlings grown under a steady lamp with seedlings receiving
+    brief pulses of light. The pulsed group grew more slowly at first, but its leaves later developed
+    thicker surfaces that reduced water loss. Because the researchers tracked drought tolerance rather
+    than total growth, they described this adaptation as ______: it helped the seedlings conserve moisture,
+    even though it did not make them grow faster.'
+stem:
+- type: paragraph
+  text: Which choice best completes the text?
+options:
+  A: beneficial
+  B: irrelevant
+  C: temporary
+  D: harmful
+key: A
+support:
+  quotes:
+  - reduced water loss
+  - tracked drought tolerance rather than total growth
+rationale:
+- type: paragraph
+  text: Choice A is correct. Thicker leaves reduce water loss, serving the study’s focus on drought tolerance
+    despite slower initial growth.
+- type: paragraph
+  text: Choice B is incorrect. The leaf change affects the drought-tolerance measure.
+- type: paragraph
+  text: Choice C is incorrect. No evidence says the thicker surfaces later disappeared.
+- type: paragraph
+  text: Choice D is incorrect. The thicker surfaces reduce water loss, not increase it.
+distractors:
+- option: B
+  error: wrong-scope
+  note: The leaf change affects the drought-tolerance measure.
+- option: C
+  error: unsupported-duration
+  note: No evidence says the thicker surfaces later disappeared.
+- option: D
+  error: opposite-effect
+  note: The thicker surfaces reduce water loss, not increase it.

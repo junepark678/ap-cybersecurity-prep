@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q23
+slot:
+  number: 23
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-selection
+  concept: evidence-to-inference
+  evidence_kind: trial-observation
+  direction: draw-implication
+passage:
+  kind: text
+  paragraphs:
+  - A museum's new audio guide lets visitors choose a short route or a longer one with extra context.
+    Staff initially worried that the choices would confuse families, but a weekend trial found that most
+    groups selected a route quickly. Visitors on both routes spent about the same amount of time looking
+    at the exhibits.______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: In contrast, the trial suggests that offering route options need not disrupt a visit.
+  B: For instance, the trial suggests that offering route options need not disrupt a visit.
+  C: Previously, the trial suggests that offering route options need not disrupt a visit.
+  D: The trial therefore suggests that offering route options need not disrupt a visit.
+key: D
+support:
+  quotes:
+  - Visitors on both routes spent about the same amount of time looking at the exhibits.
+rationale:
+- type: paragraph
+  text: Choice D is correct. Therefore signals a conclusion drawn from the trial's findings about selection
+    and exhibit viewing.
+- type: paragraph
+  text: Choice A is incorrect. The findings support the conclusion; they do not oppose the idea that route
+    options are workable.
+- type: paragraph
+  text: Choice B is incorrect. The sentence states a broad inference from the trial rather than a specific
+    example.
+- type: paragraph
+  text: Choice C is incorrect. Previously conflicts with the present-tense conclusion and does not express
+    its evidentiary relationship.
+distractors:
+- option: A
+  error: contrast-transition
+  note: The findings support the conclusion; they do not oppose the idea that route options are workable.
+- option: B
+  error: example-transition
+  note: The sentence states a broad inference from the trial rather than a specific example.
+- option: C
+  error: time-transition
+  note: Previously conflicts with the present-tense conclusion and does not express its evidentiary relationship.
