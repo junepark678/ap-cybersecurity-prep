@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q22
+slot:
+  number: 22
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: contrast-seedling-and-adult-distribution
+  evidence_kind: clause-relationship
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - Marine biologists mapped eelgrass beds in two shallow coves. At one cove, loose sediment repeatedly
+    covered the seafloor after storms; at the other, the bottom remained firm. Divers also measured
+    light at several depths, since dense floating algae can shade young shoots. The team found that
+    seedlings were scarce where sediment accumulated ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', adult plants persisted on the firmer bottom'
+  B: ; adult plants persisted on the firmer bottom
+  C: ', whereas adult plants persisted on the firmer bottom'
+  D: ': adult plants persisted on the firmer bottom'
+key: C
+support:
+  quotes:
+  - seedlings were scarce where sediment accumulated
+  convention: comma-whereas-independent-clauses
+rationale:
+- type: paragraph
+  text: Choice C is correct. The comma plus “whereas” correctly joins the independent clauses and
+    signals the contrast between seedling scarcity and adult persistence.
+- type: paragraph
+  text: Choice A is incorrect. The two independent clauses cannot be joined by a comma alone.
+- type: paragraph
+  text: Choice B is incorrect. The printed comma before the blank would create an invalid comma-semicolon
+    sequence.
+- type: paragraph
+  text: Choice D is incorrect. The printed comma before the blank would create an invalid comma-colon
+    sequence.
+distractors:
+- option: A
+  error: comma-splice
+  note: The two independent clauses cannot be joined by a comma alone.
+- option: B
+  error: semicolon-after-comma
+  note: The printed comma before the blank would create an invalid comma-semicolon sequence.
+- option: D
+  error: colon-after-comma
+  note: The printed comma before the blank would create an invalid comma-colon sequence.

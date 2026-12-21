@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q25
+slot:
+  number: 25
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: device-mechanism
+  evidence_kind: named-and-explained
+  direction: combine-purpose
+passage:
+  kind: notes
+  lead: 'A museum educator is preparing a short display about an early method for recording sound. The
+    display should identify the device and explain how its recording surface worked:'
+  notes:
+  - The device was called a phonograph.
+  - It recorded sound as grooves on a rotating cylinder.
+  - A stylus moved in response to vibrations and traced the grooves.
+  - Some later models used flat discs instead of cylinders.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish the educator's
+    goal?
+options:
+  A: Some later phonographs used flat discs, a recording surface that differed from the cylinder used
+    by earlier models.
+  B: The stylus traced grooves in response to vibrations, a process that let the phonograph preserve sound.
+  C: The phonograph recorded sound when a stylus traced vibration-shaped grooves onto a rotating cylinder.
+  D: An early sound-recording device known as a phonograph used a stylus that reacted to vibrations.
+key: C
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice C is correct. This identifies the device and explains its recording mechanism using the
+    cylinder and stylus notes.
+- type: paragraph
+  text: Choice A is incorrect. This draws on a note about some later models but does not explain how the
+    early device recorded sound.
+- type: paragraph
+  text: Choice B is incorrect. This explains the stylus's movement but omits the rotating cylinder where
+    the grooves were recorded.
+- type: paragraph
+  text: Choice D is incorrect. This identifies the device and mentions the stylus, but does not explain
+    what recording surface it traced.
+distractors:
+- option: A
+  error: later-model-detail
+  note: This draws on a note about some later models but does not explain how the early device recorded
+    sound.
+- option: B
+  error: incomplete-mechanism
+  note: This explains the stylus's movement but omits the rotating cylinder where the grooves were recorded.
+- option: D
+  error: missing-surface
+  note: This identifies the device and mentions the stylus, but does not explain what recording surface
+    it traced.

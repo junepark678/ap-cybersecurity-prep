@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q26
+slot:
+  number: 26
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: paired-measurements-reveal-pattern
+  evidence_kind: notes-measurement-and-result
+  direction: explain-added-value
+passage:
+  kind: notes
+  lead: 'A student is preparing a museum label about a canal survey and wants to explain why the survey’s
+    measurements were more informative than a simple list of distances:'
+  notes:
+  - Surveyors recorded the width and depth of the canal at 12 points.
+  - 'At each point, they also noted the material lining the bank: clay, stone, or timber.'
+  - The measurements showed that deeper sections were often lined with stone.
+  - The team published a table comparing depth with lining material.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: The surveyors published a table that compares the canal’s depth with the material lining each bank.
+  B: At 12 points, surveyors recorded canal width and depth, along with several other measurements.
+  C: Together, depth and bank-material records revealed a pattern linking deeper sections with stone lining.
+  D: Clay, stone, and timber were all used to line sections of the canal bank.
+key: C
+support:
+  quotes:
+  - Surveyors recorded the width and depth of the canal at 12 points.
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice C is correct. Choice C explains how pairing depth with lining material revealed a pattern,
+    which answers why the measurements were informative. Choice A names the table but not the finding;
+    B gives only dimensions; D lists materials without connecting them to depth.
+- type: paragraph
+  text: Choice A is incorrect. This reports the pattern but omits that the paired measurements made the
+    comparison informative.
+- type: paragraph
+  text: Choice B is incorrect. This identifies the table but does not explain how the survey went beyond
+    listing distances.
+- type: paragraph
+  text: Choice D is incorrect. This lists the measured features without showing how recording them together
+    revealed a relationship.
+distractors:
+- option: A
+  error: result-without-comparison
+  note: This reports the pattern but omits that the paired measurements made the comparison informative.
+- option: B
+  error: artifact-only
+  note: This identifies the table but does not explain how the survey went beyond listing distances.
+- option: D
+  error: unconnected-measures
+  note: This lists the measured features without showing how recording them together revealed a relationship.

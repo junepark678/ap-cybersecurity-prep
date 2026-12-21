@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q15
+slot:
+  number: 15
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-limit-of-observation
+  concept: limits-of-aggregate-relief-registers
+  evidence_kind: aggregate-relief-registers
+  direction: temporary-displacement-uncertain
+passage:
+  kind: text
+  paragraphs:
+  - A historian examined monthly relief registers from two districts after a river rose in spring.
+    The eastern office counted more households during the weeks when officials issued flood warnings
+    for the western bank. The registers list totals by district, not names, and the clerk noted
+    that some families sought beds with relatives until water levels fell. Later entries returned
+    close to the earlier pattern. The documents show a temporary change in where relief was requested,
+    but cannot identify each household or establish how long anyone stayed.
+stem:
+- type: paragraph
+  text: Which inference is best supported by the passage?
+options:
+  A: Every household counted in the east had settled there permanently according to the monthly
+    register.
+  B: The registers show a temporary shift east but cannot establish how long families stayed.
+  C: The clerk recorded each household’s daily route between districts in the surviving district
+    records.
+  D: The warnings kept households from reaching the eastern district during the weeks of warnings.
+key: B
+support:
+  quotes:
+  - The registers list totals by district, not names
+rationale:
+- type: paragraph
+  text: Choice B is correct. The monthly district totals change during the warnings and later return
+    near the earlier pattern, but unnamed aggregate counts cannot track a household’s residence.
+- type: paragraph
+  text: Choice A is incorrect. Totals without names or individual follow-up cannot establish permanent
+    settlement.
+- type: paragraph
+  text: Choice C is incorrect. The registers contain monthly totals, not names or daily routes.
+- type: paragraph
+  text: Choice D is incorrect. The eastern office counted more households during the warning weeks.
+distractors:
+- option: A
+  error: claims-more-than-records
+  note: Totals without names or individual follow-up cannot establish permanent settlement.
+- option: C
+  error: invented-measurement
+  note: The registers contain monthly totals, not names or daily routes.
+- option: D
+  error: contradicts-counts
+  note: The eastern office counted more households during the warning weeks.

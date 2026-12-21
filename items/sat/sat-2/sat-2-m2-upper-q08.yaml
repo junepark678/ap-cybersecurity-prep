@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q08
+slot:
+  number: 8
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: distribute-and-combine-linear-terms
+  concept: equivalent-expressions
+  evidence_kind: symbolic-expression
+  direction: identify-equivalent-form
+stem:
+- type: paragraph
+  text: Which expression is equivalent to 3(4x − 2) + 5x?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Distributing gives 12x − 6 + 5x = 17x − 6. As a check, at x = 0 both the
+    original and 17x − 6 equal −6; at x = 1 both equal 11. Thus D is equivalent.
+- type: paragraph
+  text: Choice A is incorrect. Distributes the factor correctly but omits the separate 5x term.
+- type: paragraph
+  text: Choice B is incorrect. Combines the variable terms correctly but changes the negative constant
+    to positive.
+- type: paragraph
+  text: Choice C is incorrect. Adds 3 to 4 to get a coefficient of 7 instead of multiplying 3 by 4 before
+    adding 5.
+distractors:
+- option: A
+  error: drops-added-variable-term
+  note: Distributes the factor correctly but omits the separate 5x term.
+- option: B
+  error: reverses-constant-sign
+  note: Combines the variable terms correctly but changes the negative constant to positive.
+- option: C
+  error: adds-factor-to-coefficient
+  note: Adds 3 to 4 to get a coefficient of 7 instead of multiplying 3 by 4 before adding 5.
+skeleton: Distribute a factor over a binomial and combine like terms while preserving the constant term.
+params:
+  factor: 3
+  coefficient: 4
+  constant: 2
+  term_coefficient: 5
+task: Which expression is equivalent to
+bindings:
+- in: stem
+  text: Which expression is equivalent to <<factor>>(<<coefficient>>x − <<constant>>) + <<term_coefficient>>x?
+options:
+  A: 12x − 6
+  B: 17x + 6
+  C: 7x − 6
+  D: 17x − 6
+key: D

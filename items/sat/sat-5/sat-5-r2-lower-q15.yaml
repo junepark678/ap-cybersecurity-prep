@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q15
+slot:
+  number: 15
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: parallel-series
+  concept: controlled-variables
+  evidence_kind: procedure-details
+  direction: complete-list
+passage:
+  kind: text
+  paragraphs:
+  - A coastal lab tracks how salt affects seed germination. Researchers place equal numbers of bean seeds
+    in trays with fresh water, mild brine, or concentrated brine. After five days, they count the seeds
+    that have sprouted. The procedure keeps light, temperature, and tray size constant, allowing the team
+    to compare the effect of salt concentration.
+stem:
+- type: paragraph
+  text: Each tray receives the same number of seeds, the same light, and the same ______ of water.
+options:
+  A: has
+  B: extent
+  C: degree
+  D: volume
+key: D
+support:
+  quotes:
+  - A coastal lab tracks how salt affects seed ge
+  convention: controlled-conditions
+rationale:
+- type: paragraph
+  text: Choice D is correct. The parallel list names three controlled conditions; volume is the amount
+    of water and fits the comparison.
+- type: paragraph
+  text: Choice A is incorrect. Variety names kinds, not a controlled amount.
+- type: paragraph
+  text: Choice B is incorrect. Pressure is not the quantity of water dispensed.
+- type: paragraph
+  text: Choice C is incorrect. Clarity describes transparency, which the procedure does not measure.
+distractors:
+- option: A
+  error: category-confusion
+  note: Variety names kinds, not a controlled amount.
+- option: B
+  error: wrong-measure
+  note: Pressure is not the quantity of water dispensed.
+- option: C
+  error: irrelevant-property
+  note: Clarity describes transparency, which the procedure does not measure.
