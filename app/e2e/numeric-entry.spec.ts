@@ -174,7 +174,7 @@ test('the live region announces the length problem once as the entry passes the 
     (window as unknown as { liveLog: string[] }).liveLog = log;
     new MutationObserver(() => {
       const now = status.textContent ?? '';
-      if (log[log.length - 1] !== now) log.push(now);
+      log.push(now);
     }).observe(status, { childList: true, subtree: true, characterData: true });
   });
   await page.keyboard.type('123456789');

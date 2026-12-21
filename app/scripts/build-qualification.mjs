@@ -13,8 +13,10 @@ import { FIXTURE_PLANS, readCompiledPlan } from './plan-catalogue.mjs';
 const mode = process.argv[2] ?? '';
 const calculator = mode === '--calculator';
 const bcPilot = mode === '--bc-pilot';
-assert(process.argv.length === 2 || (process.argv.length === 3 && (calculator || bcPilot)),
-  'usage: node scripts/build-qualification.mjs [--calculator|--bc-pilot]');
+const satPilot = mode === '--sat-pilot';
+const pilot = bcPilot ? 'bc-1' : satPilot ? 'sat-1' : null;
+assert(process.argv.length === 2 || (process.argv.length === 3 && (calculator || pilot)),
+  'usage: node scripts/build-qualification.mjs [--calculator|--bc-pilot|--sat-pilot]');
 const extraFixturePlans = calculator ? ['fx-calc'] : [];
 const app = await realpath(new URL('..', import.meta.url));
 const repo = await realpath(join(app, '..'));
@@ -31,10 +33,14 @@ const root = await mkdtemp(join(temp, 'apcy-qualification-only-'));
 const dist = join(root, 'dist');
 const compiled = join(root, 'compiled');
 let pilotPlan;
-if (bcPilot) {
-  const authored = join(root, 'bc-1-authored');
-  pilotPlan = join(root, 'bc-1-compiled');
-  execFileSync(process.env.UV_BIN ?? 'uv', ['run', '--locked', '--offline', 'apcy', 'blueprint', 'bc', 'items', 'plan', 'bc-1', '-o', authored], {
+if (pilot) {
+  const form = pilot;
+  const authored = join(root, `${form}-authored`);
+  pilotPlan = join(root, `${form}-compiled`);
+  const blueprintArgs = ['run', '--locked', '--offline', 'apcy', 'blueprint', bcPilot ? 'bc' : 'sat', 'items', 'plan', form];
+  if (satPilot) blueprintArgs.push('--complete');
+  blueprintArgs.push('-o', authored);
+  execFileSync(process.env.UV_BIN ?? 'uv', blueprintArgs, {
     cwd: repo, stdio: 'inherit', env: { ...process.env, UV_PROJECT_ENVIRONMENT: join(root, 'venv') },
   });
   execFileSync(process.env.UV_BIN ?? 'uv', ['run', '--locked', '--offline', 'apcy', 'compile-plan', authored, '-o', pilotPlan], {
@@ -67,7 +73,7 @@ const legacy = {
   },
 };
 await buildApp({ release: false, loadExams: () => legacy, extraFixturePlans,
-  ...(bcPilot ? { includeFixturePlans: false, compiledPlanDirectories: [{ form: 'bc-1', directory: pilotPlan }] } : {}), output: dist });
+  ...(pilot ? { includeFixturePlans: false, compiledPlanDirectories: [{ form: pilot, directory: pilotPlan }] } : {}), output: dist });
 if (calculator) {
   await build({
     entryPoints: ['e2e/support/calculator-qualification-engine.ts'], bundle: true, minify: true, format: 'iife',
@@ -75,14 +81,14 @@ if (calculator) {
   });
 }
 const plans = [];
-for (const form of (bcPilot ? ['bc-1'] : [...FIXTURE_PLANS, ...extraFixturePlans])) {
+for (const form of (pilot ? [pilot] : [...FIXTURE_PLANS, ...extraFixturePlans])) {
   const entry = await readCompiledPlan(join(dist, 'exams', form), 'exams/' + form);
   plans.push({ id: entry.id, hash: entry.hash, manifestHash: entry.manifestHash });
 }
 await writeFile(join(dist, 'QUALIFICATION-ONLY.json'), JSON.stringify({
   purpose: 'qualification-only', release: false,
   revision: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim(),
-  ...(bcPilot ? { pilot: 'bc-1', sourcePlanHash: plans[0].hash } : {}),
+  ...(pilot ? { pilot, sourcePlanHash: plans[0].hash } : {}),
   legacy: pins, plans,
   legacyFixtures: Object.fromEntries(fixtures.packages.map(pack => [pack.exam, pack.exam_hash])),
 }, null, 2) + '\n');
