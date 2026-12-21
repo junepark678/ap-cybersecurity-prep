@@ -20,9 +20,9 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were
+    composed for this form from general mathematical knowledge; no published, practice
+    or public-domain item was consulted, quoted or adapted.
 fingerprint:
   task_shape: linear-regression-prediction
   concept: least-squares-line
@@ -30,33 +30,38 @@ fingerprint:
   direction: predict-output
 stem:
 - type: paragraph
-  text: A greenhouse worker records a seedling's height at the end of each week. The scatterplot shows
-    the measurements, in centimeters.
+  text: A technician tracks the depth of a reservoir, in meters, at the end of several
+    days. The scatterplot shows the measurements.
 - type: figure
 - type: paragraph
-  text: Using a linear model fitted to the data, what height does the model predict for week 5?
+  text: Using the least-squares line for the plotted data, what depth does the model
+    predict for day 5?
 rationale:
 - type: paragraph
-  text: Choice C is correct. The means are \(2.5\) for week and \(9\) centimeters for height. The slope
-    is \((4(104)-10(36))/(4(30)-10^2)=2.8\), so the intercept is \(9-2.8(2.5)=2\). At week 5, the model
-    predicts \(2.8(5)+2=16\) centimeters.
+  text: Choice C is correct. For the four points, n = 4, Σx = 10, Σy = 36, Σx² = 30,
+    and Σxy = 104. The least-squares slope is [4(104) − 10(36)]/[4(30) − 10²] = 2.8,
+    and the intercept is 36/4 − 2.8(10/4) = 2. The model predicts 2.8(5) + 2 = 16
+    meters on day 5.
 - type: paragraph
-  text: Choice A is incorrect. Substituting an input of \(25/7\) instead of week 5 gives \(2.8(25/7)+2=12\).
+  text: Choice A is incorrect. Evaluating the fitted line at day 4 instead of day
+    5 gives 2.8(4) + 2 = 13.2 meters.
 - type: paragraph
-  text: Choice B is incorrect. Using only the slope term gives \(2.8(5)=14\), omitting the intercept.
+  text: Choice B is incorrect. Using only the slope term gives \(2.8(5)=14\), omitting
+    the intercept.
 - type: paragraph
   text: Choice D is incorrect. Using a slope of 3.2 instead of 2.8 gives 3.2(5)+2=18.
 distractors:
 - option: A
-  error: uses-wrong-input-in-evaluation
-  note: Substituting an input of \(25/7\) instead of week 5 gives \(2.8(25/7)+2=12\).
+  error: uses-week-four-input
+  note: 'Evaluates the fitted line at day 4: 2.8(4) + 2 = 13.2.'
 - option: B
   error: omits-intercept
-  note: Using only the slope term gives \(2.8(5)=14\), omitting the intercept.
+  note: 'Uses only the slope term: 2.8(5) = 14, omitting the intercept.'
 - option: D
   error: overstates-slope
-  note: Using a slope of 3.2 instead of 2.8 gives 3.2(5)+2=18.
-skeleton: Fit a least-squares line to paired measurements and evaluate it at a later input.
+  note: 'Uses an incorrectly computed slope of 3.2: 3.2(5) + 2 = 18.'
+skeleton: Fit a least-squares line to paired measurements and evaluate it at a later
+  input.
 params:
   week: 5
   x1: 1
@@ -67,19 +72,20 @@ params:
   y2: 8
   y3: 9
   y4: 14
-task: what height does the model predict for week 5?
+task: what depth does the model predict for day 5?
 bindings:
 - in: stem
-  text: Using a linear model fitted to the data, what height does the model predict for week <<week>>?
+  text: Using the least-squares line for the plotted data, what depth does the model
+    predict for day <<week>>?
 - in: figure
   at: title
-  text: Seedling height by week
+  text: Reservoir depth by day
 - in: figure
   at: x_label
-  text: Week
+  text: Day
 - in: figure
   at: y_label
-  text: Height (cm)
+  text: Depth (m)
 - in: figure
   at: points.x
   text: <<x1>>, <<x2>>, <<x3>>, <<x4>>
@@ -87,10 +93,10 @@ bindings:
   at: points.y
   text: <<y1>>, <<y2>>, <<y3>>, <<y4>>
 options:
-  A: '12'
-  B: '14'
-  C: '16'
-  D: '18'
+  A: '13.2'
+  B: '14.0'
+  C: '16.0'
+  D: '18.0'
 key: C
 calculator_path:
 - op: evaluate
@@ -105,6 +111,6 @@ calculator_path:
 figure:
   spec: figures/sat-2-m2-lower-q04.fig.yaml
   svg: figures/sat-2-m2-lower-q04.svg
-  alt: 'Scatterplot: Seedling height by week. The horizontal axis shows Week from 0 to 5; the vertical
-    axis shows Height (cm) from 0 to 20; 4 points are plotted.'
+  alt: 'Scatterplot: Reservoir depth by day. The horizontal axis shows Day from 0
+    to 5; the vertical axis shows Depth (m) from 0 to 20; 4 points are plotted.'
   long_description: The points are (1, 5), (2, 8), (3, 9) and (4, 14).
