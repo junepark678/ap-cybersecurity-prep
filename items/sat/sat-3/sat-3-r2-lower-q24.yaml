@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q24
+slot:
+  number: 24
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: decision-despite-budget-obstacle
+  evidence_kind: space-cost-and-transport-risk
+  direction: concede-cost
+passage:
+  kind: text
+  paragraphs:
+  - A city council reviewed a proposal to convert an unused rail depot into a public workshop. The
+    building’s narrow loading doors would make it difficult to move large equipment inside, and
+    widening them would exceed the current renovation budget. The plan would still provide affordable
+    work space for neighborhood craftspeople, a use that no nearby facility currently offers. ______,
+    council members voted to fund the workshop and postpone equipment upgrades.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example
+  B: Even so
+  C: As a result
+  D: At the same time
+key: B
+support:
+  quotes:
+  - widening them would exceed the current renovation budget.
+  - The plan would still provide affordable work space for neighborhood craftspeople
+  - council members voted to fund the workshop
+rationale:
+- type: paragraph
+  text: Choice B is correct. This marks the decision to proceed despite the access and budget obstacles
+    stated earlier.
+- type: paragraph
+  text: Choice A is incorrect. This would present an example of the door problem, but the final
+    sentence gives the council’s decision.
+- type: paragraph
+  text: Choice C is incorrect. This presents the vote as caused by the obstacles, though the stated
+    reason for proceeding is the workshop’s otherwise unavailable community use.
+- type: paragraph
+  text: Choice D is incorrect. This signals concurrent events, while the vote responds to the trade-off
+    described in the passage.
+distractors:
+- option: A
+  error: unsupported-result
+  note: This would present an example of the door problem, but the final sentence gives the council’s
+    decision.
+- option: C
+  error: wrong-example
+  note: This presents the vote as caused by the obstacles, though the stated reason for proceeding
+    is the workshop’s otherwise unavailable community use.
+- option: D
+  error: false-simultaneity
+  note: This signals concurrent events, while the vote responds to the trade-off described in the
+    passage.

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q15
+slot:
+  number: 15
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-qualified-presentation-effect
+  concept: prominence-without-response-measurement
+  evidence_kind: cover-emphasis-and-uninformative-ridership-measures
+  direction: infer-prominence-not-behavior
+passage:
+  kind: text
+  paragraphs:
+  - A transit authority's two rider guides list the same bus routes, but the newer guide places
+    the late-night schedule on its cover and adds a note that the service may help hospital staff
+    leaving overnight shifts. The authority's monthly reports show no clear change in late-night
+    boardings, and a separate survey did not ask riders why they chose a route.
+stem:
+- type: paragraph
+  text: Which inference is best supported by the passage?
+options:
+  A: The redesign may have increased the prominence of late-night service without showing whether
+    use changed.
+  B: The newer guide likely caused more hospital staff to use late-night buses.
+  C: The authority probably added late-night trips when it revised the guide.
+  D: The authority may have highlighted late-night service because hospital staff had recently stopped
+    using it.
+key: A
+support:
+  quotes:
+  - places the late-night schedule on its cover
+  - adds a note that the service may help hospital staff leaving overnight shifts
+  - show no clear change in late-night boardings
+  - did not ask riders why they chose a route
+rationale:
+- type: paragraph
+  text: Choice A is correct. Cover placement and a note for a named audience support greater prominence;
+    the reports and survey do not establish a change in ridership or riders’ reasons.
+- type: paragraph
+  text: Choice B is incorrect. The reports show no clear boarding change, and the survey did not
+    identify riders’ reasons.
+- type: paragraph
+  text: Choice C is incorrect. Both guides list the same routes, and no service change is reported.
+- type: paragraph
+  text: Choice D is incorrect. The passage gives no earlier staff-use trend or explanation for the
+    redesign.
+distractors:
+- option: B
+  error: causal-inference
+  note: The reports show no clear boarding change, and the survey did not identify riders’ reasons.
+- option: C
+  error: confuses-information-with-service
+  note: Both guides list the same routes, and no service change is reported.
+- option: D
+  error: unsupported-motive-and-trend
+  note: The passage gives no earlier staff-use trend or explanation for the redesign.

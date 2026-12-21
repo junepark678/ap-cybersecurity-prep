@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q06
+slot:
+  number: 6
+  module: m2-upper
+  domain: M-A
+  skill: M-A-03
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-constraint-ticket-count
+  concept: linear-equations-two-variables
+  evidence_kind: contextual-count-and-revenue
+  direction: solve-category-count
+stem:
+- type: paragraph
+  text: A school concert sold adult and student tickets, for 42 tickets altogether. Adult tickets cost
+    5 dollars each and student tickets cost 3 dollars each. Ticket sales totaled 166 dollars. How many
+    adult tickets were sold?
+rationale:
+- type: paragraph
+  text: Let a be the adult-ticket count and s the student-ticket count. The equations are a + s = 42 and
+    5a + 3s = 166. Subtract 3(a + s = 42), or 3a + 3s = 126, from the revenue equation to get 2a = 40,
+    so a = 20. As a second method, pricing all 42 tickets at 3 dollars gives 126 dollars; the remaining
+    40 dollars comes from the 2-dollar adult premium, so there are 20 adult tickets. Then s = 22 and 5(20)
+    + 3(22) = 166, confirming both totals. Enter 20.
+distractors:
+- value: '18'
+  error: subtracts-premium-from-count
+  note: Uses the 2-dollar price difference as an amount to subtract from the 20-ticket result, despite
+    the 40-dollar excess representing twenty such premiums.
+- value: '22'
+  error: reports-student-count
+  note: Solves the system but reports the student-ticket count, 42 − 20, instead of the adult-ticket count.
+- value: '40'
+  error: reports-revenue-excess
+  note: Finds the 40-dollar revenue above the all-student baseline but does not divide by the 2-dollar
+    premium per adult ticket.
+skeleton: Use a total-count equation and a total-revenue equation to determine one category count.
+params:
+  total: 42
+  adult_price: 5
+  student_price: 3
+  revenue: 166
+task: How many adult tickets were sold?
+bindings:
+- in: stem
+  text: A school concert sold adult and student tickets, for <<total>> tickets altogether. Adult tickets
+    cost <<adult_price>> dollars each and student tickets cost <<student_price>> dollars each. Ticket
+    sales totaled <<revenue>> dollars. How many adult tickets were sold?
+key:
+- '20'

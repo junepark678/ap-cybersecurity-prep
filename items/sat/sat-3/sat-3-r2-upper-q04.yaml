@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q04
+slot:
+  number: 4
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: economy-of-portrait-detail
+  evidence_kind: visual-detail-and-contrast
+  direction: name-aesthetic-quality-from-described-technique
+passage:
+  kind: text
+  paragraphs:
+  - An art historian compares two portraits made by the same workshop for different civic halls.
+    In the older portrait, the painter used a bright patterned backdrop that competes with the sitter’s
+    face; in the later one, the backdrop is nearly bare, and small changes in light define the sitter’s
+    features. The later work contains fewer decorative details, but its careful contrasts draw attention
+    to expression and posture. The artist’s approach is best described as ______.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: ornate
+  B: spare
+  C: uniform
+  D: improvised
+key: B
+support:
+  quotes:
+  - the backdrop is nearly bare
+  - contains fewer decorative details
+  - small changes in light define the sitter’s features
+rationale:
+- type: paragraph
+  text: Choice B is correct. The nearly bare backdrop and reduced ornament leave a few carefully
+    chosen contrasts to carry the portrait’s effect.
+- type: paragraph
+  text: Choice A is incorrect. The later portrait deliberately omits the abundant decoration associated
+    with an ornate style.
+- type: paragraph
+  text: Choice C is incorrect. Changes in light distinguish the sitter’s features rather than making
+    the image visually even.
+- type: paragraph
+  text: Choice D is incorrect. The passage describes deliberate choices in backdrop and lighting,
+    not an unplanned method.
+distractors:
+- option: A
+  error: opposite-style
+  note: The later portrait deliberately omits the abundant decoration associated with an ornate
+    style.
+- option: C
+  error: ignores-contrast
+  note: Changes in light distinguish the sitter’s features rather than making the image visually
+    even.
+- option: D
+  error: unsupported-process
+  note: The passage describes deliberate choices in backdrop and lighting, not an unplanned method.

@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q27
+slot:
+  number: 27
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes
+  concept: marker-repair-observed-outcomes
+  evidence_kind: observed-repair-outcomes
+  direction: summarizes-repair-outcomes
+passage:
+  kind: notes
+  lead: 'A county museum is preparing a concise caption about a repaired stone marker beside an
+    old mountain pass:'
+  notes:
+  - A survey found that the marker had tilted toward a drainage channel.
+  - Workers reset the marker on a gravel bed and cleared the channel.
+  - The marker now stands upright, and water flows through the cleared channel after storms.
+  - The museum has a dated photograph from before the repair but no records identifying the original
+    builders.
+stem:
+- type: paragraph
+  text: Which choice best uses the notes to meet the museum’s goal?
+options:
+  A: The original builders placed the marker beside the channel to keep it upright during storms.
+  B: The gravel bed redirected stormwater, and workers closed the channel to protect the marker.
+  C: Workers reset the marker, which now stands upright, and cleared its channel, where water flows
+    after storms.
+  D: The dated photograph proves that the marker tilted before the county built the drainage channel.
+key: C
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+  quotes:
+  - Workers reset the marker on a gravel bed and cleared the channel.
+  - The marker now stands upright, and water flows through the cleared channel after storms.
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. The notes confirm both outcomes: the marker stands upright and the
+    cleared channel carries water after storms.'
+- type: paragraph
+  text: Choice A is incorrect. The notes identify neither the builders nor their reason for placing
+    the marker.
+- type: paragraph
+  text: Choice B is incorrect. The notes say workers cleared the channel and that water flows through
+    it after storms.
+- type: paragraph
+  text: Choice D is incorrect. The photograph predates the repair, but the notes do not date construction
+    of the channel.
+distractors:
+- option: A
+  error: invented-builder-intent
+  note: The notes identify neither the builders nor their reason for placing the marker.
+- option: B
+  error: reverses-repair-actions
+  note: The notes say workers cleared the channel and that water flows through it after storms.
+- option: D
+  error: unsupported-chronology
+  note: The photograph predates the repair, but the notes do not date construction of the channel.

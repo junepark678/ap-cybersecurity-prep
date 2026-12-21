@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q22
+slot:
+  number: 22
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: pier-maintenance-record-inference
+  evidence_kind: partial-record-match
+  direction: draws-qualified-conclusion
+passage:
+  kind: text
+  paragraphs:
+  - A coastal museum is cataloging a brass tide gauge found during pier repairs. The gauge’s scale
+    is worn, but layers of corrosion match periods listed in the pier’s dated maintenance logs.
+    The logs also record when the gauge housing was repainted, though they do not name the workers
+    who handled it. The museum can connect the object to the pier’s documented upkeep while leaving
+    its installation history open. ______ the label will say that the gauge was maintained at the
+    pier, without claiming to know who first installed it.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: By contrast,
+  B: Thus,
+  C: Conversely,
+  D: Meanwhile,
+key: B
+support:
+  convention: transition-logic
+  quotes:
+  - layers of corrosion match periods listed in the pier’s dated maintenance logs.
+  - they do not name the workers who handled it.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The maintenance records support the label’s limited conclusion, and
+    the next clause states that conclusion.
+- type: paragraph
+  text: Choice A is incorrect. The label states a conclusion supported by the maintenance logs;
+    it does not oppose an earlier claim.
+- type: paragraph
+  text: Choice C is incorrect. The label follows from the records rather than reversing or opposing
+    them.
+- type: paragraph
+  text: Choice D is incorrect. The sentence draws an evidence-based conclusion; it does not introduce
+    an event happening at the same time.
+distractors:
+- option: A
+  error: example-mismatch
+  note: The label states a conclusion supported by the maintenance logs; it does not oppose an earlier
+    claim.
+- option: C
+  error: contrast-mismatch
+  note: The label follows from the records rather than reversing or opposing them.
+- option: D
+  error: time-mismatch
+  note: The sentence draws an evidence-based conclusion; it does not introduce an event happening
+    at the same time.
