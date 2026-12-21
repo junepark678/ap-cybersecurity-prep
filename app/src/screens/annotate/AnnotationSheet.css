@@ -94,6 +94,10 @@
   .ExamFrame--sheet .ExamFrame__content { margin-bottom: calc(var(--sheet-height) - var(--footer-height)); }
   /* The single column's line reader mask (#88, DEC-53) ends with the content band, so it never reaches the sheet. */
   .ExamFrame--sheet .ExamFrame__contentOverlay { bottom: calc(var(--sheet-height) - var(--footer-height)); }
+  /* #481: the panels beside the question (the reference sheet, the calculator docked or floating) end with the band as
+     well, so the sheet never lies over one of their controls and F6 never lands on a control it hides. A floating box
+     keeps its place and is only drawn inside the shorter band (Workspace.css), as it is in a smaller window. */
+  .ExamFrame--sheet :is(.ExamFrame__toolLayer, .ExamFrame__referenceLayer) { bottom: calc(var(--sheet-height) - var(--footer-height)); }
   .ExamFrame--sheet :is(.ExamFrame__content, .SplitPanes__scroll) { scroll-padding-block: var(--focus-width); }
 
   /*
