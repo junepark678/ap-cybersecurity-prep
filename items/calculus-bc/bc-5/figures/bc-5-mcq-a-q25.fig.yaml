@@ -2,8 +2,8 @@ schema_version: 1
 id: bc-5-mcq-a-q25
 kind: parametric-path
 title: Parametric particle path
-window: {x: [-1, 5], y: [-9, 9]}
-grid: {step: 2}
+window: {x: [0.4, 1.5], y: [-2.1, -0.2]}
+grid: {step: 0.2}
 scale: 32
 parametric:
   x: t^2+0.1*t

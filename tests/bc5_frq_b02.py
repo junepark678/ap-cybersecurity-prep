@@ -47,13 +47,12 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     plan = next(slot for slot in load_yaml(BLUEPRINT)["frq"] if slot["id"] == ID)
     problems = bc_frq.check_frq(item, plan, BASE)
     need(not problems, "; ".join(f"{p.where}: {p.measured}" for p in problems))
-    values_hint = bc_frq.question_params(item)
     shared = SHARED
     parts = {
         "a": (TASKS["a"], []),
         "b": (TASKS["b"], []),
         "c": (
-            bc_items.render_binding(TASKS["c"], {"target_amount": values_hint["observed_amount"]})
+            bc_items.render_binding(TASKS["c"], {"target_amount": Fraction(1536, 25)})
             + " Give an exact answer and explain why it cannot reach this amount at any other "
             "nonnegative time.",
             [("stem", "", TASKS["c"])],
@@ -65,7 +64,9 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         values[k] for k in ("initial_amount", "observed_time", "observed_amount")
     )
     need(initial > observed > 0 and elapsed > 0, "observations must describe positive decay")
-    need(values.get("target_amount") == observed, "c: target must be the observed amount")
+    target = values.get("target_amount")
+    need(target == Fraction(1536, 25), "c: target must be 61.44 mg")
+    need(target != observed, "c: target must not repeat the observed amount")
     ratio = observed / initial
     need(ratio == Fraction(4, 5), "the stable observed decay ratio changed")
     initial_s, elapsed_s, observed_s = map(str, (initial, elapsed, observed))
@@ -119,24 +120,26 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     need(
         c["answer"]
         == {
-            "text": rf"The amount reaches \({observed_s}\) milligrams at \(t={elapsed_s}\) hours.",
-            "value": elapsed_s,
+            "text": r"The amount reaches \(61.44\) milligrams at \(t=9\) hours.",
+            "value": "9",
         },
         "c: target time key changed",
     )
     ctext = " ".join(x["text"] for x in c["solution"])
     need(
-        rf"{observed_s}={initial_s}e^{{-t\ln(5/4)/{elapsed_s}}}" in ctext
-        and "strictly decreasing" in ctext,
+        rf"61.44={initial_s}e^{{-t\ln(5/4)/{elapsed_s}}}" in ctext
+        and "strictly decreasing" in ctext
+        and "t=9" in ctext,
         "c: solve and uniqueness justification changed",
     )
     c1, c2 = c["rubric"][:2]
     need(
-        "citing the given observation" in c1["earns"]
+        "successive decay ratios" in c1["earns"]
+        and "citing the given observation" not in c1["earns"]
         and c2["depends"] == {"rule": "follows", "point": "c1"}
         and "solving that equation correctly and consistently" in c2["earns"]
-        and "t=-3" in c2["examples"]["earning"]["response"],
-        "c: observation citation and correct algebra follow-through must earn credit",
+        and "t=9" in c2["examples"]["earning"]["response"],
+        "c: independent target, ratio method, and algebra follow-through must earn credit",
     )
     need(
         d["answer"]["text"] == "The units of \\(k\\) are inverse hours, or hours\\(^{-1}\\).",
@@ -161,7 +164,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         ),
         f"{ID}/b": record("structural", "-kA(t)", ["chain-rule", "differentiate-model"], "0"),
         f"{ID}/c": record(
-            "exact", elapsed_s, ["solve-log-equation", "invert-observation-ratio"], "0"
+            "exact", "9", ["solve-log-equation", "invert-observation-ratio"], "0"
         ),
         f"{ID}/d": record("none"),
     }
@@ -176,7 +179,8 @@ def test_current_item_recomputes() -> None:
 
 
 @pytest.mark.parametrize(
-    ("path", "value"), [("initial_amount", 121), ("observed_time", 4), ("observed_amount", 95)]
+    ("path", "value"),
+    [("initial_amount", 121), ("observed_time", 4), ("observed_amount", 95), ("target_amount", 96)],
 )
 def test_changed_parameters_are_rejected(path: str, value: int) -> None:
     item = load(ID)
