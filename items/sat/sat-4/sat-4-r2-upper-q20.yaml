@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: participial-modifier
+  evidence_kind: modifier-attachment
+  direction: format-function
+passage:
+  kind: text
+  paragraphs:
+  - A small press is preparing a set of folktales for young readers. The editor wants each story to keep
+    its regional vocabulary, but she plans to add short glosses for terms that a child may not know. The
+    design team is testing whether the glosses can fit beside the text without breaking the rhythm of
+    reading.______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The proposed format uses a narrow side column, keeping each gloss near its first use.
+  B: The proposed format uses a narrow side column, it keeps each gloss near its first use.
+  C: The proposed format uses a narrow side column; keeping each gloss near its first use.
+  D: The proposed format uses a narrow side column, which keeping each gloss near its first use.
+key: A
+support:
+  quotes:
+  - A small press is preparing a set of folktales for young readers
+  convention: participial-phrase-modifier
+rationale:
+- type: paragraph
+  text: Choice A is correct. The participial phrase correctly modifies the format and follows the independent
+    clause it describes.
+- type: paragraph
+  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. A semicolon must be followed by an independent clause, but keeping begins
+    a participial phrase.
+- type: paragraph
+  text: Choice D is incorrect. Which cannot be followed by the participle keeping in this construction.
+distractors:
+- option: B
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
+- option: C
+  error: fragment-after-semicolon
+  note: A semicolon must be followed by an independent clause, but keeping begins a participial phrase.
+- option: D
+  error: invalid-relative-clause
+  note: Which cannot be followed by the participle keeping in this construction.

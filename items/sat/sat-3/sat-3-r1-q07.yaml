@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: organization-of-text
+  concept: confound-and-follow-up
+  evidence_kind: experimental-control
+  direction: observation-to-test
+passage:
+  kind: text
+  paragraphs:
+  - A botanist finds that seedlings exposed to brief pulses of blue light open their leaves earlier than
+    seedlings kept in dim light. A second group receives the same total light over a longer period and
+    opens at about the same time as the dim-light group. The botanist's report first lays out these results,
+    then warns that the lamps also warmed the first group slightly. Rather than proposing a mechanism,
+    the report closes by identifying a follow-up trial that would hold temperature constant. This progression
+    mainly
+stem:
+- type: paragraph
+  text: Which choice best describes the organization of the text?
+options:
+  A: introduces a theory, supplies confirming evidence, then rejects the theory
+  B: compares two established mechanisms, then explains why neither applies
+  C: describes a failed trial, repeats it under identical conditions, then reports the same failure
+  D: reports a pattern, notes a possible confound, and proposes a controlled follow-up
+key: D
+support:
+  quotes:
+  - the lamps also warmed the first group slightly
+  - hold temperature constant
+rationale:
+- type: paragraph
+  text: Choice D is correct. The temperature caveat qualifies the observed pattern, and the proposed controlled
+    trial addresses that caveat.
+- type: paragraph
+  text: Choice A is incorrect. The report starts with observations, gives no theory to confirm or reject,
+    and ends with a proposed test.
+- type: paragraph
+  text: Choice B is incorrect. The text compares light conditions and notes warming, but does not describe
+    established mechanisms.
+- type: paragraph
+  text: Choice C is incorrect. The second group received light over a different duration, and the report
+    proposes a future temperature-controlled trial.
+distractors:
+- option: A
+  error: wrong-sequence
+  note: The report starts with observations, gives no theory to confirm or reject, and ends with a proposed
+    test.
+- option: B
+  error: invented-debate
+  note: The text compares light conditions and notes warming, but does not describe established mechanisms.
+- option: C
+  error: misstates-results
+  note: The second group received light over a different duration, and the report proposes a future temperature-controlled
+    trial.

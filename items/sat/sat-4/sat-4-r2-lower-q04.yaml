@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-precision
+  concept: stress-tolerance-limits
+  evidence_kind: contrast-between-survival-and-reproduction
+  direction: resilience-not-immunity
+passage:
+  kind: text
+  paragraphs:
+  - 'In a study of shoreline plants, ecologist Mira Sen marked patches where salt-tolerant grass grew
+    beside a tidal marsh. After a dry summer, the grass remained green, but the number of flowering stems
+    fell sharply. Sen therefore cautioned against calling the species ______: its ability to survive salt
+    exposure did not mean it could maintain reproduction under every stressful condition. A later wet
+    season brought the flowering count close to its earlier level.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: dormant
+  B: abundant
+  C: seasonal
+  D: invulnerable
+key: D
+support:
+  quotes:
+  - did not mean it could maintain reproduction under every stressful condition
+rationale:
+- type: paragraph
+  text: Choice D is correct. The grass survived salt exposure but produced far fewer flowering stems during
+    drought. Sen warns that one form of tolerance does not make the species safe from every stress; invulnerable
+    means unable to be harmed.
+- type: paragraph
+  text: Choice A is incorrect. The passage says the grass remained green, and the lower flowering count
+    is not described as dormancy.
+- type: paragraph
+  text: Choice B is incorrect. The blank characterizes how vulnerable the species is to stress, not how
+    much grass is present.
+- type: paragraph
+  text: Choice C is incorrect. The later recovery suggests a seasonal pattern, but Sen specifically cautions
+    against claiming the plant cannot be harmed.
+distractors:
+- option: A
+  error: wrong-plant-state
+  note: The passage says the grass remained green, and the lower flowering count is not described as dormancy.
+- option: B
+  error: abundance-not-resilience
+  note: The blank characterizes how vulnerable the species is to stress, not how much grass is present.
+- option: C
+  error: seasonality-not-immunity
+  note: The later recovery suggests a seasonal pattern, but Sen specifically cautions against claiming
+    the plant cannot be harmed.

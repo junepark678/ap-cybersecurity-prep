@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q10
+slot:
+  number: 10
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: main-idea
+  concept: field-study-controls
+  evidence_kind: research-design
+  direction: confounding-to-follow-up
+passage:
+  kind: text
+  paragraphs:
+  - A team studying an abandoned rail corridor compared two stretches where native grasses had returned.
+    One stretch had been left unmowed for six years; the other was cut twice each summer. The unmowed
+    stretch hosted more kinds of grasshoppers, but the researchers cautioned that it also had more shrubs
+    and deeper shade. They proposed a follow-up survey in open plots with similar soil and vegetation,
+    reasoning that the first comparison could not isolate mowing as the cause of the difference.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: The researchers conclude that mowing directly reduces grasshopper diversity.
+  B: The unmowed stretch has more grasshopper species because it has deeper shade.
+  C: The researchers plan a better-controlled test of mowing’s effect.
+  D: The team plans to compare grasshopper numbers before and after mowing one stretch.
+key: C
+support:
+  quotes:
+  - could not isolate mowing as the cause
+rationale:
+- type: paragraph
+  text: Choice C is correct. The researchers note that the first sites differed in more than mowing and
+    propose matching other conditions in a follow-up.
+- type: paragraph
+  text: Choice A is incorrect. The passage says shrubs and shade differed too, so the initial comparison
+    cannot establish mowing as the cause.
+- type: paragraph
+  text: Choice B is incorrect. Shade is mentioned as a possible confounding difference, not as an established
+    explanation.
+- type: paragraph
+  text: Choice D is incorrect. The proposed follow-up uses open plots with similar soil and vegetation;
+    no before-and-after plan is described.
+distractors:
+- option: A
+  error: mistakes-association-for-cause
+  note: The passage says shrubs and shade differed too, so the initial comparison cannot establish mowing
+    as the cause.
+- option: B
+  error: asserts-untested-cause
+  note: Shade is mentioned as a possible confounding difference, not as an established explanation.
+- option: D
+  error: changes-study-design
+  note: The proposed follow-up uses open plots with similar soil and vegetation; no before-and-after plan
+    is described.

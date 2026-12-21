@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q11
+slot:
+  number: 11
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: main-idea
+  concept: museum-case
+  evidence_kind: trial-limitation
+  direction: observed-versus-causal
+passage:
+  kind: text
+  paragraphs:
+  - A museum's conservation team tested a new display case after staff noticed that paper maps curled
+    during humid weeks. The case has a sensor that records humidity and a vent that opens when readings
+    pass a preset limit. In a month-long trial, the sensor logged several brief spikes, and the vent opened
+    each time. The maps remained flat, but the team did not display any untreated maps in the room for
+    comparison. Staff therefore reported that the system maintained stable conditions during the trial,
+    while reserving judgment about whether it prevented curling. They plan to compare matched maps in
+    the next season, when the building's humidity usually rises.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: The case failed because its vent opened several times during the month.
+  B: The trial proved that the sensor alone kept every map from curling.
+  C: The team delayed testing until humidity rose because the current trial produced no useful data.
+  D: The case responded and maps stayed flat, but the trial could not confirm prevention of curling.
+key: D
+support:
+  quotes:
+  - A museum's conservation team tested a new display case after staff noticed that paper maps
+rationale:
+- type: paragraph
+  text: Choice D is correct. The case responded and maps stayed flat, but the trial could not confirm
+    prevention of curling.
+- type: paragraph
+  text: Choice A mistakes the intended vent response for failure; the maps stayed flat during the trial.
+- type: paragraph
+  text: Choice B assigns the result to the sensor alone and claims proof despite no untreated comparison.
+- type: paragraph
+  text: Choice C says the trial lacked useful data, though it recorded humidity spikes, vent responses,
+    and flat maps.
+distractors:
+- option: A
+  error: misreads-response-as-failure
+  note: The vent opening was the intended response to humidity spikes, and the maps stayed flat.
+- option: B
+  error: overclaims-cause
+  note: There was no untreated comparison group, and the system includes both a sensor and vent.
+- option: C
+  error: ignores-observation
+  note: The trial recorded spikes, vent responses, and flat maps; the team plans a comparison next season.
