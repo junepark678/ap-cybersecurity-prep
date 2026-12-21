@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: organization-of-text
+  concept: measurement-qualification
+  evidence_kind: conflicting-measurements
+  direction: qualification
+passage:
+  kind: text
+  paragraphs:
+  - A researcher cataloging a coastal observatory's records notices that estimates of the same storm's
+    peak wind speed vary widely among instruments. The oldest log lists only a single estimate;
+    a later memo explains that one sensor had been mounted near a heat vent. The catalog entry retains
+    both readings, marking the affected one with a note about the sensor's location. This arrangement
+    mainly
+stem:
+- type: paragraph
+  text: Which choice best describes the organization of the text?
+options:
+  A: compares an original estimate with a later one and favors the original because it was recorded
+    first
+  B: reports that the observatory replaced a sensor and standardized its reports
+  C: follows the storm over time to show that its wind speed changed
+  D: describes differing estimates, then notes a possible source of error in one measurement
+key: D
+support:
+  quotes:
+  - estimates of the same storm's peak wind speed vary widely among instruments
+  - one sensor had been mounted near a heat vent
+rationale:
+- type: paragraph
+  text: Choice D is correct. The text first presents varied estimates and then reports that one
+    sensor’s placement could have affected its reading.
+- type: paragraph
+  text: Choice A is incorrect. The passage gives no basis for preferring the older log.
+- type: paragraph
+  text: Choice B is incorrect. No replacement or reporting rule is mentioned.
+- type: paragraph
+  text: Choice C is incorrect. The estimates are measurements by instruments, not observations at
+    successive storm stages.
+distractors:
+- option: A
+  error: chronology-as-proof
+  note: The passage gives no basis for preferring the older log.
+- option: B
+  error: invented-process
+  note: No replacement or reporting rule is mentioned.
+- option: C
+  error: confuses-instruments-with-time
+  note: The estimates are measurements by instruments, not observations at successive storm stages.

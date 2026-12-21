@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q12
+slot:
+  number: 12
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evidence-selection
+  concept: water-retention
+  evidence_kind: measured-outcome
+  direction: supports-claim
+passage:
+  kind: text
+  paragraphs:
+  - A plant physiologist tested whether a thin layer of leaf litter helps seedlings retain moisture. Identical
+    trays received the same amount of water and were kept under the same lamp. Half the trays had a loose
+    litter layer; the others had bare soil. After six days, the covered trays had slightly more moisture,
+    but the seedlings in both groups had grown by nearly the same amount. The team concluded that litter
+    can slow drying under these conditions, while noting that the trial did not test plants outdoors or
+    over a full season.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses evidence from the passage to support the claim that the litter
+    layer slowed water loss?
+options:
+  A: Covered trays had more moisture than bare-soil trays after six days.
+  B: Seedlings in both groups grew by nearly the same amount.
+  C: The trays received equal water and were kept under the same lamp.
+  D: The trial did not examine outdoor plants over a full season.
+key: A
+support:
+  quotes:
+  - covered trays had slightly more moisture
+  - same amount of water
+rationale:
+- type: paragraph
+  text: Choice A is correct. The higher remaining moisture in covered trays directly supports slower drying
+    under the matched conditions.
+- type: paragraph
+  text: Choice B is incorrect. Similar growth describes plant development, not how quickly the soil dried.
+- type: paragraph
+  text: Choice C is incorrect. Equal initial conditions make the comparison fair but do not establish
+    its result.
+- type: paragraph
+  text: Choice D is incorrect. The untested outdoor and seasonal conditions limit scope rather than support
+    the claim.
+distractors:
+- option: B
+  error: direct-moisture-result
+  note: Similar growth describes plant development, not how quickly the soil dried.
+- option: C
+  error: growth-not-drying
+  note: Equal initial conditions make the comparison fair but do not establish its result.
+- option: D
+  error: method-not-outcome
+  note: The untested outdoor and seasonal conditions limit scope rather than support the claim.

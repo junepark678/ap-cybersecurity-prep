@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q11
+slot:
+  number: 11
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: random-assignment-causal-inference
+  concept: experimental-design
+  evidence_kind: study-description
+  direction: evaluate-claim
+stem:
+- type: paragraph
+  text: A school randomly assigns 80 volunteers to either a new study routine or the usual routine. After
+    6 weeks, the first group has a higher average quiz score. Which conclusion is best supported?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Random assignment to the two routines makes this a controlled experiment.
+    A difference in average outcomes therefore supports a causal effect for the participants under the
+    study conditions. Since the participants were volunteers rather than a random sample of the whole
+    school, the result alone does not establish that the effect generalizes to all students.
+- type: paragraph
+  text: Choice A is incorrect. Treats volunteers as a representative random sample, so it extends the
+    result to all students.
+- type: paragraph
+  text: Choice C is incorrect. Confuses a difference in group averages with higher outcomes for every
+    individual.
+- type: paragraph
+  text: 'Choice D is incorrect. Confuses volunteer sampling with assignment: the students were randomly
+    assigned to routines.'
+distractors:
+- option: A
+  error: generalizes-volunteer-sample
+  note: Treats volunteers as a representative random sample, so it extends the result to all students.
+- option: C
+  error: infers-every-individual
+  note: Confuses a difference in group averages with higher outcomes for every individual.
+- option: D
+  error: confuses-sampling-assignment
+  note: 'Confuses volunteer sampling with assignment: the students were randomly assigned to routines.'
+skeleton: Evaluate whether random assignment supports a causal conclusion from a comparison of group outcomes.
+params:
+  students: 80
+  weeks: 6
+task: Which conclusion is best supported?
+bindings:
+- in: stem
+  text: A school randomly assigns <<students>> volunteers to either a new study routine or the usual routine.
+    After <<weeks>> weeks, the first group has a higher average quiz score. Which conclusion is best supported?
+options:
+  A: The new routine caused higher scores for all students at the school.
+  B: The results support a causal effect of the new routine for the volunteers studied.
+  C: The higher average proves that every student using the new routine scored higher.
+  D: The comparison cannot provide evidence about cause because the students chose to volunteer.
+key: B

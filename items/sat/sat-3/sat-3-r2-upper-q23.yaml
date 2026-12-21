@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q23
+slot:
+  number: 23
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: field-survey-causal-limit
+  evidence_kind: contrasting-observations-with-confound
+  direction: states-qualified-result
+passage:
+  kind: text
+  paragraphs:
+  - A field team mapped a patch of wildflowers on a dry hillside in early spring and returned after
+    several weeks of rain. The second map showed more flowering stems, but the team had also marked
+    plants that were still buds during the first visit. A nearby shaded plot, surveyed on the same
+    dates, showed little change in flowering. Because the hillside and shaded plot differed in exposure
+    as well as soil moisture, the researchers cannot attribute the contrast to rain alone. Their
+    report will compare the two surveys while separating observed change from its possible causes.
+    ______ the later hillside count was higher, but the observations do not isolate which condition
+    produced the increase.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Nevertheless,
+  B: For example,
+  C: Accordingly,
+  D: Similarly,
+key: C
+support:
+  convention: transition-logic
+  quotes:
+  - The second map showed more flowering stems
+  - A nearby shaded plot, surveyed on the same dates, showed little change in flowering.
+  - the researchers cannot attribute the contrast to rain alone.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The sentence reports the limited conclusion the team can draw from
+    its comparison and then states the causal limit.
+- type: paragraph
+  text: Choice A is incorrect. No unexpected result opposes the preceding sentence; the clause follows
+    from the stated limits.
+- type: paragraph
+  text: Choice B is incorrect. The clause states the comparison’s conclusion rather than providing
+    an instance of a general claim.
+- type: paragraph
+  text: Choice D is incorrect. The later hillside count differs from the shaded plot’s little change;
+    the clauses are not parallel.
+distractors:
+- option: A
+  error: concession-mismatch
+  note: No unexpected result opposes the preceding sentence; the clause follows from the stated
+    limits.
+- option: B
+  error: example-mismatch
+  note: The clause states the comparison’s conclusion rather than providing an instance of a general
+    claim.
+- option: D
+  error: parallel-mismatch
+  note: The later hillside count differs from the shaded plot’s little change; the clauses are not
+    parallel.

@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q05
+slot:
+  number: 5
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: council-record-source-links
+  evidence_kind: index-fields-and-linked-primary-record
+  direction: follow-decision-to-source
+passage:
+  kind: text
+  paragraphs:
+  - A county archive is indexing handwritten minutes from neighborhood councils. The new catalog
+    records each meeting's date, district, and agenda topics, and links each entry to a scan. Researchers
+    can therefore move from a broad search to the original page. Because some ink has faded, the
+    catalog flags vote totals that cannot be read confidently rather than supplying estimates. Its
+    entries make council decisions more ______ across decades.
+stem:
+- type: paragraph
+  text: Which choice best completes the text?
+options:
+  A: legible
+  B: traceable
+  C: definitive
+  D: uniform
+key: B
+support:
+  quotes:
+  - records each meeting's date, district, and agenda topics
+  - links each entry to a scan
+  - flags vote totals that cannot be read confidently
+rationale:
+- type: paragraph
+  text: Choice B is correct. The date and district fields organize searches, and each entry leads
+    to its source scan.
+- type: paragraph
+  text: Choice A is incorrect. A link to a scan does not make faded handwriting easier to read.
+- type: paragraph
+  text: Choice C is incorrect. Unclear vote totals are flagged, not resolved.
+- type: paragraph
+  text: Choice D is incorrect. The catalog organizes varied records without making them alike.
+distractors:
+- option: A
+  error: confuses-access-with-clarity
+  note: A link to a scan does not make faded handwriting easier to read.
+- option: C
+  error: overstates-certainty
+  note: Unclear vote totals are flagged, not resolved.
+- option: D
+  error: confuses-index-with-standardization
+  note: The catalog organizes varied records without making them alike.

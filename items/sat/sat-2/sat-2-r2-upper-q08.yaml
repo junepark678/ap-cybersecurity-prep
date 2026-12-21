@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-consequence-from-narrative-details
+  concept: performance-order-and-attention
+  evidence_kind: ledger-and-recollection
+  direction: unplanned-sequence-change
+passage:
+  kind: text
+  paragraphs:
+  - In a novel about a winter theater troupe, the stage manager records each performance in a ledger.
+    The printed program lists the plays in their scheduled order, but the ledger notes that one
+    evening the actors performed the final scene first after a frozen pipe forced them to shorten
+    the show. In a later chapter, a retired actor remembers that the abrupt ending made the audience
+    listen closely to the opening scene at the next performance. The narrator gives no evidence
+    that the program was inaccurate or that the troupe repeated this change.
+stem:
+- type: paragraph
+  text: Which inference about the troupe’s improvised performance is best supported?
+options:
+  A: The printed program shows the order scheduled for each performance.
+  B: The frozen pipe was deliberately left unrepaired to heighten attention.
+  C: The audience preferred final scenes throughout the season.
+  D: The changed sequence affected how the audience heard the next show.
+key: D
+support:
+  quotes:
+  - performed the final scene first
+  - made the audience listen closely to the opening scene at the next performance
+rationale:
+- type: paragraph
+  text: Choice D is correct. The actor links the improvised ending with close attention at the next
+    show.
+- type: paragraph
+  text: Choice A is incorrect. The program lists the planned order, while the ledger records one
+    departure.
+- type: paragraph
+  text: Choice B is incorrect. The passage gives no evidence that the pipe failure was deliberate.
+- type: paragraph
+  text: Choice C is incorrect. The actor recalls one effect at the next performance, not a season-long
+    preference.
+distractors:
+- option: A
+  error: overreads-program
+  note: The program lists the planned order, while the ledger records one departure.
+- option: B
+  error: infers-intent
+  note: The passage gives no evidence that the pipe failure was deliberate.
+- option: C
+  error: generalizes-response
+  note: The actor recalls one effect at the next performance, not a season-long preference.
