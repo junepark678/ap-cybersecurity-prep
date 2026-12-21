@@ -6,32 +6,32 @@ Choose the option that best completes or revises each sentence. Write a brief re
 
 ## RW-S-01 Boundaries
 
-The science club built a small weather shelter, ____ it placed the thermometer inside.
+The conservator cleaned the brass frame, ____ she left the delicate paper backing untouched.
 
 Which choice correctly completes the sentence?
 
-A. and
+A. but
 
 B. ;
 
 C. ,
 
-D. although
+D. she
 
 Answer: ____  Reason: ______________________________________________
 
 ## RW-S-02 Form, Structure, and Sense
 
-Every one of the paper models ____ a label with its maker’s name.
+The labels on each storage crate ____ the date it was packed.
 
 Which choice correctly completes the sentence?
 
-A. carry
+A. records
 
-B. carries
+B. record
 
-C. carrying
+C. recording
 
-D. have carried
+D. has recorded
 
 Answer: ____  Reason: ______________________________________________

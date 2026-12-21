@@ -4,8 +4,8 @@
 
 ## RW-S-01 Boundaries
 
-**A.** “The science club built a small weather shelter” and “it placed the thermometer inside” are complete clauses. The comma plus coordinating conjunction “and” joins them correctly and keeps their actions in sequence. B gives a semicolon after a comma, which is not a valid boundary. C leaves a comma splice. D makes the second clause dependent but does not complete the sentence with a main clause.
+**A.** “The conservator cleaned the brass frame” and “she left the delicate paper backing untouched” are complete clauses. The comma plus coordinating conjunction “but” joins them correctly and signals the contrast. B puts a semicolon after a comma, which is not a valid boundary. C leaves a comma splice. D produces “, she,” joining two independent clauses with only a comma; that is also a comma splice.
 
 ## RW-S-02 Form, Structure, and Sense
 
-**B.** “Every one” is singular, so the present tense verb is “carries.” “Carry” is plural, “carrying” does not form the main verb here, and “have carried” uses a plural helping verb. The phrase “of the paper models” does not change the singular subject.
+**B.** “Labels” is the plural subject, so it takes the plural present-tense verb “record.” “Records” is singular, “recording” cannot serve as the sentence’s main verb by itself, and “has recorded” uses a singular helping verb. The phrase “on each storage crate” describes the labels; “each” is not the subject.

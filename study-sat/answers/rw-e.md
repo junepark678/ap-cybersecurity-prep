@@ -4,8 +4,8 @@
 
 ## RW-E-01 Rhetorical Synthesis
 
-**C.** It states that the card gathered visitor suggestions, which directly answers how organizers collected ideas for a possible next event. A gives location and activity but not idea gathering. B pairs the spring hope with a topic choice but does not make clear that the card collected suggestions. D wrongly claims that checking bicycles caused the spring plan.
+**B.** It combines the two attendance counts to show adults and teenagers both took part. A gives the event and location but says nothing about the ages of participants. C describes a future plan, not who attended. D says the leader used maps to welcome people, which the notes do not support.
 
 ## RW-E-02 Transitions
 
-**C.** “As a result” marks the seedlings growing straighter as an outcome of moving the trays. “Nevertheless” signals an unexpected contrast, “for example” would introduce an illustration, and “instead” signals a replacement choice. None of those relationships appears here.
+**C.** “By contrast” marks the difference between extending the hours and Saturday attendance staying about the same. “Consequently” would claim the unchanged attendance resulted from the extension; the notes do not establish that cause. “Similarly” signals a likeness, and “for instance” introduces an example, neither of which fits these sentences.
