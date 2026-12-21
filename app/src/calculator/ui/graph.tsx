@@ -11,21 +11,26 @@ export interface WorkspaceGraphProps {
 }
 
 /**
- * The graph's name for each row it draws (`y1`, `f(x)`), by row id: only parsing and resolving names, no evaluation. The
- * graph reads a bare expression in x (`x^2-2`) as a function of x, which the row evaluator cannot give one value.
+ * The graph's name for each row it draws (`y1`, `f(x)`, `r2`), by row id: only parsing and resolving names, no evaluation. The
+ * graph reads a bare expression in x (`x^2-2`) as a function of x, which the row evaluator cannot give one value, and a
+ * comparison or a definition of x or y (`y < 2x + 1`, `x = 3`) as a relation it draws (#376).
  */
 export function graphedRows(expressions: readonly CalculatorExpression[], angle: Angle): ReadonlyMap<string, string> {
   const labels = new Map<string, string>();
-  for (const fn of compileAll(expressions, angle)) if (fn.ok) labels.set(fn.id, fn.label);
+  for (const fn of compileAll(expressions, angle)) if (fn.ok || fn.relation) labels.set(fn.id, fn.label);
   return labels;
 }
 
 /**
- * In graphing mode, a row the graph draws whose only problem for the row evaluator is a name it does not know (that
- * name is x, the graph's own) is graphed, not wrong: the name the graph gives it, or null for any other row.
+ * In graphing mode, a row the graph draws is graphed, not wrong and not a value: the name the graph gives it, or null for any
+ * other row. That is a row whose only problem for the row evaluator is a name it does not know (that name is x, the graph's
+ * own), a comparison (#376), which has no single value, or a definition of x or y (`x = 3`), which the graph draws as the line
+ * it states.
  */
 export function graphedAs(output: RowOutput | undefined, label: string | undefined): string | null {
-  return label !== undefined && output !== undefined && isFailure(output.result) && output.result.code === 'unknownName' ? label : null;
+  if (label === undefined || output === undefined) return null;
+  if (output.kind === 'relation' || output.kind === 'variable') return label;
+  return isFailure(output.result) && output.result.code === 'unknownName' ? label : null;
 }
 
 /**

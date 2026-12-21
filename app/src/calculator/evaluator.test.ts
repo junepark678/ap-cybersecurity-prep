@@ -341,9 +341,11 @@ describe('failures carry a code and the span of the offending text', () => {
     ['1.2.3', 3, 4, /second '\.'/],
     ['2 3 +', 5, 5, /end of the row/],
     ['f(,1)', 2, 3, /Unexpected ','/],
-    ['2 == 3', 2, 3, /Unexpected '='/],
+    // `=` compares (#376), so it is the second `=` of `==` that is unexpected.
+    ['2 == 3', 3, 4, /Unexpected '='/],
     ['|2|', 0, 1, /Unsupported character '\|'/],
-    ['2 < 3', 2, 3, /Unsupported character '<'/],
+    // A comparison parses (#376) but has no single value; the graph draws a relation in x and y.
+    ['2 < 3', 2, 3, /comparison has no single value/],
     ['1+', 2, 2, /end of the row/]
   ])('rejects %j with a located explanation', (text, start, end, message) => {
     const result = evaluateExpression(text);

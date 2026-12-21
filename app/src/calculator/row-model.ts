@@ -1,4 +1,4 @@
-import type { Node, ParsedRow } from './ast';
+import { COORDINATES, type Node, type ParsedRow } from './ast';
 import { BUILTINS, CONSTANTS } from './functions';
 import { LIMITS } from './limits';
 import type { ParseOutcome } from './parser';
@@ -161,9 +161,12 @@ function draft(input: RowInput, index: number, parse: (text: string) => ParseOut
   if (!outcome.ok) return { ...base, kind: 'invalid', parsed: null, staticFailure: outcome.failure };
   const parsed = outcome.row;
   if (parsed.kind === 'blank') return { ...base, kind: 'blank', parsed, staticFailure: null };
-  // A function's parameter is not a reference to any row: it shadows a row of the same name.
-  const shadowed = parsed.kind === 'function' ? [parsed.parameter] : [];
-  const references = collectReferences(parsed.expression, shadowed);
+  // A function's parameter is not a reference to any row: it shadows a row of the same name. A relation is drawn in x and y,
+  // which it shadows the same way (#376): `x^2 + y^2 = 25` beside a row `x = 3` is still a circle.
+  const shadowed = parsed.kind === 'function' ? [parsed.parameter] : parsed.kind === 'relation' ? [...COORDINATES] : [];
+  const references = parsed.kind === 'relation'
+    ? parsed.comparison.operands.reduce<Reference[]>((into, operand) => collectReferences(operand, shadowed, into), [])
+    : collectReferences(parsed.expression, shadowed);
   return {
     ...base, kind: parsed.kind, parsed, references, staticFailure: null,
     defines: parsed.kind === 'variable' || parsed.kind === 'function' ? parsed.name : null,

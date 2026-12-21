@@ -1,0 +1,269 @@
+{
+  "about": [
+    "Relations on the graph (#376): expected points, regions and overlaps, derived by hand. Rows are calculator text; a row",
+    "is a relation (x = 3, x^2 + y^2 = 25, y < 2x + 1) or a function of x. Each point gives its kinds, the rows it belongs to",
+    "(by index, in row order), x and y as closed forms (numbers, sqrt, + - * / ^, parentheses), and 'touch' where the two",
+    "meet without crossing. A root of a relation is where it meets the x axis. 'notes' lists every note about points by kind",
+    "and rows. 'inside' lists points (x, y) with the rows whose drawn region must hold them and the rows whose region must",
+    "not; each is at least a tenth of a unit from every boundary. 'overlap' says whether the shaded regions of the rows",
+    "share a point of the view, with 'witness' a point in all of them where they do. 'unsupported' lists rows the graph",
+    "must not draw, and 'derivation' says how each expectation was worked out. 'columns' and 'height' give the plot's size",
+    "where it is not the default. tests/test_graph_relations_corpus.py checks every claim against the rows with stdlib",
+    "Decimal arithmetic and scans each view for meetings the fixture would have missed; relations.corpus.test.ts checks the",
+    "implementation against this file."
+  ],
+  "defaults": { "columns": 800, "height": 400, "view": { "xMin": -10, "xMax": 10, "yMin": -10, "yMax": 10 } },
+  "records": [
+    {
+      "name": "vertical line meets a parabola",
+      "rows": ["x=3", "y=x^2-4"],
+      "derivation": "x = 3 is the vertical line through (3, 0), its root. y = x^2 - 4 is 0 at x = -2 and 2, least at x = 0 (y = -4). On x = 3, y = 9 - 4 = 5.",
+      "points": [
+        { "kinds": ["root"], "ids": [1], "x": "-2", "y": "0" },
+        { "kinds": ["minimum"], "ids": [1], "x": "0", "y": "-4" },
+        { "kinds": ["root"], "ids": [1], "x": "2", "y": "0" },
+        { "kinds": ["root"], "ids": [0], "x": "3", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "3", "y": "5" }
+      ],
+      "notes": [],
+      "inside": []
+    },
+    {
+      "name": "circle and line cross",
+      "rows": ["x^2+y^2=25", "y=x+1"],
+      "derivation": "Put y = x + 1 in x^2 + y^2 = 25: 2x^2 + 2x - 24 = 0, (x + 4)(x - 3) = 0, so (-4, -3) and (3, 4). The circle meets the x axis at x = -5 and 5; the line at x = -1.",
+      "points": [
+        { "kinds": ["root"], "ids": [0], "x": "-5", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "-4", "y": "-3" },
+        { "kinds": ["root"], "ids": [1], "x": "-1", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "3", "y": "4" },
+        { "kinds": ["root"], "ids": [0], "x": "5", "y": "0" }
+      ],
+      "notes": [],
+      "inside": []
+    },
+    {
+      "name": "circle and line cross, zoomed in",
+      "rows": ["x^2+y^2=25", "y=x+1"],
+      "view": { "xMin": 2.5, "xMax": 3.5, "yMin": 3.5, "yMax": 4.5 },
+      "derivation": "As above; of the points only (3, 4) is in this view. The circle's roots (x = -5, 5) and the line's (x = -1) are outside its x range.",
+      "points": [
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "3", "y": "4" }
+      ],
+      "notes": [],
+      "inside": []
+    },
+    {
+      "name": "line tangent to a circle",
+      "rows": ["x^2+y^2=25", "y=5"],
+      "derivation": "Put y = 5 in x^2 + y^2 = 25: x^2 = 0, a double root, so the line touches the circle at (0, 5) without crossing it. y = 5 has no root.",
+      "points": [
+        { "kinds": ["root"], "ids": [0], "x": "-5", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "0", "y": "5", "touch": true },
+        { "kinds": ["root"], "ids": [0], "x": "5", "y": "0" }
+      ],
+      "notes": [],
+      "inside": []
+    },
+    {
+      "name": "line tangent to a circle, at the calculator's size",
+      "rows": ["x^2+y^2=25", "y=5"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "As above, at the panel's own default plot size.",
+      "points": [
+        { "kinds": ["root"], "ids": [0], "x": "-5", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "0", "y": "5", "touch": true },
+        { "kinds": ["root"], "ids": [0], "x": "5", "y": "0" }
+      ],
+      "notes": [],
+      "inside": []
+    },
+    {
+      "name": "vertical line meets a circle twice at one x",
+      "rows": ["x=3", "x^2+y^2=25"],
+      "derivation": "On x = 3, 9 + y^2 = 25, so y = -4 and 4. x = 3 meets the x axis at 3; the circle at -5 and 5.",
+      "points": [
+        { "kinds": ["root"], "ids": [1], "x": "-5", "y": "0" },
+        { "kinds": ["root"], "ids": [0], "x": "3", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "3", "y": "-4" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "3", "y": "4" },
+        { "kinds": ["root"], "ids": [1], "x": "5", "y": "0" }
+      ],
+      "notes": [],
+      "inside": []
+    },
+    {
+      "name": "sideways parabola meets a line",
+      "rows": ["x=y^2", "y=x-2"],
+      "derivation": "Put x = y + 2 in x = y^2: y^2 - y - 2 = 0, (y - 2)(y + 1) = 0, so (4, 2) and (1, -1). x = y^2 meets the x axis at x = 0; the line at x = 2.",
+      "points": [
+        { "kinds": ["root"], "ids": [0], "x": "0", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "1", "y": "-1" },
+        { "kinds": ["root"], "ids": [1], "x": "2", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "4", "y": "2" }
+      ],
+      "notes": [],
+      "inside": []
+    },
+    {
+      "name": "two sideways parabolas",
+      "rows": ["x=y^2-4", "x=2-y^2"],
+      "derivation": "y^2 - 4 = 2 - y^2 gives y^2 = 3: (-1, -sqrt(3)) and (-1, sqrt(3)). At y = 0, x = -4 and x = 2.",
+      "points": [
+        { "kinds": ["root"], "ids": [0], "x": "-4", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "-1", "y": "-sqrt(3)" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "-1", "y": "sqrt(3)" },
+        { "kinds": ["root"], "ids": [1], "x": "2", "y": "0" }
+      ],
+      "notes": [],
+      "inside": []
+    },
+    {
+      "name": "strict and inclusive half-planes",
+      "rows": ["y<2x+1", "y>=-x-2"],
+      "derivation": "Boundaries y = 2x + 1 (root x = -1/2) and y = -x - 2 (root x = -2) meet where 2x + 1 = -x - 2, x = -1, y = -1. (0, 0): 0 < 1 and 0 >= -2, in both. (0, 2): 2 < 1 fails. (-5, -5): -5 >= 3 fails; -5 < -9 fails. (5, 0): in both. They overlap: (0, 0).",
+      "points": [
+        { "kinds": ["root"], "ids": [1], "x": "-2", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "-1", "y": "-1" },
+        { "kinds": ["root"], "ids": [0], "x": "-1/2", "y": "0" }
+      ],
+      "notes": [],
+      "inside": [
+        { "x": "0", "y": "0", "in": [0, 1], "out": [] },
+        { "x": "0", "y": "2", "in": [1], "out": [0] },
+        { "x": "-5", "y": "-5", "in": [], "out": [0, 1] },
+        { "x": "5", "y": "0", "in": [0, 1], "out": [] },
+        { "x": "-6", "y": "8", "in": [1], "out": [0] }
+      ],
+      "overlap": { "found": true, "witness": true }
+    },
+    {
+      "name": "system of three, a triangle",
+      "rows": ["y<=-0.5x+4", "y>x-2", "x>=-3"],
+      "derivation": "Boundaries: y = -x/2 + 4 (root 8), y = x - 2 (root 2), x = -3 (root -3). Corners: -x/2 + 4 = x - 2 at x = 4, y = 2; x = -3 on the first, y = 11/2; on the second, y = -5. (0, 1) is in all three. (5, 0): 0 > 3 fails. (-5, 0): -5 >= -3 fails. (0, 6): 6 <= 4 fails.",
+      "points": [
+        { "kinds": ["root"], "ids": [2], "x": "-3", "y": "0" },
+        { "kinds": ["intersection"], "ids": [1, 2], "x": "-3", "y": "-5" },
+        { "kinds": ["intersection"], "ids": [0, 2], "x": "-3", "y": "11/2" },
+        { "kinds": ["root"], "ids": [1], "x": "2", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "4", "y": "2" },
+        { "kinds": ["root"], "ids": [0], "x": "8", "y": "0" }
+      ],
+      "notes": [],
+      "inside": [
+        { "x": "0", "y": "1", "in": [0, 1, 2], "out": [] },
+        { "x": "5", "y": "0", "in": [0, 2], "out": [1] },
+        { "x": "-5", "y": "0", "in": [0, 1], "out": [2] },
+        { "x": "0", "y": "6", "in": [1, 2], "out": [0] }
+      ],
+      "overlap": { "found": true, "witness": true }
+    },
+    {
+      "name": "parallel strict inequalities, no solution",
+      "rows": ["y>x+1", "y<x-1"],
+      "derivation": "Any point with y > x + 1 has y > x - 1, so none has both: the boundaries are parallel (slope 1) and never meet. Roots: x = -1 and x = 1. (0, 5): in the first only. (0, -5): in the second only. (0, 0): in neither.",
+      "points": [
+        { "kinds": ["root"], "ids": [0], "x": "-1", "y": "0" },
+        { "kinds": ["root"], "ids": [1], "x": "1", "y": "0" }
+      ],
+      "notes": [],
+      "inside": [
+        { "x": "0", "y": "5", "in": [0], "out": [1] },
+        { "x": "0", "y": "-5", "in": [1], "out": [0] },
+        { "x": "0", "y": "0", "in": [], "out": [0, 1] }
+      ],
+      "overlap": { "found": false }
+    },
+    {
+      "name": "disc and half-plane that only touch",
+      "rows": ["x^2+y^2<25", "y>=5"],
+      "derivation": "In the disc, y^2 < 25 - x^2 <= 25, so y < 5: no point is in both. Their boundaries touch at (0, 5), where x^2 = 0 is a double root. (0, 0) is in the disc only; (0, 7) in the half-plane only.",
+      "points": [
+        { "kinds": ["root"], "ids": [0], "x": "-5", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "0", "y": "5", "touch": true },
+        { "kinds": ["root"], "ids": [0], "x": "5", "y": "0" }
+      ],
+      "notes": [],
+      "inside": [
+        { "x": "0", "y": "0", "in": [0], "out": [1] },
+        { "x": "0", "y": "7", "in": [1], "out": [0] },
+        { "x": "8", "y": "8", "in": [1], "out": [0] }
+      ],
+      "overlap": { "found": false }
+    },
+    {
+      "name": "nested discs",
+      "rows": ["x^2+y^2<=25", "x^2+y^2<4"],
+      "derivation": "The disc of radius 2 lies inside the disc of radius 5: they overlap in the smaller one. Roots at x = -5, 5 and -2, 2. Neither is x = g(y), so where they meet is not searched (they do not meet). (0, 0) and (1.5, 0) are in both; (3, 0) in the first only; (6, 0) and (0, -7) in neither.",
+      "points": [
+        { "kinds": ["root"], "ids": [0], "x": "-5", "y": "0" },
+        { "kinds": ["root"], "ids": [1], "x": "-2", "y": "0" },
+        { "kinds": ["root"], "ids": [1], "x": "2", "y": "0" },
+        { "kinds": ["root"], "ids": [0], "x": "5", "y": "0" }
+      ],
+      "notes": [{ "kind": "notSearched", "ids": [0, 1] }],
+      "inside": [
+        { "x": "0", "y": "0", "in": [0, 1], "out": [] },
+        { "x": "1.5", "y": "0", "in": [0, 1], "out": [] },
+        { "x": "3", "y": "0", "in": [0], "out": [1] },
+        { "x": "6", "y": "0", "in": [], "out": [0, 1] },
+        { "x": "0", "y": "-7", "in": [], "out": [0, 1] }
+      ],
+      "overlap": { "found": true, "witness": true }
+    },
+    {
+      "name": "regions clipped to a domain",
+      "rows": ["y<sqrt(x)", "sqrt(x)+sqrt(y)<=2"],
+      "derivation": "sqrt(x) has a value only for x >= 0, so nothing left of the y axis is shaded for either row. y < sqrt(x): its boundary is 0 at x = 0, where its domain ends. sqrt(x) + sqrt(y) <= 2 needs x >= 0 and y >= 0 too; it meets the x axis at sqrt(x) = 2, x = 4, and its other end there (x = 0) has F = -2, no root. The boundaries meet where sqrt(y) = sqrt(sqrt(x)) and sqrt(x) + x^(1/4) = 2: x^(1/4) = 1, (1, 1). (1/2, 1/4) is in both; (-2, -5) in neither (no value); (4, 1) in the first only; (1/4, 3) in neither (sqrt(1/4) + sqrt(3) > 2, and 3 > 1/2); (4, 3) in neither.",
+      "points": [
+        { "kinds": ["root", "endpoint"], "ids": [0], "x": "0", "y": "0" },
+        { "kinds": ["intersection"], "ids": [0, 1], "x": "1", "y": "1" },
+        { "kinds": ["root"], "ids": [1], "x": "4", "y": "0" }
+      ],
+      "notes": [],
+      "inside": [
+        { "x": "1/2", "y": "1/4", "in": [0, 1], "out": [] },
+        { "x": "-2", "y": "-5", "in": [], "out": [0, 1] },
+        { "x": "4", "y": "1", "in": [0], "out": [1] },
+        { "x": "1/4", "y": "3", "in": [], "out": [0, 1] },
+        { "x": "4", "y": "3", "in": [], "out": [0, 1] }
+      ],
+      "overlap": { "found": true, "witness": true }
+    },
+    {
+      "name": "comparisons the graph does not draw",
+      "rows": ["1<x<3", "2<3", "x^2+y^2<9"],
+      "derivation": "1 < x < 3 is a chain of two comparisons and 2 < 3 has neither x nor y: neither is drawn, and each says why. The disc of radius 3 is drawn, meeting the x axis at -3 and 3. (0, 0) is in it; (5, 5) is not.",
+      "unsupported": [0, 1],
+      "points": [
+        { "kinds": ["root"], "ids": [2], "x": "-3", "y": "0" },
+        { "kinds": ["root"], "ids": [2], "x": "3", "y": "0" }
+      ],
+      "notes": [{ "kind": "notDrawn", "ids": [0] }, { "kind": "notDrawn", "ids": [1] }],
+      "inside": [
+        { "x": "0", "y": "0", "in": [2], "out": [] },
+        { "x": "5", "y": "5", "in": [], "out": [2] }
+      ]
+    },
+    {
+      "name": "a narrow strip at a width whose last grid cell is short",
+      "rows": ["2x<10", "x>4.7"],
+      "columns": 325,
+      "height": 199,
+      "derivation": "2x < 10 is x < 5, drawn on the grid (no row is y or x alone on one side); x > 4.7 is drawn along y. Both hold exactly for 4.7 < x < 5, a strip 0.3 wide, about 5 pixels at 325 columns, where a 4-pixel grid has 81 whole cells and a last one of 1 pixel. The boundaries x = 5 and x = 4.7 are parallel and never meet; they meet the x axis at (5, 0) and (4.7, 0). (4.85, 0) and (4.85, 9) are in both; (0, 0) in the first only; (6, 0) in the second only. They overlap: (4.85, 0).",
+      "points": [
+        { "kinds": ["root"], "ids": [1], "x": "47/10", "y": "0" },
+        { "kinds": ["root"], "ids": [0], "x": "5", "y": "0" }
+      ],
+      "notes": [],
+      "inside": [
+        { "x": "4.85", "y": "0", "in": [0, 1], "out": [] },
+        { "x": "4.85", "y": "9", "in": [0, 1], "out": [] },
+        { "x": "0", "y": "0", "in": [0], "out": [1] },
+        { "x": "6", "y": "0", "in": [1], "out": [0] }
+      ],
+      "overlap": { "found": true, "witness": true }
+    }
+  ]
+}
