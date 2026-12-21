@@ -23,62 +23,58 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: reconcile-competing-explanations
-  concept: migration-timing-confound
-  evidence_kind: shared-count-plus-survey-method
-  direction: causal-attribution-delayed
+  task_shape: paired-response
+  concept: qualified-agreement
+  evidence_kind: claim-and-caveat
+  direction: combined-evidence
 passage:
   kind: paired-text
   texts:
   - label: Text 1
     paragraphs:
-    - A group studying a migrating fish species argues that a new barrier is the main reason fewer fish
-      reach the upper river. In the years after construction, counts above the barrier fell, while counts
-      below it stayed similar. The group notes that the barrier has narrow openings, but its report does
-      not compare passage through those openings across seasons.
+    - 'Text 1: Some libraries have begun lending household tools alongside books. Supporters argue that
+      a shared drill or sewing machine can serve many residents, reducing the need for each household
+      to buy and store an infrequently used item. They also note that staff can teach borrowers safe operation
+      during pickup.'
   - label: Text 2
     paragraphs:
-    - A second group agrees that the upper-river count fell but cautions that the barrier alone may not
-      explain the change. Its surveys show that the migration season shifted later in unusually warm years,
-      and the first group's counts were collected on the former schedule. The second group says the barrier
-      could still matter, but seasonal timing should be tested before its effect is estimated.
+    - 'Text 2: Tool-lending programs can widen access, but a library should not assume that checkout alone
+      makes equipment usable. In a survey of borrowers, some people avoided unfamiliar tools even when
+      they were available. The library''s short demonstrations increased use, suggesting that instruction
+      is part of the service rather than an optional extra.'
 stem:
 - type: paragraph
-  text: Which choice best describes how the second group would most likely respond to the first group's
-    claim?
+  text: How would the author of Text 2 most likely respond to the claim in Text 1 that shared tools reduce
+    the need for individual ownership?
 options:
-  A: It would question whether the decline is reliable, since counts below the barrier stayed similar even as fewer fish appeared upstream.
-  B: It would attribute the decline to the barrier alone, since the upper-river counts fell after it was built, despite the timing shift.
-  C: It would argue that seasonal timing may confound the comparison and should be examined before assigning
-    the decline to the barrier.
-  D: It would conclude that the barrier has no effect because its openings have not been compared across
-    seasons.
+  A: The author would reject tool lending because staff cannot teach safe operation in every case.
+  B: The author would argue that some borrowers may prefer owning tools to sharing them.
+  C: The author would agree sharing can improve access and add that instruction can help borrowers use
+    tools.
+  D: The author would claim that demonstrations reduce tool use by making checkout slower.
 key: C
 support:
   quotes:
-  - the migration season shifted later in unusually warm years
-  - counts were collected on the former schedule
-  - the barrier could still matter
+  - demonstrations increased use
 rationale:
 - type: paragraph
-  text: Choice C is correct. The second group accepts that the upper-river count fell, but notes that
-    surveys followed the old schedule even as migration shifted later; it therefore wants timing tested
-    before estimating the barrier's effect.
+  text: Choice C is correct. Text 2 accepts that tool lending can widen access but adds that availability
+    alone may not lead people to use unfamiliar equipment; demonstrations helped.
 - type: paragraph
-  text: Choice A is incorrect. The second group agrees the count fell and does not call the counts fabricated.
+  text: Choice A is incorrect. Text 2 supports lending's potential and reports that demonstrations increased
+    use.
 - type: paragraph
-  text: Choice B is incorrect. It explicitly says the barrier may still matter and does not call it the
-    sole cause.
+  text: Choice B is incorrect. The survey concerns some borrowers' hesitation, not a universal preference
+    for ownership.
 - type: paragraph
-  text: Choice D is incorrect. A missing seasonal comparison leaves the barrier's effect unresolved, not
-    disproven.
+  text: Choice D is incorrect. Text 2 says demonstrations increased use, not reduced it.
 distractors:
 - option: A
-  error: claim-rejection
-  note: The second group agrees the count fell and does not call the counts fabricated.
+  error: overstatement
+  note: Text 2 supports lending's potential and reports that demonstrations increased use.
 - option: B
-  error: causal-overstatement
-  note: It explicitly says the barrier may still matter and does not call it the sole cause.
+  error: unsupported
+  note: The survey concerns some borrowers' hesitation, not a universal preference for ownership.
 - option: D
-  error: unsupported-null
-  note: A missing seasonal comparison leaves the barrier's effect unresolved, not disproven.
+  error: reversal
+  note: Text 2 says demonstrations increased use, not reduced it.

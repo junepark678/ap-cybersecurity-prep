@@ -23,50 +23,47 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: contextual-word-fit
-  concept: tradeoff-adequacy
-  evidence_kind: contrasted-material-effects
-  direction: cost-balanced-by-use
+  task_shape: contextual-word-choice
+  concept: conditional-comparison
+  evidence_kind: trade-off
+  direction: logical-effect
 passage:
   kind: text
   paragraphs:
-  - In coastal villages, shadow-puppet performers sometimes used a screen woven from pale, loosely spaced
-    fibers. A tightly woven cloth produced a sharper outline, but it also blocked nearly all light, forcing
-    the lamp to be moved close to the figures and making the screen heat up. The open weave let light
-    pass through while softening the edges of each silhouette, a trade-off the performers found ______
-    for long shows.
+  - In a coastal study, researchers found that a marsh grass grew slowly in salty water but survived brief
+    flooding. A related inland species grew faster in fresh water yet wilted after even short salt exposure.
+    The team cautioned that neither pattern alone establishes which grass is more successful; each result
+    depends on the conditions in which the plants are measured. The findings ______ a simple ranking of
+    the two species.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Which choice completes the text with the most logical and precise word?
 options:
-  A: incidental
-  B: unavoidable
-  C: serviceable
-  D: unrelated
+  A: complicate
+  B: confirm
+  C: replace
+  D: conceal
 key: A
 support:
   quotes:
-  - let light pass through while softening the edges
+  - neither pattern alone establishes which grass is more successful
 rationale:
 - type: paragraph
-  text: Choice A is correct. Although the open weave softens outlines, it transmits light and avoids the
-    heat problem, so it is practical enough for extended performances.
+  text: Choice A is correct. The contrasting trade-offs make a straightforward ranking harder, so “complicate”
+    accurately describes the findings' effect.
 - type: paragraph
-  text: Choice B is incorrect. Incidental means secondary or accidental and does not evaluate the screen's
-    usefulness.
+  text: Choice B is incorrect. The passage explicitly says neither pattern establishes a simple ranking.
 - type: paragraph
-  text: Choice C is incorrect. The text presents a chosen trade-off, not something the performers had
-    no choice but to accept.
+  text: Choice C is incorrect. The findings affect a ranking but do not substitute for one.
 - type: paragraph
-  text: Choice D is incorrect. Unrelated contradicts the explicit connection between the weave and the
-    performance conditions.
+  text: Choice D is incorrect. The results are reported openly; they do not hide a ranking.
 distractors:
 - option: B
-  error: minor-detail
-  note: Incidental means secondary or accidental and does not evaluate the screen's usefulness.
+  error: reversal
+  note: The passage explicitly says neither pattern establishes a simple ranking.
 - option: C
-  error: necessity-confusion
-  note: The text presents a chosen trade-off, not something the performers had no choice but to accept.
+  error: wrong-relation
+  note: The findings affect a ranking but do not substitute for one.
 - option: D
-  error: topic-mismatch
-  note: Unrelated contradicts the explicit connection between the weave and the performance conditions.
+  error: misdirection
+  note: The results are reported openly; they do not hide a ranking.
