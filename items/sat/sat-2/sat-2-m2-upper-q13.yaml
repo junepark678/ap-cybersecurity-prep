@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q13
+slot:
+  number: 13
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-line-intersection-count
+  concept: nonlinear-equation
+  evidence_kind: graphical
+  direction: count-real-solutions
+stem:
+- type: paragraph
+  text: A graphing calculator displays the graphs of \(y=(x−2)^2\) and \(y=2x−1\). What is the sum of
+    the distinct real values of \(x\) at which the graphs intersect?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Equating the functions gives (x−2)²=2x−1, or x²−6x+5=0=(x−1)(x−5). The two
+    intersection values are x=1 and x=5, whose sum is 6.
+- type: paragraph
+  text: Choice A is incorrect. Reports the first intersection x-coordinate instead of adding both.
+- type: paragraph
+  text: Choice B is incorrect. Averages the intersection x-coordinates instead of adding them.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts the smaller intersection x-coordinate from the larger instead
+    of adding them.
+distractors:
+- option: A
+  error: reports-first-intersection
+  note: Reports the first intersection x-coordinate instead of adding both.
+- option: B
+  error: averages-roots
+  note: Averages the intersection x-coordinates instead of adding them.
+- option: C
+  error: subtracts-intersections
+  note: Subtracts the smaller intersection x-coordinate from the larger instead of adding them.
+skeleton: Set a quadratic function equal to a linear function and determine the number of real solutions
+  from their intersections.
+params:
+  shift: 2
+  slope: 2
+  intercept: 1
+task: sum of the distinct real values
+bindings:
+- in: stem
+  text: A graphing calculator displays the graphs of \(y=(x−<<shift>>)^2\) and \(y=<<slope>>x−<<intercept>>\).
+    What is the sum of the distinct real values of \(x\) at which the graphs intersect?
+options:
+  A: '1.0'
+  B: '2.7'
+  C: '4.2'
+  D: '6.0'
+key: D
+calculator_path:
+- op: plot
+  expr: (x-2)^2
+  reads: The parabola with vertex at x=2.
+- op: plot
+  expr: 2*x-1
+  reads: The line with slope 2 and y-intercept negative 1.
+- op: plot
+  expr: (x-2)^2-(2*x-1)
+  reads: The difference is zero at x=1 and x=5. Their sum is 6.
