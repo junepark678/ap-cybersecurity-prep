@@ -84,7 +84,7 @@ export function QuestionGrid({ cells, label, showCurrent, autoFocusCurrent = fal
         const here = showCurrent && cell.current;
         return <div class="QuestionGrid__slot" role="gridcell" key={cell.index}>
           {here ? <Icon icon="location" class="QuestionGrid__here" /> : null}
-          <button type="button" data-index={cell.index}
+          <button type="button" data-index={cell.index} data-item={cell.id}
             class={['QuestionCell', cell.answered ? 'QuestionCell--answered' : 'QuestionCell--blank', cell.marked && 'QuestionCell--marked', here && 'QuestionCell--current', cell.letter && 'QuestionCell--part', cell.readOnly && 'QuestionCell--readOnly'].filter(Boolean).join(' ')}
             data-part={cell.letter}
             tabIndex={cell.index === focusable ? 0 : -1}

@@ -29,6 +29,8 @@ for (const row of cases) {
     const requests: string[] = [];
     const responses: Record<string, string> = {};
     const checkpoints: { source: string; persistedItems: number }[] = [];
+    const gridIds = (cells: ReturnType<Page['getByRole']>) =>
+      cells.evaluateAll(buttons => buttons.map(button => button.getAttribute('data-item')));
     const timer = page.getByRole('timer', { name: 'Time remaining' });
     page.on('request', request => {
       const asset = new URL(request.url()).pathname.split(`/exams/${form}/`)[1];
@@ -64,8 +66,11 @@ for (const row of cases) {
       await questionButton(page).press('Enter');
       const navigator = page.getByRole('dialog', { name: `Section ${section} Questions` });
       const navItems = navigator.getByRole('button', { name: /^Question \d+,/ });
-      await expect(navItems).toHaveCount(count);
-      await page.keyboard.press('Escape');
+      const ids = Array.from({ length: count }, (_, index) => item(mid, index + 1));
+      await expect.poll(() => gridIds(navItems)).toEqual(ids);
+      await navItems.nth(1).press('Enter');
+      await expect(promptPane(page)).toHaveAttribute('data-item', ids[1]);
+      await button(page, 'Back').press('Enter');
 
       for (let n = 1; n <= count; n++) {
         const id = item(mid, n);
@@ -82,7 +87,11 @@ for (const row of cases) {
       }
 
       await openReview(page);
-      await expect(page.locator('.ReviewCard').getByRole('button', { name: /^Question \d+,/ })).toHaveCount(count);
+      const reviewItems = page.locator('.ReviewCard').getByRole('button', { name: /^Question \d+,/ });
+      await expect.poll(() => gridIds(reviewItems)).toEqual(ids);
+      await reviewItems.nth(1).press('Enter');
+      await expect(promptPane(page)).toHaveAttribute('data-item', ids[1]);
+      await openReview(page);
       if (mid === row.interrupt) {
         await page.route(`**/route-keys/${mid}.js`, route => route.abort(), { times: 1 });
       }
