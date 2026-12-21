@@ -1,0 +1,7 @@
+Running 3 tests using 3 workers
+
+  ✓  1 [chromium-file-sat-pilot] › e2e/sat-pilot-study.pw.ts:8:41 › untimed SAT-1 study: reference, graphing, and paired-data regression (1.7s)
+  ✓  3 [chromium-sat-pilot] › e2e/sat-pilot-study.pw.ts:8:41 › untimed SAT-1 study: reference, graphing, and paired-data regression (1.8s)
+  ✓  2 [webkit-sat-pilot] › e2e/sat-pilot-study.pw.ts:8:41 › untimed SAT-1 study: reference, graphing, and paired-data regression (4.1s)
+
+  3 passed (5.4s)
