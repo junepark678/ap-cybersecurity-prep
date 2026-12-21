@@ -30,7 +30,7 @@ fingerprint:
   direction: calculate-center
 stem:
 - type: paragraph
-  text: A volunteer records the number of books read by five students during a week.
+  text: A volunteer records the number of books read by six students during a week.
 - type: table
   columns:
   - Student
@@ -41,23 +41,24 @@ stem:
   - - B
     - '8'
   - - C
-    - '10'
+    - '9'
   - - D
-    - '10'
+    - '11'
   - - E
+    - '14'
+  - - F
     - '17'
-  alt: Student A, Books read 3. Student B, Books read 8. Student C, Books read 10. Student D, Books read
-    10. Student E, Books read 17.
+  alt: Student A, Books read 3. Student B, Books read 8. Student C, Books read 9. Student D, Books read
+    11. Student E, Books read 14. Student F, Books read 17.
 - type: paragraph
   text: What is the median number of books read?
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. The counts are already in increasing order: 3, 8, 10, 10, 17. The third
-    of five values is 10, so the median is 10.'
+  text: 'Choice C is correct. The counts are already in increasing order: 3, 8, 9, 11, 14, 17. With six values, the median is the mean of the third and fourth values: (9 + 11)/2 = 10.'
 - type: paragraph
   text: Choice A is incorrect. Selects the smallest observation rather than the middle observation.
 - type: paragraph
-  text: Choice B is incorrect. Stops at the second observation and does not identify the center.
+  text: Choice B is incorrect. Uses the third observation, 9, as the median and omits averaging the two middle observations.
 - type: paragraph
   text: Choice D is incorrect. Selects the largest observation rather than the middle observation.
 distractors:
@@ -66,16 +67,17 @@ distractors:
   note: Selects the smallest observation rather than the middle observation.
 - option: B
   error: chooses-lower-middle
-  note: Stops at the second observation and does not identify the center.
+  note: Uses the third observation, 9, as the median and omits averaging the two middle observations.
 - option: D
   error: chooses-maximum
   note: Selects the largest observation rather than the middle observation.
-skeleton: Find the middle value in an ordered set of an odd number of observations.
+skeleton: Find the median of an ordered set with an even number of observations.
 params:
   low: 3
   midlow: 8
-  middle: 10
-  midhigh: 10
+  middle: 9
+  midhigh: 11
+  upper: 14
   high: 17
 task: What is the median number of books read?
 bindings:
@@ -101,6 +103,9 @@ bindings:
   at: 1.rows.4.0
   text: E
 - in: stem
+  at: 1.rows.5.0
+  text: F
+- in: stem
   at: 1.rows.0.1
   text: <<low>>
 - in: stem
@@ -114,14 +119,19 @@ bindings:
   text: <<midhigh>>
 - in: stem
   at: 1.rows.4.1
+  text: <<upper>>
+- in: stem
+  at: 1.rows.5.1
   text: <<high>>
+- in: path
+  text: (<<middle>>+<<midhigh>>)/2
 options:
   A: '3'
-  B: '8'
+  B: '9'
   C: '10'
   D: '17'
 key: C
 calculator_path:
 - op: evaluate
-  expr: '10'
-  reads: The five counts in the table
+  expr: (9+11)/2
+  reads: 9 and 11, the third and fourth counts in the six-row table

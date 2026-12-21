@@ -28,9 +28,9 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     spec = checks.load_yaml(base / item["figure"]["spec"])
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
-    # The SVG contains a continuous line and no point markers. Read its sampled line coordinates
-    # back through the figure validator, then use x=0's intercept and the line equation.
-    checks.need(not spec.get("points"), "the graph unexpectedly specifies marked points")
+    # The generated description uses the visible interval, which now starts at the y-axis.
+    checks.need(spec["window"]["x"][0] == 0, "description does not include x=0")
+    checks.need("(0, 3)" in item["figure"]["long_description"], "description omits the y-intercept")
     checks.need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "line differs")
     checks.need(slope == 2, "rationale's stated slope is not 2")
     checks.need("slope is 2" in item["rationale"][0]["text"], "rationale omits the slope")
@@ -98,36 +98,44 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "midlow",
         "middle",
         "midhigh",
+        "upper",
         "high",
         task="What is the median number of books read?",
         bindings=[
             checks.bound("stem", "Student", "1.columns.0"),
             checks.bound("stem", "Books read", "1.columns.1"),
-            *[checks.bound("stem", label, f"1.rows.{i}.0") for i, label in enumerate("ABCDE")],
+            *[checks.bound("stem", label, f"1.rows.{i}.0") for i, label in enumerate("ABCDEF")],
             *[
                 checks.bound("stem", f"<<{name}>>", f"1.rows.{i}.1")
-                for i, name in enumerate(("low", "midlow", "middle", "midhigh", "high"))
+                for i, name in enumerate(("low", "midlow", "middle", "midhigh", "upper", "high"))
             ],
+            checks.bound("path", "(<<middle>>+<<midhigh>>)/2"),
         ],
+    )
+    checks.need(
+        item["calculator_path"][0]["expr"] == "(9+11)/2",
+        "calculator path does not average middle observations",
     )
     opts = checks.numeric_options(item)
     ordered = sorted(values)
-    median = ordered[len(ordered) // 2]
+    median = (ordered[2] + ordered[3]) / 2
     checks.keyed(item, [k for k, v in opts.items() if v == median])
     # Recompute via cumulative rank and via the middle index of the sorted observations.
     checks.need(
-        sum(v < median for v in values) <= 2 < sum(v <= median for v in values),
+        sum(v <= ordered[2] for v in values) == 3 and sum(v >= ordered[3] for v in values) == 3,
         "median does not occupy the central rank",
     )
-    checks.need(ordered[2] == median, "sorted middle differs")
+    checks.need((ordered[2] + ordered[3]) / 2 == median, "middle-pair mean differs")
     wrong = {
         "chooses-minimum": min(values),
-        "chooses-lower-middle": ordered[1],
+        "chooses-lower-middle": ordered[2],
         "chooses-maximum": max(values),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record("exact", f"median {median}", ["sort and select middle", "cumulative rank"])
+    return checks.record(
+        "exact", f"median {median}", ["sort and average middle pair", "cumulative rank bounds"]
+    )
 
 
 def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -206,3 +214,14 @@ def test_changed_param_is_rejected() -> None:
     item["params"]["intercept"] = 4
     with pytest.raises(checks.CheckFailure):
         q01(item)
+
+
+def test_q03_source_and_calculator_mutations_are_rejected() -> None:
+    item = checks.load("sat-2-m1-q03")
+    item["stem"][1]["rows"][2][1] = "10"
+    with pytest.raises(checks.CheckFailure):
+        q03(item)
+    item = checks.load("sat-2-m1-q03")
+    item["calculator_path"][0]["expr"] = "9"
+    with pytest.raises(checks.CheckFailure):
+        q03(item)
