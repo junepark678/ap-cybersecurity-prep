@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q17
+slot:
+  number: 17
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: join-related-clauses
+  concept: coordinating-conjunction
+  evidence_kind: parallel-benefits
+  direction: addition
+passage:
+  kind: text
+  paragraphs:
+  - 'A city archive stores handwritten farm ledgers in a room with stable humidity. Staff members digitize
+    each page before placing it in a protective sleeve; the scans let researchers search names and crop
+    yields without repeatedly handling fragile paper. The archive also records the ledger''s dimensions
+    and date, because those details help staff reconnect a scan with its physical source.
+
+    The protective sleeves reduce wear on the original ledgers______, digital copies make routine consultation
+    possible.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: and
+  B: ; and
+  C: ', however'
+  D: ; because
+key: A
+support:
+  quotes:
+  - The protective sleeves reduce wear on the original ledgers______, digital copies make routine consultation
+    possible.
+  convention: clause-boundary
+rationale:
+- type: paragraph
+  text: Choice A is correct. The comma and and correctly join two independent clauses that state complementary
+    benefits.
+- type: paragraph
+  text: Choice B is incorrect. The semicolon is unnecessary before a coordinating conjunction joining
+    these clauses.
+- type: paragraph
+  text: Choice C is incorrect. However signals contrast, but the second benefit supports rather than opposes
+    the first.
+- type: paragraph
+  text: Choice D is incorrect. Because would turn the second independent clause into a cause, and it cannot
+    follow the existing semicolon in this structure.
+distractors:
+- option: B
+  error: unneeded-semicolon
+  note: The semicolon is unnecessary before a coordinating conjunction joining these clauses.
+- option: C
+  error: contrast-missing
+  note: However signals contrast, but the second benefit supports rather than opposes the first.
+- option: D
+  error: subordinate-cause
+  note: Because would turn the second independent clause into a cause, and it cannot follow the existing
+    semicolon in this structure.

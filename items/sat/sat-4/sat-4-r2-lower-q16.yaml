@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: singular-noun
+  evidence_kind: present-tense
+  direction: determiner-number
+passage:
+  kind: text
+  paragraphs:
+  - A field team studying tide pools records temperatures at dawn and midday. Because a shallow
+    pool absorbs sunlight quickly, the later measurement ______ often warmer; cloud cover and wind
+    can affect the difference. Researchers use the same thermometer model at each site and wait
+    for its display to stabilize. They also record pool depth, since deeper water may heat more
+    slowly. After several weeks, the team compares patterns across locations instead of treating
+    one unusual day as typical. A brief log entry explains any missing reading. Consistent procedures
+    make the observations more useful.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: are
+  B: were
+  C: these measurement is
+  D: is
+key: D
+support:
+  quotes:
+  - the later measurement ______ often warmer
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice D is correct. The singular subject ‘the later measurement’ takes ‘is’ in this present-tense
+    statement.
+- type: paragraph
+  text: Choice A is incorrect. ‘Measurement’ is singular, so it cannot take plural ‘are.’
+- type: paragraph
+  text: Choice B is incorrect. The sentence states a general pattern in the present; ‘were’ shifts
+    it to a hypothetical or past frame.
+- type: paragraph
+  text: Choice C is incorrect. ‘These’ requires the plural noun ‘measurements.’
+distractors:
+- option: A
+  error: agreement-number
+  note: ‘Measurement’ is singular, so it cannot take plural ‘are.’
+- option: B
+  error: tense-mood
+  note: The sentence states a general pattern in the present; ‘were’ shifts it to a hypothetical
+    or past frame.
+- option: C
+  error: determiner-number
+  note: ‘These’ requires the plural noun ‘measurements.’

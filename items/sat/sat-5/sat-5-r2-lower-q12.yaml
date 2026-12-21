@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q12
+slot:
+  number: 12
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: rank-graph-with-design-limits
+  concept: community-programs
+  evidence_kind: campaign-registration-counts
+  direction: highest-count-without-effectiveness-claim
+passage:
+  kind: text
+  paragraphs:
+  - A neighborhood library tried three ways of advertising its Saturday repair workshops. For each method,
+    staff counted registrations attributed to the notice during a two-week campaign. The methods ran at
+    different times of year, and the library did not track how many people saw each notice. The coordinator
+    therefore treats the counts as a record of these campaigns, not as a controlled comparison of advertising
+    effectiveness.
+stem:
+- type: paragraph
+  text: Which statement is best supported by the graph and passage?
+options:
+  A: Email had the most registrations attributed to a notice.
+  B: The poster campaign had the most attributed registrations.
+  C: The email notice had the highest registration rate per person who saw it.
+  D: Email itself caused more registrations than either of the other methods.
+key: A
+support:
+  quotes:
+  - did not track how many people saw each notice
+rationale:
+- type: paragraph
+  text: Choice A is correct. The email bar is highest at 31; unequal timing and unknown exposure limit
+    what the counts show.
+- type: paragraph
+  text: Choice B is incorrect. The poster bar is shortest, not tallest.
+- type: paragraph
+  text: Choice C is incorrect. The graph gives registration counts but no audience-size data from which
+    to compare conversion rates.
+- type: paragraph
+  text: Choice D is incorrect. Different seasons and unknown exposure prevent concluding that email itself
+    caused the higher count.
+distractors:
+- option: B
+  error: wrong-category
+  note: The poster bar is shortest, not tallest.
+- option: C
+  error: mistakes-count-for-rate
+  note: The graph gives registration counts but no audience-size data from which to compare conversion
+    rates.
+- option: D
+  error: claims-causal-superiority
+  note: Different seasons and unknown exposure prevent concluding that email itself caused the higher
+    count.
+figure:
+  spec: figures/sat-5-r2-lower-q12.fig.yaml
+  svg: figures/sat-5-r2-lower-q12.svg
+  alt: 'Bar graph: Registrations attributed to each notice. The horizontal axis shows Notice method, with
+    the categories Flyer, Email and Poster; the vertical axis shows Registrations from 0 to 35. It shows
+    Registrations.'
+  long_description: 'Registrations by notice method: Flyer: 24; Email: 31; Poster: 18.'
