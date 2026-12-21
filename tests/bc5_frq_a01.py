@@ -252,6 +252,9 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     result_c = numeric_record(
         analytic[2], numeric[2], ["newton-and-antiderivative", "bisection-and-romberg"]
     )
+    # The winning temperature exceeds even the highest competing candidate.
+    runner_up = max(analytic[0], analytic[1], analytic[3])
+    result_c["claim"] = {"kind": "threshold", "direction": "above", "value": str(runner_up)}
     best_temp, best_time = result_c["rounded"], rounded_text(second)
     need(
         c["answer"]

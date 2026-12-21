@@ -158,7 +158,9 @@ def check_q23(item: dict[str, Any]) -> dict[str, Any]:
     for option, calculation in (("A", "1/6144"), ("B", "1/1920"), ("C", "1/640")):
         need(calculation in notes[option], f"{option} shows its substituted-M calculation")
     need(item["slot"]["check"] == "exact" and item["slot"]["number"] == 23, "frozen exact slot")
-    return record("exact", "1/384", ["lagrange-remainder-bound", "derivative-cycle"])
+    return record(
+        "exact", str(float(lagrange)), ["lagrange-remainder-bound", "integral-remainder"]
+    )
 
 
 def check_q24(item: dict[str, Any]) -> dict[str, Any]:
