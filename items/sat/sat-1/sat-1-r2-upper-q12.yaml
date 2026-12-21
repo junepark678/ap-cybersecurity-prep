@@ -54,10 +54,10 @@ stem:
 - type: paragraph
   text: Which choice most effectively uses data from the table to support the engineers' suspicion?
 options:
-  A: Moving from no glass to a moderate share cut cracking by more than half, but at the high share roughly three-quarters of that reduction had disappeared while a smaller reduction remained.
-  B: Moving from no glass to a moderate share cut cracking by about half, and at the high share roughly one-quarter of that reduction had disappeared while most of the benefit remained.
-  C: Moving from no glass to a moderate share cut cracking by more than half, and at the high share roughly one-quarter of that reduction had disappeared while most of the benefit remained.
-  D: Moving from no glass to a moderate share cut cracking by more than half, but at the high share the reduction had disappeared entirely.
+  A: At 10 percent, the reduction was 8 of 14 cracks; at 30 percent, three-quarters of those 8 fewer cracks were lost, though 2 fewer cracks remained.
+  B: At 10 percent, the reduction was 6 of 14 cracks; at 30 percent, three-quarters of those 6 fewer cracks were lost, though some reduction remained.
+  C: At 10 percent, the reduction was 8 of 14 cracks; at 30 percent, one-quarter of those 8 fewer cracks were lost, though some reduction remained.
+  D: At 10 percent, the reduction was 6 of 14 cracks; at 30 percent, one-quarter of those 6 fewer cracks were lost, though some reduction remained.
 key: A
 support:
   quotes:
@@ -65,29 +65,25 @@ support:
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The no-glass baseline was 14 cracks per kilometer,
-    and the 10 percent section had 6, a reduction of 8—more than half the
-    baseline. At 30 percent, the count was 12, so only 2 of those 8 fewer
-    cracks remained as a reduction from baseline; 6/8, or three-quarters, of
-    the initial reduction had been lost. The high-share section therefore
-    retains a smaller, measurable benefit, matching the suspicion.
+    Choice A is correct. At 10 percent, the count fell from 14 to 6, a
+    reduction of 8 cracks, or 8/14 of the baseline. At 30 percent, the count
+    was 12: 6 of the 8 fewer cracks had been lost, which is three-quarters,
+    while 2 fewer cracks than baseline remained. This matches the suspicion
+    that the high share leaves a smaller but measurable benefit.
 - type: paragraph
   text: >-
-    Choice B understates the initial reduction; 8 fewer cracks out of a
-    baseline of 14 is more than half, not about half. It also understates how
-    much of that reduction is lost at 30 percent; the table shows that
-    three-quarters, not one-quarter, is gone. Choice C gets the initial drop
-    right but misstates how much of it is reversed at the high share. Choice D
-    correctly describes the initial drop
-    but overstates the reversal; 30 percent still has 2 fewer cracks per
-    kilometer than the no-glass baseline.
+    Choice B uses the wrong 10 percent count: 14 minus 6 is 8, not 6.
+    Choice C gets the initial reduction right but says one-quarter was lost;
+    12 cracks at 30 percent means 6 of the 8 fewer cracks were lost. Choice D
+    misstates both comparisons: the initial reduction is 8, not 6, and its
+    loss is three-quarters, not one-quarter.
 distractors:
 - option: B
   error: understates-change
-  note: Mischaracterizes both comparisons; the moderate-share reduction exceeds half the baseline, and the high-share result loses three-quarters of that reduction.
+  note: The 10 percent count of 6 gives 8 fewer cracks than the 14-crack baseline, not 6; the 30 percent result loses three-quarters of the 8-crack reduction.
 - option: C
   error: understates-reversal
-  note: Correctly identifies that the moderate-share reduction exceeds half the baseline, but only one-quarter of that reduction remains at the high share, not three-quarters.
+  note: The 10 percent reduction is correctly given as 8, but the 30 percent result loses 6 of those 8 fewer cracks, not one-quarter.
 - option: D
   error: overstates-reversal
-  note: The moderate share reduces cracking substantially, but the high-share count remains below the no-glass baseline, so the benefit has not disappeared.
+  note: The 10 percent reduction is 8, not 6, and the 30 percent result loses three-quarters, not one-quarter, of that reduction.
