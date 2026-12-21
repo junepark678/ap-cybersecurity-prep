@@ -131,7 +131,8 @@ def test_rejects_worked_answer_inside_practice(collection, placement):
     root, profile = collection
     sheet = root / "practice/m-a.md"
     text = sheet.read_text()
-    offset = {"intro": text.index("## "), "inside": text.index("## M-A-02"), "end": len(text)}
+    offsets = {"intro": text.index("## "), "inside": text.index("## M-A-02"), "end": len(text)}
+    offset = offsets[placement]
     solution = "\n### Worked answer\n\nThe solution is 4.\n\n"
     sheet.write_text(text[:offset] + solution + text[offset:])
     with pytest.raises(ValueError, match="unexpected subheading on practice page"):
