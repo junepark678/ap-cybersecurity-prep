@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the speaker and the garden are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: The passage, the speaker and the garden are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
   registered:
     people:
     - Nadia
@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Nadia had rehearsed her speech every evening for a week, imagining the committee's questions and her calm replies. But when she stood before the long table, her notes slipped from her hand and scattered across the floor. She stared at the pages for a moment. Then she laughed, left them where they lay, and told the committee in her own plain words why the community garden mattered to her street.
+  - Nadia had rehearsed her speech every evening for a week, imagining the committee's questions and her calm replies. But when she stood before the long table, her notes slipped from her hand and scattered across the floor. She stared at the pages for a moment. Then she laughed, left them where they lay, and told the committee in her own plain words why the community garden mattered to her street. Some pages slid beneath chairs as Nadia looked up at the waiting committee and began to speak.
 stem:
 - type: paragraph
   text: Which choice best states the main purpose of the text?
