@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q22
+slot:
+  number: 22
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: contrast-and-synthesis
+  evidence_kind: method-limit
+  direction: combines-complementary-methods
+passage:
+  kind: text
+  paragraphs:
+  - A conservator compared two methods for removing soot from a painted wooden panel. A dry sponge lifted
+    loose particles without disturbing pigment, but it left oily residue untouched. A mild solvent removed
+    that residue, yet tests showed that prolonged contact softened the paint binder. Because the panel's
+    darkened areas contained both soot and oil, neither method alone could clean them safely. ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: The panel was wooden, which gave the conservator a stable surface for testing the two cleaning methods.
+  B: 'The conservator tested a sequence: brief dry cleaning, then carefully limited solvent use on the
+    oily residue.'
+  C: The dry sponge lifted loose soot but left the oily residue that the mild solvent could remove.
+  D: The solvent was tested carefully because prolonged contact could soften the panel’s paint binder.
+key: B
+support:
+  quotes:
+  - A dry sponge lifted loose particles without disturbing pigment
+  - prolonged contact softened the paint binder
+rationale:
+- type: paragraph
+  text: Choice B is correct. The first sentence introduces two methods and their distinct limits; the
+    conclusion combines them in a controlled sequence. The other statements either repeat incidental information
+    or reverse the test results.
+- type: paragraph
+  text: Choice A is incorrect. The panel's wooden support is background; it does not resolve the problem
+    posed by the two cleaning methods.
+- type: paragraph
+  text: Choice C is incorrect. The passage says the dry sponge left oily residue, while the solvent removed
+    it.
+- type: paragraph
+  text: Choice D is incorrect. Prolonged solvent contact softened the binder, so longer contact was not
+    shown to be safe.
+distractors:
+- option: A
+  error: panel-material
+  note: The panel's wooden support is background; it does not resolve the problem posed by the two cleaning
+    methods.
+- option: C
+  error: reversed-efficacy
+  note: The passage says the dry sponge left oily residue, while the solvent removed it.
+- option: D
+  error: reversed-risk
+  note: Prolonged solvent contact softened the binder, so longer contact was not shown to be safe.

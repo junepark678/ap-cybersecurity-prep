@@ -1,0 +1,25 @@
+schema_version: 1
+id: sat-3-r2-lower-q11
+kind: bar-graph
+title: Attendance at neighborhood assemblies
+x_label: Meeting format
+y_label: Residents attending
+categories:
+- Morning
+- Afternoon
+- Evening
+- Weekend
+series:
+- id: attendance
+  label: Residents
+  values:
+  - 36
+  - 52
+  - 71
+  - 64
+y:
+  min: 0
+  max: 80
+  step: 10
+scale: 24
+value_labels: true

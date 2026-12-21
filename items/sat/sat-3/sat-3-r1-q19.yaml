@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q19
+slot:
+  number: 19
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: possessive
+  concept: singular-possessive
+  evidence_kind: punctuation
+  direction: ownership
+passage:
+  kind: text
+  paragraphs:
+  - A survey of regional mills found that some workers had shifted from fixed shifts to schedules that
+    changed weekly. The report did not claim that every worker preferred the new arrangement; instead,
+    it noted that schedule changes were easier to manage when supervisors posted them several days ahead.
+    The researchers also found that advance notice mattered most to employees who coordinated care for
+    children or relatives. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The reports findings suggest that advance notice can make changing work hours easier to manage.
+  B: The reports' findings suggest that advance notice can make changing work hours easier to manage.
+  C: The report, findings suggest that advance notice can make changing work hours easier to manage.
+  D: The report's findings suggest that advance notice can make changing work hours easier to manage.
+key: D
+support:
+  convention: singular-possessive-apostrophe
+rationale:
+- type: paragraph
+  text: Choice D is correct. The sentence is complete and its punctuation follows standard written English.
+- type: paragraph
+  text: Choice A is incorrect. The singular possessive noun requires an apostrophe before the s.
+- type: paragraph
+  text: Choice B is incorrect. The plural possessive refers to multiple reports, but the passage identifies
+    one report.
+- type: paragraph
+  text: Choice C is incorrect. A comma cannot separate the subject from its possessive noun.
+distractors:
+- option: A
+  error: punctuation
+  note: The singular possessive noun requires an apostrophe before the s.
+- option: B
+  error: grammar
+  note: The plural possessive refers to multiple reports, but the passage identifies one report.
+- option: C
+  error: meaning
+  note: A comma cannot separate the subject from its possessive noun.

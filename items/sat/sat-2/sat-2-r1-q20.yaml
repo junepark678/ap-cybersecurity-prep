@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: standard-english
+  evidence_kind: local-sentence-structure
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - In a small archive, conservators compared handwritten shipping lists with the labels on surviving
+    crates. Some lists named a port but omitted the vessel, while a few crate labels preserved a vessel
+    name with no date. To connect the records, the team checked ink color, paper size, and recurring abbreviations.
+    One set of abbreviations appeared in documents from the same clerk. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The abbreviations, which included a shortened word for ‘warehouse,’ linked several lists to one clerk.
+  B: The abbreviations which included a shortened word for ‘warehouse,’ linked several lists to one clerk.
+  C: The abbreviations, which included a shortened word for ‘warehouse’ linked several lists to one clerk.
+  D: The abbreviations; which included a shortened word for ‘warehouse’; linked several lists to one clerk.
+key: A
+support:
+  quotes:
+  - In a small archive, conservators compared handwritten shipping lists with the labels on surviving
+    crates.
+  convention: nonessential-relative-clause
+rationale:
+- type: paragraph
+  text: Choice A is correct. The added detail is nonessential, and the relative clause is correctly enclosed
+    by paired commas.
+- type: paragraph
+  text: Choice B is incorrect. The passage presents the warehouse abbreviation as added detail, not as
+    a defining condition.
+- type: paragraph
+  text: Choice C is incorrect. A closing comma is needed before the main verb linked.
+- type: paragraph
+  text: Choice D is incorrect. The relative clause is not an independent clause and cannot be set off
+    with semicolons.
+distractors:
+- option: B
+  error: restrictive-reading
+  note: The passage presents the warehouse abbreviation as added detail, not as a defining condition.
+- option: C
+  error: missing-closing-comma
+  note: A closing comma is needed before the main verb linked.
+- option: D
+  error: semicolon-boundary
+  note: The relative clause is not an independent clause and cannot be set off with semicolons.

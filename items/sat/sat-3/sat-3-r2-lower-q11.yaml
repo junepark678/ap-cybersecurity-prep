@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q11
+slot:
+  number: 11
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: graph-supported-comparison
+  concept: civic-meeting-attendance
+  evidence_kind: bar-value-and-study-caveat
+  direction: identify-maximum-with-limit
+passage:
+  kind: text
+  paragraphs:
+  - A civic researcher compared attendance at four neighborhood assemblies held in the same district during
+    one month. Each meeting used the same agenda and was announced through the same channels. The bar
+    graph reports attendance by meeting format. The researcher cautions that the meetings were not randomly
+    scheduled, so the counts show a pattern but cannot establish why residents chose to attend.
+stem:
+- type: paragraph
+  text: Which choice is best supported by the graph and text?
+options:
+  A: Evening attendance was highest; the schedule cannot establish why.
+  B: Afternoon turnout was lower than morning attendance by twelve residents.
+  C: Morning and afternoon meetings both drew more residents than the evening meeting.
+  D: Weekend attendance reached 71, above every other meeting format.
+key: A
+support:
+  quotes:
+  - the meetings were not randomly scheduled
+rationale:
+- type: paragraph
+  text: Choice A is correct. The evening bar is 71, the highest count; because the meetings were not randomly
+    scheduled, the graph cannot establish why turnout differed.
+- type: paragraph
+  text: Choice B is incorrect. Afternoon attendance was 52, above morning attendance of 36.
+- type: paragraph
+  text: Choice C is incorrect. Morning and afternoon counts, 36 and 52, are both below evening attendance
+    of 71.
+- type: paragraph
+  text: Choice D is incorrect. Weekend attendance was 64; the evening meeting had 71 attendees.
+distractors:
+- option: B
+  error: misread-value
+  note: Afternoon attendance was 52, above morning attendance of 36.
+- option: C
+  error: causal-overreach
+  note: Morning and afternoon counts, 36 and 52, are both below evening attendance of 71.
+- option: D
+  error: reverse-comparison
+  note: Weekend attendance was 64; the evening meeting had 71 attendees.
+figure:
+  spec: figures/sat-3-r2-lower-q11.fig.yaml
+  svg: figures/sat-3-r2-lower-q11.svg
+  alt: 'Bar graph: Attendance at neighborhood assemblies. The horizontal axis shows Meeting format, with
+    the categories Morning, Afternoon, Evening and Weekend; the vertical axis shows Residents attending
+    from 0 to 80. It shows Residents.'
+  long_description: 'Residents by meeting format: Morning: 36; Afternoon: 52; Evening: 71; Weekend: 64.'

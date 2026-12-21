@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q10
+slot:
+  number: 10
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evidence-scope
+  concept: field-observation
+  evidence_kind: opening-and-closing-times
+  direction: opening-only-association
+passage:
+  kind: text
+  paragraphs:
+  - A field team measured the opening and closing times of flowers in a coastal meadow. On clear days,
+    the blossoms opened earlier than they did on overcast days, but the team recorded no consistent difference
+    in the time they closed. Because the study followed one species for only three weeks, its notes do
+    not show whether the pattern holds in other plants or later in the season. The team plans to repeat
+    the observations in spring.
+stem:
+- type: paragraph
+  text: Which statement best describes what the observations support?
+options:
+  A: On clear days, the blossoms opened later than they did on overcast days.
+  B: Clear days consistently changed both the opening and closing times.
+  C: Clear days were associated with earlier opening, not a consistent change in closing time.
+  D: The three-week pattern establishes how all meadow plants behave throughout the year.
+key: C
+support:
+  quotes:
+  - On clear days, the blossoms opened earlier
+  - recorded no consistent difference in the time they closed
+rationale:
+- type: paragraph
+  text: Choice C is correct. The observations link clear days to earlier opening; they show no consistent
+    closing-time difference.
+- type: paragraph
+  text: Choice A is incorrect. Clear days corresponded to earlier opening, not later opening.
+- type: paragraph
+  text: Choice B is incorrect. The notes report no consistent difference in closing time, so the opening
+    pattern cannot be transferred to closing.
+- type: paragraph
+  text: Choice D is incorrect. The team studied one species over three weeks and explicitly plans more
+    observations before broader claims.
+distractors:
+- option: A
+  error: reverses-opening-pattern
+  note: Clear days corresponded to earlier opening, not later opening.
+- option: B
+  error: extends-to-closing
+  note: The notes report no consistent difference in closing time, so the opening pattern cannot be transferred
+    to closing.
+- option: D
+  error: overgeneralizes-sample
+  note: The team studied one species over three weeks and explicitly plans more observations before broader
+    claims.

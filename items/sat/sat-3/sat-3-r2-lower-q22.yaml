@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q22
+slot:
+  number: 22
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: concession
+  evidence_kind: benefit-followed-by-cost
+  direction: qualify-benefit
+passage:
+  kind: text
+  paragraphs:
+  - A ceramic studio tested two kiln schedules on identical clay tiles. Tiles fired slowly showed fewer
+    surface cracks than tiles fired quickly. The studio now uses the slower schedule for pieces that must
+    withstand outdoor temperature changes. ______, the longer firing time has increased energy costs.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example
+  B: As a result
+  C: Even so
+  D: Similarly
+key: C
+support:
+  quotes:
+  - A ceramic studio tested two kiln schedules on identical clay tiles. Tiles fired slowly showed fewer
+    surface cracks than tiles fired quickly. The studio now uses the slower schedule for pieces that must
+    withstand outdoor temperature changes. ______, t
+rationale:
+- type: paragraph
+  text: Choice C is correct. The transition marks a limitation that contrasts with the benefit of the
+    slower schedule.
+- type: paragraph
+  text: Choice A is incorrect. The energy cost is a drawback, not an example of improved durability.
+- type: paragraph
+  text: Choice B is incorrect. The passage does not say the slower firing caused the energy costs to rise.
+- type: paragraph
+  text: Choice D is incorrect. Energy costs do not parallel the reduced cracking; they qualify the benefit.
+distractors:
+- option: A
+  error: example-not-contrast
+  note: The energy cost is a drawback, not an example of improved durability.
+- option: B
+  error: causal-overclaim
+  note: The passage does not say the slower firing caused the energy costs to rise.
+- option: D
+  error: false-parallel
+  note: Energy costs do not parallel the reduced cracking; they qualify the benefit.
