@@ -20,3 +20,4 @@ y:
   max: 35
   step: 5
 value_labels: true
+scale: 9
