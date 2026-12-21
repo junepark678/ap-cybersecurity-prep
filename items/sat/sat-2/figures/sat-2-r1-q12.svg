@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="366" height="1324" viewBox="0 0 366 1324" role="img" font-family="sans-serif" font-size="12">
+<title>Color retention under bright light</title>
+<rect width="366" height="1324" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="40" data-ymax="100" data-left="62" data-top="62" data-scale="20" data-count="5" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Color retention under bright light</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="1262" x2="342" y2="1262"/>
+<line x1="62" y1="1062" x2="342" y2="1062"/>
+<line x1="62" y1="862" x2="342" y2="862"/>
+<line x1="62" y1="662" x2="342" y2="662"/>
+<line x1="62" y1="462" x2="342" y2="462"/>
+<line x1="62" y1="262" x2="342" y2="262"/>
+<line x1="62" y1="62" x2="342" y2="62"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="1262" x2="342" y2="1262"/>
+<line x1="62" y1="62" x2="62" y2="1262"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="1266">40</text>
+<text x="54" y="1066">50</text>
+<text x="54" y="866">60</text>
+<text x="54" y="666">70</text>
+<text x="54" y="466">80</text>
+<text x="54" y="266">90</text>
+<text x="54" y="66">100</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="1280">0</text>
+<text x="146" y="1280">3</text>
+<text x="202" y="1280">6</text>
+<text x="258" y="1280">9</text>
+<text x="314" y="1280">12</text>
+</g>
+<polyline class="series" data-series="coated" fill="none" stroke="#111111" stroke-width="2.2" points="90,162 146,262 202,382 258,502 314,622"/>
+<circle class="mark" data-series="coated" data-category="0" data-value="95" cx="90" cy="162" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="153" text-anchor="middle" fill="#111111">95</text>
+<circle class="mark" data-series="coated" data-category="3" data-value="90" cx="146" cy="262" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="253" text-anchor="middle" fill="#111111">90</text>
+<circle class="mark" data-series="coated" data-category="6" data-value="84" cx="202" cy="382" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="373" text-anchor="middle" fill="#111111">84</text>
+<circle class="mark" data-series="coated" data-category="9" data-value="78" cx="258" cy="502" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="493" text-anchor="middle" fill="#111111">78</text>
+<circle class="mark" data-series="coated" data-category="12" data-value="72" cx="314" cy="622" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="613" text-anchor="middle" fill="#111111">72</text>
+<polyline class="series" data-series="control" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,162 146,422 202,682 258,922 314,1142"/>
+<circle class="mark" data-series="control" data-category="0" data-value="95" cx="90" cy="162" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle class="mark" data-series="control" data-category="3" data-value="82" cx="146" cy="422" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="413" text-anchor="middle" fill="#111111">82</text>
+<circle class="mark" data-series="control" data-category="6" data-value="69" cx="202" cy="682" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="673" text-anchor="middle" fill="#111111">69</text>
+<circle class="mark" data-series="control" data-category="9" data-value="57" cx="258" cy="922" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="913" text-anchor="middle" fill="#111111">57</text>
+<circle class="mark" data-series="control" data-category="12" data-value="46" cx="314" cy="1142" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="1133" text-anchor="middle" fill="#111111">46</text>
+<text class="x-title" x="202" y="1306" text-anchor="middle" fill="#111111">Hours of exposure</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Color retention</text>
+<line class="swatch" x1="62" y1="36" x2="78" y2="36" stroke="#111111" stroke-width="2"/>
+<circle class="swatch-marker" cx="70" cy="36" r="3.5" fill="#111111" stroke="#111111" stroke-width="1.25"/>
+<text class="legend" x="84" y="40" fill="#111111">Coated fabric</text>
+<line class="swatch" x1="191" y1="36" x2="207" y2="36" stroke="#111111" stroke-width="2" stroke-dasharray="5 3"/>
+<circle class="swatch-marker" cx="199" cy="36" r="3.5" fill="none" stroke="#111111" stroke-width="1.25"/>
+<text class="legend" x="213" y="40" fill="#111111">Control fabric</text>
+</g>
+</svg>

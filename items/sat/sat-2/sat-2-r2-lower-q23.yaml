@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q23
+slot:
+  number: 23
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the
+    author for this form; no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: evidence-to-recommendation
+  evidence_kind: test-results
+  direction: policy-inference
+passage:
+  kind: text
+  paragraphs:
+  - A museum's conservation team tested a light-sensitive pigment on sample tiles
+    before using it in a gallery restoration. The first samples faded quickly under
+    bright lamps, while those kept under lower-intensity lighting retained their color.
+    ______ the team recommended dimmer display lights for the restored tiles.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For instance,
+  B: Given these results,
+  C: Nevertheless,
+  D: By contrast,
+key: B
+support:
+  quotes:
+  - A museum's conservation team tested a light-sensitive pigment on sample tiles
+    before using it in a gallery restoration. The first samples faded quickly under
+    bright lamps, while those kept under lower-intensity lighting retained their color
+rationale:
+- type: paragraph
+  text: Choice B is correct. The recommendation follows from the observed relationship
+    between light intensity and fading.
+- type: paragraph
+  text: Choice A is incorrect. The recommendation is not an example of the fading
+    observations.
+- type: paragraph
+  text: Choice C is incorrect. The recommendation does not oppose the test results;
+    it responds to them.
+- type: paragraph
+  text: Choice D is incorrect. No contrast is being made between the recommendation
+    and the evidence that supports it.
+distractors:
+- option: A
+  error: example-for-recommendation
+  note: The recommendation is not an example of the fading observations.
+- option: C
+  error: opposition-for-support
+  note: The recommendation does not oppose the test results; it responds to them.
+- option: D
+  error: contrast-without-opposition
+  note: No contrast is being made between the recommendation and the evidence that
+    supports it.

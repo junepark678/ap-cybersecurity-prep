@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evidence-based-inference
+  concept: erosion-and-recognizability
+  evidence_kind: observed-surface-differences
+  direction: possible-explanation
+passage:
+  kind: text
+  paragraphs:
+  - A geologist comparing impact craters on two nearby plateaus initially expected the older surface to
+    hold more small craters, since it had been exposed to incoming debris for longer. Yet the survey found
+    fewer small craters there than on the younger plateau. The older surface also showed many shallow
+    depressions whose edges had softened, while the younger surface's small craters had sharper rims.
+    The geologist proposed that windblown grit may gradually wear down small craters until they are difficult
+    to distinguish from the surrounding ground, though larger craters remain visible.
+stem:
+- type: paragraph
+  text: Which choice is best supported by the text?
+options:
+  A: The older plateau probably experienced fewer impacts than the younger one.
+  B: Windblown grit may help explain why the older plateau has fewer recognizable small craters.
+  C: The younger plateau's small craters are likely older because their rims remain sharp.
+  D: Large craters on the older plateau formed after its small craters disappeared.
+key: B
+support:
+  quotes:
+  - windblown grit may gradually wear down small craters until they are difficult to distinguish
+rationale:
+- type: paragraph
+  text: Choice B is correct. The text reports softened shallow depressions on the older plateau and proposes
+    that windblown grit makes small craters harder to distinguish.
+- type: paragraph
+  text: Choice A is incorrect. The initial expectation assumes longer exposure could mean more impacts,
+    and the text offers erosion as an explanation for the count difference.
+- type: paragraph
+  text: Choice C is incorrect. The sharper rims are on the younger plateau, and no claim says they indicate
+    greater age.
+- type: paragraph
+  text: Choice D is incorrect. The passage says larger craters remain visible, not that they formed after
+    small ones disappeared.
+distractors:
+- option: A
+  error: unsupported
+  note: The initial expectation assumes longer exposure could mean more impacts, and the text offers erosion
+    as an explanation for the count difference.
+- option: C
+  error: reversal
+  note: The sharper rims are on the younger plateau, and no claim says they indicate greater age.
+- option: D
+  error: unsupported-sequence
+  note: The passage says larger craters remain visible, not that they formed after small ones disappeared.

@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-punctuation
+  concept: nonessential-clause
+  evidence_kind: punctuation
+  direction: paired-commas
+passage:
+  kind: text
+  paragraphs:
+  - Researchers studying a small glacier placed stakes across its lower edge and measured their positions
+    each spring. Several stakes shifted downhill, though the amount varied across the valley. Because
+    snowfall can bury a stake and make its movement difficult to track, the team also compared photographs
+    taken from the same ridge. The combined records indicated that the glacier's lower edge had advanced
+    during one unusually snowy year. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The photographs, which were taken from the same ridge, helped researchers compare the glacier's edge
+    over time.
+  B: The photographs which were taken from the same ridge helped researchers compare the glacier's edge
+    over time.
+  C: The photographs, which were taken from the same ridge helped researchers compare the glacier's edge
+    over time.
+  D: The photographs; which were taken from the same ridge; helped researchers compare the glacier's edge
+    over time.
+key: A
+support:
+  convention: paired-commas
+rationale:
+- type: paragraph
+  text: Choice A is correct. The sentence is complete and its punctuation follows standard written English.
+- type: paragraph
+  text: Choice B is incorrect. The clause adds nonessential information about the photographs and needs
+    commas on both sides.
+- type: paragraph
+  text: Choice C is incorrect. The nonessential clause needs a closing comma before the main verb.
+- type: paragraph
+  text: Choice D is incorrect. Semicolons cannot enclose a dependent relative clause.
+distractors:
+- option: B
+  error: punctuation
+  note: The clause adds nonessential information about the photographs and needs commas on both sides.
+- option: C
+  error: grammar
+  note: The nonessential clause needs a closing comma before the main verb.
+- option: D
+  error: meaning
+  note: Semicolons cannot enclose a dependent relative clause.

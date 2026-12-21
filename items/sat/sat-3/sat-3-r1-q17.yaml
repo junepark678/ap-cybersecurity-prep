@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q17
+slot:
+  number: 17
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: possessive
+  concept: plural-possessive
+  evidence_kind: punctuation
+  direction: ownership
+passage:
+  kind: text
+  paragraphs:
+  - A community kitchen tested three ways to keep lentil stew warm during a long serving period. In one
+    trial, cooks moved the pot from a burner to an insulated cabinet; in another, they left it on low
+    heat and stirred every ten minutes. The first method used less energy, but the stew cooled more near
+    the pot's edge. The team recorded temperatures at four points before deciding whether the cabinet
+    could work for larger events. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The cooks temperature readings showed that the insulated cabinet reduced energy use.
+  B: The cook's temperature readings showed that the insulated cabinet reduced energy use.
+  C: The cooks, temperature readings showed that the insulated cabinet reduced energy use.
+  D: The cooks' temperature readings showed that the insulated cabinet reduced energy use.
+key: D
+support:
+  convention: plural-possessive-apostrophe
+rationale:
+- type: paragraph
+  text: Choice D is correct. The sentence is complete and its punctuation follows standard written English.
+- type: paragraph
+  text: Choice A is incorrect. The plural possessive noun needs an apostrophe before the s.
+- type: paragraph
+  text: Choice B is incorrect. The singular possessive incorrectly refers to one cook rather than the
+    group.
+- type: paragraph
+  text: Choice C is incorrect. A comma cannot mark possession and incorrectly separates the noun from
+    its modifier.
+distractors:
+- option: A
+  error: punctuation
+  note: The plural possessive noun needs an apostrophe before the s.
+- option: B
+  error: grammar
+  note: The singular possessive incorrectly refers to one cook rather than the group.
+- option: C
+  error: meaning
+  note: A comma cannot mark possession and incorrectly separates the noun from its modifier.

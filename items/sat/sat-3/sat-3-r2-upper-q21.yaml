@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: port-customs-ledgers
+  evidence_kind: sentence-structure
+  direction: plural-possessive-apostrophe
+passage:
+  kind: text
+  paragraphs:
+  - A historian examining a port city's customs records found that officials grouped imported ceramics
+    by origin and intended use. The ledgers list bowls from several workshops, and note whether merchants
+    sold them to households or inns. Because the categories changed over time, the historian is comparing
+    entries from multiple decades before drawing conclusions about consumer habits. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The ledger's shifting category complicate comparisons, which requires careful interpretation.
+  B: The ledgers' shifting categories complicate comparisons, and they require careful interpretation.
+  C: The ledgers shifting categories complicate comparisons, and they require careful interpretation.
+  D: The ledgers' shifting categories complicates comparisons, and they require careful interpretation.
+key: B
+support:
+  quotes:
+  - A historian examining a port city's customs records found th
+  convention: plural-possessive-apostrophe
+rationale:
+- type: paragraph
+  text: Choice B is correct. The correct answer applies plural possessive apostrophe.
+- type: paragraph
+  text: Choice A is incorrect. The sentence identifies multiple ledgers, so its possessive needs the plural form ledgers’.
+- type: paragraph
+  text: Choice C is incorrect. The possessive ledgers' needs an apostrophe to show the categories belong
+    to the ledgers.
+- type: paragraph
+  text: Choice D is incorrect. The plural subject categories requires complicate.
+distractors:
+- option: A
+  error: plural-possessive-apostrophe
+  note: The sentence identifies multiple ledgers, so its possessive needs the plural form ledgers’.
+- option: C
+  error: missing-possessive-apostrophe
+  note: Ledgers is plural but needs an apostrophe after the s to show possession.
+- option: D
+  error: subject-verb-agreement
+  note: The plural subject categories requires complicate.

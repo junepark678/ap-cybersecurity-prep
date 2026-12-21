@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: tidal-sensor-study
+  evidence_kind: sentence-structure
+  direction: introductory-modifier
+passage:
+  kind: text
+  paragraphs:
+  - At a coastal research station, technicians lower sensors from a floating platform to measure salt
+    levels at several depths. A cable keeps each sensor connected to a recorder, while a marker logs the
+    water's position. The team repeats readings during changing tides so brief fluctuations are not mistaken
+    for lasting patterns. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Recording measurements every hour, the readings can be compared across the tide by technicians.
+  B: Recording measurements every hour, technicians compares readings across the tide.
+  C: Recording measurements every hour, the technicians can compare readings across the tide.
+  D: Recording measurements every hour, the technicians comparing readings across the tide.
+key: C
+support:
+  quotes:
+  - At a coastal research station, technicians lower sensors fro
+  convention: introductory-modifier
+rationale:
+- type: paragraph
+  text: Choice C is correct. The correct answer applies introductory modifier.
+- type: paragraph
+  text: Choice A is incorrect. The readings did not record measurements; the introductory phrase must
+    modify technicians.
+- type: paragraph
+  text: Choice B is incorrect. The plural subject technicians requires compare.
+- type: paragraph
+  text: Choice D is incorrect. The clause lacks a finite verb after its subject technicians.
+distractors:
+- option: A
+  error: dangling-modifier
+  note: The readings did not record measurements; the introductory phrase must modify technicians.
+- option: B
+  error: plural-subject-verb
+  note: The plural subject technicians requires compare.
+- option: D
+  error: sentence-fragment
+  note: The clause lacks a finite verb after its subject technicians.
