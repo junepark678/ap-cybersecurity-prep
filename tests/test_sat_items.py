@@ -133,6 +133,36 @@ def assert_figure_block(block: dict[str, Any], item: dict[str, Any]) -> None:
     assert block["long_description"] == item["figure"]["long_description"]
 
 
+def test_the_lower_second_reading_and_writing_module_is_whole_and_its_keys_are_balanced(
+    record: dict[str, Any], items: dict[str, dict[str, Any]]
+) -> None:
+    module = next(m for m in record["modules"] if m["id"] == "r2-lower")
+    assert [s["id"] for s in module["slots"] if s["id"] not in items] == []
+    keys = [items[s["id"]]["key"] for s in module["slots"]]
+    assert len(keys) == 27 and sat_clues.key_balance_problems("sat-1/r2-lower", keys, "rw") == []
+    assert {s["stimulus"]["graphic"] for s in module["slots"]} == {"none", "table", "line-graph"}
+    for slot in module["slots"]:
+        item = items[slot["id"]]
+        graphic = slot["stimulus"]["graphic"]
+        assert ("figure" in item) == (graphic == "line-graph"), slot["id"]
+        assert ("table" in item["passage"]) == (graphic == "table"), slot["id"]
+        assert not any(block["type"] == "figure" for block in item["stem"]), slot["id"]
+    assert items["sat-1-r2-lower-q11"]["figure"]["spec"] == "figures/sat-1-r2-lower-q11.fig.yaml"
+
+
+def test_the_names_of_the_lower_second_module_are_its_own(items: dict[str, dict[str, Any]]) -> None:
+    def registered(module_id: str) -> set[str]:
+        return {
+            name
+            for item in items.values()
+            if item["slot"]["module"] == module_id
+            for group in item["provenance"].get("registered", {}).values()
+            for name in group
+        }
+
+    assert registered("r2-lower") and not registered("r2-lower") & registered("r1")
+
+
 def test_the_pilot_keys_and_formats(items: dict[str, dict[str, Any]]) -> None:
     keys = {name: items[name]["key"] for name in PILOT}
     assert keys == {
@@ -316,7 +346,7 @@ def test_the_partial_plan_names_only_drafted_modules_and_carries_the_figures(
 ) -> None:
     out = I.plan_source(record, items, BASE, tmp_path, complete=False)
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
-    assert [m["id"] for m in plan["modules"]] == ["r1", "m1"]
+    assert [m["id"] for m in plan["modules"]] == ["r1", "r2-lower", "m1"]
     for module in plan["modules"]:
         assert [i["id"] for i in module["items"]] == sorted(
             n for n in items if items[n]["slot"]["module"] == module["id"]
@@ -331,7 +361,7 @@ def test_the_partial_plan_names_only_drafted_modules_and_carries_the_figures(
     assert notes["passage"][0]["type"] == "paragraph" and notes["passage"][1]["text"].startswith(
         "• "
     )
-    spr = {i["id"]: i for i in plan["modules"][1]["items"]}["sat-1-m1-q09"]
+    spr = {i["id"]: i for i in plan["modules"][2]["items"]}["sat-1-m1-q09"]
     assert spr["kind"] == "numeric" and "options" not in spr
     assert (
         json.loads((out / "keys" / "m1.json").read_text(encoding="utf-8"))["sat-1-m1-q09"]["key"]

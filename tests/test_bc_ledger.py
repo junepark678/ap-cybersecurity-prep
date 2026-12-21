@@ -161,7 +161,10 @@ SEAL = "6" * 64
 
 def _solve(family: str, answer: str, agrees: bool, item_hash: str, seconds: int = 100) -> dict:
     return {
-        "solver": {"model": f"fixture-{family}", "family": family},
+        "solver": {
+            "model": {"b": "gpt-6-2-astra", "c": "claude-fable-5-2", "d": "gpt-6-2-sol"}[family],
+            "family": "claude" if family == "c" else "openai",
+        },
         "blind": True,
         "item_hash": item_hash,
         "sealed_sha256": SEAL,
@@ -174,14 +177,17 @@ def _solve(family: str, answer: str, agrees: bool, item_hash: str, seconds: int 
 
 
 def _adjudication(outcome: str, supersedes: str | None) -> dict[str, Any]:
-    return {
+    record = {
         "id": "bc-1-A001",
         "outcome": outcome,
-        "by": ["fixture-adjudicator"],
+        "by": ["claude-opus-5-5"],
         "date": "2026-12-21",
         "rationale": "fixture",
         "supersedes_hash": supersedes,
     }
+    if outcome in led.K.REVISING_OUTCOMES:
+        record["superseded_dissenting_lines"] = ["gpt-astra"]
+    return record
 
 
 def test_valid_solver_error_record_passes(
@@ -195,17 +201,17 @@ def test_valid_solver_error_record_passes(
             {
                 "op": "set",
                 "path": f"{HARD}.solves[0]",
-                "value": _solve("fixture-b", "A", False, item_hash),
+                "value": _solve("b", "A", False, item_hash),
             },
             {
                 "op": "set",
                 "path": f"{HARD}.solves[1]",
-                "value": _solve("fixture-c", key, True, item_hash),
+                "value": _solve("c", key, True, item_hash),
             },
             {
                 "op": "set",
                 "path": f"{HARD}.solves[2]",
-                "value": _solve("fixture-d", key, True, item_hash),
+                "value": _solve("d", key, True, item_hash),
             },
             {"op": "set", "path": f"{HARD}.status", "value": "adjudicated"},
             {
@@ -221,8 +227,14 @@ def test_valid_solver_error_record_passes(
 @pytest.mark.parametrize(
     "outcome", ["key-corrected", "item-revised", "slot-change", "withdrawn-replaced"]
 )
-def test_valid_revised_record_passes(
-    outcome: str, base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+@pytest.mark.parametrize("adjudicator", ["claude-opus-5-5", "gpt-6-3-astra"])
+def test_revised_record_checks_original_dissenting_line(
+    outcome: str,
+    adjudicator: str,
+    base: dict[str, Any],
+    form: bp.Form,
+    strands: bp.Strands,
+    blueprint_sha: str,
 ) -> None:
     key = base["rows"][1]["key"]
     changed = apply_edits(
@@ -232,18 +244,33 @@ def test_valid_revised_record_passes(
             {
                 "op": "set",
                 "path": f"{HARD}.solves[0]",
-                "value": _solve("fixture-b", key, True, NEW),
+                "value": _solve("b", key, True, NEW),
             },
             {
                 "op": "set",
                 "path": f"{HARD}.solves[1]",
-                "value": _solve("fixture-c", key, True, NEW),
+                "value": _solve("c", key, True, NEW),
             },
             {"op": "set", "path": f"{HARD}.status", "value": "adjudicated"},
-            {"op": "set", "path": f"{HARD}.adjudication", "value": _adjudication(outcome, OLD)},
+            {
+                "op": "set",
+                "path": f"{HARD}.adjudication",
+                "value": {**_adjudication(outcome, OLD), "by": [adjudicator]},
+            },
         ],
     )
-    assert judge(changed, form, strands, blueprint_sha, current_hashes(changed)) == []
+    found = judge(changed, form, strands, blueprint_sha, current_hashes(changed))
+    if adjudicator == "claude-opus-5-5":
+        assert found == []
+    else:
+        assert [v.rule for v in found] == ["ledger outcome"]
+        assert "adjudicator line distinct" in found[0].limit
+
+    del changed["rows"][1]["adjudication"]["superseded_dissenting_lines"]
+    assert any(
+        "superseded evidence" in v.limit
+        for v in judge(changed, form, strands, blueprint_sha, current_hashes(changed))
+    )
 
 
 def test_a_rubric_finding_excuses_a_point_gap(
@@ -798,3 +825,46 @@ def test_an_exact_number_row_needs_a_numeric_reference(
     row["machine"]["reference"] = "C"
     found = led.check_ledger(data, form, strands, blueprint_sha, None)
     assert "ledger reference" in rules_of(found)
+
+
+@pytest.mark.parametrize(
+    ("claim", "passing", "failing"),
+    [
+        ({"kind": "sign", "sign": "positive"}, "0.01", "0.0000000001"),
+        ({"kind": "sign", "sign": "negative"}, "-0.01", "0.01"),
+        ({"kind": "sign", "sign": "zero"}, "0.000000001", "0.0000000011"),
+        ({"kind": "order", "lower": "1", "upper": "3"}, "2", "2.1"),
+        ({"kind": "threshold", "direction": "above", "value": "2"}, "2.1", "2.000000001"),
+        ({"kind": "threshold", "direction": "below", "value": "2"}, "1.9", "2"),
+        ({"kind": "interval", "lower": "1", "upper": "2"}, "2.000000001", "2.000000003"),
+    ],
+)
+def test_numeric_statement_claim(claim: dict[str, str], passing: str, failing: str) -> None:
+    from bc_ledger_base import machine
+
+    plan = {"answer_form": "statement", "check": "numeric", "calculator": {"class": "active"}}
+    row = {"machine": {**machine("numeric", active=True), "claim": claim}}
+    row["machine"]["reference"] = passing
+    assert led._machine_rules("fixture", row, plan, None) == []
+    row["machine"]["reference"] = failing
+    assert [v.rule for v in led._machine_rules("fixture", row, plan, None)] == ["ledger claim"]
+    del row["machine"]["claim"]
+    assert [v.rule for v in led._machine_rules("fixture", row, plan, None)] == ["ledger claim"]
+
+
+def test_line_independence_counts_versions_and_validates_identity(
+    base: dict[str, Any], form: bp.Form, strands: bp.Strands, blueprint_sha: str
+) -> None:
+    target = f"{HARD}.solves[1].solver"
+    for model, family, rules in (
+        ("gpt-7.1-astra", "openai", {"ledger solve count"}),
+        ("claude-sonnet-6-1", "claude", {"ledger solve count", "ledger family"}),
+        ("gpt-7.1-mystery", "openai", {"ledger solve count", "ledger family"}),
+        ("claude-fable-5-2", "openai", {"ledger solve count", "ledger family"}),
+    ):
+        changed = apply_edits(
+            base, [{"op": "set", "path": target, "value": {"model": model, "family": family}}]
+        )
+        assert {
+            v.rule for v in judge(changed, form, strands, blueprint_sha, current_hashes(base))
+        } == rules

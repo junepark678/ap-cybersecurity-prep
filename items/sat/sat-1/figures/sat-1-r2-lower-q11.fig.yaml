@@ -1,0 +1,44 @@
+schema_version: 1
+id: sat-1-r2-lower-q11
+kind: line-graph
+title: Bees leaving each hive
+x_label: Time of day
+y_label: Bees per 10 seconds
+categories:
+- 6am
+- 8am
+- 10am
+- Noon
+- 2pm
+- 4pm
+- 6pm
+- 8pm
+series:
+- id: sunny
+  label: Sunny hive
+  values:
+  - 4
+  - 8
+  - 10
+  - 10
+  - 8
+  - 4
+  - 2
+  - 0
+- id: shaded
+  label: Shaded hive
+  values:
+  - 2
+  - 4
+  - 8
+  - 10
+  - 8
+  - 6
+  - 2
+  - 0
+y:
+  min: 0
+  max: 12
+  step: 2
+scale: 24
+value_labels: true

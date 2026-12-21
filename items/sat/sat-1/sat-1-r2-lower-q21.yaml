@@ -1,0 +1,58 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q21
+slot:
+  number: 21
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the dance academy are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-parallel-structure
+  concept: correlative-parallelism
+  evidence_kind: parallel-structure
+  direction: match-infinitive
+passage:
+  kind: text
+  paragraphs:
+  - The academy's summer course teaches young dancers not only to memorize the steps of a piece but also ______ the story that the piece is meant to tell. By the final week, each student is expected to explain to the whole class how one gesture in the piece conveys part of the story.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: conveying
+  B: that they should convey
+  C: they can convey
+  D: to convey
+key: D
+support:
+  convention: parallel-structure
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The pair not only to memorize ... but also must have matching parts, and the first part is the infinitive phrase to memorize the steps, so the second must be an infinitive too: to convey the story.'
+- type: paragraph
+  text: Choice A uses an -ing form, which does not match the infinitive. Choice B begins a clause with that, where the first part is an infinitive phrase. Choice C gives a subject and verb, which cannot be paired with an infinitive phrase.
+distractors:
+- option: A
+  error: gerund-for-infinitive
+  note: An -ing form does not match the infinitive to memorize that follows not only, so the pair is not parallel.
+- option: B
+  error: clause-for-infinitive
+  note: Introduces a clause where the first part of the pair has an infinitive phrase, so the two parts do not match.
+- option: C
+  error: clause-for-infinitive-alt
+  note: A subject and verb cannot be paired with the infinitive phrase to memorize the steps.

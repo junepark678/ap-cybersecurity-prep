@@ -1,10 +1,10 @@
-# A corrected key is re-checked by two solvers from two other families, not one.
+# A corrected key is re-checked by two solvers from two independent lines, not one.
 base: ledger
 hashes: ledger
 edits:
   - {op: set, path: "rows[item=bc-1-mcq-a-q01].status", value: adjudicated}
   - {op: set, path: "rows[item=bc-1-mcq-a-q01].item_hash", value: 4567456789abcdef4567456789abcdef4567456789abcdef4567456789abcdef}
   - {op: set, path: "rows[item=bc-1-mcq-a-q01].solves[0].item_hash", value: 4567456789abcdef4567456789abcdef4567456789abcdef4567456789abcdef}
-  - {op: set, path: "rows[item=bc-1-mcq-a-q01].adjudication", value: {by: [fixture-adjudicator], date: '2026-12-21', id: bc-1-A001, outcome: key-corrected, rationale: fixture, supersedes_hash: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}}
+  - {op: set, path: "rows[item=bc-1-mcq-a-q01].adjudication", value: {by: [claude-opus-5-5], date: '2026-12-21', id: bc-1-A001, outcome: key-corrected, rationale: fixture, superseded_dissenting_lines: [gpt-astra], supersedes_hash: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}}
 expect:
   - {rule: "ledger solve count", where: "bc-1 bc-1-mcq-a-q01"}
