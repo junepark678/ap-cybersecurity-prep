@@ -518,3 +518,140 @@ def test_study_math_reference_annotations(tmp_path):
     inspect(tmp_path / "reference.pdf", "a4", study, report)
     assert study.links
     assert not report.failures, report.json()
+
+
+def _frq_documents():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    return documents(*package_from_plan(ROOT / "exams/fixtures/fx-bc-frq"))
+
+
+def _raw(doc: PlanDocument) -> list[str]:
+    return [part["c"][1] for part in doc.inlines if part["t"] == "RawInline"]
+
+
+def _plain(doc: PlanDocument) -> str:
+    """The document's words, with a space for each TeX command between them."""
+    words = "".join(
+        part["c"] if part["t"] == "Str" else "" if part["t"] == "Math" else " "
+        for part in doc.inlines
+    )
+    return " ".join(words.split())
+
+
+def test_response_booklet_maps_a_page_to_each_written_part():
+    """#360: one blank page per question part, headed as the screen heads it, with the section's
+    calculator rule for the part and the item ID, in order after a cover that lists each page's
+    number. No prompt, key or rubric text."""
+    from apcy.versioned import package_from_plan
+
+    books = _frq_documents()
+    responses = [name for name in books if name.startswith("responses-")]
+    assert responses == ["responses-frq-a", "responses-frq-b"]
+    manifest, assets = package_from_plan(ROOT / "exams/fixtures/fx-bc-frq")
+    rules = {"frq-a": "A graphing calculator is permitted for this part.",
+             "frq-b": "No calculator is permitted for this part."}
+    for module in ("frq-a", "frq-b"):
+        doc = books[f"responses-{module}"]
+        items = assets["questions"][module]["items"]
+        expected = [(item, part["part"]) for item in items for part in item["parts"]]
+        pages = [line for line in _raw(doc) if line.startswith(r"\responsepage{")]
+        assert len(pages) == len(expected) == len(doc.references)
+        assert doc.references == [item["id"] for item, _ in expected]
+        numbers = [line[2:-1] for line in _raw(doc) if re.fullmatch(r"\}\{\d+\}", line)]
+        assert numbers == [str(page) for page in range(2, len(expected) + 2)]
+        # Blank pages: no prompt blocks, parts or formulas, and no ruled response area.
+        prompts = (r"\planpart", r"\question", r"\planresponse")
+        assert not [line for line in _raw(doc) if line.startswith(prompts)]
+        assert not [part for part in doc.inlines if part["t"] == "Math"]
+        plain = _plain(doc)
+        for page, (item, letter) in enumerate(expected, 2):
+            assert f"{page} Question {item['number']} ({letter})" in plain
+        assert plain.count(rules[module]) == 2 * len(expected)
+        for item in items:
+            for part in item["parts"]:
+                assert part["stem"][0]["text"] not in plain
+            answer = assets["answers"][module]["items"][item["id"]]
+            assert answer["rationale"] not in plain
+            assert not any(c["text"] in plain for c in answer["scoring"]["criteria"])
+        first = assets["answers"][module]["items"][items[0]["id"]]
+        assert first["rationale"] in doc.withheld
+
+
+def test_question_booklet_prints_parts_and_points_to_the_response_booklet():
+    books = _frq_documents()
+    booklet = books["booklet-frq-b"]
+    raw = _raw(booklet)
+    # Each part of the section's four prompts, then of the two read-only earlier prompts.
+    assert raw.count(r"\planpart{") == 3 + 3 + 4 + 3 + 4 + 3
+    assert r"\planresponse" not in raw
+    pointers = [index for index, line in enumerate(raw) if line == r"\planelsewhere{"]
+    assert len(pointers) == 4
+    plain = _plain(booklet)
+    assert "on its own page: Question 5 (a) to Question 5 (d)." in plain
+    sheet = _plain(books["sheet-frq-b"])
+    assert "Written in the response booklet: Question 3 (a) to Question 3 (c)" in sheet
+    assert "Worked answer" not in plain and "Rubric point" not in plain
+    # The worked key still holds every criterion.
+    assert "Rubric point for part (d) of synthetic prompt 5" in _plain(books["review-frq-b"])
+
+
+def test_forms_without_written_parts_keep_their_documents():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    for form in ("fx-math", "fx-paper4", "fx-bc-score", "fx-bc-timed"):
+        books = documents(*package_from_plan(ROOT / f"exams/fixtures/{form}"))
+        assert not [name for name in books if name.startswith("responses-")], form
+        for doc in books.values():
+            assert r"\planpart{" not in _raw(doc) and r"\planelsewhere{" not in _raw(doc)
+
+
+def test_student_documents_refuse_key_or_rubric_text():
+    books = _frq_documents()
+    doc = books["responses-frq-a"]
+    rationale = next(value for value in doc.withheld if value.startswith("Worked answer"))
+    doc.check_withheld("Question 1 (a)\nfx-bc-frq-frq-a-q01\n")
+    with pytest.raises(ValueError, match="key or rubric"):
+        # Wrapped across lines as Poppler may extract it.
+        doc.check_withheld("Question 1 (a)\n" + rationale.replace(" ", "\n", 3))
+    assert books["review-frq-a"].withheld == []
+
+
+def test_response_booklet_pages_are_blank_frames(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    books = _frq_documents()
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    doc = books["responses-frq-b"]
+    typeset("responses", doc, work, tmp_path, "a4", version)
+    pdf = tmp_path / "responses.pdf"
+    report = Report()
+    inspect(pdf, "a4", doc, report)
+    assert not report.failures, report.json()
+    extracted = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
+    pages = extracted.removesuffix("\f").split("\f")
+    questions = ((3, "abc"), (4, "abc"), (5, "abcd"), (6, "abc"))
+    headings = [f"Question {n} ({p})" for n, parts in questions for p in parts]
+    assert len(pages) == 1 + len(headings)
+    for page, heading in zip(pages[1:], headings, strict=True):
+        lines = [line.strip() for line in page.splitlines() if line.strip()]
+        # Running head, the part's heading with its item ID, its calculator rule, then nothing
+        # but the running foot.
+        assert lines[1].startswith(heading)
+        assert lines[2] == "No calculator is permitted for this part."
+        assert len(lines) == 4
+    # The frame spans the text block: its sides run from under the heading to near the foot on
+    # every part page.
+    for number in range(2, len(pages) + 1):
+        raster = subprocess.check_output(
+            ["pdftoppm", "-gray", "-r", "72", "-f", str(number), "-singlefile", pdf]
+        )
+        _, size, _, pixels = raster.split(b"\n", 3)
+        width, height = map(int, size.split())
+        left = next(x for x in range(width) if pixels[(height // 2) * width + x] < 245)
+        column = [pixels[y * width + left] < 245 for y in range(height)]
+        assert sum(column) > height * 0.7, number

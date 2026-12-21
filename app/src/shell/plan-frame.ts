@@ -26,12 +26,20 @@ export function sittingSubject(session: Pick<PlanSession, 'manifest' | 'question
   return planSubject(session.manifest, numbers);
 }
 
+/** Whether a response is a handwritten question's list of written parts marked complete (#360). */
+const isPartList = (response: PlanItemState['response'] | undefined): response is readonly string[] => Array.isArray(response);
+
+/** The letters of a handwritten question's written parts marked complete (#360); none for any other response. */
+export const partsDone = (response: PlanItemState['response'] | undefined): readonly string[] => isPartList(response) ? response : [];
+
 /**
  * Whether a plan item holds work, by its kind's rule: a chosen option, a numeric answer with a character other than
- * white space, a typed response with text, or a paper item marked done.
+ * white space, a typed response with text, a paper item marked done or, for one in written parts (`parts`, #360),
+ * every part marked complete.
  */
-export function planAnswered(value: Pick<PlanItemState, 'response'> | undefined): boolean {
+export function planAnswered(value: Pick<PlanItemState, 'response'> | undefined, parts?: readonly string[]): boolean {
   const response = value?.response;
+  if (isPartList(response)) return !!parts?.length && parts.every(part => response.includes(part));
   if (typeof response === 'string') return response.trim() !== '';
   if (response && typeof response === 'object') return isAnswered(response);
   return response === true;
@@ -39,7 +47,7 @@ export function planAnswered(value: Pick<PlanItemState, 'response'> | undefined)
 
 /** How the grids read a plan item's work: answered by its kind's rule, and marked for review. */
 export const planItemWork = (state: Pick<PlanState, 'items'>): ItemWork => ({
-  answered: item => planAnswered(state.items[item.id]),
+  answered: item => planAnswered(state.items[item.id], item.parts),
   marked: item => state.items[item.id]?.marked === true,
 });
 

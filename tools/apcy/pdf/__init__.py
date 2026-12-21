@@ -148,7 +148,7 @@ def _reset(output: Path, stage: Path, outputs: list[str]) -> None:
     if "print-plan.json" in outputs:
         # A revised plan can remove a module. Clear its reserved proof names too.
         owned = re.compile(
-            r"(?:(?:booklet|sheet|review|routing)-[a-z0-9-]+|local-tally)\.(?:pdf|log)"
+            r"(?:(?:booklet|sheet|responses|review|routing)-[a-z0-9-]+|local-tally)\.(?:pdf|log)"
         )
         prior = {
             path.name

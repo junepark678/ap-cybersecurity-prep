@@ -1,8 +1,71 @@
 import { describe, expect, it, vi } from 'vitest';
-import { recoverPlanRoute } from './plan-session';
+import { recoverPlanRoute, validPaperResponse, validPlanResponse } from './plan-session';
+import { planIdentity, validPlanSnapshot } from './plan-snapshot';
 import { partAt } from './plan';
 import { minute } from './time';
 import { finishPart as finish, planFixture as fixture, readRepoJson } from '../testing/plan-fixture';
+
+describe('written parts of a handwritten question (#360)', () => {
+  const id = 'fx-bc-frq-frq-a-q01';
+
+  it('takes the letters of the parts marked complete, once each and in the item\'s order, or the flag without parts', () => {
+    const parts = ['a', 'b', 'c', 'd'];
+    for (const value of [[], ['a'], ['b', 'd'], ['a', 'b', 'c', 'd']]) expect(validPaperResponse(value, parts)).toBe(true);
+    for (const value of [true, false, 'a', ['d', 'b'], ['a', 'a'], ['e'], ['A'], [1], [null], {}, ['a', 'b', 'c', 'd', 'e']])
+      expect(validPaperResponse(value, parts)).toBe(false);
+    expect(validPaperResponse(true, undefined)).toBe(true);
+    expect(validPaperResponse(['a'], undefined)).toBe(false);
+    expect(validPlanResponse('paper', null, 4, parts)).toBe(true);
+    expect(validPlanResponse('typed', ['a'], 4)).toBe(false);
+  });
+
+  it('marks parts with no typed answer, refuses any other shape, and loads no answers or keys in the sitting', async () => {
+    const { start, exam } = fixture('fx-bc-frq');
+    const session = start();
+    await session.ready;
+    await session.dispatch({ type: 'begin' });
+    expect(session.getState().items[id].response).toBeNull();
+    expect(await session.dispatch({ type: 'respond', id, value: ['a', 'c'] })).toBe(true);
+    for (const value of [true, ['c', 'a'], ['e'], ['a', 'a'], { v: 1, paragraphs: [] }])
+      expect(await session.dispatch({ type: 'respond', id, value: value as never })).toBe(false);
+    expect(session.getState().items[id].response).toEqual(['a', 'c']);
+    expect(await session.dispatch({ type: 'respond', id, value: [] })).toBe(true);
+    expect(session.getState().items[id].response).toEqual([]);
+    expect(exam.answers).not.toHaveBeenCalled();
+    expect(exam.routeKeys).not.toHaveBeenCalled();
+  });
+
+  it('reopens on the same marks, and a second attempt\'s marks are its own', async () => {
+    const { start } = fixture('fx-bc-frq', { clockOnExit: 'freezes' });
+    const first = start(), second = start('second');
+    await Promise.all([first.ready, second.ready]);
+    await first.dispatch({ type: 'begin' });
+    await second.dispatch({ type: 'begin' });
+    await first.dispatch({ type: 'respond', id, value: ['b', 'd'] });
+    await second.dispatch({ type: 'respond', id, value: ['a'] });
+    const before = first.getState();
+    await first.dispatch({ type: 'leave' });
+    await first.dispatch({ type: 'reopen' });
+    expect(first.getState().phase).toEqual(before.phase);
+    expect(first.getState().items).toEqual(before.items);
+    expect(second.getState().items[id].response).toEqual(['a']);
+  });
+
+  it('restores a saved attempt with marks and refuses one whose marks are out of order or unknown', async () => {
+    const { start, exam } = fixture('fx-bc-frq');
+    const session = start();
+    await session.ready;
+    await session.dispatch({ type: 'begin' });
+    await session.dispatch({ type: 'respond', id, value: ['a', 'd'] });
+    const { saveFailed: _saveFailed, ...state } = session.getState();
+    const snapshot = { version: 2, id: 'first', examId: planIdentity(exam), examHash: exam.manifest.plan_hash,
+      options: { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'runs' }, state };
+    expect(validPlanSnapshot(snapshot, exam)).toBe(true);
+    for (const response of [['d', 'a'], ['a', 'e'], true, 'a'])
+      expect(validPlanSnapshot({ ...snapshot, state: { ...state, items: { ...state.items, [id]: { ...state.items[id], response } } } }, exam))
+        .toBe(false);
+  });
+});
 
 describe('plan clocks and locks', () => {
   it.each([
