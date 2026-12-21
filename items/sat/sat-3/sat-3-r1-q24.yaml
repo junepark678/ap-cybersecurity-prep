@@ -24,52 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: temporary-access-despite-closure
-  evidence_kind: closure-and-access-response
+  concept: survey-completion-despite-access-cost
+  evidence_kind: fieldwork-obstacle-and-outcome
   direction: concede-obstacle
 passage:
   kind: text
   paragraphs:
-  - A coastal town repaired a wooden signal tower that had guided fishing boats into its harbor.
-    Engineers found that the stair landing needed extensive work, and the tower had to close for
-    most of the summer. Residents worried that visitors would lose access to the landmark during
-    the busy season. ______, the crew arranged a temporary viewing platform beside the harbor, where
-    visitors could still see the tower up close.
+  - A marine biology team moved its tide-pool survey to a rocky cove after a storm damaged the usual
+    path to the shore. The cove was farther from the lab, and reaching it required carrying equipment
+    over uneven ground. The team recorded the added travel time but kept the survey protocol unchanged.
+    ______ the researchers completed every planned count before the next high tide.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For that matter,
-  B: For instance,
+  A: For example,
+  B: As a result,
   C: Even so,
-  D: Thereafter,
+  D: Afterward,
 key: C
 support:
   quotes:
-  - the tower had to close for most of the summer.
-  - the crew arranged a temporary viewing platform beside the harbor
+  - The cove was farther from the lab, and reaching it required carrying equipment over uneven ground.
+  - the researchers completed every planned count before the next high tide.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Despite the closure and residents’ concern about losing access, the
-    crew created a way for visitors to see the landmark.
+  text: Choice C is correct. The team faced extra distance and difficult footing but still completed
+    all the counts in the limited tide window.
 - type: paragraph
-  text: Choice A is incorrect. The final sentence introduces a workaround to the closure, not an
-    additional point about the preceding concern.
+  text: Choice A is incorrect. Completing every planned count is an outcome, not an example of the
+    route conditions described.
 - type: paragraph
-  text: Choice B is incorrect. The platform is a response to the closure, not an example of a reason
-    the tower needed repair.
+  text: Choice B is incorrect. The counts were completed despite the added obstacles; the preceding
+    conditions do not by themselves cause that success.
 - type: paragraph
-  text: Choice D is incorrect. The platform was arranged as a workaround during the closure; the
-    passage does not establish that it happened afterward.
+  text: Choice D is incorrect. The final sentence reports what happened within the tide window,
+    not a later event after the challenge had ended.
 distractors:
 - option: A
-  error: wrong-function
-  note: The final sentence introduces a workaround to the closure, not an additional point about
-    the preceding concern.
-- option: B
   error: wrong-example
-  note: The platform is a response to the closure, not an example of a reason the tower needed repair.
+  note: Completing every planned count is the outcome of adapting to the difficult route, not an
+    example of that route.
+- option: B
+  error: causal-reversal
+  note: The researchers made no change to their protocol; the final sentence emphasizes that they
+    completed the counts despite the added obstacles.
 - option: D
   error: wrong-sequence
-  note: The platform was arranged as a workaround during the closure; the passage does not establish
-    that it happened afterward.
+  note: The final sentence reports what happened within the tide window, not a later event after
+    the challenge had ended.

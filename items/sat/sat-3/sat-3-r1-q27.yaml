@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesis
-  concept: equal-advance-retreat
+  concept: equal-movement-and-monitoring-synthesis
   evidence_kind: notes-1-3
   direction: report-change
 passage:
@@ -40,42 +40,47 @@ stem:
 - type: paragraph
   text: Which choice best meets the newsletter’s goal?
 options:
-  A: The front advanced 18 meters, and numbered stakes now mark its lower edge for future measurements.
-  B: After advancing 18 meters, the front retreated 18 meters, leaving it 18 meters farther forward;
-    researchers will track snow and ice.
-  C: The front advanced 18 meters, then retreated 18 meters the next summer, returning to its earlier
-    position.
-  D: Researchers will measure yearly snow accumulation and ice thickness to track changes in the
-    glacier over time.
+  A: The front advanced 18 meters after two snowy winters, and stakes mark its lower edge; yearly
+    snow accumulation and ice thickness will also be measured.
+  B: After advancing 18 meters, the front retreated 18 meters the next summer, leaving it 18 meters
+    farther forward; researchers will track snow and ice.
+  C: After two snowy winters, the glacier advanced 18 meters, then retreated 18 meters the next
+    summer; researchers will measure snow accumulation and ice thickness each year.
+  D: Researchers will measure snow accumulation and ice thickness each year, using numbered stakes
+    along the glacier’s lower edge to track its changing position.
 key: C
 support:
   notes:
   - 1
   - 2
+  - 3
   quotes:
   - After two snowy winters, the glacier’s front advanced 18 meters.
   - In the following summer, the front retreated 18 meters.
+  - Researchers will measure snow accumulation and ice thickness each year.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The equal measured movements mean the front returned to its earlier
-    position, accurately reporting both changes.
+  text: Choice C is correct. It reports both measured movements and names both quantities researchers
+    will monitor each year, meeting both parts of the newsletter’s goal.
 - type: paragraph
-  text: Choice A is incorrect. This gives the advance and a monitoring method but leaves out the
-    following summer’s retreat and the quantities tracked.
+  text: Choice A is incorrect. It reports the advance and the monitoring quantities but omits the
+    following summer’s retreat; stake placement is not a substitute for that measured change.
 - type: paragraph
-  text: Choice B is incorrect. Equal advances and retreats leave the front at its earlier position,
-    and the note specifies the two monitored quantities.
+  text: Choice B is incorrect. Equal advances and retreats return the front to its earlier position,
+    rather than leaving it farther forward; “snow and ice” also omits the specified quantities.
 - type: paragraph
-  text: Choice D is incorrect. This identifies the future quantities but omits both measured movements.
+  text: Choice D is incorrect. It identifies the yearly quantities and stakes but omits both measured
+    movements of the glacier front.
 distractors:
 - option: A
   error: omitted-retreat
-  note: This gives the advance and a monitoring method but leaves out the following summer’s retreat
-    and the quantities tracked.
+  note: It reports the advance and the monitoring quantities but omits the following summer’s retreat;
+    stake placement is not a substitute for that measured change.
 - option: B
   error: arithmetic-error
-  note: Equal advances and retreats leave the front at its earlier position, and the note specifies
-    the two monitored quantities.
+  note: Equal advances and retreats return the front to its earlier position, rather than leaving
+    it farther forward; “snow and ice” also omits the specified quantities.
 - option: D
-  error: omitted-measurements
-  note: This identifies the future quantities but omits both measured movements.
+  error: omitted-movements
+  note: It identifies the yearly quantities and stakes but omits both measured movements of the
+    glacier front.

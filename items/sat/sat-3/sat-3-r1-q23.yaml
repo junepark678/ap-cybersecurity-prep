@@ -24,49 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: documentation-outcome
-  evidence_kind: archival-documentation-and-use
+  concept: revision-produces-narrative-closure
+  evidence_kind: poetic-revision-and-effect
   direction: show-result
 passage:
   kind: text
   paragraphs:
-  - A conservator tested two methods for cleaning a painted theater backdrop. A soft brush lifted
-    loose dust without touching the pigment, while a damp swab removed more grime but also picked
-    up traces of color. The team chose the brush for the full treatment. The conservators then photographed
-    several stubborn marks and added notes to the archive. ______, future staff can tell those old
-    marks from damage that appears later.
+  - The poet Mara Venn drafted a sequence of short poems about a railway station at dawn. In early
+    versions, each poem ended with a description of an empty platform. She later added a departing
+    train to the final poem, giving the sequence a clear ending. ______ the collection now closes
+    with the station changing from stillness to movement.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For example
-  B: By contrast
-  C: As a result
-  D: Meanwhile
+  A: For instance,
+  B: By contrast,
+  C: As a result,
+  D: Meanwhile,
 key: C
 support:
   quotes:
-  - The conservators then photographed several stubborn marks and added notes to the archive.
+  - She later added a departing train to the final poem, giving the sequence a clear ending.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The photographs and notes help future staff make the distinction described
-    in the goal; they are an outcome of documenting the remaining marks.
+  text: Choice C is correct. Adding the departing train gives the sequence an ending, and the collection
+    consequently closes on movement.
 - type: paragraph
-  text: Choice A is incorrect. The photographs are records of the treatment, not an example of a
-    cleaning method.
+  text: Choice A is incorrect. The final sentence states the consequence of revising the poem, rather
+    than giving an example of a train departure.
 - type: paragraph
-  text: Choice B is incorrect. The archival record does not oppose the brush treatment; it follows
-    from the team’s decision.
+  text: Choice B is incorrect. The collection’s closing effect follows from the added train; the
+    sentences do not present opposing ideas.
 - type: paragraph
-  text: Choice D is incorrect. The sentence describes the value of the completed records, not a
-    simultaneous event.
+  text: Choice D is incorrect. The final sentence describes the effect of the revision, not an event
+    occurring at the same time.
 distractors:
 - option: A
   error: wrong-example
-  note: The photographs are records of the treatment, not an example of a cleaning method.
+  note: The final sentence states the consequence of revising the poem, rather than giving an example
+    of a train departure.
 - option: B
   error: false-contrast
-  note: The archival record does not oppose the brush treatment; it follows from the team’s decision.
+  note: The collection’s closing effect follows from the added train; the sentences do not present
+    opposing ideas.
 - option: D
   error: false-simultaneity
-  note: The sentence describes the value of the completed records, not a simultaneous event.
+  note: The final sentence describes the effect of the revision, not an event occurring at the same
+    time.
