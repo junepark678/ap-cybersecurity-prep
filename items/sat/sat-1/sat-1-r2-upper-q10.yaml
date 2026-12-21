@@ -40,8 +40,8 @@ stem:
 - type: paragraph
   text: Which quotation from the logbook would most directly support Perrin's claim?
 options:
-  A: “First four months—40 percent of 600 tons loaded here was dairy; next eight—60 percent of 400 tons loaded was dairy.”
-  B: “First four months—60 percent of 600 tons loaded here was dairy; next eight—40 percent of 400 tons loaded was dairy.”
+  A: “First season, first four months—40 percent of 600 tons loaded here was dairy; next eight months—60 percent of 400 tons loaded was dairy.”
+  B: “First season, first four months—60 percent of 600 tons loaded here was dairy; next eight months—40 percent of 400 tons loaded was dairy.”
   C: “During the first week of June, dairy made up three quarters of all freight loaded here, by weight.”
   D: “Across the first season, dairy made up three quarters of the perishable freight loaded here, by weight.”
 key: B
@@ -50,7 +50,7 @@ support:
   - in the first season after the rail halt opened there in 1894, most freight loaded was dairy, measured by weight
 rationale:
 - type: paragraph
-  text: Choice B is correct. It explicitly reports freight loaded at the halt in both periods of the first season. The first period had 600 tons, of which 60 percent, or 360 tons, was dairy. The second had 400 tons, of which 40 percent, or 160 tons, was dairy. Together, 520 of the season's 1,000 tons were dairy, a majority by weight across the whole season. Choice A uses the same periods and weights but reverses the percentages, giving 480 tons of dairy and therefore not a majority.
+  text: Choice B is correct. It explicitly reports freight loaded at the halt in both periods of the first season. The first period had 600 tons, of which 60 percent, or 360 tons, was dairy. The second had 400 tons, of which 40 percent, or 160 tons, was dairy. Together, 520 of the season's 1,000 tons were dairy, a majority by weight across the whole season.
 - type: paragraph
   text: Choice A gives the same loaded-freight evidence for both periods but yields 240 tons of dairy in the first period and 240 in the second, 480 of 1,000 tons overall, below a majority. Choice C gives a majority for one week, not for the first season. Choice D gives a majority within perishable freight only, not within all freight loaded.
 distractors:
