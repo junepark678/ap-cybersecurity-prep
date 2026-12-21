@@ -1,3 +1,4 @@
+import type { Point } from '../fit/fit';
 import { clamp, formatNumber, tidy, tidyFine } from './numbers';
 import type { PlotEntry } from './jobs';
 import type { PointKind } from './points';
@@ -83,6 +84,8 @@ export interface DrawInput {
   readonly trace: TraceMarker | null;
   /** The points listed by the panel, marked on their curves; none by default. */
   readonly points?: readonly PointMarker[];
+  /** The paired data (#375), drawn as dots; none by default. */
+  readonly scatter?: readonly Point[];
   readonly fontFamily: string;
 }
 
@@ -108,6 +111,13 @@ export function drawGraph(ctx: Context2D, input: DrawInput): void {
     drawCurve(ctx, view, rect, entry, style);
     const end = lastVisible(entry.curve.segments, view);
     if (end) labels.push({ text: entry.label, colour: style.colour, x: MARGINS.left + clamp(xToPx(view, rect, end.x), -DRAW_CLAMP, DRAW_CLAMP), y: MARGINS.top + clamp(yToPx(view, rect, end.y), -DRAW_CLAMP, DRAW_CLAMP) });
+  }
+  ctx.fillStyle = PAINT.axis;
+  for (const { x, y } of input.scatter ?? []) {
+    if (x < view.xMin || x > view.xMax || y < view.yMin || y > view.yMax) continue;
+    ctx.beginPath();
+    ctx.arc(MARGINS.left + xToPx(view, rect, x), MARGINS.top + yToPx(view, rect, y), 4, 0, 2 * Math.PI);
+    ctx.fill();
   }
   drawEndLabels(ctx, rect, labels, input.fontFamily);
   if (input.points?.length) drawPoints(ctx, view, rect, input.points);

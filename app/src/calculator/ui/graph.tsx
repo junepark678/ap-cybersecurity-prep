@@ -32,11 +32,12 @@ export function graphedAs(output: RowOutput | undefined, label: string | undefin
  * The workspace's graph (ADR 0004 section 4, G5 of #348): the graph panel bound to the store. It draws the store's rows
  * in the store's angle unit, and reads and saves its view and table of values through the store's `viewport` and
  * `tables`, so the plot is part of the attempt's calculator state and is still there when the panel is closed and
- * opened again. Entries of `tables` after the first are left as they were, for a later table layer.
+ * opened again. Entries of `tables` after the first are the paired data (#375): the panel draws their points and fitted
+ * curve, and the store keeps them as they are when it saves the view.
  */
 export function WorkspaceGraph({ store, active = true }: WorkspaceGraphProps) {
   const { expressions, angle, viewport, tables } = store.state;
   const plot = useMemo(() => restorePlotState(viewport, tables).state, [viewport, tables]);
   return <GraphPanel functions={expressions} angle={angle} state={plot} active={active}
-    onStateChange={(next: PlotState) => store.setPlot({ ...next.viewport }, next.tables)} />;
+    onStateChange={(next: PlotState) => store.setPlotState({ ...next.viewport }, next.tables)} />;
 }

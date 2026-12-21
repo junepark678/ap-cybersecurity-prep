@@ -1,3 +1,4 @@
+import { withFitTable, type FitTableState } from '../fit/state';
 import type { Angle } from '../types';
 import {
   blankExpression, canAddExpression, nextExpressionId, readCalculatorState,
@@ -45,8 +46,8 @@ export const HISTORY_LIMIT = 30;
  * One calculator's working state: the stored ADR shape, its undo and redo steps, and the history of committed
  * results. The host keeps a store for as long as the attempt is open, so closing and reopening the workspace keeps
  * everything; only `state` is handed to `onChange` for storage. Undo and redo cover every change to the
- * expressions and the angle unit; switching mode and moving the graph's view or table are view changes and are not
- * undone.
+ * expressions, the paired data (#375) and the angle unit; switching mode and moving the graph's view or table are view
+ * changes and are not undone.
  */
 export class CalculatorStore {
   private current: CalculatorState;
@@ -150,6 +151,10 @@ export class CalculatorStore {
     this.commit({ ...this.current, angle }, null);
   }
 
+  setFitTable(table: FitTableState): void {
+    this.commit({ ...this.current, tables: withFitTable(this.current.tables, table) }, null);
+  }
+
   /** Switches between the modes the module allows. The expressions are kept; it is not an undo step. */
   setMode(mode: CalculatorMode): void {
     if (this.current.mode === mode || !this.modes.includes(mode)) return;
@@ -159,12 +164,16 @@ export class CalculatorStore {
   }
 
   /**
-   * Saves the graph's `viewport` and `tables` (ADR 0004 section 5), as the graph gives them. Like the mode, they are a
-   * view of the expressions and not an undo step: undo and redo keep the view that is open now.
+   * Saves the graph's `viewport` and its table of values, `tables[0]` (ADR 0004 section 5), as the graph gives them.
+   * Like the mode, they are a view of the expressions and not an undo step: undo and redo keep the view that is open
+   * now. The entries after the first (the paired data of #375) are the store's own, changed only by their own steps, so
+   * an older copy the graph was drawn from never replaces them.
    */
-  setPlot(viewport: Readonly<Record<string, unknown>>, tables: readonly unknown[]): void {
-    if (JSON.stringify([viewport, tables]) === JSON.stringify([this.current.viewport, this.current.tables])) return;
-    this.current = { ...this.current, viewport, tables };
+  setPlotState(viewport: CalculatorState['viewport'], tables: readonly unknown[]): void {
+    const next = [tables[0] ?? null, ...this.current.tables.slice(1)];
+    if (JSON.stringify([viewport, next]) === JSON.stringify([this.current.viewport, this.current.tables])) return;
+    this.current = { ...this.current, viewport, tables: next };
+    this.burst = null;
     this.changed();
   }
 
@@ -198,8 +207,11 @@ export class CalculatorStore {
     if (!step) return null;
     const before = this.current;
     to.push({ state: before, about: step.about });
-    // Mode and the graph's view are view choices, not undo steps: travelling keeps the ones open now.
-    this.current = { ...step.state, mode: before.mode, viewport: before.viewport, tables: before.tables };
+    // Mode and the graph's view and table of values are view choices, not undo steps: travelling keeps the ones open
+    // now, and takes the paired data of the step.
+    const pairedTables = step.state.tables.slice(1);
+    const tables = before.tables.length || pairedTables.length ? [before.tables[0] ?? null, ...pairedTables] : [];
+    this.current = { ...step.state, mode: before.mode, viewport: before.viewport, tables };
     this.burst = null;
     this.changed();
     return { id: step.about, caret: step.about === null ? null : caretAfter(before, step.state, step.about) };

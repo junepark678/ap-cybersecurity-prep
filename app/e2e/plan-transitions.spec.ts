@@ -4,6 +4,9 @@ import { build } from 'esbuild';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { appRoot } from './support/paths';
+import { ct } from '../src/text/calculator';
+import { fitCell, fitText } from '../src/text/fit';
+import { graphText } from '../src/text/graph';
 import {
   backHome, beginPlan, chooseProgram, choosePlan, confirmEnd, endSection, exportFromMore, leavePlan, openReview, planCard,
   planEntry, promptPane, questionButton, resumeButton, routePlans, savedPlans, startSection, type PlanEntry,
@@ -29,18 +32,18 @@ async function open(page: Page, appUrl: string) {
   return requests;
 }
 
-async function openBcToolPolicy(page: Page, appUrl: string, persistent = false) {
+async function openBcToolPolicy(page: Page, appUrl: string, mode = '') {
   const { outputFiles: [script] } = await build({
     entryPoints: [join(appRoot, 'e2e', 'support', 'bc-tool-policy.tsx')],
     bundle: true, write: false, loader: { '.css': 'empty' }
   });
   await routePlans(page, entries);
   await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: script.text }));
-  await page.goto(persistent ? new URL('?persistent', appUrl).href : appUrl);
+  await page.goto(mode ? new URL(`?${mode}`, appUrl).href : appUrl);
 }
 
 test('a persistent first part publishes only the empty calculator reset', async ({ page, appUrl }) => {
-  await openBcToolPolicy(page, appUrl, true);
+  await openBcToolPolicy(page, appUrl, 'persistent');
   await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeVisible();
   expect(await page.evaluate(() => window.bcBoundary!.updates.map(update => update.rows))).toEqual([[]]);
   expect(await savedPlans(page)).toHaveLength(1);
@@ -51,7 +54,7 @@ for (const persistence of ['delayed transaction', 'held Web Lock', 'quota failur
     if (persistence === 'delayed transaction') {
       await page.addInitScript(() => Object.defineProperty(navigator, 'locks', { value: undefined }));
     }
-    await openBcToolPolicy(page, appUrl, true);
+    await openBcToolPolicy(page, appUrl, 'persistent');
     const calculatorPolicy = page.getByLabel('Calculator policy');
     await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeVisible();
     await page.evaluate(async () => {
@@ -123,7 +126,7 @@ for (const persistence of ['delayed transaction', 'held Web Lock', 'quota failur
 }
 
 test('a failed early finish leaves graphing available after Retry and Back', async ({ page, appUrl }) => {
-  await openBcToolPolicy(page, appUrl, true);
+  await openBcToolPolicy(page, appUrl, 'persistent');
   const calculatorPolicy = page.getByLabel('Calculator policy');
   await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeVisible();
   await page.evaluate(async () => {
@@ -709,6 +712,124 @@ for (const trigger of ['Export', 'an oversized paste']) {
     await expect(response).toHaveValue('First sentence. Second sentence.');
   });
 }
+
+test('paired data and predictions survive leaving and resuming a timed graphing part', async ({ page, appUrl }) => {
+  await openBcToolPolicy(page, appUrl, 'fit');
+  await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeVisible();
+  await page.evaluate(async () => {
+    const { session } = window.bcBoundary!;
+    await session.dispatch({ type: 'begin' });
+    await session.dispatch({ type: 'review' });
+    await session.dispatch({ type: 'finish', confirmed: true });
+    await session.dispatch({ type: 'begin' });
+  });
+  const timer = page.getByRole('timer', { name: 'Time remaining' });
+  await expect(timer).toContainText('38:00');
+  const disclosure = page.locator('summary').filter({ hasText: 'Fit paired data' });
+  await disclosure.press('Enter');
+  for (const [label, value] of [['Row 1, x', '0'], ['Row 1, y', '2'], ['Row 2, x', '1'], ['Row 2, y', '4'], ['Predict at x', '3']]) {
+    await page.getByRole('textbox', { name: label }).pressSequentially(value);
+  }
+  await expect(page.getByText('Predicted y = 8', { exact: true })).toBeVisible();
+  await leavePlan(page, { stay: true });
+  const resume = page.getByRole('button', { name: `Resume ${BC}`, exact: true });
+  await expect(resume).toBeVisible();
+  await page.reload();
+  await resume.press('Enter');
+  await expect(timer).toContainText('38:00');
+  await disclosure.press('Enter');
+  await expect(page.getByRole('textbox', { name: 'Row 1, x' })).toHaveValue('0');
+  await expect(page.getByRole('textbox', { name: 'Row 1, y' })).toHaveValue('2');
+  await expect(page.getByRole('textbox', { name: 'Row 2, x' })).toHaveValue('1');
+  await expect(page.getByRole('textbox', { name: 'Row 2, y' })).toHaveValue('4');
+  await expect(page.getByRole('textbox', { name: 'Predict at x' })).toHaveValue('3');
+  await expect(page.getByText('Predicted y = 8', { exact: true })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Fitted curve.*2 data points/ })).toBeVisible();
+});
+
+test('in a graphing part the calculator\'s own graph draws a fitted table, finds its points, and keeps the table, the fit and the plot through leaving and resuming (#349 with #375)', async ({ page, appUrl, shot }) => {
+  await openBcToolPolicy(page, appUrl, 'fit');
+  await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeVisible();
+  await page.evaluate(async () => {
+    const { session } = window.bcBoundary!;
+    await session.dispatch({ type: 'begin' });
+    await session.dispatch({ type: 'review' });
+    await session.dispatch({ type: 'finish', confirmed: true });
+    await session.dispatch({ type: 'begin' });
+  });
+  const timer = page.getByRole('timer', { name: 'Time remaining' });
+  await expect(timer).toContainText('38:00');
+  const workspace = page.locator('.Calc');
+  await expect(workspace).toHaveAttribute('data-mode', 'graphing');
+  const row = page.getByRole('textbox', { name: ct('expressionLabel', { number: 1 }), exact: true });
+  const disclosure = page.locator('summary').filter({ hasText: fitText.title });
+  const cell = (number: number, column: 'x' | 'y') => page.getByRole('textbox', { name: fitCell(number, column), exact: true });
+  const fitValues = page.locator('.CalcFit__values dd');
+  const canvas = page.locator('canvas.Graph__canvas');
+  const legend = page.locator('.Graph__legend');
+  const view = page.locator('.Graph__view');
+  const list = page.getByRole('listbox', { name: graphText.pointsList });
+  const status = page.locator('.Graph__pointsStatus');
+  const readout = page.locator('.Graph__readout');
+  const POINTS = ['Root of y1(0, 0)', 'Root of Fitted curve(1, 0)', 'Intersection of y1 and Fitted curve(2, 2)'];
+
+  // An equation, and a table of three pairs on the line y = 2x - 2, typed as the student would.
+  await row.fill('x');
+  await row.press('Enter');
+  await disclosure.press('Enter');
+  for (const [number, x, y] of [[1, '0', '-2'], [2, '1', '0'], [3, '2', '2']] as const) {
+    await cell(number, 'x').pressSequentially(x);
+    await cell(number, 'y').pressSequentially(y);
+  }
+  // The fit: m, b, r and r squared.
+  await expect(fitValues).toHaveText(['2', '-2', '1', '1']);
+  // The fitted curve and the data points, drawn by the graph and named in its legend.
+  await expect(canvas).toHaveAttribute('data-render', 'done');
+  await expect(canvas).toHaveAccessibleName(/Graph of y1, Fitted curve, 3 data points/);
+  await expect(legend).toContainText(fitText.curve);
+  await expect(legend).toContainText(fitText.scatter);
+  // Points on the fitted curve are found and checked like any other, and one is chosen from the list by keyboard.
+  await page.getByRole('button', { name: graphText.zoomIn, exact: true }).click();
+  await expect(view).toContainText('x from -6.66667 to 6.66667');
+  await expect(status).toHaveText('3 points found.');
+  await expect(list.getByRole('option')).toHaveText(POINTS);
+  await list.focus();
+  await page.keyboard.press('End');
+  await expect(list.locator('[role="option"][aria-selected="true"]')).toHaveText(POINTS[2]!);
+  await expect(readout).toHaveText('Intersection of y1 and Fitted curve: x = 2, y = 2.');
+  await shot('fit-points-in-sitting', canvas);
+  await shot('fit-points-list-in-sitting', page.locator('.Graph__points'));
+  const stored = () => page.evaluate(() => window.bcBoundary!.session.getState().tools.calculator);
+  const before = await stored();
+
+  // Leave, reload the window and resume: the attempt's calculator state is what comes back.
+  await leavePlan(page, { stay: true });
+  const resume = page.getByRole('button', { name: `Resume ${BC}`, exact: true });
+  await expect(resume).toBeVisible();
+  await page.reload();
+  await resume.press('Enter');
+  await expect(timer).toContainText('38:00');
+  const after = await stored();
+  expect(after).toEqual(before);
+  expect(after?.tables).toEqual([
+    expect.objectContaining({ start: expect.any(Number), step: expect.any(Number) }),
+    { kind: 'paired-data', rows: [['0', '-2'], ['1', '0'], ['2', '2']], model: 'linear', prediction: '' }
+  ]);
+  await expect(row).toHaveValue('x');
+  await disclosure.press('Enter');
+  for (const [number, x, y] of [[1, '0', '-2'], [2, '1', '0'], [3, '2', '2']] as const) {
+    await expect(cell(number, 'x')).toHaveValue(x);
+    await expect(cell(number, 'y')).toHaveValue(y);
+  }
+  await expect(fitValues).toHaveText(['2', '-2', '1', '1']);
+  await expect(canvas).toHaveAttribute('data-render', 'done');
+  await expect(canvas).toHaveAccessibleName(/Graph of y1, Fitted curve, 3 data points/);
+  await expect(view).toContainText('x from -6.66667 to 6.66667');
+  await expect(status).toHaveText('3 points found.');
+  await expect(list.getByRole('option')).toHaveText(POINTS);
+  await shot('fit-points-resumed', canvas);
+  await shot('fit-table-resumed', page.locator('.CalcFit'));
+});
 
 test('the left page resumes in place and Back to Home lists the attempt', async ({ page, appUrl }) => {
   await open(page, appUrl);

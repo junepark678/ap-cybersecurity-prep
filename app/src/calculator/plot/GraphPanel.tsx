@@ -1,10 +1,14 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { fitPointCount, fitText } from '../../text/fit';
 import { graphLine, graphText } from '../../text/graph';
+import { fitRows } from '../fit/fit';
+import { readFitTable } from '../fit/state';
 import type { Clock, Scheduler } from '../scheduler';
 import type { Angle, Failure } from '../types';
 import { compileAll, type CompiledFunction, type PlotFunction } from './compile';
 import { CURVE_STYLES, curveStyle, drawGraph, MARGINS, plotRectOf, type CanvasSize, type PointMarker } from './draw';
 import { factsOf, type CheckedRoots } from './facts';
+import { fitCurve } from './fit-curve';
 import { parseNumber } from './input';
 import { browserScheduler, LatestJob, plotJob, tableJob, traceJob, type PlotEntry, type TraceResult } from './jobs';
 import { clamp, digitsFor, formatAt, formatColumn, formatNumber, niceStep, snapToStep, tidy, tidyFine } from './numbers';
@@ -95,11 +99,19 @@ export function GraphPanel(props: GraphPanelProps) {
   }), [schedule, now]);
 
   // Functions are compiled once per distinct input; the compiled form holds no state, so jobs may share it.
-  const signature = JSON.stringify([functions.map(fn => [fn.id, fn.text, fn.visible !== false]), angle]);
-  const compiled = useMemo<CompiledFunction[]>(() => compileAll(functions, angle), [signature]);
+  const rowsKey = JSON.stringify([functions.map(fn => [fn.id, fn.text, fn.visible !== false]), angle]);
+  const rows = useMemo(() => compileAll(functions, angle), [rowsKey]);
+  const data = readFitTable(state.tables);
+  const dataKey = JSON.stringify([data.rows, data.model]);
+  const regression = useMemo(() => fitRows(data.rows, data.model), [dataKey]);
+  let fitId = id('fit');
+  while (functions.some(fn => fn.id === fitId)) fitId += '-';
+  const signature = JSON.stringify([rowsKey, regression.status === 'fit' ? dataKey : '']);
+  const compiled = useMemo<CompiledFunction[]>(() => regression.status === 'fit'
+    ? [...rows, fitCurve(fitId, regression.fit)] : rows, [rows, regression, fitId]);
   const plottable = useMemo(() => compiled.flatMap(fn => (fn.ok ? [fn] : [])), [compiled]);
   /** Position of a function among the rows given: its curve style, which does not change when other rows are hidden. */
-  const styleIndexOf = (functionId: string): number => Math.max(0, functions.findIndex(fn => fn.id === functionId));
+  const styleIndexOf = (functionId: string): number => functionId === fitId ? functions.length : Math.max(0, functions.findIndex(fn => fn.id === functionId));
 
   // Size follows the stage; the canvas has one pixel column per CSS pixel of the plot area.
   const stageRef = useRef<HTMLDivElement>(null);
@@ -312,9 +324,10 @@ export function GraphPanel(props: GraphPanelProps) {
         : null;
     drawGraph(context, {
       size, view, entries, styleIndex: entries.map(entry => styleIndexOf(entry.id)),
-      trace: marker, points: markersOf(shownPoints, chosen, styleIndexOf), fontFamily: getComputedStyle(canvas).fontFamily
+      trace: marker, points: markersOf(shownPoints, chosen, styleIndexOf), scatter: regression.points,
+      fontFamily: getComputedStyle(canvas).fontFamily
     });
-  }, [size, viewKey, plot, signature, traceFn, traceValue, traced, traceX, traceStyleIndex, traceStep, found, pointFilter, chosen, onChosen]);
+  }, [size, viewKey, plot, signature, traceFn, traceValue, traced, traceX, traceStyleIndex, traceStep, found, pointFilter, chosen, onChosen, regression]);
 
   // Pointer: drag pans, a click without movement traces, Control with the wheel zooms about the pointer.
   const drag = useRef<{ x: number; y: number; startX: number; startY: number; moved: boolean } | null>(null);
@@ -451,8 +464,10 @@ export function GraphPanel(props: GraphPanelProps) {
     setNotice(graphText.tableApplied);
   };
 
-  const ariaLabel = graphLine(plotted.length ? 'canvasLabel' : 'canvasLabelEmpty', {
-    functions: plotted.map(entry => entry.label).join(', '),
+  const drawnNames = plotted.map(entry => entry.label);
+  if (regression.points.length) drawnNames.push(fitPointCount(regression.points.length));
+  const ariaLabel = graphLine(drawnNames.length ? 'canvasLabel' : 'canvasLabelEmpty', {
+    functions: drawnNames.join(', '),
     xMin: boundText(view, 'xMin'), xMax: boundText(view, 'xMax'), yMin: boundText(view, 'yMin'), yMax: boundText(view, 'yMax')
   });
   const tableCurrent = tableResult && tableResult.signature === signature && tableResult.spec.start === table.start && tableResult.spec.step === table.step
@@ -481,7 +496,11 @@ export function GraphPanel(props: GraphPanelProps) {
           <span class="Graph__facts">{curve ? factsOf(curve, view, columns, checkedOf(fn.id)) : entry?.failure ? failureText(entry.failure) : fn.ok ? '' : unplottableText(fn)}</span>
         </li>;
       })}
-      {plottable.length === 0 && compiled.every(fn => !fn.ok && fn.reason === 'blank') && <li class="Graph__empty">{graphText.noFunctions}</li>}
+      {regression.points.length > 0 && <li class="Graph__function">
+        <span class="Graph__pointSwatch" aria-hidden="true" />
+        <span class="Graph__name">{fitText.scatter}</span>
+      </li>}
+      {regression.points.length === 0 && plottable.length === 0 && compiled.every(fn => !fn.ok && fn.reason === 'blank') && <li class="Graph__empty">{graphText.noFunctions}</li>}
     </ul>
 
     <div class="Graph__tools" role="group" aria-label={graphText.viewControls}>

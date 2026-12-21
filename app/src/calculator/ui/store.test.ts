@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFitTable } from '../fit/state';
 import { LIMITS } from '../limits';
 import type { CalculatorState } from './state';
 import { CalculatorStore, HISTORY_LIMIT, TYPING_BURST_MS } from './store';
@@ -143,14 +144,15 @@ describe('the calculator store (#347)', () => {
     const { store, saved, advance } = setup();
     store.edit('e1', 'x^2');
     const view = { xMin: -2, xMax: 2, yMin: -1, yMax: 3 };
-    const tables = [{ start: -2, step: 0.5 }, { kept: 'for a later table layer' }];
-    store.setPlot(view, tables);
+    // Only the graph's own table, the first, is taken from it: the entries after it are the store's paired data.
+    const tables = [{ start: -2, step: 0.5 }, { stale: 'copy of the paired data' }];
+    store.setPlotState(view, tables);
     expect(store.state.viewport).toEqual(view);
-    expect(store.state.tables).toEqual(tables);
+    expect(store.state.tables).toEqual([tables[0]]);
     expect(saved[saved.length - 1]!.viewport).toEqual(view);
     // The same view again is no change.
     const count = saved.length;
-    store.setPlot({ ...view }, [...tables]);
+    store.setPlotState({ ...view }, [...tables]);
     expect(saved.length).toBe(count);
     // Undo takes back the edit and leaves the view where it is; so does redo.
     advance(TYPING_BURST_MS);
@@ -158,7 +160,7 @@ describe('the calculator store (#347)', () => {
     store.undo();
     expect(texts(store)).toEqual(['x^2']);
     expect(store.state.viewport).toEqual(view);
-    store.setPlot({ xMin: 0, xMax: 1, yMin: 0, yMax: 1 }, tables);
+    store.setPlotState({ xMin: 0, xMax: 1, yMin: 0, yMax: 1 }, tables);
     store.redo();
     expect(texts(store)).toEqual(['x^3']);
     expect(store.state.viewport).toEqual({ xMin: 0, xMax: 1, yMin: 0, yMax: 1 });
@@ -179,6 +181,27 @@ describe('the calculator store (#347)', () => {
       for (const expression of state.expressions) expect(Object.keys(expression).sort()).toEqual(['id', 'text', 'visible']);
     }
     expect(JSON.stringify(saved)).not.toContain('= 4');
+  });
+
+  it('keeps the graph view and other tables when undoing paired-data edits', () => {
+    const other = { kind: 'other-table' };
+    const { store, saved } = setup({
+      v: 1, angle: 'radians', mode: 'graphing', viewport: null, tables: [null, other],
+      expressions: [{ id: 'e1', text: '', visible: true }]
+    }, ['graphing']);
+    const empty = readFitTable(store.state.tables);
+    const data = { ...empty, rows: [['2000', '1e6'], ['2001', '1.01e6']] as const, prediction: '2002' };
+    store.setFitTable(data);
+    const viewport = { xMin: 1999, xMax: 2003, yMin: 900_000, yMax: 1_200_000 };
+    const graphTable = { start: 2000, step: 1 };
+    store.setPlotState(viewport, [graphTable, other]);
+    expect(store.state.tables).toEqual([graphTable, other, data]);
+    store.undo();
+    expect(store.state).toMatchObject({ viewport, tables: [graphTable, other] });
+    store.redo();
+    const restored = setup(JSON.parse(JSON.stringify(saved[saved.length - 1])), ['graphing']).store;
+    expect(restored.state).toMatchObject({ viewport, tables: [graphTable, other, data] });
+    expect(readFitTable(restored.state.tables)).toEqual(data);
   });
 
   it('keeps history newest first, once for a repeat, capped, and clears it without touching the expressions', () => {
