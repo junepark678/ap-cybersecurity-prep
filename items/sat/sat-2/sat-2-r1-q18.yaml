@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: semicolon-between-related-interpretive-claims
+  evidence_kind: sentence-structure
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - In a sequence of lyric poems, rain and a ticking clock appear first in a closed room, then beside
+    an open window. The recurring sounds help readers track how the speaker’s attention changes
+    as the setting shifts ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ; the window frames what the speaker now notices.
+  B: ', the window frames what the speaker now notices.'
+  C: ' the window frames what the speaker now notices.'
+  D: ; the window frame what the speaker now notices.
+key: A
+support:
+  quotes:
+  - rain and a ticking clock appear first in a closed room, then beside an open window
+  - help readers track how the speaker’s attention changes
+  convention: independent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice A is correct. Both parts are independent clauses. The semicolon correctly joins the
+    claim about the setting shift to the related claim about the window’s role, and the period ends
+    the sentence.
+- type: paragraph
+  text: Choice B is incorrect. A comma alone cannot join these two independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. The two independent clauses have no punctuation or conjunction between
+    them.
+- type: paragraph
+  text: Choice D is incorrect. The singular subject “window” requires “frames”; “frame” does not
+    agree with it.
+distractors:
+- option: B
+  error: comma-splice
+  note: A comma alone cannot join these two independent clauses.
+- option: C
+  error: fused-sentence
+  note: The two independent clauses have no punctuation or conjunction between them.
+- option: D
+  error: subject-verb-agreement
+  note: The singular subject “window” requires “frames”; “frame” does not agree with it.

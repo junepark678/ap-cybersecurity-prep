@@ -1,0 +1,85 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q12
+slot:
+  number: 12
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: graph-comparison
+  concept: proportional-growth-from-unequal-baselines
+  evidence_kind: before-after-counts
+  direction: compare-change
+passage:
+  kind: text
+  paragraphs:
+  - A town introduced smaller buses that could be requested by phone in several outlying neighborhoods
+    while retaining fixed-route service in the center. Planners compared monthly ride counts from
+    equal-length observation windows before and during the pilot. The bar graph reports those counts
+    for both areas. Because the records count rides rather than unique riders, they show service
+    use, not how many residents benefited.
+stem:
+- type: paragraph
+  text: Based on the graph, which comparison best supports the claim that monthly rides increased
+    by a larger proportion in outlying neighborhoods than in the center during the pilot?
+options:
+  A: The center gained 20 rides; the outlying area gained 80 rides.
+  B: Center rides rose about 17%, while outlying rides tripled.
+  C: Outlying rides remained below center rides in both periods.
+  D: The center’s higher starting count means its increase mattered more to the town.
+key: B
+support:
+  quotes:
+  - monthly ride counts from equal-length observation windows before and during the pilot
+rationale:
+- type: paragraph
+  text: Choice B is correct. The graph shows center rides rising from 120 to 140, an increase of
+    20 on a baseline of 120, or about 17%. Outlying rides rose from 40 to 120, an increase of 80
+    on a baseline of 40, or 200% (three times the starting count). These proportional changes are
+    the comparison the claim requires.
+- type: paragraph
+  text: Choice A is incorrect. These are the absolute gains, but the claim compares proportional
+    increases, which depend on each area’s starting count.
+- type: paragraph
+  text: Choice C is incorrect. This compares ride totals, not the proportion by which each area
+    changed.
+- type: paragraph
+  text: Choice D is incorrect. The graph gives ride counts but does not establish which area’s increase
+    mattered more to the town.
+distractors:
+- option: A
+  error: absolute-gain-only
+  note: These are the absolute gains, but the claim compares proportional increases, which depend
+    on each area’s starting count.
+- option: C
+  error: level-instead-of-change
+  note: This compares ride totals, not the proportion by which each area changed.
+- option: D
+  error: unsupported-importance-claim
+  note: The graph gives ride counts but does not establish which area’s increase mattered more to
+    the town.
+figure:
+  spec: figures/sat-2-r2-lower-q12.fig.yaml
+  svg: figures/sat-2-r2-lower-q12.svg
+  alt: 'Bar graph: Monthly bus rides before and during pilot. The horizontal axis shows Area, with
+    the categories Center and Outlying; the vertical axis shows Monthly rides (tens) from 0 to 16.
+    It shows Before pilot (tens of rides) and During pilot (tens of rides).'
+  long_description: 'Before pilot (tens of rides) by area: Center: 12; Outlying: 4. During pilot
+    (tens of rides) by area: Center: 14; Outlying: 12.'

@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q23
+slot:
+  number: 23
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: railway-and-inspector-travel
+  evidence_kind: historical-register
+  direction: inference
+passage:
+  kind: text
+  paragraphs:
+  - 'Historian Mara reviewed a port authority''s 1890s inspection register. Its entries list the
+    names of inspectors and the dates of their visits; a note beside several dates records that
+    the inspector arrived by rail. The register does not describe the condition of the docks or
+    the outcome of any inspection. One pattern is clear: rail arrivals appear only in entries from
+    after the new coastal line opened in 1894. ______'
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: For example, the register lists inspectors' names and visit dates.
+  B: In contrast, the register shows that inspectors stopped visiting the port after 1894.
+  C: Meanwhile, the register explains why the railway was built along the coast.
+  D: The register therefore suggests that the railway changed how inspectors reached the port.
+key: D
+support:
+  quotes:
+  - rail arrivals appear only in entries from after the new coastal line opened in 1894.
+  convention: conclusion-transition
+rationale:
+- type: paragraph
+  text: Choice D is correct. The dated entries place rail arrivals only after the coastal line opened,
+    supporting an inference about inspectors' travel to the port.
+- type: paragraph
+  text: Choice A is incorrect. This gives examples of recorded information rather than the inference
+    requested.
+- type: paragraph
+  text: Choice B is incorrect. The register includes post-1894 rail-arrival entries, not an end
+    to visits.
+- type: paragraph
+  text: Choice C is incorrect. The register records inspector arrivals and does not give a reason
+    for constructing the railway.
+distractors:
+- option: A
+  error: example-detail
+  note: This gives examples of recorded information rather than the inference requested.
+- option: B
+  error: reversal-of-record
+  note: The register includes post-1894 rail-arrival entries, not an end to visits.
+- option: C
+  error: unsupported-cause
+  note: The register records inspector arrivals and does not give a reason for constructing the
+    railway.

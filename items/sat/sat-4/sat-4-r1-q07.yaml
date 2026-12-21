@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: organizational-sequence
+  concept: proposal-objection-decision
+  evidence_kind: chronology-and-stakeholders
+  direction: trace-development
+passage:
+  kind: text
+  paragraphs:
+  - A city history describes a proposed canal that would have linked inland mills to the coast. The first
+    section follows petitions from mill owners and maps the route they favored. A later section turns
+    to testimony from farmers whose fields the canal would cross, then explains why lawmakers selected
+    a shorter route that served fewer mills. The author closes by noting that the chosen canal was never
+    built after a financial panic halted construction.
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It compares two completed canals and concludes that one was more profitable than the other.
+  B: It moves from mill owners’ plans to farmers’ testimony, then recounts the route choice and halted
+    construction.
+  C: It explains how farmers built a canal, then recounts how mill owners tried to close it.
+  D: It argues that the financial panic caused farmers to oppose the route before lawmakers considered
+    any petitions.
+key: B
+support:
+  quotes:
+  - then explains why lawmakers selected a shorter route
+rationale:
+- type: paragraph
+  text: Choice B is correct. The account first covers mill owners' petitions and preferred route, then
+    farmers' testimony, followed by lawmakers' choice and the later halt in construction. The correct
+    description preserves that progression.
+- type: paragraph
+  text: Choice A is incorrect. The passage concerns one proposed canal, which was never built, and gives
+    no profitability comparison.
+- type: paragraph
+  text: Choice C is incorrect. Farmers testified about affected fields; they did not build the canal,
+    and no closure is described.
+- type: paragraph
+  text: Choice D is incorrect. The petitions come first, and the text does not say the panic caused farmers'
+    objections.
+distractors:
+- option: A
+  error: wrong-subject-and-outcome
+  note: The passage concerns one proposed canal, which was never built, and gives no profitability comparison.
+- option: C
+  error: misstates-actors
+  note: Farmers testified about affected fields; they did not build the canal, and no closure is described.
+- option: D
+  error: causal-and-order-error
+  note: The petitions come first, and the text does not say the panic caused farmers' objections.

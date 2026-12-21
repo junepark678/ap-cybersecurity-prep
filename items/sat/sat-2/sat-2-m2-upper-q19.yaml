@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q19
+slot:
+  number: 19
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 105
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: convert-rate-times-duration-to-volume
+  concept: compound-units
+  evidence_kind: contextual-numeric
+  direction: find-converted-total
+stem:
+- type: paragraph
+  text: A beverage dispenser fills a container at a constant rate of 3 liters per minute. A batch runs
+    for 8 minutes. If 4 liters make one gallon, how many gallons are dispensed?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The dispenser releases 3 × 8 = 24 liters. Dividing by 4 liters per gallon
+    gives 24 ÷ 4 = 6 gallons. Equivalently, the rate is 3 ÷ 4 = 0.75 gallon per minute, and 0.75 × 8 =
+    6.
+- type: paragraph
+  text: Choice B is incorrect. Reports the 8-minute operating time as the number of gallons and ignores the rate and conversion.
+- type: paragraph
+  text: Choice C is incorrect. Divides 24 liters by 8/3 instead of by 4, reversing the stated conversion
+    relationship.
+- type: paragraph
+  text: Choice D is incorrect. Reverses the conversion factor and multiplies 24 liters by 4/3, giving 32.
+distractors:
+- option: B
+  error: forgets-operating-time
+  note: Reports the 8-minute operating time as the number of gallons and ignores the rate and conversion.
+- option: C
+  error: misapplies-conversion-factor
+  note: Uses 8/3 liters per gallon, obtained by dividing time by rate, instead of 4; 24 ÷ (8/3) = 9.
+- option: D
+  error: uses-half-conversion-factor
+  note: Reverses the conversion factor and multiplies 24 liters by 4/3, giving 32.
+skeleton: Multiply the constant rate by the operating time to find the total volume, then divide by the
+  number of liters in one gallon.
+params:
+  rate: 3
+  mins: 8
+  liters_per_gallon: 4
+task: how many gallons are dispensed?
+bindings:
+- in: stem
+  text: A beverage dispenser fills a container at a constant rate of <<rate>> liters per minute. A batch
+    runs for <<mins>> minutes. If <<liters_per_gallon>> liters make one gallon, how many gallons are dispensed?
+- in: path
+  text: <<rate>>*<<mins>>/<<liters_per_gallon>>
+options:
+  A: '6'
+  B: '8'
+  C: '9'
+  D: '32'
+key: A
+calculator_path:
+- op: evaluate
+  expr: 3*8/4
+  reads: '6'

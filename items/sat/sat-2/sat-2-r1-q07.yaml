@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: text-structure
+  concept: museum-specimen-access
+  evidence_kind: access-problem-and-two-fixes
+  direction: track-scope-of-revision
+passage:
+  kind: text
+  paragraphs:
+  - A natural history museum stored bird specimens in tightly packed cabinets, making it difficult to
+    compare wing patterns across related species. Staff first reorganized labels, which made specimens
+    easier to find but left the comparison problem unresolved. They then arranged selected specimens on
+    sliding trays by family and added a catalog linking each tray to its records. The new system preserves
+    documentation while making side-by-side study possible.
+stem:
+- type: paragraph
+  text: Which choice best describes the structure of the text?
+options:
+  A: It contrasts two museums and argues for one collecting policy.
+  B: It presents an access problem, a limited fix, then a broader redesign.
+  C: It follows a specimen from collection through its eventual release.
+  D: It lists catalog features without showing how they address a difficulty.
+key: B
+support:
+  quotes:
+  - left the comparison problem unresolved
+  - arranged selected specimens on sliding trays
+rationale:
+- type: paragraph
+  text: Choice B is correct. The label change improves retrieval but not comparison; the trays and linked
+    catalog address both.
+- type: paragraph
+  text: Choice A is incorrect. The passage discusses one museum and does not advocate a policy comparison.
+- type: paragraph
+  text: Choice C is incorrect. No specimen is released; the sequence concerns storage and access.
+- type: paragraph
+  text: Choice D is incorrect. The passage explicitly connects each change to the comparison problem.
+distractors:
+- option: A
+  error: invented-comparison
+  note: The passage discusses one museum and does not advocate a policy comparison.
+- option: C
+  error: invented-sequence
+  note: No specimen is released; the sequence concerns storage and access.
+- option: D
+  error: ignores-causal-structure
+  note: The passage explicitly connects each change to the comparison problem.

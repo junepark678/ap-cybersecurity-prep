@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q12
+slot:
+  number: 12
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: trend-with-population-limit
+  concept: controlled-seedling-growth
+  evidence_kind: two-series-time-comparison
+  direction: summarize-pattern-with-scope
+passage:
+  kind: text
+  paragraphs:
+  - A greenhouse team tracked mean seedling height under two daily light schedules. Both groups
+    began at the same height and received equal water and soil; the longer schedule provided more
+    hours of light each day. The line graph shows measurements every two days. The team notes that
+    it studied only one plant variety in a controlled room, leaving open whether the pattern would
+    hold for other varieties or outdoor conditions.
+stem:
+- type: paragraph
+  text: Which choice best describes a pattern in the graph while respecting the study’s scope?
+options:
+  A: The short-light group overtook the long-light group by the final measurement.
+  B: The long-light group finished taller, but only one variety was tested indoors.
+  C: Both groups stayed at their starting height through day twelve.
+  D: All outdoor plant varieties will grow faster under longer light schedules.
+key: B
+support:
+  quotes:
+  - it studied only one plant variety in a controlled room
+rationale:
+- type: paragraph
+  text: Choice B is correct. At day 12, the long-light group averaged 7 cm and the short-light group
+    5.4 cm; the text limits the study to one variety in a controlled room.
+- type: paragraph
+  text: Choice A is incorrect. The long-light series remains higher after the shared 2 cm starting
+    point, ending at 7 cm versus 5.4 cm.
+- type: paragraph
+  text: Choice C is incorrect. Both plotted series rise from their initial 2 cm values, so neither
+    stays at its starting height.
+- type: paragraph
+  text: Choice D is incorrect. The experiment covered one variety indoors and does not establish
+    a result for all outdoor varieties.
+distractors:
+- option: A
+  error: missed-series-order
+  note: The long-light series remains higher after the shared 2 cm starting point, ending at 7 cm
+    versus 5.4 cm.
+- option: C
+  error: ignores-series-growth
+  note: Both plotted series rise from their initial 2 cm values, so neither stays at its starting
+    height.
+- option: D
+  error: scope-expansion
+  note: The experiment covered one variety indoors and does not establish a result for all outdoor
+    varieties.
+figure:
+  spec: figures/sat-3-r2-lower-q12.fig.yaml
+  svg: figures/sat-3-r2-lower-q12.svg
+  alt: 'Line graph: Seedling height under two light schedules. The horizontal axis shows Day after
+    planting, with the categories 2, 4, 6, 8, 10 and 12; the vertical axis shows Mean height (cm)
+    from 0 to 8. It shows Long light period and Short light period.'
+  long_description: 'Long light period by day after planting: 2: 2; 4: 3.4; 6: 4; 8: 5.2; 10: 6.1;
+    12: 7. Short light period by day after planting: 2: 2; 4: 2.6; 6: 3.5; 8: 4.1; 10: 4.8; 12:
+    5.4.'

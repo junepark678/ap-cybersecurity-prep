@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q21
+slot:
+  number: 21
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: qualification-of-inference
+  evidence_kind: field-observation-and-limit
+  direction: caution
+passage:
+  kind: text
+  paragraphs:
+  - A field crew records frog calls at wetlands at dawn and again near midnight. Calls are sparse at dawn
+    following cold nights, yet at the same sites they are frequent near midnight when temperatures remain
+    mild. The pattern appears at several wetlands, though the team has not yet compared sites with different
+    vegetation or water levels.
+stem:
+- type: paragraph
+  text: Calls varied with the time and temperature observed; ______, the survey does not isolate either
+    factor.
+options:
+  A: lasting
+  B: however
+  C: equal
+  D: accidental
+key: B
+support:
+  quotes:
+  - A field crew records frog calls at wetlands a
+  convention: frog-call-survey
+rationale:
+- type: paragraph
+  text: Choice B is correct. The second sentence qualifies the apparent pattern by noting limits on causal
+    inference.
+- type: paragraph
+  text: Choice A is incorrect. The survey limitation is not a consequence of call frequency.
+- type: paragraph
+  text: Choice C is incorrect. The limitation is not an instance of the observed pattern.
+- type: paragraph
+  text: Choice D is incorrect. A limitation does not parallel the observations.
+distractors:
+- option: A
+  error: unsupported-cause
+  note: The survey limitation is not a consequence of call frequency.
+- option: C
+  error: example-mismatch
+  note: The limitation is not an instance of the observed pattern.
+- option: D
+  error: similarity-mismatch
+  note: A limitation does not parallel the observations.

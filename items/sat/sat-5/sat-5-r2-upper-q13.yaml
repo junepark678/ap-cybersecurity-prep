@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q13
+slot:
+  number: 13
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-symbolic-motive
+  concept: cartographic-memory
+  evidence_kind: repeated-location-and-dialogue
+  direction: preserve-social-history
+passage:
+  kind: text
+  paragraphs:
+  - In a novella, a retired cartographer keeps a blank square on the wall map where a demolished footbridge
+    once stood. Her grandson offers to draw the new road that replaced it, but she asks him to leave the
+    square untouched until the next spring. On their walks, she still turns toward the river at the old
+    crossing, even though the path now ends at a locked gate. When the grandson asks whether she wants
+    the bridge rebuilt, she says only that the map should remember where people used to meet.
+stem:
+- type: paragraph
+  text: What does the cartographer's response most strongly suggest about why she keeps the square blank?
+options:
+  A: She is secretly preparing a plan to rebuild the bridge; she never proposes rebuilding and redirects
+    the question to memory.
+  B: She values the map's record of the community's former gathering place, even though the bridge is
+    gone.
+  C: She is unable to understand the new road's route; no difficulty reading or interpreting the map is
+    described.
+  D: She wants to keep her grandson from contributing to the map; she asks only that one square remain
+    blank for a stated reason.
+key: B
+support:
+  quotes:
+  - the map should remember where people used to meet
+rationale:
+- type: paragraph
+  text: Choice B is correct. Her words link the location to past meetings, and preserving the blank space
+    avoids replacing that memory with a road that serves a different purpose.
+- type: paragraph
+  text: Choice A is incorrect. She is secretly preparing a plan to rebuild the bridge; she never proposes
+    rebuilding and redirects the question to memory.
+- type: paragraph
+  text: Choice C is incorrect. She is unable to understand the new road's route; no difficulty reading
+    or interpreting the map is described.
+- type: paragraph
+  text: Choice D is incorrect. She wants to keep her grandson from contributing to the map; she asks only
+    that one square remain blank for a stated reason.
+distractors:
+- option: A
+  error: plans-reconstruction
+  note: She is secretly preparing a plan to rebuild the bridge; she never proposes rebuilding and redirects
+    the question to memory.
+- option: C
+  error: cannot-read-new-map
+  note: She is unable to understand the new road's route; no difficulty reading or interpreting the map
+    is described.
+- option: D
+  error: rejects-grandson
+  note: She wants to keep her grandson from contributing to the map; she asks only that one square remain
+    blank for a stated reason.
