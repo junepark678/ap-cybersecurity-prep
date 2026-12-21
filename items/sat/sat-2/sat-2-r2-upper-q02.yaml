@@ -24,17 +24,17 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-completion
-  concept: matching-place-names-confirm-trade-account
+  concept: matching-cove-names-confirm-same-detail
   evidence_kind: matching-details-across-records
   direction: agreement-supports-account
 passage:
   kind: text
   paragraphs:
   - In a novel about a coastal town, Inez compares a faded harbor mural with a shipping ledger kept
-    by the town’s former chandlery. The mural preserves three cove names, and the ledger lists those
-    same names among places where boats collected supplies. Because the agreement between the two
-    records makes the mural’s labels more credible, Inez calls the mural a ______ source for the
-    ledger’s account of harbor trade.
+    by the town’s former chandlery. The mural preserves the names of three coves, and the ledger
+    lists those same three names among places where boats collected supplies. Because the two records
+    agree on which coves were named, Inez calls the mural a ______ source for that detail in the
+    ledger.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -46,32 +46,31 @@ options:
 key: D
 support:
   quotes:
-  - The mural preserves three cove names
-  - the ledger lists those same names
-  - agreement between the two records
+  - The mural preserves the names of three coves
+  - the ledger lists those same three names
+  - the two records agree on which coves were named
 rationale:
 - type: paragraph
-  text: Choice D is correct. The shared cove names are independent matching evidence, so the mural
-    corroborates the ledger’s account.
+  text: Choice D is correct. The mural corroborates the ledger on the specific detail that both
+    records name the same three coves.
 - type: paragraph
-  text: Choice A is incorrect. The matching cove names add a second record that confirms the ledger’s
-    account; supplementary would suggest the mural contributes additional information beyond that
-    confirmation.
+  text: Choice A is incorrect. Supplementary material can add supporting information, but the sentence
+    focuses on the mural and ledger matching on the same three cove names.
 - type: paragraph
-  text: Choice B is incorrect. The two records agree on the cove names rather than conflict.
+  text: Choice B is incorrect. The records match on the three cove names; they do not give conflicting
+    names.
 - type: paragraph
-  text: Choice C is incorrect. The passage gives no dates for either record. Calling the ledger
-    one kept by a former chandlery identifies the business’s past status, not when the ledger and
-    mural were created.
+  text: Choice C is incorrect. The passage provides no dates showing that the mural and ledger were
+    made during the same period.
 distractors:
 - option: A
   error: adds-detail
-  note: The matching cove names add a second record that confirms the ledger’s account; supplementary
-    would suggest the mural contributes additional information beyond that confirmation.
+  note: Supplementary material can add supporting information, but the sentence focuses on the mural
+    and ledger matching on the same three cove names.
 - option: B
   error: reverses-agreement
-  note: The two records agree on the cove names rather than conflict.
+  note: The records match on the three cove names; they do not give conflicting names.
 - option: C
   error: misstates-period
-  note: The passage gives no dates for either record. Calling the ledger one kept by a former chandlery
-    identifies the business’s past status, not when the ledger and mural were created.
+  note: The passage provides no dates showing that the mural and ledger were made during the same
+    period.
