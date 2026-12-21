@@ -1,0 +1,27 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q04
+slot: {number: 33, module: mcq-b, unit: 3, strand: u3-chain, skill_group: '1.E-1.F', representation: analytic, figure: none, family: logarithmic, context: none, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, difficulty: easy, seconds: 110, option_order: natural-numeric, planned_key: A, fingerprint: {task_shape: compute, given: formula, concept: chain-rule-numerical-composite}}
+stem:
+  - {type: paragraph, text: 'Let \(g(x)=\ln(2x^{2}+3)\). What is \(g''(2)\) to the nearest thousandth?'}
+options: {A: '\(0.727\)', B: '\(1.000\)', C: '\(1.143\)', D: '\(2.398\)'}
+key: A
+solution:
+  - {type: paragraph, text: 'By the chain rule, \(g''(x)=\frac{4x}{2x^2+3}\), so \(g''(2)=\frac{8}{11}\approx0.727273\), which rounds to \(0.727\). A numerical derivative of the original function at \(x=2\) gives the same result.'}
+methods:
+  - {name: chain-rule-then-evaluate, summary: Apply the chain rule for the logarithm and evaluate the resulting quotient.}
+  - {name: calculator-derivative, summary: Use the numerical derivative operation on the original logarithmic function at the specified input.}
+distractors:
+  - {option: B, error: retain-additive-constant-in-derivative, note: 'Keeps the constant in the inner derivative, giving \((8+3)/11=1.000\).'}
+  - {option: C, error: omit-square-in-denominator, note: 'Omits the square when evaluating the denominator, giving \(8/(2\cdot2+3)=8/7\approx1.143\).'}
+  - {option: D, error: evaluate-function-instead-of-derivative, note: 'Reports \(g(2)=\ln(11)\approx2.398\).'}
+skeleton: Differentiate a logarithmic composite and evaluate its derivative at a stated input.
+calculator_path:
+  - {op: derivative, expr: 'ln(2*x^2+3)', at: '2', reads: 'The derivative value is approximately 0.727273.'}
+params: {coefficient: 2, power: 2, constant: 3, input: 2}
+bindings:
+  - {in: stem, text: 'Let \(g(x)=\ln(<<coefficient>>x^{<<power>>}+<<constant>>)\).'}
+  - {in: stem, text: 'What is \(g''(<<input>>)\) to the nearest thousandth?'}
+  - {in: path, text: 'ln(<<coefficient>>*x^<<power>>+<<constant>>)'}
+task: 'What is \(g''(2)\) to the nearest thousandth?'

@@ -397,3 +397,36 @@ def test_form_four_reviewed_coordinate_and_derivative_matches() -> None:
         ("bc-4-mcq-b-q11", "bc-4-mcq-a-q16", "option A", "f 0 0 and f 0"),
         ("bc-4-mcq-b-q11", "bc-4-mcq-a-q16", "option B", "f 0 0 and f 0"),
     }
+
+
+def test_form_five_reviewed_interval_and_decimal_matches() -> None:
+    hits = find_leaks(bc_bank(BC_ITEMS.parent / "bc-5"))
+    # Tokenization drops signs and punctuation, conflating interval endpoints
+    # with decimals. None of these contexts supplies the keyed calculation.
+    targets = {
+        ("a-q02", "3 5"): {"option B": ["mcq-a-q21"]},
+        ("a-q10", "1 2"): {
+            "prompt": ["frq-b-q01/d"],
+            "stem": ["mcq-a-q06", "mcq-a-q19", "mcq-a-q24", "mcq-b-q11"],
+            "stimulus": ["mcq-a-q08", "mcq-a-q25"],
+            "option B": ["mcq-a-q18"],
+            "option D": ["mcq-a-q18"],
+        },
+        ("a-q26", "2 5"): {
+            "stimulus": [
+                *(f"frq-a-q01/{part}" for part in "abcd"),
+                "mcq-a-q08",
+                "mcq-b-q06",
+                "mcq-b-q10",
+            ],
+            "stem": ["mcq-a-q08", "mcq-a-q09", "mcq-b-q06", "mcq-b-q07"],
+            "option B": ["mcq-a-q10"],
+            "option C": ["mcq-a-q10"],
+        },
+    }
+    assert {(hit.source, hit.target, hit.where, hit.phrase) for hit in hits} == {
+        (f"bc-5-mcq-{source}", f"bc-5-{target}", where, phrase)
+        for (source, phrase), locations in targets.items()
+        for where, ids in locations.items()
+        for target in ids
+    }

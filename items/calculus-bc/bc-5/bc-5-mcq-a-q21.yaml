@@ -1,0 +1,71 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q21
+slot:
+  number: 21
+  module: mcq-a
+  unit: 8
+  strand: u8-area
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: area-between-curves-exact
+stem:
+- type: paragraph
+  text: What is the total area between the curves \(y=e^x\) and \(y=4e^{-x}\) from \(x=0\) to \(x=\ln
+    8\)?
+options:
+  A: \(3\)
+  B: \(3.5\)
+  C: \(4.5\)
+  D: \(5.5\)
+key: D
+solution:
+- type: paragraph
+  text: The curves meet when \(e^x=4e^{-x}\), so \(e^{2x}=4\) and \(x=\ln 2\). On \([0,\ln 2]\), \(4e^{-x}\)
+    is above \(e^x\), giving area \(\int_0^{\ln 2}(4e^{-x}-e^x)\,dx=1\). On \([\ln 2,\ln 8]\), \(e^x\)
+    is above, giving area \(\int_{\ln 2}^{\ln 8}(e^x-4e^{-x})\,dx=4.5\). The total is \(1+4.5=5.5\).
+methods:
+- name: split-integral-at-intersection
+  summary: Solve for the crossing point, then integrate upper minus lower on each side and add the two
+    exact areas.
+- name: antiderivative-endpoint-changes
+  summary: Use antiderivatives of both exponentials on each interval, taking the absolute difference of
+    their changes across the crossing.
+distractors:
+- option: A
+  error: pointwise-gap-as-area
+  note: Uses the vertical gap at x=0, \(4-1=3\), as the area instead of integrating across the interval.
+- option: B
+  error: subtract-lobes
+  note: Subtracts the smaller lobe from the larger, \(4.5-1=3.5\), instead of adding disjoint areas.
+- option: C
+  error: omit-first-lobe
+  note: Counts only the second interval \([\ln 2,\ln 8]\), whose area is 4.5.
+skeleton: Find the intersection of two exponential curves and add the areas from both sides using upper
+  minus lower.
+params:
+  upper_coefficient: 4
+  right_endpoint_factor: 8
+  left_endpoint: 0
+bindings:
+- in: stem
+  at: '0'
+  text: What is the total area between the curves \(y=e^x\) and \(y=<<upper_coefficient>>e^{-x}\) from
+    \(x=<<left_endpoint>>\) to \(x=\ln <<right_endpoint_factor>>\)?
+task: What is the total area between the curves \(y=e^x\) and \(y=4e^{-x}\) from \(x=0\) to \(x=\ln 8\)?

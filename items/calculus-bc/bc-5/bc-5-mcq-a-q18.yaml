@@ -1,0 +1,80 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q18
+slot:
+  number: 18
+  module: mcq-a
+  unit: 10
+  strand: u10-alternating
+  skill_group: '2.A-2.B'
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: A
+  fingerprint: {task_shape: justify, given: table, concept: alternating-partial-sums-bracketing}
+stem:
+  - type: paragraph
+    text: 'A convergent alternating series has even partial sums increasing and odd partial sums decreasing. The table lists partial sums. Which is the narrowest listed interval guaranteed to contain the sum?'
+  - type: table
+    columns: ['n', 'S_n']
+    rows:
+      - ['4', '\(2.1\)']
+      - ['5', '\(2.4\)']
+      - ['6', '\(2.2\)']
+      - ['7', '\(2.3\)']
+    alt: 'Table of values. n = 4, S_n = 2.1; n = 5, S_n = 2.4; n = 6, S_n = 2.2; n = 7, S_n = 2.3.'
+options:
+  A: '\([2.2,2.3]\)'
+  B: '\([2.1,2.4]\)'
+  C: '\([2.3,2.4]\)'
+  D: '\([2.1,2.2]\)'
+key: A
+solution:
+  - type: paragraph
+    text: 'The even-indexed partial sums increase to the series sum, so their listed values are lower bounds; the odd-indexed partial sums decrease to the sum, so their listed values are upper bounds. Thus S_6=2.2 ≤ sum ≤ S_7=2.3. The earlier pair S_4=2.1 and S_5=2.4 also bounds the sum, but gives a wider interval. Therefore [2.2,2.3] is the narrowest guaranteed interval among the choices.'
+methods:
+  - name: consecutive-partial-sums
+    summary: Use consecutive partial sums at the end of the table as lower and upper bounds for the limiting sum.
+  - name: parity-bracketing
+    summary: Identify the even partial sum as the lower bound and the following odd partial sum as the upper bound, then choose the tightest bracket shown.
+distractors:
+  - option: B
+    error: use-earlier-wide-bracket
+    note: Uses the earlier consecutive pair S₄ and S₅, which gives a valid but wider interval rather than the tightest bracket in the table.
+  - option: C
+    error: use-two-upper-side-values
+    note: Uses [2.3,2.4], whose endpoints are S_7 and S_5, two odd partial sums and upper bounds; the sum need not lie between them.
+  - option: D
+    error: use-two-lower-side-values
+    note: Uses S_4=2.1 and S_6=2.2, both lower bounds, so the interval need not contain the sum.
+skeleton: Use alternating partial sums and their parity to identify a guaranteed interval containing the limit.
+params:
+  n0: 4
+  s0: 2.1
+  n1: 5
+  s1: 2.4
+  n2: 6
+  s2: 2.2
+  n3: 7
+  s3: 2.3
+bindings:
+  - {in: stem, at: '0', text: 'A convergent alternating series has even partial sums increasing and odd partial sums decreasing. The table lists partial sums. Which is the narrowest listed interval guaranteed to contain the sum?'}
+  - {in: stem, at: 1.columns.0, text: n}
+  - {in: stem, at: 1.columns.1, text: S_n}
+  - {in: stem, at: 1.rows.0.0, text: '<<n0>>'}
+  - {in: stem, at: 1.rows.0.1, text: '\(<<s0>>\)'}
+  - {in: stem, at: 1.rows.1.0, text: '<<n1>>'}
+  - {in: stem, at: 1.rows.1.1, text: '\(<<s1>>\)'}
+  - {in: stem, at: 1.rows.2.0, text: '<<n2>>'}
+  - {in: stem, at: 1.rows.2.1, text: '\(<<s2>>\)'}
+  - {in: stem, at: 1.rows.3.0, text: '<<n3>>'}
+  - {in: stem, at: 1.rows.3.1, text: '\(<<s3>>\)'}
+task: Which is the narrowest listed interval guaranteed to contain the sum?

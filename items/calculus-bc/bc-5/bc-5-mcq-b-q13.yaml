@@ -1,0 +1,62 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q13
+slot:
+  number: 42
+  module: mcq-b
+  unit: 10
+  strand: u10-alt-error
+  skill_group: "1.E-1.F"
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator: {class: active, ops: [evaluate]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: bound-error, given: series-term, concept: alternating-error-numerical-bound}
+stem:
+  - type: paragraph
+    text: >-
+      Approximate \(\ln(1+0.51)-\ln(1+0.55)\)
+      with 5 and 3 nonzero Maclaurin terms, respectively. From the
+      signed separate alternating remainder bounds, find the sharpest listed
+      absolute error bound to the nearest thousandth.
+options:
+  A: '\(0.023\)'
+  B: '\(0.035\)'
+  C: '\(0.055\)'
+  D: '\(0.092\)'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      Both partial sums have an odd number of terms, so each partial sum
+      overestimates its logarithm and each signed remainder (true value minus
+      partial sum) is negative. The error in their difference is the first
+      negative remainder minus the second negative remainder. Given only the
+      separate bounds, its absolute value is at most the larger magnitude:
+      \(0.55^4/4=0.0228765625\), which rounds to
+      \(0.023\). Adding the bounds gives \(0.026\), while using the last
+      included term or omitting the denominator gives larger non-sharp bounds.
+methods:
+  - {name: signed-remainder-difference, summary: 'Use the negative sign of both odd-partial-sum remainders and the separate alternating remainder bounds to bound their difference by the larger magnitude.'}
+distractors:
+  - {option: B, error: omit-denominator-last-included-term, note: 'Uses the last included first-series power 0.51^5 but omits its denominator, which rounds to 0.035.'}
+  - {option: C, error: use-last-included-second-term-index, note: 'Uses the last included term of the second series, 0.55^3/3, which rounds to 0.055.'}
+  - {option: D, error: omit-denominator, note: 'Uses 0.55^4 without dividing by its index 4, which rounds to 0.092.'}
+calculator_path:
+  - op: evaluate
+    expr: 0.55^4/4
+    reads: The two remainder bounds are approximately 0.002933 and 0.022877; their maximum rounds to 0.023.
+skeleton: Bound the error in the difference of two logarithmic Maclaurin partial sums using signed separate remainder bounds.
+params: {base: 1, first_argument: 0.51, first_terms: 5, second_argument: 0.55, second_terms: 3}
+bindings:
+  - {in: stem, at: '0', text: 'Approximate \(\ln(<<base>>+<<first_argument>>)-\ln(<<base>>+<<second_argument>>)\) with <<first_terms>> and <<second_terms>> nonzero Maclaurin terms, respectively. From the signed separate alternating remainder bounds, find the sharpest listed absolute error bound to the nearest thousandth.'}
+  - {in: path, text: '0.55^4/4'}
+task: From the signed separate alternating remainder bounds, find the sharpest listed absolute error bound to the nearest thousandth.

@@ -127,8 +127,8 @@ namespaces:
     - promotion
     people: []
   bc-5:
-    settings: []
-    objects: []
+    settings: [greenhouse monitoring desk, fading pigment under constant illumination, basin inflow monitoring, camera drone aerial filming run, nutrient-recirculation plant, reservoir pump station, greenhouse drip irrigation, ceramics studio kiln trial]
+    objects: [sensor, test tray, dyed fabric, fading pigment, pigment mass, exposure time, constant illumination, basin, inflow sensor, water, camera drone, straight flight path, dissolved nutrient, recirculation tank, reservoir, pump, drip line, valve, electric kiln, kiln temperature]
     people: []
   sat-1:
     settings: [Harlow Valley, Larkspur Museum of Textiles, Marlowe Street Reading Room, tile mosaic workshop, camera shop, school reading challenge, vineyard watering project, neighborhood playhouse, greenhouse sunflower trial, Brannock Ford, Lessing Quay, Calder Landing, Orlen, Dunmere, Orsa Basin, Wexcombe, Daybrook Library, Pelham Creek, Hesketh, Dunlow, Marrow River, Veskan Confederation, Ashgrove, Kessel Row, Alder Pond, Birch Pond, Cedar Pond, Dunn Pond, Linden Street Film Club, Cooper Stage, Tanner Stage, Chandler Stage, Ochre Plateau, Orin Hollow, Corrin Heights, Harrow Bend, Wick Crossing, Skerrow Island, Haldane, Brisken, Tessin Flats, Fenwick Dale, Torvale, Lowmere, Sarnia, Tarrow, Pinecrest Academy, Daleford, St. Aldric's Chapel, Orrin Karst, Kinnet River, Corvane Observatory, Dunmoor Glassworks, Cedar Fork community garden, Orchard Lane Community Orchestra, Brightwater footbridge, Tamarack Hollow trail, Pell Street bakery stall, Eastgate Transit Agency, Ridgeway Running Club, commuter survey, coastal lookout, garden supply store, moth survey, kayak rental shop]

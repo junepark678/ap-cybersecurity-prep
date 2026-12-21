@@ -1,0 +1,44 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q07
+slot:
+  number: 7
+  module: mcq-a
+  unit: 10
+  strand: u10-series-operations
+  skill_group: 1.E-1.F
+  representation: verbal
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: construct, given: words, concept: series-by-substitution-in-stated-series}
+stem:
+  - {type: paragraph, text: 'For \( |x|< 1 \), the geometric series \(\sum_{n=0}^{\infty}x^n\) represents \(1/(1-x)\). For values of \(t\) such that \(|\sin t|<1\), which series in powers of \(\sin t\) is obtained by substituting \(x=\sin t\) into this series and multiplying by \(\sin t\)?'}
+options:
+  A: '\(\sum_{n=0}^{\infty}\sin^n t\)'
+  B: '\(\sum_{n=0}^{\infty}\sin^{2n+1}t\)'
+  C: '\(\sum_{n=0}^{\infty}\sin^{n+1}t\)'
+  D: '\(\sum_{n=1}^{\infty}n\sin^n t\)'
+key: C
+solution:
+  - {type: paragraph, text: 'Because \(|\sin t|<1\), substitution into the geometric series is valid. Replacing each \(x^n\) by \(\sin^n t\) and multiplying every term by \(\sin t\) gives \(\sum_{n=0}^{\infty}\sin^{n+1}t\). This is a series in powers of \(\sin t\), not a power series in \(t\), and it equals \(\sin t/(1-\sin t)\).'}
+methods:
+  - {name: term-by-term-substitution, summary: 'Replace the series variable by \(\sin t\), then multiply each term by \(\sin t\).'}
+  - {name: geometric-sum-then-expand, summary: 'Simplify the geometric sum after substitution and use its geometric expansion.'}
+distractors:
+  - {option: A, error: omit-multiplication-factor, note: 'Substitutes \(x=\sin t\) but omits the stated factor: \(\sum_{n=0}^{\infty}\sin^n t\), rather than multiplying every term by \(\sin t\).'}
+  - {option: B, error: omit-closed-form-identification, note: 'Uses only odd powers after multiplying by sin t, incorrectly skipping the even powers that also appear in the geometric series.'}
+  - {option: D, error: confuse-geometric-with-derivative-series, note: 'Differentiates the geometric series, introducing coefficients n that multiplication by \(\sin t\) does not produce.'}
+skeleton: 'Substitute a trigonometric expression into a geometric series and apply a stated factor term by term.'
+params: { start: 0, radius: 1 }
+bindings:
+  - {in: stem, at: '0', text: 'For \( |x|< <<radius>> \), the geometric series \(\sum_{n=<<start>>}^{\infty}x^n\) represents \(1/(1-x)\). For values of \(t\) such that \(|\sin t|<1\), which series in powers of \(\sin t\) is obtained by substituting \(x=\sin t\) into this series and multiplying by \(\sin t\)?'}
+task: 'For values of \(t\) such that \(|\sin t|<1\), which series in powers of \(\sin t\) is obtained by substituting \(x=\sin t\) into this series and multiplying by \(\sin t\)?'
