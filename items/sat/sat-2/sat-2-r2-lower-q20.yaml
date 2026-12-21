@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q20
+slot:
+  number: 20
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: modifier
+  concept: infinitive-purpose-addressing-evidence-gap
+  evidence_kind: historical-method
+  direction: logical-agent
+passage:
+  kind: text
+  paragraphs:
+  - A historian studying household inventories found detailed tool lists but few accounts of how
+    the tools were used. ______ the historian turned to workshop diaries, which recorded daily tasks
+    and repairs.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Despite the gap remained,
+  B: To address that gap,
+  C: That gap having been addressed,
+  D: The gap was addressed,
+key: B
+support:
+  quotes:
+  - A historian studying household inventories found detailed tool lists but few accounts of how
+    the tools were used. ______ the historian turned to workshop diaries, which recorded daily tasks
+    and repairs.
+  convention: infinitive-of-purpose
+rationale:
+- type: paragraph
+  text: Choice B is correct. The infinitive phrase states the historian’s purpose in consulting
+    diaries after finding that the inventories lacked descriptions of use.
+- type: paragraph
+  text: Choice A is incorrect. Despite must be followed by a noun phrase or gerund, not the clause
+    “the gap remained.”
+- type: paragraph
+  text: Choice C is incorrect. This absolute construction says the gap was already addressed before
+    the historian turned to the diaries.
+- type: paragraph
+  text: Choice D is incorrect. This independent clause cannot be joined to the following independent
+    clause with only a comma.
+distractors:
+- option: A
+  error: malformed-concession
+  note: Despite must be followed by a noun phrase or gerund, not the clause “the gap remained.”
+- option: C
+  error: completed-action-absolute
+  note: This absolute construction says the gap was already addressed before the historian turned
+    to the diaries.
+- option: D
+  error: comma-splice
+  note: This independent clause cannot be joined to the following independent clause with only a
+    comma.

@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: correlative-conjunction-agreement
+  concept: agreement-with-nearest-plural-subject
+  evidence_kind: intervening-noun-phrase
+  direction: match-verb-to-nearest-subject
+passage:
+  kind: text
+  paragraphs:
+  - A marine science team compared two maps of a protected cove drawn twenty years apart. The newer
+    map shows a wider band of eelgrass along the eastern shore, while the western edge remains nearly
+    unchanged. Neither the map labels nor the field notes ______ the date of the expansion. The
+    team will publish both maps with their survey dates so that later researchers can compare the
+    shorelines.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: shows
+  B: has shown
+  C: was showing
+  D: show
+key: D
+support:
+  quotes:
+  - Neither the map labels nor the field notes
+  - the date of the expansion
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice D is correct. The plural verb agrees with “notes,” the nearer subject in the neither/nor
+    construction.
+- type: paragraph
+  text: Choice A is incorrect. The verb is too singular for the plural subject “notes,” which is
+    nearest to it.
+- type: paragraph
+  text: Choice B is incorrect. The singular “has” does not agree with plural “notes.”
+- type: paragraph
+  text: Choice C is incorrect. This singular verb does not agree with plural “notes,” and the past
+    progressive does not fit a statement about what the records contain.
+distractors:
+- option: A
+  error: singular-verb-with-plural-subject
+  note: The verb is too singular for the plural subject “notes,” which is nearest to it.
+- option: B
+  error: singular-auxiliary-with-plural-subject
+  note: The singular “has” does not agree with plural “notes.”
+- option: C
+  error: singular-verb-and-mismatched-aspect
+  note: This singular verb does not agree with plural “notes,” and the past progressive does not
+    fit a statement about what the records contain.

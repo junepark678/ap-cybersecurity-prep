@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q19
+slot:
+  number: 19
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: coordinate-parallel-field-measures
+  evidence_kind: local-sentence-structure
+  direction: coordinate-parallel-findings
+passage:
+  kind: text
+  paragraphs:
+  - A field ecologist surveyed two marsh plots after spring flooding. One plot had been planted
+    with native sedges, while the other was left undisturbed. By midsummer, the planted plot had
+    fewer bare patches, but both plots supported similar numbers of dragonflies. The team recorded
+    vegetation cover at each visit ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', the dragonfly count was logged separately'
+  B: ' which the dragonfly count was logged separately'
+  C: ', and the dragonfly count was logged separately'
+  D: ' because the dragonfly count was logged separately'
+key: C
+support:
+  quotes:
+  - The team recorded vegetation cover at each visit
+  convention: comma-and-independent-clauses
+rationale:
+- type: paragraph
+  text: Choice C is correct. The comma and coordinating conjunction join the two independent clauses
+    as parallel descriptions of what the team recorded.
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. “Which” has no antecedent that can serve as the subject of the independent
+    clause.
+- type: paragraph
+  text: Choice D is incorrect. “Because” subordinates the second clause and leaves no main clause
+    to complete the sentence.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
+- option: B
+  error: relative-clause-fragment
+  note: “Which” has no antecedent that can serve as the subject of the independent clause.
+- option: D
+  error: subordinate-fragment
+  note: “Because” subordinates the second clause and leaves no main clause to complete the sentence.

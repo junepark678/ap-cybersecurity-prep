@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q25
+slot:
+  number: 25
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: access-drawback-and-equipment-workaround
+  evidence_kind: site-selection
+  direction: tradeoff
+passage:
+  kind: text
+  paragraphs:
+  - A river restoration group chose a trial-planting site with steady water levels, even though
+    it required a longer walk from the road. Sudden flooding can damage young plants, and the chosen
+    site’s water level stayed relatively stable after storms. ______ volunteers could carry equipment
+    in smaller loads. The group planned to mark a narrow footpath so that repeated trips would not
+    disturb nearby seedlings.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Despite the longer walk from the road,
+  B: Because the site had stable water levels,
+  C: As one example of the site’s stable conditions,
+  D: Before the restoration group chose this site,
+key: A
+support:
+  quotes:
+  - A river restoration group chose a trial-planting site with steady water levels, even though
+    it required a longer walk from the road.
+  - volunteers could carry equipment in smaller loads.
+  convention: logical-transition
+rationale:
+- type: paragraph
+  text: Choice A is correct. The following clause gives a practical way to manage the access drawback
+    named here.
+- type: paragraph
+  text: Choice B is incorrect. A steady water level does not cause volunteers to carry smaller loads.
+- type: paragraph
+  text: Choice C is incorrect. Load size is a response to access, not an example of steady water.
+- type: paragraph
+  text: Choice D is incorrect. The passage describes equipment logistics after the site was selected.
+distractors:
+- option: B
+  error: wrong-cause
+  note: A steady water level does not cause volunteers to carry smaller loads.
+- option: C
+  error: wrong-example
+  note: Load size is a response to access, not an example of steady water.
+- option: D
+  error: wrong-sequence
+  note: The passage describes equipment logistics after the site was selected.
