@@ -32,12 +32,13 @@ REGISTRY_CATEGORIES = (
 )
 
 
-def registry_entries(path: Path) -> tuple[list[tuple[str, str]], list[str]]:
+def registry_entries(
+    path: Path, *, categories: tuple[tuple[str, str], ...] = REGISTRY_CATEGORIES
+) -> tuple[list[tuple[str, str]], list[str]]:
     """(placeholder, value) pairs from the scenario registry, if it exists, and its errors.
 
-    The shape is `namespaces: {<namespace>: {<category>: [<value>, ...]}}`. Categories this tool
-    has no use for (sectors, settings, address blocks) are ignored; whether the file is valid is
-    the registry check's job, so only what cannot be read at all is an error here.
+    The shape is `namespaces: {<namespace>: {<category>: [<value>, ...]}}`. Only the selected
+    categories are read. The defaults cover the general duplicate check.
     """
     if not path.exists():
         return [], []
@@ -50,7 +51,7 @@ def registry_entries(path: Path) -> tuple[list[tuple[str, str]], list[str]]:
         return [], [f"{path}: expected a `namespaces` mapping"]
     errors: list[str] = []
     entries: list[tuple[str, str]] = []
-    for category, placeholder in REGISTRY_CATEGORIES:
+    for category, placeholder in categories:
         for namespace, lists in namespaces.items():
             values: Any = lists.get(category) if isinstance(lists, dict) else None
             if values is None:

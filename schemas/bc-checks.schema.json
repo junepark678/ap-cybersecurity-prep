@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apcy.invalid/schemas/bc-checks.schema.json",
   "title": "Calculus BC solution-check ledger",
-  "description": "reviews/calculus-bc/<form>/checks.yaml, protocol bc-checks/2: the plan-stage events, the item inventory and the per-item blind-solve rows of one form. Structure only; `apcy blueprint bc ledger` joins it to the blueprint and applies the protocol rules. A ledger records checks that happened; it never holds an answer key, a solution or a rubric.",
+  "description": "reviews/calculus-bc/<form>/checks.yaml, protocols bc-checks/2 and bc-checks/3: the plan-stage events, the item inventory and the per-item blind-solve rows of one form. Structure only; `apcy blueprint bc ledger` joins it to the blueprint and applies the protocol rules. A ledger records checks that happened; it never holds an answer key, a solution or a rubric.",
   "type": "object",
   "required": [
     "schema_version",
@@ -18,7 +18,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
-    "protocol": { "const": "bc-checks/2" },
+    "protocol": { "enum": ["bc-checks/2", "bc-checks/3"] },
     "revision": { "type": "string", "pattern": "^bc-[0-9]{4}-r[0-9]+(?![\\s\\S])" },
     "form": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 20 },
     "blueprint_sha256": { "$ref": "#/$defs/sha256" },

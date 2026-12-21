@@ -40,11 +40,13 @@ uv run apcy blueprint sat check [--root DIR] [--reviews DIR]   # validate the ma
 uv run apcy blueprint sat freeze --reviews DIR --date D --reviewer-model M --report P
                                                 # write or extend sat-N/blueprint.yaml for all five forms
 uv run apcy blueprint sat conform ITEMS.yaml... [--root DIR] [--complete [--subject rw|math]]
+uv run apcy blueprint sat conform --package DIR [--root DIR] [--reviews DIR] [--items-root DIR]
 ```
 
 `check` never writes. It exits 0 when every rule holds, 1 on violations and 2 on bad usage, and it
 prints `<where>: <rule>: measured <value>, limit <limit>` in a fixed order. `conform` joins authored
-item records to the reservations; see the contracts entry for the record it reads.
+item records to the reservations. `conform --package` checks a complete compiled form against the
+freeze, the original records and the `sat/1` profile. The drafting rules show the pilot commands.
 
 The standard check is `uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat`,
 registered in `registry/gates.txt` (so `make check` runs it) and asserted by

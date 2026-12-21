@@ -456,6 +456,48 @@ def test_the_whole_form_compiles_without_a_profile_override(
     assert list((tmp_path / "compiled").rglob("sat-1-r1-q13.svg"))
 
 
+def test_directions_and_all_four_path_projections_are_paper_neutral(
+    record: dict[str, Any], items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    rw = " ".join(I.DIRECTIONS["rw"])
+    math = " ".join(I.DIRECTIONS["math"])
+    assert "Read the passage and the question" in rw
+    assert "left" not in rw and "right" not in rw
+    assert "reference sheet" in math and "scientific or graphing calculator" in math
+    for phrase in (
+        "five characters",
+        "six if it begins with a minus sign",
+        "fraction slash",
+        "truncated or rounded",
+        "mixed number",
+        "percent sign",
+    ):
+        assert phrase in math
+    assert "toolbar" not in math and "type your answer" not in math
+
+    out = I.plan_source(record, items, BASE, tmp_path / "full", complete=True)
+    plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
+    modules = {module["id"]: module for module in plan["modules"]}
+    for r2 in ("r2-lower", "r2-upper"):
+        for m2 in ("m2-lower", "m2-upper"):
+            visited = {"r1", "m1", r2, m2}
+            ids = [item["id"] for module_id in visited for item in modules[module_id]["items"]]
+            assert len(ids) == len(set(ids)) == 98
+            assert visited.intersection({"r2-lower", "r2-upper"}) == {r2}
+            assert visited.intersection({"m2-lower", "m2-upper"}) == {m2}
+            pretests = [
+                item
+                for module_id in visited
+                for item in modules[module_id]["items"]
+                if item.get("pretest")
+            ]
+            assert len(pretests) == 8
+            assert len(ids) - len(pretests) == 90
+            assert {
+                slot["rule"]["threshold"] for slot in plan["slots"] if slot["type"] == "route"
+            } == {15, 12}
+
+
 def test_a_complete_plan_without_every_item_is_refused(
     record: dict[str, Any], items: dict[str, dict[str, Any]], tmp_path: Path
 ) -> None:

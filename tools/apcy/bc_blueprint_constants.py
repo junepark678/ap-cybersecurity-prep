@@ -19,6 +19,8 @@ Nothing here claims an official score, scale, equivalence or predicted result.
 
 from __future__ import annotations
 
+from apcy.review_policy import REVISING_OUTCOMES as REVISING_OUTCOMES
+
 # -- identity ----------------------------------------------------------------------------------
 
 # PRACTICE (#354 R1): the catalogue tuple is (calculus-bc, may-2027, bc-N).
@@ -647,6 +649,12 @@ FINGERPRINT_MIN_DIFFERENCES = 2
 # PRACTICE (#354 R8): the solution-check protocol id. A change needs a tracker decision and a new
 # id.
 PROTOCOL = "bc-checks/2"
+# PRACTICE (#490): the explicitly selected model-line review protocol.
+MODEL_LINE_PROTOCOL = "bc-checks/3"
+# DERIVED: the recognized check ledgers.
+PROTOCOLS = (PROTOCOL, MODEL_LINE_PROTOCOL)
+# PRACTICE (#490): the pilot retains its original protocol.
+FUTURE_FORMS = ("bc-2", "bc-3", "bc-4", "bc-5")
 # PRACTICE (#354 R8): where a form's ledger lives, two levels below reviews/ so that the legacy
 # reviews/*/ledger.yaml scan does not see it.
 LEDGER_PATH = "reviews/calculus-bc/{form}/checks.yaml"
@@ -675,10 +683,6 @@ ROUNDING_STEP = "0.001"
 # plan has a figure, the `scope` screen when the free-response question is `ab-common`, and the
 # `time` screen when a solve ran long.
 MANDATORY_SCREENS = ("duplicate", "clues")
-# PRACTICE (#354 R8): outcomes of an adjudication that replace the item (or the slot's item). Their
-# row carries fresh evidence on a new hash: `supersedes_hash` names the old one and every solve on
-# the row is of the current hash and agrees.
-REVISING_OUTCOMES = ("key-corrected", "item-revised", "slot-change", "withdrawn-replaced")
 # PRACTICE (#354 R8): outcomes of an adjudication.
 OUTCOMES = (
     "agree",

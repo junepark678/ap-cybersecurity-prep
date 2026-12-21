@@ -7,6 +7,7 @@
   "required": ["schema_version", "form", "revision", "blueprint_hash", "rows", "editorial", "findings"],
   "additionalProperties": false,
   "properties": {
+    "protocol": { "const": "sat-review-drafts/2" },
     "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
     "form": { "type": "string", "pattern": "^sat-[1-5](?![\\s\\S])" },
     "revision": { "type": "integer", "minimum": 1, "maximum": 999 },
@@ -15,6 +16,14 @@
     "editorial": { "type": "array", "items": { "$ref": "#/$defs/editorial" } },
     "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
   },
+  "if": { "required": ["protocol"] },
+  "then": {
+    "properties": {
+      "form": { "enum": ["sat-2", "sat-3", "sat-4", "sat-5"] },
+      "rows": { "items": { "required": ["adjudication"] } }
+    }
+  },
+  "else": { "properties": { "rows": { "items": { "not": { "required": ["adjudication"] } } } } },
   "$defs": {
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])" },
     "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])" },
@@ -48,7 +57,7 @@
         "methods": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 60 } },
         "reference": { "type": ["string", "null"], "maxLength": 100 },
         "accepted_forms": {
-          "description": "An spr item: the spellings of every accepted entry, derived from the exact key by the independent enumeration of the machine check. Empty for a choice item.",
+          "description": "An spr item: one shortest spelling per accepted value, derived from the exact key by the independent enumeration of the machine check. Empty for a choice item.",
           "type": "array",
           "items": { "type": "string", "minLength": 1, "maxLength": 12 }
         },
@@ -68,6 +77,26 @@
         "answer": { "type": "string", "minLength": 1, "maxLength": 200 },
         "seconds": { "type": "integer", "minimum": 0, "maximum": 99999 },
         "agrees": { "type": "boolean" }
+      }
+    },
+    "adjudication": {
+      "type": ["object", "null"],
+      "required": ["id", "outcome", "by", "date", "rationale", "supersedes_hash"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^sat-[1-5]-A[0-9]{3}(?![\\s\\S])" },
+        "outcome": {
+          "enum": ["agree", "key-corrected", "item-revised", "solver-error", "slot-change", "withdrawn-replaced"]
+        },
+        "by": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 100 }, "minItems": 1 },
+        "date": { "$ref": "#/$defs/date" },
+        "rationale": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "supersedes_hash": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "superseded_dissenting_lines": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
       }
     },
     "row": {
@@ -96,7 +125,8 @@
           }
         },
         "solves": { "type": "array", "items": { "$ref": "#/$defs/solve" } },
-        "status": { "enum": ["drafted", "checked"] }
+        "status": { "enum": ["drafted", "checked"] },
+        "adjudication": { "$ref": "#/$defs/adjudication" }
       }
     },
     "editorial": {
