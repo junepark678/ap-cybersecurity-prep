@@ -313,6 +313,10 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and "must be greatest" in c2["examples"]["not_earning"]["response"],
         "c: global justification acceptance and insufficient-argument example must be explicit",
     )
+    need(
+        rf"longer decimals beginning with \({result_c['truncated']}\)" in c3["earns"],
+        "c: require the unrounded decimal prefix for longer answers",
+    )
     c3_earning = c3["examples"]["earning"]["response"]
     need(
         "signs negative, positive, negative" in c3_earning
@@ -405,6 +409,16 @@ def test_rejects_each_wrong_key(letter: str) -> None:
         example = point["examples"]["earning"]
         example["response"] = example["response"].replace(old_value, wrong_value)
     with pytest.raises(CheckFailure, match=rf"{letter}: (incorrect|wrong)"):
+        check(item)
+
+
+def test_longer_decimals_use_the_reference_prefix() -> None:
+    item = load(ID)
+    point = part_of(item, "c")["rubric"][2]
+    point["earns"] = point["earns"].replace(
+        r"longer decimals beginning with \(29.652\)", "longer decimals with the same rounded value"
+    )
+    with pytest.raises(CheckFailure, match="unrounded decimal prefix"):
         check(item)
 
 

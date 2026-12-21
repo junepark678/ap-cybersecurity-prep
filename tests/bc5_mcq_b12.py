@@ -71,6 +71,22 @@ def check_q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
 
 
+def _error_endpoints(x: Fraction, n: int) -> tuple[Fraction, Fraction]:
+    """Enclose log(1+x) between successive partial sums, relative to the nth."""
+    term = x
+    total = Fraction()
+    for k in range(1, n + 1):
+        total += term
+        term *= -x * k / (k + 1)
+    lower, upper = sorted((total, total + term))
+    return lower - total, upper - total
+
+
+def test_alternating_error_endpoints() -> None:
+    assert _error_endpoints(Fraction(1, 2), 2) == (0, Fraction(1, 24))
+    assert _error_endpoints(Fraction(1, 2), 3) == (Fraction(-1, 64), 0)
+
+
 def check_q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = item or load(Q13)
     base, x1, n1, x2, n2 = inputs(
@@ -104,6 +120,15 @@ def check_q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     n1, n2 = int(n1), int(n2)
     r1_bound, r2_bound = a ** (n1 + 1) / (n1 + 1), b ** (n2 + 1) / (n2 + 1)
     bound_value = max(r1_bound, r2_bound)
+    # Independent exact calculation using all four corners of the two intervals.
+    corners = {
+        u - v for u in _error_endpoints(x1, n1) for v in _error_endpoints(x2, n2)
+    }
+    need(
+        math.isclose(float(min(corners)), -r1_bound, rel_tol=1e-14)
+        and math.isclose(float(max(corners)), r2_bound, rel_tol=1e-14),
+        "signed interval endpoints disagree",
+    )
     p1 = sum((-1) ** (j + 1) * a**j / j for j in range(1, n1 + 1))
     p2 = sum((-1) ** (j + 1) * b**j / j for j in range(1, n2 + 1))
     signed_error = (math.log1p(a) - p1) - (math.log1p(b) - p2)
@@ -152,8 +177,8 @@ def check_q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return checked_numeric(
         item,
         bound_value,
-        max(a**6 / 6, b**4 / 4),
-        ["signed-logarithmic-remainder-difference", "separate-alternating-remainder-bounds"],
+        float(max(map(abs, corners))),
+        ["signed-logarithmic-remainder-difference", "exact-partial-sum-interval-corners"],
         "A",
         {
             "B": ("omit-denominator-last-included-term", a**n1),

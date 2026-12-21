@@ -267,7 +267,7 @@ parts:
           Uses \(T(t)-720=\int_0^t r(s)\,ds\) or equivalent to rigorously establish the greatest
           absolute deviation as positive \(29.652\) degrees Celsius at \(t=14\), by evaluating all
           required candidates or an equivalent global sign or bound argument. Accept three-place
-          results, longer decimals with the same rounded value, and equivalent evaluated values.
+          results, longer decimals beginning with \(29.652\), and equivalent evaluated values.
         not_earned: Compares rates or temperatures without taking absolute deviations, omits a candidate without otherwise ruling it out, or gives an incorrect deviation or time.
         depends: {rule: requires, point: c1}
         methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
