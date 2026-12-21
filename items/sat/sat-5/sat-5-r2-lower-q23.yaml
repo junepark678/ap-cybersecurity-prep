@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q23
+slot:
+  number: 23
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: early-versus-later-result
+  evidence_kind: garden-counts
+  direction: concession
+passage:
+  kind: text
+  paragraphs:
+  - A community garden is comparing two compost mixes. Both plots received equal amounts of water and
+    sunlight. The mix containing shredded leaves produced more seedlings in the first month, but later
+    counts were similar. The garden coordinator is preparing a short update for volunteers and wants to
+    report the early difference while making clear that it did not continue.
+stem:
+- type: paragraph
+  text: The leaf-rich mix led early, ______ later seedling counts were similar in the two plots.
+options:
+  A: although
+  B: however
+  C: therefore
+  D: for example
+key: A
+support:
+  quotes:
+  - A community garden is comparing two compost m
+rationale:
+- type: paragraph
+  text: Choice A is correct. The later similarity qualifies the earlier difference.
+- type: paragraph
+  text: Choice B is incorrect. Similar later counts do not follow as a result of the early lead.
+- type: paragraph
+  text: Choice C is incorrect. The later counts are a qualification, not an example.
+- type: paragraph
+  text: Choice D is incorrect. This fails to express the change from early difference to later similarity.
+distractors:
+- option: B
+  error: result-mismatch
+  note: Similar later counts do not follow as a result of the early lead.
+- option: C
+  error: example-mismatch
+  note: The later counts are a qualification, not an example.
+- option: D
+  error: contrast-obscured
+  note: This fails to express the change from early difference to later similarity.

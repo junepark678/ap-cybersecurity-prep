@@ -1,0 +1,35 @@
+schema_version: 1
+id: sat-3-r1-q12
+kind: line-graph
+title: Water lost by seedlings over four hours
+x_label: Elapsed time (hours)
+y_label: Water lost (milliliters)
+categories:
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+series:
+- id: screened
+  label: Reflective screen
+  values:
+  - 0
+  - 8
+  - 16
+  - 23
+  - 29
+- id: open
+  label: Uncovered bed
+  values:
+  - 0
+  - 12
+  - 25
+  - 38
+  - 50
+y:
+  min: 0
+  max: 50
+  step: 10
+scale: 16
+value_labels: true

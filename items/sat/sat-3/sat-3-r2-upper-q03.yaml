@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q03
+slot:
+  number: 3
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: broad-intensity-grouping
+  evidence_kind: method-and-limitation
+  direction: assign-category
+passage:
+  kind: text
+  paragraphs:
+  - A coastal archive stores ship logs that record the dates and places of storms, but many logs omit
+    wind speed. To estimate storm intensity, historian Mara Venn compared descriptions of damaged sails
+    with measurements from a harbor gauge installed decades later. Her method cannot produce a precise
+    wind speed for every voyage, but it can ______ the storms by intensity. Still, it lets her sort storms
+    into broad intensity groups and test whether severe damage clustered in particular seasons. She presents
+    those groups as a way to guide further research, not as direct instrument readings.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: replicate
+  B: contradict
+  C: classify
+  D: date
+key: C
+support:
+  quotes:
+  - sort storms into broad intensity groups
+rationale:
+- type: paragraph
+  text: Choice C is correct. The descriptions and later gauge measurements support assigning storms to
+    broad intensity groups, which is to classify them.
+- type: paragraph
+  text: Choice A is incorrect. The method does not reproduce exact wind-speed readings; the text says
+    it cannot provide precise speeds.
+- type: paragraph
+  text: Choice B is incorrect. Venn uses the evidence to organize storms by intensity, not to refute the
+    records.
+- type: paragraph
+  text: Choice D is incorrect. The ship logs already record storm dates; the method estimates intensity
+    rather than when storms occurred.
+distractors:
+- option: A
+  error: wrong-task
+  note: The method does not reproduce exact wind-speed readings; the text says it cannot provide precise
+    speeds.
+- option: B
+  error: reversal
+  note: Venn uses the evidence to organize storms by intensity, not to refute the records.
+- option: D
+  error: wrong-dimension
+  note: The ship logs already record storm dates; the method estimates intensity rather than when storms
+    occurred.

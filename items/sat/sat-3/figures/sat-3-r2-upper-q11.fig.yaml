@@ -1,0 +1,25 @@
+schema_version: 1
+id: sat-3-r2-upper-q11
+kind: bar-graph
+title: Lecture attendance by start time
+x_label: Start time
+y_label: Attendees
+categories:
+- Early
+- Second
+- Third
+- Latest
+series:
+- id: attendance
+  label: Attendees
+  values:
+  - 42
+  - 48
+  - 61
+  - 57
+y:
+  min: 0
+  max: 70
+  step: 10
+scale: 24
+value_labels: true

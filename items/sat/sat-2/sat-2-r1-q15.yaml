@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q15
+slot:
+  number: 15
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-qualified-explanation
+  concept: transit-map-keys
+  evidence_kind: dated-wording-change
+  direction: identify-archivist-hypothesis
+passage:
+  kind: text
+  paragraphs:
+  - A city archivist cataloging old transit maps noticed that several editions use the same symbol for
+    a ferry stop, even though the accompanying key changed from “seasonal landing” to “regular service.”
+    The dates printed on the maps show that the wording changed over a decade, but the routes themselves
+    were redrawn more than once. Because the maps were made for passengers, the archivist suspects the
+    altered key reflects a change in how the city described the service to the public.
+stem:
+- type: paragraph
+  text: What is the strongest inference from the passage?
+options:
+  A: The archivist thinks the ferry route itself changed in the same way as the key.
+  B: The archivist has proved that the city changed its description of the ferry service.
+  C: The archivist thinks the city’s public description of the ferry service changed over time.
+  D: The archivist noticed that the ferry symbol changed in each edition.
+key: C
+support:
+  quotes:
+  - ” The dates printed on the maps show that the wording changed over a decade, but the routes themselves
+    were redrawn more than once
+rationale:
+- type: paragraph
+  text: Choice C is correct. The change from “seasonal” to “regular” is the detail that leads the archivist
+    to suspect a shift in public description.
+- type: paragraph
+  text: Choice A is incorrect. The passage notes route redrawings but does not connect them to the changed
+    wording in the key.
+- type: paragraph
+  text: Choice B is incorrect. The archivist suspects this explanation; the passage does not establish
+    it as fact.
+- type: paragraph
+  text: Choice D is incorrect. The same symbol was used across editions, so the evidence concerns the
+    key’s wording.
+distractors:
+- option: A
+  error: route-inference
+  note: The passage notes route redrawings but does not connect them to the changed wording in the key.
+- option: B
+  error: certainty-overstatement
+  note: The archivist suspects this explanation; the passage does not establish it as fact.
+- option: D
+  error: symbol-change
+  note: The same symbol was used across editions, so the evidence concerns the key’s wording.

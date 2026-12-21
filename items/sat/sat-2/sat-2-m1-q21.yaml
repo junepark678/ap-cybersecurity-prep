@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q21
+slot:
+  number: 21
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: combine-rational-terms
+  concept: common-denominator
+  evidence_kind: symbolic
+  direction: equivalent-expression
+stem:
+- type: paragraph
+  text: For \(x> 3\), which expression is equivalent to \(\frac{4}{x-1}-\frac{3}{x+2}\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The common denominator is (x minus 1)(x plus 2). The numerator simplifies
+    from 4(x plus 2) minus 3(x minus 1) to x plus 11.
+- type: paragraph
+  text: Choice A is incorrect. Distributes −3(x−1) as −3x−3, producing x+5.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts 3 from 4 without scaling each numerator.
+- type: paragraph
+  text: Choice D is incorrect. Adds the two fractions rather than subtracting them.
+distractors:
+- option: A
+  error: minus-distribution
+  note: Distributes −3(x−1) as −3x−3, producing x+5.
+- option: C
+  error: subtract-numerators
+  note: Subtracts 3 from 4 without scaling each numerator.
+- option: D
+  error: adds-terms
+  note: Adds the two fractions rather than subtracting them.
+skeleton: Combine rational terms using a shared denominator and distribute subtraction.
+params:
+  bound: 3
+  n1: 4
+  d1: 1
+  n2: 3
+  d2: 2
+task: which expression is equivalent
+bindings:
+- in: stem
+  text: For \(x> <<bound>>\), which expression is equivalent to \(\frac{<<n1>>}{x-<<d1>>}-\frac{<<n2>>}{x+<<d2>>}\)?
+options:
+  A: \(\frac{x+5}{(x-1)(x+2)}\)
+  B: \(\frac{x+11}{(x-1)(x+2)}\)
+  C: \(\frac{1}{(x-1)(x+2)}\)
+  D: \(\frac{7x+5}{(x-1)(x+2)}\)
+key: B

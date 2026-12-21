@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q23
+slot:
+  number: 23
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: standard-english
+  evidence_kind: local-sentence-structure
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - Ecologist Nia tested whether a narrow strip of native grasses could slow runoff beside a sloped garden.
+    She placed collection trays below two equal plots and poured the same volume of water over each. The
+    planted plot released less soil into its tray, though both plots drained at similar rates. Nia then
+    repeated the test after trimming the grasses to half their height. The shorter plants still reduced
+    the amount of soil carried downhill. ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: However, Nia concluded that even a shortened grass strip could limit soil loss in the test.
+  B: For instance, Nia concluded that even a shortened grass strip could limit soil loss in the test.
+  C: Meanwhile, Nia concluded that even a shortened grass strip could limit soil loss in the test.
+  D: Therefore, Nia concluded that even a shortened grass strip could limit soil loss in the test.
+key: D
+support:
+  quotes:
+  - Ecologist Nia tested whether a narrow strip of native grasses could slow runoff beside a sloped garden.
+  convention: conclusion-transition
+rationale:
+- type: paragraph
+  text: Choice D is correct. Therefore signals a conclusion drawn from the repeated observation that shorter
+    plants still reduced transported soil.
+- type: paragraph
+  text: Choice A is incorrect. However signals a contrast, while the sentence draws a conclusion from
+    the test.
+- type: paragraph
+  text: Choice B is incorrect. For instance would introduce an example, not state the study’s conclusion.
+- type: paragraph
+  text: Choice C is incorrect. Meanwhile suggests simultaneous events, but the sentence summarizes the
+    result.
+distractors:
+- option: A
+  error: contrast-mismatch
+  note: However signals a contrast, while the sentence draws a conclusion from the test.
+- option: B
+  error: example-mismatch
+  note: For instance would introduce an example, not state the study’s conclusion.
+- option: C
+  error: chronology-mismatch
+  note: Meanwhile suggests simultaneous events, but the sentence summarizes the result.
