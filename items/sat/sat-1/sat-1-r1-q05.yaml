@@ -30,7 +30,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. An observer on Earth still does not receive a steady stream of energy from it. The beam sweeps across our planet only once per turn, leaving gaps in reception; between sweeps, the signal is ______.
+  - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. Over many rotations, an observer on Earth receives the signal whenever the beam sweeps across our planet, once per turn. Reception is therefore ______ even though the source is among the steadiest clocks known.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -42,17 +42,16 @@ options:
 key: D
 support:
   quotes:
-  - An observer on Earth still does not receive a steady stream of energy from it.
-  - The beam sweeps across our planet only once per turn
+  - Over many rotations, an observer on Earth receives the signal whenever the beam sweeps across our planet, once per turn.
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The beam reaches Earth only once per turn, leaving gaps in reception; between sweeps, the signal is intermittent. Its arrivals are regularly timed, but reception still has interruptions.'
+  text: Choice D is correct. Over many rotations, Earth receives the signal only when the beam sweeps past once per turn, so reception occurs at intervals. Intermittent means occurring at intervals; the regular timing of the source does not make reception continuous.
 - type: paragraph
   text: Choice A contradicts the stated gaps by describing uninterrupted reception. Choice B wrongly suggests that arrivals are irregular, even though the text says their timing can be predicted to within a fraction of a millisecond. Choice C asserts that the signal is faint, a claim about its strength that the passage does not support.
 distractors:
 - option: A
   error: assumes-continuous-reception
-  note: Continuous could describe uninterrupted emission from a steady source, but the text says the observer receives the beam only once per turn.
+  note: Continuous describes uninterrupted reception, but the passage says Earth receives the signal at intervals as the beam sweeps past.
 - option: B
   error: confuses-regular-and-irregular-timing
   note: Erratic means irregular, but the passage says pulse arrivals can be predicted to within a fraction of a millisecond.
