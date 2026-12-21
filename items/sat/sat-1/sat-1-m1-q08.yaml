@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q08
+slot:
+  number: 8
+  module: m1
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: none}
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The system, which pairs a parabola with a line, and its answer choices are composed for this form from general knowledge of systems of equations; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: read-one-coordinate-of-an-intersection
+  concept: line-meets-parabola
+  evidence_kind: symbolic
+  direction: choose-the-right-solution-and-coordinate
+stem:
+  - type: paragraph
+    text: 'The system of equations \(y = x^2 - 5\) and \(y = 4x\) has two solutions \((x, y)\). If \(x > 0\) for one of the solutions, what is the value of \(y\) for that solution?'
+options:
+  A: '\(-4\)'
+  B: '\(-1\)'
+  C: '\(5\)'
+  D: '\(20\)'
+key: D
+rationale:
+  - type: paragraph
+    text: 'Choice D is correct. Setting the two expressions for \(y\) equal gives \(x^2 - 5 = 4x\), so \(x^2 - 4x - 5 = 0\) and \((x - 5)(x + 1) = 0\). The solution with \(x > 0\) has \(x = 5\), and then \(y = 4(5) = 20\). Graphing both equations shows the same intersection at \((5, 20)\).'
+  - type: paragraph
+    text: 'Choice A is incorrect because \(-4\) is the y-value of the other solution, \((-1, -4)\). Choice B is incorrect because \(-1\) is the x-value of that other solution. Choice C is incorrect because 5 is the x-value of the solution with \(x > 0\), not its y-value.'
+distractors:
+  - option: A
+    error: other-solutions-y-value
+    note: Reports y = 4(-1) = -4 from the solution with x = -1 instead of the solution with x > 0.
+  - option: B
+    error: other-solutions-x-value
+    note: Reports the x-value -1 of the solution with x < 0, which is neither the right solution nor the right coordinate.
+  - option: C
+    error: x-value-for-y-value
+    note: Finds the right solution, with x = 5, but answers with its x-coordinate instead of its y-coordinate.
+calculator_path:
+  - op: plot
+    expr: x^2-5
+    reads: the curve is a parabola that opens upward, with its lowest point at (0, -5)
+  - op: plot
+    expr: 4*x
+    reads: with the window extended so y reaches 20, the line meets the parabola at two points, and the one with x greater than 0 is (5, 20)
+skeleton: Equate the two expressions for the dependent variable, solve the resulting quadratic, choose the solution that meets the stated condition and evaluate the other coordinate.
+params:
+  const: 5
+  slope: 4
+  power: 2
+  bound: 0
+task: 'what is the value of \(y\) for that solution?'
+bindings:
+  - {in: stem, text: '\(y = x^<<power>> - <<const>>\)'}
+  - {in: stem, text: '\(y = <<slope>>x\)'}
+  - {in: stem, text: '\(x > <<bound>>\)'}
+  - {in: path, text: 'x^<<power>>-<<const>>'}
+  - {in: path, text: '<<slope>>*x'}
