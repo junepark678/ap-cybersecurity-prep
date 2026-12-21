@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q16
+slot:
+  number: 16
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: document-identity
+  evidence_kind: passage-detail
+  direction: logical-fit
+passage:
+  kind: text
+  paragraphs:
+  - In a town archive, cataloger Imani found two petitions bearing the same date. One asked the council
+    to repair the east bridge; the other sought funds for a night school. The handwriting differed, and
+    each document had a separate list of signatures. A note in the council minutes said the petitions
+    were received during the same session, then assigned to different committees.
+stem:
+- type: paragraph
+  text: The petitions were ______ documents, despite having been received on the same day.
+options:
+  A: simultaneous
+  B: separate
+  C: related
+  D: duplicated
+key: B
+support:
+  quotes:
+  - The petitions had different requests, handwriting, and signatories.
+  convention: predicate-adjective
+rationale:
+- type: paragraph
+  text: Choice B is correct. Distinct authors, purposes, and signature lists establish that these were
+    different documents.
+- type: paragraph
+  text: Choice A is incorrect. The date and session show timing, but the sentence needs a word about document
+    identity.
+- type: paragraph
+  text: Choice C is incorrect. Nothing indicates a connection between the bridge and school requests.
+- type: paragraph
+  text: Choice D is incorrect. Different content and signatures rule out copies.
+distractors:
+- option: A
+  error: wrong-meaning
+  note: The date and session show timing, but the sentence needs a word about document identity.
+- option: C
+  error: unsupported
+  note: Nothing indicates a connection between the bridge and school requests.
+- option: D
+  error: contradicted
+  note: Different content and signatures rule out copies.

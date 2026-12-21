@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q22
+slot:
+  number: 22
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: zeros-from-factored-nonlinear-function
+  concept: product-of-roots
+  evidence_kind: symbolic-numeric
+  direction: find-product
+stem:
+- type: paragraph
+  text: A nonlinear function is defined by f(x) = (x − 4)(3x + 6). What is the product of all values of
+    x for which f(x) = 0?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The function is zero when x − 4 = 0 or 3x + 6 = 0, giving x = 4 and x = −2.
+    Their product is 4(−2) = −8. Expanding gives 3x² − 6x − 24, whose roots have product (−24) ÷ 3 = −8.
+- type: paragraph
+  text: Choice A is incorrect. Finds the roots 4 and −2 but then multiplies their product by an incorrect
+    coefficient-based factor.
+- type: paragraph
+  text: Choice B is incorrect. Finds the correct product, −8, then subtracts 2 again to obtain −10.
+- type: paragraph
+  text: Choice D is incorrect. Reports the constant term of the expanded quadratic, −24 with its sign
+    lost and an adjustment, rather than finding the product of the roots.
+distractors:
+- option: A
+  error: multiplies-by-leading-coefficient
+  note: Finds the roots 4 and −2 but then multiplies their product by an incorrect coefficient-based factor.
+- option: B
+  error: shifts-root-before-product
+  note: Finds the correct product, −8, then subtracts 2 again to obtain −10.
+- option: D
+  error: reports-coefficient
+  note: Reports the constant term of the expanded quadratic, −24 with its sign lost and an adjustment,
+    rather than finding the product of the roots.
+skeleton: Set each linear factor of the nonlinear function equal to zero, find both zeros, and multiply
+  them.
+params:
+  root1: 4
+  lead: 3
+  constant: 6
+  zero: 0
+task: What is the product of all values of x for which f(x) = 0?
+bindings:
+- in: stem
+  text: A nonlinear function is defined by f(x) = (x − <<root1>>)(<<lead>>x + <<constant>>). What is the
+    product of all values of x for which f(x) = <<zero>>?
+options:
+  A: −24
+  B: −10
+  C: −8
+  D: '8'
+key: C

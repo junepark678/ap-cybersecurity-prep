@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q15
+slot:
+  number: 15
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: canal-ledger-introductory-boundary
+  evidence_kind: sentence-structure
+  direction: introductory-element-boundary
+passage:
+  kind: text
+  paragraphs:
+  - At a town museum, visitors follow a canal from inland mills to the harbor. A painted map marks
+    the locks where barges paused, and a ledger lists the tolls collected at each stop. Clerks recorded
+    each vessel's date, cargo, and payment. The curators grouped the entries by decade so visitors
+    can compare traffic before and after a new lock opened. ______ A nearby exhibit displays a model
+    barge beside the ledger. The model helps younger visitors picture how cargo fit on the boats.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: After reviewing the ledger, visitors can trace how goods moved through the region.
+  B: After reviewing the ledger visitors can trace how goods moved through the region.
+  C: After reviewing, the ledger visitors can trace how goods moved through the region.
+  D: After reviewing the ledger; visitors can trace how goods moved through the region.
+key: A
+support:
+  quotes:
+  - grouped the entries by decade
+  - After reviewing the ledger, visitors can trace how goods moved through the region.
+  convention: introductory-element-comma
+rationale:
+- type: paragraph
+  text: Choice A is correct. The introductory phrase ends before the independent clause, so a comma
+    marks its boundary.
+- type: paragraph
+  text: Choice B is incorrect. Without the comma, the introductory phrase runs into the main clause.
+- type: paragraph
+  text: Choice C is incorrect. This comma separates reviewing from its object and leaves the sentence
+    structure unclear.
+- type: paragraph
+  text: Choice D is incorrect. The opening phrase is not an independent clause, so a semicolon cannot
+    join it to the main clause.
+distractors:
+- option: B
+  error: missing-introductory-comma
+  note: Without the comma, the introductory phrase runs into the main clause.
+- option: C
+  error: misplaced-boundary-comma
+  note: This comma separates reviewing from its object and leaves the sentence structure unclear.
+- option: D
+  error: semicolon-after-dependent-intro
+  note: The opening phrase is not an independent clause, so a semicolon cannot join it to the main
+    clause.

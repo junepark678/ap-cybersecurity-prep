@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q17
+slot:
+  number: 17
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-connector
+  concept: trend-description
+  evidence_kind: repeated-measurements
+  direction: infer-duration
+passage:
+  kind: text
+  paragraphs:
+  - A materials team tests a new coating for greenhouse panels. It applies the coating to half of each
+    panel and leaves the other half untreated, then records how much light passes through both sections
+    over several weeks. The coated side transmits slightly less light at first, but the difference shrinks
+    after dust accumulates on both surfaces.
+stem:
+- type: paragraph
+  text: Because the gap became smaller over time, the initial advantage was ______.
+options:
+  A: lasting
+  B: equal
+  C: temporary
+  D: accidental
+key: C
+support:
+  quotes:
+  - A materials team tests a new coating for gree
+  convention: coating-study
+rationale:
+- type: paragraph
+  text: Choice C is correct. The shrinking difference shows that the initial gap did not persist.
+- type: paragraph
+  text: Choice A is incorrect. Permanent means lasting, opposite the trend.
+- type: paragraph
+  text: Choice B is incorrect. The measurements differed initially.
+- type: paragraph
+  text: Choice D is incorrect. The comparison directly describes the changing gap.
+distractors:
+- option: A
+  error: reversal
+  note: Permanent means lasting, opposite the trend.
+- option: B
+  error: unsupported-equivalence
+  note: The measurements differed initially.
+- option: D
+  error: causal-overreach
+  note: The comparison directly describes the changing gap.

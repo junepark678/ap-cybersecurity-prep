@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-adjacent-graph-intervals
+  concept: largest-adjacent-turbidity-decrease
+  evidence_kind: line-graph
+  direction: identify-largest-decrease
+passage:
+  kind: text
+  paragraphs:
+  - After a storm, a field team monitored turbidity in a shallow lake as suspended soil settled.
+    Small shore inflows could cause short-term fluctuations, so the team plotted readings across
+    five consecutive days and compared each pair of neighboring measurements to locate the sharpest
+    decline.
+stem:
+- type: paragraph
+  text: According to the graph, between which two consecutive days was the largest decrease in turbidity?
+options:
+  A: Monday and Tuesday
+  B: Wednesday and Thursday
+  C: Thursday and Friday
+  D: Tuesday and Wednesday
+key: D
+support:
+  quotes:
+  - plotted readings across five consecutive days
+  - compared each pair of neighboring measurements
+rationale:
+- type: paragraph
+  text: Choice D is correct. The graph falls from 16 NTU on Tuesday to 11 NTU on Wednesday, a 5-NTU
+    drop; the other adjacent declines are smaller.
+- type: paragraph
+  text: Choice A is incorrect. The graph falls from 18 to 16 NTU, a 2-NTU decrease.
+- type: paragraph
+  text: Choice B is incorrect. The graph falls from 11 to 10 NTU, a 1-NTU decrease.
+- type: paragraph
+  text: Choice C is incorrect. The graph falls from 10 to 7 NTU, a 3-NTU decrease.
+distractors:
+- option: A
+  error: adjacent-drop-two
+  note: The graph falls from 18 to 16 NTU, a 2-NTU decrease.
+- option: B
+  error: adjacent-drop-one
+  note: The graph falls from 11 to 10 NTU, a 1-NTU decrease.
+- option: C
+  error: adjacent-drop-three
+  note: The graph falls from 10 to 7 NTU, a 3-NTU decrease.
+figure:
+  spec: figures/sat-3-r2-upper-q12.fig.yaml
+  svg: figures/sat-3-r2-upper-q12.svg
+  alt: 'Line graph: Turbidity in shallow lake after rain. The horizontal axis shows Day, with the
+    categories Mon, Tue, Wed, Thu and Fri; the vertical axis shows Turbidity (NTU) from 0 to 20.
+    It shows Turbidity.'
+  long_description: 'Turbidity by day: Mon: 18; Tue: 16; Wed: 11; Thu: 10; Fri: 7.'

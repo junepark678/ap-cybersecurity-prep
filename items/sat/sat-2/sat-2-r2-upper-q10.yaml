@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q10
+slot:
+  number: 10
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-controlled-study-design
+  concept: controlled-folder-handling-comparison
+  evidence_kind: comparative-follow-up-design
+  direction: control-handling-confound
+passage:
+  kind: text
+  paragraphs:
+  - A conservator compared inventory reports for two groups of archival letters. One group was stored
+    in a new acid-free folder, while the other remained in its original paper sleeve. After six
+    months, the folder group had fewer newly observed stains, but the letters came from a sample
+    and staff handled the two groups during different shifts. The records therefore do not show
+    whether folder type or handling explains the difference.
+stem:
+- type: paragraph
+  text: Which follow-up study would best help determine whether folder type affects the number of
+    new stains?
+options:
+  A: Randomly assign comparable letters to folders or sleeves and keep handling consistent.
+  B: Let each shift choose which letters receive folders, then compare the groups after six months.
+  C: Put every letter in a folder and compare its stain count with the earlier inventory.
+  D: Randomly assign comparable letters to folders or sleeves, but have each group handled by a
+    different shift.
+key: A
+support:
+  quotes:
+  - the folder group had fewer newly observed stains
+  - staff handled the two groups during different shifts
+rationale:
+- type: paragraph
+  text: Choice A is correct. Random assignment helps balance the letters’ starting condition, and
+    consistent handling addresses the shift difference. Inspecting both groups on the same schedule
+    would better isolate a folder effect within the sample.
+- type: paragraph
+  text: Choice B is incorrect. Shift choice could sort letters by condition or handling, leaving
+    the original confound in place.
+- type: paragraph
+  text: Choice C is incorrect. A before-and-after comparison has no sleeve group to show what would
+    have happened over the same period without the new folder.
+- type: paragraph
+  text: Choice D is incorrect. Random assignment helps balance the letters, but assigning each treatment
+    to a different shift would still confound folder type with handling.
+distractors:
+- option: B
+  error: selection-and-handling-confound
+  note: Shift choice could sort letters by condition or handling, leaving the original confound
+    in place.
+- option: C
+  error: no-concurrent-comparison
+  note: A before-and-after comparison has no sleeve group to show what would have happened over
+    the same period without the new folder.
+- option: D
+  error: retains-handling-confound
+  note: Random assignment helps balance the letters, but assigning each treatment to a different
+    shift would still confound folder type with handling.

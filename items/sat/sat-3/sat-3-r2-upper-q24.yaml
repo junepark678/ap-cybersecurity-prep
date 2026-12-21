@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q24
+slot:
+  number: 24
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: rail-timetable-order-not-date
+  evidence_kind: useful-evidence-with-dating-limit
+  direction: summarizes-balanced-value
+passage:
+  kind: text
+  paragraphs:
+  - A regional rail museum has timetable cards from a line that closed before the current station
+    names were adopted. Volunteers matched several abbreviations to locations using a later directory,
+    but the cards carry no dates. A catalog entry describes the cards as evidence of stop sequence,
+    not of when service changes occurred. ______ they show which stops followed others, but not
+    the year a route changed.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: By contrast,
+  B: Meanwhile,
+  C: In other words,
+  D: Conversely,
+key: C
+support:
+  convention: transition-logic
+  quotes:
+  - evidence of stop sequence, not of when service changes occurred.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The clause restates the catalog entry’s distinction between stop order
+    and dating.
+- type: paragraph
+  text: Choice A is incorrect. The last clause restates the catalog entry instead of contrasting
+    two accounts.
+- type: paragraph
+  text: Choice B is incorrect. The final clause paraphrases the catalog entry rather than adding
+    a concurrent event.
+- type: paragraph
+  text: Choice D is incorrect. The final clause explains the catalog entry; it does not reverse
+    the preceding claim.
+distractors:
+- option: A
+  error: cause-mismatch
+  note: The last clause restates the catalog entry instead of contrasting two accounts.
+- option: B
+  error: parallel-mismatch
+  note: The final clause paraphrases the catalog entry rather than adding a concurrent event.
+- option: D
+  error: comparison-mismatch
+  note: The final clause explains the catalog entry; it does not reverse the preceding claim.

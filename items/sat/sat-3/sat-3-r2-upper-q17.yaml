@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: eelgrass-trial-coordinated-clause-boundary
+  evidence_kind: sentence-structure
+  direction: clause-boundary
+passage:
+  kind: text
+  paragraphs:
+  - At a coastal research station, marine botanists cultivate eelgrass in shallow tanks to study
+    how young plants take root. They vary the spacing between shoots while keeping light and water
+    conditions steady. After six weeks, botanists count the shoots that have formed new roots in
+    each tank ______ they compare the results across spacing groups. The team will repeat the trial
+    before recommending a planting interval for restoration projects.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ; and
+  B: ','
+  C: ', and'
+  D: ' and'
+key: C
+support:
+  quotes:
+  - After six weeks, botanists count the shoots that have formed new roots in each tank
+  - they compare the results across spacing groups
+  convention: comma-before-coordinating-conjunction
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. The comma and coordinating conjunction join the two independent clauses:
+    botanists count the rooted shoots, and they compare the results.'
+- type: paragraph
+  text: Choice A is incorrect. A semicolon followed by and redundantly marks the boundary between
+    the independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice D is incorrect. Without a comma, the boundary between the two independent clauses
+    is not marked according to the convention tested.
+distractors:
+- option: A
+  error: double-clause-boundary
+  note: A semicolon followed by and redundantly marks the boundary between the independent clauses.
+- option: B
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
+- option: D
+  error: missing-independent-clause-comma
+  note: Without a comma, the boundary between the two independent clauses is not marked according
+    to the convention tested.

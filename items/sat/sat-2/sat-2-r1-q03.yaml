@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: frequency-selective-signal-attenuation
+  evidence_kind: measured-band-specific-signal-loss
+  direction: identify-uneven-attenuation
+passage:
+  kind: text
+  paragraphs:
+  - At a coastal monitoring station, technicians tested a filter that separates radio transmissions
+    into frequency bands before they reach a receiver. With the filter in place, interference in
+    the upper band fell by 18 units, while interference in the lower band fell by 4 units. Some
+    interference remained in both bands. The filter therefore ______ interference more strongly
+    in the upper band.
+stem:
+- type: paragraph
+  text: Which choice best completes the text?
+options:
+  A: amplified
+  B: attenuated
+  C: redistributed
+  D: concealed
+key: B
+support:
+  quotes:
+  - interference in the upper band fell by 18 units
+  - interference in the lower band fell by 4 units
+  - Some interference remained in both bands
+rationale:
+- type: paragraph
+  text: Choice B is correct. “Attenuated” means reduced in strength, matching the measured falls
+    in both bands and the larger fall in the upper band.
+- type: paragraph
+  text: Choice A is incorrect. The readings show that interference fell in both bands, rather than
+    increasing.
+- type: paragraph
+  text: Choice C is incorrect. The unequal drops do not show whether the final interference levels
+    are equal or unequal, because their starting levels are not given; the passage establishes only
+    that the upper-band reduction is larger. The readings show less interference within each band,
+    not a transfer between bands.
+- type: paragraph
+  text: Choice D is incorrect. The readings measure a reduction in interference itself, not merely
+    a concealment of its effects.
+distractors:
+- option: A
+  error: reverses-effect
+  note: The readings show that interference fell in both bands, rather than increasing.
+- option: C
+  error: changes-location
+  note: The unequal drops do not show whether the final interference levels are equal or unequal,
+    because their starting levels are not given; the passage establishes only that the upper-band
+    reduction is larger. The readings show less interference within each band, not a transfer between
+    bands.
+- option: D
+  error: substitutes-appearance
+  note: The readings measure a reduction in interference itself, not merely a concealment of its
+    effects.

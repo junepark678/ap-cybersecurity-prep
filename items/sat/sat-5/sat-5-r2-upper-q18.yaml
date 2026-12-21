@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q18
+slot:
+  number: 18
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: causal-qualification
+  evidence_kind: passage-detail
+  direction: logical-fit
+passage:
+  kind: text
+  paragraphs:
+  - A field team compared two wetlands after a dry summer. At Site A, a shallow pool vanished by August,
+    leaving cracked sediment; at Site B, a deeper basin retained water into September. The sites had similar
+    vegetation and rainfall, but the team did not measure groundwater flow. Its report therefore treats
+    basin depth as a plausible factor in water retention and recommends monitoring both sites through
+    another season.
+stem:
+- type: paragraph
+  text: The report describes basin depth as a ______ factor in the difference between the wetlands.
+options:
+  A: proven
+  B: irrelevant
+  C: sole
+  D: possible
+key: D
+support:
+  quotes:
+  - Depth is plausible but not established as the sole cause.
+  convention: adjective-complement
+rationale:
+- type: paragraph
+  text: Choice D is correct. Depth is proposed as plausible, but missing groundwater data and a single
+    season prevent certainty.
+- type: paragraph
+  text: Choice A is incorrect. The team lacks groundwater measurements and longer-term observations.
+- type: paragraph
+  text: Choice B is incorrect. The report explicitly proposes depth as a factor.
+- type: paragraph
+  text: Choice C is incorrect. Similar rainfall and vegetation do not establish depth as the only cause.
+distractors:
+- option: A
+  error: overclaim
+  note: The team lacks groundwater measurements and longer-term observations.
+- option: B
+  error: wrong-scope
+  note: The report explicitly proposes depth as a factor.
+- option: C
+  error: exclusivity
+  note: Similar rainfall and vegetation do not establish depth as the only cause.

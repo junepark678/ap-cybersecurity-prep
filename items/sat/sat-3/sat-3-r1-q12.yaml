@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q12
+slot:
+  number: 12
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: data-evidence-selection
+  concept: compare-method-gains
+  evidence_kind: paired-interval-gains
+  direction: test-claim
+passage:
+  kind: text
+  paragraphs:
+  - A local history project tested two digitization methods on matched fragile newspaper pages.
+    Volunteers counted lines readable without zooming in, using the same paper mix for both methods.
+    The graph reports average readable lines per page at each trial. The project lead argues that
+    the camera stand produced a larger gain than the flatbed scanner from trial 2 to trial 4.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses data from the graph to support the project lead’s claim?
+options:
+  A: At trial 4, the camera stand averaged more readable lines per page than the flatbed scanner.
+  B: From trial 2 to trial 4, the camera stand gained more readable lines per page than the flatbed
+    scanner.
+  C: From trial 1 to trial 3, the camera stand gained more readable lines per page than the flatbed
+    scanner.
+  D: From trial 2 to trial 4, the flatbed scanner gained more readable lines per page than the camera
+    stand.
+key: B
+support:
+  quotes:
+  - The graph reports average readable lines per page at each trial
+  - The project lead argues that the camera stand produced a larger gain than the flatbed scanner
+    from trial 2 to trial 4.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The graph’s trial 2 and trial 4 values show a larger increase for the
+    camera stand than for the flatbed scanner over that same interval.
+- type: paragraph
+  text: Choice A is incorrect. This compares the methods at one trial and does not compare their
+    gains from trial 2.
+- type: paragraph
+  text: Choice C is incorrect. The claim concerns gains between trials 2 and 4, not trials 1 and
+    3.
+- type: paragraph
+  text: Choice D is incorrect. The graph shows the camera stand’s increase is larger over the stated
+    interval.
+distractors:
+- option: A
+  error: endpoint-only
+  note: This compares the methods at one trial and does not compare their gains from trial 2.
+- option: C
+  error: wrong-interval
+  note: The claim concerns gains between trials 2 and 4, not trials 1 and 3.
+- option: D
+  error: reverses-comparison
+  note: The graph shows the camera stand’s increase is larger over the stated interval.
+figure:
+  spec: figures/sat-3-r1-q12.fig.yaml
+  svg: figures/sat-3-r1-q12.svg
+  alt: 'Line graph: Readable newspaper text by digitization method across trials. The horizontal
+    axis shows Trial, with the categories 0, 1, 2, 3 and 4; the vertical axis shows Readable lines
+    per page from 0 to 50. It shows Flatbed scanner and Camera stand.'
+  long_description: 'Flatbed scanner by trial: 0: 0; 1: 8; 2: 16; 3: 23; 4: 29. Camera stand by
+    trial: 0: 0; 1: 12; 2: 25; 3: 38; 4: 50.'
