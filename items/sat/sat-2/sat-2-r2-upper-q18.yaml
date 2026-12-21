@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q18
+slot:
+  number: 18
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-clause-colon
+  concept: colon-before-enumeration
+  evidence_kind: list-structure
+  direction: general-to-specific
+passage:
+  kind: text
+  paragraphs:
+  - A field notebook from an early mountain survey records three vegetation bands on the north slope
+    ______ below the tree line, dwarf shrubs near the ridge, and bare rock at the summit. The surveyor
+    mapped each boundary after snowmelt, when the edges were easiest to see. Decades later, a second
+    team used the notebook to compare the bands with newer photographs.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ','
+  B: ;
+  C: .
+  D: ':'
+key: D
+support:
+  quotes:
+  - records three vegetation bands on the north slope
+  - below the tree line, dwarf shrubs near the ridge, and bare rock at the summit
+  convention: colon-introduces-list
+rationale:
+- type: paragraph
+  text: Choice D is correct. The complete clause promises a list, and a colon introduces the three
+    vegetation bands that follow.
+- type: paragraph
+  text: Choice A is incorrect. A comma does not properly introduce this list after the complete
+    clause.
+- type: paragraph
+  text: Choice B is incorrect. The words after the blank are a list, not an independent clause.
+- type: paragraph
+  text: Choice C is incorrect. A period would leave the following list as a sentence fragment.
+distractors:
+- option: A
+  error: comma-before-list
+  note: A comma does not properly introduce this list after the complete clause.
+- option: B
+  error: semicolon-before-fragment
+  note: The words after the blank are a list, not an independent clause.
+- option: C
+  error: period-before-fragment
+  note: A period would leave the following list as a sentence fragment.

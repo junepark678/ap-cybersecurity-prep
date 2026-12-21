@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: qualified-assessment-of-archive-digitization
+  evidence_kind: explicit-conditions
+  direction: conditional-value
+passage:
+  kind: text
+  paragraphs:
+  - 'A city archive is deciding whether to digitize a set of neighborhood council minutes. The pages
+    are complete, but many handwritten names are difficult to read. A pilot scan made the pages
+    easier to enlarge, yet volunteers still had to consult address books to identify several signatories.
+    The archive''s estimate of the project’s value was therefore ______: better access was likely,
+    while reliable name searches would depend on further transcription work.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: unreserved
+  B: irrelevant
+  C: immediate
+  D: qualified
+key: D
+support:
+  quotes:
+  - made the pages easier to enlarge
+  - reliable name searches would depend on further transcription work
+rationale:
+- type: paragraph
+  text: Choice D is correct. The pilot improved access, but dependable name searches still require
+    additional transcription, so the project’s value is described with a limitation.
+- type: paragraph
+  text: Choice A is incorrect. The passage identifies a remaining obstacle to reliable name searches.
+- type: paragraph
+  text: Choice B is incorrect. The archive is considering the project because access and searchable
+    names matter.
+- type: paragraph
+  text: Choice C is incorrect. Some benefits depend on transcription work that has not yet been
+    done.
+distractors:
+- option: A
+  error: certainty-inflation
+  note: The passage identifies a remaining obstacle to reliable name searches.
+- option: B
+  error: purpose-reversal
+  note: The archive is considering the project because access and searchable names matter.
+- option: C
+  error: timing-confusion
+  note: Some benefits depend on transcription work that has not yet been done.

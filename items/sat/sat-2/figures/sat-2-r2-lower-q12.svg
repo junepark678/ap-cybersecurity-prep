@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="374" height="380" viewBox="0 0 374 380" role="img" font-family="sans-serif" font-size="12">
+<title>Monthly bus rides before and during pilot</title>
+<rect width="374" height="380" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="16" data-left="62" data-top="62" data-scale="16" data-count="2" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Monthly bus rides before and during pilot</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="318" x2="174" y2="318"/>
+<line x1="62" y1="286" x2="174" y2="286"/>
+<line x1="62" y1="254" x2="174" y2="254"/>
+<line x1="62" y1="222" x2="174" y2="222"/>
+<line x1="62" y1="190" x2="174" y2="190"/>
+<line x1="62" y1="158" x2="174" y2="158"/>
+<line x1="62" y1="126" x2="174" y2="126"/>
+<line x1="62" y1="94" x2="174" y2="94"/>
+<line x1="62" y1="62" x2="174" y2="62"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="318" x2="174" y2="318"/>
+<line x1="62" y1="62" x2="62" y2="318"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="322">0</text>
+<text x="54" y="290">2</text>
+<text x="54" y="258">4</text>
+<text x="54" y="226">6</text>
+<text x="54" y="194">8</text>
+<text x="54" y="162">10</text>
+<text x="54" y="130">12</text>
+<text x="54" y="98">14</text>
+<text x="54" y="66">16</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="336">Center</text>
+<text x="146" y="336">Outlying</text>
+</g>
+<rect class="bar" data-series="before" data-category="Center" data-value="12" x="72.64" y="126" width="17.36" height="192" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="81.32" y="121" text-anchor="middle" fill="#111111">12</text>
+<rect class="bar" data-series="before" data-category="Outlying" data-value="4" x="128.64" y="254" width="17.36" height="64" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="137.32" y="249" text-anchor="middle" fill="#111111">4</text>
+<rect class="bar" data-series="during" data-category="Center" data-value="14" x="90" y="94" width="17.36" height="224" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="98.68" y="89" text-anchor="middle" fill="#111111">14</text>
+<rect class="bar" data-series="during" data-category="Outlying" data-value="12" x="146" y="126" width="17.36" height="192" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="154.68" y="121" text-anchor="middle" fill="#111111">12</text>
+<text class="x-title" x="118" y="362" text-anchor="middle" fill="#111111">Area</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Monthly rides (tens)</text>
+<rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="80" y="40" fill="#111111">Before pilot</text>
+<rect class="swatch" x="180" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="198" y="40" fill="#111111">During pilot</text>
+</g>
+</svg>

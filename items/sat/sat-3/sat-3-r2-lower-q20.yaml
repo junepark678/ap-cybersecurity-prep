@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q20
+slot:
+  number: 20
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: verb-tense
+  concept: past-perfect-sequence
+  evidence_kind: actions-before-past-event
+  direction: show-prior-completion
+passage:
+  kind: text
+  paragraphs:
+  - In 2008, a volunteer group began restoring a neglected orchard beside a railway station. By the time
+    the station reopened in 2016, the group ______ more than forty fruit trees and built paths among them.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: had planted
+  B: plants
+  C: has planted
+  D: will plant
+key: A
+support:
+  quotes:
+  - In 2008, a volunteer group began restoring a neglected orchard beside a railway station. By the time
+    the station reopened in 2016, the group ______ more than forty fruit trees and built paths among them.
+  convention: past-perfect
+rationale:
+- type: paragraph
+  text: Choice A is correct. The planting was completed before the later past event, so the past perfect
+    ‘had planted’ is appropriate.
+- type: paragraph
+  text: Choice B is incorrect. The sentence recounts events completed before 2016, not a present action.
+- type: paragraph
+  text: Choice C is incorrect. The phrase ‘By the time ... reopened in 2016’ establishes a finished past
+    time frame.
+- type: paragraph
+  text: Choice D is incorrect. The trees were planted before the station reopened, not in the future.
+distractors:
+- option: B
+  error: tense-shift
+  note: The sentence recounts events completed before 2016, not a present action.
+- option: C
+  error: present-perfect-time-frame
+  note: The phrase ‘By the time ... reopened in 2016’ establishes a finished past time frame.
+- option: D
+  error: future-tense
+  note: The trees were planted before the station reopened, not in the future.
