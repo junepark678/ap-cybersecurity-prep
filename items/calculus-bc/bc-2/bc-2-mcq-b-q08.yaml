@@ -28,16 +28,16 @@ slot:
     concept: exponential-decay-time-to-threshold
 stem:
 - type: paragraph
-  text: A vial contains 240 milligrams of medication. The amount remaining after t hours is modeled by A(t)=240(0.82)^t. According to this model, how many hours after the measurement will the amount first fall to 100 milligrams? Give your answer to the nearest thousandth.
+  text: 'A vial initially contains 240 milligrams of medication. The amount remaining after \(t\) hours is modeled by \(A(t)=240(0.82)^t\). According to this model, how many hours after the initial measurement will the amount first fall to 102 milligrams? Give your answer to the nearest thousandth.'
 options:
-  A: \(3.000\)
-  B: \(3.500\)
-  C: \(4.000\)
-  D: \(4.412\)
+  A: \(0.232\)
+  B: \(0.499\)
+  C: \(3.194\)
+  D: \(4.312\)
 key: D
 solution:
 - type: paragraph
-  text: "Set the model equal to the threshold: \\(240(0.82)^t=100\\). Taking logarithms gives \\(t=\frac{\\ln(100/240)}{\\ln(0.82)}\approx4.411512\\), so the amount reaches 100 milligrams after 4.412 hours."
+  text: 'The model is strictly decreasing because \(0<0.82<1\). Setting \(240(0.82)^t=102\) and taking logarithms gives \(t=\frac{\ln(102/240)}{\ln(0.82)}\approx4.311726\). The amount reaches 102 milligrams after \(4.312\) hours to the nearest thousandth.'
 methods:
 - name: solve-exponential-threshold
   summary: Set the exponential model equal to the threshold and evaluate the logarithmic solution.
@@ -45,18 +45,18 @@ methods:
   summary: Graph the exponential model and the horizontal threshold, then read their intersection time.
 distractors:
 - option: A
-  error: used-linear-decrease
-  note: Estimated a constant loss of 18 percent of the initial amount per hour instead of repeated proportional decay.
-- option: B
-  error: rounded-logarithmic-time-down
-  note: Rounded the computed time to the nearest whole hour before matching a decimal option.
-- option: C
   error: reversed-logarithm-ratio
-  note: Used the ratio of logarithms in the wrong order, leading to an overestimate near five hours.
+  note: Reversed the numerator and denominator in the logarithm ratio, giving \(\frac{\ln(0.82)}{\ln(102/240)}\approx0.232\).
+- option: B
+  error: used-loss-fraction-as-base
+  note: Used the hourly loss fraction \(1-0.82=0.18\) as the fraction retained, giving \(\frac{\ln(102/240)}{\ln(0.18)}\approx0.499\).
+- option: C
+  error: used-linear-decrease
+  note: Assumed a constant loss of \(0.18\cdot 240\) milligrams every hour, giving \(\frac{240-102}{0.18\cdot 240}\approx3.194\) hours.
 calculator_path:
 - op: evaluate
-  expr: ln(100/240)/ln(0.82)
-  reads: the elapsed time in hours, approximately 4.411512 to 6 decimal places
+  expr: ln(102/240)/ln(0.82)
+  reads: the elapsed time in hours, approximately 4.311726 to 6 decimal places
 scenario:
   setting: medication vial decay observation
   objects:
@@ -67,12 +67,14 @@ skeleton: Solve an exponential decay model for the time at which it reaches a st
 params:
   initial_amount: 240
   retention: 0.82
-  threshold: 100
+  threshold: 102
 bindings:
 - in: stem
-  text: A vial contains <<initial_amount>> milligrams of medication.
+  text: A vial initially contains <<initial_amount>> milligrams of medication.
 - in: stem
-  text: The amount remaining after t hours is modeled by A(t)=<<initial_amount>>(<<retention>>)^t.
+  text: The amount remaining after \(t\) hours is modeled by \(A(t)=<<initial_amount>>(<<retention>>)^t\).
 - in: stem
-  text: According to this model, how many hours after the measurement will the amount first fall to <<threshold>> milligrams? Give your answer to the nearest thousandth.
-task: how many hours after the measurement will the amount first fall to 100 milligrams?
+  text: According to this model, how many hours after the initial measurement will the amount first fall to <<threshold>> milligrams? Give your answer to the nearest thousandth.
+- in: path
+  text: ln(<<threshold>>/<<initial_amount>>)/ln(<<retention>>)
+task: how many hours after the initial measurement will the amount first fall to 102 milligrams?
