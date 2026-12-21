@@ -1,0 +1,79 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q18
+slot:
+  number: 18
+  module: mcq-a
+  unit: 5
+  strand: u5-graph-connections
+  skill_group: 2.C-2.E
+  representation: tabular
+  figure: option-graphs
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: graph-choice
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: match, given: sign-table, concept: graph-from-derivative-sign-table}
+stem:
+  - type: paragraph
+    text: >-
+      The table gives the sign of \(f'(x)\) for a differentiable function \(f\). Which graph
+      could be the graph of \(f\)?
+  - type: paragraph
+    text: '| Interval or point | x < -1 | x = -1 | -1 < x < 2 | x = 2 | x > 2 |\n|:--|:--:|:--:|:--:|:--:|:--:|\n| Sign of f-prime(x) | - | 0 | - | 0 | + |'
+  - type: figure
+options:
+  A: Graph A
+  B: Graph B
+  C: Graph C
+  D: Graph D
+figure:
+  spec: figures/bc-4-mcq-a-q18.fig.yaml
+  svg: figures/bc-4-mcq-a-q18.svg
+  alt: Four candidate function graphs labeled A through D on identical coordinate axes.
+  long_description: >-
+    Each panel shows one candidate curve. Graph C decreases on both sides of x = −1 with a
+    horizontal tangent there, continues to a local minimum at x = 2, then increases. Graph A
+    has a local maximum at x = −1 and a local minimum at x = 2. Graph B decreases throughout
+    the displayed interval. Graph D decreases to a local minimum at x = −1 and increases after
+    that point.
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      Since (f'(x)<0) on both intervals to the left of (2), (f) decreases through
+      (x=-1); the zero derivative there does not produce an extremum because the sign does
+      not change. At (x=2), (f') changes from negative to positive, so (f) has a local
+      minimum and increases afterward. Graph C has exactly this behavior.
+methods:
+  - name: derivative-sign-chart
+    summary: Read the sign on each interval; a zero without a sign change gives a horizontal tangent but no extremum, while a negative-to-positive change gives a local minimum.
+  - name: monotonicity-intervals
+    summary: Identify the decreasing intervals and increasing interval, then match their boundary behavior at x = -1 and x = 2 to the candidate curves.
+distractors:
+  - option: A
+    error: treat-zero-as-sign-change
+    note: Assigns a local maximum at x = -1 merely because the derivative is zero there, even though it is negative on both adjacent intervals.
+  - option: B
+    error: miss-negative-to-positive-change
+    note: Continues decreasing after x = 2 and misses the derivative's change from negative to positive.
+  - option: D
+    error: confuse-stationary-point-with-minimum
+    note: Makes x = -1 a local minimum and starts increasing immediately, contrary to the negative derivative on both sides of -1 and throughout (-1,2).
+skeleton: Match a derivative sign table to monotonicity, distinguishing a stationary point without a sign change from a local extremum.
+params: {stationary: -1, minimum: 2}
+bindings:
+  - {in: stem, at: '0', text: "The table gives the sign of \\(f'(x)\\) for a differentiable function \\(f\\). Which graph could be the graph of \\(f\\)?"}
+  - {in: figure, at: graphs.a, text: 'x^4/4-2*x^3/3-3*x^2+6*x'}
+  - {in: figure, at: graphs.b, text: '-x^4/4+3*x^2/2+2*x'}
+  - {in: figure, at: graphs.c, text: 'x^4/4-3*x^2/2-2*x'}
+  - {in: figure, at: graphs.d, text: 'x^3/3-x^2/2-x'}
+task: Which graph could be the graph of f?
