@@ -1,0 +1,28 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q25
+slot: {number: 25, module: mcq-a, unit: 9, strand: u9-planar-motion, skill_group: "1.E-1.F", representation: analytic, figure: none, family: logarithmic, context: none, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, difficulty: medium, seconds: 120, option_order: natural-numeric, planned_key: D, fingerprint: {task_shape: compute, given: vector, concept: speed-from-position-vector}}
+stem:
+- type: paragraph
+  text: >-
+    A particle has position vector \(r(t)=\langle <<horizontal_coefficient>>t^2,\,<<vertical_coefficient>>t\rangle\). What is its speed at \(t=<<time>>\)?
+options: {A: '\(2\)', B: '\(7\)', C: '\(11\)', D: '\(17\)'}
+key: D
+solution:
+- type: paragraph
+  text: >-
+    Differentiating gives \(v(t)=\langle 2<<horizontal_coefficient>>t,<<vertical_coefficient>>\rangle\). At \(t=<<time>>\), the velocity is \(\langle 8,15\rangle\), so its magnitude is \(\sqrt{8^2+15^2}=17\).
+methods:
+- {name: differentiate-position-then-magnitude, summary: Differentiate the position components and take the magnitude of velocity at the stated time.}
+- {name: component-velocities, summary: "Find each component velocity, evaluate them, and combine with the Pythagorean theorem."}
+distractors:
+- {option: A, error: component-speed-only, note: Used only the horizontal component of velocity and ignored the vertical component.}
+- {option: B, error: components-added-incorrectly, note: Used an incorrect component combination instead of the Euclidean magnitude.}
+- {option: C, error: squared-components-added, note: Added the squared component velocities without taking their square root.}
+skeleton: Differentiate a two-component position vector, evaluate velocity at a time, and take its magnitude.
+params: {horizontal_coefficient: 4, vertical_coefficient: 15, time: 1}
+bindings:
+- {in: stem, text: 'A particle has position vector \(r(t)=\langle <<horizontal_coefficient>>t^2,\,<<vertical_coefficient>>t\rangle\).'}
+- {in: stem, text: 'What is its speed at \(t=<<time>>\)?'}
+task: What is its speed at \(t=1\)?
