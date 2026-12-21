@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q24
+slot:
+  number: 24
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-transition
+  concept: study-limitation
+  evidence_kind: trial-result
+  direction: qualify-claim
+passage:
+  kind: text
+  paragraphs:
+  - In one trial, readers viewed a short safety notice either in a dense paragraph or as a list with headings.
+    The list group found specific instructions faster, but both groups recalled about the same number
+    of warnings a day later. A second trial with a longer notice is planned, so the researchers describe
+    the initial result as limited to locating information in the short notice. ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Therefore, the researchers avoid claiming that lists improve every kind of reading outcome.
+  B: Likewise, the researchers avoid claiming that lists improve every kind of reading outcome.
+  C: Still, the researchers avoid claiming that lists improve every kind of reading outcome.
+  D: Specifically, the researchers avoid claiming that lists improve every kind of reading outcome.
+key: C
+support:
+  quotes:
+  - both groups recalled about the same number of warnings a day later
+rationale:
+- type: paragraph
+  text: Choice C is correct. The choice directly fulfills the stated goal or completes the sentence using
+    the evidence and convention described.
+- type: paragraph
+  text: Choice A is incorrect. This sentence qualifies the scope of a claim rather than stating a direct
+    result of the measured search-time difference.
+- type: paragraph
+  text: Choice B is incorrect. No second comparable study or claim is introduced; the sentence narrows
+    the interpretation of the first trial.
+- type: paragraph
+  text: Choice D is incorrect. The sentence does not specify a prior broad claim; it marks a limit on
+    what the findings support.
+distractors:
+- option: A
+  error: result-when-qualification
+  note: This sentence qualifies the scope of a claim rather than stating a direct result of the measured
+    search-time difference.
+- option: B
+  error: parallel-when-qualification
+  note: No second comparable study or claim is introduced; the sentence narrows the interpretation of
+    the first trial.
+- option: D
+  error: elaboration-when-qualification
+  note: The sentence does not specify a prior broad claim; it marks a limit on what the findings support.

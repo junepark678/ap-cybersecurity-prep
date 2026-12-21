@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q11
+slot:
+  number: 11
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-method-times-across-sites
+  concept: shoreline-mapping-method-time
+  evidence_kind: paired-site-duration-bars
+  direction: identify-consistent-time-advantage
+passage:
+  kind: text
+  paragraphs:
+  - A coastal planning office compared two methods for marking shoreline change on survey sheets.
+    One method used a fixed baseline; the other followed the shoreline at each survey. The bar graph
+    shows the average number of minutes needed to map a one-kilometer section with each method at
+    three sites. Staff also noted whether dense reeds obscured the water's edge.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the graph?
+options:
+  A: The fixed-baseline method was faster at every site.
+  B: Both methods took the same time at the reed-obscured site.
+  C: The shoreline-following method took less time at all three sites.
+  D: Reeds caused the shoreline-following method to take longer at every site.
+key: C
+support:
+  quotes:
+  - average number of minutes needed to map a one-kilometer section with each method at three sites
+  - whether dense reeds obscured the water's edge
+rationale:
+- type: paragraph
+  text: Choice C is correct. Each site’s paired bars show a smaller time for the shoreline-following
+    method.
+- type: paragraph
+  text: Choice A is incorrect. At each site its bar is higher, indicating more minutes.
+- type: paragraph
+  text: Choice B is incorrect. The two bars at that site have different heights.
+- type: paragraph
+  text: Choice D is incorrect. The graph compares times and does not establish a causal effect of
+    reeds.
+distractors:
+- option: A
+  error: reverses-series
+  note: At each site its bar is higher, indicating more minutes.
+- option: B
+  error: false-equality
+  note: The two bars at that site have different heights.
+- option: D
+  error: unsupported-cause
+  note: The graph compares times and does not establish a causal effect of reeds.
+figure:
+  spec: figures/sat-2-r1-q11.fig.yaml
+  svg: figures/sat-2-r1-q11.svg
+  alt: 'Bar graph: Minutes to map shoreline sections. The horizontal axis shows Survey site, with
+    the categories North_Cove, Reed_Point and South_Inlet; the vertical axis shows Minutes from
+    0 to 60. It shows Fixed baseline and Shoreline-following.'
+  long_description: 'Fixed baseline by survey site: North_Cove: 42; Reed_Point: 55; South_Inlet:
+    48. Shoreline-following by survey site: North_Cove: 30; Reed_Point: 38; South_Inlet: 40.'

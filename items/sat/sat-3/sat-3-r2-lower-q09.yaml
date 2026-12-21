@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q09
+slot:
+  number: 9
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: central-claim
+  concept: historical-records
+  evidence_kind: methodological-explanation
+  direction: reconcile-labels
+passage:
+  kind: text
+  paragraphs:
+  - A city archive preserves hand-drawn maps made by several surveyors decades apart. One map marks a
+    narrow lane as a public road; a later map labels the same route a private drive. The archive has found
+    no record of a formal change in ownership. A historian argues that the differing labels may reflect
+    how each surveyor gathered information, since one relied on residents' directions and another copied
+    property documents.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: The lane may have been officially changed from public to private use.
+  B: Residents could have given false directions to every surveyor who asked.
+  C: The newer map might be more accurate because it was drawn later.
+  D: Surveyors’ different information sources could explain their labels.
+key: D
+support:
+  quotes:
+  - one relied on residents' directions and another copied property documents
+rationale:
+- type: paragraph
+  text: Choice D is correct. One surveyor used residents’ directions while another copied property records,
+    which could explain the different labels.
+- type: paragraph
+  text: Choice A is incorrect. The archive has no record of a formal ownership change, so the labels do
+    not establish one.
+- type: paragraph
+  text: Choice B is incorrect. The text does not establish that residents gave inaccurate directions.
+- type: paragraph
+  text: Choice C is incorrect. The historian does not claim that a later map is more reliable.
+distractors:
+- option: A
+  error: target-error-1
+  note: The archive has no record of a formal ownership change, so the labels do not establish one.
+- option: B
+  error: target-error-2
+  note: The text does not establish that residents gave inaccurate directions.
+- option: C
+  error: target-error-3
+  note: The historian does not claim that a later map is more reliable.

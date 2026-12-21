@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q14
+slot:
+  number: 14
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-06
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: margin-of-error-interval
+  concept: sample-statistics
+  evidence_kind: contextual-arithmetic
+  direction: find-lower-endpoint
+stem:
+- type: paragraph
+  text: A survey estimates that a proportion \(58 percent\) of residents support a proposal, with a margin
+    of error of \(4\) percentage points. Which value is the lower endpoint of the estimate's margin-of-error
+    interval?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The lower endpoint is \(58-4=54 percent\). An interval with the stated margin
+    extends 4 percentage points on either side of 58%, so its lower end is 54%.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts half the estimate instead of the stated margin.
+- type: paragraph
+  text: Choice B is incorrect. Subtracts the margin twice, moving 8 percentage points below the estimate.
+- type: paragraph
+  text: Choice D is incorrect. Adds the margin of error, finding the upper endpoint instead.
+distractors:
+- option: A
+  error: halves-estimate
+  note: Subtracts half the estimate instead of the stated margin.
+- option: B
+  error: subtracts-twice-margin
+  note: Subtracts the margin twice, moving 8 percentage points below the estimate.
+- option: D
+  error: adds-margin
+  note: Adds the margin of error, finding the upper endpoint instead.
+skeleton: Subtract the margin of error in percentage points from the sample estimate to find the lower
+  endpoint.
+params:
+  p: 58
+  m: 4
+task: Which value is the lower endpoint of the estimate's margin-of-error interval?
+bindings:
+- in: stem
+  text: A survey estimates that a proportion \(<<p>> percent\) of residents support a proposal, with a
+    margin of error of \(<<m>>\) percentage points. Which value is the lower endpoint of the estimate's
+    margin-of-error interval?
+- in: path
+  text: <<p>>-<<m>>
+options:
+  A: '29'
+  B: '50'
+  C: '54'
+  D: '62'
+key: C
+calculator_path:
+- op: evaluate
+  expr: 58-4
+  reads: '54'
