@@ -53,9 +53,13 @@ def test_every_part_of_each_question_has_a_machine_record(
 def test_the_ledger_rows_are_the_recomputed_records(recomputed: dict[str, dict[str, dict]]) -> None:
     rows = {(r["item"], r["part"]): r for r in load_yaml(LEDGER)["rows"] if "part" in r}
     assert sorted(rows) == sorted((q, p) for q, parts in recomputed.items() for p in parts)
+    claims = {(A01, "b"): "positive", (Q02, "b"): "negative"}
     for question, parts in recomputed.items():
         for letter, record in parts.items():
-            assert rows[(question, letter)]["machine"] == record, f"{question}/{letter}"
+            expected = dict(record)
+            if sign := claims.get((question, letter)):
+                expected["claim"] = {"kind": "sign", "sign": sign}
+            assert rows[(question, letter)]["machine"] == expected, f"{question}/{letter}"
 
 
 def test_the_ledger_rows_hold_the_reference_and_every_point(
@@ -68,10 +72,11 @@ def test_the_ledger_rows_hold_the_reference_and_every_point(
             continue
         record = next(p for p in items[row["item"]]["parts"] if p["part"] == row["part"])
         assert row["reference_answer"] == record["answer"]["text"]
-        assert row["points"] == [
-            {"id": c["id"], "reference": True, "solvers": []} for c in record["rubric"]
-        ]
-        assert row["solves"] == [] and row["status"] == "agree"
+        assert [p["id"] for p in row["points"]] == [c["id"] for c in record["rubric"]]
+        for point in row["points"]:
+            assert point["reference"] is True
+            assert len(point["solvers"]) == len(row["solves"])
+            assert all(type(earned) is bool for earned in point["solvers"])
         assert row["item_hash"] == hashes[f"{row['item']}/{row['part']}"]
         assert row["author"]["family"] == "claude"
 

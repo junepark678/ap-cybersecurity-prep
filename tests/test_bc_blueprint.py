@@ -399,14 +399,28 @@ def test_legacy_commands_still_dispatch_and_bc_usage_is_its_own(
     assert legacy.startswith("usage: apcy blueprint") and "check" in legacy and "conform" in legacy
     assert blueprint_main(["bc"]) == 2
     usage = capsys.readouterr().err
-    assert "usage: apcy blueprint bc {check|conform|keys|matrix|ledger|ledger-init|items}" in usage
+    assert usage.startswith("usage: apcy blueprint bc {")
+    commands = usage.split("{", 1)[1].split("}", 1)[0].split("|")
+    assert set(commands) == {
+        "check",
+        "conform",
+        "keys",
+        "matrix",
+        "ledger",
+        "ledger-init",
+        "items",
+        "packet",
+        "seal",
+        "score-init",
+        "import-solves",
+    }
     assert blueprint_main(["frobnicate"]) == 2
     capsys.readouterr()
 
 
 def test_rules_document_names_the_protocol_and_identity() -> None:
     text = RULES_DOC.read_text(encoding="utf-8")
-    for token in ("`bc-checks/1`", "revision: bc-2027-r1", "`mcq-a`", "`frq-b`", K.REVISION):
+    for token in ("`bc-checks/2`", "revision: bc-2027-r1", "`mcq-a`", "`frq-b`", K.REVISION):
         assert token in text
 
 

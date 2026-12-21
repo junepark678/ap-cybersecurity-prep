@@ -1,4 +1,4 @@
-# Plan-phase check ledger of bc-1 (protocol bc-checks/1). It records only checks that
+# Plan-phase check ledger of bc-1 (protocol bc-checks/2). It records only checks that
 # happened: the structural validator run (bc-1-E001) and the independent editorial plan review
 # (bc-1-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). Forty-two
 # multiple-choice items are `drafted` (issue #355: 8 pilot, 15 in batch E, 7 in batch N, 12 in
@@ -11,7 +11,7 @@
 # A change to the form makes this ledger stale; see docs/drafting/calculus-bc-blueprint-rules.md,
 # "Freezing the five forms". Restart a ledger with `uv run apcy blueprint bc ledger-init bc-1`.
 schema_version: 1
-protocol: bc-checks/1
+protocol: bc-checks/2
 revision: bc-2027-r1
 form: bc-1
 blueprint_sha256: b8e7aa59bca3d186bd1acf814267debcd6095cb54765f2542dbb7211f3d33d01
@@ -2015,6 +2015,7 @@ rows:
   machine:
     kind: numeric
     reference: '0.6879082038157'
+    claim: {kind: sign, sign: positive}
     methods:
     - net-rate-at-the-time
     - derivative-of-the-closed-form-change
@@ -2219,6 +2220,7 @@ rows:
   machine:
     kind: numeric
     reference: '-0.5045472059641'
+    claim: {kind: sign, sign: negative}
     methods:
     - derivative-of-speed
     - speed-difference-quotient

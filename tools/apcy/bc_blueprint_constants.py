@@ -646,7 +646,7 @@ FINGERPRINT_MIN_DIFFERENCES = 2
 
 # PRACTICE (#354 R8): the solution-check protocol id. A change needs a tracker decision and a new
 # id.
-PROTOCOL = "bc-checks/1"
+PROTOCOL = "bc-checks/2"
 # PRACTICE (#354 R8): where a form's ledger lives, two levels below reviews/ so that the legacy
 # reviews/*/ledger.yaml scan does not see it.
 LEDGER_PATH = "reviews/calculus-bc/{form}/checks.yaml"
