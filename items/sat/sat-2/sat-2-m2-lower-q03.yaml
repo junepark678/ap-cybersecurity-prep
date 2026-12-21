@@ -1,0 +1,91 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q03
+slot:
+  number: 3
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: triangle-exterior-angle
+  concept: exterior-angle-theorem
+  evidence_kind: geometry-figure
+  direction: sum-remote-interiors
+stem:
+- type: paragraph
+  text: In the figure, side AC of triangle ABC is extended through C to D. The labelled interior angles
+    are 23° and 34°. What is the measure of exterior angle BCD, in degrees?
+- type: figure
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The exterior angle at C equals the sum of the two remote interior angles:
+    23° + 34° = 57°. Equivalently, the third interior angle is 180° − 23° − 34° = 123°, so the adjacent
+    exterior angle is 180° − 123° = 57°.'
+- type: paragraph
+  text: Choice A is incorrect. Subtracts the 23° angle from the 34° angle instead of adding the remote
+    interior angles.
+- type: paragraph
+  text: Choice B is incorrect. Reports only the 34° angle at B and leaves out the 23° angle at A.
+- type: paragraph
+  text: 'Choice C is incorrect. Adds the remote angles but makes a one-degree addition error: 23 + 34
+    is 57, not 56.'
+distractors:
+- option: A
+  error: uses-difference
+  note: Subtracts the 23° angle from the 34° angle instead of adding the remote interior angles.
+- option: B
+  error: copies-one-remote-angle
+  note: Reports only the 34° angle at B and leaves out the 23° angle at A.
+- option: C
+  error: off-by-one-addition
+  note: 'Adds the remote angles but makes a one-degree addition error: 23 + 34 is 57, not 56.'
+skeleton: 'Use the exterior angle theorem: an exterior angle of a triangle equals the sum of its two remote
+  interior angles.'
+params:
+  at_a: 23
+  at_b: 34
+task: What is the measure of exterior angle BCD, in degrees?
+bindings:
+- in: stem
+  text: In the figure, side AC of triangle ABC is extended through C to D. The labelled interior angles
+    are <<at_a>>° and <<at_b>>°. What is the measure of exterior angle BCD, in degrees?
+- in: figure
+  at: title
+  text: Triangle ABC with side AC extended to D
+- in: figure
+  at: angles.cab.label
+  text: 23°
+- in: figure
+  at: angles.abc.label
+  text: 34°
+options:
+  A: '11'
+  B: '34'
+  C: '56'
+  D: '57'
+key: D
+figure:
+  spec: figures/sat-2-m2-lower-q03.fig.yaml
+  svg: figures/sat-2-m2-lower-q03.svg
+  alt: 'Diagram: Triangle ABC with side AC extended to D. It shows 4 labelled points, 4 segments and 2
+    marked angles. It is not drawn to scale.'
+  long_description: The labelled points are A, C, D and B. Segment AB has no label. Segment BC has no
+    label. Segment AC has no label. Segment CD has no label. Angle CAB is labelled 23°. Angle ABC is labelled
+    34°. The figure is not drawn to scale.

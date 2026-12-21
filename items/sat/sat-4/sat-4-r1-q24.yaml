@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-choice
+  concept: archive-digitization-summary-with-access-limits
+  evidence_kind: paired-benefit-and-limit
+  direction: restatement
+passage:
+  kind: text
+  paragraphs:
+  - A regional archive has scanned a collection of handwritten ferry timetables from the 1930s.
+    Its catalog records each timetable's route and date, and scans let readers enlarge faint entries
+    from home. Several sheets have torn corners that hide departure times, however, so staff keep
+    the originals available for consultation. ______, the online collection makes many schedules
+    easier to inspect, but it cannot recover information missing from the damaged sheets.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: For example
+  B: Instead
+  C: As a result
+  D: In sum
+key: D
+support:
+  quotes:
+  - scans let readers enlarge faint entries from home
+  - Several sheets have torn corners that hide departure times
+  - staff keep the originals available for consultation
+rationale:
+- type: paragraph
+  text: Choice D is correct. The final sentence condenses both benefits and limits stated in the
+    passage, matching the balanced conclusion that follows.
+- type: paragraph
+  text: Choice A is incorrect. The final sentence summarizes the collection’s benefits and limits
+    instead of giving one instance.
+- type: paragraph
+  text: Choice B is incorrect. The online scans supplement access to the originals; they do not
+    replace the originals.
+- type: paragraph
+  text: Choice C is incorrect. This wording presents the final sentence as a consequence, although
+    it summarizes two established points.
+distractors:
+- option: A
+  error: unsupported-example
+  note: The final sentence summarizes the collection’s benefits and limits instead of giving one
+    instance.
+- option: B
+  error: unsupported-replacement
+  note: The online scans supplement access to the originals; they do not replace the originals.
+- option: C
+  error: unsupported-causation
+  note: This wording presents the final sentence as a consequence, although it summarizes two established
+    points.

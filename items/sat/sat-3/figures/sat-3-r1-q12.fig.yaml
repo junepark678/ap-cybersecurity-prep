@@ -1,0 +1,35 @@
+schema_version: 1
+id: sat-3-r1-q12
+kind: line-graph
+title: Readable newspaper text by digitization method across trials
+x_label: Trial
+y_label: Readable lines per page
+categories:
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+series:
+- id: screened
+  label: Flatbed scanner
+  values:
+  - 0
+  - 8
+  - 16
+  - 23
+  - 29
+- id: open
+  label: Camera stand
+  values:
+  - 0
+  - 12
+  - 25
+  - 38
+  - 50
+y:
+  min: 0
+  max: 50
+  step: 10
+scale: 6
+value_labels: true
