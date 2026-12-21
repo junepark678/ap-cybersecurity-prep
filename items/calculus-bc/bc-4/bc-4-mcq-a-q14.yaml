@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q14
+slot:
+  number: 14
+  module: mcq-a
+  unit: 6
+  strand: u6-improper
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: interval
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: solve-parameter, given: formula, concept: improper-p-integral-parameter}
+stem:
+- type: paragraph
+  text: For which values of the real parameter \(p\) does the improper integral \(\int_0^1 \frac{1}{x^p}\,dx\) converge?
+options:
+  A: \(p>1\)
+  B: \(p\geq 1\)
+  C: \(p<1\)
+  D: \(p\leq 1\)
+key: C
+solution:
+- type: paragraph
+  text: For \(p\ne 1\), an antiderivative is \(x^{1-p}/(1-p)\). The improper integral is the limit as \(a\to0^+\) of \((1-a^{1-p})/(1-p)\). If \(p<1\), then \(1-p>0\) and \(a^{1-p}\to0\), giving the finite value \(1/(1-p)\). If \(p>1\), then \(a^{1-p}\to\infty\), so the integral diverges. At \(p=1\), the integrand is \(1/x\), whose integral from \(a\) to 1 is \(-\ln a\), also divergent. Thus convergence holds exactly when \(p<1\).
+methods:
+- name: evaluate-improper-limit
+  summary: Find an antiderivative for \(p\ne1\), take the endpoint limit, and check the logarithmic case \(p=1\) separately.
+- name: compare-power-near-zero
+  summary: 'Apply the p-integral criterion at zero: (x^{-p}) is integrable on (0,1]) exactly when its exponent (-p) is greater than (-1), so (p<1). '
+distractors:
+- option: A
+  error: reverse-endpoint-p-criterion
+  note: Uses the convergence condition for an integral of \(x^{-p}\) over \([1,\infty)\), reversing the behavior at zero.
+- option: B
+  error: include-divergent-boundary
+  note: Gets the direction near zero right but includes \(p=1\), where the integral is logarithmically divergent.
+- option: D
+  error: include-logarithmic-case
+  note: Includes the boundary value \(p=1\) because the exponent threshold is treated as inclusive, although \(\int_0^1 1/x\,dx\) diverges.
+skeleton: Take the endpoint limit of a parameterized power integral and test its logarithmic boundary case.
+params: {lower: 0, upper: 1}
+bindings:
+- {in: stem, at: '0', text: 'For which values of the real parameter \(p\) does the improper integral \(\int_<<lower>>^<<upper>> \frac{1}{x^p}\,dx\) converge?'}
+task: For which values of the real parameter \(p\) does the improper integral \(\int_0^1 \frac{1}{x^p}\,dx\) converge?

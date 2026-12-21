@@ -31,7 +31,7 @@ stem:
 options:
   A: \(\lim_{n\to\infty}\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^2\)
   B: \(\lim_{n\to\infty}\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^2\frac{1}{n}\)
-  C: \(\lim_{n\to\infty}\sum_{i=1}^{n}\left(\frac{2(i-1)}{n}\right)^2\frac{2}{n}\)
+  C: \(\lim_{n\to\infty}\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^2\left(\frac{2}{n}\right)^2\)
   D: \(\lim_{n\to\infty}\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^2\frac{2}{n}\)
 key: D
 solution:
@@ -52,8 +52,8 @@ distractors:
   error: use-unit-interval-width
   note: 'Uses \(1/n\) as the width, as if the interval had length one, instead of using the length-two interval.'
 - option: C
-  error: use-left-endpoints
-  note: 'Uses the left endpoint of each subinterval, \(2(i-1)/n\), despite the instruction to use right endpoints.'
+  error: square-subinterval-width
+  note: 'Multiplies by the square of the subinterval width instead of by the width.'
 skeleton: Translate an integral on a uniform partition into a right-endpoint Riemann sum.
 params:
   lower: 0

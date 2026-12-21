@@ -27,7 +27,7 @@ slot:
     concept: chain-rule-nested-trig
 stem:
 - type: paragraph
-  text: 'If \(f(x)=\sin(2x^3)\), what is \(f''(x)\)?'
+  text: 'If \(f(x)=\sin(2x^3)\), what is \(f′(x)\)?'
 options:
   A: \(2\cos(2x^3)\)
   B: \(6x^2\sin(2x^3)\)
@@ -38,7 +38,7 @@ solution:
 - type: paragraph
   text: 'Apply the chain rule to the outer sine and then differentiate the inner function \(2x^3\).'
 - type: math-display
-  tex: f'(x)=\cos(2x^3)\cdot 6x^2=6x^2\cos(2x^3).
+  tex: f′(x)=\cos(2x^3)\cdot 6x^2=6x^2\cos(2x^3).
 methods:
 - name: chain-rule-composition
   summary: Differentiate sine at the inner expression, then multiply by the derivative of that expression.
@@ -61,5 +61,5 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: 'If \(f(x)=\sin(<<coefficient>>x^<<exponent>>)\), what is \(f''(x)\)?'
-task: 'what is \(f''(x)\)?'
+  text: 'If \(f(x)=\sin(<<coefficient>>x^<<exponent>>)\), what is \(f′(x)\)?'
+task: 'what is \(f′(x)\)?'
