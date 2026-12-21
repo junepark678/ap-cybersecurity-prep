@@ -25,9 +25,7 @@ slot:
     concept: ratio-test-parameter-values
 stem:
 - type: paragraph
-  text: 'Determine the convergence interval for the series:'
-- type: math-inline
-  tex: \sum_{n=<<index_start>>}^{\infty}\frac{(x-<<center>>)^n}{n}
+  text: 'For which values of x does the series \(\sum_{n=1}^{\infty}\frac{(x-2)^n}{n}\) converge?'
 options:
   A: \((1,3)\)
   B: \([1,3]\)
@@ -59,5 +57,5 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: 'For which values of \(x\) does the series \(\sum_{n=<<index_start>>}^{\infty}\frac{(x-<<center>>)^n}{n}\) converge?'
-task: 'For which values of (x) does the series \(\sum_{n=1}^{\infty}\frac{(x-2)^n}{n}\) converge?'
+  text: 'For which values of x does the series \(\sum_{n=<<index_start>>}^{\infty}\frac{(x-<<center>>)^n}{n}\) converge?'
+task: 'For which values of x does the series \(\sum_{n=1}^{\infty}\frac{(x-2)^n}{n}\) converge?'
