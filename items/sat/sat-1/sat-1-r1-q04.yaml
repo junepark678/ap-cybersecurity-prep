@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q04
+slot:
+  number: 4
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: word-meaning-in-context
+  concept: critic-weighing-praise-and-doubt
+  evidence_kind: context-clue
+  direction: moderate
+passage:
+  kind: text
+  paragraphs:
+  - The critic's early enthusiasm for the young composer was tempered by a doubt that grew each time she heard the new symphony. The melodies were lovely, she admitted, yet the ending of each movement seemed to arrive before the music had earned it, and by the third performance she was praising the work only with careful reservations.
+stem:
+- type: paragraph
+  text: As used in the text, what does the word "tempered" most nearly mean?
+options:
+  A: hardened
+  B: strengthened
+  C: moderated
+  D: disguised
+key: C
+support:
+  quotes:
+  - enthusiasm for the young composer was tempered by a doubt that grew each time
+rationale:
+- type: paragraph
+  text: Choice C is correct. The critic's enthusiasm was tempered by a doubt that grew with each hearing, and by the third performance she praised the work only with careful reservations. Her enthusiasm was held back and lessened, which is what moderated means.
+- type: paragraph
+  text: Choice A reflects the use of temper for steel, but a doubt does not make enthusiasm harder. Choice B reverses the meaning, since a growing doubt would not strengthen her enthusiasm. Choice D suggests she hid her enthusiasm, but the text says she praised the work with reservations, not that she concealed anything.
+distractors:
+- option: A
+  error: wrong-sense
+  note: Hardened fits the metalworking sense of temper, but a doubt does not make enthusiasm harder, so the sense is not the one in the text.
+- option: B
+  error: opposite-meaning
+  note: Strengthened reverses the effect of a doubt that grew with each hearing and left the critic with careful reservations.
+- option: D
+  error: unsupported-concealment
+  note: Disguised suggests the critic hid her enthusiasm, but the text says she showed it with reservations and hid nothing.

@@ -16,7 +16,7 @@ from typing import Any
 
 import pytest
 import yaml
-from apcy import sat_figures, svg_safe
+from apcy import sat_clues, sat_figures, svg_safe
 from apcy import sat_items as I  # noqa: E741
 from apcy.blueprint import schema_violations
 from apcy.sat_cli import sat_main
@@ -39,6 +39,7 @@ PILOT = [
     "sat-1-m1-q16",
 ]
 SPR = {"sat-1-m1-q06", "sat-1-m1-q09"}
+DRAFTED = sorted(path.stem for path in BASE.glob("sat-1-*.yaml"))
 
 
 @pytest.fixture(scope="module")
@@ -71,8 +72,8 @@ def mutate(items: dict[str, dict[str, Any]], name: str, edit: Any) -> dict[str, 
 # -- the committed pilot ------------------------------------------------------------------------
 
 
-def test_the_pilot_is_exactly_the_nine_planned_slots(items: dict[str, dict[str, Any]]) -> None:
-    assert sorted(items) == sorted(PILOT)
+def test_the_nine_pilot_slots_are_drafted(items: dict[str, dict[str, Any]]) -> None:
+    assert set(PILOT) <= set(items)
 
 
 def test_the_committed_pilot_passes_every_rule(
@@ -81,7 +82,7 @@ def test_the_committed_pilot_passes_every_rule(
     assert I.check_form(record, items, BASE) == []
 
 
-@pytest.mark.parametrize("name", PILOT)
+@pytest.mark.parametrize("name", DRAFTED)
 def test_every_record_matches_its_blueprint_slot(
     name: str, record: dict[str, Any], items: dict[str, dict[str, Any]]
 ) -> None:
@@ -93,9 +94,35 @@ def test_every_record_matches_its_blueprint_slot(
     assert echo["module"] == module["id"]
 
 
-@pytest.mark.parametrize("name", PILOT)
+@pytest.mark.parametrize("name", DRAFTED)
 def test_every_record_passes_its_schema(name: str, items: dict[str, dict[str, Any]]) -> None:
     assert schema_violations(BASE / f"{name}.yaml", "sat-item", items[name]) == []
+
+
+def test_the_first_reading_and_writing_module_is_whole_and_its_keys_are_balanced(
+    record: dict[str, Any], items: dict[str, dict[str, Any]]
+) -> None:
+    module = next(m for m in record["modules"] if m["id"] == "r1")
+    assert [s["id"] for s in module["slots"] if s["id"] not in items] == []
+    keys = [items[s["id"]]["key"] for s in module["slots"]]
+    assert len(keys) == 27 and sat_clues.key_balance_problems("sat-1/r1", keys, "rw") == []
+    assert {s["stimulus"]["graphic"] for s in module["slots"]} == {"none", "table", "bar-graph"}
+    figured = items["sat-1-r1-q13"]
+    assert figured["figure"]["spec"] == "figures/sat-1-r1-q13.fig.yaml"
+    assert not any(block["type"] == "figure" for block in figured["stem"])
+    blocks = I.passage_blocks(figured, BASE)
+    assert [b["type"] for b in blocks] == ["paragraph", "figure"]
+    assert_figure_block(blocks[-1], figured)
+
+
+def assert_figure_block(block: dict[str, Any], item: dict[str, Any]) -> None:
+    """The v2 figure block of a record's figure: its file, digest and both texts equal the record's
+    and the bytes of the committed SVG."""
+    svg = BASE / item["figure"]["svg"]
+    assert block["type"] == "figure" and block["src"] == item["figure"]["svg"]
+    assert block["sha256"] == hashlib.sha256(svg.read_bytes()).hexdigest()
+    assert block["alt"] == item["figure"]["alt"]
+    assert block["long_description"] == item["figure"]["long_description"]
 
 
 def test_the_pilot_keys_and_formats(items: dict[str, dict[str, Any]]) -> None:
@@ -115,13 +142,15 @@ def test_the_pilot_keys_and_formats(items: dict[str, dict[str, Any]]) -> None:
 
 
 def test_every_rw_stimulus_is_in_the_length_band(items: dict[str, dict[str, Any]]) -> None:
-    for name in PILOT[:4]:
+    reading = [n for n in items if items[n]["slot"]["module"].startswith("r")]
+    assert set(PILOT[:4]) <= set(reading)
+    for name in reading:
         assert 150 <= I.passage_length(items[name]) <= 900, name
 
 
 def test_the_hashes_are_stable_and_cover_the_figure_bytes(items: dict[str, dict[str, Any]]) -> None:
     first = I.hashes(items, BASE)
-    assert first == I.hashes(items, BASE) and len(set(first.values())) == len(PILOT)
+    assert first == I.hashes(items, BASE) and len(set(first.values())) == len(items)
     changed = copy.deepcopy(items)
     changed["sat-1-m1-q14"]["figure"]["alt"] += " "
     assert I.hashes(changed, BASE)["sat-1-m1-q14"] != first["sat-1-m1-q14"]
@@ -132,7 +161,7 @@ def test_the_authored_projection_conforms_to_the_blueprint(
 ) -> None:
     found, notices = conform(record, I.authored(record, items), complete=False, label="sat-1")
     assert found == []
-    assert any("9 of 147" in n for n in notices)
+    assert any(f"{len(items)} of 147" in n for n in notices)
 
 
 # -- each rule fires ----------------------------------------------------------------------------
@@ -280,8 +309,16 @@ def test_the_partial_plan_names_only_drafted_modules_and_carries_the_figures(
     out = I.plan_source(record, items, BASE, tmp_path, complete=False)
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
     assert [m["id"] for m in plan["modules"]] == ["r1", "m1"]
-    assert [i["id"] for i in plan["modules"][0]["items"]] == PILOT[:4]
+    for module in plan["modules"]:
+        assert [i["id"] for i in module["items"]] == sorted(
+            n for n in items if items[n]["slot"]["module"] == module["id"]
+        )
     assert (out / "figures" / "sat-1-m1-q14.svg").is_file()
+    reading = {i["id"]: i for i in plan["modules"][0]["items"]}["sat-1-r1-q13"]
+    assert [b["type"] for b in reading["passage"]] == ["paragraph", "figure"]
+    assert not any(b["type"] == "figure" for b in reading["stem"])
+    assert_figure_block(reading["passage"][-1], items["sat-1-r1-q13"])
+    assert (out / "figures" / "sat-1-r1-q13.svg").is_file()
     notes = next(i for i in plan["modules"][0]["items"] if i["id"] == "sat-1-r1-q25")
     assert notes["passage"][0]["type"] == "paragraph" and notes["passage"][1]["text"].startswith(
         "• "
@@ -320,6 +357,10 @@ def test_the_whole_form_compiles_with_placeholders_and_no_override(
     digest = compile_plan(out, tmp_path / "compiled")
     assert len(digest) == 64
     assert (tmp_path / "compiled").is_dir()
+    planned = {i["id"]: i for m in plan["modules"] for i in m["items"]}["sat-1-r1-q13"]
+    assert [b["type"] for b in planned["passage"]] == ["paragraph", "figure"]
+    assert_figure_block(planned["passage"][-1], items["sat-1-r1-q13"])
+    assert list((tmp_path / "compiled").rglob("sat-1-r1-q13.svg"))
 
 
 def test_a_complete_plan_without_every_item_is_refused(

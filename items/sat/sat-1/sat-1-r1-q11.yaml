@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q11
+slot:
+  number: 11
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Calder Landing
+fingerprint:
+  task_shape: choose-supporting-finding
+  concept: railway-and-river-trade
+  evidence_kind: textual-evidence
+  direction: support-claim
+passage:
+  kind: text
+  paragraphs:
+  - A historian proposes that when a railway line reached the river port of Calder Landing in 1880, it drew trade away from the port's old river docks. To test the idea, she studied the harbormaster's yearly ledgers, which list every boat that unloaded cargo at the docks, and she compared the years before the railway with the years after.
+stem:
+- type: paragraph
+  text: Which finding from the ledgers, if true, would most directly support the historian's claim?
+options:
+  A: More of the boats that unloaded at the docks arrived in autumn than in spring in every year of the ledgers.
+  B: The number of boats unloading at the river docks rose sharply after the railway opened.
+  C: The number of boats unloading at the river docks fell sharply after the railway opened.
+  D: The number of boats unloading at the river docks fell sharply in the years before the railway opened.
+key: C
+support:
+  quotes:
+  - it drew trade away from the port's old river docks
+rationale:
+- type: paragraph
+  text: Choice C is correct. The historian's claim is that the railway drew trade away from the river docks, and the ledgers list the boats that unloaded cargo there. A sharp fall in that number after the railway opened is the finding that most directly fits the claim.
+- type: paragraph
+  text: Choice A describes a seasonal pattern that holds in every year of the ledgers, before and after the railway, so it says nothing about trade moving away. Choice B reports a rise in boats after the railway opened, which would count against the claim. Choice D reports a fall in the years before the railway opened, so the railway cannot have caused it.
+distractors:
+- option: A
+  error: irrelevant-seasonal-pattern
+  note: A pattern that holds in every year, before and after the railway, cannot show that trade moved away from the docks.
+- option: B
+  error: contradicts-claim
+  note: A rise in boats unloading after the railway opened is the opposite of trade being drawn away from the docks.
+- option: D
+  error: wrong-time-period
+  note: The fall comes before the railway opened, so it cannot support the claim that the railway drew trade away.
