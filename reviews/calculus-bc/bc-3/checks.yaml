@@ -1,159 +1,153 @@
-# Plan-phase check ledger of bc-3 (protocol bc-checks/2). It records only checks that
-# happened: the structural validator run (bc-3-E001) and the independent editorial plan review
-# (bc-3-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). No
-# question exists yet, so there are no rows.
-# A change to the form makes this ledger stale; see docs/drafting/calculus-bc-blueprint-rules.md,
-# "Freezing the five forms". Restart a ledger with `uv run apcy blueprint bc ledger-init bc-3`.
 schema_version: 1
-protocol: bc-checks/2
+protocol: bc-checks/3
 revision: bc-2027-r1
 form: bc-3
 blueprint_sha256: 268ae3ec8f0c94e5308121ecc78b8fc1c9b257a66e928d684d7bca2d5d8ebc52
 inventory:
 - id: bc-3-mcq-a-q01
   slot_sha256: 5835b4b65206833574588dc8246351cda1d99f5892f47c2bdca3085d07eda379
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q02
   slot_sha256: b7d694b0a4c563ed5c7f15e0a0f9d505f43b437ac5fa773fcabb6e2a9c2fde58
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q03
   slot_sha256: 34f71ba8717e8eb01745e759ca8990ce8c8ee4c3c53a1773ea65a9e45572d4d5
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q04
   slot_sha256: 1d3f340fecf2fe21ca9cb8821394b5809ee908de70c914a382481e0f8a086e7d
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q05
   slot_sha256: c7df0abf90eb05783c7609079e1014daa2c89e848e7ed7e5d683c1419556557a
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q06
   slot_sha256: becd6a92843a646fa4a3fa1c5206f2aad10577369c7a5d90a741c3229dcfaf9a
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q07
   slot_sha256: d581578c01a586ba687876362bd911fa4bf7f86dd1d7d23ec67153f38ae61420
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q08
   slot_sha256: 52eec2218fc2400a38eaf2c5d285b7e1867381715a301e6fd71c2dae260724fd
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q09
   slot_sha256: 66d2cd82af9ebcc2705e4c2d6b6b66b5f99bee352626449a0a383ec7e53d57ed
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q10
   slot_sha256: e2693218d41e71376ce60d85a04be0b0a187210be1f2bd39bdabdec5f122164b
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q11
   slot_sha256: 55e7ed825e7fa8888ef078d79d963d085b3187f4711fd06a3c93ec6b7a38d4a6
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q12
   slot_sha256: e94c02cfad334862485877a3c2facb66cc07bcf06dd6f846d21462281760350c
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q13
   slot_sha256: f5809c376945b16a6a333cfc1da3978dc1ed51a9bf86f30f881a6325d1f11ec5
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q14
   slot_sha256: 78ba4c3a2d83faee3659e444a3d681c7da39c5e0cb9be69b51083d3e07d4f2cf
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q15
   slot_sha256: 974c67c154e98bf3b25d9b9e12a7a5ef9392663c7ac8e47c984b186e91458b51
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q16
   slot_sha256: a30689350a83b098dbfa19edb3954a8064e2c7410852a0005e755128ff7446a5
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q17
   slot_sha256: 8f5e269b5dcca534f1f0e013f5099e150c6d835ac83492509ee0bf1251f1a67f
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q18
   slot_sha256: 7b2e329c6ce0dd073ec086450537d87f907352a60a2f4861fe644188351c292b
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q19
   slot_sha256: 787da439d4baffe0db0e1abba485d6562e8ca75d7f15de6dbc17b8ff9387245e
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q20
   slot_sha256: d1e2e2495525fad7bbc0026463b062d4a451d7405a00eafd7fbb7233f5918c2c
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q21
   slot_sha256: 72259ebf950a28957838c4a52770f86320c81dddeaaa8f8b8a521a3f69eb19cd
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q22
   slot_sha256: fae4b82d73a8af185b46208d75bb0c99d68859d942764e46d0a6680738323134
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q23
   slot_sha256: 5618f95034f9c8928cffc4b53ebfac0addcfb388a968653871547f0c7b4b45d4
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q24
   slot_sha256: 3b20a618a3e245c17cec45477ec1b5a0e189a0c6685f0aefc10d9805d1544d00
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q25
   slot_sha256: 30c17f73685d6e255dc046ddf74dc679d1577d2c444be292881f45ab3b8f3d76
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q26
   slot_sha256: 672f0499cf97f17d9af87ec649c94a330f1de940ac426be94d93d2e7e2000b85
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q27
   slot_sha256: 9ed02c0e71b281e0fb68148731768f11f9f0dfcd2eaab7f03a7bf49619be374a
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q28
   slot_sha256: e1faf8ae3f0958793f380f88726f0ba54297b1a984f4c5da135d7d6843de1a2f
-  state: planned
+  state: drafted
 - id: bc-3-mcq-a-q29
   slot_sha256: e4dc93abf78237fff5669ebd3670f4a0ddcb77e131d10ccfe3bcc60006c593f0
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q01
   slot_sha256: 6333cc12be48a58bc1c179dfaaa5171d8289021976017cf79825f6e929eed5d5
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q02
   slot_sha256: 3ee42716b05ac614062752e14a3a479eaeac013f98d71f94dd78f16a9855a397
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q03
   slot_sha256: a6a59eaa5991691fff8540c01488a2bad5cb0ed6c023163a537b929516ee9c19
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q04
   slot_sha256: c4bb14651c2e514ededdb3ea108c2d3ccf09c7efd2478d478bb78455d5435960
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q05
   slot_sha256: d6efb164f10286b93135c260ea86fe7185e2a9e2aa8663528b3111b7f94b6caa
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q06
   slot_sha256: f45e24f2948150248128ed91da218bf675c5d5212ecefc32f9fd8aea01792c26
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q07
   slot_sha256: 7b6cd093e9e65af4afc7933a806cb6da44b9490f5035db37544d3e7771cc6576
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q08
   slot_sha256: b26c3b306141da47d64077bc4dbf2c4d34e3c91f1eb391afe68fca6f2aa2c1a5
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q09
   slot_sha256: 19eaf942d41b3b28a2536999f69b5b0866f709a30590284d3dab80269689c831
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q10
   slot_sha256: fc3ad5bc0da98b93239f0039ce68f69ae5e780131eb786f313b684ccbb270ffb
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q11
   slot_sha256: 98d38990647528488bb7832d7a9485e86290d1a100af459a6047868d18f1607d
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q12
   slot_sha256: 9f219680403c46adeda7d628a57e7924e3709d98e27f5660409e2fc7a8ccddd1
-  state: planned
+  state: drafted
 - id: bc-3-mcq-b-q13
   slot_sha256: e75dbe196f12987b9e9d5681876ce2ad60948b62ac7db7ab78008cd42d6effb7
-  state: planned
+  state: drafted
 - id: bc-3-frq-a-q01
   slot_sha256: 5ada21c3b4ae73e5050ea618a43fbd4519ffe8bd6b54c351bd60870407b56f84
-  state: planned
+  state: drafted
 - id: bc-3-frq-a-q02
   slot_sha256: a896fc20eb409a0c85c72dc6f34d8b4672b6eb0c383b2e300687bd822cd34f7c
-  state: planned
+  state: drafted
 - id: bc-3-frq-b-q01
   slot_sha256: 3571b7330e8dfb6ae8d9be21aac11147e022271abdb1ea9bfad098ca525b9360
-  state: planned
+  state: drafted
 - id: bc-3-frq-b-q02
   slot_sha256: 2caea2e81e18dfe4ffbe48612249fcb6c527cc5b9ef735a6cd6c19253738c20b
-  state: planned
+  state: drafted
 - id: bc-3-frq-b-q03
   slot_sha256: 07d175f38727cd4bf651b70fa84e88205f5f11feafb2504dd9c46f47d18fe8ff
-  state: planned
+  state: drafted
 - id: bc-3-frq-b-q04
   slot_sha256: 5b175f7d5e95a81efb0aa3f3c5af30b6e0e2dcb6feed4e2a555d0afee2bfd158
-  state: planned
+  state: drafted
 events:
 - id: bc-3-E001
   phase: plan
@@ -183,5 +177,2829 @@ events:
   verdict: pass
   report: reviews/calculus-bc/batch/plan-review-r1.md
   findings: []
-rows: []
+- id: bc-3-E003
+  phase: draft
+  kind: editorial
+  date: '2026-12-22'
+  author:
+    model: gpt-6-luna
+    family: openai
+  reviewer:
+    model: gpt-6.1-terra
+    family: openai
+  source_sha256: 3646b02a89b5981e8b61b6a0cecd77118c3bc7cc3b14246095e41da715b1c71f
+  verdict: pass
+  report: reviews/calculus-bc/bc-3/drafts.md
+  findings: []
+- id: bc-3-E004
+  phase: draft
+  kind: editorial
+  date: '2026-12-22'
+  author:
+    model: gpt-6.2-sol
+    family: openai
+  reviewer:
+    model: gpt-6.1-terra
+    family: openai
+  source_sha256: 3646b02a89b5981e8b61b6a0cecd77118c3bc7cc3b14246095e41da715b1c71f
+  verdict: pass
+  report: reviews/calculus-bc/bc-3/drafts.md
+  findings: []
+rows:
+- item: bc-3-frq-a-q01
+  response_format: paper
+  item_hash: 8429195156c5a128332bb2e0da98ad5e10ea99909fe0f59076dfb2549cd7ba3c
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '1.125200000000'
+    methods:
+    - quadratic-formula
+    - typed-bisection
+    agreement: '0'
+    rounded: '1.125'
+    truncated: '1.125'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Part c reuses the velocity roots but adds a sign justification.
+    clues:
+      result: clear
+      detail: First zero 1.1252 is not supplied by another prompt; part c asks for
+        both reversals.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: clear
+      detail: Finding a zero of rectilinear velocity. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: a
+  reference_answer: The cart is first momentarily at rest at approximately \(t=1.125\)
+    seconds.
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+- item: bc-3-frq-a-q01
+  response_format: paper
+  item_hash: 096a5b3f0a9ee6638048f2fb8f3849db66590850c8eca3daeffffd78e27452ca
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '1.834133333333'
+    methods:
+    - exact-antiderivative
+    - typed-quadrature
+    agreement: '1.8e-15'
+    rounded: '1.834'
+    truncated: '1.834'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Part c asks for direction, not signed displacement.
+    clues:
+      result: clear
+      detail: 1.834 is not supplied; the displacement integral differs from the other
+        motion questions.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: clear
+      detail: Integration of signed velocity for displacement. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: b
+  reference_answer: The cart’s displacement is approximately \(1.834\) meters.
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+- item: bc-3-frq-a-q01
+  response_format: paper
+  item_hash: edb239813dcc1f97fa28c7128da44fcc99b526253d430180fee2f398a12212aa
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: Part a and c share root-finding; c additionally requires signs and reversals.
+    clues:
+      result: clear
+      detail: Part a asks for first rest but does not state a zero or any sign interval.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: clear
+      detail: Velocity sign changes at each reversal. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: c
+  reference_answer: The cart moves in the positive direction on \((0,1.1252)\) and
+    \((3,4)\) and in the negative direction on \((1.1252,3)\). It changes direction
+    at \(t=1.1252\) and \(t=3\) seconds.
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+  - id: c3
+    reference: true
+    solvers: []
+- item: bc-3-frq-a-q01
+  response_format: paper
+  item_hash: c27a2fd3015dfe282abd2caf67eabda7813364ec8cbd232f31b90c07ce231b5f
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '-0.1252000000000'
+    methods:
+    - power-rule
+    - typed-centered-differences
+    agreement: '9.0e-14'
+    rounded: '-0.125'
+    truncated: '-0.125'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Other cart questions use velocity/integration, not this derivative evaluation.
+    clues:
+      result: clear
+      detail: The t=2 in part d is an input, not the acceleration -0.125.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: clear
+      detail: Differentiation of rectilinear velocity. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: d
+  reference_answer: The cart’s acceleration at \(t=2\) is \(-0.125\) meters per second
+    squared.
+  points:
+  - id: d1
+    reference: true
+    solvers: []
+  - id: d2
+    reference: true
+    solvers: []
+- item: bc-3-frq-a-q02
+  response_format: paper
+  item_hash: eef9ff5fee3142f0279e6e4520d2a8eb6651be06a536ef7bce2058be2d0bbb54
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '2.2360679775'
+    methods:
+    - velocity-norm
+    - centered-position-quotient
+    agreement: '7.7e-14'
+    rounded: '2.236'
+    truncated: '2.236'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Other vector questions have different parametrizations.
+    clues:
+      result: clear
+      detail: No speed 2.236 or velocity magnitude is stated; part d asks for a speed
+        derivative.
+    figure:
+      result: clear
+      detail: Path description gives sampled positions and endpoints, consistent with
+        the supplied position formula; it gives no velocity, speed, or arc length.
+    scope:
+      result: clear
+      detail: Norm of a velocity vector. Scope bc.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: a
+  reference_answer: The speed is \(2.236\) meters per second.
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+- item: bc-3-frq-a-q02
+  response_format: paper
+  item_hash: e0b8ab48ddb43267e0700152db97a43ed016622a2ccd68dc2a32ed0610cdbbdc
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '4.646783762433'
+    methods:
+    - closed-form-arc-length
+    - sum-of-position-chords
+    agreement: '6.5e-11'
+    rounded: '4.647'
+    truncated: '4.646'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-frq-b-q03/a is scalar arc length with a different curve and exact
+        integration.
+    clues:
+      result: clear
+      detail: No distance 4.647 is stated; position endpoints do not provide arc length.
+    figure:
+      result: clear
+      detail: Path description gives sampled positions and endpoints, consistent with
+        the supplied position formula; it gives no velocity, speed, or arc length.
+    scope:
+      result: clear
+      detail: Integration of vector speed along a parametric path. Scope bc.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: b
+  reference_answer: The particle travels \(4.647\) meters.
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+  - id: b3
+    reference: true
+    solvers: []
+- item: bc-3-frq-a-q02
+  response_format: paper
+  item_hash: 938df57eccb49519827b4a06791ef7328ad39bc18c9d2752bcf60fe67a6a6e21
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-mcq-a-q06 asks horizontal velocity for different components.
+    clues:
+      result: clear
+      detail: x(t)=t determines horizontal velocity 1, but this is the intended given;
+        no separate prompt states it.
+    figure:
+      result: clear
+      detail: Path description gives sampled positions and endpoints, consistent with
+        the supplied position formula; it gives no velocity, speed, or arc length.
+    scope:
+      result: clear
+      detail: Horizontal component of a parametric derivative. Scope bc.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: c
+  reference_answer: No. The horizontal velocity is \(1\) meter per second throughout
+    the interior of the interval.
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+- item: bc-3-frq-a-q02
+  response_format: paper
+  item_hash: eef1dd858ffe16e059b10a3e53bffda2998f3abd24d83d6352ae3804ec6757af
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '1.788854382'
+    methods:
+    - velocity-dot-acceleration
+    - differentiate-chords
+    agreement: '3.9e-11'
+    rounded: '1.789'
+    truncated: '1.788'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+    claim:
+      kind: sign
+      sign: positive
+  screens:
+    duplicate:
+      result: clear
+      detail: Part a supplies a related calculation but not the derivative of speed.
+    clues:
+      result: clear
+      detail: Part a asks for speed but does not state whether speed increases or
+        give 4/sqrt(5).
+    figure:
+      result: clear
+      detail: Path description gives sampled positions and endpoints, consistent with
+        the supplied position formula; it gives no velocity, speed, or arc length.
+    scope:
+      result: clear
+      detail: Rate of change of the magnitude of vector velocity. Scope bc.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: d
+  reference_answer: The particle is speeding up. Its speed is increasing at \(\frac{4}{\sqrt{5}}\)
+    meters per second squared.
+  points:
+  - id: d1
+    reference: true
+    solvers: []
+  - id: d2
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q01
+  response_format: paper
+  item_hash: b421a5ed840cfd5aacba1bd7a4fa32caa6aa8012bef62a7db9f7854edad43eef
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: Both use IVT, but this table has a distinct target and interval.
+    clues:
+      result: clear
+      detail: bc-3-mcq-a-q13 uses IVT for different endpoints; no answer or same function
+        is given.
+    figure:
+      result: n/a
+      detail: No figure; the rate table supplies inputs.
+    scope:
+      result: clear
+      detail: Intermediate Value Theorem for the continuous rate. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: a
+  reference_answer: By the Intermediate Value Theorem, there is a time \(c\) with
+    \(3 < c < 7\) and \(P(c)=8\).
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q01
+  response_format: paper
+  item_hash: c49598e4d8ecd7b23ebf1b4b54b546332450bb3ac537a18cf9603cfa283e02d8
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-mcq-b-q12 applies MVT to a different function and asks for the
+        point.
+    clues:
+      result: clear
+      detail: The target 1/2 is given as the MVT conclusion, but endpoint calculation
+        and hypotheses remain to justify.
+    figure:
+      result: n/a
+      detail: No figure; the rate table supplies inputs.
+    scope:
+      result: clear
+      detail: Mean Value Theorem for the differentiable rate. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: b
+  reference_answer: By the Mean Value Theorem, there is a time \(d\) with \(0 < d
+    < 10\) and \(P'(d)=\frac{1}{2}\).
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q01
+  response_format: paper
+  item_hash: 046e6d16aafffee6e8b60c697bf08215c8e3facb83f0a473003e493b45bfe966
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '85'
+    methods:
+    - trapezoid-areas
+    - linear-interpolant-midpoints
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: No matching rate table or requested trapezoidal calculation found.
+    clues:
+      result: clear
+      detail: The table provides rates, not the trapezoidal sum 85.
+    figure:
+      result: n/a
+      detail: No figure; the rate table supplies inputs.
+    scope:
+      result: clear
+      detail: Trapezoidal approximation of net change. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: c
+  reference_answer: The volume increased by approximately 85 liters.
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+  - id: c3
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q01
+  response_format: paper
+  item_hash: 778354a0abae22840ff0de43bbeed15e6a4f130443cedf846cbc04f9e49e16c7
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: Other table questions ask different operations.
+    clues:
+      result: clear
+      detail: The prompt quotes P(3)=10 as the datum to interpret, not its units-in-context
+        interpretation.
+    figure:
+      result: n/a
+      detail: No figure; the rate table supplies inputs.
+    scope:
+      result: clear
+      detail: Interpretation of a tabulated rate in context. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: d
+  reference_answer: At 3 minutes, the volume is increasing at 10 liters per minute.
+  points:
+  - id: d1
+    reference: true
+    solvers: []
+  - id: d2
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q02
+  response_format: paper
+  item_hash: 958fd8fe15427854f3ac410a556777e368591d1e9e38b5028724143f59d84fe9
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: -3/2
+    methods:
+    - implicit-time-derivative
+    - time-secant-limit
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Part a asks for the rate of change of the ladder top height. Part d
+        requires combining the vertical and horizontal rates to analyze a different
+        length.
+    clues:
+      result: clear
+      detail: No signed rate -3/2 is stated in the other parts.
+    figure:
+      result: clear
+      detail: Alt/long description gives ladder 15 ft, floor 9 ft and y only, matching
+        the stem; diagram not to scale and no height or rates are labeled.
+    scope:
+      result: clear
+      detail: Related rates under a fixed length constraint. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: a
+  reference_answer: The signed vertical rate is \(-\frac{3}{2}\) feet per second.
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+  - id: a3
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q02
+  response_format: paper
+  item_hash: 7be82f0d5f4f43e8c70a3b4cfc98c31936e1401334626d5c8a83fbaf5fc2bd5e
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '-0.15'
+    methods:
+    - spatial-tangent-change
+    - time-secant-limit-times-elapsed-time
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Part a uses the same derivative, while b requires a linear approximation.
+    clues:
+      result: clear
+      detail: 9.2 and 9 are inputs; no prompt supplies the change -0.15.
+    figure:
+      result: clear
+      detail: Alt/long description gives ladder 15 ft, floor 9 ft and y only, matching
+        the stem; diagram not to scale and no height or rates are labeled.
+    scope:
+      result: clear
+      detail: Linear approximation of height change. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: b
+  reference_answer: The estimated change in height is \(-0.15\) feet.
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q02
+  response_format: paper
+  item_hash: b732aa0415a6b3fdd1bfd8a15c0a9eb2551202b2464ecb70dbdbd6c6f54943c9
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: Related rates and linear approximation share geometry but not the concavity
+        test.
+    clues:
+      result: clear
+      detail: No prompt states the concavity; fixed length and geometry are intended
+        givens.
+    figure:
+      result: clear
+      detail: Alt/long description gives ladder 15 ft, floor 9 ft and y only, matching
+        the stem; diagram not to scale and no height or rates are labeled.
+    scope:
+      result: clear
+      detail: Concavity and error in linear approximation. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: c
+  reference_answer: The height is concave down on \(0<x<15\) because its second derivative
+    with respect to foot distance is negative throughout that interval.
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q02
+  response_format: paper
+  item_hash: 13b0b6264ca5583b848e617e69053ca2fefa12411af7288ee9a3eeb24c157d30
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: The new task asks for the direction and speed of change of the floor-plus-wall
+        length. The signed sum of two component rates is required.
+    clues:
+      result: clear
+      detail: Part a gives no numerical answer. The horizontal and vertical rates
+        have opposite signs and the vertical component alone does not establish the
+        direction of change of the route length.
+    figure:
+      result: clear
+      detail: Alt/long description gives ladder 15 ft, floor 9 ft and y only, matching
+        the stem; diagram not to scale and no height or rates are labeled.
+    scope:
+      result: clear
+      detail: Interpreting a sum of related rates with units. Scope ab-common.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: d
+  reference_answer: The route length is increasing at 0.5 feet per second.
+  points:
+  - id: d1
+    reference: true
+    solvers: []
+  - id: d2
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q03
+  response_format: paper
+  item_hash: a6db8ab0ba4df99e959f95297c7f51c0a748b260ec91dd5e93309a8e3152b112
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: 14/3
+    methods:
+    - arc-length-antiderivative
+    - parametric-speed-quadrature
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-frq-a-q02/b also asks path length, but uses a different parametric
+        setup and numerical evaluation.
+    clues:
+      result: clear
+      detail: No prompt gives 14/3 or this curve’s arc-length integral.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: clear
+      detail: Arc length of a nonlinear curve. Scope bc.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: a
+  reference_answer: The length is \(\frac{14}{3}\).
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+  - id: a3
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q03
+  response_format: paper
+  item_hash: d4e76b6ca46a47fed5763956cde0b705cceacc347237d4a87da0403544948767
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: 1/2
+    methods:
+    - improper-antiderivative-limit
+    - reciprocal-substitution-quadrature
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Part c is another improper integral but changes integrand and convergence
+        outcome.
+    clues:
+      result: clear
+      detail: The 1/2 also appears as the target derivative in bc-3-frq-b-q01/b; unrelated
+        quantity and units.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: clear
+      detail: Convergence and evaluation of an improper integral. Scope bc.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: b
+  reference_answer: The integral converges to \(\frac{1}{2}\).
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+  - id: b3
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q03
+  response_format: paper
+  item_hash: c15e576796e4675b092249f7afc7bc1177afd171f2d26febdb0db1aec5aec6e6
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: Part b uses a convergent squared reciprocal; the contrast requires distinct
+        reasoning.
+    clues:
+      result: clear
+      detail: No prompt states divergence of this shifted reciprocal integral.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: clear
+      detail: Divergence of an improper integral by comparison. Scope bc.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: c
+  reference_answer: The integral diverges because its truncated integral grows without
+    bound.
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+  - id: c3
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q04
+  response_format: paper
+  item_hash: 6007f0b5f6195b1aa59079710d48aba50a83e24bed3710c6199b2b76c9b6b197
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: structural
+    reference: \sum_{n=1}^{\infty}\frac{(x-2)^{n-1}}{4^n}
+    methods:
+    - power-rule-term-differentiation
+    - differentiate-reindexed-geometric-series
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-mcq-a-q28 manipulates another power series; its operation and target
+        differ.
+    clues:
+      result: clear
+      detail: Part b asks about the original series, not its differentiated coefficients.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: clear
+      detail: Termwise differentiation of a power series. Scope bc.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: a
+  reference_answer: For points inside the original radius of convergence, \(\frac{d}{dx}f(x)=\sum_{n=1}^{\infty}\frac{(x-2)^{n-1}}{4^n}=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^{k+1}}\).
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+  - id: a3
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q04
+  response_format: paper
+  item_hash: 80b29dd58d393e2aa89ceabfe8405487752e24230f5c9414eb94e1729b961ae5
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '[-2, 6)'
+    methods:
+    - ratio-test-endpoints
+    - root-test-endpoints
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: The interval needs the radius and both endpoint decisions. Part c uses
+        the left endpoint and asks for an exact evaluation if the series converges.
+    clues:
+      result: clear
+      detail: The conditional prompt in c gives neither endpoint nor its convergence
+        status. Both endpoint tests are necessary to justify the requested interval.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: clear
+      detail: Radius of convergence and testing both endpoints. Scope bc.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: b
+  reference_answer: The interval of convergence is \([-2,6)\).
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+  - id: b3
+    reference: true
+    solvers: []
+- item: bc-3-frq-b-q04
+  response_format: paper
+  item_hash: f1d1d9d11ba0de443cea3e83eaf5b9983ca4a5a33318017784a9d8716fd0f3ed
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: -ln(2)
+    methods:
+    - alternating-series-log-sum
+    - integrate-geometric-series
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Conditional summation requires the logarithmic series or an equivalent
+        derivation beyond the convergence decision from b.
+    clues:
+      result: clear
+      detail: The interval prompt gives no endpoint, convergence result or sum. The
+        term at the left endpoint must be determined from the original series.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: clear
+      detail: Series evaluation at an endpoint via geometric sums. Scope bc.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  part: c
+  reference_answer: The sum at the left endpoint is \(-\ln 2\).
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+  - id: c3
+    reference: true
+    solvers: []
+- item: bc-3-mcq-a-q01
+  response_format: choice-4
+  item_hash: 8dba626156707e42c583df1405f59c166cad98d9de4f22cfd416109342767d73
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '11'
+    methods:
+    - product-rule
+    - central-slope-of-tangent-product
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-2-mcq-b-q07 is another table question; compare product, inverse and
+        ratio tasks rather than table format.
+    clues:
+      result: clear
+      detail: Answer 11 occurs as q18 endpoint and FRQ-b01 table rate; neither identifies
+        product-rule result. Reverse matches are unrelated constants.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: C
+  key_value: '11'
+- item: bc-3-mcq-a-q02
+  response_format: choice-4
+  item_hash: b01134e689f31c0c2e2862e8aff248a21db4131f08e3df8c83de8cac4195cc23
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-1-mcq-b-q10 concerns extrema; check theorem conditions, not shared
+        vocabulary.
+    clues:
+      result: clear
+      detail: Continuity wording in IVT items does not assert the EVT answer; interval
+        endpoints elsewhere are unrelated.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: D
+  key_value: The function \(f\) is continuous on \([1,5]\).
+- item: bc-3-mcq-a-q03
+  response_format: choice-4
+  item_hash: b82d4ae9d261b2e9000a204887365df23b26055eb4f9ef9669e276ea59f5e326
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '57'
+    methods:
+    - disk-antiderivative
+    - difference-of-cones
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-1-mcq-b-q09 uses a volume of revolution; specific region and setup
+        differ.
+    clues:
+      result: clear
+      detail: 57 has no identified contextual match; reverse matches involve common
+        bounds and coefficients.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: D
+  key_value: '57'
+- item: bc-3-mcq-a-q04
+  response_format: choice-4
+  item_hash: 40a7263f4a9a973e90aefe01567ca93480a68721a9738af1684e013a9f5f57ff
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '50'
+    methods:
+    - infinite-geometric-sum
+    - daily-mass-partial-sum
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Geometric seed total setup has no identified duplicate among compared
+        prompts; shared numbers or general calculus topics alone do not duplicate
+        it.
+    clues:
+      result: clear
+      detail: 50 is not supplied in the other prompts as the seed total; 12 also appears
+        in q28 answer magnitude without shared context.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: B
+  key_value: '50'
+- item: bc-3-mcq-a-q05
+  response_format: choice-4
+  item_hash: 9126fa2ca56d269f0129f24dae8cd59afb605fafce279f4f7cdc18bcde08c998
+  author:
+    model: gpt-6.2-sol
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '8'
+    methods:
+    - exact-midpoint-sum
+    - svg-rectangle-areas
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Midpoint sum setup has no identified duplicate among compared prompts;
+        shared numbers or general calculus topics alone do not duplicate it.
+    clues:
+      result: clear
+      detail: 8 appears in q07 and q25 tables and FRQ-b01 IVT target, not as this
+        midpoint sum; reverse 5 is an x-coordinate.
+    figure:
+      result: clear
+      detail: Long description lists graph vertices; midpoint heights must still be
+        selected and summed.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: A
+  key_value: '8'
+- item: bc-3-mcq-a-q06
+  response_format: choice-4
+  item_hash: 8ca941eb821e8b58e50c6855f2b5026943876efa3b5ea1bf87e2a36224196906
+  author:
+    model: gpt-6.2-sol
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '11'
+    methods:
+    - exact-cosine-zero
+    - numerical-velocity-root
+    agreement: '1.7e-14'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-1-mcq-a-q15 and bc-2-mcq-a-q25 use particle vectors; components and
+        target differ.
+    clues:
+      result: clear
+      detail: 11 occurs in q18 endpoint and FRQ-b01 table; neither is this trigonometric
+        velocity time.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: C
+  key_value: '11'
+- item: bc-3-mcq-a-q07
+  response_format: choice-4
+  item_hash: 32ef7240041c7736be4217b99f2085c9f6c0b1cb729822631ea20038b0f6d982
+  author:
+    model: gpt-6.2-sol
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '5'
+    methods:
+    - inverse-derivative-formula
+    - numerical-local-inverse
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-1-mcq-a-q06 also uses a value table; target and inverse-rule setup
+        differ.
+    clues:
+      result: clear
+      detail: 5 appears in numerous unrelated coordinates and coefficients, including
+        q05; inverse-derivative calculation is not supplied.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: D
+  key_value: '5'
+- item: bc-3-mcq-a-q08
+  response_format: choice-4
+  item_hash: 8df95683863830a169f5732aa239d85d7593cf39f5ab73d828cc92fff41e9c22
+  author:
+    model: gpt-6.2-sol
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '3'
+    methods:
+    - exact-one-sided-limits
+    - one-sided-numeric-extrapolation
+    agreement: '1.4e-11'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-mcq-b-q01 uses a sine limit; q08 additionally requires matching
+        two piecewise sides.
+    clues:
+      result: clear
+      detail: 3 occurs widely as bounds and coefficients; calculator MCQ-b01 also
+        uses a sine limit but different arguments and ratio.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: B
+  key_value: '3'
+- item: bc-3-mcq-a-q09
+  response_format: choice-4
+  item_hash: 89e2c5581d4542b61ad604b63147ac2e719387f992cb09bc84fb61a963a8b89d
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '2'
+    methods:
+    - tangent-rise-over-run
+    - curve-difference-quotient
+    agreement: '5.3e-14'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Tangent slope setup has no identified duplicate among compared prompts;
+        shared numbers or general calculus topics alone do not duplicate it.
+    clues:
+      result: clear
+      detail: 2 occurs widely as a coefficient or endpoint; none identifies this tangent
+        slope.
+    figure:
+      result: clear
+      detail: Description supplies tangent endpoints, requiring slope calculation;
+        no slope or choice is stated.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: D
+  key_value: '2.00'
+- item: bc-3-mcq-a-q10
+  response_format: choice-4
+  item_hash: fb06cf85228c060fb1292c23113a8f33fb93b7e77a78c68c7425d6fc830077a5
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '3'
+    methods:
+    - substitute-at-pole
+    - match-polynomial-coefficients
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Partial fractions setup has no identified duplicate among compared prompts;
+        shared numbers or general calculus topics alone do not duplicate it.
+    clues:
+      result: clear
+      detail: 3 occurs as unrelated bounds and table entries; no other item gives
+        this decomposition coefficient.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: B
+  key_value: '3'
+- item: bc-3-mcq-a-q11
+  response_format: choice-4
+  item_hash: 29b896446049e9700c9ef773903dd6dd9d08ca3364281675781968230b0cf796
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: structural
+    reference: y+\frac{y^{3}}{3}=x+\sin(x)+C
+    methods:
+    - separate-and-integrate
+    - implicit-differentiation
+    agreement: '2.7e-14'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Separable equation setup has no identified duplicate among compared
+        prompts; shared numbers or general calculus topics alone do not duplicate
+        it.
+    clues:
+      result: clear
+      detail: The constants in the implicit solution recur as coefficients; no other
+        prompt supplies this equation.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: C
+  key_value: y+\frac{y^{3}}{3}=x+\sin(x)+C
+- item: bc-3-mcq-a-q12
+  response_format: choice-4
+  item_hash: 9079aa4a3f3d67962b2f0341973d3ec5506ca6934bc998aa42bdd7ee75866fb2
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: structural
+    reference: \lim_{h\to0}\frac{f(3+h)-f(3)}{h}
+    methods:
+    - derivative-definition
+    - first-order-expansion
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Derivative limit definition setup has no identified duplicate among
+        compared prompts; shared numbers or general calculus topics alone do not duplicate
+        it.
+    clues:
+      result: clear
+      detail: Other items use derivatives or limits but do not state this derivative-definition
+        quotient.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: B
+  key_value: \lim_{h\to 0}\frac{f(3+h)-f(3)}{h}
+- item: bc-3-mcq-a-q13
+  response_format: choice-4
+  item_hash: 7b50745bab6610006d0de93101a4825e00e195a0fb207274d9e6a9ec8095d2e2
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: (0,8)
+    methods:
+    - ivt-between-endpoint-values
+    - shift-to-zero-and-test-subintervals
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-frq-b-q01(a) applies IVT to a rate table; intervals and response
+        demands differ.
+    clues:
+      result: clear
+      detail: FRQ-b01(a) asks an IVT existence argument with a different table and
+        interval; neither supplies the other answer.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: A
+  key_value: (0,8)
+- item: bc-3-mcq-a-q14
+  response_format: choice-4
+  item_hash: 3842441e1b455b9afe99e6cf73232163ed5d6c0b743547d2cb10ff11fcab2d5c
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '1200'
+    methods:
+    - logistic-equilibrium
+    - logistic-solution-limit
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Logistic capacity setup has no identified duplicate among compared prompts;
+        shared numbers or general calculus topics alone do not duplicate it.
+    clues:
+      result: clear
+      detail: 1200 is stated as carrying capacity in its own stem, which is the intended
+        definition-based task; no cross-item clue found.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: B
+  key_value: '1200'
+- item: bc-3-mcq-a-q15
+  response_format: choice-4
+  item_hash: 439428cde511e51de01338c1b1cba2d2b9a7bf55157b44faaa4967c762e87085
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: structural
+    reference: 1+2x+2x^2+\frac{4}{3}x^3
+    methods:
+    - substitute-into-exponential-series
+    - derivatives-at-center
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-1-mcq-b-q13 asks a Taylor polynomial; q15 uses a different function
+        and coefficients.
+    clues:
+      result: clear
+      detail: q19 uses e^(2x), but asks for a product derivative, not the cubic Taylor
+        polynomial.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: C
+  key_value: 1+2x+2x^2+\frac{4}{3}x^3
+- item: bc-3-mcq-a-q16
+  response_format: choice-4
+  item_hash: f422870c1a431d2ad41a656f265e6ad62c480a372883a0955204909489852f59
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '3'
+    methods:
+    - average-rate-quotient
+    - weighted-subinterval-rates
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Average depth rate setup has no identified duplicate among compared
+        prompts; shared numbers or general calculus topics alone do not duplicate
+        it.
+    clues:
+      result: clear
+      detail: 3 appears as unrelated parameters; FRQ-b01 has a rate table but asks
+        different accumulation and theorem tasks.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: A
+  key_value: '3'
+- item: bc-3-mcq-a-q17
+  response_format: choice-4
+  item_hash: c7dfafff5be42aeadcfde5b92749f6d23777969f76254ace84930f94f29af144
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '3'
+    methods:
+    - count-derivative-turns
+    - second-differences-of-integrated-segments
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-mcq-a-q21 uses derivative information to choose a graph, not count
+        inflections.
+    clues:
+      result: clear
+      detail: 3 is common elsewhere; q21 concerns derivative sign rather than turning
+        points of the derivative.
+    figure:
+      result: clear
+      detail: Description lists derivative vertices and directions; inflections must
+        still be counted.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: A
+  key_value: '3'
+- item: bc-3-mcq-a-q18
+  response_format: choice-4
+  item_hash: efb71d22ba2f7ce1247d66e80bcb3fc610b82e090b741372522bed014d8c7c26
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '9'
+    methods:
+    - half-interval-length
+    - match-endpoint-centers
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-2-mcq-a-q22 asks radius from coefficients by a root/ratio test; q18
+        uses given interval endpoints.
+    clues:
+      result: clear
+      detail: 9 appears in FRQ-b02 ladder distance and q08 coefficient, not as this
+        interval radius.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: C
+  key_value: '9.0'
+- item: bc-3-mcq-a-q19
+  response_format: choice-4
+  item_hash: 4f0144f400e0b8672bb0b5860801f961d73867c9a1f42a20c83f91368719641d
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: structural
+    reference: e^{2x}(2x^2+2x+8)
+    methods:
+    - product-and-chain-rule
+    - richardson-difference-quotient
+    agreement: '6.9e-14'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-mcq-a-q15 shares e^(2x), but polynomial construction differs from
+        product differentiation.
+    clues:
+      result: clear
+      detail: q15 shares e^(2x) but asks for its Taylor polynomial, not this product
+        derivative.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: B
+  key_value: e^{2x}(2x^2+2x+8)
+- item: bc-3-mcq-a-q20
+  response_format: choice-4
+  item_hash: 6d87eecf9f83903472d09d1a47cc9b25a3e142e8d4540e4b1fd1ad21fcd5266d
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '3'
+    methods:
+    - lhopital-derivative-ratio
+    - quadratic-witness-secants
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: L’hôpital ratio setup has no identified duplicate among compared prompts;
+        shared numbers or general calculus topics alone do not duplicate it.
+    clues:
+      result: clear
+      detail: 3 occurs as unrelated parameters; q01 uses a derivative table but asks
+        for a product derivative.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: C
+  key_value: '3'
+- item: bc-3-mcq-a-q21
+  response_format: choice-4
+  item_hash: 180fb5ffca06dd293e0397cdaeb659c3d7dd1b5317688d502087487cee577432
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-mcq-a-q17 counts derivative-graph turning points; this selects
+        a function graph.
+    clues:
+      result: clear
+      detail: q17 gives a derivative graph but asks inflection count; no option identity
+        transfers.
+    figure:
+      result: clear
+      detail: Descriptions state each graph’s extrema and intercept; matching both
+        conditions is still required.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: D
+  key_value: Graph D
+- item: bc-3-mcq-a-q22
+  response_format: choice-4
+  item_hash: d89d7dbc03562a06b3a48b8f27dde2d595c0010fba5a565125774af0ce4ae626
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: Alternating-series term limit setup has no identified duplicate among
+        compared prompts; shared numbers or general calculus topics alone do not duplicate
+        it.
+    clues:
+      result: clear
+      detail: FRQ-b04 concerns differentiated power series; it does not state this
+        logarithmic series term limit.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: B
+  key_value: The magnitudes of the terms approach a nonzero limit.
+- item: bc-3-mcq-a-q23
+  response_format: choice-4
+  item_hash: 0d0cff19480a8939fef0d00d2ef3b1f0a61b88c0bb7b41ff50b502ff041c8244
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '5'
+    methods:
+    - split-at-sign-change
+    - geometric-areas
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Absolute-value integral setup has no identified duplicate among compared
+        prompts; shared numbers or general calculus topics alone do not duplicate
+        it.
+    clues:
+      result: clear
+      detail: The decimal key 5.0 matches the tokens of point (5, 0) on the midpoint
+        graph and adjacent digits in (0.5, 0.25) on the parametric path shared by
+        four parts. Neither graph suggests how to split the absolute value integral
+        at 1.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: C
+  key_value: '5.0'
+- item: bc-3-mcq-a-q24
+  response_format: choice-4
+  item_hash: ca8c8b3dcacb9e412102cd122cf74ccd20a5595a927420f89639e18bfc8f21fa
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '9'
+    methods:
+    - parametric-slope-condition
+    - parametric-secant-limit
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-mcq-a-q06 asks horizontal velocity in a different parametrization
+        and requests time, not x-coordinate.
+    clues:
+      result: clear
+      detail: 9 appears as FRQ-b02 ladder distance and q08 coefficient; q06 asks a
+        different horizontal-velocity time.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: D
+  key_value: '9'
+- item: bc-3-mcq-a-q25
+  response_format: choice-4
+  item_hash: 97edc1aecf012724052675436a5a1f108cbc12351758fb6c24309347fb209317
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '17'
+    methods:
+    - integration-by-parts
+    - integrate-endpoint-equivalent-cubic
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Integration by parts table setup has no identified duplicate among compared
+        prompts; shared numbers or general calculus topics alone do not duplicate
+        it.
+    clues:
+      result: clear
+      detail: 17 is not identified as another prompt value; q01 and q07 tables support
+        different derivative rules.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: A
+  key_value: '17'
+- item: bc-3-mcq-a-q26
+  response_format: choice-4
+  item_hash: 74f80b92473e0f26e39eac843a6d6ba65308ccdf7da6c8aab5df6443a17e776c
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: Limit comparison setup has no identified duplicate among compared prompts;
+        shared numbers or general calculus topics alone do not duplicate it.
+    clues:
+      result: clear
+      detail: 3 and 2 recur as unrelated numbers; FRQ-b04 series work does not provide
+        this limit comparison result.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: D
+  key_value: The series converges because the ratio for \(p=2\) tends to \(3\).
+- item: bc-3-mcq-a-q27
+  response_format: choice-4
+  item_hash: ef4b333eafcb0690c31b308338420b64eb00a6c93ee7626ea46bd4328e5606d1
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: structural
+    reference: A
+    methods:
+    - divide-and-integrate
+    - differentiate-printed-options
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Rational antiderivative setup has no identified duplicate among compared
+        prompts; shared numbers or general calculus topics alone do not duplicate
+        it.
+    clues:
+      result: clear
+      detail: 2 and 7 occur widely in unrelated data; no prompt supplies this antiderivative.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: A
+  key_value: x^2+x+7\ln|x-2|
+- item: bc-3-mcq-a-q28
+  response_format: choice-4
+  item_hash: 416958a98748d434631b4af9f8a97286d25b271421793352f80d4d026cf149c1
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '-12'
+    methods:
+    - multiply-series
+    - differentiate-using-product-rules
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-frq-b-q04 differentiates a centered series; q28 extracts a third
+        derivative after multiplying series.
+    clues:
+      result: clear
+      detail: 12 occurs in q04 seed mass, q06 denominator and MCQ-b03 table as -12;
+        none identifies this series derivative.
+    figure:
+      result: n/a
+      detail: No figure attached to this item; its prompt and any table were screened.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: A
+  key_value: '-12'
+- item: bc-3-mcq-a-q29
+  response_format: choice-4
+  item_hash: 3b95584c9efa295afd9d752e9a58c5143cfb9837adf67511820382e6108f9edb
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-mcq-b-q13 uses polar curves for common area, not radial motion.
+    clues:
+      result: clear
+      detail: Polar area MCQ-b13 uses different curves and asks area, not signs of
+        distance and radial coordinate.
+    figure:
+      result: clear
+      detail: Description states negative r at the point and the polar equation; change
+        in |r| and r still requires reasoning.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: C
+  key_value: The distance is increasing, and \(r\) is decreasing.
+- item: bc-3-mcq-b-q01
+  response_format: choice-4
+  item_hash: f164b2758352a515bbba020ec5784973866d60cb63cefb055b6ead253c3d3c6f
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '0.7142857142857'
+    methods:
+    - standard-sine-limit
+    - two-sided-richardson-table
+    agreement: '3.3e-11'
+    rounded: '0.714'
+    truncated: '0.714'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-a-q08 uses a sine limit but asks a two-sided piecewise limit.
+    clues:
+      result: clear
+      detail: Limit 5/7 is not supplied by the other form’s standard sine limits;
+        5 and 7 matches are unrelated.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: C
+  key_value: '0.714'
+- item: bc-3-mcq-b-q02
+  response_format: choice-4
+  item_hash: eb3d491402ced834dfbf9b967c769a133be4cffe03b19a58d878378db004766f
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '14.78019661473'
+    methods:
+    - net-rate-gauss-kronrod
+    - separate-antiderivative-changes
+    agreement: '0'
+    rounded: '14.780'
+    truncated: '14.780'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-1-frq-a-q01 also integrates inflow minus outflow, but uses different
+        rates and asks a multi-part accumulation problem.
+    clues:
+      result: clear
+      detail: No identified disclosure of the net heat integral; repeated 2, 3 and
+        18 are unrelated parameters.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: B
+  key_value: '14.780'
+- item: bc-3-mcq-b-q03
+  response_format: choice-4
+  item_hash: 072d2016e00c7fa50d39c8498c36fb935e82890fbbf78695c6014d3cd3714e57
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: exact
+    reference: '96'
+    methods:
+    - lagrange-remainder
+    - integrated-slope-envelopes
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-2-b-q09 addresses alternating-series error, not a Taylor bound from
+        second-derivative data.
+    clues:
+      result: clear
+      detail: The 96 bound is not supplied by the matching small constants in the
+        numeric candidate rows.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: A
+  key_value: '96'
+- item: bc-3-mcq-b-q04
+  response_format: choice-4
+  item_hash: 5d7329c044d745b2dec5510269d10921951905dec2cc7d6028cb92a51e323e2b
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '0.5763325744149'
+    methods:
+    - direct-gauss-kronrod
+    - tangent-substitution-romberg
+    agreement: '0'
+    rounded: '0.576'
+    truncated: '0.576'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Other definite integrals use different integrands and objectives.
+    clues:
+      result: clear
+      detail: No identified disclosure of the numerical logarithmic integral; 0, 1,
+        2 matches are generic.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: D
+  key_value: '0.576'
+- item: bc-3-mcq-b-q05
+  response_format: choice-4
+  item_hash: 93314d399d025f173b38db85824fa821a84489f4e605543164ecac4496ecc7b0
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '3.718281828459'
+    methods:
+    - component-antiderivative
+    - velocity-quadrature
+    agreement: '0'
+    rounded: '3.718'
+    truncated: '3.718'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-1-a-q15 reconstructs both coordinates from different velocities and
+        initial conditions.
+    clues:
+      result: clear
+      detail: The initial coordinate (2,1) is data; no identified disclosure of 1+e
+        for the requested coordinate.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: C
+  key_value: '3.718'
+- item: bc-3-mcq-b-q06
+  response_format: choice-4
+  item_hash: 2eea6dc3e03c6e6a53b9635673e99b4b5c72e5c3d54dcaf3ef910ec75cea5386
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: none
+    reference: null
+    methods: []
+    agreement: null
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: n/a
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-a-q21 tests similar sign-to-extrema reasoning; its derivative and
+        requested graph differ.
+    clues:
+      result: clear
+      detail: bc-3-a-q21 uses a positive-negative-positive derivative sign pattern,
+        but different zeros and a graph-selection task; it does not identify this
+        option.
+    figure:
+      result: clear
+      detail: Long description gives zeros and signs of f, as the graph does; it does
+        not state F extrema or the key.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: D
+  key_value: \(F\) decreases between the zeros, with a maximum at the first and a
+    minimum at the second.
+- item: bc-3-mcq-b-q07
+  response_format: choice-4
+  item_hash: 90dd567f84d6e2a482f7581a2b3b9378e14dfd0276299577505cbdc55d727257
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '0.8284271247462'
+    methods:
+    - split-antiderivative
+    - absolute-difference-quadrature
+    agreement: '2.2e-16'
+    rounded: '0.828'
+    truncated: '0.828'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-2-frq-b-q01 asks area between a line and parabola, not these intersecting
+        trigonometric curves.
+    clues:
+      result: clear
+      detail: No identified disclosure of the sine/cosine area 0.828; 0 and 2 numeric
+        matches are unrelated.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: A
+  key_value: '0.828'
+- item: bc-3-mcq-b-q08
+  response_format: choice-4
+  item_hash: 958aaec8893bc3f95976b26ffecbc99bd32ac0eaff784b297f7969742f8f72ab
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '1.894688000000'
+    methods:
+    - power-rule-then-magnitude
+    - richardson-central-difference-then-magnitude
+    agreement: '4.5e-13'
+    rounded: '1.895'
+    truncated: '1.894'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-3-frq-a-q01 is straight-line motion with a different velocity and
+        multi-part tasks.
+    clues:
+      result: clear
+      detail: No identified disclosure of speed 1.895; a negative velocity distractor
+        requires taking absolute value.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: B
+  key_value: '1.895'
+- item: bc-3-mcq-b-q09
+  response_format: choice-4
+  item_hash: 9337ea8c27e01c72a9bd0096c4dbd6f8d24a8605b25794860c210530c4be16c6
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '27.57276138259'
+    methods:
+    - bisect-revenue-derivative
+    - decimal-ternary-search-on-revenue
+    agreement: '1.3e-16'
+    rounded: '27.573'
+    truncated: '27.572'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Other optimization items use different functions and quantities; no
+        same revenue setup identified.
+    clues:
+      result: clear
+      detail: No identified disclosure of the maximizing price; the exponential demand
+        coefficients are distinct.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: C
+  key_value: '27.573'
+- item: bc-3-mcq-b-q10
+  response_format: choice-4
+  item_hash: f7977874d97fdb16cd676f50b71f4baf4589aad0b03137aff58bd160f6b62f56
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '-0.4207081182026'
+    methods:
+    - implicit-differentiation-at-newton-root
+    - richardson-difference-of-bisected-points
+    agreement: '5.9e-15'
+    rounded: '-0.421'
+    truncated: '-0.420'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-1-frq-b-q02 uses implicit differentiation on a different algebraic
+        curve and point.
+    clues:
+      result: clear
+      detail: No identified disclosure of the tangent slope; 2, 3 and 10 matches are
+        unrelated constants.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: A
+  key_value: '-0.421'
+- item: bc-3-mcq-b-q11
+  response_format: choice-4
+  item_hash: 4273055691a4c208cb11009518d861ce40326fca3693d6f505836007e4f53c04
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '1.45920000000'
+    methods:
+    - recursive-euler-table
+    - expanded-recurrence
+    agreement: '0'
+    rounded: '1.459'
+    truncated: '1.459'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: Other differential-equation items ask for separable solutions or qualitative
+        behavior, not these Euler steps.
+    clues:
+      result: clear
+      detail: No identified disclosure of the Euler approximation; 0 and 1 matches
+        are initial conditions elsewhere.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: B
+  key_value: '1.459'
+- item: bc-3-mcq-b-q12
+  response_format: choice-4
+  item_hash: fa3776ebcdfb9fd74c929048b1aad9b081bddb052453aed0f95dde016dc256b7
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: numeric
+    reference: '0.442695040889'
+    methods:
+    - invert-the-derivative-equation
+    - bisect-the-bracketed-root
+    agreement: '0'
+    rounded: '0.443'
+    truncated: '0.442'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-1-a-q20 applies the MVT to tabular data, without solving this logarithmic
+        equation.
+    clues:
+      result: clear
+      detail: No identified disclosure of c=0.443; 0 and 1 matches are generic endpoints.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: D
+  key_value: '0.443'
+- item: bc-3-mcq-b-q13
+  response_format: choice-4
+  item_hash: 0bd666c7f93afb0cf2612d2b6496c0cafef57ac724a32aa92bf21a2db3467a0a
+  author:
+    model: gpt-6-luna
+    family: openai
+  solves: []
+  machine:
+    kind: structural
+    reference: A
+    methods:
+    - minimum-radius-polar-area
+    - symmetry-split-quadrature
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: bc-2-b-q12 also asks common polar area, but uses a cardioid and circle
+        and requests a numerical area.
+    clues:
+      result: clear
+      detail: Reverse numerical matches are 0, 1 and 2 from the integral expression,
+        shared widely without the polar setup; no identified answer clue.
+    figure:
+      result: n/a
+      detail: No figure in this item.
+    scope:
+      result: n/a
+      detail: No written scope designation.
+    time:
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
+  key: A
+  key_value: \frac{1}{2}\int_{0}^{2\pi}(2-|\sin\theta|)^2\,d\theta
 findings: []

@@ -1,0 +1,71 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q02
+slot:
+  number: 2
+  module: mcq-a
+  unit: 5
+  strand: u5-evt-critical
+  skill_group: 3.B-3.D
+  representation: verbal
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: justify
+    given: words
+    concept: evt-guarantee-conditions
+stem:
+- type: paragraph
+  text: >-
+    A function \(f\) is defined on the closed interval \([1,5]\). Which additional condition
+    guarantees that \(f\) attains both an absolute maximum and an absolute minimum on this interval?
+options:
+  A: The function \(f\) is continuous on \([1,5)\).
+  B: The function \(f\) is bounded on \([1,5]\).
+  C: The function \(f\) is differentiable on \((1,5)\) and has equal endpoint values.
+  D: The function \(f\) is continuous on \([1,5]\).
+key: D
+solution:
+- type: paragraph
+  text: >-
+    The Extreme Value Theorem guarantees both extrema when \(f\) is continuous on the entire
+    closed interval. Continuity on \([1,5)\) leaves the right endpoint unchecked. For example,
+    \(f(x)=x\) for \(1\le x<5\) with \(f(5)=1\) is continuous on \([1,5)\), is bounded, and is
+    differentiable on \((1,5)\) with equal endpoint values. Its values approach \(5\) but never
+    equal \(5\), so it has no absolute maximum.
+methods:
+- name: extreme-value-theorem
+  summary: Identify continuity on the entire closed interval as the sufficient condition.
+- name: eliminate-with-counterexample
+  summary: Use a function with equal endpoint values and an unattained upper bound to eliminate the other conditions.
+distractors:
+- option: A
+  error: allow-endpoint-discontinuity
+  note: Assumes continuity up to the right endpoint is enough even when the function is discontinuous there.
+- option: B
+  error: confuse-boundedness-with-attainment
+  note: Assumes a bounded function must attain its bounds.
+- option: C
+  error: substitute-interior-differentiability-and-endpoint-equality
+  note: Treats differentiability in the interior and equal endpoint values as continuity on the closed interval.
+skeleton: Identify the hypothesis that guarantees attainment of both extrema and rule out weaker interval conditions.
+params:
+  lower: 1
+  upper: 5
+bindings:
+- {in: stem, at: '0', text: 'A function \(f\) is defined on the closed interval \([<<lower>>,<<upper>>]\).'}
+- in: stem
+  at: '0'
+  text: Which additional condition guarantees that \(f\) attains both an absolute maximum and an absolute minimum on this interval?
+task: Which additional condition guarantees that \(f\) attains both an absolute maximum and an absolute minimum on this interval?

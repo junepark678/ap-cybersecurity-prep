@@ -1,0 +1,56 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q23
+slot:
+  number: 23
+  module: mcq-a
+  unit: 6
+  strand: u6-integral-properties
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: formula, concept: integral-of-piecewise-and-absolute-value}
+stem:
+  - type: paragraph
+    text: 'What is the value of \(\int_{-2}^{2} |x-1|\,dx\)?'
+options:
+  A: \(0.5\)
+  B: \(4.0\)
+  C: \(5.0\)
+  D: \(6.0\)
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      The expression inside the absolute value changes sign at \(x=1\). The integral is
+      \(\int_{-2}^{1}(1-x)\,dx+\int_{1}^{2}(x-1)\,dx=\frac92+\frac12=5\).
+methods:
+  - name: split-at-sign-change
+    summary: Integrate the two linear expressions on their respective intervals.
+  - name: geometric-areas
+    summary: Add the areas of the two triangles formed by the V-shaped graph and the horizontal axis.
+distractors:
+  - option: A
+    error: omit-left-triangle
+    note: Integrates only to the right of the zero at x=1 and leaves out the left triangle.
+  - option: B
+    error: take-absolute-value-after-integrating
+    note: Lets signed areas cancel in the integral of x−1, then takes the absolute value of the result.
+  - option: D
+    error: reuse-left-triangle-height
+    note: Uses the left endpoint height of 3 for both triangles, with the correct bases of 3 and 1.
+skeleton: Split the absolute-value integral at its interior zero and add the areas of the two linear pieces.
+params: {lower: -2, breakpoint: 1, upper: 2}
+bindings:
+  - {in: stem, at: '0', text: 'What is the value of \(\int_{<<lower>>}^{<<upper>>} |x-<<breakpoint>>|\,dx\)?'}
+task: 'What is the value of \(\int_{-2}^{2} |x-1|\,dx\)?'

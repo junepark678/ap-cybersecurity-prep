@@ -1,0 +1,12 @@
+schema_version: 1
+id: bc-4-mcq-a-q18
+kind: option-graphs
+title: Four candidate graphs for a derivative sign table
+window: {x: ["-2", "3"], y: ["-16", "16"]}
+grid: {step: 1}
+scale: 24
+graphs:
+  A: x^3/3-x^2/2-2*x
+  B: -x^3/3+x^2/2+2*x
+  C: x^4/4-3*x^2/2-2*x
+  D: x^2/2+x

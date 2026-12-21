@@ -1,0 +1,65 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q26
+slot:
+  number: 26
+  module: mcq-a
+  unit: 10
+  strand: u10-comparison
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: D
+  fingerprint: {task_shape: determine-convergence, given: series-term, concept: limit-comparison-rational-terms}
+stem:
+  - type: paragraph
+    text: >-
+      Let \(a_n=\frac{(n+2)^3-n^3}{2n^4+5}\).
+      Which statement correctly uses limit comparison to classify \(\sum_{n=1}^{\infty}a_n\)?
+      The comparison series is \(\sum_{n=1}^{\infty}\frac{1}{n^p}\), and the ratio is \(a_n/(1/n^p)\).
+options:
+  A: 'The series diverges because the ratio for \(p=1\) tends to \(\frac{1}{2}\).'
+  B: 'The series diverges because the ratio for \(p=1\) tends to \(0\).'
+  C: 'The series converges because the ratio for \(p=3\) tends to \(6\).'
+  D: 'The series converges because the ratio for \(p=2\) tends to \(3\).'
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      The terms are positive, and the numerator expands to \(6n^2+12n+8\).
+      For \(p=2\), divide the numerator and denominator of \(n^2a_n\) by \(n^4\)
+      to get a limit of \(6/2=3\). This positive finite limit and the convergence of
+      \(\sum_{n=1}^{\infty}1/n^2\) establish convergence.
+      For \(p=1\) the ratio tends to zero, which gives no conclusion against the divergent
+      harmonic series. For \(p=3\) the ratio grows without bound.
+methods:
+  - name: expand-and-compare
+    summary: Expand the numerator and divide the ratio by the largest power in its denominator.
+  - name: factor-the-difference
+    summary: Factor the difference of cubes and read the leading power and coefficient of the resulting rational term.
+distractors:
+  - option: A
+    error: discard-subtracted-cube
+    note: Keeps only the first cube, giving terms asymptotic to one half of a harmonic term.
+  - option: B
+    error: infer-divergence-from-zero-ratio
+    note: Correctly obtains a zero ratio against the harmonic series but transfers divergence at a zero limit.
+  - option: C
+    error: omit-quadratic-binomial-term
+    note: Omits the quadratic term after the cubes cancel. The remaining numerator is linear, so the ratio against the cubic p-series would tend to six.
+skeleton: Cancel leading powers in a difference of shifted powers, then classify the series with the finite nonzero comparison ratio.
+params: {shift: 2, cube: 3, denominator_lead: 2, denominator_power: 4, denominator_constant: 5, start: 1, reference_numerator: 1}
+bindings:
+  - {in: stem, at: '0', text: 'Let \(a_n=\frac{(n+<<shift>>)^<<cube>>-n^<<cube>>}{<<denominator_lead>>n^<<denominator_power>>+<<denominator_constant>>}\).'}
+  - {in: stem, at: '0', text: 'Which statement correctly uses limit comparison to classify \(\sum_{n=<<start>>}^{\infty}a_n\)?'}
+  - {in: stem, at: '0', text: 'The comparison series is \(\sum_{n=<<start>>}^{\infty}\frac{<<reference_numerator>>}{n^p}\), and the ratio is \(a_n/(<<reference_numerator>>/n^p)\).'}
+task: 'Which statement correctly uses limit comparison to classify \(\sum_{n=1}^{\infty}a_n\)?'

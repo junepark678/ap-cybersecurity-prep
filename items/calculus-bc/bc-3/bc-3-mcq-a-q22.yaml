@@ -1,0 +1,60 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q22
+slot:
+  number: 22
+  module: mcq-a
+  unit: 10
+  strand: u10-alternating
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: B
+  fingerprint: {task_shape: justify, given: series-term, concept: alternating-test-failure-reason}
+stem:
+  - type: paragraph
+    text: >-
+      Consider the series \(\sum_{n=2}^{\infty}(-1)^{n+1}\frac{\ln(n)+1}{\ln(n)}\).
+      Which statement explains why the alternating series test does not establish convergence?
+options:
+  A: The magnitudes of the terms eventually increase.
+  B: The magnitudes of the terms approach a nonzero limit.
+  C: The terms eventually all have the same sign.
+  D: The denominator of the first term is zero.
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      For \(n\ge 2\), the magnitude of each term is \(1+1/\ln(n)\). The signs alternate,
+      and the magnitudes decrease as \(\ln(n)\) increases. However, the magnitudes approach
+      \(1\), so the zero-limit condition of the alternating series test fails.
+methods:
+  - name: inspect-alternating-series-conditions
+    summary: Rewrite the magnitude as a constant plus a reciprocal and check monotonicity and the limiting magnitude.
+  - name: bound-signed-terms-from-zero
+    summary: Compare numerator and denominator to bound the magnitude below by one, then use the corresponding bound on each parity.
+distractors:
+  - option: A
+    error: transfer-logarithm-growth-to-reciprocal
+    note: Treats the reciprocal of the increasing positive logarithm as increasing too.
+  - option: C
+    error: drop-alternating-factor
+    note: Tracks the sign of the positive logarithmic quotient and overlooks the alternating factor.
+  - option: D
+    error: use-index-before-series-start
+    note: Evaluates the denominator at n=1, where it vanishes, although the series starts at n=2.
+skeleton: Use logarithm growth to check the magnitude condition that fails for an alternating series.
+params: {start: 2, sign_shift: 1, numerator_shift: 1}
+bindings:
+  - {in: stem, at: '0', text: 'Consider the series \(\sum_{n=<<start>>}^{\infty}(-1)^{n+<<sign_shift>>}\frac{\ln(n)+<<numerator_shift>>}{\ln(n)}\).'}
+  - {in: stem, at: '0', text: 'Which statement explains why the alternating series test does not establish convergence?'}
+task: 'Which statement explains why the alternating series test does not establish convergence?'

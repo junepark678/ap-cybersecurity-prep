@@ -1,0 +1,59 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q11
+slot:
+  number: 11
+  module: mcq-a
+  unit: 7
+  strand: u7-separable
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: equation
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: de
+    concept: separable-general-solution-implicit-form
+stem:
+- type: paragraph
+  text: Which equation is an implicit general solution of \(\frac{dy}{dx}=\frac{1+\cos(x)}{1+y^{2}}\)?
+options:
+  A: \(y+\frac{y^{3}}{3}=x-\sin(x)+C\)
+  B: \(y+\frac{y^{3}}{3}=x+\cos(x)+C\)
+  C: \(y+\frac{y^{3}}{3}=x+\sin(x)+C\)
+  D: \(y+\frac{y^{2}}{2}=x+\sin(x)+C\)
+key: C
+solution:
+- type: paragraph
+  text: Separate the variables to get \((1+y^{2})\,dy=(1+\cos(x))\,dx\). Integrating gives \(y+\frac{y^{3}}{3}=x+\sin(x)+C\).
+methods:
+- name: separate-and-integrate
+  summary: Integrate the polynomial in y and the trigonometric sum in x after separating.
+- name: implicit-differentiation
+  summary: Differentiate the resulting equation to recover the original differential equation.
+distractors:
+- option: A
+  error: negate-cosine-antiderivative
+  note: Integrate cosine as negative sine.
+- option: B
+  error: leave-cosine-unintegrated
+  note: Integrate the constant but carry cosine over unchanged.
+- option: D
+  error: keep-original-power
+  note: Divide the power of y by its exponent without increasing the exponent.
+skeleton: Separate a differential equation and integrate each factor to obtain an implicit general solution.
+params: {x_constant: 1, y_constant: 1, y_power: 2}
+bindings:
+- {in: stem, at: '0', text: 'Which equation is an implicit general solution of \(\frac{dy}{dx}=\frac{<<x_constant>>+\cos(x)}{<<y_constant>>+y^{<<y_power>>}}\)?'}
+task: Which equation is an implicit general solution of \(\frac{dy}{dx}=\frac{1+\cos(x)}{1+y^{2}}\)?
