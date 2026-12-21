@@ -799,7 +799,8 @@ def test_the_plan_source_carries_each_figure_as_a_figure_block(
     entries = {entry["id"]: entry for module in plan["modules"] for entry in module["items"]}
     with_figures = sorted(name for name, item in items.items() if "figure" in item)
     assert with_figures == [
-        "bc-1-mcq-a-q05", "bc-1-mcq-a-q07", "bc-1-mcq-a-q27", "bc-1-mcq-b-q09", "bc-1-mcq-b-q11",
+        "bc-1-frq-b-q01", "bc-1-mcq-a-q05", "bc-1-mcq-a-q07", "bc-1-mcq-a-q12", "bc-1-mcq-a-q25",
+        "bc-1-mcq-a-q27", "bc-1-mcq-b-q09", "bc-1-mcq-b-q11",
     ]
     inventory = {}
     for name, item in items.items():
