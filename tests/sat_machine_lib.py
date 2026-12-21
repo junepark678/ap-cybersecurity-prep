@@ -182,11 +182,32 @@ def accepts(entry: str, key: Fraction, approximations: Approximations) -> bool:
     return any(value in values for values in approximations.values())
 
 
+@functools.cache
+def _spelling_positions_by_value() -> dict[Fraction, tuple[int, ...]]:
+    """The spelling positions for each valid exact value, in grammar enumeration order."""
+    positions: dict[Fraction, list[int]] = {}
+    for position, entry in enumerate(spellings()):
+        value = parse(entry)
+        if value is not None:
+            positions.setdefault(value, []).append(position)
+    return {value: tuple(found) for value, found in positions.items()}
+
+
 def accepted_spellings(
     key: Fraction, derive: Callable[[Fraction], Approximations] = values_by_digit_cut
 ) -> list[str]:
     approximations = derive(key)
-    return [entry for entry in spellings() if accepts(entry, key, approximations)]
+    by_value = _spelling_positions_by_value()
+    candidate_positions = set(by_value.get(key, ()))
+    for values in approximations.values():
+        for value in values:
+            candidate_positions.update(by_value.get(value, ()))
+    entries = spellings()
+    return [
+        entries[position]
+        for position in sorted(candidate_positions)
+        if accepts(entries[position], key, approximations)
+    ]
 
 
 def forms_of(key: Fraction) -> list[str]:

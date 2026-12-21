@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q17
+slot:
+  number: 17
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The linear equation with two constants and the four values are composed for this form from general knowledge of linear equations with infinitely many solutions; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: difference-of-constants-for-infinitely-many-solutions
+  concept: identical-sides-of-an-equation
+  evidence_kind: symbolic
+  direction: find-difference
+stem:
+- type: paragraph
+  text: In the equation \(a(3x - 4) + 5 = 12x + b\), \(a\) and \(b\) are constants. If the equation has infinitely many solutions, what is the value of \(b - a\)?
+options:
+  A: \(-15\)
+  B: \(-11\)
+  C: \(-7\)
+  D: \(15\)
+key: A
+rationale:
+- type: paragraph
+  text: Choice A is correct. The left side is \(3ax - 4a + 5\). The equation has infinitely many solutions when both sides are the same expression, so the coefficients of \(x\) are equal, \(3a = 12\) and \(a = 4\), and the constant terms are equal, \(-4a + 5 = b\), so \(b = -11\). Then \(b - a = -11 - 4 = -15\).
+- type: paragraph
+  text: Choice B is incorrect because \(-11\) is the value of \(b\), not of \(b - a\). Choice C is incorrect because \(-7 = -11 + 4\) is \(b + a\). Choice D is incorrect because 15 is \(a - b\), the opposite of \(b - a\).
+distractors:
+- option: B
+  error: reports-b
+  note: Finds a = 4 and b = -4(4) + 5 = -11 correctly but reports b alone.
+- option: C
+  error: adds-instead-of-subtracting
+  note: Finds a = 4 and b = -11 correctly but computes b + a = -11 + 4 = -7.
+- option: D
+  error: subtracts-in-the-wrong-order
+  note: Finds a = 4 and b = -11 correctly but computes a - b = 4 - (-11) = 15, the opposite of b - a.
+skeleton: Match the coefficients of the variable and the constant terms on the two sides of a linear equation with infinitely many solutions, then combine the two constants as asked.
+params:
+  p: 3
+  q: 4
+  r: 5
+  s: 12
+task: what is the value of \(b - a\)?
+bindings:
+- in: stem
+  text: \(a(<<p>>x - <<q>>) + <<r>> = <<s>>x + b\)

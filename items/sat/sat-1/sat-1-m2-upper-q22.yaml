@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q22
+slot:
+  number: 22
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The exponential function and its two given values are composed for this form from general knowledge of exponential functions; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: value-of-an-exponential-from-two-values
+  concept: ratio-of-outputs-gives-the-base
+  evidence_kind: symbolic
+  direction: find-output
+stem:
+- type: paragraph
+  text: The function \(f\) is defined by \(f(x) = a \cdot b^x\), where \(a\) and \(b\) are positive constants. If \(f(1) = 18\) and \(f(3) = 2\), what is the value of \(f(-1)\)?
+options:
+  A: \(2\)
+  B: \(18\)
+  C: \(54\)
+  D: \(162\)
+key: D
+rationale:
+- type: paragraph
+  text: Choice D is correct. Dividing \(f(3) = ab^3\) by \(f(1) = ab\) gives \(b^2 = \frac{2}{18} = \frac{1}{9}\), and since \(b\) is positive, \(b = \frac{1}{3}\). Then \(a \cdot \frac{1}{3} = 18\), so \(a = 54\), and \(f(-1) = 54 \cdot \left(\frac{1}{3}\right)^{-1} = 54 \cdot 3 = 162\).
+- type: paragraph
+  text: Choice A is incorrect because it inverts the ratio, \(b^2 = 9\), which gives \(b = 3\) and \(a = 6\), so \(f(-1) = \frac{6}{3} = 2\). Choice B is incorrect because it treats \(f\) as if \(f(-1) = f(1)\), which is true only for a function symmetric about the \(y\)-axis. Choice C is incorrect because 54 is \(a = f(0)\), not \(f(-1)\).
+distractors:
+- option: A
+  error: ratio-inverted
+  note: Writes b^2 as 18/2 = 9 instead of 2/18 = 1/9, so b = 3, a = 6 and f(-1) = 6 / 3 = 2.
+- option: B
+  error: treats-the-function-as-even
+  note: Reports f(1) = 18 for f(-1), as though the graph were symmetric about the y-axis.
+- option: C
+  error: reports-the-initial-value
+  note: Finds a = 54 correctly but reports it, the value of f(0), as the value of f(-1).
+skeleton: Divide two values of an exponential function to find its base, use one value to find its initial value and evaluate the function at the requested input.
+params:
+  x1: 1
+  y1: 18
+  x2: 3
+  y2: 2
+  xq: -1
+task: what is the value of \(f(-1)\)?
+bindings:
+- in: stem
+  text: \(f(<<x1>>) = <<y1>>\)
+- in: stem
+  text: \(f(<<x2>>) = <<y2>>\)
+- in: stem
+  text: \(f(<<xq>>)\)

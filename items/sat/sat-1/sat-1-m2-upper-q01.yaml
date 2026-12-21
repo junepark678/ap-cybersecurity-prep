@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q01
+slot:
+  number: 1
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The parabola and the four values are composed for this form from general knowledge of the intercepts of a quadratic graph; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: distance-between-x-intercepts-from-graph
+  concept: x-intercepts-of-a-parabola
+  evidence_kind: coordinate-graph
+  direction: find-distance
+stem:
+- type: paragraph
+  text: In the \(xy\)-plane, the graph of \(y = g(x)\) is shown.
+- type: figure
+- type: paragraph
+  text: What is the distance, in units, between the two points where the graph crosses the \(x\)-axis?
+figure:
+  spec: figures/sat-1-m2-upper-q01.fig.yaml
+  svg: figures/sat-1-m2-upper-q01.svg
+  alt: Graph of the curve y = g(x) on the interval from x = −2 to 6, with no marked points.
+  long_description: Reading from left to right, the curve y = g(x) starts at (−2, 7), falls to a low point at (2, −9) and rises to (6, 7). The curve y = g(x) crosses the x-axis from above to below at x = −1 and crosses the x-axis from below to above at x = 5.
+options:
+  A: \(2\)
+  B: \(5\)
+  C: \(6\)
+  D: \(9\)
+key: C
+rationale:
+- type: paragraph
+  text: Choice C is correct. The graph crosses the \(x\)-axis at the points \((-1, 0)\) and \((5, 0)\). Both points lie on the \(x\)-axis, so the distance between them is \(5 - (-1) = 6\) units.
+- type: paragraph
+  text: Choice A is incorrect because 2 is the \(x\)-coordinate of the lowest point of the graph, \((2, -9)\). Choice B is incorrect because 5 is the \(x\)-coordinate of the right crossing, which is its distance from the origin and not from the other crossing. Choice D is incorrect because 9 is how far the lowest point lies below the \(x\)-axis, a vertical distance.
+distractors:
+- option: A
+  error: reads-the-vertex-x
+  note: Gives 2, the x-coordinate of the lowest point (2, -9), instead of the distance 5 - (-1) = 6 between the two crossings.
+- option: B
+  error: reads-one-crossing
+  note: Gives 5, the x-coordinate of the right crossing, as if the distance were measured from the origin instead of from the left crossing at x = -1.
+- option: D
+  error: reads-the-depth
+  note: Gives 9, how far the lowest point (2, -9) lies below the x-axis, instead of a horizontal distance.
+skeleton: Read the two points where the graph meets the horizontal axis and subtract their horizontal positions to find the distance between them.
+params:
+  h: 2
+  power: 2
+  k: 9
+task: What is the distance, in units, between the two points where the graph crosses the \(x\)-axis?
+bindings:
+- in: figure
+  at: curves.g.expr
+  text: (x-<<h>>)^<<power>>-<<k>>
+- in: figure
+  at: curves.g.label
+  text: y = g(x)
