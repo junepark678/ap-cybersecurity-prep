@@ -20,53 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: thermal-coating
+  concept: measurement-bias-word-choice
   evidence_kind: stated-purpose
   direction: reduce-transfer
 passage:
   kind: text
   paragraphs:
-  - A materials team tested a coating designed to reduce heat transfer through a storage tank. In the
-    first trial, a sensor placed just beneath the coating recorded smaller temperature changes than a
-    sensor on an uncoated tank. The team cautioned that the tanks had stood in slightly different sunlight,
-    so the result was suggestive rather than conclusive. A later controlled trial will determine whether
-    the coating can ______ heat flow under matched conditions.
+  - A coastal observatory compares the brightness of a distant moon at several points in its orbit.
+    Because thin clouds can dim the incoming light, technicians record the sky conditions alongside
+    each reading. They plan to exclude observations made through cloud cover before estimating the
+    moon's usual brightness; otherwise, the estimate may ______ the object's actual reflectivity.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: measure
-  B: amplify
-  C: trace
-  D: impede
+  A: catalog
+  B: equal
+  C: translate
+  D: understate
 key: D
 support:
   quotes:
-  - designed to reduce heat transfer through a storage tank
+  - thin clouds can dim the incoming light
 rationale:
 - type: paragraph
-  text: Choice D is correct. The coating is intended to reduce transfer, and the matched trial will test
-    whether it impedes heat flow.
+  text: Choice D is correct. Clouds dim the observed light, so including those readings could make
+    the moon seem less reflective than it is.
 - type: paragraph
-  text: Choice A is incorrect. The team measures temperature changes; the coating itself would affect
-    heat flow.
+  text: Choice A is incorrect. The log catalogs sky conditions, but the estimate is about brightness
+    rather than the record itself.
 - type: paragraph
-  text: Choice B is incorrect. Amplifying heat flow would oppose the coating's stated purpose of reducing
-    transfer.
+  text: Choice B is incorrect. A dimmed reading would not necessarily match the moon’s actual reflectivity.
 - type: paragraph
-  text: Choice C is incorrect. The trial may track temperature, but the coating is being evaluated for
-    its effect on heat flow.
+  text: Choice C is incorrect. The technicians are not converting the measurements into another
+    form; they are correcting for cloud interference.
 distractors:
 - option: A
-  error: method-confusion
-  note: The team measures temperature changes; the coating itself would affect heat flow.
+  error: adjacent-task
+  note: The log catalogs sky conditions, but the estimate is about brightness rather than the record
+    itself.
 - option: B
-  error: direction-reversal
-  note: Amplifying heat flow would oppose the coating's stated purpose of reducing transfer.
+  error: false-equivalence
+  note: A dimmed reading would not necessarily match the moon’s actual reflectivity.
 - option: C
-  error: evidence-confusion
-  note: The trial may track temperature, but the coating is being evaluated for its effect on heat flow.
+  error: process-confusion
+  note: The technicians are not converting the measurements into another form; they are correcting
+    for cloud interference.
