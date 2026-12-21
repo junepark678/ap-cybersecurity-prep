@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q25
+slot:
+  number: 25
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesis
+  concept: historical-change
+  evidence_kind: notes-2-3
+  direction: before-after
+passage:
+  kind: notes
+  lead: 'A local history display will introduce visitors to how a canal changed trade in a small inland
+    town. Which choice best uses the notes to meet that goal:'
+  notes:
+  - The canal opened in 1848.
+  - Before the canal, merchants hauled goods by wagon over a rough road.
+  - Within two years of opening, the canal carried grain and timber to a coastal port.
+  - A stone lock on the canal is still visible beside the town path.
+stem:
+- type: paragraph
+  text: Which choice best uses the notes to meet the goal?
+options:
+  A: After opening in 1848, the canal soon carried grain and timber to a coastal port, replacing the rough
+    wagon route.
+  B: The canal opened in 1848, and a stone lock remains beside the town path as a visible reminder of
+    its past.
+  C: Before the canal opened, merchants hauled goods by wagon along a rough road to reach the inland town.
+  D: The canal carried grain and timber to a coastal port, where merchants could then connect with other
+    routes.
+key: A
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice A is correct. The choice directly meets the stated goal using the relevant notes.
+- type: paragraph
+  text: Choice B is incorrect. This mentions opening and a surviving feature but omits the change in trade
+    the display must explain.
+- type: paragraph
+  text: Choice C is incorrect. This describes the earlier route but leaves out the canal's effect on trade.
+- type: paragraph
+  text: Choice D is incorrect. The notes state the destination and cargo but do not say merchants found
+    buyers there.
+distractors:
+- option: B
+  error: punctuation
+  note: This mentions opening and a surviving feature but omits the change in trade the display must explain.
+- option: C
+  error: grammar
+  note: This describes the earlier route but leaves out the canal's effect on trade.
+- option: D
+  error: meaning
+  note: The notes state the destination and cargo but do not say merchants found buyers there.
