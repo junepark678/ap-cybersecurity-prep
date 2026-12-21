@@ -22,31 +22,68 @@ slot:
   fingerprint: {task_shape: compute, given: table, concept: substitution-with-tabulated-integrals}
 stem:
 - type: paragraph
-  text: >-
-    The table gives values of an antiderivative \(F\) of \(f\): \(F(1)=-2\) and \(F(2)=3\).
-    What is the value of \(\int_0^1 2x f(x^2+1)\,dx\)?
+  text: The table gives selected values of an antiderivative \(F\) of the continuous function \(f\).
+- type: table
+  columns: ['\(u\)', '\(F(u)\)']
+  rows:
+  - ['\(2\)', '\(7\)']
+  - ['\(3\)', '\(5\)']
+  - ['\(5\)', '\(11\)']
+  - ['\(10\)', '\(3\)']
+  alt: 'Table of values. u = 2, F(u) = 7; u = 3, F(u) = 5; u = 5, F(u) = 11; u = 10, F(u) = 3.'
+- type: paragraph
+  text: 'What is the value of \(\int_{2}^{3} 6x f(x^{2}+1)\,dx\)?'
 options:
-  A: \(5\)
-  B: \(1\)
-  C: \(-5\)
-  D: \(10\)
+  A: \(-24\)
+  B: \(-8\)
+  C: \(-6\)
+  D: \(9\)
 key: A
 solution:
 - type: paragraph
   text: >-
-    Let \(u=x^2+1\), so \(du=2x\,dx\). The bounds \(x=0\) and \(x=1\) become
-    \(u=1\) and \(u=2\), respectively. Thus the integral is
-    \(\int_1^2 f(u)\,du=F(2)-F(1)=3-(-2)=5\).
+    With \(u=x^{2}+1\), we have \(du=2x\,dx\), so \(6x\,dx=3\,du\).
+    The new limits are \(5\) and \(10\). The integral is
+    \(3\int_{5}^{10} f(u)\,du=3(F(10)-F(5))=3(3-11)=-24\).
 methods:
-- {name: substitution-and-antiderivative-table, summary: 'Change variables using the factor \(2x\,dx\), then apply the Fundamental Theorem of Calculus to the table values.'}
-- {name: recognize-derivative-composition, summary: 'Identify \(2x\) as the derivative of \(x^2+1\), convert the interval, and subtract the listed antiderivative values.'}
+- name: substitution-and-antiderivative-table
+  summary: 'Change to \(u=x^{2}+1\), carrying the scale factor and transforming both bounds, and apply the Fundamental Theorem of Calculus.'
+- name: chain-rule-antiderivative
+  summary: 'Differentiate \(3F(x^{2}+1)\) to verify it is an antiderivative of the original integrand, then evaluate it at the original limits.'
 distractors:
-- {option: B, error: add-endpoint-values, note: 'Adds \(F(2)\) and \(F(1)\) instead of subtracting the lower endpoint value.'}
-- {option: C, error: reverse-bounds, note: 'Subtracts \(F(2)\) from \(F(1)\), reversing the transformed interval.'}
-- {option: D, error: omit-negative-table-value, note: 'Ignores the negative sign in \(F(1)=-2\) when subtracting the lower endpoint.'}
-skeleton: Use the derivative inside the integrand to transform the bounds and read the resulting definite integral from antiderivative values.
-params: {lower_x: 0, upper_x: 1, shift: 1, lowerf: -2, upperf: 3}
+- option: B
+  error: omit-substitution-scale
+  note: 'Uses the new limits but replaces \(6x\,dx\) with \(du\), giving \(F(10)-F(5)=-8\).'
+- option: C
+  error: keep-original-bounds
+  note: 'Keeps the scale factor but uses the original limits in the transformed integral, giving \(3(F(3)-F(2))=-6\).'
+- option: D
+  error: use-only-upper-endpoint
+  note: 'Evaluates the antiderivative at the upper endpoint only, giving \(3F(10)=9\).'
+skeleton: Rescale the integrand under substitution, transform both bounds, and use the tabulated antiderivative to find the signed change.
+params:
+  lower_x: 2
+  upper_x: 3
+  scale: 6
+  power: 2
+  shift: 1
+  lower_u: 5
+  upper_u: 10
+  f_at_lower_x: 7
+  f_at_upper_x: 5
+  f_at_lower_u: 11
+  f_at_upper_u: 3
 bindings:
-- {in: stem, at: '0', text: 'The table gives values of an antiderivative \(F\) of \(f\): \(F(<<lower_x>>+<<shift>>)=<<lowerf>>\) and \(F(<<upper_x>>+<<shift>>)=<<upperf>>\).'}
-- {in: stem, at: '0', text: 'What is the value of \(\int_<<lower_x>>^<<upper_x>> <<upper_x>>x f(x^2+<<shift>>)\,dx\)?'}
-task: 'What is the value of \(\int_0^1 2x f(x^2+1)\,dx\)?'
+- {in: stem, at: '0', text: 'The table gives selected values of an antiderivative \(F\) of the continuous function \(f\).'}
+- {in: stem, at: '1.columns.0', text: '\(u\)'}
+- {in: stem, at: '1.columns.1', text: '\(F(u)\)'}
+- {in: stem, at: '1.rows.0.0', text: '\(<<lower_x>>\)'}
+- {in: stem, at: '1.rows.0.1', text: '\(<<f_at_lower_x>>\)'}
+- {in: stem, at: '1.rows.1.0', text: '\(<<upper_x>>\)'}
+- {in: stem, at: '1.rows.1.1', text: '\(<<f_at_upper_x>>\)'}
+- {in: stem, at: '1.rows.2.0', text: '\(<<lower_u>>\)'}
+- {in: stem, at: '1.rows.2.1', text: '\(<<f_at_lower_u>>\)'}
+- {in: stem, at: '1.rows.3.0', text: '\(<<upper_u>>\)'}
+- {in: stem, at: '1.rows.3.1', text: '\(<<f_at_upper_u>>\)'}
+- {in: stem, at: '2', text: 'What is the value of \(\int_{<<lower_x>>}^{<<upper_x>>} <<scale>>x f(x^{<<power>>}+<<shift>>)\,dx\)?'}
+task: 'What is the value of \(\int_{2}^{3} 6x f(x^{2}+1)\,dx\)?'

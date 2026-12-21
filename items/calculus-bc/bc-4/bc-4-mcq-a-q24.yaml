@@ -23,31 +23,44 @@ slot:
 stem:
 - type: paragraph
   text: >-
-    A function \(f\) is twice differentiable near \(x=1\), with \(f''(x)<0\) throughout
-    that neighborhood. How does the linearization \(L(x)=f(a)+f'(a)(x-a)\) compare with
-    \(f(x)\) for nearby \(x\ne 1\)?
+    The derivative of a twice differentiable function \(f\) is positive and strictly decreasing
+    on an open interval \(I\) containing \(x=1\). Let \(L\) be the linearization of \(f\)
+    at \(x=1\).
+- type: paragraph
+  text: 'How does \(L(x)\) compare with \(f(x)\) for \(x\) in \(I\) with \(x\ne 1\)?'
 options:
-  A: \(L(x)<f(x)\), because a negative second derivative makes the tangent line lie below the graph.
-  B: \(L(x)=f(x)\), because the tangent line matches both the function value and derivative at \(1\).
-  C: \(L(x)>f(x)\), because the graph is concave down and lies below its tangent line.
-  D: The comparison cannot be determined without knowing whether \(x<a\) or \(x>a\).
+  A: '\(L(x)<f(x)\) throughout, because \(f\) is increasing on \(I\).'
+  B: '\(L(x)=f(x)\) throughout, because the two functions have the same slope at the point of tangency.'
+  C: '\(L(x)>f(x)\) throughout, because \(f\) has a strictly decreasing derivative on \(I\).'
+  D: '\(L(x)>f(x)\) to the right and \(L(x)<f(x)\) to the left, because the displacement changes sign.'
 key: C
 solution:
 - type: paragraph
   text: >-
-    Since \(f''<0\), \(f\) is concave down near \(1\). A concave-down graph lies below
-    each of its tangent lines on that neighborhood. The line \(L\) is tangent at \(x=1\),
-    so \(L(x)>f(x)\) for nearby \(x\ne 1\).
+    By the Mean Value Theorem, the slope from \((1,f(1))\) to \((x,f(x))\) is
+    \(f'(c)\) for some \(c\) between \(1\) and \(x\). If \(x>1\), then
+    \(f'(c)<f'(1)\), so \(f(x)-f(1)<f'(1)(x-1)\).
+    If \(x<1\), then \(f'(c)>f'(1)\) and multiplying by \(x-1<0\)
+    again gives \(f(x)-f(1)<f'(1)(x-1)\).
+    Thus \(f(x)<L(x)\) on both sides of the point of tangency in \(I\).
 methods:
-- {name: concavity-and-tangent-position, summary: 'Use the sign of the second derivative to determine concavity, then compare the graph with its tangent line.'}
-- {name: second-order-taylor-sign, summary: 'The local quadratic correction has sign determined by the second derivative times the positive square of the change in x, so it is negative and the function is below its linearization.'}
+- name: mean-value-theorem-on-each-side
+  summary: Compare the secant and tangent slopes and account for the sign of the displacement when comparing the heights.
+- name: integrate-slope-error
+  summary: 'In \(L(x)-f(x)=\int_{1}^{x}(f''(1)-f''(t))\,dt\), the integrand is positive to the right. To the left it is negative and the limits are reversed, so the integral is positive there too.'
 distractors:
-- {option: A, error: reverse-concavity-tangent-position, note: 'Reverses the tangent-line position for a concave-down graph.'}
-- {option: B, error: confuse-tangent-contact-with-local-equality, note: 'Uses the shared value and derivative at \(1\) to claim equality at nearby points, ignoring curvature.'}
-- {option: D, error: make-curvature-direction-dependent, note: 'Treats the side of \(a\) as decisive even though \((x-a)^2\) is positive on either side.'}
-skeleton: Use the sign of the second derivative to determine which side of the tangent line contains the nearby graph.
+- option: A
+  error: use-increase-instead-of-concavity
+  note: Uses the positive slope of the function to decide where it lies relative to the tangent, even though the changing slope determines that comparison.
+- option: B
+  error: confuse-tangent-contact-with-local-equality
+  note: Extends the agreement of slopes at the point of tangency to agreement of values throughout the interval.
+- option: D
+  error: track-displacement-without-slope-change
+  note: Reverses the sign of the displacement on the left without also reversing the sign of the tangent slope minus the secant slope.
+skeleton: Compare the tangent and secant slopes using a decreasing derivative and determine the sign of the height error on either side.
 params: {center: 1}
 bindings:
-- {in: stem, at: '0', text: 'A function \(f\) is twice differentiable near \(x=<<center>>\), with \(f\prime\prime(x)<0\) throughout that neighborhood.'}
-- {in: stem, at: '0', text: 'How does the linearization \(L(x)=f(<<center>>)+f\prime(<<center>>)(x-<<center>>)\) compare with \(f(x)\) for nearby \(x\ne <<center>>\)?'}
-task: 'How does the linearization \(L(x)=f(1)+f\prime(1)(x-1)\) compare with \(f(x)\) for nearby \(x\ne 1\)?'
+- {in: stem, at: '0', text: 'The derivative of a twice differentiable function \(f\) is positive and strictly decreasing on an open interval \(I\) containing \(x=<<center>>\). Let \(L\) be the linearization of \(f\) at \(x=<<center>>\).'}
+- {in: stem, at: '1', text: 'How does \(L(x)\) compare with \(f(x)\) for \(x\) in \(I\) with \(x\ne <<center>>\)?'}
+task: 'How does \(L(x)\) compare with \(f(x)\) for \(x\) in \(I\) with \(x\ne 1\)?'
