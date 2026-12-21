@@ -150,8 +150,15 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     )
     need(
         "alternating harmonic" in b_points[2]["examples"]["earning"]["response"]
-        and "right endpoint" in b_points[2]["examples"]["not_earning"]["verdict"],
-        "b3: endpoint examples",
+        and "right endpoint" in b_points[2]["examples"]["not_earning"]["verdict"]
+        and "consistently applying earlier work" in b_points[2]["earns"]
+        and "depends" not in b_points[2],
+        "b3: endpoint examples and independent follow-through",
+    )
+    need(
+        "follow-through" in b_points[1]["earns"]
+        and b_points[1].get("depends", {}).get("point") == "b1",
+        "b2: radius follow-through without chained dependency",
     )
 
     # Logarithmic-series identity gives -ln(2) independently of center/base.
@@ -176,7 +183,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     )
     need(
         "decreasing to zero" in part_c["solution"][1]["text"]
-        and part_c["solution"][2]["tex"].endswith(r"=-\ln 2"),
+        and "remainder integral" in part_c["solution"][2]["text"]
+        and part_c["solution"][3]["tex"].endswith(r"=-\ln 2"),
         "c: convergence and logarithmic evaluation",
     )
     c_points = part_c["rubric"]
@@ -193,8 +201,10 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     )
     need(
         "-\\ln 2" in c_points[2]["examples"]["earning"]["response"]
-        and "ln 2" in c_points[2]["examples"]["not_earning"]["response"],
-        "c3: sum examples",
+        and "ln 2" in c_points[2]["examples"]["not_earning"]["response"]
+        and "remainder integral" in c_points[2]["examples"]["earning"]["response"]
+        and "depends" not in c_points[2],
+        "c3: sum examples and endpoint derivation",
     )
 
     return {f"{ID}/a": record("none"), f"{ID}/b": record("none"), f"{ID}/c": record("none")}

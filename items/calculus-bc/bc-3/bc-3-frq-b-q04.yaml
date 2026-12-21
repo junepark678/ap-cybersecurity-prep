@@ -93,19 +93,18 @@ parts:
       - id: b2
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Uses the radius and center to obtain the open interval \(-2<x<6\) before endpoint testing.'
-        not_earned: 'Uses a wrong center or radius, or includes endpoints based on the Ratio Test alone.'
+        earns: 'Uses the stated center and the radius found in b1 to obtain the corresponding open interval before endpoint testing; award by follow-through if the radius in b1 is wrong but is consistently used.'
+        not_earned: 'Does not use the center and a radius to obtain an open interval, or includes endpoints based on the Ratio Test alone.'
         depends: {rule: follows, point: b1}
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
-          earning: {response: '\(2-4<x<2+4\), so \(-2<x<6\).', verdict: 'Earned: the radius is applied on both sides of the center.'}
+          earning: {response: '\(2-4<x<2+4\), so \(-2<x<6\). If a student had found radius 3 in b1, \( -1<x<5\) earns by follow-through.', verdict: 'Earned: the stated radius is applied on both sides of the center, with a consistently carried radius also accepted.'}
           not_earning: {response: '\(-2\leq x\leq 6\) because the ratio equals one at both endpoints.', verdict: 'Not earned: the Ratio Test is inconclusive at its boundary.'}
       - id: b3
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Tests the original series at both endpoints and correctly classifies each endpoint, with suitable convergence or divergence reasons.'
+        earns: 'Tests both endpoints of the open interval obtained in b2 in the original series and correctly classifies each, with suitable reasons; accept endpoints obtained by consistently applying earlier work in part b.'
         not_earned: 'Tests only one endpoint, substitutes into the derivative series, or gives an unsupported endpoint classification.'
-        depends: {rule: requires, point: b2}
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
           earning: {response: 'At \(-2\) the series is alternating harmonic and converges; at \(6\) it is harmonic and diverges.', verdict: 'Earned: both endpoints are tested in the original series.'}
@@ -120,6 +119,7 @@ parts:
     solution:
       - {type: math-display, tex: '\sum_{n=1}^{\infty}\frac{(-4)^n}{n4^n}=\sum_{n=1}^{\infty}\frac{(-1)^n}{n}'}
       - {type: paragraph, text: 'This is an alternating series with terms \(1/n\) decreasing to zero, so it converges by the Alternating Series Test.'}
+      - {type: paragraph, text: 'For an integral derivation, integrate \(1/(1+t)=\sum_{k=0}^{N}(-t)^k+(-t)^{N+1}/(1+t)\) from 0 to 1. The absolute remainder integral is at most \(\int_0^1 t^{N+1}dt=1/(N+2)\), which tends to zero; hence \(\sum_{k=0}^{\infty}(-1)^k/(k+1)=\ln 2\).'}
       - {type: math-display, tex: '\sum_{n=1}^{\infty}\frac{(-1)^n}{n}=-\ln(1+1)=-\ln 2'}
     methods:
       - {name: alternating-series-log-sum, summary: 'Recognize the endpoint as the alternating harmonic series and evaluate it with the logarithmic series identity.'}
@@ -138,7 +138,7 @@ parts:
       - id: c2
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Justifies convergence of the alternating harmonic series using decreasing terms tending to zero, or an equivalent valid convergence argument.'
+        earns: 'Justifies convergence of the series obtained in c1 using a valid convergence argument; carry forward a consistently simplified endpoint expression from c1.'
         not_earned: 'Claims convergence without a valid reason or claims divergence because the terms do not have one sign.'
         depends: {rule: follows, point: c1}
         methods: [alternating-series-log-sum, integrate-geometric-series]
@@ -148,10 +148,9 @@ parts:
       - id: c3
         skill_group: '3.E-3.G'
         kind: justification
-        earns: 'Evaluates the convergent endpoint series to -ln 2 or an equivalent exact value, with a valid logarithmic-series or integral derivation. Accept a value consistent with an earlier endpoint substitution error.'
+        earns: 'Evaluates the convergent series from the student endpoint substitution to its consistent exact logarithmic value. For the stated endpoint, accept \(-\ln 2\); a valid integrate-geometric derivation integrates the finite geometric expansion on [0,1], whose remainder has absolute integral at most \(1/(N+1)\) and tends to zero.'
         not_earned: 'Gives an unsupported value, a decimal approximation only, or an incorrect logarithmic sum.'
-        depends: {rule: requires, point: c2}
         methods: [alternating-series-log-sum, integrate-geometric-series]
         examples:
-          earning: {response: 'Using \(\sum (-1)^n/n=-\ln(1+1)\), the sum is \(-\ln 2\).', verdict: 'Earned: the alternating logarithmic series gives the exact sum.'}
+          earning: {response: 'Integrate \(1/(1+t)=\sum_{k=0}^{N}(-t)^k+(-t)^{N+1}/(1+t)\) from 0 to 1; the remainder integral is at most \(1/(N+1)\), so the series sum is \(\ln 2\), and the endpoint series is its negative, \(-\ln 2\).', verdict: 'Earned: the finite geometric remainder tends to zero, justifying the logarithmic identity and exact value.'}
           not_earning: {response: 'The sum is ln 2.', verdict: 'Not earned: the sign of the alternating logarithmic series is reversed.'}
