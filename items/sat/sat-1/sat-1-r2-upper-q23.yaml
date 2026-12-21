@@ -38,28 +38,29 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "Even so, the chronology weakens the claim that the speech shaped the wording, though it cannot establish what persuaded voters."
-  B: "Therefore, the chronology weakens the claim that the speech shaped the wording, though it cannot establish what persuaded voters."
-  C: "Even so, the chronology shows that the speech won votes, even if it did not shape the wording."
-  D: "Therefore, the chronology shows that the speech won votes, even if it did not shape the wording."
+  A: "Therefore, the minutes weaken the claim that the 1891 speech shaped the law's wording: a committee approved a draft in 1889, and no substantive changes followed the speech."
+  B: "By contrast, the minutes weaken the claim that the 1891 speech shaped the law's wording: a committee approved a draft in 1889, and no substantive changes followed the speech."
+  C: "Even so, although the speech preceded the council's vote by three months, it persuaded council members to pass the law despite not shaping its wording."
+  D: "Therefore, although the speech preceded the council's vote by three months, it persuaded council members to pass the law despite not shaping its wording."
 key: A
 support:
   quotes:
   - a committee approved a draft in 1889
+  - no substantive textual changes were recorded after the speech
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The 1889 draft and lack of recorded substantive changes after the 1891 speech weaken the claim that the speech shaped the wording. The later vote does not reveal what persuaded council members, so the choice appropriately limits the inference. Even so marks a qualification of the preceding claim about the admired speech and later passage. Choice B makes the same inference but Therefore suggests the chronology follows from the admiration and later vote. Choices C and D claim the speech won votes, which the passage's dates and textual record do not establish; D also uses a consequence connective for that unsupported claim.
+    Choice A is correct. The minutes state that a committee approved a draft in 1889, two years before the mayor's 1891 speech, and that no substantive textual changes were recorded after the speech. This evidence directly weakens the claim that the speech shaped the law's wording, so Therefore appropriately introduces the inference. Choice B repeats the supported inference but By contrast incorrectly signals a contrast with the immediately preceding evidence. Choices C and D claim the speech persuaded council members to pass the law, but the passage gives no evidence about what persuaded them; C uses a contrastive transition where a consequence transition would be needed, while D uses a consequence transition for an unsupported inference.
 - type: paragraph
   text: >-
-    Choice B's inference is supported, but Therefore presents it as a consequence of the preceding admiration and later passage rather than as a qualification based on the minutes. Choice C uses the fitting qualifying connective, but the passage does not establish that the speech won votes; the chronology bears on wording, while the later vote's cause remains unknown. Choice D makes that unsupported claim and uses a consequence connective that does not express the qualification.
+    Choice B's inference is supported by the minutes, but By contrast is inapt because the sentence draws a consequence from the preceding evidence rather than presenting a contrast. Choice C's Even so is a fitting contrastive transition after the minutes, but its claim that the speech persuaded council members is unsupported. Choice D makes the same unsupported claim with a consequence transition; the passage states that the council passed the law three months after the speech but does not say what persuaded its members.
 distractors:
 - option: B
-  error: consequence-for-qualification
-  note: The minutes qualify the wording claim, but Therefore misstates the relation to the preceding sentence.
+  error: contrast-for-consequence
+  note: The 1889 draft and absence of later substantive changes directly support the inference that the 1891 speech did not shape the wording, so By contrast misstates the relation to the preceding evidence.
 - option: C
-  error: wording-for-votes-overclaim
-  note: Even so fits the qualification, but the record cannot establish that the speech won votes.
+  error: contrast-for-unsupported-cause
+  note: Even so appropriately contrasts with the minutes, but the passage does not establish that the speech persuaded council members to pass the law.
 - option: D
-  error: consequence-for-overclaim
-  note: The chronology cannot establish that the speech won votes, and Therefore does not mark the passage's qualification.
+  error: consequence-for-unsupported-cause
+  note: The passage does not establish that the speech persuaded council members to pass the law, so Therefore introduces an unsupported inference.
