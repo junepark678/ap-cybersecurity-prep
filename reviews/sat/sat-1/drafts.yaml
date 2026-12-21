@@ -1151,7 +1151,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q03
   response_format: choice-4
-  item_hash: 77a48dc7efff298e465dbbb2817c574989b6ed1f4e1fca247dca107c7effde9a
+  item_hash: 73b7d86827133389be251bd4324b74909a381eecf334693393563d09b94901a4
   slot_hash: ea957b64e5a109ccaa342799cdb3d4dc1b93ccc846601e0d3d8302d5b0cc3196
   author:
     model: claude-sonnet-5-5
@@ -1606,7 +1606,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q14
   response_format: choice-4
-  item_hash: e68e47e6973ce60948f335a2477bc4b78ca729956401473d8793a6e39983b581
+  item_hash: 898e1db114993f00fa4e6fe5bfe94a5cfa45b9346dfff6e19a9053a7161527b7
   slot_hash: 58fe73c1bcd621c57a3adb254942ee2bb440a54c43f1e1fdb00143a44bc03e8b
   author:
     model: claude-sonnet-5-5

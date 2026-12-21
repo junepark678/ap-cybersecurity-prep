@@ -36,7 +36,7 @@ figure:
   spec: figures/sat-1-m2-lower-q14.fig.yaml
   svg: figures/sat-1-m2-lower-q14.svg
   alt: 'Diagram: Right triangle ABC with two labelled sides. It shows 3 labelled points, 3 segments and 1 marked angle.'
-  long_description: The labelled points are A, B and C. Segment AB is labelled 17. Segment BC is labelled 8. Segment CA has no label. Angle ACB is marked as a right angle.
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment AB is labelled 17. Segment BC is labelled 8. Segment CA has no label. Angle ACB is marked as a right angle.
 options:
   A: \(\frac{8}{17}\)
   B: \(\frac{8}{15}\)

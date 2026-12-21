@@ -39,7 +39,7 @@ figure:
   spec: figures/sat-1-m2-lower-q03.fig.yaml
   svg: figures/sat-1-m2-lower-q03.svg
   alt: 'Diagram: Flower bed ABCD with height AD. It shows 4 labelled points, 4 segments and 2 marked angles.'
-  long_description: The labelled points are A, B, C and D. Segment AB is labelled 21. Segment BC has no label. Segment CD is labelled 13. Segment DA is labelled 9. Angle BAD is marked as a right angle. Angle ADC is marked as a right angle.
+  long_description: The labelled points are A, B, C and D. The segments form the closed outline ABCD. Segment AB is labelled 21. Segment BC has no label. Segment CD is labelled 13. Segment DA is labelled 9. Angle BAD is marked as a right angle. Angle ADC is marked as a right angle.
 options:
   A: \(34\)
   B: \(117\)
