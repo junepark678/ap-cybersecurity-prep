@@ -1,4 +1,4 @@
-import { COORDINATES, type Node, type ParsedRow } from './ast';
+import { COORDINATES, INDEXED_CALLS, PATH_PARAMETER, type Comparison, type Node, type ParsedRow } from './ast';
 import { BUILTINS, CONSTANTS } from './functions';
 import { LIMITS } from './limits';
 import type { ParseOutcome } from './parser';
@@ -161,17 +161,39 @@ function draft(input: RowInput, index: number, parse: (text: string) => ParseOut
   if (!outcome.ok) return { ...base, kind: 'invalid', parsed: null, staticFailure: outcome.failure };
   const parsed = outcome.row;
   if (parsed.kind === 'blank') return { ...base, kind: 'blank', parsed, staticFailure: null };
-  // A function's parameter is not a reference to any row: it shadows a row of the same name. A relation is drawn in x and y,
-  // which it shadows the same way (#376): `x^2 + y^2 = 25` beside a row `x = 3` is still a circle.
-  const shadowed = parsed.kind === 'function' ? [parsed.parameter] : parsed.kind === 'relation' ? [...COORDINATES] : [];
-  const references = parsed.kind === 'relation'
-    ? parsed.comparison.operands.reduce<Reference[]>((into, operand) => collectReferences(operand, shadowed, into), [])
-    : collectReferences(parsed.expression, shadowed);
+  const references = referencesOf(parsed);
   return {
     ...base, kind: parsed.kind, parsed, references, staticFailure: null,
     defines: parsed.kind === 'variable' || parsed.kind === 'function' ? parsed.name : null,
-    usesAngle: references.some(ref => ref.isCall && BUILTINS.get(ref.name)?.usesAngle === true)
+    usesAngle: parsed.kind === 'polar' || references.some(ref => ref.isCall && BUILTINS.get(ref.name)?.usesAngle === true)
   };
+}
+
+const referencesOfComparison = (comparison: Comparison | null, shadowed: readonly string[], into: Reference[]): Reference[] =>
+  (comparison?.operands ?? []).reduce<Reference[]>((all, operand) => collectReferences(operand, shadowed, all), into);
+
+/**
+ * The names a non-blank row uses. A function's parameter is not a reference to any row: it shadows a row of the same name. A
+ * relation is drawn in x and y, which it shadows the same way (#376): `x^2 + y^2 = 25` beside a row `x = 3` is still a circle.
+ * A parametric row shadows `t`, a polar row `theta`, and a sequence its own index in its term (#363); the bounds of a sequence and
+ * of a range are ordinary expressions in the rows.
+ */
+function referencesOf(parsed: Exclude<ParsedRow, { kind: 'blank' }>): Reference[] {
+  switch (parsed.kind) {
+    case 'relation': return referencesOfComparison(parsed.comparison, [...COORDINATES], []);
+    case 'parametric': {
+      const shadowed = [PATH_PARAMETER.parametric];
+      return referencesOfComparison(parsed.range, shadowed, collectReferences(parsed.y, shadowed, collectReferences(parsed.x, shadowed)));
+    }
+    case 'polar': {
+      const shadowed = [PATH_PARAMETER.polar];
+      return referencesOfComparison(parsed.range, shadowed, collectReferences(parsed.radius, shadowed));
+    }
+    case 'sequence':
+      return collectReferences(parsed.to, [], collectReferences(parsed.from, [], collectReferences(parsed.term, [parsed.index])));
+    case 'function': return collectReferences(parsed.expression, [parsed.parameter]);
+    default: return collectReferences(parsed.expression, []);
+  }
 }
 
 /**
@@ -194,16 +216,27 @@ function collectReferences(node: Node, shadowed: readonly string[], into: Refere
       collectReferences(node.left, shadowed, into);
       collectReferences(node.right, shadowed, into);
       break;
-    case 'call':
+    case 'piecewise':
+      for (const piece of node.pieces) {
+        referencesOfComparison(piece.condition, shadowed, into);
+        collectReferences(piece.value, shadowed, into);
+      }
+      break;
+    case 'call': {
       into.push({
         name: node.name, span: node.nameSpan, isCall: true, argumentCount: node.args.length, callSpan: node.span,
         shadowed: shadowed.includes(node.name)
       });
+      const indexed = INDEXED_CALLS.includes(node.name);
       for (let index = 0; index < node.args.length; index += 1) {
+        // The index of a sum is a name of the call's own, never a reference; it shadows rows inside the term.
+        if (indexed && index === 1) continue;
         const calculusExpression = index === 0 && (node.name === 'derivative' || node.name === 'integral');
-        collectReferences(node.args[index]!, calculusExpression ? [...shadowed, 'x'] : shadowed, into);
+        const indexName = indexed && index === 0 && node.args[1]?.type === 'name' ? [node.args[1].name] : [];
+        collectReferences(node.args[index]!, calculusExpression ? [...shadowed, 'x'] : [...shadowed, ...indexName], into);
       }
       break;
+    }
   }
   return into;
 }

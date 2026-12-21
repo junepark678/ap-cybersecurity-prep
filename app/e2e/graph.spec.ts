@@ -521,7 +521,7 @@ test.describe('graph panel: keyboard and focus', () => {
     await openLab(page, appUrl);
     await button(page, 'Add row').focus();
     const names: string[] = [];
-    for (let step = 0; step < 27; step += 1) {
+    for (let step = 0; step < 28; step += 1) {
       await page.keyboard.press('Tab');
       names.push(await page.evaluate(() => {
         const element = document.activeElement as HTMLElement | null;
@@ -531,6 +531,7 @@ test.describe('graph panel: keyboard and focus', () => {
       }));
     }
     expect(names).toEqual([
+      'summary:Plot syntax',
       'button:Pan left', 'button:Pan right', 'button:Pan up', 'button:Pan down', 'button:Zoom in', 'button:Zoom out', 'button:Reset view',
       expect.stringMatching(/^canvas:Graph of y1, f\(x\), g\(x\)\./),
       'select:Function', 'input:Trace position', 'input:x', 'button:Previous root', 'button:Next root',
@@ -742,7 +743,7 @@ test.describe('graph panel: narrow window and zoom', () => {
       // The table fills in after the graph: tabbing while rows are still arriving moves the layout under the focus.
       await tableSettled(page);
       await button(page, 'Add row').focus();
-      for (let step = 0; step < 27; step += 1) {
+      for (let step = 0; step < 28; step += 1) {
         await page.keyboard.press('Tab');
         const box = await page.evaluate(() => {
           const rect = document.activeElement!.getBoundingClientRect();

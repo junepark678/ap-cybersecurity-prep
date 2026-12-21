@@ -1,4 +1,4 @@
-import type { Node, BinaryNode, CallNode, NameNode } from './ast';
+import type { BinaryNode, CallNode, Comparison, ComparisonOp, NameNode, Node, PiecewiseNode } from './ast';
 import { derivative, integrate, type Sample } from './calculus';
 import { CalcFailure, MathFailure } from './errors';
 import { BUILTINS, CONSTANTS, factorial, power, reduce, type Rational } from './functions';
@@ -65,6 +65,12 @@ export function* evaluateRow(row: AnalyzedRow, ctx: EvalContext): Generator<void
       throw new CalcFailure('syntax', parsed.comparison.opSpans[0]!,
         'A comparison has no single value. In graphing mode, a relation in x and y is drawn.');
     }
+    if (parsed.kind === 'parametric' || parsed.kind === 'polar' || parsed.kind === 'sequence') {
+      spend(ctx, parsed.span);
+      yield;
+      const what = parsed.kind === 'parametric' ? 'A parametric curve' : parsed.kind === 'polar' ? 'A polar curve' : 'A sequence';
+      throw new CalcFailure('syntax', parsed.span, `${what} has no single value. In graphing mode, it is drawn.`);
+    }
     // `+ 0` turns -0 into 0 so identical input always yields an identical (and printable) value.
     const value = (yield* evaluateNode(parsed.expression, null, ctx)) + 0;
     return { result: { value }, binding: parsed.kind === 'variable' ? { kind: 'value', value } : null };
@@ -123,7 +129,11 @@ const inherited = (name: string, failure: Failure, span: Span): CalcFailure =>
 type Task =
   | { readonly kind: 'visit'; readonly node: Node; readonly scope: Scope }
   | { readonly kind: 'apply'; readonly node: Node; readonly scope: Scope }
-  | { readonly kind: 'leave'; readonly call: CallNode };
+  | { readonly kind: 'leave'; readonly call: CallNode }
+  /** Starts piece `index` of a piecewise function: a piece with a condition evaluates its operands first, then `select`s. */
+  | { readonly kind: 'piece'; readonly node: PiecewiseNode; readonly index: number; readonly scope: Scope }
+  /** The operand values of piece `index`'s condition are on the value stack: its value, or the next piece. */
+  | { readonly kind: 'select'; readonly node: PiecewiseNode; readonly index: number; readonly scope: Scope };
 
 /**
  * Evaluates a syntax tree, one bounded step at a time. Every task popped from the stack is its own step and
@@ -155,6 +165,12 @@ function* evaluateNode(root: Node, rootScope: Scope, ctx: EvalContext): Generato
       } else if (task.kind === 'apply') {
         yield;
         yield* apply(task.node, task.scope, tasks, values, ctx);
+      } else if (task.kind === 'piece') {
+        yield;
+        startPiece(task.node, task.index, task.scope, tasks);
+      } else if (task.kind === 'select') {
+        yield;
+        selectPiece(task.node, task.index, task.scope, tasks, values);
       } else {
         yield; // the end of a user function's body: nothing to compute, but the unwind is a step of its own
       }
@@ -189,10 +205,14 @@ function visit(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: E
     case 'binary':
       tasks.push({ kind: 'apply', node, scope }, { kind: 'visit', node: node.right, scope }, { kind: 'visit', node: node.left, scope });
       return;
+    case 'piecewise':
+      tasks.push({ kind: 'piece', node, index: 0, scope });
+      return;
     case 'call': {
       tasks.push({ kind: 'apply', node, scope });
-      // The expression of a calculus call is not an operand: it is evaluated at each sample point instead.
-      const firstOperand = isCalculus(node) ? 1 : 0;
+      // The expression of a calculus call is not an operand: it is evaluated at each sample point instead. The same holds for the
+      // term of a sum, and its index is a name, not a value.
+      const firstOperand = isCalculus(node) ? 1 : isSum(node) ? 2 : 0;
       for (let index = node.args.length - 1; index >= firstOperand; index -= 1) tasks.push({ kind: 'visit', node: node.args[index]!, scope });
       return;
     }
@@ -219,6 +239,12 @@ function* apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: 
       return;
     }
     case 'call': {
+      if (isSum(node)) {
+        if (node.args.length !== 4) throw new CalcFailure('arity', node.span, 'sum takes 4 arguments.');
+        const operands = values.splice(values.length - 2);
+        values.push(yield* summation(node, operands[0]!, operands[1]!, scope, ctx));
+        return;
+      }
       if (isCalculus(node)) {
         const expected = node.name === 'derivative' ? 2 : 3;
         if (node.args.length !== expected) throw new CalcFailure('arity', node.span, `${node.name} takes ${expected} arguments.`);
@@ -244,6 +270,82 @@ function* apply(node: Node, scope: Scope, tasks: Task[], values: number[], ctx: 
 }
 
 const isCalculus = (node: CallNode): boolean => node.name === 'derivative' || node.name === 'integral';
+const isSum = (node: CallNode): boolean => node.name === 'sum';
+
+/** Whether `a op b` holds. `=` is exact equality of the two doubles. */
+export function compares(op: ComparisonOp, a: number, b: number): boolean {
+  switch (op) {
+    case '<': return a < b;
+    case '<=': return a <= b;
+    case '>': return a > b;
+    case '>=': return a >= b;
+    case '=': return a === b;
+  }
+}
+
+/** Whether every comparison of a chain holds, given the values of its operands in order (`1 < x <= 3` holds when both do). */
+export function chainHolds(condition: Comparison, values: readonly number[]): boolean {
+  return condition.ops.every((op, index) => compares(op, values[index]!, values[index + 1]!));
+}
+
+/** The first piece to try, or the next after one whose condition did not hold; no piece left means the function has no value here. */
+function startPiece(node: PiecewiseNode, index: number, scope: Scope, tasks: Task[]): void {
+  const piece = node.pieces[index];
+  if (!piece) throw new CalcFailure('invalidDomain', node.span, 'No piece of this function applies here, so it has no value.');
+  if (!piece.condition) {
+    tasks.push({ kind: 'visit', node: piece.value, scope });
+    return;
+  }
+  tasks.push({ kind: 'select', node, index, scope });
+  for (let operand = piece.condition.operands.length - 1; operand >= 0; operand -= 1) {
+    tasks.push({ kind: 'visit', node: piece.condition.operands[operand]!, scope });
+  }
+}
+
+function selectPiece(node: PiecewiseNode, index: number, scope: Scope, tasks: Task[], values: number[]): void {
+  const piece = node.pieces[index]!;
+  const condition = piece.condition!;
+  const operands = values.splice(values.length - condition.operands.length);
+  if (chainHolds(condition, operands)) tasks.push({ kind: 'visit', node: piece.value, scope });
+  else tasks.push({ kind: 'piece', node, index: index + 1, scope });
+}
+
+/**
+ * `sum(term, k, from, to)`: the term at each whole number k from `from` to `to`, added with compensation (Neumaier), so a long
+ * sum of terms of one size loses nothing a plain running total would. The bounds must be whole numbers within
+ * `LIMITS.maxIndex` and span at most `LIMITS.maxSumTerms` terms; a sum is never truncated. `to` below `from` is the empty sum, 0.
+ * Counts against the same nesting bound as a derivative or an integral, because each term is another walk of the evaluator.
+ */
+function* summation(node: CallNode, from: number, to: number, scope: Scope, ctx: EvalContext): Generator<void, number> {
+  const bound = (value: number, argument: number): void => {
+    const span = node.args[argument]!.span;
+    if (!Number.isInteger(value)) throw new CalcFailure('invalidDomain', span, 'The bounds of a sum must be whole numbers.');
+    if (Math.abs(value) > LIMITS.maxIndex) throw new CalcFailure('limitExceeded', span, `A bound of a sum must be between -${LIMITS.maxIndex} and ${LIMITS.maxIndex}.`);
+  };
+  bound(from, 2);
+  bound(to, 3);
+  if (to - from + 1 > LIMITS.maxSumTerms) {
+    throw new CalcFailure('limitExceeded', node.span, `A sum can have at most ${LIMITS.maxSumTerms} terms; this one has ${to - from + 1}.`);
+  }
+  if (ctx.nesting.depth >= LIMITS.maxCalculusDepth) {
+    throw new CalcFailure('limitExceeded', node.span, `Sums, derivatives and integrals can be nested at most ${LIMITS.maxCalculusDepth} deep.`);
+  }
+  const index = (node.args[1] as NameNode).name;
+  ctx.nesting.depth += 1;
+  try {
+    let total = 0;
+    let error = 0;
+    for (let k = from; k <= to; k += 1) {
+      const term = yield* evaluateNode(node.args[0]!, { name: index, value: k, parent: scope }, ctx);
+      const next = finite(total + term, node.span);
+      error += Math.abs(total) >= Math.abs(term) ? (total - next) + term : (term - next) + total;
+      total = next;
+    }
+    return finite(total + error, node.span) + 0;
+  } finally {
+    ctx.nesting.depth -= 1;
+  }
+}
 
 /**
  * Evaluates `derivative(expression, at)` or `integral(expression, lower, upper)` from the operand values already

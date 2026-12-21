@@ -238,6 +238,8 @@ export function* pointsJob(
       else drawn.push({ kind: 'relation', relation });
       continue;
     }
+    // A path or sequence is drawn, and its legend says no points are searched for on it (#363): it needs no note here.
+    if ((entry.path || entry.sequence) && !entry.failure) continue;
     if (!entry.curve || !fn) { notes.push({ kind: 'notDrawn', ids: [entry.id], failure: entry.failure }); continue; }
     if (entry.curve.coarse) { notes.push({ kind: 'coarse', ids: [entry.id] }); continue; }
     drawn.push({ kind: 'function', fn, curve: entry.curve });
