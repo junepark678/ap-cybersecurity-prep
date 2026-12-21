@@ -331,11 +331,8 @@ def _is_name(token: str) -> bool:
     )
 
 
-def normalize_formula(source: str, *, literal: bool = False) -> str:
-    """The comparison form of one delimited TeX formula (see the notes above).
-
-    `literal` keeps numbers and names as written, for the leak search; every other rule applies.
-    """
+def formula_tokens(source: str, *, literal: bool = False) -> list[str]:
+    """Tokens of one TeX formula, preserving boundaries between variables and operators."""
     source = re.sub(r"(\\[A-Za-z]+)\s+(?=[A-Za-z])", r"\1 ", source)
     # Whitespace beside a script mark or a brace changes nothing (`\frac {x}{3}`, `\frac{x} {3}`,
     # `\log _e x`), and it must not hide the group or the base of a log from the rules below.
@@ -366,7 +363,15 @@ def normalize_formula(source: str, *, literal: bool = False) -> str:
             output.append(token[1:])
         else:
             output.append(token)
-    text = "".join(output)
+    return output
+
+
+def normalize_formula(source: str, *, literal: bool = False) -> str:
+    """The comparison form of one delimited TeX formula (see the notes above).
+
+    `literal` keeps numbers and names as written, for the leak search; every other rule applies.
+    """
+    text = "".join(formula_tokens(source, literal=literal))
     previous = None
     while previous != text:  # parentheses around one atom add nothing: ((x)) is x
         previous = text
