@@ -35,14 +35,18 @@ stem:
 rationale:
 - type: paragraph
   text: 'Choice A is correct. For infinitely many solutions, the second equation must be half the first:
-    \(k=3\) and \(c=5\). Their product is \(kc=3\cdot5=15\).'
+    \(k=3\) and \(c=5\). Their product is \(kc=3\cdot5=15\). Alternatively, the intercepts of the first
+    line are \(5/3\) and \(5/2\). Substituting the y-intercept in the second equation gives \(c=5\), and
+    the x-intercept then gives \(5k/3=5\), so \(k=3\).'
 - type: paragraph
-  text: Choice B is incorrect. If the constant is mistakenly found by subtracting the y-coefficient from the right side, then \(c=10-4=6\), and the product is \(3\cdot6=18\).
+  text: Choice B is incorrect. If the constant is mistakenly found by subtracting the y-coefficient from
+    the right side, then \(c=10-4=6\), and the product is \(3\cdot6=18\).
 - type: paragraph
-  text: Choice C is incorrect. Multiplies the first equation’s coefficients, (6cdot4=24), instead of finding
-    k and c.
+  text: Choice C is incorrect. Multiplying the two coefficients in the first equation gives \(6\cdot4=24\),
+    but neither coefficient is the constant \(c\).
 - type: paragraph
-  text: 'Choice D is incorrect. Uses the unscaled x-coefficient, 6, and the correctly scaled constant, 5, so \(6\cdot5=30\).'
+  text: Choice D is incorrect. Copying the first equation’s x-coefficient and constant gives \(6\cdot10=60\).
+    The y-coefficient has been halved, so both of those values must also be halved.
 distractors:
 - option: B
   error: subtracts-y-coefficient-from-constant
@@ -51,8 +55,8 @@ distractors:
   error: multiplies-original-coefficients
   note: Multiplies the first equation’s coefficients, \(6\cdot4=24\), instead of finding \(k\) and \(c\).
 - option: D
-  error: uses-unscaled-x-coefficient
-  note: 'Uses the unscaled x-coefficient and the scaled constant: \(6\cdot5=30\).'
+  error: copies-both-original-values
+  note: Uses \(6\cdot10=60\) without scaling either factor.
 skeleton: Match coefficients in dependent equations to find both constants, then apply the requested operation.
 params:
   a: 6
@@ -68,5 +72,5 @@ options:
   A: '15'
   B: '18'
   C: '24'
-  D: '30'
+  D: '60'
 key: A

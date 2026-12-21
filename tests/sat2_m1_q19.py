@@ -174,12 +174,14 @@ def q22(item=None):
     scale = ycoef / b
     k, c = scale * a, scale * rhs
     val = k * c
-    need(val == (a * ycoef / b) * (rhs * ycoef / b), "q22 methods disagree")
+    c_alt = ycoef * (rhs / b)
+    k_alt = c_alt / (rhs / a)
+    need(val == k_alt * c_alt, "q22 intercept method disagrees")
     options = numeric_options(item)
     keyed(item, [k for k, v in options.items() if v == val])
     wrong_c = rhs - b
     need(
-        options["B"] == k * wrong_c and options["C"] == a * b and options["D"] == a * c,
+        options["B"] == k * wrong_c and options["C"] == a * b and options["D"] == a * rhs,
         "q22 distractors do not reproduce",
     )
     return record(
@@ -187,7 +189,7 @@ def q22(item=None):
         f"scale={scale}; k={k}, c={c}; kc={val}",
         [
             "compare y-coefficients then multiply constants",
-            "scale x-coefficient and constant independently",
+            "substitute both original intercepts into the second equation",
         ],
         None,
     )
