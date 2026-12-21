@@ -50,6 +50,8 @@
   .MathLab__result { padding: 12px 0; border-top: 1px solid #e4e4e4; }
   .MathLab__resultTitle { margin: 0; font-size: 16px; font-weight: var(--weight-medium); }
   .MathLab__subheading { margin: 8px 0 4px; font-size: 14px; font-weight: var(--weight-medium); }
+  /* An explanation keeps its authored line breaks, as a worked answer in the plan results does (#435 R14, #452). */
+  .MathLab__explanation .Blocks__paragraph { white-space: pre-wrap; }
   .MathLab__key, .MathLab__chosen { margin: 4px 0 0; font-size: 14px; }
   .MathLab__criteria { margin: 0; padding-left: 20px; }
   .MathLab__criterion { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }

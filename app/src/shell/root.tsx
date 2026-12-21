@@ -5,6 +5,7 @@ import { allowsNativeContextMenu } from '../components/focus';
 import { commitResponseInput } from './hooks/response-editor';
 import { qualifiedFormTitle, readCatalogue } from '../content/exam-catalogue';
 import type { CatalogueEntry } from '../content/types';
+import type { AnnotationStore } from '../annotations';
 import { useAnnotateTool } from '../screens/annotate';
 import { questionModel, QuestionScreen } from '../screens/question';
 import { Navigator, ReviewPage, useNavigatorState } from '../screens/navigator';
@@ -57,6 +58,7 @@ function openPart(engine: Engine, questions: QuestionPackage): string | null {
 
 /** Home's countdowns move once a second; the engine's own 250 ms ticker drives the sitting. */
 const HOME_TICK_MS = 1000;
+const NO_ANNOTATIONS: AnnotationStore = Object.freeze({});
 
 /**
  * The time-up hand-off (UI-TIMER-20): when the engine ends a framed section by its clock, the frame that was showing
@@ -119,6 +121,8 @@ export function SittingScreen({ questions, session, flush, saveStatus, recovery,
   const place = useEngineState(state => screenKey(state.phase), Object.is);
   const readOnly = useEngineState(state => state.readOnly);
   const dispatch = useDispatch();
+  // The annotate tool reads and writes the engine's annotations (#85); a plan sitting passes its session's (#452).
+  const annotationStore = useEngineState(state => state.attempt?.annotations ?? NO_ANNOTATIONS, Object.is);
   const ended = useTimeUp(engine, onBreak ? null : model);
   const intro = useEngineState(state => introModel(state, questions));
   const rest = useEngineState(breakModel);
@@ -128,7 +132,7 @@ export function SittingScreen({ questions, session, flush, saveStatus, recovery,
   const [completionHelp, setCompletionHelp] = useState(false);
   useLayoutEffect(() => { if (readOnly) setCompletionHelp(false); }, [readOnly]);
   // DEC-14: Directions (button or chord) discards an open draft. The covered footer cannot host a navigator.
-  const annotate = useAnnotateTool({ resetKey: readOnly ? null : place });
+  const annotate = useAnnotateTool({ resetKey: readOnly ? null : place, store: annotationStore, readOnly, write: dispatch });
   const directions = useDirections(readOnly || onBreak ? null : model?.section ?? null, () => { annotate.close(); more.close(); });
   const menuAvailable = Boolean(model?.position) && !readOnly && !directions.open && !annotate.open;
   const menu = useNavigatorState(menuAvailable);

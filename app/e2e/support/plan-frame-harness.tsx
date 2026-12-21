@@ -13,10 +13,14 @@ const { planCatalogue } = (self as unknown as { APCY_DATA: { planCatalogue: Vers
 const entry = planCatalogue.find(({ id }) => id === params.get('form'))!;
 void createVersionedDataLoader().open(entry).then(exam => {
   for (const id of params.getAll('all')) exam.manifest.plan.modules.find(module => module.id === id)!.review = 'all';
+  // With `budget`, an edit fits only while `control.refuse` is false: how a test sees an attempt with no room left for
+  // a highlight (#452) without filling one. Nothing is stored.
+  const control = { refuse: false };
   const session = createPlanSession({
     exam, id: 'plan-frame', clock: Date, options: { timing: 'untimed', allowEarlyEnd: true, clockOnExit: 'runs' },
+    persistence: params.has('budget') ? { save: () => {}, owns: () => true, fitsEdit: () => !control.refuse } : undefined,
   });
-  window.planFrame = { session };
+  window.planFrame = { session, control };
   render(<PlanSittingScreen session={session} title={exam.manifest.plan.title} onLeave={() => {}}
     results={view => <PlanResults {...view} />} />, document.getElementById('app')!);
 });

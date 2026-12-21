@@ -816,9 +816,14 @@ and Export stays offered, so no accepted edit or judgment is closed unsaved. The
 column, each in full view with its action. Where the plan store keeps attempts in this window only, the left page and
 Home's card say so and point to Export, never to this device. Home opens one form at a time: while a legacy form's
 questions load, no other launch is offered, and a plan launch supersedes a load still outstanding. A plan's request
-to focus its Choose or Resume on return Home is used once. Highlights in a plan sitting are deferred to #452,
-which decides their anchor and storage format: until then the frame draws no Annotate control for a plan sitting, its
-More menu has no annotate row and the annotate shortcut does nothing there. A legacy sitting keeps Annotate. The
+to focus its Choose or Resume on return Home is used once. A plan sitting highlights and notes through the
+legacy annotate tool, as ADR 0007 (#452) records. Annotate is in the frame's header, as in a legacy sitting; the
+More menu has no annotate row, and a plan sitting has no keyboard shortcuts. A stem (its tables and diagram labels
+included), a passage and each choice can be annotated; directions, explanations, rubrics and worked answers cannot.
+With nothing selected, Annotate offers each block in view as a whole, so the keyboard alone can highlight. A
+highlight never changes an answer, a strike or a mark. A prompt included to read, and a stem in the results, paint
+their saved highlights with no stops and open none. Save waits for the session to accept the edit; a refused edit
+keeps the sheet open with Retry, and Export waits for edits still pending. The
 development build's plan lab (`dist/gallery-plan.html`, never in a release) still draws the v2 fixtures through the
 same components.
 
@@ -882,10 +887,20 @@ as before, from any other. A file within the limit is read once and imported by 
 V2 snapshots allow at most 24 levels below the root and 60,000 JSON values, including
 array entries and object member values. Strings and object keys are capped at 64,000
 UTF-16 code units each. Numeric responses use the same limit and typed responses
-allow 20,000 UTF-16 code units. The limits include opaque calculator and annotation
-data. Imports and edits reserve room within the value and 2 MiB portable file
+allow 20,000 UTF-16 code units. The limits include opaque calculator data and
+annotations. Imports and edits reserve room within the value and 2 MiB portable file
 budgets for the remaining plan's item records, locks, route decisions, and phase
 and clock metadata.
+An item's `annotations` holds its highlights and notes (ADR 0007): `{ v: 1, scopes: { [surface]: Annotation[] } }`,
+with surfaces `stem`, `passage` (only on an item with a passage) and `choice:<letter>` (only on a choice item, for the
+profile's letters). An `Annotation` is `{ anchor: { startBlock, endBlock, start, end }, style: { colour, underline },
+note, order }`, with half-open UTF-16 offsets into the surface's package text, a choice's blocks always `"0"`, colour
+`yellow`, `blue` or `pink`, and `order` a positive integer unique across the attempt. An attempt holds at most 400
+records and a note at most 250 UTF-16 code units. Only the session's `annotate` command writes them, for the open,
+writable item. At restore and import, if any item's payload is not valid version 1 or the payloads together break
+these limits, every item's `annotations` is removed and the sitting shows a notice (`annotationsReset`); answers,
+marks and strikes are kept. Highlights are bound to `plan_hash` and never re-anchored, and an anchor that does not
+resolve paints nothing.
 The legacy snapshots, storage keys and exports stay at v1.
 
 ### Calculator paired data
