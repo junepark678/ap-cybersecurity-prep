@@ -21,6 +21,24 @@ def test_complete_collection_covers_all_74_strands(capsys):
     assert "74/74 strands" in capsys.readouterr().out
 
 
+def test_each_calculator_lab_has_a_plan_link_paper_route_and_matching_worked_key():
+    plan = (ROOT / "plan.md").read_text()
+    for unit in range(1, 11):
+        practice = Path(f"practice/unit-{unit}.md")
+        worksheet = (ROOT / practice).read_text()
+        answers = (ROOT / f"answers/unit-{unit}.md").read_text()
+        marker = "**Calculator lab — "
+        before, lab = worksheet.split(marker)
+        section = before.rsplit("\n## ", 1)[1].splitlines()[0]
+        assert f"({practice.as_posix()}#{_slug(section)})" in plan
+        task = lab.split("\n## ", 1)[0]
+        assert "```text\n" in task and "**Paper route.**" in task
+        key_before, solution = answers.split(marker)
+        assert key_before.rsplit("\n## ", 1)[1].splitlines()[0] == section
+        title, _, work = solution.split("\n## ", 1)[0].partition("\n")
+        assert title == task.splitlines()[0] and work.strip()
+
+
 def test_print_composition_keeps_answers_in_their_own_document():
     collection = load_collection()
     books = documents(collection.root, collection.books, keep_sections=True)
