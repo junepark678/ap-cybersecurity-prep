@@ -262,6 +262,7 @@ def check_item(item: dict[str, Any], slot: dict[str, Any] | None, base: Path) ->
     found += _option_rules(item, slot)
     found += _distractor_rules(item)
     found += _notation_rules(item)
+    found += _unresolved_placeholder_rules(item)
     found += _minus_rules(item)
     found += param_problems(item, base)
     found += _figure_rules(item, slot, base)
@@ -269,6 +270,36 @@ def check_item(item: dict[str, Any], slot: dict[str, Any] | None, base: Path) ->
     found += stem_table_rules(item)
     found += _calculator_rules(item, slot)
     found += _scenario_rules(item, slot)
+    return found
+
+
+def _unresolved_placeholder_rules(item: dict[str, Any]) -> list[Violation]:
+    """Reject literal authoring placeholders in content, preserving binding templates."""
+    found: list[Violation] = []
+    pattern = re.compile(r"<<[a-z][a-z0-9_]*>>")
+
+    def visit(value: Any, path: str) -> None:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key == "bindings":
+                    continue
+                visit(child, f"{path}.{key}" if path else str(key))
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                visit(child, f"{path}[{index}]")
+        elif isinstance(value, str):
+            match = pattern.search(value)
+            if match:
+                found.append(
+                    Violation(
+                        "item placeholder",
+                        f"{item['id']} {path}",
+                        match.group(),
+                        "a resolved value outside authoring bindings",
+                    )
+                )
+
+    visit(item, "")
     return found
 
 
@@ -1208,6 +1239,7 @@ def check_form(
             )
         if bc_frq.is_frq(item):
             found += bc_frq.check_frq(item, questions.get(item["id"]), base)
+            found += _unresolved_placeholder_rules(item)
         else:
             found += check_item(item, slots.get(item["id"]), base)
     found += scenario_rules(list(items.values()))

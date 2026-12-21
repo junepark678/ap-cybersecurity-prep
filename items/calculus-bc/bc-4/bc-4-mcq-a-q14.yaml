@@ -36,14 +36,14 @@ methods:
 - name: evaluate-improper-limit
   summary: Find an antiderivative for \(p\ne1\), take the endpoint limit, and check the logarithmic case \(p=1\) separately.
 - name: compare-power-near-zero
-  summary: 'Apply the p-integral criterion at zero: (x^{-p}) is integrable on (0,1]) exactly when its exponent (-p) is greater than (-1), so (p<1). '
+  summary: 'Apply the p-integral criterion at zero: \(x^{-p}\) is integrable on \((0,1]\) exactly when its exponent is greater than \(-1\), so \(p<1\).'
 distractors:
 - option: A
   error: reverse-endpoint-p-criterion
   note: Uses the convergence condition for an integral of \(x^{-p}\) over \([1,\infty)\), reversing the behavior at zero.
 - option: B
   error: include-divergent-boundary
-  note: Gets the direction near zero right but includes \(p=1\), where the integral is logarithmically divergent.
+  note: Reverses the criterion at zero and includes the divergent boundary \(p=1\); convergence requires \(p<1\).
 - option: D
   error: include-logarithmic-case
   note: Includes the boundary value \(p=1\) because the exponent threshold is treated as inclusive, although \(\int_0^1 1/x\,dx\) diverges.

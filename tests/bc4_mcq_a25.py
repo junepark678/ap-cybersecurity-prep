@@ -34,8 +34,15 @@ Q25_BINDINGS = [
     bound("stem", r"\(y''(t)\)", "1.rows.3.0"),
     bound("stem", r"\(<<y_doubleprime>>\)", "1.rows.3.1"),
 ]
-Q26_TASK = r"Evaluate \(\int_{1}^{e}\ln x\,dx\)"
-Q26_BINDINGS = [bound("stem", r"Evaluate \(\int_{<<lower>>}^{e}\ln x\,dx\)", "0")]
+Q26_TASK = r"If \(\int_{2}^{7}\ln x\,dx=7\ln 7-2\ln 2+k\), what is \(k\)?"
+Q26_BINDINGS = [
+    bound(
+        "stem",
+        r"If \(\int_{<<lower>>}^{<<upper>>}\ln x\,dx="
+        r"<<upper>>\ln <<upper>>-<<lower>>\ln <<lower>>+k\), what is \(k\)?",
+        "0",
+    )
+]
 
 
 def check_q25(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -67,7 +74,7 @@ def check_q25(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     need(
         {letter: options[letter] for letter in errors}
-        == {"A": Fraction(-7, 8), "B": Fraction(3, 8), "C": Fraction(5, 8)},
+        == {"A": Fraction(-7, 8), "B": Fraction(-3, 8), "C": Fraction(5, 8)},
         "each q25 distractor has its intended numerical value",
     )
     need(item["slot"]["check"] == "exact", "q25 requires an exact check")
@@ -81,23 +88,22 @@ def check_q25(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def check_q26(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = item or load(Q26)
-    (lower,) = inputs(item, "lower", task=Q26_TASK, bindings=Q26_BINDINGS)
-    need(lower == 1, "the lower endpoint is one")
+    lower, upper = inputs(item, "lower", "upper", task=Q26_TASK, bindings=Q26_BINDINGS)
+    need(lower == 2 and upper == 7, "the definite integral endpoints are 2 and 7")
 
-    # Integration by parts: [x ln(x)-x] from lower to e; ln(e)=1.
-    by_parts = (1 - 1) - (0 - lower)
-    # Reverse the order in ln(x)=integral_1^x (1/u)du: the triangular-region integral
-    # is e ln(e) - (e-lower) = 1 - (1-lower), independently of the antiderivative.
-    endpoint_evaluation = 1 - (1 - lower)
-    need(by_parts == endpoint_evaluation, "independent endpoint evaluations agree")
+    # Integration by parts leaves the constant remainder -(upper - lower).
+    by_parts = -(upper - lower)
+    # Independently simplify [x ln(x) - x] and cancel the stated logarithmic terms.
+    endpoint_evaluation = (upper * 0 - upper) - (lower * 0 - lower)
+    need(by_parts == endpoint_evaluation, "independent endpoint calculations agree")
 
     options = numeric_options(item)
     keyed(item, [letter for letter, value in options.items() if value == by_parts])
     need(item["key"] == item["slot"]["planned_key"] == "A", "key matches the frozen plan")
     errors = {
-        "B": "reverse-subtraction-order",
-        "C": "omit-lower-endpoint-value",
-        "D": "double-count-lower-contribution",
+        "B": "omit-remaining-integral",
+        "C": "retain-lower-endpoint-only",
+        "D": "add-endpoint-magnitudes",
     }
     need(
         {d["option"]: d["error"] for d in item["distractors"]} == errors,
@@ -105,7 +111,7 @@ def check_q26(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     need(
         {letter: options[letter] for letter in errors}
-        == {"B": Fraction(4), "C": Fraction(6), "D": Fraction(9)},
+        == {"B": Fraction(0), "C": Fraction(2), "D": Fraction(9)},
         "each q26 distractor has its intended numerical value",
     )
     need(item["slot"]["check"] == "exact", "q26 requires an exact check")

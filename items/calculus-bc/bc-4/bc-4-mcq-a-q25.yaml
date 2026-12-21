@@ -22,7 +22,7 @@ slot:
   fingerprint: {task_shape: compute, given: table, concept: parametric-concavity-from-table}
 stem:
 - type: paragraph
-  text: What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value \(t=<<t_value>>\) for a parametric curve whose derivatives are given in the table?
+  text: What is the value of \(\frac{d^2y}{dx^2}\) at the parameter value \(t=1\) for a parametric curve whose derivatives are given in the table?
 - type: table
   columns: ['\(t\)', '\(1\)']
   rows:
@@ -33,13 +33,13 @@ stem:
   alt: "Table of values. t = 1; x'(t) = 2; y'(t) = 3; x''(t) = 1; y''(t) = 5."
 options:
   A: \(-0.875\)
-  B: \(0.375\)
+  B: \(-0.375\)
   C: \(0.625\)
   D: \(0.875\)
 key: D
 solution:
 - type: paragraph
-  text: For a parametric curve, \(\frac{d^2y}{dx^2}=\frac{x'(t)y''(t)-y'(t)x''(t)}{(x'(t))^3}\). Substituting the table values gives \(\frac{2\cdot5-3\cdot1}{2^3}=\frac{7}{8}\).
+  text: For a parametric curve, \(\frac{d^2y}{dx^2}=\frac{x'(t)y''(t)-y'(t)x''(t)}{(x'(t))^3}\). Substituting the table values gives \(\frac{2\cdot5-3\cdot1}{2^3}=\frac{7}{8}=0.875\).
 methods:
 - name: parametric-second-derivative
   summary: Use the quotient rule expression for the second derivative of a parametric curve and substitute the table values.
@@ -48,13 +48,13 @@ methods:
 distractors:
 - option: A
   error: reverse-determinant-order
-  note: Reverses the numerator terms in the parametric second derivative formula.
+  note: Reverses the numerator terms, giving \(\frac{y'x''-x'y''}{(x')^3}=-7/8=-0.875\).
 - option: B
   error: use-second-product-only
-  note: Uses only the second product in the numerator, giving \(-y'x''/(x')^3=-3/8\), then reports its magnitude as (3/8).
+  note: Omits the \(x'y''\) term and uses only \(-y'x''/(x')^3=-3/8=-0.375\).
 - option: C
   error: use-y-double-prime-as-numerator
-  note: Uses \(y''/(x')^3=5/8\) as the numerator, omitting the determinant calculation.
+  note: Keeps only \(y''\) over \((x')^3\), giving \(5/8=0.625\) and omitting the numerator determinant.
 skeleton: Compute parametric concavity from a table by forming the determinant in the numerator and cubing the horizontal velocity.
 params: {t_value: 1, x_prime: 2, y_prime: 3, x_doubleprime: 1, y_doubleprime: 5}
 bindings:

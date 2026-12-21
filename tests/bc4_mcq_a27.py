@@ -14,7 +14,8 @@ Q27 = "bc-4-mcq-a-q27"
 Q28 = "bc-4-mcq-a-q28"
 Q29 = "bc-4-mcq-a-q29"
 Q27_TASK = (
-    r"What is the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?"
+    r"What is \(3+4\) times the sum of the series "
+    r"\(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?"
 )
 Q28_TASK = r"What is \(\frac{d^2y}{dx^2}\) at \((1,2)\)?"
 Q29_TASK = r"Is the Euler estimate above or below the actual value of \(y(0.2)\)?"
@@ -35,26 +36,35 @@ def checked_inputs(
 
 
 def check_q27() -> dict[str, Any]:
-    item, (start, angle_den, base, offset) = checked_inputs(
-        Q27, ("start", "angle_denominator", "exponent_base", "exponent_offset"), Q27_TASK
+    item, (start, angle_den, base, offset, constant, multiplier) = checked_inputs(
+        Q27,
+        (
+            "start",
+            "angle_denominator",
+            "exponent_base",
+            "exponent_offset",
+            "constant",
+            "multiplier",
+        ),
+        Q27_TASK,
     )
     need((start, angle_den, base, offset) == (0, 6, 2, 1), "fixed sine-series inputs")
+    need((constant, multiplier) == (3, 4), "fixed affine-expression inputs")
     values = {k: v.replace(r"\(", "").replace(r"\)", "") for k, v in item["options"].items()}
-    need(values == {"A": "0.2", "B": "0.5", "C": "0.866", "D": "1.047"},
+    need(values == {"A": "1", "B": "5", "C": "7", "D": "11"},
          "options preserve the frozen ascending numeric order")
-    # Recognize the Taylor coefficients directly.
-    recognized = Fraction(1, 2)  # sin(pi/6)
-    # The Maclaurin odd-power factorial pattern is the sine series; evaluate using its known angle.
-    closed_form = Fraction(1, 2)
-    need(recognized == closed_form, "series recognition and exact angle value disagree")
-    keyed(item, ["B"] if recognized == Fraction(1, 2) else [])
+    # The series is sin(x); its IVP y''=-y, y(0)=0, y'(0)=1 identifies it independently.
+    sine_value = Fraction(1, 2)  # sin(pi/6)
+    answer = constant + multiplier * sine_value
+    need(answer == Fraction(5), "series value and affine expression are exact")
+    keyed(item, ["B"] if answer == 5 else [])
     need(item["slot"]["answer_form"] == "exact-number", "exact answer form")
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "substitute-rounded-angle",
-            "C": "confuse-sine-and-cosine",
-            "D": "report-angle-rounded",
+            "A": "reverse-alternating-signs",
+            "C": "substitute-sine-maximum",
+            "D": "confuse-sine-and-cosecant",
         },
         "each q27 distractor error is specific and valid",
     )
@@ -62,7 +72,12 @@ def check_q27() -> dict[str, Any]:
         len(item["methods"]) == 2 and item["methods"][0]["name"] != item["methods"][1]["name"],
         "two independent methods",
     )
-    return record("exact", "1/2", [m["name"] for m in item["methods"]], "sine-maclaurin")
+    need(
+        {m["name"] for m in item["methods"]}
+        == {"recognize-sine-series", "verify-sine-initial-value-problem"},
+        "q27 records Maclaurin and differential-equation methods",
+    )
+    return record("exact", "5", [m["name"] for m in item["methods"]], "affine-sine-series")
 
 
 def check_q28() -> dict[str, Any]:

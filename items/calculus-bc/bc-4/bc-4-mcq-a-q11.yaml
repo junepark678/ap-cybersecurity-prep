@@ -27,7 +27,7 @@ slot:
     concept: squeeze-from-inequality-bounds
 stem:
 - type: paragraph
-  text: For x>0, \(\cos x\leq\frac{\sin x}{x}\leq 1\). What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?
+  text: For sufficiently small positive values of x, \(\cos x\leq\frac{\sin x}{x}\leq 1\). What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?
 options:
   A: \(0.71\)
   B: \(0.83\)
@@ -60,5 +60,5 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: 'For x>0, \(\cos x\leq\frac{\sin x}{x}\leq <<upper>>\). What is \(\lim_{x\to <<approach>>^+}\frac{\sin x}{x}\)?'
-task: For x>0, \(\cos x\leq\frac{\sin x}{x}\leq 1\). What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?
+  text: 'For sufficiently small positive values of x, \(\cos x\leq\frac{\sin x}{x}\leq <<upper>>\). What is \(\lim_{x\to <<approach>>^+}\frac{\sin x}{x}\)?'
+task: For sufficiently small positive values of x, \(\cos x\leq\frac{\sin x}{x}\leq 1\). What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?

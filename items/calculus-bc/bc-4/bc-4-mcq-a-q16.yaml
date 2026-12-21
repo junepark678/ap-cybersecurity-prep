@@ -25,12 +25,12 @@ slot:
     concept: critical-point-classification-implicit
 stem:
 - type: paragraph
-  text: 'The curve x^2+y^2=4 has a local graph y=f(x) near (0,2). Which statement correctly classifies that point?'
+  text: 'The curve \(x^2+y^2=4\) has a local graph \(y=f(x)\) near \((0,2)\). Which statement correctly classifies that point?'
 options:
-  A: The point is a local minimum because (f′(0)=0) and (f′′(0)>0).
-  B: The point is a local maximum because (f′(0)=0) and (f′′(0)<0).
-  C: The point is neither because (f′(0)=0) but (f′′(0)=0).
-  D: The point is a local minimum because (f′(0)) is undefined.
+  A: The point is a local minimum because \(f'(0)=0\) and \(f''(0)>0\).
+  B: The point is a local maximum because \(f'(0)=0\) and \(f''(0)<0\).
+  C: The point is neither because \(f'(0)=0\) but \(f''(0)=0\).
+  D: The point is a local minimum because \(f'(0)\) is undefined.
 key: B
 solution:
 - type: paragraph
@@ -58,5 +58,5 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: 'The curve x^2+y^2=<<radius_squared>> has a local graph y=f(x) near (<<point_x>>,<<point_y>>). Which statement correctly classifies that point?'
+  text: 'The curve \(x^2+y^2=<<radius_squared>>\) has a local graph \(y=f(x)\) near \((<<point_x>>,<<point_y>>)\). Which statement correctly classifies that point?'
 task: 'Which statement correctly classifies that point?'
