@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="280" height="168" viewBox="0 0 280 168" role="img" font-family="sans-serif" font-size="14">
-<title>Right triangle ABC with right angle at B</title>
-<rect width="280" height="168" fill="#ffffff"/>
-<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="16" data-xmin="0" data-ymax="5">
-<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Right triangle ABC with right angle at B</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="216" viewBox="0 0 328 216" role="img" font-family="sans-serif" font-size="14">
+<title>Right triangle ABC</title>
+<rect width="328" height="216" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="16" data-xmin="0" data-ymax="8">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Right triangle ABC</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
-<line class="segment" data-from="A" data-to="B" x1="44" y1="128" x2="236" y2="128"/>
-<line class="segment" data-from="B" data-to="C" x1="236" y1="128" x2="236" y2="48"/>
-<line class="segment" data-from="A" data-to="C" x1="44" y1="128" x2="236" y2="48"/>
-<polyline class="right-angle" data-at="B" data-from="A" data-to="C" points="225,128 225,117 236,117"/>
+<line class="segment" data-from="A" data-to="B" x1="44" y1="176" x2="284" y2="176"/>
+<line class="segment" data-from="B" data-to="C" x1="284" y1="176" x2="284" y2="48"/>
+<line class="segment" data-from="A" data-to="C" x1="44" y1="176" x2="284" y2="48"/>
+<polyline class="right-angle" data-at="B" data-from="A" data-to="C" points="273,176 273,165 284,165"/>
 </g>
 <g class="labels" fill="#111111" text-anchor="middle">
-<circle class="vertex" data-id="A" cx="44" cy="128" r="3"/>
-<circle class="vertex" data-id="B" cx="236" cy="128" r="3"/>
-<circle class="vertex" data-id="C" cx="236" cy="48" r="3"/>
-<text class="point-label" data-id="A" x="30.29" y="135.86">A</text>
-<text class="point-label" data-id="B" x="248.92" y="138.38">B</text>
-<text class="point-label" data-id="C" x="246.76" y="44.04">C</text>
-<text class="segment-label" data-from="A" data-to="B" x="140" y="146">12</text>
-<text class="segment-label" data-from="B" data-to="C" x="250" y="92">5</text>
-<text class="segment-label" data-from="A" data-to="C" x="134.62" y="79.08">13</text>
+<circle class="vertex" data-id="A" cx="44" cy="176" r="3"/>
+<circle class="vertex" data-id="B" cx="284" cy="176" r="3"/>
+<circle class="vertex" data-id="C" cx="284" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="30.47" y="184.61">A</text>
+<text class="point-label" data-id="B" x="296.35" y="187.59">B</text>
+<text class="point-label" data-id="C" x="293.58" y="42.79">C</text>
+<text class="segment-label" data-from="A" data-to="B" x="164" y="194">15</text>
+<text class="segment-label" data-from="B" data-to="C" x="298" y="116">8</text>
+<text class="segment-label" data-from="A" data-to="C" x="157.41" y="103.65">17</text>
 </g>
 </g>
 </svg>

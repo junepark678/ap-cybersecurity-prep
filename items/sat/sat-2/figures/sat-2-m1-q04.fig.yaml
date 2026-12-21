@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-2-m1-q04
 kind: geometry
-title: Right triangle ABC with right angle at B
+title: Right triangle ABC
 scale: 16
 points:
 - id: A
@@ -9,23 +9,23 @@ points:
   y: 0
   label: A
 - id: B
-  x: 12
+  x: 15
   y: 0
   label: B
 - id: C
-  x: 12
-  y: 5
+  x: 15
+  y: 8
   label: C
 segments:
 - from: A
   to: B
-  label: '12'
+  label: '15'
 - from: B
   to: C
-  label: '5'
+  label: '8'
 - from: A
   to: C
-  label: '13'
+  label: '17'
 angles:
 - at: B
   from: A
