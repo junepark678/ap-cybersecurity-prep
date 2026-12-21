@@ -27,50 +27,50 @@ slot:
     concept: mvt-points-count-from-graph
 stem:
 - type: paragraph
-  text: The graph of \(f(x)=x^3-3x\) is shown on the interval \([-2,2]\). How many values of \(c\) in \((-2,2)\) satisfy the conclusion of the Mean Value Theorem on \([-2,2]\)?
+  text: The graph of the smooth function \(f(x)=\sin(2\pi x)\) is shown on \([0,2]\). How many values of \(c\) in \((0,2)\) satisfy the conclusion of the Mean Value Theorem on \([0,2]\)?
 - type: figure
 figure:
   spec: figures/bc-4-mcq-a-q05.fig.yaml
   svg: figures/bc-4-mcq-a-q05.svg
-  alt: Graph of the curve y = f(x) on the interval from x = −2 to 2, with no marked points.
-  long_description: Reading from left to right, the curve y = f(x) starts at (−2, −2), rises to a high point at (−1, 2), falls to a low point at (1, −2) and rises to (2, 2). The curve y = f(x) crosses the x-axis from below to above at x = about −1.73, crosses the x-axis from above to below at x = 0 and crosses the x-axis from below to above at x = about 1.73.
+  alt: Graph of the curve y = f(x) on the interval from x = 0 to 2, with no marked points.
+  long_description: Reading from left to right, the curve y = f(x) starts at (0, 0), rises to a high point at (0.25, 1), falls to a low point at (0.75, −1), rises to a high point at (1.25, 1), falls to a low point at (1.75, −1) and rises to (2, 0). The curve y = f(x) crosses the x-axis from above to below at x = 0.5, crosses the x-axis from below to above at x = 1 and crosses the x-axis from above to below at x = 1.5.
 options:
-  A: \(2\)
-  B: \(3\)
-  C: \(8\)
-  D: \(9\)
+  A: \(4\)
+  B: \(5\)
+  C: \(6\)
+  D: \(7\)
 key: A
 solution:
 - type: paragraph
-  text: \(f(-2)=-2\) and \(f(2)=2\), so the secant slope is 1. Since \(f'(x)=3x^2-3\), the MVT values satisfy \(3c^2-3=1\), giving \(c^2=4/3\) and \(c=\pm 2/\sqrt{3}\). Both lie in \((-2,2)\), so there are 2 values.
+  text: The endpoint values are both 0, so the secant slope is 0. Since \(f'(x)=2\pi\cos(2\pi x)\), the Mean Value Theorem values satisfy \(\cos(2\pi c)=0\). In \((0,2)\), this occurs at \(c=1/4, 3/4, 5/4, 7/4\), giving 4 values.
 methods:
 - name: solve-secant-slope-equation
-  summary: Compute the endpoint secant slope and count intersections of the derivative with that slope.
+  summary: Compute the endpoint secant slope and count interior points where the tangent slope matches it.
 - name: read-parallel-tangents
-  summary: Draw or imagine the secant through the endpoints and count interior tangents parallel to it.
+  summary: The endpoints have equal height, so count the horizontal tangents to the smooth graph in the open interval.
 distractors:
 - option: B
-  error: count-zeros-of-function-instead-of-derivative-equation
-  note: Counts the three zeros of \(f(x)=x^3-3x\), rather than points where \(f'(x)=1\).
+  error: include-endpoints-with-extrema
+  note: Adds an endpoint to the four interior horizontal tangents, although MVT values must lie in the open interval.
 - option: C
-  error: report-derivative-slope-difference
-  note: Computes \(f'(2)-1=9-1=8\) instead of counting the interior solutions.
+  error: count-zero-crossings-and-turning-points
+  note: Combines interior zero crossings and turning points instead of counting only matching tangent slopes.
 - option: D
-  error: report-right-endpoint-derivative
-  note: Reports \(f'(2)=9\), the derivative at the right endpoint, rather than the number of interior solutions.
-skeleton: Find the endpoint secant slope of a smooth cubic graph and count interior points with matching tangent slope.
+  error: count-zeros-of-function-instead-of-derivative-equation
+  note: Counts the five zeros of the function on the closed interval rather than the four interior derivative solutions.
+skeleton: Find the endpoint secant slope of a smooth sinusoidal graph and count interior points with matching tangent slope.
 params:
-  left: -2
+  left: 0
   right: 2
-  coefficient: 3
+  coefficient: 2
 bindings:
 - in: stem
   at: '0'
-  text: 'The graph of \(f(x)=x^3-<<coefficient>>x\) is shown on the interval \([<<left>>,<<right>>]\). How many values of \(c\) in \((<<left>>,<<right>>)\) satisfy the conclusion of the Mean Value Theorem on \([<<left>>,<<right>>]\)?'
+  text: 'The graph of the smooth function \(f(x)=\sin(<<coefficient>>\pi x)\) is shown on \([<<left>>,<<right>>]\). How many values of \(c\) in \((<<left>>,<<right>>)\) satisfy the conclusion of the Mean Value Theorem on \([<<left>>,<<right>>]\)?'
 - in: figure
   at: curves.f.expr
-  text: x^3-<<coefficient>>*x
+  text: sin(<<coefficient>>*pi*x)
 - in: figure
   at: curves.f.label
   text: y = f(x)
-task: How many values of \(c\) in \((-2,2)\) satisfy the conclusion of the Mean Value Theorem on \([-2,2]\)?
+task: How many values of \(c\) in \((0,2)\) satisfy the conclusion of the Mean Value Theorem on \([0,2]\)?

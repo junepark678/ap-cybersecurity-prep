@@ -14,11 +14,11 @@ from bc_machine_forms import bound, inputs, load, need, spec_of
 Q05 = "bc-4-mcq-a-q05"
 Q06 = "bc-4-mcq-a-q06"
 Q05_TASK = (
-    r"How many values of \(c\) in \((-2,2)\) satisfy the conclusion of the Mean Value "
-    r"Theorem on \([-2,2]\)?"
+    r"How many values of \(c\) in \((0,2)\) satisfy the conclusion of the Mean Value "
+    r"Theorem on \([0,2]\)?"
 )
 Q05_STEM = (
-    r"The graph of \(f(x)=x^3-<<coefficient>>x\) is shown on the interval "
+    r"The graph of the smooth function \(f(x)=\sin(<<coefficient>>\pi x)\) is shown on "
     r"\([<<left>>,<<right>>]\). How many values of \(c\) in \((<<left>>,<<right>>)\) "
     r"satisfy the conclusion of the Mean Value Theorem on \([<<left>>,<<right>>]\)?"
 )
@@ -39,49 +39,44 @@ def check_q05() -> dict[str, Any]:
         task=Q05_TASK,
         bindings=[
             bound("stem", Q05_STEM, "0"),
-            bound("figure", "x^3-<<coefficient>>*x", "curves.f.expr"),
+            bound("figure", "sin(<<coefficient>>*pi*x)", "curves.f.expr"),
             bound("figure", "y = f(x)", "curves.f.label"),
         ],
     )
     need(
-        (left, right, coefficient) == (Fraction(-2), Fraction(2), Fraction(3)),
+        (left, right, coefficient) == (Fraction(0), Fraction(2), Fraction(2)),
         "MVT graph parameters",
     )
     spec = spec_of(item)
-    expression = f"x^3-{bc_items.number_text(coefficient)}*x"
-    need(spec["curves"][0]["expr"] == expression, "the plotted cubic matches the bound graph")
+    expression = f"sin({bc_items.number_text(coefficient)}*pi*x)"
+    need(spec["curves"][0]["expr"] == expression, "plotted sinusoid matches stem")
+    need(spec["window"] == {"x": [-0.5, 2.5], "y": [-1.5, 1.5]}, "clear graph window")
     need(
-        item["options"] == {"A": r"\(2\)", "B": r"\(3\)", "C": r"\(8\)", "D": r"\(9\)"},
+        item["options"] == {"A": r"\(4\)", "B": r"\(5\)", "C": r"\(6\)", "D": r"\(7\)"},
         "all four count choices",
     )
+
     graph = bc_calc_expr.compile_expr(expression)
     need(
-        math.isclose(graph(float(left)), -2) and math.isclose(graph(float(right)), 2),
-        "endpoint values",
+        math.isclose(graph(float(left)), graph(float(right)), abs_tol=1e-12),
+        "equal endpoint values",
     )
-
-    # Method 1: solve f'(c) = the endpoint secant slope exactly.
     slope = (graph(float(right)) - graph(float(left))) / float(right - left)
-    # For f=x^3-a*x, f'=3x^2-a; the positive squared root is (slope+a)/3.
-    roots_squared = (Fraction(str(slope)) + coefficient) / 3
-    by_derivative = 2 if roots_squared > 0 and roots_squared < right**2 else 0
+    need(math.isclose(slope, 0, abs_tol=1e-12), "horizontal endpoint secant")
 
-    # Method 2: f' is strictly decreasing on the left half and increasing on the right;
-    # compare its values at 0 and the endpoints with the secant slope.
-    derivative_at_zero = -coefficient
-    derivative_at_edge = 3 * right**2 - coefficient
-    by_shape = int(derivative_at_zero < slope < derivative_at_edge) * 2
-    need(by_derivative == by_shape == 2, "independent MVT counts disagree")
+    # Exact roots of f'(c)=2*pi*cos(2*pi*c)=0 in (0,2).
+    roots = [Fraction(1, 4), Fraction(3, 4), Fraction(5, 4), Fraction(7, 4)]
+    by_derivative = sum(left < c < right for c in roots)
+    # The graph has one maximum and one minimum in each unit period.
+    extrema = [Fraction(1, 4), Fraction(3, 4), Fraction(5, 4), Fraction(7, 4)]
+    by_shape = sum(left < c < right for c in extrema)
+    need(by_derivative == by_shape == 4, "independent MVT counts disagree")
     errors = {d["option"]: d["error"] for d in item["distractors"]}
-    need(
-        errors
-        == {
-            "B": "count-zeros-of-function-instead-of-derivative-equation",
-            "C": "report-derivative-slope-difference",
-            "D": "report-right-endpoint-derivative",
-        },
-        "each distractor has a concrete count pathway",
-    )
+    need(errors == {
+        "B": "include-endpoints-with-extrema",
+        "C": "count-zero-crossings-and-turning-points",
+        "D": "count-zeros-of-function-instead-of-derivative-equation",
+    }, "each distractor has a concrete count pathway")
     options = numeric_options(item)
     keyed(item, [letter for letter, value in options.items() if value == Fraction(by_derivative)])
     need(item["key"] == item["slot"]["planned_key"] == "A", "exact key and planned key")
