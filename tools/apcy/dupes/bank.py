@@ -59,12 +59,15 @@ class Unit:
 
         When all four options collapse to the same placeholder (such as `<n>`), masking
         has erased what tells the options apart, so the lower-cased raw texts are compared instead.
+        A sign does not make a placeholder another one: `-<n>, -<n>, <n>, <n>` is a set of numbers
+        too, and is not evidence that two questions share their options.
         A mixed set keeps its placeholders (two addresses and two phrases): re-addressing it or
         reordering it does not make it a new set.
         """
         if not self.options:
             return None
-        if len(set(self.options)) == 1 and placeholder_only(self.options[0]):
+        unsigned = {option.lstrip("-\u2212+ ") for option in self.options}
+        if len(unsigned) == 1 and placeholder_only(next(iter(unsigned))):
             return ("raw", *self.options_light)
         return ("norm", *self.options)
 

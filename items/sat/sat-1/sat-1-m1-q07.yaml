@@ -1,0 +1,57 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q07
+slot:
+  number: 7
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: none}
+  seconds: 55
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The line, the point and the four equations are composed for this form from general knowledge of the point-slope form of a line; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: write-line-from-slope-and-point
+  concept: point-slope-form
+  evidence_kind: symbolic
+  direction: write-equation
+stem:
+  - type: paragraph
+    text: 'In the \(xy\)-plane, a line has slope \(-2\) and passes through the point \((3, 5)\). Which of the following is an equation of the line?'
+options:
+  A: '\(y = -2x + 11\)'
+  B: '\(y = -2x - 1\)'
+  C: '\(y = -2x + 5\)'
+  D: '\(y = 2x - 1\)'
+key: A
+rationale:
+  - type: paragraph
+    text: 'Choice A is correct. In slope-intercept form \(y = -2x + b\), the point \((3, 5)\) gives \(5 = -2(3) + b\), so \(b = 11\) and the equation is \(y = -2x + 11\).'
+  - type: paragraph
+    text: 'Choice B is incorrect because it writes the point-slope form as \(y - 5 = -2(x + 3)\), with the wrong sign on the x-coordinate of the point. Choice C is incorrect because it uses 5, the y-coordinate of the point, as the y-intercept. Choice D is incorrect because it has slope 2, not \(-2\).'
+distractors:
+  - option: B
+    error: point-x-sign-error
+    note: Writes y - 5 = -2(x + 3) instead of y - 5 = -2(x - 3), so the line passes through (-3, 5) and not (3, 5).
+  - option: C
+    error: y-coordinate-as-intercept
+    note: Takes the 5 from the point (3, 5) as the y-intercept of the line.
+  - option: D
+    error: slope-sign-error
+    note: Uses y - 5 = 2(x - 3), a slope of 2 in place of -2.
+skeleton: Substitute the coordinates of a point and the slope into the slope-intercept form of a line to find the intercept and write the equation.
+params:
+  slope: -2
+  px: 3
+  py: 5
+task: 'Which of the following is an equation of the line?'
+bindings:
+  - {in: stem, text: '\(<<slope>>\)'}
+  - {in: stem, text: '\((<<px>>, <<py>>)\)'}

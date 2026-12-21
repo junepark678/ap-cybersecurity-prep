@@ -197,10 +197,22 @@ truncated and rounded forms in the record (the specification says authors do not
 `function-graph` spec drawn by `bc_figures` (the BC generator), reached through `sat_figures`, so it
 is the same drawing and the same read-back as BC. A data display (`data-display`, or a bar or line
 graph in a Reading and Writing item) is a `bar-graph`, `line-graph` or `scatterplot` spec drawn by
-`sat_figures`. A geometry figure (`graphic: figure`: triangles, circles, labelled points) is drawn
-from a spec by a `geometry` kind of `sat_figures` that is declared and not built: six questions of
-`sat-1` need it and no pilot slot does. Every figure is grayscale (ink `#111111`, grid `#d0d0d0`, two
-grays for fills), carries a title and axis texts, and passes `safety_problems`: a fixed allowlist of
+`sat_figures`. A geometry figure (`graphic: figure`: polygons, triangles, circles, labelled points)
+is a `geometry` spec drawn by `sat_figures` too: named `points` (coordinates are positions, never
+read by a student), `segments` with an optional label and `side`, `angles` (a right-angle square, or
+an arc with an optional label such as `40°`) and `circles` (a center and a radius, optionally
+labelled). It has no axes: the frame is the bounding box of the points and circles, and the drawing
+is to scale unless the spec says `to_scale: false`, when the figure prints "Not drawn to scale." A
+to-scale spec is refused if a numeric segment, angle or radius label is not the drawn measure, or a
+right angle is not perpendicular, so the labels and the coordinates cannot disagree; `check_svg`
+then reads the drawing back (vertices, segment ends, circles, arcs and right-angle squares at the
+positions the coordinates give). The long description lists the labelled points, the labelled
+lengths, angles and radii and the marked right angles by their point names, and nothing else: an
+unlabelled length, a coordinate and any value a solver works out stay out of it (the disclosure
+rule reads the numbers the figure prints, `visible_numbers`). Its binding inputs are the title and
+each label, at lower-case addresses (`segments.ad.label`, `angles.abc.label`, `circles.o.label`).
+Every figure is grayscale (ink `#111111`, grid `#d0d0d0`, two grays for fills), carries a title
+(a data display also its axis texts), and passes `safety_problems`: a fixed allowlist of
 elements and attributes, no script, `href`, `style`, external `url()` or non-gray colour, and a
 256 KiB cap of ADR 0008; `safety_problems` also runs `svg_safe.check_svg`, the compile-time check,
 so a figure drawn here always compiles. A value a student must read lies on a gridline
@@ -214,7 +226,10 @@ checkable and sits inside the ADR 0008 rules.
 
 **Rejected.** A third-party plotting library (online assets, nondeterministic SVG); copying the BC
 generator into `sat_figures` (two sets of drift); hand-drawn SVG (nothing to read back); a
-screenshot or raster (no alt text, no scaling, offline fails nothing but accessibility does).
+screenshot or raster (no alt text, no scaling, offline fails nothing but accessibility does); for
+geometry, a free-form SVG fragment or path data in the spec (nothing to read back), tick marks,
+shading, three dimensions, arrowheads and curves other than circles (no slot needs them; a later
+slot that does extends the kind).
 
 ### 7. The ledger and review
 
@@ -326,6 +341,39 @@ item, not of a module); drafting by skill across modules (the module mix is what
 | `sat-1-m1-q14` | A | `bar-graph` of 20 students' books read; mean 2.65, median 2.5 | exact | sorted list and cumulative counts agree; calculator path reads 2.65; SVG read back |
 | `sat-1-m1-q16` | C | none (compose two linear functions) | exact | inverse-then-evaluate and `g(u) = 2u + 11` agree; three distractors reproduced |
 
+## Module m1 of sat-1
+
+All 22 slots are drafted. The 17 slots after the pilot (every key is recomputed in
+`tests/sat_machine_sat1.py` by two methods that share no code; every named wrong value or option is
+reproduced from the same params; each `spr` key is an exact rational and its accepted forms are
+derived twice and compared with the grader):
+
+| Item | Key | Stimulus / figure | Check kind | Result |
+|---|---|---|---|---|
+| `m1-q01` | D | none; `5(x - 2) = 3x + 12` | exact | collect terms and scan agree; 3 distractors reproduced |
+| `m1-q03` | C | context; a pump's unit rate and hours to minutes; calculator reads 960 | exact | rate and whole-interval counts agree |
+| `m1-q04` | B | `geometry` polygon ABCDEF, four sides labelled; calculator reads 58 | exact | rectangles and the shoelace formula on the drawn corners agree; SVG read back |
+| `m1-q05` | 26 | `function-graph` of a line, two marked points; extrapolation to 11 hours | exact | slope from the points and the curve's own expression agree; accepted form `26` |
+| `m1-q07` | A | none; a line from slope and a point | exact | intercept and a two-point test agree |
+| `m1-q08` | D | none; a line meets a parabola; graph slot | exact | quadratic formula and a scan agree; plotted curves cross at the key |
+| `m1-q10` | C | context; two ticket types | exact | elimination and every split tried agree |
+| `m1-q11` | D | none; `(2x - 3)(x + 4) - (x^2 - 5)` | exact | coefficients and seven evaluations agree |
+| `m1-q12` | 42 | none; an isosceles triangle's angles | exact | angle sum and a scan agree; accepted form `42` |
+| `m1-q13` | C | none; two inequalities, four ordered pairs | exact | substitution and the allowed y-interval agree |
+| `m1-q15` | B | none; the minimum of a quadratic | exact | vertex formula, completed square and a scan agree |
+| `m1-q17` | 9 | none; `sqrt(x - 5) = x - 7`, extraneous root 6; graph slot | exact | squaring and an `x = 5 + k^2` scan agree; the plotted curves meet once |
+| `m1-q18` | 5.4 | none; a perpendicular line's x-intercept (pretest) | exact | slope and a parametric line along the normal agree; accepted form `5.4` |
+| `m1-q19` | A | `geometry` right triangle with an altitude, `AD` and `DC` labelled | exact | `AB^2 = AD * AC` and a cross product on the drawn points agree; SVG read back |
+| `m1-q20` | D | `scatterplot` of eight points; the least squares line (pretest); calculator checks the point of means | exact | `Sxy / Sxx` and Cramer's rule on the normal equations agree |
+| `m1-q21` | B | none; `3/(x - 2) - 2/(x + 1)` | exact | numerator coefficients and nine exact evaluations agree |
+| `m1-q22` | A | none; constants that make a system dependent | exact | scaling and a vanishing determinant agree |
+
+The module's keys in order of the choice slots are `D B C B A D C D C A B C A D B A` (each letter
+four times, no letter twice in a row). Two things changed outside the items: `apcy dupes` no longer
+reports two questions only because their numeric options share signs (a set `-<n>, -<n>, <n>, <n>`
+is compared as written, like four `<n>`), and the registry `sat-1` namespace gained three settings
+and three objects.
+
 ## Unsettled
 
 * **Calculator mode (settled).** The blueprint's `switchable` mode is now permitted by the `sat/1`
@@ -334,7 +382,9 @@ item, not of a module); drafting by skill across modules (the module mix is what
 * **Figure block (settled).** Figures are v2 figure blocks (ADR 0008) and no longer paragraphs; the
   SVGs `sat_figures` draws pass `svg_safe` at compile time (a test compiles the complete form).
 * **Notes as bullets.** There is no list block, so notes compile to `• ` paragraphs (decision 2).
-* **Geometry figures.** The `geometry` kind is declared, not built; six `sat-1` slots need it.
+* **Geometry figures (settled).** The `geometry` kind is built (decision 6) in its smallest form;
+  `sat-1-m1-q04` and `q19` use it. Four slots of the later modules still need it. A figure that
+  needs more (a tangent mark, an equal-length tick, shading) extends the kind with its own test.
 * **Mixed namespaces.** `sat-N` uses the BC namespace shape (settings, objects, people).
 * **Sealed solves, editorial report, scope and time screens.** Left to #370 and to a reviewer of
   another family; the pilot ledger has `solves: []` and no editorial event.
@@ -347,5 +397,6 @@ check taking most of the time, about 20 batches. Math: 61 questions, 14 student-
 with a graph or a data display), 7 that need a calculator path, 6 geometry figures that need the
 `geometry` kind first, and a `tests/sat_machine_sat1.py` entry for each; about 15 batches plus one
 change to build the geometry generator (a day of work comparable to `sat_figures`). The editorial
-check is one reviewer pass per module. Forms 2 to 5 are 4 x 147 further questions drafted the same
+check is one reviewer pass per module. (Module `m1` of `sat-1` is now drafted: see the table
+below.) Forms 2 to 5 are 4 x 147 further questions drafted the same
 way, and each needs its registry namespace filled.

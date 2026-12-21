@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q10
+slot:
+  number: 10
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus: {kind: context, graphic: none}
+  seconds: 90
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The playhouse, the show and the prices are invented for this form; the question is composed from general knowledge of systems of linear equations and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    settings: [neighborhood playhouse]
+fingerprint:
+  task_shape: count-two-ticket-types-from-total-and-revenue
+  concept: linear-system-from-context
+  evidence_kind: verbal-context
+  direction: find-one-unknown
+stem:
+  - type: paragraph
+    text: A neighborhood playhouse sold 70 tickets to a Saturday show. Adult tickets cost 9 dollars each, and student tickets cost 5 dollars each. The playhouse collected 470 dollars from ticket sales. How many student tickets did the playhouse sell?
+options:
+  A: '\(30\)'
+  B: '\(35\)'
+  C: '\(40\)'
+  D: '\(94\)'
+key: C
+rationale:
+  - type: paragraph
+    text: 'Choice C is correct. Let \(a\) be the number of adult tickets and \(s\) the number of student tickets. Then \(a + s = 70\) and \(9a + 5s = 470\). Replacing \(a\) with \(70 - s\) gives \(630 - 9s + 5s = 470\), so \(4s = 160\) and \(s = 40\). Check: there are 30 adult tickets, and \(9(30) + 5(40) = 470\).'
+  - type: paragraph
+    text: 'Choice A is incorrect because 30 is the number of adult tickets. Choice B is incorrect because it assumes that half of the 70 tickets were student tickets, which does not give 470 dollars. Choice D is incorrect because it divides the 470 dollars by 5 as if every ticket sold were a student ticket.'
+distractors:
+  - option: A
+    error: reports-adult-count
+    note: Solves the system correctly but answers with the number of adult tickets, 30, instead of student tickets.
+  - option: B
+    error: assumes-equal-split
+    note: Takes half of the 70 tickets without using the prices or the total collected.
+  - option: D
+    error: revenue-over-student-price
+    note: Divides the 470 dollars by the 5-dollar student price as if all the money came from student tickets.
+skeleton: Write one equation for the number of items and one for the money collected, eliminate one unknown and solve for the requested count.
+params:
+  total: 70
+  adult_price: 9
+  student_price: 5
+  revenue: 470
+task: How many student tickets did the playhouse sell?
+bindings:
+  - {in: stem, text: 'sold <<total>> tickets to a Saturday show'}
+  - {in: stem, text: 'Adult tickets cost <<adult_price>> dollars each'}
+  - {in: stem, text: 'student tickets cost <<student_price>> dollars each'}
+  - {in: stem, text: 'collected <<revenue>> dollars from ticket sales'}

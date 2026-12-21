@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q19
+slot:
+  number: 19
+  module: m1
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: figure}
+  seconds: 105
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The right triangle, its segment and the four ratios are composed for this form from general knowledge of similar right triangles and trigonometric ratios; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sine-of-angle-in-subtriangle-of-altitude
+  concept: altitude-to-hypotenuse-and-similar-triangles
+  evidence_kind: geometry-figure
+  direction: find-trigonometric-ratio
+stem:
+  - type: paragraph
+    text: 'In the figure, triangle \(ABC\) has a right angle at \(B\), and point \(D\) lies on side \(AC\) so that \(BD\) is perpendicular to \(AC\). The lengths of \(AD\) and \(DC\) are given, in the same unit.'
+  - type: figure
+  - type: paragraph
+    text: 'What is the sine of angle \(ABD\)?'
+figure:
+  spec: figures/sat-1-m1-q19.fig.yaml
+  svg: figures/sat-1-m1-q19.svg
+  alt: "Diagram: Right triangle ABC with segment BD to side AC. It shows 4 labelled points, 5 segments and 2 marked angles."
+  long_description: "The labelled points are A, B, C and D. Segment AD is labelled 9. Segment DC is labelled 16. Segment AB has no label. Segment BC has no label. Segment BD has no label. Angle ABC is marked as a right angle. Angle ADB is marked as a right angle."
+options:
+  A: '\(\frac{3}{5}\)'
+  B: '\(\frac{3}{4}\)'
+  C: '\(\frac{4}{5}\)'
+  D: '\(\frac{4}{3}\)'
+key: A
+rationale:
+  - type: paragraph
+    text: 'Choice A is correct. Because \(BD\) is perpendicular to the hypotenuse of right triangle \(ABC\), the side \(AB\) satisfies \(AB^2 = AD \times AC = 9 \times 25 = 225\), so \(AB = 15\). In right triangle \(ABD\), the side opposite angle \(ABD\) is \(AD = 9\) and the hypotenuse is \(AB = 15\), so the sine of angle \(ABD\) is \(\frac{9}{15} = \frac{3}{5}\).'
+  - type: paragraph
+    text: 'The height is \(BD = \sqrt{9 \times 16} = 12\). Choice B is incorrect because \(\frac{3}{4} = \frac{9}{12}\) is the tangent of the angle. Choice C is incorrect because \(\frac{4}{5} = \frac{12}{15}\) is the cosine of the angle. Choice D is incorrect because \(\frac{4}{3} = \frac{12}{9}\) is the tangent inverted.'
+distractors:
+  - option: B
+    error: tangent-for-sine
+    note: Gives the tangent, opposite over adjacent, 9/12, instead of the sine.
+  - option: C
+    error: cosine-for-sine
+    note: Gives the cosine, adjacent over hypotenuse, 12/15, instead of the sine.
+  - option: D
+    error: ratio-inverted
+    note: Gives adjacent over opposite, 12/9, which is the inverse of the tangent and is greater than 1.
+skeleton: Use the right angle and the altitude to the hypotenuse to find the missing sides of a sub-triangle, then write the requested trigonometric ratio.
+params:
+  ad: 9
+  dc: 16
+task: 'What is the sine of angle \(ABD\)?'
+bindings:
+  - {in: figure, at: segments.ad.label, text: '<<ad>>'}
+  - {in: figure, at: segments.dc.label, text: '<<dc>>'}
+  - {in: figure, at: title, text: 'Right triangle ABC with segment BD to side AC'}

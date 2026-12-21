@@ -17,6 +17,7 @@ import pytest
 import sat_machine_lib as lib
 import sat_machine_sat1 as machine
 import yaml
+from apcy import sat_figures
 from apcy.yamlio import load_yaml
 
 LEDGER = Path("reviews/sat/sat-1/drafts.yaml")
@@ -28,7 +29,7 @@ def recomputed() -> dict[str, dict]:
     return machine.records()
 
 
-def test_every_math_pilot_item_has_a_record(recomputed: dict[str, dict]) -> None:
+def test_every_math_item_has_a_record(recomputed: dict[str, dict]) -> None:
     assert sorted(recomputed) == MATH
 
 
@@ -48,15 +49,39 @@ def test_the_records_name_two_methods_and_reproduce_the_distractors(
         assert found["kind"] == ("structural" if name.endswith("q02") else "exact")
 
 
+SPR = {
+    "sat-1-m1-q05": ["26"],
+    "sat-1-m1-q06": ["8"],
+    "sat-1-m1-q09": ["312.5"],
+    "sat-1-m1-q12": ["42"],
+    "sat-1-m1-q17": ["9"],
+    "sat-1-m1-q18": ["5.4"],
+}
+
+
 def test_only_the_student_produced_responses_list_accepted_forms(
     recomputed: dict[str, dict],
 ) -> None:
-    assert recomputed["sat-1-m1-q06"]["accepted_forms"] == ["8"]
-    assert recomputed["sat-1-m1-q09"]["accepted_forms"] == ["312.5"]
-    assert all(
-        recomputed[n]["accepted_forms"] == []
-        for n in ("sat-1-m1-q02", "sat-1-m1-q14", "sat-1-m1-q16")
-    )
+    for name, forms in SPR.items():
+        assert recomputed[name]["accepted_forms"] == forms, name
+    assert all(recomputed[n]["accepted_forms"] == [] for n in MATH if n not in SPR)
+
+
+def test_a_fraction_key_is_accepted_as_the_same_value_and_its_neighbours_are_refused() -> None:
+    value = lib.parse("27/5")
+    assert value == lib.parse("5.4")
+    cut = lib.values_by_digit_cut(value)
+    assert lib.accepts("5.4", value, cut) and lib.accepts("27/5", value, cut)
+    assert not lib.accepts("5.3", value, cut) and not lib.accepts("5.5", value, cut)
+
+
+def test_the_slots_that_ask_for_a_response_are_the_six_student_produced_ones() -> None:
+    from apcy.yamlio import load_yaml as read
+
+    blueprint = read(machine.BLUEPRINT)
+    module = next(m for m in blueprint["modules"] if m["id"] == "m1")
+    asked = sorted(s["id"] for s in module["slots"] if s["format"] == "spr")
+    assert asked == sorted(SPR)
 
 
 # -- a changed input fails the check ------------------------------------------------------------
@@ -89,6 +114,40 @@ def edit(path: Path, old: str, new: str) -> None:
         ("sat-1-m1-q16", "key: C", "key: D"),
         ("sat-1-m1-q02", "key: B", "key: A"),
         ("sat-1-m1-q02", "h: 1", "h: 2"),
+        ("sat-1-m1-q01", "factor: 5", "factor: 6"),
+        ("sat-1-m1-q01", "key: D", "key: C"),
+        ("sat-1-m1-q03", "hours: 2", "hours: 3"),
+        ("sat-1-m1-q03", "key: C", "key: B"),
+        ("sat-1-m1-q04", "bottom: 10", "bottom: 11"),
+        ("sat-1-m1-q04", "key: B", "key: C"),
+        ("sat-1-m1-q05", "start: 4", "start: 5"),
+        ("sat-1-m1-q05", 'key: ["26"]', 'key: ["22"]'),
+        ("sat-1-m1-q07", "px: 3", "px: 4"),
+        ("sat-1-m1-q07", "key: A", "key: B"),
+        ("sat-1-m1-q08", "const: 5", "const: 6"),
+        ("sat-1-m1-q08", "key: D", "key: C"),
+        ("sat-1-m1-q10", "revenue: 470", "revenue: 480"),
+        ("sat-1-m1-q10", "key: C", "key: B"),
+        ("sat-1-m1-q11", "const3: 5", "const3: 6"),
+        ("sat-1-m1-q11", "key: D", "key: C"),
+        ("sat-1-m1-q12", "a_const: 10", "a_const: 11"),
+        ("sat-1-m1-q12", 'key: ["42"]', 'key: ["69"]'),
+        ("sat-1-m1-q13", "b2: 6", "b2: 7"),
+        ("sat-1-m1-q13", "key: C", "key: B"),
+        ("sat-1-m1-q15", "linear: 12", "linear: 10"),
+        ("sat-1-m1-q15", "key: B", "key: A"),
+        ("sat-1-m1-q17", "shift: 7", "shift: 8"),
+        ("sat-1-m1-q17", 'key: ["9"]', 'key: ["6"]'),
+        ("sat-1-m1-q18", "qy: 1", "qy: 2"),
+        ("sat-1-m1-q18", 'key: ["5.4"]', 'key: ["6.6"]'),
+        ("sat-1-m1-q19", "dc: 16", "dc: 17"),
+        ("sat-1-m1-q19", "key: A", "key: B"),
+        ("sat-1-m1-q20", "y4: 26", "y4: 27"),
+        ("sat-1-m1-q20", "key: D", "key: C"),
+        ("sat-1-m1-q21", "n2: 2", "n2: 3"),
+        ("sat-1-m1-q21", "key: B", "key: A"),
+        ("sat-1-m1-q22", "d: 9", "d: 8"),
+        ("sat-1-m1-q22", "key: A", "key: B"),
     ],
 )
 def test_a_changed_input_or_key_fails_its_check(
@@ -107,6 +166,36 @@ def test_a_figure_changed_without_its_params_fails(copy_of_items: Path) -> None:
     )
     with pytest.raises(machine.CheckFailure):
         machine.check_q14()
+
+
+@pytest.mark.parametrize(
+    ("item", "path", "old", "new"),
+    [
+        ("sat-1-m1-q04", "figures/sat-1-m1-q04.fig.yaml", '"10"', '"11"'),
+        ("sat-1-m1-q04", "figures/sat-1-m1-q04.fig.yaml", "x: 10, y: 4", "x: 11, y: 4"),
+        ("sat-1-m1-q19", "figures/sat-1-m1-q19.fig.yaml", "x: 9, y: 12", "x: 9, y: 13"),
+        ("sat-1-m1-q19", "figures/sat-1-m1-q19.fig.yaml", '"16"', '"17"'),
+        ("sat-1-m1-q05", "figures/sat-1-m1-q05.fig.yaml", "x: 4, y: 12", "x: 4, y: 13"),
+        ("sat-1-m1-q20", "figures/sat-1-m1-q20.fig.yaml", "x: 4, y: 26", "x: 4, y: 27"),
+    ],
+)
+def test_a_figure_changed_without_its_params_or_its_drawing_fails(
+    copy_of_items: Path, item: str, path: str, old: str, new: str
+) -> None:
+    edit(copy_of_items / path, old, new)
+    with pytest.raises(machine.CheckFailure):
+        machine.CHECKS[item]()
+
+
+def test_a_geometry_check_reads_the_coordinates_not_only_the_labels(copy_of_items: Path) -> None:
+    """A to-scale spec cannot be re-drawn with a label that contradicts its coordinates, and the
+    committed drawing no longer matches a spec whose corner moved, so the key check refuses it."""
+    spec_path = copy_of_items / "figures" / "sat-1-m1-q04.fig.yaml"
+    edit(spec_path, "x: 10, y: 0, label: B", "x: 12, y: 0, label: B")
+    with pytest.raises(sat_figures.FigureError):
+        sat_figures.render(sat_figures.load_spec(spec_path))
+    with pytest.raises(machine.CheckFailure):
+        machine.check_q04()
 
 
 def test_a_task_edited_with_its_binding_still_fails(copy_of_items: Path) -> None:

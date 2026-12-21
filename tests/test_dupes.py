@@ -1370,3 +1370,18 @@ def test_different_types_of_placeholders_preserve_option_collisions(tmp_path: Pa
     write_pack(tmp_path, "exam-1", [first, second])
     (finding,) = scan([tmp_path / "exam-1"])
     assert finding.options_equal and "options" in finding.failing(0.7)
+
+
+def test_numeric_options_of_both_signs_are_compared_as_written(tmp_path: Path) -> None:
+    """`-<n>, -<n>, <n>, <n>` is a set masking has emptied of what tells options apart, like four
+    `<n>`: two questions whose answers merely share signs do not share their options."""
+    first = item("exam-1", 1, "What is the least value?", ["-25", "-11", "3", "7"])
+    second = item("exam-1", 2, "Which sum is correct?", ["-42", "-18", "18", "42"])
+    write_pack(tmp_path, "exam-1", [first, second])
+    assert not any(f.options_equal for f in scan([tmp_path / "exam-1"]))
+    other = tmp_path / "other"
+    other.mkdir()
+    again = item("exam-1", 1, "Which sum is correct?", ["-42", "-18", "18", "42"])
+    copy = item("exam-1", 2, "Which sum is correct?", ["-42", "-18", "18", "42"])
+    write_pack(other, "exam-1", [again, copy])
+    assert any(f.options_equal for f in scan([other / "exam-1"]))
