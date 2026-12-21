@@ -13,12 +13,12 @@ solution:
   text: >-
     Put \(u=1/x\). For positive \(u\), the ratio is \((3+u\sin(1/u))/\sqrt{7+4u^2}\).
     Since \(-1\le\sin(1/u)\le1\), it is squeezed between
-    \((3-u)/\sqrt{7+4u^2}\) and \((3+u)/\sqrt{7+4u^2}\); both bounding functions
+    \((3-u)/\sqrt{7+4u^2}\) and \((3+u)/\sqrt{7+4u^2}\). Both bounding functions
     evaluate at \(u=0\) to \(3/\sqrt7\). Independently, the dominant coefficient ratio
-    is also \(3/\sqrt7=1.133893\ldots\), so the methods agree and the limit rounds to
+    is also \(3/\sqrt7=1.133893\ldots\), so the limit rounds to
     1.134. In table mode, set Start x=20000 and Step=20000. The cells at x=20000,
-    40000, and 60000 display 1.133904, 1.133902, and 1.133899. Each supports 1.134
-    to the nearest thousandth; these rounded table values are evidence, not the exact limit.
+    40000, and 60000 display 1.13390442, 1.13390236, and 1.13389945. Each supports 1.134
+    to the nearest thousandth. The squeeze argument establishes the limit.
 methods:
 - {name: dominant-growth, summary: Divide numerator and denominator by x and use boundedness of sine.}
 - {name: calculator-table-trend, summary: Evaluate at increasing positive inputs and identify the stabilized value.}
@@ -27,7 +27,7 @@ distractors:
 - {option: B, error: divide-by-radicand-coefficient, note: 'Divides the leading numerator coefficient by the radicand coefficient directly, giving 3/7=0.429 instead of taking the square root.'}
 - {option: C, error: add-leading-radical-and-constant, note: 'Adds the leading square root sqrt(7) and lower-order constant 4 in the denominator, giving 3/(sqrt(7)+4), approximately 0.451.'}
 calculator_path:
-- {op: table, expr: '(3*x+sin(x))/sqrt(7*x^2+4)', reads: 'Start x=20000 and Step=20000. x=20000, 40000, 60000 display 1.133904, 1.133902, 1.133899; each rounds to 1.134. Table values are not the exact limit.'}
+- {op: table, expr: '(3*x+sin(x))/sqrt(7*x^2+4)', reads: 'Start x=20000 and Step=20000. x=20000, 40000, 60000 display 1.13390442, 1.13390236, 1.13389945; each rounds to 1.134. The squeeze argument establishes the limit.'}
 skeleton: Compare dominant linear growth in a trigonometric numerator and radical denominator to determine a limit.
 params: {numerator_coefficient: 3, denominator_coefficient: 7, constant: 4, power: 2}
 bindings:

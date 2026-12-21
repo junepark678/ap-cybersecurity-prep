@@ -187,9 +187,13 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
     need((a, b, c, p) == (3, 7, 4, 2), "frozen limit parameters")
     # Squeeze after u=1/x and independently compare the dominant coefficient ratio.
     analytic = a / math.sqrt(b)
-    lower_at_zero = (a - 0) / math.sqrt(b + c * 0**2)
-    upper_at_zero = (a + 0) / math.sqrt(b + c * 0**2)
-    need(lower_at_zero == upper_at_zero == analytic, "squeeze bounds and coefficient ratio agree")
+
+    def bounds(u: float) -> tuple[float, float]:
+        scale = math.hypot(math.sqrt(b), math.sqrt(c) * u)
+        return (a - u) / scale, (a + u) / scale
+
+    lower, upper = bounds(0)
+    need(lower == upper, "squeeze bounds coincide at zero")
     path = item["calculator_path"][0]
     need(
         "Start x=20000 and Step=20000" in path["reads"],
@@ -198,16 +202,17 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
     fn = compiled(path["expr"])
     xs = (20_000, 40_000, 60_000)
     samples = [fn(float(x)) for x in xs]
+    for x, value in zip(xs, samples, strict=True):
+        lo, hi = bounds(1 / x)
+        need(lo <= value <= hi, "calculator sample fits the squeeze bounds")
     errors = [abs(v - analytic) for v in samples]
     need(
-        all(error < 0.000012 for error in errors)
-        and errors[0] > errors[1] > errors[2],
+        all(error < 0.000012 for error in errors) and errors[0] > errors[1] > errors[2],
         "independent calculator cells have shrinking errors below 0.000012",
     )
-    need(
-        [f"{value:.6f}" for value in samples] == ["1.133904", "1.133902", "1.133899"],
-        "calculator six-decimal displays",
-    )
+    for value in samples:
+        display = f"{value:.8f}"
+        need(display in path["reads"] and display in item["solution"][0]["text"], "table readout")
     need(all(round(value, 3) == 1.134 for value in samples), "each display supports 1.134")
     options = numeric_options(item)
     need(
@@ -234,7 +239,8 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         },
         "q03 distractors name their checked calculations",
     )
-    gap = relative_gap(analytic, samples[-1])
+    # Compare the exact limiting expressions, not a finite table sample.
+    gap = relative_gap(analytic, lower)
     scaled = 1000 * analytic
     fractional = scaled - math.floor(scaled)
     stable_margin = abs(fractional - 0.5)
@@ -247,7 +253,8 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         "numeric",
         f"{analytic:.13f}",
         [
-            "squeeze-after-u-reciprocal-and-dominant-coefficient-ratio",
+            "dominant-coefficient-ratio",
+            "squeeze-after-u-reciprocal",
             "calculator-table-cell-errors",
         ],
         agreement_text(gap),
@@ -256,6 +263,7 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         truncated="1.133",
         margin_ok=True,
     )
+
 
 CHECKS = {Q01: _check_q01, Q02: _check_q02, Q03: _check_q03}
 
