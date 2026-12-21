@@ -116,6 +116,7 @@ test('simulated clock proves all four BC-1 limits, break, sleep/resume and retur
   await page.clock.runFor(62 * 60_000);
   await expect(page.getByRole('heading', { name: 'Section 2', exact: true })).toBeFocused();
   await startSection(page);
+  await expect(timer).toHaveText('38:00');
   // Simulate sleep/resume on the real second timed module. The section clock keeps advancing.
   await page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); });
   // Jump over a minute without delivering the missing ticks.
