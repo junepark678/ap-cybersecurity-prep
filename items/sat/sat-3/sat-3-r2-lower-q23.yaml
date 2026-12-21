@@ -24,17 +24,16 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: qualification-of-evidence
+  concept: lighting-observation-causal-limit
   evidence_kind: observed-pattern-and-causal-limit
   direction: temper-inference
 passage:
   kind: text
   paragraphs:
-  - Biologist Mara Ilyan recorded the calls of tree frogs in wetlands with different amounts of
-    roadside noise. The frogs called at higher pitches near busy roads, but their calls returned
-    to lower pitches at quieter sites. A separate lab study found that some frog species can shift
-    pitch within a single evening. ______, Ilyan cautions that her field recordings cannot establish
-    whether noise alone caused the changes.
+  - A field biologist compared the feeding times of bats at two forest edges. At a site with brighter
+    evening lights, bats began feeding later; at a darker site, they began earlier. A separate experiment
+    found that some insects remain active longer under artificial light. ______, the field observations
+    alone do not show that lighting caused the bats’ schedule to change.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -46,31 +45,31 @@ options:
 key: A
 support:
   quotes:
-  - The frogs called at higher pitches near busy roads, but their calls returned to lower pitches
-    at quieter sites.
-  - A separate lab study found that some frog species can shift pitch within a single evening. ______,
-    Ilyan cautions that her field recordings cannot establish whether noise alone caused the changes.
+  - At a site with brighter evening lights, bats began feeding later; at a darker site, they began
+    earlier.
+  - the field observations alone do not show that lighting caused the bats’ schedule to change
 rationale:
 - type: paragraph
-  text: Choice A is correct. “Still” signals that the caution remains despite a field pattern and
-    a separate finding that frogs can shift pitch.
+  text: 'Choice A is correct. The separate experiment and field pattern may suggest a connection,
+    but the limitation remains: the observations alone do not establish cause.'
 - type: paragraph
-  text: Choice B is incorrect. “Therefore” suggests the prior evidence establishes the causal conclusion;
-    the final sentence instead says it cannot.
+  text: Choice B is incorrect. The evidence does not establish that lighting caused the change,
+    so it cannot support a conclusive inference.
 - type: paragraph
-  text: Choice C is incorrect. The caution does not illustrate the lab finding; it limits what the
-    field recordings establish.
+  text: Choice C is incorrect. The limitation is not an example of the experiment’s finding about
+    insect activity.
 - type: paragraph
-  text: Choice D is incorrect. A limitation on causal inference is not another parallel finding
-    about frogs’ pitch.
+  text: Choice D is incorrect. A caution about what the observations prove is not a parallel observation
+    about bats or insects.
 distractors:
 - option: B
   error: unsupported-conclusion
-  note: “Therefore” suggests the prior evidence establishes the causal conclusion; the final sentence
-    instead says it cannot.
+  note: The evidence does not establish that lighting caused the change, so it cannot support a
+    conclusive inference.
 - option: C
-  error: wrong-function
-  note: The caution does not illustrate the lab finding; it limits what the field recordings establish.
+  error: wrong-example
+  note: The limitation is not an example of the experiment’s finding about insect activity.
 - option: D
-  error: false-equivalence
-  note: A limitation on causal inference is not another parallel finding about frogs’ pitch.
+  error: false-parallel
+  note: A caution about what the observations prove is not a parallel observation about bats or
+    insects.

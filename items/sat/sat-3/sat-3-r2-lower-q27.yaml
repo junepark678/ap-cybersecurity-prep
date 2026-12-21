@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: synthesize-location-source-mechanism
+  concept: reservoir-location-route-pump
   evidence_kind: place-and-mechanism
   direction: describe-system
 passage:
@@ -38,8 +38,8 @@ passage:
   - An electric pump replaced the steam pump in 1922.
 stem:
 - type: paragraph
-  text: The student wants to describe the first reservoir’s location and the route water took to
-    reach it. Which choice best accomplishes this goal?
+  text: The student wants to describe the first reservoir’s location and the route river water took
+    to reach it, including the kind of pump used. Which choice best accomplishes this goal?
 options:
   A: The first reservoir stood east of town, on a ridge above the river from which water was pumped.
   B: Water from the river was pumped uphill to Bellford’s first reservoir, which stood east of town.
@@ -49,32 +49,33 @@ options:
 key: D
 support:
   notes:
+  - 1
   - 2
-  - 3
   quotes:
   - The first reservoir stood on a ridge east of town.
+  - A steam pump moved water uphill from the river to the reservoir.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The statement combines the reservoir’s location with the steam pump’s
-    uphill delivery of river water.
+  text: Choice D is correct. This identifies the reservoir’s eastern ridge location, the river source,
+    the uphill route, and the steam pump.
 - type: paragraph
-  text: Choice A is incorrect. This gives the reservoir location and river relationship but omits
-    the mechanism by which water reached it.
+  text: Choice A is incorrect. This locates the reservoir and mentions pumping from the river but
+    does not identify the steam pump.
 - type: paragraph
-  text: Choice B is incorrect. This gives the source, uphill route, and reservoir location but omits
-    the steam pump that moved the water.
+  text: Choice B is incorrect. This gives the source, uphill route, and location but does not say
+    the pump was steam-powered.
 - type: paragraph
-  text: Choice C is incorrect. This gives the source and pump mechanism but omits the reservoir’s
-    position east of town.
+  text: Choice C is incorrect. This identifies the source and mechanism but not that the reservoir
+    stood on a ridge east of town.
 distractors:
 - option: A
-  error: planning-event
-  note: This gives the reservoir location and river relationship but omits the mechanism by which
-    water reached it.
+  error: mechanism-omitted
+  note: This locates the reservoir and mentions pumping from the river but does not identify the
+    steam pump.
 - option: B
-  error: capacity-only
-  note: This gives the source, uphill route, and reservoir location but omits the steam pump that
-    moved the water.
+  error: pump-type-omitted
+  note: This gives the source, uphill route, and location but does not say the pump was steam-powered.
 - option: C
-  error: later-equipment-change
-  note: This gives the source and pump mechanism but omits the reservoir’s position east of town.
+  error: location-omitted
+  note: This identifies the source and mechanism but not that the reservoir stood on a ridge east
+    of town.

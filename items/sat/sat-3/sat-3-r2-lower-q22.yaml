@@ -24,49 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: benefit-tradeoff-contrast
-  evidence_kind: benefit-followed-by-cost
-  direction: qualify-benefit
+  concept: kiln-time-cost-policy
+  evidence_kind: tradeoff-and-policy-response
+  direction: explain-policy
 passage:
   kind: text
   paragraphs:
   - A ceramic studio tested two kiln schedules on identical tiles. Slow firing produced fewer surface
-    cracks, so the studio chose it for outdoor pieces. The schedule also requires the kiln to run
-    for several extra hours. ______, the improved durability comes with a substantial time cost.
+    cracks than rapid firing, and the studio selected it for tiles intended for outdoor use. The
+    slower schedule also kept each kiln occupied for several extra hours. ______, the studio now
+    reserves that schedule for orders where reduced cracking matters most.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
   A: For example
-  B: As a result
-  C: Even so
-  D: Similarly
+  B: Even so
+  C: For that reason
+  D: At the same time
 key: C
 support:
   quotes:
-  - Slow firing produced fewer surface cracks, so the studio chose it for outdoor pieces. The schedule
-    also requires the kiln to run for several extra hours. ______, the improved durability comes
-    with a substantial time cost.
+  - The slower schedule also kept each kiln occupied for several extra hours.
+  - the studio now reserves that schedule for orders where reduced cracking matters most
 rationale:
 - type: paragraph
-  text: Choice C is correct. “Even so” marks the contrast between the advantage and the time burden.
+  text: Choice C is correct. The studio limits the slower schedule because its extra kiln time makes
+    it useful chiefly when the reduction in cracks is especially valuable.
 - type: paragraph
-  text: Choice A is incorrect. The time cost is not an example of improved durability; it is a separate
-    drawback.
+  text: Choice A is incorrect. The order policy is an application of the tradeoff, not an example
+    of a crack or kiln schedule.
 - type: paragraph
-  text: Choice B is incorrect. The final sentence does not state a result of the added firing time;
-    it summarizes the tradeoff against the benefit.
+  text: Choice B is incorrect. The final policy responds to the time cost rather than proceeding
+    despite it.
 - type: paragraph
-  text: Choice D is incorrect. The time burden does not parallel the improvement in durability;
-    it qualifies that benefit.
+  text: Choice D is incorrect. The sentence gives a policy based on the tradeoff, not a second simultaneous
+    result.
 distractors:
 - option: A
-  error: example-not-contrast
-  note: The time cost is not an example of improved durability; it is a separate drawback.
+  error: wrong-example
+  note: The order policy is an application of the tradeoff, not an example of a crack or kiln schedule.
 - option: B
-  error: causal-overclaim
-  note: The final sentence does not state a result of the added firing time; it summarizes the tradeoff
-    against the benefit.
+  error: concession-mismatch
+  note: The final policy responds to the time cost rather than proceeding despite it.
 - option: D
-  error: false-parallel
-  note: The time burden does not parallel the improvement in durability; it qualifies that benefit.
+  error: false-simultaneity
+  note: The sentence gives a policy based on the tradeoff, not a second simultaneous result.
