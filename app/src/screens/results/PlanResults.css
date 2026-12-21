@@ -12,6 +12,9 @@
   .PlanMark__block { min-inline-size: 0; }
   .PlanMark__block h4 { margin: 0 0 .25rem; }
   .PlanMark__written { white-space: pre-wrap; }
+  /* A worked answer keeps its authored line breaks and indentation, as it did as plain text; each formula keeps its own
+     box, which never wraps (Math.css). */
+  .PlanMark__answer .Blocks__paragraph { white-space: pre-wrap; }
   .PlanMark__criteria { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
   .PlanMark__criterion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;
     padding: .75rem; border: 1px solid currentColor; border-radius: .25rem; }

@@ -795,8 +795,8 @@ development build's plan lab (`dist/gallery-plan.html`, never in a release) stil
 same components.
 
 A finished plan sitting shows its results through the same summary and score provider (#361). Its rubric criteria
-and worked answers are drawn through the #342 renderer, so their formulas read as MathML (ADR 0005); the student's own
-response stays plain text. For
+and worked answers are drawn through the #342 renderer, so their formulas read as MathML (ADR 0005). A worked answer
+keeps its authored line breaks and indentation. The student's own response stays plain text. For
 `weighted-rubric`, a written question's rubric is the `scoring.criteria` of its answers record: its points must add up to
 `scoring.points`, or the question reads as having no rubric and is left out of every total, never counted as zero. Each
 criterion is judged Earned (all of its points), Not earned or, until judged, Unjudged, and an unjudged criterion is not

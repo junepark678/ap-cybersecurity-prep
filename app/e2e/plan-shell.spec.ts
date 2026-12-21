@@ -174,6 +174,39 @@ test.describe('the results\' formulas', () => {
         expect(reached.size).toBe(count);
         await shot(`marking-formulas-${width}`);
       });
+
+      test('R14: the worked answer keeps its authored line breaks and indentation beside its formulas', async ({ page, appUrl, shot }) => {
+        await open(page, appUrl);
+        await finishMath(page);
+        await markTab(page).click();
+        await page.getByRole('button', { name: text.planMarkWorkedShow }).press('Enter');
+        const worked = page.getByRole('region', { name: text.planMarkWorked });
+        // fx-math's worked answer is three authored lines, the second indented by four spaces, with two formulas on each.
+        await expect(worked.locator('math')).toHaveCount(6);
+        await expect(worked.locator('.Math__fallback')).toHaveCount(0);
+        const starts = await worked.evaluate(region => ['The quotient', 'it lies', 'so it tends'].map(words => {
+          const walker = document.createTreeWalker(region, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const at = node.textContent!.indexOf(words);
+            if (at < 0) continue;
+            const range = document.createRange();
+            range.setStart(node, at);
+            range.setEnd(node, at + 1);
+            const { left, top, bottom } = range.getBoundingClientRect();
+            return { left, top, bottom };
+          }
+          return null;
+        }));
+        const [first, second, third] = starts;
+        expect(first && second && third, 'each line\'s first words are drawn').toBeTruthy();
+        expect(second!.top, 'the second line starts below the first').toBeGreaterThanOrEqual(first!.bottom - 1);
+        expect(third!.top, 'the third line starts below the second').toBeGreaterThanOrEqual(second!.bottom - 1);
+        expect(second!.left - first!.left, 'the second line keeps its indentation').toBeGreaterThan(8);
+        expect(Math.abs(third!.left - first!.left), 'the third line starts at the margin').toBeLessThan(2);
+        // A long line still wraps in the window: nothing scrolls sideways.
+        expect(await worked.evaluate(region => region.scrollWidth <= region.clientWidth)).toBe(true);
+        await shot(`worked-lines-${width}`);
+      });
     });
   }
 });
