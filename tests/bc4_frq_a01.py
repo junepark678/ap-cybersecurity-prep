@@ -139,6 +139,16 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     integrands = (area_integrand, washer_integrand, triangle_integrand)
     nums_gk = tuple(gauss_kronrod(q, left, b) for q in integrands)
     nums_simpson = tuple(_simpson(q, left, root) for q in integrands)
+    graph_bound = 1.19
+    graph_area = gauss_kronrod(area_integrand, left, graph_bound)
+    unscaled_washers = gauss_kronrod(lambda x: f(x) ** 2 - g(x) ** 2, left, b)
+    prematurely_rounded_volume = round(unscaled_washers, 3) * math.pi
+    need(abs(graph_area - 1.79983747941102) < 1e-12, "graph-bound probe changed")
+    need(abs(unscaled_washers - 4.41629738172148) < 1e-12, "unscaled washer value changed")
+    need(
+        rounded_text(prematurely_rounded_volume) == "13.873",
+        "premature washer rounding probe changed",
+    )
     expected = ("1.800", "13.874", "0.731")
     for i, (value, independent, wanted) in enumerate(
         zip(nums_gk, nums_simpson, expected, strict=True)
@@ -196,6 +206,30 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         else:
             unit = "square units" if pid == "a" else "cubic units"
             need(last["units"] == unit and unit in response, f"part {pid}: units differ")
+        if pid == "a":
+            a2 = part["rubric"][1]
+            earning_response = a2["examples"]["earning"]["response"]
+            denying_response = a2["examples"]["not_earning"]["response"]
+            need(
+                "1.18766582198087863655" in a2["earns"]
+                and "graph estimate of 1.19 alone is insufficient" in a2["earns"]
+                and "full-precision" in a2["earns"]
+                and "b=1.18766582198087863655" in earning_response.replace(" ", "")
+                and "1.799862283061969" in earning_response
+                and "1.19" in denying_response
+                and "graph estimate" in a2["examples"]["not_earning"]["verdict"],
+                "area evaluation does not require and demonstrate calculator crossing evidence",
+            )
+        if pid == "b":
+            b2 = part["rubric"][1]
+            response = b2["examples"]["not_earning"]["response"]
+            need(
+                b2["rounding"]["premature"] == "13.873"
+                and "4.41629738172148" in response
+                and "4.416" in response
+                and "premature-rounding error" in b2["examples"]["not_earning"]["verdict"],
+                "washer premature-rounding example is missing or changed",
+            )
         setup = part["rubric"][0]["examples"]
         need(
             setup["earning"]["response"][:-2] in point["examples"]["earning"]["response"],
@@ -249,7 +283,9 @@ def test_numerical_region() -> None:
         (("figure", "alt"), "wrong"),
         (("parts", 0, "calculator_path", 1, "to"), "1.1"),
         (("parts", 1, "rubric", 1, "rounding", "accepted"), ["0.700"]),
+        (("parts", 1, "rubric", 1, "rounding", "premature"), None),
         (("parts", 0, "rubric", 1, "rounding", "accepted"), ["0.300"]),
+        (("parts", 0, "rubric", 1, "earns"), "Evaluates the correct integral as 1.800."),
         (("parts", 1, "rubric", 0, "examples", "earning", "response"), "wrong"),
         (("parts", 2, "rubric", 0, "examples", "earning", "response"), "wrong"),
         (("parts", 2, "rubric", 2, "examples", "earning", "response"), "The side is known."),

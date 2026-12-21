@@ -56,14 +56,14 @@ parts:
       - id: a2
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Evaluates the correct area integral as 1.800 rounded or 1.799 truncated to three decimal places; setup alone does not earn this evaluation point. An equivalent exact evaluation earns credit when the correct setup is shown. A longer decimal approximation must begin with 1.799.'
-        not_earned: 'Gives an incorrect value or reports a value unsupported by the correct integral.'
+        earns: 'Shows calculator evidence for the crossing \(b\approx1.18766582198087863655\ldots\) (intersect on the curves in (1,1.25)), or an equivalent full-precision root command and evaluated result; evaluates the correct area as 1.800 rounded or 1.799 truncated. A graph estimate of 1.19 alone is insufficient. Setup alone does not earn this point. Exact evaluation earns with the correct setup and crossing evidence; longer decimal approximation must begin with 1.799.'
+        not_earned: 'Uses 1.19 based only on the graph without calculator crossing evidence, gives an incorrect value, or reports a value unsupported by the correct integral.'
         depends: {rule: requires, point: a1}
         rounding: {accepted: ['1.800', '1.799'], premature: null}
         methods: [upper-minus-lower, calculator-area]
         examples:
-          earning: {response: '\(\int_0^b[(x+1.5)-(x^5+0.35\sin x)]\,dx\approx1.799862283061969\approx1.800\)', verdict: 'Earned: the value is correctly evaluated and rounded.'}
-          not_earning: {response: '\(\int_0^b[(x+1.5)-(x^5+0.35\sin x)]\,dx=1.700\)', verdict: 'Not earned: the integral is evaluated incorrectly.'}
+          earning: {response: '\(b=1.18766582198087863655\ldots\) from the calculator intersection; \(\int_0^b[(x+1.5)-(x^5+0.35\sin x)]\,dx=1.799862283061969\approx1.800\)', verdict: 'Earned: the calculator crossing and its full-precision bound are shown, and the correct integral is evaluated and rounded.'}
+          not_earning: {response: '\(b\approx1.19\) read from the graph; area reported as 1.700.', verdict: 'Not earned: 1.19 is only a graph estimate; no calculator crossing evidence or valid evaluation is shown.'}
       - id: a3
         skill_group: '4.A-4.E'
         kind: units
@@ -112,11 +112,11 @@ parts:
         earns: 'Evaluates a correct volume setup as 13.874; setup alone does not earn this point. An equivalent exact evaluation earns credit when supported by the correct setup. A longer decimal approximation must begin with 13.874.'
         not_earned: 'Does not give a correct volume evaluation or reports a value unsupported by a correct setup.'
         depends: {rule: requires, point: b1}
-        rounding: {accepted: ['13.874'], premature: null}
+        rounding: {accepted: ['13.874'], premature: '13.873'}
         methods: [washer-method, calculator-washers, cylindrical-shells]
         examples:
           earning: {response: '\(\pi\int_0^b[(x+1.5)^2-(x^5+0.35\sin x)^2]dx\approx13.874207410484045\approx13.874\)', verdict: 'Earned: the washer integral is correctly evaluated.'}
-          not_earning: {response: '\(\pi\int_0^b[(x+1.5)^2-(x^5+0.35\sin x)^2]dx=13.800\)', verdict: 'Not earned: the reported value is not correctly rounded.'}
+          not_earning: {response: '\(\int_0^b[(x+1.5)^2-(x^5+0.35\sin x)^2]dx\approx4.41629738172148\to4.416;\;4.416\pi\approx13.873\)', verdict: 'Not earned: rounding the unscaled integral to 4.416 before multiplying by \(\pi\) causes a premature-rounding error; the correctly rounded volume is 13.874.'}
       - id: b3
         skill_group: '4.A-4.E'
         kind: units
