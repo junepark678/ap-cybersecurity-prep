@@ -18,7 +18,7 @@ inventory:
   state: checked
 - id: bc-1-mcq-a-q05
   slot_sha256: 2dbf83b742d25cd23ddeeaa9217a1cf0cd637d59da4acde42fc2254fca62b409
-  state: drafted
+  state: checked
 - id: bc-1-mcq-a-q06
   slot_sha256: 4e5c83d624e4f7ed20bd6db717a8a756f6f911cbfe39e8d420aefff11f7c44d6
   state: checked
@@ -45,7 +45,7 @@ inventory:
   state: checked
 - id: bc-1-mcq-a-q14
   slot_sha256: a308db14b6c27793f9bee4f4c5baf2eb0c8301a6e5789b368bf521b5d3709847
-  state: drafted
+  state: checked
 - id: bc-1-mcq-a-q15
   slot_sha256: f4977d07f987dcdaaafa59ce5bd812f02811cc2ac505c24bf2112e707800f591
   state: checked
@@ -117,13 +117,13 @@ inventory:
   state: checked
 - id: bc-1-mcq-b-q09
   slot_sha256: 473349860172d978a95e2172559e20e28c074167fee74e8c13c36c92cb5e21b4
-  state: drafted
+  state: checked
 - id: bc-1-mcq-b-q10
   slot_sha256: 7a737f19a078822965220565d60a272420aa96675fcd3c0e364ad6d9ac182920
   state: checked
 - id: bc-1-mcq-b-q11
   slot_sha256: 256fc5434b49de2a41ef5eb64ce2d6fab49a85efe6b24d44abe6eb07d3c7aeee
-  state: drafted
+  state: checked
 - id: bc-1-mcq-b-q12
   slot_sha256: 4d02973a1d8877f0bc8d3f3224f3f14891a786cda4be11d4046714e2322a23df
   state: checked
@@ -144,7 +144,7 @@ inventory:
   state: checked
 - id: bc-1-frq-b-q03
   slot_sha256: e06352ec146b10c47d0c75230226759c0595c1dc709036c0f909e5e0902d6e2d
-  state: drafted
+  state: checked
 - id: bc-1-frq-b-q04
   slot_sha256: 30d8d09342b61fd74fbcebc1f6a5b6ccc6bab4419deb3664f9f78ff0d417b559
   state: checked
@@ -240,7 +240,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 45 s, gpt-astra 40 s; within 112.5 s (1.5
+      detail: Blind solves claude-fable 40 s, gpt-astra 35 s; within 112.5 s (1.5
         x the planned 75 s).
   status: agree
   adjudication: null
@@ -305,7 +305,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 75 s, gpt-astra 50 s; within 112.5 s (1.5
+      detail: Blind solves claude-fable 60 s, gpt-astra 55 s; within 112.5 s (1.5
         x the planned 75 s).
   status: agree
   adjudication: null
@@ -503,8 +503,9 @@ rows:
       result: n/a
       detail: multiple-choice item
     time:
-      result: n/a
-      detail: revised item; time is judged after the blind re-solve
+      result: clear
+      detail: Blind solves claude-fable 60 s, gpt-astra 45 s; within 180 s (1.5 x
+        the planned 120 s).
   status: adjudicated
   adjudication:
     id: bc-1-A001
@@ -514,8 +515,8 @@ rows:
     date: '2026-12-21'
     rationale: 'Figure text only: the long description now reads "about" for the rounded
       turning values of f'' (same generator fix as bc-1-F005). Stem, options, key
-      and figure are unchanged. No solve dissented. Both lines re-solve the new hash
-      blind.'
+      and figure are unchanged. No solve dissented. Re-solved blind by both lines
+      from whole-form packets (seals b2026076, 9b22be81); both agree.'
     supersedes_hash: 8bfa4d9a98cc62686b709f6c0f1b12294bcff354d3d6b02a8ac1a71c2888ec3d
     superseded_dissenting_lines: []
 - item: bc-1-mcq-a-q06
@@ -577,7 +578,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 50 s, gpt-astra 40 s; within 112.5 s (1.5
+      detail: Blind solves claude-fable 45 s, gpt-astra 45 s; within 112.5 s (1.5
         x the planned 75 s).
   status: agree
   adjudication: null
@@ -645,7 +646,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 60 s, gpt-astra 45 s; within 180 s (1.5 x
+      detail: Blind solves claude-fable 75 s, gpt-astra 55 s; within 180 s (1.5 x
         the planned 120 s).
   status: agree
   adjudication: null
@@ -710,7 +711,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 50 s, gpt-astra 45 s; within 112.5 s (1.5
+      detail: Blind solves claude-fable 45 s, gpt-astra 45 s; within 112.5 s (1.5
         x the planned 75 s).
   status: agree
   adjudication: null
@@ -777,7 +778,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 60 s, gpt-astra 45 s; within 180 s (1.5 x
+      detail: Blind solves claude-fable 50 s, gpt-astra 50 s; within 180 s (1.5 x
         the planned 120 s).
   status: agree
   adjudication: null
@@ -908,7 +909,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 70 s, gpt-astra 60 s; within 180 s (1.5 x
+      detail: Blind solves claude-fable 60 s, gpt-astra 55 s; within 180 s (1.5 x
         the planned 120 s).
   status: agree
   adjudication: null
@@ -1041,7 +1042,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 90 s, gpt-astra 80 s; within 112.5 s (1.5
+      detail: Blind solves claude-fable 75 s, gpt-astra 65 s; within 112.5 s (1.5
         x the planned 75 s).
   status: agree
   adjudication: null
@@ -1104,8 +1105,9 @@ rows:
       result: n/a
       detail: Multiple-choice item.
     time:
-      result: n/a
-      detail: revised item; time is judged after the blind re-solve
+      result: clear
+      detail: Blind solves claude-fable 70 s, gpt-astra 50 s; within 180 s (1.5 x
+        the planned 120 s).
   status: adjudicated
   adjudication:
     id: bc-1-A002
@@ -1114,7 +1116,8 @@ rows:
     date: '2026-12-21'
     rationale: 'Grammar only: "is" restored before "concave up" in the stem and its
       binding. Options, key and solution are unchanged. Both solves agreed with the
-      key, so no line dissented. Both lines re-solve the new hash blind.'
+      key, so no line dissented. Re-solved blind by both lines from whole-form packets
+      (seals b2026076, 9b22be81); both agree.'
     supersedes_hash: bd090970f22df20cda3c3178247d970339d517950441616c58ffb11ef607e8e8
     superseded_dissenting_lines: []
 - item: bc-1-mcq-a-q15
@@ -1181,7 +1184,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 70 s, gpt-astra 75 s; within 180 s (1.5 x
+      detail: Blind solves claude-fable 60 s, gpt-astra 70 s; within 180 s (1.5 x
         the planned 120 s).
   status: agree
   adjudication: null
@@ -1244,7 +1247,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 70 s, gpt-astra 45 s; within 180 s (1.5 x
+      detail: Blind solves claude-fable 60 s, gpt-astra 45 s; within 180 s (1.5 x
         the planned 120 s).
   status: agree
   adjudication: null
@@ -1312,7 +1315,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 80 s, gpt-astra 80 s; within 180 s (1.5 x
+      detail: Blind solves claude-fable 80 s, gpt-astra 75 s; within 180 s (1.5 x
         the planned 120 s).
   status: agree
   adjudication: null
@@ -1444,7 +1447,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 75 s, gpt-astra 60 s; within 112.5 s (1.5
+      detail: Blind solves claude-fable 70 s, gpt-astra 55 s; within 112.5 s (1.5
         x the planned 75 s).
   status: agree
   adjudication: null
@@ -1576,7 +1579,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 80 s, gpt-astra 65 s; within 180 s (1.5 x
+      detail: Blind solves claude-fable 80 s, gpt-astra 70 s; within 180 s (1.5 x
         the planned 120 s).
   status: agree
   adjudication: null
@@ -1643,7 +1646,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 80 s, gpt-astra 80 s; within 180 s (1.5 x
+      detail: Blind solves claude-fable 75 s, gpt-astra 70 s; within 180 s (1.5 x
         the planned 120 s).
   status: agree
   adjudication: null
@@ -1712,8 +1715,9 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 210 s, gpt-astra 155 s; within 255 s (1.5
-        x the planned 170 s). Fable's length note (bc-1-F009) is within the limit.
+      detail: Blind solves claude-fable 180 s, gpt-astra 165 s; within 255 s (1.5
+        x the planned 170 s). Fable's length notes (bc-1-F009, bc-1-F016) are within
+        the limit.
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q24
@@ -1849,8 +1853,9 @@ rows:
       result: n/a
       detail: multiple-choice item
     time:
-      result: n/a
-      detail: revised item; time is judged after the blind re-solve
+      result: clear
+      detail: Blind solves claude-fable 70 s, gpt-astra 65 s; within 180 s (1.5 x
+        the planned 120 s).
   status: adjudicated
   adjudication:
     id: bc-1-A003
@@ -1859,7 +1864,8 @@ rows:
     date: '2026-12-21'
     rationale: 'Figure text only: the long description now reads "about" for the rounded
       curve ends (same generator fix as bc-1-F005). Stem, options, key and figure
-      are unchanged. No solve dissented. Both lines re-solve the new hash blind.'
+      are unchanged. No solve dissented. Re-solved blind by both lines from whole-form
+      packets (seals b2026076, 9b22be81); both agree.'
     supersedes_hash: 9ea0b2854db3eddc78417ff70696734510fad36163cc42ed5c55e5de47d9685d
     superseded_dissenting_lines: []
 - item: bc-1-mcq-a-q26
@@ -1925,7 +1931,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 100 s, gpt-astra 80 s; within 255 s (1.5 x
+      detail: Blind solves claude-fable 90 s, gpt-astra 75 s; within 255 s (1.5 x
         the planned 170 s).
   status: agree
   adjudication: null
@@ -1991,7 +1997,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 110 s, gpt-astra 85 s; within 180 s (1.5 x
+      detail: Blind solves claude-fable 110 s, gpt-astra 80 s; within 180 s (1.5 x
         the planned 120 s).
   status: agree
   adjudication: null
@@ -2058,7 +2064,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 60 s, gpt-astra 50 s; within 255 s (1.5 x
+      detail: Blind solves claude-fable 50 s, gpt-astra 55 s; within 255 s (1.5 x
         the planned 170 s).
   status: agree
   adjudication: null
@@ -2123,7 +2129,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 115 s; within 255 s (1.5
+      detail: Blind solves claude-fable 130 s, gpt-astra 110 s; within 255 s (1.5
         x the planned 170 s).
   status: agree
   adjudication: null
@@ -2255,7 +2261,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 90 s, gpt-astra 80 s; within 165 s (1.5 x
+      detail: Blind solves claude-fable 75 s, gpt-astra 75 s; within 165 s (1.5 x
         the planned 110 s).
   status: agree
   adjudication: null
@@ -2325,7 +2331,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 125 s; within 240 s (1.5
+      detail: Blind solves claude-fable 150 s, gpt-astra 115 s; within 240 s (1.5
         x the planned 160 s).
   status: agree
   adjudication: null
@@ -2391,7 +2397,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 75 s, gpt-astra 65 s; within 240 s (1.5 x
+      detail: Blind solves claude-fable 60 s, gpt-astra 65 s; within 240 s (1.5 x
         the planned 160 s).
   status: agree
   adjudication: null
@@ -2458,7 +2464,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 100 s, gpt-astra 95 s; within 240 s (1.5 x
+      detail: Blind solves claude-fable 90 s, gpt-astra 90 s; within 240 s (1.5 x
         the planned 160 s).
   status: agree
   adjudication: null
@@ -2525,7 +2531,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 60 s, gpt-astra 45 s; within 165 s (1.5 x
+      detail: Blind solves claude-fable 40 s, gpt-astra 45 s; within 165 s (1.5 x
         the planned 110 s).
   status: agree
   adjudication: null
@@ -2595,7 +2601,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 170 s, gpt-astra 160 s; within 330 s (1.5
+      detail: Blind solves claude-fable 150 s, gpt-astra 150 s; within 330 s (1.5
         x the planned 220 s).
   status: agree
   adjudication: null
@@ -2660,7 +2666,7 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 70 s, gpt-astra 70 s; within 240 s (1.5 x
+      detail: Blind solves claude-fable 60 s, gpt-astra 65 s; within 240 s (1.5 x
         the planned 160 s).
   status: agree
   adjudication: null
@@ -2729,8 +2735,9 @@ rows:
       result: n/a
       detail: multiple-choice item
     time:
-      result: n/a
-      detail: revised item; time is judged after the blind re-solve
+      result: clear
+      detail: Blind solves claude-fable 150 s, gpt-astra 145 s; within 330 s (1.5
+        x the planned 220 s).
   status: adjudicated
   adjudication:
     id: bc-1-A004
@@ -2739,8 +2746,9 @@ rows:
     date: '2026-12-21'
     rationale: 'Figure text only: the intersection and the rounded marked coordinates
       now read "about" (bc_figures marks any value two decimals round). No key value
-      is stated. Stem, options, key and SVG are unchanged. No solve dissented. Both
-      lines re-solve the new hash blind.'
+      is stated. Stem, options, key and SVG are unchanged. No solve dissented. Re-solved
+      blind by both lines from whole-form packets (seals b2026076, 9b22be81); both
+      agree.'
     supersedes_hash: aa43ff06f64f44faeb1e1471c5de3ae719726d3bb1dccc7c58fb85939916858e
     superseded_dissenting_lines: []
 - item: bc-1-mcq-b-q10
@@ -2808,7 +2816,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 140 s, gpt-astra 125 s; within 240 s (1.5
+      detail: Blind solves claude-fable 120 s, gpt-astra 115 s; within 240 s (1.5
         x the planned 160 s).
   status: agree
   adjudication: null
@@ -2878,8 +2886,9 @@ rows:
       result: n/a
       detail: multiple-choice item
     time:
-      result: n/a
-      detail: revised item; time is judged after the blind re-solve
+      result: clear
+      detail: Blind solves claude-fable 180 s, gpt-astra 140 s; within 240 s (1.5
+        x the planned 160 s).
   status: adjudicated
   adjudication:
     id: bc-1-A005
@@ -2888,7 +2897,8 @@ rows:
     date: '2026-12-21'
     rationale: 'Figure text only: the pole crossings read "about 2.3" and "about 3.98"
       and the range ends at 2π. No key value is stated. Stem, options, key and SVG
-      are unchanged. No solve dissented. Both lines re-solve the new hash blind.'
+      are unchanged. No solve dissented. Re-solved blind by both lines from whole-form
+      packets (seals b2026076, 9b22be81); both agree.'
     supersedes_hash: 4b32452af26a605c7b13a7b72080bc726f81827fa1cd7d8178721d5b04628c8f
     superseded_dissenting_lines: []
 - item: bc-1-mcq-b-q12
@@ -2956,7 +2966,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 140 s, gpt-astra 105 s; within 330 s (1.5
+      detail: Blind solves claude-fable 120 s, gpt-astra 100 s; within 330 s (1.5
         x the planned 220 s).
   status: agree
   adjudication: null
@@ -3025,7 +3035,7 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 110 s, gpt-astra 80 s; within 240 s (1.5 x
+      detail: Blind solves claude-fable 100 s, gpt-astra 75 s; within 240 s (1.5 x
         the planned 160 s).
   status: agree
   adjudication: null
@@ -3110,7 +3120,7 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 180 s, gpt-astra 120 s; within 270 s (1.5
+      detail: Blind solves claude-fable 150 s, gpt-astra 110 s; within 270 s (1.5
         x the planned 180 s).
   status: agree
   adjudication: null
@@ -3200,7 +3210,7 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 65 s; within 270 s (1.5 x
+      detail: Blind solves claude-fable 120 s, gpt-astra 55 s; within 270 s (1.5 x
         the planned 180 s).
   status: agree
   adjudication: null
@@ -3290,7 +3300,7 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 330 s, gpt-astra 235 s; within 405 s (1.5
+      detail: Blind solves claude-fable 300 s, gpt-astra 195 s; within 405 s (1.5
         x the planned 270 s).
   status: agree
   adjudication: null
@@ -3375,7 +3385,7 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 180 s, gpt-astra 95 s; within 270 s (1.5 x
+      detail: Blind solves claude-fable 180 s, gpt-astra 80 s; within 270 s (1.5 x
         the planned 180 s).
   status: agree
   adjudication: null
@@ -3457,7 +3467,7 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 120 s, gpt-astra 85 s; within 270 s (1.5 x
+      detail: Blind solves claude-fable 120 s, gpt-astra 80 s; within 270 s (1.5 x
         the planned 180 s).
   status: agree
   adjudication: null
@@ -3543,21 +3553,11 @@ rows:
       result: n/a
       detail: a BC-only question
     time:
-      result: adjudicated
-      detail: 'bc-1-F001 adjudicated (A006): claude-fable 300 s, gpt-astra 160 s;
-        limit 270 s.'
-  status: adjudicated
-  adjudication:
-    id: bc-1-A006
-    outcome: agree
-    by: *id001
-    date: '2026-12-21'
-    rationale: 'Time finding adjudicated, part stands: claude-fable took 300 s against
-      the 270 s limit, doing the speed derivative by hand and checking it on the calculator.
-      gpt-astra took 160 s, within the planned 180 s, and Fable''s whole question
-      took 750 s of its 810 s plan. The intended route fits the budget. Both solves
-      agree with the reference.'
-    supersedes_hash: null
+      result: clear
+      detail: Blind solves claude-fable 240 s, gpt-astra 155 s; within 270 s (1.5
+        x the planned 180 s).
+  status: agree
+  adjudication: null
 - item: bc-1-frq-a-q02
   part: c
   response_format: paper
@@ -3637,7 +3637,7 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 105 s; within 270 s (1.5
+      detail: Blind solves claude-fable 150 s, gpt-astra 100 s; within 270 s (1.5
         x the planned 180 s).
   status: agree
   adjudication: null
@@ -3726,8 +3726,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 180 s, gpt-astra 100 s; within 405 s (1.5
-        x the planned 270 s).
+      detail: Blind solves claude-fable 180 s, gpt-astra 85 s; within 405 s (1.5 x
+        the planned 270 s).
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q01
@@ -3816,8 +3816,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 240 s, gpt-astra 125 s; within 270 s (1.5
-        x the planned 180 s).
+      detail: Blind solves claude-fable 180 s, gpt-astra 95 s; within 270 s (1.5 x
+        the planned 180 s).
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q01
@@ -3907,7 +3907,7 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 60 s; within 270 s (1.5 x
+      detail: Blind solves claude-fable 120 s, gpt-astra 45 s; within 270 s (1.5 x
         the planned 180 s).
   status: agree
   adjudication: null
@@ -3998,7 +3998,7 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 120 s, gpt-astra 50 s; within 270 s (1.5 x
+      detail: Blind solves claude-fable 120 s, gpt-astra 35 s; within 270 s (1.5 x
         the planned 180 s).
   status: agree
   adjudication: null
@@ -4092,7 +4092,7 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 300 s, gpt-astra 175 s; within 405 s (1.5
+      detail: Blind solves claude-fable 300 s, gpt-astra 120 s; within 405 s (1.5
         x the planned 270 s).
   status: agree
   adjudication: null
@@ -4176,7 +4176,7 @@ rows:
         idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 95 s; within 270 s (1.5 x
+      detail: Blind solves claude-fable 180 s, gpt-astra 75 s; within 270 s (1.5 x
         the planned 180 s).
   status: agree
   adjudication: null
@@ -4262,8 +4262,8 @@ rows:
         idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 100 s; within 270 s (1.5
-        x the planned 180 s).
+      detail: Blind solves claude-fable 180 s, gpt-astra 70 s; within 270 s (1.5 x
+        the planned 180 s).
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q02
@@ -4352,8 +4352,8 @@ rows:
         idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 210 s, gpt-astra 120 s; within 405 s (1.5
-        x the planned 270 s).
+      detail: Blind solves claude-fable 240 s, gpt-astra 95 s; within 405 s (1.5 x
+        the planned 270 s).
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q02
@@ -4435,18 +4435,19 @@ rows:
         idea.'
     time:
       result: adjudicated
-      detail: 'bc-1-F002 adjudicated (A007): claude-fable 300 s, gpt-astra 150 s;
-        limit 270 s.'
+      detail: 'bc-1-F002 adjudicated (bc-1-A007): claude-fable 300 s, gpt-astra 125
+        s in the re-solve (Fable 300 s in round 1 too); limit 270 s.'
   status: adjudicated
   adjudication:
     id: bc-1-A007
     outcome: agree
     by: *id001
     date: '2026-12-21'
-    rationale: 'Time finding adjudicated, part stands: claude-fable took 300 s against
-      the 270 s limit with the full quotient rule. gpt-astra took 150 s, within the
-      planned 180 s, by differentiating (x - 3y)y'' = x - y, and Fable''s whole question
-      took 810 s of its 810 s plan. Both solves agree with the reference.'
+    rationale: 'Time finding adjudicated, part stands: claude-fable took 300 s in
+      both blind rounds against the 270 s limit, writing out the full second implicit
+      derivative. gpt-astra took 150 s and 125 s, within the planned 180 s, by differentiating
+      (x - 3y)y'' = x - y once. Fable''s whole Section II Part B took 3360 s of its
+      3600 s in the re-solve. Both solves agree.'
     supersedes_hash: null
 - item: bc-1-frq-b-q03
   part: a
@@ -4527,7 +4528,7 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 210 s, gpt-astra 125 s; within 270 s (1.5
+      detail: Blind solves claude-fable 180 s, gpt-astra 105 s; within 270 s (1.5
         x the planned 180 s).
   status: agree
   adjudication: null
@@ -4610,8 +4611,9 @@ rows:
       result: n/a
       detail: a BC-only question
     time:
-      result: n/a
-      detail: revised item; time is judged after the blind re-solve
+      result: clear
+      detail: Blind solves claude-fable 240 s, gpt-astra 185 s; within 270 s (1.5
+        x the planned 180 s).
   status: adjudicated
   adjudication:
     id: bc-1-A008
@@ -4621,8 +4623,9 @@ rows:
     rationale: 'Rubric finding: b2 and the prompt now state that the reason must cover
       both steps, and accept the solution-through-the-Euler-point route when it says
       the Euler point lies in 2 < y < 4 and that solutions do not cross. The answer
-      and b1 are unchanged; parts a, c and d keep their hashes and solves. No solve
-      dissented. Both lines re-solve b blind.'
+      and b1 are unchanged; parts a, c and d keep their hashes. No solve dissented.
+      Re-solved blind by both lines from whole-form packets (seals b2026076, 9b22be81);
+      both agree.'
     supersedes_hash: 63aea99d8d6580fedcc2c1693c02099a54bcfae8b31760ffd21e6c6690b8b574
     superseded_dissenting_lines: []
 - item: bc-1-frq-b-q03
@@ -4713,7 +4716,7 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 420 s, gpt-astra 230 s; within 540 s (1.5
+      detail: Blind solves claude-fable 360 s, gpt-astra 180 s; within 540 s (1.5
         x the planned 360 s).
   status: agree
   adjudication: null
@@ -4790,7 +4793,7 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 120 s, gpt-astra 45 s; within 135 s (1.5 x
+      detail: Blind solves claude-fable 90 s, gpt-astra 35 s; within 135 s (1.5 x
         the planned 90 s).
   status: agree
   adjudication: null
@@ -4883,7 +4886,7 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 270 s, gpt-astra 155 s; within 405 s (1.5
+      detail: Blind solves claude-fable 240 s, gpt-astra 130 s; within 405 s (1.5
         x the planned 270 s).
   status: agree
   adjudication: null
@@ -4972,7 +4975,7 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 330 s, gpt-astra 175 s; within 405 s (1.5
+      detail: Blind solves claude-fable 330 s, gpt-astra 140 s; within 405 s (1.5
         x the planned 270 s).
   status: agree
   adjudication: null
@@ -5061,7 +5064,7 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 300 s, gpt-astra 155 s; within 405 s (1.5
+      detail: Blind solves claude-fable 300 s, gpt-astra 115 s; within 405 s (1.5
         x the planned 270 s).
   status: agree
   adjudication: null
@@ -5138,3 +5141,56 @@ findings:
     and b1 reads "about 0.688" with no place count asked. Only a degree-mode slip
     (about -8.29) flips it, and that answer is wrong and scored wrong. No reasonable
     answer is misscored; the item stands.'
+- id: bc-1-F011
+  item: bc-1-mcq-a-q08
+  kind: ambiguity
+  status: withdrawn
+  summary: 'Stands. claude-fable: after "Find the tangent slope at the indicated parameter."
+    the value "t = 0" hangs on its own and reads as templated. It is the only parameter
+    value given, so the stem has one reading and no clue. Wording only; not revised
+    this round (tracker #336).'
+- id: bc-1-F012
+  item: bc-1-mcq-a-q29
+  kind: ambiguity
+  status: withdrawn
+  summary: 'Stands. claude-fable: after "Find the tangent slope at the indicated angle."
+    the value "θ = π/4" hangs on its own and reads as templated. It is the only angle
+    given, so the stem has one reading and no clue. Wording only; not revised this
+    round (tracker #336).'
+- id: bc-1-F013
+  item: bc-1-mcq-b-q12
+  kind: ambiguity
+  status: withdrawn
+  summary: 'Stands. claude-fable: "let c = 8" introduces a letter. It is used, in
+    g''(c), so it is an indirection rather than an unused name; the question has one
+    reading and no clue. Wording only; not revised this round (tracker #336).'
+- id: bc-1-F014
+  item: bc-1-mcq-b-q13
+  kind: ambiguity
+  status: withdrawn
+  summary: 'Stands. claude-fable: "degree n = 3" names an n the question never uses
+    again (c is used, in |f(c) - P(c)|). The degree is stated plainly, so the question
+    has one reading and no clue. Wording only; not revised this round (tracker #336).'
+- id: bc-1-F015
+  item: bc-1-mcq-b-q08
+  kind: ambiguity
+  status: withdrawn
+  summary: 'Stands. claude-fable: the question sentence is convoluted, though it has
+    one reading. The unit asked, square millimeters and not per day, fixes it as an
+    increase in area from the start, not a rate; no clue. Wording only; not revised
+    this round (tracker #336).'
+- id: bc-1-F016
+  item: bc-1-mcq-a-q23
+  kind: time
+  status: withdrawn
+  summary: 'Stands. claude-fable again: heavy for its time, estimated at 180 s. In
+    the re-solve Fable took 180 s and gpt-astra 165 s, against 170 s planned and a
+    255 s limit, so it is not a time finding under the protocol (as bc-1-F009).'
+- id: bc-1-F017
+  item: bc-1-frq-b-q03
+  kind: rubric
+  status: withdrawn
+  summary: 'Stands. claude-fable, part b: the rubric should expect the reasoning that
+    "both steps" asks for. The revision under bc-1-F003 and bc-1-A008 does: b2 names
+    the three accepted accounts of the second step, and both lines earned b2 under
+    it in the re-solve.'
