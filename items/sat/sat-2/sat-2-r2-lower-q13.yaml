@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: inference-from-replication
-  concept: individual-reworking-of-family-tradition
+  concept: personal-reworking-of-family-melody
   evidence_kind: cross-batch-pattern
   direction: identify-likely-cause
 passage:
@@ -38,12 +38,12 @@ passage:
     walk home.
 stem:
 - type: paragraph
-  text: What is most reasonably inferred about the ceramicist's view of the color shift?
+  text: What is most reasonably inferred about the violinist’s response to the changed family melody?
 options:
-  A: She may be rejecting every family musical tradition.
-  B: Her brother may have changed the tune to embarrass her.
-  C: She may be reshaping a family tradition on her own terms.
-  D: Her family may already have accepted the change as its custom.
+  A: She intends to abandon all music associated with her family.
+  B: She thinks her brother changed the melody to humiliate her.
+  C: She is choosing how to carry a family tradition forward.
+  D: Her family has already made the altered melody its accepted custom.
 key: C
 support:
   quotes:
@@ -51,24 +51,27 @@ support:
   - The narrator never says whether the family approves
 rationale:
 - type: paragraph
-  text: Choice C is correct. She moves from refusal to interest in a version she can practice herself,
-    suggesting a personal shift without settling the family’s response.
+  text: Choice C is correct. Although she initially refuses the expected melody, she later asks
+    to learn her brother’s altered version and practices it. Her actions suggest that she is choosing
+    how to carry the family tradition forward.
 - type: paragraph
-  text: Choice A is incorrect. She continues to engage with a changed version of a family tune,
-    so rejection of every tradition is not supported.
+  text: Choice A is incorrect. She engages with a changed version of a family melody, so abandoning
+    all family music is not supported.
 - type: paragraph
-  text: Choice B is incorrect. The passage gives no sign of an intent to embarrass her; she asks
-    him to teach her version.
+  text: Choice B is incorrect. Nothing in the passage suggests that her brother meant to embarrass
+    her; she asks him to teach her version.
 - type: paragraph
-  text: Choice D is incorrect. The narrator leaves the family’s approval unresolved.
+  text: Choice D is incorrect. The narrator leaves the family’s response unstated, so its approval
+    cannot be inferred.
 distractors:
 - option: A
   error: overgeneralized-rejection
-  note: She continues to engage with a changed version of a family tune, so rejection of every tradition
-    is not supported.
+  note: She engages with a changed version of a family melody, so abandoning all family music is
+    not supported.
 - option: B
-  error: motive-invention
-  note: The passage gives no sign of an intent to embarrass her; she asks him to teach her version.
+  error: invented-motive
+  note: Nothing in the passage suggests that her brother meant to embarrass her; she asks him to
+    teach her version.
 - option: D
   error: unresolved-outcome-as-fact
-  note: The narrator leaves the family’s approval unresolved.
+  note: The narrator leaves the family’s response unstated, so its approval cannot be inferred.
