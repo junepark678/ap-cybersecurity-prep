@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the clock and the character are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: The passage, the clock and the character are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
   registered:
     people:
     - Leona
@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Leona's uncle left her the old wall clock from his shop, though it had not kept time in years. Every repairer in town told her the gears were beyond saving, and her friends suggested she sell it for parts. She hung it above her desk anyway. When she looked up from her homework, she liked to see the hands stopped at ten past four, the hour her uncle used to close the shop and walk her home.
+  - Leona's uncle left her the old wall clock from his shop, though it had not kept time in years. Every repairer in town told her the gears were beyond saving, and her friends suggested she sell it for parts. She hung it above her desk anyway. When she looked up from her homework, she liked to see the hands stopped at ten past four, the hour her uncle used to close the shop and walk her home. Its dark frame bore a scratch from years above the shop counter. In the quiet room, the hands stood out.
 stem:
 - type: paragraph
   text: According to the text, why does Leona keep the broken clock above her desk?
