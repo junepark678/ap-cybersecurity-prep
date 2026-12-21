@@ -36,21 +36,21 @@ rationale:
   text: Choice A is correct. The slope is \((1-(-11))/(4-(-2))=12/6=2\). Using \(f(x)=2x+b\) and \(f(2)=17\)
     gives \(b=-7\), so \(f(5)=2-7=-5\). Checking with the other pair, \(2(-2)-7=-11\).
 - type: paragraph
-  text: Choice B is incorrect. Uses input 2 as the run from the first known point, calculating \(-8+5(2)=2\).
+  text: Choice B is incorrect. Counting 4 input units instead of 3 from the second point gives 17+5(4)=37.
 - type: paragraph
-  text: Choice C is incorrect. Copies the given output at input 2 instead of evaluating at input 5.
+  text: Choice C is incorrect. Adds 5 times the target input to the known output, 17+5(5)=42, instead of using the 3-unit change.
 - type: paragraph
-  text: Choice D is incorrect. Multiplies the slope by the target input, \(5(5)=25\), without adjusting from the known point.
+  text: Choice D is incorrect. Uses 17+5(2)=27 as the intercept instead of subtracting 5(2), then gets 5(5)+27=52.
 distractors:
 - option: B
   error: uses-input-difference
-  note: Uses input 2 as the run from the first known point, calculating \(-8+5(2)=2\).
+  note: Counts 4 input units instead of 3 from the second point, calculating 17+5(4)=37.
 - option: C
   error: uses-one-pair-as-slope
-  note: Copies the given output at input 2 instead of evaluating at input 5.
+  note: Adds 5 times the target input to the known output, 17+5(5)=42, instead of using the 3-unit change.
 - option: D
   error: slope-intercept-confusion
-  note: Multiplies the slope by the target input, \(5(5)=25\), without adjusting from the known point.
+  note: Uses 17+5(2)=27 as the intercept instead of subtracting 5(2), then gets 5(5)+27=52.
 skeleton: Infer the constant rate of change from two input-output pairs, then extend the linear function to a
   separate input.
 params:
@@ -65,8 +65,8 @@ bindings:
   text: A linear function \(f\) has the values \(f(<<xone>>)=<<yone>>\) and \(f(<<xtwo>>)=<<ytwo>>\).
     What is the value of \(f(<<xquery>>)\)?
 options:
-  A: '2'
-  B: '17'
-  C: '25'
-  D: '32'
-key: D
+  A: '32'
+  B: '37'
+  C: '42'
+  D: '52'
+key: A

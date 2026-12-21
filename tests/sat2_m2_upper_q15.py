@@ -110,9 +110,21 @@ def check_q16(item=None):
 def check_q17(item=None):
     item = load("sat-2-m2-upper-q17") if item is None else item
     x1, y1, x2, y2, xq = inputs(
-        item, "xone", "yone", "xtwo", "ytwo", "xquery",
-        task="What is the value of \\(f(5)\\)?",
-        bindings=[bound("stem", "A linear function \\(f\\) has the values \\(f(<<xone>>)=<<yone>>\\) and \\(f(<<xtwo>>)=<<ytwo>>\\). What is the value of \\(f(<<xquery>>)\\)?")],
+        item,
+        "xone",
+        "yone",
+        "xtwo",
+        "ytwo",
+        "xquery",
+        task=r"What is the value of \(f(5)\)?",
+        bindings=[
+            bound(
+                "stem",
+                r"A linear function \(f\) has the values "
+                r"\(f(<<xone>>)=<<yone>>\) and \(f(<<xtwo>>)=<<ytwo>>\). "
+                r"What is the value of \(f(<<xquery>>)\)?",
+            )
+        ],
     )
     slope = (y2 - y1) / (x2 - x1)
     answer = y2 + slope * (xq - x2)
@@ -120,26 +132,60 @@ def check_q17(item=None):
     need(y1 + slope * (x2 - x1) == y2, "q17 output difference does not confirm slope")
     opts = numeric_options(item)
     keyed(item, [k for k, value in opts.items() if value == answer])
-    need(opts == {"A": Fraction(2), "B": Fraction(17), "C": Fraction(25), "D": Fraction(32)}, "q17 options changed")
-    need(y1 + slope * x2 == 2 and y2 == 17 and slope * xq == 25, "q17 distractors do not reproduce stated errors")
-    return record("exact", "Infer the rate of change from both outputs, then extend from the second input to x=5.", ["output difference", "linear extension"])
+    need(
+        opts == {"A": Fraction(32), "B": Fraction(37), "C": Fraction(42), "D": Fraction(52)},
+        "q17 options changed",
+    )
+    need(
+        y2 + slope * (xq - x2 + 1) == 37
+        and y2 + slope * xq == 42
+        and y2 + slope * x2 + slope * xq == 52,
+        "q17 distractors do not reproduce stated errors",
+    )
+    return record(
+        "exact",
+        "Infer the rate of change from both outputs, then extend from the second input to x=5.",
+        ["output difference", "linear extension"],
+    )
 
 
 def check_q18(item=None):
     item = load("sat-2-m2-upper-q18") if item is None else item
     shift, power, known_input, known_output, x = inputs(
-        item, "shift", "power", "knowninput", "knownoutput", "input",
-        task="What is the value of \\(g(4)\\)?",
-        bindings=[bound("stem", "A function is defined by \\(g(x)=(x+<<shift>>)^{<<power>>}-k(x+<<shift>>)\), where \\(g(<<knowninput>>)=<<knownoutput>>\\). What is the value of \\(g(<<input>>)\\)?")],
+        item,
+        "shift",
+        "power",
+        "knowninput",
+        "knownoutput",
+        "input",
+        task=r"What is the value of \(g(4)\)?",
+        bindings=[
+            bound(
+                "stem",
+                r"A function is defined by \(g(x)=(x+<<shift>>)^{<<power>>}-k(x+<<shift>>)\), "
+                r"where \(g(<<knowninput>>)=<<knownoutput>>\). "
+                r"What is the value of \(g(<<input>>)\)?",
+            )
+        ],
     )
     u_known, u_target = known_input + shift, x + shift
     factor = (u_known**power - known_output) / u_known
     direct = u_target**power - factor * u_target
     expanded = (x + shift) ** power - factor * (x + shift)
-    need((factor, direct, expanded) == (1, 42, 42), "q18 inferred coefficient or evaluation is wrong")
+    need(
+        (factor, direct, expanded) == (1, 42, 42), "q18 inferred coefficient or evaluation is wrong"
+    )
     key = entry_checks(item, [direct])
-    need([Fraction(d["value"]) for d in item["distractors"]] == [49, 45, 12], "q18 distractors changed")
-    return record("exact", "Infer the unknown coefficient from g(1)=12, then evaluate g(4) directly and by expansion.", ["parameter inference", "quadratic evaluation"], key)
+    need(
+        [Fraction(d["value"]) for d in item["distractors"]] == [49, 45, 12],
+        "q18 distractors changed",
+    )
+    return record(
+        "exact",
+        "Infer the unknown coefficient from g(1)=12, then evaluate g(4) directly and by expansion.",
+        ["parameter inference", "quadratic evaluation"],
+        key,
+    )
 
 
 def records():
