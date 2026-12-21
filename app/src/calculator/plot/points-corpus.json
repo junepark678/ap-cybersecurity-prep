@@ -937,6 +937,26 @@
       "notes": [{ "kind": "zero", "ids": ["r1"], "from": "0", "to": "1", "fromText": "0", "toText": "1" }]
     },
     {
+      "name": "floor(max(1, x)) and a line a millionth off it cross once, at 1/2",
+      "rows": ["floor(max(1,x))", "1+1e-6*(x-0.5)"],
+      "derivation": "floor(max(1, x)) is 1 for every x below 2, and there max returns its argument 1 unchanged, so the step carries no rounding of its own (review round 5 of #460). The line 1 + 1e-6(x - 0.5) differs from it by -1e-6(x - 0.5) on x < 2, which changes sign at x = 1/2 only: one crossing at (1/2, 1), and 2.5e-6 apart at x = -2, far above their rounding. From 2 on, floor(max(1, x)) is a whole number of at least 2 and the line stays within 1e-5 of 1, so they never meet there, and each jump of 1 is a break, not a crossing. Neither row has a root in the view.",
+      "points": [
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "1/2", "y": "1", "maxXError": 1e-9, "text": "(0.5, 1)" }
+      ],
+      "notes": []
+    },
+    {
+      "name": "floor(max(1, x)) and a line a millionth off it cross once, at 1/2 (calculator size)",
+      "rows": ["floor(max(1,x))", "1+1e-6*(x-0.5)"],
+      "columns": 321,
+      "height": 199,
+      "derivation": "floor(max(1, x)) is 1 for every x below 2, and there max returns its argument 1 unchanged, so the step carries no rounding of its own (review round 5 of #460). The line 1 + 1e-6(x - 0.5) differs from it by -1e-6(x - 0.5) on x < 2, which changes sign at x = 1/2 only: one crossing at (1/2, 1), and 2.5e-6 apart at x = -2, far above their rounding. From 2 on, floor(max(1, x)) is a whole number of at least 2 and the line stays within 1e-5 of 1, so they never meet there, and each jump of 1 is a break, not a crossing. Neither row has a root in the view.",
+      "points": [
+        { "kinds": ["intersection"], "ids": ["r1", "r2"], "x": "1/2", "y": "1", "maxXError": 1e-9, "text": "(0.5, 1)" }
+      ],
+      "notes": []
+    },
+    {
       "name": "x and x + 1e-6 neither meet nor are equal (calculator size)",
       "rows": ["x", "x+1e-6"],
       "columns": 321,

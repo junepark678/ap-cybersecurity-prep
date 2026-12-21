@@ -49,6 +49,18 @@ describe('the rounding bound of a row (review round 5 of #460)', () => {
     }
   });
 
+  it('adds no rounding where an operation returns an argument unchanged: min and max select, abs and floor are exact', () => {
+    const [step, low, near, magnitude] = rowsOf(['floor(max(1,x))', 'min(x,1)', 'max(x,(x+0.1)-0.1)', 'floor(abs(x))']);
+    // Below 1, max(1, x) is the exact 1, so floor of it is exact: the line 1 + 1e-6(x - 0.5), 2.5e-6 off at x = -2, is not rounding.
+    for (const x of [-10, -2, 0, 0.5, 0.999]) expect(boundOf(step!, x), `x = ${x}`).toBe(0);
+    expect(boundOf(low!, 3)).toBe(0);
+    expect(boundOf(low!, -2.5)).toBe(0);
+    // Where the arguments are within each other's rounding, either may be the exact pick, so the larger bound is kept.
+    const [written] = rowsOf(['(x+0.1)-0.1']);
+    for (const x of [-3.7, 0.2, 6.1]) expect(boundOf(near!, x)).toBe(boundOf(written!, x));
+    expect(boundOf(magnitude!, -2)).toBe(0);
+  });
+
   it('gives no bound for a row with a derivative or an integral in it, or where the row has no value', () => {
     const [slope, area, root] = rowsOf(['derivative(x^2,x)', 'integral(x^2,0,1)+x', 'sqrt(x)']);
     expect(boundOf(slope!, 1)).toBeNull();

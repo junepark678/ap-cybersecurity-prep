@@ -462,8 +462,12 @@ describe('the battery that defines done for rows equal to within rounding (revie
     expect(damped.notes).toEqual([]);
   });
 
-  it.each(SIZES)('keeps one crossing where there is one: sin and its Taylor polynomial at 0, two steps at 1/2, x^3 and 0 at 0, at %i by %i', (columns, height) => {
-    for (const [rows, at, text] of [[['sin(x)', 'x-x^3/6+x^5/120'], 0, '0'], [['floor(x)', 'floor(x)+0.00001(x-0.5)'], 0.5, '0.5'], [['x^3', '0'], 0, '0']] as const) {
+  it.each(SIZES)('keeps one crossing where there is one: sin and its Taylor polynomial at 0, two steps at 1/2, floor(max(1, x)) and a line a millionth off it at 1/2, x^3 and 0 at 0, at %i by %i', (columns, height) => {
+    // max(1, x) returns 1 unchanged below 1, so the step it feeds is exact there and the line 2.5e-6 off it at x = -2 is not equal to it.
+    for (const [rows, at, text] of [
+      [['sin(x)', 'x-x^3/6+x^5/120'], 0, '0'], [['floor(x)', 'floor(x)+0.00001(x-0.5)'], 0.5, '0.5'],
+      [['floor(max(1,x))', '1+1e-6*(x-0.5)'], 0.5, '0.5'], [['x^3', '0'], 0, '0']
+    ] as const) {
       const result = runSized(rows, columns, height);
       const [crossing, ...others] = crossingsOf(result, ['r1', 'r2']);
       expect(others, rows.join(' and ')).toEqual([]);

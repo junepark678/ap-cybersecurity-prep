@@ -11,11 +11,14 @@ import type { Angle } from '../types';
  * operation then carries its operands' errors through its partial derivatives (a sum adds them, a product weights each by the
  * other operand, sin weights its argument's by |cos|, exp by its result, ln divides by its argument) and adds one unit of
  * rounding of its own result: `U`, twice what a correctly rounded operation can lose, so a library function within an ulp is
- * covered too. The bound covers the rounding of every internal argument, not only the output: `sin(pi/2 - x)` near a zero of
- * cos carries the rounding of pi/2 and of the subtraction, which is far larger than its value there.
+ * covered too. An operation that cannot round (a sign, abs, floor, min, max) adds none. The bound covers the rounding of every
+ * internal argument, not only the output: `sin(pi/2 - x)` near a zero of cos carries the rounding of pi/2 and of the
+ * subtraction, which is far larger than its value there.
  *
- * There is no bound (null) where first order says nothing or the row is not computed by rounding alone: a derivative or an
- * integral (numeric, with errors of their own), a value at the edge of a domain (sqrt(0) of an inexact 0), or a failure.
+ * Where a root's slope is infinite (sqrt or nthroot of an inexact 0), the root of the error bounds it instead: sqrt(0 + e) is at
+ * most sqrt(e). There is no bound (null) where the row is not computed by rounding alone or first order says nothing: a
+ * derivative or an integral (numeric, with errors of their own), the factorial of an inexact number, a negative base to an
+ * inexact power, asin or acos of an inexact +/-1, or a failure.
  */
 
 /** One unit of rounding: 2^-52. */
@@ -147,7 +150,8 @@ function builtin(name: string, args: readonly Bounded[], angle: Angle): Bounded 
       if (n.error > 0) throw new Stop(false);
       return rounded(value, a !== 0 ? Math.abs(value / (n.value * a)) * e : Math.pow(e, 1 / Math.abs(n.value)));
     }
-    case 'abs': return rounded(value, e);
+    // A sign is changed exactly: the error carries over, and there is no rounding of its own.
+    case 'abs': return exactly(value, e);
     case 'exp': return rounded(value, Math.abs(value) * e);
     case 'ln': return rounded(value, e / Math.abs(a));
     case 'log': return rounded(value, e / (Math.abs(a) * Math.LN10));
@@ -161,10 +165,16 @@ function builtin(name: string, args: readonly Bounded[], angle: Angle): Bounded 
       return rounded(value, (slope === 0 ? 0 : e / slope / perUnit) + (angle === 'degrees' ? U * Math.abs(value) : 0));
     }
     case 'atan': return rounded(value, e / (1 + a * a) / perUnit + (angle === 'degrees' ? U * Math.abs(value) : 0));
-    // A step: exact, unless its argument is within its error of a whole number, where it may be off by one.
-    case 'floor': return rounded(value, e > 0 && Math.abs(a - Math.round(a)) <= e ? 1 : 0);
+    // A step: a whole number, exact, unless its argument is within its error of a whole number, where it may be off by one.
+    case 'floor': return exactly(value, e > 0 && Math.abs(a - Math.round(a)) <= e ? 1 : 0);
+    // A selector returns one of its arguments unchanged, so it carries that argument's error and adds none: max(1, x) where it is
+    // 1 is exact. Where another argument is within both errors of the one returned, the exact pick may be that one instead, and
+    // the bound is the larger of their errors (min and max move no further than their arguments do).
     case 'min':
-    case 'max': return rounded(value, Math.max(...args.map(arg => arg.error)));
+    case 'max': {
+      const picked = args.find(arg => arg.value === value)!;
+      return exactly(value, Math.max(...args.filter(arg => Math.abs(arg.value - value) <= arg.error + picked.error).map(arg => arg.error)));
+    }
     default: throw new Stop(false);
   }
 }
