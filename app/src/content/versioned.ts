@@ -4,6 +4,7 @@ import {
   validateVersionedAnswersShape, validateVersionedManifestShape, validateVersionedPlanShape,
   validateVersionedQuestionsShape, validateVersionedRouteKeysShape
 } from './generated/validators';
+import type { VersionedAnswers } from './generated/versioned-answers';
 import type { VersionedQuestions } from './generated/versioned-questions';
 import type { VersionedManifest } from './generated/versioned-manifest';
 import type { VersionedPlan } from './generated/versioned-plan';
@@ -36,6 +37,45 @@ export const partLetter = (index: number) => String.fromCharCode(97 + index);
 
 function isScorable(item: Pick<Item, 'kind' | 'pretest'>): boolean {
   return (item.kind === 'choice' || item.kind === 'numeric') && !item.pretest;
+}
+
+const sameSequence = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((id, i) => id === b[i]);
+
+/** Resolved against the manifest so answer validation works without loading the question asset. */
+function checkRubricFeedback(item: Item, scoring: NonNullable<VersionedAnswers['items'][string]['scoring']>, path: string) {
+  const { criteria, feedback } = scoring;
+  if (!feedback) return;
+  const { parts } = feedback;
+  const where = `${path}.scoring.feedback`;
+  if (item.kind !== 'paper' || item.pretest || !item.parts ||
+      !sameSequence(item.parts, parts.map(part => part.part)))
+    throw new VersionedDataError('rubric.feedback-parts', `${where}.parts`);
+  if (!criteria || !sameSequence(criteria.map(criterion => criterion.id), parts.flatMap(part => part.criteria.map(criterion => criterion.id))))
+    throw new VersionedDataError('rubric.feedback-criteria', `${where}.parts`);
+  if (criteria.reduce((total, criterion) => total + criterion.points, 0) !== scoring.points)
+    throw new VersionedDataError('rubric.feedback-points', where);
+
+  for (const part of parts) {
+    const partPath = `${where}.parts.${part.part}`;
+    const groups = [...new Set(part.criteria.map(criterion => criterion.skill_group))];
+    if (!sameSequence(groups, part.skill_groups)) throw new VersionedDataError('rubric.feedback-skills', `${partPath}.skill_groups`);
+    for (const criterion of part.criteria) {
+      const examplePath = `${partPath}.criteria.${criterion.id}.examples`;
+      const { earning, not_earning: nonEarning } = criterion.examples;
+      const earnedResponse = earning.response.trim();
+      const unearnedResponse = nonEarning.response.trim();
+      if (!earnedResponse || !unearnedResponse || earnedResponse === unearnedResponse)
+        throw new VersionedDataError('rubric.feedback-examples', examplePath);
+      for (const [kind, example, prefix] of [['earning', earning, 'Earned:'], ['not_earning', nonEarning, 'Not earned:']] as const) {
+        if (!example.verdict.startsWith(prefix) || !example.verdict.slice(prefix.length).trim())
+          throw new VersionedDataError('rubric.feedback-verdict', `${examplePath}.${kind}.verdict`);
+        for (const field of ['response', 'verdict'] as const) {
+          const problem = checkMathText(example[field]);
+          if (problem) throw new VersionedDataError(problem.code, `${examplePath}.${kind}.${field}`);
+        }
+      }
+    }
+  }
 }
 
 function checkPlanSemantics(plan: Plan | VersionedPlan, profile: Profile): VersionedProblem[] {
@@ -399,15 +439,17 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
           if (Object.keys(value.items).some(id => !items.has(id))) throw new VersionedDataError('keys.mismatch', mid);
           for (const item of module.items) {
             const answer = value.items[item.id];
+            const path = `keys.${mid}.${item.id}`;
             const criteria = answer?.scoring?.criteria ?? [];
             if (new Set(criteria.map(criterion => criterion.id)).size !== criteria.length)
-              throw new VersionedDataError('rubric.duplicate-criterion', `keys.${mid}.${item.id}`);
+              throw new VersionedDataError('rubric.duplicate-criterion', path);
             const texts: [string, string | undefined][] = [['rationale', answer?.rationale],
               ...criteria.map(criterion => [`criteria.${criterion.id}`, criterion.text] as [string, string])];
             for (const [field, text] of texts) {
               const problem = text === undefined ? null : checkMathText(text);
-              if (problem) throw new VersionedDataError(problem.code, `keys.${mid}.${item.id}.${field}`);
+              if (problem) throw new VersionedDataError(problem.code, `${path}.${field}`);
             }
+            if (answer?.scoring) checkRubricFeedback(item, answer.scoring, path);
             const key = answer?.key;
             if (isScorable(item) ? key === undefined || !validKey(item, key, profile.option_count) : key !== undefined)
               throw new VersionedDataError('keys.mismatch', item.id);

@@ -15,6 +15,9 @@ import type { Outcome } from './model';
  */
 
 type Plan = VersionedManifest['plan'];
+type Answer = VersionedAnswers['items'][string];
+type FeedbackPart = NonNullable<NonNullable<Answer['scoring']>['feedback']>['parts'][number];
+type CriterionFeedback = FeedbackPart['criteria'][number] & Pick<FeedbackPart, 'part' | 'unit'>;
 
 export interface FrqCriterion {
   id: string;
@@ -22,6 +25,7 @@ export interface FrqCriterion {
   points: number;
   /** 1 earned, 0 not earned, null not judged yet. An unjudged criterion is not zero. */
   decision: 0 | 1 | null;
+  feedback?: CriterionFeedback;
 }
 
 /** One written question: its rubric, the student's judgments and what to show beside them. */
@@ -125,7 +129,8 @@ export function planResultsModel(data: PlanResultsData): PlanResultsModel {
     review.push({ module: id, label: part.label, items: reviewed });
     for (const item of part.items) {
       const response = data.items[item.id]?.response ?? null;
-      const worked = answerOf(item.id)?.rationale ?? null;
+      const answer = answerOf(item.id);
+      const worked = answer?.rationale ?? null;
       // A pretest item is not scored and has no key (the loader forbids one): it stays in the map, unscored, so a provider can say so.
       if (item.pretest) {
         results.set(item.id, { item, outcome: null, rubric: null });
@@ -133,17 +138,20 @@ export function planResultsModel(data: PlanResultsData): PlanResultsModel {
         continue;
       }
       if (item.kind === 'choice' || item.kind === 'numeric') {
-        const key = answerOf(item.id)?.key;
+        const key = answer?.key;
         const graded = outcome(item, response, key, data.numericGrader);
         results.set(item.id, { item, outcome: graded, rubric: null });
         reviewed.push({ item, outcome: graded, response, key: key ?? null, worked });
         continue;
       }
-      const criteria = usableRubric(answerOf(item.id));
+      const criteria = usableRubric(answer);
       const judged = data.decisions[item.id] ?? {};
+      const feedback = new Map(answer?.scoring?.feedback?.parts.flatMap(({ part, unit, criteria }) => criteria.map(criterion =>
+        [criterion.id, { ...criterion, part, unit }] as const)));
       const views = criteria?.map<FrqCriterion>(criterion => ({
         id: criterion.id, text: criterion.text, points: criterion.points,
-        decision: Object.prototype.hasOwnProperty.call(judged, criterion.id) ? judged[criterion.id] : null
+        decision: Object.prototype.hasOwnProperty.call(judged, criterion.id) ? judged[criterion.id] : null,
+        feedback: feedback.get(criterion.id)
       })) ?? null;
       if (views) known.set(item.id, new Set(views.map(criterion => criterion.id)));
       const decided = views?.filter(criterion => criterion.decision !== null).length ?? 0;
@@ -151,11 +159,16 @@ export function planResultsModel(data: PlanResultsData): PlanResultsModel {
       const earned = views?.reduce((sum, criterion) => sum + (criterion.decision === 1 ? criterion.points : 0), 0) ?? 0;
       results.set(item.id, {
         item, outcome: null,
-        rubric: views ? { criteria: views.length, decided, points: earned, possible } : null
+        rubric: views ? { criteria: views.length, decided, points: earned, possible,
+          feedback: feedback.size ? views.flatMap(({ feedback, decision, points }) => feedback ? [{
+            unit: feedback.unit, skill: feedback.skill_group, criteria: 1, decided: decision === null ? 0 : 1,
+            points: decision === 1 ? points : 0, possible: points,
+          }] : []) : undefined,
+        } : null
       });
       frqs.push({
         item, part: part.label, module: id, criteria: views, possible, earned, decided,
-        complete: !!views && decided === views.length, worked: answerOf(item.id)?.rationale ?? null, response
+        complete: !!views && decided === views.length, worked, response
       });
     }
   }
