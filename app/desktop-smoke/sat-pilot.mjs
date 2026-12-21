@@ -185,6 +185,9 @@ try {
                     const s = await snapshot();
                     return s?.snapshot.state.items[item.id]?.response === item.entry ? s : null;
                 }, 'saved answer');
+                assert.equal(saved.snapshot.options.clockOnExit, 'runs');
+                checkpoint.deadline = saved.snapshot.state.deadline;
+                assert(Number.isSafeInteger(checkpoint.deadline) && checkpoint.deadline > Date.now());
                 checkpoint.phase = saved.snapshot.state.phase;
                 checkpoint.items = saved.snapshot.state.items;
                 assert.equal(
@@ -193,20 +196,34 @@ try {
                 );
                 await client.refresh();
                 await css('.Home');
+                await sleep(3000);
                 await click('label:has(input[type=radio][value="sat"])');
                 await click('.ExamCard--plan [data-plan-attempt] button');
                 await css(
                     `.QuestionPane[data-item="${item.id}"] [role=radio][aria-checked=true][data-option="${item.entry}"]`
                 );
-                assert.deepEqual((await snapshot()).snapshot.state.items, checkpoint.items);
-                log('resume checked');
+                const resumed = (await snapshot()).snapshot;
+                assert.equal(resumed.id, saved.snapshot.id);
+                assert.deepEqual(resumed.state.items, checkpoint.items);
+                assert.equal(resumed.state.deadline, checkpoint.deadline);
+                checkpoint.resumedAt = Date.now();
+                assert(checkpoint.resumedAt - saved.snapshot.state.now >= 3000);
+                log('resume checked', { deadline: checkpoint.deadline, resumedAt: checkpoint.resumedAt });
             }
             if (qi < module.items.length - 1) await clickBtn('Next');
         }
         if (mi === 0 && process.env.TIMED === '1') {
             log('allowing first section to expire', module.minutes);
-            await sleep(module.minutes * 60_000);
-            const timed = await wait(async () => (await snapshot()).snapshot.state.times.r1, 'clock expiry');
+            const remaining = checkpoint.deadline - Date.now();
+            assert(remaining > 2000);
+            await sleep(remaining - 2000);
+            const live = (await snapshot()).snapshot.state;
+            assert.equal(live.deadline, checkpoint.deadline);
+            assert.equal(live.times.r1, undefined);
+            await sleep(Math.max(0, checkpoint.deadline - Date.now()));
+            const timed = await wait(async () => (await snapshot()).snapshot.state.times.r1, 'clock expiry', 2000);
+            checkpoint.expiryObservedAt = Date.now();
+            assert(checkpoint.expiryObservedAt - checkpoint.deadline < 2000);
             assert.deepEqual(timed, { used: module.minutes * 60_000, endedBy: 'timeUp' });
             log('timed transition', timed);
         } else await finishModule();

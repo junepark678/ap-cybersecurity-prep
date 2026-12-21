@@ -17,6 +17,12 @@ for (const route of routes) {
     test.setTimeout(300_000);
     page.setDefaultTimeout(10_000);
     await page.clock.install({ time: new Date('2026-12-01T00:00:00Z') });
+    const revision = process.env.APCY_SAT_REVISION;
+    const planHash = process.env.APCY_SAT_PLAN_HASH;
+    expect(revision).toMatch(/^[0-9a-f]{40}$/);
+    expect(planHash).toMatch(/^[0-9a-f]{64}$/);
+    const now = () => page.evaluate(() => Date.now());
+    const recovery = { deadline: 0, interruptedAt: 0, resumedAt: 0, liveAt: 0, expiredAt: 0 };
     const moduleIds = route.modules.map(module => module.id);
     const answers: Record<string, string | null> = {};
     const presented: string[] = [];
@@ -52,11 +58,23 @@ for (const route of routes) {
         if (itemIndex === 1 && sectionIndex === 0) {
           await expect.poll(async () => (await snapshot(page)).state.items[item.id]?.response).toBe(item.entry);
           const before = await snapshot(page);
+          expect(before.examHash).toBe(planHash);
+          expect(before.options.clockOnExit).toBe('runs');
+          expect(before.state.deadline).not.toBeNull();
+          recovery.deadline = before.state.deadline!;
+          recovery.interruptedAt = await now();
           await page.reload();
+          await page.clock.fastForward(75_000);
           await chooseProgram(page, 'Reading, Writing and Math');
           await resumeButton(page, title, 1).press('Enter');
           await expect(promptPane(page)).toHaveAttribute('data-item', item.id);
-          expect((await snapshot(page)).state.items).toMatchObject(before.state.items);
+          const resumed = await snapshot(page);
+          recovery.resumedAt = await now();
+          expect(recovery.resumedAt - recovery.interruptedAt).toBeGreaterThanOrEqual(75_000);
+          expect(resumed.id).toBe(before.id);
+          expect(resumed.examHash).toBe(planHash);
+          expect(resumed.state.deadline).toBe(recovery.deadline);
+          expect(resumed.state.items).toMatchObject(before.state.items);
           await expect(page.locator(`[role="radio"][data-option="${item.entry}"]`)).toBeChecked();
         }
         if (itemIndex + 1 < module.items.length) await button(page, 'Next').press('Enter');
@@ -65,11 +83,27 @@ for (const route of routes) {
       await openReview(page);
       const reviewItems = page.locator('.ReviewCard').getByRole('button', { name: /^Question \d+,/ });
       await expect(reviewItems).toHaveCount(module.items.length);
-      await page.clock.fastForward(module.minutes * 60_000);
+      if (sectionIndex === 0) {
+        // Bracket the original deadline. A timer restarted at resume would still have over a minute.
+        await page.clock.fastForward(recovery.deadline - await now() - 2_000);
+        const live = await snapshot(page);
+        expect(live.state.deadline).toBe(recovery.deadline);
+        expect(live.state.times.r1).toBeUndefined();
+        await expect(reviewItems).toHaveCount(module.items.length);
+        recovery.liveAt = await now();
+        expect(recovery.liveAt).toBeLessThan(recovery.deadline);
+        await page.clock.fastForward(recovery.deadline + 300 - await now());
+        await expect.poll(async () => (await snapshot(page)).state.times.r1?.endedBy).toBe('timeUp');
+        recovery.expiredAt = await now();
+        expect(recovery.expiredAt).toBeLessThan(recovery.deadline + 5_000);
+      } else {
+        await page.clock.fastForward(module.minutes * 60_000);
+      }
     }
 
     await expect(page.getByRole('heading', { name: 'Practice exam complete' })).toBeFocused();
     const saved = await snapshot(page);
+    expect(saved.examHash).toBe(planHash);
     expect(saved.state.visited).toEqual(moduleIds);
     expect(saved.state.locked).toEqual(moduleIds);
     expect(Object.fromEntries(Object.entries(saved.state.items).map(([id, state]) => [id, state.response])))
@@ -133,7 +167,7 @@ for (const route of routes) {
 
     await info.attach('sat-1-pilot-evidence', {
       body: JSON.stringify({ route: route.name, modules: route.modules, correct: route.correct, domains: route.domains,
-        presented, reviewed, exported, requests }, null, 2),
+        revision, planHash, recovery, presented, reviewed, exported, requests }, null, 2),
       contentType: 'application/json',
     });
   });
