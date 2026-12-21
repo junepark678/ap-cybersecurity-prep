@@ -24,14 +24,14 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-connection
-  concept: contrast-clause-punctuation
-  evidence_kind: sensor-speed-versus-prior-test
+  concept: whereas-clause-punctuation
+  evidence_kind: contrasting-map-details
   direction: mark-contrast
 passage:
   kind: text
   paragraphs:
-  - A town historian compared two transit maps. The 1930 map shows a streetcar line ending at the
-    river ______ the 1950 map shows a bridge carrying buses across it.
+  - A town historian compared two transit maps while studying changes in local travel. The 1930
+    map shows a streetcar line ending at the river ______ buses use a bridge built by 1950.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -39,34 +39,36 @@ options:
   A: ' whereas,'
   B: ; whereas
   C: ', whereas'
-  D: ', the 1950 map'
+  D: ', the map shows'
 key: C
 support:
   quotes:
-  - The 1930 map shows a streetcar line ending at the river ______ the 1950 map shows a bridge carrying
-    buses across it.
+  - A town historian compared two transit maps while studying changes in local travel. The 1930
+    map shows a streetcar line ending at the river ______ buses use a bridge built by 1950.
   convention: whereas-clause
 rationale:
 - type: paragraph
-  text: Choice C is correct. The comma plus “whereas” correctly introduces the contrast between
-    the two maps.
+  text: Choice C is correct. The comma followed by “whereas” correctly introduces a contrasting
+    independent clause about the later map.
 - type: paragraph
-  text: Choice A is incorrect. The comma is misplaced after “whereas”; the subordinate clause must
-    be introduced after the comma.
+  text: Choice A is incorrect. The comma appears after “whereas” instead of separating the clauses
+    before the subordinating conjunction.
 - type: paragraph
-  text: Choice B is incorrect. The clause introduced by “whereas” is subordinate and cannot follow
-    a semicolon as a complete clause.
+  text: Choice B is incorrect. The clause introduced by “whereas” is subordinate, so it cannot follow
+    the first independent clause after a semicolon.
 - type: paragraph
-  text: Choice D is incorrect. The comma alone joins two independent clauses, creating a comma splice.
+  text: Choice D is incorrect. The comma alone cannot join “The 1930 map shows a streetcar line
+    ending at the river” and “the map shows buses use a bridge built by 1950.”
 distractors:
 - option: A
-  error: conjunction-punctuation
-  note: The comma is misplaced after “whereas”; the subordinate clause must be introduced after
-    the comma.
-- option: B
   error: dependent-clause-after-semicolon
-  note: The clause introduced by “whereas” is subordinate and cannot follow a semicolon as a complete
-    clause.
+  note: The comma appears after “whereas” instead of separating the clauses before the subordinating
+    conjunction.
+- option: B
+  error: misplaced-comma
+  note: The clause introduced by “whereas” is subordinate, so it cannot follow the first independent
+    clause after a semicolon.
 - option: D
   error: comma-splice
-  note: The comma alone joins two independent clauses, creating a comma splice.
+  note: The comma alone cannot join “The 1930 map shows a streetcar line ending at the river” and
+    “the map shows buses use a bridge built by 1950.”

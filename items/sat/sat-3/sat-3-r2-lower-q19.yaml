@@ -24,54 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-connection
-  concept: causal-subordination
-  evidence_kind: independent-clause-plus-reason
+  concept: purpose-subordination
+  evidence_kind: independent-clause-plus-purpose
   direction: connect-explanation
 passage:
   kind: text
   paragraphs:
-  - A regional archive cataloged a set of weather logs from a farming district. The logs help researchers
-    compare planting seasons across decades ______ researchers can identify the first frost date
-    recorded in each year.
+  - A regional archive cataloged decades of weather logs from a farming district. Researchers consult
+    the logs ______ they can compare each year’s first-frost date with the planting season.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', they'
-  B: ; because
-  C: ': because'
+  A: because of
+  B: despite
+  C: ; because
   D: because
 key: D
 support:
   quotes:
-  - A regional archive cataloged a set of weather logs from a farming district. The logs help researchers
-    compare planting seasons across decades ______ researchers can identify the first frost date
-    recorded in each year.
+  - Researchers consult the logs ______ they can compare each year’s first-frost date with the planting
+    season.
   convention: subordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice D is correct. The dependent clause introduced by “because” correctly gives the reason
-    the logs are useful.
+  text: 'Choice D is correct. “Because” introduces the reason researchers consult the logs: to compare
+    each year’s first-frost date with the planting season.'
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join “The logs help researchers compare planting
-    seasons across decades” and “researchers can identify the first frost date recorded in each
-    year.”
+  text: Choice A is incorrect. “Because of” must be followed by a noun phrase, but the insertion
+    is followed by the clause “they can compare.”
 - type: paragraph
-  text: Choice B is incorrect. The clause after the semicolon begins with “because” and is dependent,
-    so it cannot stand after that mark.
+  text: Choice B is incorrect. “Despite” cannot introduce the finite clause “they can compare” without
+    a noun phrase or an -ing form.
 - type: paragraph
-  text: Choice C is incorrect. The colon is incorrectly placed after “decades,” which is not a complete
-    clause; the because-clause also depends on the main clause.
+  text: Choice C is incorrect. The clause beginning with “because” is dependent and cannot stand
+    after a semicolon.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join “The logs help researchers compare planting seasons across decades”
-    and “researchers can identify the first frost date recorded in each year.”
+  error: noun-phrase-required
+  note: “Because of” must be followed by a noun phrase, but the insertion is followed by the clause
+    “they can compare.”
 - option: B
-  error: dependent-clause-fragment
-  note: The clause after the semicolon begins with “because” and is dependent, so it cannot stand
-    after that mark.
+  error: preposition-clause-mismatch
+  note: “Despite” cannot introduce the finite clause “they can compare” without a noun phrase or
+    an -ing form.
 - option: C
-  error: invalid-colon-structure
-  note: The colon is incorrectly placed after “decades,” which is not a complete clause; the because-clause
-    also depends on the main clause.
+  error: dependent-clause-after-semicolon
+  note: The clause beginning with “because” is dependent and cannot stand after a semicolon.
