@@ -45,7 +45,8 @@ passage:
     paragraphs:
     - The muralist Tove Ekwueme has found that neighborhood ballots tend to favor familiar subjects, such
       as a view of the old canal. On one project, a resident panel advised her to include the canal; after
-      seeing that the wall faced the route to a new market, she chose a view that included both places.
+      seeing that the wall faced the route to a new market, she chose a view that included the canal and
+      the market itself.
       She says a mural should reward the people who pass it daily without turning their advice into a
       binding vote.
 stem:
@@ -67,7 +68,7 @@ support:
 rationale:
 - type: paragraph
   text: Choice A is correct. The panel’s canal suggestion mattered, while the wall’s position led Ekwueme
-    to include the market route too. Both resident input and site context informed her final design. Although
+    to include the market itself too. Both resident input and site context informed her final design. Although
     Brandt argues that a vote gives residents a stake, the passage gives no evidence that Ekwueme would seek
     a later vote after selecting a design; it shows her weighing panel advice before making her choice.
 - type: paragraph

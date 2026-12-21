@@ -75,7 +75,7 @@ rationale:
     Choice B mistakes the 10 percent section’s crack count for the reduction: 14 minus 6 is 8, not 6.
     Choice C gets the initial reduction right but says one-quarter was lost;
     12 cracks at 30 percent means 6 of the 8 fewer cracks were lost. Choice D
-    misstates both comparisons: the initial reduction is 8, not 6, and its
+    understates both comparisons: the initial reduction is 8, not 6, and its
     loss is three-quarters, not one-quarter.
 distractors:
 - option: B
@@ -85,5 +85,5 @@ distractors:
   error: understates-reversal
   note: The 10 percent reduction is correctly given as 8, but the 30 percent result loses 6 of those 8 fewer cracks, not one-quarter.
 - option: D
-  error: overstates-reversal
+  error: understates-change-and-reversal
   note: The 10 percent reduction is 8, not 6, and the 30 percent result loses three-quarters, not one-quarter, of that reduction.
