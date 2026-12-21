@@ -24,57 +24,59 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: modifier-placement
-  concept: modifier-attachment-in-archive-method
+  concept: introductory-modifier-and-relative-clause-attachment
   evidence_kind: syntax
   direction: modifier-attachment
 passage:
   kind: text
   paragraphs:
   - A local museum cataloged oral histories from workers at a riverside market that had operated
-    for generations. In one recording, a vendor described moving her stall twice in a single season;
-    another speaker recalled the flood that prompted the second move. The archive team indexed the
-    recordings by date and stall location. ______
+    for generations. One vendor described moving her stall twice in a season, and another speaker
+    recalled the flood that prompted the second move. The archive team indexed the recordings by
+    date and stall location. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Using the location index, curators matched the vendor’s account to two permit files that had
-    been stored under different spellings of her name.
-  B: Using the location index, two permit files stored under different spellings of her name were
-    matched to the vendor’s account by curators.
-  C: Curators matched the vendor’s account to two permit files stored under different spellings
-    of her name, using the location index.
-  D: To match the vendor’s account to two permit files, the location index was used by curators.
+  A: Using the location index, archivists located two permit files that listed the vendor’s stall
+    under different spellings of her name.
+  B: Using the location index, two permit files listing the vendor’s stall under different spellings
+    of her name were located by archivists.
+  C: Archivists located two permit files using the location index that listed the vendor’s stall
+    under different spellings of her name.
+  D: To locate two permit files, the location index was consulted by archivists, which listed the
+    vendor’s stall under different spellings of her name.
 key: A
 support:
-  convention: sentence-boundary
+  convention: modifier-attachment
   quotes:
   - The archive team indexed the recordings by date and stall location.
-  - Using the location index, curators matched the vendor’s account to two permit files that had
-    been stored under different spellings of her name.
+  - permit files that listed the vendor’s stall under different spellings of her name
 rationale:
 - type: paragraph
   text: Choice A is correct. The opening modifier “Using the location index” correctly describes
-    curators, the subject of the main clause; “matched” then states the action that the indexed
-    records enabled.
+    “archivists,” the subject who used it. The relative clause “that listed...” clearly modifies
+    “permit files.”
 - type: paragraph
-  text: Choice B is incorrect. As written, the opening phrase appears to modify “two permit files,”
-    though files cannot use an index.
+  text: Choice B is incorrect. The grammatical subject after the opener is “two permit files”; the
+    later “by archivists” phrase does not make the files the users of the index.
 - type: paragraph
-  text: Choice C is incorrect. The final “using” phrase attaches most naturally to “her name,” which
-    cannot use an index.
+  text: Choice C is incorrect. Here “that listed...” immediately follows “location index,” making
+    the index appear to list the stall under alternate spellings; the files are what listed it.
 - type: paragraph
-  text: Choice D is incorrect. The purpose phrase is followed by “the location index” as grammatical
-    subject, implying the index is what performs the matching.
+  text: Choice D is incorrect. The opening purpose phrase grammatically modifies “the location index,”
+    which cannot have that purpose, and “which listed...” also points to the index rather than the
+    files.
 distractors:
 - option: B
-  error: misattached-opener
-  note: As written, the opening phrase appears to modify “two permit files,” though files cannot
-    use an index.
+  error: dangling-opening-modifier
+  note: The grammatical subject after the opener is “two permit files”; the later “by archivists”
+    phrase does not make the files the users of the index.
 - option: C
-  error: dangling-final-modifier
-  note: The final “using” phrase attaches most naturally to “her name,” which cannot use an index.
+  error: misattached-relative-clause
+  note: Here “that listed...” immediately follows “location index,” making the index appear to list
+    the stall under alternate spellings; the files are what listed it.
 - option: D
-  error: misplaced-purpose-clause
-  note: The purpose phrase is followed by “the location index” as grammatical subject, implying
-    the index is what performs the matching.
+  error: misattached-purpose-and-relative
+  note: The opening purpose phrase grammatically modifies “the location index,” which cannot have
+    that purpose, and “which listed...” also points to the index rather than the files.

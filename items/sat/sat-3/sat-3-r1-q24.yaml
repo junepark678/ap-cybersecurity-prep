@@ -24,51 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: survey-completion-despite-route-obstacles
-  evidence_kind: fieldwork-obstacle-and-outcome
-  direction: concede-obstacle
+  concept: repeat-trial-as-consequence-of-observed-result
+  evidence_kind: experimental-result-and-followup
+  direction: result-to-next-step
 passage:
   kind: text
   paragraphs:
-  - A marine biology team moved its tide-pool survey to a rocky cove after a storm damaged the usual
-    path to the shore. The cove was farther from the lab, and reaching it required carrying equipment
-    over uneven ground. ______ The researchers completed every planned count before the next high
-    tide.
+  - A microbiology group compared two nutrient mixtures in sealed dishes. The mixture with less
+    phosphate produced fewer bacterial colonies after five days, while the other mixture supported
+    steady growth. ______ the team repeated the comparison with a fresh batch to confirm the difference.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For example,
-  B: As a result,
-  C: Even so,
-  D: Likewise,
+  A: By contrast,
+  B: Even so,
+  C: Therefore,
+  D: Meanwhile,
 key: C
 support:
   quotes:
-  - The cove was farther from the lab, and reaching it required carrying equipment over uneven ground.
-  - The researchers completed every planned count before the next high tide.
+  - produced fewer bacterial colonies after five days
+  - the team repeated the comparison with a fresh batch to confirm the difference.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The long detour and uneven footing establish obstacles, while completing
-    every planned count states an outcome contrary to what those obstacles might suggest.
+  text: Choice C is correct. The lower colony count in the low-phosphate dishes is the result that
+    prompted the team to repeat the comparison, so “Therefore” marks the stated consequence.
 - type: paragraph
-  text: Choice A is incorrect. The completed counts illustrate no category or example introduced
-    in the obstacle description.
+  text: Choice A is incorrect. Repeating the comparison to confirm the observed difference does
+    not contrast with the colony-count result.
 - type: paragraph
-  text: Choice B is incorrect. The added distance and difficult footing do not explain why the team
-    completed its counts; the sentence emphasizes success in spite of them.
+  text: Choice B is incorrect. The repeat trial does not run counter to the colony-count result;
+    it follows from that result.
 - type: paragraph
-  text: Choice D is incorrect. The completed counts are not another condition parallel to the longer
-    route and uneven ground; they are the outcome despite those conditions.
+  text: Choice D is incorrect. The passage presents the repeat as a response to the observed difference,
+    not as an event occurring alongside it.
 distractors:
 - option: A
-  error: unsupported-example
-  note: The completed counts illustrate no category or example introduced in the obstacle description.
+  error: unsupported-contrast
+  note: Repeating the comparison to confirm the observed difference does not contrast with the colony-count
+    result.
 - option: B
-  error: unsupported-cause
-  note: The added distance and difficult footing do not explain why the team completed its counts;
-    the sentence emphasizes success in spite of them.
+  error: concession-without-opposition
+  note: The repeat trial does not run counter to the colony-count result; it follows from that result.
 - option: D
-  error: false-parallel
-  note: The completed counts are not another condition parallel to the longer route and uneven ground;
-    they are the outcome despite those conditions.
+  error: simultaneous-event
+  note: The passage presents the repeat as a response to the observed difference, not as an event
+    occurring alongside it.
