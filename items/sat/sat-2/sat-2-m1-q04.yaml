@@ -33,41 +33,41 @@ stem:
 figure:
   spec: figures/sat-2-m1-q04.fig.yaml
   svg: figures/sat-2-m1-q04.svg
-  alt: 'Diagram: Right triangle ABC with right angle at B. It shows 3 labelled points, 3 segments and
+  alt: 'Diagram: Right triangle ABC. It shows 3 labelled points, 3 segments and
     1 marked angle.'
   long_description: The labelled points are A, B and C. The segments form the closed outline ABC.
-    Segment AB is labelled 12. Segment BC is labelled 5. Segment AC is labelled 13. Angle ABC is
+    Segment AB is labelled 15. Segment BC is labelled 8. Segment AC is labelled 17. Angle ABC is
     marked as a right angle.
 options:
-  A: '\(\frac{12}{13}\)'
-  B: '\(\frac{5}{13}\)'
-  C: '\(\frac{5}{12}\)'
-  D: '\(\frac{13}{5}\)'
+  A: '\(\frac{15}{17}\)'
+  B: '\(\frac{8}{17}\)'
+  C: '\(\frac{8}{15}\)'
+  D: '\(\frac{17}{8}\)'
 key: B
 rationale:
 - type: paragraph
   text: 'Choice B is correct. In a right triangle, the sine of an angle is the length of the opposite
-    side divided by the hypotenuse. For angle \(A\), the opposite side is \(BC=5\) and the hypotenuse
-    is \(AC=13\), so \(\sin A=\frac{5}{13}\).'
+    side divided by the hypotenuse. For angle \(A\), the opposite side is \(BC=8\) and the hypotenuse
+    is \(AC=17\), so \(\sin A=\frac{8}{17}\).'
 - type: paragraph
   text: Choice A gives adjacent over hypotenuse, which is the cosine. Choice C gives opposite over
     adjacent, which is the tangent. Choice D reverses the sine ratio.
 distractors:
 - option: A
   error: cosine-instead-of-sine
-  note: Uses adjacent over hypotenuse, 12/13, which is the cosine.
+  note: Uses adjacent over hypotenuse, 15/17, which is the cosine.
 - option: C
   error: tangent-instead-of-sine
-  note: Uses opposite over adjacent, 5/12, which is the tangent.
+  note: Uses opposite over adjacent, 8/15, which is the tangent.
 - option: D
   error: inverted-sine-ratio
-  note: Reverses opposite and hypotenuse, giving 13/5.
+  note: Reverses opposite and hypotenuse, giving 17/8.
 skeleton: Identify the opposite side and hypotenuse from the labelled right-triangle diagram, then
   form their ratio.
 params:
-  opposite: 5
-  adjacent: 12
-  hypotenuse: 13
+  opposite: 8
+  adjacent: 15
+  hypotenuse: 17
 task: What is the sine of angle \(A\)?
 bindings:
 - in: figure
@@ -81,4 +81,4 @@ bindings:
   text: '<<hypotenuse>>'
 - in: figure
   at: title
-  text: Right triangle ABC with right angle at B
+  text: Right triangle ABC

@@ -58,35 +58,18 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m1-q02") if item is None else item
-    a, b, c, d = checks.inputs(
-        item,
-        "a",
-        "b",
-        "c",
-        "d",
-        task="Which expression is equivalent to",
-        bindings=[
-            checks.bound(
-                "stem", r"Which expression is equivalent to \((<<a>>x+<<b>>)+(<<c>>x-<<d>>)\)?"
-            )
-        ],
+    shift, square = checks.inputs(
+        item, "shift", "square", task="Which value is the positive solution of",
+        bindings=[checks.bound("stem", r"Which value is the positive solution of \((x-<<shift>>)^2=<<square>>\)?")],
     )
-    target = (a + c, b - d)
-    opts = item["options"]
-    correct = [letter for letter, expr in opts.items() if expr == f"{a + c}x+{b - d}"]
-    checks.keyed(item, correct)
-    # Independent checks: compare x and constant coefficients, then evaluate at two x-values.
-    checks.keyed(
-        item, [letter for letter, expr in opts.items() if expr == f"{target[0]}x+{target[1]}"]
-    )
-    for x in (Fraction(0), Fraction(2)):
-        value = (a * x + b) + (c * x - d)
-        checks.need(
-            value == target[0] * x + target[1], "substitution disagrees with coefficient collection"
-        )
-    checks.need(opts[item["key"]] == f"{target[0]}x+{target[1]}", "key expression mismatch")
+    root = int(square**0.5)
+    answer = shift + root
+    checks.need(root * root == square, "square is not a perfect square")
+    checks.keyed(item, [k for k, value in checks.numeric_options(item).items() if value == answer])
+    checks.need((answer - shift) ** 2 == square, "substitution failed")
+    checks.need(checks.numeric_options(item)[item["key"]] == answer, "key mismatch")
     return checks.record(
-        "exact", f"{target[0]}x + {target[1]}", ["combine like terms", "evaluate at x=0 and x=2"]
+        "exact", f"positive solution {answer}", ["take positive square root and isolate", "substitute into original equation"]
     )
 
 
@@ -114,6 +97,7 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     ordered = sorted(values)
     median = ordered[len(ordered) // 2]
     checks.keyed(item, [k for k, v in opts.items() if v == median])
+    checks.need(item["calculator_path"][0]["expr"] == "(max(3,8,10)+min(10,10,17))/2", "calculator does not compute the central value")
     # Recompute via cumulative rank and via the middle index of the sorted observations.
     checks.need(
         sum(v < median for v in values) <= 2 < sum(v <= median for v in values),

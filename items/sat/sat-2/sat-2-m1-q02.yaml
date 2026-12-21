@@ -24,46 +24,43 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: combine-linear-terms
-  concept: equivalent-expressions
+  task_shape: solve-shifted-square-equation
+  concept: nonlinear-equation
   evidence_kind: symbolic
-  direction: simplify
+  direction: find-positive-solution
 stem:
 - type: paragraph
-  text: Which expression is equivalent to \((3x+4)+(2x-1)\)?
+  text: Which value is the positive solution of \((x-1)^2=9\)?
 rationale:
 - type: paragraph
-  text: Choice D is correct. The coefficients of x add to 3 + 2 = 5, and the constants combine to 4 −
-    1 = 3. The expression is 5x + 3.
+  text: Choice D is correct. Taking the positive square root gives x − 1 = 3. Adding 1 gives x = 4, and substitution confirms \((4−1)^2=9\).
 - type: paragraph
-  text: Choice A is incorrect. Combines the constants correctly but drops the second x-term.
+  text: Choice A is incorrect. It misreads the square root of 9 as 2 and subtracts 1 instead of adding 1, giving 1.
 - type: paragraph
-  text: Choice B is incorrect. Adds 4 and 1, ignoring the subtraction before 1.
+  text: Choice B is incorrect. It misreads the square root of 9 as 1 and adds 1, giving 2.
 - type: paragraph
-  text: Choice C is incorrect. Subtracts both constants instead of adding the positive 4.
+  text: Choice C is incorrect. It stops at x − 1 = 3 and forgets to add 1.
 distractors:
 - option: A
-  error: omits-x-term
-  note: Combines the constants correctly but drops the second x-term.
+  error: treats-shifted-variable-as-variable
+  note: Misreads √9 as 2 and subtracts 1 instead of adding it, giving 1. 
 - option: B
-  error: adds-constants
-  note: Adds 4 and 1, ignoring the subtraction before 1.
+  error: subtracts-two
+  note: Misreads √9 as 1 and adds 1, giving 2.
 - option: C
-  error: subtracts-all-constants
-  note: Subtracts both constants instead of adding the positive 4.
-skeleton: Combine like terms in a sum of two linear expressions.
+  error: omits-shift
+  note: Stops at x − 1 = 3 and reports 3.
+skeleton: Solve a shifted square equation and select its positive solution.
 params:
-  a: 3
-  b: 4
-  c: 2
-  d: 1
-task: Which expression is equivalent to
+  shift: 1
+  square: 9
+task: Which value is the positive solution of
 bindings:
 - in: stem
-  text: Which expression is equivalent to \((<<a>>x+<<b>>)+(<<c>>x-<<d>>)\)?
+  text: Which value is the positive solution of \((x-<<shift>>)^2=<<square>>\)?
 options:
-  A: 3x+3
-  B: 5x+5
-  C: 5x-5
-  D: 5x+3
+  A: '1'
+  B: '2'
+  C: '3'
+  D: '4'
 key: D

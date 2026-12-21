@@ -123,5 +123,5 @@ options:
 key: C
 calculator_path:
 - op: evaluate
-  expr: '10'
-  reads: The five counts in the table
+  expr: (max(3,8,10)+min(10,10,17))/2
+  reads: The ordered table values; the third value is both the maximum of the first three and the minimum of the last three
