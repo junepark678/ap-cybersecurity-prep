@@ -273,7 +273,17 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     angle_sign = rf"0<t<{num(inputs['t_end'])}<\pi/2"
     horizontal = r"r'(t)\cos t-r(t)\sin t<0"
 
-    _work(a, radial_tex, quotient, f"{dx:.9f}", f"{dy:.9f}", f"{intercept:.9f}", slope_key)
+    point_text = rf"(x,y)\approx({x(ta):.9f},{y(ta):.9f})"
+    _work(
+        a,
+        radial_tex,
+        quotient,
+        f"{dx:.9f}",
+        f"{dy:.9f}",
+        point_text,
+        f"{intercept:.9f}",
+        slope_key,
+    )
     _work(b, r"\frac12" + area_tex, f"{area:.9f}", area_key, "square meters")
     _work(
         c,
@@ -303,7 +313,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     rates = (radial_tex, f"{dx:.6f}", f"{dy:.6f}")
     _examples(a1, (quotient,), (r"y(t)/x(t)=\tan t",))
     _examples(a2, rates, (rf"r'(t)=-{k}\sin({k}t^{n})",))
-    _examples(a3, rates + (slope_key,), ("slope, not the y-intercept",))
+    _examples(a3, rates + (slope_key, point_text), ("slope, not the y-intercept",))
     need(
         "equivalent exact evaluated expression" in a3["earns"]
         and "stops at the derivative setup" in a3["not_earned"],
@@ -373,6 +383,17 @@ def test_rejects_changed_speed_time_with_old_key() -> None:
     part["task"] = part["task"].replace("0.91", "0.92")
     part["calculator_path"][0]["at"] = "0.92"
     with pytest.raises(CheckFailure, match="answer value"):
+        check(item)
+
+
+def test_rejects_stale_polar_point_coordinates() -> None:
+    item = load(ID)
+    solution = part_of(item, "a")["solution"][-1]
+    solution["text"] = solution["text"].replace(
+        r"(x,y)\approx(2.088667483,1.621025095)",
+        r"(x,y)\approx(-2.115081,1.622)",
+    )
+    with pytest.raises(CheckFailure, match="worked solution"):
         check(item)
 
 

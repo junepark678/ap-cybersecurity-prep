@@ -51,7 +51,7 @@ parts:
       - {type: math-display, tex: '\frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{r''(t)\sin t+r(t)\cos t}{r''(t)\cos t-r(t)\sin t}'}
       - type: paragraph
         text: >-
-          At \(t=0.66\), \(dx/dt\approx -3.216706506\) and \(dy/dt\approx 0.850251300\), so the slope is \(dy/dx\approx -0.264323555\). The point is \((x,y)\approx(-2.115081,1.622)\). Thus the tangent-line y-intercept is \(y-(dy/dx)x\approx 2.173109109\) meters, or \(2.173\) meters to three places.
+          At \(t=0.66\), \(dx/dt\approx -3.216706506\) and \(dy/dt\approx 0.850251300\), so the slope is \(dy/dx\approx -0.264323555\). The point is \((x,y)\approx(2.088667483,1.621025095)\). Thus the tangent-line y-intercept is \(y-(dy/dx)x\approx 2.173109109\) meters, or \(2.173\) meters to three places.
     methods:
       - {name: polar-slope, summary: 'Divide the vertical coordinate derivative by the horizontal coordinate derivative using the product rule or equivalent differentiation of the Cartesian coordinates.'}
     space: {pages: 1, fits: 'The coordinate conversions, slope formula and evaluation fit in a few lines.'}
@@ -88,7 +88,7 @@ parts:
         rounding: {accepted: ['2.173'], premature: '2.175'}
         examples:
           earning:
-            response: 'At \(t=0.66\), \(r''(t)=-4t\sin(2t^2)\) gives \(dx/dt\approx -3.216707\) and \(dy/dt\approx 0.850251\). The slope is \(dy/dx\approx -0.264323555\), and the point is \((x,y)\approx(-2.115081,1.622)\). Thus the y-intercept is \(y-(dy/dx)x\approx 2.173109109\), or \(2.173\) meters.'
+            response: 'At \(t=0.66\), \(r''(t)=-4t\sin(2t^2)\) gives \(dx/dt\approx -3.216707\) and \(dy/dt\approx 0.850251\). The slope is \(dy/dx\approx -0.264323555\), and the point is \((x,y)\approx(2.088667483,1.621025095)\). Thus the y-intercept is \(y-(dy/dx)x\approx 2.173109109\), or \(2.173\) meters.'
             verdict: 'Earned: The correct slope and point are used in the tangent-line intercept calculation.'
           not_earning:
             response: 'This gives the slope, not the y-intercept: the slope is about \(-0.264\), so I report \(-0.264\) meters.'
