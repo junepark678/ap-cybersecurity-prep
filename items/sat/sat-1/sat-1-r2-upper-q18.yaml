@@ -24,9 +24,9 @@ provenance:
     The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised three non-key punctuation options, their explanations, and distractor codes.
 fingerprint:
   task_shape: choose-boundary-punctuation
-  concept: colon-before-explanation
+  concept: colon-before-explanation-and-parallel-list
   evidence_kind: explanation-of-cause
-  direction: complete-clause-then-reason
+  direction: complete-clause-then-parallel-causes
 passage:
   kind: text
   paragraphs:
@@ -35,25 +35,27 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: 'name: only one reason—the only rehearsal with the painted backdrops was canceled.'
-  B: 'name: only one reason—the only rehearsal with the painted backdrops were canceled.'
-  C: 'name only one reason the second act dragged: the only rehearsal with the painted backdrops were canceled.'
-  D: 'name only one reason the second act dragged: the only rehearsal with the painted backdrops was canceled.'
+  A: 'identify: two causes of the slow pace—a late change to the set and a shortage of rehearsal time.'
+  B: 'identify: two causes of the slow pace—a late change to the set and the actors lacked rehearsal time.'
+  C: 'identify two causes of the slow pace: a late change to the set and the actors lacked rehearsal time.'
+  D: 'identify two causes of the slow pace: a late change to the set and a shortage of rehearsal time.'
 key: D
 support:
   convention: colon-before-explanation
 rationale:
 - type: paragraph
-  text: Choice D is correct. The colon follows the complete main clause “the director could name only one reason the second act dragged” and introduces the explanation. In “the only rehearsal with the painted backdrops was canceled,” the singular subject “rehearsal” takes the singular verb “was”; the restrictive modifier separates them.
+  text: >-
+    Choice D is correct. The colon follows the complete main clause “the director could identify two causes of the slow pace” and introduces two parallel noun phrases: “a late change to the set” and “a shortage of rehearsal time.”
 - type: paragraph
-  text: Choice A puts a colon between the verb “name” and its object. Choices B and C use the plural verb “were” with the singular subject “rehearsal”; B also puts the colon between “name” and its object.
+  text: >-
+    Choice A puts a colon between the verb “identify” and its object, though its two causes are parallel noun phrases. Choice B has the same colon error and pairs a noun phrase with a finite clause. Choice C places the colon correctly after a complete clause, but also pairs a noun phrase with a finite clause.
 distractors:
 - option: A
   error: colon-between-verb-and-object
-  note: Puts a colon between the verb “name” and its object.
+  note: Puts a colon between the verb “identify” and its object; the two causes are parallel noun phrases.
 - option: B
-  error: colon-and-subject-verb-agreement
-  note: Puts a colon between “name” and its object and uses “were” with the singular subject “rehearsal.”
+  error: colon-between-verb-and-object-and-nonparallel-list
+  note: Puts a colon between “identify” and its object and pairs a noun phrase with a finite clause.
 - option: C
-  error: subject-verb-agreement
-  note: Uses “were” with the singular subject “rehearsal.”
+  error: nonparallel-list
+  note: Places the colon correctly after a complete clause but pairs a noun phrase with a finite clause.
