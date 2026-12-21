@@ -1,0 +1,15 @@
+schema_version: 1
+id: bc-2-frq-b-q02
+kind: slope-field
+title: Slope field for the tank temperature model
+window:
+  x: [0, 10]
+  y: [18, 22]
+grid: {step: 2}
+scale: 38
+field:
+  expr: "-(y-20)/10"
+  lattice:
+    x: [0, 10]
+    y: [18, 22]
+  segment: "0.6"
