@@ -24,12 +24,12 @@ parts:
   - part: a
     slot: {strand: u8-area, calculator: {class: active, ops: [intersect, integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
     tags: {unit: 8, skill_groups: ['1.C-1.D', '1.E-1.F', '4.A-4.E']}
-    stem: [{type: paragraph, text: 'Use a calculator to find b in (1, 1.25), then find the area of R in square units by showing and evaluating the definite integral from 0 to b. Use the unrounded intersection value and report the area to three decimal places.'}]
-    task: Use a calculator to find b in (1, 1.25), then find the area of R in square units by showing and evaluating the definite integral from 0 to b. Use the unrounded intersection value and report the area to three decimal places.
+    stem: [{type: paragraph, text: 'Use a calculator to find \(b\) in \((1, 1.25)\), then find the area of \(R\) in square units by showing and evaluating the definite integral from \(0\) to \(b\). Use the unrounded intersection value and report the area to three decimal places.'}]
+    task: Use a calculator to find \(b\) in \((1, 1.25)\), then find the area of \(R\) in square units by showing and evaluating the definite integral from \(0\) to \(b\). Use the unrounded intersection value and report the area to three decimal places.
     skeleton: Use a calculator to find b, then integrate f-g from the left bound to b. Report the area in square units to three decimals.
     params: {lower: 1, upper: 1.25}
     bindings:
-      - {in: stem, at: '0', text: 'Use a calculator to find b in (<<lower>>, <<upper>>), then find the area of R in square units by showing and evaluating the definite integral from 0 to b. Use the unrounded intersection value and report the area to three decimal places.'}
+      - {in: stem, at: '0', text: 'Use a calculator to find \(b\) in \((<<lower>>, <<upper>>)\), then find the area of \(R\) in square units by showing and evaluating the definite integral from \(0\) to \(b\). Use the unrounded intersection value and report the area to three decimal places.'}
       - {in: path, text: '(x+1.5)-(x^5+0.2*sin(x))'}
     calculator_path:
       - {op: intersect, exprs: ['x+1.5', 'x^5+0.2*sin(x)'], interval: ['1', '1.25'], reads: 'The positive intersection is b = 1.2026640546945782; retain full precision.'}
@@ -104,7 +104,7 @@ parts:
         setup: 'An equivalent washer or cylindrical-shell volume integral over the full region.'
         methods: [washer-method, calculator-washers, cylindrical-shells]
         examples:
-          earning: {response: '\(2\pi\int_0^{b+1.5}y[g^{-1}(y)-\max(0,y-1.5)]\,dy\)', verdict: 'Earned: this shell setup uses the full height interval and the correct horizontal shell length.'}
+          earning: {response: '\(\pi\int_0^b[(x+1.5)^2-(x^5+0.2\sin x)^2]dx\)', verdict: 'Earned: this washer setup uses the correct radii and full interval.'}
           not_earning: {response: '\(\pi\int_0^b(x^5+0.2\sin x)^2\,dx\)', verdict: 'Not earned: this integrates only the inner disk and omits the outer disk.'}
       - id: b2
         skill_group: '1.E-1.F'
