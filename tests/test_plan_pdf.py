@@ -859,8 +859,10 @@ def test_figures_print_in_the_question_booklet_only_at_their_own_size():
         block
         for asset in assets["questions"].values()
         for item in asset["items"]
-        for stem in [item["stem"], *(p["stem"] for p in item.get("parts", []))]
-        for block in stem
+        for blocks in [
+            item["stem"], item.get("passage", []), *(p["stem"] for p in item.get("parts", []))
+        ]
+        for block in blocks
         if block["type"] == "figure"
     ]
     for doc in books.values():
@@ -872,6 +874,17 @@ def test_figures_print_in_the_question_booklet_only_at_their_own_size():
     assert "Figure 1. The graph of f" in _figure_words(books["booklet-m1"])
     assert "Figure 1. The graph of f" in books["booklet-m1"].sources
     assert sorted(manifest["figures"]) == sorted({single, panels, data, part})
+
+
+def test_a_figure_in_a_passage_prints_above_the_question():
+    """#373 prints a passage above its question; the data graphic in fx-figure's third
+    question's passage prints in place, between the two captions."""
+    _, _, _, books = _figure_documents()
+    latex = _figure_latex(books["booklet-m1"])
+    third = latex.index(r"\question{3}")
+    passage = latex.index(r"\capline{PASSAGE}", third)
+    figure = latex.index(r"\planfigure{figures/data-two-panel.svg.pdf}", third)
+    assert passage < figure < latex.index(r"\capline{QUESTION}", third)
 
 
 def test_a_figure_without_a_checked_size_does_not_print():

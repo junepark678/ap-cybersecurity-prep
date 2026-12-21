@@ -699,14 +699,14 @@ or `switchable`. Its `onEnter` policy is `keep` or `clear`. The `reference` poli
 Item kinds are `choice`, `numeric`, `typed`, and `paper`. The optional `response` field
 describes text, structured, or paper input. Stems may contain paragraph text, inline or display
 `tex`, tables, and flow diagrams with alternative text. Diagram `data` has `nodes` with an ID
-and a `label`, and `edges` with `from` and `to` node IDs. A stem or a written part's stem may also hold a
+and a `label`, and `edges` with `from` and `to` node IDs. A stem, a passage or a written part's stem may also hold a
 figure (ADR 0008, #448), described below. Authoring files under `keys/` map
 item IDs to answer records. These records can carry a key, a `rationale`, and scoring points
 and `criteria`. Scored choice and numeric items require keys.
 Typed and paper rubrics may carry scoring criteria and rationales.
 
 An item may carry a `passage` (#373): a non-empty list of blocks in the stem's grammar, shown beside the question
-rather than above it. The compiler and loader check its formulas and diagrams as they check the stem's, with paths under
+rather than above it. The compiler and loader check its formulas, diagrams and figures as they check the stem's, with paths under
 `passage`. A paired text is one passage whose paragraphs are labelled `Text 1` and `Text 2`. An item may also carry a
 `domain` and a `skill`, IDs from its profile's `domains`. An unknown domain is `profile.domain`; a skill without the
 item's domain, or one its domain does not list, is `profile.skill`. Both are optional: an item without them is
@@ -730,7 +730,7 @@ source and the compiled questions asset alike (ADR 0008). `src` is `figures/<nam
 letters, digits, `.`, `_` and `-`, relative to the plan directory; `sha256` is the digest of the file's raw bytes.
 `alt` (1 to 300 characters), `long_description` (1 to 4000, paragraphs split at line breaks) and the optional
 `caption` (1 to 200) are plain text: a math delimiter, a blank paragraph, a control character or a line break in `alt`
-or `caption` fails as `figure.text`. Figures may stand in item stems and written-part stems, never in options,
+or `caption` fails as `figure.text`. Figures may stand in item stems, passages and written-part stems, never in options,
 directions, rationales or worked answers. `apcy compile-plan` reads each file once through `tools/apcy/svg_safe.py`:
 a regular file reached by no symbolic link, strict UTF-8, at most 256 KiB, whose digest matches, holding one SVG of a
 closed subset. Its root has unitless `width` and `height` of at most 4096 and `viewBox` `0 0 width height`; only

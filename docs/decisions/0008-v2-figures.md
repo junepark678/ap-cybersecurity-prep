@@ -37,8 +37,8 @@ before.
   with visible A, B, C and D labels; its long description names the panels in order, and the options read "Graph A".
   Independent graphics are separate blocks. Size comes only from the SVG's own `width`, `height` and `viewBox`.
 - A figure is never inline and never a `data:` or `blob:` URL. The app keeps `img-src 'self'` and `connect-src 'none'`.
-- Figures are allowed in item stems, written-part stems (ADR 0006) and so in included prompts, and in #373's `passage`
-  once that merges. They are not allowed in options, rationales, worked answers or directions; the schemas refuse them
+- Figures are allowed in item stems, written-part stems (ADR 0006) and so in included prompts, and in #373's
+  `passage`. They are not allowed in options, rationales, worked answers or directions; the schemas refuse them
   there.
 
 ## 2. The compile-time SVG check
@@ -126,7 +126,7 @@ hidden route alternatives included.
   the record's own digest (`figure_bytes_sha256`), and its generated alt text and long description. All eight BC pilot
   items compile.
 - `exams/fixtures/fx-figure` is our own synthetic form: a single graph with a caption, a four-panel "which graph"
-  figure lettered A to D, a two-panel data graphic and a graph in a written part, with pytest, vitest, Playwright and
+  figure lettered A to D, a two-panel data graphic in a passage (#373) and a graph in a written part, with pytest, vitest, Playwright and
   print proofs.
 
 ## 7. Out of scope
@@ -148,7 +148,8 @@ These follow the ruling where it left a detail open.
 
 - A `fill` or `stroke` reference must name a `pattern` and a `clip-path` reference a `clipPath`, not either.
 - `role` is allowed on the root only, as `img`; a nested `svg` is refused. A `data-*` value is a token of
-  `[A-Za-z0-9._+\-*/^()]`, which BC's `data-expr` needs, and never holds `url(`.
+  `[A-Za-z0-9._+\-*/^()]`, which BC's `data-expr` needs, and never holds `url(`. It may be empty: a curve drawn
+  through its points alone (`bc-1-mcq-a-q27`) has an empty `data-expr`.
 - A symbolic link or anything but a regular file is `figure.unsafe`; an absent file is `figure.missing`; a root size
   out of range is `figure.size`.
 - `figure.text` also refuses control characters, a line break in `alt` or `caption`, and a blank paragraph in the long
@@ -159,6 +160,6 @@ These follow the ruling where it left a detail open.
 
 ## Consequences
 
-- When #373 (`passage`) merges, the passage's blocks take figures under the same rules; whichever lands second wires
-  the schema and the renderer's passage surface.
+- #373's `passage` merged first, so this change wires it: a passage's figures are checked, listed in the inventory,
+  drawn in the passage pane and printed under the PASSAGE caption by the same rules as a stem's.
 - Release builds list no plans yet; when they do, the catalogue check runs on their figures too.

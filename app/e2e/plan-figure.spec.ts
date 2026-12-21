@@ -11,7 +11,8 @@ import {
 /**
  * v2 figure blocks (#448, ADR 0008) in the built app over HTTP, in Chromium and WebKit. The form is the compiled
  * fixture fx-figure: a single graph with a caption, a four-panel figure lettered A to D whose choices read "Graph A",
- * a two-panel data graphic, and a graph in a handwritten question's written part, all our own synthetic drawings.
+ * a two-panel data graphic in a passage beside its question (#373), and a graph in a handwritten question's written
+ * part, all our own synthetic drawings.
  * Each figure is an image of the package's own file, with its long description in a disclosure closed until opened;
  * one that cannot be shown leaves a box with its alt text; none of it is text a highlight can take. Each state is
  * captured; with APCY_SHOTS_448 set, the captures are also copied there, one folder per engine.
@@ -62,6 +63,10 @@ async function next(page: Page, number: number) {
 }
 
 const figureIn = (scope: Locator) => scope.locator('[data-apcy-figure]');
+/** The passage drawn beside the open prompt's question pane (#373); the third prompt's data graphic is in it. */
+const passagePane = (page: Page) => page.locator('.PlanPassage');
+/** Where a prompt's figure is: the data graphic in the passage, the rest in the question pane. */
+const figureOf = (page: Page, number: number) => figureIn(number === 3 ? passagePane(page) : promptPane(page));
 const description = (figure: Locator) => figure.locator('details');
 const summary = (figure: Locator) => figure.getByText(mathText.figureDescription, { exact: true });
 
@@ -114,13 +119,16 @@ test('each figure of a section is drawn with its caption, and its description op
   await expect(promptPane(page).getByRole('radio')).toHaveText(['Graph A', 'Graph B', 'Graph C', 'Graph D'].map(name => new RegExp(name)));
   keep(await shot('four-panel', promptPane(page)), browserName);
 
+  // A figure in a passage (#373) is drawn in the passage pane, beside the question, as it is in a stem.
   await next(page, 3);
-  const data = figureIn(promptPane(page));
+  await expect(passagePane(page)).toHaveAttribute('data-passage', itemId(3));
+  await expect(figureIn(promptPane(page))).toHaveCount(0);
+  const data = figureOf(page, 3);
   await expectDrawn(data, 'data');
   await expect(data.locator('figcaption')).toHaveText('Visitors to a small museum and their average visit length (synthetic data)');
   await summary(data).click();
   await expect(description(data).locator('p').first()).toHaveText(/^Panel 1, Visitors/);
-  keep(await shot('data-two-panel', promptPane(page)), browserName);
+  keep(await shot('data-two-panel', 'viewport'), browserName);
 
   // Only the plan, the open section's questions and the figures drawn load: no answers.
   expect(requests).toEqual(['fx-figure/plan.js', 'fx-figure/questions/m1.js', 'fx-figure/figures/graph-single.svg',
@@ -256,7 +264,7 @@ for (const { label, viewport, scale, tag } of [
       await begin(page);
       for (const [number, name] of [[1, 'single'], [2, 'panels'], [3, 'data']] as const) {
         if (number > 1) await next(page, number);
-        const figure = figureIn(promptPane(page));
+        const figure = figureOf(page, number);
         await figure.scrollIntoViewIfNeeded();
         await expectDrawn(figure, name);
         if (number === 1) {

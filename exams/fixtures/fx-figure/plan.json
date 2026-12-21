@@ -92,7 +92,7 @@
           "kind": "choice",
           "number": 3,
           "subject": "synthetic",
-          "stem": [
+          "passage": [
             {
               "type": "paragraph",
               "text": "A small museum counted its visitors for four weeks and recorded how long a visit lasted on average."
@@ -104,7 +104,9 @@
               "alt": "Two panels: a bar graph of weekly visitors and a line graph of average visit length, for weeks 1 to 4.",
               "long_description": "Panel 1, Visitors: a bar graph with one hatched bar for each of weeks 1 to 4. The vertical axis is labelled Visitors and runs from 0 to 250 with grid lines every 50. The bars are 120 for week 1, 180 for week 2, 150 for week 3 and 210 for week 4.\nPanel 2, Average visit length: a dashed line graph with a square marker for each of weeks 1 to 4. The vertical axis is labelled Minutes and runs from 0 to 50 with grid lines every 10. The markers are at 40 minutes for week 1, 35 for week 2, 45 for week 3 and 30 for week 4.",
               "caption": "Visitors to a small museum and their average visit length (synthetic data)"
-            },
+            }
+          ],
+          "stem": [
             {
               "type": "paragraph",
               "text": "In which week did the museum have the most visitors and the shortest average visit?"

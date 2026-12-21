@@ -343,6 +343,19 @@ describe('compiled classic-script versioned packages', () => {
   });
 
   it.each([
+    ['figure.inventory', 'src', 'figures/absent.svg'],
+    ['figure.text', 'alt', 'Graph of \\(f\\)'],
+  ])('checks a figure in a passage (#373) as in a stem: %s', async (code, field, value) => {
+    const { loader, entry } = fixture('fx-figure', (file, envelope) => {
+      if (file !== 'questions/m1.js') return;
+      const [item] = envelope.payload.items;
+      item.passage = [{ ...item.stem.splice(1, 1)[0], [field]: value }];
+    }, manifest => { manifest.plan.modules[0].items[0].passage = true; });
+    await expect((await loader.open(entry)).questions('m1'))
+      .rejects.toMatchObject({ code, path: `modules.m1.items.fx-figure-m1-q01.passage[0].${field}` });
+  });
+
+  it.each([
     ['alt', 'Graph of \\(f\\)'], ['caption', 'Figure 1.\nThe graph'], ['long_description', 'One.\n\nTwo.'],
   ])('rejects figure %s that is not plain text in a question asset', async (field, value) => {
     const { loader, entry } = fixture('fx-figure', (file, envelope) => {
