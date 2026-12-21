@@ -1,4 +1,4 @@
-import type { Node, ParsedRow } from './ast';
+import type { Comparison, ComparisonOp, Node, ParsedRow } from './ast';
 import { CalcFailure } from './errors';
 import { isReservedName } from './functions';
 import { LIMITS } from './limits';
@@ -30,13 +30,18 @@ const INFIX: Partial<Record<TokenKind, Infix>> = {
 };
 const IMPLICIT_MULTIPLICATION: Infix = { op: '*', left: BP.multiplicative, right: BP.multiplicative + 1, implicit: true };
 
+/** Tokens that compare two expressions (#376). They bind looser than every arithmetic operator: `2x + 1 < y` compares a sum. */
+const COMPARISON: ReadonlySet<TokenKind> = new Set<TokenKind>(['<', '<=', '>', '>=', '=']);
+
 /** Tokens that can start an operand, and therefore continue a product by juxtaposition (`2x`, `2(3)`, `(1)(2)`). */
 const STARTS_OPERAND: ReadonlySet<TokenKind> = new Set<TokenKind>(['number', 'name', '(']);
 
 /**
- * Parses one row: an empty row, an expression, a variable definition `a=...` or a one-parameter function
- * definition `f(x)=...`. Applies the per-row limits of ADR 0004 (characters, syntax nodes, depth). Spans in
- * the result and in any failure are offsets into `text`. Never throws.
+ * Parses one row: an empty row, an expression, a variable definition `a=...`, a one-parameter function definition
+ * `f(x)=...`, or a relation such as `y < 2x + 1`, `x^2 + y^2 = 25` or `1 < x < 3` (#376). A row that starts `name =` is
+ * always a definition, so `a = 2` and `y = 2x + 1` keep their meaning; the graph also draws a definition of `x` or `y`
+ * (`relationOf`). Applies the per-row limits of ADR 0004 (characters, syntax nodes, depth). Spans in the result and in any
+ * failure are offsets into `text`. Never throws.
  */
 export function parseRow(text: string): ParseOutcome {
   try {
@@ -64,10 +69,35 @@ class RowParser {
   parse(): ParsedRow {
     if (this.peek().kind === 'end') return { kind: 'blank' };
     const head = this.readDefinitionHead();
-    const expression = this.parseExpression(0, 0);
+    if (head) {
+      const expression = this.parseExpression(0, 0);
+      const leftover = this.peek();
+      if (leftover.kind !== 'end') throw this.unexpected(leftover);
+      return { ...head, expression };
+    }
+    const comparison = this.parseComparison(0);
     const leftover = this.peek();
     if (leftover.kind !== 'end') throw this.unexpected(leftover);
-    return head ? { ...head, expression } : { kind: 'expression', expression };
+    return comparison.ops.length ? { kind: 'relation', comparison } : { kind: 'expression', expression: comparison.operands[0]! };
+  }
+
+  /**
+   * The one grammar of comparisons (#376): expressions joined by `<`, `<=`, `>`, `>=` or `=`, loosest of all, so each side is a
+   * whole expression. With no operator it is that one expression. A chain (`1 < x < 3`) is kept as a chain: what it means is
+   * for the reader of the row to say, and the graph of #376 says it does not draw one. `==` is not an operator: the second
+   * `=` is unexpected, where it stands.
+   */
+  private parseComparison(depth: number): Comparison {
+    const operands = [this.parseExpression(0, depth)];
+    const ops: ComparisonOp[] = [];
+    const opSpans: Span[] = [];
+    for (let token = this.peek(); COMPARISON.has(token.kind); token = this.peek()) {
+      this.position += 1;
+      ops.push(token.kind as ComparisonOp);
+      opSpans.push(token.span);
+      operands.push(this.parseExpression(0, depth));
+    }
+    return { operands, ops, opSpans, span: { start: operands[0]!.span.start, end: operands[operands.length - 1]!.span.end } };
   }
 
   /** Recognizes `name =` or `name ( name ) =` at the start of the row and consumes it. */
@@ -209,7 +239,7 @@ class RowParser {
 
   private unexpected(token: Token, prefix = 'Unexpected'): CalcFailure {
     const found = token.kind === 'end' ? 'the end of the row' : `'${token.text}'`;
-    const hint = token.kind === '=' ? ' (a row can hold one definition, written name=... or f(x)=...)' : '';
+    const hint = COMPARISON.has(token.kind) ? ' (a row can hold one definition, written name=... or f(x)=..., or compare two sides, as in y<2x+1)' : '';
     const message = prefix === 'Unexpected' ? `Unexpected ${found}${hint}.` : `${prefix} but found ${found}.`;
     return new CalcFailure('syntax', token.span, message);
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Node } from './ast';
+import { relationOf, type Node } from './ast';
 import { LIMITS } from './limits';
 import { parseRow } from './parser';
 import { tokenize } from './tokenizer';
@@ -21,6 +21,10 @@ function tree(text: string): string {
   const outcome = parseRow(text);
   if (!outcome.ok) throw new Error(`${text}: ${JSON.stringify(outcome.failure)}`);
   if (outcome.row.kind === 'blank') throw new Error('blank');
+  if (outcome.row.kind === 'relation') {
+    const { operands, ops } = outcome.row.comparison;
+    return operands.map((operand, index) => (index ? ` ${ops[index - 1]} ` : '') + show(operand)).join('');
+  }
   return show(outcome.row.expression);
 }
 
@@ -91,6 +95,57 @@ describe('Pratt parser', () => {
     expectFailure(failureOf('sin(x)=x'), 'syntax', { start: 0, end: 3 });
     expectFailure(failureOf('f(e)=e'), 'syntax', { start: 2, end: 3 });
     expectFailure(failureOf('a=b=2'), 'syntax', { start: 3, end: 4 });
+  });
+});
+
+describe('comparisons and relations (#376)', () => {
+  it('reads <, <=, > and >= as one token each, and = as its own', () => {
+    expect(tokenize('y<=2x>=1<3>4=5').map(token => token.kind)).toEqual(
+      ['name', '<=', 'number', 'name', '>=', 'number', '<', 'number', '>', 'number', '=', 'number', 'end']);
+    expect(tokenize('a <= b').map(token => [token.kind, token.span.start, token.span.end])).toEqual(
+      [['name', 0, 1], ['<=', 2, 4], ['name', 5, 6], ['end', 6, 6]]);
+  });
+
+  it('compares whole expressions, looser than every arithmetic operator', () => {
+    expect(tree('y < 2x + 1')).toBe('y < (+ (imp* 2 x) 1)');
+    expect(tree('x^2 + y^2 = 25')).toBe('(+ (^ x 2) (^ y 2)) = 25');
+    expect(tree('-y >= x!')).toBe('(neg y) >= (! x)');
+    expect(tree('1 < x <= 3')).toBe('1 < x <= 3');
+  });
+
+  it('keeps a row that starts name= a definition, so y = 2x + 1 and x = 3 still define y and x', () => {
+    expect(parseRow('y = 2x + 1')).toMatchObject({ ok: true, row: { kind: 'variable', name: 'y' } });
+    expect(parseRow('x=3')).toMatchObject({ ok: true, row: { kind: 'variable', name: 'x' } });
+    expect(parseRow('2x + 1 = y')).toMatchObject({ ok: true, row: { kind: 'relation', comparison: { ops: ['='] } } });
+  });
+
+  it('records each operator and its span, and the span of the whole comparison', () => {
+    const outcome = parseRow(' x <= y + 1 ');
+    if (!outcome.ok || outcome.row.kind !== 'relation') throw new Error('not a relation');
+    expect(outcome.row.comparison).toMatchObject({ ops: ['<='], opSpans: [{ start: 3, end: 5 }], span: { start: 1, end: 11 } });
+  });
+
+  it('rejects a comparison after a definition, a doubled =, and a missing side, where they stand', () => {
+    expectFailure(failureOf('y = x < 3'), 'syntax', { start: 6, end: 7 });
+    expectFailure(failureOf('f(x) = x <= 3'), 'syntax', { start: 9, end: 11 });
+    expectFailure(failureOf('x == 3'), 'syntax', { start: 3, end: 4 });
+    expectFailure(failureOf('x <'), 'syntax', { start: 3, end: 3 });
+    expectFailure(failureOf('< 3'), 'syntax', { start: 0, end: 1 });
+    expectFailure(failureOf('x => 3'), 'syntax', { start: 3, end: 4 });
+  });
+
+  it('reads the relation a definition of x or y also states, and nothing from other rows', () => {
+    const relation = (text: string) => {
+      const outcome = parseRow(text);
+      if (!outcome.ok) throw new Error(text);
+      return relationOf(outcome.row);
+    };
+    expect(relation('y = x^2')).toMatchObject({ ops: ['='], operands: [{ type: 'name', name: 'y' }, { type: 'binary', op: '^' }] });
+    expect(relation('x = 3')).toMatchObject({ ops: ['='], operands: [{ type: 'name', name: 'x' }, { type: 'number', value: 3 }] });
+    expect(relation('y > 1')).toMatchObject({ ops: ['>'] });
+    expect(relation('a = 3')).toBeNull();
+    expect(relation('x^2')).toBeNull();
+    expect(relation('f(x) = x')).toBeNull();
   });
 });
 

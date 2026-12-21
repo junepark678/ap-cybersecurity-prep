@@ -132,6 +132,55 @@ In every case the plot is drawn first, and the list follows. With the search for
 
 In the graph lab's counted-clock test, a redraw of `1/x`, `tan(x)` and `1/(x - 2)^2` reads 29,172 to 34,493 times, the same in both browsers. The limit is 50,000, which is 250 ms. Reads past 50,000 came from the previous view's points search, which ran until the next frame.
 
+**Amendment (#376): relations, inequalities and systems.** The graph draws equations and inequalities in x and y as well as functions of x (`app/src/calculator/plot/relation.ts`). Every boundary and region is found numerically, as functions are. There is no symbolic algebra, and nothing is solved for y.
+
+- Grammar. `<`, `<=`, `>`, `>=` and `=` compare two whole expressions and bind looser than all arithmetic. They are parsed in one place, `parseComparison` in `parser.ts`, which a later syntax with conditions (#363) will read. A row that starts `name =` stays a definition, so `a = 2` and `y = 2x + 1` keep their meaning in every view, and the graph also draws a definition of `x` or `y` as the equation it is (`relationOf` in `ast.ts`). Any other comparison is a row of kind `relation`. It has no single value, so the scientific calculator reports a syntax failure at its operator, and the graph draws it.
+- Forms (`classifyRelation` in `plot/compile.ts`).
+  - `y op f(x)`, with no y in f and either way round, is f with a side. It is sampled, traced, tabulated and searched for points like any function, and its region runs from each drawn piece to the edge of the view.
+  - `x op g(y)`, with no x in g, is sampled the same way with the view turned on its side, one sample per pixel row, so `x = 3` falls on its exact column.
+  - Anything else in x and y is implicit: F = left - right, compared with 0.
+  - A chain (`1 < x < 3`) and a comparison with neither x nor y are not drawn. The legend says why for each, and the canvas label still names the row.
+- Implicit relations.
+  - F is evaluated on a grid at the finest spacing in `RELATIONS.gridPx` (4 to 32 pixels) whose points fit in 60 percent of the relation's steps. The rest of the steps refine crossings.
+  - Every grid edge whose ends differ, in sign or in having a value at all, is bisected to a 64th of the edge, at most 12 times. A sign change joins the curve only when |F| at the closed bracket is at most a third of |F| at the edge's ends. Otherwise it is a pole or a jump: an edge of the region, never part of the curve. A cell whose corners alternate is settled by its centre.
+  - When a boundary crosses more than a quarter of the cells, the relation is `coarse`: nothing is drawn, and the legend says so.
+  - The legend always gives the grid spacing and two limits: a part smaller than a cell can be missed, and so can a curve where the two sides touch without crossing. F does not change sign there, so such a curve is drawn only through grid points where F is exactly 0: `(x - y)^2 = 0` is drawn, but `(x - y - 0.0123)^2 = 0` is not.
+  - Steps come from the plot job's shared budget, as for functions (#348 amendment above). Crossings left unchecked when the steps run out are left out of the boundary, and the legend says so.
+- Drawing and cues.
+  - A strict boundary is dashed (7 pixels on, 5 off) and an inclusive one is solid, 2.5 pixels wide, whatever the row's own dash. The row keeps its colour.
+  - A region is tinted at 10 percent and hatched with lines 9 pixels apart, at an angle set by its row: 45, 135, 0, 90, 22.5, 112.5, 67.5 and 157.5 degrees for the first eight rows. Where regions overlap, their hatching crosses.
+  - The legend says the side, the hatch direction and whether the boundary is included, and its swatch draws the same hatch and boundary.
+  - Under `prefers-contrast: more` there is no tint, and the hatch is solid and thicker. Under `forced-colors: active` the canvas draws only in the system's text colour on its canvas colour, read from the canvas's computed style.
+  - Dash and hatch angle carry the meaning, never colour alone.
+- Systems. With two or more shaded rows, a separate overlap job runs once the drawing for the view is in, within `LIMITS.maxSteps`.
+  - It reads what was drawn on a lattice 4 pixels apart and takes the lattice point deepest inside every region.
+  - It moves that point to the roundest coordinates nearby and checks every row there by evaluation. A point that passes is printed as an example in the panel.
+  - When no lattice point lies in all the regions, the panel says the regions do not overlap anywhere in this view at that spacing, and suggests zooming out. It claims nothing finer than the lattice.
+- Points (#349 amendment above).
+  - A relation meets a function f where h(x) = F(x, f(x)) is zero, and meets the x axis where F(x, 0) is zero.
+  - A relation `x = g(y)` meets any other relation where F(g(y), y) is zero, searched along y.
+  - h goes through the same sampler, root checks and rounding rules as f - g, so a pole or a jump is never a point.
+  - Two relations of which neither is `x = g(y)` (two circles) are not searched for where they meet, and the panel says so for that pair.
+  - A point on a relation can be chosen and read like any other. Only a relation of form `y op f(x)` is traced.
+- Pinned cases.
+  - `app/src/calculator/plot/relations-corpus.json` pins 15 views with points, inside and outside samples, notes and overlap outcomes, all derived by hand.
+  - They include a vertical line, a circle and a line, a tangent at two sizes, sideways parabolas, strict and inclusive half-planes, a triangle system, a parallel (empty) system, regions that only touch, nested discs, domain-clipped regions and unsupported rows.
+  - `relations.corpus.test.ts` checks the app against them, and checks that each drawn boundary lies within a pixel of the true curve.
+  - `tests/test_graph_relations_corpus.py` checks the same records independently, in 60-digit `decimal`, and scans each view for points the fixture missed.
+
+Measured on the development machine (Node, warm, 800 columns by 400 pixels, view -10 to 10 on both axes, unsliced; three runs each). Plot, points and overlap are separate jobs, run one after another.
+
+| Rows | Plot steps | Plot time | Points steps | Points time | Overlap |
+| --- | --- | --- | --- | --- | --- |
+| `x = 3` and `y = x^2 - 4` | 7,968 | 2 to 3 ms | 12,752 | 5 to 6 ms | none |
+| `x^2 + y^2 = 25` and `y = x + 1` | 71,827 | 20 ms | 30,328 | 10 ms | none |
+| `y < 2x + 1` and `y >= -x - 2` | 13,561 | 3 to 4 ms | 15,357 | 5 to 6 ms | 213 steps, 1 to 3 ms |
+| `y <= -0.5x + 4`, `y > x - 2` and `x >= -3` | 15,515 | 4 to 5 ms | 39,769 | 15 ms | 216 steps, 2 ms |
+| `x^2 + y^2 <= 25` and `x^2 + y^2 < 4` (8-pixel grid) | 128,587 | 25 to 29 ms | 25,234 | 7 to 9 ms | 222 steps, 1 ms |
+| 8 mixed: 4 implicit (16-, 10- and 5-pixel grids), 1 along y, 3 of form y | 178,403 | 43 to 59 ms | 483,963 | 146 to 193 ms | 100 steps, 1 to 2 ms |
+
+The function sets of this section and of the #349 table take the same number of steps as on main (1e8a283c), plot and points. Measured in one process with main's modules, alternating runs, the points times for `x^2 - 2`, `sin(x)` and `tan(x)`, for 8 typical functions, and for `1/x`, `tan(x)` and `1/(x - 2)^2` have medians of 27, 238 and 35 ms against main's 31, 230 and 33 ms. That is within run-to-run noise.
+
 ## 5. Font, state and access
 
 **Ruling.** Reuse `app/src/assets/fonts/noto-sans-math/noto-sans-math-latin-400-normal.woff2` and its adjacent `OFL.txt`; add no font or other dependency notice. If the math font or an individual glyph fails, retain usable ASCII syntax and labels (`sqrt`, `pi`, `<=`). Store `{v:1, angle, mode, expressions:[{id,text,visible}], viewport, tables}` in the attempt's `tools.calculator`; persist source text and recompute derived values. An unknown state version resets with a notice.

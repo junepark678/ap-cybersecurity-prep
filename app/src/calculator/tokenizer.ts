@@ -1,8 +1,8 @@
 import { CalcFailure } from './errors';
 import type { Span } from './types';
 
-/** Punctuation tokens carry their own character as `kind`. */
-export type TokenKind = 'number' | 'name' | '+' | '-' | '*' | '/' | '^' | '!' | '(' | ')' | ',' | '=' | 'end';
+/** Punctuation tokens carry their own characters as `kind`: one character, or two for `<=` and `>=`. */
+export type TokenKind = 'number' | 'name' | '+' | '-' | '*' | '/' | '^' | '!' | '(' | ')' | ',' | '=' | '<' | '<=' | '>' | '>=' | 'end';
 
 export interface Token {
   readonly kind: TokenKind;
@@ -15,7 +15,7 @@ export interface Token {
 // Decimal or scientific notation. `2e` is the number 2 followed by the constant e, not a malformed exponent.
 const NUMBER = /(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/y;
 const NAME = /[A-Za-z_][A-Za-z0-9_]*/y;
-const PUNCTUATION = '+-*/^!(),=';
+const PUNCTUATION = '+-*/^!(),=<>';
 
 /**
  * Splits one row of text into tokens, ending with an `end` token whose empty span sits at the end of the
@@ -47,8 +47,11 @@ export function tokenize(text: string): Token[] {
       continue;
     }
     if (PUNCTUATION.includes(char)) {
-      tokens.push({ kind: char as TokenKind, text: char, span: { start: position, end: position + 1 } });
-      position += 1;
+      // `<=` and `>=` are one token each, so a comparison is never read as `<` followed by a stray `=`.
+      const width = (char === '<' || char === '>') && text[position + 1] === '=' ? 2 : 1;
+      const symbol = text.slice(position, position + width);
+      tokens.push({ kind: symbol as TokenKind, text: symbol, span: { start: position, end: position + width } });
+      position += width;
       continue;
     }
     throw new CalcFailure('syntax', { start: position, end: position + 1 }, `Unsupported character '${char}'.`);

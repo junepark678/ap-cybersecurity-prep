@@ -2,6 +2,7 @@ import { LIMITS } from '../limits';
 import { drive, type Clock, type Scheduler } from '../scheduler';
 import type { Failure } from '../types';
 import type { CompiledFunction, PlottableFunction } from './compile';
+import { fromCurveY, holdsF, holdsY, overlapOf, sampleImplicit, sampleRelationX, type Overlap, type RelationShape, type Shaded } from './relation';
 import { sampleFunction, type Curve, type SampleSpec } from './sampler';
 import { tableRows, type TableRow, type TableSpec } from './table';
 
@@ -10,10 +11,14 @@ export interface PlotEntry {
   readonly id: string;
   readonly label: string;
   readonly text: string;
+  /** The curve of a function, or of the boundary of a relation `y op f(x)`; null for the other relations. */
   readonly curve: Curve | null;
+  /** A relation's boundary and shaded region (#376); null for a function. */
+  readonly relation: RelationShape | null;
   /** Why the function has no curve (its row does not parse, is not a function of x, or ran out of steps). */
   readonly failure: Failure | null;
-  readonly reason: 'plotted' | 'blank' | 'notFunction' | 'failure';
+  /** `unsupported`: a comparison the graph does not draw, and `failure` says why (#376). */
+  readonly reason: 'plotted' | 'blank' | 'notFunction' | 'failure' | 'unsupported';
 }
 
 /**
@@ -27,29 +32,55 @@ export interface PlotEntry {
 export function* plotJob(functions: readonly CompiledFunction[], spec: SampleSpec): Generator<void, PlotEntry[]> {
   const entries: PlotEntry[] = [];
   let left = LIMITS.plotJobSteps;
-  let toDraw = functions.filter(fn => fn.ok).length;
+  let toDraw = functions.filter(fn => fn.ok || fn.relation).length;
   const failed = (fn: CompiledFunction, failure: Failure): void => {
-    entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, failure, reason: 'failure' });
+    entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, failure, reason: 'failure' });
   };
+  const tooLong = (fn: CompiledFunction): Failure => ({ code: 'budgetExceeded', span: { start: 0, end: fn.text.length }, message: 'The calculation is too long to finish.' });
   for (const fn of functions) {
-    if (!fn.ok) {
-      entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, failure: fn.failure, reason: fn.reason });
+    const relation = fn.ok ? null : fn.relation;
+    if (!fn.ok && !relation) {
+      const reason = fn.reason === 'relation' ? 'failure' : fn.reason;
+      entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: null, failure: fn.failure, reason });
       continue;
     }
     const share = Math.min(LIMITS.plotFunctionSteps, Math.floor(left / toDraw));
     toDraw -= 1;
-    const broken = yield* fn.definition();
+    const broken = yield* (fn.ok ? fn.definition() : relation!.definition());
     if (broken) { failed(fn, broken); continue; }
     const allowance = { remaining: share };
-    if (share <= 0) {
-      failed(fn, { code: 'budgetExceeded', span: { start: 0, end: fn.text.length }, message: 'The calculation is too long to finish.' });
+    if (share <= 0) { failed(fn, tooLong(fn)); continue; }
+    if (relation) {
+      // A relation that is not a function of x (#376): along y (form x), or on a grid (implicit).
+      const shape = relation.form === 'x' ? yield* sampleRelationX(relation, spec, spec.height, allowance) : yield* sampleImplicit(relation, spec, allowance);
+      left -= share - allowance.remaining;
+      entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: null, relation: shape.failure ? null : shape, failure: shape.failure, reason: shape.failure ? 'failure' : 'plotted' });
       continue;
     }
+    if (!fn.ok) continue;
     const curve = yield* sampleFunction(fn, spec, allowance);
     left -= share - allowance.remaining;
-    entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: curve.failure ? null : curve, failure: curve.failure, reason: curve.failure ? 'failure' : 'plotted' });
+    const shape = fn.region && !curve.failure ? fromCurveY(curve, fn.region, spec.view) : null;
+    entries.push({ id: fn.id, label: fn.label, text: fn.text, curve: curve.failure ? null : curve, relation: shape, failure: curve.failure, reason: curve.failure ? 'failure' : 'plotted' });
   }
   return entries;
+}
+
+/**
+ * Where the shaded regions of the drawn inequalities overlap (#376), for two or more of them; null for fewer. A job of its own,
+ * started once the drawing for the same view is in: it reads what was drawn, and checks the point it shows by evaluation.
+ */
+export function* overlapJob(functions: readonly CompiledFunction[], entries: readonly PlotEntry[], spec: SampleSpec): Generator<void, Overlap | null> {
+  const shaded: Shaded[] = [];
+  for (const entry of entries) {
+    if (!entry.relation?.region || entry.relation.coarse) continue;
+    const fn = functions.find(candidate => candidate.id === entry.id);
+    if (!fn) continue;
+    if (fn.ok && fn.region) shaded.push({ id: fn.id, shape: entry.relation, holdsAt: holdsY(fn, fn.region) });
+    else if (!fn.ok && fn.relation) shaded.push({ id: fn.id, shape: entry.relation, holdsAt: holdsF(fn.relation) });
+  }
+  if (shaded.length < 2) return null;
+  return yield* overlapOf(shaded, spec, { remaining: LIMITS.maxSteps });
 }
 
 /** What a trace reads at one x: the value (or why there is none), and the value one trace step further, which sets how many digits tell neighbours apart. */

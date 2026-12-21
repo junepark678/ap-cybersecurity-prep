@@ -59,11 +59,35 @@ export function* evaluateRow(row: AnalyzedRow, ctx: EvalContext): Generator<void
         binding: { kind: 'function', parameter: parsed.parameter, body: parsed.expression }
       };
     }
+    if (parsed.kind === 'relation') {
+      spend(ctx, parsed.comparison.span);
+      yield;
+      throw new CalcFailure('syntax', parsed.comparison.opSpans[0]!,
+        'A comparison has no single value. In graphing mode, a relation in x and y is drawn.');
+    }
     // `+ 0` turns -0 into 0 so identical input always yields an identical (and printable) value.
     const value = (yield* evaluateNode(parsed.expression, null, ctx)) + 0;
     return { result: { value }, binding: parsed.kind === 'variable' ? { kind: 'value', value } : null };
   } catch (error) {
     if (error instanceof CalcFailure) return failed(row, error.toFailure());
+    throw error;
+  }
+}
+
+/**
+ * Evaluates `expression` with `variables` in scope (innermost last), as the expression of a relation is evaluated at one point
+ * (x, y) of a graph (#376): the names are scoped to this expression alone, as a function's parameter is to its body, so a user
+ * function it calls sees its own parameter and the rows, never these. Returns the number or the failure, never both.
+ */
+export function* evaluateWith(
+  expression: Node, variables: readonly { readonly name: string; readonly value: number }[], ctx: EvalContext
+): Generator<void, number | Failure> {
+  let scope: Scope = null;
+  for (const { name, value } of variables) scope = { name, value, parent: scope };
+  try {
+    return (yield* evaluateNode(expression, scope, ctx)) + 0;
+  } catch (error) {
+    if (error instanceof CalcFailure) return error.toFailure();
     throw error;
   }
 }
