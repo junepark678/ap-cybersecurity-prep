@@ -1,0 +1,156 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-frq-b-q03
+slot:
+  number: 5
+  module: frq-b
+  scope: bc
+  theme: techniques
+  archetype: arclength-improper-comparison
+  setting: none
+  representations: [analytic]
+  figure: none
+  practice_points: [4, 1, 4, 0]
+stem:
+  - {type: paragraph, text: 'Consider the curve \(y = \frac{3}{4}x\) for \(0 \leq x \leq 4\).'}
+params: {arc_left: 0, arc_right: 4, arc_a: 3, arc_b: 4}
+bindings:
+  - {in: stem, text: 'Consider the curve \(y = \frac{<<arc_a>>}{<<arc_b>>}x\) for \(<<arc_left>> \leq x \leq <<arc_right>>\).'}
+parts:
+  - part: a
+    slot: {strand: u8-arc-length, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 8, skill_groups: ['1.C-1.D', '1.E-1.F']}
+    stem: [{type: paragraph, text: 'Find the exact length of the curve.'}]
+    task: 'Find the exact length of the curve'
+    skeleton: 'Use the arc length formula, differentiate the power function, and evaluate the radical integral exactly.'
+    answer: {text: 'The length is 5.', value: '5'}
+    solution:
+      - {type: paragraph, text: 'Since \(dy/dx=3/4\), the arc length is'}
+      - {type: math-display, tex: '\int_0^4\sqrt{1+(3/4)^2}\,dx=\int_0^4\frac{5}{4}\,dx'}
+      - {type: math-display, tex: '\left[\frac{5}{4}x\right]_0^4=5'}
+    methods: [{name: arc-length-formula, summary: 'Differentiate the curve and evaluate the integral of sqrt(1 + (y prime)^2).'}]
+    space: {pages: 1, fits: 'The derivative, arc length integral, and exact endpoint evaluation fit in three lines.'}
+    rubric:
+      - id: a1
+        skill_group: '1.C-1.D'
+        kind: setup
+        earns: 'Sets up arc length as \(L=\int_a^b\sqrt{1+(dy/dx)^2}\,dx\) over the stated interval.'
+        setup: 'Show the arc length integral with the stated interval and derivative.'
+        not_earned: 'Uses an area integral, omits the square on the derivative, or gives no valid arc length setup.'
+        methods: [arc-length-formula]
+        examples:
+          earning: {response: '\(L=\int_a^b\sqrt{1+(dy/dx)^2}\,dx\)', verdict: 'Earned: the formula and both endpoints are present.'}
+          not_earning: {response: '\(L=\int_0^3 y\,dx\)', verdict: 'Not earned: this is an area integral.'}
+      - id: a2
+        skill_group: '1.E-1.F'
+        kind: procedure
+        earns: 'Finds \(dy/dx=3/4\), simplifies the integrand to \(5/4\), and evaluates the integral.'
+        not_earned: 'Differentiates incorrectly or makes an error not following from a valid equivalent expression.'
+        depends: {rule: requires, point: a1}
+        methods: [arc-length-formula]
+        examples:
+          earning: {response: '\(dy/dx=\frac{3}{4},\quad \sqrt{1+(3/4)^2}=5/4\)', verdict: 'Earned: derivative and resulting integrand are correct.'}
+          not_earning: {response: '\(dy/dx=4/3\)', verdict: 'Not earned: the slope is reversed.'}
+      - id: a3
+        skill_group: '1.E-1.F'
+        kind: answer
+        earns: 'Gives the exact length 5.'
+        not_earned: 'Gives only an inexact decimal or an inconsistent endpoint evaluation.'
+        depends: {rule: follows, point: a2}
+        methods: [arc-length-formula]
+        examples:
+          earning: {response: '\(5\)', verdict: 'Earned: this is the exact length.'}
+          not_earning: {response: '\(4\)', verdict: 'Not earned: the interval width alone is not the arc length.'}
+  - part: b
+    slot: {strand: u6-improper, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+    tags: {unit: 6, skill_groups: ['3.B-3.D', '1.E-1.F', '3.E-3.G']}
+    stem: [{type: paragraph, text: 'Determine whether the improper integral \(\int_2^\infty \frac{1}{x^2}\,dx\) converges, and if it does, find its value.'}]
+    task: 'Determine whether the improper integral \(\int_2^\infty \frac{1}{x^2}\,dx\) converges, and if it does, find its value'
+    skeleton: 'Represent the improper integral as a limit, evaluate the truncated integral, and establish its finite limit.'
+    params: {b_lower: 2, b_power: 2, b_numerator: 1}
+    bindings: [{in: stem, text: 'Determine whether the improper integral \(\int_<<b_lower>>^\infty \frac{<<b_numerator>>}{x^<<b_power>>}\,dx\) converges, and if it does, find its value'}]
+    answer: {text: 'The integral converges to 1/2.', value: '1/2'}
+    solution:
+      - {type: math-display, tex: '\int_2^\infty\frac{1}{x^2}\,dx=\lim_{b\to\infty}\left[-\frac{1}{x}\right]_2^b'}
+      - {type: math-display, tex: '\lim_{b\to\infty}(-\frac{1}{b}+\frac{1}{2})=\frac{1}{2}'}
+    methods:
+      - {name: improper-limit, summary: 'Replace infinity by an upper endpoint, evaluate the antiderivative, and take the limit.'}
+      - {name: p-integral-test, summary: 'Recognize a p-integral with p greater than one for convergence, then evaluate its antiderivative.'}
+    space: {pages: 1, fits: 'The limit expression, endpoint evaluation, and convergence statement fit in a few lines.'}
+    rubric:
+      - id: b1
+        skill_group: '3.B-3.D'
+        kind: justification
+        earns: 'Represents the infinite endpoint by a limit as the upper endpoint tends to infinity, or identifies a convergent p-integral with exponent greater than one.'
+        not_earned: 'Treats infinity as an ordinary endpoint or gives no valid improper-integral setup or criterion.'
+        methods: [improper-limit, p-integral-test]
+        examples:
+          earning: {response: '\(\lim_{b\to\infty}\int_2^b x^{-2}\,dx\)', verdict: 'Earned: the improper endpoint is expressed as a limit.'}
+          not_earning: {response: '\([-1/x]_2^\infty\)', verdict: 'Not earned: infinity is substituted as an ordinary endpoint.'}
+      - id: b2
+        skill_group: '1.E-1.F'
+        kind: procedure
+        earns: 'Evaluates the truncated integral using an antiderivative equivalent to \(-1/x\) and substitutes both finite endpoints correctly.'
+        not_earned: 'Uses an incorrect antiderivative or omits or mis-evaluates an endpoint.'
+        depends: {rule: requires, point: b1}
+        methods: [improper-limit, p-integral-test]
+        examples:
+          earning: {response: '\([-1/x]_2^b=-1/b+1/2\)', verdict: 'Earned: both finite endpoints are correct.'}
+          not_earning: {response: '\([-1/x]_2^b=-1/b-1/2\)', verdict: 'Not earned: the lower endpoint subtraction has the wrong sign.'}
+      - id: b3
+        skill_group: '3.E-3.G'
+        kind: justification
+        earns: 'Concludes convergence and obtains \(1/2\) because \(1/b\) tends to zero.'
+        not_earned: 'Claims divergence or gives a value without a valid limit or p-integral justification.'
+        depends: {rule: follows, point: b2}
+        methods: [improper-limit, p-integral-test]
+        examples:
+          earning: {response: '\(1/b\to0\), so the integral converges to \(1/2\).', verdict: 'Earned: the endpoint term vanishes and the limit is finite.'}
+          not_earning: {response: '\(1/b\to\infty\), so the integral diverges.', verdict: 'Not earned: the endpoint term tends to zero.'}
+  - part: c
+    slot: {strand: u6-improper, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
+    tags: {unit: 6, skill_groups: ['2.C-2.E', '3.B-3.D', '3.E-3.G']}
+    stem: [{type: paragraph, text: 'Determine whether \(\int_1^\infty \frac{1}{x}\,dx\) converges or diverges. Justify your conclusion using a truncated integral or a comparison.'}]
+    task: 'Determine whether \(\int_1^\infty \frac{1}{x}\,dx\) converges or diverges'
+    skeleton: 'Evaluate a truncated integral or compare with a known divergent integral to justify divergence.'
+    params: {c_lower: 1}
+    bindings: [{in: stem, text: 'Determine whether \(\int_<<c_lower>>^\infty \frac{1}{x}\,dx\) converges or diverges'}]
+    answer: {text: 'The integral diverges because its truncated integral is ln(b), which tends to infinity.'}
+    solution:
+      - {type: math-display, tex: '\int_1^b\frac{1}{x}\,dx=\ln b'}
+      - {type: paragraph, text: 'Because ln(b) tends to infinity as b tends to infinity, the improper integral diverges.'}
+    methods:
+      - {name: truncated-integral-limit, summary: 'Evaluate the integral on a finite interval and show its value grows without bound.'}
+      - {name: p-integral-test, summary: 'Recognize the p-integral with exponent one as divergent.'}
+    space: {pages: 1, fits: 'The finite integral, its limit, and the divergence conclusion fit in a few lines.'}
+    rubric:
+      - id: c1
+        skill_group: '2.C-2.E'
+        kind: procedure
+        earns: 'Evaluates the truncated integral as ln(b) or identifies the p-integral exponent as one.'
+        not_earned: 'Uses \(1/x\) as its own antiderivative or gives no valid evaluation or test.'
+        methods: [truncated-integral-limit, p-integral-test]
+        examples:
+          earning: {response: '\(\int_1^b 1/x\,dx=\ln b\)', verdict: 'Earned: the truncated integral is evaluated correctly.'}
+          not_earning: {response: '\(\int_1^b 1/x\,dx=1/x\)', verdict: 'Not earned: \(1/x\) is not an antiderivative of itself.'}
+      - id: c2
+        skill_group: '3.B-3.D'
+        kind: justification
+        earns: 'Uses the unbounded truncated integral or a valid comparison or p-integral test to establish divergence.'
+        not_earned: 'Claims convergence because the integrand tends to zero or gives no valid divergence reasoning.'
+        depends: {rule: requires, point: c1}
+        methods: [truncated-integral-limit, p-integral-test]
+        examples:
+          earning: {response: '\(\ln b\to\infty\), so the improper integral diverges.', verdict: 'Earned: truncated values grow without bound.'}
+          not_earning: {response: '\(1/x\to0\), so the integral converges.', verdict: 'Not earned: a zero integrand limit does not prove convergence.'}
+      - id: c3
+        skill_group: '3.E-3.G'
+        kind: justification
+        earns: 'States divergence and connects that conclusion to the unbounded limit or valid comparison.'
+        not_earned: 'States convergence, omits the conclusion, or contradicts the stated limit.'
+        depends: {rule: follows, point: c2}
+        methods: [truncated-integral-limit, p-integral-test]
+        examples:
+          earning: {response: 'Since the truncated integrals tend to infinity, the improper integral diverges.', verdict: 'Earned: the conclusion follows from the unbounded limit.'}
+          not_earning: {response: 'The integral converges because ln(b) grows slowly.', verdict: 'Not earned: ln(b) is unbounded regardless of its growth rate.'}
