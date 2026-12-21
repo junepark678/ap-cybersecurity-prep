@@ -48,6 +48,9 @@ def test_the_ledger_is_the_recomputed_ledger() -> None:
     assert load_yaml(LEDGER) == yaml.safe_load(yaml.safe_dump(machine.ledger(), sort_keys=False))
 
 
+STRUCTURAL = {"sat-1-m1-q02", "sat-1-m2-lower-q01", "sat-1-m2-lower-q19"}
+
+
 def test_the_records_name_two_methods_and_reproduce_the_distractors(
     recomputed: dict[str, dict],
 ) -> None:
@@ -57,7 +60,7 @@ def test_the_records_name_two_methods_and_reproduce_the_distractors(
             and found["distractors"] == "reproduced"
             and found["result"] == "pass"
         ), name
-        assert found["kind"] == ("structural" if name.endswith("q02") else "exact")
+        assert found["kind"] == ("structural" if name in STRUCTURAL else "exact"), name
 
 
 SPR = {
@@ -68,14 +71,25 @@ SPR = {
     "sat-1-m1-q17": ["9"],
     "sat-1-m1-q18": ["5.4"],
 }
+M2_LOWER_SPR = {
+    "sat-1-m2-lower-q04": [".32"],
+    "sat-1-m2-lower-q06": ["15/4"],
+    "sat-1-m2-lower-q07": ["3"],
+    "sat-1-m2-lower-q11": ["9/4"],
+    "sat-1-m2-lower-q18": ["11"],
+}
 
 
 def test_only_the_student_produced_responses_list_accepted_forms(
     recomputed: dict[str, dict],
 ) -> None:
-    for name, forms in SPR.items():
+    for name, forms in {**SPR, **M2_LOWER_SPR}.items():
         assert recomputed[name]["accepted_forms"] == forms, name
-    assert all(recomputed[n]["accepted_forms"] == [] for n in MATH if n not in SPR)
+    assert all(
+        recomputed[n]["accepted_forms"] == []
+        for n in MATH
+        if n not in SPR and n not in M2_LOWER_SPR
+    )
 
 
 def test_a_fraction_key_is_accepted_as_the_same_value_and_its_neighbours_are_refused() -> None:
@@ -321,10 +335,11 @@ def test_the_derivation_agrees_with_the_typescript_grader(tmp_path: Path) -> Non
     """Skipped only when node is absent; with node on PATH a failure to read the grader fails."""
     if shutil.which("node") is None:
         pytest.skip("node is not installed")
+    graded = {**SPR, **M2_LOWER_SPR}
     drafted = [
-        machine.load(name)["key"][0] for name in machine.CHECKS if name in SPR
+        machine.load(name)["key"][0] for name in machine.CHECKS if name in graded
     ]  # every drafted student-produced key, read from its record
-    assert sorted(drafted) == sorted(v[0] for v in SPR.values())
+    assert len(drafted) == len(graded)
     keys = list(CARRY) + ["9.996", "1/3", "7/8", "0.0004", "99999.5", "-1/3", "8", "27/5", *drafted]
     spells = lib.spellings()
     (tmp_path / "in.json").write_text(

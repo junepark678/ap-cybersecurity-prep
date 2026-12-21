@@ -1,0 +1,85 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q04
+slot:
+  number: 4
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-05
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The orchestra and every count in the graph are invented for this form; no data set or published question was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Orchard Lane Community Orchestra
+fingerprint:
+  task_shape: probability-of-a-union-from-bar-graph
+  concept: favorable-over-total-outcomes
+  evidence_kind: bar-graph
+  direction: find-probability
+stem:
+- type: paragraph
+  text: The bar graph shows the number of members in each section of the Orchard Lane Community Orchestra. Each member belongs to exactly one section. One member is chosen at random.
+- type: figure
+- type: paragraph
+  text: What is the probability that the member chosen belongs to the brass section or the percussion section?
+figure:
+  spec: figures/sat-1-m2-lower-q04.fig.yaml
+  svg: figures/sat-1-m2-lower-q04.svg
+  alt: 'Bar graph: Orchestra members by section. The horizontal axis shows Section, with the categories Strings, Woodwinds, Brass and Percussion; the vertical axis shows Number of members from 0 to 20. It shows Members.'
+  long_description: 'Members by section: Strings: 20; Woodwinds: 14; Brass: 10; Percussion: 6.'
+key:
+- '0.32'
+rationale:
+- type: paragraph
+  text: The bars show 20 strings, 14 woodwinds, 10 brass and 6 percussion members, so the orchestra has \(20 + 14 + 10 + 6 = 50\) members. Brass and percussion together have \(10 + 6 = 16\) members.
+- type: paragraph
+  text: The probability is \(\frac{16}{50} = \frac{8}{25} = 0.32\). Either 8/25 or 0.32 is accepted.
+distractors:
+- value: '0.2'
+  error: brass-only
+  note: Counts only the 10 brass members, 10/50, and leaves out the percussion section.
+- value: '16'
+  error: count-for-probability
+  note: Adds the two sections to get 16 members and does not divide by the 50 members in all.
+- value: '0.68'
+  error: complement-of-the-event
+  note: Finds the probability of choosing a strings or a woodwinds member, 34/50, which is the opposite event.
+skeleton: Read the counts of all sections from a bar graph, add the counts of the sections in the event and divide by the total count to find a probability.
+params:
+  strings: 20
+  woodwinds: 14
+  brass: 10
+  percussion: 6
+task: What is the probability that the member chosen belongs to the brass section or the percussion section?
+bindings:
+- in: figure
+  at: title
+  text: Orchestra members by section
+- in: figure
+  at: x_label
+  text: Section
+- in: figure
+  at: y_label
+  text: Number of members
+- in: figure
+  at: categories
+  text: Strings, Woodwinds, Brass, Percussion
+- in: figure
+  at: series.members.label
+  text: Members
+- in: figure
+  at: series.members.values
+  text: <<strings>>, <<woodwinds>>, <<brass>>, <<percussion>>

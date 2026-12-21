@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q06
+slot:
+  number: 6
+  module: m2-lower
+  domain: M-A
+  skill: M-A-02
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: coordinate-graph
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The trail, the hiker and the graph are invented for this form from general knowledge of linear functions; no published, practice or public-domain question was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Tamarack Hollow trail
+fingerprint:
+  task_shape: find-zero-of-decreasing-linear-model-from-graph
+  concept: x-intercept-of-a-line-from-two-points
+  evidence_kind: coordinate-graph
+  direction: solve-for-input-at-zero
+stem:
+- type: paragraph
+  text: A hiker walks at a constant speed along the Tamarack Hollow trail toward a lookout. Let \(x\) be the number of hours since the hiker started and \(y\) the distance remaining to the lookout, in kilometers. The graph shows the relationship between \(x\) and \(y\), which is linear.
+- type: figure
+- type: paragraph
+  text: How many hours after the hiker starts will the hiker reach the lookout?
+figure:
+  spec: figures/sat-1-m2-lower-q06.fig.yaml
+  svg: figures/sat-1-m2-lower-q06.svg
+  alt: Graph of the curve Distance remaining on the interval from x = 0 to 3, with 2 marked points.
+  long_description: Reading from left to right, the curve Distance remaining starts at (0, 15), falls to (3, 3). The curve Distance remaining has the marked points (0, 15) and (2, 7).
+key:
+- '3.75'
+rationale:
+- type: paragraph
+  text: The graph passes through \((0, 15)\) and \((2, 7)\). The distance remaining starts at 15 kilometers and falls by \(15 - 7 = 8\) kilometers in 2 hours, which is 4 kilometers per hour. So the distance remaining is \(y = 15 - 4x\).
+- type: paragraph
+  text: 'The hiker reaches the lookout when \(y = 0\): \(15 - 4x = 0\), so \(x = \frac{15}{4} = 3.75\) hours. The drawn line stops at 3 hours, but the walk continues at the same speed. Either 15/4 or 3.75 is accepted.'
+distractors:
+- value: '3'
+  error: reads-end-of-drawn-line
+  note: Takes the last time shown on the graph, 3 hours, as the arrival time although 3 kilometers remain there.
+- value: '4'
+  error: reports-the-speed
+  note: Finds the rate of 4 kilometers per hour and reports it instead of the time to cover the 15 kilometers.
+- value: '15'
+  error: reports-the-starting-distance
+  note: Reads the 15 kilometers at the start, a distance, and gives it as a number of hours.
+skeleton: Find the rate of change of a decreasing linear relationship from two marked points of a graph, write its equation and solve for the input at which the output reaches zero.
+params:
+  start: 15
+  rate: 4
+task: How many hours after the hiker starts will the hiker reach the lookout?
+bindings:
+- in: figure
+  at: curves.f.expr
+  text: <<start>>-<<rate>>*x
+- in: figure
+  at: curves.f.label
+  text: Distance remaining

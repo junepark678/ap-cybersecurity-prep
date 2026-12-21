@@ -1,0 +1,32 @@
+schema_version: 1
+id: sat-1-m2-lower-q14
+kind: geometry
+title: Right triangle ABC with two labelled sides
+scale: 16
+points:
+- id: A
+  x: 15
+  y: 0
+  label: A
+- id: B
+  x: 0
+  y: 8
+  label: B
+- id: C
+  x: 0
+  y: 0
+  label: C
+segments:
+- from: A
+  to: B
+  label: '17'
+- from: B
+  to: C
+  label: '8'
+- from: C
+  to: A
+angles:
+- at: C
+  from: A
+  to: B
+  right: true

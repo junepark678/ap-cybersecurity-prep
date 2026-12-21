@@ -1,0 +1,37 @@
+schema_version: 1
+id: sat-1-m2-lower-q01
+kind: function-graph
+title: Graph of y = f(x)
+window:
+  x:
+  - -2
+  - 3
+  y:
+  - -1
+  - 13
+grid:
+  step: 1
+scale: 32
+curves:
+- id: f
+  expr: 3*2^x
+  domain:
+  - 0
+  - 2
+  label:
+    text: y = f(x)
+    x: '-1.8'
+    y: '10'
+points:
+- curve: f
+  x: 0
+  y: 3
+  mark: filled
+- curve: f
+  x: 1
+  y: 6
+  mark: filled
+- curve: f
+  x: 2
+  y: 12
+  mark: filled

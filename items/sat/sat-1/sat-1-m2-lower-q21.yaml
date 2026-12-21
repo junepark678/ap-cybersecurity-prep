@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q21
+slot:
+  number: 21
+  module: m2-lower
+  domain: M-A
+  skill: M-A-05
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The two inequalities and the four ranges of the constant are composed for this form from general knowledge of linear inequalities in two variables; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: values-of-a-constant-for-a-solvable-inequality-system
+  concept: parallel-boundaries-and-strict-inequalities
+  evidence_kind: symbolic
+  direction: choose-the-range-of-values
+stem:
+- type: paragraph
+  text: For the system of inequalities \(y > 4x - 3\) and \(y < 4x + 3k - 12\), where \(k\) is a constant, which of the following describes all values of \(k\) for which the system has at least one solution \((x, y)\)?
+options:
+  A: \(k > 3\)
+  B: \(k \ge 3\)
+  C: \(k < 3\)
+  D: \(k > 9\)
+key: A
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. The boundary lines have the same slope, 4, so they are parallel. For some \(y\) to be greater than \(4x - 3\) and less than \(4x + 3k - 12\), the second boundary must lie above the first: \(3k - 12 > -3\), so \(3k > 9\) and \(k > 3\).'
+- type: paragraph
+  text: 'Choice B is incorrect because at \(k = 3\) the two boundaries are the same line and both inequalities are strict, so no point satisfies both. Choice C is incorrect because it reverses the direction: for \(k < 3\) the upper bound \(4x + 3k - 12\) is below the lower bound \(4x - 3\), so no \(y\) can be both greater than \(4x - 3\) and less than \(4x + 3k - 12\). Choice D is incorrect because it stops at \(3k > 9\) as \(k > 9\), without dividing by 3.'
+distractors:
+- option: B
+  error: includes-the-boundary-value
+  note: Finds the boundary k = 3 but writes it with a non-strict symbol even though both inequalities are strict.
+- option: C
+  error: reverses-the-inequality
+  note: Compares the intercepts in the wrong order, so the range of k is flipped.
+- option: D
+  error: does-not-divide-by-the-coefficient
+  note: Solves 3k > 9 and reports 9 as the bound for k without dividing by 3.
+skeleton: Compare the intercepts of two parallel boundary lines to find when the half-planes of two strict inequalities overlap, which is when the upper bound is above the lower bound, and give the range of the constant, with strictness kept.
+params:
+  m: 4
+  c1: 3
+  d: 3
+  c2: 12
+task: which of the following describes all values of \(k\) for which the system has at least one solution \((x, y)\)?
+bindings:
+- in: stem
+  text: \(y > <<m>>x - <<c1>>\)
+- in: stem
+  text: \(y < <<m>>x + <<d>>k - <<c2>>\)
