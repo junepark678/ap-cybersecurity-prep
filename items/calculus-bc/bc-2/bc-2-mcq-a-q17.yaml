@@ -64,5 +64,5 @@ bindings:
 - in: stem
   text: For what values of a and b is f differentiable at the breakpoint? Find the value of a.
 - in: stem
-  text: \(f(x)=ax^{<<power>>}+bx\text{ for }x\le<<breakpoint>>,\ f(x)=<<right_slope>>x-<<right_intercept>>\text{ for }x><<breakpoint>>\)
+  text: \(f(x)=ax^{<<power>>}+bx\text{ for }x\le<<breakpoint>>,\qquad f(x)=<<right_slope>>x-<<right_intercept>>\text{ for }x><<breakpoint>>\)
 task: Find the value of a.
