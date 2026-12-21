@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q11
+slot:
+  number: 11
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: observational-association-confounding
+  concept: causal-inference
+  evidence_kind: study-description
+  direction: limit-causal-claim
+stem:
+- type: paragraph
+  text: A researcher surveys 60 students once and finds that those who report spending more time outdoors
+    also report lower stress. The study does not assign students to spend time outdoors. Which conclusion
+    is best supported?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The researcher observed existing behavior and stress reports without assigning
+    an exposure. The association is compatible with a causal effect, but it could also reflect other differences,
+    such as health or schedule, so it does not establish causation.
+- type: paragraph
+  text: Choice B is incorrect. Treats an observed association as a demonstrated causal effect.
+- type: paragraph
+  text: Choice C is incorrect. Rejects the reported association even though the survey found one.
+- type: paragraph
+  text: Choice D is incorrect. Claims broad generalizability without evidence that the surveyed students
+    represent all students.
+distractors:
+- option: B
+  error: causal-claim-from-observation
+  note: Treats an observed association as a demonstrated causal effect.
+- option: C
+  error: claims-no-association
+  note: Rejects the reported association even though the survey found one.
+- option: D
+  error: generalizes-without-sampling-evidence
+  note: Claims broad generalizability without evidence that the surveyed students represent all students.
+skeleton: Evaluate whether an association in an observational study establishes causation.
+params:
+  students: 60
+task: Which conclusion is best supported?
+bindings:
+- in: stem
+  text: A researcher surveys <<students>> students once and finds that those who report spending more
+    time outdoors also report lower stress. The study does not assign students to spend time outdoors.
+    Which conclusion is best supported?
+options:
+  A: The association does not establish a cause-and-effect link.
+  B: Spending more time outdoors caused lower stress for the students surveyed.
+  C: Spending time outdoors has no relationship to stress.
+  D: The finding applies to all students because the survey included students.
+key: A

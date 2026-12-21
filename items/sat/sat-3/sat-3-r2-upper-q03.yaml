@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q03
+slot:
+  number: 3
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: limits-of-surviving-public-health-records
+  evidence_kind: uneven-source-coverage
+  direction: characterize-account-scope
+passage:
+  kind: text
+  paragraphs:
+  - A historian examining a city’s public-health campaign finds that its annual reports count clinic
+    visits, while neighborhood newsletters describe residents’ reasons for seeking care. The reports
+    use the same categories each year, but the newsletters were produced by different groups and
+    survive unevenly. Read together, the sources show how officials measured participation and how
+    some residents understood the clinics; neither source alone captures the campaign’s full reach.
+    The resulting account is necessarily ______, reflecting the evidence that has survived rather
+    than every experience in the city.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: comprehensive
+  B: uniform
+  C: partial
+  D: speculative
+key: C
+support:
+  quotes:
+  - neither source alone captures the campaign’s full reach
+  - reflecting the evidence that has survived rather than every experience in the city
+rationale:
+- type: paragraph
+  text: Choice C is correct. The surviving official counts and unevenly preserved newsletters illuminate
+    aspects of the campaign but cannot represent every resident’s experience.
+- type: paragraph
+  text: Choice A is incorrect. The passage explicitly says the sources cannot capture the campaign’s
+    full reach or every experience.
+- type: paragraph
+  text: Choice B is incorrect. Only the reports use consistent categories; newsletters vary in authorship
+    and survival.
+- type: paragraph
+  text: Choice D is incorrect. Both source types provide concrete evidence, even though that evidence
+    is incomplete.
+distractors:
+- option: A
+  error: scope-inflation
+  note: The passage explicitly says the sources cannot capture the campaign’s full reach or every
+    experience.
+- option: B
+  error: misapplied-consistency
+  note: Only the reports use consistent categories; newsletters vary in authorship and survival.
+- option: D
+  error: evidence-dismissal
+  note: Both source types provide concrete evidence, even though that evidence is incomplete.

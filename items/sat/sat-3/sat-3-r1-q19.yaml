@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q19
+slot:
+  number: 19
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: semicolon-between-independent-clauses
+  evidence_kind: syntax
+  direction: sentence-boundary
+passage:
+  kind: text
+  paragraphs:
+  - A harbor study logged ferry departures during six weeks of changing weather. On several windy
+    days, crews waited for a lull before loading freight, while on calmer days they followed the
+    posted timetable. Researchers compared the logs with interviews conducted after each shift.
+    ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The log records each delay, the interviews explain how crews responded.
+  B: The log records each delay; because the interviews explain how crews responded.
+  C: The log records each delay the interviews explain how crews responded.
+  D: The log records each delay; the interviews explain how crews responded.
+key: D
+support:
+  convention: sentence-boundary
+  quotes:
+  - Researchers compared the logs with interviews conducted after each shift
+rationale:
+- type: paragraph
+  text: Choice D is correct. A semicolon correctly joins the two closely related independent clauses.
+- type: paragraph
+  text: Choice A is incorrect. The comma alone joins two independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. Because introduces a dependent clause, so the semicolon leaves the
+    second clause incomplete.
+- type: paragraph
+  text: Choice C is incorrect. Two independent clauses run together without punctuation or a conjunction.
+distractors:
+- option: A
+  error: comma-splice
+  note: The comma alone joins two independent clauses.
+- option: B
+  error: semicolon-before-dependent-clause
+  note: Because introduces a dependent clause, so the semicolon leaves the second clause incomplete.
+- option: C
+  error: fused-sentence
+  note: Two independent clauses run together without punctuation or a conjunction.

@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q15
+slot:
+  number: 15
+  module: m2-lower
+  domain: M-A
+  skill: M-A-01
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-sided-linear-equation
+  concept: linear-equation-in-one-variable
+  evidence_kind: symbolic
+  direction: solve-for-variable
+stem:
+- type: paragraph
+  text: Solve \(\frac{3x-5}{4}=\frac{x+7}{2}\). What is the value of \(x\)?
+rationale:
+- type: paragraph
+  text: Multiplying both sides by 4 gives 3x − 5 = 2(x + 7), so 3x − 5 = 2x + 14 and x = 19. As a check
+    using the original equation, substituting 19 gives (57 − 5)/4 = 13 and (19 + 7)/2 = 13. Thus 19 satisfies
+    the equation; because the simplified equation has a nonzero coefficient of x, it is the unique solution.
+    Alternatively, cross-multiplying gives 2(3x − 5) = 4(x + 7), which simplifies to 6x − 10 = 4x + 28,
+    so 2x = 38 and x = 19.
+distractors:
+- value: '6'
+  error: omit-right-denominator-factor
+  note: After clearing denominators, uses 3x − 5 = x + 7 and obtains x = 6, omitting the factor of 2 on
+    the right.
+- value: '12'
+  error: omit-right-addend-doubling
+  note: Doubles the x term on the right but fails to double the constant, using 3x − 5 = 2x + 7 and obtaining
+    x = 12.
+- value: '9'
+  error: subtract-transposed-constant
+  note: After multiplying out, incorrectly moves −5 to the right as −5 instead of +5, producing 3x = 2x
+    + 14 − 5 and x = 9.
+skeleton: Solve a linear equation whose variable terms appear on both sides and whose expressions are
+  divided by constants.
+params:
+  coef: 3
+  constant: 5
+  denom: 4
+  offset: 7
+  factor: 2
+task: Solve
+bindings:
+- in: stem
+  text: Solve \(\frac{<<coef>>x-<<constant>>}{<<denom>>}=\frac{x+<<offset>>}{<<factor>>}\). What is the
+    value of \(x\)?
+key:
+- '19'

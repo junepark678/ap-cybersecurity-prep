@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q15
+slot:
+  number: 15
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: inference-from-test-record
+  concept: repeatability-under-constant-pressure
+  evidence_kind: controlled-setting-and-comparison
+  direction: infer-measurement-reliability
+passage:
+  kind: text
+  paragraphs:
+  - A materials scientist checks two pressure gauges before using them to study a ceramic's fracture
+    point. With the chamber set to a constant pressure, the first gauge's reading climbs during
+    repeated runs. A second gauge, checked against a reference instrument before the runs, stays
+    near the same value each time. Because the chamber setting did not change, the scientist uses
+    the second gauge when comparing the ceramic batches. The records do not establish how far the
+    first gauge's readings depart from the true pressure.
+stem:
+- type: paragraph
+  text: What can most reasonably be inferred about the first gauge?
+options:
+  A: It may have been designed to detect the pressure at which the ceramic fractures.
+  B: It may report pressure above the true value, though by an unknown amount.
+  C: Its readings may vary even when the pressure being measured is held constant.
+  D: It may be more reliable than the second gauge for comparing the ceramic batches.
+key: C
+support:
+  quotes:
+  - With the chamber set to a constant pressure, the first gauge's reading climbs during repeated
+    runs
+  - A second gauge, checked against a reference instrument before the runs, stays near the same
+    value each time
+rationale:
+- type: paragraph
+  text: Choice C is correct. Across repeated runs at an unchanged chamber setting, the first gauge
+    climbs while the checked comparison gauge remains stable, suggesting the first gauge may not
+    give consistent readings.
+- type: paragraph
+  text: Choice A is incorrect. The passage gives no design purpose for the first gauge.
+- type: paragraph
+  text: Choice B is incorrect. The records do not establish the first gauge’s error amount or a
+    fixed offset.
+- type: paragraph
+  text: Choice D is incorrect. The scientist uses the stable second gauge, while the first gauge’s
+    reading climbs across repeated runs.
+distractors:
+- option: A
+  error: invented-purpose
+  note: The passage gives no design purpose for the first gauge.
+- option: B
+  error: unsupported-precision
+  note: The records do not establish the first gauge’s error amount or a fixed offset.
+- option: D
+  error: reverses-evidence
+  note: The scientist uses the stable second gauge, while the first gauge’s reading climbs across
+    repeated runs.

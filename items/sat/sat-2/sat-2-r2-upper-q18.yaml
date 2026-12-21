@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q18
+slot:
+  number: 18
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-clause-colon
+  concept: colon-before-protocol-sequence
+  evidence_kind: list-structure
+  direction: general-to-specific
+passage:
+  kind: text
+  paragraphs:
+  - To estimate how quickly a dissolved mineral crystallizes, the researchers used a fixed protocol
+    ______ each solution to the same temperature, recording the first visible crystals, and repeating
+    the trial three times. Keeping the procedure constant let the team compare samples with different
+    mineral concentrations.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', which cooling'
+  B: ; cooling
+  C: . Cooling
+  D: ': cooling'
+key: D
+support:
+  quotes:
+  - the researchers used a fixed protocol
+  - each solution to the same temperature, recording the first visible crystals, and repeating the
+    trial three times
+  convention: colon-introduces-list
+rationale:
+- type: paragraph
+  text: Choice D is correct. The complete clause announces a protocol, and the colon introduces
+    its three specific steps.
+- type: paragraph
+  text: Choice A is incorrect. After “which,” the text needs a finite predicate, but “cooling” is
+    a participial form and leaves the relative clause incomplete.
+- type: paragraph
+  text: Choice B is incorrect. A semicolon must separate independent clauses, but the three -ing
+    phrases after it do not form one.
+- type: paragraph
+  text: Choice C is incorrect. The capitalized “Cooling” begins a list fragment, not a sentence
+    with an independent clause.
+distractors:
+- option: A
+  error: missing-finite-relative-predicate
+  note: After “which,” the text needs a finite predicate, but “cooling” is a participial form and
+    leaves the relative clause incomplete.
+- option: B
+  error: semicolon-before-fragment
+  note: A semicolon must separate independent clauses, but the three -ing phrases after it do not
+    form one.
+- option: C
+  error: period-before-fragment
+  note: The capitalized “Cooling” begins a list fragment, not a sentence with an independent clause.

@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q14
+slot:
+  number: 14
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-caution-from-recommendation
+  concept: rehearsal-gesture-alone
+  evidence_kind: rehearsal-test
+  direction: isolated-gesture
+passage:
+  kind: text
+  paragraphs:
+  - During a rehearsal, a playwright watched an actor pause whenever a distant bell sounded. The
+    actor later said the pauses were meant to suggest that the character was waiting for news from
+    a ship at sea. In an early draft, however, the character’s sister also paused at each bell,
+    although she had already learned the ship was safe. The playwright removed those pauses from
+    the sister’s part and asked the actor to keep them. She said the next rehearsal should test
+    whether the pauses still read as anxious waiting once the sister no longer echoed them.
+stem:
+- type: paragraph
+  text: What does the playwright’s recommendation most strongly suggest?
+options:
+  A: She wants both characters to drop the pauses because the ship is safe.
+  B: She thinks the actor’s pauses already work clearly in every context.
+  C: She wants extra bell sounds to show the audience that the ship is safe.
+  D: She wants to see whether the pause still signals anxious waiting on its own.
+key: D
+support:
+  quotes:
+  - She said the next rehearsal should test whether the pauses still read as anxious waiting once
+    the sister no longer echoed them.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The revised rehearsal tests the actor’s pause without the sister repeating
+    it.
+- type: paragraph
+  text: Choice A is incorrect. She removed the sister’s pauses but asked the actor to keep the pause.
+- type: paragraph
+  text: Choice B is incorrect. The playwright requested another rehearsal to test whether the pause
+    reads as intended.
+- type: paragraph
+  text: Choice C is incorrect. The recommendation concerns the pauses and sister’s actions, not
+    adding bell sounds.
+distractors:
+- option: A
+  error: contradicts-rehearsal-plan
+  note: She removed the sister’s pauses but asked the actor to keep them.
+- option: B
+  error: claims-test-settled
+  note: She requested another rehearsal to test whether the pauses read as intended.
+- option: C
+  error: adds-unsupported-device
+  note: The recommendation concerns the pauses and sister’s actions, not adding bell sounds.

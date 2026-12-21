@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q22
+slot:
+  number: 22
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: comma-before-contrastive-subordinate-clause
+  evidence_kind: clause-relationship
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - Marine biologists mapped eelgrass in two shallow coves. Loose sediment often covered the bottom
+    of one cove after storms, while the other cove’s seafloor stayed firm. Divers also measured
+    light because floating algae can shade young shoots. Seedlings were scarce where sediment accumulated
+    ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', adult plants persisted on the firmer bottom.'
+  B: ' adult plants persisted on the firmer bottom.'
+  C: ', whereas adult plants persisted on the firmer bottom.'
+  D: ; whereas adult plants persisted on the firmer bottom.
+key: C
+support:
+  quotes:
+  - Seedlings were scarce where sediment accumulated
+  convention: comma-subordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice C is correct. “Whereas” introduces a dependent clause that contrasts with the independent
+    clause before the blank. The comma correctly separates the clauses, and the period ends the
+    sentence.
+- type: paragraph
+  text: Choice A is incorrect. The text after the comma is an independent clause, so the comma alone
+    creates a comma splice.
+- type: paragraph
+  text: Choice B is incorrect. The independent clauses run together without a joining mark or conjunction.
+- type: paragraph
+  text: Choice D is incorrect. “Whereas” makes the second clause dependent; a semicolon cannot join
+    an independent clause directly to a subordinate clause.
+distractors:
+- option: A
+  error: comma-splice
+  note: The text after the comma is an independent clause, so the comma alone creates a comma splice.
+- option: B
+  error: fused-sentence
+  note: The independent clauses run together without a joining mark or conjunction.
+- option: D
+  error: semicolon-before-subordinator
+  note: “Whereas” makes the second clause dependent; a semicolon cannot join an independent clause
+    directly to a subordinate clause.

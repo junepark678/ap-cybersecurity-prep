@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-source-scope
+  concept: vote-scope-and-limited-petition-record
+  evidence_kind: historical-evidence
+  direction: procedure-not-consensus
+passage:
+  kind: text
+  paragraphs:
+  - 'A harbor council’s minutes record that a dredging fee passed “without dissent.” The attendance
+    sheet shows that two delegates had departed before the vote. In a later copy, a clerk added
+    a margin note referring to three petitions opposing the fee; the note gives neither dates nor
+    signers, so the surviving record does not establish when the petitions were submitted or who
+    signed them. The historian had initially described the decision as reflecting broad support.
+    In a draft revision, she replaces “broad support” with: “no dissent recorded at vote; three
+    petitions noted.”'
+stem:
+- type: paragraph
+  text: Which conclusion about the historian’s revised account is best supported?
+options:
+  A: The absent delegates signed the petitions opposing the fee.
+  B: The vote reflects those present; three petitions record opposition.
+  C: The petitions were submitted before the vote and prompted the delegates to leave.
+  D: The recorded vote proves that residents broadly accepted the fee.
+key: B
+support:
+  quotes:
+  - two delegates had departed before the vote
+  - three petitions opposing the fee
+  - the note gives neither dates nor signers
+rationale:
+- type: paragraph
+  text: Choice B is correct. Two delegates had left before the vote, and the margin note records
+    three opposing petitions. It does not identify signers or dates, so it cannot establish who
+    opposed the fee or when.
+- type: paragraph
+  text: Choice A is incorrect. The margin note gives no signers, so it cannot connect the petitions
+    to the delegates who had left.
+- type: paragraph
+  text: Choice C is incorrect. The note gives no dates, and the passage does not connect the petitions
+    to the delegates’ departures.
+- type: paragraph
+  text: Choice D is incorrect. “Without dissent” describes the vote by those present; the petitions
+    also record opposition.
+distractors:
+- option: A
+  error: assigns-unknown-signers
+  note: The margin note gives no signers, so it cannot connect the petitions to the delegates who
+    had left.
+- option: C
+  error: invents-chronology-and-cause
+  note: The note gives no dates, and the passage does not connect the petitions to the delegates’
+    departures.
+- option: D
+  error: expands-vote-scope
+  note: “Without dissent” describes the vote by those present; the petitions also record opposition.

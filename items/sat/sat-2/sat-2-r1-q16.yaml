@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: independent-clause-boundary
+  evidence_kind: two-clause-syntax
+  direction: complete-sentence
+passage:
+  kind: text
+  paragraphs:
+  - A spectrometer separates incoming light into wavelengths so astronomers can compare mineral
+    signatures in distant stars. During a survey, the team checked a faint spectral line against
+    three nights of observations. Before each session, technicians calibrated the instrument______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to Standard English?
+options:
+  A: ', the team then compared measurements from the same star across all three nights.'
+  B: ; the team then compared measurements from the same star across all three nights.
+  C: ' the team then compared measurements from the same star across all three nights.'
+  D: ; because the team then compared measurements from the same star across all three nights.
+key: B
+support:
+  quotes:
+  - Before each session, technicians calibrated the instrument
+  convention: independent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice B is correct. The calibration clause and the clause describing the team’s later comparison
+    are both independent; the semicolon joins them.
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. The two independent clauses run together without punctuation or a
+    conjunction.
+- type: paragraph
+  text: Choice D is incorrect. Because makes the second clause dependent, so the semicolon leaves
+    it without an independent clause.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
+- option: C
+  error: fused-sentence
+  note: The two independent clauses run together without punctuation or a conjunction.
+- option: D
+  error: semicolon-before-dependent-clause
+  note: Because makes the second clause dependent, so the semicolon leaves it without an independent
+    clause.

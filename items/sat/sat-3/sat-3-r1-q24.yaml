@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: survey-completion-despite-access-cost
+  evidence_kind: fieldwork-obstacle-and-outcome
+  direction: concede-obstacle
+passage:
+  kind: text
+  paragraphs:
+  - A marine biology team moved its tide-pool survey to a rocky cove after a storm damaged the usual
+    path to the shore. The cove was farther from the lab, and reaching it required carrying equipment
+    over uneven ground. The team recorded the added travel time but kept the survey protocol unchanged.
+    ______ the researchers completed every planned count before the next high tide.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example,
+  B: As a result,
+  C: Even so,
+  D: Afterward,
+key: C
+support:
+  quotes:
+  - The cove was farther from the lab, and reaching it required carrying equipment over uneven ground.
+  - the researchers completed every planned count before the next high tide.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The team faced extra distance and difficult footing but still completed
+    all the counts in the limited tide window.
+- type: paragraph
+  text: Choice A is incorrect. Completing every planned count is an outcome, not an example of the
+    route conditions described.
+- type: paragraph
+  text: Choice B is incorrect. The counts were completed despite the added obstacles; the preceding
+    conditions do not by themselves cause that success.
+- type: paragraph
+  text: Choice D is incorrect. The final sentence reports what happened within the tide window,
+    not a later event after the challenge had ended.
+distractors:
+- option: A
+  error: wrong-example
+  note: Completing every planned count is the outcome of adapting to the difficult route, not an
+    example of that route.
+- option: B
+  error: causal-reversal
+  note: The researchers made no change to their protocol; the final sentence emphasizes that they
+    completed the counts despite the added obstacles.
+- option: D
+  error: wrong-sequence
+  note: The final sentence reports what happened within the tide window, not a later event after
+    the challenge had ended.
