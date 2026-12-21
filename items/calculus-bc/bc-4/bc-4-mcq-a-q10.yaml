@@ -27,10 +27,10 @@ slot:
     concept: average-value-from-graph
 stem:
 - type: paragraph
-  text: The graph of f is shown for 0≤x≤4.
+  text: The graph of f is shown for 0≤x≤4. The graph is a straight line segment.
 - type: figure
 - type: paragraph
-  text: What is the average value of f on [<<left>>,<<right>>]?
+  text: What is the average value of f on [0,4]?
 options:
   A: \(0\)
   B: \(2\)
@@ -63,10 +63,11 @@ params:
   intercept: 1
   slope: 2
 bindings:
-- {in: stem, at: '0', text: 'The graph of f is shown for <<left>>≤x≤<<right>>.'}
+- {in: stem, at: '0', text: 'The graph of f is shown for 0≤x≤4. The graph is a straight line segment.'}
+- {in: stem, at: '0', text: 'The graph of f is shown for <<left>>≤x≤<<right>>. The graph is a straight line segment.'}
 - {in: figure, at: curves.f.expr, text: '<<slope>>*x+<<intercept>>'}
 - {in: figure, at: curves.f.label, text: 'y = f(x)'}
-- {in: stem, at: '2', text: 'What is the average value of f on [<<left>>,<<right>>]?'}
+- {in: stem, at: '2', text: 'What is the average value of f on [0,4]?'}
 task: What is the average value of f on [0,4]?
 figure:
   spec: figures/bc-4-mcq-a-q10.fig.yaml
