@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q17
+slot:
+  number: 17
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-boundary
+  concept: causal-subordinator
+  evidence_kind: independent-and-dependent-clauses
+  direction: join-reason
+passage:
+  kind: text
+  paragraphs:
+  - Researchers studying a hillside garden compared plots with different ground covers. They found that
+    plots planted with low native grasses retained more moisture after a dry week ______ the grasses shaded
+    the soil and slowed evaporation.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', the grasses'
+  B: because
+  C: ; because
+  D: ', because of'
+key: B
+support:
+  quotes:
+  - Researchers studying a hillside garden compared plots with different ground covers. They found that
+    plots planted with low native grasses retained more moisture after a dry week ______ the grasses shaded
+    the soil and slowed evaporation.
+  convention: subordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice B is correct. ‘Because’ correctly introduces the reason the grass plots retained more moisture.
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. The dependent clause beginning with ‘because’ cannot stand after a semicolon
+    as a complete clause.
+- type: paragraph
+  text: Choice D is incorrect. ‘Because of’ needs a noun phrase, not the clause ‘the grasses shaded the
+    soil.’
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
+- option: C
+  error: fragment-after-semicolon
+  note: The dependent clause beginning with ‘because’ cannot stand after a semicolon as a complete clause.
+- option: D
+  error: incomplete-cause-phrase
+  note: ‘Because of’ needs a noun phrase, not the clause ‘the grasses shaded the soil.’

@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q19
+slot:
+  number: 19
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: punctuation-within-clause
+  concept: conjunctive-adverb
+  evidence_kind: inserted-adverb
+  direction: bracket-interruption
+passage:
+  kind: text
+  paragraphs:
+  - Particle physicists estimate a particle's momentum from the curvature of its track inside a magnetic
+    field. A stronger field bends the track more sharply, while a particle with greater momentum bends
+    less under the same field. The detector team calibrated its field before comparing tracks from different
+    runs.______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The calibration, therefore made the comparisons more reliable.
+  B: The calibration; therefore made the comparisons more reliable.
+  C: The calibration, therefore, made the comparisons more reliable,
+  D: The calibration, therefore, made the comparisons more reliable.
+key: D
+support:
+  quotes:
+  - Particle physicists estimate a particle's momentum from the curvature of its track inside a magnetic
+    field
+  convention: paired-commas-around-conjunctive-adverb
+rationale:
+- type: paragraph
+  text: Choice D is correct. Commas correctly bracket the inserted conjunctive adverb therefore within
+    the independent clause.
+- type: paragraph
+  text: Choice A is incorrect. The inserted therefore needs a closing comma before the verb phrase.
+- type: paragraph
+  text: Choice B is incorrect. The semicolon separates the subject The calibration from its predicate.
+- type: paragraph
+  text: Choice C is incorrect. The final comma leaves the completed independent clause improperly open.
+distractors:
+- option: A
+  error: missing-closing-comma
+  note: The inserted therefore needs a closing comma before the verb phrase.
+- option: B
+  error: semicolon-before-verb
+  note: The semicolon separates the subject The calibration from its predicate.
+- option: C
+  error: dangling-comma
+  note: The final comma leaves the completed independent clause improperly open.

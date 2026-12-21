@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q04
+slot:
+  number: 4
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-completion
+  concept: restoration-versus-retention
+  evidence_kind: proposal-contrast
+  direction: return-to-earlier-state
+passage:
+  kind: text
+  paragraphs:
+  - A city council compared two proposals for converting an empty rail depot. The first would preserve
+    the depot's brick shell but lease the interior to private offices. The second would remove later additions
+    and restore the original waiting hall for public use. Council members called the second plan ______
+    because it emphasized returning the structure to an earlier form rather than merely retaining its
+    outer walls.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: profitable
+  B: cosmetic
+  C: innovative
+  D: restorative
+key: D
+support:
+  quotes:
+  - remove later additions and restore the original waiting hall
+  - returning the structure to an earlier form
+rationale:
+- type: paragraph
+  text: Choice D is correct. The second plan removes later additions and returns the depot to an earlier
+    form, so restorative precisely describes its aim.
+- type: paragraph
+  text: Choice A is incorrect. Profit is not the distinction given between the proposals.
+- type: paragraph
+  text: Choice B is incorrect. The plan changes the building's interior and removes additions, going beyond
+    surface appearance.
+- type: paragraph
+  text: Choice C is incorrect. The defining goal is recovering an earlier form, not introducing a new
+    one.
+distractors:
+- option: A
+  error: criterion-substitution
+  note: Profit is not the distinction given between the proposals.
+- option: B
+  error: scope-minimization
+  note: The plan changes the building's interior and removes additions, going beyond surface appearance.
+- option: C
+  error: time-direction
+  note: The defining goal is recovering an earlier form, not introducing a new one.

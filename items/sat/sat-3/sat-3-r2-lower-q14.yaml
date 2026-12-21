@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q14
+slot:
+  number: 14
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: inference-from-test
+  concept: controlled-variable
+  evidence_kind: scope-limit
+  direction: tentative-cause
+passage:
+  kind: text
+  paragraphs:
+  - A lab tested a biodegradable film in jars containing damp soil. The film softened faster in jars kept
+    warm than in jars kept cool, but all jars contained the same kind of soil and received the same amount
+    of moisture. A technician proposes that temperature may affect how quickly the film breaks down, while
+    noting that field soil varies in both warmth and composition.
+stem:
+- type: paragraph
+  text: Which choice best states what can be inferred from the test?
+options:
+  A: Soil type may affect breakdown, but this test held soil constant.
+  B: Outdoor softening rates could vary with local soil and temperature.
+  C: Moisture may explain why the warm jars softened faster than cool jars.
+  D: Warmer conditions speed softening, though field performance remains untested.
+key: D
+support:
+  quotes:
+  - all jars contained the same kind of soil and received the same amount of moisture
+rationale:
+- type: paragraph
+  text: Choice D is correct. The warm jars softened faster under controlled conditions, but variable field
+    conditions remain untested.
+- type: paragraph
+  text: Choice A is incorrect. The experiment used one kind of soil, so it did not test how soil type
+    affects breakdown.
+- type: paragraph
+  text: Choice B is incorrect. The technician notes that field soil varies in warmth and composition.
+- type: paragraph
+  text: Choice C is incorrect. Both groups received the same amount of moisture; the jars differed in
+    temperature.
+distractors:
+- option: A
+  error: target-error-1
+  note: The experiment used one kind of soil, so it did not test how soil type affects breakdown.
+- option: B
+  error: target-error-2
+  note: The technician notes that field soil varies in warmth and composition.
+- option: C
+  error: target-error-3
+  note: Both groups received the same amount of moisture; the jars differed in temperature.

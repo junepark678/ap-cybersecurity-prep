@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q02
+slot:
+  number: 2
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-completion
+  concept: recipe-as-archive
+  evidence_kind: contrastive-description
+  direction: individual-history
+passage:
+  kind: text
+  paragraphs:
+  - In her novel, the narrator describes a family recipe as a kind of archive. Its measurements are imprecise,
+    but every smudge and penciled alteration records who cooked the dish and when. The recipe's value,
+    then, is less as a reliable set of instructions than as a ______ record of family life.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: technical
+  B: detached
+  C: prospective
+  D: personal
+key: D
+support:
+  quotes:
+  - records who cooked the dish and when
+  - less as a reliable set of instructions
+rationale:
+- type: paragraph
+  text: Choice D is correct. The annotations preserve traces of particular cooks and occasions, making
+    the recipe a personal record rather than a dependable manual.
+- type: paragraph
+  text: Choice A is incorrect. Technical would emphasize exact procedures, which the text says are imprecise.
+- type: paragraph
+  text: Choice B is incorrect. The smudges and alterations are valuable precisely because they preserve
+    who cooked.
+- type: paragraph
+  text: Choice C is incorrect. The marks document past cooking occasions, not events yet to happen.
+distractors:
+- option: A
+  error: genre-mismatch
+  note: Technical would emphasize exact procedures, which the text says are imprecise.
+- option: B
+  error: identity-erasure
+  note: The smudges and alterations are valuable precisely because they preserve who cooked.
+- option: C
+  error: time-direction
+  note: The marks document past cooking occasions, not events yet to happen.

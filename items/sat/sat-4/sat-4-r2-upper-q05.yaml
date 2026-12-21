@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: predict-next-paragraph
+  concept: island-spring-path
+  evidence_kind: paired-cost-and-benefit
+  direction: evaluate-unresolved-tradeoff
+passage:
+  kind: text
+  paragraphs:
+  - For years, an island community has used a stone path to reach a spring. Widening it would let maintenance
+    carts pass, but the work would remove a strip of groundcover beside the stones. An ecologist's survey
+    found that small flowering plants there support pollinators early in the season. The council has not
+    yet decided whether the access improvement justifies the loss. The next paragraph will most logically
+    explain ______.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: why the spring was first discovered by the island's earliest residents
+  B: how flowering plants reproduce without help from pollinators
+  C: how the council might balance cart access with the plants' seasonal value
+  D: which stone type would make the widened path last longest
+key: C
+support:
+  quotes:
+  - would let maintenance carts pass
+  - support pollinators early in the season
+  - has not yet decided
+rationale:
+- type: paragraph
+  text: Choice C is correct. The passage presents a practical benefit and an ecological cost, then leaves
+    the decision open. Comparing those considerations would develop the unresolved tradeoff.
+- type: paragraph
+  text: Choice A is incorrect. No historical question or clue about discovery appears; the focus is a
+    current proposal.
+- type: paragraph
+  text: Choice B is incorrect. Pollinators are mentioned as beneficiaries, but reproduction is not a question
+    raised here.
+- type: paragraph
+  text: Choice D is incorrect. Construction could matter, but this does not address the stated access
+    and habitat tension.
+distractors:
+- option: A
+  error: unintroduced-history
+  note: No historical question or clue about discovery appears; the focus is a current proposal.
+- option: B
+  error: off-topic-explanation
+  note: Pollinators are mentioned as beneficiaries, but reproduction is not a question raised here.
+- option: D
+  error: premature-design-detail
+  note: Construction could matter, but this does not address the stated access and habitat tension.

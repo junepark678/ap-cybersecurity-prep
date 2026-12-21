@@ -1,0 +1,91 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q13
+slot:
+  number: 13
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-table-evidence
+  concept: seed-survival-by-cover
+  evidence_kind: cross-condition-reversal
+  direction: advantage-switches
+passage:
+  kind: text
+  paragraphs:
+  - An urban ecology class compared survival of two locally collected seed types after planting them in
+    different ground covers. Students sowed equal numbers in each cover and counted the seedlings still
+    alive after three weeks. The class wanted to evaluate the claim that a seed type’s advantage depends
+    on the surface where it is planted, rather than assuming one type always survives better. The table
+    shows survivors out of 40 seeds in each trial.
+  table:
+    columns:
+    - Ground cover
+    - Seed type L survivors
+    - Seed type M survivors
+    rows:
+    - - Loose gravel
+      - '18'
+      - '12'
+    - - Leaf litter
+      - '11'
+      - '17'
+    - - Packed soil
+      - '14'
+      - '15'
+    alt: 'Table with the columns Ground cover and then Seed type L survivors, Seed type M survivors. Loose
+      gravel: 18, 12; Leaf litter: 11, 17; Packed soil: 14, 15.'
+stem:
+- type: paragraph
+  text: Which choice most effectively uses the table to support the claim that the relative survival advantage
+    of the two seed types depends on ground cover?
+options:
+  A: Type M had 12 survivors in gravel and 17 in leaf litter, an increase of 5.
+  B: In packed soil, the two types had nearly equal survival, with M ahead by 1.
+  C: Type L had 18 survivors in gravel, its highest count among the three covers.
+  D: Type L had 6 more survivors than M in gravel, while M had 6 more than L in leaf litter.
+key: D
+support:
+  quotes:
+  - The table shows survivors out of 40 seeds in each trial.
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The table shows the advantage reverses across covers: L leads by 6 in gravel,
+    whereas M leads by 6 in leaf litter.'
+- type: paragraph
+  text: Choice A is incorrect. That compares M across covers but does not show that the relative advantage
+    changes between seed types.
+- type: paragraph
+  text: Choice B is incorrect. Near equality in one cover cannot establish that the relative advantage
+    depends on the cover.
+- type: paragraph
+  text: Choice C is incorrect. L’s peak gives no comparison with M and does not show a cover-dependent
+    reversal.
+distractors:
+- option: A
+  error: within-type-comparison
+  note: That compares M across covers but does not show that the relative advantage changes between seed
+    types.
+- option: B
+  error: single-cover-only
+  note: Near equality in one cover cannot establish that the relative advantage depends on the cover.
+- option: C
+  error: single-series-peak
+  note: L’s peak gives no comparison with M and does not show a cover-dependent reversal.

@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-sentence
+  concept: access-and-participation
+  evidence_kind: administrative-records
+  direction: expand
+passage:
+  kind: text
+  paragraphs:
+  - When a regional council began publishing meeting minutes in two languages, some members predicted
+    that the translation process would delay decisions. The first year's records show that meetings took
+    no longer on average than before, while residents who had rarely attended began submitting written
+    comments. The policy's clearest effect, then, was to ______ public participation without slowing the
+    council's work.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: restrict
+  B: formalize
+  C: postpone
+  D: broaden
+key: D
+support:
+  quotes:
+  - residents who had rarely attended began submitting written comments
+rationale:
+- type: paragraph
+  text: Choice D is correct. The records show a new group of residents submitting comments, while average
+    meeting length did not increase. Broadening participation describes the documented change and fits
+    the contrast with unchanged speed.
+- type: paragraph
+  text: Choice A is incorrect. New written comments from previously absent residents indicate expanded
+    access, not restriction.
+- type: paragraph
+  text: Choice B is incorrect. The passage gives no evidence that procedures became more official; it
+    reports who participated.
+- type: paragraph
+  text: Choice C is incorrect. Meeting duration stayed the same, so the policy did not delay council work.
+distractors:
+- option: A
+  error: reversal
+  note: New written comments from previously absent residents indicate expanded access, not restriction.
+- option: B
+  error: unsupported-inference
+  note: The passage gives no evidence that procedures became more official; it reports who participated.
+- option: C
+  error: contradicted-outcome
+  note: Meeting duration stayed the same, so the policy did not delay council work.

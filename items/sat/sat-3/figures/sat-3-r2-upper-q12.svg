@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="422" height="198" viewBox="0 0 422 198" role="img" font-family="sans-serif" font-size="12">
+<title>Dawn oxygen in restored pond</title>
+<rect width="422" height="198" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="5" data-ymax="9" data-left="62" data-top="40" data-scale="24" data-count="6" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Dawn oxygen in restored pond</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="136" x2="398" y2="136"/>
+<line x1="62" y1="112" x2="398" y2="112"/>
+<line x1="62" y1="88" x2="398" y2="88"/>
+<line x1="62" y1="64" x2="398" y2="64"/>
+<line x1="62" y1="40" x2="398" y2="40"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="136" x2="398" y2="136"/>
+<line x1="62" y1="40" x2="62" y2="136"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="140">5</text>
+<text x="54" y="116">6</text>
+<text x="54" y="92">7</text>
+<text x="54" y="68">8</text>
+<text x="54" y="44">9</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="154">Mon</text>
+<text x="146" y="154">Tue</text>
+<text x="202" y="154">Wed</text>
+<text x="258" y="154">Thu</text>
+<text x="314" y="154">Fri</text>
+<text x="370" y="154">Sat</text>
+</g>
+<polyline class="series" data-series="oxygen" fill="none" stroke="#111111" stroke-width="2.2" points="90,54.4 146,68.8 202,85.6 258,80.8 314,100 370,114.4"/>
+<circle class="mark" data-series="oxygen" data-category="Mon" data-value="8.4" cx="90" cy="54.4" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="45.4" text-anchor="middle" fill="#111111">8.4</text>
+<circle class="mark" data-series="oxygen" data-category="Tue" data-value="7.8" cx="146" cy="68.8" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="59.8" text-anchor="middle" fill="#111111">7.8</text>
+<circle class="mark" data-series="oxygen" data-category="Wed" data-value="7.1" cx="202" cy="85.6" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="76.6" text-anchor="middle" fill="#111111">7.1</text>
+<circle class="mark" data-series="oxygen" data-category="Thu" data-value="7.3" cx="258" cy="80.8" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="71.8" text-anchor="middle" fill="#111111">7.3</text>
+<circle class="mark" data-series="oxygen" data-category="Fri" data-value="6.5" cx="314" cy="100" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="91" text-anchor="middle" fill="#111111">6.5</text>
+<circle class="mark" data-series="oxygen" data-category="Sat" data-value="5.9" cx="370" cy="114.4" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="370" y="105.4" text-anchor="middle" fill="#111111">5.9</text>
+<text class="x-title" x="230" y="180" text-anchor="middle" fill="#111111">Day</text>
+<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Dissolved oxygen (mg/L)</text>
+</g>
+</svg>

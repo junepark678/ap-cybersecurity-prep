@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q24
+slot:
+  number: 24
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: alternative-explanation
+  evidence_kind: class-comparison
+  direction: causal-caution
+passage:
+  kind: text
+  paragraphs:
+  - A linguistics class asked readers to interpret a short instruction written with an unfamiliar regional
+    term. Readers who saw a diagram first answered more accurately than readers who saw the term alone.
+    However, the classes differed in prior experience with the region, and the instructor did not assign
+    students randomly. The instructor wants to describe the observed comparison while acknowledging that
+    the study cannot show the diagram alone caused the difference.
+stem:
+- type: paragraph
+  text: Readers shown the diagram answered more accurately; ______, differences in prior experience could
+    also explain the pattern.
+options:
+  A: therefore
+  B: for example
+  C: however
+  D: meanwhile
+key: C
+support:
+  quotes:
+  - A linguistics class asked readers to interpre
+rationale:
+- type: paragraph
+  text: Choice C is correct. The second clause introduces an alternative explanation that limits a causal
+    interpretation.
+- type: paragraph
+  text: Choice A is incorrect. The second clause weakens rather than follows from the first.
+- type: paragraph
+  text: Choice B is incorrect. Prior experience is an alternative explanation, not an example of accuracy.
+- type: paragraph
+  text: Choice D is incorrect. The second clause does not report a matching result.
+distractors:
+- option: A
+  error: causal-mismatch
+  note: The second clause weakens rather than follows from the first.
+- option: B
+  error: example-mismatch
+  note: Prior experience is an alternative explanation, not an example of accuracy.
+- option: D
+  error: parallel-mismatch
+  note: The second clause does not report a matching result.

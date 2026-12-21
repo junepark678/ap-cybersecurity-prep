@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q25
+slot:
+  number: 25
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: observations-support-research
+  evidence_kind: notes-method-and-purpose
+  direction: connect-contribution-to-use
+passage:
+  kind: notes
+  lead: 'A student is writing a short profile of a community science project and wants to show how its
+    volunteers make observations useful to researchers:'
+  notes:
+  - The project began in 2016 to record seasonal changes in neighborhood trees.
+  - Volunteers photograph the same marked branches every two weeks.
+  - Researchers compare the images to estimate when buds open and leaves change color.
+  - The project currently includes 48 monitoring sites across three towns.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: Biweekly photographs let researchers compare when buds open and leaves change color.
+  B: Volunteers photograph marked branches every two weeks to track seasonal changes in neighborhood trees.
+  C: The project began in 2016 and now includes 48 monitoring sites across three towns.
+  D: Since 2016, volunteers have tracked seasonal changes in neighborhood trees with photographs.
+key: A
+support:
+  quotes:
+  - The project began in 2016 to record seasonal changes in neighborhood trees.
+  notes:
+  - 2
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice A is correct. It connects the volunteers’ repeated photographs to the researchers’ comparison
+    of seasonal changes. Choice B gives the method but omits researchers’ use of the images. Choice C
+    focuses on the project’s scale and start date, and choice D gives background without explaining how
+    observations aid research.
+- type: paragraph
+  text: Choice B is incorrect. This states what volunteers record but leaves out how researchers use those
+    observations.
+- type: paragraph
+  text: Choice C is incorrect. The notes say researchers compare the images, but do not say those estimates
+    use all 48 sites or all three towns.
+- type: paragraph
+  text: Choice D is incorrect. This gives the project's duration and general method but does not connect
+    volunteer observations to researchers’ work.
+distractors:
+- option: B
+  error: goal-omits-research-use
+  note: This states what volunteers record but leaves out how researchers use those observations.
+- option: C
+  error: unsupported-site-link
+  note: The notes say researchers compare the images, but do not say those estimates use all 48 sites
+    or all three towns.
+- option: D
+  error: background-only
+  note: This gives the project's duration and general method but does not connect volunteer observations
+    to researchers’ work.
