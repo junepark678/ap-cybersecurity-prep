@@ -20,58 +20,61 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: qualify-overall-trend
-  concept: oxygen-declines-with-midweek-rebound
+  task_shape: compare-adjacent-graph-intervals
+  concept: largest-adjacent-turbidity-decrease
   evidence_kind: line-graph
-  direction: overall-down-not-monotonic
+  direction: identify-largest-decrease
 passage:
   kind: text
   paragraphs:
-  - An ecologist monitored dissolved oxygen in a restored pond at dawn during a warm spell. She proposed
-    that oxygen would decline as the week progressed, but also noted that cloudy weather could affect
-    daily readings. The team wants to assess the overall direction and whether the series supports a strictly
-    uninterrupted decline.
+  - A limnologist measured turbidity in a shallow lake after heavy rain washed soil from nearby
+    fields into the water. She expected suspended sediment to settle over the following days, though
+    small inflows from the shore could alter individual readings. The team plotted daily turbidity
+    to identify when the largest decrease occurred.
 stem:
 - type: paragraph
-  text: Which choice best evaluates the ecologist's proposal using the graph?
+  text: According to the graph, during which interval did turbidity decrease the most, and by how
+    much?
 options:
-  A: Oxygen declined each day of the week, moving from 8.4 mg/L on Monday to 5.9 mg/L on Saturday.
-  B: Oxygen increased over the whole week because Thursday's reading exceeded Wednesday's reading.
-  C: The graph proves that cloudy weather, rather than another factor, caused Thursday's increase.
-  D: Overall, oxygen fell from 8.4 to 5.9 mg/L, despite a brief rise from Wednesday to Thursday.
+  A: From Monday to Tuesday, by 2 NTU
+  B: From Wednesday to Thursday, by 1 NTU
+  C: From Thursday to Friday, by 3 NTU
+  D: From Tuesday to Wednesday, by 5 NTU
 key: D
 support:
   quotes:
-  - cloudy weather could affect daily readings
+  - identify when the largest decrease occurred
 rationale:
 - type: paragraph
-  text: Choice D is correct. The endpoints establish an overall decline of 2.5 mg/L, while the 7.1-to-7.3
-    increase interrupts any claim of a strictly day-by-day decrease.
+  text: Choice D is correct. The graph falls from 16 NTU Tuesday to 11 NTU Wednesday, a decrease
+    of 5 NTU, larger than any other adjacent change.
 - type: paragraph
-  text: Choice A is incorrect. Thursday's 7.3 mg/L reading exceeds Wednesday's 7.1 mg/L.
+  text: Choice A is incorrect. Turbidity moved from 18 to 16 NTU, a decrease of 2 NTU; the Tuesday-to-Wednesday
+    decrease is larger.
 - type: paragraph
-  text: Choice B is incorrect. The small midweek rise does not undo the decline from 8.4 on Monday to
-    5.9 on Saturday.
+  text: Choice B is incorrect. The values move from 11 to 10 NTU, a decrease of 1 NTU.
 - type: paragraph
-  text: Choice C is incorrect. Cloudiness is mentioned as a possible influence, but no weather readings
-    or causal test are shown.
+  text: Choice C is incorrect. The values move from 10 to 7 NTU, a decrease of 3 NTU, less than
+    the Tuesday-to-Wednesday decrease.
 distractors:
 - option: A
   error: overlooked-rebound
-  note: Thursday's 7.3 mg/L reading exceeds Wednesday's 7.1 mg/L.
+  note: Turbidity moved from 18 to 16 NTU, a decrease of 2 NTU; the Tuesday-to-Wednesday decrease
+    is larger.
 - option: B
   error: local-change-as-overall
-  note: The small midweek rise does not undo the decline from 8.4 on Monday to 5.9 on Saturday.
+  note: The values move from 11 to 10 NTU, a decrease of 1 NTU.
 - option: C
   error: unsupported-cause
-  note: Cloudiness is mentioned as a possible influence, but no weather readings or causal test are shown.
+  note: The values move from 10 to 7 NTU, a decrease of 3 NTU, less than the Tuesday-to-Wednesday
+    decrease.
 figure:
   spec: figures/sat-3-r2-upper-q12.fig.yaml
   svg: figures/sat-3-r2-upper-q12.svg
-  alt: 'Line graph: Dawn oxygen in restored pond. The horizontal axis shows Day, with the categories Mon,
-    Tue, Wed, Thu, Fri and Sat; the vertical axis shows Dissolved oxygen (mg/L) from 5 to 9. It shows
-    Oxygen.'
-  long_description: 'Oxygen by day: Mon: 8.4; Tue: 7.8; Wed: 7.1; Thu: 7.3; Fri: 6.5; Sat: 5.9.'
+  alt: 'Line graph: Turbidity in shallow lake after rain. The horizontal axis shows Day, with the
+    categories Mon, Tue, Wed, Thu and Fri; the vertical axis shows Turbidity (NTU) from 0 to 20.
+    It shows Turbidity.'
+  long_description: 'Turbidity by day: Mon: 18; Tue: 16; Wed: 11; Thu: 10; Fri: 7.'

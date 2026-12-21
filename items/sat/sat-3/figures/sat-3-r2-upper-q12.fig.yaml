@@ -1,29 +1,27 @@
 schema_version: 1
 id: sat-3-r2-upper-q12
 kind: line-graph
-title: Dawn oxygen in restored pond
+title: Turbidity in shallow lake after rain
 x_label: Day
-y_label: Dissolved oxygen (mg/L)
+y_label: Turbidity (NTU)
 categories:
 - Mon
 - Tue
 - Wed
 - Thu
 - Fri
-- Sat
 series:
-- id: oxygen
-  label: Oxygen
+- id: turbidity
+  label: Turbidity
   values:
-  - 8.4
-  - 7.8
-  - 7.1
-  - 7.3
-  - 6.5
-  - 5.9
+  - 18
+  - 16
+  - 11
+  - 10
+  - 7
 y:
-  min: 5
-  max: 9
-  step: 1
+  min: 0
+  max: 20
+  step: 5
 scale: 24
 value_labels: true
