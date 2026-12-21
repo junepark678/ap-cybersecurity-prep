@@ -1,0 +1,160 @@
+"""Two independent checks for every part of BC-2 free-response B02."""
+
+from __future__ import annotations
+
+import math
+from typing import Any
+
+from apcy import bc_calc_expr
+from bc_machine_bc1 import num, record
+from bc_machine_forms import _form_items, bound, load, need, spec_of
+from bc_machine_frq import PartConstants, values_of
+
+ID = "bc-2-frq-b-q02"
+SHARED = [
+    bound(
+        "stem",
+        "A propagation tank in a glasshouse is kept at a constant room temperature of "
+        "<<ambient>> degrees Celsius.",
+    ),
+    bound(
+        "stem",
+        "The temperature satisfies the differential equation dT/dt = −(T − <<ambient>>)/"
+        "<<cooling_time>>" + ",",
+    ),
+    bound("stem", "and at t = <<start_time>> the probe reads T = <<initial_temp>>."),
+    bound("figure", "-(y-<<ambient>>)/<<cooling_time>>", "field.expr"),
+]
+PARTS: PartConstants = {
+    "a": (
+        "Use the slope field to state whether the tank temperature is increasing, decreasing, "
+        "or constant when it is above room temperature",
+        [],
+    ),
+    "b": (
+        "Write the equation of the tangent line to the temperature solution at the initial time",
+        [],
+    ),
+    "c": (
+        "Solve the differential equation for T as a function of t, using the initial condition",
+        [],
+    ),
+    "d": (
+        "What temperature does the model predict the tank approaches as t increases without bound",
+        [],
+    ),
+}
+
+
+def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    v = values_of(item, SHARED, PARTS, _form_items(ID))
+    ambient, tau, initial, start = (
+        v[n] for n in ("ambient", "cooling_time", "initial_temp", "start_time")
+    )
+    need(
+        tau > 0 and initial > ambient, "positive cooling time and initial temperature above ambient"
+    )
+
+    spec = spec_of(item)
+    field = spec["field"]
+    need(
+        field["expr"] == f"-(y-{num(ambient)})/{num(tau)}", "figure uses the differential equation"
+    )
+    xs, ys = field["lattice"]["x"], field["lattice"]["y"]
+    need(
+        xs == [0, 10] and ys == [18, 22],
+        "figure covers an interval and temperatures around equilibrium",
+    )
+    for temp in range(18, 23):
+        expected = -(temp - float(ambient)) / float(tau)
+        for time in range(11):
+            actual = bc_calc_expr.compile_expr(field["expr"], variables=("x", "y"))(time, temp)
+            need(abs(actual - expected) < 1e-12, f"field slope at (t={time}, T={temp})")
+
+    a = item["parts"][0]
+    need(
+        a["answer"]["text"]
+        == "Above room temperature the temperature decreases; the equilibrium at room "
+        "temperature is stable.",
+        "a: field interpretation",
+    )
+    need(
+        "decreases" in a["solution"][0]["text"] and "stable" in a["solution"][0]["text"],
+        "a: solution supports both rubric points",
+    )
+
+    b = item["parts"][1]
+    initial_slope = -(initial - ambient) / tau
+    point_slope = f"T − {num(initial)} = {num(initial_slope)}(t − {num(start)})"
+    intercept_form = f"T = {num(initial_slope)}t + {num(initial - initial_slope * start)}"
+    need(
+        initial_slope == -6 and start == 0 and initial == 80 and ambient == 20 and tau == 10,
+        "b: expected tangent-line key",
+    )
+    need(b["answer"]["text"] == "T = 80 − 6t", "b: tangent line answer")
+    need(
+        point_slope == "T − 80 = -6(t − 0)" and intercept_form == "T = -6t + 80",
+        "b: independent tangent forms agree with answer",
+    )
+
+    c = item["parts"][2]
+    coefficient = initial - ambient
+    expression = float(ambient) + float(coefficient) * math.exp(-float(start) / float(tau))
+    need(expression == float(initial), "c: exponential solution satisfies the initial condition")
+    for t in (float(start), float(start + 1), float(start + 4)):
+        value = float(ambient) + float(coefficient) * math.exp(-(t - float(start)) / float(tau))
+        derivative = -(value - float(ambient)) / float(tau)
+        analytic = -float(coefficient) / float(tau) * math.exp(-(t - float(start)) / float(tau))
+        need(
+            abs(derivative - analytic) < 1e-12,
+            f"c: solution satisfies differential equation at t={t}",
+        )
+    need(c["answer"]["text"] == "\\(T(t) = 20 + 60e^{−t/10}\\)", "c: explicit solution key")
+    need(
+        len(c["methods"]) == 2
+        and c["rubric"][0]["kind"] == "setup"
+        and c["rubric"][-1]["kind"] == "justification",
+        "c: methods and rubric cover solution",
+    )
+    need(
+        "coefficient 60" in c["rubric"][2]["earns"] and "20 + 60e" in c["rubric"][3]["earns"],
+        "c: rubric values match the solved model",
+    )
+
+    d = item["parts"][3]
+    need(math.exp(-1000 / float(tau)) < 1e-12, "d: exponential term tends to zero")
+    need(
+        d["answer"]["text"] == "The tank temperature approaches 20 degrees Celsius.",
+        "d: limiting temperature",
+    )
+    need(
+        "approaches 20 degrees Celsius" in d["rubric"][0]["earns"]
+        and "approaches 0" in d["rubric"][0]["not_earned"],
+        "d: rubric distinguishes tank temperature from temperature difference",
+    )
+    return {
+        f"{ID}/a": record("none"),
+        f"{ID}/b": record(
+            "structural",
+            "T = 80 − 6t",
+            ["initial-rate-substitution", "point-slope-linearization"],
+            "0",
+        ),
+        f"{ID}/c": record(
+            "structural",
+            "T(t) = 20 + 60e^(−t/10)",
+            ["separate-and-integrate", "shifted-exponential-recognition"],
+            "0",
+        ),
+        f"{ID}/d": record("none"),
+    }
+
+
+def records() -> dict[str, dict[str, Any]]:
+    return check(load(ID))
+
+
+if __name__ == "__main__":
+    import yaml
+
+    print(yaml.safe_dump(records(), sort_keys=False), end="")

@@ -26,9 +26,9 @@ stem:
 figure:
   spec: figures/bc-2-frq-b-q02.fig.yaml
   svg: figures/bc-2-frq-b-q02.svg
-  alt: A slope field on a grid from x = −1 to 11 and y = 10 to 30, with a short segment of equal length at each integer point from x = 0 to 0 and y = 19 to 21.
+  alt: A slope field on a grid from x = 0 to 10 and y = 18 to 22, with a short segment of equal length at each integer point from x = 0 to 10 and y = 18 to 22.
   long_description: >-
-    A segment of equal length is drawn at each integer point from x = 0 to 0 and y = 19 to 21. In each row below the segments are listed from x = 0 to x = 0; up means rising to the right and down means falling to the right. y = 21: down gently. y = 20: flat. y = 19: up gently.
+    A segment of equal length is drawn at each integer point from x = 0 to 10 and y = 18 to 22. In each row below the segments are listed from x = 0 to x = 10; up means rising to the right and down means falling to the right. y = 22: down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently. y = 21: down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently, down gently. y = 20: flat, flat, flat, flat, flat, flat, flat, flat, flat, flat, flat. y = 19: up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently. y = 18: up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently, up gently.
 params: {ambient: 20, cooling_time: 10, initial_temp: 80, start_time: 0}
 bindings:
   - {in: stem, text: 'A propagation tank in a glasshouse is kept at a constant room temperature of <<ambient>> degrees Celsius.'}
@@ -48,9 +48,9 @@ parts:
     task: 'Use the slope field to state whether the tank temperature is increasing, decreasing, or constant when it is above room temperature'
     skeleton: Read the derivative signs and zero-slope equilibrium from a slope field, then classify the equilibrium by nearby directions.
     bindings: []
-    answer: {text: 'Above 20 degrees Celsius the temperature decreases; T = 20 is a stable equilibrium.'}
+    answer: {text: 'Above room temperature the temperature decreases; the equilibrium at room temperature is stable.'}
     solution:
-      - {type: paragraph, text: 'For T > 20, the field segments slope downward as time increases, so dT/dt < 0 and the temperature decreases. At T = 20 the slope is zero. Above that level the arrows point down toward it, and below it they point up toward it, so the equilibrium is stable.'}
+      - {type: paragraph, text: 'Above room temperature, the field segments slope downward as time increases, so dT/dt < 0 and the temperature decreases. At room temperature the slope is zero. Above that level the arrows point down toward it, and below it they point up toward it, so the equilibrium is stable.'}
     methods:
       - {name: read-field-signs, summary: Read the direction of the slope segments above and below the horizontal zero-slope line.}
     space: {pages: 1, fits: 'A short description of the field directions and equilibrium.'}
@@ -67,11 +67,11 @@ parts:
       - id: a2
         skill_group: "2.C-2.E"
         kind: procedure
-        earns: 'Identifies 20 degrees Celsius as the equilibrium and states it is stable because nearby solutions move toward it.'
+        earns: 'Identifies room temperature as the equilibrium and states it is stable because nearby solutions move toward it.'
         not_earned: 'Names another equilibrium or calls this equilibrium unstable without explaining motion toward the level.'
         methods: [read-field-signs]
         examples:
-          earning: {response: 'At 20 degrees Celsius the slope is zero, and nearby temperatures move toward 20, so it is stable.', verdict: 'Earned: identifies the equilibrium and its attracting direction.'}
+          earning: {response: 'At room temperature the slope is zero, and nearby temperatures move toward it, so it is stable.', verdict: 'Earned: identifies the equilibrium and its attracting direction.'}
           not_earning: {response: 'The equilibrium at 20 degrees Celsius is unstable.', verdict: 'Not earned: the nearby field segments point toward the equilibrium.'}
   - part: b
     slot: {strand: u2-tangent-line, calculator: {class: none, ops: []}, answer_form: equation, check: structural, method_named: false, seconds: 180}
