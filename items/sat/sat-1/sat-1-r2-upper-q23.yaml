@@ -33,34 +33,35 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a teaching case about the invented town of Tarrow, popular accounts credit the wording of the town's clean-water law specifically to the mayor's 1891 speech. The speech was widely admired, and the council passed the law three months later. Council minutes, however, show that a committee approved a draft in 1889 and that no substantive textual changes were recorded after the speech. ______
+  - In a teaching case about the invented town of Tarrow, popular accounts credit the wording of the town's clean-water law specifically to the mayor's 1891 speech. Council minutes show that a committee approved a draft in 1889 and that no substantive textual changes were recorded after the speech. Still, the speech was widely admired, and the council passed the law three months later, apparent evidence for that popular account. ______
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "Therefore, the minutes weaken the claim that the 1891 speech shaped the law's wording: a committee approved a draft in 1889, and no substantive changes followed the speech."
-  B: "By contrast, the minutes weaken the claim that the 1891 speech shaped the law's wording: a committee approved a draft in 1889, and no substantive changes followed the speech."
-  C: "Even so, although the speech preceded the council's vote by three months, it persuaded council members to pass the law despite not shaping its wording."
-  D: "Therefore, although the speech preceded the council's vote by three months, it persuaded council members to pass the law despite not shaping its wording."
+  A: "Nevertheless, those facts establish only that the speech was admired and preceded the vote; they do not show that it shaped the law's wording."
+  B: "Therefore, those facts establish only that the speech was admired and preceded the vote; they do not show that it shaped the law's wording."
+  C: "Even so, the absence of recorded substantive changes proves that the speech made no changes to the draft."
+  D: "Nevertheless, the speech persuaded the council to pass the law, though it did not shape the wording."
 key: A
 support:
   quotes:
   - a committee approved a draft in 1889
-  - no substantive textual changes were recorded after the speech
+  - the speech was widely admired
+  - the council passed the law three months later
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The minutes state that a committee approved a draft in 1889, two years before the mayor's 1891 speech, and that no substantive textual changes were recorded after the speech. This evidence directly weakens the claim that the speech shaped the law's wording, so Therefore appropriately introduces the inference.
+    Choice A is correct. The passage presents favorable reception and a later vote as apparent support for the popular account. Nevertheless concedes that evidence while qualifying its reach: neither fact establishes that the speech shaped the wording. The earlier draft and lack of recorded substantive changes raise doubt about the wording claim but do not establish that no changes occurred.
 - type: paragraph
   text: >-
-    Choice B's inference is supported by the minutes, but By contrast is inapt because the sentence draws a consequence from the preceding evidence rather than presenting a contrast. Choice C's Even so is a fitting contrastive transition after the minutes, but its claim that the speech persuaded council members is unsupported. Choice D makes the same unsupported claim with a consequence transition; the passage states that the council passed the law three months after the speech but does not say what persuaded its members.
+    Choice B's qualification is supported, but Therefore presents it as a consequence instead of conceding the apparent support in the preceding sentence. Choice C overstates the record: no recorded changes do not prove no changes occurred. Choice D asserts that the speech persuaded the council, a cause the passage does not establish, and also asserts it did not shape wording.
 distractors:
 - option: B
-  error: contrast-for-consequence
-  note: The 1889 draft and absence of later substantive changes directly support the inference that the 1891 speech did not shape the wording, so By contrast misstates the relation to the preceding evidence.
+  error: consequence-for-concession
+  note: The sentence qualifies apparent evidence for the popular account, so Therefore does not express the needed concession.
 - option: C
-  error: contrast-for-unsupported-cause
-  note: Even so appropriately contrasts with the minutes, but the passage does not establish that the speech persuaded council members to pass the law.
+  error: absence-of-record-overclaim
+  note: No recorded substantive changes do not prove that no changes occurred.
 - option: D
-  error: consequence-for-unsupported-cause
-  note: The passage does not establish that the speech persuaded council members to pass the law, so Therefore introduces an unsupported inference.
+  error: unsupported-cause
+  note: The passage does not establish that the speech persuaded the council to pass the law.
