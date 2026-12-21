@@ -20,45 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: independent-clauses
+  concept: independent-ledger-clause-boundary
   evidence_kind: archival-records
   direction: clause-joining
 passage:
   kind: text
   paragraphs:
-  - A town clerk compared two nineteenth-century council ledgers. One recorded votes by name ______ the other listed only the total for each meeting. The difference has helped local historians trace when public minutes became more detailed.
+  - A town clerk compared two nineteenth-century council ledgers. One recorded each speaker’s name
+    ______ the other preserved only the motion and its final vote. Historians use both volumes to
+    reconstruct how meetings were conducted.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ; and
-  B: ', and'
-  C: ;
+  A: ', and'
+  B: ','
+  C: '; '
   D: ', because'
 key: C
 support:
   quotes:
-  - One recorded votes by name ______ the other listed only the total for each meeting.
+  - One recorded each speaker’s name ______ the other preserved only the motion and its final vote.
   convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice C is correct. A semicolon joins the two independent clauses without adding a relationship the passage does not state.
+  text: Choice C is correct. Each side is an independent clause, and a semicolon joins them directly
+    to present the records’ contrasting contents.
 - type: paragraph
-  text: Choice A is incorrect. The semicolon already joins the clauses, so and redundantly adds a coordinator.
+  text: Choice A is incorrect. The choice lacks the comma required before a coordinating conjunction
+    joining these independent clauses.
 - type: paragraph
   text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice D is incorrect. A comma before because creates a dependent clause that does not complete the intended comparison.
+  text: Choice D is incorrect. Because asserts that one ledger’s format caused the other format,
+    a relationship the passage does not establish.
 distractors:
 - option: A
-  error: redundant-coordinator
-  note: The semicolon already joins the clauses; and adds an unnecessary second connector.
+  error: comma-before-coordinator
+  note: The choice lacks the comma required before a coordinating conjunction joining these independent
+    clauses.
 - option: B
   error: comma-splice
-  note: A comma alone cannot join two independent clauses.
+  note: A comma alone cannot join the two independent clauses.
 - option: D
-  error: unsupported-subordination
-  note: Because changes the comparison into an unsupported causal relationship.
+  error: unsupported-cause
+  note: Because asserts that one ledger’s format caused the other format, a relationship the passage
+    does not establish.
