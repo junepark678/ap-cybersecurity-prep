@@ -20,49 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
-    practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: contrast-between-independent-clauses
+  concept: contrast-seedling-and-adult-distribution
   evidence_kind: clause-relationship
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - A conservator examined a set of theater posters printed on thin paper. Some sheets had faded most along their
-    folded edges; others retained color but showed small tears near the staples. The team compared storage histories
-    before choosing a treatment. ______
+  - Marine biologists mapped eelgrass beds in two shallow coves. At one cove, loose sediment repeatedly
+    covered the seafloor after storms; at the other, the bottom remained firm. Divers also measured
+    light at several depths, since dense floating algae can shade young shoots. The team found that
+    seedlings were scarce where sediment accumulated ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Posters kept in direct light faded fastest, the folded sheets remained brighter.
-  B: Posters kept in direct light faded fastest; the folded sheets remained brighter.
-  C: Posters kept in direct light faded fastest, whereas the folded sheets remained brighter.
-  D: 'Posters kept in direct light faded fastest: the folded sheets remained brighter.'
+  A: ', adult plants persisted on the firmer bottom'
+  B: ; adult plants persisted on the firmer bottom
+  C: ', whereas adult plants persisted on the firmer bottom'
+  D: ': adult plants persisted on the firmer bottom'
 key: C
 support:
   quotes:
-  - Engineers tested a pavement mix containing crushed glass from discarded bottles.
-  convention: modifier-delimiters
+  - seedlings were scarce where sediment accumulated
+  convention: comma-whereas-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice C is correct. Whereas connects two contrasting independent clauses with the required comma.
+  text: Choice C is correct. The comma plus “whereas” correctly joins the independent clauses and
+    signals the contrast between seedling scarcity and adult persistence.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone creates a splice between two complete clauses.
+  text: Choice A is incorrect. The two independent clauses cannot be joined by a comma alone.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon is grammatical, but it does not mark the explicit contrast as clearly
-    as whereas.
+  text: Choice B is incorrect. The printed comma before the blank would create an invalid comma-semicolon
+    sequence.
 - type: paragraph
-  text: Choice D is incorrect. The second clause does not explain or illustrate the first as a colon would suggest.
+  text: Choice D is incorrect. The printed comma before the blank would create an invalid comma-colon
+    sequence.
 distractors:
 - option: A
   error: comma-splice
-  note: The clauses need more than a comma between them.
+  note: The two independent clauses cannot be joined by a comma alone.
 - option: B
-  error: contrast-underexpressed
-  note: The clauses contrast, and whereas marks that relationship directly.
+  error: semicolon-after-comma
+  note: The printed comma before the blank would create an invalid comma-semicolon sequence.
 - option: D
-  error: misused-colon
-  note: The second clause is a contrast, not an explanation of the first.
+  error: colon-after-comma
+  note: The printed comma before the blank would create an invalid comma-colon sequence.

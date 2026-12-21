@@ -20,48 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
-    practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: nonessential-clause-delimiters
+  concept: comma-but-project-status-contrast
   evidence_kind: syntax-and-punctuation
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - A local history exhibit traces how a rail depot became a neighborhood meeting place. Its wall labels quote a
-    stationmaster's logs and residents' letters. Several letters, which describe weekly platform concerts, also
-    mention the depot's waiting room. ______
+  - A city history project is digitizing council minutes from several decades. The minutes record
+    debates about street lighting, market hours, and repairs to public fountains. Because the original
+    volumes cannot circulate, archivists are making searchable scans for researchers and residents.
+    The project has already indexed the first decade ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Those letters, which preserve residents’ memories, show how the depot served the neighborhood.
-  B: Those letters which preserve residents’ memories, show how the depot served the neighborhood.
-  C: Those letters, which preserve residents’ memories show how the depot served the neighborhood.
-  D: Those letters, which preserve residents’ memories; show how the depot served the neighborhood.
+  A: ', but the remaining volumes are still being prepared'
+  B: ; but the remaining volumes are still being prepared
+  C: ', and the remaining volumes are still being prepared'
+  D: ' although the remaining volumes are still being prepared'
 key: A
 support:
   quotes:
-  - In a small archive, conservators compared handwritten shipping lists with the labels on surviving crates.
-  convention: nonessential-relative-clause
+  - The project has already indexed the first decade
+  convention: comma-coordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice A is correct. Commas enclose the nonessential relative clause between the subject and predicate.
+  text: Choice A is correct. “But” joins the complete clauses and accurately marks the contrast
+    between the decade already indexed and the volumes still in preparation.
 - type: paragraph
-  text: Choice B is incorrect. The nonessential relative clause requires an opening comma.
+  text: Choice B is incorrect. The printed comma before the blank would combine with the semicolon
+    to create an invalid boundary.
 - type: paragraph
-  text: Choice C is incorrect. A closing comma must separate the relative clause from the predicate show.
+  text: Choice C is incorrect. “And” marks simple addition, while the second clause contrasts completed
+    and unfinished work.
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot separate the subject from its predicate.
+  text: Choice D is incorrect. “Although” subordinates the second clause and leaves the first clause
+    without a completing main clause at the blank.
 distractors:
 - option: B
-  error: missing-opening-comma
-  note: The clause needs an opening comma.
+  error: double-punctuation
+  note: The printed comma before the blank would combine with the semicolon to create an invalid
+    boundary.
 - option: C
-  error: missing-closing-comma
-  note: A comma is needed before the predicate show.
+  error: relationship-mismatch
+  note: “And” marks simple addition, while the second clause contrasts completed and unfinished
+    work.
 - option: D
-  error: subject-predicate-split
-  note: A semicolon cannot separate a subject from its predicate.
+  error: subordinator-fragment
+  note: “Although” subordinates the second clause and leaves the first clause without a completing
+    main clause at the blank.

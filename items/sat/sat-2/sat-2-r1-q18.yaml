@@ -20,49 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
-    practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: integrated-relative-clause-punctuation
+  concept: semicolon-interpretive-elaboration
   evidence_kind: sentence-structure
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - A poet's notebook records how a harbor changed across four decades. In an early poem, the quay is described
-    as a place of departure; later verses dwell on its market stalls and evening voices. The shift in imagery coincides
-    with the poet's return to the city after years away. ______
+  - A lyric sequence can change its setting without announcing the change directly. In one poem,
+    the speaker describes a room through the sounds of rain and a ticking clock; in the next, the
+    same details recur beside an open window. The repeated images invite readers to notice a shift
+    in the speaker’s attention. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The later poems, which linger on ordinary exchanges, give the harbor a more intimate role.
-  B: The later poems which linger on ordinary exchanges, give the harbor a more intimate role.
-  C: The later poems, which linger on ordinary exchanges give the harbor a more intimate role.
-  D: The later poems, which linger on ordinary exchanges; give the harbor a more intimate role.
+  A: The window is not merely scenery; it becomes a way to frame what the speaker now notices.
+  B: The window is not merely scenery, it becomes a way to frame what the speaker now notices.
+  C: 'The window is not merely scenery: becoming a way to frame what the speaker now notices.'
+  D: The window is not merely scenery because it becomes a way to frame what the speaker now notices.
 key: A
 support:
   quotes:
-  - later verses dwell on its market stalls and evening voices
-  convention: paired-commas
+  - the same details recur beside an open window
+  - invite readers to notice a shift in the speaker’s attention
+  convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice A is correct. The added description interrupts the subject from its predicate and is enclosed by
-    commas.
+  text: Choice A is correct. The semicolon joins two independent clauses, and the second develops
+    the interpretive claim made in the first.
 - type: paragraph
-  text: Choice B is incorrect. Without the opening comma, the nonessential clause is not properly set off.
+  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. The clause lacks a closing comma before the predicate give.
+  text: Choice C is incorrect. The colon is followed by a participial phrase rather than an independent
+    clause.
 - type: paragraph
-  text: Choice D is incorrect. The clause lacks a closing comma before the predicate give.
+  text: Choice D is incorrect. Because makes the second clause dependent, leaving no main clause
+    after the blank.
 distractors:
 - option: B
-  error: missing-opening-comma
-  note: The nonessential clause needs an opening comma.
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
 - option: C
-  error: closing-comma-omission
-  note: A comma is needed before the predicate give.
+  error: fragment-after-colon
+  note: The colon is followed by a participial phrase rather than an independent clause.
 - option: D
-  error: missing-closing-comma
-  note: A comma is needed before the predicate give.
+  error: subordinate-clause-fragment
+  note: Because makes the second clause dependent, leaving no main clause after the blank.
