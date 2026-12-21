@@ -22,7 +22,7 @@ slot:
   fingerprint: {task_shape: justify, given: words, concept: alternating-remainder-sign-and-size}
 stem:
 - type: paragraph
-  text: An alternating series has partial sum \(S_6\), and its nonzero term magnitudes strictly decrease to zero. The first omitted term is positive and has magnitude \(0.04\). Which statement must be true about the sum \(S\) of the series?
+  text: An alternating series has partial sum \(S_6\), and its nonzero term magnitudes strictly decrease to zero. The first omitted term is positive and has magnitude \(0.04\). Which choice gives the tightest guaranteed interval containing the sum \(S\) of the series?
 options:
   A: \(S_6-0.04<S<S_6\)
   B: \(S_6<S<S_6+0.04\)
@@ -51,4 +51,4 @@ skeleton: Determine the signed tail of an alternating series from its first omit
 params: {partial_index: 6, remainder_bound: "0.04"}
 bindings:
 - {in: stem, at: '0', text: 'An alternating series has partial sum \(S_<<partial_index>>\), and its nonzero term magnitudes strictly decrease to zero. The first omitted term is positive and has magnitude \(<<remainder_bound>>\).'}
-task: Which statement must be true about the sum \(S\) of the series?
+task: Which choice gives the tightest guaranteed interval containing the sum \(S\) of the series?

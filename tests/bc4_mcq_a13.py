@@ -13,13 +13,17 @@ from bc_machine_forms import CheckFailure, bound, inputs, load, need
 Q13 = "bc-4-mcq-a-q13"
 Q14 = "bc-4-mcq-a-q14"
 Q15 = "bc-4-mcq-a-q15"
-Q13_TASK = r"Which statement must be true about the sum \(S\) of the series?"
+Q13_TASK = (
+    r"Which choice gives the tightest guaranteed interval containing the sum "
+    r"\(S\) of the series?"
+)
 Q14_TASK = (
     r"For which values of the real parameter \(p\) does the improper integral "
     r"\(\int_0^1 \frac{1}{x^p}\,dx\) converge?"
 )
 Q15_TASK = (
-    r"At what positive value of \(x\) does the graph of \(f(x)=x^3-3x\) have a horizontal tangent?"
+    r"At what positive value of \(x\) does the graph of "
+    r"\(f(x)=x^{3}-48x\) have a horizontal tangent?"
 )
 Q13_STEM = (
     r"An alternating series has partial sum \(S_<<partial_index>>\), and its nonzero term "
@@ -32,7 +36,7 @@ Q14_STEM = (
 )
 Q15_STEM = (
     r"At what positive value of \(x\) does the graph of "
-    r"\(f(x)=x^3<<linear_coefficient>>x\) have a horizontal tangent?"
+    r"\(f(x)=x^{<<degree>>}<<linear_coefficient>>x\) have a horizontal tangent?"
 )
 
 
@@ -57,7 +61,12 @@ def check_q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
             "C": r"\(S_6<S<S_6+0.08\)",
             "D": r"\(S_6-0.04<S<S_6+0.04\)",
         },
-        "all four choices must state the tested bounds",
+        "the tightest bound is B; C and D are true but weaker",
+    )
+    need(
+        item["options"]["C"] == r"\(S_6<S<S_6+0.08\)"
+        and item["options"]["D"] == r"\(S_6-0.04<S<S_6+0.04\)",
+        "C and D are strictly weaker intervals",
     )
     # Alternating tail pairing gives positive remainder; the alternating remainder bound
     # gives a strict upper bound because later terms are nonzero.
@@ -110,19 +119,19 @@ def check_q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def check_q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = item or load(Q15)
-    (coefficient,) = inputs(
-        item, "linear_coefficient", task=Q15_TASK, bindings=[bound("stem", Q15_STEM, "0")]
+    (degree, coefficient) = inputs(
+        item, "degree", "linear_coefficient", task=Q15_TASK, bindings=[bound("stem", Q15_STEM, "0")]
     )
-    need(coefficient == -3, "bound cubic coefficient")
+    need(degree == 3 and coefficient == -48, "bound cubic and linear coefficients")
     need(
-        item["options"] == {"A": r"\(-4\)", "B": r"\(1\)", "C": r"\(8\)", "D": r"\(19\)"},
+        item["options"] == {"A": r"\(-4\)", "B": r"\(4\)", "C": r"\(16\)", "D": r"\(45\)"},
         "all four coordinate choices",
     )
-    # Differentiate: 3x²-3=0, whose positive root is 1.
-    derivative_root = Fraction(1)
+    # Differentiate: 3x²-48=0, whose positive root is 4.
+    derivative_root = Fraction(4)
     # Factoring the cubic derivative shows roots ±sqrt(-c); retain only positive.
     positive_root_squared = -coefficient / 3
-    factored_root = Fraction(1) if positive_root_squared == 1 else Fraction(-1)
+    factored_root = Fraction(4) if positive_root_squared == 16 else Fraction(-1)
     need(
         derivative_root == factored_root and derivative_root > 0,
         "independent derivative and factored-root methods",
@@ -131,12 +140,12 @@ def check_q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(item["key"] == item["slot"]["planned_key"] == "B", "key and frozen planned key")
     expected = {
         "A": "use-negative-critical-value",
-        "C": "confuse-coefficient-and-root",
-        "D": "use-derivative-coefficient",
+        "C": "forget-square-root",
+        "D": "wrong-transposition-and-no-square-root",
     }
     need({d["option"]: d["error"] for d in item["distractors"]} == expected, "q15 wrong methods")
     need(item["slot"]["check"] == "exact", "q15 remains exact")
-    return record("exact", "1", ["differentiate-and-factor", "solve-positive-critical-value"], "0")
+    return record("exact", "4", ["differentiate-and-factor", "solve-positive-critical-value"], "0")
 
 
 def mutation_checks() -> None:
@@ -153,7 +162,7 @@ def mutation_checks() -> None:
     for item_id, check, param, value in (
         (Q13, check_q13, "partial_index", 7),
         (Q14, check_q14, "upper", 2),
-        (Q15, check_q15, "linear_coefficient", -4),
+        (Q15, check_q15, "linear_coefficient", -42),
     ):
         altered = deepcopy(load(item_id))
         altered["params"][param] = value
