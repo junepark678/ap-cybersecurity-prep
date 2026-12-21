@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: join-independent-clauses
-  concept: display-arrangement-purpose
+  concept: purpose-clause-label-comparison
   evidence_kind: cause-and-result
   direction: select-logical-connector
 passage:
@@ -45,28 +45,27 @@ key: A
 support:
   convention: subordinating-conjunction
   quotes:
-  - the two objects are placed side by side, ______ visitors can compare the record with its instrument.
+  - The display label identifies each object’s role; the two objects are placed side by side
+  - visitors can compare the record with its instrument
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The display is arranged for the stated purpose: helping visitors tell
-    the record from the instrument.'
+  text: Choice A is correct. The purpose clause explains why the labeled objects are placed side
+    by side.
 - type: paragraph
-  text: Choice B is incorrect. The text gives no contrast between displaying the objects and distinguishing
-    them.
+  text: Choice B is incorrect. It introduces a concession, but the sentence gives the arrangement’s
+    purpose.
 - type: paragraph
-  text: Choice C is incorrect. This makes the visitors’ distinction the reason for arranging the
-    display, reversing the stated purpose.
+  text: Choice C is incorrect. It makes the comparison the cause of the arrangement, reversing the
+    stated purpose.
 - type: paragraph
-  text: Choice D is incorrect. This merely adds a second action and does not express why the display
-    was arranged.
+  text: Choice D is incorrect. It joins the clauses without expressing the purpose relationship.
 distractors:
 - option: B
-  error: contrast
-  note: The text gives no contrast between displaying the objects and distinguishing them.
+  error: concession-clause
+  note: It introduces a concession, but the sentence gives the arrangement’s purpose.
 - option: C
-  error: reverse-cause
-  note: This makes the visitors’ distinction the reason for arranging the display, reversing the
-    stated purpose.
+  error: cause-clause
+  note: It makes the comparison the cause of the arrangement, reversing the stated purpose.
 - option: D
   error: coordination
-  note: This merely adds a second action and does not express why the display was arranged.
+  note: It joins the clauses without expressing the purpose relationship.

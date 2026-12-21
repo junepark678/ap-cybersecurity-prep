@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-clause-relationship
-  concept: directory-records-causal-limit
+  concept: historian-limits-claim-to-records
   evidence_kind: evidence-limitation
   direction: qualify-claim
 passage:
@@ -45,25 +45,31 @@ key: C
 support:
   convention: subordinating-conjunction
   quotes:
-  - The historian reports only the change in listings ______ the records do not identify its cause.
+  - The historian reports only the change in listings
+  - the records do not identify its cause
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. The clause gives the historian’s reason for limiting the claim: the
-    directory comparison cannot establish the cause of the increase.'
+  text: Choice C is correct. Because gives the reason the historian limits the report to the change
+    in listings.
 - type: paragraph
-  text: Choice A is incorrect. This signals a concession, while the clause explains the reason for
-    the limitation.
+  text: Choice A is incorrect. Although would make the records’ inability a concession, not the
+    stated reason for limiting the report.
 - type: paragraph
-  text: Choice B is incorrect. This makes the limitation conditional on other causes being possible.
+  text: Choice B is incorrect. Unless makes the report conditional on the records identifying a
+    cause, contrary to the passage.
 - type: paragraph
-  text: Choice D is incorrect. This sets up a contrast or time relation rather than the stated reason.
+  text: Choice D is incorrect. While could contrast the report and the records’ limit, but it does
+    not state the reason for the limited claim.
 distractors:
 - option: A
-  error: concession
-  note: This signals a concession, while the clause explains the reason for the limitation.
+  error: concession-clause
+  note: Although would make the records’ inability a concession, not the stated reason for limiting
+    the report.
 - option: B
-  error: condition
-  note: This makes the limitation conditional on other causes being possible.
+  error: condition-clause
+  note: Unless makes the report conditional on the records identifying a cause, contrary to the
+    passage.
 - option: D
-  error: contrast
-  note: This sets up a contrast or time relation rather than the stated reason.
+  error: contrast-clause
+  note: While could contrast the report and the records’ limit, but it does not state the reason
+    for the limited claim.

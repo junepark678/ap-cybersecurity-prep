@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: join-independent-clauses
-  concept: leaf-count-area-contrast
+  concept: greenhouse-leaf-count-area-contrast
   evidence_kind: sentence-boundary
   direction: mark-contrast
 passage:
@@ -32,41 +32,42 @@ passage:
   paragraphs:
   - In a greenhouse trial, researchers exposed bean seedlings to blue light each morning and kept
     a second group under steady white lamps. After ten days, the blue-light seedlings had produced
-    more leaves ______ the average leaf area in the two groups remained nearly equal.
+    more leaves______ the average leaf area in the two groups remained nearly equal.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: ; however,
-  B: although
-  C: therefore
-  D: and,
+  B: ', although'
+  C: ; therefore,
+  D: ', and'
 key: B
 support:
   convention: subordinating-conjunction
   quotes:
-  - the blue-light seedlings had produced more leaves ______ the average leaf area in the two groups
-    remained nearly equal.
+  - the blue-light seedlings had produced more leaves
+  - the average leaf area in the two groups remained nearly equal
 rationale:
 - type: paragraph
-  text: Choice B is correct. The subordinate clause contrasts the seedlings’ greater leaf count
-    with their nearly equal average leaf area.
+  text: Choice B is correct. Although introduces the contrast between the greater leaf count and
+    the nearly equal average leaf area.
 - type: paragraph
-  text: Choice A is incorrect. A semicolon is required before this conjunctive adverb; the blank
-    follows no punctuation.
+  text: Choice A is incorrect. The semicolon and conjunctive adverb form a valid boundary, but however
+    does not express the stated contrast as precisely as although.
 - type: paragraph
-  text: Choice C is incorrect. Equal leaf area does not follow as a result of producing more leaves.
+  text: Choice C is incorrect. Therefore presents the similar leaf areas as a consequence of the
+    leaf-count difference.
 - type: paragraph
-  text: Choice D is incorrect. The sentence needs a subordinating conjunction before the second
-    clause; a bare coordinator here would require a comma.
+  text: Choice D is incorrect. And treats the two measurements as an unqualified addition, obscuring
+    their contrast.
 distractors:
 - option: A
-  error: boundary-error
-  note: A semicolon is required before this conjunctive adverb; the blank follows no punctuation.
+  error: semicolon-adverb
+  note: The semicolon and conjunctive adverb form a valid boundary, but however does not express
+    the stated contrast as precisely as although.
 - option: C
-  error: unsupported-result
-  note: Equal leaf area does not follow as a result of producing more leaves.
+  error: result-transition
+  note: Therefore presents the similar leaf areas as a consequence of the leaf-count difference.
 - option: D
   error: coordination
-  note: The sentence needs a subordinating conjunction before the second clause; a bare coordinator
-    here would require a comma.
+  note: And treats the two measurements as an unqualified addition, obscuring their contrast.

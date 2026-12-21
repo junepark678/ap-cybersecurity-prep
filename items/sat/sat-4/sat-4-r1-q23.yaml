@@ -24,53 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-choice
-  concept: museum-signs-trial-evidence-limit
+  concept: museum-sign-use-inference
   evidence_kind: evidence-to-conclusion
   direction: result
 passage:
   kind: text
   paragraphs:
-  - A science museum worried that families might struggle to choose among hands-on exhibits grouped
-    by age range. Staff tested a new set of color-coded signs during a busy weekend. Most visiting
-    families selected a suitable activity within a minute, and few asked staff to interpret the
-    labels. ______, the trial offers evidence about how quickly visitors used the signs, though
-    it does not show whether every family understood them.
+  - A science museum tested color-coded signs that directed visitors to exhibits by age range. During
+    a busy weekend, most families selected a suitable activity within a minute, and few asked staff
+    to interpret the labels. ______, the observations suggest that visitors could use the signs
+    efficiently during the trial.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
   A: For example
-  B: As a result
-  C: In addition
-  D: By contrast
+  B: Instead
+  C: Meanwhile
+  D: Taken together
 key: D
 support:
   quotes:
-  - Most visiting families selected a suitable activity within a minute, and few asked staff to
-    interpret the labels.
-  - the trial offers evidence about how quickly visitors used the signs
+  - most families selected a suitable activity within a minute
+  - few asked staff to interpret the labels
 rationale:
 - type: paragraph
-  text: Choice D is correct. The final sentence sets the walk-in trial’s measured selection pattern
-    against the earlier concern that the labels might confuse families.
+  text: Choice D is correct. Taken together signals an inference drawn from both the quick selections
+    and the few requests for help.
 - type: paragraph
-  text: Choice A is incorrect. The sentence gives the trial’s outcome in contrast to the concern,
-    not an instance of a preceding claim.
+  text: Choice A is incorrect. The sentence draws a conclusion from two observations rather than
+    giving an example.
 - type: paragraph
-  text: Choice B is incorrect. The labels’ effect is reported, but the passage does not establish
-    that the labels alone caused the outcome.
+  text: Choice B is incorrect. The sentence summarizes the observations; it does not replace one
+    outcome with another.
 - type: paragraph
-  text: Choice C is incorrect. The sentence answers the stated concern instead of adding another
-    independent feature.
+  text: Choice C is incorrect. The sentence states an inference from the earlier observations, not
+    a simultaneous event.
 distractors:
 - option: A
-  error: example
-  note: The sentence gives the trial’s outcome in contrast to the concern, not an instance of a
-    preceding claim.
+  error: example-transition
+  note: The sentence draws a conclusion from two observations rather than giving an example.
 - option: B
-  error: causal-overreach
-  note: The labels’ effect is reported, but the passage does not establish that the labels alone
-    caused the outcome.
+  error: replacement-transition
+  note: The sentence summarizes the observations; it does not replace one outcome with another.
 - option: C
-  error: addition
-  note: The sentence answers the stated concern instead of adding another independent feature.
+  error: simultaneous-transition
+  note: The sentence states an inference from the earlier observations, not a simultaneous event.
