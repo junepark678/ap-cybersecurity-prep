@@ -24,49 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: organization-of-text
-  concept: measurement-qualification
+  concept: catalog-method-and-condition
   evidence_kind: conflicting-measurements
   direction: qualification
 passage:
   kind: text
   paragraphs:
-  - A researcher cataloging a coastal observatory's records notices that estimates of the same storm's
-    peak wind speed vary widely among instruments. The oldest log lists only a single estimate;
-    a later memo explains that one sensor had been mounted near a heat vent. The catalog entry retains
-    both readings, marking the affected one with a note about the sensor's location. This arrangement
-    mainly
+  - 'A marine archive sorts reports from several buoy stations by the method used to estimate wave
+    height. Its first section groups readings from pressure sensors; a second gathers readings inferred
+    from camera images. Within the camera section, the catalog flags records made during heavy spray,
+    when the shoreline could be hard to distinguish. The two sections preserve separate estimates
+    of the same storm, while the flags identify conditions that may affect one method. '
 stem:
 - type: paragraph
   text: Which choice best describes the organization of the text?
 options:
-  A: compares an original estimate with a later one and favors the original because it was recorded
-    first
-  B: reports that the observatory replaced a sensor and standardized its reports
-  C: follows the storm over time to show that its wind speed changed
-  D: describes differing estimates, then notes a possible source of error in one measurement
+  A: presents a disagreement between two stations, then resolves it by accepting the station with
+    the longer record
+  B: introduces a new camera system, then traces how it replaces pressure sensors over time
+  C: compares wave heights from successive storms, then identifies a change in storm intensity
+  D: groups pressure-sensor readings and camera estimates, then notes a condition that may affect
+    some camera readings
 key: D
 support:
   quotes:
-  - estimates of the same storm's peak wind speed vary widely among instruments
-  - one sensor had been mounted near a heat vent
+  - sorts reports from several buoy stations by the method used to estimate wave height
+  - groups readings from pressure sensors; a second gathers readings inferred from camera images
+  - flags records made during heavy spray, when the shoreline could be hard to distinguish
 rationale:
 - type: paragraph
-  text: Choice D is correct. The text first presents varied estimates and then reports that one
-    sensor’s placement could have affected its reading.
+  text: Choice D is correct. The passage first separates estimates by measurement method and then
+    describes a condition flagged within the camera group.
 - type: paragraph
-  text: Choice A is incorrect. The passage gives no basis for preferring the older log.
+  text: Choice A is incorrect. The catalog keeps both methods’ estimates and does not select one
+    as correct.
 - type: paragraph
-  text: Choice B is incorrect. No replacement or reporting rule is mentioned.
+  text: Choice B is incorrect. No new system or replacement is described; both methods remain represented.
 - type: paragraph
-  text: Choice C is incorrect. The estimates are measurements by instruments, not observations at
-    successive storm stages.
+  text: Choice C is incorrect. The estimates concern the same storm and differ by measurement method,
+    not successive storms.
 distractors:
 - option: A
-  error: chronology-as-proof
-  note: The passage gives no basis for preferring the older log.
+  error: unsupported-resolution
+  note: The catalog keeps both methods’ estimates and does not select one as correct.
 - option: B
-  error: invented-process
-  note: No replacement or reporting rule is mentioned.
+  error: invented-replacement
+  note: No new system or replacement is described; both methods remain represented.
 - option: C
-  error: confuses-instruments-with-time
-  note: The estimates are measurements by instruments, not observations at successive storm stages.
+  error: confuses-method-with-time
+  note: The estimates concern the same storm and differ by measurement method, not successive storms.

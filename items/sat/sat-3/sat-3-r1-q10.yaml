@@ -48,20 +48,19 @@ options:
 key: C
 support:
   quotes:
-  - read them aloud with actors and revised phrases
-  - where rhythm and literal meaning pulled in different directions
+  - read them aloud with actors and revised phrases that repeatedly stalled the performance
 rationale:
 - type: paragraph
-  text: Choice C is correct. She read drafts aloud, revised phrases that stalled the performance,
-    and noted choices where rhythm and literal meaning conflicted.
+  text: Choice C is correct. She revised phrases that stalled during read-throughs and added notes
+    about choices involving rhythm and literal meaning.
 - type: paragraph
   text: Choice A is incorrect. Her first drafts retained the original line breaks, and the passage
     does not say she discarded them.
 - type: paragraph
-  text: Choice B is incorrect. The translator revised the phrases; the actors are described as listeners
-    during rehearsal.
+  text: Choice B is incorrect. The passage says the translator revised phrases after reading with
+    the actors; it does not say the actors chose wording.
 - type: paragraph
-  text: Choice D is incorrect. The notes explain several specific choices, not an impossibility.
+  text: Choice D is incorrect. The notes explain several choices, not an impossibility.
 distractors:
 - option: A
   error: overstates-revision
@@ -69,7 +68,8 @@ distractors:
     them.
 - option: B
   error: assigns-agency
-  note: The translator revised the phrases; the actors are described as listeners during rehearsal.
+  note: The passage says the translator revised phrases after reading with the actors; it does not
+    say the actors chose wording.
 - option: D
   error: overgeneralizes-notes
-  note: The notes explain several specific choices, not an impossibility.
+  note: The notes explain several choices, not an impossibility.

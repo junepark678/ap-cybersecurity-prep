@@ -24,54 +24,56 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: data-evidence-selection
-  concept: digitization-threshold
-  evidence_kind: threshold-across-trials
+  concept: compare-method-gains
+  evidence_kind: paired-interval-gains
   direction: test-claim
 passage:
   kind: text
   paragraphs:
   - A local history project tested two digitization methods on matched fragile newspaper pages.
-    Volunteers counted the lines readable without zooming in each trial, using the same mix of paper
-    types for both methods. The graph reports average readable lines per page. The project lead
-    claims that the camera stand first crossed 40 readable lines per page between trials 3 and 4.
+    Volunteers counted lines readable without zooming in, using the same paper mix for both methods.
+    The graph reports average readable lines per page at each trial. The project lead argues that
+    the camera stand produced a larger gain than the flatbed scanner from trial 2 to trial 4.
 stem:
 - type: paragraph
   text: Which choice most effectively uses data from the graph to support the project lead’s claim?
 options:
-  A: At trial 4, the flatbed scanner averaged 29 readable lines per page.
-  B: For the camera stand, trial 3 averaged 38 lines and trial 4 averaged 50.
-  C: The camera stand rose from 12 readable lines in trial 1 to 38 in trial 3.
-  D: At trial 4, the camera stand averaged 50 lines and the flatbed scanner averaged 29.
+  A: At trial 4, the camera stand averaged more readable lines per page than the flatbed scanner.
+  B: From trial 2 to trial 4, the camera stand gained more readable lines per page than the flatbed
+    scanner.
+  C: From trial 1 to trial 3, the camera stand gained more readable lines per page than the flatbed
+    scanner.
+  D: From trial 2 to trial 4, the flatbed scanner gained more readable lines per page than the camera
+    stand.
 key: B
 support:
   quotes:
-  - average readable lines per page
-  - The project lead claims that the camera stand first crossed 40 readable lines per page between
-    trials 3 and 4.
+  - The graph reports average readable lines per page at each trial
+  - The project lead argues that the camera stand produced a larger gain than the flatbed scanner
+    from trial 2 to trial 4.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The graph shows 38 in trial 3 and 50 in trial 4, so the camera stand
-    went from below 40 to above 40 between those trials.
+  text: Choice B is correct. The graph’s trial 2 and trial 4 values show a larger increase for the
+    camera stand than for the flatbed scanner over that same interval.
 - type: paragraph
-  text: Choice A is incorrect. That is the flatbed value, not evidence about when the camera stand
-    crossed 40.
+  text: Choice A is incorrect. This compares the methods at one trial and does not compare their
+    gains from trial 2.
 - type: paragraph
-  text: Choice C is incorrect. Both values are below 40, so this pair does not show when the camera
-    stand crossed the threshold.
+  text: Choice C is incorrect. The claim concerns gains between trials 2 and 4, not trials 1 and
+    3.
 - type: paragraph
-  text: Choice D is incorrect. This gives a value above 40 only at trial 4 and does not give the
-    preceding value needed to locate the crossing.
+  text: Choice D is incorrect. The graph shows the camera stand’s increase is larger over the stated
+    interval.
 distractors:
 - option: A
-  error: wrong-series
-  note: That is the flatbed value, not evidence about when the camera stand crossed 40.
+  error: endpoint-only
+  note: This compares the methods at one trial and does not compare their gains from trial 2.
 - option: C
-  error: below-threshold
-  note: Both values are below 40, so this pair does not show when the camera stand crossed the threshold.
+  error: wrong-interval
+  note: The claim concerns gains between trials 2 and 4, not trials 1 and 3.
 - option: D
-  error: incomplete-threshold
-  note: This gives a value above 40 only at trial 4 and does not give the preceding value needed
-    to locate the crossing.
+  error: reverses-comparison
+  note: The graph shows the camera stand’s increase is larger over the stated interval.
 figure:
   spec: figures/sat-3-r1-q12.fig.yaml
   svg: figures/sat-3-r1-q12.svg
