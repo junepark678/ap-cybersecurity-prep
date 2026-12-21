@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q21
+slot:
+  number: 21
+  module: m2-upper
+  domain: M-A
+  skill: M-A-05
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: intersect-two-linear-inequality-bounds
+  concept: compound-inequalities
+  evidence_kind: symbolic-numeric
+  direction: find-greatest-integer
+stem:
+- type: paragraph
+  text: Which value is the greatest integer that satisfies both inequalities 2x + 7 ≤ 19 and 5x − 4 >
+    11?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The first inequality gives 2x ≤ 12, so x ≤ 6. The second gives 5x > 15, so
+    x > 3. Together, 3 < x ≤ 6, and the greatest integer that works is 6. Checking directly, 6 satisfies
+    both while 7 fails the first.
+- type: paragraph
+  text: Choice A is incorrect. Reverses 5x > 15 to x < 3, then treats 0 as the greatest integer satisfying
+    that incorrect upper bound.
+- type: paragraph
+  text: Choice C is incorrect. Finds x > 3 from the second inequality but mistakes the lower boundary
+    for the greatest integer in the overlap.
+- type: paragraph
+  text: Choice D is incorrect. Reverses the first inequality's constant operation and takes (19 + 7) ÷
+    2 = 13 as an upper bound, then selects an unsupported nearby value.
+distractors:
+- option: A
+  error: reverses-second-bound
+  note: Reverses 5x > 15 to x < 3, then treats 0 as the greatest integer satisfying that incorrect upper
+    bound.
+- option: C
+  error: includes-strict-boundary
+  note: Finds x > 3 from the second inequality but mistakes the lower boundary for the greatest integer
+    in the overlap.
+- option: D
+  error: adds-constant-to-bound
+  note: Reverses the first inequality's constant operation and takes (19 + 7) ÷ 2 = 13 as an upper bound,
+    then selects an unsupported nearby value.
+skeleton: Solve each linear inequality, intersect the resulting bounds, and identify the greatest integer
+  in the intersection.
+params:
+  coef1: 2
+  const1: 7
+  bound1: 19
+  coef2: 5
+  const2: 4
+  bound2: 11
+task: Which value is the greatest integer that satisfies both inequalities 2x + 7 ≤ 19 and 5x − 4 > 11?
+bindings:
+- in: stem
+  text: Which value is the greatest integer that satisfies both inequalities <<coef1>>x + <<const1>> ≤
+    <<bound1>> and <<coef2>>x − <<const2>> > <<bound2>>?
+options:
+  A: '2'
+  B: '6'
+  C: '11'
+  D: '19'
+key: B
