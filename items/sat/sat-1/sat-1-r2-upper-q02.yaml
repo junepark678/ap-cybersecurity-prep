@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q02
+slot:
+  number: 2
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the novel it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-word
+  concept: precision-versus-reconstruction
+  evidence_kind: context-clues
+  direction: detail-praised-then-qualified
+passage:
+  kind: text
+  paragraphs:
+  - The narrator of the novel describes her childhood street in such ______ detail, from the number of steps on each porch to the color of every shutter, that early reviewers praised the author's memory. Only in the final chapter does the narrator admit that she has not seen the street in thirty years and has rebuilt it from half-remembered scraps.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: exacting
+  B: fanciful
+  C: sparing
+  D: ornamental
+key: A
+support:
+  quotes:
+  - from the number of steps on each porch to the color of every shutter
+  - early reviewers praised the author's memory
+rationale:
+- type: paragraph
+  text: Choice A is correct. The narrator gives details as specific as the number of steps on each porch and the color of every shutter, and reviewers praised the author's memory for them, so the description is precise and demanding of accuracy. Exacting means precise in this way.
+- type: paragraph
+  text: Choice B draws on the closing admission that the street was rebuilt from half-remembered scraps, but it conflicts with the reviewers' praise of memory. Choice C means scant, the reverse of describing every step and shutter. Choice D suggests decoration, whereas the details named are counted and matched to a real street.
+distractors:
+- option: B
+  error: fits-the-admission-not-the-praise
+  note: Draws on the narrator's closing admission but conflicts with the praise for the author's memory, which treats the details as precise.
+- option: C
+  error: opposite-meaning
+  note: Means economical or scant, the reverse of describing every porch step and every shutter.
+- option: D
+  error: decorative-for-precise
+  note: Suggests detail that decorates, but the details named are counted and matched, not decorative, and the reviewers praised memory.

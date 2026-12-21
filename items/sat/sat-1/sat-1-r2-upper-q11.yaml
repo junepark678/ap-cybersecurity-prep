@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q11
+slot:
+  number: 11
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the hydrologist, the river and every reading in the graph are invented for this form; no field study, data set or published text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-data-to-support-hypothesis
+  concept: wetland-lowers-and-delays-peak
+  evidence_kind: line-graph
+  direction: support-claim
+passage:
+  kind: text
+  paragraphs:
+  - A hydrologist wondered whether a restored wetland slows and softens the surge of water that a heavy storm sends down a small river. She placed one gauge upstream of the wetland and one downstream of it and recorded the river's height every two hours after a storm began. She hypothesized that the downstream gauge would record a lower peak than the upstream gauge and that its peak would come later.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses data from the graph to support the hydrologist's hypothesis?
+figure:
+  spec: figures/sat-1-r2-upper-q11.fig.yaml
+  svg: figures/sat-1-r2-upper-q11.svg
+  alt: 'Line graph: River height after a storm. The horizontal axis shows Hours after the storm began, with the categories 0, 2, 4, 6, 8, 10 and 12; the vertical axis shows River height (feet) from 0 to 14. It shows Upstream gauge and Downstream gauge.'
+  long_description: 'Upstream gauge by hours after the storm began: 0: 2; 2: 7; 4: 12; 6: 9; 8: 6; 10: 4; 12: 3. Downstream gauge by hours after the storm began: 0: 3; 2: 4; 4: 8; 6: 10; 8: 7; 10: 5; 12: 4.'
+options:
+  A: At the 6-hour reading, the downstream gauge stood at 10 feet, higher than the upstream gauge's 9 feet.
+  B: The downstream gauge peaked at 12 feet after 4 hours, while the upstream gauge peaked lower, at 10 feet, after 6 hours.
+  C: The upstream gauge peaked at 12 feet after 4 hours, while the downstream gauge peaked lower, at 10 feet, after 6 hours.
+  D: Each gauge's reading after 12 hours was 1 foot above its reading when the storm began, so both gauges ended higher than they started.
+key: C
+support:
+  quotes:
+  - the downstream gauge would record a lower peak than the upstream gauge and that its peak would come later
+rationale:
+- type: paragraph
+  text: Choice C is correct. The hypothesis is that the downstream peak is lower and later than the upstream peak. The graph shows the upstream gauge peaking at 12 feet after 4 hours and the downstream gauge peaking at 10 feet after 6 hours, so this choice supports both parts.
+- type: paragraph
+  text: Choice A gives true readings at 6 hours, but at that single time the downstream gauge is higher, which does not support a lower peak. Choice B swaps the two gauges, so its values are not the graph's. Choice D compares each gauge only with its own starting and ending readings, which says nothing about the peaks.
+distractors:
+- option: A
+  error: single-time-comparison
+  note: Accurate readings, but a comparison at one time that makes the downstream gauge higher, which does not support a lower and later peak.
+- option: B
+  error: swapped-series
+  note: Swaps the two gauges, so the peaks and times it states are not the graph's.
+- option: D
+  error: start-and-end-only
+  note: Accurate comparison of each gauge with itself at the start and the end, so it says nothing about the size or timing of the peaks.

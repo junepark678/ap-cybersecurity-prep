@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q07
+slot:
+  number: 7
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: Both texts, the planning memo, the muralist and the two people are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Odalys Brandt
+    - Tove Ekwueme
+fingerprint:
+  task_shape: predict-response-across-texts
+  concept: voice-versus-vote
+  evidence_kind: paired-claims
+  direction: shared-goal-different-method
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - Municipal arts officer Odalys Brandt has argued in a planning memo that every mural on a public wall should be chosen by a neighborhood vote. Residents, she writes, will walk past the painting every day for years, and a work that nobody asked for becomes an imposition however accomplished it may be. A vote, she adds, gives residents a stake in the wall that no consultation can match.
+  - label: Text 2
+    paragraphs:
+    - 'The muralist Tove Ekwueme agrees that residents should shape what goes on their walls but doubts that a vote is the way to do it. In her experience, ballots favor the familiar: a view of the old canal, a portrait of a local hero. She suggests instead a rotating panel of residents who meet each artist, ask questions and advise, while the artist keeps the final decision.'
+stem:
+- type: paragraph
+  text: Based on the texts, how would Tove Ekwueme most likely respond to Odalys Brandt's claim that a vote gives residents a stake in a mural?
+options:
+  A: She would reject the idea that residents should have any say in what is painted on their walls.
+  B: She would agree that a vote is the best method and add that artists should follow its results without objection.
+  C: She would accept that residents should have a stake but argue that an advisory panel serves that aim better than a vote does.
+  D: She would deny that residents walk past a mural daily and so argue that their opinions matter little.
+key: C
+support:
+  quotes:
+  - gives residents a stake in the wall
+  - agrees that residents should shape what goes on their walls but doubts that a vote is the way to do it
+rationale:
+- type: paragraph
+  text: Choice C is correct. Text 1 says that a vote gives residents a stake in the wall. Text 2 begins by agreeing that residents should shape what goes on their walls but doubts that a vote is the way to do it, and it proposes an advisory panel instead, so Ekwueme would accept the goal and question the method.
+- type: paragraph
+  text: Choice A denies that residents should have any say, but Text 2 opens by agreeing that they should shape their walls. Choice B praises the vote and binds the artist to it, the reverse of Text 2, which doubts the vote and lets the artist decide. Choice D has Ekwueme dispute a fact that Text 2 never questions.
+distractors:
+- option: A
+  error: contradicts-text-2
+  note: Denies the shared premise, but Text 2 opens by agreeing that residents should shape what goes on their walls.
+- option: B
+  error: reverses-position
+  note: Endorses the vote and makes artists follow it, while Text 2 doubts the vote and has the artist keep the final decision.
+- option: D
+  error: invented-denial
+  note: Has Ekwueme dispute a fact that Text 2 never questions and draw a conclusion that Text 2 does not support.

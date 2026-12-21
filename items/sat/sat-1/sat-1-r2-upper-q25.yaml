@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q25
+slot:
+  number: 25
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The notes, the school and the garden are invented for this form and written from the author's own ideas; no published text, study or measurement was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Pinecrest Academy
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: garden-and-storm-runoff
+  evidence_kind: notes
+  direction: introduce-and-describe-effect
+passage:
+  kind: notes
+  lead: 'A student is writing about a school''s rooftop garden and has taken the following notes:'
+  notes:
+  - The rooftop garden at Pinecrest Academy was planted in 2019 and covers about 400 square meters of flat roof.
+  - Its beds hold sedum and native grasses, which were chosen because they survive dry spells.
+  - During one large storm in 2022, the garden held back about 60 percent of the rain that fell on the roof, according to the school's flow meter.
+  - On a hot day that summer, the roof under the garden was about 8 degrees Celsius cooler than the bare roof of the building next door.
+  - Members of the science club take readings from the flow meter after every large storm.
+stem:
+- type: paragraph
+  text: The student wants to introduce the garden and describe its effect on storm runoff. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: Planted with sedum and native grasses that survive dry spells, the rooftop garden at Pinecrest Academy kept the roof beneath it about 8 degrees Celsius cooler than a bare roof on one hot day.
+  B: Members of the Pinecrest Academy science club take readings from the school's flow meter after every large storm, and the beds they study hold sedum and native grasses.
+  C: Planted in 2019 on about 400 square meters of flat roof, the rooftop garden at Pinecrest Academy has beds of sedum and native grasses chosen because they survive dry spells.
+  D: Planted in 2019 on about 400 square meters of flat roof, the rooftop garden at Pinecrest Academy held back about 60 percent of the rain that fell on the roof during one large storm in 2022.
+key: D
+support:
+  notes:
+  - 1
+  - 3
+rationale:
+- type: paragraph
+  text: Choice D is correct. It combines note 1, which introduces the garden by its date and size, with note 3, which reports that the garden held back about 60 percent of the rain in one large storm, so it both introduces the garden and describes its effect on storm runoff.
+- type: paragraph
+  text: Choice A draws on notes 2 and 4 and describes the plants and a cooler roof, which is a different effect. Choice B draws on notes 5 and 2 and describes the monitoring and the plants, but gives no result for runoff. Choice C draws on notes 1 and 2 and introduces the garden but gives no effect on runoff.
+distractors:
+- option: A
+  error: wrong-effect-temperature
+  note: Draws on the notes about the plants and the roof temperature, so it describes a different effect from the effect on storm runoff.
+- option: B
+  error: monitoring-not-effect
+  note: Describes who takes the readings and what grows in the beds, but gives no result for storm runoff.
+- option: C
+  error: description-without-effect
+  note: Introduces the garden, but gives no effect on storm runoff, so it meets only half of the goal.

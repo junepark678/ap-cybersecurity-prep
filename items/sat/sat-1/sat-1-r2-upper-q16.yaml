@@ -1,0 +1,58 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q16
+slot:
+  number: 16
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the comet it describes are invented for this form and written from the author's own ideas; no published text, observing record or reference was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-boundary-punctuation
+  concept: paired-dashes-around-interruption
+  evidence_kind: interrupting-phrase
+  direction: close-the-interruption
+passage:
+  kind: text
+  paragraphs:
+  - Astronomers who tracked the comet through the winter reported that its brightness changed in an unexpected way. The comet—a ball of ice and dust barely three kilometers ______ sharply in March as it neared the Sun, then faded again within days.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: across, brightened
+  B: across; brightened
+  C: 'across: brightened'
+  D: across—brightened
+key: D
+support:
+  convention: paired-dashes-around-interruption
+rationale:
+- type: paragraph
+  text: Choice D is correct. A dash opens the interrupting phrase after the word comet, and the phrase must be closed by a matching dash before the verb brightened, which belongs to the subject comet.
+- type: paragraph
+  text: Choice A closes the interruption with a comma after it was opened with a dash, so the marks do not match. Choice B uses a semicolon, which requires an independent clause before it. Choice C uses a colon, but nothing here is being introduced or explained.
+distractors:
+- option: A
+  error: mismatched-pair
+  note: A comma cannot close an interruption that a dash opened, so the pair of marks does not match.
+- option: B
+  error: semicolon-after-fragment
+  note: A semicolon must join two independent clauses, but the words before it are an interrupting phrase and not a clause.
+- option: C
+  error: colon-after-fragment
+  note: A colon cannot close an interruption, and nothing here is being introduced or explained.

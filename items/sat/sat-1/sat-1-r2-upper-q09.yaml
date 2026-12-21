@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The experiment and every figure in the passage are invented for this form and written from the author's own ideas; no published study, data set or text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: main-idea
+  concept: sleep-benefits-weak-memories
+  evidence_kind: experiment-summary
+  direction: benefit-concentrated
+passage:
+  kind: text
+  paragraphs:
+  - 'In an experiment on memory, psychologists asked volunteers to learn forty pairs of unrelated words. Half of the volunteers then slept for eight hours; the other half stayed awake for the same period. When everyone was tested the next day, the sleepers recalled more pairs overall. But the researchers had also noted, at the end of the learning session, which pairs each volunteer could already recall with confidence. Among those well-learned pairs, sleepers and wakeful volunteers did equally well. The whole difference lay in the pairs that had been learned only shakily: sleepers recalled roughly three quarters of them, the others only about half. The team concluded that, in this experiment, the benefit of sleep was concentrated in memories that were fragile when the night began.'
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: Sleep strengthened recall of well-learned and shakily learned pairs by the same margin, which explains the sleepers' higher overall score.
+  B: Sleep improved recall chiefly for pairs that volunteers felt confident about at the end of the learning session.
+  C: Staying awake for eight hours made volunteers forget most of the pairs that they had learned shakily.
+  D: In one experiment, sleep improved next-day recall mainly for word pairs that had been learned shakily, not for those already learned well.
+key: D
+support:
+  quotes:
+  - The whole difference lay in the pairs that had been learned only shakily
+  - sleepers and wakeful volunteers did equally well
+rationale:
+- type: paragraph
+  text: Choice D is correct. The sleepers recalled more overall, but the text locates the entire difference in the pairs learned only shakily, since sleepers and wakeful volunteers did equally well on the well-learned pairs. The main idea is that the benefit was concentrated in the fragile memories.
+- type: paragraph
+  text: Choice A says the benefit was the same for both kinds of pair, but well-learned pairs showed no difference. Choice B reverses the groups, since the confident pairs are the well-learned ones. Choice C overstates the loss, because the volunteers who stayed awake recalled about half of the shakily learned pairs.
+distractors:
+- option: A
+  error: equal-benefit
+  note: Says the benefit was the same for both kinds of pair, but the text says well-learned pairs were recalled equally well by both groups.
+- option: B
+  error: reverses-groups
+  note: Reverses which pairs benefited, since the confident, well-learned pairs showed no difference.
+- option: C
+  error: overstated-forgetting
+  note: Overstates the loss, since the volunteers who stayed awake still recalled about half of the shakily learned pairs.

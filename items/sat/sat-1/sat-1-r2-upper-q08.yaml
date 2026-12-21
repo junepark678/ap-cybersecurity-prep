@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and its weaver are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Teodor
+fingerprint:
+  task_shape: detail-reason
+  concept: loom-and-pattern
+  evidence_kind: narrative-detail
+  direction: tradition-over-speed
+passage:
+  kind: text
+  paragraphs:
+  - 'The offer from the cooperative was generous: a newer loom, with a faster shuttle and a frame that would not need adjusting every spring. Teodor thanked the visitors, poured them tea, and said he would think about it, though everyone in the room knew he had already decided. His own loom had belonged to his mother, and the left treadle still held the groove her foot had worn into it. A faster shuttle would weave more cloth, he thought, but it would not weave anything that a stranger could recognize as his mother''s pattern, and that pattern was what the village still came to him to buy.'
+stem:
+- type: paragraph
+  text: According to the text, why does Teodor decline the cooperative's offer?
+options:
+  A: He doubts that the newer loom would really weave cloth faster than his own loom does, whatever the cooperative claims.
+  B: He cannot bear to part with the treadle his mother's foot wore down, and his reason is purely sentimental.
+  C: He believes a newer loom could not weave his mother's pattern, which the village still comes to him to buy.
+  D: He dislikes that the newer loom would need its frame adjusted every spring, as his own loom does.
+key: C
+support:
+  quotes:
+  - that pattern was what the village still came to him to buy
+  - it would not weave anything that a stranger could recognize as his mother's pattern
+rationale:
+- type: paragraph
+  text: Choice C is correct. The text says that a faster shuttle would not weave anything that a stranger could recognize as his mother's pattern, and that this pattern is what the village still comes to him to buy.
+- type: paragraph
+  text: Choice A says he doubts the loom is faster, but the text says he thinks a faster shuttle would weave more cloth. Choice B uses the detail of the worn treadle and calls his reason purely sentimental, but the text ends with the demand for the pattern. Choice D reverses the offer, since the newer frame would not need adjusting every spring.
+distractors:
+- option: A
+  error: contradicts-text
+  note: States a doubt that the text rules out, since Teodor accepts that a faster shuttle would weave more cloth.
+- option: B
+  error: partial-detail-overstated
+  note: Uses a true detail about the treadle but calls the reason purely sentimental, though the text gives the village's demand for the pattern as the reason.
+- option: D
+  error: reverses-detail
+  note: Reverses the offer, since the text says the newer loom would not need adjusting every spring.

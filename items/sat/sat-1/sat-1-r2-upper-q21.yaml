@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the philosopher it names are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Hana Seto
+fingerprint:
+  task_shape: choose-pronoun-form
+  concept: comparison-of-like-things
+  evidence_kind: those-for-plural-noun
+  direction: parallel-referent
+passage:
+  kind: text
+  paragraphs:
+  - The arguments in the philosopher Hana Seto's early essays are far more technical than ______ in her later ones, which she wrote for general readers. Her first readers were mostly other philosophers, and her style changed only after she began to lecture at public libraries.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: that
+  B: them
+  C: which
+  D: those
+key: D
+support:
+  convention: logical-comparison-with-plural-pronoun
+rationale:
+- type: paragraph
+  text: Choice D is correct. The sentence compares the arguments in the early essays with the arguments in the later ones, so the pronoun must stand for the plural arguments, and those does.
+- type: paragraph
+  text: Choice A is singular and cannot stand for the plural arguments. Choice B is an object pronoun, which has no object role here. Choice C is a relative pronoun, which leaves the comparison without a noun phrase.
+distractors:
+- option: A
+  error: singular-for-plural
+  note: Is singular, but the thing being compared is the plural arguments.
+- option: B
+  error: object-pronoun
+  note: Is an object pronoun, and no verb or preposition in the comparison gives it an object role.
+- option: C
+  error: relative-pronoun
+  note: Is a relative pronoun that introduces a clause, so the comparison has no noun phrase to stand against the arguments.

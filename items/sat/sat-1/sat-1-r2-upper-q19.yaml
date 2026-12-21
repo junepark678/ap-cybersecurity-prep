@@ -1,0 +1,58 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q19
+slot:
+  number: 19
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the glassmakers and the kiln trial are invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-verb-form
+  concept: past-unreal-conditional
+  evidence_kind: if-clause-and-would-have
+  direction: hypothetical-past
+passage:
+  kind: text
+  paragraphs:
+  - A team of glassmakers noticed that a batch of crystal vases had clouded after a day in the kiln. In a later analysis, they calculated that if the temperature ______ held below 600 degrees throughout the firing, every vase would have stayed clear.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: was
+  B: had been
+  C: would have been
+  D: has been
+key: B
+support:
+  convention: past-unreal-conditional
+rationale:
+- type: paragraph
+  text: Choice B is correct. The sentence imagines a past condition that did not occur, with the result clause every vase would have stayed clear, so the if-clause needs the past perfect, had been held.
+- type: paragraph
+  text: Choice A uses the simple past, which does not mark the condition as contrary to a past fact. Choice C places would have in the if-clause, but it belongs in the result clause. Choice D uses a present perfect, which does not fit a firing that is over.
+distractors:
+- option: A
+  error: simple-past-in-if-clause
+  note: A condition contrary to a past fact needs the past perfect, and the simple past leaves the condition unmarked as past.
+- option: C
+  error: would-in-if-clause
+  note: Places the would-form in the if-clause, but it belongs in the result clause, which the text already supplies.
+- option: D
+  error: present-perfect-for-past
+  note: Uses a present-perfect form for something that happened in a past firing and is no longer going on.

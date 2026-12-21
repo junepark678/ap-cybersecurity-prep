@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q06
+slot:
+  number: 6
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The teaching case, the city of Torvale, its bishop and every date are invented for this form; no published text or historical account was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Torvale
+fingerprint:
+  task_shape: overall-structure
+  concept: walls-as-claim-then-defense
+  evidence_kind: explanation-evidence-revision
+  direction: revised-account
+passage:
+  kind: text
+  paragraphs:
+  - In a teaching case about the invented city of Torvale, historians have long explained its stone walls as a defense against the raiders of the 1420s. But the city's building accounts show that work on the walls began in 1409, more than a decade before the first recorded raid. What the accounts do record in 1409 is a dispute between the city and its bishop over which of them could collect tolls at the gates. On this reading, the walls were first a claim about who controlled the gates, and the raiders later gave them the defensive purpose that earlier historians took for the original one.
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It gives a common explanation, notes evidence that does not fit it, and offers a revised account that fits that evidence.
+  B: It gives a common explanation, shows that it is wrong in every detail, and leaves open what actually motivated the walls.
+  C: It gives a common explanation, defends it against a challenge, and concludes that the dispute over tolls mattered little.
+  D: It describes two competing explanations and recommends a way for historians to choose between them.
+key: A
+support:
+  quotes:
+  - began in 1409, more than a decade before the first recorded raid
+  - the raiders later gave them the defensive purpose
+rationale:
+- type: paragraph
+  text: Choice A is correct. The text starts with the common explanation that the walls answered the raiders, notes that work began more than a decade before the first raid, and then offers a reading in which the walls first asserted control of the gates and only later served for defense.
+- type: paragraph
+  text: Choice B says the old explanation is wrong in every detail and that no alternative follows, but the text keeps a later defensive role for the walls and does propose an alternative. Choice C has the text defend the common view, which it does not. Choice D describes advice on how to choose between explanations, but the text gives none.
+distractors:
+- option: B
+  error: overstated-rejection
+  note: Says the old explanation fails entirely and that no alternative is offered, but the text keeps a later defensive role for the walls and proposes a new account.
+- option: C
+  error: reverses-conclusion
+  note: Has the text defend the common view, when the text instead sets aside the raiders as the first reason and gives weight to the toll dispute.
+- option: D
+  error: no-recommendation
+  note: Treats the text as a weighing of rival explanations followed by advice on method, but the text recommends nothing and sets out one revised account.

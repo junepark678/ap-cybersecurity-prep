@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q01
+slot:
+  number: 1
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the farming district and its creamery are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Fenwick Dale
+fingerprint:
+  task_shape: complete-with-word
+  concept: reluctance-toward-shared-facility
+  evidence_kind: context-clues
+  direction: hesitation-then-joining
+passage:
+  kind: text
+  paragraphs:
+  - In the early years of the creamery in the invented farming district of Fenwick Dale, many local farmers were ______ to send their milk there. Each family had always made its own butter, and few saw any reason to trust a shared building with the morning's milking. Only after the first season's profits were posted on the creamery door did the holdouts begin to sign up.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: eager
+  B: reluctant
+  C: obliged
+  D: unable
+key: B
+support:
+  quotes:
+  - few saw any reason to trust a shared building
+  - the holdouts begin to sign up
+rationale:
+- type: paragraph
+  text: Choice B is correct. Each family had always made its own butter and few saw any reason to trust a shared building, and only the posted profits brought the holdouts in, so the farmers were unwilling at first. Reluctant means unwilling and hesitant.
+- type: paragraph
+  text: Choice A means the opposite of what the text describes, since the farmers who stayed out are called holdouts. Choice C implies that the farmers were forced to send their milk, which nothing in the text says. Choice D implies that they lacked the means to send it, but the text gives a reason of habit and trust.
+distractors:
+- option: A
+  error: opposite-meaning
+  note: Means the reverse of the farmers' attitude, since the text calls the farmers who stayed out holdouts.
+- option: C
+  error: unsupported-compulsion
+  note: Suggests that the farmers were forced to send their milk, but nothing in the text says that anyone required them to.
+- option: D
+  error: ability-for-attitude
+  note: Says the farmers could not send their milk, while the text gives a reason of trust and habit, not a lack of means.

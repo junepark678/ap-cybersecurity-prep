@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q14
+slot:
+  number: 14
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The teaching case, the republic of Sarnia, its guild and every date and price in the passage are invented for this form; no historical account, data set or published text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Sarnia
+    objects:
+    - Salters' Guild
+fingerprint:
+  task_shape: infer-from-details
+  concept: tax-removed-guild-remained
+  evidence_kind: causal-conditions
+  direction: insufficient-alone
+passage:
+  kind: text
+  paragraphs:
+  - In a teaching case about the invented republic of Sarnia, the government abolishes its tax on imported salt in 1840, and merchants in the capital predict that the price of salt will fall at once. The official price lists show instead that the price in the capital held steady for six years and dropped sharply only in 1846. The case adds two further facts. Under Sarnian law, only members of the Salters' Guild could import salt, and the guild fixed the price at which its members sold it. The guild was dissolved by statute in 1845. These facts suggest that the abolition of the tax ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: did not by itself lower the price of salt in the capital while the guild still controlled who could import it.
+  B: had no effect on the price of salt in the capital at any time, since the price dropped only after the guild was dissolved.
+  C: caused the price drop of 1846, which came when the merchants had finally adjusted to the lower cost of importing salt.
+  D: made it easier for the guild to keep the price high until the statute of 1845 ended its power.
+key: A
+support:
+  quotes:
+  - the price in the capital held steady for six years
+  - the guild fixed the price at which its members sold it
+rationale:
+- type: paragraph
+  text: Choice A is correct. The tax was abolished in 1840 but the price held steady for six years, during which only guild members could import salt and the guild fixed the price. So removing the tax was not enough to lower the price while the guild remained in control.
+- type: paragraph
+  text: Choice B goes beyond the text by saying the abolished tax could never have mattered, when the text shows only that the price did not move while the guild lasted. Choice C credits the tax for the 1846 drop and invents a delay for merchants, which the text does not mention. Choice D claims the lower tax helped the guild, which nothing in the text says.
+distractors:
+- option: B
+  error: overreaches-never
+  note: 'Goes beyond the evidence: the text shows that the price did not move while the guild lasted, not that the abolished tax could never have mattered.'
+- option: C
+  error: unsupported-cause
+  note: Credits the tax for the drop and invents a delay of adjustment, while the text points to the end of the guild as the change that came just before the drop.
+- option: D
+  error: unsupported-effect
+  note: Claims that the lower tax helped the guild, which nothing in the text says; the text says only that the guild fixed the price.

@@ -1,0 +1,58 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q15
+slot:
+  number: 15
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the weaving studios it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-boundary-punctuation
+  concept: semicolon-between-independent-clauses
+  evidence_kind: parallel-clauses
+  direction: join-related-clauses
+passage:
+  kind: text
+  paragraphs:
+  - The weaving collective's two studios divide the year between them. In spring, the dyers fill the north studio with vats of ______ autumn, the weavers take it over to make the winter's cloth. By midwinter the finished bolts are stacked in the south studio, ready for the market in February.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: indigo, in
+  B: indigo in
+  C: indigo; in
+  D: 'indigo: in'
+key: C
+support:
+  convention: semicolon-between-independent-clauses
+rationale:
+- type: paragraph
+  text: Choice C is correct. The words before and after the blank are both independent clauses, one about spring and one about autumn, and they are closely parallel, so a semicolon is the correct mark to join them.
+- type: paragraph
+  text: Choice A joins the clauses with only a comma, which makes a comma splice. Choice B uses no mark, so the clauses run together. Choice D uses a colon, but the second clause does not explain the first.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join two independent clauses, so the two seasons run together as a comma splice.
+- option: B
+  error: run-on
+  note: With no mark at all, the two independent clauses run together.
+- option: D
+  error: colon-without-explanation
+  note: A colon must be followed by something that explains or lists what came before, but the second clause is a parallel statement and not an explanation.

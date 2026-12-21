@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q23
+slot:
+  number: 23
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The teaching case, the town of Tarrow, its mayor and its water law are invented for this form; no historical account or published text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Tarrow
+fingerprint:
+  task_shape: choose-transition
+  concept: credit-conceded-then-undercut
+  evidence_kind: concession-then-counterevidence
+  direction: claim-weakened
+passage:
+  kind: text
+  paragraphs:
+  - In a teaching case about the invented town of Tarrow, many accounts credit the mayor's speech of 1891 for the town's clean-water law. The speech was widely admired, and the council did pass the law three months later. ______ the council's own minutes show that a committee had drafted the law two years earlier, after an outbreak of cholera, and that the speech merely announced a decision already made.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Still,
+  B: Moreover,
+  C: Consequently,
+  D: Likewise,
+key: A
+support:
+  quotes:
+  - many accounts credit the mayor's speech of 1891 for the town's clean-water law
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. The first two sentences give reasons to credit the speech: it was admired and the law followed it. The last sentence says that the law had been drafted two years earlier, which undercuts that credit, and Still marks a point that holds despite the concession just made.'
+- type: paragraph
+  text: Choice B would add a point in the same direction, but the minutes weaken the claim for the speech. Choice C would make the minutes a result of the speech and the law, though the minutes predate both. Choice D would suggest the minutes agree with the earlier sentences, but they point away from the speech as the cause.
+distractors:
+- option: B
+  error: addition-for-counter
+  note: Adds a further point in the same direction, but the minutes undercut the credit given to the speech.
+- option: C
+  error: result-for-counter
+  note: Signals that the minutes are a result of the speech and the law, when they predate both.
+- option: D
+  error: likeness-for-counter
+  note: Signals that the minutes match what came before, but the minutes point away from the speech as the cause.
