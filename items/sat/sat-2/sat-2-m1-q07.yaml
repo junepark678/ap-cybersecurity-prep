@@ -36,23 +36,23 @@ rationale:
   text: 'Choice C is correct. Adding the equations gives 2x = 38, so x = 19. Substitution gives y = 11,
     and both equations hold: 19 + 11 = 30 and 19 − 11 = 8.'
 - type: paragraph
-  text: Choice A is incorrect. Reports the difference between x and y from the second equation as x.
+  text: Choice A is incorrect. Reports the difference between x and y from the second equation, 8, as x.
 - type: paragraph
-  text: Choice B is incorrect. Starts from the average of the constants, 19, but subtracts 5 as an incorrect
-    adjustment.
+  text: Choice B is incorrect. Halves the sum, 30, to get 15, assuming x and y are equal shares of the
+    sum; the equations show that x and y are not equal.
 - type: paragraph
-  text: Choice D is incorrect. Adds the constants and reports 30 + 1 rather than combining both left sides
-    consistently.
+  text: Choice D is incorrect. Subtracting the second equation from the first gives 2y = 22; this reports
+    22 instead of solving for the requested x.
 distractors:
 - option: A
   error: reports-difference
   note: Reports the difference between x and y from the second equation as x.
 - option: B
-  error: adds-one-third-of-difference
-  note: Starts from the average of the constants, 19, but subtracts 5 as an incorrect adjustment.
+  error: assumes-equal-shares
+  note: Halves the sum, 30, to get 15, assuming x and y are equal shares.
 - option: D
-  error: adds-equations-incorrectly
-  note: Adds the constants and reports 30 + 1 rather than combining both left sides consistently.
+  error: reports-twice-y
+  note: Subtracts the second equation from the first to get 2y = 22 and reports 22.
 skeleton: Combine two linear equations to eliminate one variable, then check the resulting coordinate
   in both equations.
 params:
@@ -64,7 +64,7 @@ bindings:
   text: 'Which value of x satisfies both equations: x + y = <<sum>> and x − y = <<diff>>?'
 options:
   A: '8'
-  B: '14'
+  B: '15'
   C: '19'
-  D: '31'
+  D: '22'
 key: C

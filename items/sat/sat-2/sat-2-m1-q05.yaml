@@ -45,7 +45,7 @@ distractors:
   note: Adds 4x to the total instead of subtracting it, then divides (18 + 12) by 3.
 - value: '1.5'
   error: uses-coefficient-as-value
-  note: Subtracts 4 from 3 and divides by 2, treating the coefficient and coordinate as interchangeable.
+  note: After finding 3y = 6, divides the remainder 6 by the x-coefficient 4 instead of the y-coefficient 3, giving 1.5.
 skeleton: Substitute a given coordinate into a linear equation in two variables and isolate the remaining
   variable.
 params:

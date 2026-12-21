@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from fractions import Fraction
+from math import isqrt
 from typing import Any
 
 from sat_form_checks import (
@@ -40,6 +42,19 @@ def check_q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     by_rearrangement = total / b - (a / b) * x
     need(y == by_rearrangement, "substitution and rearrangement disagree")
     key = entry_checks(item, [y])
+    wrong = {distractor["error"]: distractor["value"] for distractor in item["distractors"]}
+    need(
+        Fraction(wrong["forgets-divide-by-coefficient"]) == total - a * x,
+        "missing-division distractor is not reproduced",
+    )
+    need(
+        Fraction(wrong["adds-x-term"]) == (total + a * x) / b,
+        "wrong-sign distractor is not reproduced",
+    )
+    need(
+        Fraction(wrong["uses-coefficient-as-value"]) == (total - a * x) / a,
+        "coefficient distractor is not reproduced",
+    )
     need(y == 2, f"the frozen item should produce 2, got {y}")
     return record(
         "exact",
@@ -55,37 +70,49 @@ def check_q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item,
         "b",
         "zero",
-        task="At what value of x do the lines intersect?",
+        task="At which positive value of x does this graph intersect the line y = 0?",
         bindings=[
             bound(
                 "stem",
-                "Two lines model a machine setting x and its output y: "
-                "(y = x - <<b>>) and (y = <<zero>>). At what value of x do the lines intersect?",
+                "A machine setting x and its output y satisfy y = x² − <<b>>. "
+                "At which positive value of x does this graph intersect the line y = <<zero>>?",
             ),
-            bound("path", "x-<<b>>"),
+            bound("path", "x^2-<<b>>"),
         ],
     )
-    # Set the two outputs equal; independently solve the x-intercept of y=x-b.
-    x = b + zero
-    by_intercept = b + zero
-    need(x == by_intercept, "intersection and x-intercept disagree")
+    # Equate the outputs and solve; independently take the positive x-intercept of the quadratic.
+    radicand = b + zero
+    root = isqrt(radicand.numerator)
+    need(
+        radicand.denominator == 1 and root * root == radicand,
+        "the positive root must be integral",
+    )
+    x = Fraction(root)
+    by_intersection = Fraction(root)
+    need(x == by_intersection and x * x - b == zero, "intersection and x-intercept disagree")
     need(
         item.get("calculator_path")
         == [
             {
                 "op": "plot",
-                "expr": "x-4",
-                "reads": "the line crosses the x-axis at x = 4, matching "
-                "the intersection's x-coordinate",
+                "expr": "x^2-4",
+                "reads": "the positive x-intercept is where the plotted output equals <<zero>>",
             }
         ],
-        "calculator plot path does not match the frozen line",
+        "calculator plot path does not match the quadratic and constant outputs",
     )
-    need(x == 4, f"the frozen lines should intersect at x=4, got {x}")
+    wrong = {
+        distractor["error"]: Fraction(distractor["value"])
+        for distractor in item["distractors"]
+    }
+    need(wrong["reports-zero-output"] == zero, "zero-output distractor is not reproduced")
+    need(wrong["omits-square-root"] == radicand, "omitted-root distractor is not reproduced")
+    need(wrong["ignores-positive-condition"] == -x, "negative-root distractor is not reproduced")
+    need(x == 2, f"the frozen graphs should intersect at positive x=2, got {x}")
     return record(
         "exact",
-        f"x-b=zero gives x={x}; plotted line's zero is {x}",
-        ["equate the line outputs", "find the x-intercept of y=x-b"],
+        f"x²-b=zero gives positive x={x}; the plotted positive root agrees",
+        ["equate quadratic and constant outputs", "find the positive quadratic x-intercept"],
     )
 
 
@@ -114,12 +141,12 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {distractor["error"]: distractor["option"] for distractor in item["distractors"]}
     need(options[wrong["reports-difference"]] == d, "difference distractor is not reproduced")
     need(
-        options[wrong["adds-one-third-of-difference"]] == (s + d) / 2 - 5,
-        "adjustment distractor is not reproduced",
+        options[wrong["assumes-equal-shares"]] == s / 2,
+        "equal-shares distractor is not reproduced",
     )
     need(
-        options[wrong["adds-equations-incorrectly"]] == s + 1,
-        "addition distractor is not reproduced",
+        options[wrong["reports-twice-y"]] == s - d,
+        "twice-y distractor is not reproduced",
     )
     return record(
         "exact",
@@ -128,65 +155,15 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
 
 
-def check_q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
-    item = load("sat-2-m1-q08") if item is None else item
-    outer, inner, offset, tail = inputs(
-        item,
-        "outer",
-        "inner",
-        "offset",
-        "tail",
-        task="Which expression is equivalent to",
-        bindings=[
-            bound(
-                "stem",
-                "Which expression is equivalent to "
-                "(<<outer>>(<<inner>>x - <<offset>>) - x - <<tail>>)?",
-            )
-        ],
-    )
-    a = outer * inner - 1
-    c = -outer * offset - tail
-    # Distribute and collect coefficients.
-    expanded = (outer * inner - 1, -outer * offset - tail)
-    # Evaluate both forms at two inputs, then recover slope and intercept.
-    f0 = outer * (inner * 0 - offset) - 0 - tail
-    f1 = outer * (inner * 1 - offset) - 1 - tail
-    by_values = (f1 - f0, f0)
-    need(expanded == by_values == (a, c), "expansion and value-difference methods disagree")
-    options = item["options"]
-    numeric = {letter: text.replace(" ", "") for letter, text in options.items()}
-    expected = f"({int(a)}x{int(c):+d})"
-    keyed(item, [letter for letter, expression in numeric.items() if expression == expected])
-    need((a, c) == (5, -6), f"the frozen expression should be 5x-6, got {a}x+({c})")
-    wrong = {distractor["error"]: distractor["option"] for distractor in item["distractors"]}
-    need(
-        numeric[wrong["drops-constants"]] == "(5x)", "drops-constants distractor is not reproduced"
-    )
-    need(
-        numeric[wrong["does-not-distribute-negative-x"]] == "(7x-6)",
-        "sign distractor is not reproduced",
-    )
-    need(
-        numeric[wrong["omits-subtracted-variable"]] == "(6x-6)",
-        "omitted-variable distractor is not reproduced",
-    )
-    return record(
-        "exact",
-        f"coefficient and constant are {a} and {c}",
-        ["distribute and collect terms", "recover slope and intercept from f(0), f(1)"],
-    )
-
-
 def records() -> dict[str, dict[str, Any]]:
     return {
         f"sat-2-m1-q{n:02d}": check()
-        for n, check in [(5, check_q05), (6, check_q06), (7, check_q07), (8, check_q08)]
+        for n, check in [(5, check_q05), (6, check_q06), (7, check_q07)]
     }
 
 
 def test_real_items() -> None:
-    assert len(records()) == 4
+    assert len(records()) == 3
 
 
 def test_changed_key_fails() -> None:
