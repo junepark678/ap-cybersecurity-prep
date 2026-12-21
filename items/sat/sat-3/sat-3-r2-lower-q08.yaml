@@ -20,20 +20,20 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: unstated-motive
-  concept: story-event
+  concept: timing-inference-from-outcome
   evidence_kind: temporal-clue
   direction: signal-safety
 passage:
   kind: text
   paragraphs:
-  - In a village tale, a bell keeper refuses to ring the tower bell during a week of dense rain, although
-    the market master repeatedly asks for it. On the final morning, the keeper rings once, and people
-    emerge carrying dry bundles. The story never explains the delay. A reader may infer that the keeper
-    waited until the bell could signal that the goods had been protected from the storm.
+  - In the hill town of Merrow, a bell keeper was asked each morning to ring the market bell during
+    a week of heavy rain. The keeper watched the covered stalls from the tower and left the bell
+    silent. On the final morning, the keeper rang once. Below, vendors came out carrying bundles
+    wrapped in dry cloth; rain still stippled the square.
 stem:
 - type: paragraph
   text: Which choice best states an inference supported by the text?
@@ -45,25 +45,30 @@ options:
 key: A
 support:
   quotes:
-  - people emerge carrying dry bundles
+  - vendors came out carrying bundles wrapped in dry cloth
 rationale:
 - type: paragraph
-  text: Choice A is correct. The villagers emerge with dry bundles just after the keeper rings, supporting
-    the inference that the bell marked a safe moment.
+  text: Choice A is correct. The dry bundles when the bell rings support the inference that the
+    keeper waited until the market goods were protected.
 - type: paragraph
-  text: Choice B is incorrect. The passage gives no sign that the keeper opposed the market.
+  text: Choice B is incorrect. Nothing suggests the keeper aimed to stop trade; vendors emerge with
+    goods after the bell sounds.
 - type: paragraph
-  text: Choice C is incorrect. The master asks repeatedly, but no daily order is mentioned.
+  text: Choice C is incorrect. The market master repeatedly requested a ring, but no order requiring
+    one every morning is reported.
 - type: paragraph
-  text: Choice D is incorrect. They emerge on the final morning, and the passage says nothing about an
-    earlier departure.
+  text: Choice D is incorrect. The vendors appear in the square on the final morning, and there
+    is no indication they left town before the rain.
 distractors:
 - option: B
-  error: target-error-1
-  note: The passage gives no sign that the keeper opposed the market.
+  error: unsupported-motive
+  note: Nothing suggests the keeper aimed to stop trade; vendors emerge with goods after the bell
+    sounds.
 - option: C
-  error: target-error-2
-  note: The master asks repeatedly, but no daily order is mentioned.
+  error: overstates-request
+  note: The market master repeatedly requested a ring, but no order requiring one every morning
+    is reported.
 - option: D
-  error: target-error-3
-  note: They emerge on the final morning, and the passage says nothing about an earlier departure.
+  error: contradicted-event
+  note: The vendors appear in the square on the final morning, and there is no indication they left
+    town before the rain.

@@ -20,21 +20,21 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: organizational-structure
-  concept: method-revision
+  concept: distributed-measurement-improvement
   evidence_kind: cause-and-effect
   direction: explain-improvement
 passage:
   kind: text
   paragraphs:
-  - 'A coastal observatory once issued its daily fog estimates from a single sensor mounted near the inlet.
-    After staff installed three additional sensors along the shore, their forecasts matched local visibility
-    reports more often. The team did not simply add readings to a chart: it began comparing locations,
-    since fog could cling to one bay while leaving another clear. The account thus moves from a limitation
-    in the old method to a change in measurement, then to the reason the change improved forecasts.'
+  - For years, a coastal observatory estimated fog from one sensor near the inlet. Its daily forecast
+    often missed conditions along the farther shore. Staff then added three sensors at separate
+    points on the coast. The forecasts subsequently agreed more often with reports from local visibility
+    stations. On some mornings one bay was fogbound while another stayed clear, a contrast the original
+    sensor could not register.
 stem:
 - type: paragraph
   text: How is the text primarily organized?
@@ -46,26 +46,29 @@ options:
 key: D
 support:
   quotes:
-  - their forecasts matched local visibility reports more often
+  - Its daily forecast often missed conditions along the farther shore
 rationale:
 - type: paragraph
-  text: Choice D is correct. The account offers one explanation of forecast improvement, not competing
-    explanations.
+  text: Choice D is correct. The text starts with one sensor’s limitation, describes adding three
+    along the coast, and reports better agreement with local reports.
 - type: paragraph
-  text: Choice A is incorrect. The text explains why multiple locations matter but ranks no sensor or
-    site.
+  text: Choice A is incorrect. The account does not present rival explanations or reject a location-based
+    one; it traces a shortcoming, a measurement change, and a better match with reports.
 - type: paragraph
-  text: Choice B is incorrect. The reports provide a comparison that supports the revised forecasts.
+  text: Choice B is incorrect. No list ranks individual sensors by detection frequency; the text
+    contrasts the old setup with broader coverage.
 - type: paragraph
-  text: Choice C is incorrect. First comes the single sensor’s limit, then added comparisons, then better
-    forecast agreement.
+  text: Choice C is incorrect. Visibility reports are used to compare the forecasts, not questioned
+    as predictors of weather.
 distractors:
 - option: A
-  error: target-error-1
-  note: The text explains why multiple locations matter but ranks no sensor or site.
+  error: invented-debate
+  note: The account does not present rival explanations or reject a location-based one; it traces
+    a shortcoming, a measurement change, and a better match with reports.
 - option: B
-  error: target-error-2
-  note: The reports provide a comparison that supports the revised forecasts.
+  error: misstates-comparison
+  note: No list ranks individual sensors by detection frequency; the text contrasts the old setup
+    with broader coverage.
 - option: C
-  error: target-error-3
-  note: First comes the single sensor’s limit, then added comparisons, then better forecast agreement.
+  error: misstates-purpose
+  note: Visibility reports are used to compare the forecasts, not questioned as predictors of weather.

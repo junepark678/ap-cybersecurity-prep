@@ -37,11 +37,11 @@
 <text x="314" y="272">10</text>
 <text x="370" y="272">12</text>
 </g>
-<polyline class="series" data-series="long" fill="none" stroke="#111111" stroke-width="2.2" points="90,206 146,179.6 202,158 258,129.2 314,107.6 370,86"/>
+<polyline class="series" data-series="long" fill="none" stroke="#111111" stroke-width="2.2" points="90,206 146,172.4 202,158 258,129.2 314,107.6 370,86"/>
 <circle class="mark" data-series="long" data-category="2" data-value="2" cx="90" cy="206" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="90" y="197" text-anchor="middle" fill="#111111">2</text>
-<circle class="mark" data-series="long" data-category="4" data-value="3.1" cx="146" cy="179.6" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="170.6" text-anchor="middle" fill="#111111">3.1</text>
+<circle class="mark" data-series="long" data-category="4" data-value="3.4" cx="146" cy="172.4" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="163.4" text-anchor="middle" fill="#111111">3.4</text>
 <circle class="mark" data-series="long" data-category="6" data-value="4" cx="202" cy="158" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="202" y="149" text-anchor="middle" fill="#111111">4</text>
 <circle class="mark" data-series="long" data-category="8" data-value="5.2" cx="258" cy="129.2" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
@@ -50,10 +50,10 @@
 <text class="value-label" x="314" y="98.6" text-anchor="middle" fill="#111111">6.1</text>
 <circle class="mark" data-series="long" data-category="12" data-value="7" cx="370" cy="86" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="370" y="77" text-anchor="middle" fill="#111111">7</text>
-<polyline class="series" data-series="short" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,206 146,186.8 202,170 258,155.6 314,138.8 370,124.4"/>
+<polyline class="series" data-series="short" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,206 146,191.6 202,170 258,155.6 314,138.8 370,124.4"/>
 <circle class="mark" data-series="short" data-category="2" data-value="2" cx="90" cy="206" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
-<circle class="mark" data-series="short" data-category="4" data-value="2.8" cx="146" cy="186.8" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="177.8" text-anchor="middle" fill="#111111">2.8</text>
+<circle class="mark" data-series="short" data-category="4" data-value="2.6" cx="146" cy="191.6" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="182.6" text-anchor="middle" fill="#111111">2.6</text>
 <circle class="mark" data-series="short" data-category="6" data-value="3.5" cx="202" cy="170" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="202" y="161" text-anchor="middle" fill="#111111">3.5</text>
 <circle class="mark" data-series="short" data-category="8" data-value="4.1" cx="258" cy="155.6" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>

@@ -20,20 +20,20 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: inference-from-test
-  concept: controlled-variable
+  concept: controlled-temperature-breakdown
   evidence_kind: scope-limit
   direction: tentative-cause
 passage:
   kind: text
   paragraphs:
-  - A lab tested a biodegradable film in jars containing damp soil. The film softened faster in jars kept
-    warm than in jars kept cool, but all jars contained the same kind of soil and received the same amount
-    of moisture. A technician proposes that temperature may affect how quickly the film breaks down, while
-    noting that field soil varies in both warmth and composition.
+  - A lab tested a biodegradable film in jars containing damp soil. The film softened faster in
+    jars kept warm than in jars kept cool, but all jars contained the same kind of soil and received
+    the same amount of moisture. A technician proposes that temperature may affect how quickly the
+    film breaks down, while noting that field soil varies in both warmth and composition.
 stem:
 - type: paragraph
   text: Which choice best states what can be inferred from the test?
@@ -48,23 +48,27 @@ support:
   - all jars contained the same kind of soil and received the same amount of moisture
 rationale:
 - type: paragraph
-  text: Choice D is correct. The warm jars softened faster under controlled conditions, but variable field
-    conditions remain untested.
+  text: Choice D is correct. The warm jars softened faster while soil and moisture were held constant;
+    the test therefore supports a temperature effect in jars but leaves field performance open.
 - type: paragraph
-  text: Choice A is incorrect. The experiment used one kind of soil, so it did not test how soil type
-    affects breakdown.
+  text: Choice A is incorrect. The jars contained one soil type, so the test cannot show whether
+    changing soil type affects the film.
 - type: paragraph
-  text: Choice B is incorrect. The technician notes that field soil varies in warmth and composition.
+  text: Choice B is incorrect. The technician notes field variation, but the jars were not tested
+    outdoors; the statement is a possibility, not a test result.
 - type: paragraph
-  text: Choice C is incorrect. Both groups received the same amount of moisture; the jars differed in
-    temperature.
+  text: Choice C is incorrect. The jars received equal moisture, so that variable cannot explain
+    the faster softening in the warm jars.
 distractors:
 - option: A
-  error: target-error-1
-  note: The experiment used one kind of soil, so it did not test how soil type affects breakdown.
+  error: untested-variable
+  note: The jars contained one soil type, so the test cannot show whether changing soil type affects
+    the film.
 - option: B
-  error: target-error-2
-  note: The technician notes that field soil varies in warmth and composition.
+  error: possibility-as-finding
+  note: The technician notes field variation, but the jars were not tested outdoors; the statement
+    is a possibility, not a test result.
 - option: C
-  error: target-error-3
-  note: Both groups received the same amount of moisture; the jars differed in temperature.
+  error: controlled-variable
+  note: The jars received equal moisture, so that variable cannot explain the faster softening in
+    the warm jars.

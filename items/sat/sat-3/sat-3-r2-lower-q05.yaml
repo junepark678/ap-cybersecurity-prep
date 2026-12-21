@@ -20,21 +20,20 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: scene-function
-  concept: repeated-setting
+  concept: repeated-setting-perspective
   evidence_kind: shift-in-attention
   direction: reinterpret
 passage:
   kind: text
   paragraphs:
-  - At first, the narrator of a short story describes the train station only through its loudspeaker announcements
-    and the polished shoes of hurried commuters. When the narrator waits there again years later with
-    a child, the same announcements sound distant, and the child is fascinated by rainwater gathering
-    between the platform stones. The second scene returns to the setting, but redirects the reader's attention
-    toward how the narrator's experience of it has changed.
+  - In the first scene, a station is rendered through clipped announcements and the polished shoes
+    of commuters hurrying past. Years later, the narrator returns with a child. This time, the loudspeaker
+    seems far away, while the child crouches to watch rainwater collect between the platform stones.
+    The station’s fixtures remain much the same, but the details given to the reader have shifted.
 stem:
 - type: paragraph
   text: Which choice best describes the function of the second scene in the text as a whole?
@@ -46,25 +45,26 @@ options:
 key: B
 support:
   quotes:
-  - the same announcements sound distant
+  - The station’s fixtures remain much the same
 rationale:
 - type: paragraph
-  text: Choice B is correct. The later scene uses the same station but different sounds and details to
-    show how the narrator now experiences it.
+  text: Choice B is correct. The same station appears in both scenes, while the details foregrounded
+    in the later visit have changed.
 - type: paragraph
-  text: Choice A is incorrect. Neither scene gives information about the station's construction.
+  text: Choice A is incorrect. Neither scene describes the building process or design.
 - type: paragraph
-  text: Choice C is incorrect. The child is curious about the rainwater; no disagreement is described.
+  text: Choice C is incorrect. The child watches the puddles; no disagreement or tension between
+    the two is described.
 - type: paragraph
-  text: Choice D is incorrect. The changed details concern the narrator's attention, not the number of
-    commuters.
+  text: Choice D is incorrect. The text contrasts details noticed in two visits, but gives no evidence
+    about commuter numbers.
 distractors:
 - option: A
-  error: target-error-1
-  note: Neither scene gives information about the station's construction.
+  error: unsupported-topic
+  note: Neither scene describes the building process or design.
 - option: C
-  error: target-error-2
-  note: The child is curious about the rainwater; no disagreement is described.
+  error: invented-conflict
+  note: The child watches the puddles; no disagreement or tension between the two is described.
 - option: D
-  error: target-error-3
-  note: The changed details concern the narrator's attention, not the number of commuters.
+  error: unsupported-trend
+  note: The text contrasts details noticed in two visits, but gives no evidence about commuter numbers.

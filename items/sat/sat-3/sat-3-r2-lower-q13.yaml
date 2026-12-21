@@ -20,20 +20,20 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: unstated-technique
-  concept: literary-choice
+  concept: ordinary-detail-implied-unease
   evidence_kind: juxtaposed-detail
   direction: imply-mood
 passage:
   kind: text
   paragraphs:
-  - 'A novelist''s notebook contains a list of precise observations about a rented room: the radiator
-    clicks at irregular intervals, a blue curtain lifts whenever a cart passes below, and the hallway
-    smells faintly of oranges. Beside the list, the novelist wrote, “Keep the room ordinary; let the visitor
-    supply the unease.” The finished chapter describes no threat, yet its visitor leaves before dusk.'
+  - 'A novelist’s notebook records details from a rented room: a radiator clicks at irregular intervals,
+    a blue curtain lifts whenever a cart passes below, and the hallway smells faintly of oranges.
+    In the draft, a visitor enters, pauses beside the radiator, and asks whether anyone else is
+    home. The next line says the visitor leaves before dusk; no other person appears in the chapter.'
 stem:
 - type: paragraph
   text: Which choice is the best inference about the novelist's approach?
@@ -45,25 +45,29 @@ options:
 key: A
 support:
   quotes:
-  - let the visitor supply the unease
+  - the visitor leaves before dusk
 rationale:
 - type: paragraph
-  text: Choice A is correct. The room stays ordinary, while the unexplained early departure lets the visitor’s
-    reaction suggest unease.
+  text: Choice A is correct. The ordinary room details and the visitor’s unexplained question and
+    departure together suggest unease without a visible threat.
 - type: paragraph
-  text: Choice B is incorrect. The note asks for an ordinary room, and the chapter describes no threat.
+  text: Choice B is incorrect. The visitor asks whether anyone is home, but the chapter reveals
+    no concealed danger or other person.
 - type: paragraph
-  text: Choice C is incorrect. Nothing links the orange smell to the visitor’s decision to leave.
+  text: Choice C is incorrect. The text does not connect the hallway smell to the visitor’s question
+    or departure.
 - type: paragraph
-  text: Choice D is incorrect. The notebook lists sensory details, and no removal from the chapter is
-    reported.
+  text: Choice D is incorrect. The notebook records sensory details, and the draft also includes
+    the radiator and curtain; it does not remove them all.
 distractors:
 - option: B
-  error: target-error-1
-  note: The note asks for an ordinary room, and the chapter describes no threat.
+  error: unsupported-threat
+  note: The visitor asks whether anyone is home, but the chapter reveals no concealed danger or
+    other person.
 - option: C
-  error: target-error-2
-  note: Nothing links the orange smell to the visitor’s decision to leave.
+  error: unsupported-causation
+  note: The text does not connect the hallway smell to the visitor’s question or departure.
 - option: D
-  error: target-error-3
-  note: The notebook lists sensory details, and no removal from the chapter is reported.
+  error: contradicted-detail
+  note: The notebook records sensory details, and the draft also includes the radiator and curtain;
+    it does not remove them all.

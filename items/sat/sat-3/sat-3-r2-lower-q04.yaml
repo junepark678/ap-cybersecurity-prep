@@ -20,52 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word
-  concept: art-interpretation
+  concept: recurring-motif-unity
   evidence_kind: deliberate-sequence
   direction: cohesive
 passage:
   kind: text
   paragraphs:
-  - A museum labels a set of woven panels as a single work, although each panel uses a different pattern.
-    The curator's catalogue explains that the panels were made separately over many years, then arranged
-    together by the artist to create a path visitors can follow. Read individually, the panels seem like
-    unrelated experiments; seen in sequence, they form a ______ work whose meaning depends on their placement.
+  - A conservator found twelve ceramic tiles from a demolished station, each bearing a different
+    small motif. Rather than mount them in a grid, she placed them along a curved wall, with motifs
+    that recur at intervals. Visitors can follow the curve and notice the repeated shapes gradually.
+    In the installation, the tiles form a ______ sequence, their relation emerging from the way
+    the conservator arranged them.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word?
 options:
-  A: separate
+  A: random
   B: decorative
   C: cohesive
-  D: temporary
+  D: fragmented
 key: C
 support:
   quotes:
-  - arranged together by the artist to create a path visitors can follow
+  - the way the conservator arranged them
 rationale:
 - type: paragraph
-  text: Choice C is correct. Although the panels use different patterns and were made separately, the artist
-    deliberately arranged them into a sequence with a shared effect, so the work is cohesive.
+  text: Choice C is correct. The recurring motifs and intentional order make the sequence unified
+    even though the individual tiles differ.
 - type: paragraph
-  text: Choice A is incorrect. The panels were made separately, but the artist arranged them into one
-    path, so their role in the completed work is not separate.
+  text: Choice A is incorrect. The recurring motifs and deliberate order connect the sequence, so
+    it is not random.
 - type: paragraph
-  text: Choice B is incorrect. The sentence concerns how the panels function together, not their visual
-    appeal as decoration.
+  text: Choice B is incorrect. Although the tiles may be ornamental, this word misses the sentence’s
+    emphasis on their relation as a sequence.
 - type: paragraph
-  text: Choice D is incorrect. The passage describes the work's arrangement and meaning, not a brief
-    duration; the panels form a lasting sequence.
+  text: Choice D is incorrect. The conservator arranged the motifs along a curve, so the sequence
+    is not fragmented.
 distractors:
 - option: A
-  error: target-error-1
-  note: The panels were made separately, but the artist arranged them into one path, so their role in the completed work is not separate.
+  error: contradicted-by-pattern
+  note: The recurring motifs and deliberate order connect the sequence, so it is not random.
 - option: B
-  error: target-error-2
-  note: The sentence concerns how the panels function together, not their visual appeal as decoration.
+  error: focus-shift
+  note: Although the tiles may be ornamental, this word misses the sentence’s emphasis on their
+    relation as a sequence.
 - option: D
-  error: target-error-3
-  note: The passage describes the work's arrangement and meaning, not a brief duration.
+  error: unsupported-state
+  note: The conservator arranged the motifs along a curve, so the sequence is not fragmented.
