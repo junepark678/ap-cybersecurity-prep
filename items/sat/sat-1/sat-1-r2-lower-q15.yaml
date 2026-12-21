@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the film club are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: The passage and the film club are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
   registered:
     settings:
     - Linden Street Film Club
@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The Linden Street Film Club meets every other Friday in the basement of the public library. Its autumn program includes silent ______ short documentaries, and animated films made by students in the district.
+  - The Linden Street Film Club meets every other Friday in the basement of the public library. Its autumn program includes silent ______ short documentaries, and animated films made by students in the district. Club volunteers schedule screenings around the library's hours and leave time afterward for discussion.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
