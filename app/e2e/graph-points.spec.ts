@@ -84,10 +84,12 @@ async function typeRows(panel: Locator): Promise<void> {
   await expect(pointsStatus(panel)).toHaveText('6 points found.');
 }
 
-async function snap(page: Page, name: string, target?: Locator): Promise<void> {
+/** A screenshot of `target`, or of the page, with `show` first scrolled into view inside the panel. */
+async function snap(page: Page, name: string, target?: Locator, show?: Locator): Promise<void> {
   if (!SHOTS) return;
   mkdirSync(SHOTS, { recursive: true });
   const path = join(SHOTS, `${test.info().project.name}-${name}.png`);
+  if (show) await show.scrollIntoViewIfNeeded();
   if (target) await target.screenshot({ path, animations: 'disabled' });
   else await page.screenshot({ path, animations: 'disabled' });
 }
@@ -108,7 +110,8 @@ test.describe('points in the calculator tool of a sitting (#349)', () => {
     const panel = await openSitting(page, appUrl);
     await typeRows(panel);
     await expect(points(panel).getByRole('option')).toHaveText(POINT_LIST);
-    await snap(page, 'points-listed', panel);
+    await snap(page, 'points-listed', panel, panel.locator('.Graph__points'));
+    await snap(page, 'points-listed-graph', canvas(panel));
 
     // Into the list from the filter by Tab, as the focus order has it; Down chooses the first point.
     await panel.getByLabel(graphText.pointsShow, { exact: true }).focus();
@@ -119,12 +122,14 @@ test.describe('points in the calculator tool of a sitting (#349)', () => {
     await expect(readout(panel)).toHaveText('Root of y1: x = -1.41421356237, y = 0.');
     await expect(points(panel)).toHaveAttribute('aria-activedescendant', /.+/);
     await snap(page, 'root-chosen', panel);
+    await snap(page, 'root-chosen-graph', canvas(panel));
 
     // Solving x^2 - 2 = x graphically: the intersection, by keyboard.
     await page.keyboard.press('ArrowDown');
     await expect(chosen(panel)).toHaveText(POINT_LIST[1]!);
     await expect(readout(panel)).toHaveText('Intersection of y1 and y2: x = -1, y = -1.');
     await snap(page, 'intersection-chosen', panel);
+    await snap(page, 'intersection-chosen-graph', canvas(panel));
 
     await page.keyboard.press('ArrowDown');
     await expect(readout(panel)).toHaveText('Root of y2: x = 0, y = 0.');
@@ -134,6 +139,7 @@ test.describe('points in the calculator tool of a sitting (#349)', () => {
     await expect(panel.getByLabel(graphText.traceFunction, { exact: true })).toHaveValue(/.+/);
     await expect(panel.locator('.Graph__trace input[type="text"]')).toHaveValue('0');
     await snap(page, 'minimum-chosen', panel);
+    await snap(page, 'minimum-chosen-graph', canvas(panel));
 
     await page.keyboard.press('End');
     await expect(readout(panel)).toHaveText('Intersection of y1 and y2: x = 2, y = 2.');
@@ -158,6 +164,7 @@ test.describe('points in the calculator tool of a sitting (#349)', () => {
     await expect(chosen(panel)).toHaveText(POINT_LIST[5]!);
     await expect(readout(panel)).toHaveText('Intersection of y1 and y2: x = 2, y = 2.');
     await snap(page, 'pointer-chosen', panel);
+    await snap(page, 'pointer-chosen-graph', canvas(panel));
 
     // A malformed row: a diagnostic in words, and no point of it, nor any intersection with it.
     await field(panel, 2).fill('2x+');
@@ -166,6 +173,7 @@ test.describe('points in the calculator tool of a sitting (#349)', () => {
     await expect(points(panel).getByRole('option')).toHaveText([POINT_LIST[0]!, POINT_LIST[3]!, POINT_LIST[4]!]);
     await expect(panel.locator('.Graph__notes li')).toHaveText([/^y2 has no points listed: /]);
     await snap(page, 'malformed-row', panel);
+    await snap(page, 'malformed-row-note', panel, panel.locator('.Graph__notes'));
 
     // Poles and jumps are not roots: 1/x and abs(x)/x have none. They meet where 1/x = 1 and where 1/x = -1.
     await field(panel, 1).fill('1/x');
@@ -173,7 +181,8 @@ test.describe('points in the calculator tool of a sitting (#349)', () => {
     await field(panel, 2).press('Enter');
     await expect(points(panel).getByRole('option')).toHaveText(['Intersection of y1 and y2(-1, -1)', 'Intersection of y1 and y2(1, 1)']);
     await expect(panel.locator('.Graph__notes')).toHaveCount(0);
-    await snap(page, 'poles-and-jumps', panel);
+    await snap(page, 'poles-and-jumps', panel, panel.locator('.Graph__points'));
+    await snap(page, 'poles-and-jumps-graph', canvas(panel));
   });
 
   test('keeps the plot when the panel is closed, the question changes, a break is taken, and the attempt is left and resumed', async ({ page, appUrl }) => {
@@ -223,7 +232,8 @@ test.describe('points in the calculator tool of a sitting (#349)', () => {
     await resumeFromHome(page, ID);
     panel = await openCalculator(page);
     await expectKept('left and resumed');
-    await snap(page, 'resumed', panel);
+    await snap(page, 'resumed', panel, panel.locator('.Graph__points'));
+    await snap(page, 'resumed-graph', canvas(panel));
   });
 
   test('visits the points controls once each, in reading order, between the trace and the bounds', async ({ page, appUrl }) => {
