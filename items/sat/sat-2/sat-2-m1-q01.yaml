@@ -45,13 +45,13 @@ rationale:
 distractors:
 - option: B
   error: uses-nearby-point
-  note: Reads the y-value at the next marked point to the right.
+  note: Reads the y-value of the line at x = 1 instead of at the y-axis crossing.
 - option: C
   error: uses-distant-point
-  note: Reads the y-value at the next marked point to the right.
+  note: Reads the y-value of the line at x = 2 instead of at the y-axis crossing.
 - option: D
   error: uses-endpoint
-  note: Uses the point at x = 4 instead of the y-axis crossing.
+  note: Uses the endpoint at x = 4 instead of the y-axis crossing.
 skeleton: Read the vertical-axis crossing of a graphed linear function.
 params:
   intercept: 3
