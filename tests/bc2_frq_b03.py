@@ -37,8 +37,7 @@ PARTS = {
         ],
     ),
     "c": (
-        r"Explain why replacing \(f(x)\) by \(1/x\) in the improper integral from the stated "
-        r"integrand changes a convergent integral into a divergent one",
+        r"Determine whether the improper integral of \(1/x\) from one to infinity converges",
         [bound("stem", r"\(<<lower>>/x\)")],
     ),
 }
