@@ -22,42 +22,42 @@ slot:
   fingerprint: {task_shape: compute, given: formula, concept: definite-integral-nonelementary}
 stem:
   - type: paragraph
-    text: 'Use a calculator to evaluate \(\int_0^2\ln(1+x^2)\,dx\). Give your answer to the nearest thousandth.'
+    text: 'Using a calculator, what is the value of \(\int_0^{2.1}\frac{\ln(1+x)}{1+x^2}\,dx\) to the nearest thousandth?'
 options:
-  A: '\(0.264\)'
-  B: '\(1.000\)'
-  C: '\(0.693\)'
-  D: '\(1.432\)'
+  A: '\(0.250\)'
+  B: '\(0.289\)'
+  C: '\(0.439\)'
+  D: '\(0.576\)'
 key: D
 solution:
   - type: paragraph
-    text: 'A calculator evaluates the definite integral directly as approximately 1.432. As a check, integration by parts gives the antiderivative x ln(1+x²) − 2x + 2 arctan(x), whose change from 0 to 2 is 2 ln(5) − 4 + 2 arctan(2).'
+    text: 'Use the definite-integral function. Enter the natural logarithm of \(1+x\) as the numerator and enclose the entire denominator \(1+x^2\) in parentheses. Use \(0\) as the lower limit and \(2.1\) as the upper limit.'
   - type: math-display
-    tex: '\int_0^2\ln(1+x^2)\,dx=2\ln 5-4+2\arctan(2)\approx1.432'
+    tex: '\int_0^{2.1}\frac{\ln(1+x)}{1+x^2}\,dx\approx 0.576333'
+  - type: paragraph
+    text: 'Rounded to the nearest thousandth, the integral is \(0.576\).'
 methods:
   - name: numerical-definite-integral
-    summary: Enter the logarithmic integrand and evaluate the definite integral on the given interval.
-  - name: integration-by-parts-check
-    summary: Apply integration by parts and evaluate the resulting elementary antiderivative.
+    summary: Enter the quotient with its natural logarithm and evaluate the definite integral on the stated interval.
 distractors:
   - option: A
-    error: use-half-log-value
-    note: 'Use ln(1+x) evaluated at a mistakenly halved endpoint, giving an unrelated small logarithm estimate.'
+    error: use-common-logarithm
+    note: 'Enter a base-ten logarithm in the numerator. This divides the integral by \(\ln(10)\), giving about \(0.250\).'
   - option: B
-    error: substitute-midpoint
-    note: 'Approximate the entire integral by the integrand value at x=0.5 times the interval width.'
+    error: stop-at-midpoint
+    note: 'Use the midpoint \(1.05\) as the upper limit. The integral over \([0,1.05]\) is about \(0.289\).'
   - option: C
-    error: evaluate-only-at-upper-bound
-    note: 'Report ln(1+1²)=ln 2 without integrating over the interval.'
+    error: use-one-right-endpoint-rectangle
+    note: 'Use the endpoint height for the whole interval. The rectangle has area \(2.1\ln(3.1)/(1+2.1^2)\approx 0.439\).'
 calculator_path:
   - op: integral
-    expr: ln(1+x^2)
+    expr: ln(1+x)/(1+x^2)
     from: '0'
-    to: '2'
-    reads: 'The definite integral is approximately 1.432.'
-skeleton: Numerically evaluate a definite integral with a logarithmic integrand.
-params: {lower: 0, upper: 2, power: 2}
+    to: '2.1'
+    reads: 'The definite integral is approximately 0.576333.'
+skeleton: Numerically integrate a natural logarithm divided by a quadratic.
+params: {lower: 0, upper: '2.1', log_shift: 1, denominator_shift: 1, power: 2}
 bindings:
-  - {in: stem, at: '0', text: 'Use a calculator to evaluate \(\int_<<lower>>^<<upper>>\ln(1+x^2)\,dx\). Give your answer to the nearest thousandth.'}
-  - {in: path, text: 'ln(1+x^2)'}
-task: 'Give your answer to the nearest thousandth.'
+  - {in: stem, at: '0', text: 'Using a calculator, what is the value of \(\int_<<lower>>^{<<upper>>}\frac{\ln(<<log_shift>>+x)}{<<denominator_shift>>+x^<<power>>}\,dx\) to the nearest thousandth?'}
+  - {in: path, text: 'ln(<<log_shift>>+x)/(<<denominator_shift>>+x^<<power>>)'}
+task: 'Using a calculator, what is the value of \(\int_0^{2.1}\frac{\ln(1+x)}{1+x^2}\,dx\) to the nearest thousandth?'

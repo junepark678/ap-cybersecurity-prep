@@ -22,40 +22,54 @@ slot:
   fingerprint: {task_shape: bound-error, given: table, concept: lagrange-bound-from-derivative-table}
 stem:
   - type: paragraph
-    text: 'A function f is twice differentiable on [1,3], and |f double-prime(x)|≤6 throughout this interval. The table gives selected values of f and f double-prime. What is the Lagrange error bound for the linear approximation of f(3) at x=1?'
+    text: "The function \\(f\\) has a continuous second derivative that is increasing on \\([1,5]\\). Selected values of \\(f''(x)\\) are given in the table."
   - type: table
-    columns: [x, f(x), f double-prime(x)]
+    columns: ['\(x\)', "\\(f''(x)\\)"]
     rows:
-      - ['1', '2', '4']
-      - ['2', '5', '-6']
-      - ['3', '7', '3']
-    alt: 'Table of values.'
+      - ['1', '−12']
+      - ['3', '−2']
+      - ['5', '5']
+    alt: "Table of values. x = f''(x); 1 = −12; 3 = −2; 5 = 5."
+  - type: paragraph
+    text: "The linear Taylor polynomial for \\(f\\) centered at \\(x=1\\) is used to approximate \\(f(5)\\). What Lagrange error bound does the largest value of \\(|f''(x)|\\) on the interval give?"
 options:
-  A: '\(12\)'
-  B: '\(6\)'
-  C: '\(24\)'
-  D: '\(36\)'
+  A: '\(96\)'
+  B: '\(128\)'
+  C: '\(136\)'
+  D: '\(150\)'
 key: A
 solution:
   - type: paragraph
-    text: 'Taylor’s theorem gives an error bound M|3−1|²/2. The stated interval-wide bound is M=6, so the error bound is 6·4/2=12.'
+    text: "Because \\(f''\\) is increasing, its values on the interval lie between the two endpoint values, \\(-12\\) and \\(5\\). The largest magnitude is therefore \\(M=12\\). For the linear Taylor polynomial \\(P_1\\), the Lagrange bound uses the square of the distance from the center divided by \\(2!\\)."
+  - type: math-display
+    tex: '|f(5)-P_1(5)|\le \frac{M|5-1|^2}{2!}=\frac{12\cdot 4^2}{2}=96'
 methods:
   - name: lagrange-linear-remainder
-    summary: Use M times the square of the distance from the expansion point, divided by 2 factorial.
-  - name: second-derivative-bound
-    summary: Identify the maximum absolute second derivative in the table and substitute it into the linear Taylor remainder bound.
+    summary: Use monotonicity to bound the magnitude of the second derivative by its largest endpoint magnitude, then apply the degree-one Lagrange formula.
+  - name: integral-of-slope-error
+    summary: Bound the difference between the slope and its value at the center by integrating the endpoint bounds on the second derivative, then integrate again to bound the tangent-line error.
 distractors:
   - option: B
-    error: omit-square-factorial
-    note: 'Use M|3-1|²/4 instead of dividing by 2!, halving the bound.'
+    error: use-quadratic-remainder-order
+    note: 'Use the quadratic Taylor remainder factor with the same second-derivative bound, giving \(12\cdot 4^3/3!=128\).'
   - option: C
-    error: omit-factorial
-    note: 'Use M|3-1|² without the required division by 2!.'
+    error: use-range-of-second-derivative
+    note: 'Use the difference between the highest and lowest second-derivative values, \(5-(-12)=17\), for \(M\). This gives \(17\cdot 4^2/2=136\).'
   - option: D
-    error: use-signed-second-derivative
-    note: 'Treat the most negative table entry as a signed value and multiply its magnitude by an extra factor of 3.'
-skeleton: Use the largest tabulated second-derivative magnitude in the Lagrange remainder bound for a linear approximation.
-params: {center: 1, target: 3, max_second_derivative: 6}
+    error: measure-distance-from-zero
+    note: 'Use the target coordinate \(5\) as the distance from the center. This gives \(12\cdot 5^2/2=150\).'
+skeleton: Bound the second derivative by monotonicity and its tabulated endpoint values, then apply the linear Taylor remainder formula.
+params: {center: 1, sample: 3, target: 5, second_at_center: -12, second_at_sample: -2, second_at_target: 5}
 bindings:
-  - {in: stem, at: '0', text: 'A function f is twice differentiable on [<<center>>,<<target>>], and |f double-prime(x)|≤<<max_second_derivative>> throughout this interval. The table gives selected values of f and f double-prime.'}
-task: 'Find the guaranteed error bound for a linear approximation using the table’s bound on the second derivative.'
+  - {in: stem, at: '0', text: "The function \\(f\\) has a continuous second derivative that is increasing on \\([<<center>>,<<target>>]\\). Selected values of \\(f''(x)\\) are given in the table."}
+  - {in: stem, at: 1.columns.0, text: '\(x\)'}
+  - {in: stem, at: 1.columns.1, text: "\\(f''(x)\\)"}
+  - {in: stem, at: 1.rows.0.0, text: '<<center>>'}
+  - {in: stem, at: 1.rows.0.1, text: '<<second_at_center>>'}
+  - {in: stem, at: 1.rows.1.0, text: '<<sample>>'}
+  - {in: stem, at: 1.rows.1.1, text: '<<second_at_sample>>'}
+  - {in: stem, at: 1.rows.2.0, text: '<<target>>'}
+  - {in: stem, at: 1.rows.2.1, text: '<<second_at_target>>'}
+  - {in: stem, at: '2', text: 'The linear Taylor polynomial for \(f\) centered at \(x=<<center>>\) is used to approximate \(f(<<target>>)\).'}
+  - {in: stem, at: '2', text: "What Lagrange error bound does the largest value of \\(|f''(x)|\\) on the interval give?"}
+task: "What Lagrange error bound does the largest value of \\(|f''(x)|\\) on the interval give?"

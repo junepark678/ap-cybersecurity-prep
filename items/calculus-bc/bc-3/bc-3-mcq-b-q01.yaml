@@ -22,54 +22,44 @@ slot:
   fingerprint: {task_shape: estimate, given: formula, concept: limit-estimate-by-table}
 stem:
   - type: paragraph
-    text: 'Use a calculator table to estimate \(\lim_{x\to 0}\frac{\sin(3x)}{4x}\). Choose values of x close to 0 from both sides. Give the estimate to the nearest thousandth.'
-  - type: table
-    columns: [x, ratio]
-    rows: [['−0.01', '0.749906'], ['−0.001', '0.749999'], ['0.001', '0.749999'], ['0.01', '0.749906']]
-    alt: 'Table of values.'
+    text: 'Using a calculator table in radian mode, what is the estimated value of \(\lim_{x\to 0}\frac{\sin(5x)}{7x}\), to the nearest thousandth?'
 options:
-  A: '\(0.000\)'
-  B: '\(0.500\)'
-  C: '\(0.750\)'
-  D: '\(0.875\)'
+  A: '\(0.012\)'
+  B: '\(0.143\)'
+  C: '\(0.714\)'
+  D: '\(1.400\)'
 key: C
 solution:
   - type: paragraph
-    text: 'Rewrite as (3/4)·sin(3x)/(3x). The standard sine limit is 1, so the limit is 3/4. The table confirms values near 0.750 from both sides.'
+    text: 'In radian mode, enter \(\sin(5x)/(7x)\) as a function. In the table, set Start x to \(-0.003\) and Step to \(0.002\).'
+  - type: paragraph
+    text: 'At \(x=-0.003\) and \(x=0.003\) the quotient is about \(0.714259\). At \(x=-0.001\) and \(x=0.001\) it is about \(0.714283\). The values close to zero on both sides give an estimate of \(0.714\) to the nearest thousandth.'
+  - type: paragraph
+    text: 'For an exact check, set \(u=5x\) and use the standard sine limit.'
   - type: math-display
-    tex: '\lim_{x\to 0}\frac{\sin(3x)}{4x}=\frac34=0.750'
+    tex: '\lim_{x\to 0}\frac{\sin(5x)}{7x}=\frac{5}{7}\lim_{u\to 0}\frac{\sin u}{u}=\frac{5}{7}'
 methods:
   - name: two-sided-table-estimate
-    summary: Compare calculator values at small negative and positive inputs approaching zero.
+    summary: Read the quotient for small negative and positive inputs and compare the values as the inputs approach zero.
   - name: standard-sine-limit
-    summary: Substitute u = 3x and apply the standard sine limit.
+    summary: Substitute the sine argument for the variable and apply the standard sine limit in radians.
 distractors:
   - option: A
-    error: substitute-the-limit-point
-    note: 'Substitute x=0 directly and treat the undefined quotient as 0.'
+    error: use-degree-mode
+    note: 'Read the same table in degree mode. The small-angle factor is then \(5\pi/180\), giving \(5\pi/(180\cdot 7)\approx 0.012\).'
   - option: B
-    error: double-denominator-coefficient
-    note: 'Treat the denominator as 6x instead of 4x, giving the limit 3/6=0.500.'
+    error: omit-sine-input-multiplier
+    note: 'Tabulate \(\sin(x)/(7x)\), which approaches \(1/7\approx 0.143\).'
   - option: D
-    error: round-ratio-coarsely
-    note: 'Round the small-angle numerator and denominator to coarse values 0.7 and 0.8, obtaining 0.875.'
+    error: reverse-the-quotient
+    note: 'Tabulate \(7x/\sin(5x)\), which approaches \(7/5=1.400\).'
 calculator_path:
   - op: table
-    expr: sin(3*x)/(4*x)
-    reads: Values on both sides of zero approach 0.750.
+    expr: sin(5*x)/(7*x)
+    reads: 'In radian mode, set Start x to -0.003 and Step to 0.002. At x = -0.001 and 0.001 the values are about 0.714283.'
 skeleton: Estimate a two-sided trigonometric limit by tabulating nearby inputs.
-params: {factor: 3, denominator_factor: 4, point: 0}
+params: {factor: 5, denominator_factor: 7, point: 0}
 bindings:
-  - {in: stem, at: '0', text: 'Use a calculator table to estimate \(\lim_{x\to <<point>>}\frac{\sin(<<factor>>x)}{<<denominator_factor>>x}\). Choose values of x close to 0 from both sides. Give the estimate to the nearest thousandth.'}
+  - {in: stem, at: '0', text: 'Using a calculator table in radian mode, what is the estimated value of \(\lim_{x\to <<point>>}\frac{\sin(<<factor>>x)}{<<denominator_factor>>x}\), to the nearest thousandth?'}
   - {in: path, text: 'sin(<<factor>>*x)/(<<denominator_factor>>*x)'}
-  - {in: stem, at: 1.columns.0, text: x}
-  - {in: stem, at: 1.columns.1, text: ratio}
-  - {in: stem, at: 1.rows.0.0, text: '−0.01'}
-  - {in: stem, at: 1.rows.0.1, text: '0.749906'}
-  - {in: stem, at: 1.rows.1.0, text: '−0.001'}
-  - {in: stem, at: 1.rows.1.1, text: '0.749999'}
-  - {in: stem, at: 1.rows.2.0, text: '0.001'}
-  - {in: stem, at: 1.rows.2.1, text: '0.749999'}
-  - {in: stem, at: 1.rows.3.0, text: '0.01'}
-  - {in: stem, at: 1.rows.3.1, text: '0.749906'}
-task: 'Give the estimate to the nearest thousandth.'
+task: 'Using a calculator table in radian mode, what is the estimated value of \(\lim_{x\to 0}\frac{\sin(5x)}{7x}\), to the nearest thousandth?'
