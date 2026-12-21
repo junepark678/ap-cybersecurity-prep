@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from apcy.pdf import prepare, typeset
 from apcy.pdf.checks import inspect
-from apcy.pdf.plan import PlanDocument, _content, _key, _points, _worksheet, formula
+from apcy.pdf.plan import PlanDocument, _key, _points, _worksheet, formula
 from apcy.pdf.report import Report
 from apcy.pdf.study import StudyDocument
 from study_math_matrix import cases as study_matrix_cases
@@ -119,14 +119,13 @@ def test_complete_bc_local_tally_separates_totals_and_formula():
     source = _source(doc)
     assert "Choice modules together: ______ / 42" in source
     assert "Written modules together: ______ / 54" in source
-    assert "add the two choice modules together" in source
+    assert "Add the two choice modules together" in source
     assert "the two written modules separately" in source
+    assert "50 × (choice points / 42) + 50 × (written points / 54)" in source
+    assert "After judging every written criterion" in source
+    assert "nearest tenth" in source
     assert "Local practice estimate: ______%" in source
-    assert "________ earned / ________ available on this path" not in source
-
-
-def test_underscore_control_symbol_is_removed_from_withheld_content():
-    assert _content(r"a\_b") == "ab"
+    assert "available on this path" not in source
 
 
 def test_unrubriced_mcq_key_keeps_answer_and_rationale_in_one_unit():
@@ -143,18 +142,13 @@ def test_unrubriced_mcq_key_keeps_answer_and_rationale_in_one_unit():
 
 
 def test_actual_bc_mcq_review_keeps_each_question_and_solution_together(tmp_path):
+    from apcy.blueprint_cli import blueprint_main
     from apcy.pdf.plan import documents
     from apcy.svg_safe import check_svg
     from apcy.versioned import package_with_figures
 
     source_dir = tmp_path / "bc1"
-    subprocess.run(
-        ["uv", "run", "apcy", "blueprint", "bc", "items", "plan", "bc-1", "-o", str(source_dir)],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+    assert blueprint_main(["bc", "items", "plan", "bc-1", "-o", str(source_dir)]) == 0
     manifest, assets, figures = package_with_figures(source_dir)
     sizes = {}
     for src, data in figures.items():

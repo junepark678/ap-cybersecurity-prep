@@ -6,6 +6,7 @@ import re
 import string
 from itertools import batched
 
+from apcy import bc_blueprint_constants as bc
 from apcy.mathprint import print_math
 from apcy.mathtex import MathProblem, split_math
 from apcy.pdf.blocks import Document, Record, text
@@ -360,7 +361,14 @@ def _worksheet(
     doc: PlanDocument, slots: list[Record], denominators: dict,
     *, keyed_total: int | None = None, rubric_total: int | None = None,
 ) -> None:
-    doc.paragraph("Record earned points for each module taken. Add only those modules’ points.")
+    composite = keyed_total is not None and rubric_total is not None
+    if composite:
+        doc.paragraph(
+            "Record the points earned in each module. Add the two choice modules together "
+            "and the two written modules separately."
+        )
+    else:
+        doc.paragraph("Record earned points for each module taken. Add only those modules’ points.")
     for slot in slots:
         match slot["type"]:
             case "module":
@@ -374,14 +382,16 @@ def _worksheet(
                     doc.paragraph(f"[ ] {mid}: ______ / {denominators[mid]}")
             case "break":
                 doc.paragraph(f"Optional break: {slot['minutes']} minutes")
-    if keyed_total is not None and rubric_total is not None:
+    if composite:
         doc.paragraph(f"Choice modules together: ______ / {keyed_total}")
         doc.paragraph(f"Written modules together: ______ / {rubric_total}")
         doc.paragraph(
-            "Before weighting, add the two choice modules together and the two written modules "
-            "separately. Local practice estimate: ______%. Weight each total by its module "
-            "share and add the results."
+            "After judging every written criterion, give each section half the weight. "
+            f"Calculate 50 × (choice points / {keyed_total}) "
+            f"+ 50 × (written points / {rubric_total}). "
+            "Round only the final result to the nearest tenth, with ties rounded up."
         )
+        doc.paragraph("Local practice estimate: ______%")
     else:
         doc.paragraph("Local practice tally: ______ earned / ______ available on this path")
 
@@ -440,18 +450,16 @@ def documents(
         )
     sheet = PlanDocument(plan["title"], plan["form"], "Local practice tally")
     output["local-tally"] = sheet
-    from apcy.bc_blueprint_constants import MODULES
-
     complete_bc = (
         plan.get("profile") == "calculus-bc/1"
-        and set(module_counts) == set(MODULES)
-        and all(module_counts[mid] == spec["count"] for mid, spec in MODULES.items())
+        and module_counts == {mid: spec["count"] for mid, spec in bc.MODULES.items()}
     )
-    keyed_total = sum(denominators[mid] for mid in ("mcq-a", "mcq-b")) if complete_bc else 0
-    rubric_total = sum(denominators[mid] for mid in ("frq-a", "frq-b")) if complete_bc else 0
-    _worksheet(
-        sheet, plan["slots"], denominators,
-        keyed_total=keyed_total or None,
-        rubric_total=rubric_total or None,
-    )
+    if complete_bc:
+        _worksheet(
+            sheet, plan["slots"], denominators,
+            keyed_total=sum(denominators[mid] for mid in bc.MCQ_MODULES) or None,
+            rubric_total=sum(denominators[mid] for mid in bc.FRQ_MODULES) or None,
+        )
+    else:
+        _worksheet(sheet, plan["slots"], denominators)
     return output
