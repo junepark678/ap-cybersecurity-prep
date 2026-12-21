@@ -353,9 +353,12 @@ export function GraphPanel(props: GraphPanelProps) {
   const curveRange = curveEntry?.path ? { from: curveEntry.path.range.from, to: curveEntry.path.range.to }
     : curveEntry?.sequence ? { from: curveEntry.sequence.from, to: curveEntry.sequence.to } : null;
   const curveParameter = curveTarget?.sequence ? 'n' : curveTarget?.path?.kind === 'polar' ? 'theta' : 't';
-  const curveValue = curveRange
-    ? clamp(curveTarget?.sequence ? Math.round(curveAt ?? curveRange.from) : curveAt ?? curveRange.from, curveRange.from, curveRange.to)
-    : 0;
+  // What is traced is exactly what was typed or chosen: a value outside the range, or not a whole index, is refused by the job
+  // (`invalidDomain`), never rounded or clamped. Only the slider's position is rounded and clamped. With nothing chosen yet the trace
+  // starts at the first parameter the range includes, or the middle of a range that excludes its start.
+  const startOpen = curveEntry?.path ? !curveEntry.path.range.fromClosed : false;
+  const curveValue = curveRange ? curveAt ?? (startOpen ? (curveRange.from + curveRange.to) / 2 : curveRange.from) : 0;
+  const slideTo = (value: number): number => clamp(curveRange ? Math.round(value) : 0, curveRange?.from ?? 0, curveRange?.to ?? 0);
   const [curveRead, setCurveRead] = useState<{ readonly key: string; readonly result: PathTraceResult | number } | null>(null);
   const curveKey = curveTarget && curveRange ? `${signature}|${curveTarget.id}|${curveValue}` : '';
   useLayoutEffect(() => {
@@ -370,7 +373,7 @@ export function GraphPanel(props: GraphPanelProps) {
   }, [jobs, curveTarget, curveRange?.from, curveRange?.to, curveValue, active, signature]);
   const curveResult = curveRead && curveRead.key === curveKey ? curveRead.result : null;
   const moveCurve = (value: number): void => {
-    setCurveAt(clamp(value, -PATHS.maxRange, PATHS.maxRange));
+    setCurveAt(value);
     setCurveDraft(null);
     setCurveNote('');
   };
@@ -602,7 +605,9 @@ export function GraphPanel(props: GraphPanelProps) {
 
     <details class="Graph__syntax">
       <summary>{graphText.syntaxHelp}</summary>
-      <p class="Graph__hint">{graphText.syntaxForms}</p>
+      <ul class="Graph__forms">
+        {syntaxForms(angle).map(([label, example]) => <li key={label}><span>{label}</span><code>{example}</code></li>)}
+      </ul>
       <p class="Graph__hint">{graphText.syntaxValues}</p>
       <p class="Graph__hint">{graphText.syntaxAngles}</p>
     </details>
@@ -625,7 +630,7 @@ export function GraphPanel(props: GraphPanelProps) {
         else if (entry?.path && !fn.ok && fn.path) facts = pathFacts(entry.path, fn.path.kind, fn.path.parameter, angle, view);
         else if (entry?.sequence) facts = sequenceFacts(entry.sequence, view);
         else if (entry?.failure) facts = entry.reason === 'unsupported' ? graphLine('unsupported', { reason: entry.failure.message }) : failureText(entry.failure);
-        else facts = fn.ok ? '' : unplottableText(fn);
+        else facts = fn.ok ? '' : unplottableText(fn, angle);
         return <li class="Graph__function" key={fn.id}>
           <span class="Graph__swatch" aria-hidden="true">
             <Swatch style={drawn ? style : null} region={region} angle={hatchAngle(styleIndex)} dots={!fn.ok && fn.sequence !== undefined} />
@@ -737,11 +742,11 @@ export function GraphPanel(props: GraphPanelProps) {
         {curveTarget?.sequence
           ? <input
             class="Graph__range" type="range" disabled={!curveRange} min={curveRange?.from ?? 0} max={curveRange?.to ?? 0} step={1}
-            value={curveValue} aria-valuetext={curveText} onInput={event => moveCurve(Number(event.currentTarget.value))}
+            value={slideTo(curveValue)} aria-valuetext={curveText} onInput={event => moveCurve(Number(event.currentTarget.value))}
           />
           : <input
             class="Graph__range" type="range" disabled={!curveRange} min={0} max={CURVE_POSITIONS} step={1}
-            value={curveRange ? Math.round((curveValue - curveRange.from) / (curveRange.to - curveRange.from) * CURVE_POSITIONS) : 0}
+            value={curveRange ? clamp(Math.round((curveValue - curveRange.from) / (curveRange.to - curveRange.from) * CURVE_POSITIONS), 0, CURVE_POSITIONS) : 0}
             aria-valuetext={curveText}
             onInput={event => {
               if (!curveRange) return;
@@ -876,8 +881,24 @@ function failureText(failure: Failure): string {
   return failure.code === 'budgetExceeded' ? graphText.budget : failure.message;
 }
 
-function unplottableText(fn: Extract<CompiledFunction, { ok: false }>): string {
-  if (fn.reason === 'notFunction') return graphLine(fn.label === 'r' ? 'notFunctionRadius' : 'notFunction', { name: fn.label });
+/** One whole turn as written in the calculator's angle unit. */
+const turnOf = (angle: Angle): string => (angle === 'degrees' ? '360' : '2pi');
+
+/** The forms the panel's help shows, each a label and an example, with the turn in the calculator's angle unit. */
+function syntaxForms(angle: Angle): readonly (readonly [string, string])[] {
+  const turn = turnOf(angle);
+  return [
+    [graphText.syntaxPiecewise, '{x < 0: -x, 0 <= x < 3: x^2, 5}'],
+    [graphText.syntaxPath, `(cos(t), sin(t)) : 0 <= t <= ${turn}`],
+    [graphText.syntaxPolar, `r = 1 + cos(theta) : 0 <= theta <= ${turn}`],
+    [graphText.syntaxCircle, `r = 3 : 0 <= theta <= ${turn}`],
+    [graphText.syntaxSum, 'sum(1/k, k, 1, 8)'],
+    [graphText.syntaxSequence, 'seq(2n + 1, n, 1, 8)']
+  ];
+}
+
+function unplottableText(fn: Extract<CompiledFunction, { ok: false }>, angle: Angle): string {
+  if (fn.reason === 'notFunction') return fn.label === 'r' ? graphLine('notFunctionRadius', { name: fn.label, turn: turnOf(angle) }) : graphLine('notFunction', { name: fn.label });
   if (fn.reason === 'unsupported' && fn.failure) return graphLine('unsupported', { reason: fn.failure.message });
   if (fn.reason === 'relation') return '';
   return fn.failure ? fn.failure.message : graphText.blankRow;

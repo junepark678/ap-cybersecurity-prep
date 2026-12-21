@@ -7,6 +7,10 @@
   .Graph__syntax { overflow-wrap: anywhere; }
   .Graph__syntax summary { cursor: pointer; min-height: 24px; }
   .Graph__syntax p { margin-top: 6px; }
+  .Graph__forms { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .Graph__forms li { display: flex; flex-direction: column; }
+  .Graph__forms span { font-size: 0.8125rem; }
+  .Graph__forms code { white-space: nowrap; font-family: var(--font-code); font-size: 0.8125rem; }
 
   .Graph__legend { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .Graph__function { display: grid; grid-template-columns: 44px auto minmax(0, 1fr); align-items: center; gap: 4px 10px; padding: 6px 10px; border: 1px solid var(--colour-divider); border-radius: 8px; }

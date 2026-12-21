@@ -160,7 +160,7 @@ class RowParser {
     const range = this.parseComparison(0);
     const leftover = this.peek();
     if (leftover.kind !== 'end') throw this.unexpected(leftover);
-    if (!range.ops.length) throw new CalcFailure('syntax', range.span, 'After ":" write the range of the parameter, such as 0 <= t <= 2pi.');
+    if (!range.ops.length) throw new CalcFailure('syntax', range.span, 'After ":" write the range of the parameter, such as 0 <= t <= 10.');
     return range;
   }
 

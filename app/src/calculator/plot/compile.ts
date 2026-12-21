@@ -456,7 +456,7 @@ function markedPiecewise(body: Node, parameter: string, definitions: Definitions
 function classifyRange(comparison: Comparison, name: string): { low: Node; high: Node; lowClosed: boolean; highClosed: boolean } | Failure {
   const refuse = (): Failure => ({
     code: 'syntax', span: comparison.span,
-    message: `The range of ${name} is written with the parameter between two bounds, such as 0 <= ${name} <= 2pi. The bounds are numbers or expressions without ${name}.`
+    message: `The range of ${name} is written with the parameter between two bounds, such as 0 <= ${name} <= 10. The bounds are numbers or expressions without ${name}.`
   });
   const [a, m, b] = comparison.operands;
   if (comparison.ops.length !== 2 || !a || !m || !b || m.type !== 'name' || m.name !== name || mentionsName(a, name) || mentionsName(b, name)) return refuse();

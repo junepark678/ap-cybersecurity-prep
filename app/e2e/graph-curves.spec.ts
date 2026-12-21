@@ -323,6 +323,46 @@ test.describe('finite sums and sequences (#363)', () => {
     await expect(curveReadout(panel)).toHaveText(/^seq1: n = 3, term = -1\.$/);
   });
 
+  test('traces exactly what is typed: a fractional index, an index past the end and a parameter past the range are refused, not rounded or clamped', async ({ page, appUrl }) => {
+    const panel = await openGraphingSitting(page, appUrl, 'e2e-curves-trace-exact');
+    await typeRows(panel, ['seq(n, n, 1, 4)', '(t, t) : 0 < t <= 2']);
+    const entered = async (parameter: string, value: string): Promise<void> => {
+      await traceValue(panel, parameter).fill(value);
+      await traceValue(panel, parameter).press('Enter');
+    };
+    await entered('n', '2.5');
+    await expect(curveReadout(panel)).toHaveText('seq1 has no value at n = 2.5: 2.5 is not an index of this sequence, which runs from 1 to 4.');
+    await expect(traceValue(panel, 'n')).toHaveValue('2.5');
+    await entered('n', '5');
+    await expect(curveReadout(panel)).toHaveText('seq1 has no value at n = 5: 5 is not an index of this sequence, which runs from 1 to 4.');
+    await expect(traceValue(panel, 'n')).toHaveValue('5');
+    await entered('n', '4');
+    await expect(curveReadout(panel)).toHaveText('seq1: n = 4, term = 4.');
+    await curveTrace(panel).getByLabel(graphText.curveTraceCurve, { exact: true }).selectOption({ label: 'path2' });
+    // The range 0 < t <= 2 excludes 0, so the trace starts inside it.
+    await expect(curveReadout(panel)).toHaveText('path2: t = 1, x = 1, y = 1.');
+    await entered('t', '3');
+    await expect(curveReadout(panel)).toContainText('path2 has no value at t = 3');
+    await expect(traceValue(panel, 't')).toHaveValue('3');
+    await entered('t', '0');
+    await expect(curveReadout(panel)).toContainText('path2 has no value at t = 0');
+    await entered('t', '2');
+    await expect(curveReadout(panel)).toHaveText('path2: t = 2, x = 2, y = 2.');
+  });
+
+  test('writes one turn as 360 in degrees and 2pi in radians in the hint and the syntax help', async ({ page, appUrl }) => {
+    const panel = await openGraphingSitting(page, appUrl, 'e2e-curves-turn');
+    await typeRows(panel, ['r = 3']);
+    const help = panel.locator('details.Graph__syntax');
+    await help.getByText(graphText.syntaxHelp, { exact: true }).click();
+    await expect(legend(panel).nth(0)).toContainText('r = 3 : 0 <= theta <= 2pi');
+    await expect(help.locator('code', { hasText: 'r = 3 :' })).toHaveText('r = 3 : 0 <= theta <= 2pi');
+    await angleOption(panel, words.degrees).click();
+    await expect(legend(panel).nth(0)).toContainText('r = 3 : 0 <= theta <= 360');
+    await expect(help.locator('code', { hasText: 'r = 3 :' })).toHaveText('r = 3 : 0 <= theta <= 360');
+    await expect(help.locator('code', { hasText: '(cos(t)' })).toHaveText('(cos(t), sin(t)) : 0 <= t <= 360');
+  });
+
   test('says which index has no term, and refuses a sum or sequence over the length limit with its count', async ({ page, appUrl }) => {
     const panel = await openGraphingSitting(page, appUrl, 'e2e-curves-limits');
     await typeRows(panel, ['seq(1/(n - 2), n, 0, 4)', 'sum(k, k, 1, 1001)', 'sum(k, k, 1, 1000)']);
@@ -357,7 +397,7 @@ test.describe('the curves the graph cannot draw, and curves too fine to follow (
     for (const number of [1, 2, 3, 4, 5]) await expect(rowResult(panel, number)).not.toContainText('Graphed as');
     await expect(rowResult(panel, 6)).toHaveText('Graphed as y6');
     await expect(legend(panel).nth(0)).toContainText('Not graphed. The graph marks the ends of a piece whose condition compares x with numbers');
-    await expect(legend(panel).nth(1)).toContainText('Not graphed. The range of t is written with the parameter between two bounds, such as 0 <= t <= 2pi.');
+    await expect(legend(panel).nth(1)).toContainText('Not graphed. The range of t is written with the parameter between two bounds, such as 0 <= t <= 10.');
     await expect(legend(panel).nth(2)).toContainText('A sequence can have at most 500 terms; this one has 501.');
     await expect(legend(panel).nth(3)).toContainText(/range|upward|below/i);
     await expect(legend(panel).nth(4)).toContainText(/1000000|too long|limit/i);

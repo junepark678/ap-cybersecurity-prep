@@ -33,8 +33,6 @@ export const PATHS = {
   chordPx: 0.25,
   /** ...and its golden-section probe within this many. */
   verifyPx: 0.5,
-  /** A chord longer than this whose midpoint is near either end of it is a step, and is halved. */
-  stepPx: 4,
   /** ...and its chord no longer than this many pixels. */
   acceptPx: 16,
   /** An interval the finest spacing leaves this many pixels apart is a jump. */
@@ -214,7 +212,7 @@ export function* samplePath(path: PathSource, spec: SampleSpec, allowance: Budge
     if (offView(a, m, b)) { leaves.push({ lo, hi, a, b, tag: 'ok' }); return; }
     const { off, length, along } = deviation(a, m, b);
     // A long chord whose midpoint sits at one end of it is a step, not a curve: a jump can lie between two samples that are on its chord.
-    const stepLike = length > PATHS.stepPx && (along < 0.15 || along > 0.85);
+    const stepLike = length > PATHS.jumpPx && (along < 0.15 || along > 0.85);
     if (off <= PATHS.chordPx && length <= PATHS.acceptPx && !stepLike) {
       const probe = lo + Math.max(1, Math.round((hi - lo) * 0.381966));
       const p = probe > lo && probe < hi ? yield* valueAt(probe) : m;
@@ -254,10 +252,15 @@ export function* samplePath(path: PathSource, spec: SampleSpec, allowance: Budge
     }
   }
   const coarse = withheld >= total * PATHS.coarseShare;
+  // An end the range excludes is drawn where the path approaches it. At a jump that is the interior side's last sample, not the
+  // value at the excluded parameter: `(t, floor(t)) : 0 <= t < 3` runs level at 2 up to t = 3, though floor(3) is 3.
   const first = cache.get(0) ?? null, last = cache.get(total) ?? null;
+  const firstLeaf = leaves.find(leaf => leaf.lo === 0), lastLeaf = leaves.find(leaf => leaf.hi === total);
+  const startAt = !range.fromClosed && firstLeaf?.tag === 'jump' ? firstLeaf.b : first;
+  const endAt = !range.toClosed && lastLeaf?.tag === 'jump' ? lastLeaf.a : last;
   const ends: PathEnd[] = [];
-  if (first) ends.push({ at: 'start', parameter: range.from, x: first.x, y: first.y, closed: range.fromClosed });
-  if (last) ends.push({ at: 'end', parameter: range.to, x: last.x, y: last.y, closed: range.toClosed });
+  if (first && startAt) ends.push({ at: 'start', parameter: range.from, x: startAt.x, y: startAt.y, closed: range.fromClosed });
+  if (last && endAt) ends.push({ at: 'end', parameter: range.to, x: endAt.x, y: endAt.y, closed: range.toClosed });
   return {
     range, segments: coarse ? [] : segments, samples, gaps: coarse ? [] : gaps, unresolved: coarse ? [] : unresolved, coarse,
     ends: coarse ? [] : ends, failure: null
