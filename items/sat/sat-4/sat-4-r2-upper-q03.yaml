@@ -20,53 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-with-evaluative-adjective
-  concept: map-conservation-material
+  concept: conservation-approval-caution
   evidence_kind: trial-duration
   direction: limited-evidence-caution
 passage:
   kind: text
   paragraphs:
-  - A museum conservator tests a new backing cloth on several fragments of a fragile map. The cloth holds
-    the torn edges flat during handling, and it can be removed with a solvent that does not affect the
-    ink. Yet the trial lasted only three weeks, while the map will be displayed for years under changing
-    humidity. The conservator therefore calls the material promising but ______, and recommends a longer
-    trial before the full map is treated.
+  - A museum conservator tests a new backing cloth on fragments of a fragile map. The cloth holds
+    the torn edges flat during handling and can be removed with a solvent that does not affect the
+    ink. The trial, however, lasted only three weeks, while the map may be displayed for years under
+    changing humidity. The conservator therefore describes approval for treating the full map as
+    promising but ______, pending a longer trial.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: conclusive
-  B: provisional
-  C: irreversible
-  D: irrelevant
+  A: settled
+  B: tentative
+  C: permanent
+  D: unrelated
 key: B
 support:
   quotes:
-  - trial lasted only three weeks
-  - recommends a longer trial
+  - holds the torn edges flat during handling
+  - trial, however, lasted only three weeks
+  - pending a longer trial
 rationale:
 - type: paragraph
-  text: Choice B is correct. A short trial supports cautious interest but cannot establish performance
-    across years of display. Provisional marks a conclusion as tentative pending stronger evidence.
+  text: Choice B is correct. The conservator sees useful early results but wants a longer trial
+    before approving treatment of the full map, so the approval remains tentative.
 - type: paragraph
-  text: Choice A is incorrect. Three weeks cannot settle how the cloth will behave over years of changing
-    humidity.
+  text: Choice A is incorrect. A three-week trial does not establish how the cloth will perform
+    over years of changing humidity.
 - type: paragraph
-  text: Choice C is incorrect. The solvent is described as allowing removal, so the treatment is not permanent.
+  text: Choice C is incorrect. The passage says the cloth can be removed; this choice describes
+    the treatment rather than the conservator’s approval.
 - type: paragraph
-  text: Choice D is incorrect. The cloth held edges flat and could be removed safely, so the trial is
-    relevant though limited.
+  text: Choice D is incorrect. The cloth held torn edges flat, so the trial bears directly on its
+    possible use.
 distractors:
 - option: A
-  error: evidence-overreach
-  note: Three weeks cannot settle how the cloth will behave over years of changing humidity.
+  error: overstates-evidence
+  note: A three-week trial does not establish how the cloth will perform over years of changing
+    humidity.
 - option: C
-  error: confuses-process-with-result
-  note: The solvent is described as allowing removal, so the treatment is not permanent.
+  error: confuses-referent
+  note: The passage says the cloth can be removed; this choice describes the treatment rather than
+    the conservator’s approval.
 - option: D
-  error: contradicts-promise
-  note: The cloth held edges flat and could be removed safely, so the trial is relevant though limited.
+  error: contradicts-evidence
+  note: The cloth held torn edges flat, so the trial bears directly on its possible use.
