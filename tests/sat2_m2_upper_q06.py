@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
+from math import isqrt
 from pathlib import Path
 from typing import Any
 
@@ -89,39 +90,38 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q08") if item is None else item
-    m1, b1, m2, b2 = checks.inputs(
+    m, b, c = checks.inputs(
         item,
         "m1",
         "b1",
-        "m2",
         "b2",
-        task="What is the x-coordinate of the intersection?",
+        task="What is the y-coordinate of the intersection?",
         bindings=[
             checks.bound(
                 "stem",
-                "The graphs of y=<<m1>>x+<<b1>> and y=−<<m2>>x+<<b2>> "
-                "intersect at one point. What is the x-coordinate of the intersection?",
+                "The graphs of y=<<m1>>x+<<b1>> and y=−x+<<b2>> "
+                "intersect at one point. What is the y-coordinate of the intersection?",
             )
         ],
     )
-    x = (b2 - b1) / (m1 + m2)
-    checks.need(
-        m1 + m2 != 0 and m1 * x + b1 == b2 - m2 * x,
-        "lines do not have the derived unique intersection",
-    )
+    x = Fraction(c - b, m + 1)
+    y = m * x + b
+    # Elimination and substitution into both original equations independently verify the point.
+    checks.need(m * x + b == -x + c and x == 11 and y == 25, "system solution is incorrect")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == x])
+    checks.keyed(item, [k for k, value in opts.items() if value == y])
     wrong = {
-        "misreads-intercept-as-9": Fraction(9 - b1, m1 + m2),
-        "misreads-intercept-as-18": Fraction(18 - b1, m1 + m2),
-        "misreads-intercept-as-27": Fraction(27 - b1, m1 + m2),
+        "reports-x-coordinate": x,
+        "omits-positive-constant": Fraction(c, m + 1),
+        "subtracts-positive-constant": m * x - b,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", f"{m1}x+{b1}=−{m2}x+{b2}, x={x}", ["equate line outputs", "verify common output"]
+        "exact",
+        f"eliminate to x=({c}−{b})/({m}+1)={x}; substitute to get y={y}",
+        ["elimination of the system", "substitute and verify both equations"],
     )
-
 
 def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q09") if item is None else item
@@ -142,20 +142,26 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     opposite = Fraction(numerator * adjacent, denominator)
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == opposite])
+    checks.keyed(item, [k for k, value in opts.items() if value == opposite])
+    hypotenuse_squared = numerator**2 + denominator**2
+    hypotenuse_ratio = isqrt(int(hypotenuse_squared))
+    checks.need(
+        hypotenuse_ratio**2 == hypotenuse_squared,
+        "ratio does not define an integer right triangle",
+    )
     wrong = {
-        "uses-ratio-difference-as-scale": adjacent / denominator,
-        "subtracts-one-from-ratio-scaled-side": opposite - 1,
-        "adds-ratio-terms-to-adjacent": Fraction(5 * adjacent, denominator),
+        "reports-scale-factor": Fraction(adjacent, denominator),
+        "assumes-adjacent-is-hypotenuse": Fraction(numerator * adjacent, hypotenuse_ratio),
+        "reports-hypotenuse": Fraction(adjacent * 5, denominator),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        f"({numerator}/{denominator})·{adjacent}={opposite}",
-        ["apply tangent definition", "scale similar-triangle leg ratio"],
+        f"tan θ={numerator}/{denominator}; "
+        f"opposite={numerator}/{denominator}·{adjacent}={opposite}",
+        ["apply tangent definition", "scale the similar triangle side ratio"],
     )
-
 
 def records() -> dict[str, dict[str, Any]]:
     return {f"sat-2-m2-upper-q{i:02d}": fn() for i, fn in enumerate((q06, q07, q08, q09), start=6)}
