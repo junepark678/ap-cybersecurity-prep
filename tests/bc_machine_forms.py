@@ -46,7 +46,10 @@ def bound(kind: str, text: str, at: str = "") -> Binding:
 
 
 def inputs(
-    item: dict[str, Any], *names: str, task: str, bindings: list[Binding],
+    item: dict[str, Any],
+    *names: str,
+    task: str,
+    bindings: list[Binding],
     items_root: Path | None = None,
 ) -> list[Fraction]:
     """Validate input roles and return selected params as exact fractions."""

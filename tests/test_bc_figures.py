@@ -127,7 +127,7 @@ def test_unmarked_polar_crossing_description_reports_visible_loop_geometry() -> 
     assert "left loop at (−6, 0), about 6 units from the pole" in description
     assert "lower loop at (0, −2), about 2 units from the pole" in description
     assert "whole radius" in description
-    assert "θ =" not in description and "positive" not in description and "negative" not in description
+    assert all(word not in description for word in ("θ =", "positive", "negative"))
     assert "Marked points:" in figures.describe_long(
         figures.load_spec(ITEMS / "bc-1-mcq-b-q11.fig.yaml")
     )

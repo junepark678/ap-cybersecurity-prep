@@ -1,12 +1,12 @@
 """Assemble BC-2's author-side checks.yaml from the per-item machine records.
 
 Run from the repository root with ``PYTHONPATH=tools:tests python tests/assemble_bc2_checks.py``.
-Use ``--write`` to replace the ledger after coverage and provenance checks pass.
+The output is a draft for inspection. Never overwrite a review or a blind return.
+A change anywhere in the set invalidates the cross-item screen for the whole set.
 """
 
 from __future__ import annotations
 
-import argparse
 import importlib.util
 from pathlib import Path
 from typing import Any
@@ -19,7 +19,11 @@ ROOT = Path(__file__).resolve().parents[1]
 FORM = "bc-2"
 ITEMS = ROOT / "items/calculus-bc" / FORM
 LEDGER = ROOT / "reviews/calculus-bc" / FORM / "checks.yaml"
-AUTHOR = {"model": "gpt-6-luna", "family": "openai"}
+# Original question authors. Revisions and checker contributions are tracked separately.
+SOL_ITEMS = frozenset(
+    {f"bc-2-mcq-a-q{n:02}" for n in (*range(1, 8), *range(26, 30))}
+    | {"bc-2-mcq-b-q10", "bc-2-mcq-b-q13"}
+)
 SCREENS = ("duplicate", "clues", "figure", "scope", "time")
 
 
@@ -44,6 +48,31 @@ def _records() -> dict[str, dict[str, Any]]:
     return gathered
 
 
+def author(item_id: str) -> dict[str, str]:
+    return {"model": "gpt-6.2-sol" if item_id in SOL_ITEMS else "gpt-6-luna", "family": "openai"}
+
+
+def draft_screens(ledger: dict[str, Any], hashes: dict[str, str]) -> dict[str, dict[str, Any]]:
+    """Keep manual judgements only for an identical inventory of reviewed drafts."""
+    prior = {}
+    for row in ledger["rows"]:
+        identity = row["item"] + ("/" + row["part"] if "part" in row else "")
+        if identity in prior:
+            raise ValueError(f"duplicate draft evidence for {identity}")
+        if (
+            row["solves"]
+            or row["adjudication"]
+            or any(point["solvers"] for point in row.get("points", []))
+        ):
+            raise ValueError("cannot rebuild a ledger that already contains solve evidence")
+        if row["author"] != author(row["item"]):
+            raise ValueError(f"unexpected original author for {identity}")
+        prior[identity] = row
+    if {key: row["item_hash"] for key, row in prior.items()} != hashes:
+        return {}
+    return {key: row["screens"] for key, row in prior.items()}
+
+
 def assemble(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
     old = load_yaml(LEDGER)
     if old.get("form") != FORM or old.get("protocol") not in {"bc-checks/2", "bc-checks/3"}:
@@ -61,68 +90,49 @@ def assemble(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
             f"machine records must cover exactly all drafted IDs/parts; "
             f"missing={missing}, unknown={unknown}"
         )
-    inventory = []
-    for row in old["inventory"]:
-        inventory.append({**row, "state": "drafted" if row["id"] in items else "planned"})
+    if old["findings"] or any(r["state"] not in {"planned", "drafted"} for r in old["inventory"]):
+        raise ValueError("cannot rebuild beyond the draft stage")
+    if {r["id"] for r in old["inventory"]} != set(items):
+        raise ValueError("drafts must fill the entire frozen inventory")
+    screens = draft_screens(old, expected)
+    inventory = [{**row, "state": "drafted"} for row in old["inventory"]]
     rows = []
-    previous_rows = {
-        f"{row['item']}/{row['part']}" if "part" in row else row["item"]: row
-        for row in old.get("rows", [])
-    }
     for item_id, item in items.items():
-        if bc_frq.is_frq(item):
-            for part in item["parts"]:
-                identity = f"{item_id}/{part['part']}"
-                row = {
-                    "item": item_id, "part": part["part"], "response_format": "paper",
-                    "item_hash": expected[identity], "author": dict(AUTHOR),
-                    "reference_answer": part["answer"]["text"],
-                    "points": [
+        written = bc_frq.is_frq(item)
+        for part in item["parts"] if written else [item]:
+            identity = f"{item_id}/{part['part']}" if written else item_id
+            row = {
+                "item": item_id,
+                "response_format": "paper" if written else "choice-4",
+                "item_hash": expected[identity],
+                "author": author(item_id),
+                "solves": [],
+                "machine": records[identity],
+                "screens": screens.get(
+                    identity, {key: {"result": "n/a", "detail": "not run"} for key in SCREENS}
+                ),
+                "status": "agree",
+                "adjudication": None,
+            }
+            if written:
+                row.update(
+                    part=part["part"],
+                    reference_answer=part["answer"]["text"],
+                    points=[
                         {"id": point["id"], "reference": True, "solvers": []}
                         for point in part["rubric"]
                     ],
-                    "solves": [], "machine": records[identity],
-                    "screens": {key: {"result": "n/a", "detail": "not run"} for key in SCREENS},
-                    "status": "agree", "adjudication": None,
-                }
-                rows.append(_carry_matching_evidence(row, previous_rows.get(identity)))
-        else:
-            identity = item_id
-            key = item["key"]
-            row = {
-                "item": item_id, "response_format": "choice-4", "item_hash": expected[identity],
-                "author": dict(AUTHOR), "key": key,
-                "key_value": bc_items.plain_option(item["options"][key]),
-                "solves": [], "machine": records[identity],
-                "screens": {name: {"result": "n/a", "detail": "not run"} for name in SCREENS},
-                "status": "agree", "adjudication": None,
-            }
-            rows.append(_carry_matching_evidence(row, previous_rows.get(identity)))
+                )
+            else:
+                row.update(
+                    key=item["key"], key_value=bc_items.plain_option(item["options"][item["key"]])
+                )
+            rows.append(row)
     return {**old, "protocol": "bc-checks/3", "inventory": inventory, "rows": rows}
 
 
-def _carry_matching_evidence(
-    row: dict[str, Any], previous: dict[str, Any] | None
-) -> dict[str, Any]:
-    """Retain historical evidence only when it belongs to this exact content hash."""
-    if previous is None or previous.get("item_hash") != row["item_hash"]:
-        return row
-    for field in ("solves", "screens", "status", "adjudication"):
-        if field in previous:
-            row[field] = previous[field]
-    return row
-
-
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--write", action="store_true")
-    args = parser.parse_args()
-    data = assemble(_records())
-    output = yaml.safe_dump(data, sort_keys=False, allow_unicode=True)
-    if args.write:
-        LEDGER.write_text(output, encoding="utf-8")
-    else:
-        print(output, end="")
+    print(yaml.safe_dump(assemble(_records()), sort_keys=False, allow_unicode=True), end="")
 
 
 if __name__ == "__main__":

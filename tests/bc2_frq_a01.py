@@ -190,7 +190,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     need(
         when == 3
         and part_d["answer"]["value"] == rounded_text(slope)
-        and part_d["answer"]["text"] == "At three minutes, the modeled inflow rate is increasing "
+        and part_d["answer"]["text"]
+        == "At three minutes, the modeled inflow rate is increasing "
         f"at about {rounded_text(slope)} {units}."
         and part_d["rubric"][1]["units"] == units,
         "d: the reference conclusion, derivative, and units",
