@@ -18,6 +18,29 @@ from study_math_matrix import cases as study_matrix_cases
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _source(doc: PlanDocument) -> str:
+    """A booklet's text and raw TeX in order, for checks that need no typesetting."""
+    parts = {"Str": lambda c: c, "Space": lambda c: " ", "RawInline": lambda c: c[1]}
+    return "".join(parts[node["t"]](node.get("c")) for node in doc.inlines if node["t"] in parts)
+
+
+def test_sat_booklet_prints_each_passage_above_its_question():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    manifest, assets = package_from_plan(ROOT / "exams/fixtures/fx-sat-routing")
+    booklets = documents(manifest, assets)
+    source = _source(booklets["booklet-r1"])
+    for number, item in enumerate(assets["questions"]["r1"]["items"], 1):
+        label = source.index(item["id"])
+        passage = source.index(f"Synthetic passage r1, item {number}.", label)
+        question = source.index(r"\capline{QUESTION}", passage)
+        assert question < source.index(item["stem"][0]["text"].split()[0], question)
+    paired = source[source.index("fx-sat-routing-r1-q06") : source.index("fx-sat-routing-r1-q07")]
+    assert paired.index("Text 1") < paired.index("Text 2") < paired.index(r"\capline{QUESTION}")
+    assert r"\capline{PASSAGE}" not in _source(booklets["booklet-m1"])
+
+
 def test_print_math_checks_the_subset_and_escapes_literal_text():
     with pytest.raises(ValueError, match="math.unsupported"):
         formula(r"\input{sample}")

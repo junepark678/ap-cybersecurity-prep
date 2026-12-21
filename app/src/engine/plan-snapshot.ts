@@ -1,6 +1,6 @@
 import { LEGACY_NUMERIC_GRADER, modulePolicy, NUMERIC_GRADER, partAt, validRouteDecision, type OpenVersionedExam, type RouteDecision } from './plan';
 import { planSurfaces, validAttemptAnnotations, withoutAnnotations } from './plan-annotations';
-import { validCalculator, validPlanChoice, validPlanResponse, type PlanOptions, type PlanState } from './plan-session';
+import { validCalculator, validPlanChoice, validPlanResponse, type PlanModuleTime, type PlanOptions, type PlanState } from './plan-session';
 import { criterionName, isWritten } from './rubric';
 import { minute } from './time';
 import { fields, isBoundedPlanJson, maxPlanJsonValues, record, validClock } from './validation';
@@ -21,10 +21,12 @@ export function planIdentity({ manifest }: OpenVersionedExam) {
 
 const jsonBytes = (value: unknown) => new TextEncoder().encode(JSON.stringify(value)).length;
 const emptyItemBytes = jsonBytes({ response: null, marked: false, eliminated: [] });
+const longestTime: PlanModuleTime = { used: Number.MAX_SAFE_INTEGER, endedBy: 'student' };
 
 export function fitsPlanSnapshot(snapshot: PlanSnapshot, fileBytesLeft: number, exam?: OpenVersionedExam) {
   if (!exam) return fileBytesLeft >= 0 && isBoundedPlanJson(snapshot);
   const { plan } = exam.manifest;
+  const modules: Modules = new Map(plan.modules.map(module => [module.id, module]));
   const { phase, slot, visited, locked, routes, active, now, deadline, frozen, left } = snapshot.state;
   const remaining = new Set<string>();
   // Budget for the largest phase (a paused item) and replace the current
@@ -72,6 +74,11 @@ export function fitsPlanSnapshot(snapshot: PlanSnapshot, fileBytesLeft: number, 
       values++;
       bytes += moduleBytes + 1;
     }
+    // Room for the time a timed module will record when it locks (#373), in an attempt that records times.
+    if (snapshot.state.times && !locked.includes(module.id) && allowedTime(modules, module.id, snapshot.options) !== null) {
+      values += 3;
+      bytes += moduleBytes + jsonBytes(longestTime) + 2;
+    }
   }
   return fileBytesLeft >= bytes + 2 * phaseIdBytes && isBoundedPlanJson(snapshot, maxPlanJsonValues - values);
 }
@@ -91,6 +98,29 @@ function validPlanDecisions(value: unknown, phase: string, expected: readonly { 
       criterionName.test(criterion) && (decision === 0 || decision === 1)));
 }
 
+type Modules = ReadonlyMap<string, OpenVersionedExam['manifest']['plan']['modules'][number]>;
+
+/** A module's allowed time in milliseconds under the attempt's options, or null when it is untimed. */
+function allowedTime(modules: Modules, id: string, options: PlanOptions) {
+  const minutes = modulePolicy(modules.get(id)!, modules, options, null).minutes;
+  return minutes === null ? null : minutes * minute;
+}
+
+/**
+ * Time used (#373) is kept only for a timed module the sitting has locked: whole milliseconds within its allowed time,
+ * all of it when the time ran out. A module locked without a time (a route recovered from its checkpoint) is allowed.
+ */
+function validPlanTimes(value: unknown, locked: readonly string[], modules: Modules, options: PlanOptions) {
+  if (!record(value)) return false;
+  return Object.entries(value as Record<string, unknown>).every(([id, entry]) => {
+    if (!locked.includes(id) || !fields(entry, 'used', 'endedBy')) return false;
+    const allowed = allowedTime(modules, id, options);
+    const { used, endedBy } = entry as PlanModuleTime;
+    return allowed !== null && Number.isSafeInteger(used) && used >= 0 && used <= allowed &&
+      (endedBy === 'student' || (endedBy === 'timeUp' && used === allowed));
+  });
+}
+
 export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): value is PlanSnapshot {
   if (!fields(value, 'version', 'id', 'examId', 'examHash', 'options', 'state') || !isBoundedPlanJson(value)) return false;
   const { version, id, examId, examHash, options, state } = value as PlanSnapshot;
@@ -104,7 +134,10 @@ export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): valu
   const judged = Object.prototype.hasOwnProperty.call(state, 'decisions');
   // A sitting saved before #372 has no `numericGrader`: it keeps routing v1's numeric grading (`numericGraderOf`).
   const graded = Object.prototype.hasOwnProperty.call(state, 'numericGrader');
-  if (!fields(state, ...names, ...(judged ? ['decisions'] : []), ...(graded ? ['numericGrader'] : []))) return false;
+  // A sitting saved before #373 has no `times`: it records none, and its results say so.
+  const timed = Object.prototype.hasOwnProperty.call(state, 'times');
+  if (!fields(state, ...names, ...(judged ? ['decisions'] : []), ...(graded ? ['numericGrader'] : []),
+    ...(timed ? ['times'] : []))) return false;
   if (graded && state.numericGrader !== LEGACY_NUMERIC_GRADER && state.numericGrader !== NUMERIC_GRADER) return false;
   const { phase, slot, active, deadline, now, left, error, frozen, tools, visited, locked, items, routes } = state;
   if (!record(phase) || !Number.isSafeInteger(slot) || slot < 0 || slot > plan.slots.length ||
@@ -176,6 +209,7 @@ export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): valu
   const choice = (value: unknown) => validPlanChoice(value, profile.option_count);
   const unstarted = phase.kind === 'intro' && active ? new Set(modules.get(active)!.items.map(item => item.id)) : null;
   if (!validPlanDecisions(state.decisions, phase.kind, expectedItems)) return false;
+  if (timed && !validPlanTimes(state.times, locked, modules, options)) return false;
   return fields(items, ...expectedItems.map(item => item.id)) && expectedItems.every(({ id, kind, parts }) => {
     const item = items[id];
     return fields(item, 'response', 'marked', 'eliminated', ...(Object.prototype.hasOwnProperty.call(item ?? {}, 'annotations') ? ['annotations'] : [])) &&

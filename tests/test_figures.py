@@ -51,9 +51,9 @@ PINNED = {
     "fx-paper4": ("1ef42a3d12560960fbec2047d3668499ef6f70300a53f45ac0d3e856df8e574b",
                   "968ee1a9898e4a0ed255de54cf9dac285849c9319ff41e41afdb8f58c6e264ce",
                   "b9b850fd008f1ec4d73dcd46060caab4ea0b13f2044959e2a688f6aa095df1b7"),
-    "fx-sat-routing": ("8b28505d1469249a965e5a2dfd4dc16a17cd3886f9d8912ca12fbe956572bcb5",
-                       "de72c5eebde518763982cea4885fb0c3f35832a1d769f49197ad5d7518a14d12",
-                       "9894042cd56908cf41e571faefe189bcc832fee9579929504492e5d0193d9f41"),
+    "fx-sat-routing": ("f33b772846a22179b07165fd6a7d65c28417f03f352f24f438f99f67ea736665",
+                       "38596feb97f44511ed9ec11f88b05af9cac30070df9bd670d8651f0a49349aff",
+                       "e835d5ccd035e5848e9869ddaee339f83589fcc643b550561842a48bc62cafb8"),
 }
 
 
@@ -211,7 +211,11 @@ def write_figure(source: Path, name: str, data: bytes) -> None:
     digest = hashlib.sha256(data).hexdigest()
     for module in plan["modules"]:
         for item in module["items"]:
-            stems = [item["stem"], *(part["stem"] for part in item.get("parts", []))]
+            stems = [
+                item["stem"],
+                item.get("passage", []),
+                *(part["stem"] for part in item.get("parts", [])),
+            ]
             for stem in stems:
                 for block in stem:
                     if block.get("src") == f"figures/{name}":
@@ -302,6 +306,24 @@ def test_a_figure_in_a_written_part_is_checked(tmp_path: Path) -> None:
     (source / "figures/part-velocity.svg").unlink()
     (line,) = compile_error(source, tmp_path)
     assert line.startswith("figure.missing $/modules/1/items/0/parts/0/stem/1/src")
+
+
+def test_a_figure_in_a_passage_is_checked_and_packaged(tmp_path: Path) -> None:
+    """#373's passage holds blocks like a stem, so a figure there is checked and listed too."""
+    source = make_plan_dir(tmp_path)
+    plan = json.loads((source / "plan.json").read_text(encoding="utf-8"))
+    item = plan["modules"][0]["items"][0]
+    item["passage"] = [item["stem"].pop(1)]
+    (source / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
+    output = tmp_path / "out"
+    compile_plan(source, output)
+    manifest = read_script(output / "plan.js")["payload"]
+    assert "figures/graph-single.svg" in manifest["figures"]
+    questions = read_script(output / "questions/m1.js")["payload"]
+    assert questions["items"][0]["passage"] == item["passage"]
+    (source / "figures/graph-single.svg").unlink()
+    (line,) = compile_error(source, tmp_path / "again")
+    assert line.startswith("figure.missing $/modules/0/items/0/passage/0/src")
 
 
 # -- the block in the plan -------------------------------------------------------------------

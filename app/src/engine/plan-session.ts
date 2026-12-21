@@ -38,6 +38,13 @@ type Phase =
 /** Self-marking judgments of a finished sitting: item id, then criterion id, then 1 (earned) or 0 (not earned). */
 export type PlanDecisions = Record<string, Record<string, 0 | 1>>;
 
+/**
+ * How long a timed module took (#373): milliseconds of its allowed time used when it ended, and whether its time ran
+ * out or the student finished it. Kept for a module once it locks; an untimed module has none.
+ */
+export interface PlanModuleTime { used: number; endedBy: 'timeUp' | 'student' }
+export type PlanTimes = Record<string, PlanModuleTime>;
+
 export interface PlanState {
   phase: Phase;
   slot: number;
@@ -60,6 +67,11 @@ export interface PlanState {
    * before #372 has none and is graded by routing v1 for life: read it through `numericGraderOf`.
    */
   numericGrader?: NumericGrader;
+  /**
+   * Time used by each timed module the sitting has locked (#373). A new attempt starts with none recorded; an attempt
+   * saved before #373 has no field, records none and shows its times as not recorded.
+   */
+  times?: PlanTimes;
 }
 
 /** The attempt's numeric grader: its own, or routing v1's when it was created before the field existed. */
@@ -218,7 +230,9 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     phase: { kind: 'loading' }, slot: 0, active: null, deadline: null, now: clock.now(), left: false,
     error: false, frozen: null, tools: {}, visited: [], locked: [], items: {}, routes: {}, decisions: {},
     // A new attempt is graded by the shared response grader for life (#372).
-    numericGrader: NUMERIC_GRADER
+    numericGrader: NUMERIC_GRADER,
+    // A new attempt records the time each timed module takes (#373).
+    times: {}
   };
   let state: PlanState = freeze({ ...initial, decisions: initial.decisions ?? {}, saveFailed: false });
 
@@ -417,13 +431,33 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
     return true;
   }
 
+  /**
+   * The time a timed module used when it ends at `anchor` (#373): its allowed time less what was left on its clock.
+   * The deadline already carries any frozen time away, so that is not counted. Null for an untimed module, or an
+   * attempt saved before times were recorded.
+   */
+  function timeAt(anchor: number): PlanTimes | null {
+    const module = state.active && modules.get(state.active);
+    if (!state.times || !module || state.deadline === null) return null;
+    const minutes = modulePolicy(module, modules, options, null).minutes;
+    if (minutes === null) return null;
+    const allowed = minutes * minute;
+    const endedBy = anchor >= state.deadline ? 'timeUp' : 'student';
+    const used = endedBy === 'timeUp' ? allowed : Math.min(allowed, Math.max(0, allowed - (state.deadline - anchor)));
+    return { ...state.times, [module.id]: { used, endedBy } };
+  }
+
   function advance(anchor: number) {
     const slot = state.slot + 1;
     const next = plan.slots[slot];
     const phase: Phase = next?.type === 'route' ? { kind: 'routePending', source: next.source } : { kind: 'loading' };
     const active = state.active;
+    const times = timeAt(anchor);
     if (!calculatorClosed()) calculatorSession?.cancel();
-    update({ phase, slot, deadline: anchor, active: null, locked: active ? [...state.locked, active] : state.locked });
+    update({
+      phase, slot, deadline: anchor, active: null, locked: active ? [...state.locked, active] : state.locked,
+      ...(times ? { times } : {})
+    });
     return job ? job.then(load) : load();
   }
 

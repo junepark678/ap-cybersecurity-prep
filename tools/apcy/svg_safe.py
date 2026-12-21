@@ -44,8 +44,9 @@ ID = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}")
 CLASS = re.compile(r"[A-Za-z0-9_-]+(?: [A-Za-z0-9_-]+)*")
 DATA_NAME = re.compile(r"data-[a-z][a-z0-9-]{0,40}")
 # A data-* value is a token: no white space, quotes, markup, colon or hash, so it can never be read
-# as a URL or a reference. The pilot figures write expressions such as -x*(x-3)*(x-5)^2/24.
-DATA_VALUE = re.compile(r"[A-Za-z0-9._+\-*/^()]{1,200}")
+# as a URL or a reference. The pilot figures write expressions such as -x*(x-3)*(x-5)^2/24, and an
+# empty one for a curve drawn through its points alone.
+DATA_VALUE = re.compile(r"[A-Za-z0-9._+\-*/^()]{0,200}")
 LOCAL_URL = re.compile(r"url\(#([A-Za-z][A-Za-z0-9_-]{0,63})\)")
 GRAY = re.compile(r"#(?:([0-9a-fA-F])\1\1|([0-9a-fA-F]{2})\2\2)")
 

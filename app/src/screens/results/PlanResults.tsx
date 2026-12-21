@@ -8,6 +8,7 @@ import { paragraphs } from '../../render/versioned-plan';
 import { t, text } from '../../text/catalogue';
 import { planBreakdown } from './breakdown';
 import { planResultsModel, type FrqCriterion, type FrqView } from './plan-results';
+import { QuestionReview } from './QuestionReview';
 import { Summary } from './Summary';
 import './PlanResults.css';
 
@@ -16,6 +17,7 @@ const MARKS = 'plan-mark';
 const COMPACT = 'compact';
 const SUMMARY = 'summary';
 const MARK = 'mark';
+const REVIEW = 'review';
 type Judgment = 'earned' | 'not' | 'unjudged';
 const toJudgment = (decision: FrqCriterion['decision']): Judgment => decision === 1 ? 'earned' : decision === 0 ? 'not' : 'unjudged';
 const toDecision = (judgment: Judgment): 0 | 1 | null => judgment === 'earned' ? 1 : judgment === 'not' ? 0 : null;
@@ -202,19 +204,24 @@ export function PlanResults({ session, state, onJudge, figures }: { session: Pla
     return () => { current = false; };
   }, [session]);
 
-  const { visited, routes, items, decisions } = state;
+  const { visited, routes, items, decisions, times } = state;
   const numericGrader = numericGraderOf(state);
   const results = useMemo(() => {
     if (!loaded || loaded === 'failed') return loaded;
     try {
-      const model = planResultsModel({ manifest: session.manifest, ...loaded, visited, routes, items, decisions, numericGrader });
+      const model = planResultsModel({
+        manifest: session.manifest, ...loaded, visited, routes, items, decisions, numericGrader, options: session.options, times
+      });
       return { model, breakdown: planBreakdown(model.input), questions: loaded.questions };
     } catch { return 'failed' as const; }
-  }, [session, loaded, visited, routes, items, decisions, numericGrader]);
+  }, [session, loaded, visited, routes, items, decisions, numericGrader, times]);
+  const highlights = useMemo(() => planAnnotationStore(items), [items]);
 
   if (results === null) return <p role="status">{text.planResultsLoading}</p>;
   if (results === 'failed') return <p role="alert">{text.planResultsError}</p>;
   const { model, breakdown, questions } = results;
+  // The question review (#373) belongs to raw-tallies forms, whose keyed questions are the whole result.
+  const reviewing = breakdown.scoring === 'raw-tallies' && model.review.some(part => part.items.length > 0);
   const progress = progressOf(model.frqs);
   const announcement = `${t('planMarkProgress', { decided: progress.decided, total: progress.total })}.${progress.done ? ` ${text.planMarkDone}` : ''}`;
   const choose = (id: string) => {
@@ -226,8 +233,8 @@ export function PlanResults({ session, state, onJudge, figures }: { session: Pla
     {/* One live region for both views, always present so a change in it is announced wherever the student is. */}
     <p class="PlanResults__saving" role="status" {...data('figure', 'saving')}>{pending ? text.planResultsPending : settled && !state.saveFailed ? announcement : ''}</p>
     <Tabs label={text.resultsViews} prefix={VIEWS} selected={view} onSelect={setView}
-      tabs={model.frqs.length ? [{ id: SUMMARY, label: text.resultsTabSummary }, { id: MARK, label: text.planResultsTabMark }]
-        : [{ id: SUMMARY, label: text.resultsTabSummary }]} />
+      tabs={[{ id: SUMMARY, label: text.resultsTabSummary }, ...(model.frqs.length ? [{ id: MARK, label: text.planResultsTabMark }] : []),
+        ...(reviewing ? [{ id: REVIEW, label: text.resultsTabReview }] : [])]} />
     <section {...tabPanel(VIEWS, SUMMARY, view)} class="PlanResults__panel">
       {pending ? <p {...data('figure', 'summary-pending')}>{text.planResultsPending}</p>
         : <Summary breakdown={breakdown} onScoring={() => { if (model.frqs.length) choose(MARK); }} />}
@@ -235,6 +242,10 @@ export function PlanResults({ session, state, onJudge, figures }: { session: Pla
     {model.frqs.length ? <section {...tabPanel(VIEWS, MARK, view)} class="PlanResults__panel">
       {view === MARK ? <Marking frqs={model.frqs} questions={questions} figures={figures} state={state} onJudge={judge} shown={shown} saving={pending} onSummary={() => choose(SUMMARY)}
         selected={model.frqs.some(frq => frq.item.id === question) ? question : model.frqs[0]?.item.id ?? ''} onSelect={setQuestion} /> : null}
+    </section> : null}
+    {reviewing ? <section {...tabPanel(VIEWS, REVIEW, view)} class="PlanResults__panel">
+      {view === REVIEW ? <QuestionReview parts={model.review} questions={questions} letters={model.input.subject.letters}
+        domains={model.input.subject.domains} grader={model.numericGrader} figures={figures} highlights={highlights} /> : null}
     </section> : null}
   </section>;
 }
