@@ -1,7 +1,7 @@
 """The misleading-clue screens of SAT items: option length, wording, grammar and key position.
 
 A multiple-choice question must not be answerable from the shape of its options. This module holds
-the mechanical half of the screen (decisions 5 and 8 of docs/drafting/sat-authoring.md); the editorial
+the mechanical half of the screen (docs/drafting/sat-authoring.md, decisions 5 and 8); the editorial
 check of another model line reads each item once without its key and once with it, and covers what a
 rule cannot. Nothing here reads the passage to decide the answer: a rule fires on a property of the
 four options, the stem and the position of the key.
