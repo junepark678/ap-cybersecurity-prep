@@ -6,6 +6,24 @@ For each problem, show the rule and enough steps to explain it. [Unit 3 guide](.
 
 Differentiate \(a(x)=(2x^3+1)^5\), then evaluate \(a'(1)\).
 
+**Calculator lab — Check a nested rate**
+
+For \(q(x)=(2x^2+1)^3\), predict the derivative's sign at \(x=1\), then
+calculate it by hand with the chain rule, identifying the outer and inner
+derivatives. Treat \(x\) as meters and \(q\) as meters; the derivative is
+dimensionless. Start Calculator in **Graphing** mode with an empty workspace,
+select **Radians**, and press **Reset view**. Type the row below and press
+**Enter**. Read the numeric output in the accessible expression result. Compare
+with the hand value, explain what the sign tells you about the output, and
+report the absolute error. Use **Clear all** at the end.
+
+```text
+derivative((2*x^2+1)^3,1)
+```
+
+**Paper route.** Write the outer power derivative times the derivative of the
+inner quadratic, then substitute \(x=1\) and check each factor separately.
+
 ## Implicit differentiation
 
 At \((2,1)\), find the tangent slope to \(x^2+3xy+y^2=11\). Verify the point lies on the curve.

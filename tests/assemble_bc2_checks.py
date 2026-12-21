@@ -7,6 +7,7 @@ A change anywhere in the set invalidates the cross-item screen for the whole set
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 from pathlib import Path
 from typing import Any
@@ -77,12 +78,18 @@ def assemble(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
     old = load_yaml(LEDGER)
     if old.get("form") != FORM or old.get("protocol") not in {"bc-checks/2", "bc-checks/3"}:
         raise ValueError("unexpected BC-2 ledger identity or protocol")
-    if not old.get("events") or any(event.get("phase") != "plan" for event in old["events"]):
-        raise ValueError("refusing to replace non-plan events without their actual evidence")
+    if not any(event["phase"] == "plan" for event in old["events"]):
+        raise ValueError("missing frozen plan events")
     items, problems = bc_items.load_form_items(ROOT / "items/calculus-bc", FORM)
     if problems:
         raise ValueError(f"invalid source files for {FORM} {problems}")
     expected = bc_items.hashes(items, ITEMS)
+    digest = hashlib.sha256(yaml.safe_dump(expected).encode()).hexdigest()
+    for event in old["events"]:
+        if event["phase"] == "plan":
+            continue
+        if event["phase"] != "draft" or event["source_sha256"] != digest:
+            raise ValueError("cannot carry a later or stale review into this draft")
     if set(records) != set(expected):
         missing = sorted(set(expected) - set(records))
         unknown = sorted(set(records) - set(expected))

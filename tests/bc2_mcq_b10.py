@@ -48,6 +48,12 @@ Q13_BINDINGS = [
         r"<<speed>> centimeters per minute.",
         "0",
     ),
+    bound(
+        "stem",
+        r"Guide \(A\) is directly above \(L\), and guide \(B\) is directly above \(R\), "
+        r"so \(AL\) and \(BR\) are perpendicular to the horizontal slot.",
+        "0",
+    ),
     bound("figure", "A", "segments.cord-left.from"),
     bound("figure", "P", "segments.cord-left.to"),
     bound("figure", "P", "segments.cord-right.from"),

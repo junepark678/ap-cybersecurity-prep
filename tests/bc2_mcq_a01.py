@@ -213,7 +213,7 @@ def check_q05() -> dict[str, Any]:
 
 
 def check_q06() -> dict[str, Any]:
-    item, (left, right, at, center, lower, upper, divisor, power) = read(
+    item, (left, right, at, center, lower, upper, divisor, power, scale, transform_offset) = read(
         6,
         "left",
         "right",
@@ -223,10 +223,18 @@ def check_q06() -> dict[str, Any]:
         "upper_scale",
         "period_divisor",
         "power",
+        "transform_scale",
+        "transform_offset",
     )
     need(left == -right and left < at == 0 < right, "the approach input must lie between the edges")
+    need(at == 0, "the approach input is zero")
     need(divisor == 2 * right and power == 2, "the squared sine must go from zero to one")
     need(lower > 0 and upper > 0, "the curves must give lower and upper bounds")
+    need(
+        r"g(x)\le 2f(x)-1\le h(x)" in item["stem"][0]["text"],
+        "the graphed bounds must squeeze 2f(x)-1",
+    )
+    need(scale == 2 and transform_offset == 1, "the affine transform must be 2f(x)-1")
 
     spec = yaml.safe_load((ITEMS / item["figure"]["spec"]).read_text(encoding="utf-8"))
     curves = {curve["id"]: curve for curve in spec["curves"]}
@@ -237,20 +245,22 @@ def check_q06() -> dict[str, Any]:
     for edge in (left, right):
         need(g(float(edge)) == float(center - lower), "lower curve edge")
         need(h(float(edge)) == float(center + upper), "upper curve edge")
-    for offset in (float(right) / 10**exponent for exponent in range(1, 7)):
-        for x in (float(at) - offset, float(at) + offset):
+    for distance in (float(right) / 10**exponent for exponent in range(1, 7)):
+        for x in (float(at) - distance, float(at) + distance):
             need(g(x) <= float(center) <= h(x), "bounds on each side of the approach input")
-    numeric = (g(float(at)) + h(float(at))) / 2
+    squeezed_limit = (g(float(at)) + h(float(at))) / 2
     need(relative_gap(g(float(at)), h(float(at))) < 1e-8, "bounds meet at the approach input")
+    answer = (center + transform_offset) / scale
+    numeric = (squeezed_limit + transform_offset) / scale
     return exact(
         item,
-        center,
+        answer,
         numeric,
-        ("squeeze-by-continuous-bounds", "evaluate-plotted-curves"),
+        ("squeeze-transformed-expression", "invert-affine-transformation"),
         {
             "report-approach-input": at,
-            "average-bound-heights-at-edge": center + (upper - lower) / 2,
-            "read-upper-bound-at-edge": center + upper,
+            "omit-inversion": center,
+            "apply-transformation-forward": scale * center - transform_offset,
         },
     )
 
@@ -393,7 +403,9 @@ STEM = {
             bound("stem", r"The graphs of \(g\) and \(h\) are shown.", "0"),
             bound(
                 "stem",
-                r"A function \(f\) satisfies \(g(x)\le f(x)\le h(x)\) for every \(x\) "
+                r"A function \(f\) satisfies \(g(x)\le "
+                r"<<transform_scale>>f(x)-<<transform_offset>>\le h(x)\) "
+                r"for every \(x\) "
                 r"in \((<<left>>,<<right>>)\) other than \(<<at>>\).",
                 "0",
             ),

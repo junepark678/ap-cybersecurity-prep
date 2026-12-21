@@ -38,3 +38,23 @@ Use the separate answer file after completing the worksheet; it is linked from t
 worksheet. Keep the Markdown folder together for offline use. For print or offline PDF
 reading, keep the PDFs together and open this plan first. Print a unit's worksheet and
 answer key as separate documents.
+
+## Calculator labs
+
+Start each lab with a hand prediction. For offline practice, open
+`app/dist/gallery-calculator.html` from a local development build and choose
+**Graphing** under **Module calculator policy**. In a practice section that allows
+graphing, open **Calculator** and use **Mode** if it offers a choice. Start with
+an empty workspace reserved for the lab. **Clear all** removes existing rows.
+Each worksheet also gives a paper route and links to a separate key.
+
+- [Unit 1 · Locate a continuous function's roots](practice/unit-1.md#intermediate-value-theorem)
+- [Unit 2 · Read an instantaneous rate](practice/unit-2.md#average-and-instantaneous-rate-of-change)
+- [Unit 3 · Check a nested rate](practice/unit-3.md#chain-rule)
+- [Unit 4 · Velocity and speed on a track](practice/unit-4.md#position-velocity-and-acceleration-on-a-line)
+- [Unit 5 · Extrema from a derivative graph](practice/unit-5.md#first-derivative-test-and-monotonicity)
+- [Unit 6 · Net fluid accumulation](practice/unit-6.md#accumulation-functions)
+- [Unit 7 · Check a proposed solution](practice/unit-7.md#verifying-a-solution-of-a-differential-equation)
+- [Unit 8 · Net inflow over a time interval](practice/unit-8.md#net-change-and-accumulated-amount)
+- [Unit 9 · Survey outside a planted bed](practice/unit-9.md#area-between-polar-curves)
+- [Unit 10 · Trace geometric partial sums](practice/unit-10.md#sequences-partial-sums-and-the-divergence-test)

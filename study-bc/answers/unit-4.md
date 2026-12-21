@@ -21,3 +21,14 @@ For \(f(x)=\sqrt{x}\), \(f(9)=3\) and \(f'(9)=1/6\). Thus \(L(9.2)=3+(1/6)(0.2)=
 ## Position, velocity and acceleration on a line
 
 \(v(t)=2t-4\) meters per second and \(a(t)=2\) meters per second squared. Velocity is zero at \(t=2\), negative before and positive after, so direction changes at 2 seconds. The positive acceleration is consistent with velocity increasing through zero.
+
+**Calculator lab — Velocity and speed on a track**
+
+Differentiating \(s(t)=20+6t-2t^2\) gives \(v(t)=6-4t\). The calculator
+displays a velocity of \(-2\) meters per second at \(t=2\). The cart
+moves toward decreasing position. Its speed is the magnitude, \(2\) meters
+per second. Copying the signed velocity as the speed would make it negative.
+
+As a check, \(s(2+h)-s(2)=-2h-2h^2\), so the difference quotient tends
+to \(-2\). A numerical estimate can lose precision when nearby positions
+are rounded before subtraction.
