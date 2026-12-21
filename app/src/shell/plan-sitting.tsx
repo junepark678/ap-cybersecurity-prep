@@ -481,9 +481,10 @@ export function PlanSittingScreen({ session, title, figures, results, onLeave, o
   // (`tools.calculator`): every change goes to the session as an edit, so it is saved, exported and resumed with the
   // responses, and a refused change says so as a refused response does. Each part reads it afresh when it first opens
   // the calculator, after the session has applied the profile's rule for entering the part (`onEnter`: a `clear` part
-  // starts empty, a `keep` part goes on from the one before), so the stores are keyed by part, never shared. Whether
-  // the panel is open, and where it sits, is this window's view: it stays open from prompt to prompt, closes with the
-  // part, and closes at once when access ends (expiry, a confirmed finish, a pause, leaving), which stops its work.
+  // starts empty, a `keep` part goes on from the one before, and an `off` part, whatever its rule, leaves it as it
+  // was), so the stores are keyed by part, never shared. Whether the panel is open, and where it sits, is this
+  // window's view: it stays open from prompt to prompt, closes with the part, and closes at once when access ends
+  // (expiry, a confirmed finish, a pause, leaving), which stops its work.
   const calculatorStores = useMemo(() => new CalculatorStores({
     read: () => session.getState().tools.calculator,
     write: (_part, value) => {

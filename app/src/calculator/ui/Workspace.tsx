@@ -138,13 +138,17 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
   }, []);
 
   // Inputs shown that could not be computed are said once, when they fail (if a shown row has text to say it for);
-  // their rows say it until the inputs change. A commit of them that failed has said so, by its row, already.
+  // their rows say it until the inputs change. A commit of them that failed has said so, by its row, already: `miss`
+  // marks that, and the mark holds until the draw that publishes the row's words, which is the draw that shows the
+  // failure too (both come from the same task). Both effects run as that draw is laid out. A passive effect would run
+  // only after the next paint, or at the start of the next draw, so a draw's clearing of the mark could come after a
+  // slice that fails first, and the failure would be said twice (#350).
   const commitFailureSaid = useRef(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (evaluation.failed && !commitFailureSaid.current && store.state.expressions.some(item => item.visible && item.text.trim()))
       announce(calculatorText.resultFailed);
   }, [evaluation.failed]);
-  useEffect(() => { commitFailureSaid.current = false; });
+  useLayoutEffect(() => { commitFailureSaid.current = false; });
 
   function requestFocusNow(rowId: string) {
     const input = inputs.current.get(rowId);

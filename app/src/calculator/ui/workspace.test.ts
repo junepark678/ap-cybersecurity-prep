@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { h, render } from 'preact';
+import { h, options, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { calculatorText, ct } from '../../text/calculator';
@@ -53,6 +53,11 @@ class HeldChannels {
     while (this.held.length) act(() => { this.held.shift()!(); });
   }
 
+  /** Delivers the oldest held message alone, outside `act`: nothing is drawn until the caller draws. */
+  step() {
+    this.held.shift()!();
+  }
+
   /** Delivers held messages one at a time until `done` holds; false if none is left first. */
   deliverUntil(done: () => boolean): boolean {
     while (!done()) {
@@ -98,6 +103,42 @@ function type(input: HTMLInputElement, value: string) {
 const keydown = (element: Element, key: string, modifiers: KeyboardEventInit = {}) => act(() => {
   element.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...modifiers }));
 });
+/**
+ * Every message the status region says from the call on, in order, as an observer of the live region sees them: each
+ * change of its text is one message, a repeat included (it differs by a trailing no-break space, dropped here).
+ */
+function listen(): () => string[] {
+  const region = $('[role="status"]')!;
+  const records: MutationRecord[] = [];
+  const observer = new MutationObserver(list => { records.push(...list); });
+  observer.observe(region, { characterData: true, characterDataOldValue: true, childList: true, subtree: true });
+  return () => {
+    records.push(...observer.takeRecords());
+    return records.map((record, index) => {
+      if (record.type !== 'characterData') throw new Error('The status region replaced its text instead of changing it');
+      return (records[index + 1]?.oldValue ?? region.textContent ?? '').trim();
+    });
+  };
+}
+
+/**
+ * Holds Preact's draws and its after-paint effects until the test asks for them, as a browser orders them: a draw once
+ * the task that asked for it ends, and passive effects only after the next paint (or at the start of the component's
+ * next draw, if that comes first). A held slice can then run between a draw and its paint, as it can in a browser.
+ */
+function holdFrames() {
+  const before = { draw: options.debounceRendering, frame: options.requestAnimationFrame };
+  let draw: (() => void) | null = null;
+  let paint: (() => void) | null = null;
+  options.debounceRendering = callback => { draw = callback; };
+  options.requestAnimationFrame = callback => { paint = callback; };
+  return {
+    draw() { const next = draw; draw = null; next?.(); },
+    paint() { const next = paint; paint = null; next?.(); },
+    release() { options.debounceRendering = before.draw; options.requestAnimationFrame = before.frame; }
+  };
+}
+
 /** Every history entry, newest first, as its text and result. */
 const recorded = (store: CalculatorStore) => store.history.map(({ text, result: value }) => [text, value]);
 /** Activation from the keyboard: a click with no pointer detail, as Enter or Space on a focused button gives. */
@@ -374,15 +415,50 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
       channels.deliver();
       expect(row(1).dataset.state).toBe('failed');
       expect(status()).toBe(calculatorText.resultFailed);
-      const said = ct('announceValue', { number: 1, result: calculatorText.resultFailed });
+      const said = listen();
+      const failure = ct('announceValue', { number: 1, result: calculatorText.resultFailed });
       keydown(field(1), 'Enter');
       channels.deliver();
-      expect(status()).toBe(said);
-      // And again: each Enter that fails is said, not only the first.
+      expect(said()).toEqual([failure]);
+      // And again: each Enter that fails is said, once, by its row, not only the first.
       keydown(field(1), 'Enter');
       channels.deliver();
-      expect(status().replace(/\u00a0$/, '')).toBe(said);
+      expect(said()).toEqual([failure, failure]);
     } finally {
+      window.removeEventListener('error', listener);
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('a commit that fails before the draw before it has run its passive effects is said once, by its row, never again in general (#350)', () => {
+    const listener = (event: ErrorEvent) => { event.preventDefault(); };
+    window.addEventListener('error', listener);
+    const planSteps = RowEngine.prototype.planSteps;
+    vi.spyOn(RowEngine.prototype, 'planSteps').mockImplementation(function (this: RowEngine, rows, angle) {
+      if (!rows.some(({ text }) => text === 'boom')) return planSteps.call(this, rows, angle);
+      return (function* () { throw new Error('slice failed'); })() as ReturnType<RowEngine['planSteps']>;
+    });
+    const frames = holdFrames();
+    try {
+      mount();
+      type(field(1), 'boom');
+      channels.deliver();
+      expect(status()).toBe(calculatorText.resultFailed);
+      const said = listen();
+      // Enter on the last row adds one, so the inputs change and the row's failure is no longer shown; the commit's
+      // slice fails in the next task, after the draw and before its paint.
+      field(1).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      frames.draw();
+      expect(row(1).dataset.state).not.toBe('failed');
+      while (row(1).dataset.state !== 'failed') {
+        expect(channels.queued).toBeGreaterThan(0);
+        channels.step();
+        frames.draw();
+      }
+      for (let frame = 0; frame < 3; frame += 1) { frames.paint(); frames.draw(); }
+      expect(said()).toEqual([ct('announceValue', { number: 1, result: calculatorText.resultFailed })]);
+    } finally {
+      frames.release();
       window.removeEventListener('error', listener);
       vi.restoreAllMocks();
     }

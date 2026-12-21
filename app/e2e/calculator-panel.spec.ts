@@ -10,8 +10,9 @@ import { text } from '../src/text/catalogue';
 
 /**
  * #350 in the browser: the shipped calculator panel in a plan sitting, over the synthetic form fx-calc
- * (exams/fixtures/fx-calc). Its four parts carry the four calculator policies: scientific (keep), switchable (keep),
- * off (keep) and graphing (clear). The calculator's state is the attempt's own, so it is saved, exported, imported and
+ * (exams/fixtures/fx-calc). Its five parts carry the calculator policies: scientific (keep), switchable (keep), off
+ * (clear, which an off part never applies), graphing (keep) and graphing (clear). The calculator's state is the
+ * attempt's own, so it is saved, exported, imported and
  * resumed with the responses, and never shared between attempts; the panel opens docked at the right, floats where it
  * is dragged, resized or moved from the keyboard, stays inside the content band whatever the window does, and closes
  * at once when access ends. Every test starts from an empty profile and types its own expressions, so the data is the
@@ -68,6 +69,18 @@ function expectInside(inner: Box, outer: Box) {
   expect(inner.y).toBeGreaterThanOrEqual(outer.y - 0.5);
   expect(inner.x + inner.width).toBeLessThanOrEqual(outer.x + outer.width + 0.5);
   expect(inner.y + inner.height).toBeLessThanOrEqual(outer.y + outer.height + 0.5);
+}
+
+/**
+ * The focused control is `name`, wholly inside the window (not only the frame, which is wider than a narrow window and
+ * scrolls), and the panel is wholly inside the band.
+ */
+async function expectFocusShown(page: Page, name: string) {
+  const focused = page.locator(':focus');
+  await expect(focused).toHaveAccessibleName(name);
+  const { width, height } = page.viewportSize()!;
+  expectInside(await box(focused), { x: 0, y: 0, width, height });
+  expectInside(await box(panelOf(page)), await band(page));
 }
 
 /** Presses on `handle`, moves by (dx, dy) in steps, as a hand would, and lets go. */
@@ -139,8 +152,10 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
   const kept = await stored(page);
   await endSection(page);
 
-  // Section 3: off. No Calculator, no panel, no region; the kept state waits, untouched.
+  // Section 3: off, with the profile's `clear` rule. No Calculator, no panel, no region; a part that offers none
+  // applies no rule, so the saved state waits, untouched, from its intro to its end.
   await expect(heading(page, 'Section 3')).toBeFocused();
+  expect(await stored(page)).toEqual(kept);
   await startSection(page);
   await expect(promptPane(page)).toBeVisible();
   await expect(opener(page)).toHaveCount(0);
@@ -150,8 +165,20 @@ test('each part offers the calculator its policy allows, keeps or clears it as t
   await shot('off', 'viewport');
   await endSection(page);
 
-  // Section 4: graphing, clear. The profile's rule empties it on entry, whatever the parts before kept.
+  // Section 4: graphing, keep. It opens on what section 2 saved, before the part that was off.
   await expect(heading(page, 'Section 4')).toBeFocused();
+  expect(await stored(page)).toEqual(kept);
+  await startSection(page);
+  panel = await openPanel(page);
+  await expect(panel).toHaveAttribute('data-mode', 'graphing');
+  await expect(texts(panel)).resolves.toEqual(['2^10', '']);
+  await expect(result(panel, 1)).toHaveText('= 1024');
+  expect(await stored(page)).toEqual(kept);
+  await shot('graphing-kept-after-off', 'viewport');
+  await endSection(page);
+
+  // Section 5: graphing, clear. The profile's rule empties it on entry, whatever the parts before kept.
+  await expect(heading(page, 'Section 5')).toBeFocused();
   expect(await stored(page)).toBeUndefined();
   await startSection(page);
   panel = await openPanel(page);
@@ -269,14 +296,19 @@ test('the panel floats where it is dragged, resized or moved by keyboard, stays 
   let moved = await box(panel);
   expect(moved.x).toBeCloseTo(clamped.x + 16, 0);
   expect(moved.y).toBeCloseTo(clamped.y - 16, 0);
+  await expectFocusShown(page, words.movePanel);
   await page.keyboard.press('Shift+ArrowRight');
   expect((await box(panel)).x).toBeCloseTo(moved.x + 64, 0);
-  for (let step = 0; step < 6; step += 1) await page.keyboard.press('Shift+ArrowLeft');
+  for (let step = 0; step < 6; step += 1) {
+    await page.keyboard.press('Shift+ArrowLeft');
+    await expectFocusShown(page, words.movePanel);
+  }
   expect((await box(panel)).x).toBeCloseTo(area.x, 0);
   await grip.focus();
   const sized = await box(panel);
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowUp');
+  await expectFocusShown(page, words.resizePanel);
   moved = await box(panel);
   expect(moved.width).toBeCloseTo(sized.width + 16, 0);
   expect(moved.height).toBeCloseTo(sized.height - 16, 0);
@@ -304,6 +336,7 @@ test('the panel floats where it is dragged, resized or moved by keyboard, stays 
   await button(panel, words.dockPanel).click();
   await expect(panel).toHaveAttribute('data-placement', 'docked');
   await expect(move).toBeFocused();
+  await expectFocusShown(page, words.movePanel);
   const redocked = await box(panel);
   expect(redocked.x + redocked.width).toBeCloseTo(area.x + area.width, 0);
   expect((await box(content)).x + (await box(content)).width).toBeLessThanOrEqual(redocked.x + 0.5);
@@ -404,13 +437,36 @@ for (const [name, viewport, scale] of [
       // Past the panel, the footer.
       await expect(page.locator('.ExamFrame__footer :focus')).toHaveCount(1);
 
-      // The handles work from the keyboard here too, and the panel stays inside the band.
+      // The handles work from the keyboard here too. The frame is wider and taller than the window, so a handle can
+      // be carried out of the window: after every step the panel stays inside the band, and the frame scrolls to keep
+      // the focused handle wholly on screen.
       await button(panel, words.movePanel).focus();
-      await page.keyboard.press('Shift+ArrowLeft');
+      for (const key of [
+        ...Array<string>(9).fill('Shift+ArrowLeft'), ...Array<string>(6).fill('Shift+ArrowDown'),
+        'ArrowRight', 'ArrowUp', ...Array<string>(4).fill('Shift+ArrowUp'), ...Array<string>(9).fill('Shift+ArrowRight'),
+      ]) {
+        await page.keyboard.press(key);
+        await expectFocusShown(page, words.movePanel);
+      }
       await expect(panel).toHaveAttribute('data-placement', 'floating');
-      expectInside(await box(panel), await band(page));
-      await button(panel, words.movePanel).focus();
+      for (const key of ['Shift+ArrowLeft', 'Shift+ArrowLeft', 'Shift+ArrowLeft', 'Shift+ArrowDown']) {
+        await page.keyboard.press(key);
+        await expectFocusShown(page, words.movePanel);
+      }
       await shot(`${name}-floating`, 'viewport');
+      await button(panel, words.resizePanel).focus();
+      for (const key of [...Array<string>(4).fill('Shift+ArrowRight'), ...Array<string>(3).fill('Shift+ArrowDown'), 'ArrowLeft', 'ArrowUp']) {
+        await page.keyboard.press(key);
+        await expectFocusShown(page, words.resizePanel);
+      }
+      await shot(`${name}-resized`, 'viewport');
+
+      // Dock from the keyboard: focus moves to Move panel where the docked panel is, and that is on screen too.
+      await button(panel, words.dockPanel).focus();
+      await page.keyboard.press('Enter');
+      await expect(panel).toHaveAttribute('data-placement', 'docked');
+      await expectFocusShown(page, words.movePanel);
+      await shot(`${name}-docked-again`, 'viewport');
       await page.keyboard.press('Escape');
       await expect(panel).toHaveCount(0);
       await expect(opener(page)).toBeFocused();

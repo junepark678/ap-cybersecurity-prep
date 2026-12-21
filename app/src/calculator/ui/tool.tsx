@@ -143,6 +143,14 @@ function measure(panel: HTMLElement | null): { rect: PanelRect; bounds: PanelBou
   };
 }
 
+/** Scrolls whatever holds `panel` just enough to show the control focused in it, if one is. */
+function revealFocus(panel: HTMLElement | null) {
+  const focused = panel?.ownerDocument.activeElement;
+  if (!panel || !(focused instanceof HTMLElement) || !panel.contains(focused)) return;
+  // jsdom draws nothing and has no scrolling.
+  if (typeof focused.scrollIntoView === 'function') focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
 /**
  * A press on the title bar or an edge, outside a button, leaves focus where it was (in an expression, say) instead of
  * dropping it on the page: dragging the panel is not a reason to lose the student's place.
@@ -174,7 +182,8 @@ export interface CalculatorPanelProps {
  *
  * It opens docked at the right of the content band. Dragging its title bar moves it, and dragging its edges or the grip
  * resizes it; either way it floats over the band from then on, and Dock puts it back. From the keyboard, the arrow keys
- * on Move panel move it and on Resize panel resize it (Shift for larger steps). It always stays inside the band.
+ * on Move panel move it and on Resize panel resize it (Shift for larger steps). It always stays inside the band, and
+ * after a move from the keyboard, Dock, or a change of the band's size, the focused control is scrolled into view.
  */
 export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED, onPlacement }: CalculatorPanelProps) {
   const titleId = 'calculator-panel-title';
@@ -185,6 +194,24 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
   const floating = !placement.docked;
   const movable = !!onPlacement;
   const moveHandle = useRef<HTMLButtonElement>(null);
+
+  // Below the frame's 960 x 540 floor (a 320 px window, 200% zoom) the frame scrolls, and a move from the keyboard,
+  // Dock, or a band that changes size under the panel can carry the focused control out of the window. So once the
+  // panel is drawn at its new place, the frame scrolls just enough to show that control again. A drag with the pointer
+  // is left alone: scrolling while it lasts would pull the panel out from under the pointer.
+  const reveal = useRef(false);
+  useLayoutEffect(() => {
+    if (!reveal.current) return;
+    reveal.current = false;
+    revealFocus(panel.current);
+  }, [placement]);
+  useLayoutEffect(() => {
+    const area = panel.current?.parentElement;
+    if (!area || typeof ResizeObserver !== 'function') return;
+    const observer = new ResizeObserver(() => revealFocus(panel.current));
+    observer.observe(area);
+    return () => observer.disconnect();
+  }, []);
 
   /** Starts a drag of the bar (`move`) or of `edges`; a press that never travels past the threshold stays a click. */
   const drag = (gesture: Gesture) => (event: PointerEvent) => {
@@ -224,6 +251,7 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
     event.preventDefault();
     const start = measure(panel.current);
     if (!start) return;
+    reveal.current = true;
     onPlacement({
       docked: false,
       rect: gesture === 'move' ? moveRect(start.rect, step.dx, step.dy, start.bounds) : growRect(start.rect, step.dx, step.dy, start.bounds)
@@ -254,8 +282,10 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
       <span class="CalcPanel__actions">
         {/* Dock goes once the panel is docked, so focus stays in the panel, on the handle that floats it again. */}
         {movable && floating ? <IconButton icon="dock" label={calculatorText.dockPanel} onClick={() => {
+          reveal.current = true;
           onPlacement(DOCKED);
-          moveHandle.current?.focus();
+          // Shown where it lands, once the panel is docked, not where it was.
+          moveHandle.current?.focus({ preventScroll: true });
         }} /> : null}
         <IconButton icon="close" label={calculatorText.closeCalculator} onClick={onClose} />
       </span>

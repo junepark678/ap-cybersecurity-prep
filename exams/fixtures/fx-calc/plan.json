@@ -21,6 +21,10 @@
     {
       "type": "module",
       "module": "m4"
+    },
+    {
+      "type": "module",
+      "module": "m5"
     }
   ],
   "modules": [
@@ -140,14 +144,14 @@
       "id": "m3",
       "minutes": 5,
       "directions": [
-        "Synthetic directions for the third part: no calculator."
+        "Synthetic directions for the third part: no calculator, and the profile's clear rule set."
       ],
       "review": "module",
       "includes": [],
       "tools": {
         "calculator": {
           "mode": "off",
-          "onEnter": "keep"
+          "onEnter": "clear"
         },
         "reference": false
       },
@@ -177,14 +181,14 @@
       "id": "m4",
       "minutes": 6,
       "directions": [
-        "Synthetic directions for the fourth part: a graphing calculator, cleared on entry."
+        "Synthetic directions for the fourth part: a graphing calculator, kept from the parts before."
       ],
       "review": "module",
       "includes": [],
       "tools": {
         "calculator": {
           "mode": "graphing",
-          "onEnter": "clear"
+          "onEnter": "keep"
         },
         "reference": false
       },
@@ -207,15 +211,52 @@
           ],
           "pretest": false,
           "subject": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "minutes": 6,
+      "directions": [
+        "Synthetic directions for the fifth part: a graphing calculator, cleared on entry."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "graphing",
+          "onEnter": "clear"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-calc-m5-q01",
+          "kind": "choice",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic calculator prompt 1 of part 5."
+            }
+          ],
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pretest": false,
+          "subject": "synthetic"
         },
         {
-          "id": "fx-calc-m4-q02",
+          "id": "fx-calc-m5-q02",
           "kind": "choice",
           "number": 2,
           "stem": [
             {
               "type": "paragraph",
-              "text": "Synthetic calculator prompt 2 of part 4."
+              "text": "Synthetic calculator prompt 2 of part 5."
             }
           ],
           "options": [
