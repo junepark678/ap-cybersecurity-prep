@@ -15,7 +15,9 @@ development tooling only; nothing in this chapter ships in the app.
 The Calculus BC chapter ([`calculus-bc-authoring.md`](calculus-bc-authoring.md)) is the model:
 this chapter reuses its machinery (params, bindings, `task`, the option rules, the figure
 read-back, the duplicate normaliser, the ledger idea) and generalises a tool only where SAT needs
-it. The Calculus BC outputs are byte-identical to before; the tests still hold them.
+it. The dependency runs one way: `sat_items` and `sat_figures` import the BC modules, and
+`bc_items.param_problems` takes the figure-input map of the SAT data displays from its caller. The
+Calculus BC outputs are byte-identical to before; the tests still hold them.
 
 ## What lives where
 
@@ -40,10 +42,11 @@ uv run apcy blueprint sat items check FORM                  # every rule, then `
 uv run apcy blueprint sat items figures FORM [--write]      # re-draw and read back every figure
 uv run apcy blueprint sat items hashes FORM                 # item hash of each record
 uv run apcy blueprint sat items authored FORM               # the `sat-authored` projection `sat conform` reads
-uv run apcy blueprint sat items plan FORM -o DIR            # v2 plan source of the drafted modules
-uv run apcy blueprint sat items plan FORM -o DIR --complete # the whole form: six modules, routes, break
+uv run apcy blueprint sat items plan FORM -o DIR            # plan source of the drafted modules: does NOT compile alone
+uv run apcy blueprint sat items plan FORM -o DIR --complete # the whole form (needs every slot drafted)
+uv run apcy blueprint sat items plan FORM -o DIR --complete --scaffold  # partly drafted form, placeholders: compiles
 uv run apcy blueprint sat items ledger FORM                 # reviews/sat/FORM/drafts.yaml against the records
-uv run apcy compile-plan DIR -o OUT                         # the v2 compiler
+uv run apcy compile-plan DIR -o OUT                         # the v2 compiler (a --complete plan only)
 PYTHONPATH=tests uv run python tests/sat_machine_sat1.py --ledger --write   # recompute the pilot ledger
 ```
 
@@ -112,12 +115,20 @@ registered, the rest are not names that matter to the duplicate screen).
 
 **Choice.** `sat items plan FORM -o DIR` writes `plan.json` and `keys/<module>.json` plus the
 figures. Without `--complete` it writes only the modules that hold a drafted item, as plain module
-slots. With `--complete` it writes the whole form: the six modules, the route after `m1` and after
+slots: that output is a view of what is drafted and **does not compile on its own**, because the
+`sat/1` profile requires a route from `r1` and from `m1`. Only a `--complete` plan compiles, and a
+partly drafted form compiles only as `--complete --scaffold`. With `--complete` it writes the whole form: the six modules, the route after `m1` and after
 `r1` with the thresholds read from the `sat/1` profile (`route_rules`, 15 and 12), and the ten-minute
 skippable break, and it refuses while any slot has no record. Each item gets `domain`, `skill` and
-`kind` (`choice` or `numeric`), a `stem`, a `passage` and the keys with their rationale. A figure
-becomes its alt-text paragraph and the SVG is copied to `figures/` until the v2 figure block (#448)
-exists. `--scaffold` (with `--complete`) fills each undrafted slot with a labelled placeholder so a
+`kind` (`choice` or `numeric`), a `stem`, a `passage` and the keys with their rationale; a pretest
+question is presented and not scored, so the package carries no key for it (the record keeps its key
+and rationale). The plan title is neutral ("Reading, Writing and Math Practice, form N"): no test
+name or trademark reaches a student-visible title, and a test fails if one does. A figure becomes
+two paragraphs, its alt text and its long description (so the question can be answered from the
+compiled package alone), and the SVG is copied to `figures/` until the v2 figure block (#448)
+exists. The accessible text says what the figure shows and never the answer: rule `item figure`
+refuses an alt text or description that contains the keyed expression, or a keyed number the spec
+does not itself draw. `--scaffold` (with `--complete`) fills each undrafted slot with a labelled placeholder so a
 partly drafted form can still be compiled as a whole; it is a build check and is never committed
 or shipped.
 
@@ -202,11 +213,16 @@ screenshot or raster (no alt text, no scaling, offline fails nothing but accessi
 **Choice.** `reviews/sat/<form>/drafts.yaml` (schema `sat-review-drafts`) holds one author-side row
 for each drafted item: the item hash, the slot hash, the author (model, family and *line*), the
 `machine` record, the seven screens (structure, duplicate, clues, figure, accessibility, scope,
-time), `solves: []` and `status: drafted`. The screens are recomputed from the records and the file
+time), `solves: []` and `status: drafted`. A refresh (`tests/sat_machine_sat1.py --ledger --write`,
+`sat_drafts.refresh_ledger`) recomputes the derived fields and keeps every editorial event, every
+finding and the author, solves and status of each item whose hash did not change; an event whose
+reviewed hash no longer matches is kept and reported by `check_drafts` (`source_sha256 differs`)
+until a reviewer reads the new version. The screens are recomputed from the records and the file
 must equal them; the machine record is the row's own claim and `tests/test_sat_machine_sat1.py`
 holds it equal to what the checks regenerate. Scope and time are `n/a` with the reason "belongs to
 #370". An `editorial` event is the independent check of one batch by a reviewer of another model
-line (another family where the batch has any of the reviewer's own family): its `id`, date, the
+line, and independent of **every** author the batch covers (another family wherever any covered
+author is of the reviewer's family): its `id`, date, the
 author lines and items it covers, the `source_sha256` of the item hashes it read, a verdict
 (`pass`, `revise`, `blocked`) and the report path `reviews/sat/<form>/editorial-<batch>.md`; its
 findings are rows of `findings`. The sealed blind solves are #370's and are not done here. When #370
@@ -290,9 +306,9 @@ item, not of a module); drafting by skill across modules (the module mix is what
 
 | Item | Key | Stimulus / figure | Check kind | Result |
 |---|---|---|---|---|
-| `sat-1-r1-q08` | C | paired text on a songbook's modernised spelling, 2 labelled texts | mechanical | rules pass; both quotes verbatim; rationale names A to D |
+| `sat-1-r1-q08` | C | paired text: an editor's reason for modernised spelling and a critic's ranking of duties; the key relates the two | mechanical | rules pass; both quotes verbatim; rationale names A to D |
 | `sat-1-r1-q12` | A | text and a 4-row table of seed germination days (alt generated) | mechanical | rules pass; quote and cells verbatim; table alt equals generated |
-| `sat-1-r1-q16` | D | conventions: a comma plus conjunction between two clauses, one blank | mechanical | rules pass; convention named; article screen not applicable |
+| `sat-1-r1-q16` | B | conventions: a semicolon and a comma around *however* between two sentences, one blank; each distractor has one clear error | mechanical | rules pass; convention named; article screen not applicable |
 | `sat-1-r1-q25` | B | five notes on a reading room; key draws on notes 1 and 3 | mechanical | rules pass; two distinct notes in range |
 | `sat-1-m1-q02` | B | `function-graph` of a parabola, five marked lattice points | structural | exact fit and evaluation agree; three sign distractors reproduced; SVG read back |
 | `sat-1-m1-q06` | 8 | context only (a mosaic panel's area) | exact | scan and quadratic formula (discriminant 529) agree; accepted forms `8`; 15, -15, 113 refused |
@@ -302,11 +318,9 @@ item, not of a module); drafting by skill across modules (the module mix is what
 
 ## Unsettled
 
-* **Calculator mode.** The blueprint's Math modules say `calculator: {mode: switchable, onEnter:
-  clear}` and the `sat/1` profile permits only `off` and `graphing`, so the whole form is refused by
-  `compile-plan` with `profile.policy` at the three Math modules. `sat items plan --calculator-mode
-  graphing` maps it for a build check; no record, blueprint or profile was edited. Whoever owns the
-  profile (#371) decides whether the profile gains `switchable` or the blueprint changes.
+* **Calculator mode (settled).** The blueprint's `switchable` mode is now permitted by the `sat/1`
+  profile (`policies.calculator` gained `switchable`), and the plan source writes the blueprint's
+  mode unchanged; a complete scaffolded `sat-1` compiles with no override.
 * **Figure block (#448).** Figures are alt-text paragraphs plus a copied SVG until the block exists;
   the allowlist cap is provisional.
 * **Notes as bullets.** There is no list block, so notes compile to `• ` paragraphs (decision 2).

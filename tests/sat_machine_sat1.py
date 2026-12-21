@@ -67,7 +67,7 @@ def bound(kind: str, text: str, at: str = "") -> Binding:
 def inputs(item: dict[str, Any], *names: str, task: str, bindings: list[Binding]) -> list[Fraction]:
     """The params `names` of the item, after the validator's own check of the params against the
     stem and the figure, and after requiring the task and bindings this check reads."""
-    problems = bc_items.param_problems(item, ITEMS)
+    problems = bc_items.param_problems(item, ITEMS, sat_figures.figure_input_map)
     need(not problems, "; ".join(f"{p.where}: {p.measured}" for p in problems))
     need(item["task"] == task, f"the task is {item['task']!r}, not {task!r}")
     have = sorted((b["in"], b.get("at", ""), b["text"]) for b in item["bindings"])
@@ -517,13 +517,15 @@ def records() -> dict[str, dict[str, Any]]:
 def ledger() -> dict[str, Any]:
     """The author-side ledger of the pilot, recomputed: derived fields from the records, the machine
     record of each Math item from the checks above, no solves (sealed solves belong to #370) and no
-    editorial events (a reviewer of another model line writes those)."""
+    editorial events of its own: those, the findings and the solves of an unchanged item are kept
+    from the committed file (`sat_drafts.refresh_ledger`), so a refresh never erases them."""
     record = load_yaml(BLUEPRINT)
     items, problems = sat_items.load_form_items(ITEMS.parent, "sat-1")
     need(not problems, f"the records do not load: {problems}")
     duplicates = sat_drafts.duplicate_pairs(ITEMS.parent, sat_items.REGISTRY_PATH)
     rows = sat_drafts.ledger_rows(record, items, ITEMS, records(), AUTHOR, duplicates)
-    return sat_drafts.new_ledger(record, rows)
+    old = load_yaml(LEDGER) if LEDGER.is_file() else None
+    return sat_drafts.refresh_ledger(record, rows, old)
 
 
 def main(argv: list[str]) -> int:

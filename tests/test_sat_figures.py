@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from apcy import bc_items, sat_figures
+from apcy import sat_figures
 
 FIGURES = Path("items/sat/sat-1/figures")
 BAR = FIGURES / "sat-1-m1-q14.fig.yaml"
@@ -119,7 +119,7 @@ def test_the_accessible_text_names_every_value() -> None:
 
 
 def test_a_bar_graph_feeds_the_binding_inputs() -> None:
-    inputs = bc_items.figure_input_map(bar())
+    inputs = sat_figures.figure_input_map(bar())
     assert (
         inputs["series.students.values"] == "1, 3, 6, 4, 4, 2"
         and inputs["categories"] == "0, 1, 2, 3, 4, 5"

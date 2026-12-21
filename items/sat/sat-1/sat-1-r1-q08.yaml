@@ -25,7 +25,7 @@ fingerprint:
   task_shape: predict-response-across-texts
   concept: editing-choice-tradeoff
   evidence_kind: paired-claims
-  direction: partial-concession
+  direction: priority-ranking
 passage:
   kind: paired-text
   texts:
@@ -34,32 +34,32 @@ passage:
         - "Editors of folk-song collections must decide how to print the words their singers used. In the Harlow Valley songbook, the nineteenth-century collector Ines Calloway spelled each dialect word the way her singers pronounced it. The modern editor Marit Voss replaced those spellings with standard ones in her new edition, arguing that a choir reading at sight stumbles over unfamiliar spellings and may drop a song before ever learning it."
     - label: Text 2
       paragraphs:
-        - "Reviewing Voss's edition, the critic Dev Aldous grants that the new spellings are easier to read but doubts that ease should settle the matter. In his view, Calloway's odd spellings are themselves evidence: they preserve how people in the valley spoke a century and a half ago, and once they are replaced, that record cannot be recovered from the printed page."
+        - "Reviewing Voss's edition, the critic Dev Aldous writes that an edition's first duty is to the people who sang the songs rather than to those who will sing them next. Calloway's odd spellings, he points out, are the only surviving trace of how those people spoke a century and a half ago. Replace them, he warns, and that trace is gone from the printed page for good."
 stem:
   - type: paragraph
     text: "Based on the texts, how would Dev Aldous most likely respond to Marit Voss's reason for replacing Ines Calloway's spellings?"
 options:
-  A: He would reject it, arguing that choirs read dialect spellings more accurately than they read standard ones.
-  B: He would endorse it, adding that the main purpose of any edition is to help choirs learn songs quickly.
-  C: He would grant that it makes the songs easier to read but argue that the change erases evidence he values.
-  D: He would dismiss it as beside the point, since he doubts that any choir sings from a printed edition.
+  A: He would agree that choirs deserve first consideration and add that old spellings should be modernised in modern editions.
+  B: He would deny that choirs ever stumble over unfamiliar spellings and say that the new edition solves a problem that does not exist.
+  C: He would allow that standard spellings help singers but hold that this benefit ranks below preserving how the original singers spoke.
+  D: He would propose that future editions print both spellings so that choirs and historians can each use the version that suits them.
 key: C
 support:
   quotes:
-    - grants that the new spellings are easier to read
-    - that record cannot be recovered from the printed page
+    - first duty is to the people who sang the songs rather than to those who will sing them next
+    - gone from the printed page for good
 rationale:
   - type: paragraph
-    text: "Choice C is correct. Text 1 gives Voss's reason: standard spellings spare a choir reading at sight. Text 2 says Aldous grants that the new spellings are easier to read, yet argues that replacing Calloway's spellings destroys a record of how the valley's people spoke that cannot be recovered from the printed page."
+    text: "Choice C is correct. Text 1 gives Voss's reason: a choir reading at sight stumbles over unfamiliar spellings, so standard ones help singers. Text 2 does not answer that reason directly; it says an edition's first duty is to the people who sang the songs rather than to those who will sing them next, and that replacing Calloway's spellings loses the only trace of how those people spoke. Putting the two together, Aldous would count the benefit to singers as real but rank it below preserving that record."
   - type: paragraph
-    text: "Choice A reverses Text 2, which concedes that the new spellings are easier to read. Choice B turns Aldous's doubt into agreement, although he doubts that ease should settle the matter. Choice D invents a claim about choirs that neither text makes."
+    text: "Choice A reverses the ranking in Text 2, which puts the original singers before the singers of the future. Choice B denies Voss's observation about choirs, which Text 2 never disputes. Choice D proposes printing both spellings, a remedy that neither text mentions."
 distractors:
   - option: A
-    error: contradicts-concession
-    note: Reverses the concession in Text 2 by claiming Aldous thinks dialect spellings are easier to read than standard ones.
+    error: reverses-priority
+    note: Gives first consideration to the choirs, the opposite of the order of duty that Text 2 states.
   - option: B
-    error: unsupported-endorsement
-    note: Treats Aldous as agreeing with Voss and attributes to him a view of an edition's purpose that Text 2 never states.
+    error: denies-uncontested-claim
+    note: Has Aldous dispute Voss's point about choirs stumbling, which Text 2 does not address, so the claim goes beyond the evidence.
   - option: D
-    error: invented-position
-    note: Gives Aldous a claim about whether choirs sing from printed editions that neither text supports.
+    error: invented-proposal
+    note: Credits Aldous with a compromise, printing both spellings, that neither text proposes.

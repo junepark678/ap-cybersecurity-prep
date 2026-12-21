@@ -167,11 +167,11 @@ def test_a_carry_case_accepts_the_rounded_whole_number() -> None:
     )
 
 
-@pytest.mark.skipif(
-    shutil.which("node") is None, reason="needs node to read the TypeScript reference"
-)
 def test_the_derivation_agrees_with_the_typescript_grader(tmp_path: Path) -> None:
-    keys = list(CARRY) + ["1/3", "7/8", "0.0004", "99999.5", "-1/3", "8"]
+    """Skipped only when node is absent; with node on PATH a failure to read the grader fails."""
+    if shutil.which("node") is None:
+        pytest.skip("node is not installed")
+    keys = list(CARRY) + ["9.996", "1/3", "7/8", "0.0004", "99999.5", "-1/3", "8"]
     spells = lib.spellings()
     (tmp_path / "in.json").write_text(
         json.dumps({"keys": keys, "spells": spells}), encoding="utf-8"
@@ -191,8 +191,7 @@ def test_the_derivation_agrees_with_the_typescript_grader(tmp_path: Path) -> Non
         text=True,
         check=False,
     )
-    if done.returncode != 0:
-        pytest.skip(f"node cannot read the reference here: {done.stderr[-200:]}")
+    assert done.returncode == 0, f"node cannot read the TypeScript grader: {done.stderr[-300:]}"
     graded = json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))
     for key in keys:
         value = lib.parse(key)
@@ -205,3 +204,37 @@ def test_a_check_failure_reports_not_passes(copy_of_items: Path) -> None:
     with pytest.raises(machine.CheckFailure):
         machine.check_q16()
     assert copy.deepcopy(machine.CHECKS) == machine.CHECKS
+
+
+def test_regenerating_the_ledger_keeps_the_editorial_events_and_findings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    committed = load_yaml(LEDGER)
+    committed["editorial"] = [
+        {
+            "id": "sat-1-E001",
+            "date": "2026-12-21",
+            "author_lines": ["claude-sonnet"],
+            "reviewer": {"model": "gpt-6.3-astra", "family": "openai", "line": "gpt-astra"},
+            "items": [committed["rows"][0]["item"]],
+            "source_sha256": "0" * 64,
+            "verdict": "pass",
+            "report": "reviews/sat/sat-1/editorial-pilot.md",
+            "findings": [],
+        }
+    ]
+    committed["findings"] = [
+        {
+            "id": "sat-1-F001",
+            "item": committed["rows"][0]["item"],
+            "kind": "clue",
+            "status": "open",
+            "summary": "A cue.",
+        }
+    ]
+    path = tmp_path / "drafts.yaml"
+    path.write_text(yaml.safe_dump(committed, sort_keys=False), encoding="utf-8")
+    monkeypatch.setattr(machine, "LEDGER", path)
+    again = machine.ledger()
+    assert again["editorial"] == committed["editorial"]
+    assert again["findings"] == committed["findings"]

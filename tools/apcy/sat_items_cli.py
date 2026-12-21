@@ -167,11 +167,6 @@ def plan_command(argv: list[str]) -> int:
         action="store_true",
         help="with --complete: fill undrafted slots with labelled placeholders (a build check)",
     )
-    parser.add_argument(
-        "--calculator-mode",
-        choices=["scientific", "graphing"],
-        help="replace the blueprint's calculator mode in Math modules (see sat-authoring.md)",
-    )
     arguments = parser.parse_args(argv)
     if arguments.scaffold and not arguments.complete:
         print("apcy blueprint sat items plan: --scaffold needs --complete", file=sys.stderr)
@@ -191,7 +186,6 @@ def plan_command(argv: list[str]) -> int:
             Path(arguments.output),
             complete=arguments.complete,
             scaffold=arguments.scaffold,
-            calculator_mode=arguments.calculator_mode,
         )
     except ValueError as error:
         print(f"apcy blueprint sat items plan: {error}", file=sys.stderr)

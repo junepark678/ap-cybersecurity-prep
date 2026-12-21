@@ -115,24 +115,92 @@ def test_a_checked_row_needs_a_solver_of_another_family(world: Any) -> None:
     assert found & {"drafts solver", "drafts schema"}
 
 
-def test_an_editorial_reviewer_of_the_authors_line_is_found(world: Any) -> None:
-    record, items, ledger, expected = world
-    ledger = copy.deepcopy(ledger)
+def event(
+    world: Any, ledger: dict[str, Any], reviewer: dict[str, str], ids: list[str]
+) -> dict[str, Any]:
+    authors = {r["item"]: r["author"] for r in ledger["rows"]}
+    return {
+        "id": "sat-1-E001",
+        "date": "2026-12-21",
+        "author_lines": sorted({authors[i]["line"] for i in ids}),
+        "reviewer": reviewer,
+        "items": ids,
+        "source_sha256": D.source_hash(I.hashes(world[1], BASE), ids),
+        "verdict": "pass",
+        "report": "reviews/sat/sat-1/editorial-pilot.md",
+        "findings": [],
+    }
+
+
+def editorial(world: Any, ledger: dict[str, Any]) -> list[Any]:
+    return [v for v in check(world, ledger) if v.rule == "drafts editorial"]
+
+
+GPT = {"model": "gpt-6.3-astra", "family": "openai", "line": "gpt-astra"}
+GEMINI = {"model": "gemini-4", "family": "google", "line": "gemini"}
+SONNET = {"model": "claude-sonnet-5-5", "family": "claude", "line": "claude-sonnet"}
+OPUS = {"model": "claude-opus-5-5", "family": "claude", "line": "claude-opus"}
+
+
+def test_an_independent_reviewer_is_accepted(world: Any) -> None:
+    ledger = copy.deepcopy(world[2])
     ids = [r["item"] for r in ledger["rows"]]
-    hashes = I.hashes(items, BASE)
+    ledger["editorial"] = [event(world, ledger, GPT, ids)]
+    assert editorial(world, ledger) == []
+
+
+def test_a_reviewer_of_the_authors_own_line_or_family_is_found(world: Any) -> None:
+    ledger = copy.deepcopy(world[2])
+    ids = [r["item"] for r in ledger["rows"]]
+    for reviewer in (SONNET, OPUS):
+        ledger["editorial"] = [event(world, ledger, reviewer, ids)]
+        assert editorial(world, ledger), reviewer["line"]
+
+
+def test_a_reviewer_must_be_independent_of_every_author_of_a_mixed_batch(world: Any) -> None:
+    ledger = copy.deepcopy(world[2])
+    ids = [r["item"] for r in ledger["rows"]]
+    ledger["rows"][0]["author"] = dict(GPT)  # one item of the batch is the reviewer's own family
     ledger["editorial"] = [
-        {
-            "id": "sat-1-E001",
-            "date": "2026-12-21",
-            "author_lines": ["claude-sonnet"],
-            "reviewer": {"model": "claude-sonnet-5-5", "family": "claude", "line": "claude-sonnet"},
-            "items": ids,
-            "source_sha256": D.source_hash(hashes, ids),
-            "verdict": "pass",
-            "report": "reviews/sat/sat-1/editorial-pilot.md",
-            "findings": [],
-        }
+        event(world, ledger, {**GPT, "line": "gpt-other", "model": "gpt-6.4"}, ids)
     ]
-    assert "drafts editorial" in reasons(
-        D.check_drafts(record, ledger, items, BASE, expected)
-    ) or "drafts schema" in reasons(D.check_drafts(record, ledger, items, BASE, expected))
+    found = editorial(world, ledger)
+    assert found and any("family" in v.measured for v in found)
+    # the same batch read by a third family is fine
+    ledger["editorial"] = [event(world, ledger, GEMINI, ids)]
+    assert editorial(world, ledger) == []
+    # and the authors' own line is refused whatever the family says
+    ledger["editorial"] = [event(world, ledger, {**GEMINI, "line": "gpt-astra"}, ids)]
+    assert editorial(world, ledger)
+
+
+def test_a_refresh_keeps_the_events_findings_and_solves_of_unchanged_items(world: Any) -> None:
+    record, items, committed, expected = world
+    old = copy.deepcopy(committed)
+    ids = [r["item"] for r in old["rows"]]
+    old["editorial"] = [event(world, old, GPT, ids)]
+    old["findings"] = [
+        {"id": "sat-1-F001", "item": ids[0], "kind": "clue", "status": "open", "summary": "A cue."}
+    ]
+    old["rows"][0]["solves"] = []
+    fresh = D.ledger_rows(record, items, BASE, {}, dict(committed["rows"][0]["author"]), {})
+    refreshed = D.refresh_ledger(record, copy.deepcopy(fresh), old)
+    assert refreshed["editorial"] == old["editorial"] and refreshed["findings"] == old["findings"]
+    assert editorial(world, refreshed) == []
+    assert D.refresh_ledger(record, copy.deepcopy(fresh), None)["editorial"] == []
+
+
+def test_a_refresh_after_an_edit_keeps_the_event_and_the_check_flags_it(world: Any) -> None:
+    record, items, committed, expected = world
+    old = copy.deepcopy(committed)
+    ids = [r["item"] for r in old["rows"]]
+    old["editorial"] = [event(world, old, GPT, ids)]
+    changed = copy.deepcopy(items)
+    changed["sat-1-m1-q16"]["rationale"][0]["text"] += " Check: g(4) = 19."
+    rows = D.ledger_rows(record, changed, BASE, {}, dict(committed["rows"][0]["author"]), {})
+    for row in rows:  # keep the committed machine records and screens
+        row["machine"] = next(r for r in committed["rows"] if r["item"] == row["item"])["machine"]
+    refreshed = D.refresh_ledger(record, rows, old)
+    assert refreshed["editorial"] == old["editorial"], "an event is not erased by a refresh"
+    found = D.check_drafts(record, refreshed, changed, BASE, rows)
+    assert any(v.rule == "drafts editorial" and "source_sha256" in v.measured for v in found)

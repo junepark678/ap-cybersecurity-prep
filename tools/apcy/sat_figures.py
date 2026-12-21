@@ -29,7 +29,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-from apcy import bc_figures
+from apcy import bc_figures, bc_items
 from apcy.blueprint import schema_violations
 from apcy.yamlio import LoadError, load_yaml
 
@@ -410,7 +410,7 @@ def _scatter(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
                 f'<text class="point-label" x="{_text(frame.px(x) + 7)}" '
                 f'y="{_text(frame.py(y) - 7)}" '
                 f'fill="{INK}">({_label(_number(point["x"]))}, '
-                f'{_label(_number(point["y"]))})</text>'
+                f"{_label(_number(point['y']))})</text>"
             )
 
 
@@ -613,9 +613,8 @@ def describe_long(spec: dict[str, Any]) -> str:
 
 def input_map(spec: dict[str, Any]) -> dict[str, str]:
     """The strings of a data-display spec that carry numbers or words a student reads, by label, for
-    the `bindings` of an item (`bc_items.figure_input_map` calls this for the SAT kinds): the title
-    and axis texts, the categories and every series' values as one comma-joined input each, the
-    points of a scatterplot and its line."""
+    the `bindings` of an item: the title and axis texts, the categories and every series' values as
+    one comma-joined input each, the points of a scatterplot and its line."""
     out = {"title": spec["title"], "x_label": spec["x_label"], "y_label": spec["y_label"]}
     if spec["kind"] == "scatterplot":
         out["points.x"] = ", ".join(str(p["x"]) for p in spec["points"])
@@ -652,3 +651,11 @@ def check_files(spec_path: Path, svg_path: Path) -> list[str]:
 
 def render_file(spec_path: Path, svg_path: Path) -> None:
     svg_path.write_text(render(load_spec(spec_path)), encoding="utf-8", newline="\n")
+
+
+def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
+    """The figure inputs of any SAT figure spec: a data display names its own (`input_map`), a
+    coordinate graph is the Calculus BC `function-graph` and keeps its map."""
+    if spec.get("kind") in SAT_KINDS:
+        return input_map(spec)
+    return bc_items.figure_input_map(spec)

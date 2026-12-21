@@ -93,7 +93,8 @@
     ],
     "calculator": [
       "off",
-      "graphing"
+      "graphing",
+      "switchable"
     ],
     "onEnter": [
       "keep",

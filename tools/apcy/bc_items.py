@@ -21,6 +21,7 @@ import hashlib
 import itertools
 import json
 import re
+from collections.abc import Callable
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
@@ -28,7 +29,7 @@ from typing import Any
 
 from apcy import bc_blueprint_constants as K
 from apcy import bc_calc_expr as expr
-from apcy import bc_figures, sat_figures
+from apcy import bc_figures
 from apcy.bc_blueprint import Form
 from apcy.bc_conform import conform, keys_check, option_value
 from apcy.blueprint import schema_violations
@@ -480,10 +481,7 @@ def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
     (`polar.theta.0`, `polar.theta.1`), the axis of revolution (`axis.x`, `axis.y`), the bounds
     of a shaded region (`region.from`, `region.to`) and the text of each label a student reads
     (`curves.<id>.label`, `polar.label`, `axis.label`). Drawing extents (a curve's domain, the
-    window) are not here: they say how much is drawn, not what the problem is. A SAT data display
-    (`bar-graph`, `line-graph`, `scatterplot`) names its inputs in `sat_figures.input_map`."""
-    if spec.get("kind") in sat_figures.SAT_KINDS:
-        return sat_figures.input_map(spec)
+    window) are not here: they say how much is drawn, not what the problem is."""
     out: dict[str, str] = {}
     for curve in spec.get("curves", []):
         if "expr" in curve:
@@ -725,7 +723,11 @@ def task_problems(item: dict[str, Any]) -> list[Violation]:
     ]
 
 
-def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
+def param_problems(
+    item: dict[str, Any],
+    base: Path,
+    figure_inputs_of: Callable[[dict[str, Any]], dict[str, str]] | None = None,
+) -> list[Violation]:
     """The numeric inputs of an item are its `params` and nothing else (decision D3, #336).
 
     Written form: a number is written in decimal, without a plus sign or trailing zeros, and a
@@ -734,6 +736,10 @@ def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
     be written in the stem or the figure. So a changed coefficient, in the stem or in a param,
     fails here, and the machine checks read their inputs from the same map. `bindings` then fix
     the role of each number (see `binding_problems`).
+
+    `figure_inputs_of` maps a figure spec to its inputs (default `figure_input_map`): a caller with
+    figure kinds of its own (the SAT data displays) passes its own map, so this module knows no
+    other generator.
     """
     where = item["id"]
     try:
@@ -747,7 +753,7 @@ def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
     if "figure" in item:
         spec_path = base / item["figure"]["spec"]
         try:
-            figure = figure_input_map(load_yaml(spec_path))
+            figure = (figure_inputs_of or figure_input_map)(load_yaml(spec_path))
             in_figure = numeric_tokens(list(figure.values()))
         except (LoadError, KeyError, TypeError):
             return []  # the figure rules report an unreadable spec

@@ -738,6 +738,55 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
                     f"the text generated from the spec: {text}",
                 )
             )
+    found += _disclosure_rules(item, spec)
+    return found
+
+
+def key_texts(item: dict[str, Any]) -> list[str]:
+    """What the key says, as plain text: the keyed option, or each accepted response."""
+    if "options" in item:
+        return [bc.plain_option(item["options"][item["key"]])]
+    return list(item["key"])
+
+
+def _squash(text: str) -> str:
+    return re.sub(r"\s+", "", text.replace("\u2212", "-")).lower()
+
+
+def _numbers(text: str) -> set[str]:
+    return set(re.findall(r"(?<![\d.])-?\d+(?:\.\d+)?", text.replace("\u2212", "-")))
+
+
+def _disclosure_rules(item: dict[str, Any], spec: dict[str, Any]) -> list[Violation]:
+    """The accessible text of a figure says what the figure shows, never the answer: it must not
+    contain the keyed expression, and a keyed number it contains must be one the spec itself
+    draws (a value read off the figure, not one worked out from it)."""
+    figure = item["figure"]
+    text = f"{figure['alt']} {figure['long_description']}"
+    drawn = _numbers(json.dumps(spec, sort_keys=True))
+    found: list[Violation] = []
+    for key in key_texts(item):
+        shown = _squash(key)
+        if _numbers(key) == {shown} or re.fullmatch(r"-?\d+(?:\.\d+)?|-?\d+/\d+", shown):
+            leaked = [n for n in _numbers(key) if n in _numbers(text) and n not in drawn]
+            if leaked:
+                found.append(
+                    Violation(
+                        "item figure",
+                        f"{item['id']} accessible text",
+                        f"the keyed value {key} appears in the alt text or long description",
+                        "a description of the figure, not a value worked out from it",
+                    )
+                )
+        elif len(shown) >= 4 and shown.removeprefix("f(x)=") in _squash(text):
+            found.append(
+                Violation(
+                    "item figure",
+                    f"{item['id']} accessible text",
+                    f"the keyed expression {key} appears in the alt text or long description",
+                    "a description of the figure, not the answer",
+                )
+            )
     return found
 
 
@@ -765,7 +814,7 @@ def _math_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> list[
         found.append(
             Violation("item skeleton", where, "a digit in the skeleton", "constants removed")
         )
-    found += bc.param_problems(item, base)
+    found += bc.param_problems(item, base, sat_figures.figure_input_map)
     if slot["format"] == "choice-4":
         values = bc.option_numbers({"options": item["options"], "id": where})
         if values is not None:
@@ -1077,15 +1126,25 @@ def passage_blocks(item: dict[str, Any]) -> list[dict[str, Any]]:
             }
         )
     if "figure" in item:
-        blocks.append({"type": "paragraph", "text": "Figure. " + item["figure"]["alt"]})
+        blocks += figure_blocks(item)
     return blocks
+
+
+def figure_blocks(item: dict[str, Any]) -> list[dict[str, Any]]:
+    """The text stand-in of a figure until the v2 figure block (#448) exists: the alt text, then the
+    long description, so the question can be answered from the compiled package alone."""
+    figure = item["figure"]
+    return [
+        {"type": "paragraph", "text": "Figure. " + figure["alt"]},
+        {"type": "paragraph", "text": "Figure description. " + figure["long_description"]},
+    ]
 
 
 def stem_blocks(item: dict[str, Any]) -> list[dict[str, Any]]:
     blocks = []
     for block in item["stem"]:
         if block["type"] == "figure":
-            blocks.append({"type": "paragraph", "text": "Figure. " + item["figure"]["alt"]})
+            blocks += figure_blocks(item)
         else:
             blocks.append(dict(block))
     return blocks
@@ -1140,15 +1199,11 @@ def plan_source(
     complete: bool,
     profile_path: Path = PROFILE_PATH,
     scaffold: bool = False,
-    calculator_mode: str | None = None,
 ) -> Path:
     """Write the schema-v2 authoring directory and return it.
 
     `scaffold=True` (with `complete=True`) fills every undrafted slot with a labelled placeholder
     so a partly drafted form still compiles as a whole; it is a build check, never a form to ship.
-    `calculator_mode` replaces the blueprint's calculator mode in every module that has one other
-    than `off`; it is for the one case the profile and the blueprint disagree on (see
-    `docs/drafting/sat-authoring.md`) and is never applied unless asked for.
 
     `complete=True` writes the whole form the blueprint plans: six modules, the two routes and the
     break, with the route thresholds read from the profile; it needs every slot drafted. Otherwise
@@ -1202,14 +1257,16 @@ def plan_source(
             else:
                 key = item["key"][0] if len(item["key"]) == 1 else list(item["key"])
             entries.append(entry)
-            keys[item["id"]] = {"key": key, "rationale": rationale_text(item)}
+            if not slot["pretest"]:
+                # A pretest question is presented and not scored: the package carries no key for
+                # it (the compiler's `keys.mismatch` rule), while the record keeps its key and
+                # rationale for review.
+                keys[item["id"]] = {"key": key, "rationale": rationale_text(item)}
             if "figure" in item:
                 target = out / item["figure"]["svg"]
                 target.parent.mkdir(exist_ok=True)
                 target.write_bytes((base / item["figure"]["svg"]).read_bytes())
         tools = module["tools"]
-        if calculator_mode and tools["calculator"]["mode"] != "off":
-            tools = {**tools, "calculator": {**tools["calculator"], "mode": calculator_mode}}
         entries.sort(key=lambda e: e["number"])
         modules.append(
             {
@@ -1251,7 +1308,7 @@ def plan_source(
         "edition": K.EDITION,
         "form": record["form"],
         "profile": "sat/1",
-        "title": f"SAT practice form {record['form'][4:]}"
+        "title": f"Reading, Writing and Math Practice, form {record['form'][4:]}"
         + ("" if complete else " (drafted items only)"),
         "slots": plan_slots,
         "modules": modules,

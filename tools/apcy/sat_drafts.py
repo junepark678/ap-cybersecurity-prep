@@ -139,6 +139,32 @@ def new_ledger(record: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, 
     }
 
 
+def refresh_ledger(
+    record: dict[str, Any], rows: list[dict[str, Any]], old: Any = None
+) -> dict[str, Any]:
+    """A ledger of freshly derived `rows` that keeps what only a person or a later stage can write.
+
+    The derived fields (hashes, machine record, screens) come from `rows`. For each item whose hash
+    is unchanged, the old row's `author`, `solves` and `status` are kept. Every editorial event and
+    every finding is kept as it was: an event whose reviewed hash no longer matches is not erased
+    but stays and is reported by `check_drafts` (`source_sha256 differs`) until a reviewer reads
+    the new version and a new event is written. Only an item whose hash changed starts over (its
+    old solves were of another version)."""
+    ledger = new_ledger(record, rows)
+    if not isinstance(old, dict):
+        return ledger
+    prior = {row["item"]: row for row in old.get("rows", [])}
+    for row in rows:
+        before = prior.get(row["item"])
+        if before is not None and before["item_hash"] == row["item_hash"]:
+            row["author"] = before["author"]
+            row["solves"] = before["solves"]
+            row["status"] = before["status"]
+    ledger["editorial"] = list(old.get("editorial", []))
+    ledger["findings"] = list(old.get("findings", []))
+    return ledger
+
+
 def source_hash(item_hashes: dict[str, str], ids: list[str]) -> str:
     """The `source_sha256` of an editorial event: the hash of the sorted item hashes the reviewer
     read."""
@@ -310,13 +336,15 @@ def _editorial_rules(
                     "a reviewer of another model line",
                 )
             )
-        if event["reviewer"]["family"] in families and len(families) == 1:
+        if event["reviewer"]["family"] in families:
             found.append(
                 Violation(
                     "drafts editorial",
                     name,
-                    "a reviewer of the authors' family",
-                    "another family (#357)",
+                    f"a reviewer of the family {event['reviewer']['family']}, which an author of "
+                    "the batch is from",
+                    "a reviewer independent of every author the batch covers: another model "
+                    "line, and another family wherever an author is of the reviewer's (#357)",
                 )
             )
         if event["source_sha256"] != source_hash(hashes, covered):

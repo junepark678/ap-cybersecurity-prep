@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import shutil
 from pathlib import Path
 from typing import Any
@@ -100,7 +101,7 @@ def test_the_pilot_keys_and_formats(items: dict[str, dict[str, Any]]) -> None:
     assert keys == {
         "sat-1-r1-q08": "C",
         "sat-1-r1-q12": "A",
-        "sat-1-r1-q16": "D",
+        "sat-1-r1-q16": "B",
         "sat-1-r1-q25": "B",
         "sat-1-m1-q02": "B",
         "sat-1-m1-q06": ["8"],
@@ -291,7 +292,7 @@ def test_the_partial_plan_names_only_drafted_modules_and_carries_the_figures(
     )
 
 
-def test_the_whole_form_compiles_with_placeholders_once_the_calculator_mode_is_mapped(
+def test_the_whole_form_compiles_with_placeholders_and_no_override(
     record: dict[str, Any], items: dict[str, dict[str, Any]], tmp_path: Path
 ) -> None:
     out = I.plan_source(
@@ -301,7 +302,6 @@ def test_the_whole_form_compiles_with_placeholders_once_the_calculator_mode_is_m
         tmp_path / "plan",
         complete=True,
         scaffold=True,
-        calculator_mode="graphing",
     )
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
     assert [m["id"] for m in plan["modules"]] == [
@@ -318,22 +318,6 @@ def test_the_whole_form_compiles_with_placeholders_once_the_calculator_mode_is_m
     digest = compile_plan(out, tmp_path / "compiled")
     assert len(digest) == 64
     assert (tmp_path / "compiled").is_dir()
-
-
-def test_the_blueprint_calculator_mode_is_refused_by_the_profile_until_it_is_settled(
-    record: dict[str, Any], items: dict[str, dict[str, Any]], tmp_path: Path
-) -> None:
-    out = I.plan_source(record, items, BASE, tmp_path / "plan", complete=True, scaffold=True)
-    with pytest.raises(ValueError) as refused:
-        compile_plan(out, tmp_path / "compiled")
-    lines = str(refused.value).splitlines()
-    assert lines and all(
-        line.startswith("profile.policy") and "calculator/mode" in line for line in lines
-    ), (
-        "the profile now permits `switchable` or another rule fails: drop `--calculator-mode` and "
-        "this test"
-    )
-    assert len(lines) == 3
 
 
 def test_a_complete_plan_without_every_item_is_refused(
@@ -366,3 +350,113 @@ def test_the_cli_reports_a_violation_and_a_missing_form(
     assert "sat-1-m1-q16" in capsys.readouterr().err
     assert sat_main(["items", "check", "sat-9"]) == 2
     assert sat_main(["items", "nonsense"]) == 2
+
+
+# -- the whole form: pretest keys, figure text, titles -------------------------------------------
+
+
+def pretest_item(record: dict[str, Any], items: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """A drafted record for the pretest slot r1-q04: a pilot record under that slot echo."""
+    module, slot = I.reservations(record)["sat-1-r1-q04"]
+    item = copy.deepcopy(items["sat-1-r1-q08"])
+    item["id"] = slot["id"]
+    item["slot"] = {key: value for key, value in slot.items() if key != "id"} | {
+        "module": module["id"]
+    }
+    return item
+
+
+def js_json(path: Path) -> Any:
+    """The JSON of a compiled `*.js` file (`r["..."]=JSON.parse("...")`)."""
+    match = re.search(r'JSON\.parse\((".*")\)', path.read_text(encoding="utf-8"), re.DOTALL)
+    assert match is not None, path
+    return json.loads(json.loads(match.group(1)))
+
+
+def compiled(out: Path, tmp_path: Path) -> Path:
+    compile_plan(out, tmp_path / "compiled")
+    return tmp_path / "compiled"
+
+
+def test_a_pretest_question_has_no_key_in_the_package_and_every_route_compiles(
+    record: dict[str, Any], items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    drafted = {**items, "sat-1-r1-q04": pretest_item(record, items)}
+    assert drafted["sat-1-r1-q04"]["slot"]["pretest"] is True
+    out = I.plan_source(record, drafted, BASE, tmp_path / "plan", complete=True, scaffold=True)
+    keys = json.loads((out / "keys" / "r1.json").read_text(encoding="utf-8"))
+    assert "sat-1-r1-q04" not in keys and "sat-1-r1-q08" in keys
+    plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
+    entry = next(i for i in plan["modules"][0]["items"] if i["id"] == "sat-1-r1-q04")
+    assert entry["pretest"] is True
+    result = compiled(out, tmp_path)
+    # Every route combination: the scored keys of a module are its non-pretest questions, so
+    # whichever second module a student reaches, the presented and the scored counts are the plan's.
+    scored = {
+        module["id"]: sum(1 for item in module["items"] if not item.get("pretest"))
+        for module in plan["modules"]
+    }
+    profile = json.loads(Path("profiles/sat/1.json").read_text(encoding="utf-8"))
+    assert scored["r1"] == profile["route_scorable"]["r1"]
+    assert scored["m1"] == profile["route_scorable"]["m1"]
+    for module in scored:
+        answers = js_json(result / "answers" / f"{module}.js")["payload"]["items"]
+        assert len(answers) == scored[module], module
+        assert "sat-1-r1-q04" not in answers
+    assert {"r1", "r2-lower", "r2-upper", "m1", "m2-lower", "m2-upper"} == set(scored)
+
+
+def test_the_package_carries_the_long_description_of_a_figure(
+    record: dict[str, Any], items: dict[str, dict[str, Any]]
+) -> None:
+    for name in ("sat-1-m1-q02", "sat-1-m1-q14"):
+        item = items[name]
+        texts = [b["text"] for b in I.stem_blocks(item) if b["type"] == "paragraph"]
+        assert any(t == "Figure. " + item["figure"]["alt"] for t in texts), name
+        assert any(
+            t == "Figure description. " + item["figure"]["long_description"] for t in texts
+        ), name
+
+
+def test_the_figure_text_does_not_state_the_key(
+    record: dict[str, Any], items: dict[str, dict[str, Any]]
+) -> None:
+    q02 = items["sat-1-m1-q02"]
+    text = " ".join(b["text"] for b in I.stem_blocks(q02) if b["type"] == "paragraph")
+    squashed = text.replace(" ", "").replace("\u2212", "-")
+    assert "(x-1)^2-4" not in squashed and "f(x)=" not in squashed.replace("y=f(x)", "")
+    assert check(record, q02) == []
+    # a description that works the answer out is refused
+    leaky = copy.deepcopy(q02)
+    leaky["figure"]["long_description"] += " So f(x) = (x - 1)^2 - 4."
+    assert "item figure" in rules(check(record, leaky))
+    q14 = copy.deepcopy(items["sat-1-m1-q14"])
+    q14["figure"]["alt"] += " The mean is 2.65 books."
+    assert "item figure" in rules(check(record, q14))
+
+
+def test_no_trademark_reaches_a_title(
+    record: dict[str, Any], items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    banned = re.compile(r"\bSAT\b|college\s*board|bluebook", re.IGNORECASE)
+    for complete in (False, True):
+        out = I.plan_source(
+            record, items, BASE, tmp_path / str(complete), complete=complete, scaffold=complete
+        )
+        plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
+        assert not banned.search(plan["title"]), plan["title"]
+    result = compiled(out, tmp_path)
+    titles: list[str] = []
+
+    def collect(node: Any) -> None:
+        if isinstance(node, dict):
+            titles.extend(v for k, v in node.items() if k == "title" and isinstance(v, str))
+            for child in node.values():
+                collect(child)
+        elif isinstance(node, list):
+            for child in node:
+                collect(child)
+
+    collect(js_json(result / "plan.js"))
+    assert titles and not any(banned.search(t) for t in titles), titles
+    assert "Reading, Writing and Math Practice, form 1" in titles

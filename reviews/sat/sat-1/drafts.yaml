@@ -5,7 +5,7 @@ blueprint_hash: 58ffe21d57fe4b5e9901bef268a361b4c53b9c218d8e5ddafd03273aacead91b
 rows:
 - item: sat-1-r1-q08
   response_format: choice-4
-  item_hash: 953f224dbff65b6df4f311840efb38bcee032f8cf4633202206f837ad04aa998
+  item_hash: 8da079c36b2f616a32849f338d9d29f2aaa572c874cc186cda732a989a52e00b
   slot_hash: b753f75aaa662ab2151c66d5ed26f3f379a9018443ca00978fe1d8365e00e800
   author:
     model: claude-sonnet-5-5
@@ -83,7 +83,7 @@ rows:
   status: drafted
 - item: sat-1-r1-q16
   response_format: choice-4
-  item_hash: 48823d26c096882ce7c9c5e92a7ce89a7b2c1e5410d666f51e3bcd4c582a411d
+  item_hash: aa34b429ba1fa39db44d3129abde89b429cdc72dfe9158a9f65bd837b476c22f
   slot_hash: 985a1e656f96562100778ef6a3bac366ee50fca38282d5e2e649d013a24b129d
   author:
     model: claude-sonnet-5-5
