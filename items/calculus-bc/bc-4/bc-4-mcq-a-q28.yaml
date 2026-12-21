@@ -1,0 +1,67 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q28
+slot:
+  number: 28
+  module: mcq-a
+  unit: 3
+  strand: u3-higher-order
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: implicit
+    concept: second-derivative-implicit
+stem:
+- type: paragraph
+  text: The equation \(x^2+xy+y^2=7\) defines \(y\) as a function of \(x\) near \((1,2)\). What is \(\frac{d^2y}{dx^2}\)
+    at \((1,2)\)?
+options:
+  A: \(-\frac{42}{125}\)
+  B: \(-\frac{2}{25}\)
+  C: \(\frac{42}{125}\)
+  D: \(-\frac{4}{5}\)
+key: A
+solution:
+- type: paragraph
+  text: Differentiating implicitly gives (2x+y+(x+2y)y'=0), so at ((1,2)), (y'=−4/5). A second differentiation
+    gives (2+2y'+2(y')^2+(x+2y)y''=0). Substitution yields (2-8/5+32/25+5y''=0), hence (y''=−42/125).
+methods:
+- name: differentiate-implicitly-twice
+  summary: Differentiate the original relation twice, substitute the point and first derivative, and solve.
+- name: differentiate-explicit-branch
+  summary: Solve for the upper branch y as a function of x, differentiate twice, and evaluate at the point.
+distractors:
+- option: B
+  error: omit-square-of-first-derivative
+  note: Drops the 2(y')^2 term from the second derivative equation.
+- option: C
+  error: reverse-second-derivative-sign
+  note: Reverses the sign when isolating y''.
+- option: D
+  error: substitute-first-derivative-as-second
+  note: Reports y'=-4/5 in place of y''.
+skeleton: Differentiate a quadratic implicit relation twice and evaluate the second derivative at a point.
+params:
+  x: 1
+  y: 2
+  level: 7
+bindings:
+- in: stem
+  at: '0'
+  text: The equation \(x^2+xy+y^2=<<level>>\) defines \(y\) as a function of \(x\) near \((<<x>>,<<y>>)\).
+    What is \(\frac{d^2y}{dx^2}\) at \((<<x>>,<<y>>)\)?
+task: What is \(\frac{d^2y}{dx^2}\) at \((1,2)\)?

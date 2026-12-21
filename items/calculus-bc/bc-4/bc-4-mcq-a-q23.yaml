@@ -1,0 +1,64 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q23
+slot:
+  number: 23
+  module: mcq-a
+  unit: 10
+  strand: u10-absolute-conditional
+  skill_group: 3.B-3.D
+  representation: verbal
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: B
+  fingerprint: {task_shape: justify, given: words, concept: absolute-convergence-implication}
+stem:
+- type: paragraph
+  text: >-
+    The series \(\sum_{n=1}^{\infty}(a_n+b_n)\) converges absolutely,
+    and the series \(\sum_{n=1}^{\infty}a_n\) converges conditionally.
+- type: paragraph
+  text: 'Which statement about \(\sum_{n=1}^{\infty}(a_n-b_n)\) is true?'
+options:
+  A: It converges absolutely, because absolute convergence is preserved when a sum of terms is replaced by their difference.
+  B: It converges conditionally, because it is the difference of a conditionally convergent series and an absolutely convergent series.
+  C: It diverges, because subtracting the terms can remove the cancellation that gives conditional convergence.
+  D: It converges, but deciding whether it converges absolutely requires knowing the individual terms.
+key: B
+solution:
+- type: paragraph
+  text: >-
+    Write \(a_n-b_n=2a_n-(a_n+b_n)\). Both series on the right converge, so the
+    series of differences converges. If that series converged absolutely, then
+    \(2|a_n|\le |a_n-b_n|+|a_n+b_n|\) would force \(\sum |a_n|\) to converge
+    by comparison. This contradicts conditional convergence of \(\sum a_n\).
+    Therefore the series of differences converges conditionally.
+methods:
+- name: linearity-and-triangle-comparison
+  summary: Use linearity for convergence, then show that absolute convergence of the difference would imply absolute convergence of the original conditional series.
+- name: partial-sums-and-absolute-lower-bound
+  summary: 'Subtract the convergent partial sums from twice those of the conditional series, then sum \(|a_n-b_n|\ge 2|a_n|-|a_n+b_n|\) to bound the absolute partial sums below by a quantity tending to infinity.'
+distractors:
+- option: A
+  error: ignore-cancellation-within-terms
+  note: 'Assumes the absolute convergence of the sums transfers to the differences. For example, taking \(b_n=-a_n\) makes the sums zero and the differences \(2a_n\).'
+- option: C
+  error: assume-subtraction-destroys-convergence
+  note: 'Infers divergence from a possible sign change and overlooks the convergent decomposition \(a_n-b_n=2a_n-(a_n+b_n)\).'
+- option: D
+  error: stop-after-proving-convergence
+  note: Establishes ordinary convergence but misses that the triangle inequality also forces divergence of the series of absolute values.
+skeleton: Express the difference series as a scaled conditional series minus an absolutely convergent series and use the triangle inequality to classify it.
+params: {first_index: 1}
+bindings:
+- {in: stem, at: '0', text: 'The series \(\sum_{n=<<first_index>>}^{\infty}(a_n+b_n)\) converges absolutely, and the series \(\sum_{n=<<first_index>>}^{\infty}a_n\) converges conditionally.'}
+- {in: stem, at: '1', text: 'Which statement about \(\sum_{n=<<first_index>>}^{\infty}(a_n-b_n)\) is true?'}
+task: 'Which statement about \(\sum_{n=1}^{\infty}(a_n-b_n)\) is true?'

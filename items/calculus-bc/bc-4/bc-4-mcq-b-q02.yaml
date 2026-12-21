@@ -1,0 +1,68 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q02
+slot:
+  number: 31
+  module: mcq-b
+  unit: 5
+  strand: u5-concavity
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: active, ops: [plot, extremum]}
+  answer_form: exact-number
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: count, given: derivative-formula, concept: inflection-count-from-derivative-formula}
+stem:
+- type: paragraph
+  text: The derivative of a function is \(f'(x)=e^x(x-1)(x-3)\). How many points of inflection does the graph of \(f\) have?
+options:
+  A: \(2\)
+  B: \(7\)
+  C: \(11\)
+  D: \(16\)
+key: A
+solution:
+- type: paragraph
+  text: Differentiating gives \(f''(x)=e^x(x^2-2x-1)\). Since \(e^x\) is positive, the sign changes occur at the two roots \(x=1-\sqrt{2}\) and \(x=1+\sqrt{2}\) of the quadratic. Concavity changes at both, so there are 2 inflection points.
+methods:
+- name: differentiate-and-count
+  summary: Differentiate the given first derivative, find the real zeros of the second derivative, and check sign changes.
+- name: plot-second-derivative
+  summary: Graph the derivative of the given expression and count its zero crossings.
+distractors:
+- option: B
+  error: ignore-quadratic-factor
+  note: Treats the positive exponential factor as determining the sign everywhere.
+- option: C
+  error: count-one-root
+  note: Finds only one of the two real zeros of the quadratic factor.
+- option: D
+  error: count-first-derivative-zeros
+  note: Counts the zeros of f' as inflection points without differentiating f'.
+skeleton: Differentiate an exponential times a quadratic and count sign-changing zeros of the result.
+params: {linear_root_a: 1, linear_root_b: 3}
+bindings:
+- in: stem
+  at: '0'
+  text: >-
+    The derivative of a function is \(f'(x)=e^x(x-<<linear_root_a>>)(x-<<linear_root_b>>)\).
+- in: stem
+  at: '0'
+  text: 'How many points of inflection does the graph of \(f\) have?'
+task: How many points of inflection does the graph of \(f\) have?
+calculator_path:
+- op: plot
+  expr: e^x*(x-1)*(x-3)
+  reads: Plot the derivative expression to locate its zeros.
+- op: extremum
+  expr: e^x*(x-1)*(x-3)
+  interval: ['-5', '5']
+  reads: The derivative expression has zeros at approximately -0.414 and 2.414, with a sign change at each.

@@ -1,0 +1,23 @@
+schema_version: 1
+id: bc-4-mcq-b-q13
+kind: region
+title: Region between y = square root of x and y = x/2
+window:
+  x: [-0.5, 4.5]
+  y: [-0.5, 2.5]
+grid:
+  step: 0.5
+scale: 52
+curves:
+  - id: root
+    expr: sqrt(x)
+    domain: [0, 4]
+    label: {text: 'y = sqrt(x)', x: '2.7', y: '1.9', anchor: end}
+  - id: line
+    expr: x/2
+    domain: [0, 4]
+    label: {text: 'y = x/2', x: '3.3', y: '1.45', anchor: end}
+region: {from: 0, to: 4, upper: root, lower: line}
+points:
+  - {curve: root, x: 0, y: 0, mark: filled}
+  - {curve: root, x: 4, y: 2, mark: filled}

@@ -1,0 +1,65 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q03
+slot:
+  number: 3
+  module: mcq-a
+  unit: 3
+  strand: u3-chain
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: chain-rule-nested-trig
+stem:
+- type: paragraph
+  text: 'If \(f(x)=\sin(2x^3)\), what is \(f′(x)\)?'
+options:
+  A: \(2\cos(2x^3)\)
+  B: \(6x^2\sin(2x^3)\)
+  C: \(6x^2\cos(2x^3)\)
+  D: \(6x\cos(2x^3)\)
+key: C
+solution:
+- type: paragraph
+  text: 'Apply the chain rule to the outer sine and then differentiate the inner function \(2x^3\).'
+- type: math-display
+  tex: f′(x)=\cos(2x^3)\cdot 6x^2=6x^2\cos(2x^3).
+methods:
+- name: chain-rule-composition
+  summary: Differentiate sine at the inner expression, then multiply by the derivative of that expression.
+- name: identify-inner-and-outer
+  summary: 'Set the inner function to \(u=2x^3\), use \(d(\sin u)/dx=\cos(u)u''\), and compute \(u''=6x^2\).'
+distractors:
+- option: A
+  error: omit-inner-derivative
+  note: 'Differentiates the outer sine but leaves out the factor from differentiating \(2x^3\).'
+- option: B
+  error: retain-inner-function
+  note: Differentiates the inner expression but leaves the original sine in place instead of differentiating the outer function.
+- option: D
+  error: power-rule-exponent-error
+  note: 'Lowers the exponent of \(x^3\) correctly but uses \(3x\) instead of \(3x^2\), losing one factor of \(x\).'
+skeleton: Differentiate a sine composition by multiplying the outer derivative by the inner derivative.
+params:
+  coefficient: 2
+  exponent: 3
+bindings:
+- in: stem
+  at: '0'
+  text: 'If \(f(x)=\sin(<<coefficient>>x^<<exponent>>)\), what is \(f′(x)\)?'
+task: 'what is \(f′(x)\)?'

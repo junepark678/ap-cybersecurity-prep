@@ -1,0 +1,12 @@
+schema_version: 1
+id: bc-4-mcq-a-q19
+kind: function-graph
+title: Velocity as a function of time
+describe: vertices
+window: {x: [0, 8], y: [-4, 4]}
+grid: {step: 1}
+scale: 36
+curves:
+- id: velocity
+  data: [[0, -3], [6, 3], [8, 1]]
+  label: {text: v(t), x: "6.5", y: "3.4"}
