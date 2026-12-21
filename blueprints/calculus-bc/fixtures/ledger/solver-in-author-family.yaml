@@ -1,6 +1,6 @@
-# A solver from the author's own model family.
+# A different line from the same family alone is insufficient.
 base: ledger
 edits:
-  - {op: set, path: "rows[item=bc-1-mcq-a-q01].solves[0].solver.family", value: fixture-a}
+  - {op: set, path: "rows[item=bc-1-mcq-a-q01].solves[0].solver", value: {model: claude-fable-5-2, family: claude}}
 expect:
-  - {rule: "ledger family", where: "bc-1 bc-1-mcq-a-q01 solve 1"}
+  - {rule: "ledger family", where: "bc-1 bc-1-mcq-a-q01"}

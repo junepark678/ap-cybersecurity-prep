@@ -405,7 +405,7 @@ have no home and no test.
    each distractor).
 5. Add the machine record, hash and screens to the ledger row; set the inventory state to `drafted`.
 6. Run `bc ledger ... --hashes`, `bc conform`, `bc keys`, `apcy dupes items/calculus-bc`, and the tests.
-7. The blind solves and any adjudication then follow the `bc-checks/1` protocol.
+7. The blind solves and any adjudication then follow the `bc-checks/2` protocol.
 
 ## Free response (#356)
 

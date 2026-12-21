@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -46,7 +47,10 @@ KEY_RULES = (
     "option order",
     "answer check",
 )
-USAGE = "usage: apcy blueprint bc {check|conform|keys|matrix|ledger|ledger-init|items} ..."
+USAGE = (
+    "usage: apcy blueprint bc "
+    "{check|conform|keys|matrix|ledger|ledger-init|items|packet|seal|score-init|import-solves} ..."
+)
 
 
 class UsageError(Exception):
@@ -71,7 +75,7 @@ def _parser(command: str) -> argparse.ArgumentParser:
     return parser
 
 
-def _root(name: str) -> Path:
+def _root(name: str | Path) -> Path:
     root = Path(name)
     if not root.is_dir():
         raise UsageError(f"{root}: not a directory")
@@ -392,6 +396,50 @@ def items_command(argv: list[str]) -> int:
     return _report("apcy blueprint bc items figures", found, f" ({len(items)} item(s))")
 
 
+def solves_command(action: str, argv: list[str]) -> int:
+    from apcy import bc_items, bc_solves
+    from apcy.yamlio import LoadError
+
+    parser = _parser(action)
+    parser.add_argument("form", help="bc-1 to bc-5")
+    if action in ("packet", "seal"):
+        parser.add_argument("--solver", required=True)
+    if action == "packet":
+        parser.add_argument("--out", required=True, type=Path)
+    if action in ("seal", "score-init"):
+        parser.add_argument("--model", required=True)
+    if action == "seal":
+        parser.add_argument("answers", type=Path)
+    args = parser.parse_args(argv)
+    git = subprocess.run(
+        ["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, check=False
+    )
+    if git.returncode:
+        raise UsageError("run this command inside the repository checkout")
+    repo = Path(git.stdout.strip())
+    root = _root(repo / args.root)
+    form, items, problems = _items_form(args.form, root, repo / bc_items.ITEMS_DIR)
+    command = f"apcy blueprint bc {action}"
+    if form is None or problems:
+        return _report(command, [str(v) for v in problems], "")
+    try:
+        source = bc_solves.SolveForm(repo, form, items)
+        if action == "packet":
+            print(bc_solves.packet(source, args.solver, args.out))
+        elif action == "seal":
+            print(bc_solves.seal(source, args.answers, args.solver, args.model))
+        elif action == "score-init":
+            sys.stdout.buffer.write(bc_solves.score_template(source, args.model))
+        else:
+            for message in bc_solves.import_solves(source):
+                print(message)
+            print(f"{command}: imported sealed evidence")
+    except (OSError, UnicodeError, LoadError, bc_solves.SolveError) as error:
+        print(f"{command}: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
 COMMANDS = {
     "items": items_command,
     "check": check_command,
@@ -404,10 +452,13 @@ COMMANDS = {
 
 
 def bc_main(argv: list[str]) -> int:
-    if not argv or argv[0] not in COMMANDS:
+    solve_actions = ("packet", "seal", "score-init", "import-solves")
+    if not argv or argv[0] not in (*COMMANDS, *solve_actions):
         print(USAGE, file=sys.stderr)
         return 2
     try:
+        if argv[0] in solve_actions:
+            return solves_command(argv[0], argv[1:])
         return COMMANDS[argv[0]](argv[1:])
     except UsageError as error:
         print(f"apcy blueprint bc {argv[0]}: {error}", file=sys.stderr)

@@ -406,7 +406,7 @@ def test_legacy_commands_still_dispatch_and_bc_usage_is_its_own(
 
 def test_rules_document_names_the_protocol_and_identity() -> None:
     text = RULES_DOC.read_text(encoding="utf-8")
-    for token in ("`bc-checks/1`", "revision: bc-2027-r1", "`mcq-a`", "`frq-b`", K.REVISION):
+    for token in ("`bc-checks/2`", "revision: bc-2027-r1", "`mcq-a`", "`frq-b`", K.REVISION):
         assert token in text
 
 
