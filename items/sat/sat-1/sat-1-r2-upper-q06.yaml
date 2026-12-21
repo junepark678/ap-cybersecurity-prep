@@ -32,32 +32,32 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a teaching case about the invented city of Torvale, historians have long explained its stone walls as a defense against the raiders of the 1420s. But the city's building accounts show that work on the walls began in 1409, more than a decade before the first recorded raid. What the accounts do record in 1409 is a dispute between the city and its bishop over which of them could collect tolls at the gates. On this reading, the walls were first a claim about who controlled the gates, and the raiders later gave them the defensive purpose that earlier historians took for the original one.
+  - In a teaching case about the invented city of Torvale, historians have long explained its walls as a defense against the raiders of the 1420s. But the city's accounts show that work began in 1409, more than a decade before the first recorded raid, when the city and its bishop began a dispute over who could collect tolls at the gates. On this reading, the walls first asserted control of the gates, and the raiders later gave them a defensive purpose that earlier historians took for the original one.
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
   A: It gives a common explanation, notes evidence that does not fit it, and offers a revised account that fits that evidence.
-  B: It gives a common explanation, shows that it is wrong in every detail, and leaves open what actually motivated the walls.
-  C: It gives a common explanation, defends it against a challenge, and concludes that the dispute over tolls mattered little.
-  D: It describes two competing explanations and recommends a way for historians to choose between them.
+  B: It gives a common explanation, notes evidence that does not fit it, and offers a revised account in which the raiders played no part in the walls' later use.
+  C: It gives a common explanation, notes evidence that does not fit it, and concludes that the walls had no purpose before the raiders came.
+  D: It gives a common explanation, defends it against a challenge from the city's accounts, and concludes that the toll dispute mattered little.
 key: A
 support:
   quotes:
-  - began in 1409, more than a decade before the first recorded raid
-  - the raiders later gave them the defensive purpose
+  - work began in 1409, more than a decade before the first recorded raid
+  - the raiders later gave them a defensive purpose
 rationale:
 - type: paragraph
-  text: Choice A is correct. The text starts with the common explanation that the walls answered the raiders, notes that work began more than a decade before the first raid, and then offers a reading in which the walls first asserted control of the gates and only later served for defense.
+  text: Choice A is correct. The text starts with the common explanation that the walls answered the raiders, notes that work began more than a decade before the first recorded raid, and then offers a reading in which the walls first asserted control of the gates and only later served for defense. The reading is proposed to fit the accounts, not proved.
 - type: paragraph
-  text: Choice B says the old explanation is wrong in every detail and that no alternative follows, but the text keeps a later defensive role for the walls and does propose an alternative. Choice C has the text defend the common view, which it does not. Choice D describes advice on how to choose between explanations, but the text gives none.
+  text: Choice B follows the right sequence but denies the raiders any later role, whereas the text says they later gave the walls their defensive purpose. Choice C says the early walls had no purpose, but on the revised reading they were a claim about the gates. Choice D has the text defend the common view against the accounts, which it does not.
 distractors:
 - option: B
-  error: overstated-rejection
-  note: Says the old explanation fails entirely and that no alternative is offered, but the text keeps a later defensive role for the walls and proposes a new account.
+  error: wrong-later-role
+  note: Follows the right sequence but misstates the revised account, in which the raiders later gave the walls their defensive purpose.
 - option: C
+  error: overstated-conclusion
+  note: Overstates the revised account, which gives the early walls a purpose, a claim about who controlled the gates.
+- option: D
   error: reverses-conclusion
   note: Has the text defend the common view, when the text instead sets aside the raiders as the first reason and gives weight to the toll dispute.
-- option: D
-  error: no-recommendation
-  note: Treats the text as a weighing of rival explanations followed by advice on method, but the text recommends nothing and sets out one revised account.

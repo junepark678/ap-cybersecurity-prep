@@ -16,6 +16,7 @@ from typing import Any
 
 import pytest
 import yaml
+from apcy import sat_blueprint_constants as K
 from apcy import sat_clues, sat_figures, svg_safe
 from apcy import sat_items as I  # noqa: E741
 from apcy.blueprint import schema_violations
@@ -179,6 +180,12 @@ def test_the_upper_second_reading_and_writing_module_is_whole_and_its_keys_are_b
     assert_figure_block(blocks[-1], figured)
     table = items["sat-1-r2-upper-q12"]["passage"]["table"]
     assert table["alt"] == I.table_alt(table) and len(table["rows"]) == 5
+
+    def stimulus_total(module_id: str) -> int:
+        return sum(I.passage_length(i) for i in items.values() if i["slot"]["module"] == module_id)
+
+    upper, lower = stimulus_total("r2-upper"), stimulus_total("r2-lower")
+    assert 100 * abs(upper - lower) <= K.STIMULUS_PAIR_TOLERANCE_PERCENT * min(upper, lower)
 
 
 def test_the_names_of_the_upper_second_module_are_its_own(items: dict[str, dict[str, Any]]) -> None:

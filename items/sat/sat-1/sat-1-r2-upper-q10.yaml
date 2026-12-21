@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The district, the historian, the diary and every quotation are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: The district, the rail halt, the historian, the logbook and every quotation are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
   registered:
     settings:
     - Lowmere
@@ -28,37 +28,37 @@ provenance:
     - Joaquim Perrin
 fingerprint:
   task_shape: choose-supporting-quotation
-  concept: telephone-for-neighbors
+  concept: halt-used-for-dairy
   evidence_kind: textual-evidence
   direction: support-claim-from-source
 passage:
   kind: text
   paragraphs:
-  - In a study of the invented farming district of Lowmere, the historian Joaquim Perrin argues that, when a telephone exchange opened there in 1894, farm families used it mainly to talk with neighbors rather than to do business. To make his case, he quotes from the diary of the exchange's first switchboard operator.
+  - In a study of the invented farming district of Lowmere, the historian Joaquim Perrin argues that the rail halt opened there in 1894 was used mainly to ship dairy products. To make his case, he quotes from the logbook of the halt's first stationmaster.
 stem:
 - type: paragraph
-  text: Which quotation from the diary would most directly support Perrin's argument?
+  text: Which quotation from the logbook would most directly support Perrin's argument?
 options:
-  A: “The company charges two dollars a quarter for a line, and several families have asked whether the price might be lowered.”
-  B: “By evening every line on the party circuit is busy, and I hear more talk of recipes and wedding plans than I do of cattle prices.”
-  C: “The exchange room is cold in the mornings, and I keep a small stove beside the switchboard to warm my hands.”
-  D: “A storm last week brought down the pole by the church, and the lines were dead for three days.”
+  A: “The halt has a shelter of planks and a single lamp, and the company has promised a proper roof before winter.”
+  B: “Every morning this month, forty or more cream cans have stood in a row on the platform, waiting for the 7:10 train.”
+  C: “The 7:10 train was twelve minutes late on Tuesday and nearly half an hour late on Friday because of fog.”
+  D: “Several families came to watch the first train arrive and stayed on the platform talking until dark.”
 key: B
 support:
   quotes:
-  - farm families used it mainly to talk with neighbors rather than to do business
+  - was used mainly to ship dairy products
 rationale:
 - type: paragraph
-  text: Choice B is correct. Perrin argues that farm families used the telephone mainly to talk with neighbors rather than to do business, and the operator reports busy lines in the evening with more talk of recipes and weddings than of cattle prices.
+  text: Choice B is correct. Perrin argues that the halt was used mainly to ship dairy products, and the stationmaster reports forty or more cream cans waiting on the platform every morning.
 - type: paragraph
-  text: Choice A reports what a line costs, which does not show what the callers discussed. Choice C describes the cold exchange room, a detail unrelated to how the telephone was used. Choice D describes an outage, which shows nothing about whether callers were chatting or doing business.
+  text: Choice A describes the shelter and the lamp, which does not show what was shipped. Choice C reports train delays, which says nothing about cargo. Choice D describes a gathering of families, not any shipping of dairy products.
 distractors:
 - option: A
-  error: cost-not-use
-  note: Concerns what a line costs, which says nothing about what the families talked about on the line.
+  error: facilities-not-use
+  note: Describes the halt's buildings, which says nothing about what was shipped from it.
 - option: C
-  error: irrelevant-detail
-  note: A detail of the operator's working conditions that says nothing about how the families used the telephone.
+  error: delay-not-cargo
+  note: Reports delays to a train, which does not show what the halt was used to ship.
 - option: D
-  error: outage-not-use
-  note: Reports an interruption of service, which does not show whether callers were chatting or doing business.
+  error: event-not-cargo
+  note: Describes a gathering at the opening, which does not show that dairy products were shipped.

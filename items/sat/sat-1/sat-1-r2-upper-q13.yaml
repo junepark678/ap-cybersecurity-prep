@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'In the surviving drafts of the playwright Ivo Kessar''s last comedy, the lines given to the gardener, a minor character in the first draft, grow longer with each revision. Meanwhile the lines of the hero, a celebrated actor-manager, are trimmed again and again: his longest speech runs to forty lines in the first draft and to four sentences in the last. This pattern suggests that, as Kessar revised, he came to regard ______'
+  - 'In the surviving drafts of the playwright Ivo Kessar''s last comedy, the gardener, a minor character at first, gets longer lines with each revision, while the lines of the hero, a celebrated actor-manager, are trimmed again and again: his longest speech runs to forty lines in the first draft and four in the last. This pattern suggests that Kessar came to regard ______'
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
@@ -44,11 +44,11 @@ options:
 key: B
 support:
   quotes:
-  - grow longer with each revision
+  - gets longer lines with each revision
   - are trimmed again and again
 rationale:
 - type: paragraph
-  text: Choice B is correct. The gardener began as a minor character and received longer lines in every revision, while the hero's lines were cut, so the pattern suggests that Kessar came to see the gardener as more important than he had first thought.
+  text: Choice B is correct. The gardener began as a minor character and received longer lines in every revision, while the hero's longest speech fell from forty lines to four, so the pattern suggests that Kessar came to see the gardener as more important than he had first thought.
 - type: paragraph
   text: Choice A reverses the pattern, since the hero's lines were cut with each revision. Choice C goes beyond the text, which describes cuts for one character and additions for another and not general trimming. Choice D contradicts the lengthening of the gardener's lines.
 distractors:

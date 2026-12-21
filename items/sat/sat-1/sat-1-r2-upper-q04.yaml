@@ -20,7 +20,10 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The survey, the ponds and every finding in the passage are invented for this form; no study or published text was consulted, quoted or adapted.
+  statement: The survey, the Orrin Karst and its ponds and every finding in the passage are invented for this form; no study or published text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Orrin Karst
 fingerprint:
   task_shape: complete-with-word
   concept: first-analysis-confounded
@@ -29,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'A survey of cave ponds appeared at first to ______ the hypothesis that high salinity limits the number of crustacean species a pond can support: the saltiest pond in the survey held more species than any other. A second analysis corrected for the fact that the saltiest pond was also the largest. It showed that larger ponds held more species at every level of salinity and that, once size was held constant, the number of species did decline as salinity rose.'
+  - 'A survey of the cave ponds of the invented Orrin Karst appeared at first to ______ the hypothesis that high salinity limits the number of crustacean species a pond can support: the saltiest pond held more species than any other. A second analysis corrected for the saltiest pond also being the largest. It showed that larger ponds held more species at every salinity and that, with size held constant, species did decline as salinity rose.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -41,8 +44,8 @@ options:
 key: B
 support:
   quotes:
-  - the saltiest pond in the survey held more species than any other
-  - once size was held constant, the number of species did decline as salinity rose
+  - the saltiest pond held more species than any other
+  - with size held constant, species did decline as salinity rose
 rationale:
 - type: paragraph
   text: Choice B is correct. The hypothesis says that high salinity limits the number of species, yet the saltiest pond held the most species, so the first result appeared to weaken the hypothesis. The second analysis then removed that appearance by accounting for pond size. Undermine means to weaken.

@@ -20,7 +20,12 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the comet it describes are invented for this form and written from the author's own ideas; no published text, observing record or reference was consulted, quoted or adapted.
+  statement: The passage, the Corvane Observatory and the comet Aldane are invented for this form and written from the author's own ideas; no published text, observing record or reference was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Corvane Observatory
+    objects:
+    - Aldane
 fingerprint:
   task_shape: choose-boundary-punctuation
   concept: paired-dashes-around-interruption
@@ -29,30 +34,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Astronomers who tracked the comet through the winter reported that its brightness changed in an unexpected way. The comet—a ball of ice and dust barely three kilometers ______ sharply in March as it neared the Sun, then faded again within days.
+  - Astronomers at the invented Corvane Observatory tracked the comet Aldane through the winter and reported that its brightness changed in an unexpected way. The comet—a ball of ice and dust barely three kilometers ______ in March as it neared the Sun, then faded again within days.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: across, brightened
-  B: across; brightened
-  C: 'across: brightened'
-  D: across—brightened
+  A: across brightened—sharply
+  B: across, brightened sharply
+  C: across; brightened sharply
+  D: across—brightened sharply
 key: D
 support:
   convention: paired-dashes-around-interruption
 rationale:
 - type: paragraph
-  text: Choice D is correct. A dash opens the interrupting phrase after the word comet, and the phrase must be closed by a matching dash before the verb brightened, which belongs to the subject comet.
+  text: Choice D is correct. A dash opens the interrupting phrase after the word comet, and the phrase ends after across, so a matching dash goes there and the verb brightened follows as the verb of the subject comet.
 - type: paragraph
-  text: Choice A closes the interruption with a comma after it was opened with a dash, so the marks do not match. Choice B uses a semicolon, which requires an independent clause before it. Choice C uses a colon, but nothing here is being introduced or explained.
+  text: Choice A closes the interruption after brightened, so the dashes would enclose the verb and leave the words after the second dash without it. Choice B closes the interruption with a comma after it was opened with a dash, so the marks do not match. Choice C uses a semicolon, which requires an independent clause before it.
 distractors:
 - option: A
+  error: dash-closes-too-late
+  note: Closes the interruption after the verb, so the dashes would enclose brightened and leave the words after them without the verb they depend on.
+- option: B
   error: mismatched-pair
   note: A comma cannot close an interruption that a dash opened, so the pair of marks does not match.
-- option: B
+- option: C
   error: semicolon-after-fragment
   note: A semicolon must join two independent clauses, but the words before it are an interrupting phrase and not a clause.
-- option: C
-  error: colon-after-fragment
-  note: A colon cannot close an interruption, and nothing here is being introduced or explained.

@@ -29,7 +29,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The weaving collective's two studios divide the year between them. In spring, the dyers fill the north studio with vats of ______ autumn, the weavers take it over to make the winter's cloth. By midwinter the finished bolts are stacked in the south studio, ready for the market in February.
+  - The weaving collective's two studios divide the year. In spring, the dyers fill the north studio with vats of ______ autumn, the weavers take it over to make the winter's cloth. The finished bolts wait in the south studio until the February market.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -37,15 +37,15 @@ options:
   A: indigo, in
   B: indigo in
   C: indigo; in
-  D: 'indigo: in'
+  D: indigo; while in
 key: C
 support:
   convention: semicolon-between-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice C is correct. The words before and after the blank are both independent clauses, one about spring and one about autumn, and they are closely parallel, so a semicolon is the correct mark to join them.
+  text: Choice C is correct. The words before and after the blank are both independent clauses, one about spring and one about autumn, so a semicolon is the correct mark to join them.
 - type: paragraph
-  text: Choice A joins the clauses with only a comma, which makes a comma splice. Choice B uses no mark, so the clauses run together. Choice D uses a colon, but the second clause does not explain the first.
+  text: Choice A joins the clauses with only a comma, which makes a comma splice. Choice B uses no mark, so the clauses run together. Choice D places a semicolon before a clause that begins with while, so the words that follow cannot stand alone.
 distractors:
 - option: A
   error: comma-splice
@@ -54,5 +54,5 @@ distractors:
   error: run-on
   note: With no mark at all, the two independent clauses run together.
 - option: D
-  error: colon-without-explanation
-  note: A colon must be followed by something that explains or lists what came before, but the second clause is a parallel statement and not an explanation.
+  error: semicolon-before-dependent-clause
+  note: A semicolon must join independent clauses, but the words after it begin with while and form a dependent clause that cannot stand alone.

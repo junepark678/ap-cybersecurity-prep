@@ -33,14 +33,13 @@ fingerprint:
   direction: proportion-needs-total
 passage:
   kind: notes
-  lead: 'A student is writing about the Daleford Women''s Savings Bank, an invented institution from a classroom case study, and has taken the following notes:'
+  lead: 'A student is writing about the Daleford Women''s Savings Bank, an invented bank from a classroom case study, and has taken the following notes:'
   notes:
-  - The Daleford Women's Savings Bank opened in 1887 and accepted deposits only from women.
-  - Between 1890 and 1910, the bank made 412 loans to women.
+  - The Daleford Women's Savings Bank opened in 1887 and took deposits only from women.
+  - Between 1890 and 1910 the bank made 412 loans to women.
   - Of those 412 loans, 268 paid for equipment or stock for a shop, dairy or sewing business.
-  - In 31 cases, the borrower fell behind on payments, though every loan was eventually settled.
+  - In 31 cases the borrower fell behind on payments, though every loan was eventually settled.
   - A local newspaper in 1905 called the bank “a worthy charity.”
-  - The bank's largest single loan was 200 dollars.
 stem:
 - type: paragraph
   text: The student wants to suggest that the bank's loans were used mainly to help women run small businesses. Which choice most effectively uses relevant information from the notes to accomplish this goal?

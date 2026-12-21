@@ -34,19 +34,18 @@ passage:
   lead: 'A student is writing about the restoration of an invented pipe organ and has taken the following notes:'
   notes:
   - The organ in St. Aldric's Chapel was built in 1871 by a local joiner.
-  - A fire in 1955 damaged the organ's wooden case but left its pipes and bellows intact.
-  - When the organ was restored in 2018, the restorers kept the hand-pumped bellows and added no electric blower.
-  - In their report, the restorers wrote that hand pumping gives the pipes a slightly uneven supply of air, which they believed was part of the organ's original sound.
+  - A fire in 1955 damaged the organ's case but left its pipes and bellows intact.
+  - In 2018 the restorers kept the hand-pumped bellows and added no electric blower.
+  - Their report says hand pumping gives the pipes a slightly uneven supply of air, which they believed was part of the organ's original sound.
   - The chapel's choir meets to sing every Thursday evening.
-  - The chapel stands on the north side of the village green.
 stem:
 - type: paragraph
   text: The student wants to explain why the restorers kept the hand-pumped bellows. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
   A: Because a fire in 1955 left the pipes and bellows of the organ at St. Aldric's Chapel intact, the restorers kept the hand-pumped bellows in 2018 and added no electric blower.
-  B: Built in 1871 by a local joiner, the organ stands in St. Aldric's Chapel, on the north side of the village green, where a choir meets to sing every Thursday evening.
+  B: The organ at St. Aldric's Chapel was built in 1871 by a local joiner, and the chapel's choir meets to sing there every Thursday evening.
   C: The restorers kept the hand-pumped bellows of the organ at St. Aldric's Chapel because, they wrote, hand pumping gives the pipes a slightly uneven air supply that was part of the original sound.
-  D: A fire in 1955 damaged the wooden case of the organ in St. Aldric's Chapel but left its pipes and bellows intact, and the chapel's choir meets to sing every Thursday evening.
+  D: A fire in 1955 damaged the case of the organ in St. Aldric's Chapel but left its pipes and bellows intact, and the chapel's choir meets to sing every Thursday evening.
 key: C
 support:
   notes:
@@ -56,14 +55,14 @@ rationale:
 - type: paragraph
   text: 'Choice C is correct. It joins note 3, which says that the restorers kept the hand-pumped bellows and added no electric blower, with note 4, which gives the reason the restorers wrote in their report: uneven air supply that they believed was part of the original sound.'
 - type: paragraph
-  text: Choice A draws on notes 2 and 3 and offers the intact bellows as the reason, but the notes give the restorers' own reason in note 4 and never link the fire to the decision. Choice B draws on notes 1, 5 and 6 and gives background only. Choice D draws on notes 2 and 5 and gives the fire and the choir, but no reason.
+  text: Choice A draws on notes 2 and 3 and offers the intact bellows as the reason, but the notes give the restorers' own reason in note 4 and never link the fire to the decision. Choice B draws on notes 1 and 5 and gives background only. Choice D draws on notes 2 and 5 and gives the fire and the choir, but no reason.
 distractors:
 - option: A
   error: reason-not-in-notes
   note: Gives the fire as the reason for the decision, but the notes give a different reason in the restorers' own report and never link the fire to the choice.
 - option: B
   error: background-without-reason
-  note: Gives the builder, the date, the location and the choir, but says nothing about the restorers or their reason for keeping the bellows.
+  note: Gives the builder, the date and the choir's meetings, but says nothing about the restorers or their reason for keeping the bellows.
 - option: D
   error: history-without-reason
   note: Reports the fire and the choir's meetings, but gives no reason for keeping the bellows.

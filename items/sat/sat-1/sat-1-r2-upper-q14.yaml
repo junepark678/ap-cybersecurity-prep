@@ -34,7 +34,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a teaching case about the invented republic of Sarnia, the government abolishes its tax on imported salt in 1840, and merchants in the capital predict that the price of salt will fall at once. The official price lists show instead that the price in the capital held steady for six years and dropped sharply only in 1846. The case adds two further facts. Under Sarnian law, only members of the Salters' Guild could import salt, and the guild fixed the price at which its members sold it. The guild was dissolved by statute in 1845. These facts suggest that the abolition of the tax ______
+  - In a teaching case about the invented republic of Sarnia, the government abolishes its tax on imported salt in 1840, and merchants predict that the price of salt in the capital will fall at once. Price lists show that it held steady until 1846 and then dropped sharply. Under Sarnian law, only members of the Salters' Guild could import salt, and the guild fixed its members' selling price until a statute dissolved it in 1845. These facts suggest that the abolition of the tax ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
@@ -46,17 +46,17 @@ options:
 key: A
 support:
   quotes:
-  - the price in the capital held steady for six years
-  - the guild fixed the price at which its members sold it
+  - it held steady until 1846
+  - the guild fixed its members' selling price
 rationale:
 - type: paragraph
-  text: Choice A is correct. The tax was abolished in 1840 but the price held steady for six years, during which only guild members could import salt and the guild fixed the price. So removing the tax was not enough to lower the price while the guild remained in control.
+  text: Choice A is correct. The tax was abolished in 1840, but the price did not move until 1846. Until the statute of 1845 dissolved it, only guild members could import salt and the guild fixed the price, so while the guild controlled imports, abolishing the tax did not lower the price.
 - type: paragraph
-  text: Choice B goes beyond the text by saying the abolished tax could never have mattered, when the text shows only that the price did not move while the guild lasted. Choice C credits the tax for the 1846 drop and invents a delay for merchants, which the text does not mention. Choice D claims the lower tax helped the guild, which nothing in the text says.
+  text: Choice B goes beyond the text by saying the abolished tax could never have mattered, when the text shows only that the price did not move while the guild controlled imports. Choice C credits the tax for the 1846 drop and invents a delay for merchants, which the text does not mention. Choice D claims the lower tax helped the guild, which nothing in the text says.
 distractors:
 - option: B
   error: overreaches-never
-  note: 'Goes beyond the evidence: the text shows that the price did not move while the guild lasted, not that the abolished tax could never have mattered.'
+  note: 'Goes beyond the evidence: the text shows that the price did not move while the guild controlled imports, not that the abolished tax could never have mattered.'
 - option: C
   error: unsupported-cause
   note: Credits the tax for the drop and invents a delay of adjustment, while the text points to the end of the guild as the change that came just before the drop.

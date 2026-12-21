@@ -33,19 +33,18 @@ passage:
   kind: notes
   lead: 'A student is writing about a school''s rooftop garden and has taken the following notes:'
   notes:
-  - The rooftop garden at Pinecrest Academy was planted in 2019 and covers about 400 square meters of flat roof.
-  - Its beds hold sedum and native grasses, which were chosen because they survive dry spells.
-  - During one large storm in 2022, the garden held back about 60 percent of the rain that fell on the roof, according to the school's flow meter.
-  - On a hot day that summer, the roof under the garden was about 8 degrees Celsius cooler than the bare roof of the building next door.
-  - Members of the science club take readings from the flow meter after every large storm.
+  - The rooftop garden at Pinecrest Academy was planted in 2019 on about 400 square meters of flat roof.
+  - Its beds hold sedum and native grasses chosen to survive dry spells.
+  - In one large storm in 2022, the garden held back about 60 percent of the rain that fell on the roof, according to the school's flow meter.
+  - On a hot day that summer, the roof under the garden was about 8 degrees Celsius cooler than the bare roof next door.
 stem:
 - type: paragraph
   text: The student wants to introduce the garden and describe its effect on storm runoff. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: Planted with sedum and native grasses that survive dry spells, the rooftop garden at Pinecrest Academy kept the roof beneath it about 8 degrees Celsius cooler than a bare roof on one hot day.
-  B: Members of the Pinecrest Academy science club take readings from the school's flow meter after every large storm, and the beds they study hold sedum and native grasses.
-  C: Planted in 2019 on about 400 square meters of flat roof, the rooftop garden at Pinecrest Academy has beds of sedum and native grasses chosen because they survive dry spells.
-  D: Planted in 2019 on about 400 square meters of flat roof, the rooftop garden at Pinecrest Academy held back about 60 percent of the rain that fell on the roof during one large storm in 2022.
+  A: Planted in 2019 on about 400 square meters of flat roof, the rooftop garden at Pinecrest Academy sat above a roof about 8 degrees Celsius cooler than the bare roof next door on one hot day.
+  B: At Pinecrest Academy, about 60 percent of the rain that fell on the roof was held back in one large storm in 2022, according to the school's flow meter.
+  C: Planted in 2019 on about 400 square meters of flat roof, the rooftop garden at Pinecrest Academy has beds of sedum and native grasses chosen to survive dry spells.
+  D: During a large storm, the garden that Pinecrest Academy built atop a 400-square-meter flat roof held back about 60 percent of the rainfall.
 key: D
 support:
   notes:
@@ -53,16 +52,16 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice D is correct. It combines note 1, which introduces the garden by its date and size, with note 3, which reports that the garden held back about 60 percent of the rain in one large storm, so it both introduces the garden and describes its effect on storm runoff.
+  text: Choice D is correct. It combines note 1, which introduces the garden and the size of its roof, with note 3, which reports that the garden held back about 60 percent of the rain in one large storm, so it both introduces the garden and describes its effect on storm runoff.
 - type: paragraph
-  text: Choice A draws on notes 2 and 4 and describes the plants and a cooler roof, which is a different effect. Choice B draws on notes 5 and 2 and describes the monitoring and the plants, but gives no result for runoff. Choice C draws on notes 1 and 2 and introduces the garden but gives no effect on runoff.
+  text: Choice A draws on notes 1 and 4 and introduces the garden, but reports a cooler roof on one day, which is a different effect. Choice B draws on note 3 and reports the runoff result, but it never names or describes the garden. Choice C draws on notes 1 and 2 and introduces the garden but gives no effect on runoff.
 distractors:
 - option: A
   error: wrong-effect-temperature
-  note: Draws on the notes about the plants and the roof temperature, so it describes a different effect from the effect on storm runoff.
+  note: Introduces the garden, but reports the roof temperature on one day, which is a different effect from the effect on storm runoff.
 - option: B
-  error: monitoring-not-effect
-  note: Describes who takes the readings and what grows in the beds, but gives no result for storm runoff.
+  error: result-without-introduction
+  note: Gives an accurate runoff result, but it never names or describes the garden, so it meets only half of the goal.
 - option: C
   error: description-without-effect
   note: Introduces the garden, but gives no effect on storm runoff, so it meets only half of the goal.

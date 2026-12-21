@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The arguments in the philosopher Hana Seto's early essays are far more technical than ______ in her later ones, which she wrote for general readers. Her first readers were mostly other philosophers, and her style changed only after she began to lecture at public libraries.
+  - The arguments in the philosopher Hana Seto's early essays are far more technical than ______ in her later ones, which she wrote for general readers. Her style changed only after she began to lecture at public libraries.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,16 +46,16 @@ support:
   convention: logical-comparison-with-plural-pronoun
 rationale:
 - type: paragraph
-  text: Choice D is correct. The sentence compares the arguments in the early essays with the arguments in the later ones, so the pronoun must stand for the plural arguments, and those does.
+  text: Choice D is correct. The sentence compares the arguments in the early essays with the arguments in the later ones, so the pronoun must stand for that parallel set of plural arguments, and those does.
 - type: paragraph
-  text: Choice A is singular and cannot stand for the plural arguments. Choice B is an object pronoun, which has no object role here. Choice C is a relative pronoun, which leaves the comparison without a noun phrase.
+  text: Choice A is singular and cannot stand for the plural arguments. Choice B could follow than in some sentences, but here it would refer back to the early arguments instead of picking out the arguments in the later essays. Choice C is a relative pronoun, which leaves the comparison without a noun phrase.
 distractors:
 - option: A
   error: singular-for-plural
   note: Is singular, but the thing being compared is the plural arguments.
 - option: B
-  error: object-pronoun
-  note: Is an object pronoun, and no verb or preposition in the comparison gives it an object role.
+  error: wrong-referent
+  note: Points back to the early arguments already named, when the comparison needs the parallel set of arguments in the later essays.
 - option: C
   error: relative-pronoun
   note: Is a relative pronoun that introduces a clause, so the comparison has no noun phrase to stand against the arguments.

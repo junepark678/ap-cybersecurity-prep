@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'The offer from the cooperative was generous: a newer loom, with a faster shuttle and a frame that would not need adjusting every spring. Teodor thanked the visitors, poured them tea, and said he would think about it, though everyone in the room knew he had already decided. His own loom had belonged to his mother, and the left treadle still held the groove her foot had worn into it. A faster shuttle would weave more cloth, he thought, but it would not weave anything that a stranger could recognize as his mother''s pattern, and that pattern was what the village still came to him to buy.'
+  - 'The offer from the cooperative was generous: a newer loom with a faster shuttle and a frame that would not need adjusting every spring. Teodor thanked the visitors and said he would think about it, though everyone knew he had already decided. His loom had belonged to his mother, and the left treadle still held the groove her foot had worn into it. A faster shuttle would weave more cloth, he thought, but not anything a stranger could recognize as his mother''s pattern, and that pattern was what the village still came to him to buy.'
 stem:
 - type: paragraph
   text: According to the text, why does Teodor decline the cooperative's offer?
@@ -45,10 +45,10 @@ key: C
 support:
   quotes:
   - that pattern was what the village still came to him to buy
-  - it would not weave anything that a stranger could recognize as his mother's pattern
+  - not anything a stranger could recognize as his mother's pattern
 rationale:
 - type: paragraph
-  text: Choice C is correct. The text says that a faster shuttle would not weave anything that a stranger could recognize as his mother's pattern, and that this pattern is what the village still comes to him to buy.
+  text: Choice C is correct. The text says that a faster shuttle would not weave anything a stranger could recognize as his mother's pattern, and that this pattern is what the village still comes to him to buy.
 - type: paragraph
   text: Choice A says he doubts the loom is faster, but the text says he thinks a faster shuttle would weave more cloth. Choice B uses the detail of the worn treadle and calls his reason purely sentimental, but the text ends with the demand for the pattern. Choice D reverses the offer, since the newer frame would not need adjusting every spring.
 distractors:
