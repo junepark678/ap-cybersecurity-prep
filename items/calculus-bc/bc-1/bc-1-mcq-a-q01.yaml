@@ -1,0 +1,74 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-a-q01
+slot:
+  number: 1
+  module: mcq-a
+  unit: 2
+  strand: u2-product-quotient
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: product-rule-trig-polynomial
+stem:
+- type: paragraph
+  text: >-
+    Let \(f(x) = (x^3 - 2x)\cos x\). Which of the following is an expression for \(f'(x)\)?
+options:
+  A: \(-(3x^2 - 2)\sin x\)
+  B: \((3x^2 - 2)\cos x + (x^3 - 2x)\sin x\)
+  C: \(-(x^3 - 2x)\sin x\)
+  D: \((3x^2 - 2)\cos x - (x^3 - 2x)\sin x\)
+key: D
+solution:
+- type: paragraph
+  text: >-
+    Use the product rule with \(u = x^3 - 2x\) and \(v = \cos x\). Then \(u' = 3x^2 - 2\) and \(v' = -\sin
+    x\), so \(f'(x) = u'v + uv'\).
+- type: math-display
+  tex: f'(x) = (3x^2 - 2)\cos x - (x^3 - 2x)\sin x
+methods:
+- name: product-rule
+  summary: >-
+    Differentiate each factor, form u'v + uv', and keep the minus sign that comes from the derivative
+    of cosine.
+distractors:
+- option: A
+  error: product-of-the-derivatives
+  note: >-
+    Multiplied the derivatives of the two factors, (3x^2 - 2)(-sin x), instead of applying the product
+    rule.
+- option: B
+  error: sign-of-the-cosine-derivative
+  note: >-
+    Used the product rule but took the derivative of cos x to be +sin x, so the second term is added instead
+    of subtracted.
+- option: C
+  error: differentiated-only-the-trigonometric-factor
+  note: >-
+    Differentiated cos x and left the polynomial factor alone, dropping the term (3x^2 - 2) cos x.
+skeleton: >-
+  Apply the product rule to a polynomial times a trigonometric function and keep the sign of the trigonometric
+  derivative in the second term.
+params:
+  power: 3
+  coefficient: 2
+bindings:
+- in: stem
+  text: \(f(x) = (x^<<power>> - <<coefficient>>x)\cos x\)
+task: Which of the following is an expression for \(f'(x)\)?
