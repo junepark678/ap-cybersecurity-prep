@@ -6,6 +6,8 @@ before opening the answers. The [study index](study/README.md) also lists the
 reference sheets, glossary and extra practice sets. Keep the `study/` folder
 together to use its Markdown files and diagrams offline.
 
+For calculus, start with the [Calculus BC study plan](study-bc/plan.md).
+
 **For a full practice sitting, [print the pilot](#print-the-pilot).**
 The print instructions use `exam-1`. Each draft with a print manifest has
 build instructions in its own README.
