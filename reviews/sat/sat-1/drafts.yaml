@@ -2774,7 +2774,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q18
   response_format: choice-4
-  item_hash: 5038dd774acf9d758d6763618fd3be2ed085ab8fda8f4214d55f4cbfaa622fe3
+  item_hash: 99744a37208573364443b28c9e94b9efec60cb40a05e04b356ba4429a6ee13b5
   slot_hash: 585e4ebcc0b14aad6a4e78312b05edceb693aa03a5ad311d1c4a0f1b9e3f4e9a
   author:
     model: claude-sonnet-5-5
@@ -2930,7 +2930,7 @@ rows:
   status: drafted
 - item: sat-1-r2-upper-q22
   response_format: choice-4
-  item_hash: 2c0a108468a657cfe768286e3c3df3b6b0dd8e4c04559781a1cfeee7fe64f739
+  item_hash: d78c7de71625bfabc435c12f387ee896f8fb3c704e3ea64f0c07192803165883
   slot_hash: 23325aaf2ed1fb301d11b396c7f67963f7a92a7ecd932c4d52181546e8a2daf6
   author:
     model: claude-sonnet-5-5
@@ -4609,7 +4609,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q14
   response_format: choice-4
-  item_hash: 898e1db114993f00fa4e6fe5bfe94a5cfa45b9346dfff6e19a9053a7161527b7
+  item_hash: 62bec81f391746e6218fb17ac0f8572a73848869e38658cf07a23be85313dd7b
   slot_hash: 58fe73c1bcd621c57a3adb254942ee2bb440a54c43f1e1fdb00143a44bc03e8b
   author:
     model: claude-sonnet-5-5
@@ -4620,7 +4620,7 @@ rows:
     methods:
     - Pythagorean theorem and opposite over adjacent
     - cross over dot product at A on the drawn points
-    reference: AC = 15, tan A = 8/15
+    reference: AC = 12, tan A = 5/12
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -4732,7 +4732,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q17
   response_format: choice-4
-  item_hash: c6f1232fe315b6c7299315fa29a6d328fb9065bfcf94c01f63ac77b911109a83
+  item_hash: 5a862450d76a7f7d721840ea6ad5fe8435677eda7a6ca2023d4219c603e142a5
   slot_hash: 1ae6529e83a9d5ed03e515196170f8f57f7d8674f8cd42fe8d625af9a780ef7b
   author:
     model: claude-sonnet-5-5
@@ -4743,7 +4743,7 @@ rows:
     methods:
     - constants matched after simplifying
     - each option tested at eleven values of x
-    reference: 3x - 11 = 3x + c, c = -11
+    reference: 3x - 9 = 3x + c, c = -9
     accepted_forms: []
     distractors: reproduced
     result: pass
