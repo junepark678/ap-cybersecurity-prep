@@ -1097,7 +1097,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q02
   response_format: choice-4
-  item_hash: 492c4b1fba9739fb16da9464bdc90237498d7836d454586034ed6962ddd5b63c
+  item_hash: 2c996f4a8d25358334fc1939f40c172f0a86010a16769354be8e07ae13d1a9cf
   slot_hash: 44ac89697673ed9699c3982ef09a1bffacf23322cfbf54eeca3792b78d05448d
   author:
     model: claude-sonnet-5-5
@@ -1214,7 +1214,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q05
   response_format: choice-4
-  item_hash: c13f1f1b6d66be18ad2bba23ad3d4d746a804b59b261353f452c4498fff284de
+  item_hash: 463b251ac31931addb832d7b5f0be8a2aeadb66bc09fb3d74ed9a9e69a26dfa2
   slot_hash: 550246020e18b2279e275a374429250c7ab2e79084abe1d8416729a36f30338a
   author:
     model: claude-sonnet-5-5
@@ -1370,7 +1370,7 @@ rows:
   status: drafted
 - item: sat-1-r2-lower-q09
   response_format: choice-4
-  item_hash: e0e72b07e3877813b3c195d836f4401d16990e97db48b432b8c7ef8790da7e53
+  item_hash: df488a199989fa56a39c050a27917842d1a3a7a2ce39eef1524ff252c43b87a3
   slot_hash: ab7711c5f747fb9c5b360945c1bc162c0ff21b90a504fd877d285b45081de09a
   author:
     model: claude-sonnet-5-5
@@ -5227,7 +5227,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q07
   response_format: spr
-  item_hash: 3d16e88f7e06b3fb7675436185853a7e363eb72e138789b0314f10fd41ef815c
+  item_hash: 81bdeaa3d5443d2c9326c29f5b09afc9d35bf698081031c8efa76ea7d91e45e5
   slot_hash: 1246652287b899e3eb53f1d6b0103bcecc307e32731f1c09ab86590be6511052
   author:
     model: claude-sonnet-5-5
@@ -5238,10 +5238,9 @@ rows:
     methods:
     - the two cases of the absolute value
     - rational scan of the equation itself
-    reference: '|2x - 9| = x + 2: y = 13 and 13/3, sum 52/3'
+    reference: '|2x - 11| = x + 2: y = 15 and 5, sum 20'
     accepted_forms:
-    - '17.33'
-    - 52/3
+    - '20'
     distractors: reproduced
     result: pass
   screens:
@@ -5393,7 +5392,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q11
   response_format: spr
-  item_hash: 25742673c7dd4af6c7fbaece987d9155e7c34c9c5a432055b0570d7030bd8eb4
+  item_hash: 135fc7d9b35b9157e3836e5337e6036207e912e63c3a567bdb3c27b3ed384eb6
   slot_hash: ffa31262a6d4bb8cc4683b359a3bc4fae021cb300fa9671c046003a7fdcb0167
   author:
     model: claude-sonnet-5-5
@@ -5402,9 +5401,9 @@ rows:
   machine:
     kind: exact
     methods:
-    - substitution in the mass and nitrogen equations
-    - scan of tenths of a kilogram
-    reference: '12 kg at 38% from 20% and 50%: 36/5 kg'
+    - mixture ratio and stated mass difference
+    - scan of tenths against mixture balance
+    reference: 'difference 12/5 kg, 38% from 20% and 50%: 36/5 kg'
     accepted_forms:
     - '7.2'
     distractors: reproduced
