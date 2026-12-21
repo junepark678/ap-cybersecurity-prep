@@ -42,7 +42,7 @@ distractors:
 - value: '15'
   error: drops-negative-product
   note: Keeps the constant 15 from the first product and omits the contribution from −4(x−1).
-- value: '23'
+- value: '21'
   error: adds-coefficients-to-constant
   note: Correctly obtains a constant contribution of 19, then incorrectly adds the x-coefficient 2 to
     it.

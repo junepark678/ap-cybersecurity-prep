@@ -38,18 +38,18 @@ rationale:
   text: Choice C is correct. The lower endpoint is \(58-4=54 percent\). An interval with the stated margin
     extends 4 percentage points on either side of 58%, so its lower end is 54%.
 - type: paragraph
-  text: Choice A is incorrect. Subtracts the margin twice, moving 8 percentage points below the estimate.
+  text: Choice A is incorrect. Subtracts half the estimate instead of the stated margin.
 - type: paragraph
-  text: Choice B is incorrect. Subtracts half the estimate instead of the stated margin.
+  text: Choice B is incorrect. Subtracts the margin twice, moving 8 percentage points below the estimate.
 - type: paragraph
   text: Choice D is incorrect. Adds the margin of error, finding the upper endpoint instead.
 distractors:
 - option: A
-  error: subtracts-twice-margin
-  note: Subtracts the margin twice, moving 8 percentage points below the estimate.
-- option: B
   error: halves-estimate
   note: Subtracts half the estimate instead of the stated margin.
+- option: B
+  error: subtracts-twice-margin
+  note: Subtracts the margin twice, moving 8 percentage points below the estimate.
 - option: D
   error: adds-margin
   note: Adds the margin of error, finding the upper endpoint instead.
@@ -67,8 +67,8 @@ bindings:
 - in: path
   text: <<p>>-<<m>>
 options:
-  A: '48'
-  B: '52'
+  A: '29'
+  B: '50'
   C: '54'
   D: '62'
 key: C
