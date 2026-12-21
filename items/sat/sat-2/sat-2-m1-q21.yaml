@@ -24,47 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: combine-rational-terms
-  concept: common-denominator
+  task_shape: factor-common-exponential-and-substitute
+  concept: laws-of-exponents
   evidence_kind: symbolic
-  direction: equivalent-expression
+  direction: evaluate-expression
 stem:
 - type: paragraph
-  text: For \(x> 3\), which expression is equivalent to \(\frac{4}{x-1}-\frac{3}{x+2}\)?
+  text: If \(3^x=4\), what is the value of \(\frac{2\cdot 3\cdot 3^x+5\cdot 3^x}{3^x}\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The common denominator is (x minus 1)(x plus 2). The numerator simplifies
-    from 4(x plus 2) minus 3(x minus 1) to x plus 11.
+  text: Choice B is correct. Factor \(3^x\) from the numerator to get \(\frac{3^x(2\cdot3+5)}{3^x}=11\).
 - type: paragraph
-  text: Choice A is incorrect. Distributes −3(x−1) as −3x−3, producing x+5.
+  text: Choice A is incorrect. Omits the factor of 3 in \(3\cdot 3^x\), making the coefficients add to 7.
 - type: paragraph
-  text: Choice C is incorrect. Subtracts 3 from 4 without scaling each numerator.
+  text: Choice C is incorrect. Reads the coefficient 5 as 7 after factoring, giving \(6+7=13\).
 - type: paragraph
-  text: Choice D is incorrect. Adds the two fractions rather than subtracting them.
+  text: Choice D is incorrect. Multiplies the coefficient 2 by the base 3 twice, giving \(2\cdot9+5=23\).
 distractors:
 - option: A
-  error: minus-distribution
-  note: Distributes −3(x−1) as −3x−3, producing x+5.
+  error: omits-base-factor
+  note: Omits the factor of 3 in \(3\cdot 3^x\), making the coefficients add to 7.
 - option: C
-  error: subtract-numerators
-  note: Subtracts 3 from 4 without scaling each numerator.
+  error: misreads-second-coefficient
+  note: Reads the coefficient 5 as 7 after factoring, giving 6+7=13.
 - option: D
-  error: adds-terms
-  note: Adds the two fractions rather than subtracting them.
-skeleton: Combine rational terms using a shared denominator and distribute subtraction.
+  error: applies-base-factor-twice
+  note: Multiplies the coefficient 2 by the base 3 twice, giving 23.
+skeleton: Factor the common exponential expression before substituting its given value.
 params:
-  bound: 3
-  n1: 4
-  d1: 1
-  n2: 3
-  d2: 2
-task: which expression is equivalent
+  base: 3
+  x_value: 4
+  coeff: 2
+  other: 5
+task: what is the value of
 bindings:
 - in: stem
-  text: For \(x> <<bound>>\), which expression is equivalent to \(\frac{<<n1>>}{x-<<d1>>}-\frac{<<n2>>}{x+<<d2>>}\)?
+  text: If \(<<base>>^x=<<x_value>>\), what is the value of \(\frac{<<coeff>>\cdot <<base>>\cdot <<base>>^x+<<other>>\cdot <<base>>^x}{<<base>>^x}\)?
 options:
-  A: \(\frac{x+5}{(x-1)(x+2)}\)
-  B: \(\frac{x+11}{(x-1)(x+2)}\)
-  C: \(\frac{1}{(x-1)(x+2)}\)
-  D: \(\frac{7x+5}{(x-1)(x+2)}\)
+  A: '7'
+  B: '11'
+  C: '13'
+  D: '23'
 key: B
