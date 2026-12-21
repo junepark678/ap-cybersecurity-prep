@@ -18,7 +18,7 @@ Q05_TASK = (
     r"Theorem on \([-2,2]\)?"
 )
 Q05_STEM = (
-    r"The graph of the differentiable function \(f\) is shown on the interval "
+    r"The graph of \(f(x)=x^3-<<coefficient>>x\) is shown on the interval "
     r"\([<<left>>,<<right>>]\). How many values of \(c\) in \((<<left>>,<<right>>)\) "
     r"satisfy the conclusion of the Mean Value Theorem on \([<<left>>,<<right>>]\)?"
 )
@@ -51,7 +51,7 @@ def check_q05() -> dict[str, Any]:
     expression = f"x^3-{bc_items.number_text(coefficient)}*x"
     need(spec["curves"][0]["expr"] == expression, "the plotted cubic matches the bound graph")
     need(
-        item["options"] == {"A": r"\(2\)", "B": r"\(5\)", "C": r"\(11\)", "D": r"\(23\)"},
+        item["options"] == {"A": r"\(2\)", "B": r"\(7\)", "C": r"\(13\)", "D": r"\(19\)"},
         "all four count choices",
     )
     graph = bc_calc_expr.compile_expr(expression)
@@ -72,6 +72,16 @@ def check_q05() -> dict[str, Any]:
     derivative_at_edge = 3 * right**2 - coefficient
     by_shape = int(derivative_at_zero < slope < derivative_at_edge) * 2
     need(by_derivative == by_shape == 2, "independent MVT counts disagree")
+    errors = {d["option"]: d["error"] for d in item["distractors"]}
+    need(
+        errors
+        == {
+            "B": "count-intercepts-critical-points-and-endpoints",
+            "C": "add-unrelated-feature-counts",
+            "D": "multiply-feature-counts",
+        },
+        "each distractor has a concrete count pathway",
+    )
     options = numeric_options(item)
     keyed(item, [letter for letter, value in options.items() if value == Fraction(by_derivative)])
     need(item["key"] == item["slot"]["planned_key"] == "A", "exact key and planned key")
