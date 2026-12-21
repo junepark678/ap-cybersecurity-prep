@@ -112,13 +112,25 @@ def check_table(part: dict[str, Any], values: dict[str, Fraction]) -> dict[str, 
     )
     procedure, answer = part["rubric"]
     left_sum = sum((right - left) * a for left, right, a, _ in segments)
+    grouped = sum((right - left) * (a - b) for left, right, a, b in segments)
+    grouped_response = (
+        r"\(2(-1.8-2.5)+3(2.5-4.1)+4(4.1-(-4.1))+5(-4.1-(-10.9))=53.4\)"
+    )
     need(
         left_sum != right_sum
         and right_sum != integrated
-        and f"={num(left_sum)}" in procedure["examples"]["earning"]["response"]
-        and f"={num(right_sum)}" in procedure["examples"]["earning"]["response"]
-        and f"={reference}" in procedure["examples"]["earning"]["response"]
-        and f"={num(left_sum)}" in procedure["examples"]["not_earning"]["response"]
+        and grouped == left_sum - right_sum
+        and num(grouped) == reference
+        and (
+            (
+                f"={num(left_sum)}" in procedure["examples"]["earning"]["response"]
+                and f"={num(right_sum)}" in procedure["examples"]["earning"]["response"]
+                and f"={reference}" in procedure["examples"]["earning"]["response"]
+            )
+            or grouped_response in procedure["examples"]["earning"]["response"]
+        )
+        and "incorrect grouped difference" in procedure["not_earned"]
+        and "=54.4" in procedure["examples"]["not_earning"]["response"]
         and num(right_sum) in answer["examples"]["earning"]["response"]
         and "53.4" in answer["examples"]["earning"]["response"]
         and "-53.4" in answer["examples"]["not_earning"]["response"],
@@ -283,6 +295,15 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and "absolute deviation" in c["answer"]["text"]
         and "absolute deviation" in c["rubric"][2]["earns"],
         "c: wrong absolute deviation, time or candidate comparisons in the rubric",
+    )
+    c2, c3 = c["rubric"][1:]
+    need(
+        "equivalent sign or bound argument" in c2["earns"]
+        and "ruled out implicitly" in c2["earns"]
+        and "equivalent global sign or bound argument" in c3["earns"]
+        and "complete sign argument" in c3["examples"]["earning"]["verdict"]
+        and "must be greatest" in c2["examples"]["not_earning"]["response"],
+        "c: global justification acceptance and insufficient-argument example must be explicit",
     )
 
     # Part (d): compare analytic slopes against a numerical derivative and its average integral.
