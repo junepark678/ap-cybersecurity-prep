@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) replaced one punctuation distractor and revised its explanation to distinguish the tested error.
+    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) replaced one punctuation distractor and revised its explanation to distinguish the tested error. Rewrite: gpt-6-luna (openai) revised the sentence and options to test colon introduction of an explanatory noun phrase.
 fingerprint:
   task_shape: choose-boundary-punctuation
   concept: colon-before-explanation
@@ -30,30 +30,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - After the premiere, the director could name only one reason the second act ______ actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
+  - After the premiere, the explanation for the second act's delay became clear ______ the cast's unfamiliarity with the revolving set, which had been installed only the night before opening.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: dragged; the
-  B: dragged, and the
-  C: 'dragged: because the'
-  D: 'dragged: the'
+  A: ','
+  B: ';'
+  C: ''
+  D: ':'
 key: D
 support:
   convention: colon-before-explanation
 rationale:
 - type: paragraph
-  text: Choice D is correct. The words before the blank are a complete clause that promises a single reason, and the words after it state that reason, so a colon is the correct mark to introduce the explanation.
+  text: Choice D is correct. The words before the blank form a complete clause, and the words after it are a noun phrase naming the explanation. A colon can introduce that explanatory phrase.
 - type: paragraph
-  text: Choice A uses a semicolon to separate two independent clauses, but the second clause is intended to give the promised reason, so a colon is needed to introduce that explanation. Choice B joins the two clauses with and, but presents the reason as a coordinated event instead of introducing it as the promised explanation. Choice C places a colon before a subordinate because-clause, which does not complete the explanation promised by the first clause.
+  text: Choice A incorrectly places a comma between a complete clause and a noun phrase that is not an appositive. Choice B uses a semicolon, which must join independent clauses, and choice C leaves the noun phrase improperly attached without punctuation.
 distractors:
 - option: A
-  error: semicolon-instead-of-explanation
-  note: A semicolon separates independent clauses but does not mark the second as the reason promised by the first.
+  error: comma-before-nonappositive-explanation
+  note: The noun phrase names the explanation but does not rename a noun in the preceding clause, so a comma cannot introduce it as an appositive.
 - option: B
-  error: coordination-instead-of-explanation
-  note: And coordinates the clauses instead of marking the second as the specific reason promised by the first.
+  error: semicolon-before-noun-phrase
+  note: A semicolon must join independent clauses, but the words after it are a noun phrase.
 - option: C
-  error: colon-before-subordinate-clause
-  note: A colon introduces the subordinate because-clause instead of the direct explanation that completes the first clause.
+  error: missing-boundary-punctuation
+  note: The noun phrase is not syntactically integrated as a clause complement, so it cannot follow the complete clause without punctuation.
