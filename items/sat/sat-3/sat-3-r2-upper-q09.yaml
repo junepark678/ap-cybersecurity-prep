@@ -24,52 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-dual-purpose-from-revision
-  concept: literary-ending-serves-character-and-sequel
+  concept: mentor-role-and-open-journey
   evidence_kind: draft-and-publication-history
   direction: characterize-dual-purpose
 passage:
   kind: text
   paragraphs:
-  - 'In a study of a nineteenth-century novelist''s working papers, literary historian Imani Cole
-    compared a draft chapter with two versions later sent to the printer. The draft ends with the
-    protagonist leaving town; both printed versions instead end with her returning to the family
-    workshop. A note in the draft says the novelist wanted the ending to show the character''s growing
-    independence, while a letter to the publisher describes the return as a way to keep the final
-    chapter open to sequel. Cole argues that the printed ending carries both purposes: the protagonist
-    chooses her own work, and the story leaves room for what she might do next.'
+  - In revising a historical novel, Mara Venn changed a final scene in which a cartographer packed
+    her maps for a journey. In the printed version, the cartographer instead stays to teach a younger
+    apprentice how to read the maps, but leaves the destination of their next expedition unnamed.
+    Venn’s notebook says she wanted the cartographer to pass on a skill she had learned alone; a
+    note to her editor says the open destination would let a later volume begin without repeating
+    the first book’s departure. The new ending gives the cartographer a role within the community,
+    while its final sentence names no destination.
 stem:
 - type: paragraph
   text: Which conclusion about the printed ending is best supported by the text?
 options:
-  A: It was selected solely to leave room for a sequel, without regard to the protagonist’s independence.
-  B: It was selected chiefly because the publisher required the protagonist to remain in the workshop.
-  C: It reflects the novelist’s interest in the protagonist’s agency as well as in a possible continuation.
-  D: It was added only after readers objected to the draft’s departure scene.
+  A: It shows that the cartographer abandons mapmaking to settle permanently with the apprentice.
+  B: It indicates that the editor required Venn to remove the journey from the ending.
+  C: It joins the cartographer’s decision to teach with an unresolved prospect of travel.
+  D: It suggests that the apprentice, rather than the cartographer, will lead the next expedition.
 key: C
 support:
   quotes:
-  - the printed ending carries both purposes
+  - wanted the cartographer to pass on a skill she had learned alone
+  - the open destination would let a later volume begin
 rationale:
 - type: paragraph
-  text: Choice C is correct. Cole says the return lets the protagonist choose her work while leaving
-    room for a sequel, combining the two purposes described in the notes.
+  text: Choice C is correct. Venn’s notebook connects the changed scene to teaching, while the unnamed
+    destination keeps a later journey available.
 - type: paragraph
-  text: Choice A is incorrect. Cole says the printed ending carries both purposes, so a sequel alone
-    does not account for the choice.
+  text: Choice A is incorrect. The passage leaves a later expedition possible and says nothing about
+    settling permanently.
 - type: paragraph
-  text: Choice B is incorrect. The letter describes the return as a way to leave a sequel possible;
-    it does not say the publisher required that setting.
+  text: Choice B is incorrect. The editor note describes an opportunity for a later volume, not
+    a requirement.
 - type: paragraph
-  text: Choice D is incorrect. The text mentions no reader response or objection to the draft.
+  text: Choice D is incorrect. The apprentice learns to read maps, but the passage does not say
+    who will lead a later expedition.
 distractors:
 - option: A
-  error: acquisition-as-creation-date
-  note: Cole says the printed ending carries both purposes, so a sequel alone does not account for
-    the choice.
+  error: unsupported-finality
+  note: The passage leaves a later expedition possible and says nothing about settling permanently.
 - option: B
-  error: signature-date-inference
-  note: The letter describes the return as a way to leave a sequel possible; it does not say the
-    publisher required that setting.
+  error: invented-editorial-demand
+  note: The editor note describes an opportunity for a later volume, not a requirement.
 - option: D
-  error: overstated-uncertainty
-  note: The text mentions no reader response or objection to the draft.
+  error: unsupported-role-assignment
+  note: The apprentice learns to read maps, but the passage does not say who will lead a later expedition.
