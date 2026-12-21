@@ -57,38 +57,36 @@ def q19():
 
 def q20():
     item = load("sat-2-m1-q20")
-    boxes, bolts, extra = inputs(
+    final, discount, tax = inputs(
         item,
-        "boxes",
-        "bolts",
-        "extra",
-        task="How many bolts are in each box afterward?",
+        "final",
+        "discount",
+        "tax",
+        task="What was the price in cents before the discount?",
         bindings=[
             bound(
                 "stem",
-                "A workshop packs <<boxes>> identical boxes with a total of <<bolts>> bolts, distributing them equally. Each box is then given <<extra>> additional bolts. How many bolts are in each box afterward?",  # noqa: E501
+                "A jacket's price is reduced by <<discount>>% and then increased by <<tax>>% tax. The final price is <<final>> cents. What was the price in cents before the discount?",
             ),
-            bound("path", "<<bolts>>/<<boxes>>"),
-            bound("path", "<<bolts>>/<<boxes>>+<<extra>>"),
+            bound("path", "<<final>>/((1-<<discount>>/100)*(1+<<tax>>/100))"),
         ],
     )
-    share = bolts / boxes
-    value = share + extra
-    need(
-        Fraction(bolts // boxes) + extra == value and (bolts + boxes * extra) / boxes == value,
-        "q20 methods disagree",
-    )
+    original = final / ((1 - discount / 100) * (1 + tax / 100))
+    need(original == 10000, "q20 substituted price is not 10000 cents")
+    need((original * (1 - discount / 100) * (1 + tax / 100)) == final, "q20 forward changes disagree")
     opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == value])
+    keyed(item, [k for k, v in opts.items() if v == original])
     need(
-        opts["A"] == share - extra and opts["B"] == share and opts["D"] == share + 2 * extra,
+        opts["A"] == final / (1 + tax / 100)
+        and opts["B"] == final
+        and opts["D"] == final / (1 - discount / 100),
         "q20 distractors do not reproduce",
     )
     return record(
         "exact",
-        f"{bolts}/{boxes} + {extra} = {value}",
-        ["divide then add", "distribute total over boxes"],
-        [value],
+        f"{final}/((1-{discount}/100)*(1+{tax}/100)) = {original}",
+        ["reverse discount and tax multipliers", "verify by applying both changes"],
+        [original],
     )
 
 
@@ -180,20 +178,19 @@ def test_changed_key_is_rejected():
 
 def test_changed_parameter_is_rejected():
     item = load("sat-2-m1-q20")
-    item["params"]["extra"] += 1
+    item["params"]["tax"] += 1
     with pytest.raises(checks.CheckFailure):
         inputs(
             item,
-            "boxes",
-            "bolts",
-            "extra",
-            task="How many bolts are in each box afterward?",
+            "final",
+            "discount",
+            "tax",
+            task="What was the price in cents before the discount?",
             bindings=[
                 bound(
                     "stem",
-                    "A workshop packs <<boxes>> identical boxes with a total of <<bolts>> bolts, distributing them equally. Each box is then given <<extra>> additional bolts. How many bolts are in each box afterward?",  # noqa: E501
+                    "A jacket's price is reduced by <<discount>>% and then increased by <<tax>>% tax. The final price is <<final>> cents. What was the price in cents before the discount?",
                 ),
-                bound("path", "<<bolts>>/<<boxes>>"),
-                bound("path", "<<bolts>>/<<boxes>>+<<extra>>"),
+                bound("path", "<<final>>/((1-<<discount>>/100)*(1+<<tax>>/100))"),
             ],
         )
