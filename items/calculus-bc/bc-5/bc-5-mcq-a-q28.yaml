@@ -1,0 +1,44 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q28
+slot:
+  number: 28
+  module: mcq-a
+  unit: 6
+  strand: u6-improper
+  skill_group: "1.E-1.F"
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: compute, given: formula, concept: improper-integral-with-parameter}
+stem:
+- {type: paragraph, text: 'For positive \(a\), what is the value of the improper integral \(\int_a^{\infty} e^{-x}\,dx\)?'}
+options:
+  A: '\(-e^{-a}\)'
+  B: '\(e^a\)'
+  C: '\(e^{-a}\)'
+  D: '\(1-e^{-a}\)'
+key: C
+solution:
+- {type: paragraph, text: 'Evaluate the improper integral as a limit: \(\lim_{b\to\infty}\int_a^b e^{-x}\,dx=\lim_{b\to\infty}[-e^{-x}]_a^b=e^{-a}\), since \(e^{-b}\to0\). Thus choice C is correct.'}
+methods:
+- {name: evaluate-antiderivative-limit, summary: 'Find an antiderivative and take the limit of the truncated integral as its upper endpoint tends to infinity.'}
+- {name: exponential-decay-area, summary: 'Use the exponential decay and its antiderivative to evaluate the total area on the positive half-line.'}
+distractors:
+- {option: A, error: reverse-antiderivative-sign, note: 'Reverses the sign when evaluating the lower endpoint and reports the negative of the positive tail area.'}
+- {option: B, error: reverse-exponential-sign, note: 'Changes the negative exponent to a positive exponent when substituting the lower endpoint.'}
+- {option: D, error: use-complementary-area, note: 'Reports the integral from zero to a, (1-e^{-a}), instead of the requested tail integral from a to infinity.'}
+skeleton: Evaluate an improper exponential integral with a positive parameter by an antiderivative and endpoint limit.
+params: {lower_endpoint: 2}
+bindings:
+- {in: stem, at: '0', text: 'For positive \(a\), what is the value of the improper integral \(\int_<<lower_endpoint>>^{\\infty} e^{-x}\\,dx\)?'}
+task: What is the value of the improper integral \(\int_2^{\infty} e^{-x}\,dx\)?

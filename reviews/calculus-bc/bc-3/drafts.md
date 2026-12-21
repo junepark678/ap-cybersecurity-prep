@@ -3,9 +3,9 @@
 The [ledger](checks.yaml) accounts for the 48 [frozen slots](../../../blueprints/calculus-bc/bc-3.yaml)
 at revision `bc-2027-r1`. It binds 42 multiple-choice answers and 22 written parts
 to their worked solutions, eight figures, 54 scoring decisions and 108 examples.
-The keyed reviews cover all 64 current hashes. The next stage, #387, covers blind
+The keyed reviews cover all 64 current hashes. The [assembly review](revision.md) covers blind
 solutions, measured times, replay of 19 steps across 16 active calculator paths
-and final package and paper comparisons. The form remains a draft.
+and final package and paper comparisons. This record describes the earlier draft.
 
 ## Planned time
 
@@ -18,7 +18,7 @@ and final package and paper comparisons. The form remains a draft.
 
 The six written questions each allow 810 seconds of work, leaving three and
 six minutes respectively in the two modules for checking work and changing pages.
-The estimates come from the frozen tasks. No student pace has been measured.
+The estimates come from the frozen tasks. The later model sittings do not establish human pace.
 
 ## Authorship and review
 

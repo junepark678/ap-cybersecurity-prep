@@ -8,22 +8,7 @@ import assemble_bc2_checks as checks
 import pytest
 import yaml
 from apcy.yamlio import load_yaml
-
-
-def draft_snapshot(ledger):
-    """Reconstruct the pre-solve state in memory without touching the sealed evidence."""
-    draft = deepcopy(ledger)
-    draft["findings"] = []
-    draft["events"] = [event for event in draft["events"] if event["phase"] in {"plan", "draft"}]
-    for slot in draft["inventory"]:
-        slot["state"] = "drafted"
-    for row in draft["rows"]:
-        row.update(solves=[], status="agree", adjudication=None)
-        if row["machine"]["calc_path"] == "verified":
-            row["machine"]["calc_path"] = "pending"
-        for point in row.get("points", []):
-            point["solvers"] = []
-    return draft
+from bc_draft_checks import draft_snapshot
 
 
 def test_checked_form_has_two_bound_solves_and_complete_scoring():
