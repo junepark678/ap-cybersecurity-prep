@@ -41,8 +41,9 @@ figure:
     left to right, the curve y = e^(x/2) starts at (−1, 0.61), rises to (3.6, 6.05). The shaded
     region is bounded above by the curve y = 6 − x, below by the curve y = e^(x/2), on the left by
     the vertical line x = 0 and on the right by x = 2.5 where the two curves meet. A dashed
-    horizontal line is drawn, labelled line y = −2. Marked points on the curve y = 6 − x: (−1, 7),
-    (0, 6) and (4, 2). Marked points on the curve y = e^(x/2): (−1, 0.61), (0, 1) and (3.6, 6.05).
+    horizontal line is drawn, labelled line y = −2. The curve y = 6 − x has the marked points (−1,
+    7), (0, 6) and (4, 2). The curve y = e^(x/2) has the marked points (−1, 0.61), (0, 1) and (3.6,
+    6.05).
 options:
   A: '\(75.723\)'
   B: '\(146.166\)'

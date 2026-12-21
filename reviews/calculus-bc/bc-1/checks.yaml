@@ -187,7 +187,7 @@ events:
 rows:
 - item: bc-1-mcq-a-q05
   response_format: choice-4
-  item_hash: 3d53b54335b7595919b086d0cf0727d4b65eb69ff25b37e8f70cc75b8b91e8c1
+  item_hash: 99b6e77526b167b379a8f3312d677aa950b765c716fe113a63b2cfad790fd521
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -430,7 +430,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q09
   response_format: choice-4
-  item_hash: 6d47910ce53c60fee6e69e0ca869a97ca4e0b75ca816ad3cd0723fdfca798ea5
+  item_hash: aa43ff06f64f44faeb1e1471c5de3ae719726d3bb1dccc7c58fb85939916858e
   author:
     model: claude-sonnet-5-5
     family: claude

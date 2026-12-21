@@ -912,7 +912,7 @@ def _describe_marks(spec: dict[str, Any]) -> list[str]:
                 + (" (labelled)" if "label" in p else "")
                 for p in marks
             ]
-            out.append(f"Marked points on the {_curve_name(curve)}: {_join(listed)}.")
+            out.append(f"The {_curve_name(curve)} has the marked points {_join(listed)}.")
     return out
 
 
