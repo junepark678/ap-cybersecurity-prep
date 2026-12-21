@@ -10,7 +10,7 @@
   let previous = '';
   function publish() {
     // A colon marks a mounted results status, including when its text is empty.
-    const message = status ? `:${status.textContent.trim()}` : '';
+    const message = status ? `:${status.dataset.saveError || status.textContent.trim()}` : '';
     if (message === previous) return;
     previous = message;
     channel.postMessage(message);
@@ -26,7 +26,9 @@
     if (status) {
       // The native label takes over this one status, including its visible text.
       status.hidden = true;
-      textChanges.observe(status, { childList: true, characterData: true, subtree: true });
+      textChanges.observe(status, {
+        childList: true, characterData: true, subtree: true, attributeFilter: ['data-save-error'],
+      });
     }
     publish();
   }

@@ -64,6 +64,29 @@ test('observes only the current results status and leaves the marking radio focu
   assert.equal(sent.at(-1), ':');
 });
 
+test('a failed save announces the recovery advice until a retry succeeds', async t => {
+  const { run, mount, sent } = setup(t);
+  const section = mount();
+  const status = section.querySelector('p');
+  const radio = section.querySelector('input');
+  radio.focus();
+  run();
+  status.textContent = saving;
+  await Promise.resolve();
+  const warning = 'Could not save this attempt. Accepted edits are held in this window. Retry saving or export a copy.';
+  status.textContent = '';
+  status.dataset.saveError = warning;
+  await Promise.resolve();
+  assert.deepEqual(sent, [':', `:${saving}`, `:${warning}`]);
+  delete status.dataset.saveError;
+  await Promise.resolve();
+  assert.equal(sent.at(-1), ':');
+  status.textContent = progress;
+  await Promise.resolve();
+  assert.equal(sent.at(-1), `:${progress}`);
+  assert.equal(radio.ownerDocument.activeElement, radio);
+});
+
 test('the browser and other documents retain the DOM status', async t => {
   for (const [url, withChannel] of [['tauri://localhost/', false], ['tauri://localhost/?other', true], ['https://localhost/', true]]) {
     const { run, mount, sent } = setup(t, url, withChannel);

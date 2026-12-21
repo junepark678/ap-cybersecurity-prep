@@ -265,7 +265,12 @@ export function PlanResults({ session, state, onJudge, figures }: { session: Pla
   return <section class="PlanResults" aria-labelledby="plan-results-title" {...data('results', 'plan')}>
     <h2 id="plan-results-title">{text.planResultsTitle}</h2>
     {/* One live region for both views, always present so a change in it is announced wherever the student is. */}
-    <p class="PlanResults__saving" role="status" {...data('figure', 'saving')}>{pending ? text.planResultsPending : settled && !state.saveFailed ? announcement : ''}</p>
+    {/* The shell can repeat the save alert on Linux, where Orca misses the page's alert.
+        In the browser only the existing alert speaks the error and offers Retry. */}
+    <p class="PlanResults__saving" role="status" {...data('figure', 'saving')}
+      data-save-error={state.saveFailed && !pending ? text.planSaveError : undefined}>
+      {pending ? text.planResultsPending : settled && !state.saveFailed ? announcement : ''}
+    </p>
     <Tabs label={text.resultsViews} prefix={VIEWS} selected={view} onSelect={setView}
       tabs={[{ id: SUMMARY, label: text.resultsTabSummary }, ...(model.frqs.length ? [{ id: MARK, label: text.planResultsTabMark }] : []),
         ...(reviewing ? [{ id: REVIEW, label: text.resultsTabReview }] : [])]} />
