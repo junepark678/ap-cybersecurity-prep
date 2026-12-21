@@ -20,55 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: predict-next-paragraph
-  concept: island-spring-path
+  concept: seasonal-survey-purpose
   evidence_kind: paired-cost-and-benefit
   direction: evaluate-unresolved-tradeoff
 passage:
   kind: text
   paragraphs:
-  - For years, an island community has used a stone path to reach a spring. Widening it would let maintenance
-    carts pass, but the work would remove a strip of groundcover beside the stones. An ecologist's survey
-    found that small flowering plants there support pollinators early in the season. The council has not
-    yet decided whether the access improvement justifies the loss. The next paragraph will most logically
-    explain ______.
+  - For years, an island community has used a stone path to reach a spring. Maintenance crews proposed
+    widening it so carts could pass, which would remove a strip of groundcover beside the stones.
+    An ecologist surveyed the plants and found that several small flowers attract pollinators early
+    in the season. The council has not decided whether to approve the work. The survey’s seasonal
+    detail is relevant because the next paragraph will most likely explain ______.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: why the spring was first discovered by the island's earliest residents
-  B: how flowering plants reproduce without help from pollinators
-  C: how the council might balance cart access with the plants' seasonal value
-  D: which stone type would make the widened path last longest
+  A: how the island’s first residents located the spring
+  B: whether the stone path can support a fully loaded maintenance cart
+  C: how early-season pollination affects the timing of the proposed work
+  D: which flowering species produces the largest crop of seeds
 key: C
 support:
   quotes:
-  - would let maintenance carts pass
-  - support pollinators early in the season
-  - has not yet decided
+  - remove a strip of groundcover beside the stones
+  - attract pollinators early in the season
+  - has not decided whether to approve the work
 rationale:
 - type: paragraph
-  text: Choice C is correct. The passage presents a practical benefit and an ecological cost, then leaves
-    the decision open. Comparing those considerations would develop the unresolved tradeoff.
+  text: Choice C is correct. The survey identifies an early-season pollinator benefit; explaining
+    how that seasonal benefit bears on when the work occurs would develop the evidence’s role in
+    the decision.
 - type: paragraph
-  text: Choice A is incorrect. No historical question or clue about discovery appears; the focus is a
-    current proposal.
+  text: Choice A is incorrect. The passage gives no account of the spring’s discovery.
 - type: paragraph
-  text: Choice B is incorrect. Pollinators are mentioned as beneficiaries, but reproduction is not a question
-    raised here.
+  text: Choice B is incorrect. No load test or information about the stones’ strength is given.
 - type: paragraph
-  text: Choice D is incorrect. Construction could matter, but this does not address the stated access
-    and habitat tension.
+  text: Choice D is incorrect. The survey concerns pollinators and seasonal timing, not seed production.
 distractors:
 - option: A
   error: unintroduced-history
-  note: No historical question or clue about discovery appears; the focus is a current proposal.
+  note: The passage gives no account of the spring’s discovery.
 - option: B
-  error: off-topic-explanation
-  note: Pollinators are mentioned as beneficiaries, but reproduction is not a question raised here.
+  error: unsupported-engineering
+  note: No load test or information about the stones’ strength is given.
 - option: D
-  error: premature-design-detail
-  note: Construction could matter, but this does not address the stated access and habitat tension.
+  error: unsupported-botany
+  note: The survey concerns pollinators and seasonal timing, not seed production.
