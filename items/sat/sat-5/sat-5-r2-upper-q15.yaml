@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q15
+slot:
+  number: 15
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: agreement
+  evidence_kind: passage-detail
+  direction: logical-fit
+passage:
+  kind: text
+  paragraphs:
+  - At a tidal-marsh station, the probe was fixed above the waterline, so it recorded air temperature
+    rather than water temperature. The team lowered it into the channel before dawn. After calibration,
+    the probe's readings matched a handheld instrument within 0.2°C. The team now uses it to track daily
+    changes in the creek.
+stem:
+- type: paragraph
+  text: The probe's readings were ______ with those of the handheld instrument.
+options:
+  A: consistent
+  B: identical
+  C: infrequent
+  D: independent
+key: A
+support:
+  quotes:
+  - The probe was calibrated to agree with handheld measurements.
+  convention: past-participle-adjective
+rationale:
+- type: paragraph
+  text: Choice A is correct. Because the readings matched within a narrow tolerance, they agreed reliably.
+- type: paragraph
+  text: Choice B is incorrect. The measurements differed by as much as 0.2°C, so they were not identical.
+- type: paragraph
+  text: Choice C is incorrect. This describes how often readings occur, not how closely they match.
+- type: paragraph
+  text: Choice D is incorrect. The comparison indicates agreement, not that either instrument operates
+    independently.
+distractors:
+- option: B
+  error: overstatement
+  note: The measurements differed by as much as 0.2°C, so they were not identical.
+- option: C
+  error: wrong-dimension
+  note: This describes how often readings occur, not how closely they match.
+- option: D
+  error: unsupported
+  note: The comparison indicates agreement, not that either instrument operates independently.

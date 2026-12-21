@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q12
+slot:
+  number: 12
+  module: m1
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: circle-circumference-from-radius
+  concept: circle-circumference
+  evidence_kind: geometric-quantity
+  direction: find-circumference
+stem:
+- type: paragraph
+  text: A circular fountain has radius 7 meters. Using π = 22/7, what is its circumference, in meters?
+rationale:
+- type: paragraph
+  text: The circumference is 2πr. Substituting r = 7 and π = 22/7 gives 2(22/7)(7) = 44 meters. Equivalently,
+    the diameter is 14 meters and (22/7)(14) = 44.
+distractors:
+- value: '22'
+  error: uses-radius-as-diameter
+  note: Calculates πr = (22/7)(7) rather than 2πr.
+- value: '88'
+  error: doubles-circumference
+  note: Doubles the correct circumference.
+- value: '154'
+  error: uses-area-formula
+  note: Calculates πr² = (22/7)(7²) instead of circumference.
+skeleton: Use the radius to determine the circumference of the circle.
+params:
+  radius: 7
+  pi_num: 22
+  pi_den: 7
+task: Using π = 22/7, what is its circumference, in meters?
+bindings:
+- in: stem
+  text: A circular fountain has radius <<radius>> meters. Using π = 22/7, what is its circumference, in
+    meters?
+- in: stem
+  text: Using π = <<pi_num>>/<<pi_den>>
+key:
+- '44'

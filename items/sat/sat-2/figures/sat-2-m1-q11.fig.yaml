@@ -1,0 +1,21 @@
+schema_version: 1
+id: sat-2-m1-q11
+kind: function-graph
+title: Parabola
+window:
+  x:
+  - -1
+  - 5
+  y:
+  - -2
+  - 8
+grid:
+  step: 1
+scale: 36
+curves:
+- id: parabola
+  expr: (x-2)^2-1
+  domain:
+  - -1
+  - 5
+points: []

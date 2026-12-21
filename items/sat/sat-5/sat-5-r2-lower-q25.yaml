@@ -1,0 +1,86 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q25
+slot:
+  number: 25
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: market-relocation-access
+  evidence_kind: historical-notes
+  direction: explain-cause-and-effect
+passage:
+  kind: notes
+  lead: 'While researching how communities preserve local history, a student has taken the following notes:'
+  notes:
+  - A small town moved its weekly market from the river landing to a paved square in 1938.
+  - The landing had become difficult to reach after a new road redirected most cart traffic.
+  - At the square, sellers could set up under permanent awnings and buyers could reach a bus stop nearby.
+  - A neighborhood archive displays a hand-drawn map showing the old and new market locations.
+stem:
+- type: paragraph
+  text: The student wants to explain why the market was moved and how the new location changed access
+    for residents. Which choice most effectively uses relevant information from the notes to accomplish
+    this goal?
+options:
+  A: When redirected cart traffic made the landing harder to reach, the town moved its market in 1938
+    to a paved square with awnings and a nearby bus stop.
+  B: The town’s archive displays a hand-drawn map of the two market locations, and the weekly market now
+    takes place in a paved square.
+  C: In 1938, the town moved its weekly market from the river landing to a paved square where sellers
+    could set up under permanent awnings.
+  D: Cart traffic was redirected onto a new road, and the town’s weekly market had previously been held
+    at its river landing.
+key: A
+support:
+  quotes:
+  - The landing had become difficult to reach after a new road redirected most cart traffic.
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice A is correct. This choice connects the reason for the move—the landing became difficult
+    to reach after traffic shifted—with practical features of the square that made the market easier to
+    use.
+- type: paragraph
+  text: Choice B is incorrect. The map is relevant to the archive display, but the choice does not explain
+    the access problem that prompted the move or how the new site improved access.
+- type: paragraph
+  text: Choice C is incorrect. It gives the move and one feature of the new location, but omits both the
+    landing’s access problem and the nearby bus stop that changed buyers’ access.
+- type: paragraph
+  text: Choice D is incorrect. It mentions the cause of the landing’s difficulty and the old location,
+    but does not say the market moved or describe the new site’s benefits.
+distractors:
+- option: B
+  error: map-not-purpose
+  note: The map is relevant to the archive display, but the choice does not explain the access problem
+    that prompted the move or how the new site improved access.
+- option: C
+  error: reason-omitted
+  note: It gives the move and one feature of the new location, but omits both the landing’s access problem
+    and the nearby bus stop that changed buyers’ access.
+- option: D
+  error: change-unexplained
+  note: It mentions the cause of the landing’s difficulty and the old location, but does not say the market
+    moved or describe the new site’s benefits.

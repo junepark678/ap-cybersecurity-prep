@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q20
+slot:
+  number: 20
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: addition-of-distinct-benefit
+  evidence_kind: two-schedule-findings
+  direction: contrastive-addition
+passage:
+  kind: text
+  paragraphs:
+  - 'A school tests two schedules for its library: one keeps the room open later on fewer days, while
+    the other adds a short evening period every weekday. Attendance records show similar total visits
+    under both plans, but weekday sessions attract many students who cannot stay late after clubs. Staff
+    also note that the later closing requires fewer separate staffing changes.'
+stem:
+- type: paragraph
+  text: Weekday sessions serve students after clubs; ______, the later-closing plan needs fewer staffing
+    changes.
+options:
+  A: lasting
+  B: by contrast
+  C: equal
+  D: accidental
+key: B
+support:
+  quotes:
+  - 'A school tests two schedules for its library:'
+  convention: library-hours
+rationale:
+- type: paragraph
+  text: Choice B is correct. The second finding offers a distinct advantage alongside the first.
+- type: paragraph
+  text: Choice A is incorrect. The staffing pattern is presented as another finding, not a consequence
+    of access.
+- type: paragraph
+  text: Choice C is incorrect. Staffing changes are not a restatement of student access.
+- type: paragraph
+  text: Choice D is incorrect. The passage does not connect access to staffing needs.
+distractors:
+- option: A
+  error: causal-claim
+  note: The staffing pattern is presented as another finding, not a consequence of access.
+- option: C
+  error: restatement-mismatch
+  note: Staffing changes are not a restatement of student access.
+- option: D
+  error: unsupported-causation
+  note: The passage does not connect access to staffing needs.

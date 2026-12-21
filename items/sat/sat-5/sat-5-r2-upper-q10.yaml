@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q10
+slot:
+  number: 10
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-study-outcome
+  concept: museum-label-design
+  evidence_kind: measured-identification
+  direction: state-association-with-limit
+passage:
+  kind: text
+  paragraphs:
+  - A museum tested two labels beside a fragile ceramic bowl. The first label used a long paragraph; the
+    second used three short sentences and a small diagram. During a brief visitor study, more people who
+    read the second label correctly identified the bowl's repaired handle. The museum's educator cautioned
+    that the study tracked identification, not how long visitors looked at either label or what they remembered
+    a week later.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the study?
+options:
+  A: Readers spent longer looking at the second label during the visit.
+  B: Readers remembered the repaired handle a week after seeing the label.
+  C: The diagram, rather than the wording, improved readers’ identification.
+  D: Readers of the second label more often identified the repaired handle correctly.
+key: D
+support:
+  quotes:
+  - more people who read the second label correctly identified the bowl's repaired handle
+  - not how long visitors looked at either label or what they remembered a week later
+rationale:
+- type: paragraph
+  text: Choice D is correct. The observed outcome was correct identification, which occurred more often
+    among readers of the second label; the study did not measure attention duration or later memory.
+- type: paragraph
+  text: Choice A is incorrect. The study did not track how long anyone looked.
+- type: paragraph
+  text: Choice B is incorrect. The educator says later memory was not measured.
+- type: paragraph
+  text: Choice C is incorrect. The labels also differed in sentence structure, so the diagram’s separate
+    effect is unknown.
+distractors:
+- option: A
+  error: measures-attention
+  note: The study did not track how long anyone looked.
+- option: B
+  error: proves-retention
+  note: The educator says later memory was not measured.
+- option: C
+  error: isolates-diagram
+  note: The labels also differed in sentence structure, so the diagram’s separate effect is unknown.

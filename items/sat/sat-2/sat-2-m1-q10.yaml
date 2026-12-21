@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q10
+slot:
+  number: 10
+  module: m1
+  domain: M-A
+  skill: M-A-05
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: invert-linear-cost-model
+  concept: one-variable-linear-equation
+  evidence_kind: contextual-quantities
+  direction: find-input
+stem:
+- type: paragraph
+  text: A repair shop charges a fixed inspection fee of 28 dollars plus 16 dollars for each hour of labor.
+    If a customer paid 108 dollars before tax, how many hours of labor were charged?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Let h be the number of labor hours. The total is 28 + 16h = 108, so 16h =
+    80 and h = 5. Checking, five hours at 16 dollars per hour costs 80 dollars; adding the 28-dollar inspection
+    fee gives 108 dollars.
+- type: paragraph
+  text: Choice A is incorrect. Subtracting the 28-dollar fee and then two hourly charges leaves 48 dollars;
+    dividing by 16 gives 3 hours, but only one hourly charge should be removed before division.
+- type: paragraph
+  text: Choice C is incorrect. Divides the full 108-dollar total by 16 dollars per hour and rounds to
+    the nearest whole hour.
+- type: paragraph
+  text: Choice D is incorrect. Adds the 28-dollar fee to the 108-dollar total before dividing by 16 dollars
+    per hour.
+distractors:
+- option: A
+  error: subtracts-rate-twice
+  note: Subtracts 28 dollars for the fixed fee and then subtracts the 16-dollar hourly charge twice, giving
+    (108 − 28 − 16 − 16) ÷ 16 = 3.
+- option: C
+  error: forgets-fixed-fee
+  note: Divides the full 108-dollar total by 16 dollars per hour and rounds to the nearest whole hour.
+- option: D
+  error: adds-fixed-fee
+  note: Adds the 28-dollar fee to the 108-dollar total before dividing by 16 dollars per hour.
+skeleton: Subtract the fixed fee from the total and divide the remainder by the hourly rate.
+params:
+  fee: 28
+  rate: 16
+  total: 108
+task: how many hours of labor were charged?
+bindings:
+- in: stem
+  text: A repair shop charges a fixed inspection fee of <<fee>> dollars plus <<rate>> dollars for each
+    hour of labor. If a customer paid <<total>> dollars before tax, how many hours of labor were charged?
+options:
+  A: '3'
+  B: '5'
+  C: '7'
+  D: '9'
+key: B

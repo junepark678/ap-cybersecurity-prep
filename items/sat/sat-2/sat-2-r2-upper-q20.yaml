@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: verb-tense-and-agreement
+  concept: past-perfect-before-past-event
+  evidence_kind: plural-subject-and-time-marker
+  direction: match-completed-prior-action
+passage:
+  kind: text
+  paragraphs:
+  - A local-history researcher matched lecture programs to renovation records for a neighborhood
+    hall. The programs show that the organizers ended the series after its fifth season in 1940.
+    When the building was converted into a clinic in 1941, the organizers ______ five seasons of
+    talks there.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: had completed
+  B: complete
+  C: has completed
+  D: were completing
+key: A
+support:
+  quotes:
+  - ended the series after its fifth season in 1940
+  - converted into a clinic in 1941
+  - five seasons of talks
+  convention: past-perfect-sequence
+rationale:
+- type: paragraph
+  text: Choice A is correct. The series had already ended after its fifth season before the hall
+    was converted; past perfect marks that earlier completed action.
+- type: paragraph
+  text: Choice B is incorrect. The passage places both events in the past, so simple present does
+    not fit.
+- type: paragraph
+  text: Choice C is incorrect. Present perfect does not fit the explicitly past sequence and the
+    plural subject “organizers.”
+- type: paragraph
+  text: Choice D is incorrect. The series ended after its fifth season before the later conversion,
+    so the organizers were not still completing it then.
+distractors:
+- option: B
+  error: present-for-past-sequence
+  note: The passage places both events in the past, so simple present does not fit.
+- option: C
+  error: present-perfect-for-past-reference
+  note: Present perfect does not fit the explicitly past sequence and the plural subject “organizers.”
+- option: D
+  error: progressive-for-prior-completion
+  note: The series ended after its fifth season before the later conversion, so the organizers were
+    not still completing it then.
