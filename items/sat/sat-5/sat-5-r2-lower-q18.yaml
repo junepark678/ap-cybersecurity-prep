@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: result-to-implication
+  evidence_kind: comparative-findings
+  direction: evidence-to-policy
+passage:
+  kind: text
+  paragraphs:
+  - Two teams study how urban trees affect summer street temperatures. One compares shaded and unshaded
+    blocks during afternoon heat; the other measures surface temperatures before and after newly planted
+    saplings mature. Both report cooler pavement near trees, but the newer trees produce a smaller change
+    than established canopies. The city is considering shade targets for future street designs.
+stem:
+- type: paragraph
+  text: Established trees provide more cooling than young saplings, ______ the city should consider canopy
+    maturity when setting shade targets.
+options:
+  A: lasting
+  B: equal
+  C: accidental
+  D: so
+key: D
+support:
+  quotes:
+  - Two teams study how urban trees affect summer
+  convention: urban-canopy
+rationale:
+- type: paragraph
+  text: Choice D is correct. The evidence supports a recommendation, making a result-to-conclusion transition
+    appropriate.
+- type: paragraph
+  text: Choice A is incorrect. The second clause follows from the evidence rather than opposing it.
+- type: paragraph
+  text: Choice B is incorrect. The second clause draws a policy implication, not an example.
+- type: paragraph
+  text: Choice C is incorrect. No simultaneous or separate event is being introduced.
+distractors:
+- option: A
+  error: contrast-mismatch
+  note: The second clause follows from the evidence rather than opposing it.
+- option: B
+  error: example-mismatch
+  note: The second clause draws a policy implication, not an example.
+- option: C
+  error: time-mismatch
+  note: No simultaneous or separate event is being introduced.

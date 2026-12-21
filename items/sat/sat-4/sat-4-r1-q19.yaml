@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q19
+slot:
+  number: 19
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-parallel-series
+  concept: coordinated-base-verbs
+  evidence_kind: neighboring-verbs
+  direction: preserve-form
+passage:
+  kind: text
+  paragraphs:
+  - At a neighborhood print studio, a designer prepared a short guide to screen printing. The guide explains
+    how to coat a mesh screen, align it over paper, and ______ ink across the open areas with a squeegee.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: spread
+  B: spreading
+  C: spreads
+  D: to spread
+key: A
+support:
+  convention: parallel-base-verbs
+rationale:
+- type: paragraph
+  text: Choice A is correct. The verbs coat, align, and spread form a parallel series of base-form verbs
+    following 'how to.'
+- type: paragraph
+  text: Choice B is incorrect. Spreading shifts to a gerund while the other listed actions use base-form
+    verbs.
+- type: paragraph
+  text: Choice C is incorrect. Spreads is a finite verb and does not match coat and align in the coordinated
+    verb series.
+- type: paragraph
+  text: Choice D is incorrect. The phrase already uses one 'to' governing the coordinated actions; repeating
+    it before spread disrupts the parallel series.
+distractors:
+- option: B
+  error: gerund-breaks-series-parallelism
+  note: Spreading shifts to a gerund while the other listed actions use base-form verbs.
+- option: C
+  error: finite-verb-breaks-series-parallelism
+  note: Spreads is a finite verb and does not match coat and align in the coordinated verb series.
+- option: D
+  error: repeated-infinitive-marker
+  note: The phrase already uses one 'to' governing the coordinated actions; repeating it before spread
+    disrupts the parallel series.

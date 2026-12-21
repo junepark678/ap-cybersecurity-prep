@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: dependent-clause
+  evidence_kind: glacier-measurement
+  direction: concession
+passage:
+  kind: text
+  paragraphs:
+  - A research team tracked a glacier's surface with markers placed along two transects. After a winter
+    with unusually high snowfall, several markers moved farther downhill than they had in the previous
+    year. The team cautioned that this short-term advance did not show whether the glacier was gaining
+    mass overall; summer melting and ice thickness also mattered. The researchers plan to continue measuring
+    the same locations. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Although the markers moved downhill. The team could not determine the glacier's overall mass balance
+    from that observation alone.
+  B: Although the markers moved downhill, but the team could not determine the glacier's overall mass
+    balance from that observation alone.
+  C: Although the markers moved downhill, the team could not determine the glacier's overall mass balance
+    from that observation alone.
+  D: Although the markers moved downhill; the team could not determine the glacier's overall mass balance
+    from that observation alone.
+key: C
+support:
+  convention: dependent-clause-attachment
+  quotes:
+  - The team cautioned that this short-term advance did not show whether the glacier was gaining mass
+    overall; summer melting and ice thickness also mattered.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The sentence is complete and its punctuation follows standard written English.
+- type: paragraph
+  text: Choice A is incorrect. The dependent although-clause is left as a sentence fragment.
+- type: paragraph
+  text: Choice B is incorrect. Although and but redundantly introduce the contrast in a single clause
+    structure.
+- type: paragraph
+  text: Choice D is incorrect. A semicolon cannot separate a dependent clause from its main clause.
+distractors:
+- option: A
+  error: punctuation
+  note: The dependent although-clause is left as a sentence fragment.
+- option: B
+  error: grammar
+  note: Although and but redundantly introduce the contrast in a single clause structure.
+- option: D
+  error: meaning
+  note: A semicolon cannot separate a dependent clause from its main clause.

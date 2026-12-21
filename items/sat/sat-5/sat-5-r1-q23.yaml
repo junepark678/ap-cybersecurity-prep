@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q23
+slot:
+  number: 23
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: explain-method-benefit
+  concept: contrast-two-approaches
+  evidence_kind: soil-and-weather-cues
+  direction: cause
+passage:
+  kind: text
+  paragraphs:
+  - 'A city agriculture office is comparing two approaches to distributing irrigation advice. One team
+    sends growers a fixed calendar of watering dates. Another team asks growers to check soil moisture
+    before watering and to adjust the schedule after unusually hot or rainy weeks. Staff want to explain
+    why the second approach may better fit changing field conditions: ______.
+
+    The second approach may be more responsive to local conditions because'
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: it asks growers to follow an unchanged calendar, even when field conditions shift during the season.
+  B: it guides watering with current soil and weather observations, rather than preset dates.
+  C: it removes field checks, even though growers need current information to adapt their watering decisions.
+  D: it guarantees equal water use on every farm, despite differences in soil, crops, and local weather.
+key: B
+support:
+  quotes:
+  - The second approach may be more responsive to local conditions because
+rationale:
+- type: paragraph
+  text: Choice B is correct. The passage contrasts a fixed calendar with decisions based on current moisture
+    and changing weather. This choice directly explains the approach's responsiveness.
+- type: paragraph
+  text: Choice A is incorrect. A fixed calendar describes the first approach and would not explain the
+    second approach's responsiveness.
+- type: paragraph
+  text: Choice C is incorrect. The second approach specifically asks growers to check soil moisture and
+    adjust after weather changes.
+- type: paragraph
+  text: Choice D is incorrect. The passage gives no guarantee about equal water use, and local adjustments
+    may produce different amounts.
+distractors:
+- option: A
+  error: opposite-method
+  note: A fixed calendar describes the first approach and would not explain the second approach's responsiveness.
+- option: C
+  error: contradicts-evidence
+  note: The second approach specifically asks growers to check soil moisture and adjust after weather
+    changes.
+- option: D
+  error: unsupported-guarantee
+  note: The passage gives no guarantee about equal water use, and local adjustments may produce different
+    amounts.

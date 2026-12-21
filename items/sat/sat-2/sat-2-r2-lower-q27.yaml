@@ -1,0 +1,92 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q27
+slot:
+  number: 27
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the
+    author for this form; no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: synthesis
+  concept: growth-and-community-role
+  evidence_kind: origin-to-current-scale
+  direction: social-purpose-evidence
+passage:
+  kind: notes
+  lead: 'A student is writing a museum panel about why a neighborhood''s annual night
+    market is memorable:'
+  notes:
+  - The Kestrel Quay Night Market began in 2006 as a one-evening event organized by
+    local shopkeepers.
+  - It now runs on the first Friday of each month from May through September.
+  - About 40 food and craft stalls line the canal promenade during each market.
+  - A volunteer group collects reusable dishes and returns them to vendors after washing.
+  - In a 2024 survey, 78 percent of visitors said they came mainly to meet friends
+    and neighbors.
+stem:
+- type: paragraph
+  text: The student wants to explain both how the market has grown and what makes
+    it a community gathering. Which choice most effectively uses relevant information
+    from the notes to accomplish this goal?
+options:
+  A: The Kestrel Quay Night Market runs monthly from May through September, and volunteers
+    wash reusable dishes for vendors after each event, reducing the need for disposable
+    tableware.
+  B: In 2024, 78 percent of visitors said they came mainly to meet friends and neighbors
+    at the market, which has around 40 food and craft stalls along the canal promenade.
+  C: Local shopkeepers started the Kestrel Quay Night Market in 2006 as a one-evening
+    event, and a volunteer group now collects reusable dishes and returns them after
+    washing.
+  D: From one evening in 2006, the Kestrel Quay Night Market has grown into a monthly
+    summer event with about 40 stalls; a 2024 survey found most visitors come mainly
+    to meet friends and neighbors.
+key: D
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+  - 5
+rationale:
+- type: paragraph
+  text: Choice D is correct. The sentence traces the event's growth from one evening
+    to recurring markets with many stalls and uses the survey to show its social role.
+- type: paragraph
+  text: Choice A is incorrect. Describes the current schedule and a waste-reduction
+    practice but omits the event's growth and evidence of its social role.
+- type: paragraph
+  text: Choice B is incorrect. Explains the social purpose and gives the current scale
+    but does not show how the market grew from its beginnings.
+- type: paragraph
+  text: Choice C is incorrect. Gives its origin and one operational detail but neither
+    its growth to a recurring 40-stall event nor its role as a gathering place.
+distractors:
+- option: A
+  error: schedule-and-logistics
+  note: Describes the current schedule and a waste-reduction practice but omits the
+    event's growth and evidence of its social role.
+- option: B
+  error: community-without-growth
+  note: Explains the social purpose and gives the current scale but does not show
+    how the market grew from its beginnings.
+- option: C
+  error: origin-and-practice
+  note: Gives its origin and one operational detail but neither its growth to a recurring
+    40-stall event nor its role as a gathering place.
