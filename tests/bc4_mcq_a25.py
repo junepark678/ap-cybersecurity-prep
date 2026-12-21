@@ -80,9 +80,8 @@ def check_q25(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(item["slot"]["check"] == "exact", "q25 requires an exact check")
     return record(
         "exact",
-        str(answer),
+        f"{float(answer):.3f}",
         ["parametric-second-derivative", "differentiate-dy-dx"],
-        "0",
     )
 
 

@@ -214,7 +214,10 @@ def check_q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         == {"A": "invert-derivative-ratio", "C": "omit-square-root", "D": "use-input-reciprocal"},
         "all distractor errors",
     )
-    return record("exact", "5/4", ["inverse-sine-derivative-formula", "implicit-differentiation"])
+    return record(
+        "exact", str(float(answer)),
+        ["inverse-sine-derivative-formula", "implicit-differentiation"],
+    )
 
 
 def mutation_checks() -> None:
