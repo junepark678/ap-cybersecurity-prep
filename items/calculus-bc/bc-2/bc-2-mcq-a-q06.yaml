@@ -27,7 +27,7 @@ slot:
     concept: squeeze-between-graphed-bounds
 stem:
 - type: paragraph
-  text: The graphs of \(g\) and \(h\) are shown. A function \(f\) satisfies \(g(x)\le f(x)\le h(x)\) for
+  text: The graphs of \(g\) and \(h\) are shown. A function \(f\) satisfies \(g(x)\le 2f(x)-1\le h(x)\) for
     every \(x\) in \((-4,4)\) other than \(0\). What is the value of \(\lim_{x\to 0} f(x)\)?
 - type: figure
 figure:
@@ -38,34 +38,32 @@ figure:
     point at (0, 5) and falls to (4, 2). Reading from left to right, the curve y = h(x) starts at (−4,
     14), falls to a low point at (0, 5) and rises to (4, 14).
 options:
-  A: \(0\)
-  B: \(5\)
-  C: \(8\)
-  D: \(14\)
+  A: \(2\)
+  B: \(3\)
+  C: \(5\)
+  D: \(11\)
 key: B
 solution:
 - type: paragraph
   text: As \(x\) approaches \(0\) from either side, both graphed bounds approach \(5\). For \(x\) near
-    \(0\) with \(x\ne0\), the values of \(f(x)\) lie between the values of \(g(x)\) and \(h(x)\). The
-    Squeeze Theorem gives \(\lim_{x\to0}f(x)=5\).
+    \(0\) with \(x\ne0\), the values of \(2f(x)-1\) lie between the values of \(g(x)\) and \(h(x)\),
+    so the Squeeze Theorem gives \(\lim_{x\to0}(2f(x)-1)=5\). Solving \(2L-1=5\) gives
+    \(\lim_{x\to0}f(x)=L=3\).
 methods:
 - name: squeeze-theorem-from-graph
-  summary: Read the common limiting height of the two bounds at the approach input, then apply the Squeeze
-    Theorem.
+  summary: Squeeze the transformed expression between the graphed bounds, then solve for the limit of f.
 distractors:
 - option: A
-  error: report-approach-input
-  note: Give the x-coordinate where the bounds meet instead of the y-coordinate they approach.
+  error: wrong-inversion-sign
+  note: Use (1 − 5)/2 instead of solving 2L − 1 = 5.
 - option: C
-  error: average-bound-heights-at-edge
-  note: Average the two heights at the edge of the plotted interval instead of finding the value both
-    bounds approach.
+  error: omit-inversion
+  note: Report the squeezed limit of 2f(x) − 1 without solving for the limit of f(x).
 - option: D
-  error: read-upper-bound-at-edge
-  note: Use the height of the upper curve at the edge of the plotted interval instead of near the approach
-    input.
-skeleton: Read the common limiting height of two graphed bounds and use the Squeeze Theorem for the function
-  between them.
+  error: apply-transformation-forward
+  note: Apply 2x − 1 to the squeezed height instead of undoing the transformation.
+skeleton: Squeeze the transformed expression between two bounds with a common limit, then invert the
+  transformation to find the limit of f.
 params:
   left: -4
   right: 4
@@ -75,13 +73,15 @@ params:
   upper_scale: 9
   period_divisor: 8
   power: 2
+  transform_scale: 2
+  transform_offset: 1
 bindings:
 - in: stem
   at: '0'
   text: The graphs of \(g\) and \(h\) are shown.
 - in: stem
   at: '0'
-  text: A function \(f\) satisfies \(g(x)\le f(x)\le h(x)\) for every \(x\) in \((<<left>>,<<right>>)\)
+  text: A function \(f\) satisfies \(g(x)\le <<transform_scale>>f(x)-<<transform_offset>>\le h(x)\) for every \(x\) in \((<<left>>,<<right>>)\)
     other than \(<<at>>\).
 - in: stem
   at: '0'
