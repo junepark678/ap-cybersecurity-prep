@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised three non-key punctuation options, their explanations, and distractor codes.
+    The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the passage and options.
   registered:
     people:
     - Ilse Torrance
@@ -34,7 +34,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The explorer Ilse Torrance had three sisters, Anneke, Hana Seto, and Odile, and all three sisters kept travel journals. Historians distinguish the journal that Ilse’s sister ______ kept for fifty years from the journals that Ilse’s sisters Jeanne and Marie kept.
+  - The explorer Ilse Torrance had three sisters, including Odile, and all three sisters kept travel journals. Historians distinguish the journal that Ilse’s sister ______ kept for fifty years from the journals that her other two sisters kept.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -48,7 +48,7 @@ support:
   convention: paired-commas-for-supplementary-elements
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because Ilse had three sisters and none has previously been singled out, Odile is needed to identify which sister's journal is meant in contrast with the journals Anneke and Hana Seto kept. The name is restrictive within “that Ilse’s sister Odile kept for fifty years,” so it takes no commas.
+  text: Choice C is correct. Because Ilse had three sisters, the name in the blank is needed to identify which sister's journal is meant in contrast with the other two journals. Within “that Ilse’s sister Odile kept for fifty years,” the name Odile restrictively identifies the sister whose journal was kept for fifty years, so it takes no commas.
 - type: paragraph
   text: >-
     Choice A incorrectly puts a comma before Odile, separating the identifying name from “Ilse’s sister” and suggesting the name is extra. Choice B puts a comma after Odile, separating the clause’s subject (“Ilse’s sister Odile”) from its verb (“kept”). Choice D places paired commas around Odile, treating the name as supplementary; without the name, “Ilse’s sister” does not identify which of the three sisters kept the journal, so the name cannot be supplementary.
