@@ -236,7 +236,7 @@ def find_leaks(bank: Bank) -> list[Leak]:
     """
     by_exam: dict[str, list[Unit]] = defaultdict(list)
     for unit in bank.units:
-        if unit.kind == "item":
+        if unit.kind in ("item", "frq-part"):
             by_exam[unit.exam].append(unit)
     leaks: set[Leak] = set()
     for exam, items in by_exam.items():

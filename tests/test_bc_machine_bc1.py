@@ -40,8 +40,9 @@ def assert_registry_coverage(registries: dict[str, dict[str, Any]]) -> None:
     of the ledger (nothing drafted without a check, no check without an item or a row)."""
     ids = [item for registry in registries.values() for item in registry]
     assert len(ids) == len(set(ids)), "an item is registered twice"
-    records = {path.stem for path in (ITEMS / "bc-1").glob("*.yaml")}
-    rows = {row["item"] for row in load_yaml(LEDGER)["rows"]}
+    # The free-response questions are checked part by part in tests/bc_machine_frq.py.
+    records = {path.stem for path in (ITEMS / "bc-1").glob("*.yaml") if "-frq-" not in path.stem}
+    rows = {row["item"] for row in load_yaml(LEDGER)["rows"] if "part" not in row}
     assert set(ids) == records == rows, "registries must cover each drafted item once"
 
 
@@ -89,7 +90,7 @@ def test_the_registries_do_not_depend_on_the_import_order(batch: str, batch_firs
 
 
 def test_the_ledger_rows_are_the_recomputed_records(recomputed: dict[str, dict]) -> None:
-    rows = {row["item"]: row for row in load_yaml(LEDGER)["rows"]}
+    rows = {row["item"]: row for row in load_yaml(LEDGER)["rows"] if "part" not in row}
     assert sorted(rows) == sorted(recomputed)
     for item, record in recomputed.items():
         assert rows[item]["machine"] == record, item

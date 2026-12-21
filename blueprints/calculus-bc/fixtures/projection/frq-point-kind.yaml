@@ -1,0 +1,7 @@
+# A free-response part whose points echo kinds other than the plan's.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-frq-a-q01].parts[part=a].points", value: [{id: a1, skill_group: "1.C-1.D", kind: answer}, {id: a2, skill_group: "4.A-4.E", kind: units}]}
+expect:
+  - {rule: "slot match (part a point kinds)", where: "bc-1-frq-a-q01"}
