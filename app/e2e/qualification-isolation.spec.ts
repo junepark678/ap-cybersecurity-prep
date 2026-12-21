@@ -4,13 +4,18 @@ import { text } from '../src/text/catalogue';
 import { beginPlan, chooseProgram, leavePlan, planCard, planEntry, startSection } from './support/plan-flow';
 import { EPOCH, resumeFromHome } from './support/sitting';
 
+const isKeyScript = (pathname: string) => /[/.-](?:answers|route-keys)[/.]/.test(pathname);
+
 test('same-numbered legacy and plan prompts keep independent work on reload @qualification-file', async ({ page, appUrl }) => {
   test.skip(!process.env.APCY_SWEEP_QUALIFICATION, 'requires the mixed qualification build');
-  const paper = 'Synthetic Paper Four';
-  const branch = 'Synthetic Branching Plan';
+  const plans = [
+    { program: 'Cybersecurity', title: 'Synthetic Paper Four', answer: null },
+    { program: 'Cybersecurity', title: 'Synthetic Branching Plan', answer: 'D' },
+    { program: 'Calculus BC', title: 'Synthetic Four Part Timing Plan', answer: 'C' },
+  ];
   const keys: string[] = [];
   page.on('request', request => {
-    if (/[/.-](?:answers|route-keys)[/.]/.test(new URL(request.url()).pathname)) keys.push(request.url());
+    if (isKeyScript(new URL(request.url()).pathname)) keys.push(request.url());
   });
   await page.clock.setFixedTime(EPOCH);
   await page.goto(appUrl);
@@ -40,8 +45,8 @@ test('same-numbered legacy and plan prompts keep independent work on reload @qua
     legacyIds.push(await page.locator('[data-attempt]').filter({ hasText: form }).getAttribute('data-attempt'));
   }
 
-  for (const [title, answer] of [[paper, null], [branch, 'D']] as const) {
-    await expect(planCard(page, title)).toBeVisible();
+  for (const { program, title, answer } of plans) {
+    await chooseProgram(page, program);
     await beginPlan(page, title);
     await startSection(page);
     await checkBlank();
@@ -54,9 +59,12 @@ test('same-numbered legacy and plan prompts keep independent work on reload @qua
     await leavePlan(page);
   }
 
-  for (const [title, answer] of [[paper, null], [branch, 'D']] as const) {
+  for (const { program, title, answer } of plans) {
     await page.reload();
-    await planCard(page, title).getByRole('button', { name: /^Resume / }).click();
+    await chooseProgram(page, program);
+    const resume = planCard(page, title).getByRole('button', { name: /^Resume / });
+    await expect(resume).toBeVisible();
+    await resume.click();
     if (answer) await expect(option(answer)).toHaveAttribute('aria-checked', 'true');
     else await expect(done).toBeChecked();
     await expect(mark).toHaveAttribute('aria-pressed', 'true');
@@ -84,6 +92,6 @@ for (const form of FIXTURE_PLANS) {
     await startSection(page);
     await expect(page.locator('.QuestionPane')).toHaveAttribute('data-question', '1');
     expect(requests.some(path => path.endsWith(`/exams/${form}/plan.js`))).toBe(true);
-    expect(requests.filter(path => /\/(?:answers|route-keys)\//.test(path))).toEqual([]);
+    expect(requests.filter(isKeyScript)).toEqual([]);
   });
 }

@@ -93,7 +93,8 @@ test.describe('offline subset', () => {
       .toEqual(fixtures.map(fixture => ({ id: fixture.id, title: fixture.title, hash: fixture.hash, count: fixture.questionCount })));
     await boot(page, appUrl);
     const items = page.locator(LEGACY_CARDS);
-    await expect(items).toHaveCount(expectedIds.length);
+    await expect.poll(() => items.evaluateAll(cards => cards.map(card => card.getAttribute('data-exam'))))
+      .toEqual(expectedIds);
     for (const fixture of fixtures) {
       const item = page.locator(`[data-exam="${fixture.id}"]`);
       await expect(item.getByRole('heading', { level: 3 })).toHaveText(fixture.title);
