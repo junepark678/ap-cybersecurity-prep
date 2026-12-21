@@ -321,7 +321,7 @@ def test_a_committed_ledger_without_its_events_does_not_pass(name: str, tmp_path
 
 
 @pytest.mark.parametrize("name", FORMS)
-def test_an_independent_editorial_event_is_all_a_form_needs_to_freeze(
+def test_ledger_accepts_an_independent_editorial_event_with_the_structural_event(
     name: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Built from a fresh skeleton and the structural event only, so it never meets the committed
@@ -337,7 +337,7 @@ def test_an_independent_editorial_event_is_all_a_form_needs_to_freeze(
         "kind": "editorial",
         "date": "2026-12-22",
         "author": {"model": "claude-sonnet-5-5", "family": "claude"},
-        "reviewer": {"model": "synthetic-editor", "family": "synthetic"},
+        "reviewer": {"model": "gpt-6-2-luna", "family": "openai"},
         "source_sha256": ledger["blueprint_sha256"],
         "verdict": "pass",
         "report": None,
