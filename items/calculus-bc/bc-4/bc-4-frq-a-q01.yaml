@@ -1,0 +1,180 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-frq-a-q01
+slot: {number: 1, module: frq-a, scope: ab-common, theme: area-volume, archetype: area-volume-calc, setting: none, representations: [graphical], figure: region, practice_points: [5, 1, 1, 2]}
+stem:
+  - {type: paragraph, text: 'The shaded region \(R\) is bounded by the graphs of \(f(x)=2x\) and \(g(x)=x^2\), as shown. The curves intersect at \(x=0\) and \(x=2\).'}
+  - {type: figure}
+figure:
+  spec: figures/bc-4-frq-a-q01.fig.yaml
+  svg: figures/bc-4-frq-a-q01.svg
+  alt: 'Graph of y = 2x and y = x^2 with the region between them shaded from x = 0 to x = 2, and 2 marked points.'
+  long_description: 'Reading from left to right, the curve y = 2x starts at (−0.5, −1), rises to (2.1, 4.2). The curve y = 2x crosses the x-axis from below to above at x = 0. Reading from left to right, the curve y = x^2 starts at (−0.5, 0.25), falls to a low point at (0, 0) and rises to (2.1, 4.41). The curve y = x^2 touches the x-axis without crossing it at x = 0. The shaded region is bounded above by the curve y = 2x and below by the curve y = x^2; the two curves meet at (0, 0) on the left and (2, 4) on the right, and the region lies between them. The curve y = 2x has the marked points (0, 0) (labelled) and (2, 4) (labelled).'
+params: {line_slope: 2, power: 2, left: 0, right: 2}
+bindings:
+  - {in: stem, text: 'The shaded region \(R\) is bounded by the graphs of \(f(x)=<<line_slope>>x\) and \(g(x)=x^<<power>>\), as shown. The curves intersect at \(x=<<left>>\) and \(x=<<right>>\).'}
+  - {in: figure, at: curves.line.expr, text: '<<line_slope>>*x'}
+  - {in: figure, at: curves.parabola.expr, text: 'x^<<power>>'}
+  - {in: figure, at: curves.line.label, text: 'y = <<line_slope>>x'}
+  - {in: figure, at: curves.parabola.label, text: 'y = x^2'}
+  - {in: figure, at: region.from, text: '<<left>>'}
+  - {in: figure, at: region.to, text: '<<right>>'}
+parts:
+  - part: a
+    slot: {strand: u8-area, calculator: {class: active, ops: [intersect, integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
+    tags: {unit: 8, skill_groups: ['1.C-1.D', '1.E-1.F', '4.A-4.E']}
+    stem: [{type: paragraph, text: 'Find the area of \(R\). Show the definite integral you evaluate and give the area to three decimal places.'}]
+    task: Find the area of \(R\). Show the definite integral you evaluate and give the area to three decimal places.
+    skeleton: Find the intersections, integrate upper minus lower, and report the area to three decimals.
+    params: {}
+    bindings:
+      - {in: path, text: '<<line_slope>>*x-x^<<power>>'}
+    calculator_path:
+      - {op: intersect, exprs: ['2*x', 'x^2'], interval: ['0', '2'], reads: 'Intersections at x = 0 and x = 2; use the bounds 0 and 2.'}
+      - {op: integral, expr: '2*x-x^2', from: '0', to: '2', reads: 'Area = 1.333333333..., which rounds to 1.333.'}
+    answer: {text: 'The area is \(1.333\) square units.', value: '1.333'}
+    solution:
+      - {type: math-display, tex: '\text{Area} = \int_0^2 (2x-x^2)\,dx = \left[x^2-\frac{x^3}{3}\right]_0^2 = \frac{4}{3} \approx 1.333'}
+      - {type: paragraph, text: 'The area is \(1.333\) square units.'}
+    methods:
+      - {name: upper-minus-lower, summary: Integrate the upper curve minus the lower curve between the intersection points.}
+      - {name: calculator-area, summary: Use the intersection and definite-integral operations on the displayed curves.}
+    space: {pages: 1, fits: 'The integral and evaluation fit in a few lines.'}
+    rubric:
+      - id: a1
+        skill_group: '1.C-1.D'
+        kind: setup
+        earns: 'Gives an integral of upper minus lower over the full bounded interval, \(\int_0^2 (2x-x^2)\,dx\), or an equivalent setup.'
+        not_earned: 'Reverses upper and lower, uses incorrect limits, or integrates only one curve.'
+        setup: 'The upper function minus lower function integrated from \(x=0\) to \(x=2\).'
+        methods: [upper-minus-lower, calculator-area]
+        examples:
+          earning: {response: '\(\int_0^2(2x-x^2)\,dx\)', verdict: 'Earned: this is upper minus lower over the complete region.'}
+          not_earning: {response: '\(\int_0^2(x^2-2x)\,dx\)', verdict: 'Not earned: the integrand is lower minus upper and gives negative signed area.'}
+      - id: a2
+        skill_group: '1.E-1.F'
+        kind: answer
+        earns: 'Evaluates the correct area integral as 1.333 to three decimal places; an equivalent exact evaluated value earns this point without the requested decimal if the correct integral setup is shown; setup alone does not earn this evaluation point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 1.333.'
+        not_earned: 'Gives an incorrect value or reports a value unsupported by the correct integral.'
+        depends: {rule: requires, point: a1}
+        rounding: {accepted: ['1.333'], premature: null}
+        methods: [upper-minus-lower, calculator-area]
+        examples:
+          earning: {response: '\(\int_0^2(2x-x^2)\,dx=\frac43\approx1.333\)', verdict: 'Earned: the value is correctly evaluated and rounded.'}
+          not_earning: {response: '\(\int_0^2(2x-x^2)\,dx=1.300\)', verdict: 'Not earned: the integral is evaluated incorrectly.'}
+      - id: a3
+        skill_group: '4.A-4.E'
+        kind: units
+        earns: 'Identifies the result as area in square units, with follow-through for an arithmetic error.'
+        not_earned: 'Omits units or gives units that measure length or volume.'
+        units: square units
+        depends: {rule: follows, point: a2}
+        methods: [upper-minus-lower, calculator-area]
+        examples:
+          earning: {response: 'The area is 1.300 square units.', verdict: 'Earned: the area quantity has appropriate units despite the numerical error.'}
+          not_earning: {response: 'The area is 1.333 cubic units.', verdict: 'Not earned: cubic units measure volume.'}
+  - part: b
+    slot: {strand: u8-volume-revolution, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
+    tags: {unit: 8, skill_groups: ['1.C-1.D', '1.E-1.F', '4.A-4.E']}
+    stem: [{type: paragraph, text: 'The region \(R\) is revolved about the \(x\)-axis. Find the volume of the resulting solid. Show your integral and give the volume to three decimal places.'}]
+    task: The region \(R\) is revolved about the \(x\)-axis. Find the volume of the resulting solid. Show your integral and give the volume to three decimal places.
+    skeleton: Use washers with the upper curve as the outer radius and the lower curve as the inner radius.
+    params: {}
+    bindings:
+      - {in: path, text: 'pi*((2*x)^2-(x^2)^2)'}
+    calculator_path:
+      - {op: integral, expr: 'pi*((2*x)^2-(x^2)^2)', from: '0', to: '2', reads: 'Washer volume = 13.404128655..., which rounds to 13.404.'}
+    answer: {text: 'The volume is \(13.404\) cubic units.', value: '13.404'}
+    solution:
+      - {type: math-display, tex: 'V = \pi\int_0^2\left((2x)^2-(x^2)^2\right)\,dx = \pi\int_0^2(4x^2-x^4)\,dx = \frac{64\pi}{15} \approx 13.404'}
+      - {type: paragraph, text: 'The volume is \(13.404\) cubic units.'}
+    methods:
+      - {name: washer-method, summary: Integrate pi times outer radius squared minus inner radius squared.}
+      - {name: calculator-washers, summary: Evaluate the definite washer integral on the supplied bounds.}
+      - {name: cylindrical-shells, summary: Integrate 2 pi times radius times shell height over the full region.}
+    space: {pages: 1, fits: 'The radii and volume integral fit in a few lines.'}
+    rubric:
+      - id: b1
+        skill_group: '1.C-1.D'
+        kind: setup
+        earns: 'Gives any equivalent correct volume setup over the full region, including washers \(\pi\int_0^2((2x)^2-(x^2)^2)\,dx\) or shells \(2\pi\int_0^4 y(\sqrt y-y/2)\,dy\). Shells are accepted as an equivalent setup.'
+        not_earned: 'Does not give a correct volume setup or uses incorrect radii, shell height, or bounds.'
+        setup: 'An equivalent washer or cylindrical-shell volume integral over the full region.'
+        methods: [washer-method, calculator-washers, cylindrical-shells]
+        examples:
+          earning: {response: '\(2\pi\int_0^4 y(\sqrt y-y/2)\,dy\)', verdict: 'Earned: this equivalent shell setup uses the correct radius, height, and bounds.'}
+          not_earning: {response: '\(\pi\int_0^2(x^2)^2\,dx\)', verdict: 'Not earned: this integrates only the inner disk area and omits the outer disk.'}
+      - id: b2
+        skill_group: '1.E-1.F'
+        kind: answer
+        earns: 'Evaluates a correct equivalent volume setup as 13.404 to three decimal places; an equivalent exact evaluated value earns this point without the requested decimal if a correct washer or shell setup is shown; setup alone does not earn this evaluation point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 13.404.'
+        not_earned: 'Does not give a correct volume evaluation or reports a value unsupported by a correct setup.'
+        depends: {rule: requires, point: b1}
+        rounding: {accepted: ['13.404'], premature: null}
+        methods: [washer-method, calculator-washers, cylindrical-shells]
+        examples:
+          earning: {response: '\(2\pi\int_0^4 y(\sqrt y-y/2)\,dy=\frac{64\pi}{15}\approx13.404\)', verdict: 'Earned: the equivalent shell integral is correctly evaluated.'}
+          not_earning: {response: '\(\frac{64\pi}{15}\approx13.400\)', verdict: 'Not earned: the reported value is not correctly rounded.'}
+      - id: b3
+        skill_group: '4.A-4.E'
+        kind: units
+        earns: 'Identifies the result as volume in cubic units, with follow-through for an arithmetic error.'
+        not_earned: 'Omits units or gives units that measure area or length.'
+        units: cubic units
+        depends: {rule: follows, point: b2}
+        methods: [washer-method, calculator-washers, cylindrical-shells]
+        examples:
+          earning: {response: 'The volume is 13.400 cubic units.', verdict: 'Earned: the volume has appropriate units despite a numerical error.'}
+          not_earning: {response: 'The volume is 13.404 square units.', verdict: 'Not earned: square units measure area.'}
+  - part: c
+    slot: {strand: u8-volume-cross-section, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
+    tags: {unit: 8, skill_groups: ['2.C-2.E', '1.E-1.F', '3.E-3.G']}
+    stem: [{type: paragraph, text: 'A solid has base \(R\). Each cross section perpendicular to the \(x\)-axis is a square. Find the volume of the solid. Show your integral and give the volume to three decimal places.'}]
+    task: A solid has base \(R\). Each cross section perpendicular to the \(x\)-axis is a square. Find the volume of the solid. Show your integral and give the volume to three decimal places.
+    skeleton: Integrate the square of the vertical distance between the curves over the base interval.
+    params: {}
+    bindings:
+      - {in: path, text: '(2*x-x^2)^2'}
+    calculator_path:
+      - {op: integral, expr: '(2*x-x^2)^2', from: '0', to: '2', reads: 'Square cross-section volume = 1.066666667..., which rounds to 1.067.'}
+    answer: {text: 'The volume is \(1.067\) cubic units.', value: '1.067'}
+    solution:
+      - {type: math-display, tex: 'V = \int_0^2(2x-x^2)^2\,dx = \int_0^2(4x^2-4x^3+x^4)\,dx = \frac{16}{15} \approx 1.067'}
+      - {type: paragraph, text: 'The side length of each square is the vertical distance (2x-x^2), so its area is (2x-x^2)^2 square units. Integrating that area from x=0 to x=2 gives the volume, \(1.067\) cubic units.'}
+    methods:
+      - {name: square-cross-sections, summary: Integrate the square of the vertical side length of each cross section.}
+      - {name: calculator-cross-sections, summary: Evaluate the definite integral of the squared vertical distance.}
+    space: {pages: 1, fits: 'The cross-sectional area integral and volume fit in a few lines.'}
+    rubric:
+      - id: c1
+        skill_group: '2.C-2.E'
+        kind: setup
+        earns: 'Identifies the square side as upper minus lower and sets up the integral of \( (2x-x^2)^2 \) from \(0\) to \(2\).'
+        not_earned: 'Does not square the side length, uses a single curve as the side, or uses incorrect bounds.'
+        setup: 'Integrate the square of the vertical distance between the curves from 0 to 2.'
+        methods: [square-cross-sections, calculator-cross-sections]
+        examples:
+          earning: {response: '\(\int_0^2(2x-x^2)^2\,dx\)', verdict: 'Earned: the square area is integrated over the entire base.'}
+          not_earning: {response: '\(\int_0^2(2x-x^2)\,dx\)', verdict: 'Not earned: this integrates the side length, not the square area.'}
+      - id: c2
+        skill_group: '1.E-1.F'
+        kind: answer
+        earns: 'Evaluates the correct cross-section volume integral as 1.067 rounded or 1.066 truncated to three decimal places; an equivalent exact evaluated value earns this point without the requested decimal if the correct squared-side setup is shown; setup alone does not earn this evaluation point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 1.066.'
+        not_earned: 'Gives an incorrect volume or reports a value unsupported by the correct integral.'
+        depends: {rule: requires, point: c1}
+        rounding: {accepted: ['1.067', '1.066'], premature: null}
+        methods: [square-cross-sections, calculator-cross-sections]
+        examples:
+          earning: {response: '\(\int_0^2(2x-x^2)^2\,dx=\frac{16}{15}\approx1.067\)', verdict: 'Earned: 1.067 is rounded and 1.066 is truncated consistently to three decimal places.'}
+          not_earning: {response: '\(\frac{16}{15}\approx1.060\)', verdict: 'Not earned: the exact value is not correctly rounded.'}
+      - id: c3
+        skill_group: '3.E-3.G'
+        kind: interpretation
+        earns: 'Explains that the square side length is the vertical distance between the curves and that integrating its square gives volume, with follow-through.'
+        not_earned: 'Does not connect the cross-section dimensions to the integrand, or describes a different cross-section shape.'
+        depends: {rule: follows, point: c1}
+        methods: [square-cross-sections, calculator-cross-sections]
+        examples:
+          earning: {response: 'At each \(x\), the square side is \(2x-x^2\) units, so its area is \( (2x-x^2)^2 \) square units; integrating this area over 0 to 2 gives volume in cubic units.', verdict: 'Earned: connects the side to square area and integrates that area to obtain volume with appropriate units.'}
+          not_earning: {response: 'The cross sections are circles with radius \(2x-x^2\).', verdict: 'Not earned: the prompt specifies square cross sections.'}

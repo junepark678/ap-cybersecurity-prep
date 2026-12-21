@@ -105,8 +105,26 @@ namespaces:
     objects: [seed allotment, rare fern population, water depth measurements, cooling vat, heat-removal coil, test cart, straight track, custom component, workshop, service cart, propagation bench, extension ladder, vertical wall, level concrete floor]
     people: []
   bc-4:
-    settings: []
-    objects: []
+    settings:
+    - water tank filling station
+    - local commuter card adoption
+    - narrow inspection corridor
+    - restoration nursery
+    - rotating beacon shoreline
+    - subscription renewal desk
+    objects:
+    - storage tank
+    - commuter card
+    - passenger count
+    - small inspection cart
+    - corridor floor
+    - young trees
+    - monitored plot
+    - beacon
+    - light spot
+    - shoreline
+    - subscription accounts
+    - promotion
     people: []
   bc-5:
     settings: []
