@@ -24,52 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: lighting-observation-causal-limit
+  concept: marsh-wrack-growth-example
   evidence_kind: observed-pattern-and-causal-limit
-  direction: temper-inference
+  direction: illustrate-observation
 passage:
   kind: text
   paragraphs:
-  - A field biologist compared the feeding times of bats at two forest edges. At a site with brighter
-    evening lights, bats began feeding later; at a darker site, they began earlier. A separate experiment
-    found that some insects remain active longer under artificial light. ______, the field observations
-    alone do not show that lighting caused the bats’ schedule to change.
+  - A coastal ecologist surveyed several salt marshes after spring tides. Across the sites, seedling
+    growth was weakest in patches where thick wrack covered the soil and strongest where wrack formed
+    only a thin layer. To see whether removing excess wrack might help, the team cleared it from
+    marked plots at one marsh and left nearby plots untouched. ______, seedlings in the cleared
+    plots grew more than those beneath the deep, undisturbed piles.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Still
-  B: Therefore
-  C: For instance
+  A: For example
+  B: By contrast
+  C: Instead
   D: Likewise
 key: A
 support:
   quotes:
-  - At a site with brighter evening lights, bats began feeding later; at a darker site, they began
-    earlier.
-  - the field observations alone do not show that lighting caused the bats’ schedule to change
+  - seedling growth was weakest in patches where thick wrack covered the soil
+  - strongest where wrack formed only a thin layer.
+  - seedlings in the cleared plots grew more than those beneath the deep, undisturbed piles.
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The separate experiment and field pattern may suggest a connection,
-    but the limitation remains: the observations alone do not establish cause.'
+  text: Choice A is correct. This introduces a specific illustration of the broader pattern described
+    in the preceding sentences; the marked plots provide that example.
 - type: paragraph
-  text: Choice B is incorrect. The evidence does not establish that lighting caused the change,
-    so it cannot support a conclusive inference.
+  text: Choice B is incorrect. This signals an opposing result, but the sentence reports the same
+    growth advantage associated with less wrack.
 - type: paragraph
-  text: Choice C is incorrect. The limitation is not an example of the experiment’s finding about
-    insect activity.
+  text: Choice C is incorrect. This signals a replacement of one approach by another, but the final
+    sentence illustrates the previously described pattern rather than substituting an approach.
 - type: paragraph
-  text: Choice D is incorrect. A caution about what the observations prove is not a parallel observation
-    about bats or insects.
+  text: Choice D is incorrect. This signals a parallel case, but the final sentence reports a specific
+    result from the one marsh introduced in the passage.
 distractors:
 - option: B
   error: unsupported-conclusion
-  note: The evidence does not establish that lighting caused the change, so it cannot support a
-    conclusive inference.
+  note: This signals an opposing result, but the sentence reports the same growth advantage associated
+    with less wrack.
 - option: C
   error: wrong-example
-  note: The limitation is not an example of the experiment’s finding about insect activity.
+  note: This signals a replacement of one approach by another, but the final sentence illustrates
+    the previously described pattern rather than substituting an approach.
 - option: D
   error: false-parallel
-  note: A caution about what the observations prove is not a parallel observation about bats or
-    insects.
+  note: This signals a parallel case, but the final sentence reports a specific result from the
+    one marsh introduced in the passage.

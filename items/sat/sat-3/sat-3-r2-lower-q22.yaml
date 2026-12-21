@@ -24,49 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: kiln-time-cost-policy
+  concept: indexing-produces-search-result
   evidence_kind: tradeoff-and-policy-response
   direction: explain-policy
 passage:
   kind: text
   paragraphs:
-  - A ceramic studio tested two kiln schedules on identical tiles. Slow firing produced fewer surface
-    cracks than rapid firing, and the studio selected it for tiles intended for outdoor use. The
-    slower schedule also kept each kiln occupied for several extra hours. ______, the studio now
-    reserves that schedule for orders where reduced cracking matters most.
+  - A small museum began scanning its paper accession cards so staff could search records without
+    handling fragile originals. The scans also revealed that several cards for one collection had
+    been filed under different spellings of a donor’s surname. Staff added a shared index linking
+    those variants to the same collection record. ______, a search using any one spelling now brings
+    up the full set of cards.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
   A: For example
-  B: Even so
-  C: For that reason
-  D: At the same time
+  B: Meanwhile
+  C: As a result
+  D: Even so
 key: C
 support:
   quotes:
-  - The slower schedule also kept each kiln occupied for several extra hours.
-  - the studio now reserves that schedule for orders where reduced cracking matters most
+  - Staff added a shared index linking those variants to the same collection record.
+  - a search using any one spelling now brings up the full set of cards.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The studio limits the slower schedule because its extra kiln time makes
-    it useful chiefly when the reduction in cracks is especially valuable.
+  text: 'Choice C is correct. This marks the stated consequence: linking spelling variants lets
+    searches retrieve all related cards.'
 - type: paragraph
-  text: Choice A is incorrect. The order policy is an application of the tradeoff, not an example
-    of a crack or kiln schedule.
+  text: Choice A is incorrect. This introduces an example of the indexing process, but the last
+    sentence gives its outcome.
 - type: paragraph
-  text: Choice B is incorrect. The final policy responds to the time cost rather than proceeding
-    despite it.
+  text: Choice B is incorrect. This signals simultaneous events, while the index is presented as
+    producing the improved search.
 - type: paragraph
-  text: Choice D is incorrect. The sentence gives a policy based on the tradeoff, not a second simultaneous
-    result.
+  text: Choice D is incorrect. This signals a concession, although the final sentence describes
+    an effect of the index.
 distractors:
 - option: A
   error: wrong-example
-  note: The order policy is an application of the tradeoff, not an example of a crack or kiln schedule.
+  note: This introduces an example of the indexing process, but the last sentence gives its outcome.
 - option: B
   error: concession-mismatch
-  note: The final policy responds to the time cost rather than proceeding despite it.
+  note: This signals simultaneous events, while the index is presented as producing the improved
+    search.
 - option: D
   error: false-simultaneity
-  note: The sentence gives a policy based on the tradeoff, not a second simultaneous result.
+  note: This signals a concession, although the final sentence describes an effect of the index.
