@@ -79,6 +79,16 @@ def test_contract_rejects_broken_material(study_copy, path, old, new, error):
         load_collection(study_copy).check()
 
 
+def test_practice_link_cannot_replace_error_check(study_copy):
+    guide = study_copy / "guides/unit-9.md"
+    body = guide.read_text(encoding="utf-8")
+    before, after = body.split("### Error check", 1)
+    link = after[after.index("[Practice"):]
+    guide.write_text(before + "### Error check\n\n" + link, encoding="utf-8")
+    with pytest.raises(ValueError, match="Error check: add content"):
+        load_collection(study_copy).check()
+
+
 def test_contract_requires_image_alt_text(study_copy):
     guide = study_copy / "guides/unit-9.md"
     body = guide.read_text(encoding="utf-8")

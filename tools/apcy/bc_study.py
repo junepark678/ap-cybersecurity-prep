@@ -73,8 +73,15 @@ def page(root: Path, source: Path) -> list[Node]:
 
 
 def require_body(nodes: list[Node], where: str) -> None:
+    def teaches(node: Node) -> bool:
+        if node.type in {"link", "image"}:
+            return False
+        if node.type in {"text", "code_inline"}:
+            return any(c.isalnum() for c in node.content)
+        return any(teaches(child) for child in node.children)
+
     content_types = {"paragraph", "bullet_list", "ordered_list", "table"}
-    if not any(node.type in content_types for node in nodes):
+    if not any(node.type in content_types and teaches(node) for node in nodes):
         raise ValueError(f"{where}: add content")
 
 
