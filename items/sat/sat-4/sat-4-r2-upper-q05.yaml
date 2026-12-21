@@ -24,49 +24,48 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: predict-next-paragraph
-  concept: seasonal-survey-purpose
-  evidence_kind: paired-cost-and-benefit
-  direction: evaluate-unresolved-tradeoff
+  concept: ritual-signals-changing-grief
+  evidence_kind: narrative-repetition-and-change
+  direction: interpret-character-response
 passage:
   kind: text
   paragraphs:
-  - For years, an island community has used a stone path to reach a spring. Maintenance crews proposed
-    widening it so carts could pass, which would remove a strip of groundcover beside the stones.
-    An ecologist surveyed the plants and found that several small flowers attract pollinators early
-    in the season. The council has not decided whether to approve the work. The survey’s seasonal
-    detail is relevant because the next paragraph will most likely explain ______.
+  - In a short story, a child returns each evening to a disused railway platform where her grandmother
+    once waited after work. At first she counts the empty benches; later she begins leaving a paper
+    cup of tea beside the station clock. One night, a delayed train arrives, but no one steps down.
+    She takes the untouched cup home and sets it by the door. The next paragraph will most likely
+    describe ______.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: how the island’s first residents located the spring
-  B: whether the stone path can support a fully loaded maintenance cart
-  C: how early-season pollination affects the timing of the proposed work
-  D: which flowering species produces the largest crop of seeds
+  A: the railway line’s engineering limits and repairs
+  B: the grandmother’s work schedule and commute
+  C: how the child’s ritual reflects her response to the loss
+  D: the tea recipe and the child’s favorite flavor
 key: C
 support:
   quotes:
-  - remove a strip of groundcover beside the stones
-  - attract pollinators early in the season
-  - has not decided whether to approve the work
+  - she begins leaving a paper cup of tea
+  - no one steps down
+  - takes the untouched cup home
 rationale:
 - type: paragraph
-  text: Choice C is correct. The survey identifies an early-season pollinator benefit; explaining
-    how that seasonal benefit bears on when the work occurs would develop the evidence’s role in
-    the decision.
+  text: Choice C is correct. Her repeated visits and changed handling of the cup suggest a shift
+    in her response to the absence.
 - type: paragraph
-  text: Choice A is incorrect. The passage gives no account of the spring’s discovery.
+  text: Choice A is incorrect. The story introduces no engineering issue or repair.
 - type: paragraph
-  text: Choice B is incorrect. No load test or information about the stones’ strength is given.
+  text: Choice B is incorrect. The story gives no schedule or commute details.
 - type: paragraph
-  text: Choice D is incorrect. The survey concerns pollinators and seasonal timing, not seed production.
+  text: Choice D is incorrect. The tea matters as part of the child’s ritual, not as a recipe.
 distractors:
 - option: A
-  error: unintroduced-history
-  note: The passage gives no account of the spring’s discovery.
+  error: unsupported-technical-shift
+  note: The story introduces no engineering issue or repair.
 - option: B
-  error: unsupported-engineering
-  note: No load test or information about the stones’ strength is given.
+  error: unsupported-biographical-detail
+  note: The story gives no schedule or commute details.
 - option: D
-  error: unsupported-botany
-  note: The survey concerns pollinators and seasonal timing, not seed production.
+  error: minor-detail
+  note: The tea matters as part of the child’s ritual, not as a recipe.

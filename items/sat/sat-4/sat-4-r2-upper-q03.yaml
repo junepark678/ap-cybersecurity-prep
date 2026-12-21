@@ -24,53 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-with-evaluative-adjective
-  concept: conservation-approval-caution
+  concept: conservation-trial-limits
   evidence_kind: trial-duration
   direction: limited-evidence-caution
 passage:
   kind: text
   paragraphs:
-  - A museum conservator tests a new backing cloth on fragments of a fragile map. The cloth holds
-    the torn edges flat during handling and can be removed with a solvent that does not affect the
-    ink. The trial, however, lasted only three weeks, while the map may be displayed for years under
-    changing humidity. The conservator therefore describes approval for treating the full map as
-    promising but ______, pending a longer trial.
+  - A conservator tests a new lining on fragments of a painted screen. The lining holds the loose
+    edges flat, and a solvent lifts it without disturbing the paint. Still, the test pieces spent
+    only three weeks in a stable gallery; the full screen would face seasonal shifts in temperature
+    and moisture. The conservator calls the treatment promising but ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: settled
-  B: tentative
-  C: permanent
-  D: unrelated
+  A: conclusive
+  B: provisional
+  C: irreversible
+  D: irrelevant
 key: B
 support:
   quotes:
-  - holds the torn edges flat during handling
-  - trial, however, lasted only three weeks
-  - pending a longer trial
+  - holds the loose edges flat
+  - only three weeks in a stable gallery
+  - seasonal shifts in temperature and moisture
 rationale:
 - type: paragraph
-  text: Choice B is correct. The conservator sees useful early results but wants a longer trial
-    before approving treatment of the full map, so the approval remains tentative.
+  text: Choice B is correct. The lining performed well in a brief, stable trial, while the full
+    screen would face conditions the test did not cover. “Provisional” captures an encouraging but
+    not yet final judgment.
 - type: paragraph
-  text: Choice A is incorrect. A three-week trial does not establish how the cloth will perform
-    over years of changing humidity.
+  text: Choice A is incorrect. A short trial under stable conditions cannot settle how the lining
+    will perform through seasonal changes.
 - type: paragraph
-  text: Choice C is incorrect. The passage says the cloth can be removed; this choice describes
-    the treatment rather than the conservator’s approval.
+  text: Choice C is incorrect. The solvent lifts the lining without disturbing the paint, so the
+    passage describes a reversible treatment.
 - type: paragraph
-  text: Choice D is incorrect. The cloth held torn edges flat, so the trial bears directly on its
-    possible use.
+  text: Choice D is incorrect. The lining held the loose edges flat, making the trial relevant to
+    its possible use.
 distractors:
 - option: A
   error: overstates-evidence
-  note: A three-week trial does not establish how the cloth will perform over years of changing
-    humidity.
+  note: A short trial under stable conditions cannot settle how the lining will perform through
+    seasonal changes.
 - option: C
-  error: confuses-referent
-  note: The passage says the cloth can be removed; this choice describes the treatment rather than
-    the conservator’s approval.
+  error: confuses-treatment-with-judgment
+  note: The solvent lifts the lining without disturbing the paint, so the passage describes a reversible
+    treatment.
 - option: D
   error: contradicts-evidence
-  note: The cloth held torn edges flat, so the trial bears directly on its possible use.
+  note: The lining held the loose edges flat, making the trial relevant to its possible use.
