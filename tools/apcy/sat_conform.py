@@ -1,11 +1,4 @@
-"""``apcy blueprint sat conform``: hold authored SAT items to the reservations of a blueprint.
-
-An authored record (schema ``sat-authored``) is the planning view of a drafted form: each item's
-reservation id and the annotations it claims. The join checks identity, annotations, kind, scoring,
-timing and tool policy against the slot of the same id. Binding compiled v2 packages, the ``sat/1``
-profile and the routing thresholds of #371 to the blueprint belongs to #370 (assembly), and this
-module needs none of them.
-"""
+"""``apcy blueprint sat conform``: hold authored SAT items to their blueprint reservations."""
 
 from __future__ import annotations
 
