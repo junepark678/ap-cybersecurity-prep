@@ -47,3 +47,61 @@ boundary once and explain your choice.
 
 Find the area inside \(r=1+\cos\theta\) and outside \(r=1\). State the angles
 where the boundaries meet and identify the outer radius between them.
+
+**Calculator lab — Survey outside a planted bed**
+
+A scanner at a survey stake reaches \(r_S=5+2\sin\theta\) meters in direction
+\(\theta\). The edge of a planted bed is \(r_B=4+2\cos\theta\) meters from
+the same stake. The bed fills the segment from the stake to its edge on each ray.
+Find the area the scanner reaches outside the bed. Use one counterclockwise turn
+from the positive horizontal axis, with angles in radians.
+
+**1. Set up by hand.** Explain why each ray meets each boundary once and why equal
+radii give the crossings. Rewrite the radial difference as a shifted sine plus
+a constant. Use it to justify how many crossings to expect in one turn. Predict
+which boundary is farther out on the positive horizontal axis and on the
+positive vertical axis.
+
+**2. Draw and trace.** In an app section that allows graphing, open **Calculator**.
+Choose **Graphing** under **Mode** if the app offers a mode switch.
+For standalone practice, open `app/dist/gallery-calculator.html` from the local
+development build and choose **Graphing** under **Module calculator policy**.
+Use an empty workspace or choose **Clear all** in an attempt reserved for this lab.
+Select **Radians** and press **Reset view**. Type one row at a time, pressing
+**Enter** after each.
+
+```text
+r=5+2*sin(theta) : 0<=theta<=2*pi
+r=4+2*cos(theta) : 0<=theta<=2*pi
+```
+
+Under **Trace a path or sequence**, choose each curve from **Path or sequence**.
+Enter `0` and then `1` in **Value of theta**, pressing **Enter** each time.
+Record both radii at each angle from the text readout and compare their order.
+
+**3. Find the angles.** Choose **Clear all**, then enter the row below. This
+Cartesian graph uses \(x\) for the angle and \(y\) for the radial difference.
+The polar trace samples a chosen angle. Use the Cartesian graph to find roots.
+
+```text
+y={0<=x<=2*pi:5+2*sin(x)-(4+2*cos(x))}
+```
+
+Under **Points**, set **Show** to **Roots** and read the **Points found** list.
+Call the smaller and larger root \(a\) and \(b\). Keep at least six decimal
+places. Give their units and test the sign of the radial difference on each
+side of the roots and between them. Explain which interval to use.
+
+**4. Find the area.** Write the polar area integral by hand. In a new row, type
+`a=` followed by the smaller root and press **Enter**. Repeat with `b=` and
+the larger root. Enter the area row below. Report the area to three decimal
+places with units and give an upper bound from a disk that contains the scanner's
+entire reach.
+
+```text
+integral(((5+2*sin(x))^2-(4+2*cos(x))^2)/2,a,b)
+```
+
+**Paper route.** Use the four axis rays to sketch the two boundaries. Solve the
+shifted-sine equation for the angles and evaluate the area integral exactly by
+expanding its squares and using the double-angle identity.
