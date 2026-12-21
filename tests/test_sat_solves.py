@@ -12,6 +12,7 @@ import pytest
 from apcy import sat_solves as S
 from apcy.blueprint import validator
 from apcy.sat_cli import sat_main
+from apcy.sat_reference import markdown as math_reference
 from apcy.yamlio import load_yaml
 
 SOL = "gpt-6-2-sol"
@@ -114,7 +115,7 @@ def test_packet_exposes_only_student_material(module: str, count: int, tmp_path:
     if module.startswith("m"):
         assert "offline scientific or graphing" in questions
         assert "Numeric response." in questions
-        assert (output / "reference.md").is_file()
+        assert (output / "reference.md").read_text() == math_reference()
     else:
         assert "Calculator unavailable." in questions
         assert not (output / "reference.md").exists()

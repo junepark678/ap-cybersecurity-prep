@@ -20,6 +20,7 @@ from apcy.bc_solves import SolveError, atomic_write, digest, locked, yaml_bytes
 from apcy.blueprint import schema_violations
 from apcy.package import canonical_json, sha256_hex
 from apcy.sat_evidence import blueprint_hash, slot_hash
+from apcy.sat_reference import markdown as math_reference
 from apcy.svg_safe import FigureProblem, check_svg, read_figure
 from apcy.versioned import numeric_key_value
 from apcy.yamlio import load_json_text, load_yaml, load_yaml_text
@@ -51,27 +52,6 @@ seconds from 1 to 7200, `time_kind` as `measured` or `estimated`, and `blind_ban
 short `detail` (1–500 characters). Put your assigned registered model ID in `signature.model` and
 set `signature.blind: true`. Do not add fields. Do not seek or use module, student, author, key,
 answer, rationale, or other solver material outside this packet.
-"""
-
-# The facts from the project's Math reference sheet (app/src/text/reference.ts).
-REFERENCE = r"""# Math reference sheet
-
-| Quantity | Formula or fact |
-|---|---|
-| Rectangle area | \(\ell w\) |
-| Triangle area | \(\frac{1}{2}bh\), where \(h\) is perpendicular to the base |
-| Circle area | \(\pi r^2\) |
-| Circle circumference | \(2\pi r\) |
-| Right triangle | \(a^2 + b^2 = c^2\), where \(c\) is the hypotenuse |
-| 30°, 60°, 90° triangle | Opposite sides \(x\), \(x\sqrt{3}\), \(2x\), respectively |
-| 45°, 45°, 90° triangle | Legs \(s\) and hypotenuse \(s\sqrt{2}\) |
-| Rectangular prism volume | \(\ell wh\) |
-| Cylinder volume | \(\pi r^2h\) |
-| Sphere volume | \(\frac{4}{3}\pi r^3\) |
-| Cone volume | \(\frac{1}{3}\pi r^2h\) |
-| Rectangular pyramid volume | \(\frac{1}{3}\ell wh\) |
-| Full turn | 360° or \(2\pi\) radians |
-| Interior angles of a triangle | Sum to 180° |
 """
 
 
@@ -184,7 +164,7 @@ class SolveModule:
         else:
             lines.append("Calculator unavailable.")
         if tools["reference"]:
-            files["reference.md"] = REFERENCE.encode()
+            files["reference.md"] = math_reference().encode()
             lines.append("[Math reference sheet](reference.md)")
         if self.module["section"] == "math":
             lines.append(
