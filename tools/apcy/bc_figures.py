@@ -190,6 +190,11 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
         found.append(
             "describe: vertices is for a graph whose curves are all `data` (drawn through points)"
         )
+    if spec.get("describe") == "shape" and not (
+        kind in ("function-graph", "derivative-graph", "region")
+        and all("expr" in curve for curve in curves.values())
+    ):
+        found.append("describe: shape is for a graph whose curves are all `expr`")
     extra = sorted(set(spec) - COMMON_KEYS - KIND_KEYS[kind])
     if extra:
         found.append(f"a {kind} has no `{'`, `'.join(extra)}`")
@@ -930,7 +935,7 @@ def _axis_events(
     return sorted(events)
 
 
-def _describe_curve(curve: dict[str, Any]) -> list[str]:
+def _describe_curve(curve: dict[str, Any], *, axis_events: bool = True) -> list[str]:
     name = _curve_name(curve)
     if "data" in curve:
         data = curve["data"]
@@ -984,6 +989,8 @@ def _describe_curve(curve: dict[str, Any]) -> list[str]:
         + _join(steps)
         + "."
     ]
+    if not axis_events:
+        return sentences
     meets = _axis_events(xs, ys, lambda i, k: _bisect(f, xs[i], xs[k]), f)
     meets = [(x, t) for x, t in meets if not t.startswith("touches")]
     meets += [(x, f"touches the x-axis without crossing it at x = {_n(x)}") for x in touches]
@@ -1085,7 +1092,8 @@ def describe_long(spec: dict[str, Any]) -> str:
     turning points, the meetings with the x-axis and the marked points; a polar curve lists the
     signs of r and the marked points). A graph whose spec says `describe: vertices` lists only the
     points it is drawn through and the shape of each segment, for a question that asks the student
-    to read the graph (free response, #356)."""
+    to read the graph (free response, #356). With `describe: shape` an expression graph gives
+    the turning points and marks and leaves out the axis events."""
     kind = spec["kind"]
     if kind == "slope-field":
         return describe_slope_field(spec)
@@ -1096,7 +1104,7 @@ def describe_long(spec: dict[str, Any]) -> str:
         if spec.get("describe") == "vertices":
             sentences += _describe_vertices(curve)
         else:
-            sentences += _describe_curve(curve)
+            sentences += _describe_curve(curve, axis_events=spec.get("describe") != "shape")
     if kind == "region":
         curves = {c["id"]: c for c in spec["curves"]}
         region = spec["region"]
