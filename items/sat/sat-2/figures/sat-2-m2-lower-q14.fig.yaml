@@ -1,13 +1,30 @@
 schema_version: 1
 id: sat-2-m2-lower-q14
 kind: geometry
-title: Circle with a diameter
+title: Externally tangent circles
 points:
-  - {id: a, x: -3, y: 0, label: A}
-  - {id: o, x: 0, y: 0}
-  - {id: b, x: 3, y: 0, label: B}
+- id: o
+  x: 0
+  y: 0
+  label: O
+- id: p
+  x: 3
+  y: 0
+  label: P
+- id: q
+  x: 10
+  y: 0
+  label: Q
 circles:
-  - {center: o, radius: 3}
+- center: o
+  radius: 3
+- center: q
+  radius: 7
 segments:
-  - {from: a, to: b, label: "6"}
+- from: o
+  to: q
+  label: '10'
+- from: o
+  to: p
+  label: '3'
 to_scale: true
