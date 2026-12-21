@@ -266,13 +266,28 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     _examples(a1, (quotient,), (r"y(t)/x(t)=\tan t",))
     _examples(a2, rates, (rf"r'(t)=-{k}\sin({k}t^{n})",))
     _examples(a3, rates + (slope_key,), (f"{dy3:.3f}/({dx3:.3f})", f"{premature_slope:.3f}"))
+    need(
+        "equivalent exact evaluated trigonometric quotient" in a3["earns"]
+        and "stops at the derivative setup" in a3["not_earned"],
+        "a3: distinguish an evaluated equivalent from setup alone",
+    )
     _examples(b1, (r"\frac12" + area_tex,), (r"\(" + area_tex,))
     _examples(b2, (r"\frac12" + area_tex, area_key), (f"{area:.2f}",))
+    need(
+        "equivalent exact evaluated value" in b2["earns"]
+        and "leaves the integral unevaluated" in b2["not_earned"],
+        "b2: distinguish an evaluated equivalent from setup alone",
+    )
     _examples(c1, (speed_tex, r"\theta'(t)=1"), (rf"\lvert r'({at})\rvert",))
     _examples(
         c2,
         (speed_tex, speed_key, "meters per second"),
         (f"{rpc:.3f}", f"{rc:.3f}", f"{premature_speed:.3f}", "meters per second"),
+    )
+    need(
+        "equivalent exact evaluated radical" in c2["earns"]
+        and "leaves the derivative setup unevaluated" in c2["not_earned"],
+        "c2: distinguish an evaluated equivalent from setup alone",
     )
     _examples(d1, (radial_sign, radial_tex + "<0"), (rf"{k}t^{n}>0", "for any positive"))
     _examples(

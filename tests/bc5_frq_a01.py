@@ -267,6 +267,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and all(
             x in c["rubric"][2]["examples"]["earning"]["response"] for x in (best_temp, best_time)
         )
+        and "738.466>720" in c["rubric"][2]["examples"]["earning"]["response"].replace(" ", "")
+        and "18.466" in c["rubric"][2]["examples"]["not_earning"]["response"]
         and f"{rounded_text(changes[1])}\\)"
         in c["rubric"][2]["examples"]["not_earning"]["response"],
         "c: wrong maximum temperature, time or candidate times in the rubric",

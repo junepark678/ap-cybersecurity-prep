@@ -83,8 +83,8 @@ parts:
       - id: a3
         skill_group: 1.E-1.F
         kind: answer
-        earns: 'Uses the correct derivative setup and computes the slope \(-0.264\). Accept a longer decimal beginning with \(-0.264\).'
-        not_earned: 'Gives an incorrect quotient, gives fewer than three decimal places, or stops at the setup.'
+        earns: 'Uses the correct derivative setup and evaluates the slope as \(-0.264\), a longer decimal beginning with \(-0.264\), or an equivalent exact evaluated trigonometric quotient at \(t=0.66\).'
+        not_earned: 'Gives an incorrect quotient, gives fewer than three decimal places without an equivalent exact evaluated value, or stops at the derivative setup.'
         methods: [polar-slope]
         depends: {rule: requires, point: a2}
         rounding: {accepted: ['-0.264'], premature: '-0.265'}
@@ -137,8 +137,8 @@ parts:
       - id: b2
         skill_group: 1.E-1.F
         kind: answer
-        earns: 'Evaluates the correct integral as \(3.758\) or \(3.757\) square meters. Accept a longer decimal beginning with \(3.757\).'
-        not_earned: 'Gives an incorrect area, reports fewer than three decimal places, or leaves the integral unevaluated.'
+        earns: 'Evaluates the correct integral as \(3.758\) or \(3.757\) square meters, a longer decimal beginning with \(3.757\), or the equivalent exact evaluated value of that definite integral.'
+        not_earned: 'Gives an incorrect area, reports fewer than three decimal places without an equivalent exact evaluated value, or leaves the integral unevaluated.'
         methods: [polar-area]
         depends: {rule: requires, point: b1}
         rounding: {accepted: ['3.758', '3.757'], premature: null}
@@ -201,8 +201,8 @@ parts:
       - id: c2
         skill_group: 4.A-4.E
         kind: units
-        earns: 'Evaluates the correct setup and reports \(4.101\) meters per second or the equivalent unit \(\mathrm{m}/\mathrm{s}\). Accept a longer decimal beginning with \(4.101\) with the same units.'
-        not_earned: 'Gives an incorrect value, gives fewer than three decimal places, or omits or misstates the units.'
+        earns: 'Evaluates the correct setup and reports \(4.101\) meters per second or the equivalent unit \(\mathrm{m}/\mathrm{s}\), a longer decimal beginning with \(4.101\) with the same units, or an equivalent exact evaluated radical with the trigonometric values substituted at \(t=0.91\) and the same units.'
+        not_earned: 'Gives an incorrect value, gives fewer than three decimal places without an equivalent exact evaluated value, leaves the derivative setup unevaluated, or omits or misstates the units.'
         methods: [polar-speed, cartesian-speed]
         depends: {rule: requires, point: c1}
         units: meters per second

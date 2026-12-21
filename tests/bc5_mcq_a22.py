@@ -122,7 +122,12 @@ def check_q23(item: dict[str, Any]) -> dict[str, Any]:
     keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == lagrange])
     need(item["key"] == item["slot"]["planned_key"] == "D", "key and frozen plan")
     rationale = item["solution"][0]["text"]
-    need("M=1" in rationale and "1/384" in rationale, "rationale applies stated M and formula")
+    need(
+        "M=1" in rationale
+        and "(1/2)^4/4!" in rationale
+        and "1/384" in rationale,
+        "rationale retains the nondecimal endpoint and factorial reference while evaluating it",
+    )
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
