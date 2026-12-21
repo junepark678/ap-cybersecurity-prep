@@ -1,38 +1,49 @@
-# Practice: quantitative comparisons
+# Practice: Problem-Solving and Data Analysis
 
-[Lesson](../guides/m-pda.md) · [Collection](../README.md) · [Worked key](../answers/m-pda.md)
+[Study plan](../README.md) · [Lesson](../guides/m-pda.md) · [Worked key](../answers/m-pda.md)
 
-Show your setup and units. For question 2, enter a number rather than a letter.
+Show your reasoning and include units where relevant. These are original practice situations.
 
-## 1. Workshop attendance
+## M-PDA-01 — Label printer
 
-At one workshop, 18 of 24 registered people attended. At another, 20 of 40
-registered people attended. Which statement is correct?
+A printer makes 135 labels in 9 minutes at a steady rate. How many labels will it make in 4 minutes at that rate?
 
-A. The second workshop had the higher attendance rate because 20 is greater than 18.
+Answer: __________ labels  Work: ______________________________________
 
-B. The first workshop had the higher attendance rate by 25 percentage points.
+## M-PDA-02 — Price change
 
-C. Both workshops had the same attendance rate.
+A bicycle light's price rises from $24 to $30. What is the percent increase relative to the original price? Enter a number without the percent sign.
 
-D. The first workshop had the higher attendance rate by 50 percentage points.
+Answer: __________  Work: _____________________________________________
 
-Answer: ____  Work: ________________________________________________
+## M-PDA-03 — Package weights
 
-## 2. Water collected
+Five packages weigh 6, 8, 9, 10, and 17 kilograms. Find the mean, median, and range.
 
-A tank collected 80 liters in April and 100 liters in May. Relative to April,
-what was the percent increase in the amount collected? Enter the number of
-percent, without the percent sign.
+Mean: ______ kg  Median: ______ kg  Range: ______ kg
 
-Answer: __________  Work: __________________________________________
+Work: _________________________________________________________________
 
-## 3. Survey shares
+## M-PDA-04 — Cooling model
 
-In one survey, 30% of respondents chose a walking route. In a later survey,
-42% chose it. Find both the increase in percentage points and the percent
-increase relative to the first survey's share. The survey sizes are not given.
+A model for water temperature is T = 72 − 3t, where T is degrees Celsius and t is minutes after cooling begins. According to the model, what is the temperature after 8 minutes, and what does the slope mean?
 
-Percentage points: __________  Relative percent increase: __________%
+Temperature: ______ °C  Slope meaning: ________________________________
 
-Work: ______________________________________________________________
+## M-PDA-05 — Colored tokens
+
+A pouch contains 4 green and 6 white tokens. One green token is drawn and kept out. What is the probability that the next token is green, given the first was green?
+
+Answer: __________  Work: _____________________________________________
+
+## M-PDA-06 — Neighborhood survey
+
+A representative survey estimates that 61% of neighborhood residents favor a new park, with a margin of error of 4 percentage points. Give the reported interval and state whether it establishes support above 60%.
+
+Interval: __________ to __________%  Conclusion: ______________________
+
+## M-PDA-07 — Study method and quiz scores
+
+Students who chose to use flashcards had higher average quiz scores than students who chose not to. Researchers did not assign a study method. Does this evidence establish that flashcards caused the higher scores? Give one possible confounding factor.
+
+Answer and reason: ____________________________________________________

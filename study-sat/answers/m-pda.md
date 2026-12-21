@@ -1,24 +1,31 @@
-# Worked key: quantitative comparisons
+# Worked key: Problem-Solving and Data Analysis
 
-[Worksheet](../practice/m-pda.md) · [Lesson](../guides/m-pda.md) · [Collection](../README.md)
+[Study plan](../README.md) · [Practice](../practice/m-pda.md) · [Lesson](../guides/m-pda.md)
 
-## 1. Workshop attendance
+## M-PDA-01 — Label printer
 
-**B.** The first rate is 18/24 = 0.75 = 75%; the second is 20/40 = 0.50 =
-50%. The difference is 75 − 50 = 25 percentage points. A compares counts
-rather than rates, C ignores the different fractions, and D doubles the actual
-percentage-point difference.
+**60 labels.** The rate is 135 labels / 9 minutes = 15 labels per minute. In 4 minutes: 15 labels/minute × 4 minutes = 60 labels. Units cancel to labels. Dividing 9 by 135 would give minutes per label, the inverse rate.
 
-## 2. Water collected
+## M-PDA-02 — Price change
 
-**25.** The increase is 100 − 80 = 20 liters. Divide by April's 80 liters:
-20/80 = 0.25 = 25%. Check: 80 × 1.25 = 100 liters. Dividing by May's 100
-would use the wrong baseline and give 20%.
+**25.** The increase is $30 − $24 = $6. Relative to the original $24, 6/24 = 0.25 = 25%. Check: $24 × 1.25 = $30. Dividing by the new price would use the wrong baseline.
 
-## 3. Survey shares
+## M-PDA-03 — Package weights
 
-**12 percentage points; 40% relative increase.** Subtract 42 − 30 = 12
-percentage points. Divide that change by the original 30%: 12/30 = 0.4 = 40%.
-Check: 30% × 1.4 = 42%. A 12% relative increase would confuse percentage
-points with percent change. Because the survey sizes are unknown, these shares
-do not tell us how the number of people choosing the route changed.
+**Mean 10 kg; median 9 kg; range 11 kg.** The total is 6 + 8 + 9 + 10 + 17 = 50 kg, so mean = 50/5 = 10 kg. The sorted list's middle is 9 kg. Range = 17 − 6 = 11 kg. The range measures the full spread between extremes, not the typical package.
+
+## M-PDA-04 — Cooling model
+
+**48 °C; slope −3 °C per minute.** Substitute t = 8: T = 72 − 3(8) = 48 °C. The negative slope means the modeled temperature drops 3 °C each minute. The intercept 72 °C is the modeled starting temperature, not the rate.
+
+## M-PDA-05 — Colored tokens
+
+**3/9 = 1/3.** Given the first token was green and kept out, 3 green remain among 9 total tokens. The condition changes the sample space. Using the original 4/10 ignores the removal.
+
+## M-PDA-06 — Neighborhood survey
+
+**57% to 65%; no.** Subtract and add the margin in percentage points: 61 − 4 = 57 and 61 + 4 = 65. This interval includes values below 60%, so the estimate does not establish that support exceeds 60%. The margin is not a percent of 61.
+
+## M-PDA-07 — Study method and quiz scores
+
+**No.** Students selected their own method, so the comparison is observational and does not rule out confounding. For example, students who were already more motivated might be more likely to choose flashcards and also score higher. Random assignment to methods would better isolate the effect of the method.
