@@ -106,3 +106,17 @@ export function applyKey(current: Field, key: EditKey): Field {
     }
   }
 }
+
+export type HistoryAction = 'undo' | 'redo';
+
+export function historyShortcut(event: KeyboardEvent): HistoryAction | null {
+  if (!(event.ctrlKey || event.metaKey) || event.altKey) return null;
+  const key = event.key.toLowerCase();
+  if (key === 'z') return event.shiftKey ? 'redo' : 'undo';
+  return key === 'y' && !event.shiftKey ? 'redo' : null;
+}
+
+export function historyInputAction(event: InputEvent): HistoryAction | null {
+  if (event.inputType === 'historyUndo') return 'undo';
+  return event.inputType === 'historyRedo' ? 'redo' : null;
+}

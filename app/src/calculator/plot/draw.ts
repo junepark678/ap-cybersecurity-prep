@@ -1,3 +1,4 @@
+import type { Point } from '../fit/fit';
 import { clamp, formatNumber, tidy, tidyFine } from './numbers';
 import type { PlotEntry } from './jobs';
 import { ticksFor, tickLabel, type Ticks } from './ticks';
@@ -71,6 +72,7 @@ export interface DrawInput {
   /** Position of each entry in the original function list, for stable styles when some rows are hidden. */
   readonly styleIndex: readonly number[];
   readonly trace: TraceMarker | null;
+  readonly points?: readonly Point[];
   readonly fontFamily: string;
 }
 
@@ -96,6 +98,13 @@ export function drawGraph(ctx: Context2D, input: DrawInput): void {
     drawCurve(ctx, view, rect, entry, style);
     const end = lastVisible(entry.curve.segments, view);
     if (end) labels.push({ text: entry.label, colour: style.colour, x: MARGINS.left + clamp(xToPx(view, rect, end.x), -DRAW_CLAMP, DRAW_CLAMP), y: MARGINS.top + clamp(yToPx(view, rect, end.y), -DRAW_CLAMP, DRAW_CLAMP) });
+  }
+  ctx.fillStyle = PAINT.axis;
+  for (const { x, y } of input.points ?? []) {
+    if (x < view.xMin || x > view.xMax || y < view.yMin || y > view.yMax) continue;
+    ctx.beginPath();
+    ctx.arc(MARGINS.left + xToPx(view, rect, x), MARGINS.top + yToPx(view, rect, y), 4, 0, 2 * Math.PI);
+    ctx.fill();
   }
   drawEndLabels(ctx, rect, labels, input.fontFamily);
   if (input.trace) drawTrace(ctx, view, rect, input.trace, input.fontFamily);
