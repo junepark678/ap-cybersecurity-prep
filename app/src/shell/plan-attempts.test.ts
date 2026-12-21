@@ -143,11 +143,11 @@ it.each(['before commit', 'after commit'])('recovers %s and repeatedly restores 
   expect(store.export(exam, 'first')).toBe(good);
 });
 
-it('isolates two q01 items and rejects a BC snapshot offered to an AB program', async () => {
+it('isolates two q01 items and rejects an exact-hash snapshot offered to a different form', async () => {
   const first = fixture();
   const other = fixture();
   first.manifest.plan.modules[0].items[0].id = other.manifest.plan.modules[0].items[0].id = 'q01';
-  other.manifest.plan.program = 'calculus-ab';
+  other.manifest.plan.form = 'other-form';
   const store = createPlanAttempts(snapshotValidation, null);
   const a = start(first, store);
   const b = start(other, store, 'second');
@@ -163,6 +163,22 @@ it('isolates two q01 items and rejects a BC snapshot offered to an AB program', 
   await reopened.ready;
   expect(reopened.getState().items.q01.response).toBe('A');
 });
+
+it.each([['fx-ab-score', 'fx-bc-score'], ['fx-bc-score', 'fx-ab-score']])(
+  'rejects importing %s into %s with a matching local item id and hash', async (sourceForm, targetForm) => {
+    const source = fixture(sourceForm);
+    const target = fixture(targetForm);
+    source.manifest.plan.modules[0].items[0].id = target.manifest.plan.modules[0].items[0].id = 'q01';
+    source.manifest.plan_hash = target.manifest.plan_hash = 'same-hash';
+    const store = createPlanAttempts(snapshotValidation, null);
+    const from = start(source, store);
+    await from.ready;
+    await from.dispatch({ type: 'begin' });
+    await from.dispatch({ type: 'respond', id: 'q01', value: 'A' });
+    const file = parsePlanFile(store.export(source, 'first'));
+    await expect(store.import(target, { ...file, id: 'new' })).rejects.toThrow();
+  }
+);
 
 it('a second owner supersedes the first without replaying its edits', async () => {
   const source = local();

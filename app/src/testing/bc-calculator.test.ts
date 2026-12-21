@@ -52,7 +52,7 @@ describe('BC calculator boundaries', () => {
   });
 
   it('uses the shared graphing parts for the AB synthetic compatibility fixture', async () => {
-    const { calculator, start } = calculatorAttempt('fx-ab-score');
+    const { start } = calculatorAttempt('fx-ab-score');
     const session = start();
     await enterMcqB(session);
     expect(session.policy()?.tools.calculator.mode).toBe('graphing');

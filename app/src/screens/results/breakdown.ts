@@ -325,6 +325,7 @@ export function rawTallies(input: PlanScoreInput): ScoreBreakdown {
  * composite (#361): Calculus BC gives each half. A profile not named here shows no composite, as before.
  */
 const COMPOSITE_WEIGHTS: Readonly<Record<string, { keyed: number; rubric: number }>> = {
+  'calculus-ab/1': { keyed: 50, rubric: 50 },
   'calculus-bc/1': { keyed: 50, rubric: 50 },
 };
 

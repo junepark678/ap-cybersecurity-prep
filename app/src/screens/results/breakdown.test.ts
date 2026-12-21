@@ -8,6 +8,14 @@ import { full, harness, mini } from '../../testing/session-support';
 import { cyberBreakdown, planBreakdown, PLAN_PROVIDERS, rawTallies, weightedRubric, type PlanItemResult } from './breakdown';
 import { summaryModel } from './model';
 import { Summary } from './Summary';
+import { EXAM_PROFILES } from '../../content/generated/profiles';
+import { readRepoJson } from '../../content/test-support';
+import type { OpenVersionedExam } from '../../engine/plan';
+import { createPlanSession, numericGraderOf, type PlanOptions } from '../../engine/plan-session';
+import { local } from '../../testing/local-storage';
+import { createPlanAttempts } from '../../storage/plan-attempts';
+import { fitsPlanSnapshot, inspectPlanSnapshot } from '../../engine/plan-snapshot';
+import { planResultsModel } from './plan-results';
 
 type Json = Record<string, any>;
 /** The elements and strings a summary draws, without a DOM: a component is drawn by calling it, as Preact does. */
@@ -248,5 +256,57 @@ describe('the plan providers', () => {
     // Raw tallies say why no scaled score can be worked out from a count (#373); that statement aside, nothing names one.
     expect(breakdown.notes[0]).toBe(text.summaryRawCounts);
     expect(JSON.stringify({ ...breakdown, notes: breakdown.notes.slice(1) })).not.toMatch(/%|scale|grade/i);
+  });
+});
+
+describe('the AB practice composite fixture', () => {
+  const form = 'fx-ab-score';
+  const plan = readRepoJson(`exams/fixtures/${form}/plan.json`) as OpenVersionedExam['manifest']['plan'] & { modules: { items: never[] }[] };
+  const open = (): OpenVersionedExam => ({
+    manifest: { plan, plan_hash: form, profile: EXAM_PROFILES['calculus-ab/1'] } as unknown as OpenVersionedExam['manifest'],
+    questions: async module => ({ items: plan.modules.find(entry => entry.id === module)!.items }) as never,
+    answers: async module => ({ items: readRepoJson(`exams/fixtures/${form}/keys/${module}.json`) }) as never,
+    routeKeys: async () => { throw new Error('No routes in this fixture'); },
+  });
+
+  it('scores all 42 keyed questions and 19 rubric points across four modules, withholding the composite until complete', async () => {
+    const exam = open();
+    const session = createPlanSession({ exam, id: 'ab', options: { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'runs' } satisfies PlanOptions,
+      clock: { now: () => 1000 }, persistence: createPlanAttempts({ inspect: inspectPlanSnapshot, fits: fitsPlanSnapshot }, local()).start(exam,
+        { id: 'ab', examId: 'calculus-ab/may-2027/fx-ab-score', examHash: form,
+          options: { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'runs' } }) });
+    await session.ready;
+    const expectedModes = ['off', 'graphing', 'graphing', 'off'];
+    for (const [index, module] of plan.modules.entries()) {
+      expect(await session.dispatch({ type: 'begin' })).toBe(true);
+      expect(session.policy()?.tools.calculator.mode).toBe(expectedModes[index]);
+      const keys = readRepoJson(`exams/fixtures/${form}/keys/${module.id}.json`) as Record<string, { key?: string }>;
+      for (const item of module.items) {
+        if (item.kind === 'choice') await session.dispatch({ type: 'respond', id: item.id, value: keys[item.id].key! });
+        else await session.dispatch({ type: 'respond', id: item.id, value: true });
+        await session.dispatch({ type: 'next' });
+      }
+      await session.dispatch({ type: 'review' });
+      expect(await session.dispatch({ type: 'finish', confirmed: true })).toBe(true);
+      if (session.getState().phase.kind === 'break') expect(await session.dispatch({ type: 'skipBreak' })).toBe(true);
+    }
+    const load = async () => {
+      const model = planResultsModel({ manifest: session.manifest, answers: new Map((await session.results())!),
+        questions: new Map((await session.reviewQuestions())!), visited: session.getState().visited, routes: session.getState().routes,
+        items: session.getState().items, decisions: session.getState().decisions, numericGrader: numericGraderOf(session.getState()) });
+      return planBreakdown(model.input);
+    };
+    const pending = await load();
+    expect(pending.cards.find(entry => entry.id === 'keyed')?.figure.text).toBe('42/42 correct');
+    expect(pending.cards.find(entry => entry.id === 'composite')?.figure).toMatchObject({ name: 'composite-withheld', pending: true });
+    for (const module of plan.modules.filter(entry => entry.id.startsWith('frq-'))) {
+      const keys = readRepoJson(`exams/fixtures/${form}/keys/${module.id}.json`) as Record<string, { scoring?: { criteria: { id: string }[] } }>;
+      for (const item of module.items)
+        for (const criterion of keys[item.id].scoring!.criteria)
+          await session.dispatch({ type: 'judge', id: item.id, criterion: criterion.id, value: 1 });
+    }
+    const complete = await load();
+    expect(complete.cards.find(entry => entry.id === 'rubric')?.figure.text).toBe('19/19 points');
+    expect(complete.cards.find(entry => entry.id === 'composite')?.figure).toMatchObject({ name: 'composite', text: '100.0%' });
   });
 });
