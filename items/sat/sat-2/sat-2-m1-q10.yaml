@@ -49,7 +49,7 @@ distractors:
   note: Divides 108 by 16 and rounds down to 6, ignoring the 28-dollar fixed fee.
 - option: D
   error: adds-fixed-fee-to-budget
-  note: Adds the 28-dollar fee to the budget before dividing: (108 + 28) ÷ 16 = 8.5.
+  note: "Adds the 28-dollar fee to the budget before dividing: (108 + 28) ÷ 16 = 8.5."
 skeleton: Model the total cost as no greater than the budget, then isolate the hours.
 params:
   fee: 28

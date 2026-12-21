@@ -28,11 +28,18 @@ def check_q09(item: dict) -> None:
         "w2",
         "w3",
         "w4",
-        task="Find the mean number of trays sold per week.",
+        task=(
+            "What is the probability that it was sold in week 2 or week 4? "
+            "Give your answer as a fraction."
+        ),
         bindings=[
             bound(
                 "stem",
-                "The graph shows trays sold in weeks <<w1no>>, <<w2no>>, <<w3no>>, and <<w4no>>. Find the mean number of trays sold per week.",  # noqa: E501
+                (
+                    "A tray is selected at random from all trays sold in the four weeks shown. "
+                    "What is the probability that it was sold in week 2 or week 4? "
+                    "Give your answer as a fraction."
+                ),
             ),
             bound("figure", "Seedling trays sold by week", "title"),
             bound("figure", "Week", "x_label"),
@@ -43,12 +50,21 @@ def check_q09(item: dict) -> None:
         ],
     )
     total = w1 + w2 + w3 + w4
-    mean = total / 4
-    need(mean == Fraction(24), "four-week mean is not 24")
-    need((w1 - mean) + (w2 - mean) + (w3 - mean) + (w4 - mean) == 0, "deviation check failed")
-    need(sorted([w1, w2, w3, w4])[1:3] == [w3, w2], "median distractor data changed")
-    need(total == 96 and (w2 + w3 + w4) / 3 == 26, "total/omission distractors do not reproduce")
-    need(item["key"] == ["24"], "SPR key changed")
+    favorable = w2 + w4
+    probability = Fraction(favorable, total)
+    # Count favorable trays directly, then use the complementary weeks as a check.
+    need(probability == Fraction(19, 32), "week-2-or-week-4 probability is not 19/32")
+    need(
+        Fraction(w2 + w4, total) == 1 - Fraction(w1 + w3, total),
+        "complement probability check failed",
+    )
+    need(favorable == 57 and total == 96, "display counts no longer produce 57 of 96")
+    need(item["key"] == [str(probability)], "SPR key changed")
+    rationale = " ".join(part.get("text", "") for part in item.get("rationale", []))
+    need(
+        "25 + 32 = 57" in rationale and "18 + 25 + 21 + 32 = 96" in rationale,
+        "rationale does not calculate from all displayed counts",
+    )
 
 
 def check_q10(item: dict) -> None:
@@ -57,30 +73,54 @@ def check_q10(item: dict) -> None:
         "fee",
         "rate",
         "total",
-        task="how many hours of labor were charged?",
+        task="which inequality gives the possible number h of labor hours?",
         bindings=[
             bound(
                 "stem",
-                "A repair shop charges a fixed inspection fee of <<fee>> dollars plus <<rate>> dollars for each hour of labor. If a customer paid <<total>> dollars before tax, how many hours of labor were charged?",  # noqa: E501
+                (
+                    "A repair shop charges a fixed inspection fee of <<fee>> dollars plus <<rate>> "
+                    "dollars for each hour of labor. If a customer has a budget of <<total>> "
+                    "dollars before tax, which inequality gives the possible number "
+                    "h of labor hours?"
+                ),
             )
         ],
     )
-    options = numeric_options(item)
-    hours = (total - fee) / rate
-    need(hours == 5 and fee + rate * hours == total, "linear equation check failed")
+    options = item.get("options", {})
     need(
-        (total - fee - rate - rate) / rate == 3,
-        "subtracts-rate-twice distractor does not reproduce",
+        options
+        == {
+            "A": f"{fee} + {rate}h = {total}",
+            "B": f"{fee} + {rate}h ≤ {total}",
+            "C": f"{fee} + {rate}h ≥ {total}",
+            "D": f"{rate}h ≤ {total}",
+        },
+        "inequality options changed",
     )
+    maximum_hours = Fraction(total - fee, rate)
+    need(maximum_hours == 5, "budget bound is not 5 hours")
+    need(fee + rate * maximum_hours == total, "boundary does not spend the full budget")
+    # Any smaller nonnegative labor time stays within budget; a larger one exceeds it.
     need(
-        round(total / rate) == 7 and (total + fee) / rate == 8.5,
-        "other distractors do not reproduce",
+        fee + rate * 4 <= total and fee + rate * 6 > total,
+        "budget inequality does not bound hours at 5",
     )
+    need(item.get("key") == "B", "key must express the budget upper bound")
+    wrong = {d.get("option"): d for d in item.get("distractors", [])}
+    need(set(wrong) == {"A", "C", "D"}, "distractor metadata changed")
+    rationale = " ".join(part.get("text", "") for part in item.get("rationale", []))
     need(
-        options == {"A": Fraction(3), "B": Fraction(5), "C": Fraction(7), "D": Fraction(9)},
-        "options changed",
+        "h ≤ 5" in rationale
+        and "108 ÷ 16 = 6.75" in rationale
+        and "(108 + 28) ÷ 16 = 8.5" in rationale,
+        "rationale calculations do not match the options",
     )
-    keyed(item, [k for k, v in options.items() if v == hours])
+    need(wrong["A"]["error"] == "equality-instead-of-bound", "A error metadata changed")
+    need(
+        wrong["C"]["error"] == "omits-fixed-fee"
+        and wrong["D"]["error"] == "adds-fixed-fee-to-budget",
+        "C/D error metadata changed",
+    )
 
 
 def check_q11(item: dict) -> None:
@@ -138,14 +178,14 @@ def records() -> dict[str, dict]:
     descriptions = {
         "sat-2-m1-q09": (
             "exact",
-            "four-week mean from the bound graph counts",
-            ["sum and divide", "zero-sum deviations"],
-            [Fraction(24)],
+            "probability from favorable weekly counts over all displayed trays",
+            ["favorable-count over total-count", "complement of the other weeks"],
+            [Fraction(19, 32)],
         ),
         "sat-2-m1-q10": (
             "exact",
-            "solve and substitute in the repair cost equation",
-            ["inverse operations", "substitution"],
+            "budget inequality bounds labor hours from a fixed and hourly charge",
+            ["isolate the budget boundary", "test values below and above the boundary"],
             None,
         ),
         "sat-2-m1-q11": (
