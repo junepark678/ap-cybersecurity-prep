@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import cmath
 import math
+import re
 import sys
 from collections.abc import Callable
 from fractions import Fraction
@@ -89,11 +90,16 @@ def option_function(
     """An option's own text as a function of `names`. With `lhs`, the option is an equation whose
     left side must be exactly that text."""
     text = item["options"][letter]
+    # An exact form is written exactly: 1/9 is no 0.1111111, which only a loose tolerance accepts.
+    need(
+        not re.search(r"\d\.\d", text),
+        f"option {letter} writes a decimal in place of an exact form",
+    )
     try:
         if lhs is not None:
             left, text = lib.tex_equation(text)
             need(left == lhs, f"option {letter} does not start with {lhs} =")
-        return safe(lib.tex_function(text, names, constants or {"C": 0.0}))
+        return safe(lib.tex_function(text, names, {"C": 0.0} if constants is None else constants))
     except lib.TexError as error:
         raise CheckFailure(f"option {letter}: {error}") from error
 
@@ -234,8 +240,11 @@ def check_q09() -> dict[str, Any]:
         return math.log(abs(a - k * x**p))
 
     errors = {
-        "A": ("lost-the-sign-of-the-inner-derivative", lambda x: log(x) / (k * p)),
-        "C": ("inner-derivative-without-the-exponent-factor", lambda x: -log(x) / k),
+        "A": ("lost-the-minus-sign-of-the-coefficient", lambda x: log(x) / (k * p)),
+        "C": (
+            "dropped-the-square-inside-the-logarithm",
+            lambda x: -math.log(abs(a - k * x)) / (k * p),
+        ),
         "D": ("multiplied-by-the-inner-derivative", lambda x: -(k * p) * log(x)),
     }
     errors_of(item, {kk: v[0] for kk, v in errors.items()})
@@ -306,6 +315,20 @@ def check_q12() -> dict[str, Any]:
     left, right = (bc_calc_expr.compile_expr(expressions[n]) for n in ("left", "right"))
     left_limit, right_limit = left(c), right(c)  # each piece is continuous where it stops
     marks = [(m["curve"], written(m["x"]), written(m["y"]), m["mark"]) for m in spec["points"]]
+    # Every mark lies on its own curve, and the marks are exactly the two ends of each piece.
+    compiled = {"left": left, "right": right}
+    for curve_name, x_text, y_text, _ in marks:
+        lo, hi = curves[curve_name]["domain"]
+        need(
+            lo <= float(x_text) <= hi
+            and abs(float(y_text) - compiled[curve_name](float(x_text))) < 1e-9,
+            f"the mark ({x_text}, {y_text}) is not on the curve {curve_name}",
+        )
+    ends = sorted((name, float(x)) for name in curves for x in curves[name]["domain"])
+    need(
+        sorted((m[0], float(m[1])) for m in marks) == ends,
+        "the marks are the two ends of each piece",
+    )
     at_c = [m for m in marks if m[1] == point]
     need(
         sorted((m[0], m[3]) for m in at_c) == [("left", "hollow"), ("right", "filled")],
@@ -443,6 +466,24 @@ def check_q17() -> dict[str, Any]:
     options = option_functions(item)
     points = lib.sample_points(-3, 3, POINTS)
     need(lib.all_different(options, points), "two options are one answer")
+    # The options as the student reads them: each ends in `+ C`, and nothing else depends on C.
+    texts = {
+        "A": rf"-\frac{{x}}{{{k:g}}}\cos {k:g}x + \frac{{1}}{{{k * k:g}}}\sin {k:g}x + C",
+        "B": rf"-\frac{{x}}{{{k:g}}}\cos {k:g}x - \frac{{1}}{{{k * k:g}}}\sin {k:g}x + C",
+        "C": rf"-x\cos {k:g}x + \frac{{1}}{{{k:g}}}\sin {k:g}x + C",
+        "D": rf"-\frac{{x^2}}{{{2 * k:g}}}\cos {k:g}x + C",
+    }
+    for letter, text in texts.items():
+        need(
+            lib.tex_inner(" ".join(item["options"][letter].split())) == text,
+            f"option {letter} is not {text!r}",
+        )
+    with_constant = option_functions(item, ("x", "C"), constants={})
+    for letter, g in with_constant.items():
+        need(
+            all(abs(g(x, c) - g(x, 0.0) - c) < 1e-9 for x in points for c in (1.0, -2.5)),
+            f"option {letter} is not its antiderivative plus the constant C",
+        )
     first = lib.matching(
         options,
         f,
@@ -494,35 +535,23 @@ Q20_BINDINGS = [
 ]
 
 
-def hermite_derivative(
-    xs: list[float], ys: list[float], slopes: list[float]
-) -> tuple[Callable[[float], float], Callable[[float], float]]:
-    """A C1 piecewise cubic through the points with the given slopes at the nodes: (f, f')."""
+def witness_derivative(
+    xs: list[float], slopes: list[float]
+) -> tuple[Callable[[float], float], list[float]]:
+    """The continuous derivative that is constant on the middle interval, at the average rate
+    there, and linear on each outer interval with the average rate of that interval as its mean:
+    (f', its values at the nodes). The caller checks that it stays positive."""
+    middle = slopes[1]
+    nodes = [2 * slopes[0] - middle, middle, middle, 2 * slopes[2] - middle]
 
-    def piece(x: float) -> tuple[int, float, float]:
-        i = max(j for j in range(len(xs) - 1) if xs[j] <= x or j == 0)
-        i = min(i, len(xs) - 2)
-        h = xs[i + 1] - xs[i]
-        return i, h, (x - xs[i]) / h
+    def derivative(x: float) -> float:
+        for i in range(3):
+            if xs[i] <= x <= xs[i + 1]:
+                t = (x - xs[i]) / (xs[i + 1] - xs[i])
+                return nodes[i] + t * (nodes[i + 1] - nodes[i])
+        raise CheckFailure("the witness is only defined on the table")
 
-    def f(x: float) -> float:
-        i, h, t = piece(x)
-        return (
-            (2 * t**3 - 3 * t**2 + 1) * ys[i]
-            + (t**3 - 2 * t**2 + t) * h * slopes[i]
-            + (-2 * t**3 + 3 * t**2) * ys[i + 1]
-            + (t**3 - t**2) * h * slopes[i + 1]
-        )
-
-    def df(x: float) -> float:
-        i, h, t = piece(x)
-        return (
-            (6 * t**2 - 6 * t) * (ys[i] - ys[i + 1]) / h
-            + (3 * t**2 - 4 * t + 1) * slopes[i]
-            + (3 * t**2 - 2 * t) * slopes[i + 1]
-        )
-
-    return f, df
+    return derivative, nodes
 
 
 def check_q20() -> dict[str, Any]:
@@ -549,7 +578,7 @@ def check_q20() -> dict[str, Any]:
     claims = {
         "A": ((xs[0], xs[3]), Fraction(0)),
         "B": ((xs[1], xs[2]), slopes[1]),
-        "C": ((xs[1], xs[2]), slopes[2]),
+        "C": ((xs[1], xs[2]), 1 / slopes[1]),
         "D": ((xs[0], xs[3]), fs[3] - fs[0]),
     }
 
@@ -577,26 +606,22 @@ def check_q20() -> dict[str, Any]:
 
     by_theorem = [letter for letter, claim in claims.items() if guaranteed(*claim)]
 
-    # Method 2: a differentiable function through the table (slopes at the nodes are the means of
-    # the neighbouring average rates) must keep f' away from the value of every other statement.
+    # Method 2: a differentiable function through the table whose derivative is the continuous,
+    # piecewise linear witness; it must keep f' away from the value of every other statement.
     nodes = [float(x) for x in xs]
-    node_slopes = [slopes[0], (slopes[0] + slopes[1]) / 2, (slopes[1] + slopes[2]) / 2, slopes[2]]
-    f, df = hermite_derivative(nodes, [float(y) for y in fs], [float(s) for s in node_slopes])
+    derivative, corners = witness_derivative(nodes, [float(s) for s in slopes])
     need(
-        all(abs(f(x) - float(y)) < 1e-9 for x, y in zip(nodes, fs, strict=True)),
-        "the counterexample passes through the table",
+        min(corners) > 0 and max(corners) < float(fs[3] - fs[0]),
+        "the witness derivative is positive and below the change from the first to the last value",
     )
-    need(
-        all(
-            abs(lib.gauss_kronrod(df, nodes[i], nodes[i + 1]) - float(fs[i + 1] - fs[i])) < 1e-9
-            for i in range(3)
-        ),
-        "the derivative of the counterexample has the average rates of the table",
-    )
+    value = float(fs[0])
+    for i in range(3):  # f from its integral, node by node; no use of the average rates
+        value += lib.gauss_kronrod(derivative, nodes[i], nodes[i + 1])
+        need(abs(value - float(fs[i + 1])) < 1e-9, "the witness passes through the table")
 
     def avoided(interval: tuple[Fraction, Fraction], value: Fraction) -> bool:
         lo, hi = float(interval[0]), float(interval[1])
-        gaps = [df(lo + (hi - lo) * (i + 0.5) / 2000) - float(value) for i in range(2000)]
+        gaps = [derivative(lo + (hi - lo) * (i + 0.5) / 2000) - float(value) for i in range(2000)]
         return all(g > 1e-6 for g in gaps) or all(g < -1e-6 for g in gaps)
 
     by_counterexample = [letter for letter, claim in claims.items() if not avoided(*claim)]
@@ -607,8 +632,8 @@ def check_q20() -> dict[str, Any]:
     # The named errors: the value each wrong statement takes, from the table.
     need(fs[0] != fs[3] and claims["A"][1] == 0, "A uses Rolle's Theorem with unequal end values")
     need(
-        claims["C"][1] == slopes[2] and claims["C"][0] != (xs[2], xs[3]),
-        "C uses the average rate of the last subinterval on another interval",
+        claims["C"][1] == 1 / slopes[1] != slopes[1],
+        "C uses the reciprocal of the average rate on its interval",
     )
     need(
         claims["D"][1] == fs[3] - fs[0] and ends == claims["D"][0], "D does not divide by the width"
@@ -617,7 +642,7 @@ def check_q20() -> dict[str, Any]:
         item,
         {
             "A": "rolles-theorem-without-equal-endpoint-values",
-            "C": "average-rate-of-the-wrong-subinterval",
+            "C": "reciprocal-of-the-average-rate",
             "D": "change-in-f-not-divided-by-the-width",
         },
     )
@@ -836,6 +861,13 @@ def check_q25() -> dict[str, Any]:
     )
     y_lo, y_hi = upper(x_lo), upper(x_hi)
     need(y_lo < y_hi, "the region rises from its first meeting point to its second")
+    # The marked points are the two intersections, each on both curves.
+    marked = sorted((float(written(m["x"])), float(written(m["y"]))) for m in spec["points"])
+    need(
+        marked == [(x_lo, y_lo), (x_hi, y_hi)]
+        and all(abs(y - lower(x)) < 1e-9 and abs(y - upper(x)) < 1e-9 for x, y in marked),
+        "the marks are the two intersections of the curves",
+    )
 
     # Invert each curve at a height by bisection: the x on that curve at height y.
     def across(curve: Answer, y: float) -> float:
@@ -945,37 +977,50 @@ def check_q26() -> dict[str, Any]:
     for letter, text in texts.items():
         need(" ".join(item["options"][letter].split()) == text, f"option {letter} is not {text!r}")
 
-    # The arguments as data: (test, exponent of the comparison series, inequality or limit it
-    # claims, the conclusion it draws). Its facts are tested numerically; its rule is the theorem.
+    # The arguments as data: (test, exponent of the comparison series, what the comparison series
+    # is said to do, the inequality or limit it claims, the conclusion it draws). The premises are
+    # tested numerically, each on its own; the rule that decides what they prove is the theorem.
     arguments = {
-        "A": ("direct", 1, "less", "diverges"),
-        "B": ("direct", q, "less", "converges"),
-        "C": ("limit", q, 1.0, "converges"),
-        "D": ("limit", 1, 0.0, "diverges"),
+        "A": ("direct", 1, "diverges", "less", "diverges"),
+        "B": ("direct", q, "converges", "less", "converges"),
+        "C": ("limit", q, "converges", 1.0, "converges"),
+        "D": ("limit", 1, "diverges", 0.0, "diverges"),
     }
     big = [10**k for k in range(1, 8)]
 
-    def valid(test: str, e: int, claim: Any, conclusion: str) -> bool:
-        behaves = "converges" if e > 1 else "diverges"
-        if test == "direct":
-            holds = all(term(n) < n**-e for n in [*range(s, 2000), *big])
-            # A smaller series proves convergence; only a larger one proves divergence.
-            return holds and conclusion == behaves == "converges"
-        limit = term(10**7) / (10**7) ** -e
-        if abs(limit - claim) > 1e-5:
+    def premises_hold(test: str, e: int, said: str, claim: Any, conclusion: str) -> bool:
+        """What the option states is true: the comparison series does what it says, and the
+        inequality or the limit is as written."""
+        if said != ("converges" if e > 1 else "diverges"):
             return False
-        # The Limit Comparison Test needs a finite positive limit.
-        return claim > 0 and conclusion == behaves
+        if test == "direct":
+            return all(term(n) < n**-e for n in [*range(s, 2000), *big])
+        return abs(term(10**7) / (10**7) ** -e - claim) <= 1e-5
 
-    verdict = [letter for letter, argument in arguments.items() if valid(*argument)]
-    errors_of(
-        item,
-        {
-            "A": "smaller-than-a-divergent-series",
-            "B": "inequality-in-the-wrong-direction",
-            "D": "zero-limit-with-a-divergent-series",
-        },
-    )
+    def test_reaches(test: str, e: int, said: str, claim: Any, conclusion: str) -> bool:
+        """The test can draw that conclusion from such premises."""
+        if test == "direct":  # smaller than a convergent series; larger than a divergent one
+            return conclusion == said == "converges"
+        return claim > 0 and conclusion == said  # a finite positive limit
+
+    verdict = [
+        letter
+        for letter, argument in arguments.items()
+        if premises_hold(*argument) and test_reaches(*argument)
+    ]
+    # Each distractor fails in the way its error names, and not by some other premise.
+    expected = {
+        "A": ("smaller-than-a-divergent-series", True, False),
+        "B": ("inequality-in-the-wrong-direction", False, True),
+        "D": ("zero-limit-with-a-divergent-series", True, False),
+    }
+    errors_of(item, {letter: name for letter, (name, _, _) in expected.items()})
+    for letter, (name, true_premises, reaches) in expected.items():
+        need(
+            (premises_hold(*arguments[letter]), test_reaches(*arguments[letter]))
+            == (true_premises, reaches),
+            f"option {letter} does not fail as the error {name} says",
+        )
     # The inequality of B fails at every n from the start: the terms are larger than 1/n^q.
     need(all(term(n) > n**-q for n in range(s, 2000)), "the terms are larger than 1/n^q")
     keyed(item, verdict)

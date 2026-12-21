@@ -48,7 +48,8 @@ options:
   A: There is a value \(c\) in the open interval \((0, 9)\) for which \(f'(c) = 0\).
   B: >-
     There is a value \(c\) in the open interval \((2, 6)\) for which \(f'(c) = \frac{3}{2}\).
-  C: There is a value \(c\) in the open interval \((2, 6)\) for which \(f'(c) = 5\).
+  C: >-
+    There is a value \(c\) in the open interval \((2, 6)\) for which \(f'(c) = \frac{2}{3}\).
   D: There is a value \(c\) in the open interval \((0, 9)\) for which \(f'(c) = 27\).
 key: B
 solution:
@@ -60,9 +61,14 @@ solution:
 - type: paragraph
   text: >-
     The table does not force the other statements. The values of \(f\) at 0 and 9 differ, so Rolle's Theorem
-    does not apply; the slope 5 is the average rate of change on \([6, 9]\), not on \([2, 6]\); and 27
-    is the change in \(f\) from 0 to 9, not an average rate of change. A differentiable function through
-    the four points whose derivative stays between 1 and 6 satisfies the table and makes A, C and D false.
+    does not apply; the slope \(\frac{2}{3}\) is the change in \(x\) divided by the change in \(f\) on
+    \([2, 6]\), the reciprocal of the average rate of change; and 27 is the change in \(f\) from 0 to 9,
+    not an average rate of change. To see that A, C and D need not hold, let \(f(0) = 4\) and let \(f'\)
+    be the continuous function that falls linearly from 4.5 at \(x = 0\) to 1.5 at \(x = 2\), equals
+    1.5 on \([2, 6]\), and rises linearly to 8.5 at \(x = 9\). Its integrals over \([0, 2]\), \([2, 6]\)
+    and \([6, 9]\) are 6, 6 and 15, so \(f\) takes the values in the table. This \(f'\) is positive, never
+    exceeds 8.5, and equals 1.5 at every point of \((2, 6)\), so no \(c\) in \((0, 9)\) has \(f'(c) = 0\) or
+    \(f'(c) = 27\), and no \(c\) in \((2, 6)\) has \(f'(c) = \frac{2}{3}\).
 methods:
 - name: mean-value-theorem-on-a-subinterval
   summary: >-
@@ -76,16 +82,18 @@ distractors:
     Used a value of 0 for the derivative as if f(0) = f(9), but the table gives different values at the
     ends.
 - option: C
-  error: average-rate-of-the-wrong-subinterval
+  error: reciprocal-of-the-average-rate
   note: >-
-    Took the average rate of change on [6, 9], which is 5, and claimed it for the open interval (2, 6).
+    Divided the change in x by the change in f on [2, 6], which gives 4/6 = 2/3, instead of the change in
+    f by the change in x.
 - option: D
   error: change-in-f-not-divided-by-the-width
   note: >-
     Used f(9) - f(0) = 27 as the slope, without dividing by the width of the interval.
 skeleton: >-
   Find the average rate of change of a differentiable function on one subinterval of a table, apply the
-  Mean Value Theorem there, and reject claims that use the wrong interval or a different theorem.
+  Mean Value Theorem there, and reject claims that invert the rate, use the wrong interval, or borrow a
+  different theorem.
 params:
   x_0: 0
   x_1: 2

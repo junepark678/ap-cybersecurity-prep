@@ -280,6 +280,8 @@ def series_sum(
 # numbers, names, `+ - * /`, implicit products (`3x`, `2n+1`), `^`, `\frac`, `\sqrt`, `|...|`,
 # parentheses and `\left \right`, `!`, `\sin \cos \tan \ln \exp`, `e` and `\pi`, vectors
 # `\langle a, b \rangle`, and, around a formula, `\sum_{n=0}^{\infty}` and `\int_a^b ... \,dx`.
+# Braces group only where TeX shows the grouping (`\frac`, `\sqrt`, an exponent); a bare `{...}`
+# prints no parentheses, so it is no stand-in for them and raises `TexError`.
 # It only evaluates: nothing is expanded, simplified or solved. Text outside the subset raises
 # `TexError`, so a mutated option cannot be silently read as something else.
 
@@ -370,7 +372,7 @@ class _TexParser:
         if kind in ("num", "name"):
             return True
         if kind == "sym":
-            return value in "({" or (value == "|" and self.bars == 0)
+            return value == "(" or (value == "|" and self.bars == 0)
         return value in {"frac", "sqrt", "pi", "langle", *_FUNCTIONS}
 
     def term(self) -> Node:
@@ -460,9 +462,9 @@ class _TexParser:
             return lambda env: float(value)
         if kind == "name":
             return self.name(value)
-        if kind == "sym" and value in "({":
+        if kind == "sym" and value == "(":
             node = self.expression()
-            self.expect(")" if value == "(" else "}")
+            self.expect(")")
             return node
         if kind == "sym" and value == "|":
             self.bars += 1

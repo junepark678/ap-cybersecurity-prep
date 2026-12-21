@@ -199,6 +199,27 @@ def test_the_loader_reads_every_bc_field_of_the_drafted_records() -> None:
     assert " rising to the right " in q07.fields["stimulus"]  # the long description
 
 
+# The leak candidates of the committed bc-1 items that were read and found harmless: the key text of
+# a pilot item is a short run of numbers ("2 1" from [-2, 1), "2 2" from 2.2), and the same digits
+# follow each other by chance in a stem, an option or a figure of another item. A candidate that is
+# not listed here is new and must be read: it is either a leak to fix or one more entry here.
+ADJUDICATED_LEAK_CANDIDATES = {
+    ("bc-1-mcq-a-q18", "bc-1-mcq-a-q12", "stimulus", "2 1"),
+    ("bc-1-mcq-a-q18", "bc-1-mcq-a-q26", "option A", "2 1"),
+    ("bc-1-mcq-a-q18", "bc-1-mcq-a-q26", "option B", "2 1"),
+    ("bc-1-mcq-a-q18", "bc-1-mcq-a-q26", "option C", "2 1"),
+    ("bc-1-mcq-a-q18", "bc-1-mcq-a-q28", "stem", "2 1"),
+    ("bc-1-mcq-a-q23", "bc-1-mcq-a-q01", "option A", "2 2"),
+    ("bc-1-mcq-a-q23", "bc-1-mcq-a-q01", "option B", "2 2"),
+    ("bc-1-mcq-a-q23", "bc-1-mcq-a-q01", "option D", "2 2"),
+}
+
+
+def test_the_leak_candidates_of_the_committed_items_are_exactly_the_adjudicated_ones() -> None:
+    found = {(x.source, x.target, x.where, x.phrase) for x in find_leaks(bc_bank())}
+    assert found == ADJUDICATED_LEAK_CANDIDATES
+
+
 def test_an_explanation_that_reaches_another_bc_stem_is_reported(tmp_path: Path) -> None:
     root = tmp_path / "bc-1"
     shutil.copytree(BC_ITEMS, root)

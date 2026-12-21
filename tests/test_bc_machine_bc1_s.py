@@ -165,6 +165,112 @@ def test_every_mutation_of_a_number_or_a_role_fails_the_machine_check(
     assert crashed == [] and escaped == [], (escaped[:12], crashed[:5])
 
 
+# -- the findings of the independent review of #466 (each was a mutant that passed) ---------------
+
+
+def reword(text_from: str, text_to: str) -> Callable[[dict], None]:
+    """Replace a text in the stem, the options and the solution of the record."""
+
+    def walk(value: Any) -> Any:
+        if isinstance(value, str):
+            return value.replace(text_from, text_to)
+        if isinstance(value, list):
+            return [walk(v) for v in value]
+        if isinstance(value, dict):
+            return {k: walk(v) for k, v in value.items()}
+        return value
+
+    def change(data: dict) -> None:
+        for field in ("stem", "options", "solution"):
+            data[field] = walk(data[field])
+
+    return change
+
+
+def option_text(letter: str, text_from: str, text_to: str) -> Callable[[dict], None]:
+    def change(data: dict) -> None:
+        assert text_from in data["options"][letter], (letter, text_from)
+        data["options"][letter] = data["options"][letter].replace(text_from, text_to)
+
+    return change
+
+
+@pytest.mark.parametrize(
+    ("item_id", "change"),
+    [
+        # braces print no parentheses, so they are no grouping
+        ("bc-1-mcq-a-q01", option_text("D", "(3x^2 - 2)", "{3x^2 - 2}")),
+        ("bc-1-mcq-a-q01", option_text("B", "(x^3 - 2x)", "{x^3 - 2x}")),
+        # an exact form is written exactly
+        ("bc-1-mcq-a-q17", option_text("A", r"\frac{1}{9}", "0.1111111")),
+        # the constant of integration is present and added at the end
+        ("bc-1-mcq-a-q17", option_text("A", " + C", "")),
+        ("bc-1-mcq-a-q17", option_text("A", " + C", " + Cx")),
+        ("bc-1-mcq-a-q17", option_text("A", " + C", " + C\\sin 3x")),
+        # q26: a consistent change of the shift makes A's premise false
+        ("bc-1-mcq-a-q26", reword("n^3 - 2", "n^3 - 5")),
+    ],
+)
+def test_a_change_the_review_found_unnoticed_now_fails(
+    item_id: str, change: Callable[[dict], None], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def consistent(data: dict) -> None:
+        change(data)
+        if item_id.endswith("q26") and "n^3 - 5" in str(data["stem"]):
+            data["params"]["shift"] = 5
+
+    mutate(monkeypatch, item_id, consistent)
+    with pytest.raises(base.CheckFailure):
+        batch.CHECKS[item_id]()
+
+
+@pytest.mark.parametrize(
+    ("item_id", "mark", "x", "y"),
+    [
+        ("bc-1-mcq-a-q12", 0, "-2", "3.4"),  # the outer mark of the left piece, off its curve
+        ("bc-1-mcq-a-q12", 3, "4", "4.5"),  # the outer mark of the right piece, off its curve
+        ("bc-1-mcq-a-q25", 1, "9", "2.6"),  # the intersection mark, off both curves
+        ("bc-1-mcq-a-q25", 0, "0", "0.4"),
+    ],
+)
+def test_a_marked_point_off_its_curve_fails_the_check(
+    item_id: str, mark: int, x: str, y: str, workdir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    item = base.load(item_id)
+    path = workdir / item["figure"]["spec"]
+    spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+    spec["points"][mark]["x"], spec["points"][mark]["y"] = x, y
+    path.write_text(yaml.safe_dump(spec, sort_keys=False), encoding="utf-8")
+    with pytest.raises(base.CheckFailure):
+        batch.CHECKS[item_id]()
+
+
+def test_a_constant_of_integration_is_told_from_a_term_in_x() -> None:
+    """With C a variable, `+ C` adds the constant and `+ Cx` or a missing `+ C` do not."""
+    for text, steps in ((r"\sin 3x + C", 1.0), (r"\sin 3x + Cx", 0.7), (r"\sin 3x", 0.0)):
+        g = lib.tex_function(text, ("x", "C"), {})
+        assert g(0.7, 1.0) - g(0.7, 0.0) == pytest.approx(steps)
+    item = {"options": {"A": r"\(x + 0.5\)"}}
+    with pytest.raises(base.CheckFailure):
+        batch.option_function(item, "A")
+
+
+def test_the_figure_checks_pass_on_the_committed_specs() -> None:
+    for item_id in ("bc-1-mcq-a-q12", "bc-1-mcq-a-q25"):
+        batch.CHECKS[item_id]()
+
+
+def test_the_witness_of_q20_is_continuous_positive_and_through_the_table() -> None:
+    derivative, corners = batch.witness_derivative([0.0, 2.0, 6.0, 9.0], [3.0, 1.5, 5.0])
+    assert corners == [4.5, 1.5, 1.5, 8.5]
+    assert derivative(0.0) == 4.5 and derivative(1.0) == 3.0 and derivative(4.0) == 1.5
+    assert derivative(9.0) == 8.5 and derivative(7.5) == 5.0
+    for i, (lo, hi) in enumerate([(0.0, 2.0), (2.0, 6.0), (6.0, 9.0)]):
+        assert lib.gauss_kronrod(derivative, lo, hi) == pytest.approx([6.0, 6.0, 15.0][i])
+    with pytest.raises(base.CheckFailure):
+        derivative(10.0)
+
+
 # -- the substitution helpers ----------------------------------------------------------------------
 
 
@@ -256,6 +362,8 @@ def test_tex_function_reads_vectors_series_integrals_and_equations() -> None:
         r"\int x\,dx",  # a command outside the subset
         r"y + 1",  # a name that is no variable
         "3 # 4",  # a symbol outside the subset
+        r"{3x^2 - 2}\cos x",  # a brace that prints nothing is no parenthesis
+        r"2{x + 1}",
     ],
 )
 def test_tex_function_refuses_text_outside_the_subset(text: str) -> None:

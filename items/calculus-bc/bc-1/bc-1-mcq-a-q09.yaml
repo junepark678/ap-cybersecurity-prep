@@ -32,7 +32,7 @@ stem:
 options:
   A: \(\frac{1}{6}\ln|1 - 3x^2|\)
   B: \(-\frac{1}{6}\ln|1 - 3x^2|\)
-  C: \(-\frac{1}{3}\ln|1 - 3x^2|\)
+  C: \(-\frac{1}{6}\ln|1 - 3x|\)
   D: \(-6\ln|1 - 3x^2|\)
 key: B
 solution:
@@ -56,13 +56,13 @@ methods:
     Guess a constant multiple of ln|1 - 3x^2| and fix the constant by differentiating with the chain rule.
 distractors:
 - option: A
-  error: lost-the-sign-of-the-inner-derivative
+  error: lost-the-minus-sign-of-the-coefficient
   note: >-
-    Divided by 6 instead of -6, forgetting that the derivative of 1 - 3x^2 is negative.
+    Divided by 6 instead of -6, losing the minus sign of the coefficient of x in du = -6x dx.
 - option: C
-  error: inner-derivative-without-the-exponent-factor
+  error: dropped-the-square-inside-the-logarithm
   note: >-
-    Took the derivative of 1 - 3x^2 to be -3x, forgetting the factor 2 from the power rule.
+    Kept the factor -1/6 but wrote the logarithm of 1 - 3x, dropping the square from the denominator.
 - option: D
   error: multiplied-by-the-inner-derivative
   note: Multiplied by the constant -6 from du = -6x dx instead of dividing by it.
