@@ -52,7 +52,7 @@ calculator_path:
     reads: the curve is a parabola that opens upward, with its lowest point at (0, -5)
   - op: plot
     expr: 4*x
-    reads: the line meets the parabola at two points, and the one with x greater than 0 is (5, 20)
+    reads: with the window extended so y reaches 20, the line meets the parabola at two points, and the one with x greater than 0 is (5, 20)
 skeleton: Equate the two expressions for the dependent variable, solve the resulting quadratic, choose the solution that meets the stated condition and evaluate the other coordinate.
 params:
   const: 5

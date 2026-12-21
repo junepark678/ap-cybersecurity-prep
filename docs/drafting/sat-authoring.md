@@ -205,7 +205,8 @@ labelled). It has no axes: the frame is the bounding box of the points and circl
 is to scale unless the spec says `to_scale: false`, when the figure prints "Not drawn to scale." A
 to-scale spec is refused if a numeric segment, angle (with or without the degree sign) or radius
 label is not the drawn measure, a right angle is not perpendicular or carries a label, an angle
-has an arm no segment draws, two labels share a binding address or two labels overprint, so the
+has an arm no segment draws, two labels share a binding address, two labels overprint or a point or radius label stands on a
+line or a vertex dot (a point name moves to the nearest clear direction first), so the
 labels and the coordinates cannot disagree. A labelled circle draws its radius (at `radius_angle`,
 default 0 degrees) and the label stands beside it; `check_svg` reads the drawing back (vertices,
 segment ends, circles, radii, arcs with their radius and sweep, right-angle squares, every label's
@@ -335,7 +336,11 @@ item, not of a module); drafting by skill across modules (the module mix is what
 
 This guide is read first by every drafter and reviewer, and a reviewer's blind solve must stay
 blind (#370). It therefore holds **no item key, no answer value and no worked solution** of a
-`sat-1` item, and `tests/test_sat_authoring_guide.py` fails if it grows one. Keys live only in the
+`sat-1` item, and `tests/test_sat_authoring_guide.py` fails if it grows one. (The guard catches a
+key column, an item named with its key as a table cell or beside a key word, an explicit sentence
+that gives an item's answer, a `key` followed by a colon and a value, and six or more answer
+letters in a row; it cannot read a disclosure phrased some other way, so whoever edits this guide
+still reads it.) Keys live only in the
 item records and the ledger (`reviews/sat/<form>/drafts.yaml`); a method summary that names a value
 belongs in a rationale, not here.
 

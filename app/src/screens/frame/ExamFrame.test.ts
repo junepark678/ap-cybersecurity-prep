@@ -137,45 +137,52 @@ describe('the exam frame (#76)', () => {
     expect(nodes(overlay.props.children).map(node => node.props?.id)).toEqual(['mask']);
   });
 
-  it('draws the Calculator tool left of Annotate, and its docked panel as a focus region, only when given (#347)', () => {
+  it('draws the Calculator from the part\'s tools, left of Annotate, and its panel as a focus region, only when given (#347, #350)', () => {
     expect(buttons(draw(at(0))).map(label)).not.toContain(calculatorText.calculator);
-    expect(byClass(draw(at(0)), 'ExamFrame__toolPanel')).toEqual([]);
-    let toggled = 0;
-    const tree = draw(at(1), { calculator: { open: true, onToggle: () => { toggled += 1; } }, dockPanel: h('div', { id: 'calc' }) });
+    expect(byClass(draw(at(0)), 'ExamFrame__toolLayer')).toEqual([]);
+    const part: FrameModel = { ...at(1), tools: [{ id: 'calculator', mode: 'graphing' }] };
+    const asked: string[] = [];
+    const controls = { onTool: (id: string) => { asked.push(id); }, calculatorOpen: true, calculatorRef: () => {} };
+    const tree = draw(part, { controls, calculatorPanel: h('div', { id: 'calc' }), calculatorDocked: true });
     expect(buttons(tree).map(label).slice(0, 5)).toEqual([text.directions, text.hideTimer, calculatorText.calculator, text.annotate, text.more]);
     const button = buttons(tree).find(node => label(node) === calculatorText.calculator)!;
     expect(button.props['aria-haspopup']).toBe('dialog');
+    expect(byClass(tree, 'ExamFrame__tool--calculator')).toHaveLength(1);
     button.props.onClick(new Event('click'));
-    expect(toggled).toBe(1);
+    expect(asked).toEqual(['calculator']);
     const body = byClass(tree, 'ExamFrame__body')[0];
     expect(String(body.props.class).split(' ')).toContain('ExamFrame__body--tool');
     const bands = (body.props.children as VNode<Json>[]).filter(Boolean).map(child => child.props.class);
-    expect(bands).toEqual(['ExamFrame__header', 'ExamFrame__content', 'ExamFrame__toolPanel', 'ExamFrame__footer']);
-    const panel = byClass(tree, 'ExamFrame__toolPanel')[0];
-    expect(panel.props['data-region']).toBe('calculator');
-    expect(nodes(panel.props.children).map(node => node.props?.id)).toEqual(['calc']);
+    expect(bands).toEqual(['ExamFrame__header', 'ExamFrame__content', 'ExamFrame__toolLayer', 'ExamFrame__footer']);
+    const layer = byClass(tree, 'ExamFrame__toolLayer')[0];
+    expect(layer.props['data-region']).toBe('calculator');
+    expect(nodes(layer.props.children).map(node => node.props?.id)).toEqual(['calc']);
+    // A floating panel lies over the band, which keeps its full width.
+    const floating = byClass(draw(part, { controls, calculatorPanel: h('div', { id: 'calc' }) }), 'ExamFrame__body')[0];
+    expect(String(floating.props.class).split(' ')).not.toContain('ExamFrame__body--tool');
   });
 
-  it('draws one Calculator where a plan part allows a calculator and the docked calculator is given: the docked one (#347, #341)', () => {
-    const part: FrameModel = { ...at(1), tools: [{ id: 'calculator', mode: 'graphing' }] };
+  it('draws one Calculator, by one rule, whatever panel a host passes (#350, R16)', () => {
     const calculators = (tree: unknown) => buttons(tree).filter(node => label(node) === text.toolCalculator);
-    let [policy, docked] = [0, 0];
-    const controls = { onTool: () => { policy += 1; } };
-    // The policy tool alone, as the plan lab draws it.
-    const alone = draw(part, { controls });
-    expect(calculators(alone)).toHaveLength(1);
-    expect(byClass(alone, 'ExamFrame__tool--calculator')).toHaveLength(1);
-    calculators(alone)[0]!.props.onClick(new Event('click'));
-    // With the docked calculator, closed or open, the policy one is skipped.
-    const calculator = { open: false, onToggle: () => { docked += 1; } };
-    for (const props of [{ calculator }, { calculator: { ...calculator, open: true }, dockPanel: h('div', { id: 'calc' }) }]) {
-      const tree = draw(part, { ...props, controls });
+    const part: FrameModel = { ...at(1), tools: [{ id: 'calculator', mode: 'graphing' }, { id: 'reference' }] };
+    const panel = { calculatorPanel: h('div', { id: 'calc' }), calculatorDocked: true };
+    // The policy allows one: one button, closed or open, and the panel only while one is given.
+    for (const props of [{}, panel]) {
+      const tree = draw(part, props);
       expect(calculators(tree)).toHaveLength(1);
-      expect(byClass(tree, 'ExamFrame__tool--calculator')).toEqual([]);
-      expect(byClass(tree, 'ExamFrame__tool--docked')).toHaveLength(1);
-      calculators(tree)[0]!.props.onClick(new Event('click'));
+      expect(byClass(tree, 'ExamFrame__tool--calculator')).toHaveLength(1);
+      expect(byClass(tree, 'ExamFrame__tool--reference')).toHaveLength(1);
     }
-    expect([policy, docked]).toEqual([1, 2]);
+    // R16: a panel given where the policy allows none draws neither a button nor the panel, nor narrows the band.
+    const off: FrameModel = { ...at(1), tools: [] };
+    const tree = draw(off, panel);
+    expect(calculators(tree)).toEqual([]);
+    expect(byClass(tree, 'ExamFrame__toolLayer')).toEqual([]);
+    expect(String(byClass(tree, 'ExamFrame__body')[0].props.class).split(' ')).not.toContain('ExamFrame__body--tool');
+    // A panel given with only a reference sheet allowed leaves the reference alone.
+    const reference = draw({ ...at(1), tools: [{ id: 'reference' }] }, panel);
+    expect(calculators(reference)).toEqual([]);
+    expect(buttons(reference).map(label)).toContain(text.toolReference);
   });
 
   it('draws a hostile name as text, never as markup', () => {

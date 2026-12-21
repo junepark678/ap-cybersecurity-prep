@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q09
+slot:
+  number: 9
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Lucia
+fingerprint:
+  task_shape: identify-main-idea
+  concept: sweeping-as-hope
+  evidence_kind: narrative-detail
+  direction: implied-feeling
+passage:
+  kind: text
+  paragraphs:
+  - Every morning before the shop opened, Lucia swept the same patch of pavement outside her grandfather's bakery, though the wind scattered the leaves again within minutes. Her grandfather never asked her to do it. She had started the habit the winter he fell ill, and she kept it up because the clean doorstep made her feel that the bakery was still waiting for him to return.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: Lucia resents having to keep her grandfather's bakery tidy while he is ill.
+  B: Lucia's grandfather insists that the pavement outside the bakery be swept daily.
+  C: Lucia hopes to learn the baker's trade by working before the shop opens.
+  D: Lucia's daily sweeping is a quiet way of keeping hope alive for her grandfather's return.
+key: D
+support:
+  quotes:
+  - the clean doorstep made her feel that the bakery was still waiting for him to return
+rationale:
+- type: paragraph
+  text: Choice D is correct. Lucia sweeps although the leaves blow back and no one has asked her to, and the text says the clean doorstep makes her feel the bakery is still waiting for her grandfather to return. Her sweeping is a quiet way of keeping hope alive.
+- type: paragraph
+  text: Choice A gives Lucia a feeling of resentment that the text never mentions, and nothing suggests she dislikes the task. Choice B contradicts the text, which says her grandfather never asked her to sweep. Choice C gives her a goal, learning the trade, that the text does not suggest.
+distractors:
+- option: A
+  error: unsupported-feeling
+  note: Assigns Lucia resentment, an emotion the text never mentions; her reason for sweeping is the feeling that the bakery is waiting.
+- option: B
+  error: contradicts-text
+  note: Says her grandfather insists on the sweeping, but the text states that he never asked her to do it.
+- option: C
+  error: unsupported-motive
+  note: Gives Lucia the aim of learning the trade, which nothing in the text suggests as her reason for sweeping.

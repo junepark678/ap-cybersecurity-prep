@@ -1395,6 +1395,14 @@ def _options_equal(tmp_path: Path, name: str, one: list[str], two: list[str]) ->
             ["\\(-25\\)", "\\(-11\\)", "\\(3\\)", "\\(7\\)"],
             ["\\(25\\)", "\\(11\\)", "\\(3\\)", "\\(7\\)"],
         ),
+        (  # a space after a unary minus in math does not detach the sign
+            ["\\(- 25\\)", "\\(31\\)", "\\(43\\)", "\\(71\\)"],
+            ["\\(25\\)", "\\(31\\)", "\\(43\\)", "\\(71\\)"],
+        ),
+        (  # a decimal with no leading zero keeps its sign
+            ["-.5", "1.7", "3.1", "4.3"],
+            [".5", "1.7", "3.1", "4.3"],
+        ),
     ],
 )
 def test_numeric_options_with_other_signs_are_not_the_same_set(
@@ -1411,7 +1419,24 @@ def test_numeric_options_with_other_signs_are_not_the_same_set(
         ["7", "3", "-11", "-25"],  # reordered
         ["\u221225", "\u221211", "3", "7"],  # the minus glyph
         ["-25", "-11", "3", "7"],  # as written
+        ["\\(-25\\)", "\\(- 11\\)", "\\(3\\)", "\\(7\\)"],  # spaced unary minus
     ],
 )
 def test_a_true_copy_of_a_signed_option_set_is_still_found(tmp_path: Path, copy: list[str]) -> None:
     assert _options_equal(tmp_path, "copy", ["-25", "-11", "3", "7"], copy)
+
+
+@pytest.mark.parametrize(
+    ("one", "two"),
+    [
+        (
+            ["\\(- 25\\)", "\\(31\\)", "\\(43\\)", "\\(71\\)"],
+            ["\\(-25\\)", "\\(31\\)", "\\(43\\)", "\\(71\\)"],
+        ),
+        (["- 25", "31", "43", "71"], ["\u221225", "31", "43", "71"]),
+    ],
+)
+def test_the_same_signed_numbers_written_differently_are_one_set(
+    tmp_path: Path, one: list[str], two: list[str]
+) -> None:
+    assert _options_equal(tmp_path, "same", one, two)

@@ -189,6 +189,10 @@ def test_a_changed_input_or_key_fails_its_check(
         ("sat-1-m1-q08", "op: plot\n    expr: 4*x", "op: evaluate\n    expr: 4*x"),
         ("sat-1-m1-q08", "op: plot\n    expr: x^2-5", "op: evaluate\n    expr: x^2-5"),
         ("sat-1-m1-q08", "is (5, 20)", "is (5, 21)"),
+        ("sat-1-m1-q08", "with the window extended so y reaches 20, ", ""),
+        ("sat-1-m1-q08", "y reaches 20", "y reaches 10"),
+        ("sat-1-m1-q17", "once, at x = 9", "once, at x = 99"),
+        ("sat-1-m1-q17", "starts at (5, 0)", "starts at (5, 0.5)"),
         ("sat-1-m1-q08", "opens upward", "meets the line"),
         ("sat-1-m1-q08", "at (0, -5)", "at (0, -4)"),
         ("sat-1-m1-q17", "op: plot\n    expr: x-7", "op: evaluate\n    expr: x-7"),
@@ -207,6 +211,24 @@ def test_the_calculator_path_is_checked_for_its_operations_and_what_it_reads(
     yet plotted, and a recorded readout that is false fails the check, schema and item rules
     notwithstanding."""
     edit(copy_of_items / f"{item}.yaml", old, new)
+    with pytest.raises(machine.CheckFailure):
+        machine.CHECKS[item]()
+
+
+@pytest.mark.parametrize(
+    ("item", "first", "second"),
+    [("sat-1-m1-q08", "x^2-5", "4*x"), ("sat-1-m1-q17", "sqrt(x-5)", "x-7")],
+)
+def test_two_plots_swapped_describe_the_wrong_curves_and_fail(
+    copy_of_items: Path, item: str, first: str, second: str
+) -> None:
+    path = copy_of_items / f"{item}.yaml"
+    text = path.read_text(encoding="utf-8")
+    assert f"expr: {first}\n" in text and f"expr: {second}\n" in text
+    swapped = text.replace(f"expr: {first}\n", "expr: @@\n").replace(
+        f"expr: {second}\n", f"expr: {first}\n"
+    )
+    path.write_text(swapped.replace("expr: @@\n", f"expr: {second}\n"), encoding="utf-8")
     with pytest.raises(machine.CheckFailure):
         machine.CHECKS[item]()
 

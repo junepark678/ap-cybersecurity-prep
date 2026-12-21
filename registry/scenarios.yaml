@@ -92,9 +92,9 @@ namespaces:
     objects: []
     people: []
   sat-1:
-    settings: [Harlow Valley, Larkspur Museum of Textiles, Marlowe Street Reading Room, tile mosaic workshop, camera shop, school reading challenge, vineyard watering project, neighborhood playhouse, greenhouse sunflower trial, Cedar Fork community garden, Orchard Lane Community Orchestra, Brightwater footbridge, Tamarack Hollow trail, Pell Street bakery stall, Eastgate Transit Agency, Ridgeway Running Club]
-    objects: [Harlow Valley songbook, mosaic panel, mirrorless camera, transfer pump, rain barrel, sunflower seedling]
-    people: [Ines Calloway, Marit Voss, Dev Aldous, Ada Pruitt]
+    settings: [Harlow Valley, Larkspur Museum of Textiles, Marlowe Street Reading Room, tile mosaic workshop, camera shop, school reading challenge, vineyard watering project, neighborhood playhouse, greenhouse sunflower trial, Brannock Ford, Lessing Quay, Calder Landing, Orlen, Dunmere, Orsa Basin, Wexcombe, Daybrook Library, Pelham Creek, Hesketh, Dunlow, Marrow River, Veskan Confederation, Cedar Fork community garden, Orchard Lane Community Orchestra, Brightwater footbridge, Tamarack Hollow trail, Pell Street bakery stall, Eastgate Transit Agency, Ridgeway Running Club]
+    objects: [Harlow Valley songbook, mosaic panel, mirrorless camera, transfer pump, rain barrel, sunflower seedling, Merrow, Salt Harbor, Karsley Accord]
+    people: [Ines Calloway, Marit Voss, Dev Aldous, Ada Pruitt, Tomas, Lucia, Maren]
   sat-2:
     settings: []
     objects: []

@@ -2,6 +2,7 @@ import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import '../styles/index.css';
 import './plan-lab.css';
+import { CalculatorStores, useCalculatorTool } from '../calculator/ui';
 import { Separator, TextButton } from '../components';
 import type { OptionId } from '../engine';
 import { PlanBlocks } from '../render';
@@ -21,7 +22,7 @@ import {
 
 /**
  * The plan lab (development builds only, dist/gallery-plan.html): a v2 fixture form drawn by the shipped exam frame, the
- * part's policy tools, its directions, the review grid and the response placeholders, then its score breakdown under
+ * part's policy tools (the shipped calculator panel among them, #350), its directions, the review grid and the response placeholders, then its score breakdown under
  * the profile's provider (#341). It stands in for a framed plan sitting: the plan session's own screen
  * (src/screens/plan, #339) does not draw through these components yet.
  *
@@ -134,10 +135,13 @@ function ItemPane({ form, part, entry, work, read, update }: {
   </div>;
 }
 
+/** The lab's calculators, one per form and part, for as long as the page is open: the lab keeps no attempt (#350). */
+const calculatorStores = new CalculatorStores();
+
 function Sitting({ form }: { form: LabForm }) {
   const [work, setWork] = useState(() => readWork(form));
   const [directions, setDirections] = useState(false);
-  const [tool, setTool] = useState<FrameTool['id'] | null>(null);
+  const [tool, setTool] = useState<Exclude<FrameTool['id'], 'calculator'> | null>(null);
   const [navigator, setNavigator] = useState(false);
   const pill = useRef<HTMLButtonElement | null>(null);
   useEffect(() => { localStorage.setItem(storageKey(form.id), JSON.stringify(work)); }, [form.id, work]);
@@ -157,6 +161,8 @@ function Sitting({ form }: { form: LabForm }) {
   const { index, onReview } = access;
   const current = access.items[index];
   const tools = partTools(part);
+  // The shipped calculator panel (#350) under the part's policy, as a sitting mounts it.
+  const calculator = useCalculatorTool({ policy: part.calculator, attempt: `${form.id}/${part.id}`, stores: calculatorStores });
   const itemWork = {
     answered: (item: { id: string; kind: LabItem['kind'] }) => answered(work, item.id, item.kind),
     marked: (item: { id: string }) => work.marks[item.id] === true,
@@ -194,18 +200,23 @@ function Sitting({ form }: { form: LabForm }) {
       else if (nextPart !== null) go({ part: nextPart, index: 0, review: false });
     }
   };
-  const open = tools.find(entry => entry.id === tool) ?? null;
+  const open = tools.find(entry => entry.id === 'reference' && entry.id === tool) ?? null;
   return <ExamFrame model={model} onCommand={onCommand}
     controls={{
       directionsOpen: directions, onDirections: () => setDirections(value => !value),
-      toolOpen: open ? open.id : null, onTool: id => setTool(value => value === id ? null : id),
+      toolOpen: open ? open.id : null,
+      onTool: id => {
+        if (id === 'calculator') { setTool(null); calculator.toggle(); } else setTool(value => value === id ? null : id);
+      },
+      calculatorOpen: calculator.open, calculatorRef: calculator.buttonRef,
       navigatorOpen: navigator, onNavigator: () => setNavigator(value => !value),
       questionButton: button => { pill.current = button; },
       onEndSection: () => onCommand({ type: 'next' }),
     }}
     directionsPanel={directions ? <DirectionsPanel section={part.id} title={model.title} exam={form.id}
       blocks={planDirections(part, form.subject, { timed: model.timer !== null })} onClose={() => setDirections(false)} /> : null}
-    toolPanel={open ? <ToolPanel tool={open} section={model.title} onClose={() => setTool(null)} /> : null}
+    toolPanel={open ? <ToolPanel section={model.title} onClose={() => setTool(null)} /> : null}
+    calculatorPanel={calculator.panel} calculatorDocked={calculator.docked}
     navigatorPopover={navigator ? <NavigatorPopover model={jumpGrid} onClose={() => setNavigator(false)}
       onChoose={(cell: GridCell) => goTo(cell.id!)} onReview={reviewGrid ? () => go({ review: true }) : undefined} /> : null}
     overlay={directions ? <DirectionsScrim onPress={() => setDirections(false)} /> : null}>

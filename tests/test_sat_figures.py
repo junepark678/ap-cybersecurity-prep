@@ -4,6 +4,9 @@ and the accessible text."""
 from __future__ import annotations
 
 import copy
+import math
+import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
@@ -50,6 +53,69 @@ def line() -> dict[str, Any]:
         "y": {"min": 0, "max": 40, "step": 10},
         "scale": 24,
     }
+
+
+def two_series(kind: str, narrow: bool = False) -> dict[str, Any]:
+    """Two series. The wide fixture has six categories and a long title, each wide enough for the
+    legend; the narrow one has three categories and a short title, so only the legend can widen
+    the frame."""
+    spec = bar()
+    spec.update(
+        kind=kind,
+        title="Fish counts" if narrow else "Average fish species counted per reef in a long survey",
+        categories=["Small", "Medium", "Large"] if narrow else [1, 2, 3, 4, 5, 6],
+        series=[
+            {"id": "first", "label": "Protected area", "values": [8, 14, 22, 20, 18, 16]},
+            {"id": "second", "label": "Open waters", "values": [6, 8, 10, 12, 12, 8]},
+        ],
+        y={"min": 0, "max": 24, "step": 2},
+    )
+    if narrow:
+        for series in spec["series"]:
+            series["values"] = series["values"][:3]
+    return spec
+
+
+def boxes(svg: str) -> dict[str, list[tuple[float, float, float, float]]]:
+    """The (left, top, right, bottom) of the title, legend texts, swatches and vertical axis title,
+    with text widths taken at 7.4 pixels a character (the bold title) or 7 (the rest)."""
+    root = ET.fromstring(svg)
+    ns = "{http://www.w3.org/2000/svg}"
+    out: dict[str, list[tuple[float, float, float, float]]] = {}
+    for node in root.iter():
+        name = node.tag.removeprefix(ns)
+        kind = node.get("class")
+        if name == "text" and kind in ("title", "legend", "y-title"):
+            x, y = float(node.get("x", 0)), float(node.get("y", 0))
+            width = (7.4 if kind == "title" else 7) * len(node.text or "")
+            out.setdefault(kind, []).append((x, y - 12, x + width, y + 3))
+        if name == "rect" and kind == "swatch":
+            x, y = float(node.get("x", 0)), float(node.get("y", 0))
+            out.setdefault("swatch", []).append((x, y, x + 12, y + 12))
+    return out
+
+
+@pytest.mark.parametrize("narrow", [False, True])
+@pytest.mark.parametrize("kind", ["bar-graph", "line-graph"])
+def test_a_two_series_graph_keeps_its_title_legend_and_axis_title_apart(
+    kind: str, narrow: bool
+) -> None:
+    spec = two_series(kind, narrow)
+    svg = sat_figures.render(spec)
+    assert sat_figures.check_svg(spec, svg) == []
+    width = float(re.search(r'viewBox="0 0 ([\d.]+) ', svg).group(1))  # type: ignore[union-attr]
+    found = boxes(svg)
+    assert len(found["swatch"]) == 2 and len(found["legend"]) == 2
+    every = [b for group in found.values() for b in group]
+    assert all(0 <= left and right <= width for left, _, right, _ in every)
+    ordered = sorted(found["swatch"] + found["legend"] + found["title"] + found["y-title"])
+    for first in ordered:
+        for second in ordered:
+            if first is second:
+                continue
+            apart = first[2] <= second[0] or second[2] <= first[0]
+            apart = apart or first[3] <= second[1] or second[3] <= first[1]
+            assert apart, (first, second)
 
 
 @pytest.mark.parametrize("path", [BAR, FUNCTION, POLYGON, TRIANGLE])
@@ -361,7 +427,7 @@ def moved(svg: str, marker: str, by: float) -> str:
 
 
 def test_a_numeric_angle_label_must_match_the_drawing_with_or_without_the_degree_sign() -> None:
-    for label in ("90", "90°"):
+    for label in ("90", "90°", "90 °", "90° ", " 90 ° "):
         spec = disc()
         spec["angles"][0]["label"] = label
         assert any("another measure" in p for p in sat_figures.spec_problems(spec)), label
@@ -454,7 +520,7 @@ def test_the_radius_label_is_identified_in_the_description_and_the_radius_is_dra
 
 def test_the_radius_the_label_belongs_to_is_where_the_spec_puts_it() -> None:
     spec = disc()
-    spec["circles"][0]["radius_angle"] = 90
+    spec["circles"][0]["radius_angle"] = 300
     svg = sat_figures.render(spec)
     assert sat_figures.check_svg(spec, svg) == []
     other = disc()
@@ -575,3 +641,86 @@ def test_a_hand_edited_frame_is_reported_not_raised(bad: str) -> None:
     edited = svg.replace('data-scale="16"', f'data-scale="{bad}"', 1)
     problems = sat_figures.check_svg(spec, edited)
     assert any("frame" in p for p in problems), problems
+
+
+def clear_of_drawing(spec: dict[str, Any]) -> bool:
+    """Every point and radius label stands clear of every line and vertex dot, by its box."""
+    plane = sat_figures._Plane(spec)
+    lines, dots = sat_figures._obstacles(plane, spec)
+    return all(
+        sat_figures._clear(
+            sat_figures._box(lab["x"], lab["y"], lab["text"]),
+            lines,
+            dots,
+            lab["data"].get("data-center"),
+        )
+        for lab in sat_figures._labels(plane, spec)
+        if lab["class"] in ("point-label", "circle-label")
+    )
+
+
+@pytest.mark.parametrize("angle", [0, 45, 90, 135, 180, 225, 270, 300, 315])
+def test_the_center_name_stands_clear_of_the_radius_at_any_angle(angle: int) -> None:
+    """An angle either draws a clear figure or is refused for a label that cannot be read."""
+    spec = disc()
+    spec["circles"][0]["radius_angle"] = angle
+    problems = sat_figures.spec_problems(spec)
+    if problems:
+        assert all("stands on" in p or "overprint" in p for p in problems), problems
+        return
+    assert clear_of_drawing(spec)
+    assert sat_figures.check_svg(spec, sat_figures.render(spec)) == []
+
+
+def test_the_radius_label_standing_on_a_segment_is_refused() -> None:
+    spec = disc()
+    spec["circles"][0]["radius_angle"] = 90  # beside OP, which it would overprint
+    assert any("stands on" in p for p in sat_figures.spec_problems(spec))
+
+
+def test_a_symmetric_diameter_does_not_put_the_center_name_on_the_dot_or_the_line() -> None:
+    spec = {
+        "schema_version": 1,
+        "id": "d",
+        "kind": "geometry",
+        "title": "Circle with a diameter",
+        "scale": 24,
+        "points": [
+            {"id": "O", "x": 0, "y": 0, "label": "O"},
+            {"id": "P", "x": 5, "y": 0, "label": "P"},
+            {"id": "Q", "x": -5, "y": 0, "label": "Q"},
+        ],
+        "segments": [{"from": "P", "to": "Q"}],
+        "circles": [{"center": "O", "radius": 5, "label": "5", "radius_angle": 90}],
+    }
+    assert sat_figures.spec_problems(spec) == [] and clear_of_drawing(spec)
+    assert sat_figures.check_svg(spec, sat_figures.render(spec)) == []
+
+
+def test_a_label_with_no_clear_place_is_refused() -> None:
+    spokes = [
+        {
+            "id": f"S{k}",
+            "x": round(3 * math.cos(k * math.pi / 8), 3),
+            "y": round(3 * math.sin(k * math.pi / 8), 3),
+        }
+        for k in range(16)
+    ]
+    spec = {
+        "schema_version": 1,
+        "id": "w",
+        "kind": "geometry",
+        "title": "A wheel",
+        "scale": 16,
+        "points": [{"id": "O", "x": 0, "y": 0, "label": "O"}, *spokes],
+        "segments": [{"from": "O", "to": s["id"]} for s in spokes],
+    }
+    spec["to_scale"] = False
+    problems = sat_figures.spec_problems(spec)
+    assert any("stands on a line or a vertex" in p for p in problems), problems
+
+
+def test_the_committed_polygon_names_stand_clear_of_its_sides() -> None:
+    spec = sat_figures.load_spec(Path("items/sat/sat-1/figures/sat-1-m1-q04.fig.yaml"))
+    assert clear_of_drawing(spec)
+    assert clear_of_drawing(triangle())

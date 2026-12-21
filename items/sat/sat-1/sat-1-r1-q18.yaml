@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Veskan Confederation
+    objects:
+    - Salt Harbor
+    - Karsley Accord
+fingerprint:
+  task_shape: choose-boundary-punctuation
+  concept: paired-commas-around-clause
+  evidence_kind: nonrestrictive-clause
+  direction: close-interrupter
+passage:
+  kind: text
+  paragraphs:
+  - The historical novel Salt Harbor imagines a conference held in 1902 in the invented Veskan Confederation, where delegates from six states meet to end a long-running border dispute. In the story, the resulting Karsley Accord, which a small committee drafts over five weeks of talks in a ______ in force for forty years.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: coastal city, remains
+  B: coastal city remains
+  C: coastal city; remains
+  D: 'coastal city: remains'
+key: A
+support:
+  convention: paired-commas-around-nonrestrictive-clause
+rationale:
+- type: paragraph
+  text: Choice A is correct. The clause beginning with which is extra information, and it is opened by the comma after the words Karsley Accord. The matching comma after city closes it, so that the subject Karsley Accord and its verb remains are joined once the extra clause is set aside.
+- type: paragraph
+  text: Choice B leaves the opening comma unmatched, so the extra clause is never closed. Choice C puts a semicolon between the subject and its verb, but a semicolon must join two complete clauses. Choice D puts a colon between the subject and its verb, and a colon must follow a complete clause.
+distractors:
+- option: B
+  error: unclosed-interrupter
+  note: Opens the extra clause with a comma but never closes it, so the clause is left half set off.
+- option: C
+  error: semicolon-between-subject-and-verb
+  note: A semicolon must join two complete clauses, but it is placed between the subject and its verb.
+- option: D
+  error: colon-between-subject-and-verb
+  note: A colon must follow a complete clause, but it is placed between the subject and its verb.
