@@ -93,7 +93,8 @@
       "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "pattern": "^[a-d][1-4](?![\\s\\S])" },
-        "skill_group": { "$ref": "#/$defs/skill_group" }
+        "skill_group": { "$ref": "#/$defs/skill_group" },
+        "kind": { "$ref": "#/$defs/kebab" }
       }
     },
     "part": {
@@ -106,6 +107,9 @@
         "calculator": { "$ref": "#/$defs/calculator" },
         "answer_form": { "$ref": "#/$defs/kebab" },
         "check": { "$ref": "#/$defs/kebab" },
+        "method_named": { "type": "boolean" },
+        "seconds": { "type": "integer", "minimum": 1, "maximum": 999 },
+        "reference": { "type": "string", "minLength": 1, "maxLength": 300 },
         "points": { "type": "array", "items": { "$ref": "#/$defs/point" } }
       }
     },
@@ -119,7 +123,16 @@
         "module": { "enum": ["frq-a", "frq-b"] },
         "scope": { "enum": ["ab-common", "bc"] },
         "theme": { "$ref": "#/$defs/kebab" },
+        "archetype": { "$ref": "#/$defs/kebab" },
         "setting": { "enum": ["none", "applied"] },
+        "representations": { "type": "array", "items": { "$ref": "#/$defs/kebab" }, "minItems": 1 },
+        "figure": { "$ref": "#/$defs/kebab" },
+        "practice_points": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0, "maximum": 9 },
+          "minItems": 4,
+          "maxItems": 4
+        },
         "parts": { "type": "array", "items": { "$ref": "#/$defs/part" } }
       }
     }

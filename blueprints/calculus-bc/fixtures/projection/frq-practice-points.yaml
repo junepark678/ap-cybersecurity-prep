@@ -1,0 +1,7 @@
+# A free-response question that echoes practice points other than the plan's.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-frq-a-q01].practice_points", value: [9, 0, 0, 0]}
+expect:
+  - {rule: "slot match (practice_points)", where: "bc-1-frq-a-q01"}

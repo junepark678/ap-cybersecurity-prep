@@ -84,9 +84,10 @@ def load_item(path: Path) -> tuple[dict[str, Any] | None, list[Violation]]:
         data = load_yaml(path)
     except LoadError as error:
         return None, [Violation("item schema", str(path), "unreadable", str(error))]
+    free_response = isinstance(data, dict) and "-frq-" in str(data.get("id", ""))
     found = [
         Violation("item schema", v.where, v.measured, v.limit, v.note)
-        for v in schema_violations(path, "bc-item", data)
+        for v in schema_violations(path, "bc-frq" if free_response else "bc-item", data)
     ]
     return (None if found else data), found
 
@@ -785,24 +786,26 @@ def param_problems(
 def skeleton_rules(items: list[dict[str, Any]]) -> list[Violation]:
     """No two questions share a solution skeleton: the cross-item screen reads them (a skeleton
     is one sentence naming the structure of the solution with every constant removed)."""
+    from apcy import bc_frq
+
     seen: dict[str, str] = {}
     found = []
-    for item in items:
-        key = " ".join(item["skeleton"].lower().split())
-        if key in seen and seen[key] != item["id"]:
+    for unit in bc_frq.skeleton_units(items):
+        key = " ".join(unit["skeleton"].lower().split())
+        if key in seen and seen[key] != unit["id"]:
             found.append(
                 Violation(
                     "item skeleton",
-                    item["id"],
+                    unit["id"],
                     f"the skeleton of {seen[key]}",
                     "a skeleton of its own",
                 )
             )
-        seen.setdefault(key, item["id"])
-        if re.search(r"\d", item["skeleton"]):
+        seen.setdefault(key, unit["id"])
+        if re.search(r"\d", unit["skeleton"]):
             found.append(
                 Violation(
-                    "item skeleton", item["id"], "a digit in the skeleton", "constants removed"
+                    "item skeleton", unit["id"], "a digit in the skeleton", "constants removed"
                 )
             )
     return found
@@ -1064,7 +1067,10 @@ def check_form(
     """Every rule over the item records of a form, including `conform` and `keys` over the
     projection derived from them, the registry (`registry` is None to skip it) and the skeletons
     of the other forms' items (`other_items`)."""
+    from apcy import bc_frq
+
     slots = {slot["id"]: slot for slot in form["slots"]}
+    questions = {question["id"]: question for question in form["frq"]}
     found: list[Violation] = []
     for item in items.values():
         if item["form"] != form["form"] or item["revision"] != K.REVISION:
@@ -1076,7 +1082,10 @@ def check_form(
                     f"form {form['form']}, revision {K.REVISION}",
                 )
             )
-        found += check_item(item, slots.get(item["id"]), base)
+        if bc_frq.is_frq(item):
+            found += bc_frq.check_frq(item, questions.get(item["id"]), base)
+        else:
+            found += check_item(item, slots.get(item["id"]), base)
     found += scenario_rules(list(items.values()))
     found += skeleton_rules([*items.values(), *(other_items or [])])
     if registry is not None:
@@ -1129,7 +1138,16 @@ def item_hash(item: dict[str, Any], base: Path) -> str:
 
 
 def hashes(items: dict[str, dict[str, Any]], base: Path) -> dict[str, str]:
-    return {item_id: item_hash(item, base) for item_id, item in sorted(items.items())}
+    """The hash of each multiple-choice item by id and of each part by `<id>/<part>`."""
+    from apcy import bc_frq
+
+    out: dict[str, str] = {}
+    for item_id, item in sorted(items.items()):
+        if bc_frq.is_frq(item):
+            out.update(bc_frq.hashes(item, base))
+        else:
+            out[item_id] = item_hash(item, base)
+    return dict(sorted(out.items()))
 
 
 # -- projection and the v2 package source -----------------------------------------------------
@@ -1137,8 +1155,11 @@ def hashes(items: dict[str, dict[str, Any]], base: Path) -> dict[str, str]:
 
 def projection(form: Form, items: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """The `bc-projection` of the drafted items, read from the records (not from the blueprint)."""
+    from apcy import bc_frq
+
     rows = []
-    for item in sorted(items.values(), key=lambda i: i["slot"]["number"]):
+    mcq = [i for i in items.values() if not bc_frq.is_frq(i)]
+    for item in sorted(mcq, key=lambda i: i["slot"]["number"]):
         slot = item["slot"]
         calculator = {"class": slot["calculator"]["class"], "ops": list(slot["calculator"]["ops"])}
         if "features" in slot["calculator"]:
@@ -1172,6 +1193,8 @@ def projection(form: Form, items: dict[str, dict[str, Any]]) -> dict[str, Any]:
                 ],
             }
         )
+    free = [i for i in items.values() if bc_frq.is_frq(i)]
+    rows += [bc_frq.projection_row(i) for i in sorted(free, key=lambda i: i["slot"]["number"])]
     return {
         "schema_version": 1,
         "revision": K.REVISION,
@@ -1187,6 +1210,20 @@ def solution_text(item: dict[str, Any]) -> str:
     for block in item["solution"]:
         parts.append(block["text"] if block["type"] == "paragraph" else f"\\[{block['tex']}\\]")
     return "\n\n".join(parts)
+
+
+def _plan_slots(modules: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The plan's slots: each drafted module in order, and the skippable practice break after the
+    module the profile names (#336) when a module follows it (a break that ends the plan is no
+    break)."""
+    slots: list[dict[str, Any]] = []
+    for index, module in enumerate(modules):
+        slots.append({"type": "module", "module": module["id"]})
+        if module["id"] == K.BREAK_AFTER and index + 1 < len(modules):
+            slots.append(
+                {"type": "break", "minutes": K.BREAK_MINUTES, "skippable": K.BREAK_SKIPPABLE}
+            )
+    return slots
 
 
 def plan_figure(item: dict[str, Any], base: Path) -> dict[str, str]:
@@ -1209,12 +1246,14 @@ def plan_source(form: Form, items: dict[str, dict[str, Any]], base: Path, out: P
     description, and the SVG is copied byte for byte to `figures/` beside `plan.json`, where the
     block points. Only the modules that hold a drafted item are written.
     """
+    from apcy import bc_frq
+
     out.mkdir(parents=True, exist_ok=True)
     (out / "keys").mkdir(exist_ok=True)
     modules = []
     for module in K.MCQ_MODULES:
         chosen = sorted(
-            (i for i in items.values() if i["slot"]["module"] == module),
+            (i for i in items.values() if not bc_frq.is_frq(i) and i["slot"]["module"] == module),
             key=lambda i: i["slot"]["number"],
         )
         if not chosen:
@@ -1266,6 +1305,14 @@ def plan_source(form: Form, items: dict[str, dict[str, Any]], base: Path, out: P
         (out / "keys" / f"{module}.json").write_text(
             json.dumps(keys, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8"
         )
+    for module in K.FRQ_MODULES:
+        chosen = sorted(
+            (i for i in items.values() if bc_frq.is_frq(i) and i["slot"]["module"] == module),
+            key=lambda i: i["slot"]["number"],
+        )
+        record = bc_frq.plan_module(module, chosen, base, out)
+        if record is not None:
+            modules.append(record)
     plan = {
         "schema_version": 2,
         "program": K.PROGRAM,
@@ -1273,7 +1320,7 @@ def plan_source(form: Form, items: dict[str, dict[str, Any]], base: Path, out: P
         "form": form["form"],
         "profile": "calculus-bc/1",
         "title": f"Calculus BC practice form {form['form'][3:]} (drafted items only)",
-        "slots": [{"type": "module", "module": m["id"]} for m in modules],
+        "slots": _plan_slots(modules),
         "modules": modules,
     }
     (out / "plan.json").write_text(

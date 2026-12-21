@@ -185,18 +185,44 @@ def test_the_loader_reads_every_bc_field_of_the_drafted_records() -> None:
         path.stem: yaml.safe_load(path.read_text(encoding="utf-8"))
         for path in BC_ITEMS.glob("*.yaml")
     }
-    assert sorted(unit.id for unit in bank.units) == sorted(sources)
-    for unit in bank.units:
+    questions = {name for name in sources if "-frq-" in name}
+    items = [unit for unit in bank.units if unit.kind == "item"]
+    assert sorted(unit.id for unit in items) == sorted(set(sources) - questions)
+    parts = [unit for unit in bank.units if unit.kind == "frq-part"]
+    assert len(parts) == sum(len(sources[name]["parts"]) for name in questions)
+    for unit in items:
         assert unit.exam == "bc-1", unit.id
         assert unit.body and len(unit.options) == 4, unit.id
         assert unit.explanation, f"{unit.id} was loaded without its solution"
         assert unit.key_text, unit.id
-    with_figure = {unit.id: unit for unit in bank.units if unit.context}
-    assert set(with_figure) == {name for name, item in sources.items() if "figure" in item}
+    with_figure = {unit.id: unit for unit in items if unit.context}
+    drawn = {
+        name for name, source in sources.items() if name not in questions and "figure" in source
+    }
+    assert set(with_figure) == drawn
     # The alt text and the long description both reach the comparison and the leak search.
     q07 = with_figure["bc-1-mcq-a-q07"]
     assert " short segment of equal length " in q07.fields["stimulus"]  # the alt text
     assert " rising to the right " in q07.fields["stimulus"]  # the long description
+
+
+def test_the_loader_reads_each_part_of_a_bc_free_response_question() -> None:
+    """A free-response record is one unit for each part (`<id>/<part>`): the shared stem and the
+    figure text are its context, the part stem its body, the reference answer its key and the
+    worked solution its explanation; the parts of one question form a group."""
+    parts = [unit for unit in bc_bank().units if unit.kind == "frq-part"]
+    assert [unit.id for unit in parts] == [
+        f"{question}/{letter}"
+        for question, letters in (("bc-1-frq-a-q02", "abcd"), ("bc-1-frq-b-q01", "abcd"))
+        for letter in letters
+    ]
+    for unit in parts:
+        assert unit.exam == "bc-1" and unit.body and not unit.options, unit.id
+        assert unit.explanation and unit.key_text and unit.context, unit.id
+    assert {unit.group for unit in parts} == {"bc-1:bc-1-frq-a-q02", "bc-1:bc-1-frq-b-q01"}
+    figure = [unit for unit in parts if unit.id.startswith("bc-1-frq-b-q01")]
+    assert all(" falls from " in unit.fields["stimulus"] for unit in figure)
+    assert not any(" crosses " in unit.fields["stimulus"] for unit in figure)
 
 
 # The leak candidates of the committed bc-1 items that were read and found harmless: the key text of
@@ -212,6 +238,9 @@ ADJUDICATED_LEAK_CANDIDATES = {
     ("bc-1-mcq-a-q23", "bc-1-mcq-a-q01", "option A", "2 2"),
     ("bc-1-mcq-a-q23", "bc-1-mcq-a-q01", "option B", "2 2"),
     ("bc-1-mcq-a-q23", "bc-1-mcq-a-q01", "option D", "2 2"),
+    # The same key, 2.2, read as `2 2`, against `(-2, 2)` in the long description of the
+    # free-response figure, once for each of its four parts: unrelated quantities.
+    *(("bc-1-mcq-a-q23", f"bc-1-frq-b-q01/{part}", "stimulus", "2 2") for part in "abcd"),
 }
 
 

@@ -19,6 +19,7 @@ SCHEMA_NAMES = (
     "bc-blueprint",
     "bc-checks",
     "bc-figure",
+    "bc-frq",
     "bc-item",
     "bc-profile-expectation",
     "bc-projection",

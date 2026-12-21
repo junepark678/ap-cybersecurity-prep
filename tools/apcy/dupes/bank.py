@@ -155,6 +155,18 @@ def _fingerprint(value: Any) -> dict[str, str] | None:
     return None
 
 
+def _is_bc_frq(data: dict[str, Any]) -> bool:
+    """A Calculus BC free-response record: a shared `stem` and lettered `parts` that each carry a
+    `rubric` (the exam FRQ records have `parts` and `sources` and no `stem`)."""
+    parts = data.get("parts")
+    return (
+        "stem" in data
+        and isinstance(parts, list)
+        and bool(parts)
+        and all(isinstance(p, dict) and "rubric" in p for p in parts)
+    )
+
+
 def _classify(data: Any) -> str | None:
     if not isinstance(data, dict):
         return None
@@ -162,6 +174,8 @@ def _classify(data: Any) -> str | None:
         return "item"
     if "stem" in data and isinstance(data.get("key"), list) and isinstance(data.get("slot"), dict):
         return "item"  # an SAT student-produced response record: a stem and a key, no options
+    if _is_bc_frq(data):
+        return "bc-frq"
     if "parts" in data and "sources" in data:
         return "frq"
     if "blocks" in data and "kind" in data and "title" in data and "id" in data:
@@ -191,6 +205,7 @@ def load_bank(
     bank = Bank()
     items: list[tuple[Path, dict[str, Any], str]] = []
     frqs: list[tuple[Path, dict[str, Any], str]] = []
+    bc_frqs: list[tuple[Path, dict[str, Any], str]] = []
     stimuli: dict[str, dict[str, dict[str, Any]]] = {}  # exam -> stimulus id -> record
     for roots, default_bank in ((exam_roots, "exam"), (drill_roots, "drill")):
         for root in roots:
@@ -208,6 +223,8 @@ def load_bank(
                     items.append((path, data, default_bank))
                 elif kind == "frq":
                     frqs.append((path, data, default_bank))
+                elif kind == "bc-frq":
+                    bc_frqs.append((path, data, default_bank))
                 elif kind == "stimulus":
                     stimuli.setdefault(str(data.get("exam")), {})[str(data["id"])] = data
     seen: dict[str, str] = {}
@@ -225,6 +242,9 @@ def load_bank(
             add(unit)
     for path, data, default_bank in frqs:
         for unit in _frq_units(path, data, default_bank, masks, bank):
+            add(unit)
+    for path, data, default_bank in bc_frqs:
+        for unit in _bc_frq_units(path, data, default_bank, masks, bank.errors):
             add(unit)
     bank.units.sort(key=lambda unit: unit.id)
     return bank
@@ -365,5 +385,63 @@ def _frq_units(
             options_light=[],
         )
         unit.own_text = " ".join([*context, *body])
+        units.append(unit)
+    return units
+
+
+def _bc_frq_units(
+    path: Path,
+    data: dict[str, Any],
+    default_bank: str,
+    masks: RegistryMasks | None,
+    errors: list[str],
+) -> list[Unit]:
+    """One unit for each part of a Calculus BC free-response question (`<id>/<part>`).
+
+    The shared stem and the figure's alt text and long description are the part's context, the
+    part's own stem is its body, the reference answer is its key and the worked solution its
+    explanation, so the near-duplicate screen and the leak search read a written part as they read
+    a multiple-choice item. The parts of one question form a group (they share a stimulus).
+    """
+    question = data.get("id")
+    if not isinstance(question, str):
+        errors.append(f"{path}: a free-response record needs an `id`")
+        return []
+    exam = str(data.get("form", ""))
+    context_raw = [*block_lines(data.get("stem")), *_figure_lines(data)]
+    context = _norm_lines(context_raw, masks)
+    lit_context = _norm_lines(context_raw, masks, True)
+    units = []
+    for part in data["parts"]:
+        letter = part.get("part")
+        if not isinstance(letter, str):
+            errors.append(f"{path}: a free-response part is missing its `part` letter")
+            continue
+        stem_lines = block_lines(part.get("stem"))
+        body = _norm_lines(stem_lines, masks)
+        lit_body = _norm_lines(stem_lines, masks, True)
+        answer = part.get("answer")
+        answer_text = answer.get("text", "") if isinstance(answer, dict) else ""
+        fields = {"prompt": padded(" ".join(lit_body))}
+        if lit_context:
+            fields["stimulus"] = padded(" ".join(lit_context))
+        unit = Unit(
+            id=f"{question}/{letter}",
+            kind="frq-part",
+            exam=exam,
+            bank=default_bank,
+            path=str(path),
+            lo=(),
+            fingerprint=None,
+            group=f"{exam}:{question}",
+            context=context,
+            body=body,
+            options=[],
+            options_light=[],
+            key_text=normalize(str(answer_text), masks, literal_numbers=True),
+            explanation=" ".join(_norm_lines(block_lines(part.get("solution")), masks, True)),
+            fields=fields,
+        )
+        unit.own_text = " ".join([" ".join(lit_context), " ".join(lit_body)])
         units.append(unit)
     return units
