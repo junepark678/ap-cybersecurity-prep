@@ -36,6 +36,8 @@ export const calculatorText = {
   // The inputs shown could not be computed (an internal failure, not a problem in the expression). Also announced.
   resultFailed: 'Could not compute this. Edit to try again.',
   resultDefinesFunction: 'Defines {name}({parameter})',
+  // Graphing mode: a row in x that the graph draws (x^2-2), which has no single value (#349).
+  resultGraphed: 'Graphed as {name}',
   resultVariable: '{name} = {value}',
   resultValue: '= {value}',
   resultEmpty: 'Empty',

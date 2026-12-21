@@ -1,11 +1,12 @@
 /**
  * The calculator's graph (ADR 0004 section 4): sampling and drawing of several functions of x, with pan, zoom, manual
- * bounds, tracing and a table of values. The workspace mounts `GraphPanel`; everything else here is the engine under it.
+ * bounds, tracing, the roots, intersections, extrema and endpoints found in the view (#349), and a table of values. The workspace mounts `GraphPanel`; everything else here is the engine under it.
  *
  *   viewport.ts  coordinate transforms, pan, zoom, bounds limits     sampler.ts  adaptive sampling, breaks, roots
  *   compile.ts   one row as a function of x on the core evaluator    table.ts    table of values
  *   jobs.ts      cooperative jobs and cancellation                   draw.ts     Canvas 2D drawing
  *   state.ts     the saved viewport and tables                       GraphPanel  the component
+ *   points.ts    roots, intersections, extrema and endpoints, checked  points-text.ts  those points in words
  *
  * For the workspace (#347): `GraphPanel` takes every row as `{id, text, visible?}`, in row order, and resolves names
  * through the calculator's row model (`planRowModel`), so a plotted `a*x` sees `a = 3` from another row and `g(x)` can
@@ -17,6 +18,7 @@ export { GraphPanel, type GraphPanelProps } from './GraphPanel';
 export { compileAll, compileFunction, type CompiledFunction, type PlotFunction, type PlottableFunction } from './compile';
 export { sampleFunction, SAMPLING, type Curve, type SampleSpec } from './sampler';
 export { plotJob, tableJob, LatestJob, browserScheduler, type PlotEntry } from './jobs';
+export { honestText, pointsJob, POINTS, type GraphPoint, type PointKind, type PointNote, type PointsResult } from './points';
 export { tableForView, tableRows, TABLE_ROWS, type TableRow, type TableSpec } from './table';
 export { defaultPlotState, restorePlotState, tableOf, withTable, type PlotState, type RestoredPlotState } from './state';
 export {

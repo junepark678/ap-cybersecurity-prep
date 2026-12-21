@@ -3,9 +3,10 @@ import { h, render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { calculatorText, ct } from '../../text/calculator';
+import { graphText } from '../../text/graph';
 import { RowEngine } from '../engine';
 import { CalculatorSession } from '../session';
-import type { CalculatorPolicy } from './state';
+import type { CalculatorPolicy, CalculatorState } from './state';
 import { CalculatorStore } from './store';
 import { CalculatorStores, useCalculatorTool } from './tool';
 import { CalculatorWorkspace } from './Workspace';
@@ -576,5 +577,78 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
     expect(document.activeElement).toBe(disclosure);
     expect(disclosure.getAttribute('aria-label')).toBe(ct('historyCount', { count: 0 }));
     expect(status()).toBe(calculatorText.announceHistoryCleared);
+  });
+});
+
+describe('the workspace graph (#349, G5)', () => {
+  /** Delivers held slices until none is left, the jobs that start after a render included (the points after the drawing). */
+  const settle = () => { while (channels.queued) channels.deliver(); };
+  const points = () => Array.from(host.querySelectorAll('.Calc__graph [role="option"]')).map(option => option.textContent);
+
+  it('draws the store\'s rows in its angle unit, lists their points, and saves its view in the store across a reopening', () => {
+    const saved: CalculatorState[] = [];
+    const store = new CalculatorStore({ modes: ['graphing'], onChange: state => { saved.push(state); } });
+    store.edit('e1', 'sin(x)');
+    act(() => { render(h(CalculatorWorkspace, { store, id: 'w' }), host); });
+    settle();
+    // Radians: sin(x) is zero at -3 pi to 3 pi in the default view.
+    expect(points().filter(text => text!.startsWith('Root'))).toHaveLength(7);
+    act(() => { store.setAngle('degrees'); });
+    settle();
+    // Degrees: only x = 0 is a root between -10 and 10, and there is no turn.
+    expect(points()).toEqual(['Root of y1(0, 0)']);
+
+    act(() => { button(graphText.zoomIn).click(); });
+    const zoomed = store.state.viewport as { xMin: number; xMax: number; yMin: number; yMax: number };
+    for (const [bound, value] of Object.entries({ xMin: -20 / 3, xMax: 20 / 3, yMin: -20 / 3, yMax: 20 / 3 })) {
+      expect(zoomed[bound as keyof typeof zoomed]).toBeCloseTo(value, 9);
+    }
+    expect(saved[saved.length - 1]!.viewport).toEqual(zoomed);
+    expect(store.canUndo).toBe(true);
+    // Undo takes back the angle unit, not the view.
+    act(() => { store.undo(); });
+    expect(store.state.angle).toBe('radians');
+    expect(store.state.viewport).toEqual(zoomed);
+
+    // Closed and opened again: the same view, read back from the store.
+    act(() => render(null, host));
+    act(() => { render(h(CalculatorWorkspace, { store, id: 'w' }), host); });
+    settle();
+    expect($('.Graph__view')!.textContent).toContain('x from -6.66667 to 6.66667');
+    expect(points().filter(text => text!.startsWith('Root'))).toHaveLength(5);
+  });
+
+  it('says a row in x is graphed, by the graph\'s name for it, in graphing mode only; a real problem is still a problem', () => {
+    const store = new CalculatorStore({ modes: ['scientific', 'graphing'] });
+    act(() => { render(h(CalculatorWorkspace, { store, id: 'w' }), host); });
+    type(field(1), 'x^2-2');
+    keydown(field(1), 'Enter');
+    type(field(2), 'x+q');
+    settle();
+    // Scientific: x has no value.
+    expect(row(1).dataset.state).toBe('error');
+    expect(field(1).getAttribute('aria-invalid')).toBe('true');
+    act(() => { store.setMode('graphing'); });
+    settle();
+    expect(row(1).dataset.state).toBe('value');
+    expect(result(1).textContent).toBe(ct('resultGraphed', { name: 'y1' }));
+    expect(field(1).hasAttribute('aria-invalid')).toBe(false);
+    expect(row(1).querySelector('.CalcRow__problem')).toBeNull();
+    // q is unknown to the graph too: still a problem, and the only one counted.
+    expect(row(2).dataset.state).toBe('error');
+    expect($('.Calc')!.dataset.failures).toBe('1');
+    // Enter on it says it is graphed, and records nothing in the history.
+    keydown(field(1), 'Enter');
+    settle();
+    expect($('.Calc > [role="status"]')!.textContent).toBe(ct('announceValue', { number: 1, result: ct('resultGraphed', { name: 'y1' }) }));
+    expect(store.history).toEqual([]);
+  });
+
+  it('is not drawn in scientific mode', () => {
+    const store = new CalculatorStore({ modes: ['scientific', 'graphing'] });
+    act(() => { render(h(CalculatorWorkspace, { store, id: 'w' }), host); });
+    expect($('.Calc__graph')).toBeNull();
+    act(() => { store.setMode('graphing'); });
+    expect($('.Calc__graph .Graph')).not.toBeNull();
   });
 });

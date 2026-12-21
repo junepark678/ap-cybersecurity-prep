@@ -54,6 +54,25 @@
   .Graph__errors:empty { display: none; }
   .Graph__bounds .Graph__button { align-self: start; }
 
+  /* Points (#349): a single-select list box of found points, one 40 px row each, scrolling inside the group. */
+  .Graph__points { display: flex; flex-direction: column; gap: 8px; }
+  .Graph__points > .Graph__legendTitle { margin: 0; }
+  .Graph__pointsStatus { margin: 0; font-size: 14px; }
+  .Graph__pointList { max-height: 18rem; margin: 0; padding: 4px; overflow: auto; list-style: none; border: 1px solid var(--colour-choice-border); border-radius: 6px; }
+  .Graph__point {
+    display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 10px; align-items: center; min-height: 40px; padding: 4px 10px;
+    border: 2px solid transparent; border-radius: 6px; cursor: pointer; font-size: 14px;
+  }
+  .Graph__point:hover { background: var(--colour-hover); }
+  .Graph__point[aria-selected="true"] { border-color: var(--colour-accent); background: var(--colour-chip); }
+  .Graph__pointMark { grid-row: 1 / span 2; width: 12px; height: 12px; border: 2px solid; border-radius: 50%; background: #ffffff; }
+  .Graph__point[data-kind="maximum"] .Graph__pointMark, .Graph__point[data-kind="minimum"] .Graph__pointMark, .Graph__point[data-kind="endpoint"] .Graph__pointMark { border-radius: 2px; }
+  .Graph__pointName { font-weight: var(--weight-bold); overflow-wrap: anywhere; }
+  .Graph__pointAt { font-family: var(--font-code); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .Graph__pointWhere { font-family: var(--font-ui); }
+  .Graph__notesTitle { margin: 4px 0; font-size: 14px; font-weight: var(--weight-bold); }
+  .Graph__notes { margin: 0; padding-left: 1.2rem; font-size: 14px; overflow-wrap: anywhere; }
+
   .Graph__tableWrap { max-height: 22rem; margin-top: 10px; overflow: auto; border: 1px solid var(--colour-divider); border-radius: 6px; }
   .Graph__table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
   .Graph__table caption { padding: 6px 10px; text-align: left; font-size: 13px; color: #3a3a3a; }

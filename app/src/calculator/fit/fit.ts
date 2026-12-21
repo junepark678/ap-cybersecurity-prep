@@ -18,6 +18,12 @@ type Coefficients =
 export type FittedModel = Coefficients & {
   readonly r2: number | null;
   readonly predict: (x: number) => number;
+  /**
+   * The size of the values `predict` works with at x, which its rounding is relative to: the terms of the polynomial in
+   * centred x, scaled back, plus the rows' largest |y| (the coefficients come out of sums over the rows). Near a zero of the
+   * fit these are much larger than the prediction. For an exponential, the prediction times the size of its exponent.
+   */
+  readonly size: (x: number) => number;
 };
 
 export type FitResult =
@@ -113,6 +119,13 @@ function solve(points: readonly Point[], model: Model): FittedModel | Issue {
   const predict = model === 'exponential'
     ? (value: number) => Math.exp(at(value) * yScale)
     : (value: number) => at(value) * yScale;
+  const terms = (value: number): number => {
+    const t = (value - center) / scale;
+    return (Math.abs(a2 * t * t) + Math.abs(a1 * t) + Math.abs(a0)) * yScale + maxY;
+  };
+  const size = model === 'exponential'
+    ? (value: number) => predict(value) * Math.max(1, terms(value))
+    : terms;
 
   let coefficients: Coefficients;
   if (model === 'quadratic') {
@@ -127,7 +140,7 @@ function solve(points: readonly Point[], model: Model): FittedModel | Issue {
   }
   if (Object.values(coefficients).some(value => typeof value === 'number' && !Number.isFinite(value)) ||
       (r2 !== null && !Number.isFinite(r2)) || x.some(value => !Number.isFinite(predict(value)))) return { code: 'overflow' };
-  return { ...coefficients, r2, predict };
+  return { ...coefficients, r2, predict, size };
 }
 
 export function fitRows(rows: readonly DataRow[], model: Model): FitResult {

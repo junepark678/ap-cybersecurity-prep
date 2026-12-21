@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { calculatorText } from '../src/text/calculator';
+import { calculatorText, ct } from '../src/text/calculator';
 import { fitCell, fitText } from '../src/text/fit';
 import { graphText } from '../src/text/graph';
 
@@ -121,6 +121,29 @@ test('prediction and paired cells route beforeinput history through workspace un
   })))).toBe(false);
   await expect(pairedCell).toHaveValue('8');
   await expect(prediction(page)).toHaveText('Predicted y = 10.6666666667');
+});
+
+test('says a fitted line that is the row it fits is equal to it across the view, not crossing it at every rounding (review round 3 of #460)', async ({ page, appUrl, shot }) => {
+  await page.goto(new URL('gallery-calculator.html?fit&policy=graphing', appUrl).href);
+  const row = page.getByRole('textbox', { name: ct('expressionLabel', { number: 1 }), exact: true });
+  await row.fill('x');
+  await row.press('Enter');
+  await disclosure(page).press('Enter');
+  await page.getByRole('button', { name: fitText.addRow }).click();
+  for (const number of [1, 2, 3, 4]) {
+    await cell(page, number, 'x').fill(String(number));
+    await cell(page, number, 'y').fill(String(number));
+  }
+  // The least-squares line through (1, 1) to (4, 4) is y = x exactly: m = 1, b = 0, r = 1.
+  await expect(result(page)).toHaveText(['1', '0', '1', '1']);
+  await ready(page);
+  const list = page.getByRole('listbox', { name: graphText.pointsList });
+  await expect(page.locator('.Graph__pointsStatus')).toHaveText('2 points found.');
+  await expect(list.getByRole('option')).toHaveText(['Root of y1(0, 0)', 'Root of Fitted curve(0, 0)']);
+  await expect(page.locator('.Graph__notes li')).toHaveText([
+    'y1 and Fitted curve are equal from x = -10 to 10: every x there is an intersection, so none is listed.'
+  ]);
+  await shot('fitted-line-equal-to-row', page.locator('.Graph__points'));
 });
 
 for (const view of [

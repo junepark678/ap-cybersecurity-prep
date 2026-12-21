@@ -36,6 +36,8 @@ export interface ExpressionRowProps {
   readonly failed: boolean;
   /** This row is where the keypad types. */
   readonly target: boolean;
+  /** Graphing mode: the name the graph draws this row by (`y1`), when the row is a function of x (`graphedAs`). */
+  readonly graphed?: string | null;
   readonly idPrefix: string;
   readonly inputRef: (id: string, input: HTMLInputElement | null) => void;
   readonly handlers: RowHandlers;
@@ -62,11 +64,11 @@ function Excerpt({ text, failure }: { text: string; failure: Failure }) {
  * at the first keystroke, but the rows below do not jump up and back down with every key while the answer is computed.
  * When the inputs shown could not be computed at all, a row with text says so instead (no older result is shown).
  */
-export function ExpressionRow({ expression, number, total, output, failed, target, idPrefix, inputRef, handlers }: ExpressionRowProps) {
+export function ExpressionRow({ expression, number, total, output, failed, target, idPrefix, inputRef, handlers, graphed = null }: ExpressionRowProps) {
   const { id, text, visible } = expression;
   const resultId = `${idPrefix}-result-${id}`;
   const inputId = `${idPrefix}-input-${id}`;
-  const failure = output && isFailure(output.result) ? output.result : null;
+  const failure = output && isFailure(output.result) && graphed === null ? output.result : null;
   const showFailure = visible && failure !== null;
   const state = !visible ? 'hidden' : output ? (failure ? 'error' : output.kind === 'blank' ? 'blank' : 'value')
     : !failed ? 'pending' : text.trim() ? 'failed' : 'blank';
@@ -81,6 +83,7 @@ export function ExpressionRow({ expression, number, total, output, failed, targe
   if (!visible) result = calculatorText.resultHidden;
   else if (state === 'failed') result = <><Icon icon="warning" class="CalcRow__warning" /><span>{calculatorText.resultFailed}</span></>;
   else if (!output) result = state === 'pending' ? calculatorText.resultPending : null;
+  else if (graphed !== null) result = ct('resultGraphed', { name: graphed });
   else if (failure) {
     result = <>
       <Icon icon="warning" class="CalcRow__warning" />
