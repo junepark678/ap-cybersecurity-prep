@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q25
+slot:
+  number: 25
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: library-origin-and-collection
+  evidence_kind: two-foundational-facts
+  direction: introduce-institution
+passage:
+  kind: notes
+  lead: 'A student is introducing a community library and has taken these notes:'
+  notes:
+  - The Larkspur Library opened in 1938 in a converted railway office.
+  - Its first collection contained 1,200 books donated by residents.
+  - A reading room was added in 1956.
+  - The library began lending recordings in 1984.
+  - A branch opened in the north district in 2009.
+stem:
+- type: paragraph
+  text: The student wants to introduce the library by describing its origins and first collection. Which
+    choice best accomplishes this goal?
+options:
+  A: Opened in 1938 in a former railway office, the Larkspur Library began with 1,200 books donated by
+    residents.
+  B: A reading room was added in 1956.
+  C: The library began lending recordings in 1984.
+  D: A branch opened in the north district in 2009.
+key: A
+support:
+  notes:
+  - 1
+  - 2
+rationale:
+- type: paragraph
+  text: Choice A is correct. This combines the opening and original location in note 1 with the initial
+    collection in note 2, covering both requested details.
+- type: paragraph
+  text: Choice B is incorrect. This later addition says nothing about the library's origins or first collection.
+- type: paragraph
+  text: Choice C is incorrect. This later service does not describe the library's origins or its first
+    collection.
+- type: paragraph
+  text: Choice D is incorrect. This later branch omits both the original location and the first collection.
+distractors:
+- option: B
+  error: later-facility-detail
+  note: This later addition says nothing about the library's origins or first collection.
+- option: C
+  error: later-service-detail
+  note: This later service does not describe the library's origins or its first collection.
+- option: D
+  error: branch-instead-of-origin
+  note: This later branch omits both the original location and the first collection.

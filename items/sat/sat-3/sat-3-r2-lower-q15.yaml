@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q15
+slot:
+  number: 15
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compound-subject
+  concept: coordinated-nouns
+  evidence_kind: two-part-council-action
+  direction: plural-agreement
+passage:
+  kind: text
+  paragraphs:
+  - At a port council meeting in 1912, shopkeepers argued that a new ferry route would bring customers
+    from across the inlet. The council approved a trial schedule, but required the operator to report
+    passenger totals after three months. The council's decision, along with its reporting requirement,
+    ______ entered in the minutes.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: were
+  B: was
+  C: is
+  D: has been
+key: A
+support:
+  quotes:
+  - At a port council meeting in 1912, shopkeepers argued that a new ferry route would bring customers
+    from across the inlet. The council approved a trial schedule, but required the operator to report
+    passenger totals after three months. The council's de
+  convention: compound-subject-agreement
+rationale:
+- type: paragraph
+  text: Choice A is correct. The compound subject joins ‘decision’ and ‘requirement,’ so the plural verb
+    ‘were’ agrees.
+- type: paragraph
+  text: Choice B is incorrect. The subject has two coordinated nouns, so singular ‘was’ does not agree.
+- type: paragraph
+  text: Choice C is incorrect. The passage reports a past meeting, and the compound subject is plural.
+- type: paragraph
+  text: Choice D is incorrect. The singular auxiliary ‘has’ does not agree with the compound subject.
+distractors:
+- option: B
+  error: subject-verb-agreement
+  note: The subject has two coordinated nouns, so singular ‘was’ does not agree.
+- option: C
+  error: tense-and-agreement
+  note: The passage reports a past meeting, and the compound subject is plural.
+- option: D
+  error: agreement-and-tense
+  note: The singular auxiliary ‘has’ does not agree with the compound subject.

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q27
+slot:
+  number: 27
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: reservoir-location-and-delivery
+  evidence_kind: place-and-mechanism
+  direction: describe-system
+passage:
+  kind: notes
+  lead: 'A student is describing a town''s early water system and has taken these notes:'
+  notes:
+  - In 1894, Bellford residents formed a board to plan a public water system.
+  - The first reservoir stood on a ridge east of town.
+  - A steam pump moved water uphill to it.
+  - The system initially supplied 140 homes.
+  - An electric pump replaced the steam pump in 1922.
+stem:
+- type: paragraph
+  text: The student wants to describe where the first reservoir stood and how water reached it. Which
+    choice best accomplishes this goal?
+options:
+  A: Residents formed a board to plan a public water system in 1894.
+  B: The system initially supplied 140 homes.
+  C: Bellford replaced its steam pump with an electric pump in 1922.
+  D: Bellford's first reservoir stood east of town, and a steam pump moved water uphill to it.
+key: D
+support:
+  notes:
+  - 1
+  - 2
+rationale:
+- type: paragraph
+  text: Choice D is correct. Note 2 gives the reservoir's location, and note 3 explains how water was
+    moved there.
+- type: paragraph
+  text: Choice A is incorrect. This explains how the project began but gives neither the reservoir's location
+    nor delivery method.
+- type: paragraph
+  text: Choice B is incorrect. This gives the system's reach, not the reservoir's location or how water
+    reached it.
+- type: paragraph
+  text: Choice C is incorrect. This later change omits where the first reservoir stood and how water initially
+    reached it.
+distractors:
+- option: A
+  error: planning-event
+  note: This explains how the project began but gives neither the reservoir's location nor delivery method.
+- option: B
+  error: capacity-only
+  note: This gives the system's reach, not the reservoir's location or how water reached it.
+- option: C
+  error: later-equipment-change
+  note: This later change omits where the first reservoir stood and how water initially reached it.
