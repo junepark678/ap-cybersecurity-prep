@@ -20,11 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: notes-synthesis
-  concept: problem-feature-effect
+  concept: clock-design-solves-platform-visibility
   evidence_kind: design-purpose
   direction: visitor-label
 passage:
@@ -37,15 +37,17 @@ passage:
   - The clock's maker also designed brass desk clocks for private homes.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to meet the museum's goal?
+  text: Which choice most effectively uses relevant information from the notes to explain how the
+    station clock addressed the problem of seeing time from the platforms?
 options:
-  A: The station had a high arched ceiling; the maker also designed brass desk clocks for private homes.
-  B: Designers mounted the clock above the concourse; its lamps illuminated the numerals after sunset
-    for waiting travelers.
-  C: The enlarged face remained visible from platforms after sunset, when daylight no longer reached the
-    concourse.
-  D: An enlarged clock above the concourse, lit after sunset, made the time visible from platforms beneath
-    the station's high ceiling.
+  A: The station had a high arched ceiling, and the clock’s maker also designed brass desk clocks
+    for private homes.
+  B: Designers mounted the clock above the concourse, and its lamps illuminated the numerals after
+    sunset.
+  C: After sunset, the enlarged face remained visible from the platforms because the concourse was
+    brightly lit by daylight.
+  D: From the platforms, passengers could read the enlarged clock face, whose lamps kept its numerals
+    visible after sunset.
 key: D
 support:
   quotes:
@@ -56,26 +58,25 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice D is correct. The label states the visibility problem and links two design features to
-    the travelers' ability to read the time from the platforms. The maker's other products do not explain
-    this clock's response to the station's challenge.
+  text: Choice D is correct. The elevated, enlarged face answers the distance problem, and the lamps
+    keep it readable after sunset.
 - type: paragraph
-  text: Choice A is incorrect. This pairs the setting with an unrelated fact but says nothing about how
-    the clock helped travelers.
+  text: Choice A is incorrect. This pairs the visibility challenge with an unrelated fact about
+    the maker.
 - type: paragraph
-  text: Choice B is incorrect. This lists two features without explaining the visibility challenge they
-    addressed.
+  text: Choice B is incorrect. This lists two features but does not link them to the difficulty
+    of seeing ordinary clocks.
 - type: paragraph
-  text: Choice C is incorrect. This states an outcome but omits both why visibility was a problem and
-    what design features produced it.
+  text: Choice C is incorrect. The notes attribute after-dark visibility to the clock’s lamps; they
+    do not say daylight lit the concourse.
 distractors:
 - option: A
-  error: irrelevant-detail
-  note: This pairs the setting with an unrelated fact but says nothing about how the clock helped travelers.
+  error: setting-plus-biography
+  note: This pairs the visibility challenge with an unrelated fact about the maker.
 - option: B
-  error: features-without-purpose
-  note: This lists two features without explaining the visibility challenge they addressed.
+  error: features-without-problem
+  note: This lists two features but does not link them to the difficulty of seeing ordinary clocks.
 - option: C
-  error: incomplete-explanation
-  note: This states an outcome but omits both why visibility was a problem and what design features produced
-    it.
+  error: unsupported-condition
+  note: The notes attribute after-dark visibility to the clock’s lamps; they do not say daylight
+    lit the concourse.

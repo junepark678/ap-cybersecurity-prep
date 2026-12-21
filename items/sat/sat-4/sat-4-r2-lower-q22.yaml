@@ -20,51 +20,51 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: sequence
+  concept: repeat-observations-and-documentation
   evidence_kind: field-observation
   direction: follow-up
 passage:
   kind: text
   paragraphs:
-  - A coastal ecology class monitored a patch of salt marsh over three spring tides. Students counted
-    young plants in marked squares and noted how long each square stayed underwater. Some seedlings disappeared
-    after the highest tide, while others remained rooted. The class repeated the counts at the same points
-    each week. ______ The later records showed that the plant cover recovered in most squares, although
-    two low areas remained sparse.
+  - A coastal ecology class monitored a salt marsh over three spring tides. Students counted young
+    plants in marked squares and noted how long each square stayed underwater. Some seedlings disappeared
+    after the highest tide, while others remained rooted. The class returned to the same points
+    each week to repeat the counts. ______ The later records showed that plant cover recovered in
+    most squares, although two low areas remained sparse.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: The class had chosen the marsh because it was close to campus.
+  A: The class chose the marsh because it was close to campus.
   B: Salt marshes support fish, insects, and migrating birds.
   C: The tide chart was printed in blue ink for easy reading.
-  D: After the storm, the class repeated its counts in the marked squares.
+  D: At the final visit, students photographed each square.
 key: D
 support:
   quotes:
-  - A coastal ecology class monitored a patch of salt marsh over three spring tides.
+  - The class returned to the same points each week to repeat the counts.
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. This sentence supplies the next event in the sequence: a storm occurs, then
-    the class resumes the same observations. The final sentence reports what those later records showed.'
+  text: Choice D is correct. The photographs provide another record of plant cover that can be compared
+    with the repeated counts.
 - type: paragraph
-  text: Choice A is incorrect. Proximity does not connect the monitoring sequence to the later records.
+  text: Choice A is incorrect. The location explains the choice of site but adds nothing to the
+    monitoring record.
 - type: paragraph
-  text: Choice B is incorrect. This general ecological fact does not explain how the observations continued.
+  text: Choice B is incorrect. This general fact does not add an observation from the class.
 - type: paragraph
-  text: Choice C is incorrect. The chart's appearance does not bridge the repeated counts and the later
-    results.
+  text: Choice C is incorrect. The chart’s appearance does not extend the field observations.
 distractors:
 - option: A
   error: irrelevant-background
-  note: Proximity does not connect the monitoring sequence to the later records.
+  note: The location explains the choice of site but adds nothing to the monitoring record.
 - option: B
   error: unrelated-fact
-  note: This general ecological fact does not explain how the observations continued.
+  note: This general fact does not add an observation from the class.
 - option: C
   error: irrelevant-detail
-  note: The chart's appearance does not bridge the repeated counts and the later results.
+  note: The chart’s appearance does not extend the field observations.

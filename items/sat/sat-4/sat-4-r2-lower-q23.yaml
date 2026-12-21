@@ -20,21 +20,21 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: process-result
+  concept: standardize-and-index-archive-files
   evidence_kind: archive-workflow
   direction: retrieval
 passage:
   kind: text
   paragraphs:
-  - A city library began lending portable audio recorders to residents documenting neighborhood stories.
-    Staff members show borrowers how to set levels and label each file before an interview. The library
-    also offers a quiet room for people who need a place to record. ______ This lets the archive preserve
-    recordings in a consistent format and makes them easier to find later. Borrowers can keep their original
-    files and may choose whether a copy is shared in the public collection.
+  - A city library lends portable audio recorders to residents documenting neighborhood stories.
+    Staff show borrowers how to set levels and label each file before an interview. The library
+    also offers a quiet room for recording. ______ This lets the archive preserve recordings consistently
+    and makes them easier to find later. Borrowers can keep their original files and choose whether
+    a copy is shared publicly.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
@@ -42,30 +42,30 @@ options:
   A: Many residents first heard about the project at a summer street fair.
   B: The recorders are small enough to fit in a coat pocket.
   C: A neighborhood story can describe a recipe, a celebration, or a change in a local shop.
-  D: When a recorder is returned, staff transfer its files to the archive's storage system.
+  D: On return, staff standardize files and tag them by date and neighborhood.
 key: D
 support:
   quotes:
-  - A city library began lending portable audio recorders to residents documenting neighborhood stories.
+  - The library also offers a quiet room for recording.
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The sentence explains the process that leads directly to the stated benefits:
-    standard preservation and easier retrieval. The following sentence about borrowers'' originals and
-    sharing is a separate policy detail.'
+  text: Choice D is correct. Standardization makes the archive consistent, and searchable tags help
+    users find recordings later.
 - type: paragraph
-  text: Choice A is incorrect. How residents learned about the project does not explain consistent storage
-    or retrieval.
+  text: Choice A is incorrect. How residents learned about the project does not explain consistent
+    preservation or retrieval.
 - type: paragraph
-  text: Choice B is incorrect. The devices' size does not connect with the archive's preservation process.
+  text: Choice B is incorrect. The devices’ size does not establish how the archive processes files.
 - type: paragraph
-  text: Choice C is incorrect. These possible topics do not explain how recordings are preserved and found.
+  text: Choice C is incorrect. Possible story subjects do not explain how files are preserved and
+    found.
 distractors:
 - option: A
   error: unrelated-timeline
-  note: How residents learned about the project does not explain consistent storage or retrieval.
+  note: How residents learned about the project does not explain consistent preservation or retrieval.
 - option: B
   error: irrelevant-description
-  note: The devices' size does not connect with the archive's preservation process.
+  note: The devices’ size does not establish how the archive processes files.
 - option: C
   error: examples-without-link
-  note: These possible topics do not explain how recordings are preserved and found.
+  note: Possible story subjects do not explain how files are preserved and found.
