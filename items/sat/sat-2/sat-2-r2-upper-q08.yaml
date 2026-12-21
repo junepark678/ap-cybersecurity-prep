@@ -24,50 +24,58 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-consequence-from-narrative-details
-  concept: performance-order-and-attention
-  evidence_kind: ledger-and-recollection
-  direction: unplanned-sequence-change
+  concept: audience-connects-promise-across-performances
+  evidence_kind: performance-change-and-later-response
+  direction: attention-carries-to-earlier-setup
 passage:
   kind: text
   paragraphs:
-  - In a novel about a winter theater troupe, the stage manager records each performance in a ledger.
-    The printed program lists the plays in their scheduled order, but the ledger notes that one
-    evening the actors performed the final scene first after a frozen pipe forced them to shorten
-    the show. In a later chapter, a retired actor remembers that the abrupt ending made the audience
-    listen closely to the opening scene at the next performance. The narrator gives no evidence
-    that the program was inaccurate or that the troupe repeated this change.
+  - In a novel about a traveling theater company, a storm damages the scenery before a performance,
+    so the actors skip the final scene and end with a brief exchange normally heard earlier. The
+    stage manager’s ledger records the change, while the printed program still lists the full play.
+    Afterward, a performer recalls that the sudden ending left the audience discussing a character’s
+    unfinished promise; at the next performance, listeners fell silent during the earlier exchange
+    that introduced that promise. The narrator does not say whether the storm was forecast or whether
+    the company planned to repeat the shortened version.
 stem:
 - type: paragraph
-  text: Which inference about the troupe’s improvised performance is best supported?
+  text: What is the best-supported inference about the audience’s response to the shortened performance?
 options:
-  A: The printed program shows the order scheduled for each performance.
-  B: The frozen pipe was deliberately left unrepaired to heighten attention.
-  C: The audience preferred final scenes throughout the season.
-  D: The changed sequence affected how the audience heard the next show.
+  A: The printed program was deliberately left unchanged to conceal the storm damage.
+  B: The storm was forecast, so the company had prepared to omit the final scene.
+  C: The audience preferred shortened performances throughout the company’s tour.
+  D: The abrupt ending may have made the earlier promise more salient at the next performance.
 key: D
 support:
   quotes:
-  - performed the final scene first
-  - made the audience listen closely to the opening scene at the next performance
+  - the actors skip the final scene
+  - left the audience discussing a character’s unfinished promise
+  - listeners fell silent during the earlier exchange that introduced that promise
 rationale:
 - type: paragraph
-  text: Choice D is correct. The actor links the improvised ending with close attention at the next
-    show.
+  text: Choice D is correct. The performer connects discussion of the unfinished promise after the
+    shortened show with the audience’s silence when that promise was introduced at the next show.
+    That sequence supports increased attention to the earlier exchange, though it does not establish
+    a season-long preference.
 - type: paragraph
-  text: Choice A is incorrect. The program lists the planned order, while the ledger records one
-    departure.
+  text: Choice A is incorrect. The program lists the full play, but the passage gives no reason
+    for that listing or evidence that anyone intended to conceal the damage.
 - type: paragraph
-  text: Choice B is incorrect. The passage gives no evidence that the pipe failure was deliberate.
+  text: Choice B is incorrect. The narrator explicitly leaves open whether the storm was forecast;
+    the ledger only records the change after the scenery was damaged.
 - type: paragraph
-  text: Choice C is incorrect. The actor recalls one effect at the next performance, not a season-long
-    preference.
+  text: Choice C is incorrect. The performer recalls audience reactions after one shortened show
+    and at the next performance, not a tour-wide preference.
 distractors:
 - option: A
-  error: overreads-program
-  note: The program lists the planned order, while the ledger records one departure.
-- option: B
   error: infers-intent
-  note: The passage gives no evidence that the pipe failure was deliberate.
+  note: The program lists the full play, but the passage gives no reason for that listing or evidence
+    that anyone intended to conceal the damage.
+- option: B
+  error: infers-planning
+  note: The narrator explicitly leaves open whether the storm was forecast; the ledger only records
+    the change after the scenery was damaged.
 - option: C
   error: generalizes-response
-  note: The actor recalls one effect at the next performance, not a season-long preference.
+  note: The performer recalls audience reactions after one shortened show and at the next performance,
+    not a tour-wide preference.

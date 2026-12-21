@@ -24,52 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-completion
-  concept: uncertain-observatory-record
-  evidence_kind: use-before-verification
-  direction: useful-but-unconfirmed
+  concept: limited-historical-label-evidence
+  evidence_kind: partial-surviving-evidence
+  direction: some-use-with-bounded-scope
 passage:
   kind: text
   paragraphs:
-  - 'In a novel about an abandoned observatory, Mara finds a star chart whose penciled dates conflict
-    with the logbook. She uses the chart to locate a scratched brass marker, but postpones copying
-    its coordinates until she can compare the two records. In her notes she calls the chart a ______
-    guide: valuable for finding the marker, though its dates remain uncertain.'
+  - 'In a novel about a coastal town, Inez studies a faded mural that residents have long called
+    a map of the harbor. Its painted lines do not match the present shoreline, but a retired boatbuilder
+    recognizes the names of three coves beneath the peeling blue. Inez labels the mural a ______
+    source for the town’s older place-names: the surviving labels may help her, though she cannot
+    use the image to reconstruct the coast.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: permanent
+  A: reliable
   B: decorative
-  C: comprehensive
-  D: provisional
+  C: current
+  D: partial
 key: D
 support:
   quotes:
-  - She uses the chart to locate a scratched brass marker
-  - postpones copying its coordinates until she can compare the two records
+  - recognizes the names of three coves
+  - cannot use the image to reconstruct the coast
 rationale:
 - type: paragraph
-  text: Choice D is correct. Mara can use the chart to find the marker but has not settled whether
-    its dates are reliable, so provisional precisely describes a useful guide that remains subject
-    to confirmation.
+  text: Choice D is correct. Three surviving labels may supply some older place-names, but the shoreline
+    mismatch prevents the mural from serving as a complete map. “Partial” captures that limited
+    usefulness.
 - type: paragraph
-  text: Choice A is incorrect. Mara postpones copying the coordinates until she compares records,
-    so she has not treated the chart as settled.
+  text: Choice A is incorrect. The mismatch with the present shoreline gives Inez reason to doubt
+    using the image as a dependable map.
 - type: paragraph
-  text: Choice B is incorrect. She uses the chart to locate a physical marker, giving it a practical
-    navigational role.
+  text: Choice B is incorrect. The retired boatbuilder recognizes historical place-names in the
+    paint, so the mural supplies evidence beyond decoration.
 - type: paragraph
-  text: Choice C is incorrect. The chart’s dates conflict with the logbook, so the passage gives
-    no basis for calling its information complete.
+  text: Choice C is incorrect. The faded names and shoreline mismatch concern the town’s past; the
+    mural does not depict the present coast.
 distractors:
 - option: A
-  error: overstates-certainty
-  note: Mara postpones copying the coordinates until she compares records, so she has not treated
-    the chart as settled.
+  error: overstates-reliability
+  note: The mismatch with the present shoreline gives Inez reason to doubt using the image as a
+    dependable map.
 - option: B
-  error: misstates-purpose
-  note: She uses the chart to locate a physical marker, giving it a practical navigational role.
+  error: misstates-function
+  note: The retired boatbuilder recognizes historical place-names in the paint, so the mural supplies
+    evidence beyond decoration.
 - option: C
-  error: overstates-coverage
-  note: The chart’s dates conflict with the logbook, so the passage gives no basis for calling its
-    information complete.
+  error: misstates-time
+  note: The faded names and shoreline mismatch concern the town’s past; the mural does not depict
+    the present coast.
