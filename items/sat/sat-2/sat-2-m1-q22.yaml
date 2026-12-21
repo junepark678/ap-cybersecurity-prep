@@ -39,7 +39,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. After finding the correct sum, subtracts the scale factor 3 once more.
 - type: paragraph
-  text: Choice C is incorrect. Uses \(k=−21\) with \(c=−36\), reversing the sign of k.
+  text: Choice C is incorrect. Reverses the sign of k while retaining c=−36, giving 21−36=−15.
 - type: paragraph
   text: Choice D is incorrect. Uses multiplier 3 instead of −3 and obtains positive constants.
 distractors:
@@ -48,7 +48,7 @@ distractors:
   note: After finding the correct sum, subtracts the scale factor 3 once more.
 - option: C
   error: sign-error-x-coefficient
-  note: Uses \(k=−21\) with \(c=−36\), reversing the sign of k.
+  note: Reverses the sign of k while retaining c=−36, giving 21−36=−15.
 - option: D
   error: positive-scale
   note: Uses multiplier 3 instead of −3 and obtains positive constants.
@@ -66,6 +66,6 @@ bindings:
 options:
   A: '-57'
   B: '-54'
-  C: '-24'
+  C: '-15'
   D: '57'
 key: A
