@@ -2,7 +2,7 @@ import { CalcFailure } from './errors';
 import type { Span } from './types';
 
 /** Punctuation tokens carry their own characters as `kind`: one character, or two for `<=` and `>=`. */
-export type TokenKind = 'number' | 'name' | '+' | '-' | '*' | '/' | '^' | '!' | '(' | ')' | ',' | '=' | '<' | '<=' | '>' | '>=' | 'end';
+export type TokenKind = 'number' | 'name' | '+' | '-' | '*' | '/' | '^' | '!' | '(' | ')' | '{' | '}' | ':' | ',' | '=' | '<' | '<=' | '>' | '>=' | 'end';
 
 export interface Token {
   readonly kind: TokenKind;
@@ -15,7 +15,7 @@ export interface Token {
 // Decimal or scientific notation. `2e` is the number 2 followed by the constant e, not a malformed exponent.
 const NUMBER = /(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/y;
 const NAME = /[A-Za-z_][A-Za-z0-9_]*/y;
-const PUNCTUATION = '+-*/^!(),=<>';
+const PUNCTUATION = '+-*/^!(){}:,=<>';
 
 /**
  * Splits one row of text into tokens, ending with an `end` token whose empty span sits at the end of the

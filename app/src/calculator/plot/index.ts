@@ -15,7 +15,7 @@
  * `restorePlotState(saved.viewport, saved.tables)` and save what `onStateChange` gives back.
  */
 export { GraphPanel, type GraphPanelProps } from './GraphPanel';
-export { compileAll, compileFunction, type CompiledFunction, type PlotFunction, type PlottableFunction } from './compile';
+export { compileAll, compileFunction, type CompiledFunction, type PlotFunction, type PlottableFunction, type PlottablePath, type PlottableSequence } from './compile';
 export { sampleFunction, SAMPLING, type Curve, type SampleSpec } from './sampler';
 export { plotJob, tableJob, LatestJob, browserScheduler, type PlotEntry } from './jobs';
 export { honestText, pointsJob, POINTS, type GraphPoint, type PointKind, type PointNote, type PointsResult } from './points';
