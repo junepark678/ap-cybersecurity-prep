@@ -34,9 +34,9 @@ methods:
 - {name: parametric-arc-length-formula, summary: Differentiate both coordinate functions and substitute their squares into the parametric arc-length formula.}
 - {name: velocity-magnitude-integral, summary: Integrate the magnitude of the velocity vector over the parameter interval.}
 distractors:
-- {option: A, error: square-y-derivative-as-y, note: 'Uses (y(t)=4t^2) in the squared-speed sum as (16t^2), instead of first differentiating to (dy/dt=8t), whose square is (64t^2).'}
-- {option: B, error: square-root-each-coordinate-speed-term, note: 'Takes square roots of the squared derivatives separately, producing (3+8t), and then places that sum under one square root incorrectly as (sqrt{3+8t}).'}
-- {option: C, error: omit-square-root-of-speed, note: 'Adds the squared coordinate derivatives (9+64t^2) but omits the square root required for speed.'}
+- {option: A, error: square-y-derivative-as-y, note: 'Differentiates y(t)=4t² but drops the factor 2, using dy/dt=4t; then (dx/dt)²+(dy/dt)²=9+16t².'}
+- {option: B, error: square-root-each-coordinate-speed-term, note: 'Uses the x-rate 3 without squaring it and adds the y-rate 8t without squaring it, then places that sum under a square root: sqrt(3+8t).'}
+- {option: C, error: omit-square-root-of-speed, note: 'Adds the coordinate speed magnitudes, |dx/dt|+|dy/dt|=3+8t, instead of taking their Euclidean norm.'}
 skeleton: Set up parametric arc length by integrating the magnitude of the velocity vector.
 params: {x_rate: 3, y_coefficient: 4, y_power: 2, t_start: 0, t_end: 1}
 bindings:

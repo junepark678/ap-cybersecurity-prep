@@ -13,27 +13,28 @@ from bc_machine_forms import CheckFailure, bound, inputs, load, need, spec_of
 Q13 = "bc-5-mcq-a-q13"
 Q14 = "bc-5-mcq-a-q14"
 Q15 = "bc-5-mcq-a-q15"
-TASK13 = r"What population value does the graph approach as \(x\) increases?"
+TASK13 = r"What population value does the solution approach as \(x\) increases without bound?"
 TASK14 = r"What is the \(x\)-coordinate of the particle at time \(t=2\)?"
 TASK15 = r"Which integral gives the length of the curve from \(t=0\) to \(t=1\)?"
 
 
 def _check_q13(item: dict[str, Any]) -> dict[str, Any]:
-    growth, capacity, initial, start, unit = inputs(
+    growth, capacity, initial, start, end, unit = inputs(
         item,
         "growth_factor",
         "capacity",
         "initial",
         "start_time",
+        "end_time",
         "unit_factor",
         task=TASK13,
         bindings=[
             bound(
                 "stem",
-                r"The graph of the solution \(P\) to the logistic differential equation "
-                r"\(\frac{dP}{dx}=<<growth_factor>>P\left(1-\frac{P}{<<capacity>>}\right)\) "
-                r"is shown for \(x\geq <<start_time>>\). What population value does the graph "
-                r"approach as \(x\) increases?",
+                r"The solution to \(\frac{dP}{dx}=<<growth_factor>>P(1-P/<<capacity>>)\) "
+                r"is graphed for \(x\geq<<start_time>>\), with the plotted portion from "
+                r"\(x=<<start_time>>\) to \(x=<<end_time>>\). What population value "
+                r"does the solution approach as \(x\) increases without bound?",
                 "0",
             ),
             bound(
@@ -45,7 +46,7 @@ def _check_q13(item: dict[str, Any]) -> dict[str, Any]:
         ],
     )
     need(
-        (growth, capacity, initial, start, unit) == (0.25, 12, 3, 0, 1),
+        (growth, capacity, initial, start, end, unit) == (0.25, 12, 3, 0, 8, 1),
         "frozen logistic parameters",
     )
     need(
@@ -56,8 +57,8 @@ def _check_q13(item: dict[str, Any]) -> dict[str, Any]:
     need(spec["kind"] == "function-graph", "q13 requires a function graph")
     curve = spec["curves"][0]
     need(
-        curve["id"] == "p" and curve["domain"] == [start, 8],
-        "graph spans the stated solution domain",
+        curve["id"] == "p" and curve["domain"] == [start, end],
+        "graph spans the stated plotted interval",
     )
     # Route 1: nonzero equilibria satisfy 1-P/K=0.
     equilibrium = capacity
@@ -85,7 +86,7 @@ def _check_q13(item: dict[str, Any]) -> dict[str, Any]:
         "all distractor reasons",
     )
     need(
-        "positive equilibrium" in item["solution"][0]["text"]
+        "equilibria" in item["solution"][0]["text"]
         and "P=12" in item["solution"][0]["text"],
         "rationale derives the capacity",
     )
