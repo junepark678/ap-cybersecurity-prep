@@ -38,28 +38,23 @@ rationale:
     liters. At 4 liters per gallon, 26.25÷4=6.5625 gallons remain. Converting before the drain gives (5÷4)×7×(3/4)=6.5625
     as well.
 - type: paragraph
-  text: Choice B is incorrect. Reports the 7-minute operating time as the number of gallons and ignores
-    the rate and conversion.
+  text: Choice B is incorrect. Skips the drain and converts all 35 liters, giving 35÷4=8.75 gallons.
 - type: paragraph
-  text: Choice C is incorrect. Uses 7/5 liters per gallon by dividing time by rate, then computes 35÷(7/5)=25
-    instead of using the stated 4 liters per gallon.
+  text: Choice C is incorrect. Reports the drained 26.25 liters as gallons without converting the units.
 - type: paragraph
-  text: Choice D is incorrect. Multiplies the full 35 liters by 4 instead of dividing by 4, obtaining
-    140, and also does not account for the drained quarter.
+  text: Choice D is incorrect. After draining, multiplies 26.25 by 4 instead of dividing by 4, giving 105.
 distractors:
 - option: B
-  error: reports-operating-time
-  note: Reports the 7-minute operating time as the number of gallons and ignores the rate and conversion.
+  error: skips-drain
+  note: Skips the drain and converts all 35 liters, giving 35÷4=8.75 gallons.
 - option: C
-  error: uses-time-over-rate-as-conversion
-  note: Uses 7/5 liters per gallon by dividing time by rate, then computes 35÷(7/5)=25 instead of using
-    the stated 4 liters per gallon.
+  error: multiplies-by-conversion-factor
+  note: Reports the drained 26.25 liters as gallons without converting the units.
 - option: D
-  error: multiplies-by-liters-per-gallon
-  note: Multiplies the full 35 liters by 4 instead of dividing by 4, obtaining 140, and also does not
-    account for the drained quarter.
-skeleton: Multiply the constant rate by the operating time to find the total volume, then divide by the
-  number of liters in one gallon.
+  error: reverses-conversion-after-drain
+  note: After draining, multiplies 26.25 by 4 instead of dividing by 4, giving 105.
+skeleton: Multiply rate by time to find the total liters, retain the fraction left after draining one quarter,
+  then divide by liters per gallon.
 params:
   rate: 5
   mins: 7
@@ -73,9 +68,9 @@ bindings:
   text: <<rate>>*<<mins>>*(3/4)/<<liters_per_gallon>>
 options:
   A: '6.5625'
-  B: '7.0000'
-  C: '25.0000'
-  D: '140.0000'
+  B: '8.7500'
+  C: '26.2500'
+  D: '105.0000'
 key: A
 calculator_path:
 - op: evaluate
