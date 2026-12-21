@@ -59,36 +59,48 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m1-q02") if item is None else item
-    shift, power, radicand = checks.inputs(
-        item, "shift", "square", "radicand",
+    positive_factor, negative_factor, zero = checks.inputs(
+        item, "positive", "negative", "zero",
         task="What is the positive solution to the equation",
         bindings=[
             checks.bound(
                 "stem",
                 r"What is the positive solution to the equation "
-                r"\((x-<<shift>>)^<<square>>=<<radicand>>\)?",
+                r"\((x-<<positive>>)(x+<<negative>>)=<<zero>>\)?",
             )
         ],
     )
-    checks.need(power == 2, "equation is not a square equation")
-    root = int(radicand**0.5)
-    checks.need(root * root == radicand, "radicand does not have an integer square root")
-    positive = shift + root
-    negative = shift - root
+    checks.need(
+        positive_factor > 0 and negative_factor > 0 and zero == 0,
+        "factors must give opposite-sign roots of a zero product",
+    )
+    positive = positive_factor
+    negative = -negative_factor
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in opts.items() if value == positive])
     checks.need(opts[item["key"]] == positive, "key is not the positive solution")
-    expected = {"other-root": negative, "reversed-shift": root - shift, "misses-shift": root}
+    expected = {
+        "other-root": negative,
+        "reports-factor-constant": negative_factor,
+        "averages-factor-constants": (positive_factor + negative_factor) / 2,
+    }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == expected[d["error"]], f"unreproduced {d['error']}")
     # Check both branches by substitution and verify the positive branch directly.
-    checks.need((positive - shift) ** power == radicand, "positive branch fails substitution")
-    checks.need((negative - shift) ** power == radicand, "other branch fails substitution")
-    checks.need(positive > 0 and negative < 0, "branches do not match requested positive root")
+    checks.need(
+        (positive - positive_factor) * (positive + negative_factor) == zero,
+        "positive root fails substitution",
+    )
+    checks.need(
+        (negative - positive_factor) * (negative + negative_factor) == zero,
+        "other root fails substitution",
+    )
+    checks.need(positive > 0 and negative < 0, "roots do not match requested positive root")
+    checks.need(positive == 13 and negative == -7, "frozen roots changed")
     return checks.record(
         "exact",
-        f"positive solution {positive}",
-        ["square-root branches and shift", "substitute both roots"],
+        f"zero-product roots are {positive} and {negative}",
+        ["set each factor to zero", "substitute both roots into the product"],
     )
 
 
@@ -236,10 +248,17 @@ def test_changed_assigned_key_is_rejected(item_id: str, function: Any) -> None:
 
 @pytest.mark.parametrize(
     "item_id, function, parameter",
-    [("sat-2-m1-q02", q02, "radicand"), ("sat-2-m1-q04", q04, "opposite")],
+    [("sat-2-m1-q02", q02, "positive"), ("sat-2-m1-q04", q04, "opposite")],
 )
 def test_changed_assigned_param_is_rejected(item_id: str, function: Any, parameter: str) -> None:
     item = checks.load(item_id)
     item["params"][parameter] += 1
     with pytest.raises(checks.CheckFailure):
         function(item)
+
+
+def test_q02_changed_factor_is_rejected() -> None:
+    item = checks.load("sat-2-m1-q02")
+    item["params"]["positive"] = 12
+    with pytest.raises(checks.CheckFailure):
+        q02(item)

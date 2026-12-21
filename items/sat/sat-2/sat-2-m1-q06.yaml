@@ -63,4 +63,4 @@ key:
 calculator_path:
 - op: plot
   expr: x^2-4
-  reads: the positive x-intercept is where the plotted output equals <<zero>>
+  reads: The graphs intersect at (2, 0), so the submitted positive x-coordinate is 2.

@@ -96,7 +96,9 @@ def check_q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {
                 "op": "plot",
                 "expr": "x^2-4",
-                "reads": "the positive x-intercept is where the plotted output equals <<zero>>",
+                "reads": (
+                    "The graphs intersect at (2, 0), so the submitted positive x-coordinate is 2."
+                ),
             }
         ],
         "calculator plot path does not match the quadratic and constant outputs",
@@ -234,3 +236,23 @@ def test_changed_param_fails() -> None:
     except CheckFailure:
         return
     raise AssertionError("changed parameter passed")
+
+
+def test_q06_read_and_param_mutations_fail() -> None:
+    item = deepcopy(load("sat-2-m1-q06"))
+    item["calculator_path"][0]["reads"] = "x=2"
+    try:
+        check_q06(item)
+    except CheckFailure:
+        pass
+    else:
+        raise AssertionError("changed graph read passed")
+
+    item = deepcopy(load("sat-2-m1-q06"))
+    item["params"]["b"] = 9
+    try:
+        check_q06(item)
+    except CheckFailure:
+        pass
+    else:
+        raise AssertionError("changed graph parameter passed")

@@ -24,46 +24,46 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: solve-shifted-square-equation-positive-root
+  task_shape: solve-factored-quadratic-zero-product-positive-root
   concept: nonlinear-equation-in-one-variable
   evidence_kind: symbolic
   direction: find-positive-solution
 stem:
 - type: paragraph
-  text: What is the positive solution to the equation \((x-3)^2=49\)?
+  text: What is the positive solution to the equation \((x-13)(x+7)=0\)?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Taking square roots gives x − 3 = 7 or x − 3 = −7. Adding 3 gives x = 10
-    or x = −4, so the positive solution is 10.
+  text: Choice D is correct. A product is zero when at least one factor is zero, so x − 13 = 0 or
+    x + 7 = 0. The solutions are 13 and −7; the positive solution is 13.
 - type: paragraph
-  text: Choice A is incorrect. It is the other solution, −4, which is not positive.
+  text: Choice A is incorrect. It is the other solution, −7, which is not positive.
 - type: paragraph
-  text: Choice B is incorrect. Subtracting 3 from the positive square root instead of adding it gives
-    7 − 3 = 4, which does not solve the equation.
+  text: Choice B is incorrect. It reports the magnitude 7 from the constant factor instead of setting
+    each factor equal to zero.
 - type: paragraph
-  text: Choice C is incorrect. It omits the shift by 3 and reports \(\sqrt{49}=7\).
+  text: Choice C is incorrect. It averages the factor constants, (13 + 7)/2 = 10, instead of solving either factor.
 distractors:
 - option: A
   error: other-root
-  note: Takes the negative square-root branch and reports x = 3 − 7 = −4.
+  note: Takes x + 7 = 0 and reports x = −7, despite the positive-root condition.
 - option: B
-  error: reversed-shift
-  note: Subtracts the shift from the positive square root, reporting 7 − 3 = 4.
+  error: reports-factor-constant
+  note: Reports the magnitude 7 from x + 7 instead of solving x + 7 = 0.
 - option: C
-  error: misses-shift
-  note: Takes the positive square root but omits adding 3, reporting 7.
-skeleton: Solve a shifted-square equation and select its positive solution.
+  error: averages-factor-constants
+  note: Averages the factor constants, (13 + 7)/2 = 10, instead of solving either factor.
+skeleton: Solve a factored nonlinear equation by applying the zero-product property and select its positive solution.
 params:
-  shift: 3
-  square: 2
-  radicand: 49
+  positive: 13
+  negative: 7
+  zero: 0
 task: What is the positive solution to the equation
 bindings:
 - in: stem
-  text: What is the positive solution to the equation \((x-<<shift>>)^<<square>>=<<radicand>>\)?
+  text: What is the positive solution to the equation \((x-<<positive>>)(x+<<negative>>)=<<zero>>\)?
 options:
-  A: '-4'
-  B: '4'
-  C: '7'
-  D: '10'
+  A: '-7'
+  B: '7'
+  C: '10'
+  D: '13'
 key: D
