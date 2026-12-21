@@ -1,0 +1,66 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q04
+slot:
+  number: 4
+  module: mcq-a
+  unit: 6
+  strand: u6-sum-limit
+  skill_group: 2.C-2.E
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: setup
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: translate
+    given: integral-expression
+    concept: integral-to-riemann-limit
+stem:
+- type: paragraph
+  text: 'Which limit expression is equal to \(\int_0^2 x^2\,dx\) when the interval is divided into \(n\) equal subintervals and right endpoints are used?'
+options:
+  A: \(\lim_{n\to\infty}\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^2\)
+  B: \(\lim_{n\to\infty}\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^2\frac{1}{n}\)
+  C: \(\lim_{n\to\infty}\sum_{i=1}^{n}\left(\frac{2(i-1)}{n}\right)^2\frac{2}{n}\)
+  D: \(\lim_{n\to\infty}\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^2\frac{2}{n}\)
+key: D
+solution:
+- type: paragraph
+  text: 'The width of each of \(n\) equal subintervals in \([0,2]\) is \(\Delta x=\frac{2}{n}\). The right endpoint of subinterval \(i\) is \(x_i=\frac{2i}{n}\), so the Riemann sum uses the integrand value \(x_i^2\) multiplied by \(\Delta x\).'
+- type: math-display
+  tex: \int_0^2x^2\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^2\frac{2}{n}.
+methods:
+- name: right-endpoint-riemann-sum
+  summary: Find the subinterval width and right endpoint, then substitute them into the Riemann sum definition.
+- name: uniform-partition-definition
+  summary: 'For a uniform partition use \(a+i\Delta x\) as the right endpoint and multiply each function value by \(\Delta x\).'
+distractors:
+- option: A
+  error: omit-subinterval-width
+  note: Evaluates the function at each right endpoint but omits the factor \(\Delta x\) from the sum.
+- option: B
+  error: use-unit-interval-width
+  note: 'Uses \(1/n\) as the width, as if the interval had length one, instead of using the length-two interval.'
+- option: C
+  error: use-left-endpoints
+  note: 'Uses the left endpoint of each subinterval, \(2(i-1)/n\), despite the instruction to use right endpoints.'
+skeleton: Translate an integral on a uniform partition into a right-endpoint Riemann sum.
+params:
+  lower: 0
+  upper: 2
+  exponent: 2
+bindings:
+- in: stem
+  at: '0'
+  text: 'Which limit expression is equal to \(\int_<<lower>>^<<upper>> x^<<exponent>>\,dx\) when the interval is divided into \(n\) equal subintervals and right endpoints are used?'
+task: 'Which limit expression is equal to \(\int_0^2 x^2\,dx\) when the interval is divided into \(n\) equal subintervals and right endpoints are used?'
