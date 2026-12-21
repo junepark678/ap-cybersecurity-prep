@@ -32,31 +32,32 @@ SHARED = [
 ]
 PARTS = {
     "a": (
-        "Use a calculator to find b in (1, 1.25), then find the area of R in square units "
-        "by showing and evaluating the definite integral from 0 to b. Use the unrounded "
-        "intersection value and report the area to three decimal places.",
+        r"Use a calculator to find \(b\) in \((1, 1.25)\), then find the area of \(R\) in "
+        r"square units by showing and evaluating the definite integral from \(0\) to \(b\). "
+        r"Use the unrounded intersection value and report the area to three decimal places.",
         [
             bound(
                 "stem",
-                "Use a calculator to find b in (<<lower>>, <<upper>>), then find the area of R "
-                "in square units by showing and evaluating the definite integral from 0 to b. "
-                "Use the unrounded intersection value and report the area to three decimal places.",
+                r"Use a calculator to find \(b\) in \((<<lower>>, <<upper>>)\), then find the "
+                r"area of \(R\) in square units by showing and evaluating the definite integral "
+                r"from \(0\) to \(b\). Use the unrounded intersection value and report the area "
+                r"to three decimal places.",
                 "0",
             ),
-            bound("path", "(x+1.5)-(x^5+0.2*sin(x))"),
+            bound("path", "(x+1.5)-(x^5+0.35*sin(x))"),
         ],
     ),
     "b": (
         r"The region \(R\) is revolved about the \(x\)-axis. Find the volume of the resulting "
         r"solid, in cubic units. Show your integral and give the volume to three decimal places.",
-        [bound("path", "pi*((x+1.5)^2-(x^5+0.2*sin(x))^2)")],
+        [bound("path", "pi*((x+1.5)^2-(x^5+0.35*sin(x))^2)")],
     ),
     "c": (
         r"A solid has base \(R\). Cross sections perpendicular to the \(x\)-axis are isosceles "
         r"right triangles with hypotenuse equal to the vertical distance between the curves. "
         r"Explain how the hypotenuse determines each area, then find the volume. Show the "
         r"integral and give the answer to three decimals.",
-        [bound("path", "((x+1.5)-(x^5+0.2*sin(x)))^2/4")],
+        [bound("path", "((x+1.5)-(x^5+0.35*sin(x)))^2/4")],
     ),
 }
 
@@ -85,7 +86,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     problems = check_frq(item, plan, BASE)
     need(not problems, "; ".join(f"{p.where}: {p.measured}" for p in problems))
     offset, power, scale, left = (float(values[k]) for k in ("offset", "power", "scale", "left"))
-    need((offset, power, scale, left) == (1.5, 5.0, 0.2, 0.0), "bound parameters changed")
+    need((offset, power, scale, left) == (1.5, 5.0, 0.35, 0.0), "bound parameters changed")
 
     def f(x: float) -> float:
         return x + offset
@@ -99,7 +100,9 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     def diff_prime(x: float) -> float:
         return 1 - power * x ** (power - 1) - scale * math.cos(x)
 
-    bisection = bisect(diff, 1, 1.25)
+    lo, hi = float(values["lower"]), float(values["upper"])
+    need((lo, hi) == (1, 1.25), "intersection interval changed")
+    bisection = bisect(diff, lo, hi)
     root = newton(diff, diff_prime, 1.2)
     need(
         1 < bisection < 1.25 and abs(bisection - root) < 1e-13,
@@ -110,7 +113,19 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "intersection interval must bracket one crossing",
     )
     need(1 - power + scale < 0, "intersection is not unique on [1, 1.25]")
+    # g(x) <= x + scale < f(x) for 0 <= x <= 1. For x >= 1 the gap decreases.
+    need(offset > scale and power >= 1, "another crossing possible before the bracket")
     b = bisection
+    steps = part_of(item, "a")["calculator_path"]
+    cross = steps[0]
+    need(
+        len(steps) == 2
+        and cross["op"] == "intersect"
+        and cross["exprs"] == ["x+1.5", "x^5+0.35*sin(x)"]
+        and cross["interval"] == ["1", "1.25"]
+        and f"b = {steps[-1]['to']};" in cross["reads"],
+        "calculator crossing or reported bound changed",
+    )
 
     def area_integrand(x: float) -> float:
         return f(x) - g(x)
@@ -123,8 +138,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
     integrands = (area_integrand, washer_integrand, triangle_integrand)
     nums_gk = tuple(gauss_kronrod(q, left, b) for q in integrands)
-    nums_simpson = tuple(_simpson(q, left, b) for q in integrands)
-    expected = ("1.895", "14.372", "0.800")
+    nums_simpson = tuple(_simpson(q, left, root) for q in integrands)
+    expected = ("1.800", "13.874", "0.731")
     for i, (value, independent, wanted) in enumerate(
         zip(nums_gk, nums_simpson, expected, strict=True)
     ):
@@ -142,7 +157,10 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         )
         calc = part["calculator_path"]
         need(
-            calc[-1]["to"] == calc[0].get("reads", "").split("b = ")[-1].split(";")[0]
+            len(calc) == (2 if pid == "a" else 1)
+            and calc[-1]["op"] == "integral"
+            and calc[-1]["from"] == "0"
+            and calc[-1]["to"] == steps[-1]["to"]
             and abs(float(calc[-1]["to"]) - b) < 1e-14,
             f"part {pid}: calculator bound differs from computed intersection",
         )
@@ -154,7 +172,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         need(
             wanted in point["earns"]
             and trunc in point["earns"]
-            and f"{value:.6f}"[:5] in point["earns"],
+            and f"must begin with {trunc}" in point["earns"],
             f"part {pid}: rubric omits rounding/truncation/prefix",
         )
         for criterion in part["rubric"]:
@@ -168,12 +186,27 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
                 and earning["response"] != denying["response"],
                 f"{criterion['id']}: examples invalid",
             )
+        last = part["rubric"][2]
+        response = last["examples"]["earning"]["response"]
+        if pid == "c":
+            need(
+                all(t in response for t in ("hypotenuse", "h^2/4", "integrating", "cubic units")),
+                "triangle justification is incomplete",
+            )
+        else:
+            unit = "square units" if pid == "a" else "cubic units"
+            need(last["units"] == unit and unit in response, f"part {pid}: units differ")
+        setup = part["rubric"][0]["examples"]
         need(
-            "square units" in part["rubric"][2]["units"]
-            if pid == "a"
-            else "cubic units" in part["rubric"][2]["units"],
-            f"part {pid}: units differ",
+            setup["earning"]["response"][:-2] in point["examples"]["earning"]["response"],
+            f"part {pid}: evaluation uses a different setup",
         )
+        if pid == "b":
+            need(
+                "omits the outer disk" in setup["not_earning"]["verdict"]
+                and "equivalent setup" in part["rubric"][0]["earns"],
+                "rotation credit or missing disk verdict changed",
+            )
 
     need(
         len(item["parts"]) == 3 and sum(len(p["rubric"]) for p in item["parts"]) == 9,
@@ -185,7 +218,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "figure region disagrees with item",
     )
     need(
-        fig["curves"][0]["expr"] == "x+1.5" and fig["curves"][1]["expr"] == "x^5+0.2*sin(x)",
+        fig["curves"][0]["expr"] == "x+1.5" and fig["curves"][1]["expr"] == "x^5+0.35*sin(x)",
         "figure curves disagree with bound functions",
     )
     return {
@@ -203,6 +236,10 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 def records() -> dict[str, dict[str, Any]]:
     return check(load_yaml(BASE / f"{ID}.yaml"))
+
+
+def test_numerical_region() -> None:
+    need(set(records()) == {f"{ID}/{pid}" for pid in PARTS}, "missing part")
 
 
 @pytest.mark.parametrize(
