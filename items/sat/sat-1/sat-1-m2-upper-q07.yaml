@@ -22,30 +22,30 @@ provenance:
   original: true
   statement: "The absolute value equation, the line and the question are composed for this form from general knowledge of systems of equations; no published, practice or public-domain question was consulted, quoted or adapted. Copy edit credit: gpt-6-luna (openai)."
 fingerprint:
-  task_shape: sum-of-y-values-of-two-solutions
+  task_shape: horizontal-distance-midpoint-to-vertex
   concept: absolute-value-meets-a-line
   evidence_kind: symbolic
-  direction: find-sum
+  direction: find-horizontal-distance
 stem:
 - type: paragraph
-  text: In the \(xy\)-plane, the graphs of \(y = \lvert 2x - 11 \rvert\) and \(y = x + 2\) intersect at two points. Let the solutions be \((x_P,y_P)\) and \((x_Q,y_Q)\). What is the sum of the \(y\)-coordinates of the two solutions?
+  text: In the \(xy\)-plane, the graphs of \(y = \lvert 2x - 11 \rvert\) and \(y = x + 2\) intersect at points \(P\) and \(Q\). Let \(M\) be the midpoint of segment \(PQ\), and let \(V\) be the vertex of the absolute value graph. What is the horizontal distance between \(M\) and \(V\)?
 key:
-- '20'
+- '5/2'
 rationale:
 - type: paragraph
   text: At each intersection, \(\lvert 2x - 11 \rvert = x + 2\). If \(2x - 11 = x + 2\), then \(x = 13\) and \(y = 15\). If \(-(2x - 11) = x + 2\), then \(11 - 2x = x + 2\), so \(x = 3\) and \(y = 5\). Both intersections are valid because each has \(y \ge 0\).
 - type: paragraph
-  text: The solutions are \((x_P,y_P)=(3,5)\) and \((x_Q,y_Q)=(13,15)\). The sum of the y-coordinates is \(5 + 15 = 20\). Graphing both equations shows the same two crossings, at \((3,5)\) and \((13,15)\). Entering 20 is accepted.
+  text: 'The intersections are \(P=(3,5)\) and \(Q=(13,15)\). Thus the x-coordinate of their midpoint is \(x_M=(3+13)/2=8\), while the vertex is \(V=(11/2,0)\), so its x-coordinate is \(11/2\). The horizontal distance is the difference of these x-coordinates: \(\lvert 8-11/2\rvert=5/2\). Graphing both equations shows the same crossings and vertex. Entering \(5/2\) or 2.5 is accepted.'
 distractors:
-- value: '16'
-  error: sums-the-x-coordinates
-  note: Solves both cases, x = 13 and x = 3, but adds the x-coordinates, 13 + 3 = 16, instead of the y-coordinates.
-- value: '15'
-  error: keeps-one-solution
-  note: Solves only the case 2x - 11 = x + 2, so x = 13, and reports its y-coordinate, 13 + 2 = 15.
 - value: '8'
-  error: wrong-sign-in-second-case
-  note: Writes the second case as 2x + 11 = x + 2, so x = -9 and y = -7, then adds 15 + (-7) = 8.
+  error: reports-midpoint-x
+  note: Finds the midpoint x-coordinate 8 and reports it without subtracting the vertex x-coordinate.
+- value: '5'
+  error: uses-half-intersection-span
+  note: Takes half the horizontal distance between P and Q, 10/2 = 5, but does not account for the vertex's offset from the midpoint.
+- value: '10'
+  error: uses-vertical-distance
+  note: Computes the vertical separation between M, whose y-coordinate is 10, and V, whose y-coordinate is 0, instead of the horizontal distance.
 calculator_path:
 - op: plot
   expr: abs(2*x-11)
@@ -53,12 +53,12 @@ calculator_path:
 - op: plot
   expr: x+2
   reads: with the window set to x from -2 to 16 and y from -2 to 18, the line crosses the V at two points, (3, 5) and (13, 15)
-skeleton: Split an absolute value equation into its two cases, solve each against the line, check that each solution is valid and add the requested coordinates.
+skeleton: Split an absolute value equation into its two cases, solve each against the line, find the midpoint x-coordinate from the two intersections, then compare it with the vertex x-coordinate.
 params:
   a: 2
   b: 11
   c: 2
-task: What is the sum of the \(y\)-coordinates of the two solutions?
+task: What is the horizontal distance between \(M\) and \(V\)?
 bindings:
 - in: stem
   text: \(y = \lvert <<a>>x - <<b>> \rvert\)

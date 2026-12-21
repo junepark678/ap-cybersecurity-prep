@@ -41,7 +41,7 @@ STRUCTURAL = {U.format(1), U.format(6), U.format(19)}
 SPR_M2_UPPER = {
     U.format(4): [".45"],
     U.format(6): ["6"],
-    U.format(7): ["20"],
+    U.format(7): ["2.5"],
     U.format(11): ["7.2"],
     U.format(18): ["2.666", "2.667", "8/3"],
 }
@@ -192,6 +192,7 @@ def test_a_changed_m2_upper_key_fails_its_check(copy_of_items: Path, number: int
         (3, "op: evaluate", "op: plot"),
         (7, "lowest point at (5.5, 0)", "lowest point at (3.4, 0)"),
         (7, "lowest point at (5.5, 0)", "highest point at (5.5, 0)"),
+        (7, "What is the horizontal distance between", "What is the vertical distance between"),
         (7, "two points, (3, 5)", "two points, (3, 6)"),
         (7, "two points, (3, 5) and (13, 15)", "two points, (5, 3) and (15, 13)"),
         (7, "the line crosses the V", "the line is tangent to the V"),
@@ -428,7 +429,11 @@ def test_the_pattern_of_the_options_must_not_name_the_key_at_q10() -> None:
             r"correspond to \(D\), \(E\) and \(F\)",
             r"correspond to \(E\), \(D\) and \(F\)",
         ),
-        (7, r"sum of the \(y\)-coordinates", r"sum of the \(x\)-coordinates"),
+        (
+            7,
+            r"horizontal distance between \(M\) and \(V\)",
+            r"vertical distance between \(M\) and \(V\)",
+        ),
         (8, r"a+b=4", r"a+b=3"),
         (5, "reach the water", "reach its greatest height"),
         (16, r"\lvert x^2 - 6x \rvert = 5", r"x^2 - 6x = 5"),
