@@ -20,59 +20,60 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: compare-series-and-gap-over-time
-  concept: fabric-light-exposure
-  evidence_kind: paired-retention-measurements
-  direction: compare-baseline-and-changing-gap
+  task_shape: compare-series-and-variable-gap-over-time
+  concept: seedling-irrigation-water-retention
+  evidence_kind: paired-medium-water-measurements
+  direction: compare-baseline-and-later-values
 passage:
   kind: text
   paragraphs:
-  - A materials lab tested a new coating intended to slow the fading of dyed fabric under bright light.
-    Identical cloth strips received either the coating or a clear rinse with no active ingredient, then
-    were exposed to the same lamp. Technicians measured color retention on a scale from 0 to 100 at regular
-    intervals; higher values indicate less fading. The lab’s report cautions that these controlled results
-    do not establish how the coating will perform after repeated washing.
+  - An agricultural lab compared two irrigation schedules for seedlings in identical trays. Both
+    schedules delivered the same weekly volume of water, but one supplied it in small daily amounts
+    and the other in two larger doses. Researchers weighed the trays at the end of each week to
+    estimate water remaining in the growing medium. The graph reports the mean remaining water for
+    each schedule; it does not measure plant growth.
 stem:
 - type: paragraph
-  text: Which statement about the test results is best supported by the graph?
+  text: Which statement about the results is best supported by the graph?
 options:
-  A: At every later measurement, the control retained more color than the coated fabric.
-  B: Coated fabric retained more color at each later point, with a widening gap.
-  C: The two fabrics began at different retention levels before exposure.
-  D: The coated fabric’s retention remained unchanged after the first measurement.
+  A: The two schedules began with different amounts of water in the medium.
+  B: The daily schedule left more water at each later point, with gaps that varied.
+  C: The two schedules left exactly the same amount at every measurement.
+  D: The daily schedule produced more plant growth at every measurement.
 key: B
 support:
   quotes:
-  - higher values indicate less fading
+  - Both schedules delivered the same weekly volume of water
+  - weighed the trays at the end of each week to estimate water remaining
+  - it does not measure plant growth
 rationale:
 - type: paragraph
-  text: Choice B is correct. Both series begin at 95, then the coated values exceed the control at each
-    time; the difference grows from 8 points at 3 hours to 26 at 12 hours.
+  text: Choice B is correct. At each post-start measurement the daily-schedule series is higher;
+    the vertical gaps are not constant.
 - type: paragraph
-  text: Choice A is incorrect. After the shared starting value, the coated series is higher at every measurement.
+  text: Choice A is incorrect. The plotted series share the same starting value.
 - type: paragraph
-  text: Choice C is incorrect. Both fabrics start at 95 before exposure.
+  text: Choice C is incorrect. Their later plotted values differ.
 - type: paragraph
-  text: Choice D is incorrect. The coated value falls from 95 to 72, though it falls less than the control
-    value.
+  text: Choice D is incorrect. The graph measures remaining water, not plant growth.
 distractors:
 - option: A
-  error: reverses-series
-  note: After the shared starting value, the coated series is higher at every measurement.
-- option: C
   error: misreads-baseline
-  note: Both fabrics start at 95 before exposure.
+  note: The plotted series share the same starting value.
+- option: C
+  error: false-equality
+  note: Their later plotted values differ.
 - option: D
-  error: confuses-relative-with-constant
-  note: The coated value falls from 95 to 72, though it falls less than the control value.
+  error: unsupported-outcome
+  note: The graph measures remaining water, not plant growth.
 figure:
   spec: figures/sat-2-r1-q12.fig.yaml
   svg: figures/sat-2-r1-q12.svg
-  alt: 'Line graph: Color retention under bright light. The horizontal axis shows Hours of exposure, with
-    the categories 0, 3, 6, 9 and 12; the vertical axis shows Color retention from 40 to 100. It shows
-    Coated fabric and Control fabric.'
-  long_description: 'Coated fabric by hours of exposure: 0: 95; 3: 90; 6: 84; 9: 78; 12: 72. Control fabric
-    by hours of exposure: 0: 95; 3: 82; 6: 69; 9: 57; 12: 46.'
+  alt: 'Line graph: Water remaining under two irrigation schedules. The horizontal axis shows Week,
+    with the categories 0, 1, 2, 3 and 4; the vertical axis shows Water remaining (mL) from 0 to
+    100. It shows Small daily doses and Two larger doses.'
+  long_description: 'Small daily doses by week: 0: 100; 1: 82; 2: 68; 3: 55; 4: 44. Two larger doses
+    by week: 0: 100; 1: 75; 2: 61; 3: 51; 4: 43.'

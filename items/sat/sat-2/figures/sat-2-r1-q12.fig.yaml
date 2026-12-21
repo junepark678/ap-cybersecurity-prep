@@ -1,35 +1,35 @@
 schema_version: 1
 id: sat-2-r1-q12
 kind: line-graph
-title: Color retention under bright light
-x_label: Hours of exposure
-y_label: Color retention
+title: Water remaining under two irrigation schedules
+x_label: Week
+y_label: Water remaining (mL)
 categories:
 - '0'
+- '1'
+- '2'
 - '3'
-- '6'
-- '9'
-- '12'
+- '4'
 series:
-- id: coated
-  label: Coated fabric
+- id: daily
+  label: Small daily doses
   values:
-  - 95
-  - 90
-  - 84
-  - 78
-  - 72
-- id: control
-  label: Control fabric
-  values:
-  - 95
+  - 100
   - 82
-  - 69
-  - 57
-  - 46
+  - 68
+  - 55
+  - 44
+- id: twice
+  label: Two larger doses
+  values:
+  - 100
+  - 75
+  - 61
+  - 51
+  - 43
 y:
-  min: 40
+  min: 0
   max: 100
-  step: 10
+  step: 20
 scale: 16
 value_labels: true

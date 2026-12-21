@@ -1,32 +1,29 @@
 schema_version: 1
 id: sat-2-r1-q11
 kind: bar-graph
-title: Plastic pieces in weekly inlet nets
-x_label: Study week
-y_label: Pieces collected
+title: Minutes to map shoreline sections
+x_label: Survey site
+y_label: Minutes
 categories:
-- '1'
-- '2'
-- '3'
-- '4'
+- North_Cove
+- Reed_Point
+- South_Inlet
 series:
-- id: boom
-  label: Boom inlet
+- id: fixed
+  label: Fixed baseline
   values:
-  - 5
-  - 4
-  - 6
-  - 3
-- id: open
-  label: Unprotected inlet
+  - 42
+  - 55
+  - 48
+- id: shoreline
+  label: Shoreline-following
   values:
-  - 9
-  - 8
-  - 10
-  - 7
+  - 30
+  - 38
+  - 40
 y:
   min: 0
-  max: 12
-  step: 2
+  max: 60
+  step: 10
 scale: 18
 value_labels: true
