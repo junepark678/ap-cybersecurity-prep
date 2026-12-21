@@ -68,7 +68,11 @@ def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
     need(item["key"] == item["slot"]["planned_key"] == "A", "key and frozen plan")
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
-        == {"B": "omit-left-endpoint", "C": "compare-inputs-instead", "D": "choose-greatest-value"},
+        == {
+            "B": "omit-left-endpoint",
+            "C": "report-first-interior-row",
+            "D": "choose-greatest-value",
+        },
         "each wrong answer has its specified error",
     )
     return record(
