@@ -40,6 +40,26 @@ Use the trapezoidal rule with x=0,2,4 and f-values 2,4,1.
 
 For H(x)=∫_0^x(2t+1)dt, find H′(3) and H(3).
 
+**Calculator lab — Net fluid accumulation**
+
+A tank’s flow rate is \(q(t)=t-1\) liters per minute, where \(t\) is time in
+minutes after a valve opens. Predict the net amount of fluid added from
+\(t=0\) to \(t=3\), keeping track of the interval when fluid is leaving. Start
+with an empty graphing calculator, select **Radians**, press **Reset view**,
+then type the row below and press **Enter**.
+
+```text
+integral(x-1,0,3)
+```
+
+Read the result in the accessible text readout. Explain why the integral is
+signed net accumulation, identify the negative-rate interval, and state the
+result’s units. Compare it with your hand prediction and describe one way the
+net amount differs from total fluid moved.
+
+**Paper route.** Integrate \(q(t)\) on \([0,3]\), or split at \(t=1\) into
+leaving and entering intervals. Check the signed result in liters.
+
 ## Definite integral as a limit of sums
 
 **Scope** Shared AB and BC.
