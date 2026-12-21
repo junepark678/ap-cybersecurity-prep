@@ -27,7 +27,7 @@ slot:
     concept: geometric-sum-shifted-index
 stem:
 - type: paragraph
-  text: Find the sum of the series. \(\sum_{n=2}^{\infty}140(0.3)^n\)?
+  text: Find the sum of the series. \(\sum_{n=2}^{\infty}140(0.3)^n\).
 options:
   A: \(12.6\)
   B: \(18.0\)
@@ -61,5 +61,5 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: Find the sum of the series. \(\sum_{n=<<start>>}^{\infty}<<scale>>(<<ratio>>)^n\)?
+  text: Find the sum of the series. \(\sum_{n=<<start>>}^{\infty}<<scale>>(<<ratio>>)^n\).
 task: Find the sum of the series.

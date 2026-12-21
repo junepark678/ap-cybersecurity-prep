@@ -177,6 +177,9 @@ def check_q11() -> dict[str, Any]:
     )
     need(at == 0 and constant == 1 and power == 2, "both cancellations must leave a quadratic")
     answer = rate**2 / (scale * power)
+    # At a nonzero sample, compare against the numerator with the exponential linearized.
+    sample = Fraction(1, 10)
+    linear_numerator = (1 + rate * sample) - constant - rate * sample
 
     # Average the two sides of the limit to cancel the odd error term, then extrapolate in h².
     def centered(h: float) -> float:
@@ -190,7 +193,8 @@ def check_q11() -> dict[str, Any]:
         numeric,
         ("twice-lhopital", "numeric-centered-limit"),
         {
-            "truncate-exponential-at-linear-term": Fraction(0),
+            "truncate-exponential-at-linear-term": linear_numerator
+            / (scale * sample ** int(power)),
             "reverse-final-quotient": 1 / answer,
             "drop-denominator-coefficient": rate**2 / power,
         },
@@ -299,7 +303,9 @@ def check_q21() -> dict[str, Any]:
     need(lo + shift > 0 and power.denominator == 1 and power > 1, "convergent shifted power")
     base = lo + shift
     magnitude = int(power)
-    answer = scale / ((power - 1) * base ** (magnitude - 1))
+    upper_reciprocal = Fraction(0)  # The reciprocal of x + shift tends to zero.
+    upper_value = -scale * upper_reciprocal ** (magnitude - 1) / (power - 1)
+    answer = upper_value + scale / ((power - 1) * base ** (magnitude - 1))
 
     # x = lo + t/(1-t) maps the half-line to a finite integration interval.
     def transformed(t: float) -> float:
@@ -312,7 +318,7 @@ def check_q21() -> dict[str, Any]:
         numeric,
         ("improper-power-antiderivative", "compactified-gauss-kronrod"),
         {
-            "evaluate-at-infinity-only": Fraction(0),
+            "evaluate-at-infinity-only": upper_value,
             "keep-original-power": scale / ((power - 1) * base**magnitude),
             "divide-by-original-power": scale / (power * base ** (magnitude - 1)),
         },
@@ -320,17 +326,28 @@ def check_q21() -> dict[str, Any]:
 
 
 def check_q27() -> dict[str, Any]:
-    item, (lo, hi, offset) = read("a-q27", "lo", "hi", "offset")
+    item, (lo, hi, offset, axis, peak_x, peak_y, crossing, trough_x, trough_y) = read(
+        "a-q27",
+        "lo",
+        "hi",
+        "offset",
+        "axis",
+        "peak_x",
+        "peak_y",
+        "crossing",
+        "trough_x",
+        "trough_y",
+    )
     spec = pilot.spec_of(item)
     (curve,) = spec["curves"]
-    vertices = [(Fraction(x), Fraction(y)) for x, y in curve["data"]]
+    vertices = [(lo, axis), (peak_x, peak_y), (crossing, axis), (trough_x, trough_y), (hi, axis)]
     xs, ys = zip(*vertices, strict=True)
     need(
         list(xs) == sorted(set(xs)) and (xs[0], xs[-1]) == (lo, hi),
         "ordered vertices span the integral",
     )
-    need(tuple(curve["domain"]) == (lo, hi) and len(vertices) == 5, "two triangular lobes")
-    need(ys[0] == ys[2] == ys[4] == 0 and ys[1] > 0 > ys[3], "signed triangular lobes")
+    need(tuple(curve["domain"]) == (lo, hi), "the curve domain spans the integral")
+    need(axis == 0 and peak_y > axis > trough_y, "signed triangular lobes")
     marks = [(Fraction(p["x"]), Fraction(p["y"])) for p in spec["points"]]
     need(
         marks == vertices
@@ -366,6 +383,7 @@ def check_q29() -> dict[str, Any]:
     # Each product of two angular factors at pi/4 has magnitude 1/2.
     dx = ((a - b) - (a + b)) / 2
     dy = ((a - b) + (a + b)) / 2
+    x_at_angle, y_at_angle = (a + b) / 2, (a + b) / 2
     angle = math.pi / float(divisor)
 
     def radial(t: float) -> float:
@@ -380,7 +398,7 @@ def check_q29() -> dict[str, Any]:
         ("exact-polar-product-rule", "numeric-cartesian-velocity"),
         {
             "invert-parametric-slope": dx / dy,
-            "use-radial-line-slope": Fraction(1),
+            "use-radial-line-slope": y_at_angle / x_at_angle,
             "take-absolute-slope": abs(dy / dx),
         },
     )
@@ -496,7 +514,7 @@ STEM = {
             bound(
                 "stem",
                 "Find the sum of the series. \\(\\sum_"
-                "{n=<<start>>}^{\\infty}<<scale>>(<<ratio>>)^n\\)?",
+                "{n=<<start>>}^{\\infty}<<scale>>(<<ratio>>)^n\\).",
                 "0",
             ),
         ],
@@ -565,7 +583,8 @@ STEM = {
         [
             bound(
                 "stem",
-                "On which interval is the graph of \\(f(x)=(x-<<shift>>)e^x\\) concave up?",
+                "What are all values of \\(x\\) for which the graph of "
+                "\\(f(x)=(x-<<shift>>)e^x\\) concave up?",
                 "0",
             ),
         ],
@@ -610,10 +629,20 @@ STEM = {
             bound(
                 "stem",
                 "The graph of \\(f\\) consists of the line segments shown. Evaluate the"
-                " integral. \\(\\int_{<<hi>>}^{<<lo>>}(f(x)+<<offset>>)\\,dx\\)?",
+                " integral. \\(\\int_{<<hi>>}^{<<lo>>}(f(x)+<<offset>>)\\,dx\\).",
                 "0",
             ),
             bound("figure", "y = f(x)", "curves.f.label"),
+            bound("figure", "<<lo>>", "curves.f.data.0.0"),
+            bound("figure", "<<axis>>", "curves.f.data.0.1"),
+            bound("figure", "<<peak_x>>", "curves.f.data.1.0"),
+            bound("figure", "<<peak_y>>", "curves.f.data.1.1"),
+            bound("figure", "<<crossing>>", "curves.f.data.2.0"),
+            bound("figure", "<<axis>>", "curves.f.data.2.1"),
+            bound("figure", "<<trough_x>>", "curves.f.data.3.0"),
+            bound("figure", "<<trough_y>>", "curves.f.data.3.1"),
+            bound("figure", "<<hi>>", "curves.f.data.4.0"),
+            bound("figure", "<<axis>>", "curves.f.data.4.1"),
         ],
     ),
     "a-q29": (
@@ -628,11 +657,11 @@ STEM = {
         ],
     ),
     "b-q02": (
-        "Use the trapezoidal rule.",
+        "Use a trapezoidal sum.",
         [
             bound(
                 "stem",
-                "At a papermaking rinse station, a nozzle sends water across a pulp screen. ",
+                "At a papermaking rinse station, a nozzle sends water across a pulp screen.",
                 "0",
             ),
             bound(
@@ -645,7 +674,7 @@ STEM = {
                 "stem",
                 "Using the subintervals defined by consecutive times in the table,"
                 " estimate the total volume of water sent across the screen during the"
-                " recorded interval. Use the trapezoidal rule. Give the estimate in liters.",
+                " recorded interval. Use a trapezoidal sum. Give the estimate in liters.",
                 "0",
             ),
             bound("stem", "\\(t\\)", "1.columns.0"),
@@ -668,7 +697,7 @@ STEM = {
                 "stem",
                 "Its area \\(A\\), in square millimeters, follows"
                 " \\(\\frac{dA}{dt}=<<rate>>A\\left(<<one>>-\\frac{A}{<<capacity>>}\\right)\\),"
-                " where \\(t\\) is measured in hours.",
+                " where \\(t\\) is measured in days.",
                 "0",
             ),
             bound(

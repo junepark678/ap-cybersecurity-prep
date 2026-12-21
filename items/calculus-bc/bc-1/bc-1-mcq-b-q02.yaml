@@ -27,10 +27,10 @@ slot:
     concept: trapezoidal-sum-unequal-widths
 stem:
 - type: paragraph
-  text: At a papermaking rinse station, a nozzle sends water across a pulp screen.  The table gives the flow
+  text: At a papermaking rinse station, a nozzle sends water across a pulp screen. The table gives the flow
     rate \(R(t)\), in liters per minute, at selected times \(t\) in minutes. Using the subintervals defined
     by consecutive times in the table, estimate the total volume of water sent across the screen during the
-    recorded interval. Use the trapezoidal rule. Give the estimate in liters.
+    recorded interval. Use a trapezoidal sum. Give the estimate in liters.
 - type: table
   columns:
   - \(t\)
@@ -90,14 +90,14 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: 'At a papermaking rinse station, a nozzle sends water across a pulp screen. '
+  text: At a papermaking rinse station, a nozzle sends water across a pulp screen.
 - in: stem
   at: '0'
   text: The table gives the flow rate \(R(t)\), in liters per minute, at selected times \(t\) in minutes.
 - in: stem
   at: '0'
   text: Using the subintervals defined by consecutive times in the table, estimate the total volume of water
-    sent across the screen during the recorded interval. Use the trapezoidal rule. Give the estimate in liters.
+    sent across the screen during the recorded interval. Use a trapezoidal sum. Give the estimate in liters.
 - in: stem
   at: 1.columns.0
   text: \(t\)
@@ -128,4 +128,4 @@ bindings:
 - in: stem
   at: 1.rows.0.4
   text: \(<<r_d>>\)
-task: Use the trapezoidal rule.
+task: Use a trapezoidal sum.

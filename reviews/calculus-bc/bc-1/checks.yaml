@@ -514,7 +514,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-a-q02
   response_format: choice-4
-  item_hash: 9285d09199a0352a988e83868e78802e582af9a1ff7054d65a8d490d34248a0e
+  item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
   author:
     model: gpt-6-2-sol
     family: openai
@@ -594,7 +594,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-a-q04
   response_format: choice-4
-  item_hash: 8b0335727ad1acfc7fb5a52900f23cb52323b273e169768cbe32611b927e1856
+  item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
   author:
     model: gpt-6-2-sol
     family: openai
@@ -794,7 +794,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-a-q14
   response_format: choice-4
-  item_hash: 1312084518575eb680a8f9a5b410e8deb68fd12dc486ae300c6afc79552bb37f
+  item_hash: bd090970f22df20cda3c3178247d970339d517950441616c58ffb11ef607e8e8
   author:
     model: gpt-6-2-sol
     family: openai
@@ -819,8 +819,8 @@ rows:
       detail: The BC bank duplicate and leak scan returned zero candidates.
     clues:
       result: clear
-      detail: All four options have the same notation style. Each wrong choice follows a distinct named
-        error and its value is recomputed.
+      detail: Checked nested intervals. Only the key gives all x-values with positive second derivative.
+        Each proper subinterval omits values required by the stem.
     figure:
       result: n/a
       detail: No figure in the slot.
@@ -954,7 +954,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-a-q27
   response_format: choice-4
-  item_hash: ec913dd52aae9f2215f2e42ad047465c7651b7791bdaae0bc62b71095a8e2e0e
+  item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
   author:
     model: gpt-6-2-sol
     family: openai
@@ -1035,7 +1035,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q02
   response_format: choice-4
-  item_hash: 0809d61e96bc7be61637043b47599e1fa1f09aeb3e1e8d6cd8d37bacdeb2cad2
+  item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
   author:
     model: gpt-6-2-sol
     family: openai
@@ -1075,7 +1075,7 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q08
   response_format: choice-4
-  item_hash: 76aa7c00308056b978e50abeb40837a7fb2f3c5ba618ceb97d0a37cf04b9b8be
+  item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
   author:
     model: gpt-6-2-sol
     family: openai

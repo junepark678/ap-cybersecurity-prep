@@ -27,7 +27,7 @@ slot:
     concept: integral-from-graph-with-properties
 stem:
 - type: paragraph
-  text: The graph of \(f\) consists of the line segments shown. Evaluate the integral. \(\int_{8}^{-3}(f(x)+2)\,dx\)?
+  text: The graph of \(f\) consists of the line segments shown. Evaluate the integral. \(\int_{8}^{-3}(f(x)+2)\,dx\).
 - type: figure
 figure:
   spec: figures/bc-1-mcq-a-q27.fig.yaml
@@ -70,11 +70,47 @@ params:
   hi: 8
   lo: -3
   offset: 2
+  axis: 0
+  peak_x: 0
+  peak_y: 4
+  crossing: 2
+  trough_x: 3
+  trough_y: -2
 bindings:
 - in: stem
   at: '0'
-  text: The graph of \(f\) consists of the line segments shown. Evaluate the integral. \(\int_{<<hi>>}^{<<lo>>}(f(x)+<<offset>>)\,dx\)?
+  text: The graph of \(f\) consists of the line segments shown. Evaluate the integral. \(\int_{<<hi>>}^{<<lo>>}(f(x)+<<offset>>)\,dx\).
 - in: figure
   at: curves.f.label
   text: y = f(x)
+- in: figure
+  at: curves.f.data.0.0
+  text: <<lo>>
+- in: figure
+  at: curves.f.data.0.1
+  text: <<axis>>
+- in: figure
+  at: curves.f.data.1.0
+  text: <<peak_x>>
+- in: figure
+  at: curves.f.data.1.1
+  text: <<peak_y>>
+- in: figure
+  at: curves.f.data.2.0
+  text: <<crossing>>
+- in: figure
+  at: curves.f.data.2.1
+  text: <<axis>>
+- in: figure
+  at: curves.f.data.3.0
+  text: <<trough_x>>
+- in: figure
+  at: curves.f.data.3.1
+  text: <<trough_y>>
+- in: figure
+  at: curves.f.data.4.0
+  text: <<hi>>
+- in: figure
+  at: curves.f.data.4.1
+  text: <<axis>>
 task: Evaluate the integral.

@@ -39,12 +39,18 @@ solution:
   text: Multiply the numerator and denominator by the conjugate \(\sqrt{25+24x}+5\). The new numerator is
     \(24x\). For \(x\ne 0\), cancel \(x\) to get \(\frac{24}{3(\sqrt{25+24x}+5)}\). Substitution now gives
     \(\frac{24}{30}=0.8\).
+- type: paragraph
+  text: L'Hôpital's rule also applies because the quotient has the form \(0/0\). The numerator and
+    denominator derivatives are \(\frac{12}{\sqrt{25+24x}}\) and \(3\). Their quotient tends to
+    \(\frac{12}{15}=0.8\).
 methods:
 - name: conjugate
   summary: Rationalize the numerator and cancel the factor of x.
 - name: derivative-definition
   summary: Read the limit as one third of the derivative of the square-root function at zero and use the
     chain rule.
+- name: lhopitals-rule
+  summary: Differentiate the numerator and denominator separately and evaluate their quotient at zero.
 distractors:
 - option: B
   error: reverse-limit-quotient

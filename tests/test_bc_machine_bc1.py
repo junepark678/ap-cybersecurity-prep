@@ -9,8 +9,11 @@ from __future__ import annotations
 
 import copy
 import math
+import pkgutil
 import shutil
+from collections import Counter
 from collections.abc import Callable
+from importlib import import_module
 from pathlib import Path
 from typing import Any
 
@@ -32,11 +35,46 @@ def recomputed() -> dict[str, dict]:
     return machine.records()
 
 
-def test_every_pilot_item_has_a_machine_record(recomputed: dict[str, dict]) -> None:
+@pytest.fixture(scope="module")
+def batch_registries() -> list[dict[str, Callable]]:
+    prefix = "bc_machine_bc1_"
+    directory = Path(__file__).parent
+    return [
+        machine.CHECKS,
+        *(
+            import_module(module.name).CHECKS
+            for module in pkgutil.iter_modules([str(directory)])
+            if module.name.startswith(prefix)
+        ),
+    ]
+
+
+def assert_registry_coverage(registries: list[dict[str, Callable]]) -> None:
     items, problems = bc_items.load_form_items(ITEMS, "bc-1")
     assert problems == []
-    assert sorted(recomputed) == sorted(machine.CHECKS)
-    assert recomputed.keys() <= items.keys()
+    registered = Counter(item for registry in registries for item in registry)
+    assert registered == Counter(items.keys()), "registries must cover each drafted item once"
+    ledger = load_yaml(LEDGER)
+    assert registered == Counter(row["item"] for row in ledger["rows"]), "ledger coverage"
+
+
+def test_registries_cover_every_drafted_item_and_ledger_row(
+    batch_registries: list[dict[str, Callable]],
+) -> None:
+    assert_registry_coverage(batch_registries)
+
+
+def test_missing_batch_registration_fails_coverage(
+    batch_registries: list[dict[str, Callable]],
+) -> None:
+    missing = "bc-1-mcq-a-q03"
+    assert sum(missing in registry for registry in batch_registries) == 1
+    incomplete = [
+        {key: check for key, check in registry.items() if key != missing}
+        for registry in batch_registries
+    ]
+    with pytest.raises(AssertionError, match="registries must cover each drafted item once"):
+        assert_registry_coverage(incomplete)
 
 
 def test_the_ledger_rows_are_the_recomputed_records(recomputed: dict[str, dict]) -> None:
