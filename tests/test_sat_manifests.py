@@ -90,8 +90,21 @@ def test_the_five_freeze_files_and_the_batch_screen_exist() -> None:
     for name in FORMS:
         assert (REVIEWS / name / "blueprint.yaml").is_file(), name
     screen = load_yaml(REVIEWS / "batch" / "screen.yaml")
-    assert screen == {"schema_version": 1, "rounds": []}
     assert E.check_screen(screen) == []
+    first = screen["rounds"][0]
+    assert len(first["items"]) == 147
+    assert first["pair_count"] == 10_731
+    assert (
+        first["inventory_hash"]
+        == "387ef70cc82ff07e7685448c794db0314e151c7514ea1c23d748e7b67969f8ab"
+    )
+    assert (ROOT / first["report"]).is_file()
+    events = first["adjudications"]
+    superseded = {row["supersedes"] for row in events}
+    assert sum(row["supersedes"] is None for row in events) == 501
+    final = [row["decision"] for row in events if row["id"] not in superseded]
+    assert final.count("false-positive") == 491
+    assert final.count("rewrite") == 10
     # The draft-stage records are the drafting issues' (#368 to #370), not this freeze's.
     assert not list(REVIEWS.glob("*/checks.yaml"))
 

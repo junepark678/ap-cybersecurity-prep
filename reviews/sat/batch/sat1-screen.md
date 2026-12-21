@@ -1,0 +1,45 @@
+# SAT-1 duplicate and clue screen
+
+## First review on 2026-12-21
+
+GPT-6.3 Astra recorded the candidates in [screen.yaml](screen.yaml) from the 147 items
+at `e76ef28b`. At `257cdfd9`, run the [SAT pair screen](../../../docs/dupes.md#sat-draft-pair-evidence)
+from the repository root. The inventory hash was
+`387ef70cc82ff07e7685448c794db0314e151c7514ea1c23d748e7b67969f8ab`.
+The run covered all 10,731 pairs, including the 1,213 pairs between alternatives of the
+same section. It preserved clue direction, pretests and comparisons across subjects.
+
+| Candidate | Count |
+| --- | ---: |
+| Same stem | 326 |
+| Repeated short answer phrase | 118 |
+| Key or rationale clue | 41 |
+| Matching option multiset | 9 |
+| Matching math template | 3 |
+| Matching task fingerprint | 2 |
+| Stimulus similarity at or above 0.50 | 2 |
+| Prompt similarity at or above 0.50 | 0 |
+
+Each candidate has an opening row with detector evidence. Two independent GPT-6.2 Sol
+sessions inspected the source material, one for repeated stems and one for the other
+rules. They dismissed 469 findings individually and disputed 32 on 20 distinct pairs.
+A separate GPT-6.3 Astra reviewer read those 20 pairs and their objections. Reusing
+a skill can be appropriate when both prompts still require independent evidence or
+computation. The reviewer closed 22 of the 32 findings on that basis or on the
+specific distinctions recorded for the pair.
+
+Ten findings across four pairs required edits. Follow the `supersedes` links for the
+original objections and their dispositions. A paired item on the other route can
+still reveal a result during repeat practice.
+
+| Item needing revision | Related item | Reason |
+| --- | --- | --- |
+| m2-lower q14 | m2-upper q14 | The upper solution supplies the missing side of the lower triangle. |
+| m2-lower q17 | m2-upper q17 | Each item supplies the other's intermediate constant, with the arithmetic reversed. |
+| r2-upper q18 | r2-upper q15 | The same three punctuation errors eliminate all the distractors in both questions. |
+| r2-upper q22 | r2-lower q22 | Each passage immediately contradicts a categorical belief about an organism and repeats the same transition traps. |
+
+The [earlier text scan](sat1-six-module-screen.md) used a narrower rule set.
+Its 32 matches are a different set from the 32 disputed findings here.
+This round records detector review only. The [independent reading requirement](../../../docs/decisions/0009-sat-screening.md)
+also covers the items without a detector flag.
