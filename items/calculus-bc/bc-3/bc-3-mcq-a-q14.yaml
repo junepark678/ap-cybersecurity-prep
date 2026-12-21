@@ -1,0 +1,65 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q14
+slot:
+  number: 14
+  module: mcq-a
+  unit: 7
+  strand: u7-logistic
+  skill_group: 2.A-2.B
+  representation: verbal
+  figure: none
+  family: general
+  context: applied
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: interpret, given: words, concept: logistic-carrying-capacity-from-description}
+stem:
+- type: paragraph
+  text: >-
+    At a greenhouse nursery, a population of rare ferns grows logistically from an initial population of \(300\) plants.
+    The model has a carrying capacity of \(1200\) plants.
+    The nursery aims to raise \(1400\) plants and has bench space for \(1800\) plants.
+    According to the model, what number of ferns will the population approach over time?
+options:
+  A: \(300\)
+  B: \(1200\)
+  C: \(1400\)
+  D: \(1800\)
+key: B
+solution:
+- type: paragraph
+  text: The population starts below the carrying capacity and grows toward it. The model therefore predicts that the population approaches \(1200\) plants.
+methods:
+- name: logistic-equilibrium
+  summary: Identify the positive equilibrium and use the sign of the growth rate below it.
+- name: logistic-solution-limit
+  summary: Take the long-time limit of the logistic solution by letting its exponential term tend to zero.
+distractors:
+- option: A
+  error: confuse-capacity-with-initial-value
+  note: Use the initial population as the limiting population.
+- option: C
+  error: confuse-capacity-with-production-goal
+  note: Use the nursery's goal as the predicted limit.
+- option: D
+  error: confuse-capacity-with-bench-space
+  note: Use the number of plants that fit on the benches as the model's limiting population.
+skeleton: Interpret the carrying capacity in a logistic population model as its limiting population level.
+params: {initial: 300, capacity: 1200, goal: 1400, bench_space: 1800}
+bindings:
+- {in: stem, at: '0', text: 'At a greenhouse nursery, a population of rare ferns grows logistically from an initial population of \(<<initial>>\) plants.'}
+- {in: stem, at: '0', text: 'The model has a carrying capacity of \(<<capacity>>\) plants.'}
+- {in: stem, at: '0', text: 'The nursery aims to raise \(<<goal>>\) plants and has bench space for \(<<bench_space>>\) plants.'}
+- {in: stem, at: '0', text: 'According to the model, what number of ferns will the population approach over time?'}
+task: According to the model, what number of ferns will the population approach over time?
+scenario:
+  setting: greenhouse nursery
+  objects: [rare fern population]
+  people: []
