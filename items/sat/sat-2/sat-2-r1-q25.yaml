@@ -20,11 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
-    practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: goal-directed-synthesis
-  concept: archive-growth-and-current-use
+  concept: seed-bank-growth-and-restoration-use
   evidence_kind: selected-notes
   direction: integrated-purpose
 passage:
@@ -33,42 +33,53 @@ passage:
   notes:
   - The seed bank began collecting native grass seeds in 1938.
   - It now stores more than 12,000 seed samples gathered from sites across the region.
-  - A 2023 survey found that restoration ecologists and local land stewards regularly consult the collection when
-    selecting species for damaged habitats.
+  - A 2023 survey found that restoration ecologists and local land stewards regularly consult the
+    collection when selecting species for damaged habitats.
 stem:
 - type: paragraph
-  text: The student wants to show both how the collection grew and why it matters now. Which choice best uses relevant
-    information from the notes to accomplish this goal?
+  text: The student wants to show both how the collection grew and why it matters now. Which choice
+    best uses relevant information from the notes to accomplish this goal?
 options:
-  A: The seed bank started with native grass seeds in 1938 and now keeps over 12,000 samples from across the region.
-  B: Restoration ecologists and land stewards consult the collection to select native plants for damaged habitats
-    throughout the region.
-  C: Its holdings preserve seeds from many regional sites and document local plant diversity over time.
-  D: Founded with grass seeds in 1938, the bank now stores 12,000 regional samples used by restoration teams choosing
-    plants for damaged habitats.
+  A: The regional seed bank began collecting native grass seeds in 1938 and now holds more than
+    12,000 samples from across the region, documenting a substantial increase in its stored collection.
+  B: Restoration ecologists and local land stewards regularly consult the regional seed collection
+    when selecting species for damaged habitats, showing its present value to restoration work.
+  C: The bank holds seed samples gathered from many sites across the region, preserving a record
+    of local plant diversity and the variety of habitats represented in its holdings.
+  D: The regional seed bank began collecting native grass seeds in 1938 and has since grown to hold
+    more than 12,000 samples, which restoration ecologists and land stewards consult when choosing
+    species for damaged habitats.
 key: D
 support:
   notes:
   - 1
   - 2
   - 3
+  quotes:
+  - The seed bank began collecting native grass seeds in 1938.
+  - It now stores more than 12,000 seed samples gathered from sites across the region.
+  - A 2023 survey found that restoration ecologists and local land stewards regularly consult the
+    collection when selecting species for damaged habitats.
 rationale:
 - type: paragraph
-  text: Choice D is correct. It shows the collection’s growth from its founding and explains its current use in
-    habitat restoration.
+  text: Choice D is correct. It accurately combines the start of collecting, the present collection
+    size with its ‘more than’ qualifier, and the collection's current role in restoration decisions.
 - type: paragraph
-  text: Choice A shows growth but leaves out the collection’s current relevance to restoration work.
+  text: Choice A is incorrect. This accurately shows the collection's growth but omits its current
+    use in restoration decisions.
 - type: paragraph
-  text: Choice B gives current relevance but omits the collection’s growth.
+  text: Choice B is incorrect. This explains current relevance but omits how the collection grew.
 - type: paragraph
-  text: Choice C describes the collection’s contents but establishes neither its growth nor its current use.
+  text: Choice C is incorrect. The notes do not claim the holdings document plant diversity, and
+    this omits the growth and current use requested.
 distractors:
 - option: A
   error: growth-only
-  note: This shows the collection’s growth but omits its current use in restoration.
+  note: This accurately shows the collection's growth but omits its current use in restoration decisions.
 - option: B
   error: use-only
-  note: This gives current use but no evidence of the collection’s growth.
+  note: This explains current relevance but omits how the collection grew.
 - option: C
-  error: description-without-purpose
-  note: The description does not establish growth or present-day use.
+  error: unsupported-purpose
+  note: The notes do not claim the holdings document plant diversity, and this omits the growth
+    and current use requested.
