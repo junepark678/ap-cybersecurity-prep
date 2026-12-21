@@ -76,48 +76,48 @@ parts:
     stem:
       - type: paragraph
         text: >-
-          Assume the rate changes linearly between consecutive readings in the table.
-          Estimate the net change in the kiln temperature over the entire trial. Show your work.
-    task: 'Estimate the net change in the kiln temperature over the entire trial.'
-    skeleton: Add the signed changes using the mean of consecutive readings and the length of each interval.
+          Use the left-endpoint and right-endpoint sums on the four unequal intervals in the table.
+          By how much does the left-endpoint estimate exceed the right-endpoint estimate of the
+          net change in kiln temperature over the entire trial? Give one exact answer in degrees Celsius.
+    task: 'By how much does the left-endpoint estimate exceed the right-endpoint estimate of the net change in kiln temperature over the entire trial?'
+    skeleton: Compute each endpoint sum with its interval width, then subtract the right-endpoint sum from the left-endpoint sum.
     solution:
-      - {type: math-display, tex: '\frac{2}{2}(-1.8+2.5)+\frac{3}{2}(2.5+4.1)+\frac{4}{2}(4.1-4.1)+\frac{5}{2}(-4.1-10.9)'}
-      - {type: math-display, tex: '0.7+9.9+0-37.5=-26.9'}
-      - type: paragraph
-        text: The temperature decreased by an estimated \(26.9\) degrees Celsius.
-    answer: {text: 'The estimated net change is \(-26.9\) degrees Celsius.', value: '-26.9'}
+      - {type: math-display, tex: 'L=2(-1.8)+3(2.5)+4(4.1)+5(-4.1)=-0.2'}
+      - {type: math-display, tex: 'R=2(2.5)+3(4.1)+4(-4.1)+5(-10.9)=-53.6'}
+      - {type: math-display, tex: 'L-R=-0.2-(-53.6)=53.4'}
+    answer: {text: 'The left-endpoint estimate exceeds the right-endpoint estimate by \(53.4\) degrees Celsius.', value: '53.4'}
     methods:
-      - {name: trapezoidal-sum, summary: 'Multiply the mean of the two readings on each interval by its width, then add the signed changes.'}
-      - {name: integrate-linear-rate, summary: 'Integrate the linear interpolant on each interval or add the signed areas of its geometric regions.'}
-    space: {pages: 1, fits: 'The four interval contributions and the net change fit in three lines.'}
+      - {name: endpoint-sums, summary: 'Multiply each left and right endpoint rate by its corresponding interval width, then subtract the right sum from the left sum.'}
+      - {name: signed-endpoint-difference, summary: 'Compute the signed endpoint sums over all four intervals and take their difference in the requested order.'}
+    space: {pages: 1, fits: 'The four interval contributions to both endpoint sums and their exact difference fit in four lines.'}
     rubric:
       - id: a1
         skill_group: 2.A-2.B
         kind: procedure
-        earns: Uses the correct widths and consecutive rates to add the four signed changes under the linear-rate assumption. Accept equivalent grouped terms and signed-area calculations.
-        not_earned: Uses a common width for the unequal intervals, keeps the rate fixed at a reading, or treats a negative contribution as positive.
-        methods: [trapezoidal-sum, integrate-linear-rate]
+        earns: Uses the four unequal interval widths and the appropriate endpoint rates to calculate both signed sums, then subtracts right from left.
+        not_earned: Uses a common width, averages consecutive rates, or misassigns endpoint rates or interval widths.
+        methods: [endpoint-sums, signed-endpoint-difference]
         examples:
           earning:
-            response: '\(\frac{2}{2}(-1.8+2.5)+\frac{3}{2}(2.5+4.1)+\frac{4}{2}(4.1-4.1)+\frac{5}{2}(-4.1-10.9)\)'
-            verdict: 'Earned: each consecutive pair of readings contributes with its own interval width and its sign.'
+            response: '\(L=2(-1.8)+3(2.5)+4(4.1)+5(-4.1)=-0.2,\quad R=2(2.5)+3(4.1)+4(-4.1)+5(-10.9)=-53.6,\quad L-R=53.4\)'
+            verdict: 'Earned: both endpoint sums use the four correct widths, and the requested difference is exact.'
           not_earning:
             response: '\(2(-1.8)+3(2.5)+4(4.1)+5(-4.1)=-0.2\)'
-            verdict: 'Not earned: the left-endpoint sum assumes a constant rate on each interval.'
+            verdict: 'Not earned: this gives only the left-endpoint sum and does not compute or subtract the right-endpoint sum.'
       - id: a2
         skill_group: 1.E-1.F
         kind: answer
-        earns: Gives a net change of \(-26.9\) degrees Celsius, a decrease of \(26.9\) degrees Celsius, or an equivalent exact value with the correct direction.
-        not_earned: Reverses the direction of change, gives an incorrect net change, or gives the final temperature instead of the change.
+        earns: Gives the exact difference of \(53.4\) degrees Celsius.
+        not_earned: Reverses the subtraction, gives an incorrect difference, or reports an endpoint sum rather than their difference.
         depends: {rule: requires, point: a1}
-        methods: [trapezoidal-sum, integrate-linear-rate]
+        methods: [endpoint-sums, signed-endpoint-difference]
         examples:
           earning:
-            response: '\(0.7+9.9+0-37.5=-26.9\). The temperature fell by \(26.9\) degrees Celsius.'
-            verdict: 'Earned: the signed contributions give the correct net change.'
+            response: '\(-0.2-(-53.6)=53.4\) degrees Celsius.'
+            verdict: 'Earned: subtracts the right-endpoint estimate from the left-endpoint estimate.'
           not_earning:
-            response: 'The temperature increased by \(26.9\) degrees Celsius.'
-            verdict: 'Not earned: the response reverses the direction of the change.'
+            response: '\(-53.6-(-0.2)=-53.4\) degrees Celsius.'
+            verdict: 'Not earned: the requested order is left estimate minus right estimate.'
   - part: b
     slot: {strand: u8-net-change, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 8, skill_groups: ['1.C-1.D', '4.A-4.E']}
@@ -185,11 +185,11 @@ parts:
     stem:
       - type: paragraph
         text: >-
-          Use the model to find the greatest kiln temperature during the trial and the time at which
-          it occurs. Justify your answer for the entire trial. Give the temperature and time to three
-          decimal places with units.
-    task: 'Use the model to find the greatest kiln temperature during the trial and the time at which it occurs.'
-    skeleton: Find the zeros of the modeled temperature rate, then use definite integrals and the closed-interval test or a global sign analysis.
+          Use the model to find the greatest absolute deviation of the kiln temperature from its
+          initial temperature during the trial, and when it occurs. Justify your answer over the
+          entire trial. Give the positive deviation and time to three decimal places with units.
+    task: 'Use the model to find the greatest absolute deviation of the kiln temperature from its initial temperature during the trial, and when it occurs.'
+    skeleton: Find all interior critical times of temperature, include both endpoints, and compare the absolute signed temperature changes from the initial value.
     bindings:
       - {in: path, text: '<<amplitude>>*sin(<<frequency>>*x)-<<offset>>-<<drift>>*x'}
     calculator_path:
@@ -202,7 +202,7 @@ parts:
         from: '0'
         to: '7.4352522705'
         reads: 'Use the unrounded second zero as the upper bound. The integral is about 18.466242103. Repeating with the first zero and with 14 gives about −0.697195851 and −29.652428347. Add 720 to each net change.'
-    answer: {text: 'The greatest temperature is \(738.466\) degrees Celsius at \(t\approx7.435\) minutes.', value: '738.466'}
+    answer: {text: 'The greatest absolute deviation is \(29.652\) degrees Celsius at \(t=14\) minutes.', value: '29.652'}
     solution:
       - type: paragraph
         text: >-
@@ -218,16 +218,16 @@ parts:
           When \(\pi\le0.36t\le5.04\), the sine is nonpositive and the other terms make \(r(t)<0\).
       - {type: math-display, tex: 'T(t)=720+\int_0^t r(s)\,ds'}
       - {type: math-display, tex: 'T(0)=720,\quad T(t_1)\approx719.303,\quad T(t_2)\approx738.466,\quad T(14)\approx690.348'}
+      - {type: math-display, tex: '|T(0)-720|=0,\quad |T(t_1)-720|\approx0.697,\quad |T(t_2)-720|\approx18.466,\quad |T(14)-720|\approx29.652'}
       - type: paragraph
         text: >-
-          The greatest of these temperatures is \(738.466\) degrees Celsius at \(t\approx7.435\)
-          minutes. Alternatively, \(r\) is negative, then positive, then negative across the intervals
-          separated by the zeros. This leaves \(T(0)\) and \(T(t_2)\) as the only possible global
-          maxima, and \(T(t_2)>T(0)\).
+          Since \(T(t)-720=\int_0^t r(s)\,ds\), its absolute value is the deviation from the
+          initial temperature. The greatest deviation is \(29.652\) degrees Celsius at \(t=14\)
+          minutes. Any time with \(T(t)=720\) has zero deviation.
     methods:
-      - {name: closed-interval-temperature, summary: 'Compare the temperatures at both interior zeros of the rate and the two endpoints, using a signed integral for each temperature reached after the start.'}
-      - {name: global-sign-of-temperature-rate, summary: 'Use the sign of the rate on the full interval to narrow the candidates to the starting time and the local maximum, then compare their temperatures by accumulation.'}
-    space: {pages: 1, fits: 'The rate equation, critical times, integral and comparison fit on one response page.'}
+      - {name: closed-interval-absolute-deviation, summary: 'Compare the absolute signed accumulated temperature changes at both interior zeros of the rate and both endpoints.'}
+      - {name: global-sign-and-deviation, summary: 'Use the signs of the rate to describe temperature change, then compare absolute deviations from the initial temperature at every candidate.'}
+    space: {pages: 1, fits: 'The rate zeros, endpoint and interior candidate deviations, and comparison fit on one response page.'}
     rubric:
       - id: c1
         skill_group: 1.C-1.D
@@ -235,7 +235,7 @@ parts:
         setup: '\(T''(t)=r(t)=0\) for interior critical times.'
         earns: Identifies zeros of the modeled temperature rate as the interior critical times. Accept equivalent zero or sign-change setup for the rate.
         not_earned: Sets the temperature or the derivative of the modeled rate equal to zero.
-        methods: [closed-interval-temperature, global-sign-of-temperature-rate]
+        methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
         examples:
           earning:
             response: '\(T''(t)=r(t)=7\sin(0.36t)-1.8-0.18t=0\) for interior critical times.'
@@ -248,38 +248,38 @@ parts:
         kind: justification
         earns: >-
           Applies the closed-interval test by identifying both endpoints and both interior zeros
-          of the rate as the candidates. Alternatively, uses the rate signs on the entire interval
-          to identify the starting temperature and the interior local maximum as the candidates.
-        not_earned: Omits a possible global maximum without a sign argument or asserts that a local maximum must be global.
-        methods: [closed-interval-temperature, global-sign-of-temperature-rate]
+          of the rate as candidates for greatest absolute deviation. Explains that every time
+          \(T(t)=720\) has zero deviation, and includes the endpoints and both critical times.
+        not_earned: Omits any endpoint or interior critical candidate, or assumes a local temperature maximum gives the greatest absolute deviation.
+        methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
         examples:
           earning:
-            response: 'The modeled temperature is continuous on \([0,14]\) and differentiable inside. The graph of \(r\) gives just two zeros, near \(0.780\) and \(7.435\), so I compare the temperatures there and at \(0\) and \(14\).'
-            verdict: 'Earned: accounts for all the endpoint and interior candidates under the closed-interval test.'
+            response: 'The deviation is \(|T(t)-720|\), continuous on \([0,14]\). Its interior nonzero extrema can occur only where \(r(t)=0\); the zeros are near \(0.780\) and \(7.435\). I compare deviations at both zeros and at 0 and 14. Whenever \(T(t)=720\), deviation is zero.'
+            verdict: 'Earned: includes both endpoints, both interior critical times, and the zero-deviation case.'
           not_earning:
-            response: 'The rate goes from positive to negative at the later zero, so the temperature must be greatest there over the entire trial.'
-            verdict: 'Not earned: this establishes a local maximum while leaving the starting temperature as a candidate.'
+            response: 'The temperature has a local maximum at the later zero, so its absolute deviation must be greatest there.'
+            verdict: 'Not earned: a temperature maximum does not establish the greatest absolute deviation; the endpoint at 14 and other candidates must be checked.'
       - id: c3
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Uses \(720+\int_0^t r(s)\,ds\) or an equivalent setup to evaluate and compare the
-          temperatures required by the chosen test. Concludes that the greatest temperature is
-          \(738.466\) degrees Celsius at \(7.435\) minutes. Accept those three-place results,
-          longer decimals with the same first three decimal digits, and equivalent evaluated values.
-        not_earned: Compares rates instead of temperatures, omits a required comparison, or gives an incorrect greatest temperature or time.
+          Uses \(T(t)-720=\int_0^t r(s)\,ds\) or equivalent to evaluate and compare the absolute
+          deviations at \(t=0,t_1,t_2,14\). Concludes that the greatest deviation is positive
+          \(29.652\) degrees Celsius at \(t=14\). Accept three-place results, longer decimals
+          with the same rounded value, and equivalent evaluated values.
+        not_earned: Compares rates or temperatures without taking absolute deviations, omits a candidate, or gives an incorrect deviation or time.
         depends: {rule: requires, point: c1}
-        methods: [closed-interval-temperature, global-sign-of-temperature-rate]
+        methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
         examples:
           earning:
             response: >-
-              The rate is negative, positive, and negative on the successive intervals cut by its
-              two zeros. For the later zero \(t_2\), \(720+\int_0^{t_2}r(s)\,ds\approx738.466>720\).
-              So the greatest temperature is \(738.466\) degrees Celsius at \(7.435\) minutes.
-            verdict: 'Earned: assesses the interior peak against the starting temperature after the sign analysis narrows the candidate set.'
+              The candidate deviations at \(0,t_1,t_2,14\) are \(0,0.697,18.466,29.652\) degrees.
+              Thus the greatest absolute deviation is \(29.652\) degrees Celsius at \(t=14\) minutes.
+              A time with \(T(t)=720\) has deviation \(|720-720|=0\).
+            verdict: 'Earned: compares all candidate absolute deviations and identifies why a return to the initial temperature contributes zero.'
           not_earning:
-            response: 'At \(t_2\approx7.435\), the integral from the start is about \(18.466\), so the greatest temperature is \(18.466\) degrees Celsius.'
-            verdict: 'Not earned: the integral gives the net change, and the response gives neither the temperature nor a comparison of candidates.'
+            response: 'At \(t_2\approx7.435\), the temperature is greatest, so the greatest absolute deviation is \(18.466\) degrees Celsius.'
+            verdict: 'Not earned: fails to compare the endpoint deviation of about 29.652 degrees and does not account for all candidates.'
   - part: d
     slot: {strand: u2-average-vs-instant, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 2, skill_groups: ['2.C-2.E', '4.A-4.E']}
