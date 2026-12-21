@@ -2,13 +2,13 @@ schema_version: 1
 id: bc-4-frq-a-q01
 kind: region
 title: Region between a line and parabola
-window: {x: ['-0.5', '2.8'], y: [-1, 5]}
+window: {x: ['-1', '5'], y: [-4, 20]}
 grid: {step: 1}
-scale: 70
+scale: 20
 curves:
-  - {id: line, expr: '2*x', domain: ['-0.5', '2.1'], label: {text: 'y = 2x', x: '0.6', y: '2.7'}}
-  - {id: parabola, expr: 'x^2', domain: ['-0.5', '2.1'], label: {text: 'y = x^2', x: '1.4', y: '1.55'}}
-region: {upper: line, lower: parabola, from: 0, to: 2}
+  - {id: line, expr: '4*x', domain: ['-1', '5'], label: {text: 'y = 4x', x: '0.8', y: '4.0'}}
+  - {id: parabola, expr: 'x^2', domain: ['-1', '4.4'], label: {text: 'y = x^2', x: '3.0', y: '9.5'}}
+region: {upper: line, lower: parabola, from: 0, to: 4}
 points:
   - {curve: line, x: 0, y: 0, label: {text: '(0, 0)', dx: 11, dy: 23}}
-  - {curve: line, x: 2, y: 4, label: {text: '(2, 4)', dx: 15, dy: -8}}
+  - {curve: line, x: 4, y: 16, label: {text: '(4, 16)', dx: 15, dy: -8}}
