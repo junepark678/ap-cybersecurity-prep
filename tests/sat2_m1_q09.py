@@ -124,48 +124,101 @@ def check_q10(item: dict) -> None:
 
 
 def check_q11(item: dict) -> None:
-    slope, intercept = inputs(
+    h, k = inputs(
         item,
-        "slope",
-        "intercept",
-        task="What is the slope of the graphed line?",
-        bindings=[bound("figure", "<<slope>>*x+<<intercept>>", "curves.line.expr")],
+        "h",
+        "k",
+        task="What is the minimum value of the function?",
+        bindings=[
+            bound("figure", "(x-<<h>>)*(x-<<h>>)-<<k>>", "curves.parabola.expr"),
+            bound("stem", "The graph shows a function. What is the minimum value of the function?"),
+        ],
     )
     base = Path(__file__).resolve().parents[1] / "items/sat/sat-2"
     spec = load_yaml(base / item["figure"]["spec"])
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
-    need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "line differs from bound graph")
-    opts = numeric_options(item)
-    # Read the rate of change from two consecutive grid intersections on the graph.
-    rise = slope * 1
-    run = 1
-    need(rise / run == 2 and slope == 2, "graph rise/run does not give slope 2")
-    need(intercept == 1, "line no longer has the intended grid crossing")
     need(
-        opts == {"A": Fraction(2), "B": Fraction(5), "C": Fraction(9), "D": Fraction(16)},
+        h == 4 and k == 5
+        and spec == {
+            "schema_version": 1, "id": "sat-2-m1-q11", "kind": "function-graph",
+            "title": "Parabola", "window": {"x": [0, 8], "y": [-6, 12]},
+            "grid": {"step": 1}, "scale": 36,
+            "curves": [{"id": "parabola", "expr": "(x-4)*(x-4)-5", "domain": [0, 8]}],
+            "points": [],
+        },
+        "parabola source or figure bindings changed",
+    )
+    need(
+        item["stem"][0]["text"]
+        == "The graph shows a function. What is the minimum value of the function?",
+        "stem gives away equation",
+    )
+    need(item["figure"]["alt"] == sat_figures.describe_alt(spec), "figure alt text")
+    need(
+        item["figure"]["long_description"] == sat_figures.describe_long(spec),
+        "figure long description",
+    )
+    vertex_value = -k
+    need((h-h)**2-k == -5 and (0-h)**2-k == 11, "vertex or intercept calculation failed")
+    opts = numeric_options(item)
+    need(
+        opts == {"A": Fraction(-5), "B": Fraction(4), "C": Fraction(5), "D": Fraction(11)},
         "options changed",
     )
-    keyed(item, [letter for letter, value in opts.items() if value == rise / run])
+    keyed(item, [letter for letter, value in opts.items() if value == vertex_value])
+    rationale = [row["text"] for row in item["rationale"]]
+    need(
+        rationale[0].startswith("Choice A is correct."),
+        "correct rationale must start with Choice A is correct",
+    )
+    need(
+        all(
+            rationale[i].startswith(f"Choice {letter} is incorrect.")
+            for i, letter in enumerate("BCD", 1)
+        ),
+        "incorrect rationales are mislabeled",
+    )
 
 
 def check_q12(item: dict) -> None:
-    a, b = inputs(
+    radius, pi_num, pi_den = inputs(
         item,
-        "leg1",
-        "leg2",
-        task="What is its area, in square meters?",
+        "radius",
+        "pi_num",
+        "pi_den",
+        task="Using π = 22/7, what is its circumference, in meters?",
         bindings=[
             bound(
                 "stem",
-                "A right triangular garden has perpendicular sides of length <<leg1>> meters and <<leg2>> meters. What is its area, in square meters?",  # noqa: E501
-            )
+                "A circular fountain has radius <<radius>> meters. Using π = 22/7, "
+                "what is its circumference, in meters?",
+            ),
+            bound("stem", "Using π = <<pi_num>>/<<pi_den>>"),
         ],
     )
-    area = a * b / 2
-    need(area == 54, "triangle area is not 54")
-    need(a * b == 108 and (Fraction(8) * b / 2) == 48, "rectangle and wrong-side checks failed")
-    need(a + b == 21 and item["key"] == ["54"], "sum distractor or key changed")
+    circumference = Fraction(2 * pi_num, pi_den) * radius
+    need(
+        item["stem"][0]["text"]
+        == "A circular fountain has radius 7 meters. Using π = 22/7, "
+        "what is its circumference, in meters?",
+        "literal radius or value of pi in the stem changed",
+    )
+    need(
+        radius == 7 and pi_num == 22 and pi_den == 7 and circumference == 44,
+        "circle circumference is not 44",
+    )
+    need(
+        2 * radius == 14 and Fraction(pi_num, pi_den) * (2 * radius) == circumference,
+        "diameter method failed",
+    )
+    need(
+        Fraction(pi_num, pi_den) * radius == 22
+        and 2 * circumference == 88
+        and Fraction(pi_num, pi_den) * radius**2 == 154,
+        "distractors do not reproduce",
+    )
+    need(item["key"] == ["44"], "SPR key changed")
 
 
 def records() -> dict[str, dict]:
@@ -190,15 +243,15 @@ def records() -> dict[str, dict]:
         ),
         "sat-2-m1-q11": (
             "exact",
-            "evaluate the bound graphed line at x=3",
-            ["read graph", "substitute in slope-intercept form"],
+            "read the minimum of the bound nonlinear graph",
+            ["locate vertex", "evaluate vertex y-coordinate"],
             None,
         ),
         "sat-2-m1-q12": (
             "exact",
-            "area from the two perpendicular sides",
-            ["triangle formula", "half of enclosing rectangle"],
-            [Fraction(54)],
+            "circumference from radius",
+            ["radius formula", "diameter formula"],
+            [Fraction(44)],
         ),
     }
     found = {}
@@ -225,3 +278,17 @@ def test_changed_parameter_is_rejected() -> None:
     item["params"]["w1"] = 19
     with pytest.raises(CheckFailure):
         check_q09(item)
+
+
+def test_changed_q11_figure_binding_is_rejected() -> None:
+    item = deepcopy(load("sat-2-m1-q11"))
+    item["bindings"][0]["text"] = "Different graph"
+    with pytest.raises(CheckFailure):
+        check_q11(item)
+
+
+def test_changed_q12_literal_number_is_rejected() -> None:
+    item = deepcopy(load("sat-2-m1-q12"))
+    item["stem"][0]["text"] = item["stem"][0]["text"].replace("22/7", "3.14")
+    with pytest.raises(CheckFailure):
+        check_q12(item)

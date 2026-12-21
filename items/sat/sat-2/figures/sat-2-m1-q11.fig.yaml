@@ -1,21 +1,21 @@
 schema_version: 1
 id: sat-2-m1-q11
 kind: function-graph
-title: A line on the coordinate plane
+title: Parabola
 window:
   x:
-  - -1
-  - 5
+  - 0
+  - 8
   y:
-  - -1
-  - 11
+  - -6
+  - 12
 grid:
   step: 1
 scale: 36
 curves:
-- id: line
-  expr: 2*x+1
+- id: parabola
+  expr: (x-4)*(x-4)-5
   domain:
-  - -1
-  - 5
+  - 0
+  - 8
 points: []
