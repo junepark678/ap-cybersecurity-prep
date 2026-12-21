@@ -4,12 +4,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, recordCspViolations, test } from './fixtures.ts';
 import { FIXTURES, readDistCatalogue, readFixture } from './support/dist.ts';
-import { appRoot, distDir } from './support/paths.ts';
+import { appRoot, distDir, repoRoot } from './support/paths.ts';
 import { exerciseStorage } from './support/storage.ts';
 
 /**
- * The eight checks of ADR 0002 section 7. They are the only specs that run from file:// (project chromium-file
- * selects them by the @file tag) and they also run over HTTP, where CSP and font assertions must hold too.
+ * The eight checks of ADR 0002 section 7 run from file:// via the @file tag. The mixed qualification adds
+ * sitting checks from file://. These eight also run over HTTP, where CSP and font assertions must hold too.
  *
  * Where a screen is absent, test-side drivers exercise the available code and built payloads.
  */
@@ -32,8 +32,14 @@ const requestsOf = (page: Page) => {
   page.on('request', request => urls.push(request.url()));
   return urls;
 };
-/** The legacy fixture cards: a development build also lists its fixture plan forms after them (#435). */
+/** Legacy cards, including the five pinned forms in the mixed qualification build. */
 const LEGACY_CARDS = '.ExamCard:not(.ExamCard--plan)';
+const qualified = process.env.APCY_SWEEP_QUALIFICATION
+  ? Object.keys(JSON.parse(readFileSync(join(repoRoot, 'tests/fixtures/legacy-package-hashes.json'), 'utf8')))
+  : [];
+const expectedIds = [...qualified, ...FIXTURES.map(fixture => fixture.id)];
+const miniEntry = () => readDistCatalogue().find(entry => entry.id === 'fx-mini')!;
+
 /** What catalog.js registers at boot: the legacy catalogue and, beside it, the build-generated plan catalogue (#435). */
 const BOOT_KEYS = ['catalog', 'planCatalogue'];
 const dataKeys = (page: Page) => page.evaluate(() => Object.keys((window as unknown as { APCY_DATA?: object }).APCY_DATA ?? {}));
@@ -45,7 +51,7 @@ test.describe('offline subset', () => {
       await page.setViewportSize(viewport);
       await boot(page, appUrl);
       await expect(page).toHaveTitle(TITLE);
-      await expect(page.locator(LEGACY_CARDS)).toHaveCount(2);
+      await expect(page.locator(LEGACY_CARDS)).toHaveCount(expectedIds.length);
       await shot(`boot-${viewport.width}x${viewport.height}`);
     }
     await expect(page.getByRole('alert')).toHaveCount(0);
@@ -82,22 +88,24 @@ test.describe('offline subset', () => {
     // The fixture packages say 8 and 60 questions, and the built catalogue agrees with them (a stale dist fails here).
     expect(fixtures.map(fixture => fixture.questionCount)).toEqual(FIXTURES.map(fixture => fixture.questionCount));
     const dist = readDistCatalogue();
-    expect(dist.map(entry => ({ id: entry.id, title: entry.title, hash: entry.hash, count: entry.question_count })))
+    expect(dist.map(entry => entry.id)).toEqual(expectedIds);
+    expect(dist.slice(qualified.length).map(entry => ({ id: entry.id, title: entry.title, hash: entry.hash, count: entry.question_count })))
       .toEqual(fixtures.map(fixture => ({ id: fixture.id, title: fixture.title, hash: fixture.hash, count: fixture.questionCount })));
     await boot(page, appUrl);
     const items = page.locator(LEGACY_CARDS);
-    await expect(items).toHaveCount(fixtures.length);
-    for (const [index, fixture] of fixtures.entries()) {
-      await expect(items.nth(index).getByRole('heading', { level: 3 })).toHaveText(fixture.title);
-      await expect(items.nth(index).locator('.ExamCard__meta')).toHaveText(`${fixture.questionCount} multiple-choice questions and a written section`);
-      await expect(items.nth(index).locator('.ExamCard__status')).toHaveText('Not started');
+    await expect(items).toHaveCount(expectedIds.length);
+    for (const fixture of fixtures) {
+      const item = page.locator(`[data-exam="${fixture.id}"]`);
+      await expect(item.getByRole('heading', { level: 3 })).toHaveText(fixture.title);
+      await expect(item.locator('.ExamCard__meta')).toHaveText(`${fixture.questionCount} multiple-choice questions and a written section`);
+      await expect(item.locator('.ExamCard__status')).toHaveText('Not started');
     }
   });
 
   test('3 one exam\'s questions load on demand', { tag: '@file' }, async ({ page, appUrl }) => {
     const requested = requestsOf(page);
     await boot(page, appUrl);
-    const [entry] = readDistCatalogue();
+    const entry = miniEntry();
     const fixture = readFixture(entry.id);
     expect(scriptsFor(requested, 'questions'), 'no questions script is requested at boot').toEqual([]);
     expect(await dataKeys(page)).toEqual(BOOT_KEYS);
@@ -120,7 +128,7 @@ test.describe('offline subset', () => {
     await boot(page, appUrl);
     expect(scriptsFor(requested, 'answers')).toEqual([]);
     expect(await dataKeys(page)).not.toContain('fx-mini/answers');
-    const [entry] = readDistCatalogue();
+    const entry = miniEntry();
     await choose(page, entry);
     expect(scriptsFor(requested, 'answers'), 'loading questions does not load answers').toEqual([]);
     const keys = await dataKeys(page);
