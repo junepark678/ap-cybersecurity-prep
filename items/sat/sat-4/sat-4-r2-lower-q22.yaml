@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q22
+slot:
+  number: 22
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: sequence
+  evidence_kind: field-observation
+  direction: follow-up
+passage:
+  kind: text
+  paragraphs:
+  - A coastal ecology class monitored a patch of salt marsh over three spring tides. Students counted
+    young plants in marked squares and noted how long each square stayed underwater. Some seedlings disappeared
+    after the highest tide, while others remained rooted. The class repeated the counts at the same points
+    each week. ______ The later records showed that the plant cover recovered in most squares, although
+    two low areas remained sparse.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: The class had chosen the marsh because it was close to campus.
+  B: Salt marshes support fish, insects, and migrating birds.
+  C: The tide chart was printed in blue ink for easy reading.
+  D: After the storm, the class repeated its counts in the marked squares.
+key: D
+support:
+  quotes:
+  - A coastal ecology class monitored a patch of salt marsh over three spring tides.
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. This sentence supplies the next event in the sequence: a storm occurs, then
+    the class resumes the same observations. The final sentence reports what those later records showed.'
+- type: paragraph
+  text: Choice A is incorrect. Proximity does not connect the monitoring sequence to the later records.
+- type: paragraph
+  text: Choice B is incorrect. This general ecological fact does not explain how the observations continued.
+- type: paragraph
+  text: Choice C is incorrect. The chart's appearance does not bridge the repeated counts and the later
+    results.
+distractors:
+- option: A
+  error: irrelevant-background
+  note: Proximity does not connect the monitoring sequence to the later records.
+- option: B
+  error: unrelated-fact
+  note: This general ecological fact does not explain how the observations continued.
+- option: C
+  error: irrelevant-detail
+  note: The chart's appearance does not bridge the repeated counts and the later results.

@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q06
+slot:
+  number: 6
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: organizational-structure
+  concept: method-revision
+  evidence_kind: cause-and-effect
+  direction: explain-improvement
+passage:
+  kind: text
+  paragraphs:
+  - 'A coastal observatory once issued its daily fog estimates from a single sensor mounted near the inlet.
+    After staff installed three additional sensors along the shore, their forecasts matched local visibility
+    reports more often. The team did not simply add readings to a chart: it began comparing locations,
+    since fog could cling to one bay while leaving another clear. The account thus moves from a limitation
+    in the old method to a change in measurement, then to the reason the change improved forecasts.'
+stem:
+- type: paragraph
+  text: How is the text primarily organized?
+options:
+  A: It compares rival explanations, then rejects the one based on location.
+  B: It lists the sensors and ranks them by how often each detects fog.
+  C: It questions whether visibility reports can help predict any local weather.
+  D: It identifies a limit, describes a revised method, and reports its benefit.
+key: D
+support:
+  quotes:
+  - their forecasts matched local visibility reports more often
+rationale:
+- type: paragraph
+  text: Choice D is correct. The account offers one explanation of forecast improvement, not competing
+    explanations.
+- type: paragraph
+  text: Choice A is incorrect. The text explains why multiple locations matter but ranks no sensor or
+    site.
+- type: paragraph
+  text: Choice B is incorrect. The reports provide a comparison that supports the revised forecasts.
+- type: paragraph
+  text: Choice C is incorrect. First comes the single sensor’s limit, then added comparisons, then better
+    forecast agreement.
+distractors:
+- option: A
+  error: target-error-1
+  note: The text explains why multiple locations matter but ranks no sensor or site.
+- option: B
+  error: target-error-2
+  note: The reports provide a comparison that supports the revised forecasts.
+- option: C
+  error: target-error-3
+  note: First comes the single sensor’s limit, then added comparisons, then better forecast agreement.

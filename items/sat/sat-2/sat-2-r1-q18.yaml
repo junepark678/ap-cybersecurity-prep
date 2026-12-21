@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: standard-english
+  evidence_kind: local-sentence-structure
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - Researchers monitoring a restored marsh counted young plants in permanent plots each June. In the
+    first two years, seedlings appeared most often near shallow pools, where windblown seeds settled in
+    damp soil. Later, however, several plots beside a newly opened footpath showed fewer seedlings, even
+    though their soil moisture remained similar. The team therefore recorded both plant counts and the
+    distance of each plot from the trail. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The plots closest to the trail, which had once held many seedlings, now contained fewer.
+  B: The plots closest to the trail which had once held many seedlings, now contained fewer.
+  C: The plots closest to the trail, which had once held many seedlings now contained fewer.
+  D: The plots closest to the trail; which had once held many seedlings; now contained fewer.
+key: A
+support:
+  quotes:
+  - Researchers monitoring a restored marsh counted young plants in permanent plots each June.
+  convention: paired-commas
+rationale:
+- type: paragraph
+  text: Choice A is correct. The nonessential relative clause interrupts the subject and predicate, so
+    commas are needed on both sides.
+- type: paragraph
+  text: Choice B is incorrect. Without the opening comma, the nonessential clause is not properly set
+    off.
+- type: paragraph
+  text: Choice C is incorrect. The comma after seedlings must be paired with an opening comma.
+- type: paragraph
+  text: Choice D is incorrect. A semicolon cannot separate a noun from its predicate by enclosing a dependent
+    clause.
+distractors:
+- option: B
+  error: missing-punctuation
+  note: Without the opening comma, the nonessential clause is not properly set off.
+- option: C
+  error: incomplete-delimiter
+  note: The comma after seedlings must be paired with an opening comma.
+- option: D
+  error: misused-semicolon
+  note: A semicolon cannot separate a noun from its predicate by enclosing a dependent clause.

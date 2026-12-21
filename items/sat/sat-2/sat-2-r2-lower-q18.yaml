@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the
+    author for this form; no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: modifier
+  concept: introductory-participle
+  evidence_kind: research-sequence
+  direction: agent-match
+passage:
+  kind: text
+  paragraphs:
+  - A team studying migrating moths placed light sensors along a mountain pass. ______
+    the researchers compared those measurements with nightly counts from nearby observation
+    stations. Their records suggested that the timing of peak movement shifted with
+    temperature.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of
+    Standard English?
+options:
+  A: After the sensor readings were collected,
+  B: After collecting the sensor readings,
+  C: The sensor readings collected at several depths,
+  D: Having compared the nightly counts,
+key: B
+support:
+  quotes:
+  - A team studying migrating moths placed light sensors along a mountain pass. ______
+    the researchers compared those measurements with nightly counts from nearby observation
+    stations. Their records suggested that the timing of peak movement shifted with
+    temperature.
+  convention: introductory-modifier
+rationale:
+- type: paragraph
+  text: Choice B is correct. The introductory modifier describes the researchers,
+    who collected the readings before comparing them with the counts.
+- type: paragraph
+  text: Choice A is incorrect. This passive phrase leaves the collector unstated,
+    so it does not logically modify the researchers that follow.
+- type: paragraph
+  text: Choice C is incorrect. This noun phrase cannot connect grammatically to the
+    independent clause beginning the researchers compared.
+- type: paragraph
+  text: Choice D is incorrect. This modifier says the researchers compared the counts
+    before the main clause says they compared those same counts.
+distractors:
+- option: A
+  error: unattached-passive-modifier
+  note: This passive phrase leaves the collector unstated, so it does not logically
+    modify the researchers that follow.
+- option: C
+  error: fragment-subject
+  note: This noun phrase cannot connect grammatically to the independent clause beginning
+    the researchers compared.
+- option: D
+  error: misordered-participial-action
+  note: This modifier says the researchers compared the counts before the main clause
+    says they compared those same counts.

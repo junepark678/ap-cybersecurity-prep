@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: nonrestrictive-relative-clause
+  evidence_kind: punctuation
+  direction: set-off
+passage:
+  kind: text
+  paragraphs:
+  - A municipal archive keeps plans from a 1912 granite bridge beside later repair records. The original
+    drawings show blocks fitted in alternating courses, but they do not specify the lifting equipment
+    used during construction. A maintenance report from 1968 describes replacing several stones after
+    water entered open joints. The archive labels the plans as evidence of the bridge's design, while
+    the report documents one stage in its subsequent upkeep. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The plans, which show alternating courses of granite blocks do not identify the equipment used to
+    lift them.
+  B: The plans which show alternating courses of granite blocks, do not identify the equipment used to
+    lift them.
+  C: The plans, which show alternating courses of granite blocks; do not identify the equipment used to
+    lift them.
+  D: The plans, which show alternating courses of granite blocks, do not identify the equipment used to
+    lift them.
+key: D
+support:
+  convention: relative-clause-punctuation
+rationale:
+- type: paragraph
+  text: Choice D is correct. The sentence is complete and its punctuation follows standard written English.
+- type: paragraph
+  text: Choice A is incorrect. The comma after the introductory relative clause's subject is required
+    to set off the nonrestrictive clause.
+- type: paragraph
+  text: Choice B is incorrect. A comma cannot separate a subject from its verb.
+- type: paragraph
+  text: Choice C is incorrect. A semicolon cannot divide a subject from its predicate.
+distractors:
+- option: A
+  error: punctuation
+  note: The comma after the introductory relative clause's subject is required to set off the nonrestrictive
+    clause.
+- option: B
+  error: grammar
+  note: A comma cannot separate a subject from its verb.
+- option: C
+  error: meaning
+  note: A semicolon cannot divide a subject from its predicate.

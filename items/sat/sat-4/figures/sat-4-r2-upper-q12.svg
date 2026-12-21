@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="366" height="268" viewBox="0 0 366 268" role="img" font-family="sans-serif" font-size="12">
+<title>Cooling in a greenhouse trial</title>
+<rect width="366" height="268" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="24" data-ymax="30" data-left="62" data-top="62" data-scale="24" data-count="5" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Cooling in a greenhouse trial</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="206" x2="342" y2="206"/>
+<line x1="62" y1="182" x2="342" y2="182"/>
+<line x1="62" y1="158" x2="342" y2="158"/>
+<line x1="62" y1="134" x2="342" y2="134"/>
+<line x1="62" y1="110" x2="342" y2="110"/>
+<line x1="62" y1="86" x2="342" y2="86"/>
+<line x1="62" y1="62" x2="342" y2="62"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="206" x2="342" y2="206"/>
+<line x1="62" y1="62" x2="62" y2="206"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="210">24</text>
+<text x="54" y="186">25</text>
+<text x="54" y="162">26</text>
+<text x="54" y="138">27</text>
+<text x="54" y="114">28</text>
+<text x="54" y="90">29</text>
+<text x="54" y="66">30</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="224">0</text>
+<text x="146" y="224">5</text>
+<text x="202" y="224">10</text>
+<text x="258" y="224">15</text>
+<text x="314" y="224">20</text>
+</g>
+<polyline class="series" data-series="fine" fill="none" stroke="#111111" stroke-width="2.2" points="90,62 146,134 202,182 258,158 314,110"/>
+<circle class="mark" data-series="fine" data-category="0" data-value="30" cx="90" cy="62" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="53" text-anchor="middle" fill="#111111">30</text>
+<circle class="mark" data-series="fine" data-category="5" data-value="27" cx="146" cy="134" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="125" text-anchor="middle" fill="#111111">27</text>
+<circle class="mark" data-series="fine" data-category="10" data-value="25" cx="202" cy="182" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="173" text-anchor="middle" fill="#111111">25</text>
+<circle class="mark" data-series="fine" data-category="15" data-value="26" cx="258" cy="158" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="149" text-anchor="middle" fill="#111111">26</text>
+<circle class="mark" data-series="fine" data-category="20" data-value="28" cx="314" cy="110" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="101" text-anchor="middle" fill="#111111">28</text>
+<polyline class="series" data-series="coarse" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,62 146,110 202,134 258,134 314,110"/>
+<circle class="mark" data-series="coarse" data-category="0" data-value="30" cx="90" cy="62" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
+<circle class="mark" data-series="coarse" data-category="5" data-value="28" cx="146" cy="110" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="101" text-anchor="middle" fill="#111111">28</text>
+<circle class="mark" data-series="coarse" data-category="10" data-value="27" cx="202" cy="134" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="125" text-anchor="middle" fill="#111111">27</text>
+<circle class="mark" data-series="coarse" data-category="15" data-value="27" cx="258" cy="134" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="125" text-anchor="middle" fill="#111111">27</text>
+<circle class="mark" data-series="coarse" data-category="20" data-value="28" cx="314" cy="110" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
+<text class="x-title" x="202" y="250" text-anchor="middle" fill="#111111">Minutes after misting</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Leaf temperature (°C)</text>
+<line class="swatch" x1="62" y1="36" x2="78" y2="36" stroke="#111111" stroke-width="2"/>
+<circle class="swatch-marker" cx="70" cy="36" r="3.5" fill="#111111" stroke="#111111" stroke-width="1.25"/>
+<text class="legend" x="84" y="40" fill="#111111">Fine-mist bed</text>
+<line class="swatch" x1="191" y1="36" x2="207" y2="36" stroke="#111111" stroke-width="2" stroke-dasharray="5 3"/>
+<circle class="swatch-marker" cx="199" cy="36" r="3.5" fill="none" stroke="#111111" stroke-width="1.25"/>
+<text class="legend" x="213" y="40" fill="#111111">Coarse-mist bed</text>
+</g>
+</svg>
