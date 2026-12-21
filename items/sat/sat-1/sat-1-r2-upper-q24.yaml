@@ -33,31 +33,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The Fenrow Regional Dictionary editor required a quotation of actual use for each word, except obsolete terms, for which a dated archival citation was accepted. In 1986, volunteers submitted 40 obsolete terms with citations and 960 current terms with none. ______ the editor returned the 960 current-term entries and requested a sentence showing each word in ordinary speech.
+  - The Fenrow Regional Dictionary editor required a quotation of actual use for each word, except obsolete terms, for which a dated archival citation was accepted. In 1986, all 960 current and 40 obsolete entries included dated archival citations, but none included quotations of ordinary speech. ______
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "Even so, the editor returned the current terms because archival citations satisfy their quotation requirement."
-  B: "At first, the editor returned the current terms because archival citations do not satisfy their quotation requirement."
-  C: "Accordingly, the editor returned the current terms because archival citations do not satisfy their quotation requirement."
-  D: "Meanwhile, the editor returned the obsolete terms because archival citations do not satisfy their quotation requirement."
+  A: "Even so, the editor accepted the current entries and returned the obsolete ones."
+  B: "At first, the editor accepted the obsolete entries and returned the current ones."
+  C: "Accordingly, the editor accepted the obsolete entries and returned the current ones."
+  D: "Meanwhile, the editor accepted the current entries and returned the obsolete ones."
 key: C
 support:
   quotes:
   - a quotation of actual use for each word
 rationale:
 - type: paragraph
-  text: Choice C is correct. Dated archival citations meet the exception for obsolete terms, but current terms require quotations of actual use. Since the current entries lack quotations, returning them follows from the rule. Accordingly marks that consequence and the sentence gives the correct reason. Choice A names the correct entries but wrongly treats archival citations as satisfying the current-term requirement; B gives the valid inference but an initial-time transition unsupported by any later change; D combines a simultaneous transition with the wrong entries and the wrong implication.
+  text: Choice C is correct. Dated archival citations meet the exception for obsolete terms, but current terms require quotations of actual use. Since neither group includes ordinary speech quotations, accepting the obsolete entries and returning the current ones follows from the rule. Accordingly marks that consequence. Choice A reverses which entries are accepted; B gives the valid action but an initial-time transition unsupported by any later change; D combines a simultaneous transition with the reversed action.
 - type: paragraph
-  text: Choice A's contrast does not fit a response directly required by the rule, and it wrongly says archival citations satisfy the current-term requirement. Choice B accurately recognizes why the editor returned current terms, but no initial response or later change is described. Choice D gives a simultaneous relation while mistakenly shifting the returned entries to obsolete terms and misapplying the archival exception.
+  text: Choice A's contrast does not fit a response directly required by the rule, and it reverses which entries are accepted. Choice B accurately gives the actions required by the rule, but no initial response or later change is described. Choice D gives a simultaneous relation while reversing the actions required for obsolete and current entries.
 distractors:
 - option: A
   error: contrast-for-consequence
-  note: Names the current terms but wrongly applies their archival exception to satisfy the quotation requirement.
+  note: Reverses the rule's required actions; obsolete entries qualify for acceptance, while current entries need ordinary speech quotations.
 - option: B
   error: initial-time-for-consequence
-  note: Gives the correct reason for returning current terms, but implies a later change that the passage never describes.
+  note: Gives the actions required by the rule, but implies an initial response followed by a later change that the passage never describes.
 - option: D
   error: simultaneity-for-consequence
-  note: Uses a simultaneous relation but shifts the return to obsolete terms and misapplies their exception.
+  note: Uses a simultaneous relation but reverses the actions required for obsolete and current entries.

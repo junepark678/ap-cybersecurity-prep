@@ -33,15 +33,15 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a teaching case about the invented town of Tarrow, popular accounts credit the mayor's speech of 1891 for the town's clean-water law. The speech was widely admired, and the council passed the law three months later. ______ the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made.
+  - In a teaching case about the invented town of Tarrow, popular accounts credit the mayor's speech of 1891 for the town's clean-water law. The speech was widely admired, and the council passed the law three months later. The council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made. ______
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: "Even so, the minutes show drafting and a decision before the speech, weakening its credited role."
-  B: "Similarly, the minutes show drafting and a decision after the speech, confirming its credited role."
-  C: "For example, the minutes show drafting and a decision before the speech, confirming its credited role."
-  D: "As a result, the minutes show drafting and a decision after the speech, weakening its credited role."
+  A: "Even so, this evidence weakens the speech's credited role in the law's adoption."
+  B: "Similarly, this evidence strengthens the speech's credited role in the law's adoption."
+  C: "For example, this evidence strengthens the speech's credited role in the law's adoption."
+  D: "As a result, this evidence strengthens the speech's credited role in the law's adoption."
 key: A
 support:
   quotes:
@@ -49,17 +49,17 @@ support:
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The admired speech and the law's passage three months later may seem to support the mayor's credited role, but the minutes document drafting and a decision before the speech. Even so marks the turn from that apparent chronology to evidence that weakens the credit. Choice B pairs a confirming implication with chronology that contradicts it; C gives the accurate earlier chronology but wrongly says it confirms the mayor's role; D claims later chronology while drawing the weakening inference that only earlier work supports.
+    Choice A is correct. The admired speech and the law's passage three months later may seem to support the mayor's credited role, but the minutes document drafting and a decision before the speech. Even so marks the turn from that apparent chronology to evidence that weakens the credit. Choice B reverses the evidence's impact; C introduces evidence as an example and also reverses its impact; D treats the implication as a result and reverses its impact.
 - type: paragraph
   text: >-
-    Choice B signals parallel support, but its claim that drafting and the decision followed the speech contradicts the minutes. Choice C uses the documented earlier chronology but misstates its implication: it weakens rather than confirms the speech's credited role. Choice D's result transition implies that the speech caused the minutes, while its later chronology would support rather than weaken the mayor's role.
+    Choice B signals parallel support, but wrongly says the evidence strengthens the speech's credited role. Choice C's example transition does not fit the passage's move from chronology to its impact, and it likewise reverses that impact. Choice D's result transition is unsupported, and it wrongly says the evidence strengthens the speech's role.
 distractors:
 - option: B
   error: addition-for-counter
-  note: The parallel-support relation and confirming inference conflict with the minutes' earlier drafting and decision.
+  note: The parallel-support relation and claim that the evidence strengthens the speech's role conflict with the minutes' earlier drafting and decision.
 - option: C
   error: example-for-counter
-  note: The earlier chronology is accurate, but it undercuts rather than confirms the speech's credited role.
+  note: The evidence undercuts rather than strengthens the speech's credited role, and is not introduced as an example.
 - option: D
   error: result-for-counter
-  note: The sentence claims later chronology, which would confirm rather than weaken the mayor's credited role.
+  note: The result relation is unsupported, and the evidence weakens rather than strengthens the mayor's credited role.
