@@ -183,7 +183,7 @@ export function createPlanAttempts({ inspect, fits }: {
       return transact(() => {
         const raw = read(id);
         const previous = decode(raw, id);
-        const { snapshot, calculatorReset } = inspect(exam, previous.snapshot);
+        const { snapshot, calculatorReset, annotationsReset } = inspect(exam, previous.snapshot);
         const key = clockKey(id, previous.owner);
         const lastObserved = Number(source?.getItem(key) ?? 0);
         const initial = !snapshot.state.left && Number.isSafeInteger(lastObserved) && lastObserved <= 8_640_000_000_000_000 &&
@@ -191,7 +191,7 @@ export function createPlanAttempts({ inspect, fits }: {
         const binding = bind(exam, snapshot, raw, initial);
         binding.save(initial);
         try { source?.removeItem(key); } catch { /* The previous owner is no longer used. */ }
-        return { ...binding, calculatorReset, options: snapshot.options, initial };
+        return { ...binding, calculatorReset, annotationsReset, options: snapshot.options, initial };
       });
     },
     async import(exam: OpenVersionedExam, value: unknown) {
