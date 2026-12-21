@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: purpose-structure
+  concept: problem-response
+  evidence_kind: supporting-detail
+  direction: recommendation
+passage:
+  kind: text
+  paragraphs:
+  - 'A field report opens with an observation: after a footbridge was installed, more visitors reached
+    a wetland overlook. The author next notes that the bridge also concentrated foot traffic on a narrow
+    strip of boardwalk, where several rare plants had been growing. The report closes by recommending
+    seasonal closures of that strip while botanists monitor the plants. The opening observation establishes
+    the access change; the middle detail introduces a possible cost; the recommendation responds to that
+    concern.'
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the middle detail in the report?
+options:
+  A: It introduces a possible cost that motivates the later recommendation.
+  B: It demonstrates that the bridge failed to increase access to the overlook.
+  C: It provides evidence that the rare plants have already disappeared.
+  D: It shifts the report to an unrelated history of wetland construction.
+key: A
+support:
+  quotes:
+  - seasonal closures of that strip
+rationale:
+- type: paragraph
+  text: Choice A is correct. The boardwalk detail introduces possible harm to rare plants, giving a reason
+    for the proposed seasonal closures.
+- type: paragraph
+  text: Choice B is incorrect. The opening states that more visitors reached the overlook.
+- type: paragraph
+  text: Choice C is incorrect. The report says the plants were growing there, not that they vanished.
+- type: paragraph
+  text: Choice D is incorrect. The detail connects directly to the later monitoring and closure proposal.
+distractors:
+- option: B
+  error: contradiction
+  note: The opening states that more visitors reached the overlook.
+- option: C
+  error: unsupported
+  note: The report says the plants were growing there, not that they vanished.
+- option: D
+  error: wrong-function
+  note: The detail connects directly to the later monitoring and closure proposal.

@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q27
+slot:
+  number: 27
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-advice
+  concept: dive-planning-and-conduct
+  evidence_kind: safety-and-observation-notes
+  direction: advise
+passage:
+  kind: notes
+  lead: 'A local diving club is creating a beginner handout about observing marine life responsibly:'
+  notes:
+  - A dive plan records the route, depth limit, and expected return time.
+  - Divers should keep a steady distance from animals and avoid touching reef surfaces.
+  - A buddy team checks each other's air supply during the dive.
+  - After surfacing, divers compare observations and note any plan changes.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to advise beginners about
+    preparation and conduct during a dive?
+options:
+  A: After surfacing, divers can compare observations and record how the actual route differed from their
+    planned route.
+  B: Beginners should agree on a route and return time, monitor a buddy's air underwater, and avoid touching
+    reef life.
+  C: A dive plan records the intended route, maximum depth, expected return time, and other details before
+    entry.
+  D: Divers should keep a steady distance from marine life, while buddies check each other's air supply
+    during the dive.
+key: B
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice B is correct. The answer combines planning details with two concrete in-water practices,
+    meeting the handout's goal of advising beginners about preparation and conduct.
+- type: paragraph
+  text: Choice A is incorrect. This is useful after a dive but does not advise beginners about preparation
+    or conduct underwater.
+- type: paragraph
+  text: Choice C is incorrect. This covers preparation but leaves out conduct during the dive, which the
+    handout needs to address.
+- type: paragraph
+  text: Choice D is incorrect. The notes call for maintaining distance from animals and checking a buddy's
+    air; they do not say to remain steady near marine life.
+distractors:
+- option: A
+  error: post-dive-only
+  note: This is useful after a dive but does not advise beginners about preparation or conduct underwater.
+- option: C
+  error: preparation-only
+  note: This covers preparation but leaves out conduct during the dive, which the handout needs to address.
+- option: D
+  error: misstates-and-incomplete
+  note: The notes call for maintaining distance from animals and checking a buddy's air; they do not say
+    to remain steady near marine life.

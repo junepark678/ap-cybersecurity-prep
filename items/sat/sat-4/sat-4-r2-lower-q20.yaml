@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q20
+slot:
+  number: 20
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: plural-subject-present-verb
+  evidence_kind: present-tense
+  direction: verb-number
+passage:
+  kind: text
+  paragraphs:
+  - In a university greenhouse, a class compares two light schedules for basil seedlings. One tray
+    receives steady light for twelve hours; another gets the same total in shorter intervals. Each
+    week, two student researchers ______ leaf area and rotate the trays so neither remains beside
+    the warmer window. A sensor records temperature throughout the day. After a month, the class
+    compares growth and checks for visible differences. The instructor cautions that one trial cannot
+    establish a general rule, especially if several seedlings fail to sprout. Notes on watering
+    and light help explain variation.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: measures
+  B: measuring
+  C: measure
+  D: is measuring
+key: C
+support:
+  quotes:
+  - two student researchers ______ leaf area
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice C is correct. The plural subject ‘two student researchers’ takes the base-form present-tense
+    verb ‘measure.’
+- type: paragraph
+  text: Choice A is incorrect. The plural subject ‘two student researchers’ requires ‘measure,’
+    without the singular -s ending.
+- type: paragraph
+  text: Choice B is incorrect. The clause needs a finite present-tense verb; ‘measuring’ alone cannot
+    serve as its predicate.
+- type: paragraph
+  text: Choice D is incorrect. The singular auxiliary ‘is’ does not agree with the plural subject
+    ‘two student researchers.’
+distractors:
+- option: A
+  error: agreement-number
+  note: The plural subject ‘two student researchers’ requires ‘measure,’ without the singular -s
+    ending.
+- option: B
+  error: verb-form
+  note: The clause needs a finite present-tense verb; ‘measuring’ alone cannot serve as its predicate.
+- option: D
+  error: auxiliary-agreement
+  note: The singular auxiliary ‘is’ does not agree with the plural subject ‘two student researchers.’

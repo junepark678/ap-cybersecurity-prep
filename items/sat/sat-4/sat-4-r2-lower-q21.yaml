@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q21
+slot:
+  number: 21
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: each-with-intervening-phrase
+  evidence_kind: present-progressive
+  direction: auxiliary
+passage:
+  kind: text
+  paragraphs:
+  - A small museum is preparing an exhibit on household sewing before electric machines became common.
+    The curator has gathered fabric samples, pattern envelopes, and a hand-cranked machine from
+    local donors. Before display, each of the three objects ______ photographed from several angles,
+    and the condition of each is recorded on a separate card. The exhibit will show how people repaired
+    garments and altered clothing to extend its use. Visitors may examine reproduction patterns
+    at a worktable without touching originals. An audio clip will feature a tailor describing one
+    difficult repair. Together, the materials illuminate the skill and planning behind routine sewing.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: are being
+  B: have been
+  C: is being
+  D: were being
+key: C
+support:
+  quotes:
+  - each of the three objects ______ photographed from several angles
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice C is correct. The subject is ‘each,’ which is singular; the intervening phrase ‘of
+    the three objects’ does not change the subject’s number, so ‘is being photographed’ is correct.
+- type: paragraph
+  text: Choice A is incorrect. ‘Each’ is singular, so it takes ‘is being,’ not ‘are being.’
+- type: paragraph
+  text: Choice B is incorrect. ‘Each’ takes singular ‘has’; moreover the sentence describes the
+    planned process with a progressive passive form.
+- type: paragraph
+  text: Choice D is incorrect. The passage describes what happens before the objects go on display,
+    not a past process; present ‘is being’ fits.
+distractors:
+- option: A
+  error: agreement-number
+  note: ‘Each’ is singular, so it takes ‘is being,’ not ‘are being.’
+- option: B
+  error: agreement-and-form
+  note: ‘Each’ takes singular ‘has’; moreover the sentence describes the planned process with a
+    progressive passive form.
+- option: D
+  error: tense
+  note: The passage describes what happens before the objects go on display, not a past process;
+    present ‘is being’ fits.

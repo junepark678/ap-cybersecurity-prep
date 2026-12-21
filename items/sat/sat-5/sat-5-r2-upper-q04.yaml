@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q04
+slot:
+  number: 4
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: function-of-conclusion
+  concept: material-record-as-evidence
+  evidence_kind: patterned-card-condition
+  direction: observations-to-interpretation
+passage:
+  kind: text
+  paragraphs:
+  - A curator describes a collection of handwritten recipe cards. She first notes that many cards contain
+    stains, crossed-out quantities, and substitutions in different inks. She then points out that these
+    marks accumulate around dishes served at family gatherings, while the neatest cards are for foods
+    rarely prepared. The contrast, she argues, makes the cards records of repeated use as well as repositories
+    of instructions.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the final sentence in the text as a whole?
+options:
+  A: It introduces a new claim that handwritten recipes are more reliable than printed ones.
+  B: It uses the cards’ contrasting condition to show that the collection records use as well as instructions.
+  C: It summarizes the different kinds of marks found on the cards without explaining their pattern.
+  D: It argues that family gatherings caused cooks to replace written recipes with memory.
+key: B
+support:
+  quotes:
+  - A curator describes a collection of handwritten recipe cards.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The stains and revisions cluster on gathering dishes, while rarely made foods
+    have neat cards. The last sentence draws the broader interpretation that the cards record use, not
+    just instructions.
+- type: paragraph
+  text: Choice A is incorrect. Printed recipes are never mentioned, and reliability is not the contrast
+    being drawn.
+- type: paragraph
+  text: Choice C is incorrect. The sentence interprets the patterned marks by connecting them to repeated
+    use.
+- type: paragraph
+  text: Choice D is incorrect. The cards remain repositories of instructions; the curator does not say
+    gatherings displaced them.
+distractors:
+- option: A
+  error: unsupported-comparison
+  note: Printed recipes are never mentioned, and reliability is not the contrast being drawn.
+- option: C
+  error: misses-interpretive-function
+  note: The sentence interprets the patterned marks by connecting them to repeated use.
+- option: D
+  error: reverses-documentary-claim
+  note: The cards remain repositories of instructions; the curator does not say gatherings displaced them.
