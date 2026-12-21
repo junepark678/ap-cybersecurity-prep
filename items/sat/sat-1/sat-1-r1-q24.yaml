@@ -32,14 +32,14 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Archivists at the Daybrook Library expected the donated letters to reveal little, since most were short notes about household errands. ______ the notes, read together, show how one family's spending changed over thirty years, giving economic historians a rare record of ordinary prices.
+  - Archivists at the Daybrook Library expected the donated letters to reveal little. Most were short notes about household errands, and many were undated. ______ read together, the notes show how one family's spending changed over thirty years, giving economic historians a rare record of ordinary prices.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
   A: Accordingly,
-  B: In the same way,
-  C: For instance,
+  B: For instance,
+  C: In addition,
   D: Even so,
 key: D
 support:
@@ -47,16 +47,16 @@ support:
   - expected the donated letters to reveal little
 rationale:
 - type: paragraph
-  text: Choice D is correct. The first sentence says the archivists expected the letters to reveal little, and the second says that, read together, the notes are a rare record of ordinary prices. The second sentence turns against the expectation of the first, and even so signals that turn.
+  text: 'Choice D is correct. The first sentence says the archivists expected the letters to reveal little, and the second adds reasons: the notes were short, about errands and often undated. The third sentence turns against that expectation by reporting that, read together, the notes are a rare record of prices, and even so signals the turn.'
 - type: paragraph
-  text: Choice A signals that the second sentence follows from the first, but it opposes the expectation. Choice B signals a similar case, but the sentences describe a different result and not a similar one. Choice C signals an example of the first sentence, but the second sentence is not an example of letters revealing little.
+  text: Choice A signals that the third sentence follows from the second, but a result of short, undated notes would be more reason to expect little. Choice B signals an example of the second sentence, but the third sentence is not an instance of notes about errands. Choice C fits the second sentence alone, since it adds one more fact about the notes, but it ignores that the third sentence reverses the expectation set up in the first.
 distractors:
 - option: A
   error: consequence-for-contrast
-  note: Accordingly signals a result, but the second sentence reverses the archivists' expectation instead of following from it.
+  note: Accordingly signals a result, but a result of short, undated notes would be more reason to expect little, not the opposite.
 - option: B
-  error: similarity-for-contrast
-  note: In the same way signals a likeness, but the second sentence reports an outcome that is the reverse of what was expected.
-- option: C
   error: example-for-contrast
-  note: For instance introduces an example, but the second sentence is not an example of the letters revealing little.
+  note: For instance introduces an example, but the third sentence is not an example of notes about errands.
+- option: C
+  error: addition-for-contrast
+  note: In addition fits the second sentence taken alone but ignores that the third sentence reverses the expectation set up in the first.

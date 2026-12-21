@@ -42,7 +42,7 @@ stem:
 - type: paragraph
   text: The student wants to show how shade was related to the temperature and the insect life of the streams. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: At the Pelham Creek sites shaded by tall trees, the water averaged 11 degrees Celsius and held 14 insect species, against 17 degrees and 7 species elsewhere.
+  A: The Pelham Creek sites shaded by tall trees averaged 11 degrees Celsius and 14 insect species each, against 17 degrees and 7 species at the other sites.
   B: Volunteers with the Pelham Creek Watershed Group took the water's temperature and counted the insect species at each of six stream sites during one spring.
   C: To help the streams, the Pelham Creek Watershed Group plans to plant native trees along two unshaded stretches of stream next fall.
   D: At the two Pelham Creek sites shaded by tall trees, the water averaged 11 degrees Celsius, while at the other four sites the average was 17 degrees.
@@ -53,7 +53,7 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice A is correct. It combines note 3, which gives the average water temperatures at shaded and other sites, with note 4, which gives the average insect species at each, so it relates shade to both the temperature and the insect life of the streams.
+  text: Choice A is correct. It combines note 3, which gives the average water temperatures at the shaded and other sites, with note 4, which gives the average number of insect species at each, so it relates shade to both the temperature and the insect life of the streams.
 - type: paragraph
   text: Choice B draws on notes 1 and 2 and describes how the study was done, not how shade related to the streams. Choice C draws on note 5 and describes a plan, which says nothing about how shade related to temperature or insects. Choice D draws on note 3 alone, so it covers temperature but leaves out the insect life that the goal also names.
 distractors:

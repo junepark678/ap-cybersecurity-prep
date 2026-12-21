@@ -110,6 +110,19 @@ def test_the_first_reading_and_writing_module_is_whole_and_its_keys_are_balanced
     figured = items["sat-1-r1-q13"]
     assert figured["figure"]["spec"] == "figures/sat-1-r1-q13.fig.yaml"
     assert not any(block["type"] == "figure" for block in figured["stem"])
+    blocks = I.passage_blocks(figured, BASE)
+    assert [b["type"] for b in blocks] == ["paragraph", "figure"]
+    assert_figure_block(blocks[-1], figured)
+
+
+def assert_figure_block(block: dict[str, Any], item: dict[str, Any]) -> None:
+    """The v2 figure block of a record's figure: its file, digest and both texts equal the record's
+    and the bytes of the committed SVG."""
+    svg = BASE / item["figure"]["svg"]
+    assert block["type"] == "figure" and block["src"] == item["figure"]["svg"]
+    assert block["sha256"] == hashlib.sha256(svg.read_bytes()).hexdigest()
+    assert block["alt"] == item["figure"]["alt"]
+    assert block["long_description"] == item["figure"]["long_description"]
 
 
 def test_the_lower_second_reading_and_writing_module_is_whole_and_its_keys_are_balanced(
@@ -331,6 +344,11 @@ def test_the_partial_plan_names_only_drafted_modules_and_carries_the_figures(
             n for n in items if items[n]["slot"]["module"] == module["id"]
         )
     assert (out / "figures" / "sat-1-m1-q14.svg").is_file()
+    reading = {i["id"]: i for i in plan["modules"][0]["items"]}["sat-1-r1-q13"]
+    assert [b["type"] for b in reading["passage"]] == ["paragraph", "figure"]
+    assert not any(b["type"] == "figure" for b in reading["stem"])
+    assert_figure_block(reading["passage"][-1], items["sat-1-r1-q13"])
+    assert (out / "figures" / "sat-1-r1-q13.svg").is_file()
     notes = next(i for i in plan["modules"][0]["items"] if i["id"] == "sat-1-r1-q25")
     assert notes["passage"][0]["type"] == "paragraph" and notes["passage"][1]["text"].startswith(
         "• "
@@ -369,6 +387,10 @@ def test_the_whole_form_compiles_with_placeholders_and_no_override(
     digest = compile_plan(out, tmp_path / "compiled")
     assert len(digest) == 64
     assert (tmp_path / "compiled").is_dir()
+    planned = {i["id"]: i for m in plan["modules"] for i in m["items"]}["sat-1-r1-q13"]
+    assert [b["type"] for b in planned["passage"]] == ["paragraph", "figure"]
+    assert_figure_block(planned["passage"][-1], items["sat-1-r1-q13"])
+    assert list((tmp_path / "compiled").rglob("sat-1-r1-q13.svg"))
 
 
 def test_a_complete_plan_without_every_item_is_refused(
