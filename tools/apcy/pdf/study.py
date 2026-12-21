@@ -219,12 +219,16 @@ def html_text(element: ElementTree.Element) -> list[Record]:
 
 
 class StudyDocument(Document):
-    def __init__(self, name: str, paths: tuple[Path, ...], names: dict[Path, str]):
+    def __init__(
+        self, name: str, paths: tuple[Path, ...], names: dict[Path, str],
+        *, keep_sections: bool = False,
+    ):
         self.name = name
         self.names = names
         self.reference = paths[0].parent == Path("reference")
         self.compact = name in {"log-indicators", "crypto-and-hashing"}
         self.drill = len(paths) == 2
+        self.keep_sections = keep_sections
         self.procedural = "generated" in paths[0].parts
         self.links: list[tuple[str, str]] = []
         self.anchors: set[str] = set()
@@ -418,11 +422,12 @@ class StudyDocument(Document):
             if node.type != "heading":
                 self.block(node)
                 continue
-            if in_unit:
-                self.line(r"\end{unit}")
-            in_unit = self.drill and node.tag == "h2"
-            if in_unit:
-                self.line(r"\begin{unit}")
+            if node.tag != "h3" or not self.keep_sections:
+                if in_unit:
+                    self.line(r"\end{unit}")
+                in_unit = (self.drill or self.keep_sections) and node.tag == "h2"
+                if in_unit:
+                    self.line(r"\begin{unit}")
             heading, label = (
                 title_heading if node is nodes[0] else self.heading_label(node.children[0])
             )
@@ -446,11 +451,13 @@ class StudyDocument(Document):
             self.line(r"\end{unit}")
 
 
-def documents(root: Path, books: dict[str, tuple[Path, ...]]) -> dict[str, StudyDocument]:
+def documents(
+    root: Path, books: dict[str, tuple[Path, ...]], *, keep_sections: bool = False,
+) -> dict[str, StudyDocument]:
     names = {source: name for name, paths in books.items() for source in paths}
     result = {}
     for name, paths in books.items():
-        doc = StudyDocument(name, paths, names)
+        doc = StudyDocument(name, paths, names, keep_sections=keep_sections)
         for path in paths:
             doc.append(path, read_guide_text(root / path))
         result[name] = doc
