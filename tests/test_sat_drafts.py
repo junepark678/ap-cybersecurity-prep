@@ -300,7 +300,10 @@ def test_committed_live_editorial_history_keeps_e001_and_e002(world: Any) -> Non
     by_id = {entry["id"]: entry for entry in events}
     assert {"sat-1-E001", "sat-1-E002"} <= by_id.keys()
     assert by_id["sat-1-E001"]["source_sha256"] != by_id["sat-1-E002"]["source_sha256"]
-    assert all(entry["items"] and entry["report"] for entry in (by_id["sat-1-E001"], by_id["sat-1-E002"]))
+    assert all(
+        entry["items"] and entry["report"]
+        for entry in (by_id["sat-1-E001"], by_id["sat-1-E002"])
+    )
     authors = [row["author"] for row in world[2]["rows"]]
     assert all(
         event["reviewer"]["line"] not in {author["line"] for author in authors}

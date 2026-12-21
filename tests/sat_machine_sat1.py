@@ -494,7 +494,8 @@ def check_q16() -> dict[str, Any]:
     wrong = named_wrong(item)
     sign_slip = (target - f_const) / f_slope  # 3x = -1 for 3x - 5 = 4 read as 3x = 4 - 5
     need(
-        options[wrong["sign-slip-solving-inner"]] == h_slope * sign_slip + h_const + h_slope * x2 + h_const,
+        options[wrong["sign-slip-solving-inner"]]
+        == h_slope * sign_slip + h_const + h_slope * x2 + h_const,
         "sign-slip-solving-inner is not the slipped inverse",
     )
     need(
@@ -502,12 +503,14 @@ def check_q16() -> dict[str, Any]:
         "evaluates-f-not-g is not f at the input",
     )
     need(
-        options[wrong["plugs-into-composite"]] == h_slope * target + h_slope * target2 + 2 * h_const,
+        options[wrong["plugs-into-composite"]]
+        == h_slope * target + h_slope * target2 + 2 * h_const,
         "plugs-into-composite is not the composite at the input",
     )
     return record(
         "exact",
-        f"f(x) = {int(target)} at x = {x}; f(x) = {int(target2)} at x = {x2}; requested sum = {by_inverse}",
+        f"f(x) = {int(target)} at x = {x}; f(x) = {int(target2)} at x = {x2}; "
+        f"requested sum = {by_inverse}",
         ["invert f then evaluate the composite", "write g(u) = au + b and evaluate"],
     )
 
@@ -1294,7 +1297,10 @@ def check_q20() -> dict[str, Any]:
     calc_reads(item, 1, 0.0, slope)
     need(intercept_step["expr"] == "204/8-3*(36/8)", "the intercept formula changed")
     calc_reads(item, 2, 0.0, intercept)
-    need(centroid_step["expr"] == f"{int(slope)}*{float(mean_x):g}+{int(intercept)}", "centroid check changed")
+    need(
+        centroid_step["expr"] == f"{int(slope)}*{float(mean_x):g}+{int(intercept)}",
+        "centroid check changed",
+    )
     calc_reads(item, 3, 0.0, mean_y)
     path_is(item, "evaluate", "evaluate", "evaluate", "evaluate")
     return record(
@@ -2047,7 +2053,8 @@ def check_l11() -> dict[str, Any]:
 # -- m2-lower q12: what a margin of error supports -------------------------------------------------
 
 L12_TASK = (
-    "Which of the following is the most appropriate conclusion about the population mean of riders’ "
+    "Which of the following is the most appropriate conclusion about the population mean of "
+    "riders’ "
     "reported typical trip times, using the full margin of error?"
 )
 L12_BINDINGS = [
@@ -2058,10 +2065,15 @@ L12_BINDINGS = [
     bound("path", "<<mean>>+<<margin>>"),
 ]
 L12_INTERVAL = re.compile(
-    r"The population mean of riders’ reported typical trip times plausibly lies from (\d+) to (\d+) minutes\."
+    r"The population mean of riders’ reported typical trip times plausibly lies from "
+    r"(\d+) to (\d+) minutes\."
 )
-L12_EXACT = re.compile(r"The population mean of riders’ reported typical trip times is exactly (\d+) minutes\.")
-L12_EACH = re.compile(r"Every rider's reported typical trip time plausibly lies from (\d+) to (\d+) minutes\.")
+L12_EXACT = re.compile(
+    r"The population mean of riders’ reported typical trip times is exactly (\d+) minutes\."
+)
+L12_EACH = re.compile(
+    r"Every rider's reported typical trip time plausibly lies from (\d+) to (\d+) minutes\."
+)
 
 
 def reading(text: str) -> tuple[str, Fraction, Fraction]:
@@ -3308,7 +3320,10 @@ def check_u08() -> dict[str, Any]:
         f"x-intercept {int(xi)}, y-intercept -{int(yi)}: "
         f"{int(forms[item['key']][0])}x - {int(-forms[item['key']][1])}y = "
         f"{int(forms[item['key']][2])}",
-        ["intercepts of each option, C/A and C/B", "the two derived intercepts substituted in each"],
+        [
+            "intercepts of each option, C/A and C/B",
+            "the two derived intercepts substituted in each",
+        ],
     )
 
 
@@ -3563,7 +3578,13 @@ def check_u12() -> dict[str, Any]:
     each = "the wing length of each moth in the field"
     expected_claims = {
         "width-as-margin": (width, mean_all, "plausibly", width, "the sample mean"),
-        "applies-to-a-second-sample": (margin, second, "plausibly", margin, "the first sample mean"),
+        "applies-to-a-second-sample": (
+            margin,
+            second,
+            "plausibly",
+            margin,
+            "the first sample mean",
+        ),
         "width-applied-to-each-moth": (width, each, "plausibly", width, "the sample mean"),
     }
     for error, claim in expected_claims.items():

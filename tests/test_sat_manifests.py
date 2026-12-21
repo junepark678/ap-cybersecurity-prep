@@ -24,7 +24,10 @@ REPORTS = {
     "reviews/sat/blueprint-freeze-r1-review.md",
 }
 REVIEWER_FIELDS = ("date", "reviewer_model", "report")
-GATE = "uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat --require-freeze"
+GATE = (
+    "uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat "
+    "--require-freeze"
+)
 
 
 def run(capsys: pytest.CaptureFixture[str], *argv: str) -> tuple[int, str, str]:

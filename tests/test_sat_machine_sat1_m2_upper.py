@@ -487,9 +487,21 @@ def test_the_pattern_of_the_options_must_not_name_the_key_at_q10() -> None:
             "The teachers who did not use the app had a lower mean weekly planning time than the "
             "teachers who did,",
         ),
-        (19, "The teachers who used the app had a lower mean weekly planning time", "The teachers who did not use the app had a lower mean weekly planning time"),
-        (19, "sampling variability in the difference would typically explain", "sampling variability in the difference would not typically explain"),
-        (19, "sampling variability in the difference would typically explain", "sampling variability in the difference would easily explain"),
+        (
+            19,
+            "The teachers who used the app had a lower mean weekly planning time",
+            "The teachers who did not use the app had a lower mean weekly planning time",
+        ),
+        (
+            19,
+            "sampling variability in the difference would typically explain",
+            "sampling variability in the difference would not typically explain",
+        ),
+        (
+            19,
+            "sampling variability in the difference would typically explain",
+            "sampling variability in the difference would easily explain",
+        ),
         (
             19,
             "the survey says nothing about the other teachers in the district",
