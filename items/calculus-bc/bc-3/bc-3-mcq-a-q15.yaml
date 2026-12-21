@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q15
+slot:
+  number: 15
+  module: mcq-a
+  unit: 10
+  strand: u10-taylor-polynomial
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: construct, given: formula, concept: taylor-polynomial-degree-three}
+stem:
+- type: paragraph
+  text: What is the degree-\(3\) Taylor polynomial for \(f(x)=e^{2x}\) centered at \(x=0\)?
+options:
+  A: \(1+2x+2x^2+\frac{8}{3}x^3\)
+  B: \(1+2x+4x^2+8x^3\)
+  C: \(1+2x+2x^2+\frac{4}{3}x^3\)
+  D: \(2x+2x^2+\frac{4}{3}x^3\)
+key: C
+solution:
+- type: paragraph
+  text: The Maclaurin series for \(e^{2x}\) is \(\sum_{n=0}^{\infty}\frac{(2x)^n}{n!}\). Keeping terms through degree three gives \(1+2x+\frac{4x^2}{2!}+\frac{8x^3}{3!}=1+2x+2x^2+\frac{4}{3}x^3\).
+methods:
+- name: substitute-into-exponential-series
+  summary: Substitute 2x into the Maclaurin series for the exponential and retain terms through degree three.
+- name: derivatives-at-center
+  summary: Evaluate the first three derivatives and the function at zero, then use the Taylor coefficient factorials.
+distractors:
+- option: A
+  error: omit-factorial-on-cubic-term
+  note: Use the cubic numerator 8 without dividing by 3 factorial.
+- option: B
+  error: omit-taylor-factorials
+  note: Use powers of 2 as coefficients without the Taylor factorial denominators.
+- option: D
+  error: omit-constant-term
+  note: Leave out the value of the function at the center.
+skeleton: Expand the exponential at its center and retain terms through the requested polynomial degree.
+params: {scale: 2, center: 0, degree: 3}
+bindings:
+- {in: stem, at: '0', text: 'What is the degree-\(<<degree>>\) Taylor polynomial for \(f(x)=e^{<<scale>>x}\) centered at \(x=<<center>>\)?'}
+task: What is the degree-\(3\) Taylor polynomial for \(f(x)=e^{2x}\) centered at \(x=0\)?
