@@ -24,48 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-clause-colon
-  concept: colon-before-enumeration
+  concept: colon-before-protocol-sequence
   evidence_kind: list-structure
   direction: general-to-specific
 passage:
   kind: text
   paragraphs:
-  - A field notebook from an early mountain survey records three vegetation bands on the north slope
-    ______ below the tree line, dwarf shrubs near the ridge, and bare rock at the summit. The surveyor
-    mapped each boundary after snowmelt, when the edges were easiest to see. Decades later, a second
-    team used the notebook to compare the bands with newer photographs.
+  - To estimate how quickly a dissolved mineral crystallizes, the researchers used a fixed protocol
+    ______ cooling each solution to the same temperature, recording the first visible crystals,
+    and repeating the trial three times. Keeping the procedure constant let the team compare samples
+    with different mineral concentrations.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ','
+  A: ', which'
   B: ;
   C: .
   D: ':'
 key: D
 support:
   quotes:
-  - records three vegetation bands on the north slope
-  - below the tree line, dwarf shrubs near the ridge, and bare rock at the summit
+  - the researchers used a fixed protocol
+  - cooling each solution to the same temperature, recording the first visible crystals, and repeating
+    the trial three times
   convention: colon-introduces-list
 rationale:
 - type: paragraph
-  text: Choice D is correct. The complete clause promises a list, and a colon introduces the three
-    vegetation bands that follow.
+  text: Choice D is correct. The independent clause announces the laboratory protocol, and the colon
+    introduces the specific sequence of steps that follows.
 - type: paragraph
-  text: Choice A is incorrect. A comma does not properly introduce this list after the complete
+  text: Choice A is incorrect. “Which” would need a grammatical relative clause, but “they cooled
+    each solution” is an independent clause.
+- type: paragraph
+  text: Choice B is incorrect. The words after the blank are three gerund phrases, not an independent
     clause.
 - type: paragraph
-  text: Choice B is incorrect. The words after the blank are a list, not an independent clause.
-- type: paragraph
-  text: Choice C is incorrect. A period would leave the following list as a sentence fragment.
+  text: Choice C is incorrect. A period would separate the complete announcement from a list that
+    has no independent clause.
 distractors:
 - option: A
-  error: comma-before-list
-  note: A comma does not properly introduce this list after the complete clause.
+  error: comma-splice-before-explanation
+  note: “Which” would need a grammatical relative clause, but “they cooled each solution” is an
+    independent clause.
 - option: B
-  error: semicolon-before-fragment
-  note: The words after the blank are a list, not an independent clause.
+  error: semicolon-before-dependent-series
+  note: The words after the blank are three gerund phrases, not an independent clause.
 - option: C
   error: period-before-fragment
-  note: A period would leave the following list as a sentence fragment.
+  note: A period would separate the complete announcement from a list that has no independent clause.
