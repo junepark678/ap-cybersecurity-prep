@@ -1,16 +1,15 @@
-# Worked key: selecting textual evidence
+# Information and Ideas Worked Key
 
-[Worksheet](../practice/rw-i.md) · [Lesson](../guides/rw-i.md) · [Collection](../README.md)
+[Study plan](../README.md)
 
-## 1. Library hours
+## RW-I-01 Central Ideas and Details
 
-**C.** The extended interval is 6–8 p.m., and 32 entries in that interval show
-that people used those hours. A gives the old closing time; B establishes
-availability, not use; D concerns the room, not entries. The log does not say
-whether those visitors would have come at another time.
+**C.** It brings together both heat-reduction methods and the reason the staff retained them. A and B are individual supporting details. D gives an unstated timing detail.
 
-## 2. Moth observations
+## RW-I-02 Inferences
 
-**D.** At the specified time, 14 exceeds 5, directly supporting the comparison.
-A gives a start time, B a color, and C a missing later result; none supplies the
-9 p.m. comparison. The counts alone do not establish why the difference occurred.
+**B.** The passage directly reports that visitors bought 7 bowls. A makes a claim about every visitor, C extends the count to a month, and D invents a price change.
+
+## RW-I-03 Command of Evidence
+
+**D.** The two counts are from the specified evening and allow a direct comparison, 14 to 5. A establishes when the lamps were turned on but gives no moth count. B gives a color that may suggest a cause but does not prove the comparison. C gives a count from a different evening and no matching unshaded-lamp count.

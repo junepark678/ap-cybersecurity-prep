@@ -1,46 +1,53 @@
-# Practice: selecting textual evidence
+# Information and Ideas Practice
 
-[Lesson](../guides/rw-i.md) · [Collection](../README.md) · [Worked key](../answers/rw-i.md)
+[Study plan](../README.md)
 
-Choose one answer for each question. Write a short reason before checking the key.
+Choose one answer per item. Write a short reason before checking the [key](../answers/rw-i.md).
 
-## 1. Library hours
+## RW-I-01 Central Ideas and Details
 
-A library kept notes about a temporary evening schedule:
+A town greenhouse tried two ways to reduce heat. Vents released warm air, while a pale roof coating reflected some sunlight. Staff kept both changes because they worked at different times of day.
 
-> Before the trial, the library closed at 6 p.m. On trial evenings, it stayed
-> open until 8 p.m. The log counted 32 visitors entering between 6 and 8 p.m.
-> during the first trial week. Staff repainted a reading room that same week.
+Which choice best states the central idea?
 
-Which detail best supports the claim that some people used the extended hours?
+A. Vents can release warm air.
 
-A. The library previously closed at 6 p.m.
+B. A pale coating reflects sunlight.
 
-B. The library stayed open until 8 p.m.
+C. The greenhouse kept two complementary ways to reduce heat.
 
-C. The log counted 32 entries between 6 and 8 p.m.
-
-D. Staff repainted a reading room.
+D. The roof coating was applied in the morning.
 
 Answer: ____  Reason: ______________________________________________
 
-## 2. Moth observations
+## RW-I-02 Inferences
 
-A student observed moths near two lamps on the same evening:
+A ceramics studio had 20 bowls on a shelf before its open house. During the event, visitors bought 7 bowls. At closing, 13 bowls remained, and no bowls were added or moved.
 
-> At 9 p.m., the student counted 14 moths near the shaded lamp and 5 near the
-> unshaded lamp. Both lamps were switched on at 8 p.m. The student repeated the
-> count at 10 p.m., but did not record the result. The shaded lamp was blue.
+What can reasonably be inferred?
 
-Which detail best supports the claim that more moths were observed near the
-shaded lamp than the unshaded lamp at 9 p.m.?
+A. Every visitor bought a bowl.
+
+B. Seven bowls were sold during the event.
+
+C. The studio made exactly 20 bowls that month.
+
+D. The bowls were discounted.
+
+Answer: ____  Reason: ______________________________________________
+
+## RW-I-03 Command of Evidence
+
+A student compared moths near a shaded lamp and an unshaded lamp on two evenings. Both lamps were switched on at 8 p.m. On Tuesday at 9 p.m., the student counted 14 moths near the shaded lamp and 5 near the unshaded lamp. On Wednesday at 9 p.m., the student counted 8 near the shaded lamp; the unshaded-lamp count was not recorded. The shaded lamp was blue.
+
+Which detail best supports the claim that more moths were observed near the shaded lamp than the unshaded lamp at 9 p.m. on Tuesday?
 
 A. Both lamps were switched on at 8 p.m.
 
 B. The shaded lamp was blue.
 
-C. The 10 p.m. result was not recorded.
+C. On Wednesday, 8 moths were near the shaded lamp.
 
-D. At 9 p.m., the counts were 14 near the shaded lamp and 5 near the unshaded lamp.
+D. On Tuesday at 9 p.m., counts were 14 near the shaded lamp and 5 near the unshaded lamp.
 
 Answer: ____  Reason: ______________________________________________
