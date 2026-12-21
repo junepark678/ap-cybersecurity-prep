@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: coastal-sensor-introductory-modifier
+  evidence_kind: sentence-structure
+  direction: introductory-modifier
+passage:
+  kind: text
+  paragraphs:
+  - At a coastal research station, technicians lower sensors from a floating platform to measure
+    salinity at several depths. Each sensor sends readings through a cable to a recorder secured
+    onshore, and a marker logs the platform's position. To see whether salt levels change as the
+    tide moves, the team samples water at fixed intervals over a complete cycle. Back at the station,
+    technicians align the time stamps and compare readings from shallow and deep water. They then
+    note whether the sharpest shifts occur during the incoming or outgoing tide. ______  The station
+    has repeated this procedure across several tides to avoid drawing conclusions from an unusual
+    reading. Researchers also label every sample with its depth, since water near the surface can
+    mix differently from water below. The resulting record lets the team make comparisons without
+    assuming that all depths change together.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: By recording measurements every hour, the readings can be compared throughout the tidal cycle
+    by technicians.
+  B: By recording measurements every hour, technicians compares readings throughout the tidal cycle.
+  C: By recording measurements every hour, the technicians can compare readings throughout the tidal
+    cycle.
+  D: By recording measurements every hour, the technicians comparing readings throughout the tidal
+    cycle.
+key: C
+support:
+  quotes:
+  - By recording measurements every hour, the technicians can compare readings throughout the tidal
+    cycle.
+  convention: introductory-modifier
+rationale:
+- type: paragraph
+  text: Choice C is correct. The introductory phrase names the technicians as the people recording;
+    the main clause then gives their complete action.
+- type: paragraph
+  text: Choice A is incorrect. The grammatical subject readings cannot perform the action of recording
+    measurements.
+- type: paragraph
+  text: Choice B is incorrect. Plural technicians takes compare, not compares.
+- type: paragraph
+  text: Choice D is incorrect. Comparing is nonfinite here and leaves the clause without a main
+    verb.
+distractors:
+- option: A
+  error: dangling-modifier
+  note: The grammatical subject readings cannot perform the action of recording measurements.
+- option: B
+  error: subject-verb-agreement
+  note: Plural technicians takes compare, not compares.
+- option: D
+  error: nonfinite-predicate
+  note: Comparing is nonfinite here and leaves the clause without a main verb.

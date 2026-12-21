@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q15
+slot:
+  number: 15
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: punctuation
+  concept: contrastive-subordinator-clause-boundary
+  evidence_kind: contrast-clauses
+  direction: clause-boundary
+passage:
+  kind: text
+  paragraphs:
+  - At a coastal field station, researchers placed identical seedling trays at three distances from
+    the surf. After a week, the leaves nearest the shore showed the most salt damage ______ trays
+    farthest inland showed the least.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', because'
+  B: ', whereas'
+  C: ; whereas
+  D: ', unless'
+key: B
+support:
+  quotes:
+  - After a week, the leaves nearest the shore showed the most salt damage ______ trays farthest
+    inland showed the least.
+  convention: subordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice B is correct. Whereas introduces the contrasting independent clause, and the comma
+    marks its boundary after the preceding clause.
+- type: paragraph
+  text: Choice A is incorrect. Because would claim that the inland trays caused the greater damage
+    in the first clause.
+- type: paragraph
+  text: Choice C is incorrect. A semicolon cannot precede the subordinating conjunction whereas
+    in this construction.
+- type: paragraph
+  text: Choice D is incorrect. Unless makes the second observation a condition rather than a contrast.
+distractors:
+- option: A
+  error: unsupported-cause
+  note: Because would claim that the inland trays caused the greater damage in the first clause.
+- option: C
+  error: misused-semicolon
+  note: A semicolon cannot precede the subordinating conjunction whereas in this construction.
+- option: D
+  error: illogical-condition
+  note: Unless makes the second observation a condition rather than a contrast.

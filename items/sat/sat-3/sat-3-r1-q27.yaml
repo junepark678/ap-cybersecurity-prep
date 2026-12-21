@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q27
+slot:
+  number: 27
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesis
+  concept: equal-advance-retreat
+  evidence_kind: notes-1-3
+  direction: report-change
+passage:
+  kind: notes
+  lead: 'A science newsletter will report the glacier’s measured advance and retreat, then identify
+    quantities researchers will monitor in coming years:'
+  notes:
+  - After two snowy winters, the glacier’s front advanced 18 meters.
+  - In the following summer, the front retreated 18 meters.
+  - Researchers will measure snow accumulation and ice thickness each year.
+  - The monitoring team placed numbered stakes along the glacier’s lower edge.
+stem:
+- type: paragraph
+  text: Which choice best meets the newsletter’s goal?
+options:
+  A: The front advanced 18 meters, and numbered stakes now mark its lower edge for future measurements.
+  B: After advancing 18 meters, the front retreated 18 meters, leaving it 18 meters farther forward;
+    researchers will track snow and ice.
+  C: The front advanced 18 meters, then retreated 18 meters the next summer, returning to its earlier
+    position.
+  D: Researchers will measure yearly snow accumulation and ice thickness to track changes in the
+    glacier over time.
+key: C
+support:
+  notes:
+  - 1
+  - 2
+  quotes:
+  - After two snowy winters, the glacier’s front advanced 18 meters.
+  - In the following summer, the front retreated 18 meters.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The equal measured movements mean the front returned to its earlier
+    position, accurately reporting both changes.
+- type: paragraph
+  text: Choice A is incorrect. This gives the advance and a monitoring method but leaves out the
+    following summer’s retreat and the quantities tracked.
+- type: paragraph
+  text: Choice B is incorrect. Equal advances and retreats leave the front at its earlier position,
+    and the note specifies the two monitored quantities.
+- type: paragraph
+  text: Choice D is incorrect. This identifies the future quantities but omits both measured movements.
+distractors:
+- option: A
+  error: omitted-retreat
+  note: This gives the advance and a monitoring method but leaves out the following summer’s retreat
+    and the quantities tracked.
+- option: B
+  error: arithmetic-error
+  note: Equal advances and retreats leave the front at its earlier position, and the note specifies
+    the two monitored quantities.
+- option: D
+  error: omitted-measurements
+  note: This identifies the future quantities but omits both measured movements.

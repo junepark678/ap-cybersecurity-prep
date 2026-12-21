@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q22
+slot:
+  number: 22
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-verb-agreement
+  concept: emphatic-interruption
+  evidence_kind: singular-human-agent
+  direction: select-verb-form
+passage:
+  kind: text
+  paragraphs:
+  - 'At a high-altitude observatory, technicians photograph the same section of sky at set intervals.
+    Thin cloud can soften the image, so a software tool estimates sharpness and flags frames for a second
+    review. The tool does not decide whether a faint mark is a distant object; a researcher compares flagged
+    frames with nearby images and checks for repeated motion.
+
+    The software flags frames for review, but a researcher, not the software, ______ whether a faint mark
+    is a distant object.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: decide
+  B: deciding
+  C: have decided
+  D: decides
+key: D
+support:
+  quotes:
+  - The software flags frames for review, but a researcher, not the software, ______ whether a faint mark
+    is a distant object.
+  convention: clause-boundary
+rationale:
+- type: paragraph
+  text: Choice D is correct. The singular subject researcher takes the singular present-tense verb decides.
+    The not-the-software phrase emphasizes the subject but does not alter agreement.
+- type: paragraph
+  text: Choice A is incorrect. Decide is plural and does not agree with the singular subject researcher.
+- type: paragraph
+  text: Choice B is incorrect. Deciding is not a finite verb and cannot complete the clause by itself.
+- type: paragraph
+  text: Choice C is incorrect. Have decided is plural and describes a completed decision, unlike the present
+    general responsibility stated here.
+distractors:
+- option: A
+  error: plural-verb
+  note: Decide is plural and does not agree with the singular subject researcher.
+- option: B
+  error: missing-finite-verb
+  note: Deciding is not a finite verb and cannot complete the clause by itself.
+- option: C
+  error: plural-and-tense
+  note: Have decided is plural and describes a completed decision, unlike the present general responsibility
+    stated here.

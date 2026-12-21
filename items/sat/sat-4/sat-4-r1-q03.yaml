@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-sentence
+  concept: revision-of-public-record
+  evidence_kind: administrative-records
+  direction: expand
+passage:
+  kind: text
+  paragraphs:
+  - The city clerk’s 1912 flood report initially relied on the central ward’s ledger. After three
+    outer wards submitted their own dated damage lists, the council asked the clerk to amend the
+    report. The revised volume retained the first ledger and added the new records, allowing later
+    readers to compare losses across neighborhoods. The clerk’s work therefore helped ______ the
+    city’s account of the flood.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: preserve
+  B: delay
+  C: condense
+  D: broaden
+key: D
+support:
+  quotes:
+  - retained the first ledger and added the new records
+rationale:
+- type: paragraph
+  text: Choice D is correct. The minutes record a shift from one neighborhood’s account of the flood
+    to several wards’ records, so the historian describes the revision in the city’s official account.
+- type: paragraph
+  text: Choice A is incorrect. Preserve means retaining the account unchanged, but the revised record
+    adds evidence from wards absent in the first account.
+- type: paragraph
+  text: Choice B is incorrect. The text dates a later amendment; it does not say the publication
+    schedule moved.
+- type: paragraph
+  text: Choice C is incorrect. Nothing says the clerk shortened the account; the added ward records
+    make its evidentiary base broader.
+distractors:
+- option: A
+  error: opposite-direction
+  note: Preserve means retaining the account unchanged, but the revised record adds evidence from
+    wards absent in the first account.
+- option: B
+  error: wrong-effect
+  note: The text dates a later amendment; it does not say the publication schedule moved.
+- option: C
+  error: unsupported-change
+  note: Nothing says the clerk shortened the account; the added ward records make its evidentiary
+    base broader.
