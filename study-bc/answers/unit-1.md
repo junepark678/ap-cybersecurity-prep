@@ -4,11 +4,11 @@
 
 ## Limits of algebraic expressions
 
-For (x\ne4), factor and cancel to get (x+4). Its limit is (8). Cancellation is valid for nearby inputs other than (4), which is enough to determine the limit.
+For \(x\ne4\), factor and cancel to get \(x+4\). Its limit is \(8\). Cancellation is valid for nearby inputs other than \(4\), which is enough to determine the limit.
 
 ## Continuity at a point and on an interval
 
-For (x\ne2), (g(x)=x+2), so the limit at (2) is (4). The assigned value is (5). Since these differ, (g) is not continuous at (2).
+For \(x\ne2\), \(g(x)=x+2\), so the limit at \(2\) is \(4\). The assigned value is \(5\). Since these differ, \(g\) is not continuous at \(2\).
 
 ## Intermediate Value Theorem
 
@@ -24,4 +24,4 @@ The leading terms give \((5x^3+2)/(2x^3-x)\to5/2\) as \(x\to\pm\infty\). The hor
 
 ## Squeeze theorem and standard trigonometric limits
 
-Because (-1\le\sin(1/x)\le1), multiplying by \(|x|\) yields \(-|x|\le x\sin(1/x)\le|x|\). Both bounds approach zero, so the limit is zero.
+For \(x\ne0\), \(|x\sin(1/x)|=|x||\sin(1/x)|\le|x|\). Thus \(-|x|\le x\sin(1/x)\le|x|\). Both bounds approach zero, so the limit is zero.

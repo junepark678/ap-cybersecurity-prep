@@ -44,4 +44,4 @@ A rectangle has perimeter 24. Find the dimensions giving maximum area.
 
 **Scope** Shared AB and BC.
 
-For x²+2y²=18, find the tangent slope at (2,√5).
+For \(x^2+2y^2=14\), find the tangent slope at \((2,\sqrt{5})\).

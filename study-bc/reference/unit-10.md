@@ -16,7 +16,8 @@ A geometric series \(\sum_{n=0}^\infty ar^n\) with \(a\ne0\) converges for \(|r|
 | Direct comparison | For nonnegative terms, \(a_n\le b_n\) and convergent \(\sum b_n\) imply convergence of \(\sum a_n\). If \(a_n\ge b_n\) and \(\sum b_n\) diverges, then \(\sum a_n\) diverges. |
 | Limit comparison | Positive terms and \(\lim a_n/b_n=c\) with \(0<c<\infty\) give the same behavior. |
 | Alternating | Terms \((-1)^{n-1}b_n\), \(b_n\ge0\), nonincreasing to zero imply convergence. Error after \(N\) terms is at most \(b_{N+1}\). |
-| Ratio | \(L=\lim|a_{n+1}/a_n|<1\) gives absolute convergence. \(L>1\) or infinity gives divergence. \(L=1\) is inconclusive. |
+
+**Ratio test.** For eventually nonzero terms, let \(L=\lim|a_{n+1}/a_n|\) when the limit exists. If \(L<1\), the series converges absolutely. If \(L>1\) or the ratio tends to infinity, it diverges. The test is inconclusive when \(L=1\).
 
 Absolute convergence means \(\sum|a_n|\) converges and implies convergence. Conditional convergence means \(\sum a_n\) converges while \(\sum|a_n|\) diverges.
 

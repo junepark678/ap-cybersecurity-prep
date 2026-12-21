@@ -130,6 +130,6 @@ A small horizontal change \(dx\) and vertical change (dy=f'\(x\)dx) form a segme
 
 ### Error check
 
-The length \(14/3\approx4.67\) exceeds the endpoint chord length \(\sqrt{3^2+2\sqrt3^2}=\sqrt{21}\approx4.58\), as it should.
+The length \(14/3\approx4.67\) exceeds the endpoint chord length \(\sqrt{3^2+(2\sqrt{3})^2}=\sqrt{21}\approx4.58\), as it should.
 
 [Practice arc length of a smooth planar curve](../practice/unit-8.md#arc-length-of-a-smooth-planar-curve)

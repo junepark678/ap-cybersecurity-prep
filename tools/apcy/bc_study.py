@@ -26,6 +26,7 @@ UNIT_FILE = re.compile(r"unit-([1-9]|10)\.md")
 PREREQUISITES = "Prerequisites"
 EXAMPLE_HEADINGS = ("Worked example", "Why it works", "Error check")
 SCOPE = {"ab": "Shared AB and BC", "bc-only": "BC-only"}
+LITERAL_MATH_COMMAND = re.compile(r"\\[A-Za-z]+")
 
 
 def unit_page(role: str, unit: int) -> Path:
@@ -67,6 +68,8 @@ def page(root: Path, source: Path) -> list[Node]:
     if not nodes or nodes[0].tag != "h1" or any(node.tag == "h1" for node in nodes[1:]):
         raise ValueError(f"{source}: expected one opening title")
     for node in (child for block in nodes for child in block.walk()):
+        if node.type == "text" and LITERAL_MATH_COMMAND.search(node.content):
+            raise ValueError(f"{source}: math command in prose requires math delimiters")
         if node.type == "image" and not node.content.strip():
             raise ValueError(f"{source}: diagram needs alternative text")
     return nodes[1:]

@@ -99,6 +99,15 @@ def test_practice_link_cannot_replace_error_check(study_copy):
         load_collection(study_copy).check()
 
 
+def test_contract_rejects_tex_command_left_in_prose(study_copy):
+    guide = study_copy / "guides/unit-1.md"
+    body = guide.read_text(encoding="utf-8")
+    body = body.replace("Factor polynomial expressions", r"Factor expressions with \le", 1)
+    guide.write_text(body, encoding="utf-8")
+    with pytest.raises(ValueError, match="math command in prose"):
+        load_collection(study_copy).check()
+
+
 def test_contract_requires_image_alt_text(study_copy):
     guide = study_copy / "guides/unit-9.md"
     body = guide.read_text(encoding="utf-8")

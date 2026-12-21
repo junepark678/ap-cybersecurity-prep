@@ -64,7 +64,7 @@ At \(x=0\), the derivative is (3). The linear term contributes (-2), the cubic c
 
 ## Product and quotient rules
 
-For differentiable (u,v), \((uv)'=u'v+uv'\). For (v\ne0), \((u/v)'=(u'v-uv')/v^2\). Keep the denominator squared in the quotient rule.
+For differentiable \(u,v\), \((uv)'=u'v+uv'\). For \(v\ne0\), \((u/v)'=(u'v-uv')/v^2\). Keep the denominator squared in the quotient rule.
 
 ### Worked example
 

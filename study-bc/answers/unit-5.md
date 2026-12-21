@@ -42,4 +42,4 @@ Let sides be x and 12−x. A=x(12−x), A′=12−2x=0 at x=6. Endpoints give ze
 
 **Scope** Shared AB and BC.
 
-Differentiating gives 2x+4yy′=0, so y′=−x/(2y). At (2,√5), slope is −1/√5.
+The point lies on the curve because \(2^2+2(\sqrt{5})^2=14\). Differentiating gives \(2x+4yy'=0\), so \(y'=-x/(2y)\). At \((2,\sqrt{5})\) the slope is \(-1/\sqrt{5}\).

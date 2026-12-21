@@ -4,9 +4,9 @@
 <rect width="420" height="300" fill="#ffffff"/>
 <path d="M50 150H370M210 270V30" stroke="#222" stroke-width="2"/>
 <g stroke="#555555" stroke-width="3" stroke-linecap="round">
-<path d="M124 82l12-24M204 76l12-12M284 70h12"/>
-<path d="M124 156l12-12M204 150h12M284 144l12 12"/>
-<path d="M124 230h12M204 224l12 12M284 218l12 24"/>
+<path d="M124 58l12 24M204 64l12 12M284 70l12 0"/>
+<path d="M124 144l12 12M204 150l12 0M284 156l12 -12"/>
+<path d="M124 230l12 0M204 236l12 -12M284 242l12 -24"/>
 </g>
 <g font-family="sans-serif" font-size="14" fill="#222">
 <text x="108" y="285">x=−1</text><text x="204" y="285">x=0</text><text x="284" y="285">x=1</text>

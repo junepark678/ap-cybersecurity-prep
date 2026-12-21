@@ -28,7 +28,7 @@ At \(x=2.9\), the quotient is (5.9), near (6). Substituting (3) before simplifyi
 
 ## Continuity at a point and on an interval
 
-A function is continuous at (a) when (f(a)) exists, the limit as (x\to a) exists, and that limit equals (f(a)). Check all three conditions.
+A function is continuous at \(a\) when \(f(a)\) exists, the limit as \(x\to a\) exists, and that limit equals \(f(a)\). Check all three conditions.
 
 ### Worked example
 
@@ -82,7 +82,7 @@ In the table \(x=1.9,1.99,2.01,2.1\), with outputs (2.9,2.99,3.01,3.1), nearby v
 
 ## Limits at infinity and asymptotes
 
-For a rational function, compare leading powers to understand end behavior. A finite limit (L) as (x\to\pm\infty) gives horizontal asymptote \(y=L\). A vertical asymptote requires unbounded behavior near a finite input.
+For a rational function, compare leading powers to understand end behavior. A finite limit \(L\) as \(x\to\pm\infty\) gives horizontal asymptote \(y=L\). A vertical asymptote requires unbounded behavior near a finite input.
 
 ### Worked example
 
@@ -90,21 +90,21 @@ Find the horizontal asymptote of \(f(x)=(3x^2-1)/(x^2+4)\). Dividing numerator a
 
 ### Why it works
 
-As (x\to\pm\infty), each (1/x^2) term approaches zero, leaving the ratio of leading coefficients.
+As \(x\to\pm\infty\), each \(1/x^2\) term approaches zero, leaving the ratio of leading coefficients.
 
 ### Error check
 
-At \(x=10\), the function is (299/104\approx2.88), and at (x=100) it is close to (3). This trend checks the calculation.
+At \(x=10\), the function is \(299/104\approx2.88\), and at \(x=100\) it is close to \(3\). This trend checks the calculation.
 
 [Practice limits at infinity and asymptotes](../practice/unit-1.md#limits-at-infinity-and-asymptotes)
 
 ## Squeeze theorem and standard trigonometric limits
 
-If (g(x)\le f(x)\le h(x)) nearby and both bounding functions approach the same value, then (f) approaches it too. Use radians for the standard trigonometric limit \(\lim_{u\to0}\sin u/u=1\).
+If \(g(x)\le f(x)\le h(x)\) nearby and both bounding functions approach the same value, then \(f\) approaches it too. Use radians for the standard trigonometric limit \(\lim_{u\to0}\sin u/u=1\).
 
 ### Worked example
 
-Evaluate \(\lim_{x\to0}x^2\cos(1/x)\). Since (-1\le\cos(1/x)\le1), multiplication by (x^2\ge0) gives (-x^2\le x^2\cos(1/x)\le x^2). Both bounds approach zero, so the limit is zero.
+Evaluate \(\lim_{x\to0}x^2\cos(1/x)\). Since \(-1\le\cos(1/x)\le1\), multiplication by \(x^2\ge0\) gives \(-x^2\le x^2\cos(1/x)\le x^2\). Both bounds approach zero, so the limit is zero.
 
 ### Why it works
 
