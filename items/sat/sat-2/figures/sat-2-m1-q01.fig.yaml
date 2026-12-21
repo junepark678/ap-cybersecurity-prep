@@ -9,4 +9,3 @@ curves:
   - id: line
     expr: 2*x+3
     domain: [-2, 4]
-    label: {text: y = 2x + 3, x: '0.2', y: '9.5'}
