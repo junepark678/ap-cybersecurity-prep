@@ -184,6 +184,14 @@ def _profile(plan: dict, errors: list[Diagnostic]) -> dict | None:
     return _integer_values(profile) if isinstance(profile, dict) else None
 
 
+def _stems(item: dict, item_path: str) -> list[tuple[str, list]]:
+    """The item's own stem, then each written part's stem (#360), with their JSON pointer paths."""
+    stems = [(f"{item_path}/stem", _array(item.get("stem")))]
+    for index, part in enumerate(_array(item.get("parts"))):
+        stems.append((f"{item_path}/parts/{index}/stem", _array(_object(part).get("stem"))))
+    return stems
+
+
 def _math_fields(item: dict, item_path: str) -> list[tuple[str, MathProblem | None]]:
     """Every formula-bearing string of an item with its diagnostic path (ADR 0005 section 3)."""
     found = []
@@ -192,9 +200,13 @@ def _math_fields(item: dict, item_path: str) -> list[tuple[str, MathProblem | No
         if isinstance(value, str):
             found.append((path, check_math_text(value)))
 
-    for index, raw_block in enumerate(_array(item.get("stem"))):
+    blocks = [
+        (f"{stem_path}/{index}", raw_block)
+        for stem_path, stem in _stems(item, item_path)
+        for index, raw_block in enumerate(stem)
+    ]
+    for path, raw_block in blocks:
         block = _object(raw_block)
-        path = f"{item_path}/stem/{index}"
         kind = block.get("type")
         if kind == "paragraph":
             text(f"{path}/text", block.get("text"))
@@ -367,10 +379,22 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                         f"{path}/{location}",
                         "policy is not permitted by the profile",
                     )
+        # A handwritten question's number heads its response booklet pages, "Question N (x)"
+        # (#360), so two in one module must not share it. Modules may repeat numbers.
+        paper_numbers: set[int] = set()
         for number, raw_item in enumerate(_array(module.get("items"))):
             item = _object(raw_item)
             iid = item.get("id")
             item_path = f"{path}/items/{number}"
+            shown = item.get("number")
+            if item.get("kind") == "paper" and type(shown) is int:
+                if shown in paper_numbers:
+                    report(
+                        "item.number",
+                        f"{item_path}/number",
+                        f"another handwritten question in this module is numbered {shown}",
+                    )
+                paper_numbers.add(shown)
             if isinstance(iid, str):
                 if (
                     _text(form)
@@ -401,6 +425,7 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                     f"{item_path}/subject",
                     "subject is not defined by the profile",
                 )
+            _check_parts(item, item_path, report)
             for field, problem in _math_fields(item, item_path):
                 if problem is not None:
                     report(problem.code, field, _math_message(problem))
@@ -523,12 +548,34 @@ def _route_profile_errors(plan: dict, rules: dict) -> list[Diagnostic]:
     return errors
 
 
+def _check_parts(item: dict, item_path: str, report) -> None:
+    """Written parts (#360): only on paper items, lettered a, b, c and on in order, so a part's
+    letter is its identity."""
+    if "parts" not in item:
+        return
+    if item.get("kind") != "paper":
+        report("item.parts", f"{item_path}/parts", "only paper items have written parts")
+    for index, part in enumerate(_array(item.get("parts"))):
+        letter = _object(part).get("part")
+        if isinstance(letter, str) and index < 26 and letter != chr(ord("a") + index):
+            report(
+                "item.parts",
+                f"{item_path}/parts/{index}/part",
+                f"part {index + 1} must be lettered {chr(ord('a') + index)}",
+            )
+
+
 def _check_diagrams(item: dict, item_path: str, report) -> None:
-    for index, raw_block in enumerate(_array(item.get("stem"))):
+    blocks = [
+        (f"{stem_path}/{index}", raw_block)
+        for stem_path, stem in _stems(item, item_path)
+        for index, raw_block in enumerate(stem)
+    ]
+    for block_path, raw_block in blocks:
         block = _object(raw_block)
         if block.get("type") != "diagram":
             continue
-        path = f"{item_path}/stem/{index}/data"
+        path = f"{block_path}/data"
         data = _object(block.get("data"))
         nodes = _array(data.get("nodes"))
         node_ids = set()
@@ -695,7 +742,13 @@ def package_from_plan(source: Path) -> tuple[dict, dict]:
     for module in plan["modules"]:
         mid = module["id"]
         summaries = [
-            {key: item[key] for key in SUMMARY_FIELDS if key in item} for item in module["items"]
+            {
+                **{key: item[key] for key in SUMMARY_FIELDS if key in item},
+                # The manifest names an item's written parts by letter (#360), so a saved attempt's
+                # per-part completion can be checked before its questions load.
+                **({"parts": [part["part"] for part in item["parts"]]} if "parts" in item else {}),
+            }
+            for item in module["items"]
         ]
         metadata["modules"].append({**module, "items": summaries})
         assets["questions"][mid] = {"items": module["items"]}

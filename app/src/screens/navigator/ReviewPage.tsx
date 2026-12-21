@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { QuestionPackage } from '../../engine';
 import { beneathBreak, useEngineState } from '../../shell/hooks';
@@ -23,9 +24,12 @@ export function ReviewPage({ questions, onChoose }: { questions: QuestionPackage
 
 /**
  * The review page's content for any part's grid (#341): the same title, guidance, legend and cells whether the grid
- * comes from a legacy section or a plan part. The title takes focus when it mounts.
+ * comes from a legacy section or a plan part. The title takes focus when it mounts. `children` follow the card, as a
+ * plan part's list of written parts does (#360).
  */
-export function ReviewCard({ model, onChoose }: { model: NavigatorModel; onChoose: (index: number, cell: GridCell) => void }) {
+export function ReviewCard({ model, onChoose, children }: {
+  model: NavigatorModel; onChoose: (index: number, cell: GridCell) => void; children?: ComponentChildren;
+}) {
   const title = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => { title.current?.focus({ preventScroll: true }); }, []);
   return <div class={model.parts ? 'ReviewPage ReviewPage--parts' : 'ReviewPage'}>
@@ -40,5 +44,6 @@ export function ReviewCard({ model, onChoose }: { model: NavigatorModel; onChoos
         onChoose={cell => onChoose(cell.index, cell)} />
       <GridGroups groups={model.groups} showCurrent={false} onChoose={cell => onChoose(cell.index, cell)} />
     </section>
+    {children}
   </div>;
 }

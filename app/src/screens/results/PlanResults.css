@@ -25,4 +25,8 @@
   .PlanMark__subtotal { margin: .5rem 0 0; font-weight: 600; }
   .PlanMark__count { margin-inline-start: .5rem; }
   .PlanMark__worked [hidden] { display: none; }
+  /* A handwritten question's written parts (#360): each part's heading and stem, and each part's completion mark. */
+  .PlanMark__part { margin-block-start: .75rem; }
+  .PlanMark__partTitle { margin: 0 0 .25rem; font-size: 1rem; }
+  .PlanMark__parts { margin: 0; padding-inline-start: 1.25rem; }
 }

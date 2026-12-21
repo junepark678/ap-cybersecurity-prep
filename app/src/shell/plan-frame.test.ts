@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { finishPart, planFixture } from '../testing/plan-fixture';
 import { t, text } from '../text/catalogue';
 import {
-  activePart, nextEnds, planAnswered, planBreak, planDirectionLines, planEarlyEnd, planFrameView, planIntroTime,
+  activePart, nextEnds, partsDone, planAnswered, planBreak, planDirectionLines, planEarlyEnd, planFrameView, planIntroTime,
   planLeaveWords, planNavigatorGrid, planReviewGrid, routed, sectionHeading, sittingSubject,
 } from './plan-frame';
 
@@ -62,6 +62,35 @@ describe('the framed plan sitting models (#435)', () => {
     const typed = (line: string) => ({ v: 1 as const, paragraphs: [{ indent: 0, runs: line ? [{ text: line, marks: [] }] : [] }] });
     expect(planAnswered({ response: typed('') })).toBe(false);
     expect(planAnswered({ response: typed('Because') })).toBe(true);
+  });
+
+  it('counts a handwritten question in written parts as answered only when every part is marked complete (#360)', () => {
+    const parts = ['a', 'b', 'c'];
+    expect(planAnswered({ response: null }, parts)).toBe(false);
+    expect(planAnswered({ response: [] }, parts)).toBe(false);
+    expect(planAnswered({ response: ['a', 'c'] }, parts)).toBe(false);
+    expect(planAnswered({ response: ['a', 'b', 'c'] }, parts)).toBe(true);
+    expect(partsDone(['a', 'c'])).toEqual(['a', 'c']);
+    for (const response of [null, true, false, 'a', { v: 1, paragraphs: [] }]) expect(partsDone(response as never)).toEqual([]);
+  });
+
+  it('shows a question in parts as answered in the grids once all its parts are marked (#360)', async () => {
+    const session = planFixture('fx-bc-frq').start();
+    await session.ready;
+    await session.dispatch({ type: 'begin' });
+    const answered = () => {
+      const state = session.getState();
+      const subject = sittingSubject(session);
+      const part = activePart(subject, state)!;
+      return planNavigatorGrid(subject, part, session.policy()!, state).cells.map(cell => [cell.id, cell.answered]);
+    };
+    const [first, second] = ['fx-bc-frq-frq-a-q01', 'fx-bc-frq-frq-a-q02'];
+    await session.dispatch({ type: 'respond', id: first, value: ['a', 'b', 'c'] });
+    expect(answered()).toEqual([[first, false], [second, false]]);
+    await session.dispatch({ type: 'respond', id: first, value: ['a', 'b', 'c', 'd'] });
+    expect(answered()).toEqual([[first, true], [second, false]]);
+    expect(sittingSubject(session).parts.get('frq-b')!.items.map(item => item.parts))
+      .toEqual([['a', 'b', 'c'], ['a', 'b', 'c'], ['a', 'b', 'c', 'd'], ['a', 'b', 'c']]);
   });
 
   it('frames a part: its section title, "Question N of M" over its own prompts, Back, Next and the review page', async () => {

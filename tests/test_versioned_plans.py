@@ -384,6 +384,94 @@ def test_fx_bc_score_has_six_rubrics_and_a_current_compiled_copy(tmp_path: Path)
     assert files(out) == files(ROOT / "app/e2e/fixtures/plans/fx-bc-score")
 
 
+def test_fx_bc_frq_written_parts_compile_without_keys(tmp_path: Path) -> None:
+    """#360: six handwritten prompts in lettered parts. The manifest names each item's part
+    letters, the question assets carry each part's stem, and no worked answer or rubric line
+    reaches a student asset."""
+    form = ROOT / "exams/fixtures/fx-bc-frq"
+    out = tmp_path / "compiled"
+    compile_plan(form, out)
+    assert files(out) == files(ROOT / "app/e2e/fixtures/plans/fx-bc-frq")
+    manifest = read_script(out / "plan.js")["payload"]
+    summaries = [item for module in manifest["plan"]["modules"] for item in module["items"]]
+    assert [item.get("parts") for item in summaries] == [
+        ["a", "b", "c", "d"], ["a", "b", "c"], ["a", "b", "c"], ["a", "b", "c"],
+        ["a", "b", "c", "d"], ["a", "b", "c"],
+    ]
+    for module in ("frq-a", "frq-b"):
+        questions = read_script(out / f"questions/{module}.js")["payload"]
+        for item in questions["items"]:
+            assert item["kind"] == "paper"
+            assert [part["part"] for part in item["parts"]] == list("abcd"[: len(item["parts"])])
+            assert all(part["stem"] for part in item["parts"])
+        student = (out / "plan.js").read_text() + (out / f"questions/{module}.js").read_text()
+        for words in ("Worked answer", "Rubric point", "rationale", "criteria"):
+            assert words not in student
+        answers = read_script(out / f"answers/{module}.js")["payload"]
+        for item in questions["items"]:
+            criteria = answers["items"][item["id"]]["scoring"]["criteria"]
+            assert [c["id"] for c in criteria] == [f"{part['part']}1" for part in item["parts"]]
+
+
+@pytest.mark.parametrize(
+    ("path", "value", "where"),
+    [
+        (["modules", 0, "items", 0, "kind"], "typed", "$/modules/0/items/0/parts"),
+        (["modules", 0, "items", 0, "parts", 2, "part"], "d", "$/modules/0/items/0/parts/2/part"),
+    ],
+)
+def test_written_parts_belong_to_paper_items_in_letter_order(
+    path: list, value: str, where: str
+) -> None:
+    plan = json.loads((ROOT / "exams/fixtures/fx-bc-frq/plan.json").read_text())
+    container = plan
+    for member in path[:-1]:
+        container = container[member]
+    container[path[-1]] = value
+    assert ("item.parts", where) in {(code, at) for code, at, _ in validate_plan(plan)}
+
+
+def test_handwritten_numbers_are_unique_within_a_module_only(tmp_path: Path) -> None:
+    """#360: "Question N (x)" heads a response booklet page, so two handwritten questions of one
+    module cannot share N. Each module has its own booklet, so modules may repeat numbers."""
+    form = ROOT / "exams/fixtures/fx-bc-frq"
+    plan = json.loads((form / "plan.json").read_text())
+    plan["modules"][0]["items"][1]["number"] = 1
+    found = {(code, at) for code, at, _ in validate_plan(plan)}
+    assert ("item.number", "$/modules/0/items/1/number") in found
+    source = tmp_path / "repeated"
+    shutil.copytree(form, source)
+    write_json(source / "plan.json", plan)
+    with pytest.raises(ValueError, match="item.number"):
+        compile_plan(source, tmp_path / "refused")
+    assert not (tmp_path / "refused").exists()
+
+    across = json.loads((form / "plan.json").read_text())
+    across["modules"][1]["items"][0]["number"] = 1
+    assert validate_plan(across) == []
+    source = tmp_path / "across"
+    shutil.copytree(form, source)
+    write_json(source / "plan.json", across)
+    compile_plan(source, tmp_path / "compiled")
+
+
+def test_written_part_stems_are_checked_for_math_and_diagrams() -> None:
+    plan = json.loads((ROOT / "exams/fixtures/fx-bc-frq/plan.json").read_text())
+    part = plan["modules"][1]["items"][0]["parts"][1]
+    part["stem"] = [
+        {"type": "paragraph", "text": "Find \\(\\frac{1}\\)."},
+        {"type": "diagram", "alt": "Two steps", "data": {
+            "nodes": [{"id": "a", "label": "A"}, {"id": "a", "label": "B"}],
+            "edges": [{"from": "a", "to": "z"}],
+        }},
+    ]
+    codes = {(code, at) for code, at, _ in validate_plan(plan)}
+    stem = "$/modules/1/items/0/parts/1/stem"
+    assert any(code == "math.syntax" and at.startswith(stem) for code, at in codes)
+    assert any(code == "diagram.duplicate-node" and at.startswith(stem) for code, at in codes)
+    assert any(code == "diagram.unknown-node" and at.startswith(stem) for code, at in codes)
+
+
 def _plan_with_independent_errors() -> dict:
     plan = json.loads((BRANCH / "plan.json").read_text())
     plan["title"] += "\ud800"

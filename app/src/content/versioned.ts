@@ -6,6 +6,7 @@ import {
 } from './generated/validators';
 import type { VersionedQuestions } from './generated/versioned-questions';
 import type { VersionedManifest } from './generated/versioned-manifest';
+import type { VersionedPlan } from './generated/versioned-plan';
 import { ENVELOPE_FORMAT, scriptSource, type ExamDataSource } from './loader';
 import { checkMathText, checkTex, type MathProblem } from './math';
 
@@ -19,12 +20,25 @@ type AssetKind = keyof VersionedManifest['asset_hashes'];
 type QuestionItem = VersionedQuestions['items'][number];
 /** A content block of a v2 stem, as the generated schema types spell it. */
 export type VersionedBlock = QuestionItem['stem'][number];
+/** A written part of a paper item (#360): its letter, which is its identity, and its own stem. */
+export type VersionedPart = NonNullable<QuestionItem['parts']>[number];
 
-function isScorable(item: Item): boolean {
+/**
+ * An item's written parts by letter: the manifest names them, and a question asset or an authoring plan holds each
+ * part's stem (#360). Undefined for an item without parts.
+ */
+export function partLetters(item: { parts?: readonly (string | { part: string })[] }): string[] | undefined {
+  return item.parts?.map(part => typeof part === 'string' ? part : part.part);
+}
+
+/** The letter a written part must have at `index`: a, b, c and on, in order (#360). */
+export const partLetter = (index: number) => String.fromCharCode(97 + index);
+
+function isScorable(item: Pick<Item, 'kind' | 'pretest'>): boolean {
   return (item.kind === 'choice' || item.kind === 'numeric') && !item.pretest;
 }
 
-function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
+function checkPlanSemantics(plan: Plan | VersionedPlan, profile: Profile): VersionedProblem[] {
   const problems: VersionedProblem[] = [];
   const report = (code: string, path: string) => { problems.push({ code, path }); };
   const modules = new Map(plan.modules.map(module => [module.id, module]));
@@ -69,12 +83,25 @@ function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
     if (!profile.policies.reference.includes(reference)) report('profile.policy', `${path}.reference`);
 
     const expectedId = new RegExp(`^${plan.form}-${module.id}-q[0-9]{2,3}$`);
-    for (const item of module.items) {
+    // A handwritten question's number heads its response booklet pages (#360): unique among a module's paper items. A
+    // manifest's item summaries carry no number; the compiler has checked them.
+    const paperNumbers = new Set<number>();
+    for (const item of module.items as readonly (Item | VersionedPlan['modules'][number]['items'][number])[]) {
       const itemPath = `${path}.items.${item.id}`;
       if (!expectedId.test(item.id)) report('item.id', itemPath);
       if (seenItems.has(item.id)) report('item.duplicate', itemPath);
+      if (item.kind === 'paper' && 'number' in item && typeof item.number === 'number') {
+        if (paperNumbers.has(item.number)) report('item.number', `${itemPath}.number`);
+        paperNumbers.add(item.number);
+      }
       if (item.subject !== undefined && !profile.subjects.includes(item.subject))
         report('profile.subject', itemPath);
+      // Written parts (#360) belong to paper items only, lettered a, b, c and on in order.
+      const letters = partLetters(item);
+      if (letters) {
+        if (item.kind !== 'paper') report('item.parts', `${itemPath}.parts`);
+        letters.forEach((letter, index) => { if (letter !== partLetter(index)) report('item.parts', `${itemPath}.parts[${index}]`); });
+      }
       seenItems.add(item.id);
     }
   }
@@ -88,9 +115,10 @@ function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
     const source = modules.get(slot.source);
     if (!source) report('module.unknown', `${path}.source`);
     else {
-      if (source.items.some(item => item.kind === 'typed' || item.kind === 'paper'))
+      const items = source.items as readonly Pick<Item, 'kind' | 'pretest'>[];
+      if (items.some(item => item.kind === 'typed' || item.kind === 'paper'))
         report('route.source-kind', `modules.${source.id}.items`);
-      const scorable = source.items.filter(isScorable).length;
+      const scorable = items.filter(isScorable).length;
       if (profile.route_scorable && scorable !== profile.route_scorable[slot.source])
         report('route.scorable', `${path}.source`);
       if (slot.rule.threshold < 1 || slot.rule.threshold > scorable)
@@ -108,11 +136,16 @@ function checkPlanSemantics(plan: Plan, profile: Profile): VersionedProblem[] {
   return problems;
 }
 
-function checkDiagrams(item: VersionedQuestions['items'][number], itemPath: string): VersionedProblem[] {
+/** The item's own stem, then each written part's stem (#360), with the path the loader names its fields by. */
+function stemsOf(item: QuestionItem, itemPath: string): [string, readonly VersionedBlock[]][] {
+  return [[`${itemPath}.stem`, item.stem], ...(item.parts ?? []).map(part => [`${itemPath}.parts.${part.part}.stem`, part.stem] as [string, VersionedBlock[]])];
+}
+
+function checkDiagrams(item: QuestionItem, itemPath: string): VersionedProblem[] {
   const problems: VersionedProblem[] = [];
-  for (const [index, block] of item.stem.entries()) {
+  for (const [stemPath, stem] of stemsOf(item, itemPath)) for (const [index, block] of stem.entries()) {
     if (block.type !== 'diagram') continue;
-    const path = `${itemPath}.stem[${index}].data`;
+    const path = `${stemPath}[${index}].data`;
     const { nodes, edges } = block.data;
     const nodeIds = new Set(nodes.map(node => node.id));
     if (nodeIds.size !== nodes.length)
@@ -130,8 +163,8 @@ function checkDiagrams(item: VersionedQuestions['items'][number], itemPath: stri
 /** Every formula-bearing field of an item, in the compiler's order (ADR 0005 section 3). */
 function checkItemMath(item: QuestionItem, itemPath: string): VersionedProblem[] {
   const fields: [string, MathProblem | null][] = [];
-  for (const [index, block] of item.stem.entries()) {
-    const path = `${itemPath}.stem[${index}]`;
+  for (const [stemPath, stem] of stemsOf(item, itemPath)) for (const [index, block] of stem.entries()) {
+    const path = `${stemPath}[${index}]`;
     if (block.type === 'paragraph') fields.push([`${path}.text`, checkMathText(block.text)]);
     else if (block.type === 'math-inline' || block.type === 'math-display') fields.push([`${path}.tex`, checkTex(block.tex)]);
     else if (block.type === 'table') {
@@ -291,8 +324,9 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
           const module = moduleFor(mid);
           const value = await read(entry, 'questions', mid);
           if (!validateVersionedQuestionsShape(value)) throw new VersionedDataError('schema.invalid', `questions/${mid}`);
-          const summaries = value.items.map(({ id, kind, pretest, subject }) => ({
-            id, kind, ...(pretest === undefined ? {} : { pretest }), ...(subject === undefined ? {} : { subject })
+          const summaries = value.items.map(({ id, kind, pretest, subject, parts }) => ({
+            id, kind, ...(pretest === undefined ? {} : { pretest }), ...(subject === undefined ? {} : { subject }),
+            ...(parts === undefined ? {} : { parts: partLetters({ parts }) }),
           }));
           if (canonical(summaries) !== canonical(module.items) ||
               value.items.some(item => item.kind === 'choice' && item.options?.length !== profile.option_count))

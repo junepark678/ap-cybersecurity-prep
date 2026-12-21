@@ -210,6 +210,28 @@ export const text = {
   planIncludeFrom: 'Earlier prompt {number} from {section}',
   paperReadOnlyLead: 'This question was worked on paper in an earlier section.',
   paperReadOnlyHint: 'It is shown here to read. Its done mark stays as it was left and cannot be changed here.',
+  // A handwritten question in written parts (#360, ADR 0006): each part is read here and answered on its own page of
+  // the response booklet, which prints the same heading. Nothing is typed; each part takes a completion mark. Our words.
+  paperPartsLead: 'Answer question {number} by hand, in your response booklet.',
+  paperPartsHint: 'Nothing is typed here. Each part has its own page in the booklet. When a part’s written work is finished, mark it complete, and the review page will show it.',
+  paperPartsCalculator: 'A {mode} calculator is permitted for every part of this question.',
+  paperPartsNoCalculator: 'No calculator is permitted for any part of this question.',
+  paperPartsReadOnlyLead: 'This question was answered on paper in {section}.',
+  paperPartsReadOnlyHint: 'It is shown here to read. Its completion marks stay as they were left and cannot be changed here.',
+  paperPartsList: 'Parts of question {number}',
+  paperPart: 'Part ({part})',
+  paperPartWhere: 'Write on booklet page “Question {number} ({part})”',
+  paperPartWhereReadOnly: 'Written on booklet page “Question {number} ({part})”',
+  paperPartDone: 'I have finished part ({part}) on paper',
+  paperPartsProgress: '{done} of {total} parts marked complete',
+  paperPartsProgressAll: 'All {total} parts marked complete',
+  // The review page's list of written parts (#360): what each handwritten question has marked complete.
+  reviewPartsTitle: 'Written parts',
+  reviewPartsGuidance: 'Parts are answered on paper. Choose a question to check its parts.',
+  reviewPartsQuestion: 'Question {number}',
+  reviewPartsDone: 'complete',
+  reviewPartsNotDone: 'not marked',
+  reviewPartsStatus: 'Part ({part}) {status}',
 
   // The split layout (#79): the divider between the panes, and the set label over a shared stimulus (DEC-38, DEC-39).
   resizePanes: 'Resize panes',
@@ -544,6 +566,8 @@ export const text = {
   planMarkResponse: 'Your response',
   planMarkPaperDone: 'You marked this question as completed on paper.',
   planMarkPaperNot: 'You did not mark this question as completed on paper.',
+  planMarkPartDone: 'Part ({part}): you marked it complete on paper.',
+  planMarkPartNot: 'Part ({part}): you did not mark it complete on paper.',
   planMarkNoResponse: 'No response was entered.',
   planMarkCriteria: 'Rubric: judge each point',
   planMarkCriterion: 'Point {number}',
