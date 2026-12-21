@@ -1,0 +1,67 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q09
+slot:
+  number: 38
+  module: mcq-b
+  unit: 5
+  strand: u5-optimization
+  skill_group: 1.C-1.D
+  representation: verbal
+  figure: none
+  family: exponential
+  context: applied
+  calculator: {class: active, ops: [extremum]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: words, concept: optimization-numerical-critical-point}
+stem:
+- type: paragraph
+  text: 'A workshop’s daily demand for a custom component is modeled by (q(p)=800e^{-0.04p}), where (p) is the price in dollars and (q) is the number of components demanded. The workshop''s revenue is (R(p)=p q(p)). For prices from $0 to $100, what price maximizes revenue, to the nearest thousandth?'
+options:
+  A: \($0.000\)
+  B: \($12.500\)
+  C: \($25.000\)
+  D: \($100.000\)
+key: C
+solution:
+- type: paragraph
+  text: 'Revenue is (R(p)=800p e^{-0.04p}). Its derivative is (R''(p)=800e^{-0.04p}(1-0.04p)), which is positive below (p=25) and negative above it. Thus revenue increases to (p=25) and decreases afterward on the stated interval. The maximizing price is ($25.000).'
+methods:
+- name: revenue-extremum
+  summary: Maximize the revenue function on the stated closed interval.
+- name: derivative-sign
+  summary: Differentiate revenue, solve for its interior critical price, and verify the derivative changes from positive to negative.
+distractors:
+- option: A
+  error: choose-zero-price
+  note: Selects the left endpoint without considering that positive prices produce positive revenue.
+- option: B
+  error: half-critical-price
+  note: Incorrectly doubles the exponential rate when differentiating, giving the critical price 1/0.08 = 12.5.
+- option: D
+  error: choose-right-endpoint
+  note: Assumes the largest allowed price gives the most revenue and ignores the exponential decline in demand.
+calculator_path:
+- op: extremum
+  expr: 800*x*exp(-0.04*x)
+  interval: ['0', '100']
+  reads: the price coordinate of the maximum revenue, 25 dollars
+scenario:
+  setting: custom component workshop pricing
+  objects: [custom component, workshop, price, daily revenue]
+skeleton: Form revenue from price and exponential demand, then locate its maximum on the allowed price interval.
+params: {scale: 800, demand_rate: '0.04', lower_price: 0, upper_price: 100, critical_price: 25}
+bindings:
+- in: stem
+  text: 'A workshop’s daily demand for a custom component is modeled by (q(p)=<<scale>>e^{-<<demand_rate>>p}), where (p) is the price in dollars and (q) is the number of components demanded.'
+- in: stem
+  text: 'For prices from $<<lower_price>> to $<<upper_price>>, what price maximizes revenue, to the nearest thousandth?'
+- in: path
+  text: '<<scale>>*x*exp(-<<demand_rate>>*x)'
+task: For prices from $0 to $100, what price maximizes revenue, to the nearest thousandth?
