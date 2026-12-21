@@ -32,17 +32,17 @@ stem:
 figure:
   spec: figures/bc-4-mcq-a-q05.fig.yaml
   svg: figures/bc-4-mcq-a-q05.svg
-  alt: "Graph of the smooth cubic function y = f(x) from x = \u22122 to 2."
-  long_description: "The smooth graph is y = x^3 \u2212 3x from x = \u22122 to 2. It passes through (\u22122,\u22122), has a local maximum at (\u22121,2), a local minimum at (1,\u22122), and passes through (2,2). The secant line through the endpoints has slope 1. The graph is smooth throughout the interval."
+  alt: Graph of the curve y = f(x) on the interval from x = −2 to 2, with no marked points.
+  long_description: Reading from left to right, the curve y = f(x) starts at (−2, −2), rises to a high point at (−1, 2), falls to a low point at (1, −2) and rises to (2, 2). The curve y = f(x) crosses the x-axis from below to above at x = about −1.73, crosses the x-axis from above to below at x = 0 and crosses the x-axis from below to above at x = about 1.73.
 options:
   A: \(2\)
-  B: \(4\)
-  C: \(7\)
-  D: \(9\)
+  B: \(5\)
+  C: \(11\)
+  D: \(23\)
 key: A
 solution:
 - type: paragraph
-  text: \(f(-2)=-2\) and \(f(2)=2\), so the secant slope is 1. The MVT values satisfy \(f\prime(c)=1\). For the displayed cubic, solving the derivative equation gives two interior values, \(c=\pm 2/\sqrt{3}\). Thus the count is 2.
+  text: \(f(-2)=-2\) and \(f(2)=2\), so the secant slope is 1. The MVT values satisfy \(\frac{df}{dx}(c)=1\). For the displayed cubic, solving the derivative equation gives two interior values, \(c=\pm 2/\sqrt{3}\). Thus the count is 2.
 methods:
 - name: solve-secant-slope-equation
   summary: Compute the endpoint secant slope and count intersections of the derivative with that slope.
@@ -62,8 +62,15 @@ skeleton: Find the endpoint secant slope of a smooth cubic graph and count inter
 params:
   left: -2
   right: 2
+  coefficient: 3
 bindings:
 - in: stem
   at: '0'
   text: The graph of the differentiable function \(f\) is shown on the interval \([<<left>>,<<right>>]\). How many values of \(c\) in \((<<left>>,<<right>>)\) satisfy the conclusion of the Mean Value Theorem on \([<<left>>,<<right>>]\)?
+- in: figure
+  at: curves.f.expr
+  text: x^3-<<coefficient>>*x
+- in: figure
+  at: curves.f.label
+  text: y = f(x)
 task: How many values of \(c\) in \((-2,2)\) satisfy the conclusion of the Mean Value Theorem on \([-2,2]\)?

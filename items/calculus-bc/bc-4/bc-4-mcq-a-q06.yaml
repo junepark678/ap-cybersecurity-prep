@@ -55,8 +55,9 @@ distractors:
 skeleton: Verify the Integral Test hypotheses for a reciprocal logarithmic term and evaluate its improper integral.
 params:
   start: 2
+  numerator: 1
 bindings:
 - in: stem
   at: '0'
-  text: For the series \(\sum_{n=<<start>>}^{\infty} \frac{1}{n\ln n}\), which conclusion follows from the Integral Test?
+  text: For the series \(\sum_{n=<<start>>}^{\infty} \frac{<<numerator>>}{n\ln n}\), which conclusion follows from the Integral Test?
 task: which conclusion follows from the Integral Test?
