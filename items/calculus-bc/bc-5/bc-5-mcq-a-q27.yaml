@@ -22,25 +22,25 @@ slot:
   fingerprint: {task_shape: compute, given: parametric, concept: parametric-arc-length-perfect-square}
 stem:
   - type: paragraph
-    text: 'A curve is given by (x(t)=3t) and (y(t)=4t) for (0\le t\le3). What is the length of the curve on this interval?'
+    text: 'A curve is given by \(x(t)=3t\) and \(y(t)=4t\) for \(0\leq t\leq 1\). What is the length of the curve on this interval?'
 options:
-  A: '\(15\)'
-  B: '\(12\)'
-  C: '\(9\)'
-  D: '\(5\)'
+  A: '\(5\)'
+  B: '\(7\)'
+  C: '\(8\)'
+  D: '\(17\)'
 key: A
 solution:
   - type: paragraph
-    text: 'The speed is \(\sqrt{3^2+4^2}=5\) throughout the interval. Thus the length is \(\int_0^3 5\,dt=15\).'
+    text: 'The speed is \(\sqrt{3^2+4^2}=5\) throughout the interval. Thus the length is \(\int_0^1 5\,dt=5\).'
 methods:
   - {name: integrate-parametric-speed, summary: 'Differentiate both coordinates, form the speed, and integrate over the parameter interval.'}
   - {name: recognize-perfect-square-speed, summary: Simplify the speed using the perfect-square expression under the radical before integrating.}
 distractors:
-  - {option: B, error: subtract-endpoint-root, note: Subtracts the initial contribution incorrectly after evaluating the antiderivative.}
-  - {option: C, error: omit-speed-factor, note: Drops the factor of 2 in the speed.}
-  - {option: D, error: halve-arc-length, note: Divides the correct arc length by 2.}
+  - {option: B, error: add-component-rates, note: Adds the horizontal and vertical component speeds to get 7 for one unit of time.}
+  - {option: C, error: use-squared-speed, note: Adds the squared component speeds and then divides by the interval length to report 8.}
+  - {option: D, error: square-vertical-component, note: 'Squares the vertical component speed and integrates over one unit, adds the unit interval endpoint to 4², giving 17.'}
 skeleton: Integrate the parametric speed after simplifying its perfect-square radicand.
-params: {upper: 3, x_coefficient: 3, y_coefficient: 4}
+params: {start: 0, upper: 1, x_coefficient: 3, y_coefficient: 4}
 bindings:
-  - {in: stem, at: '0', text: 'A curve is given by \(x(t)=3t\) and \(y(t)=<<y_coefficient>>t\) for \(0\le t\le<<upper>>\). What is the length of the curve on this interval?'}
-task: Find the arc length on 0 ≤ t ≤ 3 for the given parametric curve.
+  - {in: stem, at: '0', text: 'A curve is given by \(x(t)=<<x_coefficient>>t\) and \(y(t)=<<y_coefficient>>t\) for \(<<start>>\leq t\leq <<upper>>\). What is the length of the curve on this interval?'}
+task: What is the length of the curve on this interval?
