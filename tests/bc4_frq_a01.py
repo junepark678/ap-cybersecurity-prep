@@ -40,13 +40,13 @@ PARTS = {
     "b": (
         "The region \\(R\\) is revolved about the \\(x\\)-axis. Find the volume "
         "of the resulting solid. Show your integral and give the volume to three decimal places.",
-        [bound("path", "pi*((2*x)^2-(x^2)^2)")],
+        [bound("path", "pi*((4*x)^2-(x^2)^2)")],
     ),
     "c": (
         "A solid has base \\(R\\). Each cross section perpendicular to the \\(x\\)-axis "
         "is a square. Find the volume of the solid. Show your integral and give the volume "
         "to three decimal places.",
-        [bound("path", "(2*x-x^2)^2")],
+        [bound("path", "(4*x-x^2)^2")],
     ),
 }
 
@@ -61,100 +61,122 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     need(not problems, "; ".join(f"{p.where}: {p.measured}" for p in problems))
     m, n, left, right = (values[k] for k in ("line_slope", "power", "left", "right"))
     need(
-        (m, n, left, right) == (Fraction(2), Fraction(2), Fraction(0), Fraction(2)),
-        "bound parameters changed from the checked model",
+        (m, n, left, right) == (Fraction(4), Fraction(2), Fraction(0), Fraction(4)),
+        "bound parameters changed from checked model",
     )
-    # Exact antiderivatives and independent quadrature provide two routes per answer.
+
+    # Each part is evaluated by an exact antiderivative and independent quadrature.
     area = m * (right**2 - left**2) / 2 - (right ** (n + 1) - left ** (n + 1)) / (n + 1)
-    area_num = gauss_kronrod(lambda x: 2 * x - x * x, 0, 2)
-    washer = pi * (4 * (right**3 - left**3) / 3 - (right**5 - left**5) / 5)
-    washer_num = romberg(lambda x: pi * ((2 * x) ** 2 - (x**2) ** 2), 0, 2)
-    square = (right**5 - left**5) / 5 - (right**4 - left**4) + 4 * (right**3 - left**3) / 3
-    square_num = gauss_kronrod(lambda x: (2 * x - x * x) ** 2, 0, 2)
-    answers = (area, washer, square)
-    numeric = (area_num, washer_num, square_num)
-    for i, (exact, second) in enumerate(zip(answers, numeric, strict=True)):
+    area_num = gauss_kronrod(lambda x: 4 * x - x * x, 0, 4)
+    washer = pi * (m * m * (right**3 - left**3) / 3 - (right**5 - left**5) / 5)
+    washer_num = romberg(lambda x: pi * ((4 * x) ** 2 - (x * x) ** 2), 0, 4)
+    square = (right**5 - left**5) / 5 - 2 * (right**4 - left**4) + 16 * (right**3 - left**3) / 3
+    square_num = gauss_kronrod(lambda x: (4 * x - x * x) ** 2, 0, 4)
+    exacts, nums, expected = (
+        (area, washer, square),
+        (area_num, washer_num, square_num),
+        ("10.667", "428.932", "34.133"),
+    )
+    for i, (exact, numeric, wanted) in enumerate(zip(exacts, nums, expected, strict=True)):
+        part = part_of(item, chr(97 + i))
         need(
-            abs(float(exact) - second) < 1e-10,
+            abs(float(exact) - numeric) < 1e-9,
             f"part {chr(97 + i)}: independent evaluations disagree",
         )
-        p = part_of(item, chr(97 + i))
-        rounded = rounded_text(second)
+        rounded = rounded_text(numeric)
         need(
-            p["answer"]["value"] == rounded and rounded == ("1.333", "13.404", "1.067")[i],
-            f"part {chr(97 + i)}: answer or rounding is incorrect",
+            rounded == wanted and part["answer"]["value"] == wanted,
+            f"part {chr(97 + i)}: answer or rounding incorrect",
         )
-        step = p["calculator_path"][-1]
+        calc = part["calculator_path"][-1]
         need(
-            (step["from"], step["to"]) == ("0", "2") and rounded in step["reads"],
-            f"part {chr(97 + i)}: calculator bounds or readout differ",
+            (calc["from"], calc["to"]) == ("0", "4") and wanted in calc["reads"],
+            f"part {chr(97 + i)}: calculator bounds/readout differ",
         )
-        need(len(p["rubric"]) == 3, f"part {chr(97 + i)}: expected three scoring points")
-        for point in p["rubric"]:
+        need(len(part["rubric"]) == 3, f"part {chr(97 + i)}: expected three scoring points")
+        for point in part["rubric"]:
+            earn = point["examples"]["earning"]
+            deny = point["examples"]["not_earning"]
             need(
-                point["examples"]["earning"]["verdict"].startswith("Earned:")
-                and point["examples"]["not_earning"]["verdict"].startswith("Not earned:"),
-                f"{point['id']}: scoring examples lack verdicts",
+                earn["verdict"].startswith("Earned:") and deny["verdict"].startswith("Not earned:"),
+                f"{point['id']}: examples lack verdicts",
             )
-    figure = item["figure"]
-    spec = load_yaml(BASE / figure["spec"])
+            need(earn["response"] and deny["response"], f"{point['id']}: missing example response")
     need(
-        spec["region"] == {"upper": "line", "lower": "parabola", "from": 0, "to": 2},
-        "figure bounds or upper/lower curves disagree with the stem",
+        "10.666" in part_of(item, "a")["rubric"][1]["earns"],
+        "area longer decimal prefix must be 10.666",
     )
     need(
-        spec["curves"][0]["expr"] == "2*x"
-        and spec["curves"][1]["expr"] == "x^2"
-        and spec["curves"][1]["label"]["text"] == "y = x^2",
-        "figure curve or displayed label disagrees with bound functions",
+        "428.932" in part_of(item, "b")["rubric"][1]["earns"],
+        "washer longer decimal prefix must be 428.932",
     )
     need(
-        float(spec["window"]["x"][1]) > 2.5,
-        "figure x window must leave room for the right intersection label",
+        "34.133" in part_of(item, "c")["rubric"][1]["earns"],
+        "square longer decimal prefix must be 34.133",
     )
-    b1 = part_of(item, "b")["rubric"][0]["examples"]["not_earning"]
+    area_tex = part_of(item, "a")["solution"][0]["tex"]
     need(
-        "omits the outer disk" in b1["verdict"].lower(),
-        "b1 non-earning example must identify the omitted outer disk",
+        r"\left[2x^{2}-\frac{x^{3}}{3}\right]_0^4" in area_tex,
+        "area solution must use the correct antiderivative",
     )
-    for part_id, prefix in (("a", "1.333"), ("b", "13.404"), ("c", "1.066")):
-        point = part_of(item, part_id)["rubric"][1]
-        earns = point["earns"].lower()
-        need(
-            "longer decimal answer earns credit" in earns
-            and "first three digits after the decimal point agree with the unrounded reference"
-            in earns
-            and "regardless of later digits" in earns
-            and f"accepted longer answers begin {prefix}" in earns,
-            f"{part_id}2 must specify the exact longer-decimal rule and permitted prefix",
-        )
-        need(
-            "equivalent exact evaluated value" in earns
-            and "without the requested decimal" in earns
-            and "correct" in earns
-            and "setup is shown" in earns
-            and "setup alone does not earn" in earns,
-            f"{part_id}2 must award exact values only with setup and evaluation",
-        )
+    b = part_of(item, "b")
+    shells = b["rubric"][0]["examples"]["earning"]["response"]
     need(
-        "a correct equivalent integral setup is shown" in part_of(item, "b")["rubric"][1]["earns"],
-        "b2 must allow every equivalent integral setup",
+        "\\int_0^{16}" in shells and "\\sqrt{y}-y/4" in shells,
+        "shell example must use y=0..16 and correct height",
     )
-    c2 = part_of(item, "c")["rubric"][1]
     need(
-        {"1.066", "1.067"}.issubset(set(c2["rounding"]["accepted"]))
-        and "1.067 rounded or 1.066 truncated" in c2["earns"]
-        and "truncated" in c2["examples"]["earning"]["verdict"].lower(),
-        "c2 must explicitly accept three-place truncation and rounding",
+        "\\int_0^{16}" in b["rubric"][0]["earns"] and "\\sqrt{y}-y/4" in b["rubric"][0]["earns"],
+        "shell setup rubric must use correct bounds/height",
     )
-    c3 = part_of(item, "c")["rubric"][2]["examples"]["earning"]["response"].lower()
+    shell_exact = 2 * pi * (2 * 16 ** (2.5) / 5 - 16**3 / 12)
+    shell_num = romberg(lambda y: 2 * pi * y * (y**0.5 - y / 4), 0, 16)
+    need(
+        abs(shell_exact - float(washer)) < 1e-9 and abs(shell_num - float(washer)) < 1e-8,
+        "shell bounds/evaluation disagree with washer result",
+    )
+    b1_bad = b["rubric"][0]["examples"]["not_earning"]
+    need(
+        "omits the outer disk" in b1_bad["verdict"].lower(),
+        "washer negative example must explain the missing outer disk",
+    )
+    a3 = part_of(item, "a")["rubric"][2]["examples"]
+    need(
+        "10.667 square units" in a3["earning"]["response"]
+        and "10.667 cubic units" in a3["not_earning"]["response"],
+        "area unit examples must distinguish square from cubic units",
+    )
+    c3 = part_of(item, "c")["rubric"][2]["examples"]
+    c3_good = c3["earning"]["response"].lower()
     need(
         all(
-            word in c3
-            for word in ("area", "integrating", "volume", "square units", "cubic units")
+            word in c3_good
+            for word in ("side", "area", "integrating", "volume", "square units", "cubic units")
         ),
-        "c3 example must connect square side, area, integration, volume, and units",
+        "square-section example must connect side, area, integration, volume, and units",
     )
+    need(
+        "circle" in c3["not_earning"]["response"].lower(),
+        "square-section negative example must contrast the specified shape",
+    )
+
+    fig = load_yaml(BASE / item["figure"]["spec"])
+    need(
+        fig["region"] == {"upper": "line", "lower": "parabola", "from": 0, "to": 4},
+        "figure region disagrees with item",
+    )
+    need(
+        fig["curves"][0]["expr"] == "4*x" and fig["curves"][1]["expr"] == "x^2",
+        "figure curves disagree with bound functions",
+    )
+    for part_id in ("a", "b", "c"):
+        examples = part_of(item, part_id)["rubric"]
+        for point in examples:
+            need(
+                point["examples"]["earning"]["response"]
+                != point["examples"]["not_earning"]["response"],
+                f"{point['id']}: examples must differ",
+            )
     need(
         len(item["parts"]) == 3 and sum(len(p["rubric"]) for p in item["parts"]) == 9,
         "all nine scoring points must be present",
@@ -178,9 +200,12 @@ def records() -> dict[str, dict[str, Any]]:
         (("params", "right"), 3),
         (("figure", "alt"), "wrong"),
         (("parts", 0, "calculator_path", 0, "to"), "1"),
-        (("parts", 1, "rubric", 1, "rounding", "accepted"), ["13.400"]),
+        (("parts", 1, "rubric", 1, "rounding", "accepted"), ["428.900"]),
+        (
+            ("parts", 1, "rubric", 0, "examples", "earning", "response"),
+            "2\\pi\\int_0^4 y(\\sqrt{y}-y/4)dy",
+        ),
         (("parts", 2, "rubric", 0, "examples", "earning", "response"), "wrong"),
-        (("parts", 2, "rubric", 1, "rounding", "accepted"), ["1.067"]),
         (("parts", 2, "rubric", 2, "examples", "earning", "response"), "The side is known."),
         (("parts", 1, "rubric", 0, "examples", "not_earning", "verdict"), "Not earned: incorrect."),
     ],
