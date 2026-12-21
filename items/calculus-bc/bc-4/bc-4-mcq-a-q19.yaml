@@ -1,0 +1,81 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q19
+slot:
+  number: 19
+  module: mcq-a
+  unit: 4
+  strand: u4-rectilinear-motion
+  skill_group: 2.C-2.E
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: interval
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: A
+  fingerprint: {task_shape: analyze, given: graph-f, concept: speed-increasing-from-velocity-graph}
+stem:
+- type: paragraph
+  text: The graph shows the velocity \(v(t)\), in meters per second, of a particle moving along a line for \(0\le t\le 4\) seconds.
+- type: figure
+- type: paragraph
+  text: On which interval is the particle's speed increasing?
+options:
+  A: \((2,4)\)
+  B: \((0,2)\)
+  C: \((0,4)\)
+  D: \((0,2)\text{ and }(2,4)\)
+key: A
+figure:
+  spec: figures/bc-4-mcq-a-q19.fig.yaml
+  svg: figures/bc-4-mcq-a-q19.svg
+  alt: Graph of the curve v(t) on the interval from x = 0 to 4, with no marked points.
+  long_description: Reading from left to right, the curve v(t) starts at (0, −2), rises to (4, 2). The curve v(t) crosses the x-axis from below to above at x = 2.
+solution:
+- type: paragraph
+  text: Speed is \(|v(t)|\), so it increases when velocity and acceleration have the same sign. The graph has negative velocity and positive slope before \(t=2\), so speed decreases there. After \(t=2\), both velocity and slope are positive, so speed increases on \((2,4)\).
+methods:
+- name: velocity-acceleration-signs
+  summary: Read the signs of velocity and the graph's slope, then identify where their product is positive.
+- name: absolute-velocity-shape
+  summary: View speed as the absolute value of the velocity graph and find where its magnitude rises.
+distractors:
+- option: B
+  error: confuse-velocity-with-speed
+  note: Treats positive acceleration alone as increasing speed, overlooking that negative velocity is moving toward zero.
+- option: C
+  error: ignore-zero-crossing
+  note: Assumes the magnitude increases throughout because the velocity graph rises, without splitting at its zero.
+- option: D
+  error: use-acceleration-sign-only
+  note: Marks both sides as increasing from the positive graph slope and fails to account for the negative velocity on the first interval.
+skeleton: Read velocity and acceleration signs from a motion graph to find where the magnitude of velocity increases.
+params:
+  t_start: 0
+  t_end: 4
+bindings:
+- in: stem
+  at: '0'
+  text: 'The graph shows the velocity \(v(t)\), in meters per second, of a particle moving along a line for \(<<t_start>>\le t\le <<t_end>>\) seconds.'
+- in: stem
+  at: '2'
+  text: On which interval is the particle's speed increasing?
+- in: figure
+  at: curves.velocity.expr
+  text: -2+x
+- in: figure
+  at: curves.velocity.domain.0
+  text: '0'
+- in: figure
+  at: curves.velocity.domain.1
+  text: '4'
+- in: figure
+  at: curves.velocity.label
+  text: v(t)
+task: On which interval is the particle's speed increasing?
