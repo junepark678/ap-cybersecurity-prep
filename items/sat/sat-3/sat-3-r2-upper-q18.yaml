@@ -24,15 +24,22 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: footbridge-restoration-review
+  concept: footbridge-semicolon-consequence
   evidence_kind: sentence-structure
   direction: semicolon-independent-clauses
 passage:
   kind: text
   paragraphs:
   - A regional council is reviewing a proposal to restore a stone footbridge linking two market
-    streets. Engineers inspected its foundations; residents shared photographs of the crossing in
-    daily use. The council will publish both records before voting. ______
+    streets. Engineers inspected the foundations and found cracks in several supports; residents
+    supplied photographs showing how people use the crossing each day. The council plans to publish
+    both kinds of evidence before voting, since the engineers' report describes structural condition
+    while the photographs document the bridge's role in the neighborhood. After reviewing the materials,
+    members agreed that the damaged supports needed attention before the next winter. ______  Residents
+    have asked whether restoration can preserve the bridge's appearance while making it safer to
+    cross. The council therefore needs both the engineering assessment and the everyday-use photographs
+    in the public record. The chair said an estimate would help members compare proposals before
+    choosing a contractor.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -49,27 +56,24 @@ support:
   convention: semicolon-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice D is correct. The semicolon correctly separates two independent clauses, and therefore
-    appropriately modifies the second clause.
+  text: Choice D is correct. Each side of the semicolon is an independent clause, and therefore
+    modifies the second clause to show a consequence.
 - type: paragraph
-  text: Choice A is incorrect. The comma joins two independent clauses without a conjunction, creating
-    a comma splice; a semicolon would correctly separate them.
+  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon correctly separates the clauses, but because leaves the
-    second clause without a main verb and therefore is redundant here.
+  text: Choice B is incorrect. Because subordinates the second clause, so the semicolon is misplaced
+    and the result is incomplete.
 - type: paragraph
-  text: Choice C is incorrect. The comma creates a splice, and the semicolon wrongly divides therefore
-    from the clause it introduces.
+  text: Choice C is incorrect. The comma splice remains, and the semicolon wrongly separates therefore
+    from its clause.
 distractors:
 - option: A
   error: comma-splice
-  note: The comma joins two independent clauses without a conjunction, creating a comma splice;
-    a semicolon would correctly separate them.
+  note: A comma alone cannot join these two independent clauses.
 - option: B
   error: subordinate-clause-fragment
-  note: A semicolon correctly separates the clauses, but because leaves the second clause without
-    a main verb and therefore is redundant here.
+  note: Because subordinates the second clause, so the semicolon is misplaced and the result is
+    incomplete.
 - option: C
-  error: semicolon-before-adverb
-  note: The comma creates a splice, and the semicolon wrongly divides therefore from the clause
-    it introduces.
+  error: misplaced-semicolon
+  note: The comma splice remains, and the semicolon wrongly separates therefore from its clause.
