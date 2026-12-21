@@ -22,13 +22,13 @@ slot:
   fingerprint: {task_shape: interpret, given: parametric, concept: direction-of-motion-from-parametric-graphs}
 stem:
   - type: paragraph
-    text: 'A particle follows the path shown for \(-2\leq t\leq 2\), with \(x(t)=t^2+0.1t\) and \(y(t)=t^3\). At \(t=-1\), in which direction is the particle moving?'
+    text: 'A particle follows the path shown for \(-2\leq t\leq 1.5\), with \(x(t)=t^2+0.1t\) and \(y(t)=t^3\). At \(t=-1\), in which direction is the particle moving?'
   - {type: figure}
 figure:
   spec: figures/bc-5-mcq-a-q25.fig.yaml
   svg: figures/bc-5-mcq-a-q25.svg
   alt: A path on coordinate axes with two labeled endpoints and a direction arrow.
-  long_description: The path starts at (3.8, −8), labeled t = −2, and ends at (4.2, 8), labeled t = 2. The curve passes through (0.9, −1), (0, 0) and (1.1, 1) in that order. The arrow points along the curve from the starting label toward the ending label.
+  long_description: The path starts at (3.8, −8), labeled t = −2, and ends at (2.4, about 3.38), labeled t = 1.5. The curve passes through (about 1.15, about −1.42), (about 0.04, about −0.02) and (about 0.45, about 0.24) in that order. The arrow points along the curve from the starting label toward the ending label.
 options:
   A: 'Down and to the right.'
   B: 'Up and to the left.'
@@ -44,11 +44,11 @@ methods:
   - {name: parametric-velocity-signs, summary: Differentiate both coordinate functions and use the signs of the velocity components.}
   - {name: local-parametric-change, summary: Compare both coordinates at parameter values immediately before and after the stated time.}
 distractors:
-  - {option: A, error: reverse-horizontal-velocity, note: Uses a positive horizontal component while correctly identifying positive vertical velocity.}
+  - {option: A, error: reverse-horizontal-velocity, note: 'Reverses both signs: treats x′(−1)=−1.9 as positive and y′(−1)=3 as negative, giving down-right motion.'}
   - {option: C, error: use-position-sign-for-horizontal-direction, note: Treats positive x-position as motion to the right and correctly identifies positive vertical velocity.}
   - {option: D, error: reverse-vertical-velocity, note: Correctly identifies negative horizontal velocity but treats the positive vertical velocity as negative.}
 skeleton: Determine the signs of both coordinate velocities at the stated parameter value.
-params: {t_start: -2, t_end: 2, time: -1, y_power: 3, bend: 0.1}
+params: {t_start: -2, t_end: 1.5, time: -1, y_power: 3, bend: 0.1}
 bindings:
   - {in: stem, at: '0', text: 'A particle follows the path shown for \(<<t_start>>\leq t\leq <<t_end>>\), with \(x(t)=t^2+<<bend>>t\) and \(y(t)=t^<<y_power>>\). At \(t=<<time>>\), in which direction is the particle moving?'}
   - {in: figure, at: parametric.x, text: 't^2+<<bend>>*t'}

@@ -8,4 +8,4 @@ scale: 32
 parametric:
   x: t^2+0.1*t
   y: t^3
-  domain: [-2, 2]
+  domain: [-2, 1.5]

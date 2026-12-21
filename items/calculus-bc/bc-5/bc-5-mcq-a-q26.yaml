@@ -22,25 +22,25 @@ slot:
   fingerprint: {task_shape: compute, given: formula, concept: minimum-distance-point-to-curve}
 stem:
   - type: paragraph
-    text: 'What is the minimum distance from the point \( (0,4.25) \) to the parabola \(y=x^2\)?'
+    text: 'What is the minimum distance from the point \( (0,4.25) \) to the parabola \(y=x^2\), rounded to the nearest thousandth?'
 options:
-  A: '\(2\)'
+  A: '\(2.000\)'
   B: '\(2.136\)'
-  C: '\(3.4\)'
-  D: '\(4.25\)'
+  C: '\(3.400\)'
+  D: '\(4.250\)'
 key: A
 solution:
   - type: paragraph
-    text: 'A point on the parabola is \( (x,x^2) \). Its squared distance from \( (0,4.25) \) is \(D^2=x^2+(x^2-4.25)^2\). Differentiating gives \(2x(2x^2-7.5)=0\), so the candidates have \(x=0\) or \(x^2=3.75\). At the latter, \(D^2=4\), so the minimum distance is 2.'
+    text: 'A point on the parabola is \( (x,x^2) \). Its squared distance from \( (0,4.25) \) is \(D^2=x^2+(x^2-4.25)^2\). Differentiating gives \(2x(2x^2-7.5)=0\), so the candidates have \(x=0\) or \(x^2=3.75\). At the latter, \(D^2=4\), so the minimum distance is 2, or 2.000 to the nearest thousandth.'
 methods:
   - {name: minimize-squared-distance, summary: Minimize the squared distance as a function of the curve parameter.}
   - {name: perpendicular-radius, summary: Find the point where the segment from the given point to the curve is perpendicular to the tangent and compare candidates.}
 distractors:
-  - {option: B, error: wrong-stationary-coordinate, note: 'Uses x² = 3 instead of x² = 15/4, giving sqrt(3 + 1.25²) ≈ 2.136.'}
-  - {option: C, error: test-nonminimizing-point, note: 'Evaluates the distance at x = 1, giving sqrt(1 + 3.25²) = 3.4.'}
+  - {option: B, error: wrong-stationary-coordinate, note: 'Uses the nearby candidate x²=3 instead of the stationary value x²=15/4; then D²=3+(3−17/4)²=73/16, so D=√73/4≈2.136.'}
+  - {option: C, error: test-nonminimizing-point, note: 'Tests x=1 instead of a minimizing candidate; then D²=1+(1−17/4)²=185/16, so D=√185/4≈3.400.'}
   - {option: D, error: compare-at-vertex-only, note: 'Evaluates the distance at x = 0, giving the vertical distance 4.25.'}
 skeleton: Minimize the squared distance from the fixed point to a general point on the curve.
 params: {point_x: 0, point_y: 4.25, parabola_power: 2}
 bindings:
-  - {in: stem, at: '0', text: 'What is the minimum distance from the point \( (<<point_x>>,<<point_y>>) \) to the parabola \(y=x^<<parabola_power>>\)?'}
+  - {in: stem, at: '0', text: 'What is the minimum distance from the point \( (<<point_x>>,<<point_y>>) \) to the parabola \(y=x^<<parabola_power>>\), rounded to the nearest thousandth?'}
 task: What is the minimum distance
