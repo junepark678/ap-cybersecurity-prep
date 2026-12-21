@@ -24,52 +24,48 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: parallel-structure
-  concept: parallel-infinitives-in-correlative-checklist
+  concept: coordinated-base-verbs
   evidence_kind: syntax
-  direction: match-correlative-verb-forms
+  direction: coordinate-actions
 passage:
   kind: text
   paragraphs:
   - An ecology lab tested whether a new sensor housing reduced measurement drift during long field
     deployments. Before deployment, technicians paired each sensor with a paper log. The checklist
-    required them not only to record the sensor’s serial number in the log but also ______. A final
-    review matched each log to its sensor.
+    required technicians to enter each sensor’s serial number and ______ the marsh station where
+    it had been installed. A final review matched each log to its sensor.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: noting the marsh station where the sensor had been installed
-  B: the marsh station where the sensor had been installed
-  C: the station was noted where the sensor had been installed
-  D: to note the marsh station where the sensor had been installed
+  A: identifying
+  B: identification of
+  C: that they identify
+  D: identify
 key: D
 support:
-  convention: parallel-structure
+  convention: parallelism
   quotes:
-  - not only to record the sensor’s serial number in the log but also
-  - A final review matched each log to its sensor.
+  - The checklist required technicians to enter each sensor’s serial number and ______ the marsh
+    station where it had been installed.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The correlative pair “not only to record ... but also” coordinates
-    two infinitive phrases. “To note” matches “to record” and supplies the second required log entry.
+  text: Choice D is correct. “Enter” and “identify” are coordinated base-form verbs governed by
+    “required technicians to.”
 - type: paragraph
-  text: Choice A is incorrect. “Noting” changes the second coordinated phrase to a gerund, breaking
-    the parallel “to record ... but also to note” construction.
+  text: Choice A is incorrect. The gerund does not parallel the base-form verb “enter.”
 - type: paragraph
-  text: Choice B is incorrect. This noun phrase lacks the infinitive marker and verb needed to coordinate
-    with “to record.”
+  text: Choice B is incorrect. The noun phrase does not parallel the verb “enter.”
 - type: paragraph
-  text: Choice C is incorrect. This finite passive clause cannot complete the correlative pair “not
-    only to record ... but also” as a matching infinitive phrase.
+  text: Choice C is incorrect. The clause does not fit the coordinated verb construction after “to
+    enter.”
 distractors:
 - option: A
-  error: gerund-after-correlative-infinitive
-  note: “Noting” changes the second coordinated phrase to a gerund, breaking the parallel “to record
-    ... but also to note” construction.
+  error: gerund-form
+  note: The gerund does not parallel the base-form verb “enter.”
 - option: B
-  error: noun-phrase-not-parallel
-  note: This noun phrase lacks the infinitive marker and verb needed to coordinate with “to record.”
+  error: noun-phrase
+  note: The noun phrase does not parallel the verb “enter.”
 - option: C
-  error: finite-clause-not-parallel
-  note: This finite passive clause cannot complete the correlative pair “not only to record ...
-    but also” as a matching infinitive phrase.
+  error: finite-clause
+  note: The clause does not fit the coordinated verb construction after “to enter.”
