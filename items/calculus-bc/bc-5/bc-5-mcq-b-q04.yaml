@@ -1,0 +1,26 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q04
+slot: {number: 33, module: mcq-b, unit: 3, strand: u3-chain, skill_group: '1.E-1.F', representation: analytic, figure: none, family: logarithmic, context: none, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, difficulty: easy, seconds: 110, option_order: natural-numeric, planned_key: A, fingerprint: {task_shape: compute, given: formula, concept: chain-rule-numerical-composite}}
+stem:
+  - {type: paragraph, text: 'Let $g(x)=\ln(2x^2+3)$. What is $g′(2)$?'}
+options: {A: '\(0.727\)', B: '\(0.364\)', C: '\(1.143\)', D: '\(2.398\)'}
+key: A
+solution:
+  - {type: paragraph, text: 'By the chain rule, $g′(x)=\frac{4x}{2x^2+3}$. Therefore $g′(2)=\frac{8}{11}\approx 0.727$.'}
+methods:
+  - {name: chain-rule-then-evaluate, summary: 'Differentiate the logarithm by the chain rule, then evaluate at the requested input.'}
+  - {name: calculator-derivative, summary: 'Use a numerical derivative at $x=2$ for $\ln(2x^2+3)$.'}
+distractors:
+  - {option: B, error: omit-inner-derivative-factor, note: 'Uses half the numerator by omitting the derivative factor from the inner quadratic.'}
+  - {option: C, error: denominator-substitution-error, note: 'Uses $2(2)+3=7$ instead of substituting $x=2$ into $2x^2+3$.'}
+  - {option: D, error: evaluate-function-instead-of-derivative, note: 'Evaluates $g(2)$ rather than $g′(2)$.'}
+skeleton: Differentiate a logarithmic composite and evaluate its derivative at a stated input.
+calculator_path:
+  - {operation: derivative, expression: 'ln(2*x^2+3)', variable: x}
+  - {operation: evaluate, expression: '4*x/(2*x^2+3)', at: 2}
+params: {coefficient: 2, constant: 3, input: 2}
+bindings:
+  - {in: stem, text: 'Let $g(x)=\ln(2x^2+3)$. What is $g′(2)$?'}
+task: 'What is $g′(2)$?'
