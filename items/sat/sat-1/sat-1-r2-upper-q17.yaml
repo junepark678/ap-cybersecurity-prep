@@ -21,20 +21,20 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised three non-key punctuation options, their explanations, and distractor codes.
+    The passage, the explorer and her sisters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the passage and options.
   registered:
     people:
     - Ilse Torrance
     - Odile
 fingerprint:
   task_shape: choose-boundary-punctuation
-  concept: restrictive-appositive-no-commas
+  concept: paired-commas-referential-necessity
   evidence_kind: one-of-several
   direction: name-needed-to-identify
 passage:
   kind: text
   paragraphs:
-  - The explorer Ilse Torrance had three sisters, and all of them kept travel journals. Historians compare the journal that Ilse’s sister ______ kept for fifty years with the other two journals.
+  - The explorer Ilse Torrance had three sisters, including Odile, and all three sisters kept travel journals. Historians distinguish the journal that Ilse’s sister ______ kept for fifty years from the journals that her other two sisters kept.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -42,23 +42,23 @@ options:
   A: ', Odile'
   B: 'Odile,'
   C: Odile
-  D: 'Odile;'
+  D: ', Odile,'
 key: C
 support:
-  convention: restrictive-appositive-no-commas
+  convention: paired-commas-for-supplementary-elements
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because Ilse had three sisters, Odile is needed to identify which sister's journal is meant; it is an identifying name within the defining clause “that Ilse’s sister Odile kept for fifty years.” No comma belongs before the name, and no comma belongs after it because that clause's subject (“Ilse’s sister Odile”) must connect directly to its verb, “kept.”
+  text: Choice C is correct. Because Ilse had three sisters, the name in the blank is needed to identify which sister's journal is meant in contrast with the other two journals. Within “that Ilse’s sister Odile kept for fifty years,” the name Odile restrictively identifies the sister whose journal was kept for fifty years, so it takes no commas.
 - type: paragraph
   text: >-
-    Choice A incorrectly puts a comma before Odile, separating the identifying name from “Ilse’s sister” and suggesting the name is extra. Choice B puts a comma after Odile, separating the defining clause’s subject (“Ilse’s sister Odile”) from its verb (“kept”); the pause is not warranted at this boundary. Choice D puts a semicolon after the subject but before the defining clause’s verb, “kept.” A semicolon must join independent clauses, and the clause before this mark has no verb and is not independent.
+    Choice A incorrectly puts a comma before Odile, separating the identifying name from “Ilse’s sister” and suggesting the name is extra. Choice B puts a comma after Odile, separating the clause’s subject (“Ilse’s sister Odile”) from its verb (“kept”). Choice D places paired commas around Odile, treating the name as supplementary; without the name, “Ilse’s sister” does not identify which of the three sisters kept the journal, so the name cannot be supplementary.
 distractors:
 - option: A
   error: comma-before-restrictive-name
-  note: Incorrectly separates Odile from “Ilse’s sister”; the identifying name is needed to specify which sister’s journal the defining clause describes.
+  note: Incorrectly separates Odile from “Ilse’s sister”; the name is needed to identify which sister’s journal the clause describes.
 - option: B
   error: comma-before-defining-clause-verb
-  note: Separates the defining clause’s subject, “Ilse’s sister Odile,” from its verb, “kept.”
+  note: Separates the clause’s subject, “Ilse’s sister Odile,” from its verb, “kept.”
 - option: D
-  error: semicolon-before-defining-clause-verb
-  note: The semicolon comes after the subject but before “kept,” leaving no verb in the clause before it; it cannot join independent clauses here.
+  error: paired-commas-on-restrictive-name
+  note: Paired commas treat Odile as supplementary, but “Ilse’s sister” alone does not identify which of the three sisters is meant.
