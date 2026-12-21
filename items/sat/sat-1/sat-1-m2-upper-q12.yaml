@@ -42,7 +42,7 @@ rationale:
 - type: paragraph
   text: Choice D is correct. The margin of error is half the width of the confidence interval, \(\frac{27.4 - 24.6}{2} = 1.4\) millimeters, and the sample mean is the midpoint, 26.0 millimeters. The interval says that the mean wing length of all moths in the field is likely within 1.4 millimeters of the sample mean.
 - type: paragraph
-  text: Choice A is incorrect because 2.8 is the whole width of the interval, \(27.4 - 24.6\), and not the margin of error, and because the margin does not describe a second sample. Choice B is incorrect because the margin describes how far the mean of all moths in the field is likely to be from this sample mean, not the mean of a second sample. Choice C is incorrect because it also takes the whole width, 2.8, as the margin, and because the interval is about the mean wing length of all moths, and individual moths vary much more than their mean does.
+  text: Choice A is incorrect because 2.8 millimeters is the full width of the interval. The margin of error is half that width, or 1.4 millimeters. Choice B is incorrect because the margin describes how far the mean of all moths in the field is likely to be from this sample mean, not the mean of a second sample. Choice C is incorrect because it also takes the whole width, 2.8, as the margin, and because the interval is about the mean wing length of all moths, and individual moths vary much more than their mean does.
 distractors:
 - option: A
   error: width-as-margin

@@ -235,3 +235,10 @@ partial and new findings are answered below, one line each.
 
 Key string unchanged: `CDCCACBDBABAABCCD` (A4 B4 C6 D3); q06 is a student-produced response and
 q12 is still keyed D.
+
+### Round 3 response
+
+- **E-18 (q12):** Choice A's explanation no longer mentions a second sample. It now says that 2.8
+  millimeters is the full width of the interval and that the margin of error is half of it, 1.4
+  millimeters. Options, key and B's explanation are unchanged; no other rationale or distractor
+  note ties A to a second sample.
