@@ -24,49 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: comma-before-contrasting-coordinator
-  evidence_kind: syntax-and-punctuation
-  direction: conventions
+  concept: contrast-between-project-stages
+  evidence_kind: syntax-and-connector-sense
+  direction: contrast
 passage:
   kind: text
   paragraphs:
-  - A municipal archive is digitizing council minutes that document debates over street lighting,
-    market hours, and fountain repairs. The original volumes are too fragile for general circulation,
-    so searchable scans are being prepared for local researchers. The project has indexed its first
-    decade______
+  - A municipal archive is digitizing council minutes about street lighting, market hours, and fountain
+    repairs. The original volumes are too fragile for general circulation, but searchable scans
+    can still help local researchers locate debates in the first decade of records. The archive
+    has indexed that decade, ______ staff have not yet scanned the remaining volumes.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', but staff are still scanning the remaining volumes.'
-  B: ', staff are still scanning the remaining volumes.'
-  C: ; but staff are still scanning the remaining volumes.
-  D: ' but, staff are still scanning the remaining volumes.'
+  A: but
+  B: so
+  C: and
+  D: or
 key: A
 support:
   quotes:
-  - The project has indexed its first decade
+  - The archive has indexed that decade
+  - staff have not yet scanned the remaining volumes
   convention: comma-coordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice A is correct. A comma belongs before “but” because it joins the independent clauses
-    “The project has indexed its first decade” and “staff are still scanning the remaining volumes.”
+  text: Choice A is correct. The indexed decade is available even as the remaining volumes are still
+    being scanned, so the clauses express a contrast.
 - type: paragraph
-  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice B is incorrect. Ongoing scanning does not follow as a result of indexing the first
+    decade.
 - type: paragraph
-  text: Choice C is incorrect. The semicolon already joins the independent clauses, so “but” cannot
-    follow it as a second boundary marker.
+  text: Choice C is incorrect. The second clause contrasts the indexed decade with the unscanned
+    volumes rather than simply adding a parallel fact.
 - type: paragraph
-  text: Choice D is incorrect. The comma after “but” improperly separates the conjunction from its
-    subject “staff.”
+  text: Choice D is incorrect. The clauses describe concurrent project conditions, not alternatives.
 distractors:
 - option: B
-  error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  error: cause-effect
+  note: Ongoing scanning does not follow as a result of indexing the first decade.
 - option: C
-  error: semicolon-before-coordinator
-  note: The semicolon already joins the independent clauses, so “but” cannot follow it as a second
-    boundary marker.
+  error: addition
+  note: The second clause contrasts the indexed decade with the unscanned volumes rather than simply
+    adding a parallel fact.
 - option: D
-  error: comma-after-coordinator
-  note: The comma after “but” improperly separates the conjunction from its subject “staff.”
+  error: alternative
+  note: The clauses describe concurrent project conditions, not alternatives.

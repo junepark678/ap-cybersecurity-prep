@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: verb-tense
-  concept: infer-event-order-across-records
+  concept: earlier-series-completion-before-past-event
   evidence_kind: dated-program-and-later-intake-log
   direction: earlier-completion
 passage:
@@ -32,47 +32,46 @@ passage:
   paragraphs:
   - A local-history researcher compared a hall’s programs with a clinic intake log filed in 1941,
     the year the building began serving patients. The last surviving program, dated 1940, calls
-    that season the organizers’ fifth and final one. In a later account of the conversion, the researcher
-    writes that the organizers ______ five seasons of talks at the hall.
+    that season the organizers’ fifth and final one. When the clinic opened in 1941, the researcher
+    notes, the organizers ______ five seasons of talks at the hall.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: had completed
-  B: completed
+  B: will complete
   C: were completing
   D: would complete
 key: A
 support:
   quotes:
-  - a clinic intake log filed in 1941
   - The last surviving program, dated 1940, calls that season the organizers’ fifth and final one
+  - When the clinic opened in 1941
   - five seasons of talks at the hall
   convention: past-perfect-for-earlier-completion
 rationale:
 - type: paragraph
-  text: Choice A is correct. The programs identify 1940 as the fifth and final season, while the
-    1941 intake log places the clinic’s use afterward. Past perfect marks the completed series as
-    earlier than that later past event.
+  text: Choice A is correct. The final season is dated 1940, before the clinic opened in 1941; past
+    perfect marks the earlier completed series from that later past point.
 - type: paragraph
-  text: Choice B is incorrect. Simple past reports the completion but does not mark its earlier
-    relationship to the clinic use established across the records.
+  text: Choice B is incorrect. Will complete places the series after the 1941 opening, although
+    the final season was in 1940.
 - type: paragraph
-  text: Choice C is incorrect. The 1940 program calls the season the final one, so the organizers
-    were not still completing the series during the later clinic use.
+  text: Choice C is incorrect. Were completing describes an ongoing series at the 1941 opening,
+    but the 1940 program identifies its fifth season as final.
 - type: paragraph
-  text: Choice D is incorrect. “Would complete” presents completion as future from a past viewpoint,
-    contrary to the final season already documented in the 1940 program.
+  text: Choice D is incorrect. Would complete places completion after the 1941 opening, contrary
+    to the final season documented in 1940.
 distractors:
 - option: B
-  error: present-for-past-sequence
-  note: Simple past reports the completion but does not mark its earlier relationship to the clinic
-    use established across the records.
+  error: future-for-prior-completion
+  note: Will complete places the series after the 1941 opening, although the final season was in
+    1940.
 - option: C
-  error: present-perfect-for-past-reference
-  note: The 1940 program calls the season the final one, so the organizers were not still completing
-    the series during the later clinic use.
-- option: D
   error: progressive-for-prior-completion
-  note: “Would complete” presents completion as future from a past viewpoint, contrary to the final
-    season already documented in the 1940 program.
+  note: Were completing describes an ongoing series at the 1941 opening, but the 1940 program identifies
+    its fifth season as final.
+- option: D
+  error: future-in-past-for-prior-completion
+  note: Would complete places completion after the 1941 opening, contrary to the final season documented
+    in 1940.

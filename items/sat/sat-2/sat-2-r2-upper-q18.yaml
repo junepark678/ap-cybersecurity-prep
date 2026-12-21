@@ -30,9 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - To estimate how quickly a dissolved mineral crystallizes, the researchers used a fixed protocol
-    ______ each solution to the same temperature, recording the first visible crystals, and repeating
-    the trial three times. Keeping the procedure constant let the team compare samples with different
+  - To estimate how quickly a dissolved mineral crystallizes, the researchers used a fixed protocol______
+    each solution to the same temperature, recording the first visible crystals, and repeating the
+    trial three times. Keeping the procedure constant let the team compare samples with different
     mineral concentrations.
 stem:
 - type: paragraph
