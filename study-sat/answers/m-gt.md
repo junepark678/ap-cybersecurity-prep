@@ -12,8 +12,8 @@ are all needed for volume; stopping at 36 would give the base area only.
 
 Same-side interior angles between parallel lines are supplementary, so the
 unknown is \(180^\circ-57^\circ=123^\circ\). It is not \(57^\circ\), which
-would be the value of an alternate interior or corresponding angle. The two
-same-side interior angles together make a straight angle.
+would be the value of an alternate interior or corresponding angle. The two angles have different
+vertices, and their measures add to 180°.
 
 ## M-GT-03 Right triangles and trigonometry
 

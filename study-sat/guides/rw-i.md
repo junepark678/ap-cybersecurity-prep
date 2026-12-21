@@ -52,7 +52,7 @@ D. Demand for the workshop exceeded the number of available seats.
 
 ### Error check
 
-Do not infer a future plan from the fact that people were turned away. Combine the capacity detail with the turnaways: the evidence establishes excess demand, but says nothing about another session.
+Do not infer a future plan from the fact that people were turned away. All 18 seats were full and four more people wanted to attend. That establishes excess demand. The library added no session at the time, and the passage gives no evidence of its future plans.
 
 [Practice](../practice/rw-i.md#rw-i-02-inferences)
 

@@ -124,3 +124,11 @@ def test_rejects_a_link_to_the_wrong_skill(collection):
     guide.write_text(body.replace(targets[0], targets[1]))
     with pytest.raises(ValueError, match="link the matching practice prompt"):
         check_collection(root, profile)
+
+
+def test_rejects_worked_answer_inside_practice(collection):
+    root, profile = collection
+    sheet = root / "practice/m-a.md"
+    sheet.write_text(sheet.read_text() + "\n### Worked answer\n\nThe solution is 4.\n")
+    with pytest.raises(ValueError, match="unexpected subheading on practice page"):
+        check_collection(root, profile)

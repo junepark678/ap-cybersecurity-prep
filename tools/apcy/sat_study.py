@@ -106,6 +106,8 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
                 where = f"{source} / {heading}"
                 require_body(body, where)
                 if role == "practice":
+                    if any(node.type == "heading" for node in body):
+                        raise ValueError(f"{where}: unexpected subheading on practice page")
                     practice_targets[skill_id] = f"../practice/{slug}.md#{_slug(heading)}"
                 if role == "guides":
                     subintro, parts = split_sections(body, "h3", source)
