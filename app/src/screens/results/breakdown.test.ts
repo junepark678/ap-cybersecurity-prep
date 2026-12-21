@@ -106,7 +106,7 @@ describe('the cyber-70-30 provider (the legacy lens)', () => {
 describe('the plan providers', () => {
   const subject = legacySubject(full.pack);
   const item = (id: string, kind: SubjectItem['kind'], pretest = false, subjectId: string | null = 'synthetic'): SubjectItem =>
-    ({ id, kind, number: 1, pretest, subject: subjectId });
+    ({ id, kind, number: 1, pretest, subject: subjectId, domain: null, skill: null });
   const input = (results: PlanItemResult[]) => {
     const part = { ...subject.parts.get('I')!, id: 'p', label: '1', items: results.map(result => result.item) };
     const view = { ...subject, scoring: 'raw-tallies' as const, subjects: ['synthetic'], parts: new Map([['p', part]]),
@@ -121,8 +121,12 @@ describe('the plan providers', () => {
       { item: item('c', 'choice', true), outcome: 'correct', rubric: null },
       { item: item('d', 'paper'), outcome: null, rubric: null },
     ]));
-    expect(breakdown.notes).toEqual([text.summaryPretest]);
+    // No route was taken, so only the raw-count and pretest statements (#373).
+    expect(breakdown.notes).toEqual([text.summaryRawCounts, text.summaryPretest]);
     expect(breakdown.cards[0].figure.text).toBe(t('summaryCorrect', { correct: 1, total: 2 }));
+    expect(figures(breakdown)['section-1-unscored']).toBe(text.summaryUnscoredOne);
+    // A form with no domains, whose items name none, has no domain table and no times without the sitting's options.
+    expect(breakdown.times).toEqual([]);
     expect(breakdown.tables.map(table => [table.id, table.rows.map(row => [row.id, row.correct, row.total])])).toEqual([
       ['sections', [['1', 1, 2]]], ['subjects', [['synthetic', 1, 2]]]]);
   });
@@ -241,6 +245,8 @@ describe('the plan providers', () => {
   it('has a provider for each plan scoring, and none names a scale', () => {
     expect(Object.keys(PLAN_PROVIDERS).sort()).toEqual(['raw-tallies', 'weighted-rubric']);
     const breakdown = planBreakdown(input([{ item: item('a', 'choice'), outcome: 'incorrect', rubric: null }]));
-    expect(JSON.stringify(breakdown)).not.toMatch(/%|scale|grade/i);
+    // Raw tallies say why no scaled score can be worked out from a count (#373); that statement aside, nothing names one.
+    expect(breakdown.notes[0]).toBe(text.summaryRawCounts);
+    expect(JSON.stringify({ ...breakdown, notes: breakdown.notes.slice(1) })).not.toMatch(/%|scale|grade/i);
   });
 });

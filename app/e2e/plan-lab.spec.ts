@@ -605,7 +605,9 @@ test.describe('score breakdowns from the profile', () => {
     await openLab(page, appUrl, 'form=fx-branch&view=results');
     await expect(page.locator('.Summary')).toHaveAttribute('data-scoring', 'raw-tallies');
     await expect(page.locator('.Results__noScale')).toHaveText(text.resultsNoScale);
-    await expect(page.locator('.Summary__note')).toHaveText(text.summaryPretest);
+    // Every raw-tallies breakdown says its counts are raw (#373). The lab takes the default path with no route decision,
+    // so it has no note about the path a route chose; the pretest notice follows.
+    await expect(page.locator('.Summary__note')).toHaveText([text.summaryRawCounts, text.summaryPretest]);
     await expect(page.locator('[data-figure="section-1-correct"]')).toHaveText(t('summaryCorrect', { correct: 1, total: 3 }));
     await expect(page.locator('[data-figure="section-1-incorrect"]')).toHaveText(text.summaryIncorrectOne);
     await expect(page.locator('[data-figure="section-1-blank"]')).toHaveText(t('summaryBlank', { count: 1 }));

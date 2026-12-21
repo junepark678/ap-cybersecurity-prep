@@ -16,9 +16,9 @@ describe('what setup says each part holds (#341)', () => {
     const parts = pathParts(fixtureSubject('fx-paper4'));
     expect(parts.map(partContents)).toEqual([text.kindPaperOne, text.kindTypedOne, text.kindNumericOne, text.kindPaperOne]);
     const mixed = { ...parts[0], kinds: ['choice', 'numeric'] as const, items: [
-      { id: 'a', kind: 'choice' as const, number: 1, pretest: false, subject: null },
-      { id: 'b', kind: 'choice' as const, number: 2, pretest: false, subject: null },
-      { id: 'c', kind: 'numeric' as const, number: 3, pretest: false, subject: null }] };
+      { id: 'a', kind: 'choice' as const, number: 1, pretest: false, subject: null, domain: null, skill: null },
+      { id: 'b', kind: 'choice' as const, number: 2, pretest: false, subject: null, domain: null, skill: null },
+      { id: 'c', kind: 'numeric' as const, number: 3, pretest: false, subject: null, domain: null, skill: null }] };
     expect(partContents({ ...mixed, kinds: [...mixed.kinds] }))
       .toBe(t('listPair', { first: t('kindChoice', { count: 2 }), second: text.kindNumericOne }));
   });
