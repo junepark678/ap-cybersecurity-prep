@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q27
+slot:
+  number: 27
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The notes, the novelist and the novel are invented for this form and written from the author's own ideas; no published text, review or reference was consulted, quoted or adapted.
+  registered:
+    people:
+    - Edda Lund
+    objects:
+    - The Salt Road
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: novel-reception-reversal
+  evidence_kind: notes
+  direction: reassessed-same-feature
+passage:
+  kind: notes
+  lead: 'A student is writing about the reception of a novel and has taken the following notes:'
+  notes:
+  - Edda Lund's novel The Salt Road was published in 1952.
+  - Reviewers in 1952 called its pacing "slow" and its structure "shapeless."
+  - The novel went out of print in 1958.
+  - A new edition appeared in 1991 after a literature teacher campaigned for it.
+  - Critics who reviewed the 1991 edition praised the same pacing as "patient" and the same structure as "deliberate."
+  - Since 1991, the novel has been assigned in more than forty high school courses.
+stem:
+- type: paragraph
+  text: The student wants to emphasize how critics' judgment of the novel's pacing and structure changed between 1952 and 1991. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: Reviewers in 1952 called the pacing of Edda Lund's The Salt Road "slow" and its structure "shapeless," but a new edition appeared in 1991 after a literature teacher campaigned for it.
+  B: Reviewers in 1952 called the pacing of Edda Lund's The Salt Road "slow" and its structure "shapeless," but critics of the 1991 edition praised the same pacing and structure.
+  C: Reviewers in 1952 called the pacing of Edda Lund's The Salt Road "slow" and its structure "shapeless," but since 1991 it has been assigned in more than forty high school courses.
+  D: Reviewers in 1952 called the pacing of Edda Lund's The Salt Road "slow," but critics of the 1991 edition found its pacing "patient" in their reviews of the new edition.
+key: B
+support:
+  notes:
+  - 2
+  - 5
+rationale:
+- type: paragraph
+  text: Choice B is correct. It joins note 2, in which the 1952 reviewers judged the pacing slow and the structure shapeless, with note 5, in which critics of the 1991 edition praised the same pacing and structure, so it shows how critics' judgment of both features changed.
+- type: paragraph
+  text: Choice A draws on notes 2 and 4 and contrasts the early criticism with the novel's return to print, which says nothing about how critics judged it later. Choice C draws on notes 2 and 6 and contrasts the early criticism with classroom use, but a book can be taught without any change in critics' judgment. Choice D draws on notes 2 and 5 and compares the two years, but only for the pacing, so it leaves out the structure that the goal names.
+distractors:
+- option: A
+  error: availability-not-judgment
+  note: Sets the early criticism against the return to print, which shows that the book became available again but not how critics judged it.
+- option: C
+  error: classroom-use-not-judgment
+  note: Sets the early criticism against classroom use, which shows that the book is taught but not that critics changed their judgment.
+- option: D
+  error: one-feature-only
+  note: Compares the two years but only for the pacing, so it leaves out the change in judgment of the structure that the goal also names.
