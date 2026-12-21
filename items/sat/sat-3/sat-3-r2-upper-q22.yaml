@@ -41,7 +41,7 @@ stem:
 options:
   A: For example,
   B: On that basis,
-  C: Even so,
+  C: Similarly,
   D: Thereafter,
 key: B
 support:
@@ -52,15 +52,15 @@ support:
   - They do not identify the workers or record when the gauge was first installed.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The corrosion pattern aligns with dated maintenance logs that document
-    repainting, supporting a link to pier upkeep; the missing installation and worker records limit
-    the catalog claim.
+  text: Choice B is correct. The corrosion layers align with dated logs that document repainting,
+    supporting a link to pier upkeep; the missing installation and worker records limit the catalog
+    claim.
 - type: paragraph
   text: Choice A is incorrect. The final sentence states the catalog’s conclusion from the records;
     it does not supply an instance of an earlier general claim.
 - type: paragraph
-  text: Choice C is incorrect. The catalog conclusion follows from the maintenance evidence and
-    its limits; it does not proceed despite a contrary result.
+  text: Choice C is incorrect. No earlier catalog judgment or comparable case appears for the sentence
+    to extend.
 - type: paragraph
   text: Choice D is incorrect. The sentence draws an evidentiary conclusion and does not describe
     an event occurring later in time.
@@ -70,9 +70,8 @@ distractors:
   note: The final sentence states the catalog’s conclusion from the records; it does not supply
     an instance of an earlier general claim.
 - option: C
-  error: false-concession
-  note: The catalog conclusion follows from the maintenance evidence and its limits; it does not
-    proceed despite a contrary result.
+  error: unsupported-parallel
+  note: No earlier catalog judgment or comparable case appears for the sentence to extend.
 - option: D
   error: sequence-mismatch
   note: The sentence draws an evidentiary conclusion and does not describe an event occurring later
