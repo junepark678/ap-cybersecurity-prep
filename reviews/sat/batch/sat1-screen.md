@@ -106,3 +106,12 @@ other candidates. The warbler question now compares song learning in
 different rearing conditions. It no longer supplies the prairie-dog inference.
 The reviewer also caught two individual explanations that disagree with
 their options. The separate editorial round records both corrections needed.
+
+## Revised pilot at 937ee5e1
+
+Inventory `eaaee093fd6797d7a534893e2c5ac7a33826d411673647361de38d5f3b6b5171`
+covers all 10,731 pairs of the 147 items. Of 461 hits, 328 retained
+unchanged dispositions. GPT-6.2 Sol cleared 118 of 119 new stem matches
+and all 14 other candidates. Both question 18s on the upper route test
+closing a relative clause and rejecting a colon between a subject and its
+verb. That pair remains disputed pending a new set of distractors.

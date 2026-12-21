@@ -6612,6 +6612,47 @@ editorial:
   - sat-1-F074
   - sat-1-F075
   - sat-1-F076
+- id: sat-1-E012
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r1-q07
+  - sat-1-r1-q10
+  - sat-1-r1-q13
+  - sat-1-r1-q22
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q13
+  - sat-1-r2-upper-q14
+  - sat-1-r2-upper-q16
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q18
+  - sat-1-r2-upper-q19
+  - sat-1-r2-upper-q21
+  - sat-1-r2-upper-q22
+  - sat-1-r2-upper-q23
+  - sat-1-r2-upper-q24
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q26
+  source_sha256: 9f24115bcc94bc4d940c1d31d208b89b7737ef9745f7beaffb2a2d8e8240b903
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-seven.md
+  findings:
+  - sat-1-F077
+  - sat-1-F078
+  - sat-1-F079
+  - sat-1-F080
+  - sat-1-F081
+  - sat-1-F082
+  - sat-1-F083
+  - sat-1-F084
+  - sat-1-F085
+  - sat-1-F086
+  - sat-1-F087
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -6878,7 +6919,7 @@ findings:
 - id: sat-1-F040
   item: sat-1-r2-upper-q14
   kind: rationale
-  status: open
+  status: fixed
   summary: Both explanations for B turn 'had little bearing' into 'could never affect price.' B draws
     a broader inference than the observation supports. The later fall leaves the repeal's possible contribution
     unresolved.
@@ -6973,7 +7014,7 @@ findings:
 - id: sat-1-F054
   item: sat-1-r2-upper-q14
   kind: rationale
-  status: open
+  status: fixed
   summary: "Completing the sentence with D says the tax change enabled the guild to keep prices high.\
     \ The rationale and distractor note instead discuss whether the tax itself enabled high prices. The\
     \ evidence does not connect the repeal to the guild\u2019s ability to maintain its posted price."
@@ -7055,7 +7096,7 @@ findings:
 - id: sat-1-F067
   item: sat-1-r2-upper-q14
   kind: ambiguity
-  status: open
+  status: fixed
   summary: "\u201CDuring those years\u201D follows two dates and can include 1846, while the next sentence\
     \ dissolves the guild in 1845. Give the guild-control period a clear end."
 - id: sat-1-F068
@@ -7087,14 +7128,14 @@ findings:
 - id: sat-1-F072
   item: sat-1-r2-upper-q13
   kind: rationale
-  status: open
+  status: fixed
   summary: "The second rationale paragraph says A mistakes added script space for increased influence.\
     \ A expressly denies increased influence. It dismisses the gardener\u2019s plan-changing line despite\
     \ recognizing the added script space."
 - id: sat-1-F073
   item: sat-1-r2-upper-q14
   kind: rationale
-  status: open
+  status: fixed
   summary: "The rationale says the price drop coincided with guild dissolution. The guild dissolved in\
     \ 1845 and prices held through 1845 before falling in 1846. The changed conditions prevent isolating\
     \ the tax repeal\u2019s contribution."
@@ -7119,3 +7160,78 @@ findings:
   summary: "The rationale says D alone reports the total and category counts for the full period. All\
     \ four choices give those same counts for 1890\u20131910. D is uniquely supported because A, B and\
     \ C append claims about unique borrowers, a shorter period or dollar value that the notes do not establish."
+- id: sat-1-F077
+  item: sat-1-r1-q10
+  kind: scope
+  status: open
+  summary: Choice A says the basic pattern is inherited. The controlled contrast only establishes that
+    hearing adult songs is unnecessary for the rough backbone.
+- id: sat-1-F078
+  item: sat-1-r1-q10
+  kind: rationale
+  status: open
+  summary: The explanation says only birds near adult singers added distinctive phrases. The text describes
+    which phrases the exposed birds sang and gives no explicit result about phrase production for the
+    unexposed birds.
+- id: sat-1-F079
+  item: sat-1-r1-q13
+  kind: duplicate
+  status: open
+  summary: A12 and A13 are adjacent RW-I-03 items. Both subtract the two condition values within categories
+    and compare the resulting gaps to establish a varying effect. A13 adds a third category and successive
+    gap changes.
+- id: sat-1-F080
+  item: sat-1-r2-upper-q08
+  kind: rationale
+  status: open
+  summary: Both explanations for B say that it pairs the blurred border with output. B instead raises
+    a possible lack of capacity because the sample gives no throughput measurement. Explain that the sample
+    demonstrates a pattern risk and supplies no evidence of insufficient capacity.
+- id: sat-1-F081
+  item: sat-1-r2-upper-q17
+  kind: ambiguity
+  status: open
+  summary: B can introduce the sister under discussion by supplementary apposition in 'Her sister, Odile,
+    who lived abroad, kept hers for fifty years.' The number of sisters favors the integrated reading
+    in C, but it does not make B ungrammatical.
+- id: sat-1-F082
+  item: sat-1-r2-upper-q18
+  kind: rationale
+  status: open
+  summary: In the completed sentence, 'the second act dragged' is embedded after 'reason.' The colon follows
+    the complete statement ending 'could name only one reason the second act dragged.' Explain the boundary
+    using the complete statement.
+- id: sat-1-F083
+  item: sat-1-r2-upper-q21
+  kind: ambiguity
+  status: open
+  summary: In B, 'that' can stand for one argument shared by the later essays, and 'which were revised'
+    can still refer to the plural essays. The context does not establish multiple arguments on the later
+    side, so number alone does not exclude B.
+- id: sat-1-F084
+  item: sat-1-r2-upper-q22
+  kind: rationale
+  status: open
+  summary: The text says drought 'can halt' growth. The explanation says the text rules out continued
+    growth. C and D fail because ongoing growth does not illustrate survival through dormancy and resumption
+    afterward. The distractor labels also misidentify C as a result and D as likeness.
+- id: sat-1-F085
+  item: sat-1-r2-upper-q24
+  kind: scope
+  status: open
+  summary: The keyed choice moves from meeting an evidence requirement to an actual acceptance and return
+    in 1986. State which entries qualified as submitted and which required quotations, or supply a policy
+    that establishes those administrative actions.
+- id: sat-1-F086
+  item: sat-1-r2-upper-q25
+  kind: scope
+  status: open
+  summary: The notes give 'about 400 square meters' while every option and the key rationale give a bare
+    400. Preserve the qualifier or omit the unnecessary area claim.
+- id: sat-1-F087
+  item: sat-1-r2-upper-q26
+  kind: clue
+  status: open
+  summary: Every option gives 268 of 412, and only D explicitly echoes the prompt's restriction on claims
+    about individual borrowers. The period alone resolves the remaining plausible alternative without
+    requiring students to use the component counts.
