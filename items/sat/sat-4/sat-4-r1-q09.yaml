@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q09
+slot:
+  number: 9
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-treatment-outcomes
+  concept: coating-durability
+  evidence_kind: repeated-measurement
+  direction: pine-outlasts-citrus
+passage:
+  kind: text
+  paragraphs:
+  - A team testing reusable food wraps coated them with one of two plant waxes. After each wash, the wraps
+    were dried and weighed; a separate set was left unwashed to estimate ordinary moisture loss. The pine-wax
+    wraps retained nearly all their mass through six washes, while the citrus-wax wraps lost more mass
+    after each wash. Because both coatings were applied at the same thickness, the team attributed the
+    difference to the waxes' resistance to washing.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the passage?
+options:
+  A: Citrus wax made the wraps more resistant to washing because its wraps lost mass steadily.
+  B: Both coatings caused the wraps to gain mass over six washes.
+  C: The team used a single wrap and changed its coating after each wash.
+  D: Pine wax made the wraps more resistant to repeated washing than citrus wax did.
+key: D
+support:
+  quotes:
+  - The pine-wax wraps retained nearly all their mass through six washes
+  - the citrus-wax wraps lost more mass after each wash
+rationale:
+- type: paragraph
+  text: Choice D is correct. The two coatings were applied at the same thickness, yet the pine-wax wraps
+    retained nearly all their mass while the citrus-wax wraps steadily lost mass.
+- type: paragraph
+  text: Choice A is incorrect. The passage says the citrus-wax wraps lost more mass with each wash, the
+    opposite of this comparison.
+- type: paragraph
+  text: Choice B is incorrect. The reported trend is mass retention for one coating and mass loss for
+    the other, not a gain.
+- type: paragraph
+  text: Choice C is incorrect. The passage describes separate sets with two coatings and an unwashed comparison
+    set, not one wrap.
+distractors:
+- option: A
+  error: reverses-comparison
+  note: The passage says the citrus-wax wraps lost more mass with each wash, the opposite of this comparison.
+- option: B
+  error: reverses-trend
+  note: The reported trend is mass retention for one coating and mass loss for the other, not a gain.
+- option: C
+  error: misstates-method
+  note: The passage describes separate sets with two coatings and an unwashed comparison set, not one
+    wrap.

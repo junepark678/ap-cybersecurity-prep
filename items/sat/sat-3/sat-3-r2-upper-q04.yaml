@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q04
+slot:
+  number: 4
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: added-access-bridge
+  evidence_kind: before-after-visitor-use
+  direction: support-existing-system
+passage:
+  kind: text
+  paragraphs:
+  - When a museum began labeling its mineral drawers by chemical composition, some visitors struggled
+    to find familiar specimens. Staff had expected the new system to make relationships among minerals
+    easier to see, but the labels omitted the common names used in the older display. The museum added
+    a small index linking each common name to its drawer. Visitors then found specimens more quickly,
+    and staff kept the composition-based arrangement. The index did not replace the new system; it ______
+    it by connecting technical categories with names visitors already knew.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: obscured
+  B: supplemented
+  C: undermined
+  D: standardized
+key: B
+support:
+  quotes:
+  - connecting technical categories with names visitors already knew
+rationale:
+- type: paragraph
+  text: Choice B is correct. The index added a bridge between familiar names and the new categories while
+    leaving the arrangement in place, so it supplemented the system.
+- type: paragraph
+  text: Choice A is incorrect. The index made drawers easier to locate rather than hiding the arrangement.
+- type: paragraph
+  text: Choice C is incorrect. Staff retained the composition-based system, so the index did not weaken
+    or challenge it.
+- type: paragraph
+  text: Choice D is incorrect. The passage does not say the index imposed a uniform rule; it linked two
+    naming systems.
+distractors:
+- option: A
+  error: opposite
+  note: The index made drawers easier to locate rather than hiding the arrangement.
+- option: C
+  error: contradiction
+  note: Staff retained the composition-based system, so the index did not weaken or challenge it.
+- option: D
+  error: wrong-effect
+  note: The passage does not say the index imposed a uniform rule; it linked two naming systems.

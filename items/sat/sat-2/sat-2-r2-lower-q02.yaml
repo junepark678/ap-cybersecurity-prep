@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q02
+slot:
+  number: 2
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: literary-setting
+  evidence_kind: selected-details
+  direction: minimal-description
+passage:
+  kind: text
+  paragraphs:
+  - In the opening scene of a novel, a violinist arrives at a nearly empty station before dawn. The author
+    gives little description of the platform, but notes the single lamp above the bench and the violin
+    case balanced across the musician's knees. That ______ setting directs attention to the traveler's
+    stillness and to the possibility that the coming journey matters more than the destination.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: crowded
+  B: sparse
+  C: ornate
+  D: cheerful
+key: B
+support:
+  quotes:
+  - gives little description of the platform
+rationale:
+- type: paragraph
+  text: Choice B is correct. The scene includes only a few carefully chosen details, making sparse the
+    precise description of its setting.
+- type: paragraph
+  text: Choice A is incorrect. The platform is nearly empty and the author provides few setting details.
+- type: paragraph
+  text: Choice C is incorrect. Nothing in the brief description suggests elaborate decoration.
+- type: paragraph
+  text: Choice D is incorrect. A single lamp and a solitary traveler do not establish a happy mood.
+distractors:
+- option: A
+  error: quantity-reversal
+  note: The platform is nearly empty and the author provides few setting details.
+- option: C
+  error: detail-mismatch
+  note: Nothing in the brief description suggests elaborate decoration.
+- option: D
+  error: mood-confusion
+  note: A single lamp and a solitary traveler do not establish a happy mood.

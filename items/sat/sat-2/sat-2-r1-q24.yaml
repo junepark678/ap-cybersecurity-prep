@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: standard-english
+  evidence_kind: local-sentence-structure
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - A museum digitized a set of field notebooks whose pages had faded unevenly. Staff first photographed
+    every page under ordinary room light. They then made a second image using a wavelength that heightened
+    the contrast between the ink and the paper. In several cases, marks invisible in the first image became
+    readable in the second. The team plans to use the enhanced images for transcription, while retaining
+    the originals for reference. ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Nevertheless, the second imaging method revealed details that ordinary photographs had obscured.
+  B: Beforehand, the second imaging method revealed details that ordinary photographs had obscured.
+  C: In this way, the second imaging method revealed details that ordinary photographs had obscured.
+  D: Similarly, the second imaging method revealed details that ordinary photographs had obscured.
+key: C
+support:
+  quotes:
+  - A museum digitized a set of field notebooks whose pages had faded unevenly.
+  convention: result-explanation-transition
+rationale:
+- type: paragraph
+  text: Choice C is correct. In this way connects the enhanced images to the preceding account of newly
+    readable marks and their practical use.
+- type: paragraph
+  text: Choice A is incorrect. Nevertheless would imply an opposing result, though the sentence explains
+    the method’s benefit.
+- type: paragraph
+  text: Choice B is incorrect. Beforehand would place the explanation before the imaging already described.
+- type: paragraph
+  text: Choice D is incorrect. Similarly would claim a parallel method, but the sentence interprets the
+    result just given.
+distractors:
+- option: A
+  error: contrast-mismatch
+  note: Nevertheless would imply an opposing result, though the sentence explains the method’s benefit.
+- option: B
+  error: sequence-mismatch
+  note: Beforehand would place the explanation before the imaging already described.
+- option: D
+  error: addition-mismatch
+  note: Similarly would claim a parallel method, but the sentence interprets the result just given.

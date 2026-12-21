@@ -1,0 +1,25 @@
+schema_version: 1
+id: sat-2-m1-q09
+kind: bar-graph
+title: Seedling trays sold by week
+x_label: Week
+y_label: Trays sold
+categories:
+- '1'
+- '2'
+- '3'
+- '4'
+y:
+  min: 0
+  max: 35
+  step: 5
+series:
+- id: trays
+  label: Trays
+  values:
+  - 18
+  - 25
+  - 21
+  - 32
+scale: 18
+value_labels: true

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the
+    author for this form; no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: agreement
+  concept: singular-subject
+  evidence_kind: pronoun-reference
+  direction: subject-identification
+passage:
+  kind: text
+  paragraphs:
+  - During the survey, the crew measured the salinity of several water samples. For
+    each sample, a technician ______ its salinity twice before entering the average
+    in the log.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of
+    Standard English?
+options:
+  A: records
+  B: record
+  C: recorded
+  D: recording
+key: A
+support:
+  quotes:
+  - For each sample, a technician ______ its salinity twice before entering the average
+    in the log.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice A is correct. The singular subject technician takes the singular present-tense
+    verb records; the sentence describes the repeated procedure.
+- type: paragraph
+  text: Choice B is incorrect. Record is plural and does not agree with the singular
+    subject technician.
+- type: paragraph
+  text: Choice C is incorrect. Recorded shifts to past tense even though the sentence
+    describes the repeated procedure.
+- type: paragraph
+  text: Choice D is incorrect. Recording is a participle and cannot serve as the sentence’s
+    finite verb.
+distractors:
+- option: B
+  error: plural-for-singular
+  note: Record is plural and does not agree with the singular subject technician.
+- option: C
+  error: past-for-routine
+  note: Recorded shifts to past tense even though the sentence describes the repeated
+    procedure.
+- option: D
+  error: participle-as-finite-verb
+  note: Recording is a participle and cannot serve as the sentence’s finite verb.

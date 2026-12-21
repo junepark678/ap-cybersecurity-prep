@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q25
+slot:
+  number: 25
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the
+    author for this form; no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: concession-with-benefit
+  evidence_kind: site-selection
+  direction: tradeoff
+passage:
+  kind: text
+  paragraphs:
+  - A river restoration group wanted to choose a site for a trial planting. One candidate
+    had broad banks and easy road access, but its water level changed sharply after
+    storms. Another had narrower banks and required a longer walk from the road, yet
+    its water level stayed relatively steady. Because young plants are vulnerable
+    to sudden flooding, the group selected the second site. ______ volunteers could
+    carry equipment in smaller loads, and the stable water level reduced the risk
+    of losing the trial plants.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Even with that access drawback,
+  B: As a consequence of the site choice,
+  C: In comparison with the first site,
+  D: To give one example,
+key: A
+support:
+  quotes:
+  - A river restoration group wanted to choose a site for a trial planting. One candidate
+    had broad banks and easy road access, but its water level changed sharply after
+    storms. Another had narrower banks and required a longer walk from the roa
+rationale:
+- type: paragraph
+  text: Choice A is correct. The next clause acknowledges a drawback already mentioned
+    before explaining why the stable site was still preferable.
+- type: paragraph
+  text: Choice B is incorrect. This introduces a consequence, but the clause describes
+    a drawback rather than a result of the selection.
+- type: paragraph
+  text: Choice C is incorrect. The sentence does not offer a parallel to the previous
+    reason; it adds a trade-off and a benefit.
+- type: paragraph
+  text: Choice D is incorrect. The following statement does not specify one example
+    of the site's steady water level; it weighs access against stability.
+distractors:
+- option: B
+  error: false-cause
+  note: This introduces a consequence, but the clause describes a drawback rather
+    than a result of the selection.
+- option: C
+  error: false-comparison
+  note: The sentence does not offer a parallel to the previous reason; it adds a trade-off
+    and a benefit.
+- option: D
+  error: example-for-concession
+  note: The following statement does not specify one example of the site's steady
+    water level; it weighs access against stability.

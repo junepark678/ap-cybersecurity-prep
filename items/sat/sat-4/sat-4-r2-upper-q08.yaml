@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: process-inference
+  concept: pigment-matching
+  evidence_kind: narrative-sequence
+  direction: test-before-repaint
+passage:
+  kind: text
+  paragraphs:
+  - At the coastal theater, Mina was asked to restore a painted backdrop before the touring company arrived.
+    The old canvas had a blue strip along its lower edge, but a fold concealed the strip in the storage
+    photograph. Mina found the same blue pigment on the frame's underside, where it had transferred in
+    a narrow line. Rather than repaint the entire canvas, she first tested a small patch and compared
+    it with the color protected beneath the frame. The patch dried darker than the protected trace, so
+    she mixed in a little white. When the canvas was unfurled, the narrow blue border appeared continuous,
+    though its shade varied slightly where earlier repairs had been made.
+stem:
+- type: paragraph
+  text: What can most reasonably be inferred about Mina's restoration process?
+options:
+  A: She copied the darkest earlier repair to make the whole border uniform.
+  B: She replaced the blue strip because the storage photograph showed that it had faded.
+  C: She used a protected pigment trace to test and adjust the border color before repainting.
+  D: She painted the full border before testing the color on a small patch.
+key: C
+support:
+  quotes:
+  - At the coastal theater, Mina was asked to restore a painted backdrop before the touring co
+rationale:
+- type: paragraph
+  text: Choice C is correct. Mina used protected pigment to test and adjust the border color before repainting.
+- type: paragraph
+  text: Choice A overreads the earlier repairs; their varied shades are not Mina's stated color reference.
+- type: paragraph
+  text: 'Choice B invents fading: the photograph concealed the strip, and Mina found pigment on the frame.'
+- type: paragraph
+  text: Choice D says she copied an earlier repair, although she compared the patch with protected pigment.
+distractors:
+- option: A
+  error: misreads-comparison
+  note: Earlier repairs varied in shade; the text says she compared the test with pigment protected under
+    the frame.
+- option: B
+  error: invented-evidence
+  note: The photograph concealed the strip rather than documenting fading, and Mina restored it.
+- option: D
+  error: reverses-sequence
+  note: Mina tested a small patch and adjusted its color before the border appeared continuous.

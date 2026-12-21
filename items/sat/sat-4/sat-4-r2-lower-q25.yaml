@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q25
+slot:
+  number: 25
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: combine-benefits-example
+  evidence_kind: habitat-function
+  direction: audience-explanation
+passage:
+  kind: notes
+  lead: 'A marine science club gathered these notes for its display:'
+  notes:
+  - Seagrass leaves slow moving water, allowing suspended particles to settle.
+  - The roots and rhizomes help hold sediment in place during waves.
+  - Juvenile blue crabs shelter among the blades while they grow.
+  - Some seagrass species flower underwater and release pollen into the water.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to meet the club's goal?
+options:
+  A: Seagrass leaves slow moving water, allowing suspended particles to settle.
+  B: Seagrass slows water and traps sediment, while its blades shelter young blue crabs.
+  C: Juvenile blue crabs shelter among seagrass blades while they grow.
+  D: Some seagrass species flower underwater and release pollen into the water.
+key: B
+support:
+  quotes:
+  - Seagrass leaves slow moving water, allowing suspended particles to settle.
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. The sentence combines two benefits of the meadow with the requested animal
+    example. The other details may be accurate, but they omit a goal: flowering does not explain a benefit
+    or identify an animal, and either habitat fact alone leaves out the animal.'
+- type: paragraph
+  text: Choice A is incorrect. This gives one benefit but no second benefit or animal example.
+- type: paragraph
+  text: Choice C is incorrect. This names the animal example but omits both requested benefits.
+- type: paragraph
+  text: Choice D is incorrect. This note does not explain a coastal benefit or provide an animal example.
+distractors:
+- option: A
+  error: incomplete-goal
+  note: This gives one benefit but no second benefit or animal example.
+- option: C
+  error: single-note-only
+  note: This names the animal example but omits both requested benefits.
+- option: D
+  error: off-goal-detail
+  note: This note does not explain a coastal benefit or provide an animal example.

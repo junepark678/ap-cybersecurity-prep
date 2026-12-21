@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q11
+slot:
+  number: 11
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-trend-with-exception
+  concept: lecture-attendance-peaks-before-latest-time
+  evidence_kind: bar-graph
+  direction: increase-then-decline
+passage:
+  kind: text
+  paragraphs:
+  - A municipal historian compared attendance at four evening lectures with a goal of testing whether
+    moving a series to a later start time coincided with higher attendance. The four start times, in order,
+    were 5:30, 6:00, 6:30, and 7:00. The same venue hosted each lecture, and the historian cautions that
+    the small series cannot show that start time alone caused any difference.
+stem:
+- type: paragraph
+  text: Which choice best uses the graph to support the historian's limited conclusion about the series?
+options:
+  A: Attendance rose at every later start, increasing from 42 at 5:30 to 57 at 7:00.
+  B: Attendance peaked at 6:30, then fell at 7:00; it did not rise steadily.
+  C: The 7:00 lecture, at 57 attendees, drew the largest crowd of all four events.
+  D: The later start times caused attendance to rise from 42 to 61.
+key: B
+support:
+  quotes:
+  - cannot show that start time alone caused any difference
+rationale:
+- type: paragraph
+  text: Choice B is correct. The bars are 42, 48, 61, and 57. Attendance rose through 6:30 and declined
+    at 7:00, which directly rules out a steady increase while leaving causation unresolved.
+- type: paragraph
+  text: Choice A is incorrect. The 7:00 count of 57 is below the 6:30 count of 61, so the series is not
+    a steady rise.
+- type: paragraph
+  text: Choice C is incorrect. The 61-attendee bar is at 6:30; 7:00 shows 57.
+- type: paragraph
+  text: Choice D is incorrect. The bars show an association, and the historian expressly cautions that
+    this small series cannot establish causation.
+distractors:
+- option: A
+  error: missed-intermediate-decline
+  note: The 7:00 count of 57 is below the 6:30 count of 61, so the series is not a steady rise.
+- option: C
+  error: misassigned-peak
+  note: The 61-attendee bar is at 6:30; 7:00 shows 57.
+- option: D
+  error: causal-overclaim
+  note: The bars show an association, and the historian expressly cautions that this small series cannot
+    establish causation.
+figure:
+  spec: figures/sat-3-r2-upper-q11.fig.yaml
+  svg: figures/sat-3-r2-upper-q11.svg
+  alt: 'Bar graph: Lecture attendance by start time. The horizontal axis shows Start time, with the categories
+    Early, Second, Third and Latest; the vertical axis shows Attendees from 0 to 70. It shows Attendees.'
+  long_description: 'Attendees by start time: Early: 42; Second: 48; Third: 61; Latest: 57.'

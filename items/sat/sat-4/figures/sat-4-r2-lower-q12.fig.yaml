@@ -1,0 +1,31 @@
+schema_version: 1
+id: sat-4-r2-lower-q12
+kind: line-graph
+title: Nesting pairs at restored marshes
+x_label: Spring count
+y_label: Nesting pairs
+categories:
+- '1'
+- '2'
+- '3'
+- '4'
+y:
+  min: 0
+  max: 24
+  step: 4
+value_labels: true
+series:
+- id: alder
+  label: Alder
+  values:
+  - 12
+  - 15
+  - 18
+  - 21
+- id: birch
+  label: Birch
+  values:
+  - 12
+  - 14
+  - 16
+  - 19
