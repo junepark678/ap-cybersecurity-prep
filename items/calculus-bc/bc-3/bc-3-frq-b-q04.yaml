@@ -84,11 +84,11 @@ parts:
       - id: b1
         skill_group: '1.E-1.F'
         kind: procedure
-        earns: 'Obtains the limiting ratio |x-2|/4 (or an equivalent expression) and the radius 4.'
+        earns: 'Obtains the limiting ratio |x-2|/4 (or an equivalent expression) and the radius 4; an equivalent Root Test derivation that gives the same radius also earns.'
         not_earned: 'Uses an incorrect ratio, omits the denominator contribution, or reports a different radius.'
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
-          earning: {response: 'The ratio limit is \(|x-2|/4\), so \(R=4\).', verdict: 'Earned: the limiting ratio gives the correct radius.'}
+          earning: {response: 'The ratio limit is \(|x-2|/4\), so \(R=4\). Equivalently, the Root Test gives \(|x-2|/4\) and radius 4.', verdict: 'Earned: either equivalent test gives the correct radius.'}
           not_earning: {response: 'The ratio limit is \(|x-2|\), so \(R=1\).', verdict: 'Not earned: the factor 4 in the denominator is omitted.'}
       - id: b2
         skill_group: '3.B-3.D'
@@ -103,11 +103,11 @@ parts:
       - id: b3
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Tests both endpoints of the open interval obtained in b2 in the original series and correctly classifies each, with suitable reasons; accept endpoints obtained by consistently applying earlier work in part b.'
+        earns: 'Tests both endpoints of the open interval obtained in b2 in the original series and correctly classifies each, with suitable reasons, then states the assembled interval consistent with those tests; accept endpoints and interval obtained by consistently applying earlier work in part b.'
         not_earned: 'Tests only one endpoint, substitutes into the derivative series, or gives an unsupported endpoint classification.'
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
-          earning: {response: 'At the left endpoint, alternating harmonic converges; at the right endpoint, harmonic diverges. With carried radius three, both endpoints converge in the original series, so the carried interval is closed at the point one unit below the center and at the point three units above it.', verdict: 'Earned: both endpoints are tested in the original series and assembled into the interval; consistently carried endpoints are accepted.'}
+          earning: {response: 'The alternating harmonic series converges at \(-2\); harmonic diverges at 6, giving \([-2,6)\). With radius 3 about center 2, endpoints are \(-1\) and 5, each three units from center. At both, ratio magnitude is \(3/4<1\), so both converge absolutely and the carried interval is \([-1,5]\).', verdict: 'Earned: both endpoints are tested in the original series and the interval is assembled consistently; consistently carried endpoints are accepted.'}
           not_earning: {response: 'At \(-2\) it converges, so the interval is \([-2,6]\).', verdict: 'Not earned: the right endpoint has not been tested.'}
   - part: c
     slot: {strand: u10-geometric, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
@@ -152,5 +152,5 @@ parts:
         not_earned: 'Gives an unsupported value, a decimal approximation only, or an incorrect logarithmic sum.'
         methods: [alternating-series-log-sum, integrate-geometric-series]
         examples:
-          earning: {response: 'Integrate the finite geometric expansion on the unit interval; the remainder integral tends to zero, so the alternating harmonic sum is negative log two. At a carried endpoint one unit below center, terms with ratio negative three fourths sum to negative log seven fourths.', verdict: 'Earned: the stated or carried convergent series is evaluated with a valid logarithmic-series justification.'}
+          earning: {response: 'Integrate the geometric expansion on [0,1]; the remainder integral tends to zero, giving negative log two, \(-\ln 2\). Carried endpoint \(-1\) is three units below center 2, giving \(\sum(-3/4)^n/n\). Since \(\sum r^n/n=-\ln(1-r)\) for \(|r|<1\), this is \(-\ln(1+3/4)=-\ln(7/4)\).', verdict: 'Earned: the stated or carried convergent series is evaluated with a valid logarithmic-series justification.'}
           not_earning: {response: 'The sum is ln 2.', verdict: 'Not earned: the sign of the alternating logarithmic series is reversed.'}

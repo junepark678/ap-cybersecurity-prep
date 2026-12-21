@@ -161,8 +161,9 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     )
     carried_b_example = b_points[2]["examples"]["earning"]["response"]
     need(
-        "both endpoints converge in the original series" in carried_b_example
-        and "carried interval is closed at the point" in carried_b_example,
+        "ratio magnitude is" in carried_b_example
+        and "carried interval is \\([-1,5]\\)" in carried_b_example
+        and "states the assembled interval" in b_points[2]["earns"],
         "b3: carried endpoint example gives the resulting interval",
     )
     need(
@@ -223,8 +224,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "c1-c2: actual-endpoint requirement and carried convergence credit are explicit",
     )
     need(
-        "negative log seven fourths" in c_points[2]["examples"]["earning"]["response"]
-        and "ratio negative three fourths" in c_points[2]["examples"]["earning"]["response"],
+        r"\sum(-3/4)^n/n" in c_points[2]["examples"]["earning"]["response"]
+        and r"-\ln(1+3/4)=-\ln(7/4)" in c_points[2]["examples"]["earning"]["response"],
         "c3: carried endpoint example evaluates the substituted convergent series",
     )
 
