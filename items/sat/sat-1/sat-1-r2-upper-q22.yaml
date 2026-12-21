@@ -46,17 +46,17 @@ support:
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The prior claims distinguish survival during dormancy from the return of growth after rain. Choice A supplies an example that supports both parts: the moss survives while dried, and growth resumes after rain. For instance introduces that illustration. Choice B has the same sound inference but uses a simultaneous-event transition instead of introducing an example. Choice C introduces an example but wrongly says growth continues during dormancy; D makes that same unsupported claim and presents it as a consequence.
+    Choice A is correct. The prior claims distinguish survival during dormancy from the return of growth after rain. Choice A supplies an example that supports both parts: the moss survives while dried, and growth resumes after rain. For instance introduces that illustration. Choice B has the same sound inference but uses a simultaneous-event transition instead of introducing an example. Choices C and D say the moss continues growing through drought, which does not illustrate survival during dormancy followed by renewed growth. D also presents its example as a consequence rather than an illustration.
 - type: paragraph
   text: >-
-    Choice B's transition suits an accompanying event, but the sentence supplies an example rather than a parallel event. Choice C uses the fitting example transition but wrongly claims growth continues during dormancy. Choice D wrongly claims continued growth and presents it as a consequence, although the text says drought halts growth.
+    Choice B's transition suits an accompanying event, but the sentence supplies an example rather than a parallel event. Choice C uses the fitting example transition but wrongly claims growth continues during drought. Choice D wrongly claims continued growth and presents an example as a consequence. The passage says drought can halt growth, not that it always does.
 distractors:
 - option: B
   error: time-shift-for-example
   note: The sentence gives the right example and inference, but Meanwhile signals a simultaneous event rather than an example.
 - option: C
-  error: result-for-example
-  note: For instance fits an example, but the sentence incorrectly says the moss grew throughout the drought.
+  error: ongoing-growth-for-dormancy
+  note: For instance introduces an example, but the sentence's continued-growth claim does not illustrate survival during dormancy followed by renewed growth.
 - option: D
-  error: likeness-for-example
-  note: The sentence wrongly says growth continued during the dry months and presents that unsupported claim as a consequence.
+  error: consequence-for-example
+  note: The sentence wrongly says growth continued during the dry months and presents an example as a consequence.
