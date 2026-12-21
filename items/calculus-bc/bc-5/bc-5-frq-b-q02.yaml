@@ -1,0 +1,229 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-frq-b-q02
+slot:
+  number: 4
+  module: frq-b
+  scope: ab-common
+  theme: differential-equation
+  archetype: exponential-change-context
+  setting: applied
+  representations: [verbal]
+  figure: none
+  practice_points: [4, 1, 3, 1]
+stem:
+- type: paragraph
+  text: >-
+    In a sealed medication vial, the amount \(A(t)\), in milligrams, changes at a rate
+    proportional to the amount present. Time \(t\) is measured in hours. Initially the vial
+    contains \(120\) milligrams; after \(3\) hours it contains \(96\) milligrams.
+params: {initial_amount: 120, observed_time: 3, observed_amount: 96}
+bindings:
+- in: stem
+  text: >-
+    In a sealed medication vial, the amount \(A(t)\), in milligrams, changes at a rate
+    proportional to the amount present. Time \(t\) is measured in hours. Initially the vial
+    contains \(<<initial_amount>>\) milligrams; after \(<<observed_time>>\) hours it contains
+    \(<<observed_amount>>\) milligrams.
+scenario:
+  setting: medication vial decay observation
+  objects: [sealed medication vial, medication amount, elapsed time]
+parts:
+- part: a
+  slot: {strand: u7-model-verify, calculator: {class: none, ops: []}, answer_form: equation, check: structural, method_named: false, seconds: 270}
+  tags: {unit: 7, skill_groups: [2.C-2.E, 1.E-1.F, 3.E-3.G]}
+  stem:
+  - type: paragraph
+    text: >-
+      Write a differential equation for \(A\), solve the initial-value problem using the
+      observations, and verify that your solution satisfies both observations.
+  task: >-
+    Write a differential equation for \(A\), solve the initial-value problem using the observations,
+    and verify that your solution satisfies both observations.
+  skeleton: Use proportional change to form the differential equation, determine its constant from the two observations, then verify the initial and later values.
+  params: {}
+  bindings: []
+  answer:
+    text: >-
+      The model is \(\frac{dA}{dt}=-kA\), with \(k=\frac{\ln(5/4)}{3}\), and its solution is
+      \(A(t)=120e^{-t\ln(5/4)/3}\).
+  solution:
+  - type: paragraph
+    text: >-
+      Since the amount decreases at a rate proportional to itself, write
+      \(\frac{dA}{dt}=-kA\) for a positive constant \(k\). Separating variables and using
+      \(A(0)=120\) gives \(A(t)=120e^{-kt}\).
+  - type: paragraph
+    text: >-
+      The later observation gives \(96=120e^{-3k}\), so \(e^{-3k}=\frac45\) and
+      \(k=\frac{\ln(5/4)}{3}\). Thus \(A(t)=120e^{-t\ln(5/4)/3}\).
+      At \(t=0\), this is \(120\), and at \(t=3\), it is
+      \(120e^{-\ln(5/4)}=120\cdot\frac45=96\), as required.
+  methods:
+  - {name: exponential-decay-ivp, summary: Solve the proportional-rate differential equation and use the initial and later observations to determine its constant.}
+  space: {pages: 1, fits: 'The differential equation, parameter calculation and two substitutions fit in a short sequence of equations.'}
+  rubric:
+  - id: a1
+    skill_group: 2.C-2.E
+    kind: procedure
+    earns: Writes \(\frac{dA}{dt}=-kA\) for some positive constant \(k\), or an equivalent proportional-rate equation with a negative constant.
+    not_earned: Uses a rate independent of \(A\), gives a positive growth rate, or does not state a differential equation.
+    methods: [exponential-decay-ivp]
+    examples:
+      earning: {response: 'Because the amount decreases proportionally, \(\frac{dA}{dt}=-kA\) with \(k>0\).', verdict: 'Earned: this is the proportional decay differential equation.'}
+      not_earning: {response: '\(\frac{dA}{dt}=-k\), so the amount decreases by a constant amount per hour.', verdict: 'Not earned: this rate is not proportional to the amount present.'}
+  - id: a2
+    skill_group: 1.E-1.F
+    kind: procedure
+    earns: Uses the observations to obtain \(k=\frac{\ln(5/4)}{3}\), or an equivalent exact value.
+    not_earned: Gives an incorrect constant or does not use both the initial and later observations to determine it.
+    methods: [exponential-decay-ivp]
+    examples:
+      earning: {response: '\(96=120e^{-3k}\), so \(k=\frac{\ln(5/4)}{3}\).', verdict: 'Earned: the observed ratio gives the correct decay constant.'}
+      not_earning: {response: '\(96=120e^{3k}\), so \(k=\frac{\ln(5/4)}{3}\).', verdict: 'Not earned: the written equation has growth rather than decay.'}
+  - id: a3
+    skill_group: 3.E-3.G
+    kind: justification
+    earns: Gives \(A(t)=120e^{-t\ln(5/4)/3}\) or an equivalent solution and verifies that it gives both \(A(0)=120\) and \(A(3)=96\). Follow through with a value of \(k\) from a2 if substituted consistently.
+    not_earned: Gives a formula without checking both observations, or a formula that fails the observations.
+    depends: {rule: follows, point: a2}
+    methods: [exponential-decay-ivp]
+    examples:
+      earning:
+        response: >-
+          From \(96=120e^{-3k}\), \(k=\frac{\ln(5/4)}{3}\), so
+          \(A(t)=120e^{-t\ln(5/4)/3}\). It gives \(A(0)=120\) and
+          \(A(3)=120\cdot\frac45=96\).
+        verdict: 'Earned: the solution is obtained and both observations are verified.'
+      not_earning: {response: '\(A(t)=120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: neither observation is verified.'}
+- part: b
+  slot: {strand: u7-exponential-model, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 180}
+  tags: {unit: 7, skill_groups: [1.C-1.D, 1.E-1.F]}
+  stem:
+  - type: paragraph
+    text: State the instantaneous rate of change of the medication amount as a function of time.
+  task: State the instantaneous rate of change of the medication amount as a function of time.
+  skeleton: Differentiate the exponential amount function with respect to time.
+  params: {}
+  bindings: []
+  answer: {text: '\(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}\).'}
+  solution:
+  - type: paragraph
+    text: >-
+      Differentiating \(A(t)=120e^{-t\ln(5/4)/3}\) gives
+      \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) milligrams per hour.
+  methods: [{name: differentiate-exponential-model, summary: Apply the chain rule to the exponential amount function.}]
+  space: {pages: 1, fits: One chain-rule derivative fits in a line.}
+  rubric:
+  - id: b1
+    skill_group: 1.C-1.D
+    kind: setup
+    earns: Shows the chain-rule derivative of an exponential model, including the factor \(-\frac{\ln(5/4)}{3}\) from the exponent.
+    not_earned: Omits the derivative of the exponent or gives no derivative setup.
+    methods: [differentiate-exponential-model]
+    setup: Differentiate the stated exponential amount function and include the derivative of its exponent.
+    examples:
+      earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\left(-\frac{\ln(5/4)}{3}\right)\).', verdict: 'Earned: the chain-rule factor is included.'}
+      not_earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the derivative of the exponent is missing.'}
+  - id: b2
+    skill_group: 1.E-1.F
+    kind: answer
+    earns: Gives \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) or an equivalent expression.
+    not_earned: Gives an incorrect derivative or leaves the expression unevaluated beyond the derivative setup.
+    depends: {rule: follows, point: b1}
+    methods: [differentiate-exponential-model]
+    examples:
+      earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}(-\frac{\ln(5/4)}{3})=-40\ln(5/4)e^{-t\ln(5/4)/3}\).', verdict: 'Earned: the derivative is simplified correctly.'}
+      not_earning: {response: '\(\frac{dA}{dt}=-120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the factor \(\ln(5/4)/3\) is missing.'}
+- part: c
+  slot: {strand: u7-separable, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+  tags: {unit: 7, skill_groups: [1.E-1.F, 3.E-3.G, 3.B-3.D]}
+  stem:
+  - type: paragraph
+    text: >-
+      Using the exponential model determined by the observations, find when the medication
+      amount reaches \(96\) milligrams. Give an exact answer and explain why it cannot reach
+      this amount at any other nonnegative time.
+  task: >-
+    Using the exponential model determined by the observations, find when the medication amount
+    reaches \(96\) milligrams. Give an exact answer and explain why it cannot reach this amount
+    at any other nonnegative time.
+  skeleton: Solve the exponential equation for time, then use strict decrease of the amount for nonnegative time to establish uniqueness.
+  params: {target_amount: 96}
+  bindings:
+  - in: stem
+    text: 'Using the exponential model determined by the observations, find when the medication amount reaches \(<<target_amount>>\) milligrams.'
+  answer: {text: 'The amount reaches \(96\) milligrams at \(t=3\) hours.', value: '3'}
+  solution:
+  - type: paragraph
+    text: >-
+      Set \(96=120e^{-t\ln(5/4)/3}\). Then \(e^{-t\ln(5/4)/3}=\frac45\), so
+      \(-\frac{t\ln(5/4)}{3}=-\ln(5/4)\) and \(t=3\) hours. Because
+      \(\frac{dA}{dt}<0\) for \(t\geq0\), the amount is strictly decreasing and can equal
+      \(96\) milligrams only once.
+  - type: paragraph
+    text: >-
+      Since \(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}A(t)<0\) for \(t\geq0\), the amount is strictly
+      decreasing. It therefore can equal \(96\) milligrams at most once, and the displayed
+      time shows that it does reach this value.
+  methods: [{name: solve-target-and-monotonicity, summary: Solve the target equation and use the negative derivative to establish that the amount is strictly decreasing.}]
+  space: {pages: 1, fits: The logarithmic equation and one monotonicity statement fit comfortably on one page.}
+  rubric:
+  - id: c1
+    skill_group: 1.E-1.F
+    kind: procedure
+    earns: Sets \(96=120e^{-t\ln(5/4)/3}\) or an equivalent target equation using the model and the target amount.
+    not_earned: Uses an incorrect target equation or does not show a setup.
+    methods: [solve-target-and-monotonicity]
+    examples:
+      earning: {response: '\(96=120e^{-t\ln(5/4)/3}\).', verdict: 'Earned: the target is set equal to the model.'}
+      not_earning: {response: '\(120=96e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the target and initial amount are interchanged.'}
+  - id: c2
+    skill_group: 3.E-3.G
+    kind: interpretation
+    earns: Solves the equation to give \(t=3\) hours or an equivalent exact value.
+    not_earned: Gives an incorrect time or leaves the target equation unsolved.
+    depends: {rule: follows, point: c1}
+    methods: [solve-target-and-monotonicity]
+    examples:
+      earning: {response: '\(t=3\) hours.', verdict: 'Earned: this exact time solves the target equation.'}
+      not_earning: {response: '\(t=\frac{1}{3}\) hours.', verdict: 'Not earned: this time does not solve the target equation.'}
+  - id: c3
+    skill_group: 3.B-3.D
+    kind: justification
+    earns: Establishes uniqueness by noting \(\frac{dA}{dt}<0\) for \(t\geq0\), or otherwise showing the model is strictly decreasing on that domain.
+    not_earned: Claims uniqueness without showing monotonicity or gives a monotonicity claim with the wrong direction.
+    methods: [solve-target-and-monotonicity]
+    examples:
+      earning: {response: '\(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}A(t)<0\), so \(A\) is strictly decreasing and reaches the target at most once.', verdict: 'Earned: strict decrease establishes uniqueness.'}
+      not_earning: {response: 'The exponential model reaches every amount only once.', verdict: 'Not earned: the response does not justify uniqueness on the stated domain.'}
+- part: d
+  slot: {strand: u4-rate-meaning, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 90}
+  tags: {unit: 4, skill_groups: [4.A-4.E]}
+  stem:
+  - type: paragraph
+    text: State the units of the constant \(k\) in the rate equation \(\frac{dA}{dt}=-kA\).
+  task: State the units of the constant \(k\) in the rate equation \(\frac{dA}{dt}=-kA\).
+  skeleton: Match the units of the derivative to those of the product kA.
+  params: {}
+  bindings: []
+  answer: {text: 'The units of \(k\) are inverse hours, or hours\(^{-1}\).'}
+  solution:
+  - type: paragraph
+    text: >-
+      The derivative has units of milligrams per hour, while \(A\) has units of milligrams.
+      Therefore \(k\) must have units of inverse hours, \(\text{hours}^{-1}\).
+  methods: [{name: rate-constant-units, summary: Compare the units on both sides of the proportional-rate differential equation.}]
+  space: {pages: 1, fits: A units statement with one sentence of dimensional reasoning fits in two lines.}
+  rubric:
+  - id: d1
+    skill_group: 4.A-4.E
+    kind: units
+    earns: Gives units of inverse hours, such as per hour or \(\text{hours}^{-1}\).
+    not_earned: Gives hours, milligrams, or another unit that is not inverse time.
+    methods: [rate-constant-units]
+    units: inverse hours
+    examples:
+      earning: {response: '\(k\) is measured in \(\text{hours}^{-1}\), or per hour.', verdict: 'Earned: the constant has inverse-time units.'}
+      not_earning: {response: '\(k\) is measured in hours.', verdict: 'Not earned: the units must be inverse time.'}

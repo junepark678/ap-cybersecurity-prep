@@ -1,0 +1,50 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q11
+slot:
+  number: 40
+  module: mcq-b
+  unit: 6
+  strand: u6-riemann
+  skill_group: 1.C-1.D
+  representation: verbal
+  figure: none
+  family: general
+  context: applied
+  calculator: {class: neutral, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: estimate, given: words, concept: left-sum-from-described-readings}
+stem:
+  - {type: paragraph, text: 'A greenhouse drip line delivers water at rates shown below, where t is minutes after the valve opens. Use a left Riemann sum with the four subintervals of width 1 minute from t=0 to t=4 to estimate the total amount delivered, in liters.'}
+  - {type: paragraph, text: 'Table values: at times 0, 1, 2, 3, and 4 minutes, rates are 5, 4, 3, 2, and 1 liters per minute, respectively.'}
+options:
+  A: '\(12\)'
+  B: '\(14\)'
+  C: '\(16\)'
+  D: '\(18\)'
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      The left endpoints are t=0, 1, 2, and 3, with rates 5, 4, 3, and 2
+      liters per minute. Multiplying their sum by the 1-minute width gives
+      (5+4+3+2)(1)=14 liters.
+methods:
+  - {name: left-riemann-sum, summary: 'Add the rate values at the left endpoints and multiply by the common subinterval width.'}
+distractors:
+  - {option: A, error: use-right-endpoints, note: 'Uses the right-endpoint rates 4, 3, 2, and 1 instead of the left-endpoint rates.'}
+  - {option: C, error: trapezoidal-average, note: 'Averages adjacent endpoint rates, producing the trapezoidal estimate instead of the requested left sum.'}
+  - {option: D, error: include-extra-left-rate, note: 'Adds the rate at t=4 as if it were another left endpoint, creating five rectangles.'}
+skeleton: Estimate total delivered water from a rate table using a left Riemann sum.
+params: {start: 0, t1: 1, t2: 2, t3: 3, end: 4, width: 1, r0: 5, r1: 4, r2: 3, r3: 2, r4: 1}
+bindings:
+  - {in: stem, at: '0', text: 'A greenhouse drip line delivers water at rates shown below, where t is minutes after the valve opens. Use a left Riemann sum with the four subintervals of width <<width>> minute from t=<<start>> to t=<<end>> to estimate the total amount delivered, in liters.'}
+  - {in: stem, at: '1', text: 'Table values: at times <<start>>, <<t1>>, <<t2>>, <<t3>>, and <<end>> minutes, rates are <<r0>>, <<r1>>, <<r2>>, <<r3>>, and <<r4>> liters per minute, respectively.'}
+task: Use a left Riemann sum with the four subintervals of width 1 minute from t=0 to t=4 to estimate the total amount delivered, in liters.
+scenario: {setting: greenhouse drip irrigation, objects: [drip line, valve]}

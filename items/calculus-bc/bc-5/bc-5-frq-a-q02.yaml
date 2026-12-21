@@ -1,0 +1,265 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-frq-a-q02
+slot: {number: 2, module: frq-a, scope: bc, theme: polar, archetype: polar-motion, setting: none, representations: [graphical], figure: polar-curve, practice_points: [5, 1, 2, 1]}
+stem:
+  - type: paragraph
+    text: >-
+      The graph shows the path of a particle whose polar coordinates are
+      \(r(t)=2+\cos(2t^2)\) and \(\theta(t)=t\) for \(0\le t\le 1.12\).
+      The radius is measured in meters and time \(t\) is measured in seconds. Use radians.
+  - type: figure
+figure:
+  spec: figures/bc-5-frq-a-q02.fig.yaml
+  svg: figures/bc-5-frq-a-q02.svg
+  alt: 'Graph of the polar curve r = 2 + cos(2θ²) for θ from 0 to 1.12, drawn over dashed circles about the pole, with 2 marked points.'
+  long_description: 'The polar curve r = 2 + cos(2θ²) is drawn for θ from 0 to 1.12, with r positive from θ = 0 to 1.12. Dashed circles about the pole mark each whole radius, and the polar axis is labelled with the radii. Marked points: (r = 3, θ = 0) and (r = about 1.19, θ = 1.12).'
+params: {r_base: 2, phase: 2, power: 2, t_start: 0, t_end: '1.12'}
+bindings:
+  - in: stem
+    text: >-
+      The graph shows the path of a particle whose polar coordinates are
+      \(r(t)=<<r_base>>+\cos(<<phase>>t^<<power>>)\) and \(\theta(t)=t\) for
+      \(<<t_start>>\le t\le <<t_end>>\).
+      The radius is measured in meters and time \(t\) is measured in seconds. Use radians.
+  - {in: figure, at: polar.expr, text: '<<r_base>>+cos(<<phase>>*x^<<power>>)'}
+  - {in: figure, at: polar.theta.0, text: '<<t_start>>'}
+  - {in: figure, at: polar.theta.1, text: '<<t_end>>'}
+  - {in: figure, at: polar.label, text: 'r = <<r_base>> + cos(<<phase>>θ²)'}
+parts:
+  - part: a
+    slot: {strand: u9-polar-derivative, calculator: {class: active, ops: [evaluate]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
+    tags: {unit: 9, skill_groups: ['1.E-1.F']}
+    stem:
+      - {type: paragraph, text: 'Find the slope of the tangent line at \(t=0.66\). Show your setup and give your answer to three decimal places.'}
+    task: 'Find the slope of the tangent line at \(t=0.66\)'
+    skeleton: Differentiate both polar coordinate conversions with respect to time and evaluate their derivative ratio at the specified time.
+    params: {a_time: '0.66'}
+    bindings:
+      - {in: stem, text: 'Find the slope of the tangent line at \(t=<<a_time>>\). Show your setup and give your answer to three decimal places.'}
+      - in: path
+        text: '(-<<power>>*<<phase>>*x*sin(<<phase>>*x^<<power>>)*sin(x)+(<<r_base>>+cos(<<phase>>*x^<<power>>))*cos(x))/(-<<power>>*<<phase>>*x*sin(<<phase>>*x^<<power>>)*cos(x)-(<<r_base>>+cos(<<phase>>*x^<<power>>))*sin(x))'
+    calculator_path:
+      - op: evaluate
+        expr: '(-2*2*x*sin(2*x^2)*sin(x)+(2+cos(2*x^2))*cos(x))/(-2*2*x*sin(2*x^2)*cos(x)-(2+cos(2*x^2))*sin(x))'
+        at: '0.66'
+        reads: The slope is approximately -0.264323555.
+    answer: {text: 'The slope is approximately \(-0.264\).', value: '-0.264'}
+    solution:
+      - {type: paragraph, text: 'Use \(x(t)=r(t)\cos t\) and \(y(t)=r(t)\sin t\). Since \(r''(t)=-4t\sin(2t^2)\), the product rule gives the following slope.'}
+      - {type: math-display, tex: '\frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{r''(t)\sin t+r(t)\cos t}{r''(t)\cos t-r(t)\sin t}'}
+      - type: paragraph
+        text: >-
+          At \(t=0.66\), \(dx/dt\approx -3.216706506\) and \(dy/dt\approx 0.850251300\).
+          The horizontal derivative is nonzero. Using the unrounded derivatives gives
+          \(dy/dx\approx -0.264\). The two coordinate rates have the same units, so their ratio is unitless.
+    methods:
+      - {name: polar-slope, summary: 'Divide the vertical coordinate derivative by the horizontal coordinate derivative using the product rule or equivalent differentiation of the Cartesian coordinates.'}
+    space: {pages: 1, fits: 'The coordinate conversions, slope formula and evaluation fit in a few lines.'}
+    rubric:
+      - id: a1
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: 'Writes the correct derivative quotient in polar form or identifies the quotient of the derivatives of \(y(t)=r(t)\sin t\) and \(x(t)=r(t)\cos t\).'
+        not_earned: 'Reverses the quotient or uses the ratio of position coordinates in place of the ratio of derivatives.'
+        methods: [polar-slope]
+        examples:
+          earning: {response: '\(\frac{dy}{dx}=\frac{r''(t)\sin t+r(t)\cos t}{r''(t)\cos t-r(t)\sin t}\).', verdict: 'Earned: The vertical rate is divided by the horizontal rate.'}
+          not_earning: {response: '\(dy/dx=y(t)/x(t)=\tan t\).', verdict: 'Not earned: The ratio gives the slope of the radius from the pole.'}
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: 'Finds or correctly sets up both coordinate derivatives at \(t=0.66\). The radial derivative is \(r''(t)=-4t\sin(2t^2)\). Equivalent differentiation or correctly set up calculator derivatives of both coordinates earn the point.'
+        not_earned: 'Omits a coordinate derivative, uses the wrong time, or makes a differentiation error.'
+        methods: [polar-slope]
+        examples:
+          earning:
+            response: 'At \(t=0.66\), \(r''(t)=-4t\sin(2t^2)\) gives \(dx/dt\approx -3.216707\) and \(dy/dt\approx 0.850251\).'
+            verdict: 'Earned: Both derivative values follow from the correct chain and product rules.'
+          not_earning:
+            response: 'I use \(r''(t)=-2\sin(2t^2)\) in both coordinate derivatives at \(t=0.66\).'
+            verdict: 'Not earned: The derivative of the phase is \(4t\). This work uses a constant phase derivative.'
+      - id: a3
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: 'Uses the correct derivative setup and computes the slope \(-0.264\). Accept a longer decimal beginning with \(-0.264\).'
+        not_earned: 'Gives an incorrect quotient, gives fewer than three decimal places, or stops at the setup.'
+        methods: [polar-slope]
+        depends: {rule: requires, point: a2}
+        rounding: {accepted: ['-0.264'], premature: '-0.265'}
+        examples:
+          earning:
+            response: 'At \(t=0.66\), \(r''(t)=-4t\sin(2t^2)\) gives \(dx/dt\approx -3.216707\) and \(dy/dt\approx 0.850251\). Dividing the vertical rate by the horizontal rate using full precision gives \(dy/dx\approx -0.264\).'
+            verdict: 'Earned: The quotient and its three-place value are correct.'
+          not_earning:
+            response: 'I round the radius, radial derivative, sine and cosine first. The resulting rates give \(dy/dx\approx 0.851/(-3.217)\approx -0.265\).'
+            verdict: 'Not earned: Rounding the intermediate quantities changes the three-place result.'
+  - part: b
+    slot: {strand: u9-polar-area, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ['1.C-1.D', '1.E-1.F']}
+    stem:
+      - {type: paragraph, text: 'Find the area in square meters of the region bounded by the plotted arc and the radii to its endpoints. Show your setup and give your answer to three decimal places.'}
+    task: 'Find the area in square meters of the region bounded by the plotted arc and the radii to its endpoints'
+    skeleton: Integrate half the squared radius over the angles spanned by the arc.
+    bindings:
+      - {in: stem, text: 'Find the area in square meters of the region bounded by the plotted arc and the radii to its endpoints. Show your setup and give your answer to three decimal places.'}
+      - {in: path, text: '(<<r_base>>+cos(<<phase>>*x^<<power>>))^2/2'}
+    calculator_path:
+      - op: integral
+        expr: '(2+cos(2*x^2))^2/2'
+        from: '0'
+        to: '1.12'
+        reads: The area is approximately 3.757732045 square meters.
+    answer: {text: 'The area is approximately \(3.758\) square meters.', value: '3.758'}
+    solution:
+      - {type: paragraph, text: 'The radius is positive and the angle increases from \(0\) to \(1.12\). Each interior angle contributes one radial segment to the region, so the polar area is the following integral.'}
+      - {type: math-display, tex: 'A=\frac12\int_{0}^{1.12}(2+\cos(2t^2))^2\,dt\approx 3.758'}
+      - {type: paragraph, text: 'Numerical integration gives approximately \(3.757732045\) square meters before rounding.'}
+    methods:
+      - {name: polar-area, summary: 'Integrate half the squared radius over the full angular interval or use an equivalent area integral.'}
+    space: {pages: 1, fits: The area integral and its evaluation fit in two lines.}
+    rubric:
+      - id: b1
+        skill_group: 1.C-1.D
+        kind: setup
+        earns: 'Sets up the stated polar area integral or gives an equivalent definite integral for the full region.'
+        not_earned: 'Omits the factor one half, uses the radius without squaring, or uses incorrect bounds.'
+        methods: [polar-area]
+        setup: '\(\frac12\int_{0}^{1.12}(2+\cos(2t^2))^2\,dt\)'
+        examples:
+          earning:
+            response: '\(\frac12\int_{0}^{1.12}(2+\cos(2t^2))^2\,dt\)'
+            verdict: 'Earned: The integrand and bounds represent the entire region.'
+          not_earning:
+            response: '\(\int_{0}^{1.12}(2+\cos(2t^2))^2\,dt\)'
+            verdict: 'Not earned: This integral omits the factor one half and gives twice the area.'
+      - id: b2
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: 'Evaluates the correct integral as \(3.758\) or \(3.757\) square meters. Accept a longer decimal beginning with \(3.757\).'
+        not_earned: 'Gives an incorrect area, reports fewer than three decimal places, or leaves the integral unevaluated.'
+        methods: [polar-area]
+        depends: {rule: requires, point: b1}
+        rounding: {accepted: ['3.758', '3.757'], premature: null}
+        examples:
+          earning:
+            response: '\(\frac12\int_{0}^{1.12}(2+\cos(2t^2))^2\,dt\approx 3.758\) square meters.'
+            verdict: 'Earned: The correct area integral has been evaluated.'
+          not_earning:
+            response: 'The area is \(3.76\) square meters.'
+            verdict: 'Not earned: This value reports only two decimal places.'
+  - part: c
+    slot: {strand: u9-planar-motion, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ['2.A-2.B', '4.A-4.E']}
+    stem:
+      - {type: paragraph, text: 'Find the speed of the particle at \(t=0.91\). Show your setup, include units, and give your answer to three decimal places.'}
+    task: 'Find the speed of the particle at \(t=0.91\)'
+    skeleton: Compute the magnitude of the velocity using the radial and angular rates or the two Cartesian rates.
+    params: {c_time: '0.91'}
+    bindings:
+      - {in: stem, text: 'Find the speed of the particle at \(t=<<c_time>>\). Show your setup, include units, and give your answer to three decimal places.'}
+      - {in: path, text: '<<r_base>>+cos(<<phase>>*x^<<power>>)'}
+    calculator_path:
+      - op: derivative
+        expr: '2+cos(2*x^2)'
+        at: '0.91'
+        reads: The radial derivative is approximately -3.626733374. Combine the full derivative and radius values with the angular rate of one radian per second to get a speed of 4.101 meters per second.
+    answer: {text: 'The speed is approximately \(4.101\) meters per second.', value: '4.101'}
+    solution:
+      - type: paragraph
+        text: >-
+          The radial and tangential velocity components are perpendicular. Their signed rates
+          are \(r'(t)\) and \(r(t)\theta'(t)=r(t)\) because \(\theta'(t)=1\).
+      - type: math-display
+        tex: '\text{Speed}=\sqrt{(r''(0.91))^2+(2+\cos(2(0.91)^2))^2}'
+      - type: paragraph
+        text: >-
+          The radial derivative at \(t=0.91\) is approximately \(-3.626733374\) meters per second
+          and the tangential component is approximately \(1.914700108\) meters per second.
+          Using the unrounded components gives \(4.101\) meters per second.
+    methods:
+      - name: polar-speed
+        summary: Form the magnitude of the perpendicular radial and tangential velocity components using a numerical or analytic radial derivative.
+      - name: cartesian-speed
+        summary: Differentiate both Cartesian position coordinates and take the magnitude of the resulting velocity vector.
+    space: {pages: 1, fits: The two velocity components and their magnitude with units fit in a few lines.}
+    rubric:
+      - id: c1
+        skill_group: 2.A-2.B
+        kind: procedure
+        earns: 'Sets up the magnitude of the correct velocity at \(t=0.91\), using the radial and tangential rates or both Cartesian rates. The derivatives may be evaluated numerically or analytically.'
+        not_earned: 'Uses the radial rate alone, omits one Cartesian rate, or uses the wrong time.'
+        methods: [polar-speed, cartesian-speed]
+        examples:
+          earning:
+            response: '\(\sqrt{(r''(0.91))^2+(2+\cos(2(0.91)^2))^2}\), using \(\theta''(t)=1\).'
+            verdict: 'Earned: The magnitude uses both perpendicular rates at the requested time.'
+          not_earning:
+            response: 'The speed is \(\lvert r''(0.91)\rvert\).'
+            verdict: 'Not earned: This accounts for radial motion only. The particle also has tangential motion.'
+      - id: c2
+        skill_group: 4.A-4.E
+        kind: units
+        earns: 'Evaluates the correct setup and reports \(4.101\) meters per second or the equivalent unit \(\mathrm{m}/\mathrm{s}\). Accept a longer decimal beginning with \(4.101\) with the same units.'
+        not_earned: 'Gives an incorrect value, gives fewer than three decimal places, or omits or misstates the units.'
+        methods: [polar-speed, cartesian-speed]
+        depends: {rule: requires, point: c1}
+        units: meters per second
+        rounding: {accepted: ['4.101'], premature: '4.102'}
+        examples:
+          earning:
+            response: 'Evaluating \(\sqrt{(r''(0.91))^2+(2+\cos(2(0.91)^2))^2}\) gives approximately \(4.101\) meters per second.'
+            verdict: 'Earned: The velocity magnitude is correct and the units are length per unit time.'
+          not_earning:
+            response: 'Using components of \(-3.627\) and \(1.915\) meters per second, I get \(\sqrt{(-3.627)^2+(1.915)^2}\approx 4.102\) meters per second.'
+            verdict: 'Not earned: The units are correct. Rounding the velocity components first changes the result.'
+  - part: d
+    slot: {strand: u9-polar-derivative, calculator: {class: neutral, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+    tags: {unit: 9, skill_groups: ['3.B-3.D', '3.E-3.G']}
+    stem:
+      - {type: paragraph, text: 'Does the curve have a vertical tangent at any interior point of the path? Justify your answer.'}
+    task: Does the curve have a vertical tangent at any interior point of the path?
+    skeleton: Use the signs of the radial derivative and the trigonometric factors to determine whether the horizontal rate can vanish.
+    bindings:
+      - {in: stem, text: 'Does the curve have a vertical tangent at any interior point of the path? Justify your answer.'}
+    answer: {text: 'No. The horizontal coordinate derivative is strictly negative throughout the open interval.'}
+    solution:
+      - type: paragraph
+        text: >-
+          For \(0<t<1.12\), \(0<2t^2<2.5088<\pi\), so \(r'(t)=-4t\sin(2t^2)<0\).
+          Also \(r(t)\ge 1>0\), and both \(\cos t\) and \(\sin t\) are positive since
+          \(0<t<1.12<\pi/2\).
+      - {type: math-display, tex: '\frac{dx}{dt}=r''(t)\cos t-r(t)\sin t<0'}
+      - {type: paragraph, text: 'The horizontal rate never vanishes in the interior, so there is no interior vertical tangent.'}
+    methods:
+      - name: sign-of-horizontal-rate
+        summary: Use the signs of both terms in the polar expression for the horizontal derivative to rule out vertical tangents.
+    space: {pages: 1, fits: 'The derivative, sign argument and tangent conclusion fit in a few lines.'}
+    rubric:
+      - id: d1
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: 'Justifies that \(r''(t)<0\) throughout the open interval using the sign of \(\sin(2t^2)\), or gives an equivalent analytic sign argument.'
+        not_earned: 'Claims the wrong sign, checks only a sample angle, or infers the radial derivative sign solely from the drawing.'
+        methods: [sign-of-horizontal-rate]
+        examples:
+          earning:
+            response: 'For \(0<t<1.12\), \(0<2t^2<2.5088<\pi\), so \(r''(t)=-4t\sin(2t^2)<0\).'
+            verdict: 'Earned: The inequality places the phase in the positive half-cycle of sine for the entire open interval.'
+          not_earning:
+            response: 'Since \(2t^2>0\), \(\sin(2t^2)>0\) for any positive \(t\).'
+            verdict: 'Not earned: Sine changes sign at positive arguments. The upper bound on the phase is needed.'
+      - id: d2
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: 'Uses the radial sign, positivity of the radius and the first-quadrant angle to show \(dx/dt<0\) throughout the interior, or otherwise establishes a nonzero horizontal rate there. Concludes that there is no interior vertical tangent.'
+        not_earned: 'Gives the conclusion without justifying the nonzero horizontal rate, or reasons from the radial derivative alone.'
+        methods: [sign-of-horizontal-rate]
+        examples:
+          earning:
+            response: 'Since \(r(t)\ge 1>0\) and \(0<t<1.12<\pi/2\), both \(r''(t)\cos t\) and \(-r(t)\sin t\) are negative using my radial sign. Their sum is \(dx/dt<0\), so there is no interior vertical tangent.'
+            verdict: 'Earned: The sign of the horizontal rate rules out an interior vertical tangent.'
+          not_earning:
+            response: 'There is no vertical tangent because \(r''(t)<0\) throughout the interior.'
+            verdict: 'Not earned: The radial derivative can be nonzero while the horizontal component of velocity vanishes.'
