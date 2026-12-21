@@ -181,13 +181,14 @@ def bc_bank(root: Path = BC_ITEMS) -> Any:
 
 def test_the_loader_reads_every_bc_field_of_the_pilot_records() -> None:
     bank = bc_bank()
-    assert len(bank.units) == 8
-    for unit in bank.units:
+    items = [unit for unit in bank.units if unit.kind == "item"]
+    assert len(bank.units) == 16 and len(items) == 8
+    for unit in items:
         assert unit.exam == "bc-1", unit.id
         assert unit.body and len(unit.options) == 4, unit.id
         assert unit.explanation, f"{unit.id} was loaded without its solution"
         assert unit.key_text, unit.id
-    with_figure = {unit.id: unit for unit in bank.units if unit.context}
+    with_figure = {unit.id: unit for unit in items if unit.context}
     assert sorted(with_figure) == [
         "bc-1-mcq-a-q05",
         "bc-1-mcq-a-q07",
@@ -200,10 +201,32 @@ def test_the_loader_reads_every_bc_field_of_the_pilot_records() -> None:
     assert " rising to the right " in q07.fields["stimulus"]  # the long description
 
 
+def test_the_loader_reads_each_part_of_a_bc_free_response_question() -> None:
+    """A free-response record is one unit for each part (`<id>/<part>`): the shared stem and the
+    figure text are its context, the part stem its body, the reference answer its key and the
+    worked solution its explanation; the parts of one question form a group."""
+    parts = [unit for unit in bc_bank().units if unit.kind == "frq-part"]
+    assert [unit.id for unit in parts] == [
+        f"{question}/{letter}"
+        for question, letters in (("bc-1-frq-a-q02", "abcd"), ("bc-1-frq-b-q01", "abcd"))
+        for letter in letters
+    ]
+    for unit in parts:
+        assert unit.exam == "bc-1" and unit.body and not unit.options, unit.id
+        assert unit.explanation and unit.key_text and unit.context, unit.id
+    assert {unit.group for unit in parts} == {"bc-1:bc-1-frq-a-q02", "bc-1:bc-1-frq-b-q01"}
+    figure = [unit for unit in parts if unit.id.startswith("bc-1-frq-b-q01")]
+    assert all(" crosses the x axis " in unit.fields["stimulus"] for unit in figure)
+
+
 def test_an_explanation_that_reaches_another_bc_stem_is_reported(tmp_path: Path) -> None:
     root = tmp_path / "bc-1"
     shutil.copytree(BC_ITEMS, root)
-    assert find_leaks(bc_bank(root)) == []
+    # The key of q23 (2.2) reads as the words `2 2`, which the coordinates `(-2, 2)` in the
+    # long description of the free-response figure repeat: four known artefacts, no other leak.
+    baseline = find_leaks(bc_bank(root))
+    assert {(x.source, x.what, x.phrase) for x in baseline} == {("bc-1-mcq-a-q23", "key", "2 2")}
+    assert {x.target.split("/")[0] for x in baseline} == {"bc-1-frq-b-q01"}
     # The solution of q18 states a distinctive run of words; put it in the stem of q23.
     q18 = yaml.safe_load((root / "bc-1-mcq-a-q18.yaml").read_text(encoding="utf-8"))
     q23_path = root / "bc-1-mcq-a-q23.yaml"

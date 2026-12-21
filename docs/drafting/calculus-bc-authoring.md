@@ -1,8 +1,9 @@
-# Calculus BC: authoring conventions for form 1 multiple choice
+# Calculus BC: authoring conventions for form 1 multiple choice and free response
 
-Owned by BCD0.4 (#355). It sets how a Calculus BC multiple-choice question is written down, drawn,
-machine-checked, projected and checked for duplicates, so the other forms and the other 34 slots of
-`bc-1` can be drafted the same way. The plan itself is frozen in `blueprints/calculus-bc/` and its
+Owned by BCD0.4 (#355), with the free-response section added by BCD0.5 (#356). It sets how a Calculus
+BC multiple-choice question is written down, drawn, machine-checked, projected and checked for
+duplicates, so the other forms and the other 34 slots of `bc-1` can be drafted the same way; the
+section [Free response](#free-response-356) sets the same for a Section II question in lettered parts. The plan itself is frozen in `blueprints/calculus-bc/` and its
 rules are in [`calculus-bc-blueprint-rules.md`](calculus-bc-blueprint-rules.md); nothing here edits
 either. Each decision below states the choice, the reason and the alternative that was rejected.
 
@@ -22,7 +23,9 @@ Python here is development tooling only; nothing in this chapter ships in the ap
 | `tools/apcy/bc_figures.py` | the offline figure generator and its machine check |
 | `tools/apcy/bc_calc_expr.py` | the ADR 0004 expression checker used by figures and calculator paths |
 | `tests/bc_machine_lib.py`, `tests/bc_machine_bc1.py` | the key recomputation (stdlib numerics, per-item checks) |
-| `reviews/calculus-bc/<form>/checks.yaml` | the ledger row of each drafted item (author side) |
+| `items/calculus-bc/<form>/bc-N-frq-x-qNN.yaml` | the source record of one free-response question (schema `bc-frq`, see [Free response](#free-response-356)) |
+| `tools/apcy/bc_frq.py`, `tests/bc_machine_frq.py` | the free-response rules, hashes, projection and package source; the per-part key recomputation |
+| `reviews/calculus-bc/<form>/checks.yaml` | the ledger row of each drafted item, and of each part of a drafted free-response question (author side) |
 | `registry/scenarios.yaml` | the registered settings, objects and people of the applied questions, under the namespace `bc-1` to `bc-5` of the form |
 | `tools/apcy/dupes/normalize.py` | the mathematics normaliser of `apcy dupes` |
 
@@ -36,6 +39,8 @@ uv run apcy blueprint bc items projection bc-1        # the bc-projection that c
 uv run apcy blueprint bc items hashes bc-1            # item id -> hash, for `bc ledger --hashes`
 uv run apcy blueprint bc items plan bc-1 -o DIR       # the schema-v2 authoring directory of the drafted items
 PYTHONPATH=tools:tests uv run python tests/bc_machine_bc1.py   # the machine records
+PYTHONPATH=tools:tests uv run python tests/bc_machine_frq.py   # the machine records of every free-response part
+uv run apcy dupes items/calculus-bc                   # the duplicate screen and the leak candidates (items and parts)
 ```
 
 ## Decision 1: source records
@@ -392,6 +397,226 @@ have no home and no test.
 6. Run `bc ledger ... --hashes`, `bc conform`, `bc keys`, `apcy dupes items/calculus-bc`, and the tests.
 7. The blind solves and any adjudication then follow the `bc-checks/1` protocol.
 
+## Free response (#356)
+
+A free-response question is checked, hashed, projected and packaged by the same commands as a
+multiple-choice item, and decisions 1 to 6 hold for it unless this section says otherwise. What is
+different is that one question has lettered parts, nine rubric points that the blueprint names one by
+one, a worked solution for every part and no options. The two questions of `bc-1` drafted under these
+conventions are `bc-1-frq-a-q02` (parametric motion, calculator active, applied) and `bc-1-frq-b-q01`
+(a graph of f', no calculator, one figure). The tooling is `tools/apcy/bc_frq.py` and the schema
+`schemas/bc-frq.schema.json`; `bc_items.py` calls them (the record's id contains `-frq-`).
+
+Each decision states the choice, the reason and the alternative that was rejected.
+
+### F1: the source record
+
+**Choice.** One YAML file per question, `items/calculus-bc/<form>/<id>.yaml`, validated by the closed
+schema `bc-frq`. At the top, shared by the parts: `slot` (the question's plan: number, module, scope,
+theme, archetype, setting, representations, figure, practice points), `stem` (the shared stem, with one
+`figure` marker where the plan has a figure), `figure`, `scenario` (an applied question), `params` and
+`bindings` (the numbers and roles of the shared stem and the figure). Then `parts`, each with:
+
+| Field | Content |
+|---|---|
+| `slot` | the part's plan: strand, calculator (`class`, `ops`, `features`), answer form, check, `method_named`, `seconds`. Compared with the frozen blueprint. |
+| `tags` | the `unit` of the strand and the `skill_groups` of the points, in order and without repeats (what #362 calls the unit and skill tags). Derived, then compared, so a record cannot claim another unit. |
+| `stem` | the part's own stem. The figure marker is only in the shared stem. |
+| `task`, `skeleton`, `params`, `bindings`, `calculator_path` | as for a multiple-choice item, for this part (see decision 1 and the params rules). A part's params and bindings may use the question's params; a param name is used once in the whole question. |
+| `answer` | `text` (the reference answer as the worked solution states it; the ledger's `reference_answer`) and what the machine check recomputes: `value` (one number), `values` (a number for each answer point of the part, by point id: part a of `bc-1-frq-b-q01` asks for two values and has two answer points) or `interval` (two end points). |
+| `solution`, `methods` | the worked solution of the part, and every in-scope method with a one-sentence summary (the alternative methods a scorer must accept). |
+| `space` | `pages` (always 1, ADR 0006: one booklet page for each part) and `fits`, why the worked solution fits that page. |
+| `rubric` | one criterion for each blueprint point of the part (F2). |
+
+**Reason.** ADR 0006 makes the question one item with parts, and the ledger and the blueprint address a
+part (`<item>/a`) and a point (`<item>/a1`). The stem, the figure and the scenario are shared by the parts,
+so they are written once. The hash, the ledger row and the dupes unit are one for each part, because a
+scorer and a reviewer read a part.
+
+**Rejected.** One file for each part: the shared stem and the figure would be copied (the figure is never
+shared between files), and the nine points of one question would be cut across files. One free-text
+rubric for the question: it cannot be compared with the plan point by point.
+
+### F2: the rubric, one criterion for each blueprint point
+
+**Choice.** `rubric` has exactly the points of the plan, in the plan's order: `id`, `skill_group` and
+`kind` are compared with the blueprint (`bc items check`: `frq rubric`). A criterion states:
+
+* `earns`: what earns the point, in one or two sentences, including the answers the course accepts in
+  other forms (a closed or half-open interval, an equivalent expression);
+* `not_earned`: what does not earn it, with the named errors the question invites (a premature value,
+  an inverted quotient, a missing starting value);
+* `methods`: the names of the part's methods that earn it (every method of the part earns at least one
+  point, and a criterion names only methods of its part);
+* `setup` (a `setup` point must carry it): what the written setup contains, so a scorer does not judge
+  the setup from the answer;
+* `units` (a `units` point must carry it, and an answer point may), and `rounding` (F4);
+* `depends` (F3);
+* `examples`: an `earning` and a `not_earning` response, each with a one-line verdict that begins
+  `Earned:` or `Not earned:`. A scorer calibrates on them; a checker finds a rubric that earns what it
+  says it does not.
+
+**Reason.** The point is the unit of the plan, of the ledger (`points[{id, reference, solvers}]`) and of
+the answers record (criterion ids are point ids, so the three agree by construction). A criterion that
+says only what earns it does not tell a scorer how to treat the next-nearest response; the non-earning
+example and `not_earned` do.
+
+**Rejected.** A rubric for each part (the plan has several points in a part, each with its own skill
+group and kind, so per-part prose would hide which point is which). Weighted points: every point of the
+blueprint is one point (BC-A2, nine points in a question).
+
+### F3: dependencies between points and between parts
+
+**Choice.** Parts stand alone: a part's stem never refers to another part or to another question
+(`frq part dependence`, `frq question dependence`), so a student who misses part (a) can still attempt (b),
+and frq-b never reads frq-a. A point may depend on an *earlier point of the same part*, in one of two ways:
+
+* `requires`: the point is earned only if the named point is (b2 needs a correct b1: a justification of a
+  wrong value is not a justification). A requirement is one link long: a point that requires a point that
+  itself requires another is refused, so one miss costs at most two points.
+* `follows`: the point is judged against the student's own earlier work, so an answer consistent with an
+  earlier wrong value earns it (d2 of `bc-1-frq-b-q01` evaluates the student's own candidates; d3 of
+  `bc-1-frq-a-q02` compares the student's own height with the rail).
+
+An answer point of a part whose calculator work uses `integral`, `root` or `intersect` must `require` the
+part's setup point (`bc-tech.md:34-37`: the answer needs the setup written).
+
+**Reason.** The blueprint says every question in frq-b stands alone, and ADR 0006 gives each part its own
+page and its own scoring. Within a part the scoring guidelines of a free-response question do carry an
+earlier error forward, and the rubric has to say when; `requires` and `follows` are the two ways, and a
+scorer can tell which applies without judging the mathematics twice.
+
+**Rejected.** "Use your answer to part (a)" stems (a part then depends on a number the student may not
+have, and the carried-forward error rule would cross pages). A deeper `requires` chain (one early miss
+would zero the rest of the part).
+
+### F4: rounding, units and notation (BC-A4)
+
+**Choice.** The answer point of a `decimal-3` part carries `rounding`: `accepted` (the three-decimal
+value; the truncated value as well when it differs, at most two) and `premature` (the value a solver
+gets by rounding an intermediate value to three places, which is *not* earned; `null` when no such value
+arises). The machine check holds `accepted` to the rounded and the truncated value, the earning example to
+an accepted value, the non-earning example to none, and `premature` to the value it recomputes by rounding
+the named intermediate values. A `units` point or an answer point with `units` names the unit. A minus is
+written U+2212 outside a formula, as in the items (`item minus`); formulas use `\( \)` and ADR 0005.
+
+**Reason.** BC-A4 accepts rounded or truncated three-decimal answers and records premature rounding as not
+earning. Writing the numbers down makes a scorer's decision a lookup.
+
+**Rejected.** A tolerance in the rubric ("within 0.001"): a paper scorer cannot apply it, and it would
+accept the premature value when the margin is small.
+
+### F5: answers, checks and the machine record
+
+**Choice.** The plan's `check` decides the machine record, as for an item: `exact` (rational arithmetic
+or a structural comparison), `numeric` (floating point with the rounding rules of F4) and `editorial` (no
+machine value; a statement part). Every part of a machine-checked kind has two methods that share no code,
+in `tests/bc_machine_frq.py`: for `bc-1-frq-b-q01` exact trapezoid areas against a midpoint sum over the
+curve *read back from the drawn SVG*; for `bc-1-frq-a-q02` closed forms and quadrature against difference
+quotients of the positions, the length of a polyline of the positions and the antiderivative. The check
+rebuilds the stems, the task and the calculator path strings from the params and requires them in the
+record (the D3 guard), and a generic mutation test (`tests/test_bc_machine_frq.py`) changes every number
+and swaps every pair of formulas of every stem and fails if the check passes. Its `machine` record is the
+ledger's, one for each part, and a calculator-active part keeps `calc_path: pending`.
+
+**Reason.** The ledger is kept by part, and a part is where two methods can disagree.
+
+**Rejected.** One check for the whole question (a wrong part (c) would be hidden by agreement elsewhere);
+a check that reads the answer from the record without recomputing it.
+
+### F6: the figure
+
+**Choice.** A graph of f' made of line segments is a `derivative-graph` figure whose curve is `data` (the
+vertices), generated by `bc_figures.py` like any other, with every vertex marked and on a grid
+intersection. The half-grid-unit rule of the generator is machine-checked again from the SVG alone in
+`tests/bc_machine_frq.py` (the mark is on the drawn polyline and on the grid, the polyline is the spec's
+data). The figure's data are bound as one input (`curves.<id>.data`, `x,y x,y ...`) so every vertex is a
+param. The alt text and the long description are generated and must equal the record, as for an item.
+
+**Reason.** A piecewise linear f' is the usual way to give an accumulation question exact answers, and
+the same generator and the same checks then apply. **Rejected.** A new figure block for the package
+(#448 owns it): `bc items plan` keeps its behaviour, an alt-text paragraph and the SVG copied beside
+`plan.json`.
+
+### F7: what `bc items check` compares with the plan
+
+| Compared | With |
+|---|---|
+| question: number, module, scope, theme, archetype, setting, representations, figure, practice points | the blueprint's question |
+| parts: the letters and their order; each part's strand, calculator (`class`, `ops`, `features`), answer form, check, `method_named`, `seconds` | the blueprint's parts |
+| points: ids, skill groups, kinds, in order | the blueprint's points (so the 9 points of each question are all there) |
+| `tags` | the unit of the strand and the skill groups of the points |
+| the figure | the plan's figure kind; the spec, the SVG, the alt text and the long description (rules of decision 2) |
+| calculator path | the part's `ops` (decision 1) |
+| scenario | an applied question has one and a context-free question has none; names registered in `registry/scenarios.yaml`, used once |
+| numbers | every number of a stem is a param written by a binding (shared stem: the question's params; part stem: those and the part's own) |
+| answer | a value, values or an interval as the answer form and the check need; a decimal value has three places |
+| rubric | F2 to F4 |
+| the solution | one page (F8) |
+| skeleton | one for each part, different from every other part and every item of the batch |
+
+The record is then projected (`bc items projection`): the projection carries the question's `archetype`,
+`representations`, `figure` and `practice_points` and each part's `method_named`, `seconds`, `reference`
+(the answer text) and each point's `kind`, and `bc conform` compares all of them with the plan, `bc keys`
+requires a reference answer and the kinds on a drafted question and warns while fewer than six are drafted.
+These fields are optional in the projection schema, so a minimal projection (the synthetic fixtures) stays
+valid. `apcy blueprint bc conform` and `keys` read the projection, never the plan.
+
+### F8: the response space
+
+**Choice.** Each part has one booklet page (`space.pages: 1`, ADR 0006) and a sentence saying why its worked
+solution fits (`fits`). The check `frq space` holds the solution to at most 12 blocks and 1500 characters.
+
+**Reason.** A part with a worked solution that runs to a page of algebra is a part that cannot be
+answered in the space, and the check is the cheap proxy that catches it. **Rejected.** Measuring handwriting
+(there is no metric); several pages for a long part (ADR 0006 gives one page, and a long part is a plan
+error to report).
+
+### F9: the ledger rows
+
+**Choice.** A drafted free-response question has one row for each part (`item`, `part`, `response_format:
+paper`, `item_hash` of the part, `reference_answer`, `points` with `reference: true` and `solvers: []`,
+`solves: []`, `machine`, the five `screens`, `status: agree`, `adjudication: null`), and its inventory entry
+is `drafted`. The author's own solution is the *reference* that earns every point; it is not counted as a
+solve, and `solves` stays empty until a blind solver of another model family has worked the question.
+
+### F10: duplicates and misleading clues
+
+**Choice.** `apcy dupes items/calculus-bc` loads each part as a unit (`<id>/<part>`): the shared stem and
+the figure text are its context, its own stem its body, the answer text its key and the worked solution its
+explanation, so the near-duplicate screen and the leak search read a part as they read an item. The
+*misleading-clue screen* is run by hand over all of a form's drafted items, and each result is written in
+the row's `clues` (and `duplicate`) screen: (1) the leak candidates of `apcy dupes`, each judged; (2) the
+alt text and the long description against the key (a generated text may state what the figure shows, and
+may not state the answer); (3) every number of the answer against the stems and the figure text of the
+other parts and questions; (4) any constant of the stem that the answer makes obvious (a boundary value that
+is the answer without the oscillating term). Form 1 now has eight items and eight parts: no failing pair,
+no pair at the report limit, and four leak candidates of one kind (the key `2.2` of `bc-1-mcq-a-q23`, read
+as the words `2 2`, against the coordinates `(-2, 2)` in a figure's long description), judged a
+tokenisation artefact.
+
+### Drafting a question: the steps
+
+1. Read the question in `blueprints/calculus-bc/<form>.yaml`; open no outside source.
+2. Write `items/calculus-bc/<form>/<id>.yaml` (copy the echoes; one criterion for each point) and, for a
+   figure, `figures/<id>.fig.yaml` (then `bc items figures <form> --write` once the record exists);
+   register an applied setting in `registry/scenarios.yaml` first.
+3. `bc items check <form>` until clean, then `bc items hashes <form>`.
+4. Add the question to `tests/bc_machine_frq.py` (`values_of` with the constants of the shared and part
+   bindings and tasks; two methods for each part) and run `tests/test_bc_machine_frq.py`: the mutation guard
+   finds every number or role the bindings do not hold.
+5. Add one ledger row for each part (the machine record from the script, the five screens) and set the
+   inventory entry to `drafted`.
+6. `bc ledger ... --hashes`, `bc conform`, `bc keys`, `apcy dupes items/calculus-bc`, `bc items plan` and
+   `apcy compile-plan`.
+
+### The two questions of the pilot
+
+| Id | Parts | Points | Figure | Checks of the parts |
+|---|---|---|---|---|
+| `bc-1-frq-a-q02` (frq 2, BC, parametric motion, applied) | a, b, c, d | 2, 2, 2, 3 = 9 | none | a `numeric` (decimal-3), b `numeric` (statement), c `numeric` (decimal-3, setup point), d `numeric` (decimal-3, setup point), all calculator active |
+| `bc-1-frq-b-q01` (frq 3, AB-common, a graph of f') | a, b, c, d | 2, 2, 2, 3 = 9 | `figures/bc-1-frq-b-q01.svg` (derivative graph from `data`) | a, b, c, d all `exact` (two exact values, a number, an interval, a number), no calculator |
+
 ## Unsettled
 
 * **No figure block in schema v2.** `apcy compile-plan` accepts paragraphs, math, tables and flow
@@ -411,13 +636,33 @@ have no home and no test.
 * **`calc_path`.** Stays `pending` for the two pilot items with a calculator path (b-q09, b-q11) until
   the practice calculator can run the keystrokes. The script checks the strings through the ADR 0004
   parser and an integrator, which proves the expressions and not the keystrokes.
+* **Free response: the package fields.** The `tags`, the examples and the response space are kept in the
+  source record and are not in the compiled package: #362 owns the package and runtime fields, and the
+  answers record carries the criteria text and the per-part solutions only. The examples are therefore
+  not shown to a scorer in the app yet.
+* **Free response: the long description names the zeros.** The generated long description of a
+  derivative graph states where the curve crosses the axis, so a screen-reader user is told what
+  part (b) of `bc-1-frq-b-q01` asks the sighted solver to read. This is what the figure shows, and the
+  generator (not these records) decides what its text says; the screen is recorded as `clear` with this
+  noted, and the owner of #448 should rule on it.
+* **Free response: `structural` and `editorial` parts.** The four other questions of `bc-1` have
+  `expression` (structural) and `statement` (editorial) parts; the two pilot questions have neither.
+  The rubric, the ledger and the rules are the same, a structural part needs the substitution helper
+  that the multiple-choice slots also lack, and an editorial part has no machine value (`frq answer`
+  refuses one). Neither is exercised by a committed question.
+* **Free response: the page limit is a proxy.** `frq space` counts blocks and characters of the worked
+  solution, not handwriting; 12 blocks and 1500 characters is a judgement to revise once a scorer has
+  marked a handwritten page.
+* **Free response: no self-solve.** The reference solution is the author's, so each point is
+  `reference: true` with `solvers: []`; nothing in these rows is an independent solve.
 * **Shells.** The shell method is used as a check on b-q09 though it is outside the course's required
   methods; the item does not teach it.
 
 ## Work left under these conventions
 
-The other 34 multiple-choice slots of `bc-1` (the six free-response questions are outside this
-convention set). By the plan: 15 `exact` (one scripted exact check plus a second numeric method each),
+The other 34 multiple-choice slots of `bc-1`, and the four free-response questions not yet drafted
+(`bc-1-frq-a-q01`, `bc-1-frq-b-q02`, `bc-1-frq-b-q03`, `bc-1-frq-b-q04`; see the end of this section for
+their estimate). By the plan: 15 `exact` (one scripted exact check plus a second numeric method each),
 8 `structural` (equation, expression and setup forms: a symbolic comparison by substitution at many
 points), 7 `numeric` (6 decimal-3 and 1 exact-number: reuse `bc_machine_lib`, about an hour each with
 the options and the premature-rounding check), 4 `editorial` (statements: an item and a sanity check
@@ -428,3 +673,18 @@ the rest, so about 70 to 90 hours for the 34, most of it in the two-method check
 design rather than the tooling. Two further tooling gaps will show up there: `structural` checks for
 expression and setup answers need a substitution helper (none is built), and the premature-rounding
 check is written per item.
+
+### Free-response work left
+
+Four questions: `bc-1-frq-a-q01` (accumulation, applied, calculator active, three decimal parts and a
+statement part: the same shape as the pilot's q02, with a root-and-integral part), `bc-1-frq-b-q02`
+(an implicit curve: an expression part, an exact value, an exact value and an editorial statement),
+`bc-1-frq-b-q03` (an Euler step and partial fractions: an exact value, an editorial statement, an
+expression and an editorial statement) and `bc-1-frq-b-q04` (a series: an expression, an interval and an
+exact value, three parts). From drafting the pilot, a question with a calculator and a numeric check
+for each part takes about five to six hours (the record, the two-method check and its mutation guard, the
+ledger rows and the screens), and a question with structural or editorial parts about the same, so
+roughly 20 to 25 hours for the four. The tooling gaps are the substitution helper for the `expression`
+parts (shared with the multiple-choice `structural` slots) and an editorial answer's `text` check (nothing
+reads it yet), none of the four has a figure, so none needs the figure tools.
+After that the blind solves of the protocol apply to all six questions and are not part of this work.

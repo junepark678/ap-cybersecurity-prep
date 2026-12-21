@@ -2,6 +2,6 @@
 base: projection
 commands: [conform]
 edits:
-  - {op: set, path: "items[id=bc-1-frq-a-q01].parts[part=a].points[0]", value: {id: a1, skill_group: 1.C-1.D, kind: setup}}
+  - {op: set, path: "items[id=bc-1-frq-a-q01].parts[part=a].points[0]", value: {id: a1, skill_group: 1.C-1.D, kind: setup, weight: 1}}
 expect:
   - {rule: "projection", where: "projection items[5](bc-1-frq-a-q01).parts[0].points[0]"}

@@ -1,0 +1,24 @@
+schema_version: 1
+id: bc-1-frq-b-q01
+kind: derivative-graph
+title: Graph of y = f′(x), a path of line segments
+window:
+  x: [-5, 7]
+  y: [-3, 3]
+grid:
+  step: 1
+scale: 46
+curves:
+  - id: fprime
+    data: [[-4, 2], [-2, 2], [0, -2], [2, -2], [4, 2], [6, 2]]
+    label:
+      text: y = f′(x)
+      x: "4.6"
+      y: "2.5"
+points:
+  - {curve: fprime, x: -4, y: 2, mark: filled}
+  - {curve: fprime, x: -2, y: 2, mark: filled}
+  - {curve: fprime, x: 0, y: -2, mark: filled}
+  - {curve: fprime, x: 2, y: -2, mark: filled}
+  - {curve: fprime, x: 4, y: 2, mark: filled}
+  - {curve: fprime, x: 6, y: 2, mark: filled}

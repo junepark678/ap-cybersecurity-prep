@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/bc-frq.schema.json",
+  "title": "Calculus BC free-response question source record",
+  "description": "items/calculus-bc/<form>/<frq id>.yaml: the authored source of one Section II question, in lettered parts. It extends the multiple-choice record of bc-item.schema.json (the same stem blocks, figure, params, bindings and calculator path), carries one worked solution, one answer and one rubric criterion for each blueprint point of every part, and is closed at every depth. #362 owns the package fields; nothing here changes a versioned schema.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "revision",
+    "form",
+    "id",
+    "slot",
+    "stem",
+    "params",
+    "bindings",
+    "parts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "revision": { "type": "string", "pattern": "^bc-[0-9]{4}-r[0-9]+(?![\\s\\S])" },
+    "form": { "type": "string", "pattern": "^bc-[1-5](?![\\s\\S])" },
+    "id": { "type": "string", "pattern": "^bc-[1-5]-frq-[ab]-q[0-9]{2}(?![\\s\\S])" },
+    "slot": { "$ref": "#/$defs/question_slot" },
+    "stem": { "$ref": "bc-item.schema.json#/$defs/stem" },
+    "figure": { "$ref": "bc-item.schema.json#/$defs/figure" },
+    "scenario": {
+      "type": "object",
+      "required": ["setting", "objects"],
+      "additionalProperties": false,
+      "properties": {
+        "setting": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "objects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+        },
+        "people": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+        }
+      }
+    },
+    "params": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 40,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,23}(?![\\s\\S])" },
+      "additionalProperties": { "$ref": "bc-item.schema.json#/$defs/param" },
+      "description": "The numbers the shared stem and the figure write, by name. Names are unique across the question (its parts' params included)."
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": { "$ref": "bc-item.schema.json#/$defs/binding" },
+      "description": "Where each shared param is written: the shared stem or the figure."
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/part" }
+    }
+  },
+  "$defs": {
+    "slug": { "$ref": "bc-item.schema.json#/$defs/slug" },
+    "skill_group": { "type": "string", "pattern": "^[1-4]\\.[A-E]-[1-4]\\.[A-G](?![\\s\\S])" },
+    "question_slot": {
+      "description": "The author's declaration of the free-response plan the question meets; `apcy blueprint bc items check` compares every field with the frozen blueprint.",
+      "type": "object",
+      "required": [
+        "number",
+        "module",
+        "scope",
+        "theme",
+        "archetype",
+        "setting",
+        "representations",
+        "figure",
+        "practice_points"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "number": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "module": { "enum": ["frq-a", "frq-b"] },
+        "scope": { "enum": ["ab-common", "bc"] },
+        "theme": { "$ref": "#/$defs/slug" },
+        "archetype": { "$ref": "#/$defs/slug" },
+        "setting": { "enum": ["none", "applied"] },
+        "representations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/slug" }
+        },
+        "figure": { "$ref": "#/$defs/slug" },
+        "practice_points": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "integer", "minimum": 0, "maximum": 9 }
+        }
+      }
+    },
+    "part_slot": {
+      "type": "object",
+      "required": ["strand", "calculator", "answer_form", "check", "method_named", "seconds"],
+      "additionalProperties": false,
+      "properties": {
+        "strand": {
+          "type": "string",
+          "pattern": "^u(?:[1-9]|10)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+        },
+        "calculator": {
+          "type": "object",
+          "required": ["class", "ops"],
+          "additionalProperties": false,
+          "properties": {
+            "class": { "enum": ["none", "neutral", "active"] },
+            "ops": { "type": "array", "items": { "$ref": "#/$defs/slug" } },
+            "features": { "type": "array", "items": { "$ref": "#/$defs/slug" } }
+          }
+        },
+        "answer_form": { "$ref": "#/$defs/slug" },
+        "check": { "$ref": "#/$defs/slug" },
+        "method_named": { "type": "boolean" },
+        "seconds": { "type": "integer", "minimum": 30, "maximum": 600 }
+      }
+    },
+    "tags": {
+      "description": "The unit and skill tags of a written part (#362). Both are derived: the unit of the part's strand and the distinct skill groups of its points in order. The record states them and `bc items check` compares them.",
+      "type": "object",
+      "required": ["unit", "skill_groups"],
+      "additionalProperties": false,
+      "properties": {
+        "unit": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "skill_groups": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/skill_group" }
+        }
+      }
+    },
+    "answer": {
+      "description": "The reference answer of a part: what the reference solution states (`text`) and what the machine check recomputes (`value`, `values` for a part with several answer points, or `interval` for an interval answer).",
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "value": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:/[1-9][0-9]*)?(?![\\s\\S])"
+        },
+        "interval": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:/[1-9][0-9]*)?(?![\\s\\S])"
+          }
+        },
+        "values": {
+          "description": "The values of a part with more than one answer point, by point id (`value` is then absent).",
+          "type": "object",
+          "minProperties": 2,
+          "maxProperties": 4,
+          "propertyNames": { "pattern": "^[a-d][1-4](?![\\s\\S])" },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:/[1-9][0-9]*)?(?![\\s\\S])"
+          }
+        }
+      }
+    },
+    "space": {
+      "description": "The response space of a part in booklet pages (ADR 0006 gives each part one page) and why the worked solution fits it.",
+      "type": "object",
+      "required": ["pages", "fits"],
+      "additionalProperties": false,
+      "properties": {
+        "pages": { "type": "integer", "minimum": 1, "maximum": 1 },
+        "fits": { "type": "string", "minLength": 10, "maxLength": 240 }
+      }
+    },
+    "example": {
+      "description": "One response, as a student might write it, and the one-line verdict a scorer gives it.",
+      "type": "object",
+      "required": ["response", "verdict"],
+      "additionalProperties": false,
+      "properties": {
+        "response": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "verdict": { "type": "string", "minLength": 10, "maxLength": 200 }
+      }
+    },
+    "criterion": {
+      "description": "The rubric criterion of one blueprint point: what earns it, what does not, the methods that earn it, its setup, units and rounding and what it depends on, with an earning and a non-earning example.",
+      "type": "object",
+      "required": ["id", "skill_group", "kind", "earns", "not_earned", "methods", "examples"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-d][1-4](?![\\s\\S])" },
+        "skill_group": { "$ref": "#/$defs/skill_group" },
+        "kind": {
+          "enum": ["setup", "procedure", "answer", "justification", "interpretation", "units", "notation"]
+        },
+        "earns": { "type": "string", "minLength": 20, "maxLength": 500 },
+        "not_earned": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "methods": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        },
+        "setup": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "units": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "rounding": {
+          "type": "object",
+          "required": ["accepted", "premature"],
+          "additionalProperties": false,
+          "properties": {
+            "accepted": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^-?[0-9]+\\.[0-9]{3}(?![\\s\\S])" }
+            },
+            "premature": {
+              "type": ["string", "null"],
+              "pattern": "^-?[0-9]+\\.[0-9]{3}(?![\\s\\S])"
+            }
+          }
+        },
+        "depends": {
+          "type": "object",
+          "required": ["rule", "on"],
+          "additionalProperties": false,
+          "properties": {
+            "rule": { "enum": ["requires", "follows"] },
+            "on": { "type": "string", "pattern": "^[a-d][1-4](?![\\s\\S])" }
+          }
+        },
+        "examples": {
+          "type": "object",
+          "required": ["earning", "not_earning"],
+          "additionalProperties": false,
+          "properties": {
+            "earning": { "$ref": "#/$defs/example" },
+            "not_earning": { "$ref": "#/$defs/example" }
+          }
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": [
+        "part",
+        "slot",
+        "tags",
+        "stem",
+        "task",
+        "skeleton",
+        "answer",
+        "solution",
+        "methods",
+        "space",
+        "rubric"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "part": { "type": "string", "pattern": "^[a-d](?![\\s\\S])" },
+        "slot": { "$ref": "#/$defs/part_slot" },
+        "tags": { "$ref": "#/$defs/tags" },
+        "stem": { "$ref": "bc-item.schema.json#/$defs/stem" },
+        "task": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300,
+          "description": "The operation the part asks for: one literal phrase of the part's stem, found whole."
+        },
+        "skeleton": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 300,
+          "description": "One sentence naming the structure of the part's solution with every constant removed; no two parts or questions of the batch share one."
+        },
+        "params": {
+          "type": "object",
+          "maxProperties": 24,
+          "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,23}(?![\\s\\S])" },
+          "additionalProperties": { "$ref": "bc-item.schema.json#/$defs/param" }
+        },
+        "bindings": {
+          "type": "array",
+          "maxItems": 40,
+          "items": { "$ref": "bc-item.schema.json#/$defs/binding" }
+        },
+        "calculator_path": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "$ref": "bc-item.schema.json#/$defs/step" }
+        },
+        "answer": { "$ref": "#/$defs/answer" },
+        "solution": { "$ref": "bc-item.schema.json#/$defs/solution" },
+        "methods": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["name", "summary"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "$ref": "#/$defs/slug" },
+              "summary": { "type": "string", "minLength": 1, "maxLength": 400 }
+            }
+          }
+        },
+        "space": { "$ref": "#/$defs/space" },
+        "rubric": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/criterion" }
+        }
+      }
+    }
+  }
+}

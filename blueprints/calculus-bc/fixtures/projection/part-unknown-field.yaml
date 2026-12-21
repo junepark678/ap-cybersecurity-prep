@@ -2,6 +2,6 @@
 base: projection
 commands: [conform]
 edits:
-  - {op: set, path: "items[id=bc-1-frq-a-q01].parts[part=a].seconds", value: 180}
+  - {op: set, path: "items[id=bc-1-frq-a-q01].parts[part=a].time_allowed", value: 180}
 expect:
   - {rule: "projection", where: "projection items[5](bc-1-frq-a-q01).parts[0]"}

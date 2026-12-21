@@ -35,11 +35,12 @@ def recomputed() -> dict[str, dict]:
 def test_every_pilot_item_has_a_machine_record(recomputed: dict[str, dict]) -> None:
     items, problems = bc_items.load_form_items(ITEMS, "bc-1")
     assert problems == []
-    assert sorted(recomputed) == sorted(items) == sorted(machine.CHECKS)
+    mcq = sorted(i for i in items if "-frq-" not in i)
+    assert sorted(recomputed) == mcq == sorted(machine.CHECKS)
 
 
 def test_the_ledger_rows_are_the_recomputed_records(recomputed: dict[str, dict]) -> None:
-    rows = {row["item"]: row for row in load_yaml(LEDGER)["rows"]}
+    rows = {row["item"]: row for row in load_yaml(LEDGER)["rows"] if "part" not in row}
     assert sorted(rows) == sorted(recomputed)
     for item, record in recomputed.items():
         assert rows[item]["machine"] == record, item

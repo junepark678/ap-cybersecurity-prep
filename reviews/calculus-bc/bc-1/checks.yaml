@@ -2,7 +2,11 @@
 # happened: the structural validator run (bc-1-E001) and the independent editorial plan review
 # (bc-1-E002, reviewer of another model family, report in reviews/calculus-bc/batch/). Eight
 # pilot items are `drafted` (issue #355): each has an author-side row with its machine record and
-# screens and no solve yet. The other 40 slots are `planned` and have no row.
+# screens and no solve yet. Two free-response questions (bc-1-frq-a-q02 and bc-1-frq-b-q01, issue
+# #356) are `drafted` the same way, with one row for each of their eight parts: the reference
+# earns every point (`solvers: []`, no self-solve counted as independent), the machine record
+# comes from tests/bc_machine_frq.py and the five screens are filled by the author. The other
+# 38 slots are `planned` and have no row.
 # A change to the form makes this ledger stale; see docs/drafting/calculus-bc-blueprint-rules.md,
 # "Freezing the five forms". Restart a ledger with `uv run apcy blueprint bc ledger-init bc-1`.
 schema_version: 1
@@ -142,10 +146,10 @@ inventory:
   state: planned
 - id: bc-1-frq-a-q02
   slot_sha256: 72c54ba9aaed103d35745fa6ee212b00626e94642f49d7e65c3b1aa22f046728
-  state: planned
+  state: drafted
 - id: bc-1-frq-b-q01
   slot_sha256: dd67ab3ec7d12461b41f1c7722c138b74173c9e1a142505e1311179d0af6680f
-  state: planned
+  state: drafted
 - id: bc-1-frq-b-q02
   slot_sha256: 5571b60fa6ceb70d15c7ae907077abda2f91d03a258090eb3ae300c4bc81a742
   state: planned
@@ -507,6 +511,427 @@ rows:
     scope:
       result: n/a
       detail: multiple-choice item
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-a-q02
+  part: a
+  response_format: paper
+  item_hash: 21aff392014c11abeae1eba23bd7e439ca8310a72badaf27edb261e37d82889f
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: dy/dx = 5.210 at t = 4
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: numeric
+    reference: '5.21025115686'
+    methods:
+    - quotient-of-rates
+    - quotient-of-position-differences
+    agreement: '5.4e-14'
+    rounded: '5.210'
+    truncated: '5.210'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: apcy dupes over the eight pilot items and the eight free-response parts (stems, figure text,
+        answers, solutions) found no pair at or above the report limit (0.50) and no leak candidate for
+        this part.
+    clues:
+      result: clear
+      detail: The stem gives both rates and the time; the part names dy/dx, so no wording points to a
+        value. The answer 5.210 appears nowhere else in the question.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: n/a
+      detail: a BC-only question
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-a-q02
+  part: b
+  response_format: paper
+  item_hash: 6942efd72f52496cf1a529a0246b1ee96aae56f782a87bf9f04b804de5c9f77f
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: 'Decreasing: the rate of change of the speed at t = 2 is −0.505 meters per minute
+    per minute, which is negative'
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: numeric
+    reference: '-0.5045472059641'
+    methods:
+    - derivative-of-speed
+    - speed-difference-quotient
+    agreement: '1.2e-13'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: apcy dupes over the eight pilot items and the eight free-response parts (stems, figure text,
+        answers, solutions) found no pair at or above the report limit (0.50) and no leak candidate for
+        this part.
+    clues:
+      result: clear
+      detail: The part asks increasing or decreasing, so a guess is right half the time; the reason point
+        (the sign of the derivative of the speed) cannot be earned by a guess. Nothing else in the question
+        names the direction.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: n/a
+      detail: a BC-only question
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-a-q02
+  part: c
+  response_format: paper
+  item_hash: b80ca1a8696f5cb43504e7a9a230cc7de07d059edfe99205b8a06bfdc1a5e164
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: 22.367 meters
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: numeric
+    reference: '22.36728821307'
+    methods:
+    - speed-quadrature
+    - polyline-of-positions
+    agreement: '8.1e-15'
+    rounded: '22.367'
+    truncated: '22.367'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: apcy dupes over the eight pilot items and the eight free-response parts (stems, figure text,
+        answers, solutions) found no pair at or above the report limit (0.50) and no leak candidate for
+        this part.
+    clues:
+      result: clear
+      detail: The limits 0 and 5 are in the stem; the part says distance, not displacement, and asks for
+        units, so the units are asked for and not given. No other part states the value.
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: n/a
+      detail: a BC-only question
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-a-q02
+  part: d
+  response_format: paper
+  item_hash: 376e63096d8929a6f9bb47f0aba135c9f7ff0b146116ffbd0b6619882e18bfac
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: y(6) = 28.745 meters; the robot is above the guard rail
+  points:
+  - id: d1
+    reference: true
+    solvers: []
+  - id: d2
+    reference: true
+    solvers: []
+  - id: d3
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: numeric
+    reference: '28.74532152892'
+    methods:
+    - initial-plus-quadrature
+    - closed-form-antiderivative
+    agreement: '1.2e-16'
+    rounded: '28.745'
+    truncated: '28.745'
+    margin_ok: true
+    calc_path: pending
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: apcy dupes over the eight pilot items and the eight free-response parts (stems, figure text,
+        answers, solutions) found no pair at or above the report limit (0.50) and no leak candidate for
+        this part.
+    clues:
+      result: clear
+      detail: 'The rail at 25 equals the height 19 plus 6 that the motion reaches at t = 6 without its
+        oscillating term, so the answer is near the rail and above or below depends on the sign of cos
+        2: the rail tells a solver nothing without the integral. The answer is not written in any other
+        part.'
+    figure:
+      result: n/a
+      detail: no figure in the plan for this question
+    scope:
+      result: n/a
+      detail: a BC-only question
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q01
+  part: a
+  response_format: paper
+  item_hash: 271809544e567e9373c77446be02ab9432e364c367d56986369e72227c7dbed1
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: g(−3) = −2 and g(4) = −4
+  points:
+  - id: a1
+    reference: true
+    solvers: []
+  - id: a2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: exact
+    reference: g(-3) = -2; g(4) = -4
+    methods:
+    - signed-area-trapezoids
+    - drawn-curve-midpoint-sum
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes found no pair at or above the report limit (0.50). Four leak candidates, all
+        one kind: the key of bc-1-mcq-a-q23 (2.2, read as the words `2 2`) matches `(-2, 2)` in this figure''s
+        long description. Judged a tokenisation artefact: the two quantities are unrelated.'
+    clues:
+      result: clear
+      detail: The graph gives the vertices; the values of g(-3) and g(4) are not on it. The long description
+        lists coordinates of the vertices only.
+    figure:
+      result: clear
+      detail: 'Generated from its spec and read back by the figure checker (half-grid-unit rule) and by
+        this question''s machine check from the SVG alone: the polyline is the spec''s data, every mark
+        is on it and on a grid intersection. The alt text states no answer.'
+    scope:
+      result: clear
+      detail: 'Every part uses only the accumulation function, the first and second derivative tests and
+        the extreme value theorem on a closed interval: AB content, with no series, parametric, polar
+        or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q01
+  part: b
+  response_format: paper
+  item_hash: cc7fcda1de0d298e227f1f10518d1bd427b996bdc42526b8dbfebdad913cfb52
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: x = 3; f changes from decreasing to increasing there because f′ changes from negative
+    to positive
+  points:
+  - id: b1
+    reference: true
+    solvers: []
+  - id: b2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: exact
+    reference: '3'
+    methods:
+    - sign-change-of-f-prime
+    - mesh-scan-of-f
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes found no pair at or above the report limit (0.50). Four leak candidates, all
+        one kind: the key of bc-1-mcq-a-q23 (2.2, read as the words `2 2`) matches `(-2, 2)` in this figure''s
+        long description. Judged a tokenisation artefact: the two quantities are unrelated.'
+    clues:
+      result: clear
+      detail: 'The generated long description names the axis crossings x = -1 and x = 3, as the graph
+        shows them; it does not say which is a minimum. Whether screen-reader text should name zeros is
+        the figure generator''s decision (#448): unsettled.'
+    figure:
+      result: clear
+      detail: 'Generated from its spec and read back by the figure checker (half-grid-unit rule) and by
+        this question''s machine check from the SVG alone: the polyline is the spec''s data, every mark
+        is on it and on a grid intersection. The alt text states no answer.'
+    scope:
+      result: clear
+      detail: 'Every part uses only the accumulation function, the first and second derivative tests and
+        the extreme value theorem on a closed interval: AB content, with no series, parametric, polar
+        or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q01
+  part: c
+  response_format: paper
+  item_hash: ec221bbd4f502d331341c37ce655d255a2284ef52f4ef51df06ed79b04232d3c
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: The open interval (−2, 0), because f′ is decreasing there (f″ is negative)
+  points:
+  - id: c1
+    reference: true
+    solvers: []
+  - id: c2
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: exact
+    reference: (-2, 0)
+    methods:
+    - slope-of-each-segment
+    - mesh-scan-of-f-prime
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes found no pair at or above the report limit (0.50). Four leak candidates, all
+        one kind: the key of bc-1-mcq-a-q23 (2.2, read as the words `2 2`) matches `(-2, 2)` in this figure''s
+        long description. Judged a tokenisation artefact: the two quantities are unrelated.'
+    clues:
+      result: clear
+      detail: The stem and the description give no slope; the interval (-2, 0) is the only segment that
+        falls, which the graph shows, and no wording of the description names concavity.
+    figure:
+      result: clear
+      detail: 'Generated from its spec and read back by the figure checker (half-grid-unit rule) and by
+        this question''s machine check from the SVG alone: the polyline is the spec''s data, every mark
+        is on it and on a grid intersection. The alt text states no answer.'
+    scope:
+      result: clear
+      detail: 'Every part uses only the accumulation function, the first and second derivative tests and
+        the extreme value theorem on a closed interval: AB content, with no series, parametric, polar
+        or vector idea.'
+    time:
+      result: n/a
+      detail: author-side row; time is judged after the blind solves
+  status: agree
+  adjudication: null
+- item: bc-1-frq-b-q01
+  part: d
+  response_format: paper
+  item_hash: 20ed54cdd69fb2eddfe9469fa56b60f5fdbca045e4518cae44696d1445a734c5
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  reference_answer: The absolute minimum value of f is −2, at x = 3
+  points:
+  - id: d1
+    reference: true
+    solvers: []
+  - id: d2
+    reference: true
+    solvers: []
+  - id: d3
+    reference: true
+    solvers: []
+  solves: []
+  machine:
+    kind: exact
+    reference: '-2'
+    methods:
+    - candidates-test-exact-values
+    - fine-scan-of-f
+    agreement: '0'
+    rounded: null
+    truncated: null
+    margin_ok: null
+    calc_path: n/a
+    result: pass
+  screens:
+    duplicate:
+      result: clear
+      detail: 'apcy dupes found no pair at or above the report limit (0.50). Four leak candidates, all
+        one kind: the key of bc-1-mcq-a-q23 (2.2, read as the words `2 2`) matches `(-2, 2)` in this figure''s
+        long description. Judged a tokenisation artefact: the two quantities are unrelated.'
+    clues:
+      result: clear
+      detail: 'The candidates -4, -1, 3 and 6 are not listed anywhere; the values of f are not on the
+        graph. The answer -2 is also the value of f'' on two segments, which is what a solver who reads
+        the graph for the answer would write: the rubric names this error (d2).'
+    figure:
+      result: clear
+      detail: 'Generated from its spec and read back by the figure checker (half-grid-unit rule) and by
+        this question''s machine check from the SVG alone: the polyline is the spec''s data, every mark
+        is on it and on a grid intersection. The alt text states no answer.'
+    scope:
+      result: clear
+      detail: 'Every part uses only the accumulation function, the first and second derivative tests and
+        the extreme value theorem on a closed interval: AB content, with no series, parametric, polar
+        or vector idea.'
     time:
       result: n/a
       detail: author-side row; time is judged after the blind solves

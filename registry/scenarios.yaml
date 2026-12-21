@@ -72,8 +72,8 @@ namespaces:
     address_blocks: [10.0.0.0/24, 10.0.1.0/24, 198.51.100.0/24, 192.0.2.9/32, 192.0.2.10/32, 192.0.2.80/31, 192.0.2.90/32, 192.0.2.200/32, 203.0.113.0/26, 203.0.113.64/32]
     file_names: [a.txt, b.txt, c.txt, run.sh]
   bc-1:
-    settings: [film set lighting rig]
-    objects: [camera dolly, spotlight, vertical mast, steel cable, horizontal track]
+    settings: [film set lighting rig, tower face window-cleaning route]
+    objects: [camera dolly, spotlight, vertical mast, steel cable, horizontal track, cleaning robot, glass tower face, guard rail]
     people: []
   bc-2:
     settings: []
