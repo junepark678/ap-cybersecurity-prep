@@ -64,13 +64,26 @@ def _flat(value: str) -> str:
     return "".join(value.replace("→", "").split())
 
 
+# The math delimiters \( \) \[ \], which typesetting removes.
+MATH_DELIMITERS = re.compile(r"\\[()\[\]]")
+
+
+def _comparable(value: str) -> str:
+    """Authored text as the leak checks compare it, the same way on both sides: without math
+    delimiters or white space, so a rubric line matches the prompt or page that repeats it
+    whether its formulas were written as math or as plain text."""
+    return _flat(MATH_DELIMITERS.sub("", value))
+
+
 class PlanDocument(Document):
     def __init__(self, title: str, section: str, heading: str):
         super().__init__(title, section, heading)
         self.references: list[str] = []
         self.owner = section
-        # Key and rubric text a student document must not print: worked answers and criteria.
+        # Key and rubric text a student document must not print: keys, worked answers and criteria.
         self.withheld: list[str] = []
+        # The authored text the document prints, as written, for the check before typesetting.
+        self.sources: list[str] = []
 
     def check_references(self, content: str) -> None:
         remaining = _flat(content)
@@ -80,9 +93,16 @@ class PlanDocument(Document):
                 raise ValueError(f"printed item ID missing or out of sequence: {item_id}")
 
     def check_withheld(self, content: str) -> None:
-        flat = _flat(content)
+        """The text extracted from the typeset PDF."""
+        self._refuse_withheld(_flat(content))
+
+    def check_withheld_source(self) -> None:
+        """The authored text before typesetting, with its math still in TeX."""
+        self._refuse_withheld("\0".join(_comparable(value) for value in self.sources))
+
+    def _refuse_withheld(self, printed: str) -> None:
         for value in self.withheld:
-            if _flat(value) in flat:
+            if _comparable(value) in printed:
                 raise ValueError(f"student document prints key or rubric text: {value[:40]}")
 
     def pandoc(self, version: list[int]) -> Record:
@@ -91,6 +111,7 @@ class PlanDocument(Document):
         return result
 
     def paragraph(self, value: str) -> None:
+        self.sources.append(value)
         self.line(runs(value, owner=self.owner), r"\par")
 
     def plan_blocks(self, blocks: list[Record]) -> None:
@@ -99,8 +120,11 @@ class PlanDocument(Document):
             if kind == "paragraph":
                 self.paragraph(block["text"])
             elif kind.startswith("math-"):
+                self.sources.append(block["tex"])
                 self.line(formula(block["tex"], kind == "math-display", owner=self.owner))
             elif kind == "table":
+                self.sources.extend([block.get("alt", ""), *block["columns"]])
+                self.sources.extend(cell for row in block["rows"] for cell in row)
                 if "alt" in block:
                     self.line(r"\capline{TABLE}{", text(block["alt"]), "}")
                 self.grid_rows(
@@ -111,6 +135,7 @@ class PlanDocument(Document):
             elif kind == "diagram":
                 self.line(r"\capline{FLOW DIAGRAM}{", text(block["alt"]), "}")
                 nodes = block["data"]["nodes"]
+                self.sources.extend([block["alt"], *(node["label"] for node in nodes)])
                 numbers = {node["id"]: i for i, node in enumerate(nodes, 1)}
                 edges = block["data"]["edges"]
                 for node in nodes:
@@ -137,6 +162,7 @@ def _prompt(doc: PlanDocument, item: Record) -> None:
     _label(doc, item)
     doc.plan_blocks(item["stem"])
     for letter, option in zip(string.ascii_uppercase, item.get("options", [])):
+        doc.sources.append(option)
         doc.line(rf"\choice{{{letter}}}", runs(option, owner=doc.owner), r"\par")
     for part in item.get("parts", []):
         doc.line(r"\planpart{", text(f"Part ({part['part']})"), "}")
@@ -223,10 +249,12 @@ def _responses(doc: PlanDocument, module: Record, items: list[Record]) -> None:
 def _withheld(answers: dict[str, Record]) -> list[str]:
     values = []
     for answer in answers.values():
+        key = answer.get("key", [])
+        values.extend(key if isinstance(key, list) else [key])
         values.append(answer.get("rationale", ""))
         criteria = answer.get("scoring", {}).get("criteria", [])
         values.extend(criterion["text"] for criterion in criteria)
-    return sorted({value for value in values if len(_flat(value)) >= WITHHELD_MINIMUM})
+    return sorted({value for value in values if len(_comparable(value)) >= WITHHELD_MINIMUM})
 
 
 def _rubric(item: Record, answer: Record) -> Record | None:

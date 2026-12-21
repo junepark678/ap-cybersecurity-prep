@@ -32,6 +32,16 @@ describe('shared authoring plan validation cases', () => {
     else expect(problems.map(problem => problem.code)).toContain(code);
   });
 
+  it('refuses two handwritten questions of one module with one number, and allows it across modules (#360)', () => {
+    const repeated = readRepoJson('exams/fixtures/fx-bc-frq/plan.json');
+    repeated.modules[0].items[1].number = 1;
+    expect(checkVersionedPlan(repeated).map(problem => [problem.code, problem.path]))
+      .toContainEqual(['item.number', 'modules.frq-a.items.fx-bc-frq-frq-a-q02.number']);
+    const across = readRepoJson('exams/fixtures/fx-bc-frq/plan.json');
+    across.modules[1].items[0].number = 1;
+    expect(checkVersionedPlan(across)).toEqual([]);
+  });
+
   it('compares branch tool values independently of object member order', () => {
     const plan = readRepoJson('exams/fixtures/fx-branch/plan.json');
     const { reference, calculator: { mode, onEnter } } = plan.modules[1].tools;

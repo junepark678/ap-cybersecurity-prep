@@ -23,7 +23,9 @@ without parts keeps ADR 0003's completion flag and its ruled space in the questi
 validator reports any other use, or a letter out of sequence, as `item.parts`. A part's `stem` holds v2 blocks under
 the same math, table and flow-diagram checks as the item's stem. The manifest's item summary lists the letters
 (`"parts": ["a", "b", "c"]`), so the engine can check a response before the question asset loads. The loader requires
-the question asset's letters to match the summary.
+the question asset's letters to match the summary. Two `paper` items of one module cannot share a display number,
+because the number heads their booklet pages. Such a pair fails as `item.number`. Different modules may repeat a
+number, since each module has its own booklet.
 
 **Reason.** The BC blueprint already letters parts `a` to `d` and names points `a1`, `a2` and so on. Results name a
 part `<item>/a`. A closed, ordered list keeps the letters stable across the screen, the booklet and the results, and it
@@ -76,7 +78,10 @@ LuaLaTeX template as the other plan documents. No second PDF stack is added.
 - **Question booklet.** The question booklet prints each part under "Part (x)" and points to the response booklet's
   pages in place of ruled space. The answer sheet names the same pages.
 - **No keys.** No prompt, key or rubric text is printed in the response booklet. The render check refuses any question
-  booklet, answer sheet or response booklet whose text contains a worked answer or rubric line from the form.
+  booklet, answer sheet or response booklet that prints a key, worked answer or rubric line from the form. The check
+  runs twice. Before typesetting, it compares the authored text the document prints. After typesetting, it compares
+  the text extracted from the PDF. Both sides drop white space and math delimiters, so a line whose formula was typed
+  as math or as plain text still matches.
 
 Items without parts keep their ruled space, and their forms produce no response booklet.
 

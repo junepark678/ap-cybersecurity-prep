@@ -431,6 +431,30 @@ def test_written_parts_belong_to_paper_items_in_letter_order(
     assert ("item.parts", where) in {(code, at) for code, at, _ in validate_plan(plan)}
 
 
+def test_handwritten_numbers_are_unique_within_a_module_only(tmp_path: Path) -> None:
+    """#360: "Question N (x)" heads a response booklet page, so two handwritten questions of one
+    module cannot share N. Each module has its own booklet, so modules may repeat numbers."""
+    form = ROOT / "exams/fixtures/fx-bc-frq"
+    plan = json.loads((form / "plan.json").read_text())
+    plan["modules"][0]["items"][1]["number"] = 1
+    found = {(code, at) for code, at, _ in validate_plan(plan)}
+    assert ("item.number", "$/modules/0/items/1/number") in found
+    source = tmp_path / "repeated"
+    shutil.copytree(form, source)
+    write_json(source / "plan.json", plan)
+    with pytest.raises(ValueError, match="item.number"):
+        compile_plan(source, tmp_path / "refused")
+    assert not (tmp_path / "refused").exists()
+
+    across = json.loads((form / "plan.json").read_text())
+    across["modules"][1]["items"][0]["number"] = 1
+    assert validate_plan(across) == []
+    source = tmp_path / "across"
+    shutil.copytree(form, source)
+    write_json(source / "plan.json", across)
+    compile_plan(source, tmp_path / "compiled")
+
+
 def test_written_part_stems_are_checked_for_math_and_diagrams() -> None:
     plan = json.loads((ROOT / "exams/fixtures/fx-bc-frq/plan.json").read_text())
     part = plan["modules"][1]["items"][0]["parts"][1]

@@ -379,10 +379,22 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                         f"{path}/{location}",
                         "policy is not permitted by the profile",
                     )
+        # A handwritten question's number heads its response booklet pages, "Question N (x)"
+        # (#360), so two in one module must not share it. Modules may repeat numbers.
+        paper_numbers: set[int] = set()
         for number, raw_item in enumerate(_array(module.get("items"))):
             item = _object(raw_item)
             iid = item.get("id")
             item_path = f"{path}/items/{number}"
+            shown = item.get("number")
+            if item.get("kind") == "paper" and type(shown) is int:
+                if shown in paper_numbers:
+                    report(
+                        "item.number",
+                        f"{item_path}/number",
+                        f"another handwritten question in this module is numbered {shown}",
+                    )
+                paper_numbers.add(shown)
             if isinstance(iid, str):
                 if (
                     _text(form)

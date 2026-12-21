@@ -55,5 +55,6 @@
   {"name": "written-part-out-of-order", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "item.parts", "path": ["modules", 0, "items", 0, "parts", 1, "part"], "value": "c"},
   {"name": "written-part-repeated", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "item.parts", "path": ["modules", 0, "items", 0, "parts", 1, "part"], "value": "a"},
   {"name": "written-part-math-syntax", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "math.syntax", "path": ["modules", 1, "items", 0, "parts", 0, "stem", 0, "text"], "value": "Find \\(\\frac{1}\\)."},
-  {"name": "written-part-capital-letter", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "schema.invalid", "path": ["modules", 0, "items", 0, "parts", 0, "part"], "value": "A"}
+  {"name": "written-part-capital-letter", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "schema.invalid", "path": ["modules", 0, "items", 0, "parts", 0, "part"], "value": "A"},
+  {"name": "written-question-number-repeated-in-module", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "item.number", "path": ["modules", 0, "items", 1, "number"], "value": 1}
 ]

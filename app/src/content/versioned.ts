@@ -83,10 +83,17 @@ function checkPlanSemantics(plan: Plan | VersionedPlan, profile: Profile): Versi
     if (!profile.policies.reference.includes(reference)) report('profile.policy', `${path}.reference`);
 
     const expectedId = new RegExp(`^${plan.form}-${module.id}-q[0-9]{2,3}$`);
+    // A handwritten question's number heads its response booklet pages (#360): unique among a module's paper items. A
+    // manifest's item summaries carry no number; the compiler has checked them.
+    const paperNumbers = new Set<number>();
     for (const item of module.items as readonly (Item | VersionedPlan['modules'][number]['items'][number])[]) {
       const itemPath = `${path}.items.${item.id}`;
       if (!expectedId.test(item.id)) report('item.id', itemPath);
       if (seenItems.has(item.id)) report('item.duplicate', itemPath);
+      if (item.kind === 'paper' && 'number' in item && typeof item.number === 'number') {
+        if (paperNumbers.has(item.number)) report('item.number', `${itemPath}.number`);
+        paperNumbers.add(item.number);
+      }
       if (item.subject !== undefined && !profile.subjects.includes(item.subject))
         report('profile.subject', itemPath);
       // Written parts (#360) belong to paper items only, lettered a, b, c and on in order.

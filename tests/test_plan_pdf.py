@@ -655,3 +655,78 @@ def test_response_booklet_pages_are_blank_frames(tmp_path):
         left = next(x for x in range(width) if pixels[(height // 2) * width + x] < 245)
         column = [pixels[y * width + left] < 245 for y in range(height)]
         assert sum(column) > height * 0.7, number
+
+
+LEAKED = (
+    r"The integral represents the volume of water added over the first \(12\) minutes, in litres."
+)
+
+
+def _leaking_frq(tmp_path: Path, prompt: str) -> Path:
+    """fx-bc-frq with LEAKED as the rubric line for question 1 (b) and `prompt` added to its
+    student stem."""
+    import shutil
+
+    form = tmp_path / "fx-bc-frq"
+    shutil.copytree(ROOT / "exams/fixtures/fx-bc-frq", form)
+    plan = json.loads((form / "plan.json").read_text())
+    item = plan["modules"][0]["items"][0]
+    item["parts"][1]["stem"].append({"type": "paragraph", "text": prompt})
+    (form / "plan.json").write_text(json.dumps(plan, ensure_ascii=False))
+    keys = json.loads((form / "keys/frq-a.json").read_text())
+    keys[item["id"]]["scoring"]["criteria"][1]["text"] = LEAKED
+    (form / "keys/frq-a.json").write_text(json.dumps(keys, ensure_ascii=False))
+    return form
+
+
+@pytest.mark.parametrize("prompt", [
+    LEAKED,
+    # The same line with its formula written as plain text, or spaced and set off differently.
+    LEAKED.replace(r"\(12\)", "12"),
+    LEAKED.replace(r"\(12\)", r"\( 12 \)").replace(" volume", "  volume"),
+])
+def test_rubric_text_with_math_in_a_prompt_is_refused_before_typesetting(tmp_path, prompt):
+    """Review of #459: the extracted-text check could miss a rubric line with math, because the
+    comparison kept the TeX delimiters that typesetting removes. Before typesetting, the authored
+    text is compared with the keys, worked answers and rubric lines, math normalised alike."""
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    books = documents(*package_from_plan(_leaking_frq(tmp_path, prompt)))
+    assert LEAKED in books["booklet-frq-a"].withheld
+    with pytest.raises(ValueError, match="key or rubric"):
+        books["booklet-frq-a"].check_withheld_source()
+    # Section 2 prints question 1 as an earlier prompt, so its booklet is refused too.
+    with pytest.raises(ValueError, match="key or rubric"):
+        books["booklet-frq-b"].check_withheld_source()
+    for name in ("sheet-frq-a", "responses-frq-a", "responses-frq-b"):
+        books[name].check_withheld_source()
+    # The worked key prints the line by design.
+    books["review-frq-a"].check_withheld_source()
+
+
+def test_committed_plans_print_no_withheld_text():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    for form in ("fx-bc-frq", "fx-bc-score", "fx-bc-timed", "fx-math", "fx-paper4", "fx-branch",
+                 "fx-sat-routing"):
+        for doc in documents(*package_from_plan(ROOT / f"exams/fixtures/{form}")).values():
+            doc.check_withheld_source()
+
+
+def test_render_and_check_report_rubric_text_with_math(tmp_path, capsys):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from apcy.pdf import render
+
+    form = _leaking_frq(tmp_path, LEAKED)
+    output = tmp_path / "proof"
+    assert render(form, output, "a4", check=False) == 1
+    checks = json.loads((output / "render-check.json").read_text())["checks"]
+    refused = [(row["check"], row["subject"]) for row in checks if not row["ok"]]
+    assert ("leak", "booklet-frq-a source") in refused
+    assert ("leak", "booklet-frq-b source") in refused
+    capsys.readouterr()
+    assert render(form, output, "a4", check=True) == 1
+    assert "FAIL leak booklet-frq-a source" in capsys.readouterr().err
