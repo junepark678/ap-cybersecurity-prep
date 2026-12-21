@@ -76,7 +76,10 @@ def check_q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "B": upper_value,
         "D": upper_value + my2,
     }
-    need(wrong_results == {"A": 5, "B": 6, "D": 9}, "each distractor follows its stated table arithmetic")
+    need(
+        wrong_results == {"A": 5, "B": 6, "D": 9},
+        "each distractor follows its stated table arithmetic",
+    )
     need(item["options"] == expected, "all four answer choices")
     keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == by_ftc])
     need(item["key"] == item["slot"]["planned_key"] == "C", "key and frozen plan")
@@ -111,7 +114,8 @@ def check_q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(
         {d["option"]: d["note"] for d in item["distractors"]}
         == {
-            "A": "Subtracts the interior table value at x=1 instead of the lower endpoint: F(4)-F(1)=6-1=5.",
+            "A": "Subtracts the interior table value at x=1 "
+            "instead of the lower endpoint: F(4)-F(1)=6-1=5.",
             "B": r"Uses only the upper endpoint value, \(F(4)=6\), and omits the lower endpoint.",
             "D": r"Adds the upper endpoint and the interior value at \(x=2\): \(F(4)+F(2)=6+3=9\).",
         },
