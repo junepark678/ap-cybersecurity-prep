@@ -202,41 +202,42 @@ def q21():
 
 def q22():
     item = load("sat-2-m2-lower-q22")
-    r, s, px, py = inputs(
+    r, s, vx, px, py, xq = inputs(
         item,
         "r",
         "s",
+        "vx",
         "px",
         "py",
-        task="What is the minimum value of f?",
+        "xq",
+        task="What is the value of f at input 5?",
         bindings=[
             bound(
                 "stem",
-                "The function \\(f\\) is defined by \\(f(x)=a(x-<<r>>)(x-<<s>>)\\), where a is a constant. The graph passes through \\((<<px>>,<<py>>)\\). What is the minimum value of f?",  # noqa: E501
+                "The function \\(f\\) is defined by \\(f(x)=a(x-<<r>>)(x-<<s>>)\\), where a is a constant. Its vertex has x-coordinate <<vx>>, and its graph passes through \\((<<px>>,<<py>>)\\). What is the value of f at input <<xq>>?",  # noqa: E501
             )
         ],
     )
     scale = py / ((px - r) * (px - s))
     mid = (r + s) / 2
-    answer = scale * (mid - r) * (mid - s)
-    vertex_form_value = -scale * (s - r) ** 2 / 4
+    answer = scale * (xq - r) * (xq - s)
     need(
-        scale > 0 and answer == vertex_form_value,
-        "vertex and midpoint evaluations disagree or do not give a minimum",
+        vx == mid and scale > 0,
+        "stated vertex does not match the root midpoint or the parabola does not open up",
     )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "reports-root-value": Fraction(0),
-        "reports-root-separation": s - r,
+        "uses-vertex-as-input": scale * (vx - r) * (vx - s),
+        "assumes-unit-scale": (xq - r) * (xq - s),
         "reports-given-output": py,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"q22 distractor {d['error']} not reproduced")
     return record(
         "exact",
-        f"a={scale}; vertex value={answer}",
-        ["evaluate at midpoint root", "vertex-form minimum"],
+        f"a={scale}; f({xq})={answer}",
+        ["derive scale factor from the given point", "evaluate the factored function"],
         [answer],
     )
 
