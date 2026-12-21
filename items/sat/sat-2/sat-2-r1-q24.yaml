@@ -20,53 +20,49 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
+    practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: standard-english
-  evidence_kind: local-sentence-structure
+  concept: result-transition
+  evidence_kind: method-and-result
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - A museum digitized a set of field notebooks whose pages had faded unevenly. Staff first photographed
-    every page under ordinary room light. They then made a second image using a wavelength that heightened
-    the contrast between the ink and the paper. In several cases, marks invisible in the first image became
-    readable in the second. The team plans to use the enhanced images for transcription, while retaining
-    the originals for reference. ______
+  - A museum team photographed a set of handwritten maps under ordinary light and then under a narrow band of ultraviolet
+    light. The second images revealed faint route annotations that had been hard to distinguish from stains. Staff
+    plan to transcribe those annotations and store the enhanced images with each map's catalog record. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: Nevertheless, the second imaging method revealed details that ordinary photographs had obscured.
-  B: Beforehand, the second imaging method revealed details that ordinary photographs had obscured.
-  C: In this way, the second imaging method revealed details that ordinary photographs had obscured.
-  D: Similarly, the second imaging method revealed details that ordinary photographs had obscured.
+  A: Nevertheless, the ultraviolet images made several route annotations easier to read.
+  B: Beforehand, the ultraviolet images made several route annotations easier to read.
+  C: As a result, the ultraviolet images made several route annotations easier to read.
+  D: Likewise, the ultraviolet images made several route annotations easier to read.
 key: C
 support:
   quotes:
-  - A museum digitized a set of field notebooks whose pages had faded unevenly.
+  - The second images revealed faint route annotations that had been hard to distinguish from stains
   convention: result-explanation-transition
 rationale:
 - type: paragraph
-  text: Choice C is correct. In this way connects the enhanced images to the preceding account of newly
-    readable marks and their practical use.
+  text: Choice C is correct. As a result presents the improved legibility as an outcome of the imaging process described
+    just before the transcription plan.
 - type: paragraph
-  text: Choice A is incorrect. Nevertheless would imply an opposing result, though the sentence explains
-    the method’s benefit.
+  text: Choice A is incorrect. Nevertheless signals an unexpected contrast, which the passage does not establish.
 - type: paragraph
-  text: Choice B is incorrect. Beforehand would place the explanation before the imaging already described.
+  text: Choice B is incorrect. Beforehand places the result before the imaging already described.
 - type: paragraph
-  text: Choice D is incorrect. Similarly would claim a parallel method, but the sentence interprets the
-    result just given.
+  text: Choice D is incorrect. Likewise suggests a comparable second method or result, neither of which is introduced.
 distractors:
 - option: A
   error: contrast-mismatch
-  note: Nevertheless would imply an opposing result, though the sentence explains the method’s benefit.
+  note: The result is consistent with the described imaging process.
 - option: B
   error: sequence-mismatch
-  note: Beforehand would place the explanation before the imaging already described.
+  note: The imaging and its result have already occurred.
 - option: D
-  error: addition-mismatch
-  note: Similarly would claim a parallel method, but the sentence interprets the result just given.
+  error: comparison-mismatch
+  note: No parallel method or result is given.

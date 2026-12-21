@@ -20,53 +20,49 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
+    practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: standard-english
-  evidence_kind: local-sentence-structure
+  concept: integrated-relative-clause-punctuation
+  evidence_kind: sentence-structure
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - Researchers monitoring a restored marsh counted young plants in permanent plots each June. In the
-    first two years, seedlings appeared most often near shallow pools, where windblown seeds settled in
-    damp soil. Later, however, several plots beside a newly opened footpath showed fewer seedlings, even
-    though their soil moisture remained similar. The team therefore recorded both plant counts and the
-    distance of each plot from the trail. ______
+  - A poet's notebook records how a harbor changed across four decades. In an early poem, the quay is described
+    as a place of departure; later verses dwell on its market stalls and evening voices. The shift in imagery coincides
+    with the poet's return to the city after years away. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The plots closest to the trail, which had once held many seedlings, now contained fewer.
-  B: The plots closest to the trail which had once held many seedlings, now contained fewer.
-  C: The plots closest to the trail, which had once held many seedlings now contained fewer.
-  D: The plots closest to the trail; which had once held many seedlings; now contained fewer.
+  A: The later poems, which linger on ordinary exchanges, give the harbor a more intimate role.
+  B: The later poems which linger on ordinary exchanges, give the harbor a more intimate role.
+  C: The later poems, which linger on ordinary exchanges give the harbor a more intimate role.
+  D: The later poems, which linger on ordinary exchanges; give the harbor a more intimate role.
 key: A
 support:
   quotes:
-  - Researchers monitoring a restored marsh counted young plants in permanent plots each June.
+  - later verses dwell on its market stalls and evening voices
   convention: paired-commas
 rationale:
 - type: paragraph
-  text: Choice A is correct. The nonessential relative clause interrupts the subject and predicate, so
-    commas are needed on both sides.
+  text: Choice A is correct. The added description interrupts the subject from its predicate and is enclosed by
+    commas.
 - type: paragraph
-  text: Choice B is incorrect. Without the opening comma, the nonessential clause is not properly set
-    off.
+  text: Choice B is incorrect. Without the opening comma, the nonessential clause is not properly set off.
 - type: paragraph
-  text: Choice C is incorrect. The comma after seedlings must be paired with an opening comma.
+  text: Choice C is incorrect. The clause lacks a closing comma before the predicate give.
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot separate a noun from its predicate by enclosing a dependent
-    clause.
+  text: Choice D is incorrect. The clause lacks a closing comma before the predicate give.
 distractors:
 - option: B
-  error: missing-punctuation
-  note: Without the opening comma, the nonessential clause is not properly set off.
+  error: missing-opening-comma
+  note: The nonessential clause needs an opening comma.
 - option: C
-  error: incomplete-delimiter
-  note: The comma after seedlings must be paired with an opening comma.
+  error: closing-comma-omission
+  note: A comma is needed before the predicate give.
 - option: D
-  error: misused-semicolon
-  note: A semicolon cannot separate a noun from its predicate by enclosing a dependent clause.
+  error: missing-closing-comma
+  note: A comma is needed before the predicate give.

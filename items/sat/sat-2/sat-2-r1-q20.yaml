@@ -20,53 +20,48 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
+    practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: standard-english
-  evidence_kind: local-sentence-structure
+  concept: nonessential-clause-delimiters
+  evidence_kind: syntax-and-punctuation
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - In a small archive, conservators compared handwritten shipping lists with the labels on surviving
-    crates. Some lists named a port but omitted the vessel, while a few crate labels preserved a vessel
-    name with no date. To connect the records, the team checked ink color, paper size, and recurring abbreviations.
-    One set of abbreviations appeared in documents from the same clerk. ______
+  - A local history exhibit traces how a rail depot became a neighborhood meeting place. Its wall labels quote a
+    stationmaster's logs and residents' letters. Several letters, which describe weekly platform concerts, also
+    mention the depot's waiting room. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The abbreviations, which included a shortened word for ‘warehouse,’ linked several lists to one clerk.
-  B: The abbreviations which included a shortened word for ‘warehouse,’ linked several lists to one clerk.
-  C: The abbreviations, which included a shortened word for ‘warehouse’ linked several lists to one clerk.
-  D: The abbreviations; which included a shortened word for ‘warehouse’; linked several lists to one clerk.
+  A: Those letters, which preserve residents’ memories, show how the depot served the neighborhood.
+  B: Those letters which preserve residents’ memories, show how the depot served the neighborhood.
+  C: Those letters, which preserve residents’ memories show how the depot served the neighborhood.
+  D: Those letters, which preserve residents’ memories; show how the depot served the neighborhood.
 key: A
 support:
   quotes:
-  - In a small archive, conservators compared handwritten shipping lists with the labels on surviving
-    crates.
+  - In a small archive, conservators compared handwritten shipping lists with the labels on surviving crates.
   convention: nonessential-relative-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. The added detail is nonessential, and the relative clause is correctly enclosed
-    by paired commas.
+  text: Choice A is correct. Commas enclose the nonessential relative clause between the subject and predicate.
 - type: paragraph
-  text: Choice B is incorrect. The passage presents the warehouse abbreviation as added detail, not as
-    a defining condition.
+  text: Choice B is incorrect. The nonessential relative clause requires an opening comma.
 - type: paragraph
-  text: Choice C is incorrect. A closing comma is needed before the main verb linked.
+  text: Choice C is incorrect. A closing comma must separate the relative clause from the predicate show.
 - type: paragraph
-  text: Choice D is incorrect. The relative clause is not an independent clause and cannot be set off
-    with semicolons.
+  text: Choice D is incorrect. A semicolon cannot separate the subject from its predicate.
 distractors:
 - option: B
-  error: restrictive-reading
-  note: The passage presents the warehouse abbreviation as added detail, not as a defining condition.
+  error: missing-opening-comma
+  note: The clause needs an opening comma.
 - option: C
   error: missing-closing-comma
-  note: A closing comma is needed before the main verb linked.
+  note: A comma is needed before the predicate show.
 - option: D
-  error: semicolon-boundary
-  note: The relative clause is not an independent clause and cannot be set off with semicolons.
+  error: subject-predicate-split
+  note: A semicolon cannot separate a subject from its predicate.
