@@ -15,9 +15,9 @@ slot:
 stem:
   - type: paragraph
     text: 'Consider the power series \(\sum_{n=1}^{\infty} \frac{(x-2)^n}{n 4^n}\).'
-params: {center: 2, base: 4, exponent_shift: 2}
+params: {center: 2, base: 4, start: 1}
 bindings:
-  - {in: stem, text: 'Consider the power series \(\sum_{n=1}^{\infty} \frac{(x-<<center>>)^n}{n <<base>>^n}\).'}
+  - {in: stem, text: 'Consider the power series \(\sum_{n=<<start>>}^{\infty} \frac{(x-<<center>>)^n}{n <<base>>^n}\).'}
 parts:
   - part: a
     slot: {strand: u10-series-operations, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
@@ -26,10 +26,10 @@ parts:
     task: 'Differentiate the series term by term to obtain a power series for the derivative'
     skeleton: Differentiate a power series term by term and rewrite the resulting coefficients in a simpler geometric form.
     bindings: [{in: stem, text: 'Differentiate the series term by term to obtain a power series for the derivative. Write the resulting series in powers of \(x-<<center>>\).'}]
-    answer: {text: 'For points inside the original radius of convergence, \(f\prime(x)=\sum_{n=1}^{\infty}\frac{(x-2)^{n-1}}{4^n}=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^{k+1}}\).'}
+    answer: {text: 'For points inside the original radius of convergence, \(\frac{d}{dx}f(x)=\sum_{n=1}^{\infty}\frac{(x-2)^{n-1}}{4^n}=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^{k+1}}\).'}
     solution:
       - {type: math-display, tex: '\frac{d}{dx}\sum_{n=1}^{\infty}\frac{(x-2)^n}{n4^n}=\sum_{n=1}^{\infty}\frac{n(x-2)^{n-1}}{n4^n}=\sum_{n=1}^{\infty}\frac{(x-2)^{n-1}}{4^n}'}
-      - {type: paragraph, text: 'Reindexing with \(k=n-1\) gives \(f\prime(x)=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^{k+1}}\). Term-by-term differentiation is valid inside the original radius.'}
+      - {type: paragraph, text: 'Reindexing with \(k=n-1\) gives \(\frac{d}{dx}f(x)=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^{k+1}}\). Term-by-term differentiation is valid inside the original radius.'}
     methods:
       - {name: power-series-differentiation, summary: 'Differentiate each term inside the radius of convergence, cancel the factor n, and optionally reindex.'}
       - {name: geometric-series-reindexing, summary: 'Rewrite the original series with index starting at zero, then differentiate and reindex the result.'}
@@ -47,7 +47,7 @@ parts:
       - id: a2
         skill_group: '1.E-1.F'
         kind: procedure
-        earns: 'Cancels the n factors to obtain denominator 4^n and exponent n-1, or an equivalent correctly simplified coefficient.'
+        earns: 'Cancels the n factors to obtain denominator \(4^n\) and exponent \(n-1\), or an equivalent correctly simplified coefficient.'
         not_earned: 'Retains an extra factor n, cancels a factor that is not present, or changes the denominator power.'
         depends: {rule: follows, point: a1}
         methods: [power-series-differentiation, geometric-series-reindexing]
@@ -56,14 +56,14 @@ parts:
           not_earning: {response: '\(\sum_{n=1}^{\infty}\frac{n(x-2)^{n-1}}{4^n}\)', verdict: 'Not earned: an extra factor n remains.'}
       - id: a3
         skill_group: '4.A-4.E'
-        kind: answer
-        earns: 'Gives a valid power series for the derivative in powers of x-2, including the equivalent reindexed series starting at k=0.'
+        kind: notation
+        earns: 'Gives a valid power series for the derivative in powers of \(x-2\), including the equivalent reindexed series starting at \(k=0\).'
         not_earned: 'Gives a series with incorrect coefficients, or does not identify a derivative power series.'
         depends: {rule: follows, point: a2}
         methods: [power-series-differentiation, geometric-series-reindexing]
         examples:
-          earning: {response: '\(f\prime(x)=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^{k+1}}\)', verdict: 'Earned: the reindexed power series is equivalent to the differentiated series.'}
-          not_earning: {response: '\(f\prime(x)=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^k}\)', verdict: 'Not earned: the coefficient is too large by a factor of four.'}
+          earning: {response: '\(\frac{d}{dx}f(x)=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^{k+1}}\)', verdict: 'Earned: the reindexed power series is equivalent to the differentiated series.'}
+          not_earning: {response: '\(\frac{d}{dx}f(x)=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^k}\)', verdict: 'Not earned: the coefficient is too large by a factor of four.'}
   - part: b
     slot: {strand: u10-interval, calculator: {class: none, ops: []}, answer_form: interval, check: exact, method_named: false, seconds: 270}
     tags: {unit: 10, skill_groups: ['1.E-1.F', '3.B-3.D']}
@@ -71,10 +71,10 @@ parts:
     task: 'Determine the interval of convergence of the original series'
     skeleton: Apply the Ratio Test to a shifted power series, solve for its open interval, and test each endpoint using the original terms.
     bindings: [{in: stem, text: 'Determine the interval of convergence of the original series. Show the radius calculation and test both endpoints.'}]
-    answer: {text: 'The interval of convergence is \([ -2, 6 )\).'}
+    answer: {text: 'The interval of convergence is \([-2,6)\).', interval: ['-2', '6']}
     solution:
       - {type: math-display, tex: '\lim_{n\to\infty}\left|\frac{(x-2)^{n+1}}{(n+1)4^{n+1}}\frac{n4^n}{(x-2)^n}\right|=\frac{|x-2|}{4},\quad \frac{|x-2|}{4}<1'}
-      - {type: paragraph, text: 'Thus the radius is 4 and the open interval is -2<x<6. At x=-2 the terms are \((-1)^n/n\), which converge by the Alternating Series Test. At x=6 the terms are \(1/n\), which diverge by the harmonic series test.'}
+      - {type: paragraph, text: 'Thus the radius is 4 and the open interval is \(-2<x<6\). At \(x=-2\) the terms are \((-1)^n/n\), which converge by the Alternating Series Test. At \(x=6\) the terms are \(1/n\), which diverge by the harmonic series test.'}
       - {type: paragraph, text: 'Therefore the interval is \([-2,6)\).'}
     methods:
       - {name: ratio-test-endpoints, summary: 'Use the Ratio Test for the radius, then separately test each endpoint in the original series.'}
@@ -88,18 +88,18 @@ parts:
         not_earned: 'Uses an incorrect ratio, omits the denominator contribution, or reports a different radius.'
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
-          earning: {response: 'The ratio limit is |x-2|/4, so R=4.', verdict: 'Earned: the limiting ratio gives the correct radius.'}
-          not_earning: {response: 'The ratio limit is |x-2|, so R=1.', verdict: 'Not earned: the factor 4 in the denominator is omitted.'}
+          earning: {response: 'The ratio limit is \(|x-2|/4\), so \(R=4\).', verdict: 'Earned: the limiting ratio gives the correct radius.'}
+          not_earning: {response: 'The ratio limit is \(|x-2|\), so \(R=1\).', verdict: 'Not earned: the factor 4 in the denominator is omitted.'}
       - id: b2
         skill_group: '3.B-3.D'
-        kind: procedure
-        earns: 'Uses the radius and center to obtain the open interval -2<x<6 before endpoint testing.'
+        kind: justification
+        earns: 'Uses the radius and center to obtain the open interval \(-2<x<6\) before endpoint testing.'
         not_earned: 'Uses a wrong center or radius, or includes endpoints based on the Ratio Test alone.'
         depends: {rule: follows, point: b1}
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
-          earning: {response: '2-4<x<2+4, so -2<x<6.', verdict: 'Earned: the radius is applied on both sides of the center.'}
-          not_earning: {response: '-2≤x≤6 because the ratio equals one at both endpoints.', verdict: 'Not earned: the Ratio Test is inconclusive at its boundary.'}
+          earning: {response: '\(2-4<x<2+4\), so \(-2<x<6\).', verdict: 'Earned: the radius is applied on both sides of the center.'}
+          not_earning: {response: '\(-2\leq x\leq 6\) because the ratio equals one at both endpoints.', verdict: 'Not earned: the Ratio Test is inconclusive at its boundary.'}
       - id: b3
         skill_group: '3.B-3.D'
         kind: justification
@@ -108,18 +108,18 @@ parts:
         depends: {rule: requires, point: b2}
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
-          earning: {response: 'At -2 the series is alternating harmonic and converges; at 6 it is harmonic and diverges.', verdict: 'Earned: both endpoints are tested in the original series.'}
-          not_earning: {response: 'At -2 it converges, so the interval is [-2,6].', verdict: 'Not earned: the right endpoint has not been tested.'}
+          earning: {response: 'At \(-2\) the series is alternating harmonic and converges; at \(6\) it is harmonic and diverges.', verdict: 'Earned: both endpoints are tested in the original series.'}
+          not_earning: {response: 'At \(-2\) it converges, so the interval is \([-2,6]\).', verdict: 'Not earned: the right endpoint has not been tested.'}
   - part: c
     slot: {strand: u10-geometric, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
     tags: {unit: 10, skill_groups: ['1.E-1.F', '3.B-3.D', '3.E-3.G']}
     stem: [{type: paragraph, text: 'Find the sum of the original series at the left endpoint of its interval of convergence. Explain why the endpoint series converges and evaluate its sum.'}]
     task: 'Find the sum of the original series at the left endpoint of its interval of convergence'
     skeleton: Substitute a convergent endpoint into a logarithmic power series and evaluate its exact sum.
-    answer: {text: 'The sum at the left endpoint is \(-\ln 2\).'}
+    answer: {text: 'The sum at the left endpoint is \(-\ln 2\).', value: '-0.6931471805599453'}
     solution:
       - {type: math-display, tex: '\sum_{n=1}^{\infty}\frac{(-4)^n}{n4^n}=\sum_{n=1}^{\infty}\frac{(-1)^n}{n}'}
-      - {type: paragraph, text: 'This is an alternating series with terms 1/n decreasing to zero, so it converges by the Alternating Series Test.'}
+      - {type: paragraph, text: 'This is an alternating series with terms \(1/n\) decreasing to zero, so it converges by the Alternating Series Test.'}
       - {type: math-display, tex: '\sum_{n=1}^{\infty}\frac{(-1)^n}{n}=-\ln(1+1)=-\ln 2'}
     methods:
       - {name: alternating-series-log-sum, summary: 'Recognize the endpoint as the alternating harmonic series and evaluate it with the logarithmic series identity.'}
@@ -128,13 +128,13 @@ parts:
     rubric:
       - id: c1
         skill_group: '1.E-1.F'
-        kind: procedure
-        earns: 'Substitutes x=-2 into the original series and simplifies its terms to (-1)^n/n.'
+        kind: answer
+        earns: 'Substitutes \(x=-2\) into the original series and simplifies its terms to \((-1)^n/n\).'
         not_earned: 'Substitutes into the derivative series or simplifies the endpoint terms incorrectly.'
         methods: [alternating-series-log-sum, integrate-geometric-series]
         examples:
-          earning: {response: 'At x=-2, the terms are (-1)^n/n.', verdict: 'Earned: the original series is evaluated at the left endpoint.'}
-          not_earning: {response: 'At x=-2, the terms are (-1)^n.', verdict: 'Not earned: the factor 1/n is missing.'}
+          earning: {response: 'At \(x=-2\), the terms are \((-1)^n/n\).', verdict: 'Earned: the original series is evaluated at the left endpoint.'}
+          not_earning: {response: 'At \(x=-2\), the terms are \((-1)^n\).', verdict: 'Not earned: the factor \(1/n\) is missing.'}
       - id: c2
         skill_group: '3.B-3.D'
         kind: justification
@@ -143,15 +143,15 @@ parts:
         depends: {rule: follows, point: c1}
         methods: [alternating-series-log-sum, integrate-geometric-series]
         examples:
-          earning: {response: 'The terms 1/n decrease to zero, so the alternating series converges by the Alternating Series Test.', verdict: 'Earned: both conditions for the Alternating Series Test are stated.'}
+          earning: {response: 'The terms \(1/n\) decrease to zero, so the alternating series converges by the Alternating Series Test.', verdict: 'Earned: both conditions for the Alternating Series Test are stated.'}
           not_earning: {response: 'The terms approach zero, so the series converges.', verdict: 'Not earned: a zero term limit alone is insufficient.'}
       - id: c3
         skill_group: '3.E-3.G'
-        kind: answer
+        kind: justification
         earns: 'Evaluates the convergent endpoint series to -ln 2 or an equivalent exact value, with a valid logarithmic-series or integral derivation. Accept a value consistent with an earlier endpoint substitution error.'
         not_earned: 'Gives an unsupported value, a decimal approximation only, or an incorrect logarithmic sum.'
         depends: {rule: requires, point: c2}
         methods: [alternating-series-log-sum, integrate-geometric-series]
         examples:
-          earning: {response: 'Using Σ(-1)^n/n=-ln(1+1), the sum is -ln 2.', verdict: 'Earned: the alternating logarithmic series gives the exact sum.'}
+          earning: {response: 'Using \(\sum (-1)^n/n=-\ln(1+1)\), the sum is \(-\ln 2\).', verdict: 'Earned: the alternating logarithmic series gives the exact sum.'}
           not_earning: {response: 'The sum is ln 2.', verdict: 'Not earned: the sign of the alternating logarithmic series is reversed.'}
