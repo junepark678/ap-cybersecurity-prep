@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 110" width="760" height="220">
+  <rect width="380" height="110" fill="white"/>
+  <path d="M25 10 V88 H360" fill="none" stroke="#333" stroke-width="1.5"/>
+  <path d="M25 18 L345 88" fill="none" stroke="#111" stroke-width="2.5"/>
+  <g fill="#111" font-size="13">
+    <text x="365" y="92">x</text>
+    <text x="10" y="14">y</text>
+  </g>
+</svg>

@@ -180,8 +180,8 @@ lets the speech and fallback text cover every construct. Symbolic algebra is out
   the text: `\frac{1}{xy}` is `1/(xy)` and `\frac{1}{x}y` is `(1/x)y`. Authored text is one unit by the same rule
   as a spoken word: `\frac{3}{\text{kg}}` is `3/kg`, but `\frac{1}{\text{m/s}}` is `1/(m/s)` and
   `\frac{\text{a/b}}{\text{c/d}}` is `(a/b)/(c/d)`. The test is a probe `<mspace>` of fixed size,
-  measured once per page. The linear text is printable ASCII except for authored `\text` and rare blackboard letters,
-  as ADR 0004 section 5 asks.
+  measured once per page. The linear text uses printable ASCII where possible. Relations without an ASCII
+  equivalent keep their mathematical glyph, as do authored `\text` and rare blackboard letters.
 
 ## 5. Selection, highlights and the text model
 

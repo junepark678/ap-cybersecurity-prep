@@ -901,3 +901,36 @@ Status, next and bundle read `build/<exam>/hashes.json` from `apcy compile`. The
 The renderer writes an independent copy of the compiler's `key.csv` under `build/<exam>/pdf/`. Each row identifies the exam, exam hash and question number. If PDFs or a page inventory exist, the two copies must agree and identify the current build. On a mismatch or missing key, `status` reports `render_error` alongside current item coverage and withholds clearance. Both `next` and `bundle` refuse the obsolete render. Run `apcy render` again after recompiling changed content.
 
 The renderer writes `pdf/pages.json` with a `pages` list after checking the PDFs. Without that inventory, `next` scopes all pages when presentation is due and `bundle` refuses to publish. Bundling checks PDF headers and separates files by name. Reviewers still need to verify the rendered contents.
+
+## Versioned print materials
+
+`apcy render PLAN_DIR -o OUTPUT` uses the validated output of the same compiler
+as `apcy compile-plan`. Use a fresh, external proof directory per form and paper
+size. `print-plan.json` records the compiler manifest and asset hashes.
+`apcy render PLAN_DIR -o OUTPUT --check` checks existing proofs against the
+current canonical inputs.
+
+Per decision log #336, each module has a student question booklet, an answer
+sheet, and a separate worked key and scoring guide. Each of these identifies the
+form, module and items by their source IDs. Included earlier prompts are marked
+read-only. Paper and typed prompts have ruled response space in the booklet.
+For non-adaptive forms each module represents its section or part.
+
+In an adaptive form, each routing module and each second-stage module has its own
+booklet. After a routing module is completed, use its separate routing page to
+check its answers and follow the package's rule for opening the next booklet.
+The local practice tally records the branch taken in each section and counts
+only the modules on that path. Available points exclude pretest items. Report
+the earned and available points without conversion to a scaled score.
+
+The print renderer uses ADR 0005's math subset, the existing LuaLaTeX pipeline
+and TeX Live's Latin Modern Math. It handles text, math, tables and flow diagrams
+from v2. Plots and multi-panel artwork use the existing local SVG rendering for
+legacy exam and study records. Versioned figure blocks come with #448.
+
+Versioned `print-plan.json` also records the renderer inputs and expected proof
+inventory. `--check` verifies both. The qualification image's `images/`
+directory is reserved for raster inspection and is exempt from the inventory.
+
+Without MathML layout, the visible linear fallback retains `∈` and inserts a
+space after commas, following ADR 0005.
