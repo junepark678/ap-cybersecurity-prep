@@ -20,6 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
+  editor: {model: gpt-6-luna, family: openai}
   statement: The trail, the hiker and the graph are invented for this form from general knowledge of linear functions; no published, practice or public-domain question was consulted, quoted or adapted.
   registered:
     settings:
@@ -39,7 +40,7 @@ figure:
   spec: figures/sat-1-m2-lower-q06.fig.yaml
   svg: figures/sat-1-m2-lower-q06.svg
   alt: Graph of the curve Distance remaining on the interval from x = 0 to 3, with 2 marked points.
-  long_description: Reading from left to right, the curve Distance remaining starts at (0, 15), falls to (3, 3). The curve Distance remaining has the marked points (0, 15) and (2, 7).
+  long_description: Reading from left to right, the curve Distance remaining starts at (0, 15), falls to (3, 3). The curve Distance remaining has the marked points (0, 15) (labelled) and (2, 7) (labelled).
 key:
 - '3.75'
 rationale:

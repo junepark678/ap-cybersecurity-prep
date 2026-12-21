@@ -16,6 +16,7 @@ slot:
 provenance:
   author: {model: claude-sonnet-5-5, family: claude}
   original: true
+  editor: {model: gpt-6-luna, family: openai}
   statement: The greenhouse trial and every height in the scatterplot are invented for this form; no study, data set or published question was consulted, quoted or adapted.
   registered:
     settings: [greenhouse sunflower trial]
@@ -44,7 +45,7 @@ options:
 key: D
 rationale:
   - type: paragraph
-    text: 'Choice D is correct. The least squares line passes through the point of the two means. The mean week is \(\frac{1 + 2 + \cdots + 8}{8} = 4.5\) and the mean height is \(\frac{14 + 18 + 20 + 26 + 28 + 31 + 32 + 35}{8} = 25.5\) centimeters. Of the four lines, only \(y = 3x + 12\) gives \(3(4.5) + 12 = 25.5\) at \(x = 4.5\). A full calculation gives slope 3 and intercept 12.'
+    text: 'Choice D is correct. The least squares line passes through the point of the two means. The mean week is \(\frac{1 + 2 + \cdots + 8}{8} = 4.5\) and the mean height is \(\frac{14 + 18 + 20 + 26 + 28 + 31 + 32 + 35}{8} = 25.5\) centimeters. Of the four lines, only \(y = 3x + 12\) gives \(3(4.5) + 12 = 25.5\) at \(x = 4.5\). The least-squares calculations are \(S_{xx}=42\), \(S_{xy}=126\), so slope \(S_{xy}/S_{xx}=3\), and the intercept is \(25.5-3(4.5)=12\). The centroid check independently leaves only this option.'
   - type: paragraph
     text: 'Choice A is incorrect because it is the line through the two middle points, \((4, 26)\) and \((5, 28)\), and \(2(4.5) + 18 = 27\). Choice B is incorrect because it is the line through the first and last points, \((1, 14)\) and \((8, 35)\), and \(3(4.5) + 11 = 24.5\). Choice C is incorrect because it is the line through the first two points, \((1, 14)\) and \((2, 18)\), and \(4(4.5) + 10 = 28\).'
 distractors:
@@ -61,6 +62,12 @@ calculator_path:
   - op: evaluate
     expr: (14+18+20+26+28+31+32+35)/8
     reads: "25.5"
+  - op: evaluate
+    expr: (8*1044-36*204)/(8*204-36^2)
+    reads: "3"
+  - op: evaluate
+    expr: 204/8-3*(36/8)
+    reads: "12"
   - op: evaluate
     expr: 3*4.5+12
     reads: "25.5"

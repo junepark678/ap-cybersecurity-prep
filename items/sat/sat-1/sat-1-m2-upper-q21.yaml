@@ -20,6 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
+  editor: {model: gpt-6-luna, family: openai}
   statement: The three inequalities and the objective are composed for this form from general knowledge of systems of linear inequalities in two variables; no published, practice or public-domain question was consulted, quoted or adapted.
 fingerprint:
   task_shape: greatest-value-of-a-linear-expression-on-a-feasible-region
@@ -37,7 +38,7 @@ options:
 key: C
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. The three inequalities bound a triangle whose vertices are the points where pairs of boundary lines meet: \(x - y = 2\) and \(y = 0\) meet at \((2, 0)\), \(x + 2y = 14\) and \(y = 0\) meet at \((14, 0)\), and \(x + 2y = 14\) and \(x - y = 2\) meet at \((6, 4)\). Because \(3x + y\) is linear, its greatest value on the triangle is at a vertex: \(3(2) + 0 = 6\), \(3(14) + 0 = 42\) and \(3(6) + 4 = 22\). The greatest is 42.'
+  text: 'Choice C is correct. From \(x-y\ge2\), \(y\le x-2\). Thus \(3x+y=3(x+2y)-5y\le42\), since \(x+2y\le14\) and \(y\ge0\). The point \((14,0)\) satisfies all three constraints and gives \(3(14)+0=42\), so the bound is attained and is greatest.'
 - type: paragraph
   text: Choice A is incorrect because 6 is the value at \((2, 0)\), the smallest of the three vertices. Choice B is incorrect because 22 is the value at \((6, 4)\), where the two slanted boundary lines cross, which is not the greatest. Choice D is incorrect because 46 is the value at \((14, 4)\), a point that does not satisfy \(x + 2y \le 14\).
 distractors:
