@@ -7,5 +7,5 @@ grid: {step: 0.25}
 scale: 150
 curves:
   - {id: line, expr: 'x+1.5', domain: ['0', '1.25'], label: {text: 'y = x + 1.5', x: '0.10', y: '2.25'}}
-  - {id: quintic, expr: 'x^5+0.2*sin(x)', domain: ['0', '1.25'], label: {text: 'y = x^5 + 0.2 sin(x)', x: '1.18', y: '0.55'}}
+  - {id: quintic, expr: 'x^5+0.35*sin(x)', domain: ['0', '1.25'], label: {text: 'y = x^5 + 0.35 sin(x)', x: '1.18', y: '0.55'}}
 region: {upper: line, lower: quintic, from: 0, to: intersection}
