@@ -120,6 +120,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "b: chain-rule derivative changed",
     )
     b1, b2 = b["rubric"]
+    need("depends" not in b2, "b2: score the derivative independently of an incorrect setup")
     need(
         any(method["name"] == "substitute-into-rate-law" for method in b["methods"])
         and "substitute-into-rate-law" in b1["methods"]
@@ -217,4 +218,11 @@ def test_changed_key_is_rejected() -> None:
     item = load(ID)
     part_of(item, "c")["answer"]["value"] = "4"
     with pytest.raises(CheckFailure):
+        check(item)
+
+
+def test_incorrect_setup_cannot_override_derivative_criterion() -> None:
+    item = load(ID)
+    part_of(item, "b")["rubric"][1]["depends"] = {"rule": "follows", "point": "b1"}
+    with pytest.raises(CheckFailure, match="score the derivative independently"):
         check(item)

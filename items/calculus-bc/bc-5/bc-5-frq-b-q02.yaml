@@ -132,7 +132,6 @@ parts:
     kind: answer
     earns: Gives \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) or an equivalent correct expression, including the correct unsimplified product from b1 or direct substitution into the proportional-rate law from part a.
     not_earned: Gives an incorrect derivative or omits a required factor from the derivative setup or proportional-rate substitution.
-    depends: {rule: follows, point: b1}
     methods: [differentiate-exponential-model, substitute-into-rate-law]
     examples:
       earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}(-\frac{\ln(5/4)}{3})\).', verdict: 'Earned: this correct unsimplified product is equivalent to the simplified derivative.'}
