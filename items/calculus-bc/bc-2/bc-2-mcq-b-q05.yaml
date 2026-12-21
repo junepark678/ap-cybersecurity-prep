@@ -1,0 +1,76 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q05
+slot:
+  number: 34
+  module: mcq-b
+  unit: 4
+  strand: u4-rectilinear-motion
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: active
+    ops:
+    - derivative
+    - root
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: analyze
+    given: formula
+    concept: direction-change-time-from-position
+stem:
+- type: paragraph
+  text: A particle moves on a line with position \(s(t)=\sin t+\frac{t}{5}\) for \(0\le t\le 6\). At what time, to the nearest thousandth, does the particle first change direction?
+options:
+  A: \(1.369\)
+  B: \(1.772\)
+  C: \(3.511\)
+  D: \(4.000\)
+key: B
+solution:
+- type: paragraph
+  text: "The velocity is \\(v(t)=\\frac{ds}{dt}=\\cos t+\frac15\\). Direction changes when velocity is zero and changes sign. The first root on the interval is in \\((\\pi/2,\\pi)\\); solving \\(\\cos t=-0.2\\) gives \\(t=\arccos(-0.2)\approx1.772154\\). The velocity changes from positive to negative there."
+methods:
+- name: solve-velocity-zero
+  summary: Differentiate position and use the calculator root solver on the velocity, checking the first zero in the stated interval.
+- name: inverse-cosine
+  summary: Set the velocity equal to zero and evaluate the inverse cosine of the resulting value.
+distractors:
+- option: A
+  error: used-positive-cosine-value
+  note: Solved \(\cos t=0.2\), losing the negative sign when isolating cosine.
+- option: C
+  error: selected-later-direction-change
+  note: Selected the second zero of velocity in the interval instead of the first.
+- option: D
+  error: reported-interval-endpoint
+  note: Reported the right endpoint without solving for when velocity is zero.
+calculator_path:
+- op: derivative
+  expr: sin(x)+x/5
+  at: '2'
+  reads: the instantaneous velocity at t = 2, approximately -0.216 to 3 decimal places
+- op: root
+  expr: cos(x)+1/5
+  interval:
+  - '1.5'
+  - '2.0'
+  reads: the first time velocity is zero, 1.772154 to 6 decimal places
+skeleton: Differentiate a trigonometric position function and find the first zero of velocity that changes sign.
+params:
+  velocity_denominator: 5
+  time_upper: 6
+  time_lower: 0
+bindings:
+- in: stem
+  text: A particle moves on a line with position \(s(t)=\sin t+\frac{t}{<<velocity_denominator>>}\) for \(<<time_lower>>\le t\le <<time_upper>>\). At what time, to the nearest thousandth, does the particle first change direction?
+task: At what time, to the nearest thousandth, does the particle first change direction?
