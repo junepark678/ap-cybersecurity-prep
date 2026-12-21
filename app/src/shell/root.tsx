@@ -97,9 +97,11 @@ function useEarlyEnd(available: boolean) {
  * the source tab and scroll positions survive the review page (DEC-54, DEC-55).
  */
 type SittingSession = Pick<WindowSession, 'takeRestoreWarning' | 'recoveryFiles' | 'continueHere'>;
-export function SittingScreen({ questions, session, flush, saveStatus, recovery, checkOwnership }: {
+export function SittingScreen({ questions, session, flush, saveStatus, recovery, checkOwnership, calculatorStores: windowStores }: {
   questions: QuestionPackage; session: SittingSession; flush?: () => void; saveStatus?: ReturnType<WindowSession['saveStatus']>;
   recovery?: CompletionProps['recovery']; checkOwnership?: () => void;
+  /** The window's calculator stores, one per attempt, so leaving a sitting and resuming it keeps its calculator. */
+  calculatorStores?: CalculatorStores;
 }) {
   const view: WorkspaceView = useMemo(createWorkspaceView, []);
   useContextMenuPolicy();
@@ -135,9 +137,11 @@ export function SittingScreen({ questions, session, flush, saveStatus, recovery,
   const more = useMoreTools({ onOpen: () => { directions.close(); menu.close(); annotate.close(); } });
   // #347: the Calculator tool, where the active module's policy allows one (never in a legacy two-section sitting, so
   // a Cybersecurity sitting draws no Calculator control or panel). Each attempt has its own calculator state; losing
-  // access (time up, a break, a read-only window) unmounts the panel and cancels its work.
+  // access (time up, a break, a read-only window) unmounts the panel and cancels its work. The stores are the window's
+  // (one per attempt), so leaving through Exit and resuming from Home in the same window keeps the expressions and the
+  // graph's view (#349, G5); keeping them with the stored attempt, across windows, is #350's.
   const attemptId = useEngineState(state => state.attempt?.id ?? null);
-  const calculatorStores = useMemo(() => new CalculatorStores(), []);
+  const calculatorStores = useMemo(() => windowStores ?? new CalculatorStores(), [windowStores]);
   const calculator = useCalculatorTool({
     policy: activeTools(questions).calculator.mode, attempt: attemptId, stores: calculatorStores,
     blocked: readOnly || !!ended || onBreak || !model
@@ -409,7 +413,7 @@ function Results({ session, questions }: { session: WindowSession; questions: Qu
  * The phase-to-screen switch (ADR 0001 section 2). Home and Setup are #90's; Results is #95's; every other phase of an
  * open attempt is the sitting's, which draws the frame or a stand-in for it.
  */
-function Screens({ session, openPlans }: { session: WindowSession; openPlans?: () => void }) {
+function Screens({ session, openPlans, calculatorStores }: { session: WindowSession; openPlans?: () => void; calculatorStores: CalculatorStores }) {
   useSessionVersion(session);
   const phase = useEngineState(state => state.phase);
   const examId = useEngineState(state => state.attempt?.examId ?? null);
@@ -427,7 +431,7 @@ function Screens({ session, openPlans }: { session: WindowSession; openPlans?: (
   if (phase.kind === 'results' && questions && session.resultsAnswers()) return <Results session={session} questions={questions} />;
   if (questions) {
     const saveStatus = readOnly ? 'superseded' : session.saveStatus(attemptId ?? undefined);
-    return <SittingScreen key={attemptId} questions={questions} session={session}
+    return <SittingScreen key={attemptId} questions={questions} session={session} calculatorStores={calculatorStores}
       recovery={phase.kind === 'finished' ? session.completionFile() : undefined} checkOwnership={session.saves.checkOwnership}
       flush={session.saves.flush} saveStatus={saveStatus} />;
   }
@@ -439,12 +443,13 @@ function Screens({ session, openPlans }: { session: WindowSession; openPlans?: (
 /** One window's session for the page's whole life: the engine, the storage binding and the 250 ms ticker. */
 function Window({ exams, openPlans }: { exams: CatalogueEntry[]; openPlans?: () => void }) {
   const [session] = useState(() => createWindowSession(exams));
+  const [calculatorStores] = useState(() => new CalculatorStores());
   useEffect(() => {
     const stop = startTicker(session.engine, window, commitResponseInput);
     void session.prepare();
     return () => { stop(); session.dispose(); };
   }, [session]);
-  return <EngineContext.Provider value={session.engine}><Screens session={session} openPlans={openPlans} /></EngineContext.Provider>;
+  return <EngineContext.Provider value={session.engine}><Screens session={session} openPlans={openPlans} calculatorStores={calculatorStores} /></EngineContext.Provider>;
 }
 
 /**

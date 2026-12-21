@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Disclosure, IconButton, Segmented, TextButton } from '../../components';
 import { calculatorText, ct } from '../../text/calculator';
 import { LIMITS } from '../limits';
@@ -12,6 +12,7 @@ import { History } from './History';
 import { Keypad } from './Keypad';
 import type { KeyAction } from './keys';
 import { canAddExpression, type CalculatorExpression, type CalculatorMode } from './state';
+import { graphedAs, graphedRows, WorkspaceGraph } from './graph';
 import type { CalculatorStore } from './store';
 import './Workspace.css';
 
@@ -20,8 +21,8 @@ export interface CalculatorWorkspaceProps {
   /** Prefix of every DOM id inside the workspace; unique on the page. */
   readonly id?: string;
   /**
-   * The graph slot: where the graph panel of #348 mounts. It is drawn in graphing mode only, above the expressions.
-   * Without it, graphing mode shows the expressions alone.
+   * What graphing mode draws above the expressions. By default it is the graph bound to this store (`WorkspaceGraph`:
+   * the rows, the angle unit and the saved view); a host may put something else in its place, as a gallery lab does.
    */
   readonly graphPanel?: ComponentChildren;
   /** Put focus in the expression the keypad types into when the workspace mounts. */
@@ -64,6 +65,8 @@ function caretWords(number: number, { text, start }: Field): string {
   return ct('announceCaret', { number, position: start, length: text.length });
 }
 
+const NO_LABELS: ReadonlyMap<string, string> = new Map();
+
 /**
  * The calculator workspace (#347): editable expression rows over one evaluation session, an angle unit, the modes the
  * module allows, undo and redo, clear, the scientific keypad and the history of committed results.
@@ -78,6 +81,9 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
   const { state } = store;
   const { expressions } = state;
   const evaluation = useEvaluation(expressions, state.angle);
+  // Graphing mode: the rows the graph draws, by the names it gives them, so a row in x reads as graphed (#349).
+  const graphing = state.mode === 'graphing';
+  const graphLabels = useMemo(() => (graphing ? graphedRows(expressions, state.angle) : NO_LABELS), [graphing, expressions, state.angle]);
   const inputs = useRef(new Map<string, HTMLInputElement>());
   const selections = useRef(new Map<string, { start: number; end: number }>());
   const root = useRef<HTMLElement>(null);
@@ -148,7 +154,9 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
   function settle(row: CalculatorExpression, outputs: Outputs) {
     const output = outputs.get(row.id);
     if (!output || !row.visible) return;
-    const description = describeOutput(output, row.text);
+    const now = store.state;
+    const graphed = now.mode === 'graphing' ? graphedAs(output, graphedRows(now.expressions, now.angle).get(row.id)) : null;
+    const description = graphed !== null ? ct('resultGraphed', { name: graphed }) : describeOutput(output, row.text);
     if (!description) return;
     const rows = store.state.expressions;
     const index = rows.findIndex(item => item.id === row.id);
@@ -372,7 +380,7 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
 
   const failures = expressions.filter(item => {
     const output = evaluation.outputs.get(item.id);
-    return item.visible && output && isFailure(output.result);
+    return item.visible && output && isFailure(output.result) && graphedAs(output, graphLabels.get(item.id)) === null;
   }).length;
 
   return <section class="Calc" ref={root} id={idPrefix} aria-label={calculatorText.workspace} data-mode={state.mode}
@@ -396,12 +404,13 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
       </div>
     </div>
 
-    {state.mode === 'graphing' && graphPanel ? <section class="Calc__graph" aria-label={calculatorText.graph}>{graphPanel}</section> : null}
+    {state.mode === 'graphing' ? <section class="Calc__graph" aria-label={calculatorText.graph}>{graphPanel ?? <WorkspaceGraph store={store} />}</section> : null}
 
     <ol class="Calc__rows" aria-label={calculatorText.expressions}>
       {expressions.map((expression, index) => <ExpressionRow key={expression.id} expression={expression} number={index + 1}
         total={expressions.length} output={evaluation.outputs.get(expression.id)} failed={evaluation.failed}
         target={expression.id === target.id} idPrefix={idPrefix} handlers={handlers}
+        graphed={graphedAs(evaluation.outputs.get(expression.id), graphLabels.get(expression.id))}
         inputRef={(rowId, element) => { if (element) inputs.current.set(rowId, element); else inputs.current.delete(rowId); }} />)}
     </ol>
 

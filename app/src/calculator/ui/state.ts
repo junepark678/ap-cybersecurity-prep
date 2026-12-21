@@ -6,8 +6,9 @@ import type { Angle } from '../types';
  * visible}], viewport, tables}`. Only source text persists; every result is recomputed from it. The workspace never
  * writes results, history, caret positions or undo steps into it.
  *
- * `viewport` and `tables` belong to the graph (#348) and table (#349) work. The workspace does not read or change
- * them: a stored value of the right outer shape (an object or null, and an array) is carried through untouched.
+ * `viewport` and `tables` belong to the graph (#348). The workspace's graph reads them with `restorePlotState` and
+ * saves them through the store (`setPlot`); this reader only checks their outer shape (an object or null, and an
+ * array) and carries them through untouched.
  */
 export const STATE_VERSION = 1;
 

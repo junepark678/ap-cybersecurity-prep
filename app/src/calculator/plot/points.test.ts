@@ -1,0 +1,228 @@
+import { describe, expect, it, vi } from 'vitest';
+import type { Angle } from '../types';
+import { compileAll, type PlotFunction, type PlottableFunction } from './compile';
+import { plotJob } from './jobs';
+import { honestText, pointsJob, POINTS, ulp, type PointsResult } from './points';
+import type { Viewport } from './viewport';
+
+/**
+ * Point discovery (#349) beyond the hand-derived corpus (points.corpus.test.ts): the honest-digits rule, the paths that
+ * must say something in words instead of listing a point, the step budget, and the job's shape. Expected values are
+ * closed forms written here.
+ */
+
+const budget = vi.hoisted(() => ({ steps: null as number | null }));
+vi.mock('../limits', async importOriginal => {
+  const real = await importOriginal<typeof import('../limits')>();
+  return { LIMITS: new Proxy(real.LIMITS, { get: (target, key) => (key === 'pointsJobSteps' && budget.steps !== null ? budget.steps : target[key as keyof typeof target]) }) };
+});
+
+const VIEW: Viewport = { xMin: -10, xMax: 10, yMin: -10, yMax: 10 };
+
+function run(rows: readonly (string | PlotFunction)[], view: Viewport = VIEW, angle: Angle = 'radians', columns = 800): PointsResult & { yields: number; spent: number } {
+  const inputs = rows.map((row, index) => (typeof row === 'string' ? { id: `r${index + 1}`, text: row } : row));
+  const compiled = compileAll(inputs, angle);
+  const spec = { view, columns, height: 400 };
+  const plot = plotJob(compiled, spec);
+  let drawn = plot.next();
+  while (!drawn.done) drawn = plot.next();
+  // Every evaluation step the points job spends, counted from the budgets it hands the functions.
+  let spent = 0;
+  const counted = compiled.filter((fn): fn is PlottableFunction => fn.ok).map(fn => ({
+    ...fn,
+    *evaluate(x: number, budget: { remaining: number }) {
+      const before = budget.remaining;
+      const value = yield* fn.evaluate(x, budget);
+      spent += before - budget.remaining;
+      return value;
+    }
+  }));
+  const job = pointsJob(counted, drawn.value, spec);
+  let yields = 0;
+  let found = job.next();
+  while (!found.done) { yields += 1; found = job.next(); }
+  return { ...found.value, yields, spent };
+}
+
+const roots = (result: PointsResult, id = 'r1') => result.points.filter(point => point.kinds.includes('root') && point.ids[0] === id).map(point => point.x);
+const kinds = (result: PointsResult) => result.points.map(point => `${point.kinds.join('+')}:${point.ids.join('&')}@${point.xText}`);
+
+describe('honest digits', () => {
+  it('prints the digits a half-width allows, to the last place within it, and no more than twelve', () => {
+    expect(honestText(Math.SQRT2, 1e-15)).toBe('1.41421356237');
+    expect(honestText(Math.PI / 2, 2.4e-7)).toBe('1.570796');
+    expect(honestText(1234.5678, 0.01)).toBe('1234.57');
+    expect(honestText(-2.5e-7, 1e-20)).toBe('-2.5e-7');
+    expect(honestText(1.0000004, 1e-5)).toBe('1');
+    // A value smaller than its last place is 0, never -0 and never a string of noise.
+    expect(honestText(3e-19, 1e-15)).toBe('0');
+    expect(honestText(-3e-19, 1e-15)).toBe('0');
+    // No half-width below the spacing of doubles is believed.
+    expect(honestText(0.1, 0)).toBe('0.1');
+  });
+
+  it('measures the spacing of doubles', () => {
+    expect(ulp(1)).toBe(2 ** -52);
+    expect(ulp(1.5)).toBe(2 ** -52);
+    expect(ulp(2)).toBe(2 ** -51);
+    expect(ulp(-1000)).toBe(2 ** -43);
+    expect(ulp(0)).toBe(2 ** -1074);
+    expect(ulp(Infinity)).toBe(Infinity);
+  });
+});
+
+describe('what is never a root', () => {
+  it('lists no pole, jump or hole as a root, at any of several views', () => {
+    const views: Viewport[] = [VIEW, { xMin: -3, xMax: 3, yMin: -5, yMax: 5 }, { xMin: -1000, xMax: 1000, yMin: -10, yMax: 10 }, { xMin: 0.5, xMax: 1.5, yMin: -1, yMax: 1 }];
+    for (const view of views) {
+      expect(roots(run(['1/x'], view)), JSON.stringify(view)).toEqual([]);
+      expect(roots(run(['1/(x-1)^2'], view))).toEqual([]);
+      expect(roots(run(['abs(x-1)/(x-1)'], view))).toEqual([]);
+      // The hole at 1 is not a root; -1 is, when in view.
+      expect(roots(run(['(x^2-1)/(x-1)'], view))).toEqual(view.xMin < -1 ? [-1] : []);
+      // floor(x) - 0.5 is never 0: it steps over zero at x = 1.
+      expect(roots(run(['floor(x)-0.5'], view))).toEqual([]);
+    }
+  });
+
+  it('lists the roots of tan(x) at k pi and none at its poles, over several periods', () => {
+    const found = roots(run(['tan(x)'], { xMin: -10, xMax: 10, yMin: -10, yMax: 10 }));
+    expect(found.map(x => Math.round(x / Math.PI))).toEqual([-3, -2, -1, 0, 1, 2, 3]);
+    for (const x of found) expect(Math.abs(x - Math.round(x / Math.PI) * Math.PI)).toBeLessThan(1e-14);
+  });
+
+  it('lists nothing for a row it cannot draw, and says why: a syntax error, an unknown name', () => {
+    for (const bad of ['2x+', 'foo(x)', 'x^']) {
+      const result = run([bad, 'x^2-1']);
+      expect(result.points.every(point => point.ids.every(id => id === 'r2')), bad).toBe(true);
+      expect(roots(result, 'r2')).toEqual([-1, 1]);
+      const note = result.notes.find(each => each.kind === 'notDrawn');
+      expect(note && note.kind === 'notDrawn' && note.failure?.message, bad).toBeTruthy();
+      // No intersections either: half a pair is no pair.
+      expect(result.points.some(point => point.kinds.includes('intersection'))).toBe(false);
+    }
+  });
+
+  it('skips variables, blank rows and hidden rows, without a note; a constant row is a level line that can be met', () => {
+    const result = run(['a=3', '', { id: 'r3', text: 'x^2-4', visible: false }, 'x-1']);
+    expect(kinds(result)).toEqual(['root:r4@1']);
+    expect(result.notes).toEqual([]);
+    // 3 + 4 is drawn as the line y = 7: no root, no extremum (it is level everywhere, so says nothing), met by x - 1 at 8.
+    const constant = run(['3+4', 'x-1']);
+    expect(kinds(constant)).toEqual(['root:r2@1', 'intersection:r1&r2@8']);
+    expect(constant.notes).toEqual([]);
+  });
+});
+
+describe('every canvas width', () => {
+  // Found in the sitting's calculator panel: at an odd number of columns the samples either side of a turn at x = 0 can be
+  // a rounding error apart, and the turn was taken for rounding (or two equal samples for a level stretch).
+  it('finds the same points at every width from 150 to 900 columns, and says nothing else', () => {
+    const cases: [string[], Viewport, string[]][] = [
+      [['x^2-2', 'x'], VIEW, ['root:r1@-1.41421356237', 'intersection:r1&r2@-1', 'root:r2@0', 'minimum:r1@0', 'root:r1@1.41421356237', 'intersection:r1&r2@2']],
+      [['x^3-3x'], { xMin: -3, xMax: 3, yMin: -5, yMax: 5 }, ['root:r1@-1.73205080757', 'maximum:r1@-1', 'root:r1@0', 'minimum:r1@1', 'root:r1@1.73205080757']],
+      [['sin(x)^2+cos(x)^2'], { xMin: -10, xMax: 10, yMin: 0, yMax: 2 }, []]
+    ];
+    for (const [rows, view, expected] of cases) {
+      for (let columns = 150; columns <= 900; columns += 7) {
+        const result = run(rows, view, 'radians', columns);
+        expect(kinds(result), `${rows.join(', ')} at ${columns} columns`).toEqual(expected);
+        expect(result.notes, `${rows.join(', ')} at ${columns} columns`).toEqual([]);
+      }
+    }
+  }, 60_000);
+});
+
+describe('what is said in words', () => {
+  it('says where sin(1/x) could not be resolved and that there are more roots and extrema; every root it lists is one', () => {
+    const result = run(['sin(1/x)'], { xMin: -1, xMax: 1, yMin: -2, yMax: 2 });
+    expect(result.notes.map(note => note.kind)).toEqual(expect.arrayContaining(['unresolved', 'more']));
+    const listed = roots(result);
+    expect(listed.length).toBeGreaterThan(10);
+    for (const x of listed) {
+      // sin(1/x) = 0 at x = 1/(k pi).
+      const k = Math.round(1 / (x * Math.PI));
+      expect(Math.abs(x - 1 / (k * Math.PI)), `x = ${x}`).toBeLessThan(1e-15);
+    }
+  });
+
+  it('says a function is zero on a stretch, and level at its extreme, instead of listing a point', () => {
+    expect(run(['floor(x)'], { xMin: -2.5, xMax: 2.5, yMin: -3, yMax: 3 }).notes).toEqual([{ kind: 'zero', ids: ['r1'], from: expect.closeTo(0, 2), to: expect.closeTo(1, 2) }]);
+    const level = run(['max(1,x^2)']);
+    expect(level.points).toEqual([]);
+    expect(level.notes).toEqual([{ kind: 'level', ids: ['r1'], extreme: 'minimum', y: 1, from: expect.closeTo(-1, 1), to: expect.closeTo(1, 1) }]);
+    const top = run(['min(4,9-x^2)'], { xMin: -4, xMax: 4, yMin: -10, yMax: 10 });
+    expect(top.notes.filter(note => note.kind === 'level').map(note => note.kind === 'level' && note.extreme)).toEqual(['maximum']);
+    expect(roots(top).map(x => x / 3)).toEqual([-1, 1]);
+  });
+
+  it('lists rounding noise as nothing: sin(x)^2 + cos(x)^2 has no point', () => {
+    const result = run(['sin(x)^2+cos(x)^2'], { xMin: -10, xMax: 10, yMin: 0, yMax: 2 });
+    expect(result.points).toEqual([]);
+    expect(result.notes).toEqual([]);
+  });
+
+  it('pairs the first eight drawn functions and says the rest were not paired', () => {
+    const rows = Array.from({ length: 9 }, (_, index) => `x-${index}`);
+    const result = run(rows);
+    expect(result.notes).toContainEqual({ kind: 'pairsLimited', count: POINTS.pairFunctions });
+    // Parallel lines never meet; each has its root at its own integer.
+    expect(result.points.map(point => point.x)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  });
+});
+
+describe('endpoints', () => {
+  it('lists the end of a domain at the edge of the view only where the domain ends exactly there', () => {
+    expect(kinds(run(['sqrt(x)'], { xMin: 0, xMax: 4, yMin: -1, yMax: 3 }))).toEqual(['root+endpoint:r1@0']);
+    // Its lowest value in view is at the edge, which is no minimum: the curve goes on beyond the view.
+    expect(kinds(run(['x^2'], { xMin: 0, xMax: 4, yMin: -1, yMax: 20 }))).toEqual(['root:r1@0']);
+    expect(kinds(run(['x+1'], { xMin: 0, xMax: 4, yMin: -1, yMax: 20 }))).toEqual([]);
+  });
+
+  it('gives an endpoint where the curve settles, and not where it runs off: x ln(x) and ln(x) at 0', () => {
+    const settles = run(['x*ln(x)'], { xMin: -1, xMax: 2, yMin: -1, yMax: 2 });
+    expect(kinds(settles)).toEqual(['endpoint:r1@0', 'minimum:r1@0.3678794', 'root:r1@1']);
+    // The minimum of x ln x is at 1/e, y = -1/e.
+    const minimum = settles.points[1]!;
+    expect(Math.abs(minimum.x - Math.exp(-1))).toBeLessThanOrEqual(minimum.xError);
+    expect(Math.abs(minimum.y + Math.exp(-1))).toBeLessThanOrEqual(minimum.yError);
+    expect(kinds(run(['ln(x)'], { xMin: -1, xMax: 2, yMin: -3, yMax: 2 }))).toEqual(['root:r1@1']);
+  });
+});
+
+describe('the job', () => {
+  it('yields with every evaluation step, so it can be sliced and cancelled, and gives the same result every time', () => {
+    const first = run(['x^3-3x', 'x']);
+    const second = run(['x^3-3x', 'x']);
+    expect(first.yields).toBeGreaterThanOrEqual(first.spent);
+    expect(first.spent).toBeGreaterThan(100);
+    expect(first.spent).toBeLessThanOrEqual(600_000);
+    expect(second).toEqual(first);
+  });
+
+  it('reads trigonometric rows in the angle unit of the calculator', () => {
+    const found = roots(run(['sin(x)'], { xMin: -200, xMax: 200, yMin: -2, yMax: 2 }, 'degrees'));
+    expect(found).toEqual([-180, 0, 180]);
+  });
+
+  it('stops at its step budget, keeps what it had checked, and says what is unfinished', () => {
+    const whole = run(['sin(x)', 'cos(x)']);
+    expect(whole.notes).toEqual([]);
+    budget.steps = 4_000;
+    try {
+      const result = run(['sin(x)', 'cos(x)']);
+      // A step or two over at most: an evaluation that has started finishes its step.
+      expect(result.spent).toBeLessThanOrEqual(4_000 + 4);
+      expect(result.points.length).toBeLessThan(whole.points.length);
+      expect(result.notes.filter(note => note.kind === 'unfinished').length).toBeGreaterThan(0);
+      // Whatever it listed is still right: roots of sin at k pi, of cos at pi/2 + k pi.
+      for (const point of result.points.filter(each => each.kinds.includes('root'))) {
+        const offset = point.ids[0] === 'r1' ? 0 : Math.PI / 2;
+        const k = Math.round((point.x - offset) / Math.PI);
+        expect(Math.abs(point.x - offset - k * Math.PI)).toBeLessThanOrEqual(point.xError + 1e-15);
+      }
+    } finally {
+      budget.steps = null;
+    }
+  });
+});

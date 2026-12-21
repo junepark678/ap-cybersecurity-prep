@@ -1,0 +1,42 @@
+import { useMemo } from 'preact/hooks';
+import { compileAll, GraphPanel, restorePlotState, type PlotState } from '../plot';
+import { isFailure, type Angle, type RowOutput } from '../types';
+import type { CalculatorExpression } from './state';
+import type { CalculatorStore } from './store';
+
+export interface WorkspaceGraphProps {
+  readonly store: CalculatorStore;
+  /** False while the calculator cannot be used: the graph's running work is cancelled and none is started. */
+  readonly active?: boolean;
+}
+
+/**
+ * The graph's name for each row it draws (`y1`, `f(x)`), by row id: only parsing and resolving names, no evaluation. The
+ * graph reads a bare expression in x (`x^2-2`) as a function of x, which the row evaluator cannot give one value.
+ */
+export function graphedRows(expressions: readonly CalculatorExpression[], angle: Angle): ReadonlyMap<string, string> {
+  const labels = new Map<string, string>();
+  for (const fn of compileAll(expressions, angle)) if (fn.ok) labels.set(fn.id, fn.label);
+  return labels;
+}
+
+/**
+ * In graphing mode, a row the graph draws whose only problem for the row evaluator is a name it does not know (that
+ * name is x, the graph's own) is graphed, not wrong: the name the graph gives it, or null for any other row.
+ */
+export function graphedAs(output: RowOutput | undefined, label: string | undefined): string | null {
+  return label !== undefined && output !== undefined && isFailure(output.result) && output.result.code === 'unknownName' ? label : null;
+}
+
+/**
+ * The workspace's graph (ADR 0004 section 4, G5 of #348): the graph panel bound to the store. It draws the store's rows
+ * in the store's angle unit, and reads and saves its view and table of values through the store's `viewport` and
+ * `tables`, so the plot is part of the attempt's calculator state and is still there when the panel is closed and
+ * opened again. Entries of `tables` after the first are left as they were, for a later table layer.
+ */
+export function WorkspaceGraph({ store, active = true }: WorkspaceGraphProps) {
+  const { expressions, angle, viewport, tables } = store.state;
+  const plot = useMemo(() => restorePlotState(viewport, tables).state, [viewport, tables]);
+  return <GraphPanel functions={expressions} angle={angle} state={plot} active={active}
+    onStateChange={(next: PlotState) => store.setPlot({ ...next.viewport }, next.tables)} />;
+}

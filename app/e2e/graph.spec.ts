@@ -512,7 +512,7 @@ test.describe('graph panel: keyboard and focus', () => {
     await openLab(page, appUrl);
     await button(page, 'Add row').focus();
     const names: string[] = [];
-    for (let step = 0; step < 25; step += 1) {
+    for (let step = 0; step < 27; step += 1) {
       await page.keyboard.press('Tab');
       names.push(await page.evaluate(() => {
         const element = document.activeElement as HTMLElement | null;
@@ -525,6 +525,8 @@ test.describe('graph panel: keyboard and focus', () => {
       'button:Pan left', 'button:Pan right', 'button:Pan up', 'button:Pan down', 'button:Zoom in', 'button:Zoom out', 'button:Reset view',
       expect.stringMatching(/^canvas:Graph of y1, f\(x\), g\(x\)\./),
       'select:Function', 'input:Trace position', 'input:x', 'button:Previous root', 'button:Next root',
+      // The points (#349): the filter, then the list box as one tab stop.
+      'select:Show', 'ul:Points found',
       'input:x min', 'input:x max', 'input:y min', 'input:y max', 'button:Apply bounds',
       'input:Start x', 'input:Step', 'button:Update table', 'button:Earlier rows', 'button:Later rows', 'button:Fit table to view',
       'div:Table of values, scrollable'
@@ -621,9 +623,11 @@ test.describe('graph panel: keyboard and focus', () => {
 test.describe('graph panel: narrow window and zoom', () => {
   async function everyControlReachable(page: Page): Promise<void> {
     await expectNoHorizontalOverflow(page);
-    const controls = page.locator('.Graph button, .Graph input, .Graph select, .Graph canvas, .Graph .Graph__tableWrap');
+    const controls = page.locator('.Graph button, .Graph input, .Graph select, .Graph canvas, .Graph [role="listbox"], .Graph .Graph__tableWrap');
+    // The points list (#349) is there once the points of the view have been found.
+    await expect(page.locator('.Graph [role="listbox"]')).toBeVisible();
     const count = await controls.count();
-    expect(count).toBe(25);
+    expect(count).toBe(27);
     for (let index = 0; index < count; index += 1) {
       const control = controls.nth(index);
       await expectInView(control, page);
@@ -687,7 +691,7 @@ test.describe('graph panel: narrow window and zoom', () => {
       // The table fills in after the graph: tabbing while rows are still arriving moves the layout under the focus.
       await tableSettled(page);
       await button(page, 'Add row').focus();
-      for (let step = 0; step < 25; step += 1) {
+      for (let step = 0; step < 27; step += 1) {
         await page.keyboard.press('Tab');
         const box = await page.evaluate(() => {
           const rect = document.activeElement!.getBoundingClientRect();

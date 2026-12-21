@@ -1,5 +1,6 @@
 import { clamp, formatNumber, tidy, tidyFine } from './numbers';
 import type { PlotEntry } from './jobs';
+import type { PointKind } from './points';
 import { ticksFor, tickLabel, type Ticks } from './ticks';
 import { xToPx, yToPx, type PlotRect, type Viewport } from './viewport';
 
@@ -64,6 +65,15 @@ export interface TraceMarker {
   readonly text: string;
 }
 
+/** A point found on a curve (#349): its place, what it is (which sets the marker's shape) and its curve's style. */
+export interface PointMarker {
+  readonly x: number;
+  readonly y: number;
+  readonly kind: PointKind;
+  readonly style: CurveStyle;
+  readonly selected: boolean;
+}
+
 export interface DrawInput {
   readonly size: CanvasSize;
   readonly view: Viewport;
@@ -71,6 +81,8 @@ export interface DrawInput {
   /** Position of each entry in the original function list, for stable styles when some rows are hidden. */
   readonly styleIndex: readonly number[];
   readonly trace: TraceMarker | null;
+  /** The points listed by the panel, marked on their curves; none by default. */
+  readonly points?: readonly PointMarker[];
   readonly fontFamily: string;
 }
 
@@ -98,6 +110,7 @@ export function drawGraph(ctx: Context2D, input: DrawInput): void {
     if (end) labels.push({ text: entry.label, colour: style.colour, x: MARGINS.left + clamp(xToPx(view, rect, end.x), -DRAW_CLAMP, DRAW_CLAMP), y: MARGINS.top + clamp(yToPx(view, rect, end.y), -DRAW_CLAMP, DRAW_CLAMP) });
   }
   drawEndLabels(ctx, rect, labels, input.fontFamily);
+  if (input.points?.length) drawPoints(ctx, view, rect, input.points);
   if (input.trace) drawTrace(ctx, view, rect, input.trace, input.fontFamily);
   ctx.restore();
 
@@ -309,6 +322,61 @@ function lastVisible(segments: readonly (readonly number[])[], view: Viewport): 
     }
   }
   return null;
+}
+
+/**
+ * Each listed point as a small marker on its curve, its shape saying what it is without colour: a circle for a root or an
+ * intersection, a triangle pointing up for a maximum and down for a minimum, a square for an endpoint. The chosen point has
+ * a dark ring around it as well (the trace marker and its readout are drawn over it).
+ */
+function drawPoints(ctx: Context2D, view: Viewport, rect: PlotRect, points: readonly PointMarker[]): void {
+  ctx.setLineDash([]);
+  for (const point of [...points].sort((a, b) => Number(a.selected) - Number(b.selected))) {
+    if (point.x < view.xMin || point.x > view.xMax || point.y < view.yMin || point.y > view.yMax) continue;
+    const x = MARGINS.left + xToPx(view, rect, point.x);
+    const y = MARGINS.top + yToPx(view, rect, point.y);
+    ctx.beginPath();
+    pointPath(ctx, point.kind, x, y, point.selected ? 6 : 4.5);
+    ctx.fillStyle = PAINT.page;
+    ctx.fill();
+    ctx.strokeStyle = point.style.colour;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    if (point.selected) {
+      ctx.beginPath();
+      ctx.arc(x, y, 11, 0, Math.PI * 2);
+      ctx.strokeStyle = PAINT.ink;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+}
+
+/** The outline of a point marker of `size` (its half-width) centred on (x, y). */
+function pointPath(ctx: Context2D, kind: PointKind, x: number, y: number, size: number): void {
+  switch (kind) {
+    case 'maximum':
+      ctx.moveTo(x, y - size * 1.2);
+      ctx.lineTo(x + size, y + size * 0.8);
+      ctx.lineTo(x - size, y + size * 0.8);
+      ctx.lineTo(x, y - size * 1.2);
+      break;
+    case 'minimum':
+      ctx.moveTo(x, y + size * 1.2);
+      ctx.lineTo(x + size, y - size * 0.8);
+      ctx.lineTo(x - size, y - size * 0.8);
+      ctx.lineTo(x, y + size * 1.2);
+      break;
+    case 'endpoint':
+      ctx.moveTo(x - size, y - size);
+      ctx.lineTo(x + size, y - size);
+      ctx.lineTo(x + size, y + size);
+      ctx.lineTo(x - size, y + size);
+      ctx.lineTo(x - size, y - size);
+      break;
+    default:
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+  }
 }
 
 function drawTrace(ctx: Context2D, view: Viewport, rect: PlotRect, trace: TraceMarker, fontFamily: string): void {

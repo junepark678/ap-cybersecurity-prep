@@ -4,6 +4,7 @@ import { expectNoHorizontalOverflow, measure, pressCode } from './harness.ts';
 import { resumeFromHome, seedSitting, sittingRecord, storedRecord } from './support/sitting.ts';
 import { calculatorText as words, ct } from '../src/text/calculator.ts';
 import { calculatorLabText as lab } from '../src/text/calculator-lab.ts';
+import { graphText as graphWords } from '../src/text/graph.ts';
 import { text } from '../src/text/catalogue.ts';
 
 /**
@@ -34,7 +35,8 @@ const workspace = (page: Page, attempt = 'A') => page.locator(`#lab-${attempt}`)
 const field = (scope: Locator, number: number) => scope.getByRole('textbox', { name: ct('expressionLabel', { number }), exact: true });
 const row = (scope: Locator, number: number) => scope.locator('.CalcRow').nth(number - 1);
 const result = (scope: Locator, number: number) => row(scope, number).locator('.CalcRow__result');
-const status = (scope: Locator) => scope.getByRole('status');
+/** The workspace's own announcer, not the graph's status lines inside it. */
+const status = (scope: Locator) => scope.locator(':scope > [role="status"]');
 const button = (scope: Locator, name: string) => scope.getByRole('button', { name, exact: true });
 const key = (scope: Locator, name: string) => scope.getByRole('group', { name: /^Keypad, typing into/ }).getByRole('button', { name, exact: true });
 /** A choice in the lab's own masthead (attempt, policy, view), not one of the workspace's. */
@@ -287,7 +289,7 @@ test.describe('the calculator workspace (#347)', () => {
     await expect(result(calc, 1)).toHaveText('= 3');
   });
 
-  test('switches the angle unit and the allowed modes, keeping every expression; the graph slot mounts in graphing mode', async ({ page, appUrl, shot }) => {
+  test('switches the angle unit and the allowed modes, keeping every expression; the graph mounts in graphing mode', async ({ page, appUrl, shot }) => {
     await openLab(page, appUrl);
     const calc = workspace(page);
     await commit(calc, 1, 'sin(30)');
@@ -312,16 +314,20 @@ test.describe('the calculator workspace (#347)', () => {
     await button(calc, words.redo).click();
     await expect(result(calc, 1)).toHaveText('= 0.5');
 
-    // Switchable: scientific and graphing, the expressions kept; the graph slot only in graphing mode.
+    // Switchable: scientific and graphing, the expressions kept; the graph only in graphing mode.
     const before = await texts(calc);
     await expect(calc.locator('.Calc__graph')).toHaveCount(0);
     await calc.locator('.Segmented__option', { hasText: words.modeGraphing }).click();
     await expect(calc).toHaveAttribute('data-mode', 'graphing');
     await expect(status(calc)).toHaveText(ct('announceMode', { mode: words.modeGraphing }));
-    await expect(calc.getByRole('region', { name: words.graph })).toContainText(lab.graphSlot);
+    // The real graph of the workspace's rows (#349, G5): each row a level line, y = 0.5 and y = 90 in degrees.
+    const graph = calc.getByRole('region', { name: words.graph });
+    await expect(graph.locator('canvas.Graph__canvas')).toBeVisible();
+    await expect(graph.locator('.Graph__function')).toHaveCount(2);
+    await expect(graph.locator('.Graph__pointsStatus')).toHaveText(graphWords.pointsEmptyAll);
     await expect(texts(calc)).resolves.toEqual(before);
     await expect(result(calc, 1)).toHaveText('= 0.5');
-    await shot('graphing-mode-slot', calc);
+    await shot('graphing-mode-graph', calc);
     await calc.locator('.Segmented__option', { hasText: words.modeScientific }).click();
     await expect(calc.locator('.Calc__graph')).toHaveCount(0);
     await expect(texts(calc)).resolves.toEqual(before);

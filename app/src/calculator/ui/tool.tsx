@@ -57,7 +57,7 @@ export interface CalculatorToolOptions {
   /** Access is lost for now (time up, a read-only window, an open modal): the panel closes and its work stops. */
   readonly blocked?: boolean;
   readonly stores: CalculatorStores;
-  /** The graph slot, passed through to the workspace (#348). */
+  /** Replaces the workspace's own graph in graphing mode (a gallery lab's stand-in); by default the store's graph is drawn. */
   readonly graphPanel?: ComponentChildren;
 }
 

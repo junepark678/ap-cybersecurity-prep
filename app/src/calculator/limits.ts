@@ -25,6 +25,12 @@ export const LIMITS = {
   /** Evaluation steps all functions together may spend in one graph job (ADR 0004 amendment, section 4). */
   plotJobSteps: 200_000,
   /**
+   * Evaluation steps all functions and pairs together may spend in one points job: roots, extrema, endpoints and
+   * intersections of the drawn functions (ADR 0004 amendment, section 4, #349). Each function and each pair is granted at most
+   * `plotFunctionSteps` of it.
+   */
+  pointsJobSteps: 600_000,
+  /**
    * How many derivatives and integrals can be evaluating at once, one inside another's sampled expression
    * (through user functions too). Recorded in ADR 0004 sections 2 and 3 (the #359 amendment): it bounds the
    * generator nesting that one calculus operator inside another's integrand costs, so no chain of rows can

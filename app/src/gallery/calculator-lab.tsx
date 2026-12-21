@@ -15,7 +15,7 @@ import { calculatorLabText as labText } from '../text/calculator-lab';
 
 /**
  * The calculator lab (development builds only, dist/gallery-calculator.html): the shipped calculator workspace of
- * #347 on its own, and mounted in the real exam frame through the same tool hook the sitting uses, under a policy the
+ * #347, with its graph (#348, #349) in graphing mode, on its own, and mounted in the real exam frame through the same tool hook the sitting uses, under a policy the
  * lab chooses (no exam package runs a calculator module yet; #339 and #341 bring versioned plans to the sitting).
  * Each lab attempt's state is the ADR 0004 shape, kept in local storage under its own key, which stands in for the
  * attempt's `tools.calculator` until #350 stores it with the attempt.
@@ -57,10 +57,6 @@ function useStored(attempt: Attempt): string | null {
   try { return localStorage.getItem(storageKey(attempt)); } catch { return null; }
 }
 
-function GraphSlot() {
-  return <div class="CalcLab__graphSlot">{labText.graphSlot}</div>;
-}
-
 /**
  * The region keys (F6 and Shift+F6, and their fallbacks) through the shell's own key dispatcher, bound as the sitting
  * binds them (shell/sitting-keys.ts), so the frame view cycles its regions, the calculator panel among them, as a
@@ -74,7 +70,7 @@ function useRegionKeys() {
 }
 
 function FrameView({ stores, policy, attempt }: { stores: CalculatorStores; policy: CalculatorPolicy; attempt: Attempt }) {
-  const tool = useCalculatorTool({ policy, attempt, stores, graphPanel: <GraphSlot /> });
+  const tool = useCalculatorTool({ policy, attempt, stores });
   useRegionKeys();
   const model: FrameModel = {
     section: 'I', title: labText.frameTitle, studentName: labText.frameStudent, review: false, back: false, next: true,
@@ -99,7 +95,7 @@ function WorkspaceView({ stores, policy, attempt }: { stores: CalculatorStores; 
     <div class="CalcLab__bench">
       <TextButton variant="link" onClick={() => setOpen(value => !value)}>{open ? labText.leave : labText.reopen}</TextButton>
       {!store ? <p class="CalcLab__note" id="lab-off">{labText.off}</p>
-        : open ? <div class="CalcLab__card"><CalculatorWorkspace key={attempt} store={store} id={`lab-${attempt}`} graphPanel={<GraphSlot />} /></div>
+        : open ? <div class="CalcLab__card"><CalculatorWorkspace key={attempt} store={store} id={`lab-${attempt}`} /></div>
           : <p class="CalcLab__note" id="lab-left">{labText.left}</p>}
     </div>
     <section class="CalcLab__stored" aria-labelledby="lab-stored-title">

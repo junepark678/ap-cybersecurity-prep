@@ -45,7 +45,8 @@ export const HISTORY_LIMIT = 30;
  * One calculator's working state: the stored ADR shape, its undo and redo steps, and the history of committed
  * results. The host keeps a store for as long as the attempt is open, so closing and reopening the workspace keeps
  * everything; only `state` is handed to `onChange` for storage. Undo and redo cover every change to the
- * expressions and the angle unit; switching mode is a view change and is not undone.
+ * expressions and the angle unit; switching mode and moving the graph's view or table are view changes and are not
+ * undone.
  */
 export class CalculatorStore {
   private current: CalculatorState;
@@ -157,6 +158,16 @@ export class CalculatorStore {
     this.changed();
   }
 
+  /**
+   * Saves the graph's `viewport` and `tables` (ADR 0004 section 5), as the graph gives them. Like the mode, they are a
+   * view of the expressions and not an undo step: undo and redo keep the view that is open now.
+   */
+  setPlot(viewport: Readonly<Record<string, unknown>>, tables: readonly unknown[]): void {
+    if (JSON.stringify([viewport, tables]) === JSON.stringify([this.current.viewport, this.current.tables])) return;
+    this.current = { ...this.current, viewport, tables };
+    this.changed();
+  }
+
   /** Removes every expression and leaves one empty one. The angle unit, mode, viewport and tables stay. */
   clearAll(): string {
     const id = nextExpressionId(this.allIds());
@@ -187,8 +198,8 @@ export class CalculatorStore {
     if (!step) return null;
     const before = this.current;
     to.push({ state: before, about: step.about });
-    // Mode is a view choice, not an undo step: travelling keeps the mode that is open now.
-    this.current = { ...step.state, mode: before.mode };
+    // Mode and the graph's view are view choices, not undo steps: travelling keeps the ones open now.
+    this.current = { ...step.state, mode: before.mode, viewport: before.viewport, tables: before.tables };
     this.burst = null;
     this.changed();
     return { id: step.about, caret: step.about === null ? null : caretAfter(before, step.state, step.about) };
