@@ -340,6 +340,12 @@ or symbolic link is never followed, and only files this run created are ever mov
 failed replacement restores from the snapshots, and a cleanup failure is reported, not raised. The
 lock file is never deleted and is ignored by git.
 
+If a restrictive `umask` such as `0777` left `.freeze.lock` without owner read or write access,
+restore your normal umask first. If the existing lock is a regular file you own, run
+`chmod u+rw reviews/sat/.freeze.lock` (using the actual `--reviews` directory), then retry the
+freeze. Keep the original file in place. An active freeze holds the lock on its inode, so deleting
+or replacing the file could let another freeze lock a different inode and start alongside it.
+
 `apcy blueprint sat check --reviews DIR` checks whichever of these files exist under `DIR` against
 the manifests, recomputing every row; it reports a stale slot hash, a missing or extra row, a wrong
 path inventory, a stale blueprint hash, a status that does not fit its decision and so on. An empty
@@ -449,8 +455,31 @@ or an error with `--complete`, which wants all 147, or 81 or 66 with `--subject`
 run against a blueprint that fails `check`, and an empty or null authored file is a schema error,
 not a record with no items. An id is authored once per invocation: giving the same complete record
 twice, or two files that overlap, is a `conform id` violation. `--complete` is judged for each
-file, so one form drafted in two files is checked with the subject of each. The tests use only synthetic records; real binding of
-compiled v2 packages, the `sat/1` profile and the thresholds to the blueprint is #370's.
+file, so one form drafted in two files is checked with the subject of each.
+
+`apcy blueprint sat conform --package DIR` checks one complete compiled v2 form. It loads the
+manifest and separate question, route-key and answer assets, validates their registrations and
+hashes, and compares them with the current freeze, the `sat/1` profile and all 147 authored
+`sat-item` records. Plan entries, item identities and order, domain, skill, response format, module
+minutes and tools, question content, keys and rationales must agree. The router reads only the scored
+keys for its source module and uses that source's `min-correct` rule and threshold from the profile.
+Pretest questions can appear on a path. Their keys and rationales stay in the authored records,
+outside the compiled scoring and route assets. Scaffolds fail the check.
+
+Each of `ll`, `lu`, `ul` and `uu` must contain exactly its own ordered 98 questions, of which 90
+are scored and 8 are pretests, and take 134 timed minutes. The check uses the answers for the four
+modules on that path and reports the two unused modules separately. For the pilot, once all its
+authored records are ready under #369, run from the repository root:
+
+```sh
+work=$(mktemp -d)
+uv run apcy blueprint sat items plan sat-1 --complete -o "$work/source"
+uv run apcy compile-plan "$work/source" -o "$work/package"
+uv run apcy blueprint sat conform --package "$work/package"
+```
+
+The package conformance tests use a synthetic complete form. The command reports technical
+conformance. Independent solves, review and pilot acceptance have their own evidence.
 
 ## Rules for later stages
 

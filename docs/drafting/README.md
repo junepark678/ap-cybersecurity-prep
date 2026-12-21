@@ -3,10 +3,11 @@
 Owned by milestone A2 (exam drafting system). Store question drafting guidance and records here.
 
 - [`blueprint-rules.md`](blueprint-rules.md): the rule values every blueprint and drafted exam must meet (enforced by `apcy blueprint`/`apcy keys`).
-- [`calculus-bc-blueprint-rules.md`](calculus-bc-blueprint-rules.md): the rules for Calculus BC form blueprints, the `bc-checks/2` protocol and the check ledger (enforced by `apcy blueprint bc`).
+- [`calculus-bc-blueprint-rules.md`](calculus-bc-blueprint-rules.md): the rules for Calculus BC form blueprints, the BC check protocols and the check ledger (enforced by `apcy blueprint bc`).
 - [`calculus-bc-authoring.md`](calculus-bc-authoring.md): how a Calculus BC multiple-choice item is written, drawn, machine-checked, projected and checked for duplicates (item records, figure specs, `apcy blueprint bc items`).
 - [`sat-blueprint-rules.md`](sat-blueprint-rules.md): the rule values of the SAT practice-form blueprints (`blueprints/sat/`, enforced by `apcy blueprint sat`).
 - [`sat-authoring.md`](sat-authoring.md): how a SAT Reading and Writing or Math question is written, drawn, machine-checked, screened and reviewed (item records, figure specs, the draft ledger, `apcy blueprint sat items`).
+- [`review-model-lines.md`](review-model-lines.md) explains how to start and validate review ledgers for BC and SAT forms 2–5.
 - [`verify-hooks.md`](verify-hooks.md): how to prove a computable answer key with `apcy verify` (A0.5).
 - [`content-rules.md`](content-rules.md): the numbered rules every drafted question, stimulus and FRQ follows, each naming the gate command and the rubric criterion that check it.
 - [`drafter-brief.md`](drafter-brief.md): the brief template handed to each drafting cluster, with its placeholders and the check commands.

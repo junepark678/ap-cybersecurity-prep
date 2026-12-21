@@ -30,6 +30,7 @@ Calculus BC outputs are byte-identical to before; the tests still hold them.
 | `tools/apcy/sat_figures.py` | the data-display generator (bar, line, scatter), the read-back check, the offline allowlist |
 | `tools/apcy/sat_clues.py` | the misleading-clue screens and the key-position rules |
 | `tools/apcy/sat_drafts.py` | the author-side ledger: derived screens, solver independence, editorial events |
+| `tools/apcy/sat_solves.py` | standalone blind module packets and sealed evidence for adjudication, with [operator instructions](sat-blind-solves.md) |
 | `tests/sat_machine_lib.py`, `tests/sat_machine_sat1.py` | exact helpers, the accepted-forms derivation and the per-item key recomputation |
 | `reviews/sat/<form>/drafts.yaml` | the author-side ledger rows of the drafted items (schema `sat-review-drafts`) |
 | `reviews/sat/<form>/editorial-<batch>.md` | the report of the editorial check of one batch (written by the reviewer) |
@@ -258,8 +259,8 @@ author lines and items it covers, the `source_sha256` of the item hashes it read
 findings are rows of `findings`. The sealed blind solves are #370's and are not done here. When #370
 runs them it moves a row into `checks.yaml`, which requires the blind-solve reference.
 
-Solver independence follows the ruling on #357: a solver is a model *line*, and every version of
-a line counts as one solver. A solver never solves an item its own line wrote or edited. Every item
+The pilot and existing unversioned draft ledgers follow #357 for solver independence.
+Every version of a model line counts as one solver. A solver never solves an item its own line wrote or edited. Every item
 needs one solve from a family other than the author's; where two solves are required (a hard item),
 they come from two different lines, neither the author's, at least one of another family.
 `check_drafts` enforces it from the `line` and `family` of each solve and of each editorial
@@ -271,6 +272,9 @@ solves to start; recomputed screens cannot be typed to say "clear".
 **Rejected.** Extending `checks.yaml` (every covered row needs a blind-solve ref, so the file would
 be invalid until #370); reusing the BC ledger schema (calculus fields: `rounded`, `truncated`,
 `calc_path`); typing the screens by hand.
+
+For forms 2–5, initialize the draft ledger with
+[`sat-review-drafts/2`](review-model-lines.md) before recording review evidence.
 
 ### 8. Duplicates and misleading clues
 
