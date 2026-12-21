@@ -34,10 +34,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The explorer Ilse Torrance had three sisters, and all three sisters kept travel journals. Historians distinguish the journal that Ilse’s sister ______ kept for fifty years from the journals that her other two sisters kept.
+  - The explorer Ilse Torrance had three sisters, and all three sisters kept travel journals for exactly fifty years. Historians distinguish text printed in the journal of Ilse’s sister ______ from text printed in the other two journals.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: Which choice completes the text so that it conforms to the conventions of Standard English and identifies which of Ilse’s three sisters is meant?
 options:
   A: ', Odile'
   B: 'Odile,'
@@ -48,17 +48,17 @@ support:
   convention: paired-commas-for-supplementary-elements
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because Ilse had three sisters, the name in the blank is needed to identify which sister's journal is meant in contrast with the other two journals. Within “that Ilse’s sister Odile kept for fifty years,” the name Odile restrictively identifies the sister whose journal was kept for fifty years, so it takes no commas.
+  text: Choice C is correct. The passage distinguishes text from one sister’s journal from text in the other two journals, so the name in the blank needs to identify which of Ilse’s three sisters is meant. In “the journal of Ilse’s sister Odile,” Odile identifies that sister within the object of the preposition “of”; it is not set off with commas.
 - type: paragraph
   text: >-
-    Choice A incorrectly puts a comma before Odile, separating the identifying name from “Ilse’s sister” and suggesting the name is extra. Choice B puts a comma after Odile, separating the clause’s subject (“Ilse’s sister Odile”) from its verb (“kept”). Choice D places paired commas around Odile, treating the name as supplementary; without the name, “Ilse’s sister” does not identify which of the three sisters kept the journal, so the name cannot be supplementary.
+    Choice A incorrectly puts a comma before Odile, separating the name from “Ilse’s sister.” Choice B incorrectly puts a comma after Odile, separating “Ilse’s sister Odile” from the phrase “from text printed in the other two journals.” Choice D places paired commas around Odile, treating the name as supplementary; without the name, “the journal of Ilse’s sister” does not identify which of the three sisters is meant.
 distractors:
 - option: A
   error: comma-before-restrictive-name
-  note: Incorrectly separates Odile from “Ilse’s sister”; the name is needed to identify which sister’s journal the clause describes.
+  note: Incorrectly separates Odile from “Ilse’s sister”; the name is needed to identify which sister’s journal is meant.
 - option: B
-  error: comma-before-defining-clause-verb
-  note: Separates the clause’s subject, “Ilse’s sister Odile,” from its verb, “kept.”
+  error: comma-before-from-complement
+  note: Incorrectly separates “Ilse’s sister Odile” from the phrase that contrasts its journal text with the other two journals.
 - option: D
   error: paired-commas-on-restrictive-name
-  note: Paired commas treat Odile as supplementary, but “Ilse’s sister” alone does not identify which of the three sisters is meant.
+  note: Paired commas treat Odile as supplementary, but “the journal of Ilse’s sister” alone does not identify which of the three sisters is meant.
