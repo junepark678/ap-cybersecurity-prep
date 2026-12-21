@@ -34,31 +34,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The explorer Ilse Torrance had three sisters, and all of them kept travel journals. Her sister ______ kept hers for fifty years, and historians quote it more often than the other two journals combined.
+  - The explorer Ilse Torrance had three sisters, and all of them kept travel journals. Historians quote the journal of Ilse's sister ______ more often than the other two journals combined; Odile kept hers for fifty years.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Odile, who lived abroad
-  B: 'Odile, who lived abroad;'
-  C: Odile, who lived abroad,
-  D: ', Odile, who lived abroad'
+  A: Odile,
+  B: 'Odile;'
+  C: Odile
+  D: ', Odile;'
 key: C
 support:
   convention: restrictive-appositive-no-commas
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because Ilse had three sisters, Odile is needed to identify which sister is meant and takes no comma before it. The separate clause who lived abroad adds nonessential information, so commas set it off on both sides before the main verb kept; a semicolon cannot close a nonessential relative clause because it separates independent clauses, and this relative clause is not one.
+  text: Choice C is correct. Because Ilse had three sisters, Odile is needed to identify which sister's journal is meant, so the name is part of the object noun phrase and takes no comma. The sentence then continues with the independent clause Odile kept hers for fifty years.
 - type: paragraph
   text: >-
-    Choice A leaves out the comma that should close the nonessential clause, so it runs into the main verb kept. Choice B uses a semicolon where the closing comma belongs; a semicolon cannot close a nonessential relative clause before the main verb because it separates independent clauses, and this clause is not independent. Choice D combines both errors: a comma before the needed name and no closing comma for the explanatory clause.
+    Choice A incorrectly sets off the needed name with a comma, suggesting that the name is extra even though it identifies which of the three sisters is meant. Choice B puts a semicolon inside the object noun phrase, where it cannot join independent clauses. Choice D combines the erroneous comma before the name with the misplaced semicolon after it.
 distractors:
 - option: A
-  error: missing-closing-comma
-  note: Fails to close the nonessential clause who lived abroad before the main verb kept.
+  error: comma-after-restrictive-name
+  note: Incorrectly sets off Odile even though the name is needed to identify which sister's journal historians quote.
 - option: B
-  error: semicolon-cannot-close-relative-clause
-  note: Uses a semicolon to close the nonessential relative clause before kept; a semicolon separates independent clauses, and this clause is not independent.
+  error: semicolon-inside-object-noun-phrase
+  note: Places a semicolon inside the object noun phrase the journal of Ilse's sister Odile.
 - option: D
-  error: comma-before-name-and-missing-closing-comma
-  note: Puts a comma before the identifying name and fails to close the nonessential clause.
+  error: comma-and-semicolon-around-restrictive-name
+  note: Puts a comma before the identifying name and a semicolon after it, splitting the object noun phrase.
