@@ -145,6 +145,31 @@ def test_complete_bc_local_tally_separates_totals_and_formula():
     assert "available on this path" not in source
 
 
+def test_complete_ab_local_tally_matches_bc_and_response_sheets_stay_separate():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    ab_manifest, ab_assets = package_from_plan(ROOT / "exams/fixtures/fx-ab-score")
+    bc_manifest, bc_assets = package_from_plan(ROOT / "exams/fixtures/fx-bc-score")
+    ab_books = documents(ab_manifest, ab_assets)
+    bc_books = documents(bc_manifest, bc_assets)
+    ab_tally = _source(ab_books["local-tally"])
+    bc_tally = _source(bc_books["local-tally"])
+    assert ab_tally.split(r"\heading{Local practice tally}", 1)[1] == bc_tally.split(
+        r"\heading{Local practice tally}", 1
+    )[1]
+    assert "Choice modules together: ______ / 42" in ab_tally
+    assert "Written modules together: ______ / 19" in ab_tally
+    assert "50 × (choice points / 42) + 50 × (written points / 19)" in ab_tally
+    assert [name for name in ab_books if name.startswith("sheet-frq-")] == [
+        "sheet-frq-a", "sheet-frq-b"
+    ]
+    for module in ("frq-a", "frq-b"):
+        written = ab_assets["questions"][module]["items"]
+        answer_sheet = ab_books[f"sheet-{module}"]
+        assert _source(answer_sheet).count(r"\begin{unit}") == len(written)
+
+
 def test_unrubriced_mcq_key_keeps_answer_and_rationale_in_one_unit():
     item = {"id": "practice-q01", "number": 1, "kind": "choice"}
     answer = {"key": "B", "rationale": "First solution paragraph.\n\nSecond solution paragraph."}

@@ -45,10 +45,10 @@ stem:
 - type: paragraph
   text: The student wants to infer whether a majority of the bank's loans supported the two listed business uses, while observing the period for which the counts apply and avoiding claims about the number of individual borrowers. Which choice best meets the goal?
 options:
-  A: Between 1890 and 1905, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, a majority for that period.
-  B: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, so most women borrowers used loans for those purposes.
-  C: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, a majority of the money lent.
-  D: Between 1890 and 1910, 268 of the bank's 412 loans supported the two business uses, a majority of loans; the counts do not show that a majority of women borrowed for them.
+  A: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 198 of the bank's 412 loans, so they were not a majority of loans.
+  B: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 borrowers, a majority of borrowers.
+  C: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 198 of the bank's 412 borrowers, not a majority of borrowers.
+  D: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, a majority of loans.
 key: D
 support:
   notes:
@@ -56,16 +56,16 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice D is correct. Because the categories do not overlap, 180 + 88 = 268 of the bank's 412 loans. Since 268 exceeds half of 412 (206), the two business uses account for a majority of loans from 1890 to 1910. Loan counts do not reveal how many distinct women borrowed, so D limits its inference to loans and their stated period.
+  text: Choice D is correct. Adding the nonoverlapping counts gives 180 + 88 = 268 loans. Since 268 exceeds half of 412 loans (206), those uses account for a majority of loans from 1890 to 1910.
 - type: paragraph
-  text: Choice A assigns the counts to 1890–1905, though they cover 1890–1910. Choice B infers a majority of individual borrowers from loan counts; one woman could have received multiple loans. Choice C infers a majority of dollars from counts, but no loan amounts are given. Only D makes the supported majority comparison and keeps its scope precise.
+  text: Choice A gives 198 instead of the sum 268; 198 is less than half of 412, so its conclusion reverses the majority result. Choice B applies the loan total of 412 to borrowers, although the notes give no count of distinct borrowers. Choice C combines that incorrect total with the unsupported borrower denominator. The notes support a conclusion about loans only.
 distractors:
 - option: A
-  error: period-overreach
-  note: The listed counts cover 1890–1910 and do not establish the total or proportion for 1890–1905.
+  error: addition-error
+  note: The two nonoverlapping counts sum to 268, not 198; 198 is below half of 412 loans, so the stated conclusion is wrong.
 - option: B
   error: loans-to-borrowers-inference
-  note: Loan counts do not establish a majority of individual borrowers; one woman could have received multiple loans.
+  note: The notes establish 412 loans, not 412 distinct borrowers; repeated loans could go to the same woman.
 - option: C
-  error: count-to-value-inference
-  note: Counts establish a majority of loans, but the notes give no amounts to establish a majority of money lent.
+  error: addition-error-and-denominator-error
+  note: The counts sum to 268, not 198, and the notes provide no total number of distinct borrowers.

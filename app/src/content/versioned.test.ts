@@ -76,7 +76,7 @@ describe('compiled classic-script versioned packages', () => {
 
   beforeAll(() => {
     work = mkdtempSync(join(tmpdir(), 'apcy-versioned-'));
-    for (const form of ['fx-branch', 'fx-paper4', 'fx-sat-routing', 'fx-bc-frq', 'fx-figure']) {
+    for (const form of ['fx-branch', 'fx-paper4', 'fx-sat-routing', 'fx-bc-frq', 'fx-figure', 'fx-ab-score']) {
       execFileSync('uv', ['run', '--offline', '--locked', 'apcy', 'compile-plan', `exams/fixtures/${form}`, '-o', join(work, form)], {
         cwd: repoRoot, stdio: 'pipe'
       });
@@ -89,7 +89,8 @@ describe('compiled classic-script versioned packages', () => {
 
   function fixture(form = 'fx-branch', change?: (file: string, envelope: Envelope) => void,
     reseal?: (manifest: Envelope['payload']) => void) {
-    const id = form === 'fx-bc-frq' || form === 'fx-figure' ? `calculus-bc/may-2027/${form}`
+    const id = form === 'fx-ab-score' ? `calculus-ab/may-2027/${form}`
+      : form === 'fx-bc-frq' || form === 'fx-figure' ? `calculus-bc/may-2027/${form}`
       : `${form === 'fx-sat-routing' ? 'sat' : 'cyber'}/1/${form}`;
     const directory = join(work, form);
     const metadata: Record<string, Envelope> = {};
@@ -154,6 +155,20 @@ describe('compiled classic-script versioned packages', () => {
       if (file === 'answers/frq-a.js') edit(envelope.payload.items['fx-bc-frq-frq-a-q01'].scoring);
     });
     await expect((await loader.open(entry)).answers('frq-a')).rejects.toMatchObject({ code });
+  });
+
+  it('accepts AB strands but rejects BC-only feedback before displaying a written score', async () => {
+    expect(checkVersionedPlan(readRepoJson('exams/fixtures/fx-ab-score/plan.json'))).toEqual([]);
+    const original = readRepoJson('exams/fixtures/fx-bc-frq/keys/frq-a.json')['fx-bc-frq-frq-a-q01'];
+    original.scoring.feedback.parts[0].unit = 10;
+    const { loader, entry } = fixture('fx-ab-score', (file, envelope) => {
+      if (file === 'answers/frq-a.js') envelope.payload.items['fx-ab-score-frq-a-q01'] = original;
+    }, manifest => {
+      manifest.plan.modules[2].items[0].parts = ['a', 'b', 'c', 'd'];
+    });
+    await expect((await loader.open(entry)).answers('frq-a')).rejects.toMatchObject({
+      code: 'profile.unit', path: 'keys.frq-a.fx-ab-score-frq-a-q01.scoring.feedback.parts.a.unit',
+    });
   });
 
   it('rejects feedback on an item without written parts using the manifest alone', async () => {
