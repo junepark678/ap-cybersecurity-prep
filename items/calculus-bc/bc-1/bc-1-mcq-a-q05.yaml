@@ -38,9 +38,7 @@ figure:
   long_description: >-
     Reading from left to right, the curve y = f′(x) starts at (−1, −6), rises to a high point at (1,
     1.33), falls to a low point at (3.75, −0.18), rises to a high point at (5, 0) and falls to (6,
-    −0.75). The curve y = f′(x) crosses the x-axis from below to above at x = 0, crosses the x-axis
-    from above to below at x = 3 and touches the x-axis without crossing it at x = 5. The curve y =
-    f′(x) has the marked points (−1, −6), (0, 0), (3, 0), (5, 0) and (6, −0.75).
+    −0.75). The curve y = f′(x) has the marked points (−1, −6), (0, 0), (3, 0), (5, 0) and (6, −0.75).
 options:
   A: '\(0\)'
   B: '\(1\)'

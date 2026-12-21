@@ -8,6 +8,7 @@ window:
 grid:
   step: 1
 scale: 46
+describe: shape
 curves:
   - id: fprime
     expr: "-x*(x-3)*(x-5)^2/24"
