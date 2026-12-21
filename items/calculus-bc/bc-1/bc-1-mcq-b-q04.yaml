@@ -1,0 +1,111 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q04
+slot:
+  number: 33
+  module: mcq-b
+  unit: 1
+  strand: u1-ivt
+  skill_group: 3.B-3.D
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: neutral, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 160
+  option_order: free
+  planned_key: A
+  fingerprint:
+    task_shape: justify
+    given: table
+    concept: ivt-minimum-solutions-from-table
+stem:
+  - type: paragraph
+    text: >-
+      The function \(f\) is continuous on the closed interval \([0, 8]\). Selected values of \(f\)
+      are given in the table below. Consider the solutions of \(f(x) = 0\) in the open interval
+      \((0, 8)\). Which of the following is the strongest statement about the number of distinct
+      solutions that must be true?
+  - type: table
+    columns: ['\(x\)', '\(0\)', '\(2\)', '\(4\)', '\(6\)', '\(8\)']
+    rows:
+      - ['\(f(x)\)', '\(-3\)', '\(5\)', '\(1\)', '\(-2\)', '\(4\)']
+    alt: 'Table of values. x = 0, 2, 4, 6, 8; f(x) = −3, 5, 1, −2, 4.'
+options:
+  A: There are at least three distinct solutions.
+  B: There are exactly three distinct solutions.
+  C: There are at least four distinct solutions.
+  D: There are at most three distinct solutions.
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      The Intermediate Value Theorem applies to a continuous function on any interval where the
+      values at the endpoints have opposite signs. Here \(f(0) < 0 < f(2)\), \(f(4) > 0 > f(6)\)
+      and \(f(6) < 0 < f(8)\), so \(f(x) = 0\) has a solution in each of \((0, 2)\), \((4, 6)\)
+      and \((6, 8)\). These intervals do not overlap, so the solutions are different, and there
+      are at least three.
+  - type: paragraph
+    text: >-
+      Three is the largest number the table guarantees. Joining the points of the table by
+      straight segments gives a continuous function with exactly three solutions, so a fourth
+      solution is not guaranteed. A continuous function that dips below the axis between 2 and 4
+      also fits the table and has five solutions, so neither exactly three nor at most three is
+      guaranteed.
+methods:
+  - name: ivt-on-each-subinterval
+    summary: >-
+      List the sign of f at each tabulated x, mark every subinterval where the sign changes, and
+      apply the Intermediate Value Theorem to each of them; then test the stronger statements with
+      a function that has fewer or more solutions than the table forces.
+distractors:
+  - option: B
+    error: lower-bound-read-as-exact-count
+    note: >-
+      Counted the three sign changes correctly but read the number the theorem guarantees as the
+      exact number of solutions.
+  - option: C
+    error: counted-the-subinterval-without-a-sign-change
+    note: >-
+      Counted all four subintervals as forcing a solution, although both values on the interval
+      from 2 to 4 are positive and the theorem needs opposite signs.
+  - option: D
+    error: lower-bound-read-as-upper-bound
+    note: >-
+      Read the number of solutions the theorem guarantees as the greatest number there can be,
+      turning "at least three" into "at most three".
+skeleton: >-
+  Count the subintervals of a table where a continuous function changes sign, state the
+  guaranteed minimum number of solutions, and refute stronger claims by interpolation.
+params:
+  x_0: 0
+  x_1: 2
+  x_2: 4
+  x_3: 6
+  x_4: 8
+  f_0: -3
+  f_1: 5
+  f_2: 1
+  f_3: -2
+  f_4: 4
+  level: 0
+bindings:
+  - {in: stem, at: '0', text: 'The function \(f\) is continuous on the closed interval \([<<x_0>>, <<x_4>>]\).'}
+  - {in: stem, at: '0', text: 'Consider the solutions of \(f(x) = <<level>>\) in the open interval \((<<x_0>>, <<x_4>>)\).'}
+  - {in: stem, at: 1.columns.0, text: '\(x\)'}
+  - {in: stem, at: 1.rows.0.0, text: '\(f(x)\)'}
+  - {in: stem, at: 1.columns.1, text: '\(<<x_0>>\)'}
+  - {in: stem, at: 1.rows.0.1, text: '\(<<f_0>>\)'}
+  - {in: stem, at: 1.columns.2, text: '\(<<x_1>>\)'}
+  - {in: stem, at: 1.rows.0.2, text: '\(<<f_1>>\)'}
+  - {in: stem, at: 1.columns.3, text: '\(<<x_2>>\)'}
+  - {in: stem, at: 1.rows.0.3, text: '\(<<f_2>>\)'}
+  - {in: stem, at: 1.columns.4, text: '\(<<x_3>>\)'}
+  - {in: stem, at: 1.rows.0.4, text: '\(<<f_3>>\)'}
+  - {in: stem, at: 1.columns.5, text: '\(<<x_4>>\)'}
+  - {in: stem, at: 1.rows.0.5, text: '\(<<f_4>>\)'}
+task: 'Which of the following is the strongest statement about the number of distinct solutions that must be true?'

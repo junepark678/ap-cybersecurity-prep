@@ -1,0 +1,418 @@
+"""The Calculus BC figure generator: the four pilot figures, the function-graph fixture, and the
+half-minor-grid-unit rule that ties every marked point to its function.
+
+The rule is judged twice: by `bc_figures.check_svg`, and here by an independent read of the circles
+in the SVG, so a bug in the checker cannot excuse a bad figure.
+"""
+
+from __future__ import annotations
+
+import copy
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
+
+import pytest
+from apcy import bc_calc_expr as expr
+from apcy import bc_figures as figures
+
+ITEMS = Path("items/calculus-bc/bc-1/figures")
+FIXTURES = Path("tests/fixtures/bc_figures")
+PILOT = {
+    "bc-1-mcq-a-q05": "derivative-graph",
+    "bc-1-mcq-a-q07": "slope-field",
+    "bc-1-mcq-b-q09": "region",
+    "bc-1-mcq-b-q11": "polar-curve",
+}
+FIGURE_SPECS = [ITEMS / f"{name}.fig.yaml" for name in PILOT] + [
+    FIXTURES / "function-graph.fig.yaml"
+]
+SVG = "{http://www.w3.org/2000/svg}"
+
+
+def circles(svg: str) -> list[ET.Element]:
+    return [e for e in ET.fromstring(svg).iter(f"{SVG}circle") if e.get("class") == "mark"]
+
+
+def frame_of(svg: str) -> dict[str, float]:
+    group = next(e for e in ET.fromstring(svg).iter(f"{SVG}g") if e.get("id") == "frame")
+    return {k[5:]: float(v) for k, v in group.attrib.items() if k != "data-kind" and k != "id"}
+
+
+def drawn_point(svg: str, circle: ET.Element) -> tuple[float, float]:
+    """A circle's centre in data coordinates, from the frame and the pixel position only."""
+    f = frame_of(svg)
+    x = f["xmin"] + (float(circle.get("cx")) - f["left"]) / f["scale"]
+    y = f["ymax"] - (float(circle.get("cy")) - f["top"]) / f["scale"]
+    return x, y
+
+
+@pytest.mark.parametrize("path", FIGURE_SPECS, ids=lambda p: p.stem)
+def test_every_spec_renders_to_a_checked_figure(path: Path) -> None:
+    spec = figures.load_spec(path)
+    svg = figures.render(spec)
+    assert svg == figures.render(spec)  # deterministic: the bytes are hashed
+    assert figures.check_svg(spec, svg) == []
+    assert svg.startswith("<svg ") and "<script" not in svg and "href" not in svg
+
+
+def test_the_five_kinds_are_all_exercised() -> None:
+    kinds = {figures.load_spec(path)["kind"] for path in FIGURE_SPECS}
+    assert kinds == set(figures.KINDS)
+
+
+@pytest.mark.parametrize("name", sorted(PILOT))
+def test_a_committed_pilot_figure_is_the_render_of_its_spec(name: str) -> None:
+    spec_path, svg_path = ITEMS / f"{name}.fig.yaml", ITEMS / f"{name}.svg"
+    assert figures.load_spec(spec_path)["kind"] == PILOT[name]
+    assert figures.check_files(spec_path, svg_path) == []
+
+
+def test_a_hand_edited_figure_is_not_the_render_of_its_spec(tmp_path: Path) -> None:
+    name = "bc-1-mcq-a-q05"
+    svg = (ITEMS / f"{name}.svg").read_text(encoding="utf-8")
+    edited = tmp_path / "edited.svg"
+    edited.write_text(svg.replace('stroke-width="1.6"', 'stroke-width="2"', 1), encoding="utf-8")
+    found = figures.check_files(ITEMS / f"{name}.fig.yaml", edited)
+    assert any("differs from a fresh render" in line for line in found)
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        p
+        for p in FIGURE_SPECS
+        if figures.load_spec(p)["kind"] in ("function-graph", "derivative-graph")
+    ],
+    ids=lambda p: p.stem,
+)
+def test_every_mark_lies_within_half_a_grid_unit_of_the_function(path: Path) -> None:
+    """The half-grid-unit rule, judged from the pixels of the SVG and the spec's expression."""
+    spec = figures.load_spec(path)
+    svg = figures.render(spec)
+    half = spec["grid"]["step"] / 2
+    curves = {c["id"]: expr.compile_expr(c["expr"]) for c in spec["curves"]}
+    marks = circles(svg)
+    assert len(marks) == len(spec["points"]) >= 3
+    for circle in marks:
+        x, y = drawn_point(svg, circle)
+        value = curves[circle.get("data-curve")](x)
+        assert abs(y - value) <= half, (path.stem, x, y, value)
+
+
+def test_polar_marks_lie_on_the_curve_within_half_a_grid_unit() -> None:
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-b-q11.fig.yaml")
+    svg = figures.render(spec)
+    radius = expr.compile_expr(spec["polar"]["expr"])
+    half = spec["grid"]["step"] / 2
+    for circle in circles(svg):
+        x, y = drawn_point(svg, circle)
+        theta = float(circle.get("data-theta"))
+        r = radius(theta)
+        assert abs(x - r * expr.compile_expr("cos(x)")(theta)) <= half
+        assert abs(y - r * expr.compile_expr("sin(x)")(theta)) <= half
+
+
+def with_point(spec: dict[str, Any], **change: Any) -> dict[str, Any]:
+    moved = copy.deepcopy(spec)
+    moved["points"][0].update(change)
+    return moved
+
+
+def test_a_mark_just_inside_half_a_unit_passes_and_just_outside_fails() -> None:
+    spec = figures.load_spec(FIXTURES / "function-graph.fig.yaml")  # grid step 1
+    inside = with_point(spec, y=-1.5 + 0.49)
+    outside = with_point(spec, y=-1.5 + 0.51)
+    assert figures.check_svg(inside, figures.render(inside)) == []
+    found = figures.check_svg(outside, figures.render(outside))
+    assert any("half a minor grid unit" in line for line in found)
+
+
+@pytest.mark.parametrize(("offset", "passes"), [(0.4, True), (0.6, False)])
+def test_a_mark_moved_two_fifths_of_a_grid_unit_passes_and_three_fifths_fails(
+    offset: float, passes: bool
+) -> None:
+    """The mutation evidence of the half-grid-unit rule (#355): a mark moved 0.6 of a grid unit
+    off its function fails the check, and 0.4 passes."""
+    spec = figures.load_spec(FIXTURES / "function-graph.fig.yaml")  # grid step 1
+    moved = with_point(spec, y=-1.5 + offset)
+    found = figures.check_svg(moved, figures.render(moved))
+    assert (found == []) is passes, found
+    if not passes:
+        assert any("half a minor grid unit" in line for line in found)
+
+
+def test_the_pilot_figures_mark_the_end_points_of_their_curves() -> None:
+    """Astra N3: a curve that stops is drawn with a mark at each end, and the long description
+    says where it stops."""
+    q05 = figures.load_spec(ITEMS / "bc-1-mcq-a-q05.fig.yaml")
+    low, high = (float(v) for v in q05["curves"][0]["domain"])
+    marked = {(float(p["x"]), p["curve"]) for p in q05["points"]}
+    assert {(low, "fprime"), (high, "fprime")} <= marked
+    q09 = figures.load_spec(ITEMS / "bc-1-mcq-b-q09.fig.yaml")
+    marked = {(float(p["x"]), p["curve"]) for p in q09["points"]}
+    for curve in q09["curves"]:
+        low, high = (float(v) for v in curve["domain"])
+        assert {(low, curve["id"]), (high, curve["id"])} <= marked, curve["id"]
+
+
+def test_the_polar_figure_labels_every_ring_clear_of_the_curve_and_the_edge() -> None:
+    """Fable J6: the radial labels 1 to 6 are all drawn, right of their ring's crossing of the
+    polar axis and inside the picture, and the curve label does not sit on the vertical axis."""
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-b-q11.fig.yaml")
+    svg = figures.render(spec)
+    root = ET.fromstring(svg)
+    width = float(root.get("width"))
+    frame = frame_of(svg)
+    labels = {
+        t.text: float(t.get("x"))
+        for g in root.iter(f"{SVG}g")
+        if g.get("class") == "radial-labels"
+        for t in g.iter(f"{SVG}text")
+    }
+    assert sorted(labels) == ["1", "2", "3", "4", "5", "6"]
+    for ring, x in labels.items():
+        crossing = frame["left"] + (int(ring) - frame["xmin"]) * frame["scale"]
+        assert crossing < x and x + 8 <= width, ring
+    curve_label = next(t for t in root.iter(f"{SVG}text") if t.get("class") == "curve-label")
+    axis = frame["left"] + (0 - frame["xmin"]) * frame["scale"]
+    assert float(curve_label.get("x")) > axis + 20
+
+
+def test_a_mark_dragged_off_its_function_in_the_svg_fails_the_check() -> None:
+    spec = figures.load_spec(FIXTURES / "function-graph.fig.yaml")
+    svg = figures.render(spec)
+    first = circles(svg)[0]
+    dragged = svg.replace(f'cy="{first.get("cy")}"', f'cy="{float(first.get("cy")) + 40}"', 1)
+    assert dragged != svg
+    assert figures.check_svg(spec, dragged)
+
+
+def test_a_curve_changed_in_the_svg_fails_the_check() -> None:
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-a-q05.fig.yaml")
+    other = copy.deepcopy(spec)
+    other["curves"][0]["expr"] = "-x*(x-3)*(x-5)^2/30"
+    assert figures.check_svg(spec, figures.render(other))
+
+
+def test_slope_field_segments_follow_the_equation_and_have_equal_length() -> None:
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-a-q07.fig.yaml")
+    other = copy.deepcopy(spec)
+    other["field"]["expr"] = "y*(x-1)"
+    assert figures.check_svg(spec, figures.render(spec)) == []
+    assert figures.check_svg(spec, figures.render(other))  # drawn to a different equation
+
+
+def test_the_slope_field_description_is_generated_from_the_spec() -> None:
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-a-q07.fig.yaml")
+    text = figures.describe_slope_field(spec)
+    assert len(re.findall(r"y = −?\d: ", text)) == 7 and "flat" in text and "steeply" in text
+
+
+def test_a_spec_with_an_unknown_field_or_kind_is_refused(tmp_path: Path) -> None:
+    good = (FIXTURES / "function-graph.fig.yaml").read_text(encoding="utf-8")
+    for name, text in {
+        "extra": good + "extra: 1\n",
+        "kind": good.replace("kind: function-graph", "kind: bar-chart"),
+    }.items():
+        path = tmp_path / f"{name}.fig.yaml"
+        path.write_text(text, encoding="utf-8")
+        with pytest.raises(figures.FigureError):
+            figures.load_spec(path)
+
+
+def test_a_curve_leaving_the_window_is_refused(tmp_path: Path) -> None:
+    text = (FIXTURES / "function-graph.fig.yaml").read_text(encoding="utf-8")
+    path = tmp_path / "tall.fig.yaml"
+    path.write_text(text.replace("y: [-3, 3]", "y: [-1, 1]"), encoding="utf-8")
+    with pytest.raises(figures.FigureError, match="outside the window"):
+        figures.load_spec(path)
+
+
+def test_a_spec_expression_outside_the_calculator_subset_is_refused(tmp_path: Path) -> None:
+    text = (FIXTURES / "function-graph.fig.yaml").read_text(encoding="utf-8")
+    path = tmp_path / "bad.fig.yaml"
+    path.write_text(text.replace('"x^3/6-x"', '"x^3/6-sinh(x)"'), encoding="utf-8")
+    with pytest.raises(figures.FigureError):
+        figures.load_spec(path)
+
+
+def test_the_region_figure_marks_the_intersection_it_solves() -> None:
+    spec = figures.load_spec(ITEMS / "bc-1-mcq-b-q09.fig.yaml")
+    svg = figures.render(spec)
+    assert 'class="region"' in svg or "region" in svg
+    assert figures.check_svg(spec, svg) == []
+
+
+# -- the third review of #355 (P10, P15): labels, inputs of another kind, generated texts -------
+
+
+def _pilot(name: str) -> dict[str, Any]:
+    return figures.load_spec(ITEMS / f"{name}.fig.yaml")
+
+
+def test_a_point_label_is_the_points_own_coordinates() -> None:
+    spec = _pilot("bc-1-mcq-a-q05")
+    spec["points"][2]["label"] = {"text": "(3, 0)"}
+    assert figures.spec_problems(spec) == []
+    spec["points"][2]["label"] = {"text": "(4, 0)"}
+    (problem,) = figures.spec_problems(spec)
+    assert "(4, 0)" in problem and "(3, 0)" in problem
+    polar = _pilot("bc-1-mcq-b-q11")
+    polar["points"][2]["label"] = {"text": "r = 1"}
+    assert "is not the point's own coordinates" in figures.spec_problems(polar)[0]
+    polar["points"][2]["label"] = {"text": "(r = -1, θ = π)".replace("-", "−")}
+    assert figures.spec_problems(polar) == []
+
+
+@pytest.mark.parametrize(
+    ("name", "extra"),
+    [
+        ("bc-1-mcq-a-q05", {"field": {"expr": "x", "lattice": {"x": [-1, 1], "y": [-1, 1]}}}),
+        ("bc-1-mcq-a-q05", {"polar": {"expr": "1", "theta": ["0", "pi"]}}),
+        ("bc-1-mcq-a-q07", {"curves": [{"id": "c", "expr": "x", "domain": [-1, 1]}]}),
+        ("bc-1-mcq-b-q11", {"axis": {"y": -1}}),
+    ],
+)
+def test_an_input_of_another_kind_is_refused(name: str, extra: dict[str, Any]) -> None:
+    spec = {**_pilot(name), **extra}
+    assert any("has no" in p for p in figures.spec_problems(spec))
+
+
+def test_the_description_of_a_graph_is_read_from_its_curve() -> None:
+    spec = _pilot("bc-1-mcq-a-q05")
+    text = figures.describe_long(spec)
+    assert "crosses the x-axis from below to above at x = 0" in text
+    assert "crosses the x-axis from above to below at x = 3" in text
+    assert "touches the x-axis without crossing it at x = 5" in text
+    assert "starts at (−1, −6)" in text and "falls to (6, −0.75)" in text
+    # an extra curve, a moved mark or another expression changes the text
+    for edit in (
+        lambda s: s["curves"].append({"id": "b", "data": [[-1, 2], [6, -5]]}),
+        lambda s: s["points"][2].update(x=4),
+        lambda s: s["curves"][0].update(expr="-x*(x-3)*(x-5)^2/30"),
+        lambda s: s["points"].pop(),
+    ):
+        other = copy.deepcopy(spec)
+        edit(other)
+        assert figures.describe_long(other) != text or figures.describe_alt(other) != (
+            figures.describe_alt(spec)
+        )
+
+
+def test_the_description_of_a_region_and_a_polar_curve_state_the_geometry() -> None:
+    region = figures.describe_long(_pilot("bc-1-mcq-b-q09"))
+    assert "on the left by the vertical line x = 0" in region
+    assert "where the two curves meet" in region and "labelled line y = −2" in region
+    polar = figures.describe_long(_pilot("bc-1-mcq-b-q11"))
+    assert "r positive from θ = 0 to 2.3, negative from θ = 2.3 to 3.98" in polar
+    assert "(r = −1, θ = π)" in polar
+    assert "2 + 3 cos θ" in figures.describe_alt(_pilot("bc-1-mcq-b-q11"))
+
+
+# -- the final narrow check of #355 (PR #454, c9e4cad1): three inputs of the generator ----
+
+
+def _graph(
+    curves: list[dict[str, Any]], points: list[dict[str, Any]] | None = None
+) -> dict[str, Any]:
+    spec = {
+        "schema_version": 1,
+        "id": "bc-1-mcq-a-q99",
+        "kind": "function-graph",
+        "title": "Graph of a function",
+        "window": {"x": [-4, 4], "y": [-4, 4]},
+        "grid": {"step": 1},
+        "curves": curves,
+    }
+    if points:
+        spec["points"] = points
+    return figures.normalize(spec)
+
+
+def test_a_graph_given_by_data_alone_is_described_from_its_points() -> None:
+    """The final check, bug 1: `{id: f, data: [[-3,-1],[0,2],[3,-1]]}` with no marks raised
+    `ValueError: min() iterable argument is empty` in `describe_alt`."""
+    spec = _graph([{"id": "f", "data": [[-3, -1], [0, 2], [3, -1]]}])
+    assert figures.spec_problems(spec) == []
+    assert figures.describe_alt(spec) == (
+        "Graph of the curve f on the interval from x = −3 to 3, with no marked points."
+    )
+    assert "(−3, −1), (0, 2) and (3, −1)" in figures.describe_long(spec)
+    figures.render(spec)
+
+
+def test_a_constant_curve_is_level_and_never_rising_or_falling() -> None:
+    """Bug 2: `expr: "2"` on [-3, 3] read "starts at (−3, 2), falls to (3, 2)"."""
+    spec = _graph([{"id": "f", "expr": "2", "domain": [-3, 3]}])
+    text = figures.describe_long(spec)
+    assert "starts at (−3, 2), stays level to (3, 2)" in text
+    assert "rises" not in text and "falls" not in text
+
+
+def test_a_polar_radius_that_is_nonnegative_with_a_zero_on_a_sample_is_not_negative() -> None:
+    """Bug 3: q11's curve changed to `2+2*cos(x)` (the zero at pi falls exactly on a sample)
+    read "r negative from θ = 0 to 6.28"."""
+    spec = _pilot("bc-1-mcq-b-q11")
+    spec["polar"]["expr"] = "2+2*cos(x)"
+    spec["polar"]["label"]["text"] = "r = 2 + 2 cos θ"
+    for point, r in zip(spec["points"], [4, 2, 0, 2], strict=True):
+        point["r"] = float(r)
+        point.pop("label", None)
+    assert figures.spec_problems(spec) == []
+    text = figures.describe_long(spec)
+    assert "negative" not in text.replace("nonnegative", "")
+    assert "r nonnegative from θ = 0 to 6.28" in text and "positive from" not in text
+    assert "passes through the pole at θ = 3.14" in text
+    # a true crossing through a sample is still a sign change (q11 itself, and x on [-1, 1])
+    assert "negative from θ = 2.3 to 3.98" in figures.describe_long(_pilot("bc-1-mcq-b-q11"))
+    line = figures.describe_long(_graph([{"id": "f", "expr": "x", "domain": [-1, 1]}]))
+    assert "crosses the x-axis from below to above at x = 0" in line
+
+
+# -- the last generator round (PR #454, ec0130a3): zero intervals, level pieces, nonnegative r --
+
+
+def test_a_zero_interval_is_on_the_axis_and_not_a_crossing() -> None:
+    """`x+(abs(x-1)-abs(x+1))/2` on [-2, 2] is 0 on all of [-1, 1]; the description invented a
+    crossing at x = 0.25."""
+    spec = _graph([{"id": "f", "expr": "x+(abs(x-1)-abs(x+1))/2", "domain": [-2, 2]}])
+    text = figures.describe_long(spec)
+    assert "lies on the x-axis from x = −1 to x = 1" in text
+    assert "crosses" not in text
+    assert "rises to (−1, 0), stays level to (1, 0) and rises to (2, 1)" in text
+
+
+def test_a_data_segment_on_the_axis_is_a_zero_interval_too() -> None:
+    spec = _graph([{"id": "f", "data": [[-2, -1], [-1, 0], [1, 0], [2, 1]]}])
+    text = figures.describe_long(spec)
+    assert "lies on the x-axis from x = −1 to x = 1" in text and "crosses" not in text
+    crossing = _graph([{"id": "f", "data": [[-3, -1], [1, 3], [3, 1]]}])
+    assert "crosses the x-axis from below to above at x = −2" in figures.describe_long(crossing)
+    touching = _graph([{"id": "f", "data": [[-2, 1], [0, 0], [2, 1]]}])
+    assert "touches the x-axis without crossing it at x = 0" in figures.describe_long(touching)
+
+
+def test_equal_endpoints_are_not_a_constant_curve() -> None:
+    """`abs(x+1)+abs(x-1)-3` on [-2, 2] falls, is level, then rises; it was read as level."""
+    spec = _graph([{"id": "f", "expr": "abs(x+1)+abs(x-1)-3", "domain": [-2, 2]}])
+    text = figures.describe_long(spec)
+    assert (
+        "starts at (−2, 1), falls to (−1, −1), stays level to (1, −1) and rises to (2, 1)" in text
+    )
+    constant = figures.describe_long(_graph([{"id": "f", "expr": "2", "domain": [-3, 3]}]))
+    assert "stays level to (3, 2)" in constant
+
+
+def test_a_sampled_crossing_is_not_a_zero_interval() -> None:
+    """`x^5` on [-1, 1] is below 1e-9 in size for |x| < 0.016, which made a zero interval from
+    −0.02 to 0.01; a value is zero only to rounding precision of the curve's own scale."""
+    for formula in ("x^5", "x^3", "x"):
+        text = figures.describe_long(_graph([{"id": "f", "expr": formula, "domain": [-1, 1]}]))
+        assert "crosses the x-axis from below to above at x = 0" in text, formula
+        assert "lies on the x-axis" not in text and "stays level" not in text, formula
+    interval = figures.describe_long(
+        _graph([{"id": "f", "expr": "x+(abs(x-1)-abs(x+1))/2", "domain": [-2, 2]}])
+    )
+    assert "lies on the x-axis from x = −1 to x = 1" in interval and "crosses" not in interval

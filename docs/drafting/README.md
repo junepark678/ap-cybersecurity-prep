@@ -4,6 +4,7 @@ Owned by milestone A2 (exam drafting system). Store question drafting guidance a
 
 - [`blueprint-rules.md`](blueprint-rules.md): the rule values every blueprint and drafted exam must meet (enforced by `apcy blueprint`/`apcy keys`).
 - [`calculus-bc-blueprint-rules.md`](calculus-bc-blueprint-rules.md): the rules for Calculus BC form blueprints, the `bc-checks/1` protocol and the check ledger (enforced by `apcy blueprint bc`).
+- [`calculus-bc-authoring.md`](calculus-bc-authoring.md): how a Calculus BC multiple-choice item is written, drawn, machine-checked, projected and checked for duplicates (item records, figure specs, `apcy blueprint bc items`).
 - [`sat-blueprint-rules.md`](sat-blueprint-rules.md): the rule values of the SAT practice-form blueprints (`blueprints/sat/`, enforced by `apcy blueprint sat`).
 - [`verify-hooks.md`](verify-hooks.md): how to prove a computable answer key with `apcy verify` (A0.5).
 - [`content-rules.md`](content-rules.md): the numbered rules every drafted question, stimulus and FRQ follows, each naming the gate command and the rubric criterion that check it.
