@@ -712,20 +712,22 @@ def _check_figure_texts(item: dict, item_path: str, report) -> None:
 
 
 def _figure_files(source: Path, plan: Any) -> tuple[list[Diagnostic], dict[str, bytes]]:
-    """ADR 0008 section 2: read each referenced file once, check its digest, then its content.
+    """ADR 0008 section 2: read each referenced file once, verify its digest, then validate it.
 
-    Every module and branch is checked, hidden alternatives included. Returns the diagnostics and
-    the checked bytes by `src`: the exact bytes that are packaged and printed.
+    Every module and branch is checked, hidden alternatives included. A file whose bytes do not
+    match the block's digest is not validated for that block. Returns the diagnostics and the
+    checked bytes by `src`: the exact bytes that were read, validated, packaged and printed.
     """
     errors: list[Diagnostic] = []
-    # Per file: its bytes and digest, or the problem that stopped the read;
-    # then the content problem.
-    files: dict[str, tuple[bytes | None, str, svg_safe.FigureProblem | None]] = {}
+    # Per file, from its one read: its bytes and their digest, or the problem that stopped the read.
+    files: dict[str, tuple[bytes, str] | svg_safe.FigureProblem] = {}
+    # Per file, once its digest has matched a block: the content problem, or None.
+    contents: dict[str, svg_safe.FigureProblem | None] = {}
     checked: dict[str, bytes] = {}
     for index, raw_module in enumerate(_array(_object(plan).get("modules"))):
         for number, raw_item in enumerate(_array(_object(raw_module).get("items"))):
             item = _object(raw_item)
-            name = item.get("id") if _text(item.get("id")) else "?"
+            where = f"item {item.get('id') if _text(item.get('id')) else '?'}"
             for block_path, block in _figure_blocks(item, f"$/modules/{index}/items/{number}"):
                 src, digest = block.get("src"), block.get("sha256")
                 if not (_text(src) and svg_safe.SRC.fullmatch(src) and _text(digest)):
@@ -734,25 +736,31 @@ def _figure_files(source: Path, plan: Any) -> tuple[list[Diagnostic], dict[str, 
                     try:
                         data = svg_safe.read_figure(source, src)
                     except svg_safe.FigureProblem as problem:
-                        files[src] = (None, "", problem)
+                        files[src] = problem
                     else:
-                        try:
-                            svg_safe.check_svg(data, src)
-                            content = None
-                        except svg_safe.FigureProblem as problem:
-                            content = problem
-                        files[src] = (data, hashlib.sha256(data).hexdigest(), content)
-                data, actual, problem = files[src]
-                where = f"item {name}"
-                if data is not None and actual != digest:
+                        files[src] = (data, hashlib.sha256(data).hexdigest())
+                read = files[src]
+                if isinstance(read, svg_safe.FigureProblem):
+                    errors.append((read.code, f"{block_path}/src", f"{where}: {read.detail}"))
+                    continue
+                data, actual = read
+                if actual != digest:
                     errors.append((
                         "figure.digest",
                         f"{block_path}/sha256",
                         f"{where}: {src} has SHA-256 {actual}, the block names {digest}",
                     ))
+                    continue
+                if src not in contents:
+                    try:
+                        svg_safe.check_svg(data, src)
+                        contents[src] = None
+                    except svg_safe.FigureProblem as problem:
+                        contents[src] = problem
+                problem = contents[src]
                 if problem is not None:
                     errors.append((problem.code, f"{block_path}/src", f"{where}: {problem.detail}"))
-                if data is not None and actual == digest and problem is None:
+                else:
                     checked[src] = data
     return errors, checked
 

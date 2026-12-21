@@ -35,11 +35,21 @@ TEXT_ELEMENTS = frozenset({"text", "tspan", "title", "desc"})
 _NUMBER = r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
 NUMBER = re.compile(_NUMBER)
 NUMBER_LIST = re.compile(rf"\s*(?:{_NUMBER})(?:(?:\s*,\s*|\s+)(?:{_NUMBER}))*\s*")
-PATH_DATA = re.compile(r"[MmLlHhVvCcSsQqTtAaZz0-9eE.,+\-\s]*")
-TRANSFORM = re.compile(
-    rf"\s*(?:(?:matrix|translate|scale|rotate|skewX|skewY)\s*\(\s*(?:{_NUMBER})"
-    rf"(?:(?:\s*,\s*|\s+)(?:{_NUMBER}))*\s*\)(?:\s*,\s*|\s*))+"
+# Path data (SVG 1.1 section 8.3.9): each command letter and the count of numbers one set of its
+# arguments takes. A command repeats while further full sets follow; an arc's two flags are 0 or 1.
+PATH_ARITY = {"m": 2, "l": 2, "h": 1, "v": 1, "c": 6, "s": 4, "q": 4, "t": 2, "a": 7, "z": 0}
+NUMBER_AT = re.compile(_NUMBER)
+WHITE = re.compile(r"[ \t\r\n]*")
+COMMA_WSP = re.compile(r"[ \t\r\n]*(,)?[ \t\r\n]*")
+# A transform list (SVG 1.1 section 7.6): each function and the argument counts it takes.
+TRANSFORM_FUNCTION = re.compile(
+    rf"[ \t\r\n]*(matrix|translate|scale|rotate|skewX|skewY)[ \t\r\n]*\("
+    rf"[ \t\r\n]*({_NUMBER}(?:(?:[ \t\r\n]*,[ \t\r\n]*|[ \t\r\n]+){_NUMBER})*)[ \t\r\n]*\)"
 )
+TRANSFORM_ARITY = {
+    "matrix": {6}, "translate": {1, 2}, "scale": {1, 2}, "rotate": {1, 3},
+    "skewX": {1}, "skewY": {1},
+}
 ID = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}")
 CLASS = re.compile(r"[A-Za-z0-9_-]+(?: [A-Za-z0-9_-]+)*")
 DATA_NAME = re.compile(r"data-[a-z][a-z0-9-]{0,40}")
@@ -51,7 +61,9 @@ LOCAL_URL = re.compile(r"url\(#([A-Za-z][A-Za-z0-9_-]{0,63})\)")
 GRAY = re.compile(r"#(?:([0-9a-fA-F])\1\1|([0-9a-fA-F]{2})\2\2)")
 
 COORDINATES = frozenset({"x", "y", "dx", "dy"})
-LENGTHS = frozenset({"width", "height", "rx", "ry", "cx", "cy", "r", "x1", "y1", "x2", "y2"})
+POSITIONS = frozenset({"cx", "cy", "x1", "y1", "x2", "y2"})
+# A size below zero is an error in SVG, not an empty shape: it is refused.
+SIZES = frozenset({"width", "height", "rx", "ry", "r"})
 ENUMS = {
     "fill-rule": {"nonzero", "evenodd"},
     "clip-rule": {"nonzero", "evenodd"},
@@ -71,7 +83,7 @@ NON_NEGATIVE = frozenset({"stroke-width", "stroke-miterlimit", "font-size"})
 OPACITY = frozenset({"opacity", "fill-opacity", "stroke-opacity"})
 ATTRIBUTES = frozenset(
     {
-        *COORDINATES, *LENGTHS, *ENUMS, *NON_NEGATIVE, *OPACITY,
+        *COORDINATES, *POSITIONS, *SIZES, *ENUMS, *NON_NEGATIVE, *OPACITY,
         "points", "d", "transform", "patternTransform", "fill", "stroke", "clip-path",
         "stroke-dasharray", "stroke-dashoffset", "id", "class", "viewBox",
     }
@@ -159,11 +171,14 @@ def _check_value(element: str, name: str, value: str, references: list[tuple[str
     if name in COORDINATES or name == "points":
         if not NUMBER_LIST.fullmatch(value):
             raise _unsafe(f"{where}={value!r} is not a list of numbers")
-        for token in re.split(r"[\s,]+", value.strip()):
+        tokens = re.split(r"[\s,]+", value.strip())
+        for token in tokens:
             _number(token, name)
-    elif name in LENGTHS or name == "stroke-dashoffset":
+        if name == "points" and len(tokens) % 2:
+            raise _unsafe(f"{where} has an odd count of numbers, not x,y pairs")
+    elif name in POSITIONS or name == "stroke-dashoffset":
         _number(value, f"{where}")
-    elif name in NON_NEGATIVE:
+    elif name in SIZES or name in NON_NEGATIVE:
         if _number(value, where) < 0:
             raise _unsafe(f"{where}={value!r} is negative")
     elif name in OPACITY:
@@ -173,11 +188,13 @@ def _check_value(element: str, name: str, value: str, references: list[tuple[str
         if value not in ENUMS[name]:
             raise _unsafe(f"{where}={value!r} is not one of {', '.join(sorted(ENUMS[name]))}")
     elif name == "d":
-        if not PATH_DATA.fullmatch(value):
-            raise _unsafe(f"{where} is not path data")
+        problem = _path_problem(value)
+        if problem is not None:
+            raise _unsafe(f"{where} {problem}")
     elif name in ("transform", "patternTransform"):
-        if not TRANSFORM.fullmatch(value):
-            raise _unsafe(f"{where}={value!r} is not a list of transform functions")
+        problem = _transform_problem(value)
+        if problem is not None:
+            raise _unsafe(f"{where}={value!r} {problem}")
     elif name == "stroke-dasharray":
         if value != "none":
             if not NUMBER_LIST.fullmatch(value):
@@ -206,6 +223,69 @@ def _check_value(element: str, name: str, value: str, references: list[tuple[str
         raise _unsafe(f"{where}: only the root carries a viewBox")
     else:  # pragma: no cover - every listed attribute has a rule above
         raise _unsafe(f"{where} has no value rule")
+
+
+def _path_problem(d: str) -> str | None:
+    """Why `d` is not path data, or None. Empty data draws nothing and is allowed."""
+    at = WHITE.match(d).end()
+    if at < len(d) and d[at] not in "Mm":
+        return "does not start with a moveto"
+    while at < len(d):
+        command = d[at]
+        if command.lower() not in PATH_ARITY:
+            return f"has {command!r} where a command letter belongs"
+        arity = PATH_ARITY[command.lower()]
+        at = WHITE.match(d, at + 1).end()
+        if arity == 0:
+            continue
+        sets = 0
+        while at < len(d) and d[at].lower() not in PATH_ARITY:
+            for index in range(arity):
+                if index:
+                    at = COMMA_WSP.match(d, at).end()
+                if command in "Aa" and index in (3, 4):
+                    if at < len(d) and d[at] in "01":
+                        at += 1
+                        continue
+                    return f"gives {command} an arc flag that is not 0 or 1"
+                number = NUMBER_AT.match(d, at)
+                if number is None:
+                    return f"gives {command} an incomplete or malformed set of {arity} numbers"
+                value = float(number.group())
+                if not math.isfinite(value):
+                    return f"gives {command} a number that is not finite"
+                if command in "Aa" and index in (0, 1) and value < 0:
+                    return f"gives {command} a negative radius"
+                at = number.end()
+            sets += 1
+            separator = COMMA_WSP.match(d, at)
+            at = separator.end()
+            if separator.group(1) and (at == len(d) or d[at].lower() in PATH_ARITY):
+                return f"has a comma after {command}'s last numbers"
+        if sets == 0:
+            return f"gives {command} no numbers"
+    return None
+
+
+def _transform_problem(value: str) -> str | None:
+    """Why `value` is not a transform list with each function's own count of arguments, or None."""
+    at = 0
+    while True:
+        function = TRANSFORM_FUNCTION.match(value, at)
+        if function is None:
+            return "is not a list of transform functions"
+        name, arguments = function.groups()
+        numbers = re.split(r"[ \t\r\n]*,[ \t\r\n]*|[ \t\r\n]+", arguments)
+        if len(numbers) not in TRANSFORM_ARITY[name]:
+            counts = " or ".join(map(str, sorted(TRANSFORM_ARITY[name])))
+            return f"gives {name} {len(numbers)} arguments, not {counts}"
+        for number in numbers:
+            if not math.isfinite(float(number)):
+                return f"gives {name} a number that is not finite"
+        at = function.end()
+        if not value[at:].strip(" \t\r\n"):
+            return None
+        at = COMMA_WSP.match(value, at).end()
 
 
 def check_svg(data: bytes, src: str = "figure") -> Drawing:

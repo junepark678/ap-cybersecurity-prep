@@ -69,10 +69,14 @@ def tree_digest(path: Path) -> str:
     return digest.hexdigest()
 
 
-def unsafe(extra: str = "", *, document: str | None = None) -> str:
+def refusal(extra: str = "", *, document: str | None = None) -> svg_safe.FigureProblem:
     with pytest.raises(svg_safe.FigureProblem) as problem:
         svg_safe.check_svg((document if document is not None else SVG % extra).encode())
-    return problem.value.code
+    return problem.value
+
+
+def root(attributes: str, body: str = "") -> str:
+    return f'<svg xmlns="http://www.w3.org/2000/svg" {attributes}>{body}</svg>'
 
 
 # -- the SVG check ---------------------------------------------------------------------------
@@ -98,95 +102,180 @@ def test_every_fixture_drawing_passes(path: Path) -> None:
 @pytest.mark.parametrize(
     "extra",
     [
-        "<script>alert(1)</script>",
-        '<rect width="1" height="1" onload="alert(1)"/>',
-        '<rect width="1" height="1" onclick="x()"/>',
-        '<a href="https://example.invalid/"><rect width="1" height="1"/></a>',
-        '<rect width="1" height="1" href="https://example.invalid/x.svg"/>',
-        '<image href="pic.png" width="10" height="10"/>',
-        '<use href="#plot"/>',
-        '<foreignObject width="10" height="10"/>',
-        '<animate attributeName="x" to="5"/>',
-        '<set attributeName="x" to="5"/>',
-        '<style>rect { fill: red }</style>',
-        '<rect width="1" height="1" style="fill:red"/>',
-        '<font><glyph/></font>',
-        '<rect width="1" height="1" fill="#ff0000"/>',
-        '<rect width="1" height="1" fill="#123456"/>',
-        '<rect width="1" height="1" fill="red"/>',
-        '<rect width="1" height="1" fill="currentColor"/>',
-        '<rect width="1" height="1" stroke="#808081"/>',
-        '<rect width="1" height="1" fill="url(https://example.invalid/p.svg#a)"/>',
-        '<rect width="1" height="1" fill="url(other.svg#hatch)"/>',
-        '<rect width="1" height="1" fill="url(#missing)"/>',
-        '<rect width="1" height="1" fill="url(#plot)"/>',
-        '<g clip-path="url(#hatch)"/>',
-        '<g mask="url(#plot)"/>',
-        '<g filter="url(#plot)"/>',
-        '<text font-family="Comic Sans">x</text>',
-        '<text x="1" y="1" font-family="url(x)">x</text>',
-        '<rect width="1" height="1" data-x="url(evil)"/>',
-        '<rect width="1" height="1" data-x="a b"/>',
-        '<rect width="1" height="1" data-x="javascript:x"/>',
-        '<rect width="calc(1px)" height="1"/>',
-        '<rect width="1" height="1" transform="url(#plot)"/>',
-        '<path d="M0 0 L 1 1 url(#x)"/>',
-        '<rect width="1" height="1">text</rect>',
-        '<svg width="1" height="1" viewBox="0 0 1 1"/>',
-        '<rect id="plot" width="1" height="1"/>',
-        '<rect width="1" height="1" opacity="2"/>',
-        '<rect width="1" height="1" role="button"/>',
+        '<path d=""/>',
+        '<path d="M0,0L10,10z"/>',
+        '<path d="m1 2 3 4 5 6"/>',
+        '<path d="M 1 2 A 5 5 0 1 0 9 9 Z m 1 1 l 2 2"/>',
+        '<path d="M1 2a5 5 0 10 9 9"/>',
+        '<path d="M1.5.5h2v-3c1 2 3 4 5 6s1 2 3 4q1 2 3 4t5 6"/>',
+        '<circle cx="-5" cy="5" r="0"/>',
+        '<rect width="1" height="1" transform="rotate(45) translate(1,2) scale(2)"/>',
+        '<rect width="1" height="1" transform="rotate(30 5 5),skewX(10)"/>',
+        '<rect width="1" height="1" transform="matrix(1 0 0 1 0 0)"/>',
     ],
 )
-def test_unsafe_content_is_refused(extra: str) -> None:
-    assert unsafe(extra) == "figure.unsafe"
+def test_well_formed_geometry_passes(extra: str) -> None:
+    svg_safe.check_svg((SVG % extra).encode())
+
+
+# Each case and the reason it is refused, so a case cannot pass for some earlier reason.
+@pytest.mark.parametrize(
+    "extra, reason",
+    [
+        ("<script>alert(1)</script>", "<script> is not an allowed element"),
+        ('<rect width="1" height="1" onload="alert(1)"/>', "the attribute 'onload'"),
+        ('<rect width="1" height="1" onclick="x()"/>', "the attribute 'onclick'"),
+        ('<a href="https://example.invalid/"><rect width="1" height="1"/></a>',
+         "<a> is not an allowed element"),
+        ('<rect width="1" height="1" href="https://example.invalid/x.svg"/>',
+         "<rect> has the attribute 'href', which is not allowed"),
+        ('<image href="pic.png" width="10" height="10"/>', "<image> is not an allowed element"),
+        ('<use href="#plot"/>', "<use> is not an allowed element"),
+        ('<foreignObject width="10" height="10"/>', "<foreignObject> is not an allowed element"),
+        ('<animate attributeName="x" to="5"/>', "<animate> is not an allowed element"),
+        ('<set attributeName="x" to="5"/>', "<set> is not an allowed element"),
+        ("<style>rect { fill: red }</style>", "<style> is not an allowed element"),
+        ('<rect width="1" height="1" style="fill:red"/>', "the attribute 'style'"),
+        ("<font><glyph/></font>", "<font> is not an allowed element"),
+        ('<rect width="1" height="1" fill="#ff0000"/>', "<rect fill>='#ff0000': paint is"),
+        ('<rect width="1" height="1" fill="#123456"/>', "<rect fill>='#123456': paint is"),
+        ('<rect width="1" height="1" fill="red"/>', "<rect fill>='red': paint is"),
+        ('<rect width="1" height="1" fill="currentColor"/>',
+         "<rect fill>='currentColor': paint is"),
+        ('<rect width="1" height="1" stroke="#808081"/>', "<rect stroke>='#808081': paint is"),
+        ('<rect width="1" height="1" fill="url(https://example.invalid/p.svg#a)"/>',
+         "<rect fill>='url(https://example.invalid/p.svg#a)': paint is"),
+        ('<rect width="1" height="1" fill="url(other.svg#hatch)"/>',
+         "<rect fill>='url(other.svg#hatch)': paint is"),
+        ('<rect width="1" height="1" fill="url(#missing)"/>',
+         "url(#missing) does not name a <pattern>"),
+        ('<rect width="1" height="1" fill="url(#plot)"/>', "url(#plot) does not name a <pattern>"),
+        ('<g clip-path="url(#hatch)"/>', "url(#hatch) does not name a <clipPath>"),
+        ('<g mask="url(#plot)"/>', "<g> has the attribute 'mask'"),
+        ('<g filter="url(#plot)"/>', "<g> has the attribute 'filter'"),
+        ('<text font-family="Comic Sans">x</text>',
+         "<text font-family>='Comic Sans' is not one of"),
+        ('<text x="1" y="1" font-family="url(x)">x</text>',
+         "<text font-family>='url(x)' is not one"),
+        ('<rect width="1" height="1" data-x="url(evil)"/>',
+         "<rect data-x>='url(evil)' is not a token"),
+        ('<rect width="1" height="1" data-x="a b"/>', "<rect data-x>='a b' is not a token"),
+        ('<rect width="1" height="1" data-x="javascript:x"/>',
+         "<rect data-x>='javascript:x' is not a token"),
+        ('<rect width="calc(1px)" height="1"/>', "<rect width>='calc(1px)' is not a plain number"),
+        ('<rect width="1" height="1" transform="url(#plot)"/>',
+         "<rect transform>='url(#plot)' is not a list of transform functions"),
+        ('<path d="M0 0 L 1 1 url(#x)"/>', "<path d> gives L an incomplete or malformed set"),
+        ('<rect width="1" height="1">text</rect>', "<rect> holds text"),
+        ('<svg width="1" height="1" viewBox="0 0 1 1"/>', "a nested <svg> is not allowed"),
+        ('<rect id="plot" width="1" height="1"/>', "the id 'plot' is used twice"),
+        ('<rect width="1" height="1" opacity="2"/>', "<rect opacity>='2' is not between 0 and 1"),
+        ('<rect width="1" height="1" role="button"/>', "<rect> has the attribute 'role'"),
+        # Malformed geometry (ADR 0008 section 2): path grammar, transform arity, sizes.
+        ('<path d="M 10"/>', "<path d> gives M an incomplete or malformed set of 2 numbers"),
+        ('<path d="M 1 2 3"/>', "<path d> gives M an incomplete or malformed set of 2 numbers"),
+        ('<path d="M 1 2 C 1 2 3 4 5"/>', "<path d> gives C an incomplete or malformed set of 6"),
+        ('<path d="M 1 2 L"/>', "<path d> gives L no numbers"),
+        ('<path d="L 1 2"/>', "<path d> does not start with a moveto"),
+        ('<path d="M 1 2 X 3 4"/>', "<path d> gives M an incomplete or malformed set"),
+        ('<path d="M 1 2, L 3 4"/>', "<path d> has a comma after M's last numbers"),
+        ('<path d="M 1 2 A -5 5 0 1 0 9 9"/>', "<path d> gives A a negative radius"),
+        ('<path d="M 1 2 A 5 5 0 2 0 9 9"/>', "<path d> gives A an arc flag that is not 0 or 1"),
+        ('<rect width="1" height="1" transform="rotate(1 2)"/>',
+         "gives rotate 2 arguments, not 1 or 3"),
+        ('<rect width="1" height="1" transform="matrix(1 0 0 1 0)"/>',
+         "gives matrix 5 arguments, not 6"),
+        ('<rect width="1" height="1" transform="translate(1 2 3)"/>',
+         "gives translate 3 arguments, not 1 or 2"),
+        ('<rect width="1" height="1" transform="skewX()"/>',
+         "is not a list of transform functions"),
+        ('<rect width="1" height="1" transform="scale(2),"/>',
+         "is not a list of transform functions"),
+        ('<circle cx="5" cy="5" r="-1"/>', "<circle r>='-1' is negative"),
+        ('<ellipse cx="5" cy="5" rx="-2" ry="1"/>', "<ellipse rx>='-2' is negative"),
+        ('<rect width="-1" height="1"/>', "<rect width>='-1' is negative"),
+        ('<rect width="1" height="-1"/>', "<rect height>='-1' is negative"),
+        ('<rect width="1" height="1" rx="-1"/>', "<rect rx>='-1' is negative"),
+        ('<polyline points="0,0 1"/>', "<polyline points> has an odd count of numbers"),
+        # Numbers that are not finite.
+        ('<rect width="1e999" height="1"/>', "<rect width>='1e999' is not finite"),
+        ('<line x1="0" y1="0" x2="1e400" y2="1"/>', "<line x2>='1e400' is not finite"),
+        ('<path d="M 1e999 0"/>', "<path d> gives M a number that is not finite"),
+        ('<rect width="1" height="1" transform="translate(1e999)"/>',
+         "gives translate a number that is not finite"),
+    ],
+)
+def test_unsafe_content_is_refused(extra: str, reason: str) -> None:
+    problem = refusal(extra)
+    assert problem.code == "figure.unsafe"
+    assert reason in problem.detail
+
+
+PLAIN = 'width="1" height="1" viewBox="0 0 1 1"'
+DECLARED = "figure holds a DOCTYPE, entity, comment, CDATA section or processing instruction"
 
 
 @pytest.mark.parametrize(
-    "document",
+    "document, reason",
     [
-        '<!DOCTYPE svg><svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" '
-        'viewBox="0 0 1 1"/>',
-        '<!DOCTYPE svg [<!ENTITY a "b">]><svg xmlns="http://www.w3.org/2000/svg" width="1" '
-        'height="1" viewBox="0 0 1 1"><text>&a;</text></svg>',
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1">'
-        "<text>&a;</text></svg>",
-        '<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" '
-        'viewBox="0 0 1 1"/>',
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1">'
-        '<?xml-stylesheet href="x.css"?></svg>',
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1">'
-        "<!-- a note --></svg>",
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1">'
-        "<text><![CDATA[x]]></text></svg>",
-        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-        'width="1" height="1" viewBox="0 0 1 1"><use xlink:href="#a"/></svg>',
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1">'
-        '<use xlink:href="#a"/></svg>',
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1" '
-        'xml:base="https://example.invalid/"/>',
-        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x" width="1" height="1" '
-        'viewBox="0 0 1 1"><x:thing/></svg>',
-        '<svg width="1" height="1" viewBox="0 0 1 1"/>',
-        '<html xmlns="http://www.w3.org/2000/svg"/>',
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1px" height="1" viewBox="0 0 1 1"/>',
-        '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 20 20"/>',
-        '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>',
-        '<svg xmlns="http://www.w3.org/2000/svg" height="10" viewBox="0 0 10 10"/>',
-        '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10">',
+        ("<!DOCTYPE svg>" + root(PLAIN), DECLARED),
+        ('<!DOCTYPE svg [<!ENTITY a "b">]>' + root(PLAIN, "<text>&a;</text>"), DECLARED),
+        # An external entity is refused before the parser could resolve it.
+        ('<!DOCTYPE svg [<!ENTITY x SYSTEM "file:///etc/hostname">]>'
+         + root(PLAIN, "<text>&x;</text>"), DECLARED),
+        ('<!DOCTYPE svg SYSTEM "https://example.invalid/svg.dtd">' + root(PLAIN), DECLARED),
+        (root(PLAIN, "<text>&a;</text>"), "figure is not well-formed XML: undefined entity"),
+        ('<?xml version="1.0"?>' + root(PLAIN), DECLARED),
+        (root(PLAIN, '<?xml-stylesheet href="x.css"?>'), DECLARED),
+        (root(PLAIN, "<!-- a note -->"), DECLARED),
+        (root(PLAIN, "<text><![CDATA[x]]></text>"), DECLARED),
+        # The ruling allows no namespace but SVG's, so a declared XLink namespace is refused at
+        # its declaration, before any xlink:href; an undeclared prefix is not well-formed.
+        (root('xmlns:xlink="http://www.w3.org/1999/xlink" ' + PLAIN, '<use xlink:href="#a"/>'),
+         "figure declares the foreign namespace 'http://www.w3.org/1999/xlink'"),
+        (root('xmlns:xlink="http://www.w3.org/1999/xlink" ' + PLAIN,
+              '<rect width="1" height="1" xlink:href="https://example.invalid/"/>'),
+         "figure declares the foreign namespace 'http://www.w3.org/1999/xlink'"),
+        (root(PLAIN, '<use xlink:href="#a"/>'), "figure is not well-formed XML: unbound prefix"),
+        # A namespaced attribute needs no declaration in the xml: namespace, and is refused.
+        (root(PLAIN + ' xml:base="https://example.invalid/"'),
+         "<svg> has the namespaced attribute 'base'"),
+        (root('xmlns:x="urn:x" ' + PLAIN, "<x:thing/>"),
+         "figure declares the foreign namespace 'urn:x'"),
+        ('<svg width="1" height="1" viewBox="0 0 1 1"/>', "<svg> is not in the SVG namespace"),
+        ('<html xmlns="http://www.w3.org/2000/svg"/>', "<html> is not an allowed element"),
+        ('<rect xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
+         "the root is <rect>, not <svg>"),
+        # One root only.
+        (root(PLAIN) + root(PLAIN), "figure is not well-formed XML: junk after document element"),
+        (root('width="1px" height="1" viewBox="0 0 1 1"'),
+         "the root width='1px' is not a unitless positive number"),
+        (root('width="1e999" height="1" viewBox="0 0 1e999 1"'),
+         "the root width='1e999' is not a unitless positive number"),
+        (root('width="Infinity" height="1" viewBox="0 0 1 1"'),
+         "the root width='Infinity' is not a unitless positive number"),
+        (root('width="1" height="NaN" viewBox="0 0 1 1"'),
+         "the root height='NaN' is not a unitless positive number"),
+        (root('width="10" height="10" viewBox="0 0 20 20"'),
+         "the root viewBox='0 0 20 20' is not 0 0 width height"),
+        (root('width="10" height="10" viewBox="0 0 10 1e999"'), "viewBox='1e999' is not finite"),
+        (root('width="10" height="10"'), "the root has no viewBox"),
+        (root('height="10" viewBox="0 0 10 10"'), "the root has no width"),
+        ('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10">',
+         "figure is not well-formed XML: no element found"),
     ],
 )
-def test_markup_beyond_plain_svg_is_refused(document: str) -> None:
-    assert unsafe(document=document) == "figure.unsafe"
+def test_markup_beyond_plain_svg_is_refused(document: str, reason: str) -> None:
+    problem = refusal(document=document)
+    assert problem.code == "figure.unsafe"
+    assert reason in problem.detail
 
 
-@pytest.mark.parametrize("side", ["0", "4097", "100000"])
+@pytest.mark.parametrize("side", ["0", "4097", "100000", "9" * 400])
 def test_root_size_out_of_bounds_is_a_size_problem(side: str) -> None:
-    document = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{side}" height="10" '
-        f'viewBox="0 0 {side} 10"/>'
-    )
-    assert unsafe(document=document) == "figure.size"
+    problem = refusal(document=root(f'width="{side}" height="10" viewBox="0 0 {side} 10"'))
+    assert problem.code == "figure.size"
+    assert f"the root width {side} is not in (0, 4096]" in problem.detail
 
 
 def test_bytes_that_are_not_utf8_are_refused() -> None:
@@ -246,6 +335,42 @@ def test_a_digest_mismatch_fails_loudly(tmp_path: Path) -> None:
     assert line.startswith(
         "figure.digest $/modules/0/items/0/stem/1/sha256: item fx-figure-m1-q01:"
     )
+
+
+def test_the_digest_is_verified_before_the_content(tmp_path: Path) -> None:
+    """ADR 0008 section 2: read once, verify the digest, then validate. Bytes that are not the
+    named file are reported as such and never judged as a drawing."""
+    source = make_plan_dir(tmp_path)
+    (source / "figures/graph-single.svg").write_bytes((SVG % "<script>x()</script>").encode())
+    (line,) = compile_error(source, tmp_path)
+    assert line.startswith("figure.digest $/modules/0/items/0/stem/1/sha256")
+
+
+def test_a_file_named_twice_is_read_and_validated_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = make_plan_dir(tmp_path)
+    plan = json.loads((source / "plan.json").read_text(encoding="utf-8"))
+    plan["modules"][0]["items"][1]["stem"].append(first_figure(plan))
+    (source / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
+    calls: list[tuple[str, str]] = []
+    read, check = svg_safe.read_figure, svg_safe.check_svg
+
+    def counted_read(root: Path, src: str) -> bytes:
+        calls.append(("read", src))
+        return read(root, src)
+
+    def counted_check(data: bytes, src: str = "figure") -> svg_safe.Drawing:
+        calls.append(("check", src))
+        return check(data, src)
+
+    monkeypatch.setattr(svg_safe, "read_figure", counted_read)
+    monkeypatch.setattr(svg_safe, "check_svg", counted_check)
+    _, _, figures = package_with_figures(source)
+    single = "figures/graph-single.svg"
+    assert calls.count(("read", single)) == 1 and calls.count(("check", single)) == 1
+    assert calls.index(("read", single)) < calls.index(("check", single))
+    assert figures[single] == (source / single).read_bytes()
 
 
 def test_an_oversize_file_is_refused(tmp_path: Path) -> None:
@@ -412,22 +537,53 @@ def test_figure_text_lengths_at_their_limits_are_accepted() -> None:
     ],
 )
 def test_a_figure_outside_a_stem_is_refused(where: tuple) -> None:
+    """An option or a direction is a string: a figure block there is refused at its place."""
     plan = figure_plan()
     container = plan
     for key in where[:-1]:
         container = container[key]
     container[where[-1]] = first_figure(figure_plan())
-    assert "schema.invalid" in {code for code, _, _ in validate_plan(plan)}
+    path = "$/" + "/".join(map(str, where))
+    assert ("schema.invalid", path) in {(code, at) for code, at, _ in validate_plan(plan)}
 
 
-def test_a_figure_in_a_rationale_is_refused(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "src",
+    [
+        "data:image/svg+xml,%3Csvg%2F%3E",
+        "blob:https://example.invalid/0f1e2d3c",
+        "https://example.invalid/graph.svg",
+        "figures/../plan.svg",
+        "figures/Graph.svg",
+        "graph.svg",
+    ],
+)
+def test_a_src_that_is_not_a_figures_file_is_refused(src: str, tmp_path: Path) -> None:
+    """ADR 0008 section 1: never a data:, blob: or other URL; only figures/<name>.svg."""
+    plan = figure_plan()
+    first_figure(plan)["src"] = src
+    assert ("schema.invalid", "$/modules/0/items/0/stem/1/src") in {
+        (code, at) for code, at, _ in validate_plan(plan)
+    }
+    with pytest.raises(svg_safe.FigureProblem, match="is not figures/<name>.svg"):
+        svg_safe.read_figure(FIGURE, src)
+
+
+@pytest.mark.parametrize("field", ["rationale", "criterion"])
+def test_a_figure_in_a_worked_answer_or_criterion_is_refused(tmp_path: Path, field: str) -> None:
+    """The worked answer (`rationale`) and a rubric criterion are plain strings."""
     source = make_plan_dir(tmp_path)
-    keys = json.loads((source / "keys/m1.json").read_text(encoding="utf-8"))
-    keys["fx-figure-m1-q01"]["rationale"] = first_figure(figure_plan())
-    (source / "keys/m1.json").write_text(json.dumps(keys), encoding="utf-8")
+    keys = json.loads((source / "keys/m2.json").read_text(encoding="utf-8"))
+    answer = keys["fx-figure-m2-q01"]
+    if field == "rationale":
+        answer["rationale"] = first_figure(figure_plan())
+        prefix = "schema.invalid keys.m2/fx-figure-m2-q01/rationale"
+    else:
+        answer["scoring"]["criteria"][0]["text"] = first_figure(figure_plan())
+        prefix = "schema.invalid keys.m2/fx-figure-m2-q01/scoring/criteria/0/text"
+    (source / "keys/m2.json").write_text(json.dumps(keys), encoding="utf-8")
     lines = compile_error(source, tmp_path)
-    prefix = "schema.invalid keys.m1/fx-figure-m1-q01/rationale"
-    assert any(line.startswith(prefix) for line in lines)
+    assert any(line.startswith(prefix) for line in lines), lines
 
 
 # -- compile, the inventory and the hashes ---------------------------------------------------
