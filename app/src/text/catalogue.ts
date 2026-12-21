@@ -606,7 +606,7 @@ export const text = {
   planReviewNumericRounded: '{value} has a decimal too long to fit, so it is also accepted cut off or rounded at the last place that fits: {forms}.',
   planReviewNumericLeads: '{bare}, or {zero} with the 0 before the point',
   // An attempt begun before #372 keeps routing v1's matching: the listed forms, as text, after trimming.
-  planReviewListedKey: '{forms}, exactly as written. This attempt was begun before other equal forms were accepted.',
+  planReviewListedKey: '{forms}, as listed; spaces before or after the answer are ignored. This attempt was begun before other equal forms were accepted.',
   planReviewInvalidEntry: 'Not a valid entry, so it cannot be correct. {problem}',
   planReviewSpace: 'space',
   planReviewShow: 'Show question and explanation',

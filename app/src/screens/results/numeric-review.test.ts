@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { gradeEntry, keyApproximations, keyValue } from '../../contracts/numeric-entry';
+import { gradeEntry, keyApproximations, keyValue, readEntry } from '../../contracts/numeric-entry';
 import { LEGACY_NUMERIC_GRADER, NUMERIC_GRADER } from '../../engine/plan';
 import { t, text } from '../../text/catalogue';
-import { approximationText, enteredApproximations, numericKeyText, shownEntry } from './numeric-review';
+import { approximationText, enteredApproximations, numericKeyText, shownEntry, spelling } from './numeric-review';
 
 /**
  * The question review's words for a numeric question (#373, review of #462): the key names every value the grader
@@ -20,9 +20,37 @@ describe('the key', () => {
     for (const entry of ['-2', '2', '4/2', '-2.0']) expect(gradeEntry(entry, ['-2', '2']), entry).toBe('correct');
   });
 
-  it('names a value listed in several equal forms once, by its first form', () => {
+  it('names a value listed in several equal forms once, by its first form that can be typed', () => {
     expect(numericKeyText(['0.5', '.5', '1/2'], NUMERIC_GRADER)).toEqual({ accepts: t('planReviewNumericKey', { value: '0.5' }), rounding: [] });
     expect(numericKeyText(['1/3', '2/6', '7'], NUMERIC_GRADER).accepts).toBe(t('planReviewNumericKeys', { values: '1/3 or 7' }));
+  });
+
+  it('names each value in a spelling the field accepts, even when the key lists a longer one', () => {
+    expect(numericKeyText('0.4375', NUMERIC_GRADER).accepts).toBe(t('planReviewNumericKey', { value: '.4375' }));
+    expect(numericKeyText('-0.4375', NUMERIC_GRADER).accepts).toBe(t('planReviewNumericKey', { value: '-.4375' }));
+    expect(numericKeyText('0.00625', NUMERIC_GRADER).accepts).toBe(t('planReviewNumericKey', { value: '1/160' }));
+    expect(numericKeyText('12.000', NUMERIC_GRADER).accepts).toBe(t('planReviewNumericKey', { value: '12' }));
+    // A typeable listed form is the author's choice, and comes first.
+    expect(numericKeyText(['0.4375', '7/16'], NUMERIC_GRADER).accepts).toBe(t('planReviewNumericKey', { value: '7/16' }));
+    expect(numericKeyText(['0.4375', '2.0000'], NUMERIC_GRADER).accepts).toBe(t('planReviewNumericKeys', { values: '.4375 or 2' }));
+    // With no exact spelling that fits, the listed form stays and the rounding sentence gives the entries.
+    expect(numericKeyText('1234.56', NUMERIC_GRADER).accepts).toBe(t('planReviewNumericKey', { value: '1234.56' }));
+    for (const entry of ['.4375', '-.4375', '1/160', '12']) expect(gradeEntry(entry, ['.4375', '-0.4375', '0.00625', '12']), entry).toBe('correct');
+  });
+
+  it('names a value whose lowest fraction fits in a typeable form, and the grader accepts it', () => {
+    const gcd = (a: number, b: number): number => b === 0 ? a : gcd(b, a % b);
+    for (let d = 1; d <= 120; d++) {
+      for (let n = -400; n <= 400; n += 3) {
+        // Listed as a fraction scaled out of reach of the field, so only the review's own spelling can be typed.
+        const key = `${n * 1000}/${d * 1000}`;
+        const named = spelling([key], keyValue(key)!);
+        const lowest = `${n / gcd(Math.abs(n), d)}/${d / gcd(Math.abs(n), d)}`;
+        if (readEntry(lowest).status !== 'valid') continue;
+        expect(readEntry(named).status, `${key}: ${named}`).toBe('valid');
+        expect(gradeEntry(named, key), `${key}: ${named}`).toBe('correct');
+      }
+    }
   });
 
   it.each([
@@ -79,5 +107,15 @@ describe('the entry', () => {
   it('names no problem for a valid entry, or under routing v1, which trims and compares text', () => {
     expect(shownEntry('2/4', NUMERIC_GRADER)).toEqual({ runs: [{ text: '2/4', space: false }], problem: null });
     expect(shownEntry(' 0.5', LEGACY_NUMERIC_GRADER).problem).toBeNull();
+  });
+
+  it('leaves out the spaces routing v1 trimmed, so none is marked beside an answer it accepted', () => {
+    expect(shownEntry(' 1/2 ', LEGACY_NUMERIC_GRADER)).toEqual({ runs: [{ text: '1/2', space: false }], problem: null });
+    expect(shownEntry(' 1/2\t', LEGACY_NUMERIC_GRADER).runs).toEqual([{ text: '1/2', space: false }]);
+    // A space inside the answer is compared as text, so it is still shown.
+    expect(shownEntry(' 1 /2', LEGACY_NUMERIC_GRADER).runs)
+      .toEqual([{ text: '1', space: false }, { text: ' ', space: true }, { text: '/2', space: false }]);
+    // The shared grader reads the response as typed, so the same spaces are marked there.
+    expect(shownEntry(' 1/2 ', NUMERIC_GRADER).runs.filter(run => run.space)).toHaveLength(2);
   });
 });
