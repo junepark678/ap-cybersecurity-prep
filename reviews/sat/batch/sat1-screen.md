@@ -173,3 +173,11 @@ covers 147 items and 10,731 pairs. Of 442 hits, 422 retained their
 decisions. GPT-6.2 Sol cleared 19 changed stem matches and one
 answer-phrase match. The theater question now requires colon placement
 and parallel phrasing, resolving the earlier agreement objection.
+
+## Revised pilot at 53e1c6c8
+
+Inventory `1916a51cdb03b003628a7a3338dffc712c9f67986bcda9cea626329e2a4f9bd3`
+covers all 147 items and 10,731 pairs. All 442 detector hits had prior
+dispositions on the same hashes. The two changed Reading items were
+reviewed in both passes in [E020](../sat-1/editorial/reading-round-fourteen.md).
+Neither produced a new hit.

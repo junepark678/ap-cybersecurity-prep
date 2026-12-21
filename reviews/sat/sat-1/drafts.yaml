@@ -6840,6 +6840,21 @@ editorial:
   - sat-1-F112
   - sat-1-F113
   - sat-1-F114
+- id: sat-1-E020
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q26
+  source_sha256: 56cbb50956ddbd02e12f8b4b261cdba8510c8e33727e4cfc4ef5b3f5f35a4139
+  verdict: pass
+  report: reviews/sat/sat-1/editorial/reading-round-fourteen.md
+  findings: []
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -7462,7 +7477,7 @@ findings:
 - id: sat-1-F094
   item: sat-1-r2-upper-q07
   kind: rationale
-  status: open
+  status: fixed
   summary: D proposes a vote after design selection and leaves earlier advice possible. The explanation
     rejects D by treating that vote as the panel consultation. Explain that the texts give no basis for
     Ekwueme to seek a post-selection vote.
@@ -7518,7 +7533,7 @@ findings:
 - id: sat-1-F102
   item: sat-1-r2-upper-q07
   kind: rationale
-  status: open
+  status: fixed
   summary: "The wall faces the route to the new market, but the chosen view includes the old canal and\
     \ the new market itself. The keyed rationale says Ekwueme included the market route. Name the market\
     \ as the feature she added and the route as the reason the wall\u2019s position mattered."
@@ -7554,13 +7569,13 @@ findings:
 - id: sat-1-F107
   item: sat-1-r2-upper-q07
   kind: scope
-  status: open
+  status: fixed
   summary: The stem repeats the vote-as-stake claim. Students can distinguish all four answers using the
     canal and market example plus Ekwueme's statement in Text 2, without using Text 1's reasoning.
 - id: sat-1-F108
   item: sat-1-r2-upper-q26
   kind: scope
-  status: open
+  status: fixed
   summary: Every choice already states both comparisons and gives the requested period. The distinguishing
     demands are correcting a double count and comparing counts against the appropriate group sizes, leaving
     no rhetorical synthesis decision.
@@ -7579,24 +7594,24 @@ findings:
 - id: sat-1-F111
   item: sat-1-r2-upper-q07
   kind: scope
-  status: open
+  status: fixed
   summary: The fingerprint labels the task as predicting a response across texts. The stem asks students
     to contrast two explicitly stated positions.
 - id: sat-1-F112
   item: sat-1-r2-upper-q07
   kind: provenance
-  status: open
+  status: fixed
   summary: The provenance statement names a planning memo that does not appear in either current text.
 - id: sat-1-F113
   item: sat-1-r2-upper-q26
   kind: scope
-  status: open
+  status: fixed
   summary: The stem and keyed rationale refer to at least one business use without limiting the claim
     to the two listed uses. The notes establish 198 loans for those uses and leave any additional business
     uses unaccounted for.
 - id: sat-1-F114
   item: sat-1-r2-upper-q26
   kind: scope
-  status: open
+  status: fixed
   summary: The fingerprint calls for identifying a minority and a majority within a subgroup. The task
     instead asks for a count that removes overlap and a sourced description without assigning a motive.
