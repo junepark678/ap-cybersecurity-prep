@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised two non-key punctuation options, their explanations, and distractor order.
+    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised three non-key punctuation options, their explanations, and distractor codes.
 fingerprint:
   task_shape: choose-boundary-punctuation
   concept: colon-before-explanation
@@ -30,15 +30,15 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - After the premiere, the director could name only one reason the second act ______ actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
+  - After the premiere, the director could name______ the actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: 'dragged; because the'
-  B: dragged, the
-  C: dragged the
-  D: 'dragged: the'
+  A: ': only one reason the second act dragged'
+  B: ' only one reason the second act: dragged'
+  C: ' only one: reason the second act dragged'
+  D: ' only one reason the second act dragged:'
 key: D
 support:
   convention: colon-before-explanation
@@ -46,14 +46,14 @@ rationale:
 - type: paragraph
   text: Choice D is correct. The words before the blank are a complete clause that promises a single reason, and the words after it state that reason, so a colon is the correct mark to introduce the explanation.
 - type: paragraph
-  text: Choice A uses a semicolon before a clause that begins with because, so the words that follow cannot stand alone. Choice B joins the two independent clauses with only a comma, which makes a comma splice. Choice C uses no mark, so the clauses run together.
+  text: Choice A wrongly puts a colon between the verb “name” and its object, “only one reason the second act dragged.” Choice B wrongly puts a colon between the noun phrase subject “the second act” and its predicate “dragged.” Choice C wrongly puts a colon inside the noun phrase “only one reason.”
 distractors:
 - option: A
-  error: semicolon-before-dependent-clause
-  note: A semicolon must join independent clauses, but the words that follow begin with because and cannot stand alone.
+  error: colon-between-verb-and-object
+  note: The colon separates the verb “name” from its object, “only one reason the second act dragged.”
 - option: B
-  error: comma-splice
-  note: The comma joins the clause naming a reason to the clause that states it, creating a comma splice.
+  error: colon-between-subject-and-predicate
+  note: The colon separates the noun phrase subject “the second act” from its predicate “dragged.”
 - option: C
-  error: run-on
-  note: Without a mark, the reason clause runs into the clause before it.
+  error: colon-within-noun-phrase
+  note: The colon splits the noun phrase “only one reason,” where no punctuation belongs.
