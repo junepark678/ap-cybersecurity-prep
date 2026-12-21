@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from apcy.pdf import prepare, typeset
 from apcy.pdf.checks import inspect
-from apcy.pdf.plan import PlanDocument, _key, _points, formula
+from apcy.pdf.plan import PlanDocument, _key, _points, _worksheet, formula
 from apcy.pdf.report import Report
 from apcy.pdf.study import StudyDocument
 from study_math_matrix import cases as study_matrix_cases
@@ -89,6 +89,38 @@ def test_rubric_eligibility_in_key_and_tally(case):
     _key(doc, [item], {item["id"]: answer}, worked=True)
     assert ("Points available:" in str(doc.inlines)) == case["rubric"]
     assert _points(item, answer) == case["total"]
+
+
+def test_worked_key_keeps_each_criterion_as_its_own_unit():
+    item = {"id": "practice-q01", "number": 1, "kind": "paper"}
+    answer = {
+        "rationale": "First solution paragraph.\n\nSecond solution paragraph.",
+        "scoring": {"points": 2, "criteria": [
+            {"id": "a1", "points": 1, "text": "Earned one. Not earned: zero."},
+            {"id": "a2", "points": 1, "text": "Earned two. Not earned: zero."},
+        ]},
+    }
+    doc = PlanDocument("Practice", "Review", "Answers")
+    _key(doc, [item], {item["id"]: answer}, worked=True)
+    source = _source(doc)
+    assert source.count(r"\begin{unit}") == source.count(r"\end{unit}") == 3
+    assert source.index(r"\question{1}") < source.index("First solution paragraph.")
+    assert source.index("a1 (1):") < source.index("a2 (1):")
+    assert source.index(r"\end{unit}", source.index("First solution paragraph.")) < source.index(
+        "Second solution paragraph."
+    )
+    assert source.index("Second solution paragraph.") < source.index("a1 (1):")
+
+
+def test_complete_bc_local_tally_separates_totals_and_formula():
+    doc = PlanDocument("Calculus BC", "bc-1", "Local practice tally")
+    _worksheet(doc, [{"type": "module", "module": "mcq-a"}], {"mcq-a": 29},
+               keyed_total=42, rubric_total=54)
+    source = _source(doc)
+    assert "Keyed correct: ______ / 42" in source
+    assert "Rubric points: ______ / 54" in source
+    assert "50 × keyed correct / keyed total + 50 × rubric points / rubric total" in source
+    assert "________ earned / ________ available on this path" not in source
 
 
 def test_entire_notation_corpus_prints(tmp_path):
