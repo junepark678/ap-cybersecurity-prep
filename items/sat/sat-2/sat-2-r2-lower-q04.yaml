@@ -24,53 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: inspection-conditioned-council-approval
+  concept: council-authorization-staff-signoff
   evidence_kind: recorded-approval-with-post-vote-condition
   direction: approval-granted-subject-to-inspection
 passage:
   kind: text
   paragraphs:
-  - At a harbor council meeting, members considered replacing a storm-damaged footbridge. An engineering
-    report found the proposed span safe under ordinary loads but called for a final inspection of
-    its anchor bolts after installation. The council’s recorded vote stated that its approval would
-    take effect only if the bolts passed inspection; staff could then issue the permit without another
-    council vote. The inspection has not yet occurred, and the approval has no expiration date.
-    The council’s decision is therefore ______.
+  - At a harbor council meeting, members considered replacing a storm-damaged footbridge. The council
+    recorded a vote authorizing the bridge to open after the anchor bolts passed inspection. Separately,
+    the inspection chief said staff could issue the opening permit only after signing off on the
+    bolts. The chief has not yet signed off, and the bridge remains closed. Under the recorded vote,
+    the council’s authorization is ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: temporary
-  B: deferred
-  C: unconditional
+  A: advisory
+  B: revocable
+  C: immediate
   D: conditional
 key: D
 support:
   quotes:
-  - The council’s recorded vote stated that its approval would take effect only if the bolts passed
-    inspection
-  - the approval has no expiration date
+  - The council recorded a vote authorizing the bridge to open after the anchor bolts passed inspection
+  - staff could issue the opening permit only after signing off on the bolts
+  - The chief has not yet signed off, and the bridge remains closed
 rationale:
 - type: paragraph
-  text: Choice D is correct. The vote makes the approval effective only if the anchor bolts pass
-    inspection.
+  text: Choice D is correct. The council has recorded authorization, while staff still need to confirm
+    the bolts before releasing the opening permit; the authorization therefore depends on that sign-off.
 - type: paragraph
-  text: Choice A is incorrect. The passage gives the approval no expiration date, so it does not
-    describe a time-limited status.
+  text: Choice A is incorrect. An advisory motion would offer guidance rather than authorize staff
+    to release the permit, but the recorded motion authorizes opening after sign-off.
 - type: paragraph
-  text: Choice B is incorrect. The council has already voted; the inspection is a condition of that
-    approval, not a postponed decision.
+  text: Choice B is incorrect. The passage gives no later power to withdraw an effective permit;
+    instead, staff must first sign off before the authorization can be used.
 - type: paragraph
-  text: Choice C is incorrect. The approval explicitly takes effect only if the bolts pass inspection.
+  text: 'Choice C is incorrect. The recorded vote does not let the bridge open at once: staff must
+    first complete the anchor-bolt inspection and sign off.'
 distractors:
 - option: A
-  error: temporary-duration
-  note: The passage gives the approval no expiration date, so it does not describe a time-limited
-    status.
+  error: nonbinding-guidance
+  note: An advisory motion would offer guidance rather than authorize staff to release the permit,
+    but the recorded motion authorizes opening after sign-off.
 - option: B
-  error: deferred-decision
-  note: The council has already voted; the inspection is a condition of that approval, not a postponed
-    decision.
+  error: withdrawable-authorization
+  note: The passage gives no later power to withdraw an effective permit; instead, staff must first
+    sign off before the authorization can be used.
 - option: C
-  error: unconditional-status
-  note: The approval explicitly takes effect only if the bolts pass inspection.
+  error: premature-effect
+  note: 'The recorded vote does not let the bridge open at once: staff must first complete the anchor-bolt
+    inspection and sign off.'
