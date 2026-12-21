@@ -49,14 +49,14 @@ rationale:
 - type: paragraph
   text: Choice C is correct. The text shows Nadia rehearsing, dropping her notes, and then laughing and speaking in her own words, so it describes how a mishap leads her to abandon her prepared speech and speak plainly.
 - type: paragraph
-  text: Choice A generalizes from one speaker to all committees, which the text never does. Choice B contradicts the text, which says she rehearsed every evening for a week. Choice D credits the committee with behavior that the text never describes.
+  text: Choice A generalizes from one speaker to all committees, which the text never does. Choice B infers that her preparation was inadequate, though the text only says she rehearsed every evening for a week; it does not judge whether that was enough. The dropped notes prompt her to set aside her prepared words and speak plainly. Choice D credits the committee with behavior that the text never describes.
 distractors:
 - option: A
   error: overgeneralized-lesson
   note: Turns one speaker's experience into a general rule about committees, which the text never states.
 - option: B
-  error: contradicts-text
-  note: The text says she rehearsed every evening for a week, so preparation was not lacking.
+  error: unsupported-inference
+  note: The text says she rehearsed every evening for a week but does not judge whether that was enough; the dropped notes prompt her change in delivery.
 - option: D
   error: unsupported-detail
   note: The committee's behavior is never described, so this claim has no basis in the text.
