@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q24
+slot:
+  number: 24
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: evidence-based-recommendation
+  evidence_kind: reduced-handling-risk
+  direction: draw-conclusion
+passage:
+  kind: text
+  paragraphs:
+  - A museum's conservation team compared two methods for removing salt from pottery fragments. The older
+    method used repeated water baths; the newer method used a humid chamber. Both reduced salt, but the
+    humid chamber required less handling, which lowered the risk of damage to fragile surfaces. ______,
+    the team recommends the chamber for the most delicate fragments.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Nevertheless
+  B: Accordingly
+  C: Meanwhile
+  D: For example
+key: B
+support:
+  quotes:
+  - A museum's conservation team compared two methods for removing salt from pottery fragments. The older
+    method used repeated water baths; the newer method used a humid chamber. Both reduced salt, but the
+    humid chamber required less handling, which lowe
+rationale:
+- type: paragraph
+  text: Choice B is correct. The recommendation follows from the chamber's lower handling risk for delicate
+    objects.
+- type: paragraph
+  text: Choice A is incorrect. The recommendation is supported by the reduced risk rather than opposed
+    to it.
+- type: paragraph
+  text: Choice C is incorrect. The sentence states a recommendation based on the preceding comparison,
+    not a concurrent event.
+- type: paragraph
+  text: Choice D is incorrect. The recommendation is a conclusion from the comparison, not an example
+    of reduced handling.
+distractors:
+- option: A
+  error: reversal-of-logic
+  note: The recommendation is supported by the reduced risk rather than opposed to it.
+- option: C
+  error: unrelated-simultaneity
+  note: The sentence states a recommendation based on the preceding comparison, not a concurrent event.
+- option: D
+  error: not-an-example
+  note: The recommendation is a conclusion from the comparison, not an example of reduced handling.
