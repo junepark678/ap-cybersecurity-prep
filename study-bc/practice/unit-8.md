@@ -51,4 +51,6 @@ Find the average value of \(g(t)=2t+1\) on \([1,4]\).
 
 ## Arc length of a smooth planar curve
 
-Find the arc length of \(y=x^2/2\) for \(0\le x\le1\).
+Find the exact arc length of \(y=x^3/6+1/(2x)\) for \(1\le x\le2\).
+Simplify the radical before integrating. Check your result against the
+distance between the endpoints.

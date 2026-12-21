@@ -52,11 +52,15 @@ areas of circles with radii \(1\) and \(3\).
 
 ## Area between polar curves
 
-The radii agree when \(\cos\theta=0\), at \(\theta=\pm\pi/2\). The cardioid
-is farther out between those angles. The area is
-\[\frac12\int_{-\pi/2}^{\pi/2}(2\cos\theta+\cos^2\theta)\,d\theta=2+\frac{\pi}{4}.\]
-The integral before halving is \(4+\pi/2\). The result is positive and less than
-the area of the right half of the radius-\(2\) disk.
+On \([0,\pi]\), \(r=2\sin\theta\) traces the circle of radius one
+centered at \((0,1)\) once. Its radius from the pole is at least one
+from \(\pi/6\) to \(5\pi/6\), with equality at the two endpoints.
+Subtract the area swept out by the unit radius on those rays.
+\[A=\frac12\int_{\pi/6}^{5\pi/6}(4\sin^2\theta-1)\,d\theta
+=\frac12[\theta-\sin(2\theta)]_{\pi/6}^{5\pi/6}
+=\frac{\pi}{3}+\frac{\sqrt3}{2}.\]
+This is less than the area \(\pi\) of the first circle. Integrating through
+a second half-turn would trace the same circle again.
 
 **Calculator lab — Survey outside a planted bed**
 

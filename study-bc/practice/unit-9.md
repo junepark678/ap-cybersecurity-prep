@@ -45,8 +45,9 @@ boundary once and explain your choice.
 
 ## Area between polar curves
 
-Find the area inside \(r=1+\cos\theta\) and outside \(r=1\). State the angles
-where the boundaries meet and identify the outer radius between them.
+Find the area inside \(r=2\sin\theta\) and outside \(r=1\). Use a single
+tracing of the first circle. Give the intersection angles and justify the
+order of the two radii on the interval you integrate.
 
 **Calculator lab — Survey outside a planted bed**
 

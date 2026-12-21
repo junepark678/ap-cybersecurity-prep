@@ -18,13 +18,20 @@ f″=6x−12, negative for x<2 and positive for x>2. Concavity changes at x=2. f
 
 **Scope** Shared AB and BC.
 
-The secant slope is (16−0)/4=4. Since f′(c)=2c, c=2, which is in (0,4).
+The polynomial is continuous on \([-1,2]\) and differentiable on \((-1,2)\).
+The secant slope is \((8-(-1))/(2-(-1))=3\). Solving \(3c^2=3\) gives
+\(c=-1\) and \(c=1\). Only \(1\) lies in the open interval.
+The tangent at the left endpoint has the same slope, but the theorem calls
+for an interior point.
 
 ## First derivative test and monotonicity
 
 **Scope** Shared AB and BC.
 
-f′=3(x−2)(x+2). Its signs are +,−,+ across −2 and 2. There is a local maximum at −2 and minimum at 2.
+The derivative \(4x^2(x-3)\) is negative on both \((-\infty,0)\) and
+\((0,3)\), then positive on \((3,\infty)\). The horizontal tangent at
+\((0,0)\) occurs while the function continues to decrease. The only local
+extremum is the minimum at \((3,-27)\).
 
 **Calculator lab — Extrema from a derivative graph**
 
