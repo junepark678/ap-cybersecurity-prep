@@ -51,38 +51,36 @@ passage:
       binding vote.
 stem:
 - type: paragraph
-  text: Based on the texts, how would Tove Ekwueme most likely respond to Odalys Brandt's claim that a
-    vote gives residents a stake in a mural?
+  text: Which choice best contrasts how Brandt and Ekwueme see residents' role in choosing a mural?
 options:
-  A: She would value residents’ advice and weigh it alongside the wall’s position when making the final
-    choice.
-  B: She would value residents’ advice and treat their preferred familiar subject as decisive wherever
-    the wall is located.
-  C: She would ignore residents’ advice whenever the wall faces a route to a newer destination.
-  D: She would ask residents to vote only after she had selected a design that fit the wall’s position.
+  A: Brandt believes a vote gives residents a stake; Ekwueme weighs their advice alongside the wall's position.
+  B: Brandt believes a vote gives residents a stake; Ekwueme treats their advice as binding wherever the wall is located.
+  C: Brandt believes consultation gives residents a stake; Ekwueme weighs their advice alongside the wall's position.
+  D: Brandt believes consultation gives residents a stake; Ekwueme treats their advice as binding wherever the wall is located.
 key: A
 support:
   quotes:
+  - a vote gives them a stake in the wall that no consultation can match
   - a resident panel advised her to include the canal
-  - the wall faced the route to a new market
+  - she chose a view that included the canal and the market itself
+  - without turning their advice into a binding vote
 rationale:
 - type: paragraph
-  text: Choice A is correct. The panel’s canal suggestion mattered, while the wall’s position led Ekwueme
-    to include the market itself too. Both resident input and site context informed her final design. Although
-    Brandt argues that a vote gives residents a stake, the passage gives no evidence that Ekwueme would seek
-    a later vote after selecting a design; it shows her weighing panel advice before making her choice.
+  text: Choice A is correct. Brandt says a vote gives residents a stake that consultation cannot match. Ekwueme
+    considered the panel's canal advice alongside the wall's position, including both the canal and market in
+    her design, and says advice should not become a binding vote.
 - type: paragraph
-  text: Choice B treats advice as decisive and ignores the site context. Choice C treats site context
-    as a reason to disregard residents, though Ekwueme retained the canal suggestion. Choice D proposes
-    a vote after design selection, but the passage only describes a panel advising Ekwueme before her choice;
-    it gives no evidence she would seek a later vote.
+  text: Choice B correctly describes Brandt but wrongly makes residents' advice binding for Ekwueme. Choice C
+    wrongly says consultation suffices for Brandt; she explicitly says a vote gives residents a stake that
+    consultation cannot match. Choice D makes both errors, treating Brandt as satisfied by consultation and
+    Ekwueme's advice as binding.
 distractors:
 - option: B
   error: treats-advice-as-binding
-  note: Makes the panel’s familiar preference decisive, although Ekwueme also responds to the wall’s location.
+  note: Correctly describes Brandt but makes Ekwueme's advice binding, though she weighs it with the wall's position.
 - option: C
-  error: discards-one-constraint
-  note: Rejects resident advice, though her final design retained the canal suggestion.
+  error: reverses-vote-consultation
+  note: Ekwueme's account is accurate, but Brandt says a vote gives residents a stake that consultation cannot match.
 - option: D
-  error: consultation-after-decision
-  note: Proposes a vote after design selection, though the passage only establishes that a resident panel advised Ekwueme before her choice and gives no evidence she would seek a later vote.
+  error: reverses-both-positions
+  note: Reverses Brandt's preference for voting and Ekwueme's refusal to make advice binding.

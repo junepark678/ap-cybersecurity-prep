@@ -44,12 +44,12 @@ passage:
   - A local newspaper in 1905 called the bank “a worthy charity.”
 stem:
 - type: paragraph
-  text: Of all the loans, did a majority or a minority support at least one listed business use? Among loans supporting at least one use, did a majority or a minority support exactly one? Which choice explicitly states both comparisons and gives the period?
+  text: Which choice gives one sentence reporting the period and the share of all loans that served at least one business use as a count, while explaining how overlap affects that count and avoiding an inference about the newspaper's view?
 options:
-  A: Between 1890 and 1910, 198 of the bank's 412 loans supported at least one listed business use, a minority of all the loans; 146 of those 198 supported exactly one use, a minority within that group because 146 is fewer than half of all 412 loans.
-  B: Between 1890 and 1910, 250 of the bank's 412 loans supported at least one listed business use, a majority of the loans; 198 of those 250 supported exactly one use, also a majority of that group.
-  C: Between 1890 and 1910, 198 of the bank's 412 loans supported at least one listed business use, so a minority of the loans supported either use; 52 of those 198 supported exactly one use, not a majority of that group.
-  D: Between 1890 and 1910, 198 of the bank's 412 loans supported at least one listed business use, so a minority of the loans supported either use; 146 of those 198 supported exactly one use, a majority of that group.
+  A: Between 1890 and 1910, 198 of the bank's 412 loans supported at least one listed business use; because 52 loans served both uses, they are counted once in 198, and this count explains why the 1905 newspaper called the bank “a worthy charity”.
+  B: Between 1890 and 1910, 250 of the bank's 412 loans supported at least one listed business use; because 52 loans served both uses, they are counted in both categories, and this count makes no claim about the newspaper's view.
+  C: Between 1890 and 1910, 250 of the bank's 412 loans supported at least one listed business use; because 52 loans served both uses, they are counted in both categories, and this count explains why the 1905 newspaper called the bank “a worthy charity”.
+  D: Between 1890 and 1910, 198 of the bank's 412 loans supported at least one listed business use; because 52 loans served both uses, they are counted once in 198, and this count makes no claim about the newspaper's view.
 key: D
 support:
   notes:
@@ -58,17 +58,17 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice D is correct. Inclusion-exclusion gives 166 + 84 - 52 = 198 loans supporting at least one use. Since 198 is less than half of 412 (206), those uses account for a minority of all loans. Exactly one use applies to (166 - 52) + (84 - 52) = 146 loans, and 146 is more than half of 198 (99). Both results describe loans made between 1890 and 1910.
+  text: Choice D is correct. The 166 shop-or-dairy loans and 84 sewing-business loans total 250 category entries, but the 52 loans serving both uses appear in both counts, so subtracting that overlap gives 198 distinct loans serving at least one business use out of 412. The notes do not connect this count to the newspaper's charity label.
 - type: paragraph
   text: >-
-    Choice A gets the union and its conclusion right, but it compares 146 with all 412 loans instead of using the 198 loans in the group; 146 exceeds half of 198, so exactly one use applied to a majority of that group. Choice B adds 166 and 84 without subtracting the 52 loans counted twice, and also treats that uncorrected 250 as both the union and the group denominator. Choice C treats the 52 loans serving both purposes as if they served exactly one; the exactly-one count is 198 - 52 = 146. Only D gets both the union minority and the exactly-one majority right.
+    Choice A gives the correct count and overlap explanation but infers that the count explains the newspaper's label, a link the notes do not establish. Choices B and C fail to subtract the 52 loans counted in both categories, giving 250 rather than 198 distinct loans; C also makes the unsupported newspaper inference. Only D reports the correct count, explains the overlap, and avoids that inference.
 distractors:
 - option: A
-  error: majority-threshold-error
-  note: The union count and its minority conclusion are correct, but the claim uses all 412 loans as the denominator for 146; within the 198-loan union, 146 is greater than half, so exactly one use applied to a majority.
+  error: unsupported-causal-inference
+  note: The count and overlap explanation are correct, but the notes do not connect the count to the newspaper's label.
 - option: B
   error: double-counted-overlap
-  note: The 52 loans that funded both uses appear in both category counts; the union is 198, not 250. Exactly one is 146, not 198.
+  note: Counting the 52 loans in both categories inflates the distinct-loan count; subtract the overlap to get 198.
 - option: C
-  error: intersection-as-exactly-one
-  note: The 52 loans funded both uses, so they are not loans supporting exactly one; exactly one is 198 - 52 = 146.
+  error: double-counting-and-unsupported-inference
+  note: It counts the 52 overlapping loans twice and claims the figures explain the newspaper's label without evidence.
