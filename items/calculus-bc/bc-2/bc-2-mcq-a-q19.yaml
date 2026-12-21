@@ -29,20 +29,20 @@ stem:
 - type: paragraph
   text: A curve is given by the parametric equations below. What is the second derivative of \(y\) with respect to \(x\), in terms of \(t\)?
 - type: math-display
-  tex: x=t^{2}+1,\qquad y=t^{5}+3t^{3},\qquad t>0
+  tex: x=t^{2}+1,\qquad y=t^{5}+4t^{3},\qquad t>0
 options:
-  A: \(\frac{15t^2+9}{2}\)
-  B: \(\frac{15t^2+9}{4t}\)
-  C: \(\frac{5t^2+9}{4}\)
-  D: \(\frac{20t^2+18}{4t}\)
+  A: \(\frac{5t^2+12}{4}\)
+  B: \(\frac{15t^2+12}{4t}\)
+  C: \(\frac{15t^2+12}{2}\)
+  D: \(\frac{20t^2+24}{4t}\)
 key: B
 solution:
 - type: paragraph
   text: >-
-    The first derivative is \(\frac{dy}{dx}=\frac{5t^4+9t^2}{2t}=\frac{5t^3+9t}{2}\).
-    Its derivative with respect to \(t\) is \(\frac{15t^2+9}{2}\).
+    The first derivative is \(\frac{dy}{dx}=\frac{5t^4+12t^2}{2t}=\frac{5t^3+12t}{2}\).
+    Its derivative with respect to \(t\) is \(\frac{15t^2+12}{2}\).
     Divide by \(\frac{dx}{dt}=2t\) to differentiate with respect to \(x\), giving
-    \(\frac{d^2y}{dx^2}=\frac{15t^2+9}{4t}\).
+    \(\frac{d^2y}{dx^2}=\frac{15t^2+12}{4t}\).
 methods:
 - name: differentiate-parametric-slope
   summary: Compute the first derivative, differentiate it with respect to the parameter, and divide by \(\frac{dx}{dt}\).
@@ -52,11 +52,11 @@ methods:
     and substitute \(x=t^2+1\).
 distractors:
 - option: A
-  error: omit-final-chain-rule-division
-  note: Stop at the derivative of the first derivative with respect to \(t\).
-- option: C
   error: divide-slope-without-differentiating
   note: Divide \(\frac{dy}{dx}\) by \(\frac{dx}{dt}\) again without first differentiating the slope.
+- option: C
+  error: omit-final-chain-rule-division
+  note: Stop at the derivative of the first derivative with respect to \(t\).
 - option: D
   error: treat-horizontal-velocity-as-constant
   note: Divide the second derivative of \(y\) with respect to \(t\) by \((\frac{dx}{dt})^2\), overlooking that \(\frac{dx}{dt}\) changes.
@@ -65,7 +65,7 @@ params:
   x_power: 2
   x_offset: 1
   high_power: 5
-  low_coefficient: 3
+  low_coefficient: 4
   low_power: 3
   lower_parameter: 0
 bindings:
