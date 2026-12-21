@@ -1,0 +1,117 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q01
+slot:
+  number: 1
+  module: mcq-a
+  unit: 5
+  strand: u5-first-derivative
+  skill_group: 2.A-2.B
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: interval
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: analyze
+    given: sign-table
+    concept: increasing-intervals-from-sign-table
+stem:
+- type: paragraph
+  text: The table gives the sign of \(f'\) on open subintervals of the domain of a differentiable function
+    \(f\). What is the largest open interval on which \(f\) is increasing?
+- type: table
+  columns:
+  - Interval
+  - \((1,3)\)
+  - \((3,6)\)
+  - \((6,8)\)
+  - \((8,11)\)
+  rows:
+  - - Sign of \(f'(x)\)
+    - Negative
+    - Positive
+    - Positive
+    - Negative
+  alt: Table of values. Interval = (1,3), (3,6), (6,8), (8,11); Sign of \(f'(x)\) = Negative, Positive,
+    Positive, Negative.
+options:
+  A: \((3,11)\)
+  B: \((3,8)\)
+  C: \((3,6)\)
+  D: \((1,3)\)
+key: B
+solution:
+- type: paragraph
+  text: The derivative is positive on both \((3,6)\) and \((6,8)\), so \(f\) increases on each of those
+    intervals. Since \(f\) is continuous at \(x=6\), it increases throughout \((3,8)\).
+- type: paragraph
+  text: The derivative is negative on \((1,3)\) and \((8,11)\), so extending the interval in either direction
+    would include a stretch where \(f\) decreases.
+methods:
+- name: derivative-sign-and-continuity
+  summary: Join the adjacent intervals where the derivative is positive using continuity at the shared
+    endpoint.
+distractors:
+- option: A
+  error: extend-into-decrease
+  note: Extend the increasing interval to the last column even though the derivative is negative there.
+- option: C
+  error: stop-at-table-break
+  note: Stop at the first positive column instead of joining it to the next positive column.
+- option: D
+  error: reverse-derivative-sign
+  note: Take the first negative entry as evidence of increase.
+skeleton: Join consecutive positive intervals in a derivative sign table at their common endpoint and
+  stop where the derivative changes sign.
+params:
+  start: 1
+  left_turn: 3
+  split: 6
+  right_turn: 8
+  end: 11
+bindings:
+- in: stem
+  at: '0'
+  text: The table gives the sign of \(f'\) on open subintervals of the domain of a differentiable function
+    \(f\).
+- in: stem
+  at: 1.columns.0
+  text: Interval
+- in: stem
+  at: 1.columns.1
+  text: \((<<start>>,<<left_turn>>)\)
+- in: stem
+  at: 1.columns.2
+  text: \((<<left_turn>>,<<split>>)\)
+- in: stem
+  at: 1.columns.3
+  text: \((<<split>>,<<right_turn>>)\)
+- in: stem
+  at: 1.columns.4
+  text: \((<<right_turn>>,<<end>>)\)
+- in: stem
+  at: 1.rows.0.0
+  text: Sign of \(f'(x)\)
+- in: stem
+  at: 1.rows.0.1
+  text: Negative
+- in: stem
+  at: 1.rows.0.2
+  text: Positive
+- in: stem
+  at: 1.rows.0.3
+  text: Positive
+- in: stem
+  at: 1.rows.0.4
+  text: Negative
+task: What is the largest open interval on which \(f\) is increasing?

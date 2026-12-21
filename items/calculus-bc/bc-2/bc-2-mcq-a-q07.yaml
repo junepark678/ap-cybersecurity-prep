@@ -1,0 +1,77 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q07
+slot:
+  number: 7
+  module: mcq-a
+  unit: 3
+  strand: u3-higher-order
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: second-derivative-product-exp
+stem:
+- type: paragraph
+  text: Let \(f(x)=(3x^{2}-4x+7)e^{2x}\). What is the value of \(f''(0)\)?
+options:
+  A: \(18\)
+  B: \(28\)
+  C: \(34\)
+  D: \(50\)
+key: A
+solution:
+- type: paragraph
+  text: Write \(P(x)=3x^2-4x+7\). The product rule gives \(f'(x)=e^{2x}(P'(x)+2P(x))\). Applying it again
+    gives \(f''(x)=e^{2x}(P''(x)+4P'(x)+4P(x))\).
+- type: paragraph
+  text: At \(x=0\), the exponential factor is \(1\) and the polynomial values are \(P(0)=7\), \(P'(0)=-4\),
+    and \(P''(0)=6\). Thus \(f''(0)=6+4(-4)+4(7)=18\).
+methods:
+- name: product-rule-twice
+  summary: Differentiate the product twice, collecting the mixed terms before substituting the input.
+- name: quadratic-taylor-coefficient
+  summary: Multiply the polynomial by the expansion of the exponential through degree two. Multiply the
+    coefficient of the resulting quadratic term by two to obtain the second derivative at zero.
+distractors:
+- option: B
+  error: freeze-polynomial-factor
+  note: Substitute the evaluation point into the polynomial before differentiating and treat the resulting
+    constant as its factor throughout.
+- option: C
+  error: omit-mixed-terms
+  note: Keep only the terms with a second derivative of one factor times the other factor.
+- option: D
+  error: lose-linear-term-sign
+  note: Use the positive value of the polynomial's linear coefficient for the first derivative at zero.
+skeleton: Differentiate a quadratic times an exponential twice and evaluate the pure and mixed terms at
+  the expansion center.
+params:
+  quadratic: 3
+  power: 2
+  linear_magnitude: 4
+  constant: 7
+  rate: 2
+  at: 0
+bindings:
+- in: stem
+  at: '0'
+  text: Let \(f(x)=(<<quadratic>>x^{<<power>>}-<<linear_magnitude>>x+<<constant>>)e^{<<rate>>x}\).
+- in: stem
+  at: '0'
+  text: What is the value of \(f''(<<at>>)\)?
+task: What is the value of \(f''(0)\)?
