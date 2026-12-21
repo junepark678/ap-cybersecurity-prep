@@ -20,64 +20,63 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were
+    composed for this form from general mathematical knowledge; no published, practice
+    or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: read-linear-graph-intercept
-  concept: slope-intercept-form
+  task_shape: graph-to-contextual-model
+  concept: linear-function-rate-and-start
   evidence_kind: coordinate-graph
-  direction: identify-y-intercept
+  direction: select-model
 stem:
 - type: paragraph
-  text: The graph shows the line \(y=4x+11\). What is the y-coordinate of the point where the line crosses
-    the y-axis?
+  text: A tank is being filled at a constant rate. The graph shows the amount of water,
+    in liters, t minutes after filling begins. Which equation gives the amount W,
+    in liters, after t minutes?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice C is correct. At the y-axis, x = 0. Substituting into y = 4x + 11 gives y = 11; the graph
-    also crosses the vertical axis at (0, 11).
+  text: Choice D is correct. The graph passes through (0, 4), so the tank starts with
+    4 liters. From (0, 4) to (2, 8), the amount rises 4 liters in 2 minutes, a rate
+    of 2 liters per minute. Thus W = 2t + 4. The same rate is visible from (2, 8)
+    to (4, 12).
 - type: paragraph
-  text: Choice A is incorrect. Reports the slope, 4, instead of the y-intercept.
-- type: paragraph
-  text: Choice B is incorrect. Reads the line at x = −0.5, where y = 9, instead of at the y-axis.
-- type: paragraph
-  text: Choice D is incorrect. Reads the graph at an x-coordinate other than zero; the y-axis crossing
-    is the intercept alone.
+  text: Choice A swaps the vertical intercept and rate. Choice B uses the 4-liter
+    rise over two minutes as a rate of 4. Choice C uses the amount 8 at t = 2 as the
+    starting amount.
 distractors:
 - option: A
-  error: reports-slope
-  note: Reports the slope, 4, instead of the y-intercept.
+  error: swaps-rate-and-start
+  note: Swaps the graph’s vertical intercept and rate.
 - option: B
-  error: reads-nearby-point
-  note: Reads the line at x = −0.5, where y = 9, instead of at the y-axis.
-- option: D
-  error: reads-point-at-x-two
-  note: Reads the line at x = 2, where y = 19, instead of at the y-axis.
-skeleton: Read the y-intercept from a graphed linear function, where the line meets the vertical axis.
+  error: uses-rise-as-rate
+  note: Uses the 4-liter rise over two minutes as a rate of 4.
+- option: C
+  error: uses-later-amount-as-start
+  note: Uses the plotted amount 8 at t = 2 as the starting amount.
+skeleton: Read the initial value and constant rate from a line graph to select a contextual
+  linear model.
 params:
-  slope: 4
-  intercept: 11
-task: What is the y-coordinate of the point where the line crosses the y-axis?
+  rate: 2
+  start: 4
+task: Which equation gives the amount W, in liters, after t minutes?
 bindings:
 - in: stem
-  text: The graph shows the line \(y=<<slope>>x+<<intercept>>\). What is the y-coordinate of the point
-    where the line crosses the y-axis?
+  text: A tank is being filled at a constant rate. The graph shows the amount of water,
+    in liters, t minutes after filling begins. Which equation gives the amount W,
+    in liters, after t minutes?
 - in: figure
   at: curves.line.expr
-  text: 4*x+11
-- in: figure
-  at: curves.line.label
-  text: y = 4x + 11
+  text: <<rate>>*x+<<start>>
 options:
-  A: '4'
-  B: '9'
-  C: '11'
-  D: '19'
-key: C
+  A: W = 4t + 2
+  B: W = 4t + 0
+  C: W = 2t + 8
+  D: W = 2t + 4
+key: D
 figure:
   spec: figures/sat-2-m2-lower-q02.fig.yaml
   svg: figures/sat-2-m2-lower-q02.svg
-  alt: Graph of the curve y = 4x + 11 on the interval from x = −2 to 4, with no marked points.
-  long_description: Reading from left to right, the curve y = 4x + 11 starts at (−2, 3), rises to (4,
-    27).
+  alt: Graph of the curve line on the interval from x = 0 to 6, with no marked points.
+  long_description: Reading from left to right, the curve line starts at (0, 4), rises
+    to (6, 16).

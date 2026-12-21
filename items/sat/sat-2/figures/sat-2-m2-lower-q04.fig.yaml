@@ -1,9 +1,9 @@
 schema_version: 1
 id: sat-2-m2-lower-q04
 kind: scatterplot
-title: Seedling height by week
-x_label: Week
-y_label: Height (cm)
+title: Reservoir depth by day
+x_label: Day
+y_label: Depth (m)
 x:
   min: 0
   max: 5

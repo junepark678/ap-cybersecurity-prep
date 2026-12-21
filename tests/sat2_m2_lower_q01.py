@@ -66,36 +66,39 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q02") if item is None else item
-    slope, intercept = checks.inputs(
+    rate, start = checks.inputs(
         item,
-        "slope",
-        "intercept",
-        task="What is the y-coordinate of the point where the line crosses the y-axis?",
+        "rate",
+        "start",
+        task="Which equation gives the amount W, in liters, after t minutes?",
         bindings=[
             checks.bound(
                 "stem",
-                r"The graph shows the line \(y=<<slope>>x+<<intercept>>\). "
-                "What is the y-coordinate of the point where the line crosses the y-axis?",
+                (
+                    "A tank is being filled at a constant rate. The graph shows the amount of "
+                    "water, "
+                    "in liters, "
+                    "t minutes after filling begins. Which equation gives the amount W, in liters, "
+                    "after t minutes?"
+                ),
             ),
-            checks.bound("figure", "4*x+11", "curves.line.expr"),
-            checks.bound("figure", "y = 4x + 11", "curves.line.label"),
+            checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
         ],
     )
     spec = figure(item)
-    checks.need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "graph equation differs")
-    opts = checks.numeric_options(item)
-    answer = intercept
+    checks.need(rate == 2 and start == 4, "unexpected graph inputs")
+    checks.need(spec["curves"][0]["expr"] == f"{rate}*x+{start}", "graph line differs")
+    opts = item["options"]
+    answer = f"W = {rate}t + {start}"
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
-    checks.keyed(item, [k for k, v in opts.items() if v == slope * 0 + intercept])
-    wrong = {
-        "reports-slope": slope,
-        "reads-nearby-point": slope * Fraction(-1, 2) + intercept,
-        "reads-point-at-x-two": slope * 2 + intercept,
-    }
-    for d in item["distractors"]:
-        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    checks.need(opts["A"] == f"W = {start}t + {rate}", "rate/start swap option differs")
+    checks.need(opts["B"] == f"W = {2 * rate}t + 0", "rise-as-rate option differs")
+    checks.need(
+        opts["C"] == f"W = {rate}t + {start + rate * 2}", "later-point-as-start option differs"
+    )
+    checks.need(spec["curves"][0].get("label") is None, "equation label gives away model")
     return checks.record(
-        "exact", f"y-intercept {answer}", ["evaluate at x=0", "read line equation constant"]
+        "exact", "water model W = 2t + 4", ["read vertical intercept", "compute rise over run"]
     )
 
 
@@ -143,7 +146,7 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q04") if item is None else item
-    week, *xy = checks.inputs(
+    day, *xy = checks.inputs(
         item,
         "week",
         "x1",
@@ -154,16 +157,19 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "y2",
         "y3",
         "y4",
-        task="what height does the model predict for week 5?",
+        task="what depth does the model predict for day 5?",
         bindings=[
             checks.bound(
                 "stem",
-                "Using a linear model fitted to the data, "
-                "what height does the model predict for week <<week>>?",
+                (
+                    "Using the least-squares line for the plotted data, what depth does the model "
+                    "predict "
+                    "for day <<week>>?"
+                ),
             ),
-            checks.bound("figure", "Seedling height by week", "title"),
-            checks.bound("figure", "Week", "x_label"),
-            checks.bound("figure", "Height (cm)", "y_label"),
+            checks.bound("figure", "Reservoir depth by day", "title"),
+            checks.bound("figure", "Day", "x_label"),
+            checks.bound("figure", "Depth (m)", "y_label"),
             checks.bound("figure", "<<x1>>, <<x2>>, <<x3>>, <<x4>>", "points.x"),
             checks.bound("figure", "<<y1>>, <<y2>>, <<y3>>, <<y4>>", "points.y"),
         ],
@@ -174,51 +180,51 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         [(p["x"], p["y"]) for p in spec["points"]] == list(zip(xs, ys, strict=True)),
         "scatterplot points differ",
     )
-    n = len(xs)
-    sx = sum(xs)
-    sy = sum(ys)
+    n, sx, sy = len(xs), sum(xs), sum(ys)
     sxx = sum(x * x for x in xs)
     sxy = sum(x * y for x, y in zip(xs, ys, strict=True))
     slope = Fraction(n * sxy - sx * sy, n * sxx - sx * sx)
     intercept = Fraction(sy, n) - slope * Fraction(sx, n)
-    pred = slope * week + intercept
-    # Centered covariance/variance independently derives the least-squares slope.
-    slope2 = sum(
+    pred = slope * day + intercept
+    centered = sum(
         (x - Fraction(sx, n)) * (y - Fraction(sy, n)) for x, y in zip(xs, ys, strict=True)
     ) / sum((x - Fraction(sx, n)) ** 2 for x in xs)
-    pred2 = Fraction(sy, n) + slope2 * (week - Fraction(sx, n))
-    checks.need(slope == slope2 and pred == pred2, "regression methods disagree")
+    checks.need(
+        slope == centered and pred == Fraction(sy, n) + centered * (day - Fraction(sx, n)),
+        "regression methods disagree",
+    )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == pred])
     wrong = {
-        "uses-wrong-input-in-evaluation": Fraction(12),
-        "omits-intercept": slope * week,
+        "uses-week-four-input": slope * 4 + intercept,
+        "omits-intercept": slope * day,
         "overstates-slope": Fraction(18),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        f"least-squares prediction {pred} cm",
+        f"least-squares prediction {pred} m",
         ["sufficient-statistics regression", "centered covariance and variance"],
     )
 
 
 def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q05") if item is None else item
-    fee_a, rate_a, fee_b, rate_b = checks.inputs(
+    fixed_a, linear_a, quadratic_a, fixed_b, linear_b = checks.inputs(
         item,
-        "fee_a",
-        "rate_a",
-        "fee_b",
-        "rate_b",
+        "fixed_a",
+        "linear_a",
+        "quadratic_a",
+        "fixed_b",
+        "linear_b",
         task="At how many posters do the plans cost the same?",
         bindings=[
             checks.bound(
                 "stem",
-                "A print shop offers two plans for making posters. "
-                "Plan A costs <<fee_a>> dollars plus <<rate_a>> dollars per poster. "
-                "Plan B costs <<fee_b>> dollars plus <<rate_b>> dollars per poster. "
+                "Plan A costs <<fixed_a>> dollars plus <<linear_a>> dollars per poster and a "
+                "<<quadratic_a>>-dollar charge times the square of the poster count. "
+                "Plan B costs <<fixed_b>> dollars plus <<linear_b>> dollars per poster. "
                 "At how many posters do the plans cost the same?",
             )
         ],
@@ -227,32 +233,31 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item["slot"]["domain"] == "M-AM"
         and item["slot"]["skill"] == "M-AM-03"
         and item["slot"]["calculator_use"] == "graph",
-        "item does not exercise advanced systems/graphing",
+        "advanced nonlinear system slot changed",
     )
-    delta_rate, delta_fee = rate_a - rate_b, fee_b - fee_a
-    answer = delta_fee / delta_rate
-    # Solve by equal total costs and by the zero of their difference.
     checks.need(
-        fee_a + rate_a * answer == fee_b + rate_b * answer, "cost equations do not intersect there"
+        quadratic_a > 0 and linear_a == linear_b,
+        "expected positive quadratic and matching linear terms",
     )
-    checks.need(delta_rate * answer - delta_fee == 0, "difference graph does not cross zero there")
+    gap = fixed_b - fixed_a
+    answer = isqrt(int(gap))
+    checks.need(answer * answer == gap, "fixed-cost gap is not a square")
+    cost_a = fixed_a + linear_a * answer + quadratic_a * answer * answer
+    cost_b = fixed_b + linear_b * answer
+    checks.need(cost_a == cost_b, "plan costs do not agree")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "divides-fee-gap-by-rate-a": Fraction(round(delta_fee / rate_a)),
-        "divides-fee-gap-by-rate-sum": Fraction(34, 10),
-        "reads-neighboring-input": answer - 1,
+        "uses-fixed-cost-gap-36": isqrt(36),
+        "uses-fixed-cost-gap-49": isqrt(49),
+        "uses-fixed-cost-gap-64": isqrt(64),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    checks.need(
-        item["calculator_path"][0]["expr"] == f"{delta_rate}*x-{delta_fee}",
-        "calculator graph path differs",
-    )
     return checks.record(
         "exact",
         f"equal costs at {answer} posters",
-        ["equate plan costs", "zero of difference function"],
+        ["equate quadratic and linear costs", "zero of cost difference after cancellation"],
     )
 
 

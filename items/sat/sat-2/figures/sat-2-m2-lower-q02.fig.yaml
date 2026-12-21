@@ -1,24 +1,20 @@
 schema_version: 1
 id: sat-2-m2-lower-q02
 kind: function-graph
-title: A line on a coordinate plane
+title: Water in a storage tank
 window:
   x:
-  - -2
-  - 4
+  - 0
+  - 6
   y:
-  - -2
-  - 28
+  - 0
+  - 18
 grid:
   step: 2
-scale: 12
+scale: 16
 curves:
 - id: line
-  expr: 4*x+11
+  expr: 2*x+4
   domain:
-  - -2
-  - 4
-  label:
-    text: y = 4x + 11
-    x: 2.8
-    y: 22.2
+  - 0
+  - 6
