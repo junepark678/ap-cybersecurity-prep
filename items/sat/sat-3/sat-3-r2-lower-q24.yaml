@@ -24,51 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: folder-space-cost-travel-protection
+  concept: decision-despite-budget-obstacle
   evidence_kind: space-cost-and-transport-risk
   direction: concede-cost
 passage:
   kind: text
   paragraphs:
-  - A city records office compared two ways to protect fragile theater posters. Flat storage made
-    the posters easy to inspect, but staff found that fitted folders reduced creasing during transport
-    to exhibits. The folders take up more shelf space than flat storage. ______, the office plans
-    to use them for posters scheduled to travel between venues.
+  - A city council reviewed a proposal to convert an unused rail depot into a public workshop. The
+    building’s narrow loading doors would make it difficult to move large equipment inside, and
+    widening them would exceed the current renovation budget. The plan would still provide affordable
+    work space for neighborhood craftspeople, a use that no nearby facility currently offers. ______,
+    council members voted to fund the workshop and postpone equipment upgrades.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Accordingly
+  A: For example
   B: Even so
-  C: For example
-  D: Meanwhile
+  C: As a result
+  D: At the same time
 key: B
 support:
   quotes:
-  - The folders take up more shelf space than flat storage.
-  - the office plans to use them for posters scheduled to travel between venues
+  - widening them would exceed the current renovation budget.
+  - The plan would still provide affordable work space for neighborhood craftspeople
+  - council members voted to fund the workshop
 rationale:
 - type: paragraph
-  text: Choice B is correct. Despite the extra shelf space the folders require, the office plans
-    to use them when their protection during transport matters.
+  text: Choice B is correct. This marks the decision to proceed despite the access and budget obstacles
+    stated earlier.
 - type: paragraph
-  text: Choice A is incorrect. The plan is not a straightforward result of the preceding space cost;
-    it proceeds despite that drawback.
+  text: Choice A is incorrect. This would present an example of the door problem, but the final
+    sentence gives the council’s decision.
 - type: paragraph
-  text: Choice C is incorrect. The plan is not an example of the shelf-space drawback; it is a response
-    to the transport risk.
+  text: Choice C is incorrect. This presents the vote as caused by the obstacles, though the stated
+    reason for proceeding is the workshop’s otherwise unavailable community use.
 - type: paragraph
-  text: Choice D is incorrect. The office’s plan responds to the tradeoff rather than describing
-    a concurrent event.
+  text: Choice D is incorrect. This signals concurrent events, while the vote responds to the trade-off
+    described in the passage.
 distractors:
 - option: A
   error: unsupported-result
-  note: The plan is not a straightforward result of the preceding space cost; it proceeds despite
-    that drawback.
+  note: This would present an example of the door problem, but the final sentence gives the council’s
+    decision.
 - option: C
   error: wrong-example
-  note: The plan is not an example of the shelf-space drawback; it is a response to the transport
-    risk.
+  note: This presents the vote as caused by the obstacles, though the stated reason for proceeding
+    is the workshop’s otherwise unavailable community use.
 - option: D
   error: false-simultaneity
-  note: The office’s plan responds to the tradeoff rather than describing a concurrent event.
+  note: This signals concurrent events, while the vote responds to the trade-off described in the
+    passage.
