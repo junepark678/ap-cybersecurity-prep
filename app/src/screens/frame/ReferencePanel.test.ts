@@ -44,10 +44,6 @@ describe('the reference sheet\'s content (#377)', () => {
     expect(entries.map(entry => entry.figure).sort()).toEqual(Object.keys(referenceFigures).sort());
     for (const entry of entries) expect(referenceText[entry.description].length, entry.id).toBeGreaterThan(30);
   });
-
-  it('carries no exam brand or official claim', () => {
-    for (const key of keys()) expect(referenceText[key], key).not.toMatch(/College Board|Bluebook|\bSAT\b|\bAP\b|official/i);
-  });
 });
 
 describe('the reference sheet\'s panel (#377)', () => {

@@ -151,7 +151,6 @@ export const text = {
   sectionTitle: 'Section {label}',
   toolCalculator: 'Calculator',
   toolReference: 'Reference',
-  toolPanel: '{tool} for {section}',
   calculatorScientific: 'scientific',
   calculatorGraphing: 'graphing',
   calculatorSwitchable: 'scientific or graphing',

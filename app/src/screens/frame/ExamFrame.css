@@ -94,6 +94,10 @@
   .ExamFrame__referenceLayer > * { pointer-events: auto; }
   .ExamFrame__body--reference > .ExamFrame__content { margin-left: min(var(--reference-panel-width), 100%); }
   .ExamFrame__body--reference > .ExamFrame__contentOverlay { left: min(var(--reference-panel-width), 100%); }
+  /* With the calculator docked as well, the frame's floor grows by the sheet's width, so the question keeps at least
+     the band it has at the floor with the calculator alone; below that the frame scrolls as a whole, as it does below
+     960 px. Floating the calculator gives the band its width back. */
+  .ExamFrame__body--reference.ExamFrame__body--tool { min-width: calc(var(--viewport-min-width) + var(--reference-panel-width)); }
   /* DEC-10: the scroll region takes the ring on keyboard focus, drawn inside its edges so the bands never cover it. */
   .ExamFrame__content:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 

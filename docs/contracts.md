@@ -927,8 +927,17 @@ leaving closes it at once and stops its work, so later keys reach nothing. It op
 band, which narrows by its width. Dragging it, or the arrow keys on its Move and Resize handles (Shift for larger
 steps), make it float over the band, always wholly inside it, even as the window or the five-minute notice changes the
 band's size. Dock returns it to the right. Escape and Close return focus to the Calculator button. Where the panel
-sits and whether it is open belong to the window, never to the attempt. Under `switchable` the panel shows the mode it
-is in, and the workspace's own mode choice (#347) changes it.
+sits and whether it is open belong to the window, never to the attempt. Under `switchable` the panel's title bar holds
+the one Scientific/Graphing switch (#377); the mode it picks is part of the saved state. Under a single mode the bar
+names that mode.
+
+A plan sitting offers the reference sheet (#377, ADR 0003 section 5) wherever the open part's `tools.reference` is
+true, and nowhere else: a Reading and Writing module, a break and every legacy sitting draw no Reference control. The
+sheet opens as a non-modal panel docked at the left of the content band, with focus on the sheet, which scrolls; the
+band narrows by its width, and while the calculator is docked as well the frame's floor grows by the sheet's width.
+It stays open from prompt to prompt and closes when its part ends, at a break, a pause or leaving; whether it is open
+belongs to the window, never to the attempt. Escape and Close return focus to the Reference button. The sheet's
+content and figures are the app's own and contain no exam brand; its figures pass the ADR 0008 figure subset.
 
 Each new v2 attempt records `state.times` (#373): for each timed module it locks, `{ used, endedBy }`. `used` is the
 time the module took in whole milliseconds: its allowed time under the attempt's timing less what was left on its clock

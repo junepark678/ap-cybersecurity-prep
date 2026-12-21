@@ -12,6 +12,7 @@ import {
 import { EXAM_PROFILES } from '../src/content/generated/profiles.ts';
 import { calculatorText, ct } from '../src/text/calculator.ts';
 import { t, text } from '../src/text/catalogue.ts';
+import { referenceText } from '../src/text/reference.ts';
 
 /**
  * Plan forms through the subject view (#341), on the plan lab (dist/gallery-plan.html, development builds): the shipped
@@ -572,7 +573,7 @@ function withReference(data: LabData, modules: number[]) {
   for (const index of modules) data['fx-paper4'].plan.modules[index].tools.reference = true;
 }
 
-test('the reference panel returns focus to its tool button on Escape and Close, and closes when focus leaves it (R4)', async ({ page, appUrl, shot }) => {
+test('the reference sheet returns focus to its tool button on Escape and Close, and stays beside the work while focus moves (R4, #377)', async ({ page, appUrl, shot }) => {
   await serveLab(page, data => withReference(data, [1]));
   await openLab(page, appUrl, 'form=fx-paper4');
   await nextPart(page, '2');
@@ -581,38 +582,42 @@ test('the reference panel returns focus to its tool button on Escape and Close, 
   await expect(ui.calculator).toBeVisible();
   const [calculatorBox, referenceBox] = [await ui.calculator.boundingBox(), await ui.reference.boundingBox()];
   expect(calculatorBox!.x + calculatorBox!.width).toBeLessThanOrEqual(referenceBox!.x);
-  const panel = page.getByRole('dialog', { name: t('toolPanel', { tool: text.toolReference, section: section('2') }) });
-  const close = panel.getByRole('button', { name: text.close });
+  const panel = page.getByRole('dialog', { name: referenceText.title });
+  const sheet = panel.getByRole('region', { name: referenceText.contents });
+  const close = panel.getByRole('button', { name: referenceText.close });
 
+  // It opens with focus on the sheet, so the arrow keys and a screen reader start in it.
   await ui.reference.click();
-  await expect(close).toBeFocused();
+  await expect(sheet).toBeFocused();
+  await expect(ui.reference).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
   await expect(ui.reference).toBeFocused();
   await shot('tool-panel-focus-return', 'viewport');
 
   await page.keyboard.press('Enter');
-  await expect(close).toBeFocused();
+  await expect(sheet).toBeFocused();
   await close.click();
   await expect(panel).toHaveCount(0);
   await expect(ui.reference).toBeFocused();
 
-  // Tab past Close leaves the panel: it closes, focus stays where Tab put it, and Escape has nothing left to close.
+  // Unlike a popover it stays open beside the work: Tab out of it, or a press on the question, leaves it where it is,
+  // and Shift+Tab comes back to Close.
   await page.keyboard.press('Enter');
-  await expect(close).toBeFocused();
+  await expect(sheet).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(panel).toHaveCount(0);
-  await expect(ui.annotate).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(ui.annotate).toBeFocused();
-  await expect(panel).toHaveCount(0);
-
-  // A press elsewhere on the page closes it too.
-  await ui.reference.click();
   await expect(panel).toBeVisible();
+  expect(await sheet.evaluate(element => element.contains(document.activeElement))).toBe(false);
   await page.locator('.QuestionPane__stem').click();
-  await expect(panel).toHaveCount(0);
-  expect(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement?.closest('.ExamFrame'))).toBe(true);
+  await expect(panel).toBeVisible();
+  await sheet.focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(close).toBeFocused();
+
+  // The next part allows no sheet: it closes, and nothing of it is left to reach.
+  await nextPart(page, '3');
+  await expect(ui.reference).toHaveCount(0);
+  await expect(page.locator('.RefPanel, .ExamFrame__referenceLayer, [data-region="reference"]')).toHaveCount(0);
 });
 
 test.describe('score breakdowns from the profile', () => {
