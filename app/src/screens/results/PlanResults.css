@@ -22,6 +22,12 @@
   .PlanMark__rule { display: grid; gap: .125rem; flex: 1 1 18rem; min-inline-size: 0; margin: 0; }
   .PlanMark__number { font-weight: 700; }
   .PlanMark__points { font-size: .875rem; }
+  .PlanMark__tags { display: flex; flex-wrap: wrap; gap: .25rem .875rem; margin: .25rem 0; font-weight: 600; }
+  .PlanMark__examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: .5rem 1rem; margin: .5rem 0 0; }
+  .PlanMark__examples > div { min-inline-size: 0; border-inline-start: 2px solid var(--colour-rule); padding-inline-start: .625rem; }
+  .PlanMark__examples dt { font-weight: 600; }
+  .PlanMark__examples dd { margin: .25rem 0 0; }
   .PlanMark__subtotal { margin: .5rem 0 0; font-weight: 600; }
   .PlanMark__count { margin-inline-start: .5rem; }
   .PlanMark__worked [hidden] { display: none; }

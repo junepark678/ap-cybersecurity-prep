@@ -49,9 +49,11 @@ def main() -> None:
     hash_parser = subparsers.add_parser("hash", help="print exam content hashes")
     hash_parser.add_argument("args", nargs=argparse.REMAINDER)
     validate = subparsers.add_parser(
-        "validate", help="validate exam records, topic drills, packages and samples"
+        "validate", help="validate exam records, plans, topic drills, packages and samples"
     )
-    validate.add_argument("paths", nargs="+", help="exam, sample, topic drill directory or file")
+    validate.add_argument(
+        "paths", nargs="+", help="exam, plan, sample or topic drill directory or file"
+    )
     validate.add_argument(
         "--partial", action="store_true", help="check records in unfinished exam directories"
     )

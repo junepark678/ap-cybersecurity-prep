@@ -731,6 +731,18 @@ item IDs to answer records. These records can carry a key, a `rationale`, and sc
 and `criteria`. Scored choice and numeric items require keys.
 Typed and paper rubrics may carry scoring criteria and rationales.
 
+Calculus BC answer records can carry `scoring.feedback` with `version: 1` and `parts` in prompt
+order. Each part holds its `part` letter, `unit` (1–10), `skill_groups` and `criteria`. Each feedback
+criterion names the scoring criterion by `id` in rubric order, gives its `skill_group`, and carries
+`examples` with one `earning` and one `not_earning` record. Both hold a `response` and a `verdict`
+with the reason for the judgment. The part's skill groups are its criteria's distinct groups in
+first-occurrence order. `apcy validate` accepts the plan source directory or its `plan.json` and runs
+the compiler checks, including alignment with the written parts, criterion coverage and points, and
+the notation in example responses and verdicts. The loader checks the feedback when it loads answers.
+Scoring records without feedback still load. The rationale supplies the worked answer. Student
+question assets and print documents omit the feedback. The results count each tagged criterion once
+in its unit table and once in its skill group table.
+
 An item may carry a `passage` (#373): a non-empty list of blocks in the stem's grammar, shown beside the question
 rather than above it. The compiler and loader check its formulas, diagrams and figures as they check the stem's, with paths under
 `passage`. A paired text is one passage whose paragraphs are labelled `Text 1` and `Text 2`. An item may also carry a

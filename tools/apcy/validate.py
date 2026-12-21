@@ -12,6 +12,7 @@ from apcy import blocks as blk
 from apcy import drill_bank
 from apcy import package as pkg
 from apcy.schemas import schema_errors
+from apcy.versioned import package_from_plan
 from apcy.yamlio import LoadError, load_any, load_json, load_yaml
 
 Problem = tuple[str, str]
@@ -790,6 +791,17 @@ def validate_drills(path: Path, report: Report) -> drill_bank.Topics:
 def validate_path(path: Path, report: Report) -> None:
     if drill_bank.bank_root(path) is not None:
         validate_drills(path, report)
+        return
+    plan = path / "plan.json" if path.is_dir() else path
+    if plan.name == "plan.json" and plan.is_file():
+        report.checked.append(str(path))
+        try:
+            package_from_plan(plan.parent)
+        except LoadError as error:
+            report.load_error(error)
+        except ValueError as error:
+            for diagnostic in str(error).splitlines():
+                report.errors.append(f"{path}: {diagnostic}")
         return
     if path.is_file():
         entry = _sample_entry(path)

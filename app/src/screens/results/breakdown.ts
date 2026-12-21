@@ -120,13 +120,16 @@ export function cyberBreakdown(model: SummaryModel): ScoreBreakdown {
 
 /* ------------------------------------------------------------------ plan profiles */
 
+type RubricTally = { criteria: number; decided: number; points: number; possible: number };
+type TaggedRubricPoint = RubricTally & { unit: number; skill: string };
+
 /** What a sitting of a plan form produced for one item: a keyed outcome, or rubric decisions. */
 export interface PlanItemResult {
   item: SubjectItem;
   /** Choice and numeric items: correct, incorrect or blank. Typed and paper items: null. */
   outcome: Outcome | null;
   /** Rubric-scored items: decided and total criteria, earned and possible points. Null when the item has no rubric. */
-  rubric: { criteria: number; decided: number; points: number; possible: number } | null;
+  rubric: (RubricTally & { feedback?: TaggedRubricPoint[] }) | null;
 }
 
 /**
@@ -325,20 +328,28 @@ const COMPOSITE_WEIGHTS: Readonly<Record<string, { keyed: number; rubric: number
   'calculus-bc/1': { keyed: 50, rubric: 50 },
 };
 
-type Rubric = NonNullable<PlanItemResult['rubric']>;
-const settled = (rubric: Rubric) => rubric.decided === rubric.criteria;
+const settled = (rubric: RubricTally) => rubric.decided === rubric.criteria;
 
 /** A row's points once every criterion behind it is judged, otherwise how far the judging has got. Never a partial total. */
-function rubricShown(rubrics: readonly Rubric[]): string {
+function rubricShown(rubrics: readonly RubricTally[]): string {
   const criteria = rubrics.reduce((sum, rubric) => sum + rubric.criteria, 0);
   const decided = rubrics.reduce((sum, rubric) => sum + rubric.decided, 0);
   if (decided < criteria) return t('summaryJudgedOf', { decided, total: criteria });
   return t('summaryTally', { correct: rubrics.reduce((sum, rubric) => sum + rubric.points, 0), total: rubrics.reduce((sum, rubric) => sum + rubric.possible, 0) });
 }
 
+/** A point enters one unit and one skill group, so both tables reconcile to the written total. */
+function feedbackRows(points: readonly TaggedRubricPoint[], group: 'unit' | 'skill', unclassified: BreakdownRow[]): BreakdownRow[] {
+  const ids = [...new Set(points.map(point => String(point[group])))].sort(group === 'unit' ? (a, b) => Number(a) - Number(b) : undefined);
+  return [...ids.map(id => ({
+    ...tallyRow(id, group === 'unit' ? t('rubricUnit', { unit: id }) : id, { correct: 0, total: 0 }),
+    shown: rubricShown(points.filter(point => String(point[group]) === id)),
+  })), ...unclassified];
+}
+
 /**
- * Rubric points per written question, then per subject. A question's points show as soon as its own criteria are all
- * judged; the rows add up to the total only once every row is. Work with no rubric says so rather than counting as 0.
+ * Rubric points per written question, unit, skill group and subject where available. A row's points show as soon
+ * as its own criteria are all judged. Work with no rubric is left out of the totals.
  */
 function rubricTables(input: PlanScoreInput, parts: ReturnType<typeof sat>): BreakdownTable[] {
   const written = parts.flatMap(({ part, results }) => results
@@ -362,14 +373,28 @@ function rubricTables(input: PlanScoreInput, parts: ReturnType<typeof sat>): Bre
   };
   const bySubject = [...ids.flatMap(id => subjectRows(id, id)), ...subjectRows(null, text.summaryUnclassified, 'frq-subjects-unclassified')];
   const total = { correct: rubrics.reduce((sum, rubric) => sum + rubric.points, 0), total: rubrics.reduce((sum, rubric) => sum + rubric.possible, 0) };
-  const totalShown = withheld ? (rubrics.length < written.length ? text.summaryNoRubricShort : rubricShown(rubrics)) : undefined;
-  return [
-    { id: 'frq', headingId: 'summary-frq', heading: text.summaryByQuestion, column: text.summaryColumnQuestion, kind: 'frq', childKind: 'frq',
-      grouped: false, rows: questions, total, empty: null, value: text.summaryColumnPoints, totalShown },
-    { id: 'frq-subjects', headingId: 'summary-frq-subjects', heading: text.summaryFrqBySubject, column: text.summaryColumnSubject,
-      kind: 'frq-subject', childKind: 'frq-subject', grouped: false, rows: bySubject, total, empty: null,
-      value: text.summaryColumnPoints, totalShown },
-  ];
+  const missing = rubrics.length < written.length;
+  const totalShown = withheld ? (missing ? text.summaryNoRubricShort : rubricShown(rubrics)) : undefined;
+  const table = (id: string, kind: string, heading: string, column: string, rows: BreakdownRow[]): BreakdownTable => ({
+    id, headingId: `summary-${id}`, heading, column, kind, childKind: kind, grouped: false,
+    rows, total, empty: null, value: text.summaryColumnPoints, totalShown,
+  });
+  const tables = [table('frq', 'frq', text.summaryByQuestion, text.summaryColumnQuestion, questions)];
+  const tagged = rubrics.flatMap(rubric => rubric.feedback ?? []);
+  if (tagged.length) {
+    const untagged = rubrics.filter(rubric => !rubric.feedback);
+    const unclassified = untagged.length || missing ? [{
+      ...tallyRow('unclassified', text.summaryUnclassified, { correct: 0, total: 0 }),
+      shown: missing ? text.summaryNoRubricShort : rubricShown(untagged),
+    }] : [];
+    tables.push(
+      table('frq-units', 'frq-unit', text.summaryFrqByUnit, text.summaryColumnUnit, feedbackRows(tagged, 'unit', unclassified)),
+      table('frq-skills', 'frq-skill', text.summaryFrqBySkill, text.summaryColumnSkillGroup, feedbackRows(tagged, 'skill', unclassified)),
+    );
+  }
+  if (named.length || !tagged.length)
+    tables.push(table('frq-subjects', 'frq-subject', text.summaryFrqBySubject, text.summaryColumnSubject, bySubject));
+  return tables;
 }
 
 /**
