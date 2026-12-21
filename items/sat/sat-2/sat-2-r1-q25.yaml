@@ -24,62 +24,64 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: goal-directed-synthesis
-  concept: seed-bank-growth-and-restoration-use
+  concept: map-archive-safe-research-access
   evidence_kind: selected-notes
-  direction: integrated-purpose
+  direction: access-and-preservation
 passage:
   kind: notes
-  lead: 'A student is preparing an introduction to a report on a regional seed bank:'
+  lead: 'A student is preparing a short description of a municipal map archive:'
   notes:
-  - The seed bank began collecting native grass seeds in 1938.
-  - It now stores more than 12,000 seed samples gathered from sites across the region.
-  - A 2023 survey found that restoration ecologists and local land stewards regularly consult the
-    collection when selecting species for damaged habitats.
+  - The archive acquired a 1912 street map in 1986.
+  - The map shows street names and tram routes as they appeared before the central station was rebuilt.
+  - The conservator stores the brittle sheet flat in a dark cabinet and has digitized both sides.
+    Researchers can request a high-resolution scan for close study; the original appears only in
+    scheduled conservation demonstrations.
 stem:
 - type: paragraph
-  text: The student wants to show both how the collection grew and why it matters now. Which choice
-    best uses relevant information from the notes to accomplish this goal?
+  text: The student wants to explain how researchers can examine the map while helping protect the
+    fragile original. Which choice best uses relevant information from the notes to accomplish this
+    goal?
 options:
-  A: The regional seed bank began collecting native grass seeds in 1938 and now holds more than
-    12,000 samples from across the region, documenting a substantial increase in its stored collection.
-  B: Restoration ecologists and local land stewards regularly consult the regional seed collection
-    when selecting species for damaged habitats, showing its present value to restoration work.
-  C: The bank holds seed samples gathered from many sites across the region, preserving a record
-    of local plant diversity and the variety of habitats represented in its holdings.
-  D: The regional seed bank began collecting native grass seeds in 1938 and has since grown to hold
-    more than 12,000 samples, which restoration ecologists and land stewards consult when choosing
-    species for damaged habitats.
+  A: The archive acquired its 1912 map in 1986, and the map records street names and tram routes
+    before the station was rebuilt.
+  B: The brittle original is stored flat in a dark cabinet and appears only at scheduled conservation
+    demonstrations.
+  C: Researchers can request high-resolution scans to study both sides of the map, including its
+    street names and tram routes.
+  D: Researchers can study scans of the map while its brittle original stays protected in storage
+    and appears only at scheduled demonstrations.
 key: D
 support:
   notes:
-  - 1
   - 2
   - 3
   quotes:
-  - The seed bank began collecting native grass seeds in 1938.
-  - It now stores more than 12,000 seed samples gathered from sites across the region.
-  - A 2023 survey found that restoration ecologists and local land stewards regularly consult the
-    collection when selecting species for damaged habitats.
+  - The map shows street names and tram routes as they appeared before the central station was rebuilt.
+  - The conservator stores the brittle sheet flat in a dark cabinet and has digitized both sides.
+    Researchers can request a high-resolution scan for close study; the original appears only in
+    scheduled conservation demonstrations.
 rationale:
 - type: paragraph
-  text: Choice D is correct. It accurately combines the start of collecting, the present collection
-    size with its ‘more than’ qualifier, and the collection's current role in restoration decisions.
+  text: Choice D is correct. This gives researchers scan access and explains that limited display
+    and careful storage protect the brittle original.
 - type: paragraph
-  text: Choice A is incorrect. This accurately shows the collection's growth but omits its current
-    use in restoration decisions.
+  text: Choice A is incorrect. This identifies the map and its historical contents but does not
+    explain research access or protection of the original.
 - type: paragraph
-  text: Choice B is incorrect. This explains current relevance but omits how the collection grew.
+  text: Choice B is incorrect. This describes protective storage and limited demonstrations but
+    omits how researchers can study the map.
 - type: paragraph
-  text: Choice C is incorrect. The notes do not claim the holdings document plant diversity, and
-    this omits the growth and current use requested.
+  text: Choice C is incorrect. This explains research access and map content but omits how the original
+    is protected.
 distractors:
 - option: A
-  error: growth-only
-  note: This accurately shows the collection's growth but omits its current use in restoration decisions.
+  error: map-history-only
+  note: This identifies the map and its historical contents but does not explain research access
+    or protection of the original.
 - option: B
-  error: use-only
-  note: This explains current relevance but omits how the collection grew.
+  error: protection-without-access
+  note: This describes protective storage and limited demonstrations but omits how researchers can
+    study the map.
 - option: C
-  error: unsupported-purpose
-  note: The notes do not claim the holdings document plant diversity, and this omits the growth
-    and current use requested.
+  error: access-without-protection
+  note: This explains research access and map content but omits how the original is protected.
