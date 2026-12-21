@@ -1,0 +1,73 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q06
+slot:
+  number: 35
+  module: mcq-b
+  unit: 9
+  strand: u9-parametric-arc-length
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: active
+    ops:
+    - integral
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: parametric
+    concept: parametric-arc-length-numerical
+stem:
+- type: paragraph
+  text: A particle has parametric position \(x(t)=2\cos t\), \(y(t)=3\sin t\) for \(0\le t\le \frac{\pi}{5}\). What is the length of the path traveled, to the nearest thousandth?
+options:
+  A: \(1.819\)
+  B: \(1.885\)
+  C: \(2.145\)
+  D: \(3.142\)
+key: A
+solution:
+- type: paragraph
+  text: 'The path length is the integral of speed. Since \(\frac{dx}{dt}=-2\sin t\) and \(\frac{dy}{dt}=3\cos t\), the length is \(\int_0^{\pi/5}\sqrt{4\sin^2 t+9\cos^2 t}\,dt\). Evaluating the integral in radian mode gives approximately \(1.819271\), which rounds to \(1.819\).'
+methods:
+- name: integrate-parametric-speed
+  summary: Differentiate both coordinate functions and integrate the square root of the sum of squared component derivatives.
+- name: arc-length-with-respect-to-y
+  summary: Express x as a function of y using the positive branch of the ellipse and integrate arc length over the range of y.
+distractors:
+- option: B
+  error: used-maximum-speed-constant
+  note: Used the maximum speed \(3\) as a constant, giving \(3\pi/5\approx1.885\).
+- option: C
+  error: added-component-displacements
+  note: Added the absolute changes in the two coordinates, giving \(2-2\cos(\pi/5)+3\sin(\pi/5)\approx2.145\).
+- option: D
+  error: added-maximum-component-speeds
+  note: Added the bounds \(2\) and \(3\) on the component speeds and treated the sum as a constant speed, giving \((2+3)\pi/5\approx3.142\).
+calculator_path:
+- op: integral
+  expr: sqrt((2*sin(x))^2+(3*cos(x))^2)
+  from: '0'
+  to: pi/5
+  reads: the parametric arc length, approximately 1.819271 to 6 decimal places
+skeleton: Differentiate a pair of parametric trigonometric functions and numerically integrate their speed.
+params:
+  x_amplitude: 2
+  y_amplitude: 3
+  end_denominator: 5
+  start: 0
+bindings:
+- in: stem
+  text: A particle has parametric position \(x(t)=<<x_amplitude>>\cos t\), \(y(t)=<<y_amplitude>>\sin t\) for \(<<start>>\le t\le \frac{\pi}{<<end_denominator>>}\). What is the length of the path traveled, to the nearest thousandth?
+- in: path
+  text: sqrt((<<x_amplitude>>*sin(x))^2+(<<y_amplitude>>*cos(x))^2)
+task: What is the length of the path traveled, to the nearest thousandth?

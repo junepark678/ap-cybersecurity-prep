@@ -1,0 +1,75 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q15
+slot:
+  number: 15
+  module: mcq-a
+  unit: 10
+  strand: u10-absolute-conditional
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: C
+  fingerprint:
+    task_shape: classify
+    given: series-term
+    concept: absolute-versus-conditional-classification
+stem:
+- type: paragraph
+  text: Which statement correctly classifies the following series?
+- type: math-display
+  tex: \sum_{n=1}^{\infty}(-1)^{n-1}\frac{\sqrt{n+1}-\sqrt{n}}{\sqrt{n}}
+options:
+  A: It converges absolutely because the magnitudes decrease to zero.
+  B: It diverges because the series of absolute values diverges.
+  C: It converges conditionally because only the signed series converges.
+  D: It diverges because the ratio of successive magnitudes approaches \(1\).
+key: C
+solution:
+- type: paragraph
+  text: Rationalizing gives the magnitude \(\frac{1}{n+\sqrt{n(n+1)}}\), which decreases to zero.
+    The signs alternate, so the signed series converges by the Alternating Series Test.
+    The ratio of the magnitude to \(1/n\) is \(\frac{1}{1+\sqrt{1+1/n}}\), which approaches \(\frac{1}{2}\).
+    By limit comparison with the harmonic series, the series of absolute values diverges.
+    Therefore convergence is conditional.
+methods:
+- name: alternating-and-limit-comparison
+  summary: Rationalize the magnitude to check monotone decrease and compare its limit ratio with the harmonic term.
+- name: alternating-and-direct-comparison
+  summary: Write the magnitude as \(\sqrt{1+1/n}-1\) to see it decreases to zero.
+    Since \(n+1\leq 2n\), the rationalized magnitude is at least \(\frac{1}{(1+\sqrt{2})n}\).
+distractors:
+- option: A
+  error: decreasing-means-absolutely-convergent
+  note: Treat the magnitudes decreasing to zero as sufficient for absolute convergence.
+- option: B
+  error: ignore-alternation
+  note: Apply the absolute-value divergence conclusion to the original series.
+- option: D
+  error: ratio-one-means-divergent
+  note: Treat the boundary value of the Ratio Test as proof of divergence.
+skeleton: Rationalize a difference of radicals to test the alternating series and compare its magnitudes with the harmonic series.
+params:
+  start: 1
+  sign_base: -1
+  shift: 1
+  increment: 1
+bindings:
+- in: stem
+  at: '0'
+  text: Which statement correctly classifies the following series?
+- in: stem
+  at: '1'
+  text: \[\sum_{n=<<start>>}^{\infty}(<<sign_base>>)^{n-<<shift>>}\frac{\sqrt{n+<<increment>>}-\sqrt{n}}{\sqrt{n}}\]
+task: Which statement correctly classifies the following series?

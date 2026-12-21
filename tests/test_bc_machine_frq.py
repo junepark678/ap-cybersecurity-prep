@@ -15,6 +15,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import bc2_frq_a01 as rice_hopper
 import bc_machine_bc1 as base_machine
 import bc_machine_frq as machine
 import bc_mutations as mutations
@@ -250,6 +251,69 @@ def test_every_mutation_of_a_number_or_a_role_fails_the_machine_check(
             escaped.append(f"{letter}: {label}")
     assert count >= 1
     assert crashed == [] and escaped == [], (escaped, crashed[:5])
+
+
+def test_rice_hopper_machine_records_cover_the_full_part_ids() -> None:
+    prefix = rice_hopper.ID
+    recomputed = rice_hopper.records()
+    assert {part: row["kind"] for part, row in recomputed.items()} == {
+        f"{prefix}/a": "exact",
+        f"{prefix}/b": "numeric",
+        f"{prefix}/c": "none",
+        f"{prefix}/d": "numeric",
+    }
+    assert recomputed[f"{prefix}/a"]["reference"] == "125.908"
+    assert recomputed[f"{prefix}/b"]["rounded"] == "144.994"
+    assert recomputed[f"{prefix}/b"]["truncated"] == "144.993"
+    assert recomputed[f"{prefix}/d"]["reference"] == "2.548766651655"
+    assert recomputed[f"{prefix}/d"]["claim"] == {"kind": "sign", "sign": "positive"}
+    assert recomputed[f"{prefix}/d"]["rounded"] is None
+
+
+@pytest.mark.parametrize("letter", [None, "a", "b", "c", "d"], ids=["shared", "a", "b", "c", "d"])
+def test_rice_hopper_rejects_mutated_numbers_and_roles(letter: str | None) -> None:
+    original = load_yaml(rice_hopper.BASE / f"{rice_hopper.ID}.yaml")
+    mutants = list(mutations.mutants(scope_item(original, letter), None, options=False))
+    assert mutants
+    escaped = []
+    for label, changed, _ in mutants:
+        item = copy.deepcopy(original)
+        write_back(item, letter, changed)
+        try:
+            rice_hopper.check(item)
+        except machine.CheckFailure:
+            continue
+        escaped.append(label)
+    assert escaped == []
+
+
+def test_rice_hopper_checks_table_data_against_the_model() -> None:
+    item = load_yaml(rice_hopper.BASE / f"{rice_hopper.ID}.yaml")
+    # The final rate is outside the left sum, so changing it leaves all the answer values alone.
+    item["params"]["tab_r4"] = "26.729"
+    table = item["stem"][1]
+    table["rows"][0][-1] = r"\(26.729\)"
+    table["alt"] = bc_items.table_alt(table)
+    with pytest.raises(machine.CheckFailure, match="the model rounds to 26.728"):
+        rice_hopper.check(item)
+
+
+@pytest.mark.parametrize(
+    ("letter", "field", "value", "message"),
+    [
+        ("b", "from", "2", "path limits"),
+        ("b", "reads", "144.9944815", "calculator readout"),
+        ("d", "at", "4", "path evaluation time"),
+        ("d", "expr", "2+3/4*cos(x/4)", "calculator path"),
+    ],
+)
+def test_rice_hopper_checks_the_calculator_path(
+    letter: str, field: str, value: str, message: str
+) -> None:
+    item = load_yaml(rice_hopper.BASE / f"{rice_hopper.ID}.yaml")
+    machine.part_of(item, letter)["calculator_path"][0][field] = value
+    with pytest.raises(machine.CheckFailure, match=message):
+        rice_hopper.check(item)
 
 
 def test_the_calculator_path_is_rebuilt_from_the_params(

@@ -1,0 +1,64 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q09
+slot:
+  number: 38
+  module: mcq-b
+  unit: 10
+  strand: u10-alt-error
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: neutral
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: bound-error
+    given: series-term
+    concept: alternating-error-terms-needed
+stem:
+- type: paragraph
+  text: For the series \(\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{(2n-1)^2}\), what is the smallest positive number of terms for which the alternating series error estimate guarantees that the absolute error is less than \(0.00075\)?
+options:
+  A: \(3\)
+  B: \(4\)
+  C: \(17\)
+  D: \(18\)
+key: D
+solution:
+- type: paragraph
+  text: 'The terms alternate in sign and their magnitudes decrease to zero. After \(N\) terms, the alternating series error estimate bounds the absolute error by the magnitude of term \(N+1\), which is \(\frac{1}{(2N+1)^2}\). For \(N=17\) this bound is \(\frac{1}{1225}>0.00075\), and for \(N=18\) it is \(\frac{1}{1369}<0.00075\). Since the bound decreases with \(N\), \(18\) is the smallest count the estimate certifies.'
+methods:
+- name: first-omitted-term-bound
+  summary: Use the alternating-series remainder bound and solve the strict inequality for the first omitted term.
+- name: compare-successive-term-size
+  summary: Compare successive first-omitted term magnitudes to find the first count with a bound below the tolerance.
+distractors:
+- option: A
+  error: squared-omitted-magnitude
+  note: Squared the magnitude of the first omitted term before comparing it with the tolerance. The resulting bound \(\frac{1}{(2N+1)^4}\) first falls below \(0.00075\) at \(N=3\).
+- option: B
+  error: assumed-geometric-term-magnitudes
+  note: Assumed the ratio of consecutive magnitudes stayed at \(1/9\), as it is for the first two terms. Using \((1/9)^N\) for the first omitted magnitude gives \(N=4\).
+- option: C
+  error: rounded-term-threshold-down
+  note: Rounded the threshold in \(N>17.757\ldots\) down to \(17\), which leaves the error bound above the tolerance.
+skeleton: Apply the alternating-series remainder bound and solve a strict inequality for the number of terms.
+params:
+  first_index: 1
+  denominator_scale: 2
+  denominator_shift: 1
+  error_bound: 0.00075
+bindings:
+- in: stem
+  text: For the series \(\sum_{n=<<first_index>>}^{\infty}\frac{(-1)^{n+1}}{(<<denominator_scale>>n-<<denominator_shift>>)^2}\), what is the smallest positive number of terms for which the alternating series error estimate guarantees that the absolute error is less than \(<<error_bound>>\)?
+task: what is the smallest positive number of terms for which the alternating series error estimate guarantees that the absolute error is less than \(0.00075\)?
