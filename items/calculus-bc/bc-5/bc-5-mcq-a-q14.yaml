@@ -21,7 +21,7 @@ slot:
   planned_key: B
   fingerprint: {task_shape: compute, given: vector, concept: vector-position-at-time-exact}
 stem:
-- {type: paragraph, text: 'A particle moves in the plane with velocity \(\mathbf v(t)=\langle 2t,3\rangle\) and position \(\mathbf r(0)=\langle 1,2\rangle\). What is the \(x\)-coordinate of the particle at time \(t=2\)?'}
+- {type: paragraph, text: 'A particle moves in the plane with velocity \(\langle 2t,3\rangle\). Its position at time \(t=0\) is \(\langle 1,2\rangle\). What is the \(x\)-coordinate of the particle at time \(t=2\)?'}
 options:
   A: '\(3\)'
   B: '\(5\)'
@@ -35,10 +35,10 @@ methods:
 - {name: recover-position-function, summary: 'Integrate x velocity to obtain x(t)=t²+C, then apply the initial position.'}
 distractors:
 - {option: A, error: omit-initial-coordinate-and-integrate-wrongly, note: 'Integrates the velocity to get displacement 4, then subtracts the initial horizontal coordinate 1 instead of adding it, giving 3.'}
-- {option: C, error: omit-initial-position, note: 'Integrates 2t to get horizontal displacement 4, then mistakenly adds the initial vertical coordinate 2 instead of the initial horizontal coordinate 1, giving 7 by also adding the initial horizontal coordinate twice.'}
+- {option: C, error: omit-initial-position, note: 'Integrates 2t to get displacement 4 and adds both initial coordinates 1 and 2, giving 7.'}
 - {option: D, error: double-displacement, note: 'Doubles the displacement 4 before adding the initial horizontal coordinate 1, giving 9.'}
 skeleton: Recover one coordinate of a particle position by integrating its velocity and applying an initial condition.
-params: {velocity_coefficient: 2, initial_x: 1, initial_y: 2, target_time: 2}
+params: {velocity_coefficient: 2, vertical_velocity: 3, initial_x: 1, initial_y: 2, start_time: 0, target_time: 2}
 bindings:
-- {in: stem, at: '0', text: 'A particle moves in the plane with velocity \(\mathbf v(t)=\langle <<velocity_coefficient>>t,3\rangle\) and position \(\mathbf r(0)=\langle <<initial_x>>,<<initial_y>>\rangle\). What is the \(x\)-coordinate of the particle at time \(t=<<target_time>>\)?'}
+- {in: stem, at: '0', text: 'A particle moves in the plane with velocity \(\langle <<velocity_coefficient>>t,<<vertical_velocity>>\rangle\). Its position at time \(t=<<start_time>>\) is \(\langle <<initial_x>>,<<initial_y>>\rangle\). What is the \(x\)-coordinate of the particle at time \(t=<<target_time>>\)?'}
 task: What is the \(x\)-coordinate of the particle at time \(t=2\)?
