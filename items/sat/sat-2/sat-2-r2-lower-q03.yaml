@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q03
+slot:
+  number: 3
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: thermal-coating
+  evidence_kind: stated-purpose
+  direction: reduce-transfer
+passage:
+  kind: text
+  paragraphs:
+  - A materials team tested a coating designed to reduce heat transfer through a storage tank. In the
+    first trial, a sensor placed just beneath the coating recorded smaller temperature changes than a
+    sensor on an uncoated tank. The team cautioned that the tanks had stood in slightly different sunlight,
+    so the result was suggestive rather than conclusive. A later controlled trial will determine whether
+    the coating can ______ heat flow under matched conditions.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: measure
+  B: amplify
+  C: trace
+  D: impede
+key: D
+support:
+  quotes:
+  - designed to reduce heat transfer through a storage tank
+rationale:
+- type: paragraph
+  text: Choice D is correct. The coating is intended to reduce transfer, and the matched trial will test
+    whether it impedes heat flow.
+- type: paragraph
+  text: Choice A is incorrect. The team measures temperature changes; the coating itself would affect
+    heat flow.
+- type: paragraph
+  text: Choice B is incorrect. Amplifying heat flow would oppose the coating's stated purpose of reducing
+    transfer.
+- type: paragraph
+  text: Choice C is incorrect. The trial may track temperature, but the coating is being evaluated for
+    its effect on heat flow.
+distractors:
+- option: A
+  error: method-confusion
+  note: The team measures temperature changes; the coating itself would affect heat flow.
+- option: B
+  error: direction-reversal
+  note: Amplifying heat flow would oppose the coating's stated purpose of reducing transfer.
+- option: C
+  error: evidence-confusion
+  note: The trial may track temperature, but the coating is being evaluated for its effect on heat flow.

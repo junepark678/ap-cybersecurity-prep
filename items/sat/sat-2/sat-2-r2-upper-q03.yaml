@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q03
+slot:
+  number: 3
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-completion
+  concept: stress-tolerance
+  evidence_kind: paired-trial-results
+  direction: survival-not-recovery
+passage:
+  kind: text
+  paragraphs:
+  - 'A field team studying a desert moss found that its cells remained intact after long dry spells. In
+    laboratory trials, however, the moss resumed growth only when rehydrated gradually; sudden soaking
+    ruptured many cells. The team therefore called the organism ______: its survival depends on enduring
+    dehydration, but recovery requires careful conditions.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: desiccation-tolerant
+  B: waterproof
+  C: drought-intolerant
+  D: self-sufficient
+key: A
+support:
+  quotes:
+  - cells remained intact after long dry spells
+  - resumed growth only when rehydrated gradually
+rationale:
+- type: paragraph
+  text: Choice A is correct. The moss withstands prolonged dryness, so desiccation-tolerant captures its
+    ability to survive water loss without implying it can recover under any conditions.
+- type: paragraph
+  text: Choice B is incorrect. Waterproof implies complete exclusion of water, not survival during dehydration.
+- type: paragraph
+  text: Choice C is incorrect. Cells remained intact through long dry spells, contrary to intolerance
+    of drought.
+- type: paragraph
+  text: Choice D is incorrect. Nothing says the moss needs no resources; the result concerns its response
+    to dryness and rehydration.
+distractors:
+- option: B
+  error: absolute-resistance
+  note: Waterproof implies complete exclusion of water, not survival during dehydration.
+- option: C
+  error: reversal
+  note: Cells remained intact through long dry spells, contrary to intolerance of drought.
+- option: D
+  error: irrelevant-capacity
+  note: Nothing says the moss needs no resources; the result concerns its response to dryness and rehydration.

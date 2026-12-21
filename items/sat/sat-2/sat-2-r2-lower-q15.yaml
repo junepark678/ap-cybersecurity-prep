@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q15
+slot:
+  number: 15
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the
+    author for this form; no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: punctuation
+  concept: subordinating-conjunction
+  evidence_kind: contrast-clauses
+  direction: clause-boundary
+passage:
+  kind: text
+  paragraphs:
+  - 'At a coastal field station, researchers tracked how salt spray affected seedlings.
+    They placed identical trays at three distances from the shore, then recorded leaf
+    damage each week. The pattern was clear: plants nearest the surf showed the most
+    damage, ______ those farthest inland had the least.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of
+    Standard English?
+options:
+  A: ; while
+  B: while
+  C: ', while'
+  D: ': while'
+key: B
+support:
+  quotes:
+  - 'At a coastal field station, researchers tracked how salt spray affected seedlings.
+    They placed identical trays at three distances from the shore, then recorded leaf
+    damage each week. The pattern was clear: plants nearest the surf showed the most
+    damage, ______ those farthest inland had the least.'
+  convention: subordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice B is correct. The two independent clauses are contrasted with the subordinating
+    conjunction while, which needs no punctuation before it here.
+- type: paragraph
+  text: Choice A is incorrect. A semicolon cannot precede a subordinating conjunction
+    that joins its clause to the preceding one.
+- type: paragraph
+  text: Choice C is incorrect. The comma would separate the main clause from its necessary
+    contrast clause without a reason for that pause.
+- type: paragraph
+  text: Choice D is incorrect. A colon cannot introduce a clause that completes the
+    sentence's comparison.
+distractors:
+- option: A
+  error: missing-series-comma
+  note: A semicolon cannot precede a subordinating conjunction that joins its clause
+    to the preceding one.
+- option: C
+  error: semicolon-in-short-series
+  note: The comma would separate the main clause from its necessary contrast clause
+    without a reason for that pause.
+- option: D
+  error: colon-in-series
+  note: A colon cannot introduce a clause that completes the sentence's comparison.
