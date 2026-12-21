@@ -27,10 +27,10 @@ stem:
       If its beam makes an angle of 0.62 radians with the shore normal, how fast does
       the light spot move along the shore, in meters per second, to the nearest thousandth?
 options:
-  A: '\(51.469\)'
-  B: '\(58.019\)'
+  A: '\(30.841\)'
+  B: '\(53.079\)'
   C: '\(65.218\)'
-  D: '\(86.400\)'
+  D: '\(362.320\)'
 key: C
 solution:
   - type: paragraph
@@ -39,9 +39,9 @@ methods:
   - {name: differentiate-tangent-relation, summary: Differentiate the right-triangle relation x = 240 tan(theta) and substitute the instantaneous angle rate.}
   - {name: calculator-evaluate-related-rate, summary: Evaluate 240 sec(theta)^2 times the angular rate at the given angle.}
 distractors:
-  - {option: A, error: use-sine-factor, note: Uses 240 sec(theta) instead of 240 sec(theta)^2 before multiplying by the angular rate.}
-  - {option: B, error: omit-angular-rate, note: Uses the angle-dependent factor without multiplying by 0.18 radians per second.}
-  - {option: D, error: use-angle-as-rate, note: Multiplies 240 sec(theta)^2 by 0.62 instead of by the angular rate.}
+  - {option: A, error: use-tangent-factor, note: Uses 240 tan(theta) times the angular rate instead of differentiating the tangent relation.}
+  - {option: B, error: use-secant-factor, note: Uses 240 sec(theta) times the angular rate instead of the squared secant factor.}
+  - {option: D, error: omit-angular-rate, note: Uses the angle-dependent factor without multiplying by the angular rate.}
 calculator_path:
   - {op: evaluate, expr: 240*(1/cos(0.62)^2)*0.18, reads: approximately 65.218 meters per second}
 skeleton: Differentiate a tangent relation for a rotating beacon, then evaluate the shoreline speed at an instant.
