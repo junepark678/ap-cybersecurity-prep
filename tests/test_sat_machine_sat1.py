@@ -29,8 +29,19 @@ def recomputed() -> dict[str, dict]:
     return machine.records()
 
 
+def drafted_math() -> list[str]:
+    """The Math records on disk, by id (read from the files, not from `CHECKS`)."""
+    return sorted(
+        load_yaml(path)["id"]
+        for path in machine.ITEMS.glob("sat-1-m*-q*.yaml")
+        if load_yaml(path)["slot"]["module"].startswith("m")
+    )
+
+
 def test_every_math_item_has_a_record(recomputed: dict[str, dict]) -> None:
-    assert sorted(recomputed) == MATH
+    assert sorted(recomputed) == drafted_math()
+    first = next(m for m in load_yaml(machine.BLUEPRINT)["modules"] if m["id"] == "m1")
+    assert {slot["id"] for slot in first["slots"]} <= set(recomputed)  # all 22 slots of m1
 
 
 def test_the_ledger_is_the_recomputed_ledger() -> None:
@@ -172,6 +183,34 @@ def test_a_changed_input_or_key_fails_its_check(
         machine.CHECKS[item]()
 
 
+@pytest.mark.parametrize(
+    ("item", "old", "new"),
+    [
+        ("sat-1-m1-q08", "op: plot\n    expr: 4*x", "op: evaluate\n    expr: 4*x"),
+        ("sat-1-m1-q08", "op: plot\n    expr: x^2-5", "op: evaluate\n    expr: x^2-5"),
+        ("sat-1-m1-q08", "is (5, 20)", "is (5, 21)"),
+        ("sat-1-m1-q08", "opens upward", "meets the line"),
+        ("sat-1-m1-q08", "at (0, -5)", "at (0, -4)"),
+        ("sat-1-m1-q17", "op: plot\n    expr: x-7", "op: evaluate\n    expr: x-7"),
+        ("sat-1-m1-q17", "starts at (5, 0)", "starts at (5, 1)"),
+        ("sat-1-m1-q17", "once, at x = 9", "once, at x = 8"),
+        ("sat-1-m1-q20", 'expr: 3*4.5+12\n    reads: "25.5"', 'expr: 3*4.5+12\n    reads: "99"'),
+        ("sat-1-m1-q20", "expr: 3*4.5+12", "expr: 3*4.5+13"),
+        ("sat-1-m1-q03", 'reads: "960"', 'reads: "96"'),
+        ("sat-1-m1-q04", 'reads: "58"', 'reads: "57"'),
+    ],
+)
+def test_the_calculator_path_is_checked_for_its_operations_and_what_it_reads(
+    copy_of_items: Path, item: str, old: str, new: str
+) -> None:
+    """A plot cannot become an evaluation, a first plot cannot report a crossing with a curve not
+    yet plotted, and a recorded readout that is false fails the check, schema and item rules
+    notwithstanding."""
+    edit(copy_of_items / f"{item}.yaml", old, new)
+    with pytest.raises(machine.CheckFailure):
+        machine.CHECKS[item]()
+
+
 def test_a_figure_changed_without_its_params_fails(copy_of_items: Path) -> None:
     edit(
         copy_of_items / "figures" / "sat-1-m1-q14.fig.yaml",
@@ -274,8 +313,12 @@ def test_the_derivation_agrees_with_the_typescript_grader(tmp_path: Path) -> Non
     """Skipped only when node is absent; with node on PATH a failure to read the grader fails."""
     if shutil.which("node") is None:
         pytest.skip("node is not installed")
-    keys = list(CARRY) + ["9.996", "1/3", "7/8", "0.0004", "99999.5", "-1/3", "8"]
-    keys += ["0.32", "15/4", "3.75", "9/4", "2.25", "3", "11"]  # the keys of the m2-lower responses
+    graded = {**SPR, **M2_LOWER_SPR}
+    drafted = [
+        machine.load(name)["key"][0] for name in machine.CHECKS if name in graded
+    ]  # every drafted student-produced key, read from its record
+    assert len(drafted) == len(graded)
+    keys = list(CARRY) + ["9.996", "1/3", "7/8", "0.0004", "99999.5", "-1/3", "8", "27/5", *drafted]
     spells = lib.spellings()
     (tmp_path / "in.json").write_text(
         json.dumps({"keys": keys, "spells": spells}), encoding="utf-8"

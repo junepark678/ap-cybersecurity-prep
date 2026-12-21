@@ -45,7 +45,7 @@ distractors:
     note: The pair lies on the line y = 2x - 3, which a strict inequality does not include, so it fails y > 2x - 3.
   - option: D
     error: checks-only-second-inequality
-    note: The pair satisfies y <= -x + 6 but 2 is less than the smallest allowed value of y, 5, so it fails y > 2x - 3.
+    note: At x = 4 the pair satisfies y <= -x + 6, since y = 2 is allowed there, but the first inequality needs y > 5, so it fails y > 2x - 3.
 skeleton: Substitute each ordered pair into both inequalities of a system and keep the pair that makes both true, treating a strict inequality as excluding its boundary.
 params:
   m1: 2

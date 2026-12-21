@@ -562,6 +562,22 @@ def calc_reads(item: dict[str, Any], index: int, at: float, want: Fraction) -> N
     )
 
 
+def path_is(item: dict[str, Any], *ops: str) -> None:
+    """The calculator path is exactly these operations, in this order."""
+    have = tuple(step["op"] for step in item["calculator_path"])
+    need(have == ops, f"the calculator path runs {have}, not {ops}")
+
+
+def reads_say(item: dict[str, Any], index: int, *phrases: str, never: tuple[str, ...] = ()) -> None:
+    """What plot step `index` says it shows names every phrase and none of the words in `never`
+    (a first plot cannot report a crossing with a curve that is not yet plotted)."""
+    text = str(item["calculator_path"][index]["reads"])
+    for phrase in phrases:
+        need(phrase in text, f"calculator step {index + 1} does not say {phrase!r}: {text!r}")
+    for word in never:
+        need(word not in text, f"calculator step {index + 1} speaks of {word!r} too early")
+
+
 def key_letter(item: dict[str, Any], options: dict[str, Fraction], value: Fraction) -> None:
     keyed(item, [letter for letter, v in options.items() if v == value])
 
@@ -830,6 +846,10 @@ def check_q08() -> dict[str, Any]:
         and abs(straight(float(chosen[0])) - float(by_roots)) < 1e-9,
         "the plotted curves do not cross at the key",
     )
+    # The first plot shows the parabola alone; the crossings are reported after the second plot.
+    path_is(item, "plot", "plot")
+    reads_say(item, 0, f"({int(low)}, {-int(const)})", never=("line", "cross", "intersect"))
+    reads_say(item, 1, "two points", f"({chosen[0]}, {by_roots})")
     return record(
         "exact",
         f"x^2 - {int(const)} = {int(slope)}x at x = {chosen[0]}, y = {by_roots}",
@@ -1000,31 +1020,31 @@ def check_q13() -> dict[str, Any]:
     # Method 1: substitute each pair in both inequalities.
     by_substitution = [k for k, (x, y) in pairs.items() if first(x, y) and second(x, y)]
     keyed(item, by_substitution)
-    # Method 2: the y-values allowed at each x form the interval (m1 x - b1, -x + b2].
-    by_interval = [k for k, (x, y) in pairs.items() if m1 * x - b1 < y <= -x + b2]
-    keyed(item, by_interval)
-    lattice = [(x, y) for x in range(0, 8) for y in range(-5, 10) if m1 * x - b1 < y <= -x + b2]
-    need(
-        [pairs[item["key"]]]
-        == [
-            (Fraction(x), Fraction(y))
-            for x, y in lattice
-            if (Fraction(x), Fraction(y)) in pairs.values()
-        ],
-        "the lattice solutions among the options are not the key alone",
-    )
+    # Method 2: a lattice built from the inequalities solved for x, not by testing them. For each
+    # whole y, x < (y + b1) / m1 gives x <= (y + b1 - 1) // m1 and x <= b2 - y: take every whole x
+    # up to the smaller bound.
+    lattice = {
+        (Fraction(x), Fraction(y))
+        for y in range(-10, 11)
+        for x in range(-10, int(min((y + b1 - 1) // m1, b2 - y)) + 1)
+    }
+    keyed(item, [k for k, pair in pairs.items() if pair in lattice])
     wrong = named_wrong(item)
     a = pairs[wrong["checks-only-first-inequality"]]
     need(first(*a) and not second(*a), "checks-only-first-inequality: must pass the first only")
     b = pairs[wrong["strict-inequality-read-as-inclusive"]]
     need(b[1] == m1 * b[0] - b1 and second(*b), "strict-inequality: must lie on the first boundary")
+    need(b not in lattice, "the strict boundary point must not be in the lattice")
     d = pairs[wrong["checks-only-second-inequality"]]
     need(second(*d) and not first(*d) and d[1] != m1 * d[0] - b1, "checks-only-second")
     return record(
         "exact",
         f"({int(pairs[item['key']][0])}, {int(pairs[item['key']][1])}) meets y > {int(m1)}x - "
         f"{int(b1)} and y <= -x + {int(b2)}",
-        ["each pair substituted in both inequalities", "the interval of allowed y at each x"],
+        [
+            "each pair substituted in both inequalities",
+            "whole x up to the bounds solved for x at each whole y",
+        ],
     )
 
 
@@ -1100,6 +1120,9 @@ def check_q17() -> dict[str, Any]:
         and abs(curve(float(extraneous)) - straight(float(extraneous))) > 0.5,
         "the plotted curves must meet at the key and not at the extraneous root",
     )
+    path_is(item, "plot", "plot")
+    reads_say(item, 0, f"({int(radicand)}, 0)")
+    reads_say(item, 1, "once", f"x = {valid[0]}")
     return record(
         "exact",
         f"x - {int(radicand)} = (x - {int(shift)})^2 gives {int(candidates[0])} and "
@@ -1251,10 +1274,11 @@ def check_q20() -> dict[str, Any]:
     slope, intercept = by_means
     step = item["calculator_path"][1]
     need(
-        step["expr"] == f"{int(slope)}*{float(mean_x):g}+{int(intercept)}"
-        and bc_calc_expr.compile_expr(step["expr"])(0.0) == float(mean_y),
+        step["expr"] == f"{int(slope)}*{float(mean_x):g}+{int(intercept)}",
         "the second calculator step is not the key evaluated at the mean week",
     )
+    calc_reads(item, 1, 0.0, mean_y)
+    path_is(item, "evaluate", "evaluate")
     return record(
         "exact",
         f"y = {slope}x + {intercept} through the means ({mean_x}, {mean_y})",

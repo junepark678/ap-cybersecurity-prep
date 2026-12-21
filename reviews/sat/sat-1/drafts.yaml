@@ -284,7 +284,7 @@ rows:
   status: drafted
 - item: sat-1-m1-q04
   response_format: choice-4
-  item_hash: 3f729edda387b518789196ae2d836e5e85bb3d86b16dbb2a020bd8854108a862
+  item_hash: 4ff25a6c7c2fd69985941567840ab934b04ba3d89b1c7710e5acb50d92a5e667
   slot_hash: 44fed213ba8540d8effd37aec38bf5c0b60e4e25329de7bc0ba2089545e053bd
   author:
     model: claude-sonnet-5-5
@@ -450,7 +450,7 @@ rows:
   status: drafted
 - item: sat-1-m1-q08
   response_format: choice-4
-  item_hash: 4ecfc8030fe6e8b37c101621464c1dd6b6ba831a8cff84481007ab67252adf36
+  item_hash: f354acde81140af1484e1055b53c624a9df5432087c2e141f0478cbd1b4027f9
   slot_hash: 76eedaac00740ebbc52070eea8173d07912878ec157d53474a820e22190c8d5f
   author:
     model: claude-sonnet-5-5
@@ -667,7 +667,7 @@ rows:
     kind: exact
     methods:
     - each pair substituted in both inequalities
-    - the interval of allowed y at each x
+    - whole x up to the bounds solved for x at each whole y
     reference: (2, 3) meets y > 2x - 3 and y <= -x + 6
     accepted_forms: []
     distractors: reproduced
@@ -905,7 +905,7 @@ rows:
   status: drafted
 - item: sat-1-m1-q19
   response_format: choice-4
-  item_hash: 08fed988f446ef3dd570a7e6317b0a07b8d60169d5c0a3438d0087ff62bc8b7f
+  item_hash: 2a56c5537871b95ca38192d610da6b10a5e98f5457477c73e5a9e033bb9ac02a
   slot_hash: 961a78bea6a6086eaaf217b09e5f97bdfb6578438ad2e953219ddc191e00d21e
   author:
     model: claude-sonnet-5-5

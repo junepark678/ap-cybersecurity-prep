@@ -1372,16 +1372,46 @@ def test_different_types_of_placeholders_preserve_option_collisions(tmp_path: Pa
     assert finding.options_equal and "options" in finding.failing(0.7)
 
 
-def test_numeric_options_of_both_signs_are_compared_as_written(tmp_path: Path) -> None:
+def _options_equal(tmp_path: Path, name: str, one: list[str], two: list[str]) -> bool:
+    folder = tmp_path / name
+    folder.mkdir()
+    write_pack(
+        folder,
+        "exam-1",
+        [item("exam-1", 1, "Which value is correct?", one), item("exam-1", 2, "Name it.", two)],
+    )
+    return any(f.options_equal for f in scan([folder / "exam-1"]))
+
+
+@pytest.mark.parametrize(
+    ("one", "two"),
+    [
+        (["-25", "-11", "3", "7"], ["-42", "-18", "18", "42"]),  # other magnitudes
+        (["-25", "-11", "3", "7"], ["25", "11", "3", "7"]),  # no negative value
+        (["-25", "-11", "3", "7"], ["-3", "25", "11", "7"]),  # one negative value
+        (["-25", "-11", "3", "7"], ["-7", "-3", "11", "25"]),  # the negatives are others
+        (["-25", "-11", "3", "7"], ["-25", "11", "-3", "7"]),  # two negatives, swapped signs
+        (
+            ["\\(-25\\)", "\\(-11\\)", "\\(3\\)", "\\(7\\)"],
+            ["\\(25\\)", "\\(11\\)", "\\(3\\)", "\\(7\\)"],
+        ),
+    ],
+)
+def test_numeric_options_with_other_signs_are_not_the_same_set(
+    tmp_path: Path, one: list[str], two: list[str]
+) -> None:
     """`-<n>, -<n>, <n>, <n>` is a set masking has emptied of what tells options apart, like four
-    `<n>`: two questions whose answers merely share signs do not share their options."""
-    first = item("exam-1", 1, "What is the least value?", ["-25", "-11", "3", "7"])
-    second = item("exam-1", 2, "Which sum is correct?", ["-42", "-18", "18", "42"])
-    write_pack(tmp_path, "exam-1", [first, second])
-    assert not any(f.options_equal for f in scan([tmp_path / "exam-1"]))
-    other = tmp_path / "other"
-    other.mkdir()
-    again = item("exam-1", 1, "Which sum is correct?", ["-42", "-18", "18", "42"])
-    copy = item("exam-1", 2, "Which sum is correct?", ["-42", "-18", "18", "42"])
-    write_pack(other, "exam-1", [again, copy])
-    assert any(f.options_equal for f in scan([other / "exam-1"]))
+    `<n>`: the raw comparison keeps each sign, so the same magnitudes with other signs differ."""
+    assert not _options_equal(tmp_path, "pair", one, two)
+
+
+@pytest.mark.parametrize(
+    "copy",
+    [
+        ["7", "3", "-11", "-25"],  # reordered
+        ["\u221225", "\u221211", "3", "7"],  # the minus glyph
+        ["-25", "-11", "3", "7"],  # as written
+    ],
+)
+def test_a_true_copy_of_a_signed_option_set_is_still_found(tmp_path: Path, copy: list[str]) -> None:
+    assert _options_equal(tmp_path, "copy", ["-25", "-11", "3", "7"], copy)

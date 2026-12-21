@@ -37,7 +37,7 @@ distractors:
     note: Squares correctly and finds both roots, 6 and 9, but does not check them, so it gives the root that fails in the original equation.
   - value: "15"
     error: sum-of-roots
-    note: Reports the sum of the two roots of the squared equation, which is the coefficient 15, instead of the root that works.
+    note: Reports 6 + 9 = 15, the sum of the two roots of the squared equation, instead of testing the roots in the original equation.
   - value: "54"
     error: product-of-roots
     note: Reports the constant term of the squared equation, the product of its roots, instead of the root that works.

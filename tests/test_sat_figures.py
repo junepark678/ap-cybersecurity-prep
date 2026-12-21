@@ -189,7 +189,11 @@ def disc() -> dict[str, Any]:
             {"id": "P", "x": 3, "y": 4, "label": "P"},
             {"id": "Q", "x": -5, "y": 0, "label": "Q"},
         ],
-        "segments": [{"from": "O", "to": "P", "label": "5"}, {"from": "P", "to": "Q"}],
+        "segments": [
+            {"from": "O", "to": "P", "label": "5"},
+            {"from": "O", "to": "Q"},
+            {"from": "P", "to": "Q"},
+        ],
         "angles": [{"at": "O", "from": "P", "to": "Q", "label": "127°"}],
         "circles": [{"center": "O", "radius": 5, "label": "5"}],
     }
@@ -344,3 +348,230 @@ def test_the_schema_keeps_axes_out_of_geometry_and_shapes_out_of_data_displays()
     bare = triangle()
     del bare["points"]
     assert schema_violations(TRIANGLE, "sat-figure", bare) != []
+
+
+# -- geometry: the findings of the review of the first batch ------------------------------------
+
+
+def moved(svg: str, marker: str, by: float) -> str:
+    """`svg` with the number that follows `marker` moved by `by`."""
+    start = svg.index(marker) + len(marker)
+    end = svg.index('"', start)
+    return svg[:start] + f"{float(svg[start:end]) + by:g}" + svg[end:]
+
+
+def test_a_numeric_angle_label_must_match_the_drawing_with_or_without_the_degree_sign() -> None:
+    for label in ("90", "90°"):
+        spec = disc()
+        spec["angles"][0]["label"] = label
+        assert any("another measure" in p for p in sat_figures.spec_problems(spec)), label
+    spec = disc()
+    spec["angles"][0]["label"] = "127"
+    assert sat_figures.spec_problems(spec) == []
+
+
+def test_a_right_angle_mark_carries_no_label() -> None:
+    spec = triangle()
+    spec["angles"][0]["label"] = "40"
+    assert any("carries no label" in p for p in sat_figures.spec_problems(spec))
+
+
+def test_an_angle_whose_arm_is_not_drawn_is_refused() -> None:
+    spec = disc()
+    spec["segments"] = [s for s in spec["segments"] if (s["from"], s["to"]) != ("O", "Q")]
+    assert any("arm from O toward Q is not drawn" in p for p in sat_figures.spec_problems(spec))
+    spec = triangle()  # the arm toward A along the longer segment AC is drawn as AD and DC
+    assert sat_figures.spec_problems(spec) == []
+
+
+def test_two_labels_bound_to_one_address_are_refused() -> None:
+    spec = disc()
+    spec["circles"].append({"center": "O", "radius": 3, "label": "3"})
+    assert any(
+        "share the binding address circles.o.label" in p for p in sat_figures.spec_problems(spec)
+    )
+    spec = disc()
+    spec["circles"].append({"center": "O", "radius": 3})
+    assert sat_figures.spec_problems(spec) == []  # an unlabelled circle binds nothing
+
+
+def test_every_accepted_label_stays_available_to_bind() -> None:
+    for make in (triangle, disc):
+        spec = make()
+        inputs = sat_figures.input_map(spec)
+        labels = (
+            sum("label" in s for s in spec.get("segments", []))
+            + sum("label" in a for a in spec.get("angles", []))
+            + sum("label" in c for c in spec.get("circles", []))
+        )
+        assert len(inputs) == labels + 1  # and the title
+
+
+def test_labels_that_overprint_are_refused() -> None:
+    spec = {
+        "schema_version": 1,
+        "id": "o",
+        "kind": "geometry",
+        "title": "Two points that nearly coincide",
+        "scale": 16,
+        "points": [
+            {"id": "A", "x": 0, "y": 0, "label": "A"},
+            {"id": "B", "x": 0.1, "y": 0.1, "label": "B"},
+            {"id": "C", "x": 3, "y": 0, "label": "C"},
+        ],
+        "segments": [{"from": "A", "to": "C"}, {"from": "B", "to": "C"}],
+    }
+    problems = sat_figures.spec_problems(spec)
+    assert any("overprint" in p for p in problems), problems
+    with pytest.raises(sat_figures.FigureError):
+        sat_figures.render(spec)
+
+
+def test_the_committed_circle_keeps_its_labels_clear_and_its_radius_label_beside_the_radius() -> (
+    None
+):
+    spec = disc()
+    assert sat_figures.spec_problems(spec) == []
+    plane = sat_figures._Plane(spec)
+    stands = {lab["class"]: lab for lab in sat_figures._labels(plane, spec)}
+    center = plane.at((0, 0))
+    radius_label = stands["circle-label"]
+    # on the radius that runs right from O, above it, and not on top of the name O
+    assert radius_label["x"] > center[0] + 24 and radius_label["y"] < center[1]
+
+
+def test_the_radius_label_is_identified_in_the_description_and_the_radius_is_drawn() -> None:
+    spec = disc()
+    long = sat_figures.describe_long(spec)
+    assert "A radius drawn from O to the circle is labelled 5." in long
+    assert "Segment OQ has no label." in long
+    svg = sat_figures.render(spec)
+    assert svg.count('class="radius"') == 1
+    assert sat_figures.check_svg(spec, svg) == []
+    spec["circles"][0].pop("label")
+    assert 'class="radius"' not in sat_figures.render(spec)
+
+
+def test_the_radius_the_label_belongs_to_is_where_the_spec_puts_it() -> None:
+    spec = disc()
+    spec["circles"][0]["radius_angle"] = 90
+    svg = sat_figures.render(spec)
+    assert sat_figures.check_svg(spec, svg) == []
+    other = disc()
+    assert sat_figures.check_svg(other, svg) != []
+
+
+def test_an_outline_names_its_inward_corner_and_a_triangle_has_none() -> None:
+    long = sat_figures.describe_long(
+        sat_figures.load_spec(Path("items/sat/sat-1/figures/sat-1-m1-q04.fig.yaml"))
+    )
+    assert "closed outline ABCDEF" in long and "turns inward at D" in long
+    assert "outline" not in sat_figures.describe_long(triangle())  # B has three segments
+    spec = triangle()
+    spec["segments"] = [
+        {"from": "A", "to": "B"},
+        {"from": "B", "to": "C"},
+        {"from": "C", "to": "A"},
+    ]
+    spec["angles"] = []
+    spec["points"] = spec["points"][:3]
+    long = sat_figures.describe_long(spec)
+    assert "closed outline ABC" in long and "inward" not in long
+
+
+@pytest.mark.parametrize(
+    ("find", "replace"),
+    [
+        ("A 20 20", "A 20 25"),  # another radius
+        ("A 20 20 0 0 0", "A 20 20 0 0 1"),  # the other sweep
+        (">127°<", ">17°<"),  # another measure
+        (">P<", ">R<"),  # another name
+        ('class="circle-label" data-center="O"', 'class="circle-label" data-center="P"'),
+        ("Not drawn", "Drawn"),
+    ],
+)
+def test_the_read_back_finds_a_wrong_arc_label_or_name(find: str, replace: str) -> None:
+    spec = disc()
+    spec["to_scale"] = False if find.startswith("Not") else True
+    svg = sat_figures.render(spec)
+    if find not in svg:
+        pytest.skip(f"{find!r} is not in this drawing")
+    assert sat_figures.check_svg(spec, svg.replace(find, replace, 1)) != []
+
+
+def test_the_read_back_finds_a_circle_label_that_says_another_number() -> None:
+    spec = disc()
+    svg = sat_figures.render(spec)
+    index = svg.index('class="circle-label"')
+    start = svg.index(">", index) + 1
+    assert svg[start] == "5"
+    assert sat_figures.check_svg(spec, svg[:start] + "6" + svg[start + 1 :]) != []
+
+
+def test_the_read_back_finds_a_label_moved_onto_another() -> None:
+    spec = triangle()
+    svg = sat_figures.render(spec)
+    index = svg.index('class="segment-label" data-from="A" data-to="D" x="')
+    moved_svg = moved(svg, 'class="segment-label" data-from="A" data-to="D" x="', 200)
+    assert index >= 0 and any("belongs" in p for p in sat_figures.check_svg(spec, moved_svg))
+
+
+def test_the_read_back_finds_a_mark_that_names_other_points() -> None:
+    spec = triangle()
+    svg = sat_figures.render(spec).replace(
+        'data-at="B" data-from="A" data-to="C"', 'data-at="D" data-from="A" data-to="C"', 1
+    )
+    assert any("names other points" in p for p in sat_figures.check_svg(spec, svg))
+
+
+def test_the_scale_note_must_read_as_the_contract_says() -> None:
+    spec = triangle()
+    spec["to_scale"] = False
+    svg = sat_figures.render(spec)
+    assert sat_figures.check_svg(spec, svg) == []
+    assert any(
+        "note" in p
+        for p in sat_figures.check_svg(spec, svg.replace("Not drawn to scale.", "Drawn to scale."))
+    )
+
+
+@pytest.mark.parametrize("shift", [0.123, 0.5, -1.234, 12.3456])
+def test_a_figure_with_decimal_coordinates_reads_back_what_it_drew(shift: float) -> None:
+    spec = triangle()
+    for point in spec["points"]:
+        point["x"] = float(f"{point['x'] + shift:.4f}")
+        point["y"] = float(f"{point['y'] + shift:.4f}")
+    assert sat_figures.spec_problems(spec) == []
+    svg = sat_figures.render(spec)
+    assert sat_figures.check_svg(spec, svg) == []
+
+
+def test_an_equilateral_triangle_of_decimal_height_reads_back() -> None:
+    spec = {
+        "schema_version": 1,
+        "id": "e",
+        "kind": "geometry",
+        "title": "Equilateral triangle",
+        "scale": 48,
+        "points": [
+            {"id": "A", "x": 0, "y": 0, "label": "A"},
+            {"id": "B", "x": 2, "y": 0, "label": "B"},
+            {"id": "C", "x": 1, "y": 1.732, "label": "C"},
+        ],
+        "segments": [
+            {"from": "A", "to": "B", "label": "2"},
+            {"from": "B", "to": "C"},
+            {"from": "C", "to": "A"},
+        ],
+    }
+    assert sat_figures.spec_problems(spec) == []
+    assert sat_figures.check_svg(spec, sat_figures.render(spec)) == []
+
+
+@pytest.mark.parametrize("bad", ["0", "-16", "x", "nan", ""])
+def test_a_hand_edited_frame_is_reported_not_raised(bad: str) -> None:
+    spec = triangle()
+    svg = sat_figures.render(spec)
+    edited = svg.replace('data-scale="16"', f'data-scale="{bad}"', 1)
+    problems = sat_figures.check_svg(spec, edited)
+    assert any("frame" in p for p in problems), problems

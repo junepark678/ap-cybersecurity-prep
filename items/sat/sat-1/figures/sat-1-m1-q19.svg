@@ -14,12 +14,12 @@
 </g>
 <g class="labels" fill="#111111" text-anchor="middle">
 <circle class="vertex" data-id="A" cx="44" cy="240" r="3"/>
-<text class="point-label" data-id="A" x="30.52" y="248.76">A</text>
 <circle class="vertex" data-id="B" cx="188" cy="48" r="3"/>
-<text class="point-label" data-id="B" x="185.33" y="39.26">B</text>
 <circle class="vertex" data-id="C" cx="444" cy="240" r="3"/>
-<text class="point-label" data-id="C" x="457.7" y="247.88">C</text>
 <circle class="vertex" data-id="D" cx="188" cy="240" r="3"/>
+<text class="point-label" data-id="A" x="30.52" y="248.76">A</text>
+<text class="point-label" data-id="B" x="185.33" y="39.26">B</text>
+<text class="point-label" data-id="C" x="457.7" y="247.88">C</text>
 <text class="point-label" data-id="D" x="180.95" y="257.09">D</text>
 <text class="segment-label" data-from="A" data-to="D" x="116" y="258">9</text>
 <text class="segment-label" data-from="D" data-to="C" x="316" y="258">16</text>

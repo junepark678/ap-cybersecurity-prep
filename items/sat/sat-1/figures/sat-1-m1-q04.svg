@@ -13,16 +13,16 @@
 </g>
 <g class="labels" fill="#111111" text-anchor="middle">
 <circle class="vertex" data-id="A" cx="44" cy="216" r="3"/>
-<text class="point-label" data-id="A" x="32.46" y="228.93">A</text>
 <circle class="vertex" data-id="B" cx="284" cy="216" r="3"/>
-<text class="point-label" data-id="B" x="295.01" y="229.65">B</text>
 <circle class="vertex" data-id="C" cx="284" cy="120" r="3"/>
-<text class="point-label" data-id="C" x="297.96" y="124">C</text>
 <circle class="vertex" data-id="D" cx="188" cy="120" r="3"/>
-<text class="point-label" data-id="D" x="200.52" y="118.74">D</text>
 <circle class="vertex" data-id="E" cx="188" cy="48" r="3"/>
-<text class="point-label" data-id="E" x="190.75" y="39.27">E</text>
 <circle class="vertex" data-id="F" cx="44" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="32.46" y="228.93">A</text>
+<text class="point-label" data-id="B" x="295.01" y="229.65">B</text>
+<text class="point-label" data-id="C" x="297.96" y="124">C</text>
+<text class="point-label" data-id="D" x="200.52" y="118.74">D</text>
+<text class="point-label" data-id="E" x="190.75" y="39.27">E</text>
 <text class="point-label" data-id="F" x="32.13" y="45.58">F</text>
 <text class="segment-label" data-from="A" data-to="B" x="164" y="234">10</text>
 <text class="segment-label" data-from="B" data-to="C" x="298" y="172">4</text>

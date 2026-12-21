@@ -24,7 +24,7 @@ fingerprint:
   direction: find-area
 stem:
   - type: paragraph
-    text: 'The figure shows polygon ABCDEF, in which every angle is a right angle. Four of the side lengths are given, in units.'
+    text: 'The figure shows an L-shaped polygon ABCDEF with an inward corner at D. Each pair of adjacent sides is perpendicular. Four of the side lengths are given, in units.'
   - type: figure
   - type: paragraph
     text: What is the area, in square units, of the polygon?
@@ -32,7 +32,7 @@ figure:
   spec: figures/sat-1-m1-q04.fig.yaml
   svg: figures/sat-1-m1-q04.svg
   alt: "Diagram: Polygon ABCDEF with four labelled sides. It shows 6 labelled points and 6 segments."
-  long_description: "The labelled points are A, B, C, D, E and F. Segment AB is labelled 10. Segment BC is labelled 4. Segment CD has no label. Segment DE has no label. Segment EF is labelled 6. Segment FA is labelled 7."
+  long_description: "The labelled points are A, B, C, D, E and F. The segments form the closed outline ABCDEF. The outline turns inward at D. Segment AB is labelled 10. Segment BC is labelled 4. Segment CD has no label. Segment DE has no label. Segment EF is labelled 6. Segment FA is labelled 7."
 options:
   A: '\(34\)'
   B: '\(58\)'
