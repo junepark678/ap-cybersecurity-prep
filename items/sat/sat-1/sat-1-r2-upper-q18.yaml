@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) replaced one punctuation distractor and revised its explanation to distinguish the tested error.
+    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised two non-key punctuation options, their explanations, and distractor order.
 fingerprint:
   task_shape: choose-boundary-punctuation
   concept: colon-before-explanation
@@ -35,9 +35,9 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: dragged, the
-  B: dragged the
-  C: 'dragged because, the'
+  A: 'dragged; because the'
+  B: dragged, the
+  C: dragged the
   D: 'dragged: the'
 key: D
 support:
@@ -46,14 +46,14 @@ rationale:
 - type: paragraph
   text: Choice D is correct. The words before the blank are a complete clause that promises a single reason, and the words after it state that reason, so a colon is the correct mark to introduce the explanation.
 - type: paragraph
-  text: Choice A joins the two independent clauses with only a comma, which makes a comma splice. Choice B uses no mark, so the clauses run together. Choice C incorrectly places a comma between the subordinating conjunction because and its subject, interrupting the reason clause.
+  text: Choice A uses a semicolon before a clause that begins with because, so the words that follow cannot stand alone. Choice B joins the two independent clauses with only a comma, which makes a comma splice. Choice C uses no mark, so the clauses run together.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join two independent clauses, so the explanation is spliced to the clause before it.
+  error: semicolon-before-dependent-clause
+  note: A semicolon must join independent clauses, but the words that follow begin with because and cannot stand alone.
 - option: B
-  error: run-on
-  note: Without a mark, the reason runs into the clause before it.
+  error: comma-splice
+  note: The comma joins the clause naming a reason to the clause that states it, creating a comma splice.
 - option: C
-  error: comma-after-subordinator
-  note: The comma wrongly separates because from the subject of its reason clause.
+  error: run-on
+  note: Without a mark, the reason clause runs into the clause before it.
