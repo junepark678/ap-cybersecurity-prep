@@ -676,6 +676,41 @@ def test_a_premature_value_is_never_accepted() -> None:
     assert rounding_rules("22.368", ["22.368", "22.367"], "22.367")
 
 
+@pytest.mark.parametrize(
+    ("response", "stated"),
+    [
+        (r"\(\frac{dy}{dx} = 5.210\)", True),
+        (r"\(\frac{dy}{dx} = 5.2103\)", True),  # a longer decimal that agrees to three places
+        (r"\(\frac{dy}{dx} = -5.210\)", False),  # the wrong sign is another number
+        (r"\(\frac{dy}{dx} = \u22125.210\)", False),  # U+2212 is a minus too
+        (r"\(\frac{dy}{dx} = 15.210\)", False),  # a preceding digit belongs to the number
+        (r"\(\frac{dy}{dx} = 5.29\)", False),
+        (r"\(\frac{dy}{dx} = 3 - 5.210\)", True),  # a spaced minus is subtraction
+    ],
+)
+def test_a_decimal_example_states_an_accepted_value_only_as_a_whole_signed_number(
+    response: str, stated: bool
+) -> None:
+    assert bool(bc_frq._states(response, ["5.210"])) is stated  # noqa: SLF001
+
+
+def test_a_wrong_sign_decides_the_two_kinds_of_example_in_opposite_ways(
+    form: bp.Form, items: dict[str, dict[str, Any]]
+) -> None:
+    earning = r"\(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = \frac{3.91581}{0.75156} = -5.210\)"
+    not_earning = r"\(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = -5.210\)"
+
+    def wrong_earning(item: dict[str, Any]) -> None:
+        criterion(item, "a", "a2")["examples"]["earning"]["response"] = earning
+
+    def wrong_not_earning(item: dict[str, Any]) -> None:
+        criterion(item, "a", "a2")["examples"]["not_earning"]["response"] = not_earning
+
+    assert "frq example" in violations(form, items, Q02, wrong_earning)
+    assert violations(form, items, Q02, wrong_not_earning) == set()
+    assert violations(form, items, Q02, lambda item: None) == set()
+
+
 def test_the_decimal_point_may_be_a_procedure_point(items: dict[str, dict[str, Any]]) -> None:
     """The precision rules go on whichever point carries the decimal evidence: moving them from
     the answer point to the procedure point of part a breaks no rule."""

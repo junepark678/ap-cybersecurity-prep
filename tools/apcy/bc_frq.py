@@ -391,6 +391,23 @@ def _contains(response: str, work: str) -> bool:
     return _plain(work) in _plain(response)
 
 
+# A number as a response writes it: a minus sign attached to the digits belongs to the number, and
+# so does every digit before and after the point.
+NUMBER_TOKEN = re.compile(r"(?<![\d.])[-\u2212]?\d+(?:\.\d+)?(?!\d)")
+
+
+def _states(response: str, accepted: list[str]) -> list[str]:
+    """The numbers of a response that state an accepted value: the same signed number, or a
+    longer decimal that agrees with it to its three places (5.2103 for 5.210). A different sign
+    or a different leading digit is a different number."""
+    found = []
+    for token in NUMBER_TOKEN.findall(response):
+        value = token.replace("\u2212", "-")
+        if any(value == a or (value.startswith(a) and value[len(a)].isdigit()) for a in accepted):
+            found.append(value)
+    return found
+
+
 def _rounding_rules(
     part: dict[str, Any], crit: dict[str, Any], at: str, decimal: bool
 ) -> list[Violation]:
@@ -440,17 +457,17 @@ def _rounding_rules(
                 "frq rubric", at, f"premature {premature} is accepted", "a value not accepted"
             )
         )
-    texts = {kind: e["response"].replace("\u2212", "-") for kind, e in crit["examples"].items()}
-    if not any(a in texts["earning"] for a in accepted):
+    states = {kind: _states(e["response"], accepted) for kind, e in crit["examples"].items()}
+    if not states["earning"]:
         found.append(
             Violation(
                 "frq example",
                 f"{at} earning",
                 "no accepted value in the earning response",
-                f"one of {accepted}",
+                f"one of {accepted}, with its sign",
             )
         )
-    if any(a in texts["not_earning"] for a in accepted):
+    if states["not_earning"]:
         found.append(
             Violation(
                 "frq example",

@@ -107,7 +107,7 @@ parts:
         examples:
           earning:
             response: >-
-              \(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = \frac{3.9158}{0.7516}\)
+              \(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = \frac{3.91581}{0.75156}\)
             verdict: >-
               Earned: the slope is the quotient of the two rates at \(t = 4\).
           not_earning:
@@ -133,7 +133,7 @@ parts:
         examples:
           earning:
             response: >-
-              \(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = \frac{3.9158}{0.7516} = 5.210\)
+              \(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = \frac{3.91581}{0.75156} = 5.210\)
             verdict: >-
               Earned: the quotient of the rates is shown and the value is correct to three places.
           not_earning:
@@ -184,7 +184,7 @@ parts:
         text: >-
           The derivative of the speed is negative at \(t = 2\), so the speed is decreasing then.
           Equivalently, the velocity \((x'(2), y'(2))\) and the acceleration \((x''(2), y''(2))\)
-          satisfy \(x'x'' + y'y'' \approx -2.326 < 0\), and the speed is about \(4.611\).
+          satisfy \(x'x'' + y'y'' \approx -2.327 < 0\), and the speed is about \(4.611\).
     methods:
       - name: derivative-of-speed
         summary: >-
@@ -193,7 +193,7 @@ parts:
       - name: velocity-dot-acceleration
         summary: >-
           The speed decreases where x'(t) x''(t) + y'(t) y''(t) is negative; compute x'' and y'' by
-          hand and evaluate the sum at t = 2 (about −2.326).
+          hand and evaluate the sum at t = 2 (about −2.327).
     space:
       pages: 1
       fits: 'Three lines: the speed function, its derivative at the time and the conclusion.'
@@ -203,7 +203,7 @@ parts:
         kind: procedure
         earns: >-
           Finds the rate of change of the speed at \(t = 2\) (about \(-0.505\)), or the sign of
-          \(x'(2)x''(2) + y'(2)y''(2)\) (about \(-2.326\)), from the speed function or the
+          \(x'(2)x''(2) + y'(2)y''(2)\) (about \(-2.327\)), from the speed function or the
           components.
         not_earned: >-
           The derivative of a component (\(x''(2)\) or \(y''(2)\)) used as the rate of change of the

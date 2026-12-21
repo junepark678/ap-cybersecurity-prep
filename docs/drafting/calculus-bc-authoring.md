@@ -694,6 +694,11 @@ text for it cannot change here (every multiple-choice figure hash stays) so it i
 * **Free response: the page limit is a proxy.** `frq space` counts blocks and characters of the worked
   solution, not handwriting; 12 blocks and 1500 characters is a judgement to revise once a scorer has
   marked a handwritten page. It is a warning and never fails `bc items check`.
+* **A calculator part with an answer point and no setup point.** The calculator rule (`frq depends`:
+  an answer point requires the part's setup or procedure point) has nothing to require in a
+  calculator-active part whose points are an answer and units only, and then skips the part.
+  `bc-3-frq-a-q01` part d is the only such shape in the five blueprints; decide what its answer point
+  must show (or whether the plan should carry a setup point) before bc-3 is drafted.
 * **Free response: no self-solve.** The reference solution is the author's, so each point is
   `reference: true` with `solvers: []`; nothing in these rows is an independent solve.
 * **Shells.** The shell method is used as a check on b-q09 though it is outside the course's required

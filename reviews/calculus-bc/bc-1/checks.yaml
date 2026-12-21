@@ -1415,7 +1415,7 @@ rows:
 - item: bc-1-frq-a-q02
   part: a
   response_format: paper
-  item_hash: 2af41a6fc0a3a3aac1062bd30e30a03d3696b442a01dc2f6928f983e5e54072b
+  item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -1464,7 +1464,7 @@ rows:
 - item: bc-1-frq-a-q02
   part: b
   response_format: paper
-  item_hash: 43fd6f79224f331761b3d77af240578e88534dcf83c2aae054020f9dedd8ef22
+  item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
   author:
     model: claude-sonnet-5-5
     family: claude

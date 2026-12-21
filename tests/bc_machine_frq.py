@@ -13,7 +13,8 @@ record fails here), and two methods that share no code decide the answer.
   vertices back from the drawn SVG and sums midpoints on a fine exact mesh. The figure itself is
   checked once more here, from the SVG alone: every mark lies on the drawn polyline within half
   a grid unit (the rule of `bc_figures`, recomputed) and on a grid intersection, and the long
-  description lists the zeros the exact methods find.
+  description lists the vertices and the shape of each segment and names none of the zeros the
+  exact methods find (`describe: vertices`: the parts ask the student to read them).
 * `bc-1-frq-a-q02` (`numeric`): the velocity components are rebuilt from the params. The slope,
   the rate of change of the speed, the distance and the height are each found by closed form or
   adaptive quadrature and by an independent method (a difference quotient of the positions, a
@@ -606,7 +607,7 @@ def check_q02() -> dict[str, dict[str, Any]]:
     need(rounded_text(rate) == part_b["answer"]["value"], "the answer value of part b")
     need("Decreasing" in part_b["answer"]["text"], "the answer states the direction")
     need(
-        abs(xp(tb) * xpp(tb) + yp(tb) * ypp(tb) - (-2.326)) < 1e-3
+        abs(xp(tb) * xpp(tb) + yp(tb) * ypp(tb) - (-2.327)) < 1e-3
         and abs(speed(tb) - 4.611) < 1e-3,
         "the values of the second method named in the solution",
     )
