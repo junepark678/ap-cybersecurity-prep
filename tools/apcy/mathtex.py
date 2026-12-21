@@ -196,12 +196,21 @@ class _Parser:
             token = self.peek()
             if token[0] == "eof" or stop(token):
                 return kinds
-            kinds.append(self.scripted())
+            kind = self.scripted()
+            self.after_atom(token)
+            kinds.append(kind)
+
+    def after_atom(self, token: Token) -> None:
+        """Visit a completed atom in the current row."""
+
+    def finish_scripts(self, scripts: list[tuple[str, int]]) -> None:
+        """Visit the source positions of a completed atom's script markers."""
 
     def scripted(self) -> str:
         start = self.peek()
         base = self.primary()
-        has_sub = explicit_sup = primed = False
+        has_sub = explicit_sup = False
+        scripts = []
         while True:
             kind, ch, at, _ = self.peek()
             if kind != "char":
@@ -210,7 +219,6 @@ class _Parser:
                 if explicit_sup:
                     self.fail("math.syntax", "a prime follows a superscript", at)
                 self.take()
-                primed = True
             elif ch == "^":
                 if explicit_sup:
                     self.fail("math.syntax", "double superscript", at)
@@ -225,10 +233,12 @@ class _Parser:
                 self.argument("_")
             else:
                 break
-        if not (has_sub or explicit_sup or primed):
+            scripts.append((ch, at))
+        if not scripts:
             return base
         if base == "space":
             self.fail("math.syntax", "a script needs a base", start[2])
+        self.finish_scripts(scripts)
         return "scripts"
 
     def argument(self, what: str) -> None:
@@ -312,15 +322,8 @@ class _Parser:
             self.argument(f"\\{name}")
             self.argument(f"\\{name}")
         elif name == "sqrt":
-            kind, ch, open_at, _ = self.peek()
-            if kind == "char" and ch == "[":
-                self.take()
-                index = self.row(lambda token: token[0] == "char" and token[1] == "]")
-                close = self.take()
-                if close[0] != "char" or close[1] != "]":
-                    self.fail("math.syntax", "the root index is not closed", open_at)
-                if not index:
-                    self.fail("math.syntax", "the root index is empty", open_at)
+            if self.peek()[:2] == ("char", "["):
+                self.root_index()
             self.argument("\\sqrt")
         elif name == "left":
             self.delimiter("\\left")
@@ -349,6 +352,14 @@ class _Parser:
             self.argument(f"\\{name}")
         else:
             self.fail("math.unsupported", f"\\{name}", at)
+
+    def root_index(self) -> None:
+        _, _, open_at, _ = self.take()
+        index = self.row(lambda token: token[:2] == ("char", "]"))
+        if self.take()[:2] != ("char", "]"):
+            self.fail("math.syntax", "the root index is not closed", open_at)
+        if not index:
+            self.fail("math.syntax", "the root index is empty", open_at)
 
     def delimiter(self, what: str) -> None:
         kind, value, at, _ = self.take()
@@ -429,6 +440,31 @@ def check_tex(tex: str) -> MathProblem | None:
     return MathProblem(problem.code, _utf16(tex, problem.at), problem.detail)
 
 
+def scan_math_span(text: str, start: int, limit: int) -> tuple[bool, str, int] | MathProblem | None:
+    """Read a formula opener at start, returning (display, tex, end) within limit."""
+    opener = text[start:min(start + 2, limit)]
+    if opener in (r"\)", r"\]"):
+        return MathProblem("math.delimiter", _utf16(text, start), f"{opener} closes no formula")
+    if opener not in (r"\(", r"\["):
+        return None
+    display = opener == r"\["
+    close = "]" if display else ")"
+    at = start + 2
+    while at < limit:
+        if text[at] != "\\":
+            at += 1
+            continue
+        following = text[at + 1:min(at + 2, limit)]
+        if following == close:
+            return display, text[start + 2:at], at + 2
+        if following in ("(", "[", ")", "]"):
+            return MathProblem(
+                "math.delimiter", _utf16(text, at), f"\\{following} inside {opener}"
+            )
+        at += 2
+    return MathProblem("math.delimiter", _utf16(text, start), f"{opener} is not closed")
+
+
 def split_math(text: str) -> list[tuple[bool, str, int]] | MathProblem:
     """Formulas of a content string as (display, tex, start), or the first delimiter problem."""
     found: list[tuple[bool, str, int]] = []
@@ -437,32 +473,15 @@ def split_math(text: str) -> list[tuple[bool, str, int]] | MathProblem:
         if text[at] != "\\":
             at += 1
             continue
-        after = text[at + 1 : at + 2]
-        if after in (")", "]"):
-            return MathProblem("math.delimiter", _utf16(text, at), f"\\{after} closes no formula")
-        if after not in ("(", "["):
+        span = scan_math_span(text, at, len(text))
+        if isinstance(span, MathProblem):
+            return span
+        if span is None:
             at += 1
             continue
-        close = "]" if after == "[" else ")"
-        end = at + 2
-        stop = -1
-        while end < len(text):
-            if text[end] != "\\":
-                end += 1
-                continue
-            following = text[end + 1 : end + 2]
-            if following == close:
-                stop = end
-                break
-            if following in ("(", "[", ")", "]"):
-                return MathProblem(
-                    "math.delimiter", _utf16(text, end), f"\\{following} inside \\{after}"
-                )
-            end += 2
-        if stop < 0:
-            return MathProblem("math.delimiter", _utf16(text, at), f"\\{after} is not closed")
-        found.append((after == "[", text[at + 2 : stop], at))
-        at = stop + 2
+        display, tex, end = span
+        found.append((display, tex, at))
+        at = end
     return found
 
 

@@ -642,7 +642,8 @@ def _answer_errors(
     return _collect(answers, errors, root)
 
 
-def _package(source: Path) -> tuple[dict, dict]:
+def package_from_plan(source: Path) -> tuple[dict, dict]:
+    """Resolve canonical authoring records into a validated manifest and assets."""
     load_failures: list[LoadError] = []
     errors: list[Diagnostic] = []
 
@@ -785,7 +786,7 @@ def compile_plan(source: Path, output: Path) -> str:
     destination = output.resolve()
     if source == destination or destination in source.parents:
         raise ValueError("output cannot be the authoring directory or an ancestor")
-    manifest, assets = _package(source)
+    manifest, assets = package_from_plan(source)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     lock = output.parent / f".{output.name}.apcy-lock"
