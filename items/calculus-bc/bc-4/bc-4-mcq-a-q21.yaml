@@ -23,46 +23,46 @@ slot:
 stem:
 - type: paragraph
   text: >-
-    A region is bounded by the polar curve \(r=6\cos\theta\) and the rays
-    \(\theta=-\frac{\pi}{3}\) and \(\theta=\frac{\pi}{3}\).
+    A region in the first quadrant is bounded by the polar axis, the ray
+    \(\theta=\frac{\pi}{3}\), and the polar curve \(r=12\cos\theta\).
 - type: paragraph
   text: If the area is \(a\pi+b\sqrt{3}\) with \(a\) and \(b\) rational, what is \(a+b\)?
 options:
-  A: \(1.50\)
-  B: \(8.25\)
-  C: \(10.50\)
-  D: \(13.50\)
+  A: \(3\)
+  B: \(12\)
+  C: \(21\)
+  D: \(45\)
 key: C
 solution:
 - type: paragraph
-  text: The polar area is one half the integral of the squared radius over the indicated angles.
+  text: The polar area is one half the integral of the squared radius from the polar axis to the ray.
 - type: math-display
-  tex: '\frac12\int_{-\pi/3}^{\pi/3}(6\cos\theta)^2\,d\theta=9\left[\theta+\frac12\sin(2\theta)\right]_{-\pi/3}^{\pi/3}=6\pi+\frac{9\sqrt{3}}{2}'
+  tex: '\frac12\int_0^{\pi/3}(12\cos\theta)^2\,d\theta=36\left[\theta+\frac12\sin(2\theta)\right]_0^{\pi/3}=12\pi+9\sqrt{3}'
 - type: paragraph
-  text: 'Thus \(a+b=6+\frac{9}{2}=10.50\).'
+  text: 'Thus \(a+b=12+9=21\).'
 methods:
 - name: polar-area-integral
-  summary: Integrate half the squared radius using the cosine power-reduction identity, then add the two coefficients.
+  summary: Integrate half the squared radius from zero to pi over three using cosine power reduction, then add the two coefficients.
 - name: circle-sector-and-triangles
-  summary: Convert to a circle and decompose the region into a major sector about its center and two triangles with the center and the pole as vertices.
+  summary: Convert to the circle centered at (6, 0) with radius 6 and decompose the region into its 2pi over 3 sector and one triangle.
 distractors:
 - option: A
-  error: reverse-the-sine-endpoints
-  note: Evaluates the angular term correctly but subtracts the upper sine value from the lower sine value.
+  error: reverse-the-sine-sign
+  note: Reverses the sign of the upper sine contribution, giving 12 pi minus 9 square root 3 and a coefficient sum of 3.
 - option: B
-  error: use-only-upper-sine-value
-  note: Uses the upper endpoint in the sine term but omits the lower endpoint's contribution.
+  error: omit-the-sine-contribution
+  note: Drops the sine contribution after power reduction, leaving only the pi coefficient 12.
 - option: D
-  error: use-the-full-circle-for-the-sector
-  note: Adds the two triangle areas to the entire disk's area instead of the area of the major sector.
-skeleton: Integrate half the squared polar radius over a symmetric angular interval and combine the resulting area coefficients.
-params: {radius_coefficient: 6, theta_magnitude_den: 3, radical: 3}
+  error: use-the-full-disk-for-the-sector
+  note: Adds the one triangle area to the full disk area instead of the 2 pi over 3 sector, giving 36 plus 9.
+skeleton: Integrate half the squared polar radius over the first quadrant wedge and combine the resulting area coefficients.
+params: {radius_coefficient: 12, theta_denominator: 3, radical: 3}
 bindings:
 - in: stem
   at: '0'
   text: >-
-    A region is bounded by the polar curve \(r=<<radius_coefficient>>\cos\theta\) and the rays
-    \(\theta=-\frac{\pi}{<<theta_magnitude_den>>}\) and \(\theta=\frac{\pi}{<<theta_magnitude_den>>}\).
+    A region in the first quadrant is bounded by the polar axis, the ray
+    \(\theta=\frac{\pi}{<<theta_denominator>>}\), and the polar curve \(r=<<radius_coefficient>>\cos\theta\).
 - in: stem
   at: '1'
   text: If the area is \(a\pi+b\sqrt{<<radical>>}\) with \(a\) and \(b\) rational, what is \(a+b\)?

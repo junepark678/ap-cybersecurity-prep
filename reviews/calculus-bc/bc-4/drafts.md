@@ -1,5 +1,8 @@
 # Calculus BC form 4 draft review
 
+Historical draft at `d11a882a`. For the final questions, proof inventory and
+replay instructions, see the [qualification report](revision.md).
+
 The [ledger](checks.yaml) binds all 48 [frozen slots](../../../blueprints/calculus-bc/bc-4.yaml)
 at revision `bc-2027-r1` to 42 multiple-choice answers and 22 written parts.
 It records 26 exact checks, 16 numerical checks, seven structural checks and

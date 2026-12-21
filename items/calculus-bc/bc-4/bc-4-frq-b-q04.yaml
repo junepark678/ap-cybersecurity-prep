@@ -51,11 +51,13 @@ parts:
       - id: a2
         skill_group: 1.E-1.F
         kind: procedure
-        earns: 'Gives \(f(0)=0\), \(f^{(1)}(0)=1\), \(f^{(2)}(0)=-1\), and \(f^{(3)}(0)=2\), explicitly or as the inputs in the Taylor coefficient calculation.'
+        earns: 'Gives \(f(0)=0\) and the needed derivative values at the center, explicitly or by using the general derivative formula evaluated at the center for orders 1, 2, and 3 in the Taylor coefficient calculation. The separate derivative values need not be listed when this formula is used.'
         not_earned: 'Omits a needed value or gives an incorrect value at the center.'
         methods: [repeated-derivative-pattern]
         examples:
-          earning: {response: '\(f(0)=0\), \(f^{(1)}(0)=1\), \(f^{(2)}(0)=-1\), and \(f^{(3)}(0)=2\).', verdict: 'Earned: all four inputs are evaluated at the center.'}
+          earning:
+            response: 'Since \(f(0)=0\), the Taylor coefficient formula gives \(f^{(n)}(0)/n!=(-1)^{n-1}(n-1)!/(n!\,1^n)=(-1)^{n-1}/n\) for \(n=1,2,3\), so the coefficients are \(1,-1/2,1/3\).'
+            verdict: 'Earned: the general derivative formula is evaluated at the center for the needed orders and used in the Taylor coefficient calculation without listing the values separately.'
           not_earning: {response: '\(f(0)=0\), \(f^{(1)}(0)=1\), \(f^{(2)}(0)=-1\), and \(f^{(3)}(0)=1\).', verdict: 'Not earned: the third derivative at the center is two.'}
       - id: a3
         skill_group: 1.E-1.F
@@ -66,7 +68,7 @@ parts:
         methods: [repeated-derivative-pattern]
         examples:
           earning:
-            response: 'I found the values \(0,1,-1,1\). My coefficients in increasing degree are \(0/0!=0\), \(1/1!=1\), \(-1/2!=-1/2\), and \(1/3!=1/6\).'
+            response: 'I found the values \(0,1,-1,2\). My coefficients in increasing degree are \(0/0!=0\), \(1/1!=1\), \(-1/2!=-1/2\), and \(2/3!=1/3\).'
             verdict: 'Earned: every carried value is divided by the correct factorial.'
           not_earning:
             response: 'My third derivative at zero is \(2\), so the cubic coefficient is \(2/3\).'
