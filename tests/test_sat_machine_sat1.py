@@ -70,7 +70,6 @@ def test_the_records_name_two_methods_and_reproduce_the_distractors(
         assert found["kind"] == ("structural" if name in STRUCTURAL else "exact"), name
 
 
-
 SPR = {
     "sat-1-m1-q05": ["26"],
     "sat-1-m1-q06": ["8"],
@@ -86,7 +85,6 @@ M2_UPPER_SPR = {
     "sat-1-m2-upper-q11": ["7.2"],
     "sat-1-m2-upper-q18": ["2.666", "2.667", "8/3"],
 }
-SPR_ALL = {**SPR, **M2_UPPER_SPR}
 M2_LOWER_SPR = {
     "sat-1-m2-lower-q04": [".32"],
     "sat-1-m2-lower-q06": ["15/4"],
@@ -94,7 +92,7 @@ M2_LOWER_SPR = {
     "sat-1-m2-lower-q11": ["9/4"],
     "sat-1-m2-lower-q18": ["11"],
 }
-SPR_ALL = {**SPR_ALL, **M2_LOWER_SPR}
+SPR_ALL = {**SPR, **M2_LOWER_SPR, **M2_UPPER_SPR}
 
 
 def test_only_the_student_produced_responses_list_accepted_forms(
