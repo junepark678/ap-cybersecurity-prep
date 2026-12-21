@@ -294,22 +294,22 @@ export function* pointsJob(
     // Last, every point must be on the graph where it is printed: a hole is said, never listed. A point the steps did not
     // reach to check is not listed either.
     try {
-      for (const point of merge(found.points)) {
-        if (point.kinds.includes('root') && !point.kinds.includes('endpoint')) {
-          if (found.notes.some(note => note.kind === 'rootBand' && note.ids[0] === fn.id && point.x >= note.from && point.x <= note.to)) continue;
-          const bound = yield* roundingBound([fn], point.x, budget, true);
-          const value = bound === null ? undefined : yield* valueOf(fn, point.x, budget);
-          if (bound !== null && bound > 0 && value !== undefined && Math.abs(value) <= bound) {
-            const band = yield* rootBand(fn, curve, { from: point.x, to: point.x }, context, budget, point.touch, 1);
-            if (band.unresolved || band.from < point.x - point.xError || band.to > point.x + point.xError) {
-              addRootBand(found, point.ids, band);
-              continue;
+      for (const { point, parts } of merge(found.points)) {
+        let replaced = yield* noteGap(fn, point.x, point.xText, budget, found);
+        if (!replaced && point.kinds.includes('root') && !point.kinds.includes('endpoint')) {
+          replaced = found.notes.some(note => note.kind === 'rootBand' && note.ids[0] === fn.id && point.x >= note.from && point.x <= note.to);
+          if (!replaced && (yield* withinRootError(fn, point.x, budget))) {
+            const band = yield* checkedRootBand(fn, curve, { from: point.x, to: point.x }, context, budget, found, point.touch, 1);
+            if (!band || band.unresolved || band.from < point.x - point.xError || band.to > point.x + point.xError) {
+              if (band) addRootBand(found, point.ids, band);
+              replaced = true;
             }
           }
         }
-        const gap = yield* offGraph(fn, point.x, point.xText, budget);
-        if (gap === null) points.push(point);
-        else found.notes.push({ kind: 'gap', ids: [fn.id], at: gap, atText: gap === point.x ? honestText(gap, 0) : point.xText });
+        if (!replaced) points.push(point);
+        else for (const part of parts) {
+          if (part !== point && !part.kinds.includes('root') && !(yield* noteGap(fn, part.x, part.xText, budget, found))) points.push(part);
+        }
       }
     } catch (error) {
       if (!(error instanceof Exhausted)) throw error;
@@ -1002,7 +1002,16 @@ function* flatsOf(fn: PlottableFunction, rows: readonly PlottableFunction[], cur
 function* offGraph(fn: PlottableFunction, x: number, xText: string, budget: Budget): Generator<void, number | null> {
   const printed = Number(xText);
   if ((yield* valueOf(fn, printed, budget)) === undefined) return printed;
-  return (yield* valueOf(fn, x, budget)) === undefined ? x : null;
+  return printed !== x && (yield* valueOf(fn, x, budget)) === undefined ? x : null;
+}
+
+function* noteGap(fn: PlottableFunction, x: number, xText: string, budget: Budget, found: Found): Generator<void, boolean> {
+  const gap = yield* offGraph(fn, x, xText, budget);
+  if (gap === null) return false;
+  if (!found.notes.some(note => note.kind === 'gap' && note.ids[0] === fn.id && note.at === gap)) {
+    found.notes.push({ kind: 'gap', ids: [fn.id], at: gap, atText: gap === x ? honestText(gap, 0) : xText });
+  }
+  return true;
 }
 
 /**
@@ -1076,12 +1085,14 @@ function* rootBand(
   }
   const ends: number[] = [];
   const signs: number[] = [];
+  let exhausted = false;
   for (const [edge, limit, side] of [[seed.from, lower, -1], [seed.to, upper, 1]] as const) {
     let inner = edge;
     let outer: number | undefined, sign = 0;
     const resolution = Math.max(context.dx * 2 ** -55, ulp(edge));
     let step = Math.max(resolution, context.dx * 2 ** -16);
-    for (let probe = 0; probe < 116; probe += 1) {
+    let probe = 0;
+    for (; probe < 116; probe += 1) {
       const x = outer === undefined ? clamp(edge + side * step, lower, upper) : inner + (outer - inner) / 2;
       if (x === inner || x === outer) break;
       try {
@@ -1094,16 +1105,35 @@ function* rootBand(
         } else inner = x;
       } catch (error) {
         if (!(error instanceof Exhausted)) throw error;
+        exhausted = true;
         break;
       }
       if (outer !== undefined && Math.abs(outer - inner) <= resolution) break;
       if (x === limit && outer === undefined) break;
       step *= 2;
     }
+    exhausted ||= probe === 116;
     ends.push(outer ?? inner);
     signs.push(sign);
   }
-  return { from: ends[0]!, to: ends[1]!, unresolved: signs.includes(0) || (!mayTouch && signs[0] === signs[1]) };
+  return { from: ends[0]!, to: ends[1]!, unresolved: exhausted || signs.includes(0) || (!mayTouch && signs[0] === signs[1]) };
+}
+
+/** A simple interior coordinate can expose a hole that the search's probes stepped over. */
+function* checkedRootBand(
+  fn: PlottableFunction, curve: Curve, seed: Span, context: Context, budget: Budget, found: Found, mayTouch = true, clearance = 4
+): Generator<void, (Span & { unresolved: boolean }) | null> {
+  const band = yield* rootBand(fn, curve, seed, context, budget, mayTouch, clearance);
+  if (band.unresolved) return band;
+  const width = band.to - band.from;
+  const text = honestText(band.from + width / 2, width / 2);
+  const x = Number(text);
+  try {
+    return x > band.from && x < band.to && (yield* noteGap(fn, x, text, budget, found)) ? null : band;
+  } catch (error) {
+    if (!(error instanceof Exhausted)) throw error;
+    return { ...band, unresolved: true };
+  }
 }
 
 function addRootBand(found: Found, ids: readonly string[], band: Span & { unresolved: boolean }): void {
@@ -1126,11 +1156,12 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
     if (!(yield* withinRootError(fn, x, budget)) && (yield* valueOf(fn, x, budget)) !== 0) continue;
     if (!curve.unresolved.includes(x) && (!(yield* withinRootError(fn, x - offset, budget)) ||
       !(yield* withinRootError(fn, x + offset, budget)))) continue;
-    const band = yield* rootBand(fn, curve, { from: x, to: x }, context, budget);
-    if (band.from === band.to) continue;
+    if (yield* noteGap(fn, x, honestText(x, 0), budget, found)) continue;
+    const band = yield* checkedRootBand(fn, curve, { from: x, to: x }, context, budget, found);
+    if (!band || band.from === band.to) continue;
     broad.push(band);
+    addRootBand(found, ids, band);
   }
-  for (const band of broad) addRootBand(found, ids, band);
   const firstNote = found.notes.length;
   const flats = yield* zeroStretches(fn, [fn], curve, ids, context, budget, found);
   for (const note of found.notes.splice(firstNote)) {
@@ -1140,8 +1171,10 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
       const bound = yield* roundingBound([fn], note.from + fraction * (note.to - note.from), budget, true);
       if (bound !== null && bound > 0) { uncertain = true; break; }
     }
-    if (uncertain) addRootBand(found, ids, yield* rootBand(fn, curve, note, context, budget));
-    else found.notes.push(note);
+    if (uncertain) {
+      const band = yield* checkedRootBand(fn, curve, note, context, budget, found);
+      if (band) addRootBand(found, ids, band);
+    } else found.notes.push(note);
   }
   const covered = { ...flats, covered: [...flats.covered, ...broad] };
   const unresolved = curve.unresolved.filter(x => !inFlat(flats.flats, x, context) && !broad.some(band => x >= band.from && x <= band.to));
@@ -1160,8 +1193,9 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
   for (const { top } of tops) {
     if (Math.abs(top.y) > context.rootBar || inFlat(covered.covered, top.x, context) ||
       zeros.some(zero => Math.abs(top.x - zero.x) <= context.dx / 2)) continue;
-    if (yield* withinRootError(fn, top.x, budget)) {
-      addRootBand(found, ids, yield* rootBand(fn, curve, { from: top.x, to: top.x }, context, budget));
+    if ((yield* withinRootError(fn, top.x, budget)) && !(yield* noteGap(fn, top.x, honestText(top.x, 0), budget, found))) {
+      const band = yield* checkedRootBand(fn, curve, { from: top.x, to: top.x }, context, budget, found);
+      if (band) addRootBand(found, ids, band);
     }
   }
   for (const zero of zeros) {
@@ -1404,21 +1438,23 @@ function* meetAlongY(
  * 1) or an endpoint (sqrt(x) at 0). They are one point when each lies within the other's half-width (or a millionth of a
  * column, for two exact answers). The joined point keeps the larger half-width: both claims must hold.
  */
-function merge(points: readonly GraphPoint[]): GraphPoint[] {
+function merge(points: readonly GraphPoint[]): { point: GraphPoint; parts: GraphPoint[] }[] {
   const sorted = [...points].sort((a, b) => a.x - b.x);
-  const out: GraphPoint[] = [];
+  const out: { point: GraphPoint; parts: GraphPoint[] }[] = [];
   for (const point of sorted) {
-    const last = out[out.length - 1];
+    const group = out[out.length - 1];
+    const last = group?.point;
     if (last && Math.abs(point.x - last.x) <= Math.max(point.xError, last.xError)
       && !point.kinds.some(kind => last.kinds.includes(kind))) {
       const kinds = [...last.kinds, ...point.kinds].sort((a, b) => KIND_ORDER.indexOf(a) - KIND_ORDER.indexOf(b));
       const exact = kinds[0] === last.kinds[0] ? last : point;
-      out[out.length - 1] = pointOf(kinds, exact.ids, exact.x, exact.kinds.includes('root') ? 0 : exact.y,
+      group.point = pointOf(kinds, exact.ids, exact.x, exact.kinds.includes('root') ? 0 : exact.y,
         Math.max(point.xError, last.xError), Math.max(point.yError, last.yError, exact.kinds.includes('root') ? Math.abs(point.y - last.y) : 0),
         last.touch || point.touch);
+      group.parts.push(point);
       continue;
     }
-    out.push(point);
+    out.push({ point, parts: [point] });
   }
   return out;
 }

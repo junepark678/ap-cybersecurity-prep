@@ -2,10 +2,21 @@ import { describe, expect, it } from 'vitest';
 import { finish } from '../scheduler';
 import { compileFunction } from './compile';
 import { pointsJob } from './points';
+import { pointNoteText, shownBy } from './points-text';
 import { sampleFunction } from './sampler';
 
 const DEFAULT = { xMin: -10, xMax: 10, yMin: -10, yMax: 10 };
 const EVERY = Array.from({ length: 1141 }, (_, index) => 160 + index);
+
+function plot(text: string, columns: number, view = DEFAULT) {
+  const fn = compileFunction({ id: 'f', text }, 0, 'radians');
+  if (!fn.ok) throw new Error('compile');
+  const spec = { view, columns, height: 400 };
+  const curve = finish(sampleFunction(fn, spec));
+  return finish(pointsJob([fn], [{
+    id: fn.id, label: fn.label, text, curve, relation: null, failure: null, reason: 'plotted',
+  }], spec));
+}
 
 // Each expanded polynomial has precisely one exact zero at x = 1.
 describe.each([
@@ -65,16 +76,79 @@ it.each([
   ['floor(x)/2-0.5', 1, 2],
   ['5*floor(x)-15', 3, 4],
 ] as const)('keeps the exact zero stretch of %s', (text, from, to) => {
-  const fn = compileFunction({ id: 'f', text }, 0, 'radians');
-  if (!fn.ok) throw new Error('compile');
   for (const columns of [160, 261, 533, 800, 1300]) {
-    const spec = { view: DEFAULT, columns, height: 400 };
-    const curve = finish(sampleFunction(fn, spec));
-    const { notes } = finish(pointsJob([fn], [{
-      id: fn.id, label: fn.label, text, curve, relation: null, failure: null, reason: 'plotted',
-    }], spec));
+    const { notes } = plot(text, columns);
     expect(notes).toEqual([expect.objectContaining({ kind: 'zero', fromText: String(from), toText: String(to) })]);
   }
+});
+
+it.each([
+  ['nthroot(x,3)+100', 800, -1000001, -999999, -1000000],
+  ['(x^3-3*x^2+3*x-1)^(1/3)', 160, 0.99, 1.01, 1],
+  ['(x^3-3*x^2+3*x-1)^(1/3)', 261, 0.99, 1.01, 1],
+] as const)('brackets the unique root of %s at %s columns', (text, columns, xMin, xMax, root) => {
+  const { points, notes } = plot(text, columns, { ...DEFAULT, xMin, xMax });
+  expect(points.filter(point => shownBy('roots', point))).toEqual([]);
+  const bands = notes.filter(note => note.kind === 'rootBand');
+  expect(bands).toHaveLength(1);
+  const [band] = bands;
+  expect(band!.from).toBeLessThan(root);
+  expect(band!.to).toBeGreaterThan(root);
+  expect(band!.unresolved).toBe(false);
+});
+
+it('does not report a resolved root at the removable hole at any width', () => {
+  const failures: number[] = [];
+  for (const columns of EVERY) {
+    const { points, notes } = plot('(x^2-6*x+9)/(x-3)', columns);
+    if (points.some(point => shownBy('roots', point)) || notes.some(note => note.kind === 'rootBand' && !note.unresolved)) failures.push(columns);
+  }
+  expect(failures.slice(0, 20)).toEqual([]);
+  expect(plot('(x^2-6*x+9)/(x-3)', 980).notes).toContainEqual({ kind: 'gap', ids: ['f'], at: 3, atText: '3' });
+}, 120_000);
+
+it('preserves the original minima beside the four cosine root bands', () => {
+  const { points, notes } = plot('cos(x)+1', 800);
+  const minima = points.filter(point => point.kinds.includes('minimum'));
+  expect(minima.map(point => point.kinds)).toEqual(Array.from({ length: 4 }, () => ['minimum']));
+  for (const [index, x] of [-3 * Math.PI, -Math.PI, Math.PI, 3 * Math.PI].entries()) {
+    expect(Math.abs(minima[index]!.x - x)).toBeLessThanOrEqual(minima[index]!.xError);
+    expect(notes.some(note => note.kind === 'rootBand' && note.from <= x && x <= note.to)).toBe(true);
+  }
+});
+
+it.each([
+  ['x-0.0001', 160, 1e-14],
+  ['x-1/3', 800, 1e-11],
+] as const)('prints tight outward endpoints for %s', (text, columns, maxWidth) => {
+  const { notes } = plot(text, columns);
+  const band = notes.find(note => note.kind === 'rootBand')!;
+  expect(band).toBeDefined();
+  const printed = pointNoteText(band, () => 'y1', DEFAULT, columns);
+  const match = /between ([\de.+-]+) and ([\de.+-]+)\.$/.exec(printed)!;
+  expect(match).not.toBeNull();
+  const [, lower, upper] = match.map(Number);
+  expect(lower).toBeLessThanOrEqual(band.from);
+  expect(upper).toBeGreaterThanOrEqual(band.to);
+  expect(upper! - lower!).toBeLessThan(maxWidth);
+});
+
+it.each([
+  ['max(x,0.1)-0.1', -10, 10, '-10', '0.1'],
+  ['floor(x)/3-1/3', -10, 10, '1', '2'],
+  ['abs(x+1)-(x+1)', 0.1, 1.1, '0.1', '1.1'],
+] as const)('keeps the exact zero stretch after cancellation in %s', (text, xMin, xMax, fromText, toText) => {
+  const { notes } = plot(text, 800, { ...DEFAULT, xMin, xMax });
+  expect(notes).toEqual([expect.objectContaining({ kind: 'zero', fromText, toText })]);
+});
+
+it('marks the band being refined when the points budget runs out', () => {
+  const { points, notes } = plot('sin(10*x)^2', 175);
+  expect(notes.some(note => note.kind === 'unfinished')).toBe(true);
+  const unresolved = notes.filter(note => note.kind === 'rootBand').filter(note => note.unresolved);
+  expect(unresolved).toHaveLength(1);
+  const [band] = unresolved;
+  expect(points.some(point => shownBy('roots', point) && point.x >= band!.from && point.x <= band!.to)).toBe(false);
 });
 
 it.each([

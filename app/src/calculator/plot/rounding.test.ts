@@ -122,6 +122,25 @@ function coversExact(row: PlottableFunction, x: number, exact: Fraction): void {
     `${row.text} at ${x}, bound ${bound}`).toBe(true);
 }
 
+it('covers the reciprocal exponent and inversion in nthroot', () => {
+  const [root, inverse] = rowsOf(['nthroot(-1000000,3)+100', 'nthroot(-1000000,-3)']);
+  coversExact(root!, 0, whole(0));
+  coversExact(inverse!, 0, divide(whole(-1), whole(100)));
+});
+
+it('covers an odd fractional power of a base that can round through zero', () => {
+  const [row] = rowsOf(['(x^3-3*x^2+3*x-1)^(1/3)']);
+  for (const offset of [-1024, -7, -1, 0, 1, 7, 1024]) {
+    const x = 1 + offset / 2 ** 24;
+    coversExact(row!, x, add(binaryFraction(x), whole(-1)));
+  }
+});
+
+it('carries distinct decimal errors through a subtraction even when the stored values are equal', () => {
+  const [row] = rowsOf(['max(x,0.1)-0.10000000000000001']);
+  coversExact(row!, -1, { n: -1n, d: 10n ** 17n });
+});
+
 it('bounds polynomial and rational rounding against exact fractions', () => {
   let seed = 0x3f970d9a;
   const random = (): number => {

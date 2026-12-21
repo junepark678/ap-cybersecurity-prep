@@ -1,6 +1,6 @@
 import { graphLine, graphText, type GraphTextId } from '../../text/graph';
 import { formatAt, formatDistinct } from './numbers';
-import { honestText, type GraphPoint, type PointKind, type PointNote } from './points';
+import { honestText, ulp, type GraphPoint, type PointKind, type PointNote } from './points';
 import type { Viewport } from './viewport';
 
 /**
@@ -84,9 +84,10 @@ export function pointNoteText(note: PointNote, labelOf: (id: string) => string, 
     case 'coarse': return line('noteCoarse', 'noteCoarsePair');
     case 'unresolved': return line('noteUnresolved', 'noteUnresolvedPair', { list: formatDistinct(note.at.slice(0, 8), resolution).join(', ') + (note.at.length > 8 ? ', ...' : '') });
     case 'rootBand': {
-      const precision = Math.max((note.to - note.from) / 100, resolution / 4096);
+      const precision = (note.to - note.from) / 100;
+      // Move one representable step outward before decimal rounding to keep both displayed ends outside the bracket.
       return graphLine(note.unresolved ? 'noteRootBandUnresolved' : 'noteRootBand', {
-        ...names, from: honestText(note.from, precision, -1), to: honestText(note.to, precision, 1)
+        ...names, from: honestText(note.from - ulp(note.from), precision, -1), to: honestText(note.to + ulp(note.to), precision, 1)
       });
     }
     case 'zero': return line('noteZero', 'noteZeroPair', { from: note.fromText, to: note.toText });

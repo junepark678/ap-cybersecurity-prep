@@ -30,7 +30,7 @@ const U = Number.EPSILON;
 const MAX_VISITS = 1024;
 
 /** A value and a bound on its error. */
-export interface Bounded { readonly value: number; readonly error: number }
+export interface Bounded { readonly value: number; readonly error: number; readonly source?: number }
 
 /** What the rows a function names stand for: their bindings, and for a value, the bound on its own rounding (null: none). */
 export interface Names {
@@ -53,40 +53,58 @@ export function roundingOf(
   body: Node, parameter: string | null, x: number, names: Names, angle: Angle, budget: Budget, certified = false
 ): number | null | 'budget' {
   let visits = 0;
+  // Intern the origin of inexact values so subtracting the same real value cancels its common error.
+  // Exact operands are identified by value, including a floor that has already settled on an integer.
+  const sources = certified ? new Map<string, number>() : null;
+  const track = (result: Bounded, operation: string, operands: readonly Bounded[] = []): Bounded => {
+    if (!sources || result.error === 0 || result.source !== undefined) return result;
+    const key = operation + ':' + operands.map(arg => arg.source === undefined ? String(arg.value) : '#' + arg.source).join(',');
+    let source = sources.get(key);
+    if (source === undefined) {
+      source = sources.size;
+      sources.set(key, source);
+    }
+    return { ...result, source };
+  };
   const visit = (node: Node, scope: Frame | null): Bounded => {
     if (budget.remaining <= 0) throw new Stop(true);
     if ((visits += 1) > MAX_VISITS) throw new Stop(false);
     budget.remaining -= 1;
     switch (node.type) {
       case 'number':
-        return exactly(node.value, certified ? literalError(node.value, node.literal) : Number.isInteger(node.value) ? 0 : U / 2 * Math.abs(node.value));
+        return track(exactly(node.value, certified ? literalError(node.value, node.literal) : Number.isInteger(node.value) ? 0 : U / 2 * Math.abs(node.value)),
+          'literal ' + node.literal);
       case 'name': {
         for (let frame = scope; frame; frame = frame.parent) if (frame.name === node.name) return frame.bound;
         const constant = CONSTANTS.get(node.name);
-        if (constant !== undefined) return exactly(constant, U / 2 * Math.abs(constant));
+        if (constant !== undefined) return track(exactly(constant, U / 2 * Math.abs(constant)), 'constant ' + node.name);
         const binding = names.binding(node.name);
         const error = names.error(node.name);
         if (binding?.kind !== 'value' || error === null || (certified && error === undefined)) throw new Stop(false);
-        return exactly(binding.value, error ?? U * Math.abs(binding.value));
+        return track(exactly(binding.value, error ?? U * Math.abs(binding.value)), 'name ' + node.name);
       }
       case 'unary': {
         const operand = visit(node.operand, scope);
-        return node.op === '-' ? { value: -operand.value, error: operand.error } : operand;
+        return node.op === '-' ? track(exactly(-operand.value, operand.error), 'negate', [operand]) : operand;
       }
       case 'factorial': {
         const operand = visit(node.operand, scope);
         if (operand.error > 0) throw new Stop(false);
         const value = factorial(operand.value);
-        return exactly(value, Math.max(1, operand.value - 1) * U * Math.abs(value));
+        return track(exactly(value, Math.max(1, operand.value - 1) * U * Math.abs(value)), 'factorial', [operand]);
       }
-      case 'binary':
-        return (certified ? binary : estimatedBinary)(node.op, visit(node.left, scope), visit(node.right, scope), node.op === '^' ? node.right : null);
+      case 'binary': {
+        const left = visit(node.left, scope), right = visit(node.right, scope);
+        const exponent = node.op === '^' ? node.right : null;
+        return certified ? track(binary(node.op, left, right, exponent), node.op, [left, right]) :
+          estimatedBinary(node.op, left, right, exponent);
+      }
       // A piecewise function picks a piece by comparing, and a sum adds terms it evaluates itself: no bound is given for either (#363).
       case 'piecewise': throw new Stop(false);
       case 'call': {
         if (node.name === 'derivative' || node.name === 'integral' || node.name === 'sum') throw new Stop(false);
         const args = node.args.map(arg => visit(arg, scope));
-        if (BUILTINS.has(node.name)) return (certified ? builtin : estimatedBuiltin)(node.name, args, angle);
+        if (BUILTINS.has(node.name)) return track((certified ? builtin : estimatedBuiltin)(node.name, args, angle), node.name, args);
         const binding = names.binding(node.name);
         if (binding?.kind !== 'function' || args.length !== 1) throw new Stop(false);
         return visit(binding.body, { name: binding.parameter, bound: args[0]!, parent: null });
@@ -129,6 +147,7 @@ function binary(op: '+' | '-' | '*' | '/' | '^', left: Bounded, right: Bounded, 
     case '-': {
       const signed = op === '+' ? r : -r;
       const value = l + signed;
+      if (op === '-' && left.source !== undefined && left.source === right.source) return exactly(value, Math.abs(value));
       const tail = value - l;
       // TwoSum recovers the rounding residual, including under cancellation.
       const residual = (l - (value - tail)) + (signed - tail);
@@ -149,7 +168,8 @@ function binary(op: '+' | '-' | '*' | '/' | '^', left: Bounded, right: Bounded, 
       return rounded(value, carried, exact && left.error === 0 && right.error === 0);
     }
     case '^': {
-      const value = power(l, r, exponent ? literalRatio(exponent) : null);
+      const ratio = exponent ? literalRatio(exponent) : null;
+      const value = power(l, r, ratio);
       const e = left.error;
       if (right.error === 0 && Number.isInteger(r) && r >= 0) {
         // The mean-value bound for (|l|+e)^r - |l|^r avoids subtracting nearly equal powers.
@@ -157,6 +177,11 @@ function binary(op: '+' | '-' | '*' | '/' | '^', left: Bounded, right: Bounded, 
         const exact = r === 0 || (e === 0 && (r === 1 || l === 0 || Math.abs(l) === 1 ||
           (r === 2 && safeIntegerProduct(l, l))));
         return rounded(value, carried, exact);
+      }
+      if (ratio && ratio.denominator % 2 === 1 && r > 0 && r < 1) {
+        // An odd-denominator literal power is real on both sides of zero, including when the base has rounded through it.
+        const p = l < 0 ? ratio.numerator / ratio.denominator : r;
+        return rounded(value, rootPowerError(Math.abs(l), e, p, right.error + Math.abs(p - r)), e === 0 && l === 0);
       }
       if (e === 0 && right.error === 0) return rounded(value, 0);
       if (l - e <= 0) throw new Stop(false);
@@ -181,6 +206,20 @@ const inflate = (error: number): number => error === 0 ? 0 : error * (1 + 8 * U)
 const rounded = (value: number, carried: number, exact = false): Bounded =>
   exactly(value, inflate(carried + (exact ? 0 : U * Math.abs(value) + Number.MIN_VALUE)));
 
+/** Carry base and exponent errors for a real root. At zero use the Hölder bound for a signed fractional power. */
+function rootPowerError(a: number, e: number, p: number, pError: number): number {
+  const pLow = (p - pError) - (pError === 0 ? 0 : U * Math.abs(p - pError));
+  const pHigh = (p + pError) + (pError === 0 ? 0 : U * Math.abs(p + pError));
+  const raised = (x: number): number => Math.max(x ** pLow, x ** pHigh);
+  const exponentError = a === 0 || pError === 0 ? 0 : raised(a) * Math.abs(Math.log(a)) * pError;
+  if (e === 0) return exponentError;
+  const low = Math.max(0, (a - e) * (1 - U));
+  if (pLow < 0 && low === 0) throw new Stop(false);
+  const slope = pLow === 1 ? 1 : low === 0 ? Infinity : Math.max(Math.abs(pLow), Math.abs(pHigh)) * raised(low) / low;
+  const acrossZero = pLow > 0 && pHigh < 1 ? raised(e) * 2 ** (1 - pLow) : Infinity;
+  return exponentError + Math.min(slope * e, acrossZero);
+}
+
 function builtin(name: string, args: readonly Bounded[], angle: Angle): Bounded {
   const value = BUILTINS.get(name)!.apply(args.map(arg => arg.value), angle);
   const [first] = args;
@@ -194,16 +233,15 @@ function builtin(name: string, args: readonly Bounded[], angle: Angle): Bounded 
     case 'nthroot': {
       const n = args[1]!;
       if (n.error > 0) throw new Stop(false);
-      if (e === 0) return rounded(value, 0, a === 0 || a === 1);
       const p = 1 / n.value;
-      const low = Math.max(0, (Math.abs(a) - e) * (1 - U));
-      const high = (Math.abs(a) + e) * (1 + U);
-      if (p < 0 && low === 0) throw new Stop(false);
-      const slope = Math.abs(p) * Math.pow(p <= 1 ? low : high, p - 1);
-      return rounded(value, p > 0 && p < 1 ? Math.min(slope * e, 2 ** (1 - p) * e ** p) : slope * e);
+      // Enclose the real exponent around the rounded reciprocal used by pow and by the slope bound.
+      const pError = powerOfTwo(n.value) ? 0 : U / 2 * (1 + U) * Math.abs(p);
+      const inverseRounding = n.value < 0 ? 2 * U * Math.abs(value) : 0;
+      return rounded(value, rootPowerError(Math.abs(a), e, p, pError) + inverseRounding,
+        e === 0 && (a === 0 || Math.abs(a) === 1) && n.value > 0);
     }
     // A sign is changed exactly: the error carries over, and there is no rounding of its own.
-    case 'abs': return exactly(value, e);
+    case 'abs': return a >= e ? first! : exactly(value, e);
     case 'exp': return rounded(value, Math.abs(value) * Math.exp(e) * e, a === 0 && e === 0);
     case 'ln': return rounded(value, e === 0 ? 0 : e / Math.max(0, (a - e) * (1 - U)), a === 1 && e === 0);
     case 'log': return rounded(value, e === 0 ? 0 : e / (Math.max(0, (a - e) * (1 - U)) * Math.LN10), a === 1 && e === 0);
@@ -234,7 +272,8 @@ function builtin(name: string, args: readonly Bounded[], angle: Angle): Bounded 
     case 'min':
     case 'max': {
       const picked = args.find(arg => arg.value === value)!;
-      return exactly(value, Math.max(...args.filter(arg => Math.abs(arg.value - value) <= arg.error + picked.error).map(arg => arg.error)));
+      const possible = args.filter(arg => Math.abs(arg.value - value) <= (arg.error + picked.error) * (1 + 4 * U));
+      return possible.length === 1 ? picked : exactly(value, Math.max(...possible.map(arg => arg.error)));
     }
     default: throw new Stop(false);
   }

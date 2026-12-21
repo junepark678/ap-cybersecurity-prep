@@ -406,6 +406,25 @@ test('ME1.7 expanded multiple roots probe', async ({ page, appUrl }, info) => {
       expect.soft(notes.filter(note => note.kind !== 'rootBand'), label).toEqual(expected.notes);
     });
   }
+  for (const [text, xMin, xMax, root, widths] of [
+    ['nthroot(x,3)+100', -1000001, -999999, -1000000, [800]],
+    ['(x^3-3*x^2+3*x-1)^(1/3)', 0.99, 1.01, 1, [160, 261]],
+  ] as const) {
+    const records = await page.evaluate(({ text, specs }) => window.qualificationEngine.rootRecords(text, specs), {
+      text, specs: widths.map(columns => ({ view: { ...view, xMin, xMax }, columns, height: 400 })),
+    });
+    for (const [index, { roots, notes }] of records.entries()) {
+      const bands = notes.filter(note => note.kind === 'rootBand');
+      const label = `${text}, ${widths[index]} columns`;
+      expect.soft(roots.length + bands.length, label).toBe(1);
+      expect.soft(roots.every(point => Math.abs(point.x - root) <= point.xError), label).toBe(true);
+      expect.soft(bands.every(band => !band.unresolved && band.from <= root && root <= band.to), label).toBe(true);
+    }
+  }
+  const [hole] = await page.evaluate(spec => window.qualificationEngine.rootRecords('(x^2-6*x+9)/(x-3)', [spec]),
+    { view, columns: 980, height: 400 });
+  expect(hole.roots).toEqual([]);
+  expect(hole.notes).toContainEqual({ kind: 'gap', ids: ['f'], at: 3, atText: '3' });
   const expanded = ['x^2-2*x+1', 'x^3-3*x^2+3*x-1', 'x^4-4*x^3+6*x^2-4*x+1', 'x^5-5*x^4+10*x^3-10*x^2+5*x-1'];
   const failures: string[] = [];
   let checked = 0;
