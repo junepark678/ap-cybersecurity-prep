@@ -876,16 +876,20 @@ def _ends(curve: dict[str, Any]) -> tuple[float, float]:
     return curve["domain"][0], curve["domain"][1]
 
 
-LEVEL = 1e-9  # a step or a value smaller than this is level or zero
+RELATIVE_ZERO = 1e-12  # a value is zero, a step is level, within this much of the curve's scale
 
 
-def _axis_events(xs: list[float], ys: list[float], root: Any) -> list[tuple[float, str]]:
+def _axis_events(
+    xs: list[float], ys: list[float], root: Any, value: Any
+) -> list[tuple[float, str]]:
     """How the samples meet the x-axis, left to right: a zero interval (two or more consecutive
-    zero samples) is "lies on the x-axis from x = a to x = b" and is never read as a crossing; an
-    isolated zero between values of opposite sign, or a sign change between two samples, is a
-    crossing at its root (`root(low, high)`); a single zero between values of the same sign is a
-    touch."""
-    zero = [abs(y) < LEVEL for y in ys]
+    zero samples, and `value` zero between each two of them) is "lies on the x-axis from x = a to
+    x = b" and is never read as a crossing; an isolated zero between values of opposite sign, or a
+    sign change between two samples, is a crossing at its root (`root(low, high)`); a single zero
+    between values of the same sign is a touch. A value is zero only to rounding precision of the
+    curve's own scale (`RELATIVE_ZERO` times its largest value), so `x^5` is not zero near 0."""
+    tolerance = RELATIVE_ZERO * max((abs(y) for y in ys), default=0.0)
+    zero = [abs(y) <= tolerance for y in ys]
     events: list[tuple[float, str]] = []
     runs: list[tuple[int, int]] = []
     i = 0
@@ -894,7 +898,7 @@ def _axis_events(xs: list[float], ys: list[float], root: Any) -> list[tuple[floa
             j = i
             while j + 1 < len(ys) and zero[j + 1]:
                 j += 1
-            if j > i:
+            if j > i and all(abs(value((xs[m] + xs[m + 1]) / 2)) <= tolerance for m in range(i, j)):
                 runs.append((i, j))
                 events.append(
                     (xs[i], f"lies on the x-axis from x = {_n(xs[i])} to x = {_n(xs[j])}")
@@ -930,7 +934,13 @@ def _describe_curve(curve: dict[str, Any]) -> list[str]:
             (xa, ya), (xb, yb) = data[i], data[k]
             return xa + (xb - xa) * ya / (ya - yb)
 
-        meets = _axis_events([x for x, _ in data], [y for _, y in data], segment_root)
+        def at(x: float) -> float:
+            for (xa, ya), (xb, yb) in zip(data, data[1:], strict=False):
+                if xa <= x <= xb:
+                    return ya + (yb - ya) * (x - xa) / (xb - xa)
+            return 0.0
+
+        meets = _axis_events([x for x, _ in data], [y for _, y in data], segment_root, at)
         if meets:
             sentences.append(f"The {name} {_join([text for _, text in meets])}.")
         return sentences
@@ -941,9 +951,10 @@ def _describe_curve(curve: dict[str, Any]) -> list[str]:
     # The pieces of the curve: runs of steps that rise, fall or stay level. Where a rise meets a
     # fall the extreme is refined; any other change of piece is a corner at a sample.
     runs: list[list[int]] = []
+    level = RELATIVE_ZERO * max(abs(y) for y in ys)
     for i in range(1, SAMPLES + 1):
         delta = ys[i] - ys[i - 1]
-        way = 0 if abs(delta) < LEVEL else (1 if delta > 0 else -1)
+        way = 0 if abs(delta) <= level else (1 if delta > 0 else -1)
         if runs and runs[-1][0] == way:
             runs[-1][1] = i
         else:
@@ -966,7 +977,7 @@ def _describe_curve(curve: dict[str, Any]) -> list[str]:
         + _join(steps)
         + "."
     ]
-    meets = _axis_events(xs, ys, lambda i, k: _bisect(f, xs[i], xs[k]))
+    meets = _axis_events(xs, ys, lambda i, k: _bisect(f, xs[i], xs[k]), f)
     meets = [(x, t) for x, t in meets if not t.startswith("touches")]
     meets += [(x, f"touches the x-axis without crossing it at x = {_n(x)}") for x in touches]
     meets.sort()

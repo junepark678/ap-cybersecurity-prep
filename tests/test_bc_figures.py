@@ -403,3 +403,16 @@ def test_equal_endpoints_are_not_a_constant_curve() -> None:
     )
     constant = figures.describe_long(_graph([{"id": "f", "expr": "2", "domain": [-3, 3]}]))
     assert "stays level to (3, 2)" in constant
+
+
+def test_a_sampled_crossing_is_not_a_zero_interval() -> None:
+    """`x^5` on [-1, 1] is below 1e-9 in size for |x| < 0.016, which made a zero interval from
+    −0.02 to 0.01; a value is zero only to rounding precision of the curve's own scale."""
+    for formula in ("x^5", "x^3", "x"):
+        text = figures.describe_long(_graph([{"id": "f", "expr": formula, "domain": [-1, 1]}]))
+        assert "crosses the x-axis from below to above at x = 0" in text, formula
+        assert "lies on the x-axis" not in text and "stays level" not in text, formula
+    interval = figures.describe_long(
+        _graph([{"id": "f", "expr": "x+(abs(x-1)-abs(x+1))/2", "domain": [-2, 2]}])
+    )
+    assert "lies on the x-axis from x = −1 to x = 1" in interval and "crosses" not in interval
