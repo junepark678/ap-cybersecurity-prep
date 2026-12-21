@@ -55,10 +55,10 @@ parts:
       - id: a2
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Evaluates the correct area integral as 10.667 to three decimal places; an equivalent exact evaluated value earns this point without the requested decimal if the correct integral setup is shown; setup alone does not earn this evaluation point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 10.666.'
+        earns: 'Evaluates the correct area integral as 10.667 rounded or 10.666 truncated to three decimal places; an equivalent exact evaluated value earns this point without the requested decimal if the correct integral setup is shown; setup alone does not earn this evaluation point. A longer decimal answer earns credit if its first three digits after the decimal point agree with the unrounded reference, regardless of later digits; accepted longer answers begin 10.666.'
         not_earned: 'Gives an incorrect value or reports a value unsupported by the correct integral.'
         depends: {rule: requires, point: a1}
-        rounding: {accepted: ['10.667'], premature: null}
+        rounding: {accepted: ['10.667', '10.666'], premature: null}
         methods: [upper-minus-lower, calculator-area]
         examples:
           earning: {response: '\(\int_0^4(4x-x^2)\,dx=\frac{32}{3}\approx10.667\)', verdict: 'Earned: the value is correctly evaluated and rounded.'}
@@ -125,7 +125,7 @@ parts:
         depends: {rule: follows, point: b2}
         methods: [washer-method, calculator-washers, cylindrical-shells]
         examples:
-          earning: {response: 'The volume is 428.932 cubic units.', verdict: 'Earned: the volume has appropriate units despite a numerical error.'}
+          earning: {response: 'The volume is 428.932 cubic units.', verdict: 'Earned: the volume has appropriate units.'}
           not_earning: {response: 'The volume is 428.932 square units.', verdict: 'Not earned: square units measure area.'}
   - part: c
     slot: {strand: u8-volume-cross-section, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}

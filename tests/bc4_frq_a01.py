@@ -84,9 +84,15 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
             f"part {chr(97 + i)}: independent evaluations disagree",
         )
         rounded = rounded_text(numeric)
+        truncated = f"{numeric:.12f}".split(".")[0] + "." + f"{numeric:.12f}".split(".")[1][:3]
         need(
             rounded == wanted and part["answer"]["value"] == wanted,
             f"part {chr(97 + i)}: answer or rounding incorrect",
+        )
+        accepted = part["rubric"][1]["rounding"]["accepted"]
+        need(
+            accepted == list(dict.fromkeys((rounded, truncated))),
+            f"part {chr(97 + i)}: accepted values must match rounded and truncated forms",
         )
         calc = part["calculator_path"][-1]
         need(
@@ -103,8 +109,11 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
             )
             need(earn["response"] and deny["response"], f"{point['id']}: missing example response")
     need(
-        "10.666" in part_of(item, "a")["rubric"][1]["earns"],
-        "area longer decimal prefix must be 10.666",
+        all(
+            phrase in part_of(item, "a")["rubric"][1]["earns"]
+            for phrase in ("10.667 rounded", "10.666 truncated")
+        ),
+        "area rubric must explicitly accept rounded and truncated answers",
     )
     need(
         "428.932" in part_of(item, "b")["rubric"][1]["earns"],
@@ -201,6 +210,7 @@ def records() -> dict[str, dict[str, Any]]:
         (("figure", "alt"), "wrong"),
         (("parts", 0, "calculator_path", 0, "to"), "1"),
         (("parts", 1, "rubric", 1, "rounding", "accepted"), ["428.900"]),
+        (("parts", 0, "rubric", 1, "rounding", "accepted"), ["10.667"]),
         (
             ("parts", 1, "rubric", 0, "examples", "earning", "response"),
             "2\\pi\\int_0^4 y(\\sqrt{y}-y/4)dy",
