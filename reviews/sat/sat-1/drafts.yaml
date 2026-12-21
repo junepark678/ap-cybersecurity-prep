@@ -6515,6 +6515,22 @@ editorial:
   report: reviews/sat/sat-1/editorial/math-round-four.md
   findings:
   - sat-1-F057
+- id: sat-1-E009
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m2-upper-q04
+  - sat-1-m2-upper-q17
+  - sat-1-m2-upper-q21
+  source_sha256: aab1c0ba8efb13c3aa4cdf5c7f8224b0d34e49ee946bde405e372cbcc22b07cf
+  verdict: pass
+  report: reviews/sat/sat-1/editorial/math-round-five.md
+  findings: []
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -6669,7 +6685,7 @@ findings:
 - id: sat-1-F024
   item: sat-1-m2-upper-q04
   kind: clue
-  status: open
+  status: fixed
   summary: "Independent round-two evidence: Replace the fallback opener \u201CCommuter type = Bus, Bicycle,\
     \ Car\u201D with \u201CCommute modes, in column order: bus, bicycle, car.\u201D Commuter types label\
     \ the rows."
@@ -6815,7 +6831,7 @@ findings:
 - id: sat-1-F045
   item: sat-1-m2-upper-q04
   kind: figure
-  status: open
+  status: fixed
   summary: The header Commute mode labels the column containing Student, Employee and Retiree. Use a resident-group
     label for that column so printed and announced headers describe their entries.
 - id: sat-1-F046
@@ -6898,6 +6914,6 @@ findings:
 - id: sat-1-F057
   item: sat-1-m2-upper-q04
   kind: figure
-  status: open
+  status: fixed
   summary: The text fallback presents Bus, Bicycle, and Car as values of Commuter type, then lists three
     unlabeled counts per group. Identify the modes as column headers and pair each count with its mode.
