@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q26
+slot:
+  number: 26
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: pilot-outcome
+  evidence_kind: location-duration-measure
+  direction: report-introduction
+passage:
+  kind: notes
+  lead: 'An environmental science student is writing a report that introduces a community composting pilot
+    and explains one measurable outcome. The report should mention the pilot''s location, duration, and
+    the change in material sent to landfill:'
+  notes:
+  - The pilot operated at three apartment buildings.
+  - It ran for twelve weeks in the spring.
+  - During the pilot, weekly food scraps sent to landfill fell from 84 kilograms to 51 kilograms.
+  - Residents received small countertop pails for collecting scraps.
+  - The buildings had shared outdoor courtyards.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish the student's
+    goal?
+options:
+  A: Residents at three apartment buildings received countertop pails during a spring composting pilot
+    that lasted twelve weeks.
+  B: During the twelve-week pilot, each week saw 33 fewer kilograms of food waste discarded, down from
+    an initial 84 kilograms.
+  C: The spring pilot took place at three apartment buildings with shared courtyards where residents could
+    collect scraps.
+  D: At three apartment buildings, a spring composting pilot ran twelve weeks; weekly scraps sent to landfill
+    fell from 84 to 51 kilograms.
+key: D
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice D is correct. It introduces the pilot with its site and duration, then states the measured
+    change in landfill-bound scraps.
+- type: paragraph
+  text: Choice A is incorrect. This combines the location and duration with an implementation detail but
+    omits the measured landfill change.
+- type: paragraph
+  text: Choice B is incorrect. This gives the duration and reduction but omits the pilot's location and
+    the final amount.
+- type: paragraph
+  text: Choice C is incorrect. The notes do not connect courtyard availability to the pilot, and this
+    sentence omits the measured outcome.
+distractors:
+- option: A
+  error: procedure-over-outcome
+  note: This combines the location and duration with an implementation detail but omits the measured landfill
+    change.
+- option: B
+  error: missing-location-and-endpoint
+  note: This gives the duration and reduction but omits the pilot's location and the final amount.
+- option: C
+  error: unsupported-link-and-outcome
+  note: The notes do not connect courtyard availability to the pilot, and this sentence omits the measured
+    outcome.
