@@ -24,55 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: acoustic-survey-cautious-report
-  evidence_kind: contrasting-observations-with-confound
-  direction: states-qualified-result
+  concept: acoustic-result-with-causal-limit
+  evidence_kind: measured-difference-with-confounds
+  direction: states-result-with-causal-limit
 passage:
   kind: text
   paragraphs:
-  - A wildlife team placed acoustic sensors along a forest edge and inside a nearby clearing. During
-    a week of monitoring, the sensors near the edge recorded more calls from one frog species. The
-    clearing also had warmer nights, and the team did not measure insect abundance at either site.
-    The researchers therefore cannot tell whether the call difference reflects habitat, temperature,
-    food supply, or another factor. Their report will state the measured pattern without assigning
-    a cause. ______ it will note more recorded calls near the forest edge while leaving the reason
-    unresolved.
+  - A wildlife team placed acoustic sensors at a forest edge and in a nearby clearing. During one
+    week, edge sensors recorded more calls from one frog species. The clearing had warmer nights,
+    and the team measured neither insect abundance nor the frogs’ movement between sites. The observation
+    establishes a difference in recorded calls, but the study cannot isolate its cause. ______ the
+    edge sensors registered more calls, while the reason for that difference remains undetermined.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: By comparison,
-  B: Conversely,
+  A: For example,
+  B: By contrast,
   C: Accordingly,
-  D: Similarly,
+  D: Meanwhile,
 key: C
 support:
   convention: transition-logic
   quotes:
-  - The researchers therefore cannot tell whether the call difference reflects habitat, temperature,
-    food supply, or another factor.
-  - Their report will state the measured pattern without assigning a cause.
+  - The observation establishes a difference in recorded calls, but the study cannot isolate its
+    cause.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because the researchers cannot assign a cause, the report will state
-    the measured pattern without doing so.
+  text: Choice C is correct. Because the study establishes a difference in recorded calls but cannot
+    isolate its cause, this conclusion reports the measured result and preserves that limitation.
 - type: paragraph
-  text: Choice A is incorrect. The final clause restates the planned report content; it does not
-    compare two studies or findings.
+  text: Choice A is incorrect. The final sentence states the study’s conclusion rather than supplying
+    an example of a preceding general claim.
 - type: paragraph
-  text: Choice B is incorrect. The report states the measured pattern, rather than reversing the
-    preceding limitation.
+  text: Choice B is incorrect. No second study or finding is introduced for comparison.
 - type: paragraph
-  text: Choice D is incorrect. The sentence describes the report’s response to the limitation, not
-    a parallel finding.
+  text: Choice D is incorrect. The final sentence summarizes the study’s conclusion; it does not
+    introduce a concurrent event.
 distractors:
 - option: A
-  error: concession-mismatch
-  note: The final clause restates the planned report content; it does not compare two studies or
-    findings.
-- option: B
   error: example-mismatch
-  note: The report states the measured pattern, rather than reversing the preceding limitation.
+  note: The final sentence states the study’s conclusion rather than supplying an example of a preceding
+    general claim.
+- option: B
+  error: unsupported-comparison
+  note: No second study or finding is introduced for comparison.
 - option: D
-  error: parallel-mismatch
-  note: The sentence describes the report’s response to the limitation, not a parallel finding.
+  error: simultaneity-mismatch
+  note: The final sentence summarizes the study’s conclusion; it does not introduce a concurrent
+    event.

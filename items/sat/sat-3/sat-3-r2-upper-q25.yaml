@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes
-  concept: storefront-survey-fixed-block-method
-  evidence_kind: spatial-counts-and-unmeasured-cause
-  direction: reports-pattern-without-causal-overclaim
+  concept: fixed-block-occupancy-pattern
+  evidence_kind: repeated-occupancy-counts-by-location
+  direction: reports-method-and-spatial-pattern
 passage:
   kind: notes
   lead: 'A historical society wants a short sign explaining how its volunteer survey documented
@@ -41,14 +41,13 @@ stem:
 - type: paragraph
   text: Which choice best uses the notes to meet the historical society’s goal?
 options:
-  A: For six years, volunteers counted storefronts each May on the same blocks; counts fell near
-    the plaza but stayed about level farther away.
-  B: The notes suggest the new plaza may have raised rents, contributing to fewer storefronts on
-    some nearby blocks.
-  C: The public map will show that lease terms shortened as storefronts disappeared on blocks near
-    the new transit plaza.
-  D: Because storefront counts stayed level on two distant blocks, volunteers will stop including
-    those blocks next spring.
+  A: 'Each May for six years, volunteers counted occupied storefronts on fixed blocks: counts fell
+    on four near the plaza and held steady on two farther away.'
+  B: For six years, volunteers counted occupied storefronts each May, but the notes do not identify
+    whether the blocks were the same from year to year.
+  C: The six-year survey found fewer occupied storefronts near the plaza, showing that the new transit
+    plaza caused nearby businesses to close.
+  D: The map will track rents and lease terms on the four blocks where occupied storefronts declined.
 key: A
 support:
   notes:
@@ -63,24 +62,25 @@ support:
   - The survey recorded storefront counts but did not measure rents or lease terms.
 rationale:
 - type: paragraph
-  text: Choice A is correct. This gives the repeated fixed-block method and the observed pattern
-    without claiming an unmeasured cause.
+  text: Choice A is correct. This reports the measured variable, the repeated fixed-block method,
+    and the contrasting pattern without assigning a cause.
 - type: paragraph
-  text: Choice B is incorrect. The notes report no rent measurements and do not establish that the
-    plaza caused the change.
+  text: Choice B is incorrect. This omits the fixed-block method that makes the repeated counts
+    comparable.
 - type: paragraph
-  text: Choice C is incorrect. The survey did not measure lease terms, so the notes cannot support
-    that claim.
+  text: Choice C is incorrect. The counts show a spatial pattern, but the notes do not establish
+    that the plaza caused it.
 - type: paragraph
-  text: Choice D is incorrect. The historical society plans to repeat the count; it does not plan
-    to drop any blocks.
+  text: Choice D is incorrect. The notes say the survey measured storefront occupancy, not rents
+    or lease terms.
 distractors:
 - option: B
-  error: claims-cause-and-scope
-  note: The notes report no rent measurements and do not establish that the plaza caused the change.
+  error: method-omission
+  note: This omits the fixed-block method that makes the repeated counts comparable.
 - option: C
-  error: invented-measurement
-  note: The survey did not measure lease terms, so the notes cannot support that claim.
+  error: unsupported-cause
+  note: The counts show a spatial pattern, but the notes do not establish that the plaza caused
+    it.
 - option: D
-  error: unsupported-plan
-  note: The historical society plans to repeat the count; it does not plan to drop any blocks.
+  error: invented-measurement
+  note: The notes say the survey measured storefront occupancy, not rents or lease terms.
