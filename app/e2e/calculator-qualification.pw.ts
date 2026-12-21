@@ -1,0 +1,335 @@
+import { readFileSync } from 'node:fs';
+import type { Locator, Page, TestInfo } from '@playwright/test';
+import { expect, test } from './fixtures';
+import { beginPlan, endSection, leavePlan, promptPane, resumeButton, savedPlans, startSection } from './support/plan-flow';
+import type { qualificationEngine, ScalarCase } from './support/calculator-qualification-engine';
+import { calculatorText } from '../src/text/calculator';
+
+const scalarCorpus = JSON.parse(readFileSync(new URL('../src/calculator/corpus.json', import.meta.url), 'utf8')) as typeof import('../src/calculator/corpus.json');
+const pointCorpus = JSON.parse(readFileSync(new URL('../src/calculator/plot/points-corpus.json', import.meta.url), 'utf8')) as typeof import('../src/calculator/plot/points-corpus.json');
+const relationCorpus = JSON.parse(readFileSync(new URL('../src/calculator/plot/relations-corpus.json', import.meta.url), 'utf8')) as typeof import('../src/calculator/plot/relations-corpus.json');
+type CalculusRow = { id: string; gate: boolean; angle?: 'radians' | 'degrees'; expression?: string;
+  rows?: { id: string; text: string }[]; codes?: string[]; tolerance?: { value: string; kind: string } };
+const calculusCorpus = JSON.parse(readFileSync(
+  new URL('../src/calculator/calculus-contract-corpus.json', import.meta.url), 'utf8',
+)) as CalculusRow[];
+const title = 'Synthetic Calculator Policies';
+type Host = 'standalone' | 'timed';
+type Axis = 'x' | 'y';
+type Sample = Record<Axis, number>;
+type Point = { kinds: string[]; ids: (string | number)[]; touch?: boolean;
+  maxXError?: number; maxYError?: number };
+type RecordRow = {
+  name: string; rows: string[]; points: Point[]; view?: typeof pointCorpus.defaults.view;
+  columns?: number; height?: number; inside?: { in: number[]; out: number[] }[];
+  unsupported?: number[]; overlap?: { found: boolean };
+};
+
+const oracle = () => JSON.parse(readFileSync(process.env.APCY_ME17_ORACLE!, 'utf8')) as {
+  scalar: Record<string, Record<string, string>>;
+  calculus: Record<string, string>;
+  points: Record<string, Record<Axis, string>[]>;
+  relations: Record<string, Record<Axis, string>[]>;
+  samples: Record<string, Sample[]>;
+};
+
+// Playwright serializes its callback. Only the local bundle below installs this global.
+declare global { interface Window { qualificationEngine: typeof qualificationEngine } }
+
+async function panel(page: Page) {
+  await page.getByRole('button', { name: 'Calculator', exact: true }).press('Enter');
+  return page.getByRole('dialog', { name: 'Calculator' });
+}
+
+async function open(page: Page, appUrl: string, host: Host): Promise<Locator> {
+  if (host === 'standalone') {
+    await page.goto(new URL('gallery-calculator.html?policy=graphing', appUrl).href);
+    return page.locator('.Calc');
+  }
+  await page.goto(appUrl);
+  await beginPlan(page, title, 'Standard');
+  await startSection(page);
+  await expect(promptPane(page)).toHaveAttribute('data-item', 'fx-calc-m1-q01');
+  const scientific = await panel(page);
+  await expect(scientific).toHaveAttribute('data-mode', 'scientific');
+  await scientific.locator('.CalcRow__input').first().fill('2^10');
+  await expect(scientific.locator('.CalcRow__result').first()).toHaveText('= 1024');
+  await page.keyboard.press('Escape');
+  await endSection(page);
+  await startSection(page);
+  const graphing = await panel(page);
+  await graphing.locator('.Segmented__option').filter({ hasText: /^Graphing$/ }).click();
+  await expect(graphing).toHaveAttribute('data-mode', 'graphing');
+  return graphing;
+}
+
+async function attach(info: TestInfo, name: string, data: unknown) {
+  await info.attach(name, { body: JSON.stringify(data, null, 2), contentType: 'application/json' });
+}
+
+function error(id: string, actual: number, expected: number) {
+  expect.soft(Number.isFinite(actual), id).toBe(true);
+  const absolute = Math.abs(actual - expected);
+  return { id, actual, expected, absolute, relative: expected === 0 ? null : absolute / Math.abs(expected) };
+}
+
+function maxima(errors: ReturnType<typeof error>[]) {
+  return {
+    absolute: errors.reduce((max, row) => row.absolute > max.absolute ? row : max, errors[0]),
+    relative: errors.filter(row => row.relative !== null)
+      .reduce<typeof errors[number] | null>((max, row) => !max || row.relative! > max.relative! ? row : max, null),
+  };
+}
+
+async function scalar(page: Page, info: TestInfo, host: Host) {
+  const independent = oracle().scalar;
+  const errors: ReturnType<typeof error>[] = [];
+  const results = [];
+  for (const row of scalarCorpus) {
+    const expected = independent[row.id];
+    const actual = await page.evaluate(({ row, center }) => window.qualificationEngine.scalar(row, center), {
+      row: row as ScalarCase, center: expected?.center === undefined ? undefined : Number(expected.center),
+    });
+    results.push({ id: row.id, actual });
+    if (row.expected.error) {
+      expect.soft(actual.error, row.id).toMatchObject(row.expected.error);
+      continue;
+    }
+    for (const [field, decimal] of Object.entries(expected)) {
+      const value = actual.values?.[field as keyof typeof actual.values] ?? NaN;
+      const seeded = process.env.APCY_ME17_SEED === host && row.id === 'elementary-precedence';
+      const target = Number(decimal) + (seeded ? 1 : 0);
+      const measurement = error(`${row.id}.${field}`, value, target);
+      errors.push(measurement);
+      const tolerance = row.tolerance!;
+      const limit = tolerance.kind === 'relative' ? Number(tolerance.value) * Math.abs(target)
+        : Number(tolerance.value ?? tolerance.coordinate);
+      expect.soft(measurement.absolute, seeded ? 'ME1.7 seeded numeric assertion' : measurement.id)
+        .toBeLessThanOrEqual(limit);
+      if (tolerance.kind === 'coordinate-and-residual') {
+        expect.soft((value - 1) ** 2, 'tangent-root residual').toBeLessThanOrEqual(Number(tolerance.residual));
+      }
+    }
+  }
+  await attach(info, 'scalar', { results, errors, worst: maxima(errors) });
+}
+
+async function calculus(page: Page, info: TestInfo) {
+  const expected = oracle().calculus;
+  const errors: ReturnType<typeof error>[] = [];
+  const results = [];
+  for (const row of calculusCorpus) {
+    const actual = await page.evaluate(input => window.qualificationEngine.calculus(input), row);
+    results.push({ id: row.id, actual, gate: row.gate });
+    if (!row.gate) {
+      expect.soft('value' in actual || 'code' in actual, row.id).toBe(true);
+    } else if ('code' in actual || !row.tolerance) {
+      expect.soft(row.codes, row.id).toContain('code' in actual ? actual.code : undefined);
+      expect.soft(actual, row.id).not.toHaveProperty('value');
+    } else {
+      const target = Number(expected[row.id]);
+      const measurement = error(row.id, 'value' in actual ? actual.value : NaN, target);
+      errors.push(measurement);
+      const limit = Number(row.tolerance.value) * (row.tolerance.kind === 'relative' ? Math.abs(target) : 1);
+      expect.soft(measurement.absolute, row.id).toBeLessThanOrEqual(limit);
+    }
+  }
+  await attach(info, 'calculus', { results, errors, worst: maxima(errors) });
+}
+
+async function graph(page: Page, info: TestInfo, suite: 'points' | 'relations') {
+  const corpus = suite === 'points' ? pointCorpus : relationCorpus;
+  const independent = oracle();
+  const errors: ReturnType<typeof error>[] = [];
+  const results = [];
+  for (const row of corpus.records as RecordRow[]) {
+    const spec = { ...corpus.defaults, view: row.view ?? corpus.defaults.view,
+      columns: row.columns ?? corpus.defaults.columns, height: row.height ?? corpus.defaults.height };
+    const actual = await page.evaluate(({ rows, spec, samples }) =>
+      window.qualificationEngine.graph(rows, spec, 'radians', samples),
+    { rows: row.rows, spec, samples: independent.samples[row.name] ?? [] });
+    results.push({ name: row.name, ...actual });
+    const coordinates = independent[suite][row.name];
+    expect.soft(actual.points, `${row.name}: point count`).toHaveLength(row.points.length);
+    const available = actual.points.slice();
+    row.points.forEach((point, index) => {
+      const ids = point.ids.map(id => typeof id === 'number' ? `r${id + 1}` : id);
+      const target = { x: Number(coordinates[index].x), y: Number(coordinates[index].y) };
+      const distance = (p: Sample) => Math.hypot(p.x - target.x, p.y - target.y);
+      const closest = available.filter(p => p.ids.join() === ids.join() && p.kinds.join() === point.kinds.join())
+        .sort((a, b) => distance(a) - distance(b))[0];
+      const label = `${row.name}: ${point.kinds.join('+')} ${ids.join(',')} #${index + 1}`;
+      expect.soft(closest, label).toBeDefined();
+      if (!closest) return;
+      available.splice(available.indexOf(closest), 1);
+      expect.soft(closest.touch, label).toBe(point.touch ?? false);
+      for (const axis of ['x', 'y'] as const) {
+        const measurement = error(`${label}.${axis}`, closest[axis], target[axis]);
+        errors.push(measurement);
+        const loose = axis === 'x' && (point.touch || point.kinds.some(kind => kind === 'minimum' || kind === 'maximum') && !point.kinds.includes('root'));
+        const scale = Math.max(1, Math.abs(target[axis]));
+        const limit = (axis === 'x' ? point.maxXError : point.maxYError) ??
+          (loose || suite === 'relations' && point.touch ? 1e-6 : suite === 'points' ? 1e-12 : 1e-9) * scale;
+        const halfWidth = closest[`${axis}Error`];
+        expect.soft(halfWidth, `${measurement.id} half-width`).toBeLessThanOrEqual(limit);
+        expect.soft(measurement.absolute, measurement.id).toBeLessThanOrEqual(halfWidth + 1e-12 * scale);
+      }
+    });
+    if (suite === 'relations') {
+      expect.soft(actual.unsupported, row.name).toEqual(row.unsupported ?? []);
+      row.inside?.forEach((sample, index) => {
+        expect.soft(actual.inside[index], row.name).toEqual(sample.in);
+        for (const outside of sample.out) expect.soft(actual.inside[index], row.name).not.toContain(outside);
+      });
+      if (row.overlap) expect.soft(actual.overlap?.found, row.name).toBe(row.overlap.found);
+    }
+  }
+  await attach(info, suite, { results, errors, worst: maxima(errors) });
+}
+
+for (const host of ['standalone', 'timed'] as const) {
+  test(`ME1.7 ${host} scalar corpus`, async ({ page, appUrl }, info) => {
+    await open(page, appUrl, host);
+    await page.addScriptTag({ url: new URL('calculator-qualification-engine.js', appUrl).href });
+    await scalar(page, info, host);
+    await calculus(page, info);
+  });
+
+  for (const suite of ['points', 'relations'] as const) {
+    test(`ME1.7 ${host} ${suite} corpus`, async ({ page, appUrl }, info) => {
+      test.setTimeout(90_000);
+      await open(page, appUrl, host);
+      await page.addScriptTag({ url: new URL('calculator-qualification-engine.js', appUrl).href });
+      await graph(page, info, suite);
+    });
+  }
+
+  test(`ME1.7 ${host} keyboard, resize, zoom, rapid edits and recovery`, async ({ page, appUrl }, info) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    let calc = await open(page, appUrl, host);
+    const timer = page.getByRole('timer', { name: 'Time remaining' });
+    if (host === 'timed') await promptPane(page).getByRole('radio', { name: 'C C' }).click();
+    const before = host === 'timed' ? await timer.innerText() : null;
+    const field = () => calc.locator('.CalcRow__input').first();
+    const result = () => calc.locator('.CalcRow__result').first();
+    const canvas = () => calc.locator('canvas[data-render]');
+    await field().fill('1/0');
+    await expect(calc.locator('.CalcRow__input').first()).toHaveAttribute('aria-invalid', 'true');
+    await field().fill('6*7');
+    await field().press('Enter');
+    await expect(result()).toHaveText('= 42');
+    await calc.getByRole('button', { name: 'Zoom in', exact: true }).press('Enter');
+    await expect(canvas()).toHaveAttribute('data-render', 'done');
+    if (host === 'timed') {
+      const resize = calc.getByRole('button', { name: calculatorText.resizePanel, exact: true });
+      const width = (await calc.boundingBox())!.width;
+      await resize.press('ArrowRight');
+      await expect.poll(async () => (await calc.boundingBox())!.width).not.toBe(width);
+    }
+    await page.setViewportSize({ width: 640, height: 700 });
+    await field().scrollIntoViewIfNeeded();
+    await expect(field()).toBeInViewport();
+    await expect(canvas()).toHaveAttribute('data-render', 'done');
+    const timings = await field().evaluate(async node => {
+      const input = node as HTMLInputElement;
+      const graph = input.closest('.Calc')!.querySelector('canvas[data-render]')!;
+      const until = async (check: () => boolean) => {
+        const start = performance.now();
+        while (!check()) {
+          if (performance.now() - start > 3000) throw new Error('Calculator did not settle within 3 seconds');
+          await new Promise(requestAnimationFrame);
+        }
+        return performance.now() - start;
+      };
+      const change = (value: string) => {
+        input.value = value;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      const frame = () => new Promise(requestAnimationFrame);
+      for (const source of ['sin(5000*x)', 'tan(x)', '1/(x-2)^2']) {
+        change(source);
+        await frame();
+      }
+      const graphStart = performance.now();
+      change('x^2-2');
+      await frame();
+      const legend = graph.closest('.Graph')!.querySelector('.Graph__legend')!;
+      await until(() => graph.getAttribute('data-render') === 'done' && legend.textContent!.includes('x^2-2'));
+      const graphMs = performance.now() - graphStart;
+      change('sin(4999*x)');
+      await frame();
+      const keyboardStart = performance.now();
+      change('19+23');
+      await until(() => input.closest('.CalcRow')!.querySelector('.CalcRow__result')?.textContent?.trim() === '= 42');
+      return { graphMs, keyboardMs: performance.now() - keyboardStart };
+    });
+    await attach(info, 'interaction-latency', timings);
+    await expect(field()).toHaveValue('19+23');
+    if (host === 'timed') {
+      await expect(timer).not.toHaveText(before!);
+      const saved = await savedPlans(page);
+      expect(saved).toHaveLength(1);
+      await leavePlan(page);
+      await page.reload();
+      await resumeButton(page, title, 1).click();
+      await expect(promptPane(page).getByRole('radio', { name: 'C C' })).toHaveAttribute('aria-checked', 'true');
+      expect((await savedPlans(page))[0].snapshot.id).toBe(saved[0].snapshot.id);
+      calc = await panel(page);
+      await expect(timer).toBeVisible();
+    } else {
+      await page.reload();
+    }
+    await expect(field()).toHaveValue('19+23');
+    await expect(result()).toHaveText('= 42');
+  });
+}
+
+test('ME1.7 installed timed plan transitions', async ({ page, appUrl }, info) => {
+  await page.clock.install();
+  const calc = await open(page, appUrl, 'timed');
+  await expect(calc.locator('.CalcRow__result').first()).toHaveText('= 1024');
+  // Expire the switchable part with the calculator open, then exercise off/keep/clear from the real files.
+  await page.clock.fastForward(600_000);
+  await expect(calc).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Section 3', exact: true })).toBeFocused();
+  await expect.poll(async () => (await savedPlans(page))[0].snapshot.state.phase)
+    .toEqual({ kind: 'intro', module: 'm3' });
+  await startSection(page);
+  await expect(promptPane(page)).toHaveAttribute('data-item', 'fx-calc-m3-q01');
+  await expect(page.getByRole('button', { name: 'Calculator', exact: true })).toHaveCount(0);
+  await endSection(page);
+  await startSection(page);
+  await expect(promptPane(page)).toHaveAttribute('data-item', 'fx-calc-m4-q01');
+  const kept = await panel(page);
+  await expect(kept).toHaveAttribute('data-mode', 'graphing');
+  await expect(kept.locator('.CalcRow__input').first()).toHaveValue('2^10');
+  await page.keyboard.press('Escape');
+  await endSection(page);
+  await startSection(page);
+  await expect(promptPane(page)).toHaveAttribute('data-item', 'fx-calc-m5-q01');
+  const cleared = await panel(page);
+  await expect(cleared).toHaveAttribute('data-mode', 'graphing');
+  await expect(cleared.locator('.CalcRow__input').first()).toHaveValue('');
+  await attach(info, 'transitions', await savedPlans(page));
+});
+
+test('ME1.7 expanded multiple roots probe', async ({ page, appUrl }, info) => {
+  await open(page, appUrl, 'standalone');
+  await page.addScriptTag({ url: new URL('calculator-qualification-engine.js', appUrl).href });
+  const probes = [
+    { expression: 'x^5-5*x^4+10*x^3-10*x^2+5*x-1', root: 1,
+      spec: { view: { xMin: 0, xMax: 2, yMin: -10, yMax: 10 }, columns: 867, height: 400 } },
+    { expression: 'x^3-9*x^2+27*x-27', root: 3,
+      spec: { view: { xMin: 2.99, xMax: 3.01, yMin: -10, yMax: 10 }, columns: 426, height: 400 } },
+  ];
+  const results = [];
+  for (const probe of probes) {
+    const result = await page.evaluate(({ expression, spec }) => window.qualificationEngine.graph([expression], spec), probe);
+    results.push({ ...probe, ...result });
+    expect.soft(result.breaks.flat(), `${probe.expression}: continuous polynomial`).toHaveLength(0);
+    const roots = result.points.filter(point => point.kinds.includes('root'));
+    expect.soft(roots.map(point => point.x), `${probe.expression}: one crossing root`).toHaveLength(1);
+    if (roots.length === 1) expect.soft(Math.abs(roots[0].x - probe.root), probe.expression).toBeLessThanOrEqual(1e-6);
+  }
+  await attach(info, 'expanded-multiple-roots', results);
+});

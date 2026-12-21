@@ -471,6 +471,7 @@ export function appView(selector) {
       student: text('.Attempt__name', row),
     })),
     notice: text('#home-outcome'),
+    calculatorResult: text('.CalcRow__result'),
     dialog: [
       text('[role="dialog"] .Dialog__title'), text('[role="dialog"] .Dialog__body p'),
       text('[role="dialog"] .Dialog__actions .Pill--primary'),

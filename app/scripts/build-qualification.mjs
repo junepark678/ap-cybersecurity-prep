@@ -4,12 +4,15 @@ import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, realpath, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, relative, sep } from 'node:path';
+import { build } from 'esbuild';
 import { buildApp } from './build-app.mjs';
 import { desktopExams, installedExams } from './read-package.ts';
 import { releasedIds } from './released.ts';
 import { FIXTURE_PLANS, readCompiledPlan } from './plan-catalogue.mjs';
 
-assert.equal(process.argv.length, 2, 'usage: node scripts/build-qualification.mjs');
+const calculator = process.argv[2] === '--calculator';
+assert.equal(process.argv.length, calculator ? 3 : 2, 'usage: node scripts/build-qualification.mjs [--calculator]');
+const extraFixturePlans = calculator ? ['fx-calc'] : [];
 const app = await realpath(new URL('..', import.meta.url));
 const repo = await realpath(join(app, '..'));
 const temp = await realpath(tmpdir());
@@ -49,9 +52,15 @@ const legacy = {
     }),
   },
 };
-await buildApp({ release: false, loadExams: () => legacy, output: dist });
+await buildApp({ release: false, loadExams: () => legacy, extraFixturePlans, output: dist });
+if (calculator) {
+  await build({
+    entryPoints: ['e2e/support/calculator-qualification-engine.ts'], bundle: true, minify: true, format: 'iife',
+    target: ['es2020', 'safari16.4', 'chrome111'], outfile: join(dist, 'calculator-qualification-engine.js'),
+  });
+}
 const plans = [];
-for (const form of FIXTURE_PLANS) {
+for (const form of [...FIXTURE_PLANS, ...extraFixturePlans]) {
   const entry = await readCompiledPlan(join(dist, 'exams', form), 'exams/' + form);
   plans.push({ id: entry.id, hash: entry.hash, manifestHash: entry.manifestHash });
 }
