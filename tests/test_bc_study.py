@@ -7,40 +7,53 @@ from apcy.pdf.study import destination, documents
 from apcy.study import _slug
 
 
-def test_unit_9_is_a_complete_slice(capsys):
+def test_complete_collection_covers_all_74_strands(capsys):
     collection = load_collection()
     assert len(collection.index) == 74
     assert {s["unit"] for s in collection.index.values()} == set(range(1, 11))
-    assert collection.covered == 8
-    assert set(collection.lessons) == {9}
-    assert set(collection.lessons[9]) == {
-        strand_id for strand_id, strand in collection.index.items() if strand["unit"] == 9
-    }
+    assert collection.covered == 74
+    assert set(collection.lessons) == set(range(1, 11))
+    assert {strand_id for ids in collection.lessons.values() for strand_id in ids} == set(collection.index)
     assert main(["check"]) == 0
-    assert main(["check", "--complete"]) == 1
-    assert "Units pending: 1, 2, 3, 4, 5, 6, 7, 8, 10" in capsys.readouterr().out
+    assert main(["check", "--complete"]) == 0
+    assert "74 of 74" in capsys.readouterr().out
 
 
 def test_print_composition_keeps_answers_in_their_own_document():
     collection = load_collection()
     books = documents(collection.root, collection.books, keep_sections=True)
-    practice = Path("practice/unit-9.md")
-    answers = Path("answers/unit-9.md")
-    assert collection.books["unit-9-practice"] == (practice,)
-    assert collection.books["unit-9-answers"] == (answers,)
-    assert ("unit-9-answers", destination(answers)) in books["unit-9-practice"].links
-    for strand_id in collection.lessons[9]:
-        slug = _slug(collection.index[strand_id]["label"])
-        assert ("unit-9-practice", destination(practice, slug)) in books["unit-9"].links
-        assert destination(answers, slug) in books["unit-9-answers"].anchors
-    worksheet = (collection.root / practice).read_text(encoding="utf-8")
-    assert "average vertical velocity" not in worksheet
-    assert "average vertical velocity" in (collection.root / answers).read_text(encoding="utf-8")
+    for unit, strand_ids in collection.lessons.items():
+        practice = Path(f"practice/unit-{unit}.md")
+        answers = Path(f"answers/unit-{unit}.md")
+        assert collection.books[f"unit-{unit}-practice"] == (practice,)
+        assert collection.books[f"unit-{unit}-answers"] == (answers,)
+        assert (f"unit-{unit}-answers", destination(answers)) in books[f"unit-{unit}-practice"].links
+        for strand_id in strand_ids:
+            slug = _slug(collection.index[strand_id]["label"])
+            assert (f"unit-{unit}-practice", destination(practice, slug)) in books[f"unit-{unit}"].links
+            assert destination(answers, slug) in books[f"unit-{unit}-answers"].anchors
 
 
 @pytest.fixture
 def study_copy(tmp_path):
-    return shutil.copytree(ROOT, tmp_path / "bc")
+    root = shutil.copytree(ROOT, tmp_path / "bc")
+    collection = load_collection(root)
+    for unit in sorted(set(range(1, 11)) - collection.lessons.keys()):
+        labels = [s["label"] for s in collection.index.values() if s["unit"] == unit]
+        guide = f"# Guide\n\n[Reference](../reference/unit-{unit}.md)\n\n## Prerequisites\n\nFixture prerequisite.\n"
+        worksheet = f"# Worksheet\n\n[Answer key](../answers/unit-{unit}.md)\n"
+        answers = "# Answer key\n"
+        for label in labels:
+            guide += (f"\n## {label}\n\nFixture concept.\n\n### Worked example\n\nFixture example.\n\n"
+                      f"### Why it works\n\nFixture justification.\n\n### Error check\n\nFixture check.\n\n"
+                      f"[Practice](../practice/unit-{unit}.md#{_slug(label)})\n")
+            worksheet += f"\n## {label}\n\nFixture question.\n"
+            answers += f"\n## {label}\n\nFixture solution.\n"
+        for role, body in (("guides", guide), ("practice", worksheet), ("answers", answers),
+                           ("reference", "# Reference\n\nFixture reference.\n")):
+            (root / role / f"unit-{unit}.md").write_text(body, encoding="utf-8")
+    (root / "checklist.md").write_text(load_collection(root).checklist(), encoding="utf-8")
+    return root
 
 
 @pytest.mark.parametrize(
@@ -60,11 +73,11 @@ def study_copy(tmp_path):
             "answers/unit-9.md", "## Slopes of polar curves", "## Polar slopes",
             "same strand headings",
         ),
-        ("checklist.md", "8 of 74", "74 of 74", "checklist.md is stale"),
+        ("checklist.md", "74 of 74", "8 of 74", "checklist.md is stale"),
         ("plan.md", "checklist.md", "checklist.md#absent", "missing destination"),
         ("plan.md", "checklist.md", "https://example.invalid", "unknown print target"),
         (
-            "plan.md", "## How to use", "[Key](answers/unit-9.md)\n\n## How to use",
+            "plan.md", "## Suggested sequence", "[Key](answers/unit-9.md)\n\n## Suggested sequence",
             "answer keys are linked only",
         ),
         ("reference/unit-9.md", r"\sqrt", r"\unknowncommand", "math.unsupported"),
@@ -99,7 +112,7 @@ def test_contract_requires_image_alt_text(study_copy):
 
 
 def test_inventory_scales_to_all_units(study_copy, monkeypatch):
-    # Structure-only fixtures fill the omitted units. The published guide still covers Unit 9.
+    # Structure-only fixtures fill units not yet authored in the copied collection.
     collection = load_collection(study_copy)
     for unit in sorted(set(range(1, 11)) - collection.lessons.keys()):
         labels = [s["label"] for s in collection.index.values() if s["unit"] == unit]

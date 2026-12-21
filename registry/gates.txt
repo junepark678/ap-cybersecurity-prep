@@ -21,3 +21,4 @@ uv run apcy blueprint check
 uv run apcy blueprint check blueprints/fixtures --index blueprints/fixtures/index.yaml --exams 2
 uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat
 uv run apcy council check
+uv run apcy study-bc check --complete
