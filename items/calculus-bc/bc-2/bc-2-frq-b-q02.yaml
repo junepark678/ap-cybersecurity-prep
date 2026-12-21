@@ -179,7 +179,7 @@ parts:
       - {in: stem, text: 'when T is above the displayed temperature range,'}
     answer: {text: '\(\lim_{t\to\infty}T(t)=20+60\lim_{t\to\infty}e^{-t/10}=20\) degrees Celsius. For T > 22, the equation gives dT/dt = −(T−20)/10 < 0, so the temperature decreases; near 20, the field slopes point toward the equilibrium from both sides.'}
     solution:
-      - {type: paragraph, text: 'For \(T(t)=20+60e^{-t/10}\), \(\lim_{t\to\infty}T(t)=20+60\cdot0=20\) degrees Celsius. For \(T>22\), the differential equation gives \(dT/dt=−(T−20)/10<0\); near 20 the field slopes point toward 20 from above and below, supporting this long-run conclusion.'}
+      - {type: paragraph, text: 'For \(T(t)=20+60e^{-t/10}\), \(\lim_{t\to\infty}T(t)=20+60\cdot0=20\) degrees Celsius. For \(T>22\), the differential equation gives \(dT/dt=-(T-20)/10<0\); near 20 the field slopes point toward 20 from above and below, supporting this long-run conclusion.'}
     methods:
       - {name: exponential-limit, summary: Evaluate the limiting behavior of the exponential term in the solution from part (c).}
     space: {pages: 1, fits: 'One limit statement and its temperature interpretation.'}
@@ -191,5 +191,5 @@ parts:
         not_earned: 'Only guesses the equilibrium or a constant temperature, gives no limiting argument, or gives an inconsistent long-run value.'
         methods: [exponential-limit]
         examples:
-          earning: {response: '\(\lim_{t\to\infty}T(t)=20+60\lim_{t\to\infty}e^{-t/10}=20\). For \(T>22\), \(dT/dt=−(T−20)/10<0\); the field points toward 20 near equilibrium.', verdict: 'Earned: gives a limit and supports it with equation and local field evidence.'}
+          earning: {response: '\(\lim_{t\to\infty}T(t)=20+60\lim_{t\to\infty}e^{-t/10}=20\). For \(T>22\), \(dT/dt=-(T-20)/10<0\); the field points toward 20 near equilibrium.', verdict: 'Earned: gives a limit and supports it with equation and local field evidence.'}
           not_earning: {response: 'The tank approaches 20 degrees Celsius because 20 is the equilibrium.', verdict: 'Not earned: a constant guess gives no limit or requested supporting evidence.'}
