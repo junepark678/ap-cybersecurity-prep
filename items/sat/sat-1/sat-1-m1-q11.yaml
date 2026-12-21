@@ -1,0 +1,58 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q11
+slot:
+  number: 11
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: none}
+  seconds: 90
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The expression and its four equivalent-looking forms are composed for this form from general knowledge of polynomial arithmetic; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: simplify-product-minus-binomial
+  concept: expand-and-subtract-polynomials
+  evidence_kind: symbolic
+  direction: choose-equivalent-expression
+stem:
+  - type: paragraph
+    text: 'Which of the following expressions is equivalent to \((2x - 3)(x + 4) - (x^2 - 5)\)?'
+options:
+  A: '\(x^2 + 5x - 17\)'
+  B: '\(x^2 + 11x - 7\)'
+  C: '\(3x^2 + 5x - 17\)'
+  D: '\(x^2 + 5x - 7\)'
+key: D
+rationale:
+  - type: paragraph
+    text: 'Choice D is correct. Multiplying the binomials gives \((2x - 3)(x + 4) = 2x^2 + 8x - 3x - 12 = 2x^2 + 5x - 12\). Subtracting \(x^2 - 5\) changes both of its terms, so the expression is \(2x^2 + 5x - 12 - x^2 + 5 = x^2 + 5x - 7\).'
+  - type: paragraph
+    text: 'Choice A is incorrect because it changes the sign of \(x^2\) but not of \(-5\). Choice B is incorrect because it adds the \(8x\) and \(3x\) terms of the product instead of subtracting. Choice C is incorrect because it adds \(x^2 - 5\) to the product instead of subtracting it.'
+distractors:
+  - option: A
+    error: subtracts-only-first-term
+    note: Subtracts x^2 but keeps the sign of -5, so the constant is -12 - 5 = -17.
+  - option: B
+    error: cross-term-sign-error
+    note: Adds 8x and 3x when combining the cross terms of the product, which gives 11x instead of 5x.
+  - option: C
+    error: adds-instead-of-subtracts
+    note: Adds x^2 - 5 to 2x^2 + 5x - 12, which gives 3x^2 + 5x - 17.
+skeleton: Expand the product of two binomials, subtract the second polynomial by changing the sign of every term in it, and combine like terms.
+params:
+  lead: 2
+  const1: 3
+  const2: 4
+  power: 2
+  const3: 5
+task: 'Which of the following expressions is equivalent to \((2x - 3)(x + 4) - (x^2 - 5)\)?'
+bindings:
+  - {in: stem, text: '\((<<lead>>x - <<const1>>)(x + <<const2>>) - (x^<<power>> - <<const3>>)\)'}

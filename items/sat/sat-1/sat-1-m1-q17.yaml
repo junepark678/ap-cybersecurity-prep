@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q17
+slot:
+  number: 17
+  module: m1
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus: {kind: none, graphic: none}
+  seconds: 110
+  calculator_use: graph
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The radical equation is composed for this form from general knowledge of radical equations and extraneous solutions; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: solve-radical-equation-and-reject-extraneous-root
+  concept: extraneous-solution-after-squaring
+  evidence_kind: symbolic
+  direction: keep-the-valid-root
+stem:
+  - type: paragraph
+    text: 'What is the solution to the equation \(\sqrt{x - 5} = x - 7\)?'
+key: ["9"]
+rationale:
+  - type: paragraph
+    text: 'Squaring both sides gives \(x - 5 = (x - 7)^2\), which is \(x - 5 = x^2 - 14x + 49\), so \(x^2 - 15x + 54 = 0\) and \((x - 6)(x - 9) = 0\). The possible solutions are 6 and 9.'
+  - type: paragraph
+    text: 'Check each in the original equation. For \(x = 6\), the left side is \(\sqrt{1} = 1\) and the right side is \(-1\), so 6 is extraneous. For \(x = 9\), both sides equal 2. The solution is 9. Graphing \(y = \sqrt{x - 5}\) and \(y = x - 7\) shows the curves meet only once, at \(x = 9\).'
+distractors:
+  - value: "6"
+    error: keeps-extraneous-root
+    note: Squares correctly and finds both roots, 6 and 9, but does not check them, so it gives the root that fails in the original equation.
+  - value: "15"
+    error: sum-of-roots
+    note: Reports 6 + 9 = 15, the sum of the two roots of the squared equation, instead of testing the roots in the original equation.
+  - value: "54"
+    error: product-of-roots
+    note: Reports the constant term of the squared equation, the product of its roots, instead of the root that works.
+calculator_path:
+  - op: plot
+    expr: sqrt(x-5)
+    reads: the curve starts at (5, 0) and rises to the right
+  - op: plot
+    expr: x-7
+    reads: the line meets the curve once, at x = 9
+skeleton: Square both sides of a radical equation, solve the resulting quadratic and keep only the root that satisfies the original equation.
+params:
+  radicand: 5
+  shift: 7
+task: 'What is the solution to the equation \(\sqrt{x - 5} = x - 7\)?'
+bindings:
+  - {in: stem, text: '\(\sqrt{x - <<radicand>>} = x - <<shift>>\)'}
+  - {in: path, text: 'sqrt(x-<<radicand>>)'}
+  - {in: path, text: 'x-<<shift>>'}

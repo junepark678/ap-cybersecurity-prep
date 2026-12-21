@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from apcy import drill_bank
-from apcy.dupes.normalize import RegistryMasks, block_lines, light, normalize, tokens
+from apcy.dupes.normalize import RegistryMasks, block_lines, normalize, signed_tokens, tokens
 from apcy.package import resolve_stimulus
 from apcy.validate import part_label
 from apcy.yamlio import LoadError, load_yaml
@@ -36,7 +36,9 @@ class Unit:
     context: list[str]  # normalized stimulus (or cited FRQ sources), one line per block line
     body: list[str]  # normalized stem (or prompt) lines
     options: list[str]  # normalized option texts, sorted
-    options_light: list[str]  # lower-cased option texts, sorted (used when masking collapses)
+    options_light: list[
+        str
+    ]  # lower-cased option texts, signs kept, sorted (when masking collapses)
     # The leak search reads these four with numbers, addresses and ports left as written.
     key_text: str = ""  # normalized text of the keyed option
     explanation: str = ""  # normalized explanation
@@ -59,12 +61,15 @@ class Unit:
 
         When all four options collapse to the same placeholder (such as `<n>`), masking
         has erased what tells the options apart, so the lower-cased raw texts are compared instead.
+        A sign does not make a placeholder another one: `-<n>, -<n>, <n>, <n>` is a set of numbers
+        too, and is not evidence that two questions share their options.
         A mixed set keeps its placeholders (two addresses and two phrases): re-addressing it or
         reordering it does not make it a new set.
         """
         if not self.options:
             return None
-        if len(set(self.options)) == 1 and placeholder_only(self.options[0]):
+        unsigned = {option.lstrip("-\u2212+ ") for option in self.options}
+        if len(unsigned) == 1 and placeholder_only(next(iter(unsigned))):
             return ("raw", *self.options_light)
         return ("norm", *self.options)
 
@@ -327,7 +332,7 @@ def _item_unit(
         context=context,
         body=body,
         options=sorted(normalized.values()),
-        options_light=sorted(" ".join(tokens(light(text))) for text in raw_options.values()),
+        options_light=sorted(" ".join(signed_tokens(text)) for text in raw_options.values()),
         key_text=lit_options.get(key, "") if isinstance(key, str) else "",
         explanation=" ".join(_norm_lines(explanation_lines, masks, True)),
         fields=fields,

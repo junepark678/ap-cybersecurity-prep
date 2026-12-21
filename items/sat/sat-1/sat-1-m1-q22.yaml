@@ -1,0 +1,58 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q22
+slot:
+  number: 22
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: none}
+  seconds: 105
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The system with two unknown constants and its answer choices are composed for this form from general knowledge of systems with infinitely many solutions; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: constants-for-infinitely-many-solutions
+  concept: dependent-linear-system
+  evidence_kind: symbolic
+  direction: match-equations-by-scaling
+stem:
+  - type: paragraph
+    text: 'In the system of equations \(4x - 3y = 10\) and \(kx + 9y = c\), \(k\) and \(c\) are constants. If the system has infinitely many solutions, what is the value of \(k + c\)?'
+options:
+  A: '\(-42\)'
+  B: '\(-18\)'
+  C: '\(18\)'
+  D: '\(42\)'
+key: A
+rationale:
+  - type: paragraph
+    text: 'Choice A is correct. A system has infinitely many solutions when one equation is a multiple of the other. Multiplying \(4x - 3y = 10\) by \(-3\) makes the y-coefficient 9 and gives \(-12x + 9y = -30\). So \(k = -12\) and \(c = -30\), and \(k + c = -42\).'
+  - type: paragraph
+    text: 'Choice B is incorrect because it uses \(k = 12\) with \(c = -30\), a sign error on \(k\). Choice C is incorrect because it uses \(k = -12\) with \(c = 30\), a sign error on \(c\). Choice D is incorrect because it multiplies by 3 instead of \(-3\), which gives \(k = 12\) and \(c = 30\).'
+distractors:
+  - option: B
+    error: sign-error-on-k
+    note: Uses -30 for c but takes k as 12, so k + c = 12 - 30 = -18.
+  - option: C
+    error: sign-error-on-c
+    note: Uses -12 for k but takes c as 30, so k + c = -12 + 30 = 18.
+  - option: D
+    error: wrong-sign-multiplier
+    note: Multiplies the first equation by 3 instead of -3, so k = 12 and c = 30 and k + c = 42.
+skeleton: Scale one equation of a system to match the coefficient of one variable in the other, so that matching coefficients and constants give infinitely many solutions, then combine the constants.
+params:
+  a: 4
+  b: 3
+  c1: 10
+  d: 9
+task: 'what is the value of \(k + c\)?'
+bindings:
+  - {in: stem, text: '\(<<a>>x - <<b>>y = <<c1>>\)'}
+  - {in: stem, text: '\(kx + <<d>>y = c\)'}
