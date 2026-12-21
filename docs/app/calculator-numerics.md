@@ -309,3 +309,5 @@ These limits concern the bounded numerical plot at a particular viewport. Zoom c
 - Sampling a derivative or an integral can fail numerically even where the exact graph is smooth. For example, `derivative(sin(x),x)` near a zero of cos and `integral(2,1,x)` near 1 can be unresolved. `derivative(x^3-3*x,x)` can exhaust the plot budget at 800 columns. The graph withholds the unavailable values.
 
 - An extreme coordinate zoom can place a visibly steep continuous change between adjacent representable x values. For example, `nthroot(x-1,3)` over x = 1 ± 8e-10 and y = ±1e-3 can read as a break at 800 columns. The ordinary-view odd-root probes cover larger, numerically resolvable brackets.
+
+- At some widths and scales, numerical verification can leave a gap or unresolved point around an odd-root vertical tangent. Expanded powers with multiple roots can lose reliable signs to cancellation. The reported root interval can widen to reach samples with reliable opposite signs, or the root can be marked unresolved. The odd-root connectivity and expanded-power interval checks are in `app/src/calculator/plot/regression.test.ts`.

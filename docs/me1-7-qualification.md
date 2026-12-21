@@ -2,6 +2,22 @@
 
 **Overall result: Pass.** Both file browsers pass the pinned corpora, the crossing probes and the interaction matrix. The calculator is within the amended ADR 0004 budget. The offline development AppImage passes Fedora smoke. [Issue #351](https://github.com/junepark678/ap-cybersecurity-prep/issues/351)
 
+## PR #479 final review retest
+
+The calculator revision `538f9c0284a59c0c18e4328c9230cf016de29f38` passes the offline browser qualification. Fresh evidence is under `/home/june/.cache/apcy-fix-tmp/me1-7/round4/`.
+
+| Finding | Disposition and retest |
+| --- | --- |
+| Solitary roots and zero stretches under cancellation | Fixed for the reported cases. A point's error interval must cover a rounding-safe crossing, or its zero must be certified. A local stretch of ambiguous zero samples is marked unresolved. The expanded cubic at 261 columns and the quintic at 505 columns contain x = 1 in their reported intervals. The quintic at 537 columns reports an unresolved location. Repeat the browser qualification and the width sweep in `app/src/calculator/plot/regression.test.ts`. |
+| Scaled seventh-root connectivity | Fixed at 175 and 399 columns. The off-centre audit retains continuity when the samples agree with the previously verified monotone change within the pixel allowance. The regression checks connectivity, roots and breaks at both widths and retains the controls for poles and steps. |
+| Remaining width-specific cancellation and odd-root cases | Accepted documented limitation. A cancellation band can widen a root interval or make the root unresolved. Some view grids can still leave a gap around a steep odd-root tangent when verification runs out of resolution. Repeat the browser probes and the odd-root and cancellation sweeps in `app/src/calculator/plot/regression.test.ts` with the relevant view. |
+
+The ordinary-function sweep checked 11 functions at every width from 160 through 1,300, for 12,551 views. It found no missing or spurious roots and no spurious unresolved notes (`ordinary-final.json`). The browser run passed 18 required file cases and two probe suites across Chromium and WebKit. Both deliberate browser mutations failed at their intended assertions. The bundle measured 195,965 B JS and 17,349 B CSS, or 213,314 B of the 262,144 B cap. The over-budget control failed as intended. The four independent Python corpora passed 162 tests. Full Vitest recorded 3,741 passes, two skips, one todo and the two known exam-1 clearance failures. TypeScript, ESLint, the development build, Ruff, the clean-room guard and the diff check passed.
+
+Of the 85 views used for the previous step-count comparison, 62 point searches gained between 1 and 818 steps. The plot and overlap counts were unchanged in all 85 views (`steps.diff`).
+
+To repeat, use the commands in Reproduce with `q="$TMPDIR/me1-7/round4"`. Run `npx --no-install vitest run src/calculator/plot` from `app` for the plot-specific checks.
+
 ## PR #479 review retest
 
 The review retest uses calculator revision `13b5d12f1583a9868a7e7cf780f57d75824da8bb` and evidence under `/home/june/.cache/apcy-fix-tmp/me1-7/round3/`. The later merge from main at `840ce0901035ee38d7d944684484761bbcc15629` changed Calculus BC authoring and validation. The rebuilt browser tree is byte-identical except for its revision manifest (`post-merge-assets.log`).
