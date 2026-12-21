@@ -22,33 +22,33 @@ slot:
   fingerprint: {task_shape: compute, given: formula, concept: parts-definite-log}
 stem:
 - type: paragraph
-  text: Evaluate \(\int_{1}^{e}\ln x\,dx\)
+  text: If \(\int_{2}^{7}\ln x\,dx=7\ln 7-2\ln 2+k\), what is \(k\)?
 options:
-  A: \(1\)
-  B: \(4\)
-  C: \(6\)
+  A: \(-5\)
+  B: \(0\)
+  C: \(2\)
   D: \(9\)
 key: A
 solution:
 - type: paragraph
-  text: Integration by parts with \(u=\ln x\) and \(dv=dx\) gives the antiderivative \(x\ln x-x\). Evaluating from \(1\) to \(e\) gives \((e-e)-(0-1)=1\).
+  text: Integration by parts gives \(\int_2^7\ln x\,dx=[x\ln x-x]_2^7=7\ln 7-2\ln 2-(7-2)\). Thus \(k=-(7-2)=-5\).
 methods:
 - name: integration-by-parts
-  summary: Set the logarithm as the differentiated factor and evaluate the resulting antiderivative at the endpoints.
+  summary: Use integration by parts with \(u=\ln x\), \(dv=dx\), then collect the endpoint logarithms and the remaining endpoint terms.
 - name: verify-antiderivative
-  summary: Differentiate \(x\ln x-x\) to recover \(\ln x\), then evaluate at the bounds.
+  summary: Differentiate \(x\ln x-x\) to recover \(\ln x\), then isolate the constant remainder after evaluating at 2 and 7.
 distractors:
 - option: B
-  error: reverse-subtraction-order
-  note: 'Uses the endpoint expression \(x\ln x\) but incorrectly adds the unit lower endpoint contribution three extra times, reporting 4.'
+  error: omit-remaining-integral
+  note: Omits the remaining \(\int_2^7 1\,dx=5\) term after integration by parts and reports \(k=0\).
 - option: C
-  error: omit-lower-endpoint-value
-  note: 'Drops the negative sign on the lower endpoint contribution and then multiplies that unit contribution by six, reporting 6.'
+  error: retain-lower-endpoint-only
+  note: Retains only the lower endpoint contribution of \(-x\), reporting \(k=2\) instead of subtracting the upper endpoint contribution too.
 - option: D
-  error: double-count-lower-contribution
-  note: 'Adds the lower endpoint contribution of 1 nine times to the zero upper contribution, reporting 9.'
-skeleton: Integrate a natural logarithm by parts and evaluate its elementary antiderivative at the stated bounds.
-params: {lower: 1}
+  error: add-endpoint-magnitudes
+  note: Adds the endpoint magnitudes \(7+2=9\) for the remainder instead of evaluating \(-(7-2)\).
+skeleton: Use integration by parts on a definite logarithm integral and identify the constant remainder after extracting endpoint logarithms.
+params: {lower: 2, upper: 7}
 bindings:
-- {in: stem, at: '0', text: 'Evaluate \(\int_{<<lower>>}^{e}\ln x\,dx\)'}
-task: 'Evaluate \(\int_{1}^{e}\ln x\,dx\)'
+- {in: stem, at: '0', text: 'If \(\int_{<<lower>>}^{<<upper>>}\ln x\,dx=<<upper>>\ln <<upper>>-<<lower>>\ln <<lower>>+k\), what is \(k\)?'}
+task: 'If \(\int_{2}^{7}\ln x\,dx=7\ln 7-2\ln 2+k\), what is \(k\)?'
