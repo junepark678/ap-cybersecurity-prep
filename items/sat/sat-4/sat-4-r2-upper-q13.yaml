@@ -1,0 +1,93 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q13
+slot:
+  number: 13
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 100
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: identify-maximum-and-measure
+  concept: leaflet-inventory
+  evidence_kind: table
+  direction: decade-count
+passage:
+  kind: text
+  paragraphs:
+  - A municipal archive tried three ways to describe a newly cataloged collection of neighborhood meeting
+    leaflets. The archive wanted a short label for a display that would show which years were best represented,
+    while avoiding any claim that the collection captured every meeting. Staff counted leaflets by decade
+    and also recorded the total number of distinct meeting dates represented in each decade. Because several
+    leaflets can come from one meeting, the two measures are not interchangeable. The table summarizes
+    the inventory, and the exhibit team will use the decade counts to choose a compact description of
+    the collection's strongest period.
+  table:
+    columns:
+    - Decade
+    - Leaflets
+    - Meeting dates
+    rows:
+    - - 1950s
+      - '12'
+      - '9'
+    - - 1960s
+      - '31'
+      - '17'
+    - - 1970s
+      - '46'
+      - '22'
+    - - 1980s
+      - '28'
+      - '18'
+    alt: 'Table with the columns Decade and then Leaflets, Meeting dates. 1950s: 12, 9; 1960s: 31, 17;
+      1970s: 46, 22; 1980s: 28, 18.'
+stem:
+- type: paragraph
+  text: Which choice best identifies the decade with the largest leaflet count and accurately reports
+    its count?
+options:
+  A: The 1980s, with 18 meeting dates.
+  B: The 1970s, with 46 leaflets.
+  C: The 1960s, with 31 leaflets.
+  D: The 1970s, with 22 meeting dates.
+key: B
+support:
+  quotes:
+  - A municipal archive tried three ways to describe a newly cataloged collection of neighborh
+rationale:
+- type: paragraph
+  text: Choice B is correct. The archive's display goal concerns how many leaflets were cataloged, so
+    the largest decade count is the relevant table measure.
+- type: paragraph
+  text: Choice A is incorrect. This reports the 1980s' distinct meeting dates rather than the largest
+    leaflet count.
+- type: paragraph
+  text: Choice C is incorrect. The table gives 31 leaflets for the 1960s, fewer than the 1970s' 46.
+- type: paragraph
+  text: Choice D is incorrect. The decade is right, but 22 is the number of meeting dates, not leaflets.
+distractors:
+- option: A
+  error: uses-date-column
+  note: This reports the 1980s' distinct meeting dates rather than the largest leaflet count.
+- option: C
+  error: selects-second-largest
+  note: The table gives 31 leaflets for the 1960s, fewer than the 1970s' 46.
+- option: D
+  error: uses-wrong-measure
+  note: The decade is right, but 22 is the number of meeting dates, not leaflets.

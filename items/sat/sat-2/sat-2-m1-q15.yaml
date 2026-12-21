@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q15
+slot:
+  number: 15
+  module: m1
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-quadratic-by-graph
+  concept: nonlinear-equation
+  evidence_kind: graphical
+  direction: find-positive-root
+stem:
+- type: paragraph
+  text: A machine's operating values are modeled by the equation \(x^2=49\). A graphing calculator displays
+    the graph of \(y=x^2-49\). What is the positive value of x at an x-intercept of the graph?
+rationale:
+- type: paragraph
+  text: Choice B is correct. At an x-intercept, \(x^2-49=0\), so \(x^2=49\). The solutions are \(-7\)
+    and 7, and the question asks for the positive value, 7. The plotted curve crosses the x-axis at both
+    values.
+- type: paragraph
+  text: Choice A is incorrect. Selects the negative x-intercept even though the question asks for the
+    positive value.
+- type: paragraph
+  text: Choice C is incorrect. Uses an unrelated larger value instead of the positive square root.
+- type: paragraph
+  text: Choice D is incorrect. Reports the right side of the equation rather than its positive square
+    root.
+distractors:
+- option: A
+  error: chooses-negative-root
+  note: Selects the negative x-intercept even though the question asks for the positive value.
+- option: C
+  error: inflates-root
+  note: Uses an unrelated larger value instead of the positive square root.
+- option: D
+  error: reports-square
+  note: Reports the right side of the equation rather than its positive square root.
+skeleton: Graph the difference between the two sides of the equation and identify its positive zero.
+params:
+  b: 49
+  power: 2
+task: What is the positive value of x at an x-intercept of the graph?
+bindings:
+- in: stem
+  text: A machine's operating values are modeled by the equation \(x^<<power>>=<<b>>\). A graphing calculator
+    displays the graph of \(y=x^<<power>>-<<b>>\). What is the positive value of x at an x-intercept of
+    the graph?
+- in: path
+  text: x^<<power>>-<<b>>
+options:
+  A: '-7'
+  B: '7'
+  C: '18'
+  D: '49'
+key: B
+calculator_path:
+- op: plot
+  expr: x^2-49
+  reads: the curve crosses the x-axis at x=-7 and x=7; the positive x-intercept is 7

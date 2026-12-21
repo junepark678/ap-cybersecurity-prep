@@ -1,0 +1,44 @@
+schema_version: 1
+id: sat-2-m1-q04
+kind: geometry
+title: Right triangle ABC with altitude BD to AC
+scale: 16
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 9
+  y: 12
+  label: B
+- id: C
+  x: 25
+  y: 0
+  label: C
+- id: D
+  x: 9
+  y: 0
+  label: D
+segments:
+- from: A
+  to: D
+  label: '9'
+- from: D
+  to: C
+  label: '16'
+- from: A
+  to: B
+- from: B
+  to: C
+- from: B
+  to: D
+angles:
+- at: B
+  from: A
+  to: C
+  right: true
+- at: D
+  from: A
+  to: B
+  right: true

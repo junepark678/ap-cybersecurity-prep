@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q10
+slot:
+  number: 10
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: support-cautious-causal-claim
+  concept: library-evening-programs
+  evidence_kind: comparison-across-branches
+  direction: separate-contributing-factor
+passage:
+  kind: text
+  paragraphs:
+  - In a study of neighborhood libraries, researchers compared the number of people attending evening
+    programs before and after one branch extended its weekday hours. The branch also advertised the change
+    in a monthly bulletin. Attendance rose during the first three months, but the report notes that several
+    of the new programs featured popular local craftspeople. The researchers therefore avoid claiming
+    that longer hours alone produced the increase.
+stem:
+- type: paragraph
+  text: Which finding would most directly support the researchers’ cautious interpretation?
+options:
+  A: Attendance at unchanged branches fell during months when they hosted popular guest presenters.
+  B: Attendance at other branches rose only after those branches also extended their weekday hours.
+  C: Branches with popular presenters scheduled more programs, though attendance was not recorded.
+  D: Attendance at branches whose hours did not change also rose during months when they hosted popular
+    guest presenters.
+key: D
+support:
+  quotes:
+  - The branch also advertised the change in a monthly bulletin
+rationale:
+- type: paragraph
+  text: Choice D is correct. A similar rise where hours stayed fixed, alongside popular guests, supports
+    the possibility that presenters helped draw attendees.
+- type: paragraph
+  text: Choice A is incorrect. A decline at unchanged branches would not support the idea that popular
+    presenters contributed to an increase.
+- type: paragraph
+  text: Choice B is incorrect. This finding would show another increase after hours changed, not distinguish
+    the effect of hours from presenters.
+- type: paragraph
+  text: Choice C is incorrect. The number of programs says nothing about whether attendance rose when
+    popular guests appeared.
+distractors:
+- option: A
+  error: wrong-comparison
+  note: A decline at unchanged branches would not support the idea that popular presenters contributed
+    to an increase.
+- option: B
+  error: repeats-treatment
+  note: This finding would show another increase after hours changed, not distinguish the effect of hours
+    from presenters.
+- option: C
+  error: no-attendance-measure
+  note: The number of programs says nothing about whether attendance rose when popular guests appeared.

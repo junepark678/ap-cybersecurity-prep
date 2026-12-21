@@ -1,0 +1,92 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q11
+slot:
+  number: 11
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: data-evidence
+  concept: coating-performance
+  evidence_kind: matched-time-comparison
+  direction: compare-retention
+passage:
+  kind: text
+  paragraphs:
+  - A materials lab tested three washable coatings on cotton swatches, applying each coating at the same
+    thickness. After the swatches dried, technicians exposed them to identical amounts of bright light
+    and recorded the percentage of each swatch's original color remaining. The lab was interested in whether
+    one coating slowed fading, not in how dark a fabric looked before exposure. A separate untreated swatch
+    served as a baseline.
+  table:
+    columns:
+    - Exposure (hours)
+    - Coating A (%)
+    - Coating C (%)
+    - Untreated (%)
+    rows:
+    - - '3'
+      - '88'
+      - '93'
+      - '79'
+    - - '6'
+      - '75'
+      - '84'
+      - '66'
+    - - '12'
+      - '61'
+      - '76'
+      - '54'
+    alt: 'Table with the columns Exposure (hours) and then Coating A (%), Coating C (%), Untreated (%).
+      3: 88, 93, 79; 6: 75, 84, 66; 12: 61, 76, 54.'
+stem:
+- type: paragraph
+  text: Which choice best uses the table to support the claim that coating C slowed fading more than coating
+    A?
+options:
+  A: At 3 hours, coating A retained 88% of its color.
+  B: The untreated swatch retained 54% of its color after 12 hours.
+  C: Coating C retained 91% after 3 hours, while coating A retained 82% after 6 hours.
+  D: At 12 hours, C retained 76% of its color; A retained 61%.
+key: D
+support:
+  quotes:
+  - applying each coating at the same thickness
+rationale:
+- type: paragraph
+  text: Choice D is correct. At the same exposure time, C has a higher retention percentage than A, directly
+    showing less fading.
+- type: paragraph
+  text: Choice A is incorrect. A's value alone cannot establish that C slowed fading more than A.
+- type: paragraph
+  text: Choice B is incorrect. The claim compares coatings C and A, not coating C with the untreated baseline.
+- type: paragraph
+  text: Choice C is incorrect. Different exposure durations prevent this pair from isolating which coating
+    slowed fading more.
+distractors:
+- option: A
+  error: single-value-no-contrast
+  note: A's value alone cannot establish that C slowed fading more than A.
+- option: B
+  error: wrong-comparison
+  note: The claim compares coatings C and A, not coating C with the untreated baseline.
+- option: C
+  error: unequal-time-comparison
+  note: Different exposure durations prevent this pair from isolating which coating slowed fading more.

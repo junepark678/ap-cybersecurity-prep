@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q03
+slot:
+  number: 3
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-evaluative-adjective
+  concept: map-conservation-material
+  evidence_kind: trial-duration
+  direction: limited-evidence-caution
+passage:
+  kind: text
+  paragraphs:
+  - A museum conservator tests a new backing cloth on several fragments of a fragile map. The cloth holds
+    the torn edges flat during handling, and it can be removed with a solvent that does not affect the
+    ink. Yet the trial lasted only three weeks, while the map will be displayed for years under changing
+    humidity. The conservator therefore calls the material promising but ______, and recommends a longer
+    trial before the full map is treated.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: conclusive
+  B: provisional
+  C: irreversible
+  D: irrelevant
+key: B
+support:
+  quotes:
+  - trial lasted only three weeks
+  - recommends a longer trial
+rationale:
+- type: paragraph
+  text: Choice B is correct. A short trial supports cautious interest but cannot establish performance
+    across years of display. Provisional marks a conclusion as tentative pending stronger evidence.
+- type: paragraph
+  text: Choice A is incorrect. Three weeks cannot settle how the cloth will behave over years of changing
+    humidity.
+- type: paragraph
+  text: Choice C is incorrect. The solvent is described as allowing removal, so the treatment is not permanent.
+- type: paragraph
+  text: Choice D is incorrect. The cloth held edges flat and could be removed safely, so the trial is
+    relevant though limited.
+distractors:
+- option: A
+  error: evidence-overreach
+  note: Three weeks cannot settle how the cloth will behave over years of changing humidity.
+- option: C
+  error: confuses-process-with-result
+  note: The solvent is described as allowing removal, so the treatment is not permanent.
+- option: D
+  error: contradicts-promise
+  note: The cloth held edges flat and could be removed safely, so the trial is relevant though limited.
