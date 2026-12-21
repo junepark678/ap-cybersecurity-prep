@@ -1,0 +1,63 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q06
+slot:
+  number: 6
+  module: mcq-a
+  unit: 10
+  strand: u10-integral-p
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: A
+  fingerprint:
+    task_shape: justify
+    given: series-term
+    concept: integral-test-hypotheses
+stem:
+- type: paragraph
+  text: For the series \(\sum_{n=2}^{\infty} \frac{1}{n\ln n}\), which conclusion follows from the Integral Test?
+options:
+  A: The Integral Test applies, and the series diverges.
+  B: The Integral Test applies, and the series converges.
+  C: The Integral Test cannot apply because the function increases.
+  D: The terms approach zero, so the series converges.
+key: A
+solution:
+- type: paragraph
+  text: "For \\(g(x)=1/(x\\ln x)\\), x \u2265 2, the function is positive, continuous, and decreasing. Its integral from 2 to b is \\(\\ln(\\ln b)-\\ln(\\ln 2)\\), which tends to infinity. The Integral Test therefore shows the series diverges."
+methods:
+- name: verify-integral-test-and-integrate
+  summary: Check positivity, continuity and monotonic decrease, then evaluate the improper integral with u = ln x.
+- name: compare-with-harmonic-log-blocks
+  summary: Group terms over exponentially growing index ranges; each block has sum bounded below by a positive constant, so the series diverges.
+distractors:
+- option: B
+  error: mis-evaluate-logarithmic-integral-limit
+  note: Claims the improper integral has a finite limit.
+- option: C
+  error: reverse-reciprocal-monotonicity
+  note: Assumes the reciprocal of x ln x increases.
+- option: D
+  error: treat-vanishing-terms-as-sufficient
+  note: Uses terms approaching zero as a convergence test.
+skeleton: Verify the Integral Test hypotheses for a reciprocal logarithmic term and evaluate its improper integral.
+params:
+  start: 2
+  numerator: 1
+bindings:
+- in: stem
+  at: '0'
+  text: For the series \(\sum_{n=<<start>>}^{\infty} \frac{<<numerator>>}{n\ln n}\), which conclusion follows from the Integral Test?
+task: which conclusion follows from the Integral Test?

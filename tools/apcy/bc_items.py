@@ -262,6 +262,7 @@ def check_item(item: dict[str, Any], slot: dict[str, Any] | None, base: Path) ->
     found += _option_rules(item, slot)
     found += _distractor_rules(item)
     found += _notation_rules(item)
+    found += _unresolved_placeholder_rules(item)
     found += _minus_rules(item)
     found += param_problems(item, base)
     found += _figure_rules(item, slot, base)
@@ -269,6 +270,36 @@ def check_item(item: dict[str, Any], slot: dict[str, Any] | None, base: Path) ->
     found += stem_table_rules(item)
     found += _calculator_rules(item, slot)
     found += _scenario_rules(item, slot)
+    return found
+
+
+def _unresolved_placeholder_rules(item: dict[str, Any]) -> list[Violation]:
+    """Reject literal authoring placeholders in content, preserving binding templates."""
+    found: list[Violation] = []
+    pattern = re.compile(r"<<[a-z][a-z0-9_]*>>")
+
+    def visit(value: Any, path: str) -> None:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key == "bindings":
+                    continue
+                visit(child, f"{path}.{key}" if path else str(key))
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                visit(child, f"{path}[{index}]")
+        elif isinstance(value, str):
+            match = pattern.search(value)
+            if match:
+                found.append(
+                    Violation(
+                        "item placeholder",
+                        f"{item['id']} {path}",
+                        match.group(),
+                        "a resolved value outside authoring bindings",
+                    )
+                )
+
+    visit(item, "")
     return found
 
 
@@ -611,7 +642,18 @@ def binding_problems(
     """
     where = item["id"]
     found: list[Violation] = []
-    units = stem_units(item)
+    units = [
+        (
+            address,
+            PLACEHOLDER.sub(
+                lambda match: number_text(values[match.group(1)])
+                if match.group(1) in values
+                else match.group(0),
+                unit,
+            ),
+        )
+        for address, unit in stem_units(item)
+    ]
     covered: list[list[tuple[int, int]]] = [[] for _ in units]
     figure_ok: set[str] = set()
     used: set[str] = set()
@@ -727,7 +769,19 @@ def task_problems(item: dict[str, Any]) -> list[Violation]:
     task = _unit(item["task"])
     if not task:
         return [Violation("item task", item["id"], "a blank task", "the task phrase of the stem")]
-    if any(_matches(unit, task) for _, unit in stem_units(item)):
+    values = param_values(item) if "params" in item else {}
+    printed_units = [
+        _unit(
+            PLACEHOLDER.sub(
+                lambda match: number_text(values[match.group(1)])
+                if match.group(1) in values
+                else match.group(0),
+                unit,
+            )
+        )
+        for _, unit in stem_units(item)
+    ]
+    if any(task in unit for unit in printed_units):
         return []
     return [
         Violation(
@@ -1185,6 +1239,7 @@ def check_form(
             )
         if bc_frq.is_frq(item):
             found += bc_frq.check_frq(item, questions.get(item["id"]), base)
+            found += _unresolved_placeholder_rules(item)
         else:
             found += check_item(item, slots.get(item["id"]), base)
     found += scenario_rules(list(items.values()))
