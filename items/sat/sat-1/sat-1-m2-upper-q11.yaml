@@ -20,46 +20,46 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The clinic pharmacy, the two solutions and the amounts are invented for this form; the question is composed from general knowledge of mixture problems and no published, practice or public-domain question was consulted or adapted.
+  statement: The garden supply store, the two fertilizers and the masses are invented for this form; the question is composed from general knowledge of mixture problems and no published, practice or public-domain question was consulted or adapted.
   registered:
     settings:
-    - clinic pharmacy
+    - garden supply store
     objects:
-    - saline solution
+    - fertilizer
 fingerprint:
-  task_shape: volume-of-stronger-solution-in-a-mixture
+  task_shape: mass-of-stronger-blend-in-a-mixture
   concept: mixture-as-a-system-of-two-equations
   evidence_kind: verbal-context
-  direction: find-volume
+  direction: find-mass
 stem:
 - type: paragraph
-  text: At a clinic pharmacy, a pharmacist mixes a 20% saline solution with a 50% saline solution to make 12 liters of a 38% saline solution. How many liters of the 50% solution does the pharmacist use?
+  text: At a garden supply store, an employee mixes a fertilizer that is 20% nitrogen by mass with a fertilizer that is 50% nitrogen by mass to make 12 kilograms of a fertilizer that is 38% nitrogen by mass. How many kilograms of the 50% fertilizer does the employee use?
 key:
 - '7.2'
 rationale:
 - type: paragraph
-  text: Let \(s\) be the liters of the 50% solution and \(w\) the liters of the 20% solution. The volumes satisfy \(s + w = 12\), and the saline in the mixture satisfies \(0.50s + 0.20w = 0.38(12) = 4.56\). Substituting \(w = 12 - s\) gives \(0.50s + 2.4 - 0.20s = 4.56\), so \(0.30s = 2.16\) and \(s = 7.2\) liters. Either 7.2 or 36/5 is accepted.
+  text: Let \(s\) be the kilograms of the 50% fertilizer and \(w\) the kilograms of the 20% fertilizer. The masses satisfy \(s + w = 12\), and the nitrogen in the mixture satisfies \(0.50s + 0.20w = 0.38(12) = 4.56\) kilograms. Substituting \(w = 12 - s\) gives \(0.50s + 2.4 - 0.20s = 4.56\), so \(0.30s = 2.16\) and \(s = 7.2\) kilograms. Either 7.2 or 36/5 is accepted.
 - type: paragraph
-  text: The value 4.8 is the volume of the 20% solution, \(12 - 7.2\). The value 9.12 divides the 4.56 liters of saline by 0.50, as if all of the saline came from the 50% solution. The value 6 splits the 12 liters equally, which would make a 35% solution.
+  text: The value 4.8 is the mass of the 20% fertilizer, \(12 - 7.2\). The value 9.12 divides the 4.56 kilograms of nitrogen by 0.50, as if all of the nitrogen came from the 50% fertilizer. The value 6 splits the 12 kilograms equally, which would make a 35% fertilizer.
 distractors:
 - value: '4.8'
-  error: volume-of-the-other-solution
-  note: Solves the system correctly but reports the 4.8 liters of the 20% solution instead of the 7.2 liters of the 50% solution.
+  error: mass-of-the-other-fertilizer
+  note: Solves the system correctly but reports the 12 - 7.2 = 4.8 kilograms of the 20% fertilizer instead of the 7.2 kilograms of the 50% fertilizer.
 - value: '9.12'
-  error: all-saline-from-the-stronger
-  note: Divides the 4.56 liters of saline in the mixture by 0.50, as if all of it came from the 50% solution.
+  error: all-nitrogen-from-the-stronger
+  note: 'Divides the 4.56 kilograms of nitrogen in the mixture by 0.50, as if all of it came from the 50% fertilizer: 4.56 / 0.50 = 9.12.'
 - value: '6'
-  error: equal-volumes
-  note: Assumes the pharmacist uses equal volumes of the two solutions, 6 liters of each.
-skeleton: Write one equation for the total volume and one for the amount of the dissolved substance, eliminate the other volume and solve for the quantity asked.
+  error: equal-masses
+  note: Assumes the employee uses equal masses of the two fertilizers, 12 / 2 = 6 kilograms of each.
+skeleton: Write one equation for the total mass and one for the mass of the ingredient, eliminate the other mass and solve for the quantity asked.
 params:
   low: 20
   high: 50
   total: 12
   target: 38
-task: How many liters of the 50% solution does the pharmacist use?
+task: How many kilograms of the 50% fertilizer does the employee use?
 bindings:
 - in: stem
-  text: mixes a <<low>>% saline solution with a <<high>>% saline solution to make <<total>> liters of a <<target>>% saline solution
+  text: mixes a fertilizer that is <<low>>% nitrogen by mass with a fertilizer that is <<high>>% nitrogen by mass to make <<total>> kilograms of a fertilizer that is <<target>>% nitrogen by mass
 - in: stem
-  text: How many liters of the <<high>>% solution does the pharmacist use?
+  text: How many kilograms of the <<high>>% fertilizer does the employee use?

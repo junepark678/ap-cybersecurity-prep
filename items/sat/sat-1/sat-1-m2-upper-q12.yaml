@@ -20,61 +20,54 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The candle workshop, the sample and the measurements are invented for this form; the question is composed from general knowledge of margin of error and no published, practice or public-domain question was consulted or adapted.
+  statement: The moth survey, the sample and the measurements are invented for this form; the question is composed from general knowledge of margin of error and no published, practice or public-domain question was consulted or adapted.
   registered:
     settings:
-    - candle workshop
+    - moth survey
 fingerprint:
-  task_shape: interval-from-sample-mean-and-margin
-  concept: margin-of-error-applies-to-the-mean
+  task_shape: margin-from-a-reported-interval
+  concept: margin-of-error-is-half-the-interval-width
   evidence_kind: verbal-context
   direction: choose-the-conclusion
 stem:
 - type: paragraph
-  text: An inspector at a candle workshop burned a random sample of 60 candles, taken from one day's production, and recorded the burn time of each. The sample mean was 41.8 hours, and the margin of error was 1.6 hours at a 95% confidence level. Which of the following is the most appropriate conclusion?
+  text: In a moth survey, a biologist measured the wing length of each moth in a random sample of 90 moths, all taken from one field. The 95% confidence interval for the mean wing length of all moths in the field was 24.6 millimeters to 27.4 millimeters. Which of the following gives the margin of error and its correct interpretation?
 options:
-  A: The mean burn time of all candles produced that day is likely between 38.6 hours and 45.0 hours.
-  B: The mean burn time of all candles produced that day is likely between 41.8 hours and 43.4 hours.
-  C: Nearly all candles produced that day likely burned for between 40.2 hours and 43.4 hours.
-  D: The mean burn time of all candles produced that day is likely between 40.2 hours and 43.4 hours.
+  A: The margin of error is 2.8 millimeters, so the mean wing length of a second random sample of moths from the field is likely within 2.8 millimeters of the first sample mean.
+  B: The margin of error is 1.4 millimeters, so the mean wing length of a second random sample of moths from the field is likely within 1.4 millimeters of the first sample mean.
+  C: The margin of error is 1.4 millimeters, so the wing length of each moth in the field is likely within 1.4 millimeters of the sample mean.
+  D: The margin of error is 1.4 millimeters, so the mean wing length of all moths in the field is likely within 1.4 millimeters of the sample mean.
 key: D
 rationale:
 - type: paragraph
-  text: Choice D is correct. The sample mean is 41.8 hours and the margin of error is 1.6 hours, so plausible values for the mean burn time of all candles produced that day run from \(41.8 - 1.6 = 40.2\) to \(41.8 + 1.6 = 43.4\) hours.
+  text: Choice D is correct. The margin of error is half the width of the confidence interval, \(\frac{27.4 - 24.6}{2} = 1.4\) millimeters, and the sample mean is the midpoint, 26.0 millimeters. The interval says that the mean wing length of all moths in the field is likely within 1.4 millimeters of the sample mean.
 - type: paragraph
-  text: Choice A is incorrect because it doubles the margin of error, 3.2 hours, instead of using 1.6 hours. Choice B is incorrect because it adds the margin of error to the sample mean but does not subtract it. Choice C is incorrect because it applies the interval for the mean to individual candles, which differ from one another much more than their mean differs from the sample mean.
+  text: Choice A is incorrect because 2.8 is the whole width of the interval, \(27.4 - 24.6\), and not the margin of error, and because the margin does not describe a second sample. Choice B is incorrect because the margin describes how far the mean of all moths in the field is likely to be from this sample mean, not the mean of a second sample. Choice C is incorrect because the interval is about the mean wing length of all moths, and individual moths vary much more than their mean does.
 distractors:
 - option: A
-  error: margin-doubled
-  note: Doubles the margin of error to 3.2 hours, so the interval is 41.8 - 3.2 = 38.6 to 41.8 + 3.2 = 45.0 hours.
+  error: width-as-margin-for-a-second-sample
+  note: Takes the whole width of the interval, 27.4 - 24.6 = 2.8, as the margin of error instead of half of it, 2.8 / 2 = 1.4, and applies it to the mean of a second sample.
 - option: B
-  error: margin-on-one-side
-  note: Adds the margin of error to the sample mean, 41.8 + 1.6 = 43.4, but never subtracts it, so the interval starts at 41.8.
+  error: applies-to-a-second-sample
+  note: Finds the margin (27.4 - 24.6) / 2 = 1.4 correctly but says it describes the mean of a second sample, though it describes how far the mean of all moths in the field is likely to be from this sample mean.
 - option: C
-  error: interval-for-individuals
-  note: Computes 41.8 - 1.6 = 40.2 and 41.8 + 1.6 = 43.4 correctly, but applies the interval to individual candles, which vary much more than their mean.
+  error: applies-to-each-moth
+  note: Finds the margin (27.4 - 24.6) / 2 = 1.4 correctly but says each moth in the field is likely within 1.4 millimeters of the sample mean, which confuses the mean with individual moths.
 calculator_path:
 - op: evaluate
-  expr: 41.8-1.6
-  reads: '40.2'
-- op: evaluate
-  expr: 41.8+1.6
-  reads: '43.4'
-skeleton: Subtract the margin of error from the sample mean and add it to the sample mean to give plausible values for the population mean, and keep that interval apart from the spread of individual values.
+  expr: (27.4-24.6)/2
+  reads: '1.4'
+skeleton: Recover the margin of error as half the width of a reported confidence interval and pair it with the interpretation that applies to the mean of the whole population, and not to a second sample or to individual values.
 params:
-  size: 60
-  mean: '41.8'
-  margin: '1.6'
+  size: 90
   level: 95
-task: Which of the following is the most appropriate conclusion?
+  lo: '24.6'
+  hi: '27.4'
+task: Which of the following gives the margin of error and its correct interpretation?
 bindings:
 - in: stem
-  text: random sample of <<size>> candles
+  text: random sample of <<size>> moths
 - in: stem
-  text: The sample mean was <<mean>> hours
-- in: stem
-  text: the margin of error was <<margin>> hours at a <<level>>% confidence level
+  text: <<level>>% confidence interval for the mean wing length of all moths in the field was <<lo>> millimeters to <<hi>> millimeters
 - in: path
-  text: <<mean>>-<<margin>>
-- in: path
-  text: <<mean>>+<<margin>>
+  text: (<<hi>>-<<lo>>)/2

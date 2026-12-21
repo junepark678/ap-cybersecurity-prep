@@ -56,7 +56,7 @@ calculator_path:
   reads: with the window set to x from -2 to 8 and y from -2 to 12, a W-shaped curve that touches y = 0 at x = 0 and x = 6 and has a peak at (3, 9)
 - op: plot
   expr: '5'
-  reads: in the same window, the line y = 5 crosses the curve at four points, with x about -0.742, 1, 5 and 6.742; their product is -25
+  reads: in the same window, the line y = 5 crosses the curve at four points, with x about -0.742, 1, 5 and 6.742; their product is about -25
 skeleton: Split an absolute value equation into its two cases, find the product of the solutions of each case from its constant term and multiply the case products.
 params:
   power: 2

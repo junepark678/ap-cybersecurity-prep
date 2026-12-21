@@ -20,48 +20,47 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The school district, the scheduling app and the study results are invented for this form; the question is composed from general knowledge of experiments and generalization and no published, practice or public-domain question was consulted or adapted.
+  statement: The school district, the scheduling app and the survey results are invented for this form; the question is composed from general knowledge of random sampling and association and no published, practice or public-domain question was consulted or adapted.
   registered:
     objects:
     - scheduling app
 fingerprint:
-  task_shape: causal-and-general-conclusions-from-a-study-design
-  concept: random-assignment-without-random-sampling
+  task_shape: association-and-general-conclusions-from-a-survey-design
+  concept: random-sample-without-random-assignment
   evidence_kind: verbal-context
   direction: choose-the-conclusion
 stem:
 - type: paragraph
-  text: A school district asked 40 teachers to volunteer for a study of a scheduling app. The researchers randomly assigned 20 of the volunteers to the app group, and the other 20 volunteers to the paper-planner group. After one term, the app group had a lower mean weekly planning time than the paper-planner group, and the difference was larger than would be expected from random assignment alone. Which of the following conclusions is best supported by the study?
+  text: A school district randomly selected 60 of its teachers for a survey about a scheduling app. Of the 60 teachers, 24 had chosen to use the app and 36 had not. The teachers who used the app had a lower mean weekly planning time than the teachers who did not, and the difference was larger than would be expected from random selection alone. Which of the following conclusions is best supported by the survey?
 options:
-  A: The app probably reduces weekly planning time for all teachers in the district, because the volunteers were assigned to the two groups at random.
-  B: The app probably reduces weekly planning time for volunteer teachers like those in the study, but the study does not show that it would do so for all teachers in the district.
-  C: The app is probably associated with lower weekly planning time for all teachers in the district, but the study does not show that the app caused the difference.
-  D: The study does not provide evidence that the app reduces weekly planning time, even for the volunteers who took part, because the volunteers were not a random sample of teachers.
+  A: The app probably reduces weekly planning time for teachers in the district, because the surveyed teachers were selected at random.
+  B: Teachers in the district who use the app probably have a lower mean weekly planning time than those who do not, but the survey does not show that the app is the reason.
+  C: The teachers who were surveyed and use the app probably have a lower mean weekly planning time than those who do not, but the survey says nothing about the other teachers in the district.
+  D: Teachers in the district who use the app and those who do not probably have the same mean weekly planning time, because the teachers chose whether to use the app.
 key: B
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. Random assignment of the volunteers to the two groups supports a conclusion about cause for teachers like these volunteers: the app probably reduces their planning time. The volunteers were not selected at random from all teachers in the district, so the study does not show that the same would hold for the district as a whole.'
+  text: 'Choice B is correct. The teachers were selected at random from the district, so the result can be carried over to the district: the app users probably have a lower mean planning time than the other teachers there. The teachers chose whether to use the app, and nobody assigned them to groups at random, so the survey does not show that the app is the reason for the difference.'
 - type: paragraph
-  text: Choice A is incorrect because random assignment supports a conclusion about cause, not about the whole district; generalizing needs a random sample of the district's teachers. Choice C is incorrect because it generalizes to the whole district, which volunteers do not allow, and it denies a causal link, which random assignment does allow. Choice D is incorrect because the lack of a random sample limits whom the results describe, not whether the app affected the volunteers.
+  text: 'Choice A is incorrect because random selection supports a conclusion about the district, not about cause; the teachers who use the app may differ from the others in other ways. Choice C is incorrect because the random selection is what allows the result to be carried over to the district. Choice D is incorrect because it reverses the result: the observed difference was larger than random selection would explain.'
 distractors:
 - option: A
-  error: assignment-implies-generalization
-  note: Treats random assignment of the volunteers as if it made the volunteers representative of every teacher in the district, so the cause carries over to all teachers.
+  error: random-selection-implies-cause
+  note: Treats the random selection of the teachers as if it showed that the app caused the lower planning time, though the teachers chose whether to use the app.
 - option: C
-  error: sample-and-assignment-reversed
-  note: Generalizes to the whole district, which volunteers do not allow, and denies a causal link, which random assignment does allow.
+  error: random-selection-ignored
+  note: Limits the lower mean to the teachers who were surveyed, though the teachers were selected at random from the district and the result carries over to the district.
 - option: D
-  error: sampling-blocks-causation
-  note: Says the lack of a random sample rules out a causal conclusion for the volunteers, but random assignment is what supports cause.
-skeleton: Separate what random assignment supports, a conclusion about cause within the participants, from what random sampling supports, a conclusion about a wider population, and choose the statement that claims only the first.
+  error: choice-reverses-the-result
+  note: Says the two groups of teachers in the district probably have the same mean, which reverses the result, though the observed difference was larger than random selection would explain.
+skeleton: Separate what a random sample supports, a conclusion about the wider population, from what only random assignment would support, a conclusion about cause, and choose the statement that claims the first and withholds the second.
 params:
-  n: 40
-  half: 20
-task: Which of the following conclusions is best supported by the study?
+  n: 60
+  users: 24
+  others: 36
+task: Which of the following conclusions is best supported by the survey?
 bindings:
 - in: stem
-  text: asked <<n>> teachers to volunteer for a study of a scheduling app
+  text: randomly selected <<n>> of its teachers for a survey about a scheduling app
 - in: stem
-  text: randomly assigned <<half>> of the volunteers to the app group
-- in: stem
-  text: the other <<half>> volunteers to the paper-planner group
+  text: Of the <<n>> teachers, <<users>> had chosen to use the app and <<others>> had not

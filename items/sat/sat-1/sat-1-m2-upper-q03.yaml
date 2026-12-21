@@ -20,73 +20,79 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The glass pane and its measurements are invented for this form; the trapezoid and the question are composed from general knowledge of area and no published, practice or public-domain question was consulted or adapted.
+  statement: The glass pane and its measurements are invented for this form; the pentagon and the question are composed from general knowledge of area and no published, practice or public-domain question was consulted or adapted.
   registered:
     objects:
     - glass pane
 fingerprint:
-  task_shape: area-of-right-trapezoid-in-context
-  concept: trapezoid-area-with-height-side
+  task_shape: area-of-composite-pentagon-in-context
+  concept: rectangle-plus-triangle-area
   evidence_kind: geometry-figure
   direction: find-area
 stem:
 - type: paragraph
-  text: A stained-glass artist cuts a glass pane in the shape of trapezoid \(ABCD\), shown in the figure. Sides \(AB\) and \(DC\) are parallel, angles \(A\) and \(D\) are right angles, and the side lengths are given in inches.
+  text: A glass pane is cut in the shape of pentagon \(ABCDE\), shown in the figure. Quadrilateral \(ABCE\) is a rectangle, point \(F\) is the midpoint of \(EC\), and \(DF\) is perpendicular to \(EC\). The lengths are given in inches.
 - type: figure
 - type: paragraph
   text: What is the area, in square inches, of the pane?
 figure:
   spec: figures/sat-1-m2-upper-q03.fig.yaml
   svg: figures/sat-1-m2-upper-q03.svg
-  alt: 'Diagram: Trapezoid ABCD with four labelled sides. It shows 4 labelled points, 4 segments and 2 marked angles.'
-  long_description: The labelled points are A, B, C and D. The segments form the closed outline ABCD. Segment AB is labelled 20. Segment BC is labelled 15. Segment CD is labelled 11. Segment DA is labelled 12. Angle BAD is marked as a right angle. Angle ADC is marked as a right angle.
+  alt: 'Diagram: Pentagon ABCDE with height DF. It shows 6 labelled points, 8 segments and 3 marked angles.'
+  long_description: The labelled points are A, B, C, D, E and F. Segment AB is labelled 10. Segment BC is labelled 8. Segment CD is labelled 13. Segment DE is labelled 13. Segment EA is labelled 8. Segment EF has no label. Segment FC has no label. Segment DF is labelled 12. Angle BAE is marked as a right angle. Angle ABC is marked as a right angle. Angle DFE is marked as a right angle.
 options:
-  A: \(58\)
-  B: \(132\)
-  C: \(186\)
-  D: \(240\)
+  A: \(52\)
+  B: \(80\)
+  C: \(140\)
+  D: \(145\)
 key: C
 rationale:
 - type: paragraph
-  text: Choice C is correct. The parallel sides are 20 and 11 inches, and the distance between them is the length of \(AD\), 12 inches. The area is \(\frac{20 + 11}{2} \times 12 = 186\) square inches.
+  text: Choice C is correct. The pane is the rectangle \(ABCE\) with the triangle \(CDE\) on top. The rectangle is 10 inches by 8 inches, so its area is \(10 \times 8 = 80\) square inches. The triangle has base \(EC = 10\) and height \(DF = 12\), so its area is \(\frac{1}{2}(10)(12) = 60\) square inches. The pane has area \(80 + 60 = 140\) square inches.
 - type: paragraph
-  text: Choice A is incorrect because 58 is the perimeter, \(20 + 15 + 11 + 12\). Choice B is incorrect because 132 is \(11 \times 12\), the area of a rectangle as wide as the shorter parallel side. Choice D is incorrect because 240 is \(20 \times 12\), the area of a rectangle as wide as the longer parallel side.
+  text: 'Choice A is incorrect because 52 is the perimeter, \(10 + 8 + 13 + 13 + 8\). Choice B is incorrect because 80 is the area of the rectangle alone. Choice D is incorrect because it uses the slanted side 13 as the height of the triangle: \(80 + \frac{1}{2}(10)(13) = 145\).'
 distractors:
 - option: A
   error: perimeter-for-area
-  note: Adds all four side lengths, 20 + 15 + 11 + 12 = 58, which is the perimeter and not the area.
+  note: Adds the five side lengths, 10 + 8 + 13 + 13 + 8 = 52, which is the perimeter and not the area.
 - option: B
-  error: shorter-base-times-height
-  note: Multiplies the shorter parallel side by the height, 11 x 12 = 132, as if the pane were a rectangle.
+  error: rectangle-only
+  note: Finds the area of the rectangle, 10 x 8 = 80, and leaves out the triangle on top.
 - option: D
-  error: longer-base-times-height
-  note: Multiplies the longer parallel side by the height, 20 x 12 = 240, as if the pane were a rectangle.
+  error: slant-side-as-height
+  note: Uses the slanted side 13 as the height of the triangle, 10 x 8 + (1/2)(10)(13) = 80 + 65 = 145, though the height is DF = 12.
 calculator_path:
 - op: evaluate
-  expr: (20+11)/2*12
-  reads: '186'
-skeleton: Use the side that is perpendicular to both parallel sides as the height of a trapezoid and multiply that height by the mean of the two parallel sides.
+  expr: 10*8+10*12/2
+  reads: '140'
+skeleton: Split a pentagon into a rectangle and a triangle, find the area of each from the labelled lengths, using the labelled height of the triangle and not its slanted side, and add the two areas.
 params:
-  bottom: 20
-  slant: 15
-  top: 11
-  height: 12
+  width: 10
+  wall: 8
+  slant: 13
+  rise: 12
 task: What is the area, in square inches, of the pane?
 bindings:
 - in: figure
   at: segments.ab.label
-  text: <<bottom>>
+  text: <<width>>
 - in: figure
   at: segments.bc.label
-  text: <<slant>>
+  text: <<wall>>
 - in: figure
   at: segments.cd.label
-  text: <<top>>
+  text: <<slant>>
 - in: figure
-  at: segments.da.label
-  text: <<height>>
+  at: segments.de.label
+  text: <<slant>>
+- in: figure
+  at: segments.ea.label
+  text: <<wall>>
+- in: figure
+  at: segments.df.label
+  text: <<rise>>
 - in: figure
   at: title
-  text: Trapezoid ABCD with four labelled sides
+  text: Pentagon ABCDE with height DF
 - in: path
-  text: (<<bottom>>+<<top>>)/2*<<height>>
+  text: <<width>>*<<wall>>+<<width>>*<<rise>>/2

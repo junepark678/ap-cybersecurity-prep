@@ -39,11 +39,11 @@ rationale:
 - type: paragraph
   text: Choice A is correct. The line passes through \((8, 0)\) and \((0, -6)\), so its slope is \(\frac{0 - (-6)}{8 - 0} = \frac{3}{4}\) and its equation is \(y = \frac{3}{4}x - 6\). Multiplying both sides by 4 gives \(4y = 3x - 24\), which is \(3x - 4y = 24\).
 - type: paragraph
-  text: Choice B is incorrect because the intercepts of \(4x - 3y = 24\) are 6 and \(-8\), the two intercepts interchanged. Choice C is incorrect because \(3x + 4y = 24\) crosses the \(y\)-axis at 6, not \(-6\). Choice D is incorrect because \(3x + 4y = -24\) crosses the \(x\)-axis at \(-8\), not 8.
+  text: Choice B is incorrect because the intercepts of \(4x - 3y = 24\) are 6 and \(-8\), which interchanges the magnitudes of the intercepts, 8 and 6, and keeps each sign with its axis. Choice C is incorrect because \(3x + 4y = 24\) crosses the \(y\)-axis at 6, not \(-6\). Choice D is incorrect because \(3x + 4y = -24\) crosses the \(x\)-axis at \(-8\), not 8.
 distractors:
 - option: B
-  error: intercepts-interchanged
-  note: Writes 4x - 3y = 24, whose intercepts are 24/4 = 6 and 24/(-3) = -8, the two intercepts of the line interchanged.
+  error: intercept-magnitudes-interchanged
+  note: Writes 4x - 3y = 24, whose intercepts are 24/4 = 6 and 24/(-3) = -8, the magnitudes 8 and 6 of the two intercepts of the line interchanged while each sign stays with its axis.
 - option: C
   error: y-intercept-sign-lost
   note: Writes 3x + 4y = 24, whose y-intercept is 24/4 = 6 and not -6, so the sign of the y-intercept is lost.

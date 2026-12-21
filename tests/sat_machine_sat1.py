@@ -30,6 +30,7 @@ named wrong value is shown not to earn the key.
 
 from __future__ import annotations
 
+import math
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -1498,16 +1499,6 @@ def figure_svg(item: dict[str, Any]) -> str:
     return (ITEMS / item["figure"]["svg"]).read_text(encoding="utf-8")
 
 
-# -- q01: a value read from the graph of a parabola ---------------------------------------------
-
-U01_TASK = r"What is the value of \(g(4)\)?"
-U01_BINDINGS = [
-    bound("figure", "(x-<<h>>)^<<power>>-<<k>>", "curves.g.expr"),
-    bound("figure", "y = g(x)", "curves.g.label"),
-    bound("stem", r"\(g(<<at>>)\)"),
-]
-
-
 def stem_says(item: dict[str, Any], *clauses: str) -> None:
     """Each clause the question depends on and no binding pins is in the stem word for word, so a
     reversed claim, the wrong variable or a dropped condition changes the item and fails here."""
@@ -1533,38 +1524,73 @@ def window_shows(item: dict[str, Any], index: int, points: list[tuple[float, flo
         )
 
 
+# -- q01: the distance between the x-intercepts of a parabola read from its graph ----------------
+
+U01_TASK = (
+    r"What is the distance, in units, between the two points where the graph crosses the "
+    r"\(x\)-axis?"
+)
+U01_BINDINGS = [
+    bound("figure", "(x-<<h>>)^<<power>>-<<k>>", "curves.g.expr"),
+    bound("figure", "y = g(x)", "curves.g.label"),
+]
+
+
+def crossings_of(points: list[tuple[float, float]]) -> list[float]:
+    """Where a drawn polyline crosses y = 0, interpolated between the vertices that straddle it."""
+    found = []
+    for (x0, y0), (x1, y1) in zip(points, points[1:], strict=False):
+        if (y0 < 0 <= y1) or (y0 > 0 >= y1):
+            found.append(x0 + (0 - y0) * (x1 - x0) / (y1 - y0))
+    return found
+
+
 def check_u01() -> dict[str, Any]:
     item = lu(1)
-    h, power, k, at = inputs(item, "h", "power", "k", "at", task=U01_TASK, bindings=U01_BINDINGS)
-    need(power == 2, "this check reads a parabola")
+    h, power, k = inputs(item, "h", "power", "k", task=U01_TASK, bindings=U01_BINDINGS)
+    need(power == 2 and k > 0, "this check reads a parabola that crosses the x-axis twice")
     spec = spec_of(item)
     need(
         spec["curves"][0]["expr"] == f"(x-{h})^{power}-{k}", "the figure's curve is not the params"
     )
     svg = figure_svg(item)
     need(sat_figures.check_svg(spec, svg) == [], "the drawn SVG disagrees with its spec")
-    # Method 1: the exact value of the parabola at the asked input.
-    exact = (at - h) ** 2 - k
-    # Method 2: the height of the drawn polyline read back from the pixels of the SVG, and the
-    # option that lies closest to it.
-    read = read_at(drawn_curve(svg, "g"), float(at))
-    need(abs(read - float(exact)) < 0.05, f"the drawing reads {read:.3f} at x = {at}, not {exact}")
+    # Method 1: the exact crossings, h plus and minus the square root of k, and their distance.
+    root = exact_root(k)
+    exact = (h + root) - (h - root)
+    # Method 2: the two places where the drawn polyline meets y = 0, read back from its pixels, and
+    # the option that lies closest to their distance.
+    crossings = crossings_of(drawn_curve(svg, "g"))
+    need(len(crossings) == 2, f"the drawing crosses the x-axis {len(crossings)} times, not twice")
+    read = crossings[1] - crossings[0]
+    need(abs(read - float(exact)) < 0.05, f"the drawing reads {read:.3f} between its crossings")
     options = numeric_options(item)
     near = sorted(options, key=lambda letter: abs(float(options[letter]) - read))
-    need(abs(float(options[near[1]]) - read) > 1, "two options lie near the value the graph shows")
+    need(
+        abs(float(options[near[1]]) - read) > 0.5,
+        "two options lie near the distance the graph shows",
+    )
     keyed(item, [near[0]])
     key_letter(item, options, exact)
-    wrong = named_wrong(item)
-    need(options[wrong["reads-the-minimum"]] == -k, "reads-the-minimum is not the vertex height")
-    need(
-        options[wrong["reads-adjacent-gridline"]] == (at - 1 - h) ** 2 - k,
-        "reads-adjacent-gridline is not the height one grid line to the left",
+    # The text alternative alone must be enough to answer: it names both crossings, and the distance
+    # of those two named crossings is the key.
+    said = re.findall(
+        r"crosses the x-axis from (?:above to below|below to above) at x = (\S+?)[ .]",
+        item["figure"]["long_description"].replace("−", "-"),
     )
-    need(options[wrong["sign-dropped"]] == -exact, "sign-dropped is not the opposite of the key")
+    need(len(said) == 2, f"the long description names {len(said)} crossings, not two")
+    need(
+        abs(Fraction(said[1]) - Fraction(said[0])) == exact,
+        "the crossings the long description names are not the ones the key measures",
+    )
+    wrong = named_wrong(item)
+    need(options[wrong["reads-the-vertex-x"]] == h, "reads-the-vertex-x is not the vertex abscissa")
+    need(options[wrong["reads-one-crossing"]] == h + root, "reads-one-crossing is not x = h + root")
+    need(options[wrong["reads-the-depth"]] == k, "reads-the-depth is not the depth of the minimum")
     return record(
         "structural",
-        f"g(x) = (x - {int(h)})^2 - {int(k)}, g({int(at)}) = {exact}",
-        ["exact value of the parabola at the input", "drawn curve read back from its pixels"],
+        f"g(x) = (x - {int(h)})^2 - {int(k)}: crossings {h - root} and {h + root}, gap {exact}",
+        ["exact crossings from the vertex form", "drawn curve read back from its pixels"],
     )
 
 
@@ -1597,16 +1623,18 @@ def check_u02() -> dict[str, Any]:
     )
 
 
-# -- q03: the area of a right trapezoid (geometry figure) ---------------------------------------
+# -- q03: the area of a pentagon made of a rectangle and a triangle (geometry figure) ------------
 
 U03_TASK = "What is the area, in square inches, of the pane?"
 U03_BINDINGS = [
-    bound("figure", "<<bottom>>", "segments.ab.label"),
-    bound("figure", "<<slant>>", "segments.bc.label"),
-    bound("figure", "<<top>>", "segments.cd.label"),
-    bound("figure", "<<height>>", "segments.da.label"),
-    bound("figure", "Trapezoid ABCD with four labelled sides", "title"),
-    bound("path", "(<<bottom>>+<<top>>)/2*<<height>>"),
+    bound("figure", "<<width>>", "segments.ab.label"),
+    bound("figure", "<<wall>>", "segments.bc.label"),
+    bound("figure", "<<slant>>", "segments.cd.label"),
+    bound("figure", "<<slant>>", "segments.de.label"),
+    bound("figure", "<<wall>>", "segments.ea.label"),
+    bound("figure", "<<rise>>", "segments.df.label"),
+    bound("figure", "Pentagon ABCDE with height DF", "title"),
+    bound("path", "<<width>>*<<wall>>+<<width>>*<<rise>>/2"),
 ]
 
 
@@ -1625,42 +1653,56 @@ def side_lengths(spec: dict[str, Any]) -> dict[str, Fraction]:
 
 def check_u03() -> dict[str, Any]:
     item = lu(3)
-    bottom, slant, top, height = inputs(
-        item, "bottom", "slant", "top", "height", task=U03_TASK, bindings=U03_BINDINGS
+    width, wall, slant, rise = inputs(
+        item, "width", "wall", "slant", "rise", task=U03_TASK, bindings=U03_BINDINGS
+    )
+    stem_says(
+        item,
+        r"Quadrilateral \(ABCE\) is a rectangle, point \(F\) is the midpoint of \(EC\), and "
+        r"\(DF\) is perpendicular to \(EC\).",
     )
     spec = spec_of(item)
     need(
         sat_figures.check_svg(spec, figure_svg(item)) == [], "the drawn SVG disagrees with its spec"
     )
     corners = corners_of(spec)
-    ring = [corners[c] for c in "ABCD"]
-    # The labels are the lengths of the drawn sides; AB and DC are parallel and AD is perpendicular
-    # to both (the right angles the stem states).
+    (ax, ay), (bx, by), (cx, cy) = corners["A"], corners["B"], corners["C"]
+    (dx, dy), (ex, ey), (fx, fy) = corners["D"], corners["E"], corners["F"]
+    # The labels are the lengths of the drawn sides, and the stem's statements hold in the drawing:
+    # ABCE is a rectangle, F is the midpoint of EC and DF is perpendicular to EC.
     lengths = side_lengths(spec)
-    labelled = [lengths["AB"], lengths["BC"], lengths["CD"], lengths["DA"]]
-    need(labelled == [bottom, slant, top, height], "a labelled side is not the side drawn")
-    (ax, ay), (bx, by), (cx, cy), (dx, dy) = ring
-    need((bx - ax) * (cy - dy) == (by - ay) * (cx - dx), "AB and DC are not parallel")
-    need((bx - ax) * (dx - ax) + (by - ay) * (dy - ay) == 0, "angle A is not a right angle")
-    need((cx - dx) * (ax - dx) + (cy - dy) * (ay - dy) == 0, "angle D is not a right angle")
-    # Method 1: the trapezoid formula with the side perpendicular to both bases as the height.
-    by_formula = (bottom + top) / 2 * height
-    # Method 2: the shoelace formula on the four drawn corners.
-    by_shoelace = shoelace(ring)
-    need(by_formula == by_shoelace, f"{by_formula} and {by_shoelace} disagree")
+    need(
+        [lengths[s] for s in ("AB", "BC", "CD", "DE", "EA", "DF")]
+        == [width, wall, slant, slant, wall, rise],
+        "a labelled side is not the side drawn",
+    )
+    need((bx - ax) * (ex - ax) + (by - ay) * (ey - ay) == 0, "angle A is not a right angle")
+    need((ax - bx) * (cx - bx) + (ay - by) * (cy - by) == 0, "angle B is not a right angle")
+    need((cx - ex, cy - ey) == (bx - ax, by - ay), "ABCE is not a rectangle")
+    need((fx, fy) == ((ex + cx) / 2, (ey + cy) / 2), "F is not the midpoint of EC")
+    need((dx - fx) * (cx - ex) + (dy - fy) * (cy - ey) == 0, "DF is not perpendicular to EC")
+    # Method 1: the rectangle plus the triangle on its top side, from the labelled lengths.
+    by_pieces = width * wall + width * rise / 2
+    # Method 2: the shoelace formula on the five drawn corners.
+    by_shoelace = shoelace([corners[c] for c in "ABCDE"])
+    need(by_pieces == by_shoelace, f"{by_pieces} and {by_shoelace} disagree")
     options = numeric_options(item)
-    key_letter(item, options, by_formula)
+    key_letter(item, options, by_pieces)
     wrong = named_wrong(item)
-    need(options[wrong["perimeter-for-area"]] == sum(lengths.values(), Fraction(0)), "perimeter")
-    need(options[wrong["shorter-base-times-height"]] == top * height, "shorter-base-times-height")
-    need(options[wrong["longer-base-times-height"]] == bottom * height, "longer-base-times-height")
+    outline = sum((lengths[s] for s in ("AB", "BC", "CD", "DE", "EA")), Fraction(0))
+    need(options[wrong["perimeter-for-area"]] == outline, "perimeter-for-area")
+    need(options[wrong["rectangle-only"]] == width * wall, "rectangle-only")
+    need(
+        options[wrong["slant-side-as-height"]] == width * wall + width * slant / 2,
+        "slant-side-as-height",
+    )
     path_is(item, "evaluate")
-    path_exprs(item, f"({int(bottom)}+{int(top)})/2*{int(height)}")
-    calc_reads(item, 0, 0.0, by_formula)
+    path_exprs(item, f"{int(width)}*{int(wall)}+{int(width)}*{int(rise)}/2")
+    calc_reads(item, 0, 0.0, by_pieces)
     return record(
         "exact",
-        f"({int(bottom)} + {int(top)}) / 2 x {int(height)} = {by_formula}",
-        ["trapezoid formula, height AD", "shoelace formula on the drawn corners"],
+        f"{int(width)} x {int(wall)} + (1/2)({int(width)})({int(rise)}) = {by_pieces}",
+        ["rectangle plus triangle from the labels", "shoelace formula on the drawn corners"],
     )
 
 
@@ -1765,47 +1807,50 @@ def check_u05() -> dict[str, Any]:
     )
 
 
-# -- q06: a falling line read from its graph and extended (spr) ---------------------------------
+# -- q06: the starting value of a filling tank from a partly drawn line (spr) --------------------
 
-U06_TASK = "How many minutes after the drain is opened will the tank hold 3 liters of water?"
+U06_TASK = "How many liters of water were in the tank when the filling began?"
 U06_BINDINGS = [
-    bound("figure", "<<start>>-<<rate>>*x", "curves.f.expr"),
+    bound("figure", "<<start>>+<<rate>>*x", "curves.f.expr"),
     bound("figure", "Water in tank", "curves.f.label"),
-    bound("stem", "hold <<left>> liters of water"),
 ]
 
 
 def check_u06() -> dict[str, Any]:
     item = lu(6)
-    start, rate, left = inputs(item, "start", "rate", "left", task=U06_TASK, bindings=U06_BINDINGS)
+    start, rate = inputs(item, "start", "rate", task=U06_TASK, bindings=U06_BINDINGS)
+    stem_says(
+        item,
+        "A storage tank is filled with water at a constant rate.",
+        r"The graph shows the number of liters of water in the tank, \(y\), \(x\) minutes "
+        "after the filling began, for part of the filling time.",
+    )
     spec = spec_of(item)
-    need(spec["curves"][0]["expr"] == f"{start}-{rate}*x", "the curve is not the params")
+    need(spec["curves"][0]["expr"] == f"{start}+{rate}*x", "the curve is not the params")
     svg = figure_svg(item)
-    need(sat_figures.check_svg(spec, svg) == [], "the drawn SVG disagrees with its spec")
+    need(sat_figures.check_svg(spec, svg) == [], "the drawing disagrees with its spec")
+    first = Fraction(str(spec["curves"][0]["domain"][0]))
+    need(first > 0 and Fraction(str(spec["window"]["x"][0])) == 0, "the drawn line must start late")
     marked = [(Fraction(str(p["x"])), Fraction(str(p["y"]))) for p in spec["points"]]
-    # Method 1: slope and starting value from the two marked points, then solve.
+    # Method 1: slope and starting value from the two marked points.
     (x1, y1), (x2, y2) = marked
     slope = (y2 - y1) / (x2 - x1)
-    intercept = y1 - slope * x1
-    need((intercept, slope) == (start, -rate), "the marked points are not on the params' line")
-    by_points = (left - intercept) / slope
-    # Method 2: slope and starting value from the two ends of the drawn polyline, read from its
-    # pixels, then the same solve in floating point.
+    by_points = y1 - slope * x1
+    need((by_points, slope) == (start, rate), "the marked points are not on the params' line")
+    # Method 2: the two ends of the drawn polyline, read from its pixels, extended back to x = 0.
     points = drawn_curve(svg, "f")
     (px0, py0), (px1, py1) = points[0], points[-1]
     drawn_slope = (py1 - py0) / (px1 - px0)
-    drawn_start = py0 - drawn_slope * px0
-    by_pixels = (float(left) - drawn_start) / drawn_slope
-    need(abs(by_pixels - float(by_points)) < 0.05, f"the drawing gives {by_pixels:.3f}")
+    by_pixels = py0 - drawn_slope * px0
+    need(abs(by_pixels - float(by_points)) < 0.05, f"the drawing gives {by_pixels:.3f} at x = 0")
     key = entry_checks(item, [by_points])
     wrong = named_wrong(item)
-    need(lib.parse(wrong["time-to-empty"]) == start / rate, "time-to-empty")
-    need(lib.parse(wrong["time-to-drain-the-amount"]) == left / rate, "time-to-drain-the-amount")
-    need(lib.parse(wrong["sign-slip-on-the-target"]) == (start + left) / rate, "sign-slip")
-    need(by_points > spec["curves"][0]["domain"][1], "the answer must lie beyond the drawn line")
+    need(lib.parse(wrong["rate-for-start"]) == rate, "rate-for-start")
+    need(lib.parse(wrong["first-drawn-point"]) == start + rate * first, "first-drawn-point")
+    need(lib.parse(wrong["first-marked-point"]) == y1, "first-marked-point")
     return record(
         "structural",
-        f"y = {int(start)} - {int(rate)}x, y = {int(left)} at x = {by_points}",
+        f"y = {int(start)} + {int(rate)}x, y = {by_points} at x = 0",
         ["slope and intercept from the two marked points", "line read back from the drawn pixels"],
         key,
     )
@@ -1851,7 +1896,11 @@ def check_u07() -> dict[str, Any]:
     path_is(item, "plot", "plot")
     path_exprs(item, f"abs({int(a)}*x-{int(b)})", f"x+{int(c)}")
     vertex = float(b / a)
-    reads_say(item, 0, f"({tidy(vertex)}, 0)", never=("line", "cross", "meets", "two points"))
+    need(
+        str(item["calculator_path"][0]["reads"])
+        == f"a V-shaped curve with its lowest point at ({tidy(vertex)}, 0)",
+        "the first readout is not the V and its lowest point",
+    )
     curve = bc_calc_expr.compile_expr(item["calculator_path"][0]["expr"])
     straight = bc_calc_expr.compile_expr(item["calculator_path"][1]["expr"])
     need(abs(curve(vertex)) < 1e-12 and curve(vertex + 1) > 0, "the V does not bottom out at 0")
@@ -1863,7 +1912,21 @@ def check_u07() -> dict[str, Any]:
             abs(sx - wx) < 6e-4 and abs(sy - wy) < 6e-4, f"({sx}, {sy}) is not ({wx:.3f}, {wy:.3f})"
         )
         need(abs(curve(sx) - straight(sx)) < 2e-3, f"the curves do not meet at x = {sx}")
-    reads_say(item, 1, "two points")
+    window = WINDOW.search(str(item["calculator_path"][1]["reads"]))
+    need(window is not None, "the second readout sets no window")
+    first, second = sorted(shown)
+    need(
+        str(item["calculator_path"][1]["reads"])
+        == "with the window set to x from {} to {} and y from {} to {}, the line crosses the V at "
+        "two points, ({}, {}) and ({}, {})".format(
+            *window.groups(),  # type: ignore[union-attr]
+            tidy(first[0]),
+            tidy(first[1]),
+            tidy(second[0]),
+            tidy(second[1]),
+        ),
+        "the second readout is not the line and its two crossings with the V",
+    )
     window_shows(item, 1, [(vertex, 0.0), *shown])
     return record(
         "exact",
@@ -1893,6 +1956,11 @@ def standard_form(text: str) -> tuple[Fraction, Fraction, Fraction]:
 def check_u08() -> dict[str, Any]:
     item = lu(8)
     xi, yi = inputs(item, "xi", "yi", task=U08_TASK, bindings=U08_BINDINGS)
+    stem_says(
+        item,
+        rf"a line crosses the \(x\)-axis at \(x = {int(xi)}\) and the \(y\)-axis at "
+        rf"\(y = -{int(yi)}\)",
+    )
     forms = {letter: standard_form(text) for letter, text in item["options"].items()}
     # Method 1: the intercepts each option makes, C/A and C/B.
     cross = {k: (c / a, c / b) for k, (a, b, c) in forms.items()}
@@ -1905,7 +1973,7 @@ def check_u08() -> dict[str, Any]:
     keyed(item, by_points)
     wrong = named_wrong(item)
     want = {
-        "intercepts-interchanged": (yi, -xi),
+        "intercept-magnitudes-interchanged": (yi, -xi),
         "y-intercept-sign-lost": (xi, yi),
         "x-intercept-sign-lost": (-xi, -yi),
     }
@@ -1979,6 +2047,23 @@ def monomial(text: str) -> tuple[Fraction, int, int]:
     return Fraction(int(coefficient)), int(mx), int(my or 1)
 
 
+def key_alone_agrees_most(options: dict[str, tuple[Any, ...]], key: str) -> bool:
+    """Options that differ from one another in a few features: the key is given away by the
+    pattern when it shares more features with the other options than any other option does."""
+
+    def agreement(letter: str) -> int:
+        return sum(
+            1
+            for other in options
+            if other != letter
+            for feature in range(len(options[letter]))
+            if options[other][feature] == options[letter][feature]
+        )
+
+    scores = {letter: agreement(letter) for letter in options}
+    return all(scores[key] > score for letter, score in scores.items() if letter != key)
+
+
 def check_u10() -> dict[str, Any]:
     item = lu(10)
     a, b, c, d, e = inputs(item, "a", "b", "c", "d", "e", task=U10_TASK, bindings=U10_BINDINGS)
@@ -2004,9 +2089,17 @@ def check_u10() -> dict[str, Any]:
     keyed(item, by_values)
     wrong = named_wrong(item)
     co, mx, my = by_laws
-    need(options[wrong["coefficients-not-divided"]] == (a**c, mx, my), "coefficients-not-divided")
-    need(options[wrong["adds-x-exponents"]] == (co, int(b * c + 1), my), "adds-x-exponents")
-    need(options[wrong["adds-y-exponents"]] == (co, mx, int(c + e)), "adds-y-exponents")
+    need(options[wrong["coefficient-not-divided"]] == (a**c, mx, my), "coefficient-not-divided")
+    need(
+        options[wrong["exponents-added-when-dividing"]] == (co, int(b * c + 1), int(c + e)),
+        "exponents-added-when-dividing",
+    )
+    need(options[wrong["numerator-only"]] == (a**c, int(b * c), int(c)), "numerator-only")
+
+    need(
+        not key_alone_agrees_most(options, item["key"]),
+        "the key alone agrees most with the other options, so the pattern of the options names it",
+    )
     return record(
         "exact",
         f"({int(a)}x^{int(b)}y)^{int(c)} / ({int(d)}xy^{int(e)}) = {co}x^{mx}y",
@@ -2014,16 +2107,17 @@ def check_u10() -> dict[str, Any]:
     )
 
 
-# -- q11: a mixture of two solutions (spr) ------------------------------------------------------
+# -- q11: a mixture of two fertilizers (spr) -----------------------------------------------------
 
-U11_TASK = "How many liters of the 50% solution does the pharmacist use?"
+U11_TASK = "How many kilograms of the 50% fertilizer does the employee use?"
 U11_BINDINGS = [
     bound(
         "stem",
-        "mixes a <<low>>% saline solution with a <<high>>% saline solution to make <<total>> "
-        "liters of a <<target>>% saline solution",
+        "mixes a fertilizer that is <<low>>% nitrogen by mass with a fertilizer that is <<high>>% "
+        "nitrogen by mass to make <<total>> kilograms of a fertilizer that is <<target>>% nitrogen "
+        "by mass",
     ),
-    bound("stem", "How many liters of the <<high>>% solution does the pharmacist use?"),
+    bound("stem", "How many kilograms of the <<high>>% fertilizer does the employee use?"),
 ]
 
 
@@ -2034,8 +2128,8 @@ def check_u11() -> dict[str, Any]:
     )
     # Method 1: the two equations solved by substitution.
     by_algebra = (target - low) * total / (high - low)
-    # Method 2: scan the volume of the stronger solution in tenths of a liter and test the amount
-    # of saline, in percent-liters, exactly.
+    # Method 2: scan the mass of the stronger fertilizer in tenths of a kilogram and test the mass
+    # of nitrogen, in percent-kilograms, exactly.
     scan = [
         Fraction(n, 10)
         for n in range(0, int(total) * 10 + 1)
@@ -2044,87 +2138,96 @@ def check_u11() -> dict[str, Any]:
     need(scan == [by_algebra], f"the scan finds {scan}, the algebra {by_algebra}")
     key = entry_checks(item, [by_algebra])
     wrong = named_wrong(item)
-    need(lib.parse(wrong["volume-of-the-other-solution"]) == total - by_algebra, "other volume")
-    need(lib.parse(wrong["all-saline-from-the-stronger"]) == target * total / high, "all-saline")
-    need(lib.parse(wrong["equal-volumes"]) == total / 2, "equal-volumes")
-    need((low + high) / 2 != target, "equal volumes must not give the target strength")
+    need(lib.parse(wrong["mass-of-the-other-fertilizer"]) == total - by_algebra, "other mass")
+    need(
+        lib.parse(wrong["all-nitrogen-from-the-stronger"]) == target * total / high, "all-nitrogen"
+    )
+    need(lib.parse(wrong["equal-masses"]) == total / 2, "equal-masses")
+    need((low + high) / 2 != target, "equal masses must not give the target strength")
     return record(
         "exact",
-        f"{int(total)} L at {int(target)}% from {int(low)}% and {int(high)}%: {by_algebra} L",
-        ["substitution in the volume and saline equations", "scan of tenths of a liter"],
+        f"{int(total)} kg at {int(target)}% from {int(low)}% and {int(high)}%: {by_algebra} kg",
+        ["substitution in the mass and nitrogen equations", "scan of tenths of a kilogram"],
         key,
     )
 
 
-# -- q12: the interval a margin of error gives --------------------------------------------------
+# -- q12: the margin of error recovered from a reported interval ---------------------------------
 
-U12_TASK = "Which of the following is the most appropriate conclusion?"
+U12_TASK = "Which of the following gives the margin of error and its correct interpretation?"
 U12_BINDINGS = [
-    bound("stem", "random sample of <<size>> candles"),
-    bound("stem", "The sample mean was <<mean>> hours"),
-    bound("stem", "the margin of error was <<margin>> hours at a <<level>>% confidence level"),
-    bound("path", "<<mean>>-<<margin>>"),
-    bound("path", "<<mean>>+<<margin>>"),
+    bound("stem", "random sample of <<size>> moths"),
+    bound(
+        "stem",
+        "<<level>>% confidence interval for the mean wing length of all moths in the field was "
+        "<<lo>> millimeters to <<hi>> millimeters",
+    ),
+    bound("path", "(<<hi>>-<<lo>>)/2"),
 ]
-INTERVAL = re.compile(
-    r"(?:The mean burn time of all|Nearly all) candles? .*? between "
-    r"(\d+\.\d) hours and (\d+\.\d) hours\."
+MARGIN_CLAIM = re.compile(
+    r"The margin of error is (\d+\.\d) millimeters, so (.+) is (likely|certain|unlikely) "
+    r"within (\d+\.\d) millimeters of (.+)\."
 )
 
 
-def interval_of(text: str) -> tuple[Fraction, Fraction]:
-    match = INTERVAL.fullmatch(text)
-    need(match is not None, f"the option {text!r} is not an interval statement")
-    return Fraction(match.group(1)), Fraction(match.group(2))
+def margin_claim(text: str) -> tuple[Fraction, str, str, Fraction, str]:
+    """(margin named, what it is said to describe, how sure, distance claimed, from what)."""
+    match = MARGIN_CLAIM.fullmatch(text)
+    need(match is not None, f"the option {text!r} is not a margin-of-error statement")
+    named, subject, sure, distance, origin = match.groups()  # type: ignore[union-attr]
+    return Fraction(named), subject, sure, Fraction(distance), origin
 
 
 def check_u12() -> dict[str, Any]:
     item = lu(12)
-    size, mean, margin, level = inputs(
-        item, "size", "mean", "margin", "level", task=U12_TASK, bindings=U12_BINDINGS
+    size, level, lo, hi = inputs(
+        item, "size", "level", "lo", "hi", task=U12_TASK, bindings=U12_BINDINGS
     )
+    stem_says(item, "all taken from one field.")
     options = item["options"]
-    about_mean = {
-        k for k, t in options.items() if t.startswith("The mean burn time of all candles")
-    }
-    # Method 1: sample mean minus and plus the margin of error, in exact decimals.
-    low, high = mean - margin, mean + margin
-    by_interval = [k for k in about_mean if interval_of(options[k]) == (low, high)]
-    keyed(item, by_interval)
-    # Method 2: read the other way round, from each printed interval: its midpoint is the sample
-    # mean and its half-width is the margin of error (no bound of method 1 is reused).
-    printed = {k: interval_of(options[k]) for k in about_mean}
-    keyed(
-        item,
-        [k for k, (a, b) in printed.items() if (a + b) / 2 == mean and (b - a) / 2 == margin],
+    # Method 1: the margin is half the width of the interval; build the whole statement it makes
+    # about the mean of all the moths and find the option that is exactly that statement.
+    margin = (hi - lo) / 2
+    shown = bc_items.number_text(margin)
+    expected = (
+        f"The margin of error is {shown} millimeters, so the mean wing length of all moths in "
+        f"the field is likely within {shown} millimeters of the sample mean."
     )
+    keyed(item, [k for k, t in options.items() if t == expected])
+    # Method 2: read the four statements the other way, from their own words: each names a margin
+    # and a distance that must agree, and a margin is right only when the sample mean it is taken
+    # from sits at the middle of the interval, with the population of the stem (all the moths of
+    # the field), the mean and no certainty. The first-sample mean of the options is the interval's
+    # midpoint, (lo + hi) / 2, and the half-width is read from the midpoint outward.
+    middle = (lo + hi) / 2
+    read = {k: margin_claim(t) for k, t in options.items()}
+    fits = [
+        k
+        for k, (named, subject, sure, distance, origin) in read.items()
+        if named == distance
+        and middle - named == lo
+        and middle + named == hi
+        and subject == "the mean wing length of all moths in the field"
+        and sure == "likely"
+        and origin == "the sample mean"
+    ]
+    keyed(item, fits)
     wrong = named_wrong(item)
-    need(
-        interval_of(options[wrong["margin-doubled"]]) == (mean - 2 * margin, mean + 2 * margin),
-        "doubled",
-    )
-    need(interval_of(options[wrong["margin-on-one-side"]]) == (mean, mean + margin), "one side")
-    individual = options[wrong["interval-for-individuals"]]
-    need(
-        individual.startswith("Nearly all candles") and interval_of(individual) == (low, high),
-        "individuals",
-    )
-    path_is(item, "evaluate", "evaluate")
-    path_exprs(
-        item,
-        f"{bc_items.number_text(mean)}-{bc_items.number_text(margin)}",
-        f"{bc_items.number_text(mean)}+{bc_items.number_text(margin)}",
-    )
-    calc_reads(item, 0, 0.0, low)
-    calc_reads(item, 1, 0.0, high)
+    width, other = hi - lo, "a second random sample of moths from the field"
+    a = read[wrong["width-as-margin-for-a-second-sample"]]
+    need(a[0] == width and a[1] == f"the mean wing length of {other}", "width as margin")
+    b = read[wrong["applies-to-a-second-sample"]]
+    need(b[0] == (hi - lo) / 2 and b[1] == f"the mean wing length of {other}", "second sample")
+    c = read[wrong["applies-to-each-moth"]]
+    need(c[0] == (hi - lo) / 2 and c[1] == "the wing length of each moth in the field", "each moth")
+    need({r[2] for r in read.values()} == {"likely"}, "every option is hedged the same way")
+    path_is(item, "evaluate")
+    path_exprs(item, f"({bc_items.number_text(hi)}-{bc_items.number_text(lo)})/2")
+    calc_reads(item, 0, 0.0, margin)
     return record(
         "exact",
-        f"{bc_items.number_text(mean)} plus or minus {bc_items.number_text(margin)}: "
-        f"{bc_items.number_text(low)} to {bc_items.number_text(high)} hours",
-        [
-            "sample mean minus and plus the margin",
-            "midpoint and half-width of each printed interval",
-        ],
+        f"{bc_items.number_text(lo)} to {bc_items.number_text(hi)}: margin {margin}, mean {middle}",
+        ["half the width of the reported interval", "each printed claim read and eliminated"],
     )
 
 
@@ -2185,6 +2288,10 @@ U14_BINDINGS = [
 def check_u14() -> dict[str, Any]:
     item = lu(14)
     ab, bd, dc = inputs(item, "ab", "bd", "dc", task=U14_TASK, bindings=U14_BINDINGS)
+    stem_says(
+        item,
+        r"triangle \(ABC\) has a right angle at \(B\), and point \(D\) lies on side \(BC\).",
+    )
     spec = spec_of(item)
     need(
         sat_figures.check_svg(spec, figure_svg(item)) == [], "the drawn SVG disagrees with its spec"
@@ -2344,27 +2451,33 @@ def check_u16() -> dict[str, Any]:
     peak = float(b) / 2
     need(abs(curve(0.0)) < 1e-12 and abs(curve(float(b))) < 1e-12, "the W must touch 0 at 0 and b")
     need(abs(curve(peak) - float(b * b / 4)) < 1e-9, "the W's peak is not at b/2")
-    reads_say(
-        item,
-        0,
-        "x = 0",
-        f"x = {int(b)}",
-        f"({int(peak)}, {int(b * b / 4)})",
-        never=("crosses", "four points", "product"),
-    )
-    text = str(item["calculator_path"][1]["reads"])
-    listed = text.split("x about ")[1].split(";")[0]
-    shown = numbers_in(listed)
+    window = WINDOW.search(str(item["calculator_path"][0]["reads"]))
+    need(window is not None, "the first readout sets no window")
     need(
-        len(shown) == 4
-        and all(abs(s - r) < 6e-4 for s, r in zip(shown, sorted(roots), strict=True)),
-        f"the readout lists {shown}, the crossings are {sorted(roots)}",
+        str(item["calculator_path"][0]["reads"])
+        == "with the window set to x from {} to {} and y from {} to {}, a W-shaped curve that "
+        "touches y = 0 at x = 0 and x = {} and has a peak at ({}, {})".format(
+            *window.groups(),  # type: ignore[union-attr]
+            int(b),
+            int(peak),
+            int(b * b / 4),
+        ),
+        "the first readout is not the W, its two touching points and its peak",
     )
+    ordered = sorted(roots)
+    listed = ", ".join(tidy(r) for r in ordered[:-1]) + f" and {tidy(ordered[-1])}"
     need(
-        "; their product is " in text, "the readout does not say what the number is the product of"
+        str(item["calculator_path"][1]["reads"])
+        == f"in the same window, the line y = {int(c)} crosses the curve at four points, with x "
+        f"about {listed}; their product is about {by_cases}",
+        "the second readout is not the line, its four crossings and their approximate product",
     )
-    need(numbers_in(text.split("product is ")[1]) == [float(by_cases)], "the product readout")
-    reads_say(item, 1, "four points")
+    # The readout's product is approximate (it multiplies rounded readings); the exact product is
+    # the one the two quadratics give.
+    rounded = math.prod(float(tidy(r)) for r in ordered)
+    need(
+        abs(rounded - float(by_cases)) < 0.05 and rounded != float(by_cases), "approximate product"
+    )
     window_shows(
         item,
         1,
@@ -2404,6 +2517,10 @@ def check_u17() -> dict[str, Any]:
     ]
     need(pairs == [(a_value, b_value)], f"the scan finds {pairs}")
     options = numeric_options(item)
+    # Method 2 goes on to the quantity asked: the difference of the scanned pair, and the option
+    # that shows it, chosen without the value method 1 computed.
+    scanned = pairs[0][1] - pairs[0][0]
+    keyed(item, [letter for letter, value in options.items() if value == scanned])
     key_letter(item, options, by_coefficients)
     wrong = named_wrong(item)
     need(options[wrong["reports-b"]] == b_value, "reports-b")
@@ -2416,122 +2533,188 @@ def check_u17() -> dict[str, Any]:
     )
 
 
-# -- q18: the exponent of a radical quotient (spr) ----------------------------------------------
+# -- q18: the missing exponent inside a radical (spr) -------------------------------------------
 
 U18_TASK = "What is the value of \\(k\\)?"
 U18_BINDINGS = [
-    bound("stem", r"\(\frac{\sqrt[<<index>>]{x^<<power>>}\,\sqrt{x}}{x^<<denominator>>}\)")
+    bound(
+        "stem",
+        r"\(\frac{\sqrt[<<index>>]{x^k}\,\sqrt[<<inner>>]{x^<<inner_power>>}}{\sqrt{x}}\)",
+    ),
+    bound("stem", r"\(\sqrt[<<root>>]{x^<<root_power>>}\)"),
 ]
 
 
 def check_u18() -> dict[str, Any]:
     item = lu(18)
-    index, power, denominator = inputs(
-        item, "index", "power", "denominator", task=U18_TASK, bindings=U18_BINDINGS
+    index, inner, inner_power, root, root_power = inputs(
+        item,
+        "index",
+        "inner",
+        "inner_power",
+        "root",
+        "root_power",
+        task=U18_TASK,
+        bindings=U18_BINDINGS,
     )
-    # Method 1: rational exponents, added and subtracted.
-    by_exponents = power / index + Fraction(1, 2) - denominator
-    # Method 2: integer arithmetic at x = 2^m, with m a multiple of 2 * index so that every root is
-    # whole: the value of the quotient is 2^e and k = e / m.
-    m = int(2 * index) * 3
-    x = 2**m
-    cube = round(x ** (1 / int(index)))  # the index-th root of x, whole by the choice of m
-    need(cube ** int(index) == x, "x is not a perfect power of the index")
-    root_of_power = cube ** int(power)
-    square_root = isqrt(x)
-    need(square_root * square_root == x, "x is not a perfect square")
-    numerator = root_of_power * square_root
-    below = x ** int(denominator)
-    need(numerator & (numerator - 1) == 0 and below & (below - 1) == 0, "not powers of 2")
-    by_integers = Fraction((numerator.bit_length() - 1) - (below.bit_length() - 1), m)
-    need(by_exponents == by_integers, f"{by_exponents} and {by_integers} disagree")
+    stem_says(
+        item,
+        r"For all positive values of \(x\), ",
+        rf") is equivalent to \(\sqrt[{int(root)}]{{x^{int(root_power)}}}\). What is the value",
+    )
+    # Method 1: every radical as a rational power; equal exponents give a linear equation in k.
+    by_exponents = index * (root_power / root - inner_power / inner + Fraction(1, 2))
+
+    # Method 2: the radicals themselves, in floating point at two different positive values of x;
+    # the k that makes both sides agree is found by bisection (the left side grows with k).
+    def left(x: float, k: float) -> float:
+        return (
+            (x**k) ** (1 / float(index))
+            * (x ** float(inner_power)) ** (1 / float(inner))
+            / (x**0.5)
+        )
+
+    def right(x: float) -> float:
+        return (x ** float(root_power)) ** (1 / float(root))
+
+    found = []
+    for x in (3.0, 7.0):
+        lo, hi = -60.0, 60.0
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            if left(x, mid) < right(x):
+                lo = mid
+            else:
+                hi = mid
+        found.append((lo + hi) / 2)
+    need(abs(found[0] - found[1]) < 1e-9, f"the radicals give k = {found[0]} at 3, {found[1]} at 7")
+    by_radicals = Fraction(found[0]).limit_denominator(1000)
+    need(by_exponents == by_radicals, f"{by_exponents} and {by_radicals} disagree")
     key = entry_checks(item, [by_exponents])
     wrong = named_wrong(item)
+    half = Fraction(1, 2)
     need(
-        lib.parse(wrong["leaves-out-the-quotient"]) == power / index + Fraction(1, 2), "leaves-out"
+        lib.parse(wrong["multiplies-by-the-denominator"])
+        == index * (root_power / root - inner_power / inner - half),
+        "multiplies-by-the-denominator",
     )
-    need(lib.parse(wrong["subtracts-in-the-wrong-order"]) == -by_exponents, "wrong-order")
     need(
-        lib.parse(wrong["root-index-inverted"]) == index / power + Fraction(1, 2) - denominator,
-        "root-index-inverted",
+        lib.parse(wrong["drops-the-cube-root-factor"]) == index * (root_power / root + half),
+        "drops-the-cube-root-factor",
+    )
+    need(
+        lib.parse(wrong["inverts-the-right-exponent"])
+        == index * (root / root_power - inner_power / inner + half),
+        "inverts-the-right-exponent",
     )
     return record(
         "exact",
-        f"x^({power}/{index}) x^(1/2) / x^{int(denominator)} = x^({by_exponents})",
-        ["rational exponents added and subtracted", "whole roots at x = 2^18, integer exponent"],
+        f"k/{int(index)} + {inner_power}/{inner} - 1/2 = {root_power}/{root}: k = {by_exponents}",
+        ["rational exponents equated", "the radicals evaluated at two values of x"],
         key,
     )
 
 
-# -- q19: what a study design supports (structural) ---------------------------------------------
+# -- q19: what a survey design supports (structural) --------------------------------------------
 
-U19_TASK = "Which of the following conclusions is best supported by the study?"
+U19_TASK = "Which of the following conclusions is best supported by the survey?"
 U19_BINDINGS = [
-    bound("stem", "asked <<n>> teachers to volunteer for a study of a scheduling app"),
-    bound("stem", "randomly assigned <<half>> of the volunteers to the app group"),
-    bound("stem", "the other <<half>> volunteers to the paper-planner group"),
+    bound("stem", "randomly selected <<n>> of its teachers for a survey about a scheduling app"),
+    bound(
+        "stem", "Of the <<n>> teachers, <<users>> had chosen to use the app and <<others>> had not"
+    ),
 ]
 
 
-def claim_of(text: str) -> tuple[str, str]:
-    """(who the claim covers, what it says about cause), read from the main clause of an option."""
-    main = text.split(", but ")[0]
-    covers = "all-teachers" if "all teachers in the district" in main else "volunteers"
-    if "does not provide evidence" in main:
-        cause = "denies-cause"
-    elif "associated" in main:
-        cause = "association-only"
-    else:
-        cause = "cause"
-    return covers, cause
+def design_of(stem: str) -> dict[str, Any]:
+    """What the stem says about the design and the result, read from its words."""
+    return {
+        "selected_at_random": "randomly selected" in stem,
+        "assigned_at_random": "randomly assigned" in stem,
+        "chose_for_themselves": "had chosen to use the app" in stem,
+        "direction": "lower"
+        if "had a lower mean weekly planning time than" in stem
+        else "higher"
+        if "had a higher mean weekly planning time than" in stem
+        else None,
+        "beyond_chance": "larger than would be expected from random selection alone" in stem,
+    }
+
+
+def claim_read(text: str) -> dict[str, Any]:
+    """What an option claims, read from its own words (not from the design)."""
+    main = text.split(", but ")[0].split(", because ")[0]
+    return {
+        "covers": "district"
+        if "in the district" in main
+        else "surveyed"
+        if "who were surveyed" in main
+        else None,
+        "direction": "lower"
+        if "reduces" in main or "a lower mean" in main
+        else "higher"
+        if "a higher mean" in main
+        else "same"
+        if "the same mean" in main
+        else None,
+        "claims_cause": "reduces" in main
+        or "is the reason" in text
+        and "does not show" not in text,
+        "denies_wider": "says nothing about the other teachers" in text,
+    }
+
+
+def eliminated_by(claim: dict[str, Any], design: dict[str, Any]) -> str | None:
+    """The first reason the design rules a claim out, or None when it is licensed."""
+    if claim["direction"] != design["direction"]:
+        return "the result"
+    if claim["claims_cause"] and not design["assigned_at_random"]:
+        return "cause"
+    if design["selected_at_random"] and (claim["denies_wider"] or claim["covers"] != "district"):
+        return "scope"
+    if not design["selected_at_random"] and claim["covers"] == "district":
+        return "scope"
+    return None
 
 
 def check_u19() -> dict[str, Any]:
     item = lu(19)
-    n, half = inputs(item, "n", "half", task=U19_TASK, bindings=U19_BINDINGS)
-    need(2 * half == n, "the two groups must be the volunteers")
+    n, users, others = inputs(item, "n", "users", "others", task=U19_TASK, bindings=U19_BINDINGS)
+    need(users + others == n, "the two groups must be the surveyed teachers")
     stem = " ".join(b["text"] for b in item["stem"] if b["type"] == "paragraph")
-    assigned_at_random = "randomly assigned" in stem
-    random_sample = "randomly selected" in stem or "random sample" in stem
-    need(
-        assigned_at_random and not random_sample,
-        "the design must be random assignment of volunteers",
+    design = design_of(stem)
+    need(design["selected_at_random"] and not design["assigned_at_random"], "random selection only")
+    need(design["chose_for_themselves"], "the teachers must choose for themselves")
+    need(design["direction"] == "lower" and design["beyond_chance"], "a lower mean beyond chance")
+    # Method 1: build the one statement the design licenses (the district, the stated direction, no
+    # cause because nobody was assigned) and find the option that is exactly that statement.
+    who = (
+        "Teachers in the district who use the app"
+        if design["selected_at_random"]
+        else "The teachers who were surveyed and use the app"
     )
-    # Method 1: the design licenses a conclusion: random assignment licenses cause within the
-    # participants, random sampling would license generalization (it is absent), and the claim must
-    # stay inside both limits without giving up what is licensed. The options' claims are the
-    # explicit table below.
-    table = {
-        "A": ("all-teachers", "cause"),
-        "B": ("volunteers", "cause"),
-        "C": ("all-teachers", "association-only"),
-        "D": ("volunteers", "denies-cause"),
-    }
-    licensed = (
-        "volunteers" if not random_sample else "all-teachers",
-        "cause" if assigned_at_random else "association-only",
+    reason = (
+        ""
+        if design["assigned_at_random"]
+        else ", but the survey does not show that the app is the reason"
     )
-    by_design = [k for k, claim in table.items() if claim == licensed]
-    keyed(item, by_design)
-    # Method 2: the claim each option makes, read from its own words, compared with the table; the
-    # keyed option is the one that claims exactly the licensed scope and cause.
-    read = {k: claim_of(t) for k, t in item["options"].items()}
-    need(read == table, f"the options are read as {read}")
-    keyed(item, [k for k, claim in read.items() if claim == licensed])
+    expected = (
+        f"{who} probably have a {design['direction']} mean weekly planning time than those who do "
+        f"not{reason}."
+    )
+    keyed(item, [k for k, t in item["options"].items() if t == expected])
+    # Method 2: read each option's claim from its own words and eliminate what the design rules out.
+    claims = {k: claim_read(t) for k, t in item["options"].items()}
+    why = {k: eliminated_by(c, design) for k, c in claims.items()}
+    keyed(item, [k for k, reason_ in why.items() if reason_ is None])
     wrong = named_wrong(item)
-    need(read[wrong["assignment-implies-generalization"]] == ("all-teachers", "cause"), "B")
-    need(
-        "assigned to the two groups at random"
-        in item["options"][wrong["assignment-implies-generalization"]],
-        "B reason",
-    )
-    need(read[wrong["sample-and-assignment-reversed"]] == ("all-teachers", "association-only"), "C")
-    need(read[wrong["sampling-blocks-causation"]] == ("volunteers", "denies-cause"), "D")
-    need("not a random sample" in item["options"][wrong["sampling-blocks-causation"]], "D reason")
+    need(why[wrong["random-selection-implies-cause"]] == "cause", "A is not ruled out by cause")
+    need(why[wrong["random-selection-ignored"]] == "scope", "C is not ruled out by scope")
+    need(why[wrong["choice-reverses-the-result"]] == "the result", "D is not ruled out by result")
     return record(
         "structural",
-        "random assignment, volunteers: cause for them, no generalization",
-        ["scope and cause licensed by the design", "claim read from the words of each option"],
+        "random selection, self-chosen use: a district association, no cause",
+        ["the one statement the design licenses, built", "each claim read and ruled out or kept"],
     )
 
 
@@ -2611,14 +2794,21 @@ def check_u21() -> dict[str, Any]:
     need(len(corners) == 3, f"the region has {len(corners)} corners")
     values = {corner: f * corner[0] + corner[1] for corner in corners}
     by_corners = max(values.values())
-    # Method 2: scan the whole-number points of a box and take the largest value on the region.
-    best = max(
-        f * x + y
-        for x in range(-5, 31)
-        for y in range(-5, 21)
-        if feasible(Fraction(x), Fraction(y))
-    )
-    need(Fraction(best) == by_corners, f"the scan finds {best}, the corners {by_corners}")
+    # Method 2, written without `feasible`: row by row. For a whole y at or above the floor,
+    # x - y >= d gives x >= d + y and x + a y <= c gives x <= c - a y; a row is empty when the
+    # bounds cross, and on a row the largest value of f x + y is at its largest x, c - a y.
+    best = None
+    for y in range(int(z), 200):
+        x_low, x_high = d + y, c - a * y
+        if x_low > x_high:
+            continue
+        value = f * x_high + y
+        best = value if best is None or value > best else best
+    need(best is not None and best == by_corners, f"the rows give {best}, the corners {by_corners}")
+    # The bound behind it: f x + y <= f (c - a y) + y = f c - (f a - 1) y <= f c for y >= 0, reached
+    # at (c, 0), which meets each of the three original conditions as they are written.
+    need(f * a >= 1 and z == 0 and f * c == by_corners, "the bound f c is not the greatest value")
+    need(c + a * 0 <= c and c - 0 >= d and 0 >= z, "the point (c, 0) is not on the region")
     options = numeric_options(item)
     key_letter(item, options, by_corners)
     wrong = named_wrong(item)
@@ -2634,7 +2824,7 @@ def check_u21() -> dict[str, Any]:
         "corners "
         + ", ".join(f"({int(x)}, {int(y)})" for x, y in sorted(values))
         + f"; greatest value {by_corners}",
-        ["corners from pairs of boundary lines", "scan of whole-number points in a box"],
+        ["corners from pairs of boundary lines", "rows of whole y with their own bounds on x"],
     )
 
 
@@ -2654,7 +2844,7 @@ def check_u22() -> dict[str, Any]:
         item, "x1", "y1", "x2", "y2", "xq", task=U22_TASK, bindings=U22_BINDINGS
     )
     need(x2 - x1 == 2, "this check reads two inputs two apart")
-    stem_says(item, "where \\(a\\) and \\(b\\) are positive constants")
+    stem_says(item, r"\(f(x) = a \cdot b^x\), where \(a\) and \(b\) are positive constants.")
     # Method 1: b^2 = y2 / y1 with b positive, then a from f(x1), then f(xq).
     base = exact_root(y2 / y1)
     a_value = y1 / base ** int(x1)

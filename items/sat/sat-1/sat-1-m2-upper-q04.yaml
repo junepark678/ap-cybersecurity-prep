@@ -60,7 +60,7 @@ rationale:
 - type: paragraph
   text: Of the residents who commute by bicycle, \(27 + 21 + 12 = 60\) in all, 27 are students. The probability that a randomly selected bicycle commuter is a student is \(\frac{27}{60} = \frac{9}{20}\). Either 9/20 or 0.45 is accepted.
 - type: paragraph
-  text: The value \(\frac{27}{200}\) is the probability that a resident chosen from all 200 is a student who commutes by bicycle. The value \(\frac{27}{58}\) is the probability that a student, not a bicycle commuter, was chosen to commute by bicycle. The value \(\frac{29}{100}\) is the probability that a resident chosen from all 200 is a student.
+  text: The value \(\frac{27}{200}\) is the probability that a resident chosen from all 200 is a student who commutes by bicycle. The value \(\frac{27}{58}\) reverses the condition. Of the 58 students, 27 commute by bicycle, so it is the probability of commuting by bicycle given that the selected resident is a student. The value \(\frac{29}{100}\) is the probability that a resident chosen from all 200 is a student.
 distractors:
 - value: 27/200
   error: divides-by-all-residents

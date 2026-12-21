@@ -3019,7 +3019,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q01
   response_format: choice-4
-  item_hash: b8b4640e596c53abd9c47cb30cc600d3d0326ce38b3e975934912292af545bc4
+  item_hash: 0670455ec051913be215a035df546f6d914dad7c489c32d5c97e08ddca053bb8
   slot_hash: 3a00f33c07ccfb8072e71b69c7b66a64d6b53c53d20a7fdb5ef5bb31a9f0812e
   author:
     model: claude-sonnet-5-5
@@ -3028,9 +3028,9 @@ rows:
   machine:
     kind: structural
     methods:
-    - exact value of the parabola at the input
+    - exact crossings from the vertex form
     - drawn curve read back from its pixels
-    reference: g(x) = (x - 2)^2 - 9, g(4) = -5
+    reference: 'g(x) = (x - 2)^2 - 9: crossings -1 and 5, gap 6'
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -3101,7 +3101,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q03
   response_format: choice-4
-  item_hash: b0698e09eacdd7a5bba8970dc26070a3a1091a00df9febc01ea3a6f7fc361c55
+  item_hash: 40ef98d23b0920805383d699516e32fe2d166acc92ba8a9a25ddb871aeb7bf24
   slot_hash: 3767844400b2b5cc436b90a03ac9f3d049b06c8e3ac55bcc18c44d1e1c1c3c56
   author:
     model: claude-sonnet-5-5
@@ -3110,9 +3110,9 @@ rows:
   machine:
     kind: exact
     methods:
-    - trapezoid formula, height AD
+    - rectangle plus triangle from the labels
     - shoelace formula on the drawn corners
-    reference: (20 + 11) / 2 x 12 = 186
+    reference: 10 x 8 + (1/2)(10)(12) = 140
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -3142,7 +3142,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q04
   response_format: spr
-  item_hash: 9177e7a5a7b4f123ade6d2872ef21e6dd68ada68d8c40e00387ee287bb2800a2
+  item_hash: e313bc73f53a0f2d253ab17bb9bc1c2e38d58ca3c44a83a9266e3ed464cf6785
   slot_hash: e7cff123b07eb94fbf8385d821ed638ba1fe4cdd24dfb9088429f466ff368cc5
   author:
     model: claude-sonnet-5-5
@@ -3225,7 +3225,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q06
   response_format: spr
-  item_hash: 833377eecacdf339f973c7713c46ffdaa85a5165fea50b5d8cd015cd4381a267
+  item_hash: 7680e6f168ae8bf9abf26e3b89869b36a94a85a42d8d22eac59822bcd8db0e2c
   slot_hash: 930b2c8f5494a29f03d1bd0200b671cfa7627377e5949e7cf95f481dde5b419c
   author:
     model: claude-sonnet-5-5
@@ -3236,9 +3236,9 @@ rows:
     methods:
     - slope and intercept from the two marked points
     - line read back from the drawn pixels
-    reference: y = 30 - 2x, y = 3 at x = 27/2
+    reference: y = 4 + 2x, y = 4 at x = 0
     accepted_forms:
-    - '13.5'
+    - '4'
     distractors: reproduced
     result: pass
   screens:
@@ -3311,7 +3311,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q08
   response_format: choice-4
-  item_hash: 7f01505a3fb469278db20525a860adec5cfd8edcf05c1dc5e68e6fd0d850c4e3
+  item_hash: 0f5345c5caab07cdcce4c55d4ee852711fcff852cf6cf91aa89b27965457a611
   slot_hash: 68a39714272488295ba1529a035c043d2a1536cbc2a663e9d82fdcfd43ccced7
   author:
     model: claude-sonnet-5-5
@@ -3393,7 +3393,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q10
   response_format: choice-4
-  item_hash: 22419df0a54afaac4bf00d505650513d7271ee8f8fd1e63a5395e58db2ec8309
+  item_hash: eef2052247cab9b9a9fdbca5f178d72593e4b8bd1430e777756c1d7ff41bb015
   slot_hash: b911a43347c0cc3cc99050fda155b17c416f5288f9cccc53c9c37d3cbc3c48ac
   author:
     model: claude-sonnet-5-5
@@ -3434,7 +3434,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q11
   response_format: spr
-  item_hash: 48c5ba6e26d4756a8a251b70162a2dba9683be17ceb1f129b390003ded07bd9e
+  item_hash: 25742673c7dd4af6c7fbaece987d9155e7c34c9c5a432055b0570d7030bd8eb4
   slot_hash: ffa31262a6d4bb8cc4683b359a3bc4fae021cb300fa9671c046003a7fdcb0167
   author:
     model: claude-sonnet-5-5
@@ -3443,9 +3443,9 @@ rows:
   machine:
     kind: exact
     methods:
-    - substitution in the volume and saline equations
-    - scan of tenths of a liter
-    reference: '12 L at 38% from 20% and 50%: 36/5 L'
+    - substitution in the mass and nitrogen equations
+    - scan of tenths of a kilogram
+    reference: '12 kg at 38% from 20% and 50%: 36/5 kg'
     accepted_forms:
     - '7.2'
     distractors: reproduced
@@ -3476,7 +3476,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q12
   response_format: choice-4
-  item_hash: 24150841fdf7904c5b38a2b2c8aa4e627e68c3e8ce209feeab0aedb7cfb6f72d
+  item_hash: f485053c707219d9643da3a38de2ed1cd6fdd4cba8413177234bab00b54cd124
   slot_hash: 78d410c1659ae1905a0376484d18091473d5038925c50f16cea6b226400968b4
   author:
     model: claude-sonnet-5-5
@@ -3485,9 +3485,9 @@ rows:
   machine:
     kind: exact
     methods:
-    - sample mean minus and plus the margin
-    - midpoint and half-width of each printed interval
-    reference: '41.8 plus or minus 1.6: 40.2 to 43.4 hours'
+    - half the width of the reported interval
+    - each printed claim read and eliminated
+    reference: '24.6 to 27.4: margin 7/5, mean 26'
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -3640,7 +3640,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q16
   response_format: choice-4
-  item_hash: da98f3c94455b621f2d8f6a83b0f23d31fa810c468982248c366ec210e138ded
+  item_hash: f89d37635990da0d1022af42c364adbdc2a435ac2db9200727dd92c789c07dcc
   slot_hash: c2ab0d4fc6933cf8ee2c84581fa55dcbd53ef0727369d54f75c9a3651a5819ae
   author:
     model: claude-sonnet-5-5
@@ -3722,7 +3722,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q18
   response_format: spr
-  item_hash: ea1ff2088391286826069703c71f9e19d9e35bfe13efd6913a711842a7ad0516
+  item_hash: 9471300eaf35806460c0681d7ad7c2912092b54b20c11933b30c86a1c1cd0569
   slot_hash: b362531311e43f0bd9ef1317e15002f6fbd1164d8300b97b8cb196b16a7e88c6
   author:
     model: claude-sonnet-5-5
@@ -3731,15 +3731,13 @@ rows:
   machine:
     kind: exact
     methods:
-    - rational exponents added and subtracted
-    - whole roots at x = 2^18, integer exponent
-    reference: x^(5/3) x^(1/2) / x^2 = x^(1/6)
+    - rational exponents equated
+    - the radicals evaluated at two values of x
+    reference: 'k/4 + 2/3 - 1/2 = 5/6: k = 8/3'
     accepted_forms:
-    - '.1666'
-    - '.1667'
-    - '0.166'
-    - '0.167'
-    - 1/6
+    - '2.666'
+    - '2.667'
+    - 8/3
     distractors: reproduced
     result: pass
   screens:
@@ -3768,7 +3766,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q19
   response_format: choice-4
-  item_hash: c00d430e4a17cea18b2c044d21faf5be8d39ec772bb47ed50fb347d1cbdf251d
+  item_hash: d6bfc12f81bf6b00db63f101f6173fcca5f3081e42ec1edcf582d50162f7ca4f
   slot_hash: 4acfe324322e0b270ff6f658e0e393cb7b0889ee5d4ada5585cf2f700fbf31ae
   author:
     model: claude-sonnet-5-5
@@ -3777,9 +3775,9 @@ rows:
   machine:
     kind: structural
     methods:
-    - scope and cause licensed by the design
-    - claim read from the words of each option
-    reference: 'random assignment, volunteers: cause for them, no generalization'
+    - the one statement the design licenses, built
+    - each claim read and ruled out or kept
+    reference: 'random selection, self-chosen use: a district association, no cause'
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -3860,7 +3858,7 @@ rows:
     kind: exact
     methods:
     - corners from pairs of boundary lines
-    - scan of whole-number points in a box
+    - rows of whole y with their own bounds on x
     reference: corners (2, 0), (6, 4), (14, 0); greatest value 42
     accepted_forms: []
     distractors: reproduced

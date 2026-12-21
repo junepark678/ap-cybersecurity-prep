@@ -40,10 +40,10 @@ U = machine.U
 STRUCTURAL = {U.format(1), U.format(6), U.format(19)}
 SPR_M2_UPPER = {
     U.format(4): [".45"],
-    U.format(6): ["13.5"],
+    U.format(6): ["4"],
     U.format(7): ["14.66", "14.67", "44/3"],
     U.format(11): ["7.2"],
-    U.format(18): [".1666", ".1667", "0.166", "0.167", "1/6"],
+    U.format(18): ["2.666", "2.667", "8/3"],
 }
 
 
@@ -101,11 +101,12 @@ def test_m2_upper_spr_wrong_values_are_refused_and_equivalent_spellings_accepted
     assert lib.accepts("44/3", fraction, cut) and lib.accepts("14.67", fraction, cut)
     assert lib.accepts("14.66", fraction, cut) and not lib.accepts("14.6", fraction, cut)
     assert not lib.accepts("14.7", fraction, cut) and not lib.accepts("32/3", fraction, cut)
-    sixth = lib.parse("1/6")
-    cut = lib.values_by_digit_cut(sixth)
-    assert lib.accepts(".1666", sixth, cut) and lib.accepts(".1667", sixth, cut)
-    assert lib.accepts("0.167", sixth, cut) and not lib.accepts(".167", sixth, cut)
-    assert not lib.accepts("-1/6", sixth, cut) and not lib.accepts("13/6", sixth, cut)
+    eight_thirds = lib.parse("8/3")
+    cut = lib.values_by_digit_cut(eight_thirds)
+    for spelling in ("8/3", "2.666", "2.667", "16/6"):
+        assert lib.accepts(spelling, eight_thirds, cut), spelling
+    for spelling in ("2.67", "2.66", "5/2", "-4/3", "16/3", "62/15"):
+        assert not lib.accepts(spelling, eight_thirds, cut), spelling
 
 
 def test_the_m2_upper_key_sequence_has_balance_and_no_run() -> None:
@@ -124,7 +125,7 @@ def test_the_m2_upper_key_sequence_has_balance_and_no_run() -> None:
 M2_UPPER_PARAMS = [
     (1, "h: 2", "h: 3"),
     (2, "den: 4", "den: 5"),
-    (3, "bottom: 20", "bottom: 21"),
+    (3, "width: 10", "width: 11"),
     (4, "n02: 27", "n02: 28"),
     (5, "b: 30", "b: 31"),
     (6, "rate: 2", "rate: 3"),
@@ -133,14 +134,14 @@ M2_UPPER_PARAMS = [
     (9, "de: 10", "de: 11"),
     (10, "c: 3", "c: 4"),
     (11, "total: 12", "total: 13"),
-    (12, "margin: '1.6'", "margin: '1.7'"),
+    (12, "lo: '24.6'", "lo: '24.8'"),
     (13, "out: 50", "out: 51"),
     (14, "bd: 8", "bd: 9"),
     (15, "add: 4", "add: 5"),
     (16, "c: 5", "c: 6"),
     (17, "r: 5", "r: 6"),
-    (18, "power: 5", "power: 4"),
-    (19, "half: 20", "half: 21"),
+    (18, "root_power: 5", "root_power: 4"),
+    (19, "users: 24", "users: 25"),
     (20, "line: 3", "line: 4"),
     (21, "c: 14", "c: 15"),
     (22, "y2: 2", "y2: 3"),
@@ -183,27 +184,34 @@ def test_a_changed_m2_upper_key_fails_its_check(copy_of_items: Path, number: int
 @pytest.mark.parametrize(
     ("number", "old", "new"),
     [
-        (3, "reads: '186'", "reads: '185'"),
-        (3, "expr: (20+11)/2*12", "expr: (20+11)/2*13"),
+        (3, "reads: '140'", "reads: '141'"),
+        (3, "expr: 10*8+10*12/2", "expr: 10*8+10*13/2"),
         (3, "op: evaluate", "op: plot"),
         (7, "lowest point at (3.5, 0)", "lowest point at (3.4, 0)"),
+        (7, "lowest point at (3.5, 0)", "highest point at (3.5, 0)"),
         (7, "two points, (1.667, 3.667)", "two points, (1.667, 3.766)"),
         (7, "two points, (1.667, 3.667) and (9, 11)", "two points, (3.667, 1.667) and (11, 9)"),
+        (7, "the line crosses the V", "the line is tangent to the V"),
         (7, "y from -2 to 14", "y from -2 to 10"),
         (7, "and (9, 11)", "and (9, 12)"),
         (7, "expr: x+2", "expr: x+3"),
         (7, "a V-shaped curve with", "a V-shaped curve that the line meets at two points, with"),
-        (12, "reads: '40.2'", "reads: '40.3'"),
-        (12, "reads: '43.4'", "reads: '43.5'"),
-        (12, "expr: 41.8-1.6", "expr: 41.8-1.7"),
+        (12, "reads: '1.4'", "reads: '1.5'"),
+        (12, "expr: (27.4-24.6)/2", "expr: (27.4-24.4)/2"),
         (16, "x about -0.742", "x about -0.724"),
         (16, "and 6.742;", "and 6.724;"),
         (16, "y from -2 to 12", "y from -2 to 8"),
-        (16, "their product is -25", "their sum is -25"),
-        (16, "product is -25", "product is 25"),
-        (16, "peak at (3, 9)", "peak at (3, 8)"),
+        (16, "their product is about -25", "their sum is about -25"),
+        (16, "their product is about -25", "their product is exactly -25"),
+        (16, "their product is about -25", "their product is about 25"),
+        (16, "a peak at (3, 9)", "a minimum at (3, 9)"),
+        (16, "has a peak at (3, 9)", "has a peak at (3, 8)"),
+        (16, "touches y = 0 at x = 0", "touches y = 5 at x = 0"),
         (16, "x = 0 and x = 6", "x = 0 and x = 5"),
+        (16, "the line y = 5 crosses", "the line x = 5 crosses"),
+        (16, "the line y = 5 crosses", "the line y = 6 crosses"),
         (16, "crosses the curve at four points", "crosses the curve at three points"),
+        (16, "in the same window", "in a smaller window"),
     ],
 )
 def test_the_m2_upper_calculator_paths_are_checked_for_what_they_read(
@@ -238,10 +246,12 @@ def test_two_m2_upper_plots_swapped_fail(
     ("number", "old", "new"),
     [
         (1, "(x-2)^2-9", "(x-2)^2-8"),
-        (3, 'label: "15"', 'label: "16"'),
-        (3, "x: 11, y: 12", "x: 12, y: 12"),
-        (6, "y: 26, mark", "y: 27, mark"),
-        (6, "30-2*x", "30-3*x"),
+        (3, 'label: "13"', 'label: "14"'),
+        (3, "x: 5, y: 20", "x: 5, y: 21"),
+        (3, "x: 10, y: 8", "x: 10, y: 9"),
+        (3, 'label: "12"', 'label: "11"'),
+        (6, "y: 12, mark", "y: 13, mark"),
+        (6, "4+2*x", "4+3*x"),
         (14, 'label: "8"', 'label: "9"'),
         (14, "x: 8, y: 0", "x: 9, y: 0"),
         (14, "x: 0, y: 15", "x: 0, y: 16"),
@@ -259,20 +269,52 @@ def test_an_m2_upper_figure_changed_without_its_params_or_its_drawing_fails(
         machine.CHECKS[name]()
 
 
-def test_a_drawn_m2_upper_curve_is_read_from_its_pixels(copy_of_items: Path) -> None:
-    """The graph-reading checks take a second reading from the drawn polyline, so a drawing whose
-    curve moved fails even when the spec, the params and the key all agree."""
+def test_a_drawn_m2_upper_curve_is_read_from_its_pixels(
+    copy_of_items: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The graph-reading checks take a second reading from the drawn polyline. A curve drawn one
+    unit too high, which the generic figure validator is made to accept here so that the test
+    reaches the item's own readback, fails at the gap the drawing shows between its crossings."""
     path = copy_of_items / "figures" / "sat-1-m2-upper-q01.svg"
     svg = path.read_text(encoding="utf-8")
-    assert machine.read_at(machine.drawn_curve(svg, "g"), 4.0) == pytest.approx(-5.0, abs=0.05)
-    path.write_text(svg.replace('data-ymax="8"', 'data-ymax="9"', 1), encoding="utf-8")
-    with pytest.raises(machine.CheckFailure):
+    points = machine.drawn_curve(svg, "g")
+    crossings = machine.crossings_of(points)
+    assert crossings[1] - crossings[0] == pytest.approx(6.0, abs=0.05)
+
+    def raised(match: re.Match[str]) -> str:
+        pairs = [pair.split(",") for pair in match.group(1).split()]
+        return 'points="' + " ".join(f"{x},{float(y) - 26:.2f}" for x, y in pairs) + '"'
+
+    drawn = re.search(r'<polyline[^>]*data-curve="g"[^>]*>', svg)
+    assert drawn is not None
+    moved = re.sub(r'points="([^"]*)"', raised, drawn.group(0))
+    path.write_text(svg.replace(drawn.group(0), moved, 1), encoding="utf-8")
+    monkeypatch.setattr(sat_figures, "check_svg", lambda spec, svg: [])
+    with pytest.raises(machine.CheckFailure, match="the drawing reads"):
+        machine.check_u01()
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("from above to below at x = −1", "from above to below at x = −2"),
+        ("from below to above at x = 5", "from below to above at x = 6"),
+        ("crosses the x-axis from below to above at x = 5.", "crosses the y-axis at y = 5."),
+    ],
+)
+def test_the_q01_text_alternative_alone_is_enough_to_answer(
+    copy_of_items: Path, old: str, new: str
+) -> None:
+    """A student who cannot see the graph answers from the long description, which names both
+    crossings; a description that names other crossings, or one, fails the check."""
+    edit(copy_of_items / "sat-1-m2-upper-q01.yaml", old, new)
+    with pytest.raises(machine.CheckFailure, match="long description"):
         machine.check_u01()
 
 
 def test_an_m2_upper_geometry_check_reads_the_drawn_coordinates(copy_of_items: Path) -> None:
     spec_path = copy_of_items / "figures" / "sat-1-m2-upper-q03.fig.yaml"
-    edit(spec_path, "x: 20, y: 0, label: B", "x: 22, y: 0, label: B")
+    edit(spec_path, "x: 10, y: 0, label: B", "x: 12, y: 0, label: B")
     with pytest.raises(sat_figures.FigureError):
         sat_figures.render(sat_figures.load_spec(spec_path))
     with pytest.raises(machine.CheckFailure):
@@ -309,19 +351,55 @@ def test_the_m2_upper_geometry_figures_label_every_arm_and_keep_their_labels_apa
 
 def test_the_m2_upper_figure_text_never_gives_the_key() -> None:
     """The alt text and the long description say what the figure shows, never the answer."""
-    for number, forbidden in ((1, ("-5",)), (3, ("186",)), (6, ("13.5", "27/2")), (14, ("36/85",))):
+    for number, forbidden in (
+        (1, ("distance",)),
+        (3, ("140",)),
+        (6, ("(0, 4)", "intercept")),
+        (14, ("36/85",)),
+    ):
         record = machine.load(U.format(number))
         text = record["figure"]["alt"] + " " + record["figure"]["long_description"]
         for value in forbidden:
             assert value not in text.replace("−", "-"), (number, value)
 
 
-def test_the_m2_upper_study_item_is_read_by_the_design_it_describes(copy_of_items: Path) -> None:
-    """A design with a random sample would license another conclusion, so the check refuses it."""
-    path = copy_of_items / "sat-1-m2-upper-q19.yaml"
-    edit(path, "asked 40 teachers to volunteer", "randomly selected 40 teachers")
-    with pytest.raises(machine.CheckFailure):
+def test_the_m2_upper_survey_item_is_read_by_the_design_it_describes(copy_of_items: Path) -> None:
+    """A design that also assigned the teachers at random would license a claim about cause, and a
+    result that was not beyond chance would license no claim; the check refuses each, with every
+    binding still satisfied."""
+    assigned = copy_of_items / "sat-1-m2-upper-q19.yaml"
+    edit(
+        assigned,
+        "The teachers who used the app had a lower",
+        "The district also randomly assigned the teachers to use the app or not. The teachers "
+        "who used the app had a lower",
+    )
+    with pytest.raises(machine.CheckFailure, match="random selection only"):
         machine.check_u19()
+
+
+def test_the_m2_upper_survey_item_refuses_a_result_that_is_not_beyond_chance(
+    copy_of_items: Path,
+) -> None:
+    edit(
+        copy_of_items / "sat-1-m2-upper-q19.yaml",
+        "larger than would be expected from random selection alone",
+        "smaller than would be expected from random selection alone",
+    )
+    with pytest.raises(machine.CheckFailure, match="beyond chance"):
+        machine.check_u19()
+
+
+def test_the_pattern_of_the_options_must_not_name_the_key_at_q10() -> None:
+    """Each wrong option of the old set differed from the key in one feature, so the key alone
+    agreed most with the others; the new set is built so that it does not."""
+    old = {"A": (27, 5, 1), "B": (3, 5, 1), "C": (3, 7, 1), "D": (3, 5, 5)}
+    assert machine.key_alone_agrees_most(old, "B")
+    current = {
+        letter: machine.monomial(text)
+        for letter, text in machine.load(U.format(10))["options"].items()
+    }
+    assert not machine.key_alone_agrees_most(current, "B")
 
 
 @pytest.mark.parametrize(
@@ -349,7 +427,44 @@ def test_the_m2_upper_study_item_is_read_by_the_design_it_describes(copy_of_item
         (8, r"\(x = 8\)", r"\(x = -8\)"),
         (5, "reach the water", "reach its greatest height"),
         (16, r"\lvert x^2 - 6x \rvert = 5", r"x^2 - 6x = 5"),
-        (19, "randomly assigned 20 of the volunteers", "randomly selected 20 of the volunteers"),
+        (18, r"\sqrt[4]{x^k}", r"\sqrt[4]{x^{-k}}"),
+        (18, "is equivalent to", "is greater than"),
+        (8, r"crosses the \(x\)-axis at \(x = 8\)", r"crosses the \(y\)-axis at \(x = 8\)"),
+        (3, r"Quadrilateral \(ABCE\) is a rectangle", r"Quadrilateral \(ABCD\) is a rectangle"),
+        (3, r"midpoint of \(EC\)", r"midpoint of \(DC\)"),
+        (6, "filled with water at a constant rate", "filled with water at a varying rate"),
+        (
+            6,
+            r"\(y\), \(x\) minutes after the filling began",
+            r"\(x\), \(y\) minutes after the filling began",
+        ),
+        (14, r"right angle at \(B\)", r"right angle at \(D\)"),
+        (22, r"a \cdot b^x", "a + b^x"),
+        (
+            12,
+            "all moths in the field is likely within 1.4 millimeters",
+            "all moths in the barn is likely within 1.4 millimeters",
+        ),
+        (
+            12,
+            "all moths in the field is likely within 1.4 millimeters",
+            "all moths in the field is unlikely to be within 1.4 millimeters",
+        ),
+        (
+            19,
+            "had a lower mean weekly planning time than the teachers who did not",
+            "had a higher mean weekly planning time than the teachers who did not",
+        ),
+        (
+            19,
+            "Teachers in the district who use the app probably have a lower",
+            "Teachers in the district who use the app probably have a higher",
+        ),
+        (
+            19,
+            "but the survey does not show that the app is the reason",
+            "but the survey shows that the app is the reason",
+        ),
     ],
 )
 def test_a_changed_m2_upper_statement_fails_its_check(

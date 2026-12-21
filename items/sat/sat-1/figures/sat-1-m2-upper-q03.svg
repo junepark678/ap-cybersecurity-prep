@@ -1,29 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="408" height="280" viewBox="0 0 408 280" role="img" font-family="sans-serif" font-size="14">
-<title>Trapezoid ABCD with four labelled sides</title>
-<rect width="408" height="280" fill="#ffffff"/>
-<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="16" data-xmin="0" data-ymax="12">
-<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Trapezoid ABCD with four labelled sides</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="408" viewBox="0 0 248 408" role="img" font-family="sans-serif" font-size="14">
+<title>Pentagon ABCDE with height DF</title>
+<rect width="248" height="408" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="16" data-xmin="0" data-ymax="20">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Pentagon ABCDE with height DF</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
-<line class="segment" data-from="A" data-to="B" x1="44" y1="240" x2="364" y2="240"/>
-<line class="segment" data-from="B" data-to="C" x1="364" y1="240" x2="220" y2="48"/>
-<line class="segment" data-from="C" data-to="D" x1="220" y1="48" x2="44" y2="48"/>
-<line class="segment" data-from="D" data-to="A" x1="44" y1="48" x2="44" y2="240"/>
-<polyline class="right-angle" data-at="A" data-from="B" data-to="D" points="55,240 55,229 44,229"/>
-<polyline class="right-angle" data-at="D" data-from="A" data-to="C" points="44,59 55,59 55,48"/>
+<line class="segment" data-from="A" data-to="B" x1="44" y1="368" x2="204" y2="368"/>
+<line class="segment" data-from="B" data-to="C" x1="204" y1="368" x2="204" y2="240"/>
+<line class="segment" data-from="C" data-to="D" x1="204" y1="240" x2="124" y2="48"/>
+<line class="segment" data-from="D" data-to="E" x1="124" y1="48" x2="44" y2="240"/>
+<line class="segment" data-from="E" data-to="A" x1="44" y1="240" x2="44" y2="368"/>
+<line class="segment" data-from="E" data-to="F" x1="44" y1="240" x2="124" y2="240"/>
+<line class="segment" data-from="F" data-to="C" x1="124" y1="240" x2="204" y2="240"/>
+<line class="segment" data-from="D" data-to="F" x1="124" y1="48" x2="124" y2="240"/>
+<polyline class="right-angle" data-at="A" data-from="B" data-to="E" points="55,368 55,357 44,357"/>
+<polyline class="right-angle" data-at="B" data-from="A" data-to="C" points="193,368 193,357 204,357"/>
+<polyline class="right-angle" data-at="F" data-from="D" data-to="E" points="124,229 113,229 113,240"/>
 </g>
 <g class="labels" fill="#111111" text-anchor="middle">
-<circle class="vertex" data-id="A" cx="44" cy="240" r="3"/>
-<circle class="vertex" data-id="B" cx="364" cy="240" r="3"/>
-<circle class="vertex" data-id="C" cx="220" cy="48" r="3"/>
-<circle class="vertex" data-id="D" cx="44" cy="48" r="3"/>
-<text class="point-label" data-id="A" x="32.93" y="253.57">A</text>
-<text class="point-label" data-id="B" x="376.57" y="251.16">B</text>
-<text class="point-label" data-id="C" x="230.87" y="44.18">C</text>
-<text class="point-label" data-id="D" x="32.93" y="44.43">D</text>
-<text class="segment-label" data-from="A" data-to="B" x="204" y="258">20</text>
-<text class="segment-label" data-from="B" data-to="C" x="303.2" y="139.6">15</text>
-<text class="segment-label" data-from="C" data-to="D" x="132" y="38">11</text>
-<text class="segment-label" data-from="D" data-to="A" x="30" y="148">12</text>
+<circle class="vertex" data-id="A" cx="44" cy="368" r="3"/>
+<circle class="vertex" data-id="B" cx="204" cy="368" r="3"/>
+<circle class="vertex" data-id="C" cx="204" cy="240" r="3"/>
+<circle class="vertex" data-id="D" cx="124" cy="48" r="3"/>
+<circle class="vertex" data-id="E" cx="44" cy="240" r="3"/>
+<circle class="vertex" data-id="F" cx="124" cy="240" r="3"/>
+<text class="point-label" data-id="A" x="36.11" y="384.57">A</text>
+<text class="point-label" data-id="B" x="211.89" y="384.57">B</text>
+<text class="point-label" data-id="C" x="217.88" y="243.15">C</text>
+<text class="point-label" data-id="D" x="124" y="39">D</text>
+<text class="point-label" data-id="E" x="30.12" y="243.15">E</text>
+<text class="point-label" data-id="F" x="133.9" y="235.1">F</text>
+<text class="segment-label" data-from="A" data-to="B" x="124" y="386">10</text>
+<text class="segment-label" data-from="B" data-to="C" x="218" y="308">8</text>
+<text class="segment-label" data-from="C" data-to="D" x="176.92" y="142.62">13</text>
+<text class="segment-label" data-from="D" data-to="E" x="71.08" y="142.62">13</text>
+<text class="segment-label" data-from="E" data-to="A" x="30" y="308">8</text>
+<text class="segment-label" data-from="D" data-to="F" x="138" y="148">12</text>
 </g>
 </g>
 </svg>
