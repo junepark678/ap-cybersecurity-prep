@@ -1,0 +1,17 @@
+schema_version: 1
+id: bc-5-mcq-a-q13
+kind: function-graph
+title: Graph of P
+window:
+  x: [-1, 8]
+  y: [0, 14]
+grid:
+  step: 2
+scale: 35
+curves:
+- id: p
+  expr: 12/(1+((12/3)-1)*exp(-0.25*x))
+  domain: [0, 8]
+  label: {text: y = P(x), x: '6.3', y: '10.2'}
+points:
+- {curve: p, x: 0, y: 3, mark: filled}

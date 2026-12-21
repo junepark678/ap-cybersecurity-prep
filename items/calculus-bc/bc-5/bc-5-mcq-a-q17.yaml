@@ -1,0 +1,57 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q17
+slot:
+  number: 17
+  module: mcq-a
+  unit: 2
+  strand: u2-differentiability
+  skill_group: '3.B-3.D'
+  representation: verbal
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: B
+  fingerprint: {task_shape: justify, given: words, concept: differentiable-implies-continuous-reasoning}
+stem:
+  - type: paragraph
+    text: 'A function f is differentiable at every point of the open interval \((0,1)\). Which statement must be true?'
+options:
+  A: 'The derivative f′ is continuous at every point of \((0,1)\).'
+  B: 'The function f is continuous at every point of \((0,1)\).'
+  C: 'The function f has a local maximum or minimum at every point of \((0,1)\).'
+  D: 'The function f is bounded on the entire open interval \((0,1)\).'
+key: B
+solution:
+  - type: paragraph
+    text: 'Differentiability at a point implies continuity there: if f′(c) exists, then f(x)−f(c)=((f(x)−f(c))/(x−c))(x−c) tends to f′(c)·0=0 as x approaches c. Applying this at every c in (0,1) proves f is continuous throughout the interval. Differentiability does not require the derivative to be continuous, and it does not force extrema or boundedness on an open interval.'
+methods:
+  - name: derivative-definition-continuity
+    summary: Use the derivative limit multiplied by x−c to show f(x)−f(c) tends to zero at each interior point c.
+  - name: theorem-implication
+    summary: Apply the theorem that differentiability at each point implies continuity at each point.
+distractors:
+  - option: A
+    error: confuse-differentiability-with-continuous-derivative
+    note: A function may be differentiable while its derivative is discontinuous.
+  - option: C
+    error: confuse-differentiability-with-extremum
+    note: Differentiability alone does not imply a local extremum.
+  - option: D
+    error: infer-global-boundedness
+    note: A continuous, differentiable function on an open or unbounded interval need not be bounded.
+skeleton: Identify the pointwise continuity consequence of differentiability and distinguish it from stronger claims about derivatives, extrema, or boundedness.
+params:
+  left: 0
+  right: 1
+bindings:
+  - {in: stem, at: '0', text: 'A function f is differentiable at every point of the open interval \((<<left>>,<<right>>)\).'}
+  - {in: stem, at: '0', text: 'Which statement must be true?'}
+task: Which statement must be true?

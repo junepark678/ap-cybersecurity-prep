@@ -1,0 +1,46 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q27
+slot:
+  number: 27
+  module: mcq-a
+  unit: 9
+  strand: u9-parametric-arc-length
+  skill_group: '1.E-1.F'
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: parametric, concept: parametric-arc-length-perfect-square}
+stem:
+  - type: paragraph
+    text: 'A curve is given by \(x(t)=3t-t^3\) and \(y(t)=3t^2\) for \(0\leq t\leq 1\). What is the length of the curve on this interval?'
+options:
+  A: '\(4\)'
+  B: '\(5\)'
+  C: '\(13\)'
+  D: '\(16.8\)'
+key: A
+solution:
+  - type: paragraph
+    text: "The derivatives are \\(x'(t)=3-3t^2\\) and \\(y'(t)=6t\\). Thus the speed is \\(\\sqrt{9(1-t^2)^2+36t^2}=\\sqrt{9(1+t^2)^2}=3(1+t^2)\\) on this interval. The length is \\(\\int_0^1 3(1+t^2)\\,dt=4\\)."
+methods:
+  - {name: integrate-parametric-speed, summary: 'Differentiate both coordinates, form the speed, and integrate over the parameter interval.'}
+  - {name: recognize-perfect-square-speed, summary: Simplify the speed using the perfect-square expression under the radical before integrating.}
+distractors:
+  - {option: B, error: add-component-rates, note: 'Adds the magnitudes of the component rates: ∫₀¹(|3−3t²|+6t)dt=2+3=5.'}
+  - {option: C, error: square-endpoint-distance, note: 'Squares the endpoint displacement and forgets to take its square root: 2²+3²=13.'}
+  - {option: D, error: omit-speed-radical, note: 'Drops the square root from the speed and integrates its radicand: ∫₀¹9(1+t²)²dt=9(1+2/3+1/5)=16.8.'}
+skeleton: Integrate the parametric speed after simplifying its perfect-square radicand.
+params: {start: 0, upper: 1, x_coefficient: 3, y_coefficient: 3, x_power: 3, y_power: 2}
+bindings:
+  - {in: stem, at: '0', text: 'A curve is given by \(x(t)=<<x_coefficient>>t-t^<<x_power>>\) and \(y(t)=<<y_coefficient>>t^<<y_power>>\) for \(<<start>>\leq t\leq <<upper>>\). What is the length of the curve on this interval?'}
+task: What is the length of the curve on this interval?

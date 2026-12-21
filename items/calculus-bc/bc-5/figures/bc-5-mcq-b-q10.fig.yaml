@@ -1,0 +1,15 @@
+schema_version: 1
+id: bc-5-mcq-b-q10
+kind: function-graph
+title: Reservoir volume V
+window:
+  x: [-0.5, 4.5]
+  y: [-0.5, 5.5]
+grid:
+  step: 1
+scale: 54
+curves:
+- id: v
+  expr: '-1*(x-2)^2+5'
+  domain: [0, 4]
+  label: {text: V(t), x: '3.2', y: '3.5'}

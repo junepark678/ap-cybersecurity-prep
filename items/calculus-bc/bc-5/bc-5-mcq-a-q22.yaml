@@ -1,0 +1,60 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q22
+slot:
+  number: 22
+  module: mcq-a
+  unit: 9
+  strand: u9-polar-area-between
+  skill_group: '1.E-1.F'
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: compute, given: polar, concept: polar-area-between-exact}
+stem:
+  - type: paragraph
+    text: 'For \(0\le\theta\le\frac{\pi}{3}\), what is the area inside \(r=\sqrt{16+18\sin(3\theta)}\) and outside \(r=4\)?'
+options:
+  A: '\(0\)'
+  B: '\(6\)'
+  C: '\(18\)'
+  D: '\(54\)'
+key: B
+solution:
+  - type: paragraph
+    text: 'The area is \(\frac12\int_0^{\pi/3}[(16+18\sin(3\theta))-16]d\theta=9\int_0^{\pi/3}\sin(3\theta)d\theta=[-3\cos(3\theta)]_0^{\pi/3}=6\).'
+methods:
+  - name: polar-area-between-curves
+    summary: Integrate half the difference of squared outer and inner radii between intersection angles.
+  - name: exact-trigonometric-integral
+    summary: Integrate the sine term with its chain factor and evaluate both endpoints.
+distractors:
+  - option: A
+    error: wrong-antiderivative
+    note: 'Treats \(\sin(3\theta)/3\) as an antiderivative of \(\sin(3\theta)\), so the endpoint difference is \([\sin(3\theta)/3]_0^{\pi/3}=0\) and reports area 0.'
+  - option: C
+    error: omit-chain-divisor
+    note: 'Integrates \(9\sin(3\theta)\) as \(-9\cos(3\theta)\), omitting division by the chain factor 3: \([-9\cos(3\theta)]_0^{\pi/3}=18\).'
+  - option: D
+    error: multiply-by-frequency
+    note: 'Multiplies by the frequency instead of dividing: \(9\cdot 3[-\cos(3\theta)]_0^{\pi/3}=54\).'
+skeleton: Find the exact area between polar curves by integrating half the difference of squared radii over the stated angular interval.
+params:
+  inner_radius: 4
+  constant_term: 16
+  sine_coefficient: 18
+  sine_frequency: 3
+  lower_angle: 0
+  upper_denominator: 3
+bindings:
+  - {in: stem, at: '0', text: 'For \(<<lower_angle>>\le\theta\le\frac{\pi}{<<upper_denominator>>}\), what is the area inside \(r=\sqrt{<<constant_term>>+<<sine_coefficient>>\sin(<<sine_frequency>>\theta)}\) and outside \(r=<<inner_radius>>\)?'}
+task: For \(0\le\theta\le\frac{\pi}{3}\), what is the area inside \(r=\sqrt{16+18\sin(3\theta)}\) and outside \(r=4\)?

@@ -1,0 +1,44 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q28
+slot:
+  number: 28
+  module: mcq-a
+  unit: 6
+  strand: u6-improper
+  skill_group: "1.E-1.F"
+  representation: analytic
+  figure: none
+  family: exponential
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: compute, given: formula, concept: improper-integral-with-parameter}
+stem:
+- {type: paragraph, text: 'For positive \(a\), what is the value of the improper integral \(\int_a^{\infty} x e^{-3x}\,dx\)?'}
+options:
+  A: '\(\frac{(3a-1)e^{-3a}}{9}\)'
+  B: '\(\frac{a e^{-3a}}{3}\)'
+  C: '\(\frac{(3a+1)e^{-3a}}{9}\)'
+  D: '\(\frac{(3a+2)e^{-3a}}{9}\)'
+key: C
+solution:
+- {type: paragraph, text: 'Write the improper integral as a limit and integrate by parts on the finite interval: \(\lim_{b\to\infty}\int_a^b xe^{-3x}\,dx=\lim_{b\to\infty}[-\frac{xe^{-3x}}{3}-\frac{e^{-3x}}{9}]_a^b\). At the upper endpoint, \(be^{-3b}\to0\) (for example, l’Hôpital’s rule gives \(b/e^{3b}\to0\)), and \(e^{-3b}\to0\). The lower endpoint therefore gives \(e^{-3a}(a/3+1/9)=\frac{(3a+1)e^{-3a}}{9}\), choice C.'}
+methods:
+- {name: evaluate-antiderivative-limit, summary: 'Find an antiderivative and take the limit of the truncated integral as its upper endpoint tends to infinity.'}
+- {name: shift-and-scale, summary: 'Substitute \(x=a+u\), expand the factor \(a+u\), and evaluate both exponential tail integrals.'}
+distractors:
+- {option: A, error: reverse-residual-boundary-sign, note: 'Uses integration by parts but adds the residual boundary term with the wrong sign: it computes \(e^{-3a}(a/3-1/9)\) instead of \(e^{-3a}(a/3+1/9)\).'}
+- {option: B, error: omit-residual-integral, note: 'After one integration by parts, keeps only the boundary contribution \(ae^{-3a}/3\) and drops the remaining tail \(e^{-3a}/9\).'}
+- {option: D, error: arithmetic-residual-coefficient, note: 'Doubles the correct residual contribution \(e^{-3a}/9\), obtaining \(e^{-3a}(a/3+2/9)\), which matches \frac{(3a+2)e^{-3a}}{9}.'}
+skeleton: Evaluate an improper exponential tail with a linear factor by integration by parts and justify the endpoint limit.
+params: {rate: 3}
+bindings:
+- {in: stem, at: '0', text: 'For positive \(a\), what is the value of the improper integral \(\int_a^{\infty} x e^{-<<rate>>x}\,dx\)?'}
+task: For positive \(a\), what is the value of the improper integral \(\int_a^{\infty} x e^{-3x}\,dx\)?

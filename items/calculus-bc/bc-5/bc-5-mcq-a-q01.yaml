@@ -1,0 +1,88 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q01
+slot:
+  number: 1
+  module: mcq-a
+  unit: 5
+  strand: u5-evt-critical
+  skill_group: '2.A-2.B'
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: analyze
+    given: table
+    concept: absolute-extremum-candidates-from-table
+stem:
+  - type: paragraph
+    text: 'A function f is continuous on the interval [0, 6] and has no critical numbers other than the interior inputs listed in the table. What is the absolute minimum value of f on the interval?'
+  - type: table
+    columns: ['x', 'f(x)']
+    rows:
+      - ['0', '\(-5\)']
+      - ['2', '\(1\)']
+      - ['4', '\(-2\)']
+      - ['6', '\(4\)']
+    alt: 'Table of values. x = 0, f(x) = −5; x = 2, f(x) = 1; x = 4, f(x) = −2; x = 6, f(x) = 4.'
+options:
+  A: '\(-5\)'
+  B: '\(-2\)'
+  C: '\(1\)'
+  D: '\(4\)'
+key: A
+solution:
+  - type: paragraph
+    text: 'For a continuous function on a closed interval, an absolute minimum occurs at an endpoint or a critical number. Compare the function values at the two endpoints and the listed interior critical numbers; the least value is −5.'
+methods:
+  - name: closed-interval-candidates
+    summary: Compare the function values at both endpoints and every listed critical number.
+  - name: table-extrema-scan
+    summary: Scan the complete table of candidate values and select the least.
+distractors:
+  - option: B
+    error: omit-left-endpoint
+    note: Ignores the left endpoint value and selects the least remaining table entry.
+  - option: C
+    error: report-first-interior-row
+    note: Reports the output in the first interior row, f(2) = 1, instead of comparing all candidate outputs.
+  - option: D
+    error: choose-greatest-value
+    note: Finds the absolute maximum instead of the absolute minimum.
+skeleton: Compare endpoint and critical-number values in a table to find a closed-interval absolute extremum.
+params:
+  left: 0
+  right: 6
+  x0: 0
+  y0: -5
+  x1: 2
+  y1: 1
+  x2: 4
+  y2: -2
+  x3: 6
+  y3: 4
+bindings:
+  - {in: stem, at: '0', text: 'A function f is continuous on the interval [<<left>>, <<right>>] and has no critical numbers other than the interior inputs listed in the table.'}
+  - {in: stem, at: '0', text: 'What is the absolute minimum value of f on the interval?'}
+  - {in: stem, at: 1.columns.0, text: x}
+  - {in: stem, at: 1.columns.1, text: f(x)}
+  - {in: stem, at: 1.rows.0.0, text: '<<x0>>'}
+  - {in: stem, at: 1.rows.0.1, text: '\(<<y0>>\)'}
+  - {in: stem, at: 1.rows.1.0, text: '<<x1>>'}
+  - {in: stem, at: 1.rows.1.1, text: '\(<<y1>>\)'}
+  - {in: stem, at: 1.rows.2.0, text: '<<x2>>'}
+  - {in: stem, at: 1.rows.2.1, text: '\(<<y2>>\)'}
+  - {in: stem, at: 1.rows.3.0, text: '<<x3>>'}
+  - {in: stem, at: 1.rows.3.1, text: '\(<<y3>>\)'}
+task: What is the absolute minimum value of f on the interval?

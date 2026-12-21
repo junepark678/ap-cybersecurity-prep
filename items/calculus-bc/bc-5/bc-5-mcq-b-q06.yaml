@@ -1,0 +1,55 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q06
+slot:
+  number: 35
+  module: mcq-b
+  unit: 5
+  strand: u5-first-derivative
+  skill_group: '3.E-3.G'
+  representation: graphical
+  figure: derivative-graph
+  family: general
+  context: none
+  calculator: {class: neutral, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 160
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: justify, given: graph-fprime, concept: first-derivative-test-justification}
+stem:
+  - type: paragraph
+    text: 'The graph shows \(y=f''(x)\) on \([-2.5,4.5]\). Which statement correctly identifies and justifies a relative maximum of \(f\) in the interior of the interval shown?'
+  - type: figure
+figure:
+  spec: figures/bc-5-mcq-b-q06.fig.yaml
+  svg: figures/bc-5-mcq-b-q06.svg
+  alt: 'Graph of the curve y = f′(x) on the interval from x = −2.5 to 4.5, with 5 marked points.'
+  long_description: 'Reading from left to right, the curve y = f′(x) starts at (−2.5, about −2.27), rises to a high point at (about −0.73, about 2.08), falls to a low point at (about 2.73, about −2.08) and rises to (4.5, about 2.27). The curve y = f′(x) has the marked points (−2.5, about −2.27), (−2, 0), (1, 0), (4, 0) and (4.5, about 2.27).'
+options:
+  A: 'At \(x=-2\), because \(f''\) changes from positive to negative.'
+  B: 'At \(x=4\), because \(f''\) is negative immediately to its left.'
+  C: 'At \(x=1\), because \(f''\) changes from positive to negative.'
+  D: 'At the relative maximum of \(f''\), because \(f''\) changes from increasing to decreasing.'
+key: C
+solution:
+  - type: paragraph
+    text: 'From left to right the sign of \(f''\) is negative, positive, negative and positive on the four intervals separated by \(-2\), \(1\) and \(4\). Thus \(f\) increases just before \(x=1\) and decreases just after it, giving a relative maximum there.'
+methods:
+  - {name: first-derivative-test-from-graph, summary: Find the crossing where the derivative graph moves from above the horizontal axis to below it as x increases.}
+  - {name: classify-critical-values-by-sign, summary: Make a sign chart and find where the original function changes from increasing to decreasing.}
+distractors:
+  - {option: A, error: reverse-left-crossing, note: 'At \(x=-2\) the graph crosses from below the axis to above it, so \(f\) has a relative minimum.'}
+  - {option: B, error: use-only-left-derivative-sign, note: 'At \(x=4\) the derivative is negative just to the left and positive just to the right. The change from decreasing to increasing gives a relative minimum.'}
+  - {option: D, error: confuse-function-maximum-with-derivative-maximum, note: 'At the peak of \(f''\), the derivative is positive on both sides, so \(f\) is increasing through that point.'}
+skeleton: Locate the positive-to-negative sign change in the graph of the derivative.
+params: {left_zero: -2, middle_zero: 1, right_zero: 4, divisor: 5, lower: "-2.5", upper: "4.5"}
+bindings:
+  - {in: stem, text: 'The graph shows \(y=f''(x)\) on \([<<lower>>,<<upper>>]\).'}
+  - {in: stem, text: 'Which statement correctly identifies and justifies a relative maximum of \(f\) in the interior of the interval shown?'}
+  - {in: figure, at: curves.fprime.label, text: 'y = f′(x)'}
+  - {in: figure, at: curves.fprime.expr, text: '(x-(<<left_zero>>))*(x-(<<middle_zero>>))*(x-(<<right_zero>>))/<<divisor>>'}
+task: 'Which statement correctly identifies and justifies a relative maximum of \(f\) in the interior of the interval shown?'
