@@ -1,0 +1,35 @@
+schema_version: 1
+id: sat-2-r1-q12
+kind: line-graph
+title: Water remaining under two irrigation schedules
+x_label: Week
+y_label: Water remaining (mL)
+categories:
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+series:
+- id: daily
+  label: Small daily doses
+  values:
+  - 100
+  - 82
+  - 68
+  - 55
+  - 46
+- id: twice
+  label: Two larger doses
+  values:
+  - 100
+  - 75
+  - 61
+  - 51
+  - 39
+y:
+  min: 0
+  max: 120
+  step: 20
+scale: 3
+value_labels: true

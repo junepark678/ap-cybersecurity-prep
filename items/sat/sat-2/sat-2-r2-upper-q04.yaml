@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q04
+slot:
+  number: 4
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-completion
+  concept: evidence-based-theater-restoration
+  evidence_kind: documented-design-evidence
+  direction: historical-fidelity
+passage:
+  kind: text
+  paragraphs:
+  - A city is planning work on a century-old theater. One proposal would update the lobby and repaint
+    the street-facing facade while keeping the current auditorium. Another would use surviving blueprints
+    and fragments to rebuild the lost balcony, while leaving a later-added wing untouched. Preservationists
+    favored the second plan as the more ______ approach, since its changes followed documented features
+    of the theater's earlier design.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: cosmetic
+  B: speculative
+  C: adaptive
+  D: historically faithful
+key: D
+support:
+  quotes:
+  - use surviving blueprints and fragments to rebuild the lost balcony
+  - changes followed documented features
+rationale:
+- type: paragraph
+  text: Choice D is correct. Its proposed reconstruction follows documented features of the earlier
+    theater design, making historically faithful the precise description.
+- type: paragraph
+  text: Choice A is incorrect. The second proposal reconstructs a lost balcony, so its work goes
+    beyond surface changes to the facade.
+- type: paragraph
+  text: Choice B is incorrect. The plan relies on surviving blueprints and fragments rather than
+    conjecture about the missing balcony.
+- type: paragraph
+  text: Choice C is incorrect. The first proposal updates the building for current use; the second
+    instead follows evidence about its earlier design.
+distractors:
+- option: A
+  error: scope-minimization
+  note: The second proposal reconstructs a lost balcony, so its work goes beyond surface changes
+    to the facade.
+- option: B
+  error: evidence-misread
+  note: The plan relies on surviving blueprints and fragments rather than conjecture about the missing
+    balcony.
+- option: C
+  error: criterion-substitution
+  note: The first proposal updates the building for current use; the second instead follows evidence
+    about its earlier design.

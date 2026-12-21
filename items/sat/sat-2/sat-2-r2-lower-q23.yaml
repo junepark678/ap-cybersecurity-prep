@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q23
+slot:
+  number: 23
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: evidence-to-recommendation
+  evidence_kind: test-results
+  direction: policy-inference
+passage:
+  kind: text
+  paragraphs:
+  - A city orchestra compared two rehearsal schedules before planning its winter concert series. With one long weekly rehearsal, musicians missed more entrances near the end; two shorter sessions produced steadier ensemble timing. The director plans to use the shorter sessions for the next series. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For instance, the orchestra has scheduled its first concert for December.
+  B: Given these results, the director will keep rehearsals short and hold them twice each week.
+  C: Nevertheless, the orchestra compared its timing during both schedules.
+  D: By contrast, the musicians also performed several pieces at the winter concert.
+key: B
+support:
+  quotes:
+  - two shorter sessions produced steadier ensemble timing. The director plans to use the shorter sessions for the next series.
+  convention: logical-transition
+rationale:
+- type: paragraph
+  text: Choice B is correct. It connects the director’s plan to the steadier timing observed with two shorter sessions.
+- type: paragraph
+  text: Choice A is incorrect. A concert date is an example of scheduling, not a reason for the rehearsal decision.
+- type: paragraph
+  text: Choice C is incorrect. Comparing the schedules is not contrary to the result that supports the plan.
+- type: paragraph
+  text: Choice D is incorrect. Concert repertoire contrasts with neither the rehearsal evidence nor the decision.
+distractors:
+- option: A
+  error: example-without-reason
+  note: A date does not connect the recommendation to the rehearsal result.
+- option: C
+  error: false-opposition
+  note: The comparison supplied evidence for the plan; it does not oppose it.
+- option: D
+  error: irrelevant-contrast
+  note: Concert pieces do not contrast with the evidence or explain the choice.

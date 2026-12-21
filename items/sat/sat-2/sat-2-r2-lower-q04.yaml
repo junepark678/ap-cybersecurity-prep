@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: conditional-assessment-of-flood-channel-proposal
+  evidence_kind: unresolved-review-and-limited-model
+  direction: conditional-assessment
+passage:
+  kind: text
+  paragraphs:
+  - A coastal town is considering a proposal to reopen a tidal channel that was narrowed decades
+    ago. The engineering team’s model predicts that a wider channel could reduce floodwater on two
+    streets during ordinary high tides. The same model predicts little change during the rare storm
+    surge because a downstream barrier would still restrict drainage. The council has not yet received
+    the maintenance estimate, and the harbor office is reviewing whether the work would affect a
+    navigation marker. A drainage engineer also cautions that the model assumes the channel would
+    be cleared on schedule each spring. The town has not assigned that work to a department. At
+    a public meeting, residents ask how the proposal would perform under the storm conditions missing
+    from its strongest results. The council’s assessment of the plan remains ______ until it has
+    those additional findings.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: settled
+  B: peripheral
+  C: comprehensive
+  D: conditional
+key: D
+support:
+  quotes:
+  - The council has not yet received the maintenance estimate
+  - the harbor office is reviewing whether the work would affect a navigation marker
+  - little change during the rare storm surge
+rationale:
+- type: paragraph
+  text: Choice D is correct. The council is waiting on the maintenance estimate and navigation review
+    while considering results that cover only some flood conditions.
+- type: paragraph
+  text: Choice A is incorrect. The council is still weighing the plan; nothing indicates that its
+    assessment has been settled.
+- type: paragraph
+  text: Choice B is incorrect. The council is evaluating the proposal, so its assessment is central
+    to the decision.
+- type: paragraph
+  text: Choice C is incorrect. The model omits the storm conditions residents most want addressed,
+    so the assessment does not cover the full concern.
+distractors:
+- option: A
+  error: certainty-inflation
+  note: The council is still weighing the plan; nothing indicates that its assessment has been settled.
+- option: B
+  error: purpose-reversal
+  note: The council is evaluating the proposal, so its assessment is central to the decision.
+- option: C
+  error: timing-confusion
+  note: The model omits the storm conditions residents most want addressed, so the assessment does
+    not cover the full concern.

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q19
+slot:
+  number: 19
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: verb-form
+  concept: past-unreal-conditional
+  evidence_kind: if-clause-and-hypothetical-result
+  direction: counterfactual-past
+passage:
+  kind: text
+  paragraphs:
+  - A coastal council planned to move its weekly market to a larger plaza. Vendors worried that the new
+    location would be difficult for older residents to reach, so the council tested a shuttle on market
+    day. After the trial, the council kept the market near the transit stop and arranged seasonal fairs
+    in the plaza. The minutes explain that if the shuttle ______ more frequently, the council might have
+    moved the weekly market.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: runs
+  B: would run
+  C: had run
+  D: has run
+key: C
+support:
+  quotes:
+  - if the shuttle
+  - the council might have moved the weekly market
+  convention: past-unreal-conditional
+rationale:
+- type: paragraph
+  text: Choice C is correct. The council is considering a hypothetical condition about a completed decision;
+    the if-clause therefore uses the past perfect, had run.
+- type: paragraph
+  text: Choice A is incorrect. Runs describes a present or habitual action, not a hypothetical change
+    to the completed trial.
+- type: paragraph
+  text: Choice B is incorrect. In this counterfactual condition, the if-clause takes had run; would belongs
+    in the result clause.
+- type: paragraph
+  text: Choice D is incorrect. Has run describes an action linked to the present rather than the unreal
+    past condition being considered.
+distractors:
+- option: A
+  error: present-tense-condition
+  note: Runs describes a present or habitual action, not a hypothetical change to the completed trial.
+- option: B
+  error: would-in-if-clause
+  note: In this counterfactual condition, the if-clause takes had run; would belongs in the result clause.
+- option: D
+  error: present-perfect-condition
+  note: Has run describes an action linked to the present rather than the unreal past condition being
+    considered.
