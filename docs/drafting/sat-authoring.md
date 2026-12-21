@@ -129,8 +129,10 @@ bytes, `alt` and `long_description`), in place of the record's marker or after t
 is no paragraph fallback, and compile copies the SVG to `figures/` and lists it in the manifest.
 The accessible text says what the figure shows and never the answer: rule `item figure`
 refuses an alt text or description that contains the keyed expression, or a keyed number the spec
-does not itself draw (the axes, labels and plotted values; never the slope or intercept of a fitted
-line: a scatterplot's description places the line by two points on it, and a test pins a keyed slope).
+does not display (`sat_figures.visible_numbers`: the title and axis texts, tick labels, the
+coordinates of labelled points and values, and the two points a fitted line's description names; never
+spec metadata such as `schema_version` or `scale`, nor the slope or intercept of a fitted line, and a
+test pins each). An axis step of 0 or less is a spec error and is reported before anything reads it.
 `--scaffold` (with `--complete`) fills each undrafted slot with a labelled placeholder so a
 partly drafted form can still be compiled as a whole; it is a build check and is never committed
 or shipped.
@@ -223,7 +225,7 @@ time), `solves: []` and `status: drafted`. A refresh (`tests/sat_machine_sat1.py
 `sat_drafts.refresh_ledger`) recomputes the derived fields and keeps every editorial event, every
 finding and the author, solves and status of each item whose hash did not change; an event whose
 reviewed hash no longer matches is kept and reported by `check_drafts` (`source_sha256 differs`)
-until a reviewer reads the new version. A later valid event that read the current version of every
+until a reviewer reads the new version. A later valid event, independent of every covered author, that read the current version of every
 item the stale event covered supersedes it: the stale event stays in the history and is no longer
 reported (a revision request, the revision, then a new review passes). The screens are
 recomputed from the records and the file must equal them; the machine record is the row's own claim and `tests/test_sat_machine_sat1.py`
