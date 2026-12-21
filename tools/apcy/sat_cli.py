@@ -19,7 +19,7 @@ from apcy.sat_evidence import check_checks, check_evidence, check_screen, metada
 from apcy.sat_freeze import FreezeError, freeze_session, plan_freeze, publish
 from apcy.yamlio import LoadError, load_yaml
 
-USAGE = "usage: apcy blueprint sat {check|generate|freeze|conform} ..."
+USAGE = "usage: apcy blueprint sat {check|generate|freeze|conform|items} ..."
 
 
 def _report(command: str, problems: list[Violation], ok_detail: str) -> int:
@@ -270,9 +270,13 @@ def conform_command(argv: list[str]) -> int:
 
 
 def sat_main(argv: list[str]) -> int:
-    if not argv or argv[0] not in ("check", "generate", "freeze", "conform"):
+    if not argv or argv[0] not in ("check", "generate", "freeze", "conform", "items"):
         print(USAGE, file=sys.stderr)
         return 2
+    if argv[0] == "items":
+        from apcy.sat_items_cli import items_main
+
+        return items_main(argv[1:])
     handler = {
         "check": check_command,
         "generate": generate_command,

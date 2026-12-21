@@ -1,0 +1,56 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus: {kind: text, graphic: none}
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The passage and the museum are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings: [Larkspur Museum of Textiles]
+fingerprint:
+  task_shape: choose-boundary-punctuation
+  concept: join-independent-clauses
+  evidence_kind: sentence-structure
+  direction: add-punctuation
+passage:
+  kind: text
+  paragraphs:
+    - "In the spring, the Larkspur Museum of Textiles opened an exhibit of wedding garments from three centuries. Visitors can compare fabrics, stitching and trim across the ______ a hands-on table lets them handle sample swatches of each period's cloth."
+stem:
+  - type: paragraph
+    text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: decades,
+  B: decades and
+  C: "decades: and"
+  D: decades, and
+key: D
+support:
+  convention: comma-with-conjunction-joining-clauses
+rationale:
+  - type: paragraph
+    text: "Choice D is correct. What comes before the blank and what comes after it are each a complete clause, so they are joined by a comma and the coordinating conjunction and."
+  - type: paragraph
+    text: "Choice A joins the two clauses with a comma alone, a comma splice. Choice B joins them with no punctuation, which fuses them into one run-on sentence. Choice C puts a colon before and, which does not introduce a list, an explanation or a quotation."
+distractors:
+  - option: A
+    error: comma-splice
+    note: Two independent clauses joined by a comma with no conjunction.
+  - option: B
+    error: fused-clauses
+    note: Two independent clauses joined by a conjunction with no punctuation before it.
+  - option: C
+    error: colon-before-conjunction
+    note: A colon placed before a coordinating conjunction where no explanation or list follows.

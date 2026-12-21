@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/sat-item.schema.json",
+  "title": "SAT practice item source record",
+  "description": "One drafted SAT question (Reading and Writing or Math), written as data under items/sat/<form>/<slot id>.yaml. tools/apcy/sat_items.py checks it against the frozen blueprint slot, hashes it, projects it for `apcy blueprint sat conform` and compiles it into a schema-v2 plan source. Closed at every depth. Structure only: the rules that read the prose (passage length, quotes found in the passage, every distractor named in the rationale) are `apcy blueprint sat items check`.",
+  "type": "object",
+  "required": ["schema_version", "revision", "form", "id", "slot", "provenance", "fingerprint", "stem", "key", "rationale", "distractors"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "revision": { "type": "integer", "minimum": 1, "maximum": 999, "description": "The blueprint_version of the slot echo." },
+    "form": { "type": "string", "pattern": "^sat-[1-5](?![\\s\\S])" },
+    "id": { "type": "string", "pattern": "^sat-[1-5]-(?:r1|r2-lower|r2-upper|m1|m2-lower|m2-upper)-q[0-9]{2}(?![\\s\\S])" },
+    "slot": { "$ref": "#/$defs/slot" },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "fingerprint": { "$ref": "#/$defs/fingerprint" },
+    "passage": { "$ref": "#/$defs/passage" },
+    "stem": { "$ref": "#/$defs/stem" },
+    "figure": { "$ref": "#/$defs/figure" },
+    "options": {
+      "type": "object",
+      "required": ["A", "B", "C", "D"],
+      "additionalProperties": false,
+      "properties": {
+        "A": { "$ref": "#/$defs/option" },
+        "B": { "$ref": "#/$defs/option" },
+        "C": { "$ref": "#/$defs/option" },
+        "D": { "$ref": "#/$defs/option" }
+      }
+    },
+    "key": {
+      "description": "A letter for a choice-4 item; for an spr item a list of exact values (an integer, decimal or fraction each, as docs/contracts.md describes a numeric key).",
+      "oneOf": [
+        { "enum": ["A", "B", "C", "D"] },
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "type": "string", "pattern": "^-?(?:[0-9]+/[0-9]+|[0-9]*\\.[0-9]+|[0-9]+)(?![\\s\\S])" }
+        }
+      ]
+    },
+    "rationale": { "$ref": "#/$defs/rationale" },
+    "distractors": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["error", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "option": { "enum": ["A", "B", "C", "D"] },
+          "value": { "type": "string", "pattern": "^-?(?:[0-9]+/[0-9]+|[0-9]*\\.[0-9]+|[0-9]+)(?![\\s\\S])" },
+          "error": { "$ref": "#/$defs/slug" },
+          "note": { "type": "string", "minLength": 20, "maxLength": 400 }
+        },
+        "oneOf": [{ "required": ["option"] }, { "required": ["value"] }]
+      }
+    },
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "type": "string", "minLength": 8, "maxLength": 300 },
+          "description": "Words of the passage, the table or the notes that make the keyed answer the only supported one. Each must occur verbatim."
+        },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "description": "For a notes stimulus: the 1-based numbers of the notes the keyed sentence draws on."
+        },
+        "convention": { "$ref": "#/$defs/slug" }
+      }
+    },
+    "calculator_path": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["op", "expr", "reads"],
+        "additionalProperties": false,
+        "properties": {
+          "op": { "enum": ["evaluate", "plot"] },
+          "expr": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "reads": { "type": "string", "minLength": 1, "maxLength": 200 }
+        }
+      }
+    },
+    "skeleton": { "type": "string", "minLength": 20, "maxLength": 300 },
+    "params": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 24,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,23}(?![\\s\\S])" },
+      "additionalProperties": { "$ref": "#/$defs/param" }
+    },
+    "task": { "type": "string", "minLength": 3, "maxLength": 300 },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": { "$ref": "#/$defs/binding" }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 60 },
+    "option": { "type": "string", "minLength": 1, "maxLength": 400 },
+    "model": {
+      "type": "object",
+      "required": ["model", "family"],
+      "additionalProperties": false,
+      "properties": {
+        "model": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "family": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 40 }
+      }
+    },
+    "slot": {
+      "description": "The author's declaration of the slot the item meets; `apcy blueprint sat items check` compares every field with the frozen blueprint.",
+      "type": "object",
+      "required": ["number", "module", "domain", "skill", "difficulty", "pretest", "format", "stimulus", "seconds"],
+      "additionalProperties": false,
+      "properties": {
+        "number": { "type": "integer", "minimum": 1, "maximum": 27 },
+        "module": { "enum": ["r1", "r2-lower", "r2-upper", "m1", "m2-lower", "m2-upper"] },
+        "domain": { "enum": ["RW-I", "RW-C", "RW-E", "RW-S", "M-A", "M-AM", "M-PDA", "M-GT"] },
+        "skill": { "type": "string", "pattern": "^(RW|M)-[A-Z]+-[0-9]{2}(?![\\s\\S])" },
+        "difficulty": { "enum": ["easy", "medium", "hard"] },
+        "pretest": { "type": "boolean" },
+        "format": { "enum": ["choice-4", "spr"] },
+        "stimulus": {
+          "type": "object",
+          "required": ["kind", "graphic"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["text", "paired-text", "notes", "none", "context"] },
+            "graphic": { "enum": ["none", "table", "bar-graph", "line-graph", "data-display", "figure", "coordinate-graph"] }
+          }
+        },
+        "seconds": { "type": "integer", "minimum": 30, "maximum": 150 },
+        "subject_area": { "enum": ["literature", "history-social-studies", "humanities", "science"] },
+        "calculator_use": { "enum": ["none", "arithmetic", "graph", "fit"] }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["author", "original", "statement"],
+      "additionalProperties": false,
+      "properties": {
+        "author": { "$ref": "#/$defs/model" },
+        "original": { "const": true, "description": "Every passage, data set, table, figure, prompt, option and explanation was composed for this project." },
+        "statement": { "type": "string", "minLength": 40, "maxLength": 400 },
+        "registered": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "settings": { "$ref": "#/$defs/names" },
+            "objects": { "$ref": "#/$defs/names" },
+            "people": { "$ref": "#/$defs/names" }
+          },
+          "description": "Every invented place (settings), invented work, organisation, data set or object (objects) and invented person (people) the item uses, each registered under the form's namespace of registry/scenarios.yaml."
+        }
+      }
+    },
+    "names": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+    },
+    "fingerprint": {
+      "type": "object",
+      "required": ["task_shape", "concept", "evidence_kind", "direction"],
+      "additionalProperties": false,
+      "properties": {
+        "task_shape": { "$ref": "#/$defs/slug" },
+        "concept": { "$ref": "#/$defs/slug" },
+        "evidence_kind": { "$ref": "#/$defs/slug" },
+        "direction": { "$ref": "#/$defs/slug" }
+      }
+    },
+    "passage": {
+      "description": "Reading and Writing only. Compiles into the v2 `passage` field (#373): a paired text becomes paragraphs labelled `Text 1` and `Text 2`, notes become a lead-in paragraph and one bulleted paragraph each, a table or a figure follows the text.",
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["text", "paired-text", "notes"] },
+        "paragraphs": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "type": "string", "minLength": 1 } },
+        "texts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["label", "paragraphs"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "enum": ["Text 1", "Text 2"] },
+              "paragraphs": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "type": "string", "minLength": 1 } }
+            }
+          }
+        },
+        "lead": { "type": "string", "minLength": 1 },
+        "notes": { "type": "array", "minItems": 3, "maxItems": 6, "items": { "type": "string", "minLength": 1 } },
+        "table": {
+          "type": "object",
+          "required": ["columns", "rows", "alt"],
+          "additionalProperties": false,
+          "properties": {
+            "columns": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+            "rows": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } } },
+            "alt": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "stem": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "type": "object", "required": ["type", "text"], "additionalProperties": false, "properties": { "type": { "const": "paragraph" }, "text": { "type": "string", "minLength": 1 } } },
+          { "type": "object", "required": ["type", "tex"], "additionalProperties": false, "properties": { "type": { "enum": ["math-inline", "math-display"] }, "tex": { "type": "string", "minLength": 1 }, "alt": { "type": "string", "minLength": 1 } } },
+          {
+            "type": "object",
+            "required": ["type", "columns", "rows", "alt"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "const": "table" },
+              "columns": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+              "rows": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 1, "items": { "type": "string" } } },
+              "alt": { "type": "string", "minLength": 1 }
+            }
+          },
+          { "type": "object", "required": ["type"], "additionalProperties": false, "properties": { "type": { "const": "figure" } } }
+        ]
+      }
+    },
+    "rationale": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "type": "object", "required": ["type", "text"], "additionalProperties": false, "properties": { "type": { "const": "paragraph" }, "text": { "type": "string", "minLength": 1 } } },
+          { "type": "object", "required": ["type", "tex"], "additionalProperties": false, "properties": { "type": { "const": "math-display" }, "tex": { "type": "string", "minLength": 1 }, "alt": { "type": "string", "minLength": 1 } } }
+        ]
+      }
+    },
+    "figure": {
+      "type": "object",
+      "required": ["spec", "svg", "alt", "long_description"],
+      "additionalProperties": false,
+      "properties": {
+        "spec": { "type": "string", "pattern": "^figures/[a-z0-9-]+\\.fig\\.yaml(?![\\s\\S])" },
+        "svg": { "type": "string", "pattern": "^figures/[a-z0-9-]+\\.svg(?![\\s\\S])" },
+        "alt": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "long_description": { "type": "string", "minLength": 1, "maxLength": 1500 }
+      }
+    },
+    "param": {
+      "oneOf": [
+        { "type": "integer", "minimum": -100000, "maximum": 100000 },
+        { "type": "string", "pattern": "^-?(?:0|[1-9][0-9]*)\\.[0-9]+(?![\\s\\S])" }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "required": ["in", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "in": { "enum": ["stem", "figure", "path"] },
+        "at": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*(?![\\s\\S])", "maxLength": 60 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 300 }
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q08
+slot:
+  number: 8
+  module: r1
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus: {kind: paired-text, graphic: none}
+  seconds: 95
+  subject_area: humanities
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: Both texts, the songbook and the three people are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings: [Harlow Valley]
+    objects: [Harlow Valley songbook]
+    people: [Ines Calloway, Marit Voss, Dev Aldous]
+fingerprint:
+  task_shape: predict-response-across-texts
+  concept: editing-choice-tradeoff
+  evidence_kind: paired-claims
+  direction: partial-concession
+passage:
+  kind: paired-text
+  texts:
+    - label: Text 1
+      paragraphs:
+        - "Editors of folk-song collections must decide how to print the words their singers used. In the Harlow Valley songbook, the nineteenth-century collector Ines Calloway spelled each dialect word the way her singers pronounced it. The modern editor Marit Voss replaced those spellings with standard ones in her new edition, arguing that a choir reading at sight stumbles over unfamiliar spellings and may drop a song before ever learning it."
+    - label: Text 2
+      paragraphs:
+        - "Reviewing Voss's edition, the critic Dev Aldous grants that the new spellings are easier to read but doubts that ease should settle the matter. In his view, Calloway's odd spellings are themselves evidence: they preserve how people in the valley spoke a century and a half ago, and once they are replaced, that record cannot be recovered from the printed page."
+stem:
+  - type: paragraph
+    text: "Based on the texts, how would Dev Aldous most likely respond to Marit Voss's reason for replacing Ines Calloway's spellings?"
+options:
+  A: He would reject it, arguing that choirs read dialect spellings more accurately than they read standard ones.
+  B: He would endorse it, adding that the main purpose of any edition is to help choirs learn songs quickly.
+  C: He would grant that it makes the songs easier to read but argue that the change erases evidence he values.
+  D: He would dismiss it as beside the point, since he doubts that any choir sings from a printed edition.
+key: C
+support:
+  quotes:
+    - grants that the new spellings are easier to read
+    - that record cannot be recovered from the printed page
+rationale:
+  - type: paragraph
+    text: "Choice C is correct. Text 1 gives Voss's reason: standard spellings spare a choir reading at sight. Text 2 says Aldous grants that the new spellings are easier to read, yet argues that replacing Calloway's spellings destroys a record of how the valley's people spoke that cannot be recovered from the printed page."
+  - type: paragraph
+    text: "Choice A reverses Text 2, which concedes that the new spellings are easier to read. Choice B turns Aldous's doubt into agreement, although he doubts that ease should settle the matter. Choice D invents a claim about choirs that neither text makes."
+distractors:
+  - option: A
+    error: contradicts-concession
+    note: Reverses the concession in Text 2 by claiming Aldous thinks dialect spellings are easier to read than standard ones.
+  - option: B
+    error: unsupported-endorsement
+    note: Treats Aldous as agreeing with Voss and attributes to him a view of an edition's purpose that Text 2 never states.
+  - option: D
+    error: invented-position
+    note: Gives Aldous a claim about whether choirs sing from printed editions that neither text supports.

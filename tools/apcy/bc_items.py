@@ -28,7 +28,7 @@ from typing import Any
 
 from apcy import bc_blueprint_constants as K
 from apcy import bc_calc_expr as expr
-from apcy import bc_figures
+from apcy import bc_figures, sat_figures
 from apcy.bc_blueprint import Form
 from apcy.bc_conform import conform, keys_check, option_value
 from apcy.blueprint import schema_violations
@@ -479,7 +479,10 @@ def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
     (`polar.theta.0`, `polar.theta.1`), the axis of revolution (`axis.x`, `axis.y`), the bounds
     of a shaded region (`region.from`, `region.to`) and the text of each label a student reads
     (`curves.<id>.label`, `polar.label`, `axis.label`). Drawing extents (a curve's domain, the
-    window) are not here: they say how much is drawn, not what the problem is."""
+    window) are not here: they say how much is drawn, not what the problem is. A SAT data display
+    (`bar-graph`, `line-graph`, `scatterplot`) names its inputs in `sat_figures.input_map`."""
+    if spec.get("kind") in sat_figures.SAT_KINDS:
+        return sat_figures.input_map(spec)
     out: dict[str, str] = {}
     for curve in spec.get("curves", []):
         if "expr" in curve:

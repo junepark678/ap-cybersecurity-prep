@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q16
+slot:
+  number: 16
+  module: m1
+  domain: M-A
+  skill: M-A-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: none}
+  seconds: 105
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The two functions are composed for this form from general knowledge of linear functions and their composition; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-unknown-function-from-composite
+  concept: composition-of-linear-functions
+  evidence_kind: symbolic
+  direction: invert-inner-function
+stem:
+  - type: paragraph
+    text: 'The linear functions \(f\) and \(g\) are such that \(f(x) = 3x - 5\) and \(g(f(x)) = 6x + 1\) for all values of \(x\). What is the value of \(g(4)\)?'
+options:
+  A: '\(-1\)'
+  B: '\(7\)'
+  C: '\(19\)'
+  D: '\(25\)'
+key: C
+rationale:
+  - type: paragraph
+    text: 'Choice C is correct. To find \(g(4)\), first find the input that \(f\) sends to 4: \(3x - 5 = 4\) gives \(x = 3\). Then \(g(4) = g(f(3)) = 6(3) + 1 = 19\).'
+  - type: paragraph
+    text: 'The same answer follows from writing \(g\) in full: since \(g\) is linear and \(g(3x - 5) = 6x + 1\), \(g(u) = 2u + 11\), and \(g(4) = 19\). Choice A comes from solving \(3x - 5 = 4\) with a sign slip. Choice B is \(f(4)\), the wrong function. Choice D substitutes 4 into \(6x + 1\) as if that were \(g\).'
+distractors:
+  - option: A
+    error: sign-slip-solving-inner
+    note: Solves 3x - 5 = 4 as 3x = -1, so x = -1/3, and substitutes that into 6x + 1.
+  - option: B
+    error: evaluates-f-not-g
+    note: Evaluates f(4) = 3(4) - 5 instead of g(4).
+  - option: D
+    error: plugs-into-composite
+    note: Treats 6x + 1 as the rule for g and substitutes 4 for x.
+skeleton: Find the input that the inner linear function maps to the requested value, then evaluate the composite function at that input.
+params:
+  f_slope: 3
+  f_const: 5
+  h_slope: 6
+  h_const: 1
+  input: 4
+task: 'What is the value of \(g(4)\)?'
+bindings:
+  - {in: stem, text: '\(f(x) = <<f_slope>>x - <<f_const>>\)'}
+  - {in: stem, text: '\(g(f(x)) = <<h_slope>>x + <<h_const>>\)'}
+  - {in: stem, text: '\(g(<<input>>)\)'}

@@ -76,13 +76,16 @@ CATEGORIES = (
     "file_names",
 )
 # A Calculus BC namespace (`bc-1` to `bc-5`) lists only what applied calculus items use: the
-# settings, the objects and the named people of a form (decision log #336, 2026-12-21).
+# settings, the objects and the named people of a form (decision log #336, 2026-12-21). A SAT
+# namespace (`sat-1` to `sat-5`, #368) is the same shape: the invented places, works, data sets
+# and people of the form's passages and contexts.
 BC_CATEGORIES = ("settings", "objects", "people")
 BC_NAMESPACES = tuple(f"bc-{number}" for number in range(1, 6))
+SAT_NAMESPACES = tuple(f"sat-{number}" for number in range(1, 6))
 
 
 def categories_of(namespace: str) -> tuple[str, ...]:
-    return BC_CATEGORIES if namespace in BC_NAMESPACES else CATEGORIES
+    return BC_CATEGORIES if namespace in BC_NAMESPACES + SAT_NAMESPACES else CATEGORIES
 
 
 ALLOWED_NETS = tuple(
