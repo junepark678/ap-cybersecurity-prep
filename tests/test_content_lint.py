@@ -798,6 +798,7 @@ def test_the_bc_pilot_settings_are_registered_under_bc_1() -> None:
     bc = load_yaml(REPO / "registry/scenarios.yaml")["namespaces"]["bc-1"]
     assert "film set lighting rig" in bc["settings"]
     assert {"camera dolly", "spotlight", "vertical mast", "steel cable"} <= set(bc["objects"])
+    assert {"cleaning robot", "glass tower face", "guard rail"} <= set(bc["objects"])
 
 
 def test_a_bc_namespace_lists_settings_objects_and_people_only(repo: Repo) -> None:

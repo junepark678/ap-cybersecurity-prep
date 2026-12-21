@@ -1,0 +1,477 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-frq-b-q01
+slot:
+  number: 3
+  module: frq-b
+  scope: ab-common
+  theme: graph-analysis
+  archetype: derivative-graph-accumulation
+  setting: none
+  representations: [graphical]
+  figure: derivative-graph
+  practice_points: [1, 4, 4, 0]
+stem:
+  - type: paragraph
+    text: >-
+      The function \(f\) is differentiable on the closed interval \([-4, 6]\) and \(f(0) = 3\).
+      The graph of \(f'\), the derivative of \(f\), consists of line segments and is shown.
+  - type: figure
+figure:
+  spec: figures/bc-1-frq-b-q01.fig.yaml
+  svg: figures/bc-1-frq-b-q01.svg
+  alt: >-
+    Graph of the curve y = f′(x) on the interval from x = −4 to 6, with 6 marked points.
+  long_description: >-
+    The curve y = f′(x) is drawn through the points (−4, 2), (−2, 2), (0, −2), (2, −2), (4, 2) and
+    (6, 2). Between neighbouring points the curve y = f′(x) is a line segment: it stays level from
+    (−4, 2) to (−2, 2), falls from (−2, 2) to (0, −2), stays level from (0, −2) to (2, −2), rises
+    from (2, −2) to (4, 2) and stays level from (4, 2) to (6, 2). The curve y = f′(x) has the marked
+    points (−4, 2), (−2, 2), (0, −2), (2, −2), (4, 2) and (6, 2).
+params:
+  lo: -4
+  hi: 6
+  at_zero: 0
+  f_zero: 3
+  v1x: -4
+  v1y: 2
+  v2x: -2
+  v2y: 2
+  v3x: 0
+  v3y: -2
+  v4x: 2
+  v4y: -2
+  v5x: 4
+  v5y: 2
+  v6x: 6
+  v6y: 2
+bindings:
+  - {in: stem, text: 'The function \(f\) is differentiable on the closed interval \([<<lo>>, <<hi>>]\) and \(f(<<at_zero>>) = <<f_zero>>\).'}
+  - {in: stem, text: 'The graph of \(f''\), the derivative of \(f\), consists of line segments and is shown.'}
+  - {in: figure, at: curves.fprime.data.0.0, text: '<<v1x>>'}
+  - {in: figure, at: curves.fprime.data.0.1, text: '<<v1y>>'}
+  - {in: figure, at: curves.fprime.data.1.0, text: '<<v2x>>'}
+  - {in: figure, at: curves.fprime.data.1.1, text: '<<v2y>>'}
+  - {in: figure, at: curves.fprime.data.2.0, text: '<<v3x>>'}
+  - {in: figure, at: curves.fprime.data.2.1, text: '<<v3y>>'}
+  - {in: figure, at: curves.fprime.data.3.0, text: '<<v4x>>'}
+  - {in: figure, at: curves.fprime.data.3.1, text: '<<v4y>>'}
+  - {in: figure, at: curves.fprime.data.4.0, text: '<<v5x>>'}
+  - {in: figure, at: curves.fprime.data.4.1, text: '<<v5y>>'}
+  - {in: figure, at: curves.fprime.data.5.0, text: '<<v6x>>'}
+  - {in: figure, at: curves.fprime.data.5.1, text: '<<v6y>>'}
+  - {in: figure, at: curves.fprime.label, text: 'y = f′(x)'}
+parts:
+  - part: a
+    slot:
+      strand: u6-accumulation-function
+      calculator: {class: none, ops: []}
+      answer_form: exact-number
+      check: exact
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 6
+      skill_groups: ["2.A-2.B"]
+    stem:
+      - type: paragraph
+        text: >-
+          Let \(g(x) = \int_0^x f'(t)\,dt\). Find \(g(-3)\) and \(g(4)\).
+    task: 'Find \(g(-3)\) and \(g(4)\)'
+    skeleton: >-
+      Evaluate an accumulation function of a piecewise linear derivative graph at two inputs as the
+      signed area between the graph and the axis, measured from the starting input.
+    params:
+      g_from: 0
+      g_in_a: -3
+      g_in_b: 4
+    bindings:
+      - {in: stem, text: 'Let \(g(x) = \int_<<g_from>>^x f''(t)\,dt\).'}
+      - {in: stem, text: 'Find \(g(<<g_in_a>>)\) and \(g(<<g_in_b>>)\)'}
+    answer:
+      text: 'g(−3) = −2 and g(4) = −4'
+      values: {a1: '-2', a2: '-4'}
+    solution:
+      - type: paragraph
+        text: >-
+          Since \(g(x) = \int_0^x f'(t)\,dt\), \(g(-3) = -\int_{-3}^{0} f'(t)\,dt\). On \([-3, -2]\)
+          the graph of \(f'\) is the line \(y = 2\), a rectangle of area \(2\). On \([-2, 0]\) it is a
+          line from \((-2, 2)\) to \((0, -2)\), a triangle of area \(1\) above the axis and a triangle
+          of area \(1\) below it.
+      - type: math-display
+        tex: 'g(-3) = -\left(2 + 1 - 1\right) = -2'
+      - type: paragraph
+        text: >-
+          On \([0, 2]\) the graph is the line \(y = -2\), a rectangle of area \(4\) below the axis. On
+          \([2, 4]\) it runs from \((2, -2)\) to \((4, 2)\), a triangle of area \(1\) below and a
+          triangle of area \(1\) above.
+      - type: math-display
+        tex: 'g(4) = -4 - 1 + 1 = -4'
+    methods:
+      - name: signed-area-geometry
+        summary: >-
+          Read each integral as the signed area of the rectangles and triangles between the graph
+          of f' and the x-axis, counting area below the axis as negative.
+      - name: piece-antiderivative
+        summary: >-
+          Write the equation of each line segment of the graph (f'(x) = −2x - 2 on [−2, 0],
+          f'(x) = 2x - 6 on [2, 4]) and integrate it over its piece.
+    space:
+      pages: 1
+      fits: 'Four short lines: the areas of the pieces and their two sums.'
+    rubric:
+      - id: a1
+        skill_group: 2.A-2.B
+        kind: answer
+        earns: >-
+          States \(g(-3) = -2\): the value of the integral from \(-3\) to 0 is 2 and \(g(-3)\) is
+          its opposite, with the sign of the order of the limits taken into account.
+        not_earned: >-
+          Any other value for \(g(-3)\), including 2 (the integral from \(-3\) to 0 without
+          reversing the limits) and 3 (the triangle below the axis left out).
+        methods: [signed-area-geometry, piece-antiderivative]
+        examples:
+          earning:
+            response: >-
+              \(g(-3) = -(2 + 1 - 1) = -2\)
+            verdict: >-
+              Earned: the integral from \(-3\) to 0 is 2, and \(g(-3)\) is its opposite.
+          not_earning:
+            response: >-
+              \(g(-3) = 2 + 1 - 1 = 2\)
+            verdict: >-
+              Not earned: the limits are not reversed, so the sign is wrong.
+      - id: a2
+        skill_group: 2.A-2.B
+        kind: answer
+        earns: >-
+          States \(g(4) = -4\): the signed areas on \([0, 2]\) and \([2, 4]\) add to \(-4\) (that
+          is, \(-4 + 0\)).
+        not_earned: >-
+          Any other value for \(g(4)\), including 6 (every area counted as positive) and \(-5\) (the
+          triangle above the axis left out).
+        methods: [signed-area-geometry, piece-antiderivative]
+        examples:
+          earning:
+            response: >-
+              \(g(4) = -4 + (-1 + 1) = -4\)
+            verdict: >-
+              Earned: the signed areas on \([0, 2]\) and \([2, 4]\) are \(-4\) and 0, and their sum
+              is \(-4\).
+          not_earning:
+            response: >-
+              \(g(4) = 4 + 1 + 1 = 6\)
+            verdict: >-
+              Not earned: every area is counted as positive, so the total is not the signed area.
+  - part: b
+    slot:
+      strand: u5-first-derivative
+      calculator: {class: none, ops: []}
+      answer_form: exact-number
+      check: exact
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 5
+      skill_groups: ["2.C-2.E", "3.E-3.G"]
+    stem:
+      - type: paragraph
+        text: >-
+          Find the \(x\)-coordinate of the point at which \(f\) has a relative minimum on the open
+          interval \((-4, 6)\). Justify your answer.
+    task: 'Find the \(x\)-coordinate of the point at which \(f\) has a relative minimum on the open interval \((-4, 6)\)'
+    skeleton: >-
+      Locate the relative minimum of a function as the zero of its derivative graph where the sign
+      changes from negative to positive, and justify with that sign change.
+    bindings:
+      - {in: stem, text: 'Find the \(x\)-coordinate of the point at which \(f\) has a relative minimum on the open interval \((<<lo>>, <<hi>>)\)'}
+    answer:
+      text: 'x = 3; f changes from decreasing to increasing there because f′ changes from negative to positive'
+      value: '3'
+    solution:
+      - type: paragraph
+        text: >-
+          A relative minimum of \(f\) in \((-4, 6)\) occurs where \(f'\) changes from negative to
+          positive. The graph of \(f'\) meets the x-axis at \(x = -1\) and at \(x = 3\).
+      - type: paragraph
+        text: >-
+          At \(x = -1\), \(f'\) changes from positive to negative, so \(f\) has a relative maximum
+          there. At \(x = 3\), \(f'\) changes from negative to positive, so \(f\) has a relative
+          minimum at \(x = 3\).
+    methods:
+      - name: sign-change-of-the-derivative
+        summary: >-
+          Read the sign of f' on each side of each zero; the zero at x = 3 is the only one where f'
+          changes from negative to positive.
+      - name: second-derivative-test
+        summary: >-
+          f'(3) = 0 and the graph of f' has positive slope there (f''(3) = 2 > 0), so f has a
+          relative minimum at x = 3; f''(−1) = −2 < 0 gives a relative maximum at x = −1.
+    space:
+      pages: 1
+      fits: 'Two short sentences: the zeros of f′ and the sign change at each.'
+    rubric:
+      - id: b1
+        skill_group: 2.C-2.E
+        kind: answer
+        earns: >-
+          States \(x = 3\) as the \(x\)-coordinate of the relative minimum.
+        not_earned: >-
+          Any other \(x\)-coordinate, including \(x = -1\) (the relative maximum, where \(f'\)
+          changes from positive to negative) and a pair of \(x\)-values that includes both zeros of
+          \(f'\).
+        methods: [sign-change-of-the-derivative, second-derivative-test]
+        examples:
+          earning:
+            response: >-
+              \(x = 3\)
+            verdict: >-
+              Earned: states the \(x\)-coordinate of the relative minimum.
+          not_earning:
+            response: >-
+              \(x = -1\)
+            verdict: >-
+              Not earned: \(x = -1\) is the relative maximum of \(f\).
+      - id: b2
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Gives the reason for the claimed point: \(f'\) changes from negative to positive at it
+          (or \(f'(x) = 0\) there with \(f''\) positive), with the claim tied to the graph of
+          \(f'\).
+        not_earned: >-
+          A reason that names only \(f'(x) = 0\) without the sign change or the sign of \(f''\), or
+          a reason that does not match the point claimed.
+        methods: [sign-change-of-the-derivative, second-derivative-test]
+        depends: {rule: requires, point: b1}
+        examples:
+          earning:
+            response: >-
+              \(f'\) goes from negative to positive at \(x = 3\), so \(f\) has a relative minimum
+              there.
+            verdict: >-
+              Earned: states the sign change of \(f'\) at the point claimed in b1.
+          not_earning:
+            response: >-
+              \(f'(3) = 0\), so \(f\) has a relative minimum at \(x = 3\).
+            verdict: >-
+              Not earned: a zero of \(f'\) alone does not make a relative minimum; no sign change
+              is given.
+  - part: c
+    slot:
+      strand: u5-concavity
+      calculator: {class: none, ops: []}
+      answer_form: interval
+      check: exact
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 5
+      skill_groups: ["2.C-2.E", "3.E-3.G"]
+    stem:
+      - type: paragraph
+        text: >-
+          On what open interval is the graph of \(f\) concave down? Give a reason for your answer.
+    task: 'On what open interval is the graph of \(f\) concave down'
+    skeleton: >-
+      Find where a function is concave down as the interval on which the graph of its derivative is
+      decreasing, and justify with the sign of the slope of that graph.
+    bindings: []
+    answer:
+      text: 'The open interval (−2, 0), because f′ is decreasing there (f″ is negative)'
+      interval: ['-2', '0']
+    solution:
+      - type: paragraph
+        text: >-
+          The graph of \(f\) is concave down where \(f'\) is decreasing, that is where \(f''\) is
+          negative. The graph of \(f'\) decreases only on \((-2, 0)\), where it falls from \(2\) to
+          \(-2\) along a line of slope \(-2\). On the other pieces it is constant or increasing.
+    methods:
+      - name: decreasing-derivative
+        summary: >-
+          The graph of f is concave down exactly where f' is decreasing, which the graph shows only
+          between x = −2 and x = 0.
+      - name: slope-of-derivative-graph
+        summary: >-
+          f'' is the slope of the graph of f': 0 on (−4, −2), −2 on (−2, 0), 0 on (0, 2), 2 on
+          (2, 4) and 0 on (4, 6); it is negative only on (−2, 0).
+    space:
+      pages: 1
+      fits: 'One sentence with the interval and its reason.'
+    rubric:
+      - id: c1
+        skill_group: 2.C-2.E
+        kind: answer
+        earns: >-
+          States the open interval \((-2, 0)\), or the same set written \(-2 < x < 0\). The question
+          asks for an open interval, so an answer that includes an endpoint, such as \([-2, 0]\), is
+          not the interval asked for.
+        not_earned: >-
+          Any other interval, including \((-4, -2)\), \((0, 2)\) and \((2, 4)\), a union of
+          intervals, and an interval that includes an endpoint.
+        methods: [decreasing-derivative, slope-of-derivative-graph]
+        examples:
+          earning:
+            response: >-
+              The graph of \(f\) is concave down on \((-2, 0)\).
+            verdict: >-
+              Earned: states the open interval \((-2, 0)\).
+          not_earning:
+            response: >-
+              The graph of \(f\) is concave down on \((-1, 3)\).
+            verdict: >-
+              Not earned: \((-1, 3)\) is the interval on which \(f\) is decreasing, not concave down.
+      - id: c2
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Gives the reason for the interval: \(f'\) is decreasing on it, or \(f''\) (the slope of
+          the graph of \(f'\)) is negative on it.
+        not_earned: >-
+          A reason that states only that \(f'\) is negative, that \(f'\) changes sign, or that the
+          graph of \(f'\) is below the \(x\)-axis there, or one that does not mention \(f'\) or
+          \(f''\).
+        methods: [decreasing-derivative, slope-of-derivative-graph]
+        depends: {rule: requires, point: c1}
+        examples:
+          earning:
+            response: >-
+              \(f'\) is decreasing on \((-2, 0)\), so \(f'' < 0\) and \(f\) is concave down.
+            verdict: >-
+              Earned: \(f'\) is decreasing on the interval claimed in c1.
+          not_earning:
+            response: >-
+              \(f'\) changes sign on \((-2, 0)\), so \(f\) is concave down.
+            verdict: >-
+              Not earned: a sign change of \(f'\) locates an extreme value of \(f\), not concavity.
+  - part: d
+    slot:
+      strand: u5-evt-critical
+      calculator: {class: none, ops: []}
+      answer_form: exact-number
+      check: exact
+      method_named: false
+      seconds: 270
+    tags:
+      unit: 5
+      skill_groups: ["3.B-3.D", "1.E-1.F", "3.E-3.G"]
+    stem:
+      - type: paragraph
+        text: >-
+          Find the absolute minimum value of \(f\) on the closed interval \([-4, 6]\). Justify your
+          answer.
+    task: 'Find the absolute minimum value of \(f\) on the closed interval \([-4, 6]\)'
+    skeleton: >-
+      Find the absolute minimum of a function on a closed interval by comparing its values at the
+      endpoints and at the zeros of its derivative graph, each found as the starting value plus a
+      signed area.
+    bindings:
+      - {in: stem, text: 'Find the absolute minimum value of \(f\) on the closed interval \([<<lo>>, <<hi>>]\)'}
+    answer:
+      text: 'The absolute minimum value of f is −2, at x = 3'
+      value: '-2'
+    solution:
+      - type: paragraph
+        text: >-
+          The only zeros of \(f'\) are \(x = -1\) and \(x = 3\), so the candidates are \(x = -4\),
+          \(-1\), \(3\) and \(6\). Each value is \(f(0) = 3\) plus a signed area from \(x = 0\).
+      - type: math-display
+        tex: 'f(-4) = 3 - 4 = -1, \quad f(-1) = 3 + 1 = 4, \quad f(3) = 3 - 5 = -2, \quad f(6) = 3 + 0 = 3'
+      - type: paragraph
+        text: >-
+          The least of these values is \(f(3) = -2\), so the absolute minimum value of \(f\) on
+          \([-4, 6]\) is \(-2\). A differentiable function on a closed interval attains its
+          absolute minimum at an endpoint or at a point where \(f' = 0\).
+    methods:
+      - name: candidates-test
+        summary: >-
+          List the endpoints and the zeros of f', find f at each as f(0) plus a signed area, and
+          take the least value.
+      - name: sign-chart-endpoints
+        summary: >-
+          f' is positive on (−4, −1), negative on (−1, 3) and positive on (3, 6), so the absolute
+          minimum is at x = −4 or x = 3; compare f(−4) = −1 with f(3) = −2.
+    space:
+      pages: 1
+      fits: 'A list of four candidates with their values, and one comparison.'
+    rubric:
+      - id: d1
+        skill_group: 3.B-3.D
+        kind: setup
+        earns: >-
+          Identifies where the absolute minimum can occur, by either valid method. Candidates: the
+          endpoints \(x = -4\) and \(x = 6\) and the zeros of \(f'\) at \(x = -1\) and \(x = 3\).
+          Sign chart: the signs of \(f'\) on \((-4, -1)\), \((-1, 3)\) and \((3, 6)\) show that the
+          minimum can only be at \(x = -4\) or \(x = 3\), so the other candidates may be left out.
+        not_earned: >-
+          A list that leaves out an endpoint or a zero of \(f'\) with no sign chart to show why it
+          can be left out, or one that gives only the zero at \(x = 3\).
+        setup: >-
+          Either a list of \(x\)-values that holds both endpoints and every zero of \(f'\), or the
+          sign chart of \(f'\) on \([-4, 6]\) that names \(x = -4\) and \(x = 3\) as the only
+          places the minimum can be.
+        methods: [candidates-test, sign-chart-endpoints]
+        examples:
+          earning:
+            response: >-
+              \(f'(x) = 0\) at \(x = -1\) and \(x = 3\), so check \(x = -4, -1, 3, 6\).
+            verdict: >-
+              Earned: the zeros of \(f'\) and both endpoints are the candidates.
+          not_earning:
+            response: >-
+              \(f'(x) = 0\) at \(x = 3\), so the minimum is at \(x = 3\).
+            verdict: >-
+              Not earned: no endpoint is considered, no sign chart is given and the zero at
+              \(x = -1\) is missed.
+      - id: d2
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Finds the values of \(f\) at the candidates the student's work names, each as \(f(0)\)
+          plus a signed area: \(f(-4) = -1\) and \(f(3) = -2\) (and, with all four candidates,
+          \(f(-1) = 4\) and \(f(6) = 3\)). Values at the student's own candidates are judged on
+          their arithmetic.
+        not_earned: >-
+          Values of \(f\) taken straight from the graph of \(f'\) (for example \(f(3)\) read as 0),
+          a missing value at one of the student's candidates, or a value found without
+          \(f(0) = 3\).
+        methods: [candidates-test, sign-chart-endpoints]
+        depends: {rule: follows, point: d1}
+        examples:
+          earning:
+            response: >-
+              \(f(-4) = 3 - 4 = -1\), \(f(-1) = 3 + 1 = 4\), \(f(3) = 3 - 5 = -2\),
+              \(f(6) = 3 + 0 = 3\)
+            verdict: >-
+              Earned: each value is \(f(0)\) plus the signed area from 0.
+          not_earning:
+            response: >-
+              \(f(-4) = 2\), \(f(-1) = 0\), \(f(3) = 0\), \(f(6) = 2\)
+            verdict: >-
+              Not earned: the values of \(f'\) read off the graph are used as values of \(f\).
+      - id: d3
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Concludes that the absolute minimum value is \(-2\), justified by comparing the values
+          found (the least is \(-2\), at \(x = 3\)) or, with the sign chart, by comparing
+          \(f(-4)\) and \(f(3)\). A conclusion that is the least of the student's own values and
+          agrees with them earns the point.
+        not_earned: >-
+          A conclusion without a comparison, a conclusion that is not the least of the student's
+          own values, or the location \(x = 3\) given in place of the value.
+        methods: [candidates-test, sign-chart-endpoints]
+        depends: {rule: follows, point: d2}
+        examples:
+          earning:
+            response: >-
+              The least of \(-1, 4, -2, 3\) is \(-2\), so the absolute minimum value of \(f\) is
+              \(-2\).
+            verdict: >-
+              Earned: the least value is chosen from the values compared.
+          not_earning:
+            response: >-
+              The absolute minimum is at \(x = 3\).
+            verdict: >-
+              Not earned: no value is given and no comparison is shown.

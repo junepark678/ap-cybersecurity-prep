@@ -1,0 +1,7 @@
+# A free-response part that echoes a time allowance other than the plan's.
+base: projection
+commands: [conform]
+edits:
+  - {op: set, path: "items[id=bc-1-frq-a-q01].parts[part=a].seconds", value: 360}
+expect:
+  - {rule: "slot match (part a seconds)", where: "bc-1-frq-a-q01"}

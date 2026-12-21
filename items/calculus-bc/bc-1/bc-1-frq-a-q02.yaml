@@ -1,0 +1,481 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-frq-a-q02
+slot:
+  number: 2
+  module: frq-a
+  scope: bc
+  theme: parametric
+  archetype: parametric-motion
+  setting: applied
+  representations: [analytic, verbal]
+  figure: none
+  practice_points: [5, 0, 3, 1]
+scenario:
+  setting: tower face window-cleaning route
+  objects: [cleaning robot, glass tower face, guard rail]
+stem:
+  - type: paragraph
+    text: >-
+      A window-cleaning robot moves across the glass face of a tower. For time \(t\) in minutes,
+      \(0 \le t \le 6\), the position \((x(t), y(t))\) of the robot is measured in meters, with \(x\)
+      along the face and \(y\) the height above the ground. At time \(t = 0\) the robot is at the
+      point \((5, 10)\), and its velocity, in meters per minute, is given by
+      \(x'(t) = 2 + 3\cos\left(\frac{t}{2}\right)\) and
+      \(y'(t) = 1 + 3\sin\left(\frac{t}{3}\right)\).
+params:
+  t_lo: 0
+  t_hi: 6
+  x_start: 5
+  y_start: 10
+  x_a: 2
+  x_b: 3
+  x_c: 2
+  y_a: 1
+  y_b: 3
+  y_c: 3
+bindings:
+  - {in: stem, text: 'For time \(t\) in minutes, \(<<t_lo>> \le t \le <<t_hi>>\), the position \((x(t), y(t))\) of the robot is measured in meters, with \(x\) along the face and \(y\) the height above the ground.'}
+  - {in: stem, text: 'At time \(t = <<t_lo>>\) the robot is at the point \((<<x_start>>, <<y_start>>)\)'}
+  - {in: stem, text: 'its velocity, in meters per minute, is given by \(x''(t) = <<x_a>> + <<x_b>>\cos\left(\frac{t}{<<x_c>>}\right)\) and \(y''(t) = <<y_a>> + <<y_b>>\sin\left(\frac{t}{<<y_c>>}\right)\)'}
+parts:
+  - part: a
+    slot:
+      strand: u9-parametric-derivative
+      calculator: {class: active, ops: [evaluate]}
+      answer_form: decimal-3
+      check: numeric
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 9
+      skill_groups: ["1.E-1.F"]
+    stem:
+      - type: paragraph
+        text: >-
+          Find \(\frac{dy}{dx}\) at time \(t = 4\). Give your answer to three decimal places.
+    task: 'Find \(\frac{dy}{dx}\) at time \(t = 4\)'
+    skeleton: >-
+      Find the slope of a parametric path at one time as the quotient of the two component rates,
+      evaluated on a calculator.
+    params:
+      a_t: 4
+    bindings:
+      - {in: stem, text: '\(t = <<a_t>>\)'}
+      - {in: path, text: '(<<y_a>>+<<y_b>>*sin(x/<<y_c>>))/(<<x_a>>+<<x_b>>*cos(x/<<x_c>>))'}
+    calculator_path:
+      - op: evaluate
+        expr: "(1+3*sin(x/3))/(2+3*cos(x/2))"
+        at: "4"
+        reads: dy/dx at t = 4 (the variable x stands for t), 5.2102512 to 7 decimal places
+    answer:
+      text: 'dy/dx = 5.210 at t = 4'
+      value: '5.210'
+    solution:
+      - type: paragraph
+        text: >-
+          For a curve given by \(x(t)\) and \(y(t)\), \(\frac{dy}{dx} = \frac{dy/dt}{dx/dt}\) where
+          \(dx/dt \ne 0\). At \(t = 4\), \(x'(4) = 2 + 3\cos 2 \approx 0.7516\) and
+          \(y'(4) = 1 + 3\sin\frac{4}{3} \approx 3.9158\), so \(x'(4) \ne 0\).
+      - type: math-display
+        tex: '\frac{dy}{dx} = \frac{1 + 3\sin\left(\frac{4}{3}\right)}{2 + 3\cos 2} \approx 5.210'
+    methods:
+      - name: quotient-of-rates
+        summary: >-
+          Enter the quotient y'(t)/x'(t) in the calculator and evaluate it at t = 4, keeping the
+          full calculator value.
+      - name: separate-values-then-divide
+        summary: >-
+          Evaluate x'(4) and y'(4) separately, then divide the stored values; rounding x'(4) to
+          0.752 first gives 5.207 and loses the point (rounding y'(4) alone leaves 5.210).
+    space:
+      pages: 1
+      fits: 'Two lines: the quotient of the rates and its value.'
+    rubric:
+      - id: a1
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Writes the slope as the quotient of the rates,
+          \(\frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{y'(4)}{x'(4)}\), with the given expressions
+          or their values at \(t = 4\).
+        not_earned: >-
+          The reciprocal \(\frac{x'(t)}{y'(t)}\), a difference or a product of the rates, or the
+          slope of the position found from \(\frac{y(4)}{x(4)}\).
+        methods: [quotient-of-rates, separate-values-then-divide]
+        examples:
+          earning:
+            response: >-
+              \(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = \frac{3.91581}{0.75156}\)
+            verdict: >-
+              Earned: the slope is the quotient of the two rates at \(t = 4\).
+          not_earning:
+            response: >-
+              \(\frac{dy}{dx} = \frac{x'(4)}{y'(4)} = \frac{0.7516}{3.9158}\)
+            verdict: >-
+              Not earned: the quotient is inverted, so it is \(\frac{dx}{dy}\).
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: >-
+          States \(\frac{dy}{dx} = 5.210\) at \(t = 4\), with the quotient of the rates shown (point
+          a1). The value is accepted rounded or truncated to three places (5.210 either way), and
+          as a longer decimal that agrees with it to three places.
+        not_earned: >-
+          A bare value with no quotient of the rates shown, or any other value, including 5.207
+          (\(x'(4)\) rounded to 0.752 before dividing) and 0.192 (the reciprocal).
+        rounding:
+          accepted: ['5.210']
+          premature: '5.207'
+        depends: {rule: requires, point: a1}
+        methods: [quotient-of-rates, separate-values-then-divide]
+        examples:
+          earning:
+            response: >-
+              \(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = \frac{3.91581}{0.75156} = 5.210\)
+            verdict: >-
+              Earned: the quotient of the rates is shown and the value is correct to three places.
+          not_earning:
+            response: >-
+              \(\frac{dy}{dx} = \frac{y'(4)}{x'(4)} = \frac{3.916}{0.752} = 5.207\)
+            verdict: >-
+              Not earned: the rates were rounded to three places before dividing, so the value is
+              5.207.
+  - part: b
+    slot:
+      strand: u9-planar-motion
+      calculator: {class: active, ops: [derivative]}
+      answer_form: statement
+      check: numeric
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 9
+      skill_groups: ["1.E-1.F", "3.E-3.G"]
+    stem:
+      - type: paragraph
+        text: >-
+          Is the speed of the robot increasing or decreasing at time \(t = 2\)? Give a reason for
+          your answer.
+    task: 'Is the speed of the robot increasing or decreasing at time \(t = 2\)'
+    skeleton: >-
+      Decide whether the speed is increasing or decreasing at one time from the sign of the
+      derivative of the speed, built from the two component rates.
+    params:
+      b_t: 2
+    bindings:
+      - {in: stem, text: '\(t = <<b_t>>\)'}
+      - {in: path, text: 'sqrt((<<x_a>>+<<x_b>>*cos(x/<<x_c>>))^2+(<<y_a>>+<<y_b>>*sin(x/<<y_c>>))^2)'}
+    calculator_path:
+      - op: derivative
+        expr: "sqrt((2+3*cos(x/2))^2+(1+3*sin(x/3))^2)"
+        at: "2"
+        reads: the rate of change of the speed at t = 2 (the variable x stands for t), −0.5045472 to 7 decimal places
+    answer:
+      text: 'Decreasing: the rate of change of the speed at t = 2 is −0.505 meters per minute per minute, which is negative'
+      value: '-0.505'
+    solution:
+      - type: paragraph
+        text: >-
+          The speed is \(\sqrt{(x'(t))^2 + (y'(t))^2}\). Its derivative at \(t = 2\), found with the
+          calculator, is about \(-0.505\) meters per minute per minute.
+      - type: paragraph
+        text: >-
+          The derivative of the speed is negative at \(t = 2\), so the speed is decreasing then.
+          Equivalently, the velocity \((x'(2), y'(2))\) and the acceleration \((x''(2), y''(2))\)
+          satisfy \(x'x'' + y'y'' \approx -2.327 < 0\), and the speed is about \(4.611\).
+    methods:
+      - name: derivative-of-speed
+        summary: >-
+          Enter the speed function in the calculator, take its derivative at t = 2 and read the
+          sign (about −0.505).
+      - name: velocity-dot-acceleration
+        summary: >-
+          The speed decreases where x'(t) x''(t) + y'(t) y''(t) is negative; compute x'' and y'' by
+          hand and evaluate the sum at t = 2 (about −2.327).
+    space:
+      pages: 1
+      fits: 'Three lines: the speed function, its derivative at the time and the conclusion.'
+    rubric:
+      - id: b1
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Finds the rate of change of the speed at \(t = 2\) (about \(-0.505\)), or the sign of
+          \(x'(2)x''(2) + y'(2)y''(2)\) (about \(-2.327\)), from the speed function or the
+          components.
+        not_earned: >-
+          The derivative of a component (\(x''(2)\) or \(y''(2)\)) used as the rate of change of the
+          speed, or the speed itself (4.611) presented as the rate.
+        methods: [derivative-of-speed, velocity-dot-acceleration]
+        examples:
+          earning:
+            response: >-
+              The derivative of the speed at \(t = 2\) is \(-0.505\).
+            verdict: >-
+              Earned: the derivative of the speed at \(t = 2\) is found.
+          not_earning:
+            response: >-
+              \(x''(2) = -1.262\), so the speed is changing at that rate.
+            verdict: >-
+              Not earned: the derivative of one component is not the derivative of the speed.
+      - id: b2
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Concludes that the speed is decreasing at \(t = 2\) because the derivative of the speed
+          (or the sum \(x'x'' + y'y''\)) is negative at \(t = 2\).
+        not_earned: >-
+          A conclusion without the sign reason, a reason that says only that the velocity or one
+          component is decreasing, or the wrong conclusion.
+        methods: [derivative-of-speed, velocity-dot-acceleration]
+        depends: {rule: requires, point: b1}
+        examples:
+          earning:
+            response: >-
+              The speed is decreasing because its derivative at \(t = 2\) is \(-0.505\), which is
+              negative.
+            verdict: >-
+              Earned: the sign of the derivative of the speed is the stated reason.
+          not_earning:
+            response: >-
+              The speed is decreasing because \(y'\) is positive and \(x'\) is getting smaller.
+            verdict: >-
+              Not earned: the reason is about the components, not the sign of the derivative of the
+              speed.
+  - part: c
+    slot:
+      strand: u9-parametric-arc-length
+      calculator: {class: active, ops: [integral]}
+      answer_form: decimal-3
+      check: numeric
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 9
+      skill_groups: ["1.C-1.D", "4.A-4.E"]
+    stem:
+      - type: paragraph
+        text: >-
+          Find the distance the robot travels from time \(t = 0\) to time \(t = 5\). Include units
+          of measure in your answer, and give the answer to three decimal places.
+    task: 'Find the distance the robot travels from time \(t = 0\) to time \(t = 5\)'
+    skeleton: >-
+      Find the distance along a parametric path as the integral of the speed, the square root of
+      the sum of the squares of the component rates, over a time interval.
+    params:
+      c_hi: 5
+    bindings:
+      - {in: stem, text: '\(t = <<t_lo>>\)'}
+      - {in: stem, text: '\(t = <<c_hi>>\)'}
+      - {in: path, text: 'sqrt((<<x_a>>+<<x_b>>*cos(x/<<x_c>>))^2+(<<y_a>>+<<y_b>>*sin(x/<<y_c>>))^2)'}
+    calculator_path:
+      - op: integral
+        expr: "sqrt((2+3*cos(x/2))^2+(1+3*sin(x/3))^2)"
+        from: "0"
+        to: "5"
+        reads: the distance in meters (the variable x stands for t), 22.3672882 to 7 decimal places
+    answer:
+      text: '22.367 meters'
+      value: '22.367'
+    solution:
+      - type: paragraph
+        text: >-
+          The distance is the integral of the speed from \(t = 0\) to \(t = 5\).
+      - type: math-display
+        tex: '\int_0^5 \sqrt{\left(2 + 3\cos\frac{t}{2}\right)^2 + \left(1 + 3\sin\frac{t}{3}\right)^2}\,dt \approx 22.367'
+      - type: paragraph
+        text: The robot travels about \(22.367\) meters.
+    methods:
+      - name: arc-length-integral
+        summary: >-
+          Integrate the speed sqrt(x'(t)^2 + y'(t)^2) from t = 0 to t = 5 with the calculator; the
+          limits and the integrand are the whole setup.
+    space:
+      pages: 1
+      fits: 'Two lines: the integral and its value with units.'
+    rubric:
+      - id: c1
+        skill_group: 1.C-1.D
+        kind: setup
+        earns: >-
+          Writes the definite integral of the speed from \(t = 0\) to \(t = 5\): the integrand
+          \(\sqrt{(x')^2 + (y')^2}\) with the given expressions, and the limits 0 and 5.
+        not_earned: >-
+          An integrand without the square root or with the sum of the rates, wrong limits, or the
+          integral of the speed over the wrong interval; the integral of \(x'\) or \(y'\) alone.
+        setup: >-
+          The integral of \(\sqrt{(x'(t))^2 + (y'(t))^2}\) with respect to \(t\) from 0 to 5,
+          written with the given expressions (the expressions may be in terms of \(t\) or typed as
+          a calculator would read them).
+        methods: [arc-length-integral]
+        examples:
+          earning:
+            response: >-
+              \(\int_0^5 \sqrt{\left(2 + 3\cos\frac{t}{2}\right)^2 + \left(1 + 3\sin\frac{t}{3}\right)^2}\,dt\)
+            verdict: >-
+              Earned: the integrand is the speed and the limits are 0 and 5.
+          not_earning:
+            response: >-
+              \(\int_0^5 \left(\left(2 + 3\cos\frac{t}{2}\right) + \left(1 + 3\sin\frac{t}{3}\right)\right)dt\)
+            verdict: >-
+              Not earned: the integrand is the sum of the rates, not the speed.
+      - id: c2
+        skill_group: 4.A-4.E
+        kind: answer
+        earns: >-
+          States 22.367 meters, with the integral of point c1 shown. The value is accepted rounded
+          or truncated to three places (22.367 either way) and as a longer decimal that agrees with
+          it to three places, with the unit meters.
+        not_earned: >-
+          A bare value with no integral shown, any other value, a correct value without units, or
+          units that are not a length.
+        units: meters
+        rounding:
+          accepted: ['22.367']
+          premature: null
+        depends: {rule: requires, point: c1}
+        methods: [arc-length-integral]
+        examples:
+          earning:
+            response: >-
+              \(\int_0^5 \sqrt{\left(2 + 3\cos\frac{t}{2}\right)^2 + \left(1 + 3\sin\frac{t}{3}\right)^2}\,dt = 22.367\) meters
+            verdict: >-
+              Earned: the integral is shown, the value is correct to three places and the unit is a
+              length.
+          not_earning:
+            response: >-
+              \(\int_0^5 \sqrt{\left(2 + 3\cos\frac{t}{2}\right)^2 + \left(1 + 3\sin\frac{t}{3}\right)^2}\,dt = 22.37\) meters
+            verdict: >-
+              Not earned: the value is rounded to two places, not three.
+  - part: d
+    slot:
+      strand: u9-planar-motion
+      calculator: {class: active, ops: [integral]}
+      answer_form: decimal-3
+      check: numeric
+      method_named: false
+      seconds: 270
+    tags:
+      unit: 9
+      skill_groups: ["3.B-3.D", "1.E-1.F", "3.E-3.G"]
+    stem:
+      - type: paragraph
+        text: >-
+          A guard rail runs along the horizontal line \(y = 25\). Find the \(y\)-coordinate of the
+          robot at time \(t = 6\), and state whether the robot is above or below the guard rail at
+          that time. Give the \(y\)-coordinate to three decimal places.
+    task: 'Find the \(y\)-coordinate of the robot at time \(t = 6\)'
+    skeleton: >-
+      Find a coordinate at a later time as its starting value plus the integral of its rate, then
+      compare it with a fixed boundary line.
+    params:
+      rail_y: 25
+      d_t: 6
+    bindings:
+      - {in: stem, text: 'A guard rail runs along the horizontal line \(y = <<rail_y>>\)'}
+      - {in: stem, text: '\(t = <<d_t>>\)'}
+      - {in: path, text: '<<y_a>>+<<y_b>>*sin(x/<<y_c>>)'}
+    calculator_path:
+      - op: integral
+        expr: "1+3*sin(x/3)"
+        from: "0"
+        to: "6"
+        reads: the change in y from t = 0 to t = 6 (the variable x stands for t), 18.7453215 to 7 decimal places
+    answer:
+      text: 'y(6) = 28.745 meters; the robot is above the guard rail'
+      value: '28.745'
+    solution:
+      - type: paragraph
+        text: >-
+          The height at \(t = 6\) is the height at \(t = 0\) plus the integral of \(y'\).
+      - type: math-display
+        tex: 'y(6) = 10 + \int_0^6 \left(1 + 3\sin\frac{t}{3}\right)dt \approx 10 + 18.745 = 28.745'
+      - type: paragraph
+        text: >-
+          Since \(28.745 > 25\), the robot is above the guard rail at \(t = 6\), by about \(3.745\)
+          meters.
+    methods:
+      - name: initial-plus-integral
+        summary: >-
+          y(6) = y(0) + the integral of y'(t) from 0 to 6, evaluated on the calculator.
+      - name: antiderivative-by-hand
+        summary: >-
+          y(t) = 19 + t − 9 cos(t/3) from y(0) = 10, so y(6) = 25 − 9 cos 2, about 28.745.
+    space:
+      pages: 1
+      fits: 'Three lines: the setup, its value and the comparison with the rail.'
+    rubric:
+      - id: d1
+        skill_group: 3.B-3.D
+        kind: setup
+        earns: >-
+          Writes \(y(6)\) as the initial height plus the integral of \(y'\) from 0 to 6, with the
+          initial height 10 and the given \(y'(t)\) (an antiderivative found by hand,
+          \(19 + t - 9\cos\frac{t}{3}\), is the same setup).
+        not_earned: >-
+          The integral alone without the starting height 10, an integral of \(x'\) or of the speed,
+          or wrong limits.
+        setup: >-
+          \(y(6) = 10 + \int_0^6 y'(t)\,dt\) with the given \(y'(t)\); or \(y(t)\) found by
+          antiderivative with \(y(0) = 10\) and then evaluated at \(t = 6\).
+        methods: [initial-plus-integral, antiderivative-by-hand]
+        examples:
+          earning:
+            response: >-
+              \(y(6) = 10 + \int_0^6 \left(1 + 3\sin\frac{t}{3}\right)dt\)
+            verdict: >-
+              Earned: the starting height and the integral of \(y'\) from 0 to 6.
+          not_earning:
+            response: >-
+              \(y(6) = \int_0^6 \left(1 + 3\sin\frac{t}{3}\right)dt\)
+            verdict: >-
+              Not earned: the starting height 10 is missing.
+      - id: d2
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: >-
+          States \(y(6) = 28.745\), with the setup of point d1 shown (accepted rounded or truncated
+          to three places, and as a longer decimal that agrees with it to three places).
+        not_earned: >-
+          A bare value with no setup shown, or any other value, including 18.745 (the change in
+          height without the starting height).
+        rounding:
+          accepted: ['28.745']
+          premature: null
+        depends: {rule: requires, point: d1}
+        methods: [initial-plus-integral, antiderivative-by-hand]
+        examples:
+          earning:
+            response: >-
+              \(y(6) = 10 + \int_0^6 \left(1 + 3\sin\frac{t}{3}\right)dt = 28.745\)
+            verdict: >-
+              Earned: the setup is shown and the value is correct to three places.
+          not_earning:
+            response: >-
+              \(y(6) = \int_0^6 \left(1 + 3\sin\frac{t}{3}\right)dt = 18.745\)
+            verdict: >-
+              Not earned: the value is the change in height, not the height.
+      - id: d3
+        skill_group: 3.E-3.G
+        kind: interpretation
+        earns: >-
+          Says the robot is above the guard rail at \(t = 6\), comparing the \(y\)-coordinate with
+          25. A conclusion that agrees with the student's own \(y(6)\) earns the point.
+        not_earned: >-
+          No comparison with \(y = 25\), a conclusion that disagrees with the student's own value,
+          or "above" with no comparison given.
+        depends: {rule: follows, point: d2}
+        methods: [initial-plus-integral, antiderivative-by-hand]
+        examples:
+          earning:
+            response: >-
+              Since \(28.745 > 25\), the robot is above the guard rail.
+            verdict: >-
+              Earned: the \(y\)-coordinate is compared with 25 and the conclusion follows.
+          not_earning:
+            response: >-
+              The robot is above the rail.
+            verdict: >-
+              Not earned: no comparison of the \(y\)-coordinate with 25 is shown.

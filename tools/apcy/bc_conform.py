@@ -25,6 +25,8 @@ from apcy.rulelib import Violation, check_range
 from apcy.yamlio import LoadError, load_yaml
 
 NUMBER = re.compile(r"^[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:/[0-9]+)?$")
+FRQ_OPTIONAL_COMPARED = ("archetype", "representations", "figure", "practice_points")
+FRQ_PART_OPTIONAL_COMPARED = ("method_named", "seconds")
 MCQ_COMPARED = (
     "unit",
     "strand",
@@ -202,6 +204,10 @@ def _match_frq(item: dict[str, Any], question: dict[str, Any]) -> list[Violation
     for name in ("number", "module", "scope", "theme", "setting"):
         if item[name] != question[name]:
             found.append(_differs(item_id, name, item[name], question[name], note))
+    # The fields a drafted question echoes beyond the minimum are compared when they are present.
+    for name in FRQ_OPTIONAL_COMPARED:
+        if name in item and item[name] != question[name]:
+            found.append(_differs(item_id, name, item[name], question[name], note))
     have = [p["part"] for p in item["parts"]]
     want = [p["part"] for p in question["parts"]]
     if have != want:
@@ -210,6 +216,9 @@ def _match_frq(item: dict[str, Any], question: dict[str, Any]) -> list[Violation
         at = f"part {part['part']}"
         for name in ("strand", "answer_form", "check"):
             if projected[name] != part[name]:
+                found.append(_differs(item_id, f"{at} {name}", projected[name], part[name], note))
+        for name in FRQ_PART_OPTIONAL_COMPARED:
+            if name in projected and projected[name] != part[name]:
                 found.append(_differs(item_id, f"{at} {name}", projected[name], part[name], note))
         for name in ("class", "ops", "features"):
             have_value = _calculator_value(projected["calculator"], name)
@@ -222,6 +231,11 @@ def _match_frq(item: dict[str, Any], question: dict[str, Any]) -> list[Violation
         want_points = [(p["id"], p["skill_group"]) for p in part["points"]]
         if have_points != want_points:
             found.append(_differs(item_id, f"{at} points", have_points, want_points, note))
+        elif all("kind" in p for p in projected["points"]):
+            have_kinds = [(p["id"], p["kind"]) for p in projected["points"]]
+            want_kinds = [(p["id"], p["kind"]) for p in part["points"]]
+            if have_kinds != want_kinds:
+                found.append(_differs(item_id, f"{at} point kinds", have_kinds, want_kinds, note))
     return found
 
 
@@ -251,6 +265,7 @@ def keys_check(
             found.append(Violation("conform id", item["id"], "no slot", "a slot id of the form"))
             continue
         if "parts" in item:
+            found += _frq_keys(item)
             continue
         slot = slots[item["id"]]
         found += _item_keys(item, slot)
@@ -282,6 +297,7 @@ def keys_check(
             found += check_range(
                 "key count", f"{projection['form']} key {letter}", whole[letter], low, high
             )
+    frq_drafted = sum(1 for item in projection["items"] if "parts" in item)
     drafted = sum(1 for slot in form["slots"] if slot["number"] in keys)
     if complete and drafted < K.MCQ_COUNT:
         found.append(
@@ -291,7 +307,30 @@ def keys_check(
         )
     elif drafted < K.MCQ_COUNT:
         warnings.append(f"{projection['form']}: {drafted} of {K.MCQ_COUNT} keys drafted")
+    if frq_drafted and frq_drafted < K.FRQ_COUNT:
+        warnings.append(
+            f"{projection['form']}: {frq_drafted} of {K.FRQ_COUNT} free-response questions drafted"
+        )
     return found, warnings
+
+
+def _frq_keys(item: dict[str, Any]) -> list[Violation]:
+    """A free-response question that echoes its plan (it has `practice_points`) is a drafted
+    one: every part carries a reference answer, and every point says its kind."""
+    if "practice_points" not in item:
+        return []
+    found: list[Violation] = []
+    for part in item["parts"]:
+        at = f"{item['id']}/{part['part']}"
+        if not str(part.get("reference", "")).strip():
+            found.append(
+                Violation("frq reference", at, "no reference answer", "a reference answer per part")
+            )
+        if any("kind" not in point for point in part["points"]):
+            found.append(
+                Violation("frq reference", at, "a point without a kind", "a kind per point")
+            )
+    return found
 
 
 def _item_keys(item: dict[str, Any], slot: dict[str, Any]) -> list[Violation]:

@@ -81,6 +81,9 @@ WEIGHT_TENTHS_TOTAL = 1000
 # PRACTICE (#354 R5): the break follows the second multiple-choice part. Break length, skipping,
 # review, includes and reset belong to #358; only the position is recorded here.
 BREAK_AFTER = "mcq-b"
+# PRACTICE (#336, #356): the break in a drafted plan lasts ten minutes and stays skippable.
+BREAK_MINUTES = 10
+BREAK_SKIPPABLE = True
 # PRACTICE (#354 R5): scoring mode named by the profile expectation; the composite is #361's.
 SCORING = "weighted-rubric"
 # PRACTICE (BC-A1): four options A to D, one correct.
