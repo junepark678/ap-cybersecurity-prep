@@ -66,14 +66,14 @@ rationale:
 - type: paragraph
   text: Choice A is correct. Sections with no glass had 14 cracks per kilometer. At 10 percent glass the figure was 6, which is 8 fewer cracks, and at 30 percent it was 12, only 2 fewer than with none, so the benefit was smaller at a high share than at a moderate share. This shows both the benefit at a moderate share and a smaller, but still measurable, benefit at a high share.
 - type: paragraph
-  text: Choice B makes both comparisons but misreads the 30 percent figure, so its count is not the one in the table. Choice C shows the benefit at 10 percent but leaves out the high share, so it never compares the high share with the baseline. Choice D shows the benefit beginning to shrink at 20 percent, but a rise of 1 crack does not show the smaller remaining benefit at a high share.
+  text: Choice B makes both comparisons but misreads the 30 percent figure, so its count is not the one in the table. Choice C shows that the 10 percent share has 8 fewer cracks per kilometer than the no-glass baseline, but it omits the 30 percent result and therefore does not show the smaller remaining benefit at a high share. Choice D shows the benefit beginning to shrink at 20 percent, but a rise of 1 crack does not show the smaller remaining benefit at a high share.
 distractors:
 - option: B
   error: wrong-cell
   note: Makes both comparisons but reads the 30 percent sections as 11 cracks per kilometer, when the table gives a different figure.
 - option: C
   error: omits-high-share
-  note: An accurate comparison that shows the benefit at a moderate share, but it leaves out the high share, so it never shows the benefit being erased.
+  note: An accurate comparison at the moderate share that shows 8 fewer cracks per kilometer than the baseline, but it omits the high-share result and cannot show the smaller remaining benefit there.
 - option: D
   error: partial-reversal
   note: Accurate readings that show the benefit starting to shrink, but a rise of 1 crack does not show the smaller remaining benefit at a high share.

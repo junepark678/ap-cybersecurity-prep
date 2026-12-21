@@ -52,14 +52,10 @@ figure:
     4; 12: 3. Downstream gauge by hours after the storm began: 0: 3; 2: 4; 4: 8; 6: 10; 8: 7; 10: 5; 12:
     4.'
 options:
-  A: The upstream peak was 12 feet at 4 hours; downstream it was 10 feet at 6 hours, a lower peak that
-    came later.
-  B: The upstream peak was 12 feet at 4 hours; downstream it was 10 feet at 8 hours, a lower peak that
-    came later.
-  C: The upstream peak was 12 feet at 4 hours; downstream it was 10 feet at 6 hours, a lower peak at the
-    same time.
-  D: The upstream peak was 12 feet at 4 hours; downstream it was 10 feet at 6 hours, a higher peak that
-    came later.
+  A: The upstream peak was 12 feet at 4 hours; downstream it was 10 feet at 6 hours, a peak 2 feet lower that came 2 hours later.
+  B: The upstream peak was 12 feet at 4 hours; downstream it was 11 feet at 6 hours, a peak 1 foot lower that came 2 hours later.
+  C: The upstream peak was 12 feet at 4 hours; downstream it was 10 feet at 8 hours, a peak 2 feet lower that came 4 hours later.
+  D: The upstream peak was 12 feet at 4 hours; downstream it was 11 feet at 8 hours, a peak 1 foot lower that came 4 hours later.
 key: A
 support:
   quotes:
@@ -67,20 +63,27 @@ support:
     later
 rationale:
 - type: paragraph
-  text: Choice A is correct. The graph’s upstream readings reach a maximum of 12 feet at 4 hours. Downstream
-    readings reach a lower maximum of 10 feet at 6 hours, so both the lower-peak and later-peak parts
-    of the hypothesis are supported.
+  text: Choice A is correct. The upstream readings peak at 12 feet at 4 hours. Downstream they peak at 10 feet at 6 hours. The downstream peak is therefore 2 feet lower and occurs 2 hours later, supporting both parts of the hypothesis.
 - type: paragraph
-  text: Choice B gives the downstream reading at 8 hours, not its maximum; it is 7 feet then, after the
-    10-foot reading at 6 hours. Choice C reports the correct heights but changes the downstream peak time.
-    Choice D gives the correct times but reverses which peak is higher.
+  text: >-
+    Choice B has the right 2-hour delay but gives 11 feet downstream, 1 foot below the upstream peak; the
+    graph's downstream maximum is 10 feet, a 2-foot reduction. Choice C gives the right 2-foot reduction
+    but places the downstream peak at 8 hours, 4 hours after the upstream peak; the graph shows it at 6
+    hours, 2 hours later. Choice D gives neither amount correctly: 11 feet is only 1 foot below 12, and
+    8 hours is 4 hours after 4.
 distractors:
 - option: B
-  error: uses-post-peak-reading
-  note: Uses the 8-hour downstream reading rather than the graph’s 10-foot maximum at 6 hours.
+  error: understates-height-reduction
+  note: >-
+    The 2-hour delay matches the graph, but 11 feet is only 1 foot below the 12-foot upstream peak; the
+    downstream maximum is 10 feet, a 2-foot reduction.
 - option: C
-  error: collapses-peak-times
-  note: Reports both peak heights but places the downstream maximum at the upstream peak’s time.
+  error: overstates-delay
+  note: >-
+    The 2-foot reduction matches the graph, but 8 hours is 4 hours after the upstream peak at 4; the
+    downstream peak is at 6, 2 hours later.
 - option: D
-  error: reverses-peak-height-order
-  note: Reports the peak times but calls the lower downstream peak higher.
+  error: understates-reduction-overstates-delay
+  note: >-
+    Both comparisons are off: 11 feet is 1 foot below the 12-foot upstream peak, and 8 hours is 4 hours
+    after 4. The graph shows a 2-foot reduction and a 2-hour delay.
