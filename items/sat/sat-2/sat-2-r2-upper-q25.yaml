@@ -20,53 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: practical-implication
+  concept: historical-evidence-to-practical-conclusion
   evidence_kind: interaction-of-variables
   direction: apply-qualified-finding
 passage:
   kind: text
   paragraphs:
-  - A study of hand-built wind instruments measured how long notes remained audible after the player stopped
-    blowing. Wider bells tended to sustain lower notes, but the effect varied with the material and thickness
-    of each instrument. The researchers caution that bell width alone cannot predict sustain, since the
-    measured features interact. ______ a maker who wants a longer low note may need to adjust several
-    aspects of an instrument rather than widening its bell alone.
+  - A historian compared account books from two workshops in an eighteenth-century bellmakers’ guild.
+    The books show that workshops making bells of the same width used different alloys and wall
+    thicknesses, and their records of low-note sustain varied. The guild’s standard width alone
+    therefore did not predict how long a low note would carry. ______ a maker following the guild
+    record would need to consider alloy and thickness as well as width when seeking longer sustain.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For example
-  B: Consequently
-  C: Nevertheless
-  D: Previously
+  A: By contrast,
+  B: Consequently,
+  C: Earlier,
+  D: Likewise,
 key: B
 support:
   quotes:
-  - a maker who wants a longer low note
+  - The guild’s standard width alone therefore did not predict how long a low note would carry.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The practical recommendation follows from the finding that bell width interacts
-    with other instrument features.
+  text: 'Choice B is correct. Consequently correctly introduces the practical conclusion supported
+    by the records: width alone did not predict sustain, so a maker would need to consider the other
+    recorded features.'
 - type: paragraph
-  text: Choice A is incorrect. The sentence gives an implication for instrument makers, not an example
-    of the measurements.
+  text: Choice A is incorrect. By contrast signals an opposition, but the final sentence draws a
+    practical conclusion from the historical records rather than contradicting them.
 - type: paragraph
-  text: Choice C is incorrect. The recommendation follows from the researchers' caution rather than opposing
-    it.
+  text: Choice C is incorrect. Earlier places the recommendation at an earlier time, but the sentence
+    presents what follows from the preceding evidence.
 - type: paragraph
-  text: Choice D is incorrect. No earlier action by a maker is described; the sentence states a consequence
-    of the study.
+  text: Choice D is incorrect. Likewise signals a parallel example, but no second case is introduced;
+    the final sentence states an implication of the guild records.
 distractors:
 - option: A
-  error: recommendation-for-example
-  note: The sentence gives an implication for instrument makers, not an example of the measurements.
+  error: contrast-without-opposition
+  note: By contrast signals an opposition, but the final sentence draws a practical conclusion from
+    the historical records rather than contradicting them.
 - option: C
-  error: concession-for-consequence
-  note: The recommendation follows from the researchers' caution rather than opposing it.
-- option: D
   error: unsupported-time-sequence
-  note: No earlier action by a maker is described; the sentence states a consequence of the study.
+  note: Earlier places the recommendation at an earlier time, but the sentence presents what follows
+    from the preceding evidence.
+- option: D
+  error: parallel-without-second-case
+  note: Likewise signals a parallel example, but no second case is introduced; the final sentence
+    states an implication of the guild records.
