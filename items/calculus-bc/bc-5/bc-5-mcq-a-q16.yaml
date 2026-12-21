@@ -1,0 +1,59 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q16
+slot:
+  number: 16
+  module: mcq-a
+  unit: 6
+  strand: u6-partial-fractions
+  skill_group: '1.E-1.F'
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: de, concept: partial-fractions-in-separable-solution}
+stem:
+  - type: paragraph
+    text: 'A solution y of the differential equation \(\frac{dy}{dx}=\frac{y^2}{y+1}\) satisfies \(y(0)=1\) and remains positive. What is y when x=\(\ln 3+\frac{2}{3}\)?'
+options:
+  A: '\(0\)'
+  B: '\(2\)'
+  C: '\(3\)'
+  D: '\(7\)'
+key: C
+solution:
+  - type: paragraph
+    text: 'Separate variables: \(dx=\frac{y+1}{y^2}dy=(\frac{1}{y}+\frac{1}{y^2})dy\). Integrating from y=1 at x=0 to y=3 gives \(x=\int_1^3(\frac{1}{y}+\frac{1}{y^2})dy=\ln 3+\frac{2}{3}\). Since the right-hand side of the differential equation is positive for positive y, y increases and this is the first time it reaches 3.'
+methods:
+  - name: separate-and-integrate
+    summary: Separate variables, decompose the rational expression, and integrate between the given initial state and target state.
+  - name: implicit-solution-difference
+    summary: Find the antiderivative of (y+1)/y² and evaluate its change from y=1 to y=2.
+distractors:
+  - option: A
+    error: reverse-reciprocal-antiderivative-sign
+    note: Uses the wrong sign when integrating y⁻².
+  - option: B
+    error: omit-initial-state-contribution
+    note: Evaluates only the target endpoint and fails to subtract the value at y=1.
+  - option: D
+    error: double-logarithmic-coefficient
+    note: Incorrectly assigns coefficient 2 to the 1/y term in the partial-fraction decomposition.
+skeleton: Separate a rational differential equation, use partial fractions, and evaluate the elapsed independent-variable change between two solution values.
+params:
+  initial_x: 0
+  initial_y: 1
+  fraction_num: 2
+  target_y: 3
+bindings:
+  - {in: stem, at: '0', text: 'A solution y of the differential equation \(\frac{dy}{dx}=\frac{y^2}{y+1}\) satisfies \(y(<<initial_x>>)=<<initial_y>>\) and remains positive.'}
+  - {in: stem, at: '0', text: 'What is y when x=\(\ln <<target_y>>+\frac{<<fraction_num>>}{<<target_y>>}\)?'}
+task: What is y when x=\(\ln 3+\frac{2}{3}\)?
