@@ -1,0 +1,67 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q03
+slot:
+  number: 32
+  module: mcq-b
+  unit: 9
+  strand: u9-parametric-arc-length
+  skill_group: 1.C-1.D
+  representation: verbal
+  figure: none
+  family: exponential
+  context: applied
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: words, concept: path-length-of-described-motion}
+stem:
+- type: paragraph
+  text: >-
+    A small inspection cart follows a rising track in a narrow inspection corridor.
+    After \(t\) minutes, it has moved \(5t\) meters horizontally and is \(e^t\) meters
+    above the corridor floor. What distance does the cart travel from \(t=0\) to \(t=1\),
+    to the nearest thousandth of a meter?
+options:
+  A: '\(5.307\)'
+  B: '\(5.395\)'
+  C: '\(5.691\)'
+  D: '\(6.718\)'
+key: A
+solution:
+- type: paragraph
+  text: >-
+    The horizontal and vertical rates are \(5\) and \(e^t\) meters per minute.
+    The cart's speed is \(\sqrt{25+e^{2t}}\) meters per minute, so the distance is
+    \(\int_0^1 \sqrt{25+e^{2t}}\,dt\approx 5.307\) meters.
+methods:
+- name: parametric-speed-integral
+  summary: Use the horizontal and vertical rates to set up and evaluate the integral of the speed.
+- name: arc-length-in-horizontal-position
+  summary: Express height as a function of horizontal position and integrate the resulting arc length.
+distractors:
+- {option: B, error: treat-speed-as-linear, note: Uses the mean of the initial and final speeds as the average speed over the interval.}
+- {option: C, error: final-speed-rectangle, note: Uses the final speed as a constant across the full interval.}
+- {option: D, error: add-component-displacements, note: Adds the horizontal and vertical displacements as if the cart traveled each in turn.}
+skeleton: Integrate the speed of a parametric exponential path over a fixed time interval.
+scenario: {setting: narrow inspection corridor, objects: [small inspection cart, corridor floor]}
+params: {horizontal_rate: 5, time_start: 0, time_end: 1}
+bindings:
+- in: stem
+  at: '0'
+  text: >-
+    After \(t\) minutes, it has moved \(<<horizontal_rate>>t\) meters horizontally and is \(e^t\) meters
+    above the corridor floor.
+- in: stem
+  at: '0'
+  text: >-
+    What distance does the cart travel from \(t=<<time_start>>\) to \(t=<<time_end>>\),
+    to the nearest thousandth of a meter?
+task: What distance does the cart travel from \(t=0\) to \(t=1\), to the nearest thousandth of a meter?
+calculator_path:
+- {op: integral, expr: 'sqrt(25+exp(2*x))', from: '0', to: '1', reads: 'The integral of speed is approximately 5.307235 meters.'}
