@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q09
+slot:
+  number: 9
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: central-idea
+  concept: stage-crossing-blocking
+  evidence_kind: repeated-movement-and-delay
+  direction: summarize-action-and-effect
+passage:
+  kind: text
+  paragraphs:
+  - In a stage play, a character trying to cross a dark room pauses whenever a floorboard creaks. The
+    playwright’s directions have the actor repeat the same three steps, then stop just short of a door.
+    In a later revision, the actor must wait through a long silence before moving again. The sequence
+    makes the audience attend to each delay; the character reaches the door only after several attempts.
+stem:
+- type: paragraph
+  text: Which statement best expresses the passage’s central idea?
+options:
+  A: The character crosses the room in one uninterrupted movement.
+  B: Repeated pauses make the crossing feel slow and difficult.
+  C: The creaks reveal that another character is hiding behind the door.
+  D: The actor uses a clock to mark each step toward the door.
+key: B
+support:
+  quotes:
+  - repeat the same three steps, then stop just short of a door
+  - wait through a long silence before moving again
+  - reaches the door only after several attempts
+rationale:
+- type: paragraph
+  text: Choice B is correct. Repeated pauses and waiting slow the character’s progress toward the door.
+- type: paragraph
+  text: Choice A is incorrect. The directions interrupt the crossing with several pauses.
+- type: paragraph
+  text: Choice C is incorrect. No other character is identified as the source of the creaks.
+- type: paragraph
+  text: Choice D is incorrect. No clock is mentioned in the scene.
+distractors:
+- option: A
+  error: reverses-pace
+  note: The directions interrupt the crossing with several pauses.
+- option: C
+  error: invented-character
+  note: No other character is identified as the source of the creaks.
+- option: D
+  error: invented-prop
+  note: No clock is mentioned in the scene.

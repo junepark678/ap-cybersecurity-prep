@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q11
+slot:
+  number: 11
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-supporting-finding
+  concept: case-comparison-limit
+  evidence_kind: trial-limitation
+  direction: missing-control
+passage:
+  kind: text
+  paragraphs:
+  - A museum's conservation team tested a new display case after staff noticed that paper maps curled
+    during humid weeks. The case has a sensor that records humidity and a vent that opens when readings
+    pass a preset limit. In a month-long trial, the sensor logged several brief spikes, and the
+    vent opened each time. The maps remained flat, but the team did not display any untreated maps
+    in the room for comparison. Staff therefore reported that the system maintained stable conditions
+    during the trial, while reserving judgment about whether it prevented curling. They plan to
+    compare matched maps in the next season, when the building's humidity usually rises.
+stem:
+- type: paragraph
+  text: Which finding best supports the team’s decision to reserve judgment about whether the case
+    prevented maps from curling?
+options:
+  A: The vent opened each time the sensor recorded a brief humidity spike.
+  B: The maps remained flat during the month-long trial.
+  C: The sensor and vent formed the new display case system.
+  D: No untreated maps were displayed for comparison during the trial.
+key: D
+support:
+  quotes:
+  - The maps remained flat, but the team did not display any untreated maps in the room for comparison
+rationale:
+- type: paragraph
+  text: Choice D is correct. Without a comparison group, the trial cannot show whether the case
+    prevented curling.
+- type: paragraph
+  text: Choice A is incorrect. This confirms the system responded, but does not address whether
+    it prevented curling.
+- type: paragraph
+  text: Choice B is incorrect. This records the outcome, but without untreated maps it does not
+    establish what caused it.
+- type: paragraph
+  text: Choice C is incorrect. This identifies system parts but gives no reason to reserve judgment
+    about prevention.
+distractors:
+- option: A
+  error: records-response-not-limit
+  note: This confirms the system responded, but does not address whether it prevented curling.
+- option: B
+  error: outcome-without-comparison
+  note: This records the outcome, but without untreated maps it does not establish what caused it.
+- option: C
+  error: component-detail
+  note: This identifies system parts but gives no reason to reserve judgment about prevention.

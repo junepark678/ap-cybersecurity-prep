@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-adjacent-graph-intervals
+  concept: largest-adjacent-turbidity-decrease
+  evidence_kind: line-graph
+  direction: identify-largest-decrease
+passage:
+  kind: text
+  paragraphs:
+  - A limnologist measured turbidity in a shallow lake after heavy rain washed soil from nearby
+    fields into the water. She expected suspended sediment to settle over the following days, though
+    small inflows from the shore could alter individual readings. The plotted readings were 18 NTU
+    Monday, 16 Tuesday, 11 Wednesday, 10 Thursday, and 7 Friday; the team used the graph to identify
+    when the largest decrease occurred.
+stem:
+- type: paragraph
+  text: According to the graph, during which interval did turbidity decrease the most, and by how
+    much?
+options:
+  A: From Monday to Tuesday, by 2 NTU.
+  B: From Wednesday to Thursday, by 1 NTU.
+  C: From Thursday to Friday, by 3 NTU.
+  D: From Tuesday to Wednesday, by 5 NTU.
+key: D
+support:
+  quotes:
+  - 16 Tuesday, 11 Wednesday
+rationale:
+- type: paragraph
+  text: Choice D is correct. The graph shows 16 NTU Tuesday and 11 NTU Wednesday, a 5-NTU decline;
+    no other adjacent decline is as large.
+- type: paragraph
+  text: Choice A is incorrect. The 18-to-16 decline is 2 NTU, smaller than the 5-NTU decline from
+    Tuesday to Wednesday.
+- type: paragraph
+  text: Choice B is incorrect. The 11-to-10 decline is only 1 NTU.
+- type: paragraph
+  text: Choice C is incorrect. The 10-to-7 decline is 3 NTU, smaller than the 5-NTU decline from
+    Tuesday to Wednesday.
+distractors:
+- option: A
+  error: selects-smaller-adjacent-drop
+  note: The 18-to-16 decline is 2 NTU, smaller than the 5-NTU decline from Tuesday to Wednesday.
+- option: B
+  error: selects-smallest-adjacent-drop
+  note: The 11-to-10 decline is only 1 NTU.
+- option: C
+  error: selects-second-largest-drop
+  note: The 10-to-7 decline is 3 NTU, smaller than the 5-NTU decline from Tuesday to Wednesday.
+figure:
+  spec: figures/sat-3-r2-upper-q12.fig.yaml
+  svg: figures/sat-3-r2-upper-q12.svg
+  alt: 'Line graph: Turbidity in shallow lake after rain. The horizontal axis shows Day, with the
+    categories Mon, Tue, Wed, Thu and Fri; the vertical axis shows Turbidity (NTU) from 0 to 20.
+    It shows Turbidity.'
+  long_description: 'Turbidity by day: Mon: 18; Tue: 16; Wed: 11; Thu: 10; Fri: 7.'

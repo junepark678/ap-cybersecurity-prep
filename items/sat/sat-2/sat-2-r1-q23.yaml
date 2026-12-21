@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q23
+slot:
+  number: 23
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: market-records-geographic-reach
+  evidence_kind: historical-documents
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - Historian Lena compared two inventories from a coastal town's annual market, one kept by the
+    harbor office and one by the merchants' guild. The harbor list records stalls assigned near
+    the docks, while the guild's list names vendors who paid for shared storage. Both documents
+    also note that sellers came from several nearby villages. ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: For example, the inventories suggest that the market drew participants from beyond the town
+    itself.
+  B: By contrast, the inventories suggest that the market drew participants from beyond the town
+    itself.
+  C: Earlier, the inventories suggest that the market drew participants from beyond the town itself.
+  D: Read together, the inventories suggest that the market drew participants from beyond the town
+    itself.
+key: D
+support:
+  quotes:
+  - Both documents also note that sellers came from several nearby villages.
+  convention: conclusion-transition
+rationale:
+- type: paragraph
+  text: Choice D is correct. The matching references to vendors from nearby villages support an
+    inference about the market's reach.
+- type: paragraph
+  text: Choice A is incorrect. The sentence infers a broader pattern from both records rather than
+    giving one instance of that pattern.
+- type: paragraph
+  text: Choice B is incorrect. The two records are not presented as opposing evidence; both mention
+    vendors from nearby villages.
+- type: paragraph
+  text: Choice C is incorrect. The passage supplies no earlier event or point in time for this inference.
+distractors:
+- option: A
+  error: example-mismatch
+  note: The sentence infers a broader pattern from both records rather than giving one instance
+    of that pattern.
+- option: B
+  error: contrast-mismatch
+  note: The two records are not presented as opposing evidence; both mention vendors from nearby
+    villages.
+- option: C
+  error: sequence-mismatch
+  note: The passage supplies no earlier event or point in time for this inference.

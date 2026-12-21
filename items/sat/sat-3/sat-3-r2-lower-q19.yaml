@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q19
+slot:
+  number: 19
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-connection
+  concept: purpose-subordination
+  evidence_kind: independent-clause-plus-purpose
+  direction: connect-explanation
+passage:
+  kind: text
+  paragraphs:
+  - A regional archive cataloged decades of weather logs from a farming district. Researchers consult
+    the logs ______ they can compare each year’s first-frost date with the planting season.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: because of
+  B: despite
+  C: ; because
+  D: because
+key: D
+support:
+  quotes:
+  - Researchers consult the logs ______ they can compare each year’s first-frost date with the planting
+    season.
+  convention: subordinating-conjunction
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. “Because” introduces the reason researchers consult the logs: to compare
+    each year’s first-frost date with the planting season.'
+- type: paragraph
+  text: Choice A is incorrect. “Because of” must be followed by a noun phrase, but the insertion
+    is followed by the clause “they can compare.”
+- type: paragraph
+  text: Choice B is incorrect. “Despite” cannot introduce the finite clause “they can compare” without
+    a noun phrase or an -ing form.
+- type: paragraph
+  text: Choice C is incorrect. The clause beginning with “because” is dependent and cannot stand
+    after a semicolon.
+distractors:
+- option: A
+  error: noun-phrase-required
+  note: “Because of” must be followed by a noun phrase, but the insertion is followed by the clause
+    “they can compare.”
+- option: B
+  error: preposition-clause-mismatch
+  note: “Despite” cannot introduce the finite clause “they can compare” without a noun phrase or
+    an -ing form.
+- option: C
+  error: dependent-clause-after-semicolon
+  note: The clause beginning with “because” is dependent and cannot stand after a semicolon.

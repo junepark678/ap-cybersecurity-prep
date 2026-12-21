@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q10
+slot:
+  number: 10
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-controlled-comparison
+  concept: control-for-lamp-reach
+  evidence_kind: experimental-controls
+  direction: replicated-violet-advantage
+passage:
+  kind: text
+  paragraphs:
+  - In a study of nighttime moths, biologists placed identical light traps at forest edges and in
+    nearby clearings. At each site, one trap used a narrow-band violet lamp and another used a broad-spectrum
+    white lamp; trap positions were switched on alternating nights. The violet traps caught more
+    moths at both kinds of sites. The researchers noted that the difference could reflect moth attraction
+    to violet wavelengths, though they did not measure how far each lamp's light traveled.
+stem:
+- type: paragraph
+  text: Which finding, if true, would most directly strengthen the researchers' interpretation?
+options:
+  A: The violet advantage persisted after both lamps were adjusted to the same reach.
+  B: Violet traps caught more moths whenever they stood nearer the forest edge.
+  C: Violet lamps had stronger batteries and illuminated a larger area.
+  D: White traps led in clearings, but violet traps led at forest edges.
+key: A
+support:
+  quotes:
+  - they did not measure how far each lamp's light traveled
+rationale:
+- type: paragraph
+  text: Choice A is correct. Equal illuminated areas directly address the stated possibility that
+    one lamp’s light traveled farther; a remaining catch difference better supports wavelength attraction.
+- type: paragraph
+  text: Choice B is incorrect. A location advantage remains an alternative cause.
+- type: paragraph
+  text: Choice C is incorrect. A larger illuminated area could explain a larger catch without wavelength
+    attraction.
+- type: paragraph
+  text: Choice D is incorrect. A site-dependent reversal weakens a consistent violet effect.
+distractors:
+- option: B
+  error: adds-position-confound
+  note: A location advantage remains an alternative cause.
+- option: C
+  error: strengthens-alternative
+  note: A larger illuminated area could explain a larger catch without wavelength attraction.
+- option: D
+  error: inconsistent-pattern
+  note: A site-dependent reversal weakens a consistent violet effect.
