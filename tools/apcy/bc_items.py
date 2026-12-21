@@ -611,7 +611,18 @@ def binding_problems(
     """
     where = item["id"]
     found: list[Violation] = []
-    units = stem_units(item)
+    units = [
+        (
+            address,
+            PLACEHOLDER.sub(
+                lambda match: number_text(values[match.group(1)])
+                if match.group(1) in values
+                else match.group(0),
+                unit,
+            ),
+        )
+        for address, unit in stem_units(item)
+    ]
     covered: list[list[tuple[int, int]]] = [[] for _ in units]
     figure_ok: set[str] = set()
     used: set[str] = set()
@@ -727,7 +738,19 @@ def task_problems(item: dict[str, Any]) -> list[Violation]:
     task = _unit(item["task"])
     if not task:
         return [Violation("item task", item["id"], "a blank task", "the task phrase of the stem")]
-    if any(_matches(unit, task) for _, unit in stem_units(item)):
+    values = param_values(item) if "params" in item else {}
+    printed_units = [
+        _unit(
+            PLACEHOLDER.sub(
+                lambda match: number_text(values[match.group(1)])
+                if match.group(1) in values
+                else match.group(0),
+                unit,
+            )
+        )
+        for _, unit in stem_units(item)
+    ]
+    if any(task in unit for unit in printed_units):
         return []
     return [
         Violation(

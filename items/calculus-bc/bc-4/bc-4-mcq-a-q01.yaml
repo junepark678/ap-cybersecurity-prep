@@ -1,0 +1,78 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q01
+slot:
+  number: 1
+  module: mcq-a
+  unit: 7
+  strand: u7-slope-field
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: slope-field
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: statement
+  check: editorial
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: C
+  fingerprint:
+    task_shape: analyze
+    given: slope-field
+    concept: solution-behavior-from-slope-field
+stem:
+- type: paragraph
+  text: The slope field for the differential equation \(\frac{dy}{dx}=2-y\) is shown.
+- type: figure
+- type: paragraph
+  text: A solution has initial value y(0)=1. Which statement describes the solution for x>0?
+figure:
+  spec: figures/bc-4-mcq-a-q01.fig.yaml
+  svg: figures/bc-4-mcq-a-q01.svg
+  alt: A slope field on a grid from x = −3 to 3 and y = −1 to 5, with a short segment of equal length at each integer point from x = −3 to 3 and y = −1 to 5.
+  long_description: 'A segment of equal length is drawn at each integer point from x = −3 to 3 and y = −1 to 5. In each row below the segments are listed from x = −3 to x = 3; up means rising to the right and down means falling to the right. y = 5: down, down, down, down, down, down, down. y = 4: down, down, down, down, down, down, down. y = 3: down, down, down, down, down, down, down. y = 2: flat, flat, flat, flat, flat, flat, flat. y = 1: up, up, up, up, up, up, up. y = 0: up, up, up, up, up, up, up. y = −1: up, up, up, up, up, up, up.'
+options:
+  A: The solution decreases and approaches 0.
+  B: The solution increases without bound.
+  C: The solution increases and approaches 2.
+  D: The solution is constant at 1.
+key: C
+solution:
+- type: paragraph
+  text: The field represents dy/dx = 2-y. For y below 2, the segments slope upward, so a solution starting at y=1 increases. The segments flatten as y approaches 2, and y=2 is an equilibrium solution; the given solution approaches 2 from below.
+methods:
+- name: read-direction-and-equilibrium
+  summary: Use segment direction to determine monotonicity and the horizontal zero-slope row to identify the limiting equilibrium.
+- name: solve-separable-equation
+  summary: Solve dy/dx=2-y with the initial value to obtain y=2-e^{-x}, which increases toward 2.
+distractors:
+- option: A
+  error: reverse-equilibrium-level
+  note: Reads the horizontal equilibrium as y=0 and assumes upward segments point toward that row.
+- option: B
+  error: ignore-flattening-equilibrium
+  note: Uses positive slopes below y=2 but overlooks that the slopes decrease to zero at y=2.
+- option: D
+  error: treat-initial-value-as-equilibrium
+  note: Assumes the solution remains at its initial height even though the segment at (0,1) has positive slope.
+skeleton: Read solution direction and flattening from a slope field with an equilibrium row.
+params:
+  equilibrium: 2
+  initial: 1
+  initial_x: 0
+bindings:
+- in: stem
+  at: '0'
+  text: 'The slope field for the differential equation \(\frac{dy}{dx}=<<equilibrium>>-y\) is shown.'
+- in: stem
+  at: '2'
+  text: A solution has initial value y(<<initial_x>>)=<<initial>>. Which statement describes the solution for x>0?
+- in: figure
+  at: field.expr
+  text: <<equilibrium>>-y
+task: Which statement describes the solution for x>0?
