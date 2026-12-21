@@ -23,7 +23,7 @@ slot:
 stem:
 - {type: paragraph, text: 'The graph of the smooth function \(f\) is shown.'}
 - {type: figure}
-- {type: paragraph, text: 'What are the signs of the tangent slopes on the left side, at the center, and on the right side, in that order?'}
+- {type: paragraph, text: 'What are the signs of the tangent slopes at x = −2, x = 0, and x = 2, in that order?'}
 figure:
   spec: figures/bc-5-mcq-a-q04.fig.yaml
   svg: figures/bc-5-mcq-a-q04.svg
@@ -45,12 +45,10 @@ distractors:
 - {option: B, error: reverse-directions-at-zero-and-positive, note: 'Reads the left side and center as decreasing, and the right side as increasing.'}
 - {option: D, error: reverse-all-local-directions, note: 'Reverses each local rise/fall direction, reporting the opposite sign at all three inputs.'}
 skeleton: Read local increasing and decreasing behavior from a smooth function graph to order derivative signs.
-params: {coefficient: 1}
+params: {coefficient: 1, left: 2, center: 0, right: 2}
 bindings:
 - {in: stem, at: '0', text: 'The graph of the smooth function \(f\) is shown.'}
-- {in: stem, at: '2', text: 'What are the signs of the tangent slopes on the left side, at the center, and on the right side, in that order?'}
+- {in: stem, at: '2', text: 'What are the signs of the tangent slopes at x = −<<left>>, x = <<center>>, and x = <<right>>, in that order?'}
 - {in: figure, at: curves.f.expr, text: sin(<<coefficient>>*x)}
 - {in: figure, at: curves.f.label, text: y = f(x)}
-- {in: figure, at: curves.f.expr, text: sin(<<coefficient>>*x)}
-- {in: figure, at: curves.f.label, text: y = f(x)}
-task: 'What are the signs of the tangent slopes on the left side, at the center, and on the right side, in that order?'
+task: 'What are the signs of the tangent slopes at x = −2, x = 0, and x = 2, in that order?'

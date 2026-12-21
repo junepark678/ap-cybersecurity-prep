@@ -21,7 +21,7 @@ slot:
   planned_key: A
   fingerprint: {task_shape: compute, given: formula, concept: quotient-rule-at-point-exponential}
 stem:
-- {type: paragraph, text: 'If \(g(x)=\frac{e^x}{x+1}\), what is \(g''(0)\)?'}
+- {type: paragraph, text: 'If \(g(x)=\frac{e^x}{x+1}\), what is the derivative of \(g\) at \(x=0\)?'}
 options:
   A: \(0\)
   B: \(3\)
@@ -29,16 +29,16 @@ options:
   D: \(12\)
 key: A
 solution:
-- {type: paragraph, text: 'By the quotient rule, \(g''(x)=\frac{e^x(x+1)-e^x}{(x+1)^2}=\frac{xe^x}{(x+1)^2}\), so \(g''(0)=0\).'}
+- {type: paragraph, text: 'The quotient rule gives the first derivative as \(\frac{xe^x}{(x+1)^2}\), which has value zero at x = 0.'}
 methods:
 - {name: quotient-rule, summary: 'Differentiate the numerator and denominator using the quotient rule, then substitute x = 0.'}
 - {name: logarithmic-rewrite, summary: 'Rewrite the function locally as eˣ(x + 1)⁻¹ and use the product and chain rules.'}
 distractors:
-- {option: B, error: double-the-numerator-term, note: 'Misapplies the quotient rule and reports three times the first numerator term.'}
-- {option: C, error: multiply-instead-of-divide, note: 'Uses a product-rule-style combination and scales the numerator contribution to 7.'}
-- {option: D, error: multiply-derivative-contributions, note: 'Multiplies derivative contributions and incorrectly scales the result to 12.'}
+- {option: B, error: differentiate-denominator-at-limit, note: 'Misapplies the quotient rule and evaluates a denominator contribution that should cancel.'}
+- {option: C, error: multiply-instead-of-divide, note: 'Uses a product-rule-style combination instead of dividing by the squared denominator.'}
+- {option: D, error: multiply-derivative-contributions, note: 'Multiplies derivative contributions instead of subtracting the quotient-rule terms.'}
 skeleton: Apply the quotient rule to an exponential quotient at a specified point.
 params: {point: 0, offset: 1}
 bindings:
-- {in: stem, at: '0', text: 'If \(g(x)=\frac{e^x}{x+<<offset>>}\), what is \(g''(<<point>>)\)?'}
-task: 'what is \(g''(0)\)?'
+- {in: stem, at: '0', text: 'If \(g(x)=\frac{e^x}{x+<<offset>>}\), what is the derivative of \(g\) at \(x=<<point>>\)?'}
+task: 'what is the derivative of \(g\) at \(x=0\)?'
