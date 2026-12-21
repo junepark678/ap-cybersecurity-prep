@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-source-scope
+  concept: scope-of-recorded-council-vote
+  evidence_kind: historical-evidence
+  direction: procedure-not-consensus
+passage:
+  kind: text
+  paragraphs:
+  - Council minutes say a proposed toll was ‘accepted without dissent.’ The historian first treated
+    the phrase as evidence of broad agreement. A schedule in the same volume records that two delegates
+    had left before the vote. Years later, a clerk copied the minutes and added a margin note listing
+    three petitions against the toll, without dates or names. The historian now distinguishes what
+    the minutes establish about the people who voted from what the surviving record cannot establish
+    about the absent delegates or the wider public.
+stem:
+- type: paragraph
+  text: What is the most defensible inference about the historian’s revised interpretation?
+options:
+  A: The absent delegates opposed the toll, as the petitions demonstrate.
+  B: The minutes establish the voters’ result, not wider opinion.
+  C: The petitions were submitted before the vote and shaped it.
+  D: The whole council unanimously approved the toll.
+key: B
+support:
+  quotes:
+  - two delegates had left before the vote
+  - without dates or names
+  - what the minutes establish about the people who voted
+rationale:
+- type: paragraph
+  text: Choice B is correct. Two delegates had left before the vote; the undated petitions cannot
+    establish broader opinion.
+- type: paragraph
+  text: Choice A is incorrect. Neither absent delegate’s view is recorded, and the petitions are
+    undated.
+- type: paragraph
+  text: Choice C is incorrect. The margin note gives no date for the petitions.
+- type: paragraph
+  text: Choice D is incorrect. The phrase covers those present; two delegates were absent.
+distractors:
+- option: A
+  error: assigns-unknown-positions
+  note: Neither absent delegate’s view is recorded, and the petitions are undated.
+- option: C
+  error: misreads-chronology
+  note: The margin note gives no date for the petitions.
+- option: D
+  error: expands-vote-scope
+  note: The phrase covers those present; two delegates were absent.

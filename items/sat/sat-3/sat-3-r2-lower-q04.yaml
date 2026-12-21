@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word
+  concept: repeated-shapes-link-varied-tiles
+  evidence_kind: deliberate-sequence
+  direction: cohesive
+passage:
+  kind: text
+  paragraphs:
+  - A conservator found twelve ceramic tiles from a demolished station. The tiles came from several
+    platforms and decades, and each carries its own small motif. She arranged them along a curved
+    wall, placing a few related shapes at intervals so visitors could notice echoes among otherwise
+    varied pieces. In the installation, the tiles form a ______ sequence.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word?
+options:
+  A: random
+  B: decorative
+  C: cohesive
+  D: fragmented
+key: C
+support:
+  quotes:
+  - placing a few related shapes at intervals
+rationale:
+- type: paragraph
+  text: Choice C is correct. The related shapes recur across tiles from different platforms and
+    decades, linking varied pieces into a sequence.
+- type: paragraph
+  text: Choice A is incorrect. The repeated related shapes connect the pieces, so their arrangement
+    is not random.
+- type: paragraph
+  text: Choice B is incorrect. The tiles may be decorative, but this word does not describe how
+    the arranged pieces relate as a sequence.
+- type: paragraph
+  text: Choice D is incorrect. The recurring shapes link the varied tiles rather than leaving them
+    as disconnected pieces.
+distractors:
+- option: A
+  error: contradicted-by-pattern
+  note: The repeated related shapes connect the pieces, so their arrangement is not random.
+- option: B
+  error: focus-shift
+  note: The tiles may be decorative, but this word does not describe how the arranged pieces relate
+    as a sequence.
+- option: D
+  error: unsupported-separation
+  note: The recurring shapes link the varied tiles rather than leaving them as disconnected pieces.

@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q27
+slot:
+  number: 27
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: invite-and-specify-contribution
+  evidence_kind: notes-actions-and-purpose
+  direction: call-to-participate
+passage:
+  kind: notes
+  lead: 'A student is writing a brief announcement for a science club and wants to invite members to join
+    a project while explaining what they will contribute:'
+  notes:
+  - The club is beginning a yearlong project on urban moths.
+  - Members will place low-glare observation sheets near outdoor lights twice each month.
+  - They will submit photographs and counts to a regional biodiversity database.
+  - A local ecologist will use the records to compare moth activity across seasons.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: Members will place observation sheets near outdoor lights twice each month to record moths.
+  B: Join the club’s yearlong urban moth project and submit photos and counts for seasonal research.
+  C: A local ecologist will compare moth activity across seasons using records from the project.
+  D: The regional database will receive photographs and counts collected during the project.
+key: B
+support:
+  quotes:
+  - The club is beginning a yearlong project on urban moths.
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice B is correct. Choice B invites members and states what they will contribute and how the
+    records will be used. Choice A gives a task but not the research contribution. Choice C describes
+    the ecologist’s purpose without inviting members or naming their role. Choice D mentions submitted
+    data but omits the invitation.
+- type: paragraph
+  text: Choice A is incorrect. This invites participation and mentions the ecologist’s purpose but leaves
+    out the photographs and counts members submit.
+- type: paragraph
+  text: Choice C is incorrect. This describes the submitted data but does not invite club members or identify
+    the project as an opportunity to join.
+- type: paragraph
+  text: Choice D is incorrect. This explains the research purpose but omits what club members are being
+    asked to contribute.
+distractors:
+- option: A
+  error: omits-database-contribution
+  note: This invites participation and mentions the ecologist’s purpose but leaves out the photographs
+    and counts members submit.
+- option: C
+  error: announcement-without-invitation
+  note: This describes the submitted data but does not invite club members or identify the project as
+    an opportunity to join.
+- option: D
+  error: audience-and-role-missing
+  note: This explains the research purpose but omits what club members are being asked to contribute.
