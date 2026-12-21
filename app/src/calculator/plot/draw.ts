@@ -121,6 +121,8 @@ export interface TraceMarker {
   readonly label: string;
   /** The readout drawn beside the point, `f(x): (1.5, 2.25)`, with the digits the view calls for. */
   readonly text: string;
+  /** False for the trace of a path, which is not a function of x: the vertical guide is not drawn. */
+  readonly guide?: boolean;
 }
 
 /** A point found on a curve (#349): its place, what it is (which sets the marker's shape) and its curve's style. */
@@ -132,6 +134,12 @@ export interface PointMarker {
   readonly selected: boolean;
 }
 
+/**
+ * A cue the canvas itself carries for a row that is not drawn (#363, from the #348 judges): a curve too fine to follow at this zoom
+ * draws nothing, and a reader of the canvas alone must not take the row for missing or for a flat line. `text` is a whole sentence.
+ */
+export interface CanvasNote { readonly text: string; readonly style: CurveStyle }
+
 export interface DrawInput {
   readonly size: CanvasSize;
   readonly view: Viewport;
@@ -141,6 +149,10 @@ export interface DrawInput {
   readonly trace: TraceMarker | null;
   /** The points listed by the panel, marked on their curves; none by default. */
   readonly points?: readonly PointMarker[];
+  /** Rows that draw nothing for a reason a reader of the canvas should see (a curve too fine to follow); none by default. */
+  readonly notes?: readonly CanvasNote[];
+  /** The point of a path or sequence being traced by its parameter (#363); drawn as a ring, with no vertical guide. */
+  readonly pathTrace?: TraceMarker | null;
   /** The paired data (#375), drawn as dots; none by default. */
   readonly scatter?: readonly Point[];
   readonly fontFamily: string;
@@ -177,7 +189,7 @@ export function drawGraph(ctx: Context2D, input: DrawInput): void {
     ({ x: MARGINS.left + clamp(xToPx(view, rect, point.x), -DRAW_CLAMP, DRAW_CLAMP), y: MARGINS.top + clamp(yToPx(view, rect, point.y), -DRAW_CLAMP, DRAW_CLAMP) });
   for (const [position, entry] of input.entries.entries()) {
     const shape = entry.relation;
-    const pieces = entry.curve?.segments ?? shape?.boundary;
+    const pieces = entry.curve?.segments ?? entry.path?.segments ?? shape?.boundary;
     if (!pieces) continue;
     const style = styleOf(position);
     drawPieces(ctx, view, rect, pieces, colourOf(style), strokeOf(style, shape));
@@ -185,6 +197,16 @@ export function drawGraph(ctx: Context2D, input: DrawInput): void {
     // boundary is in view.
     const end = shape && !entry.curve ? rightmost(pieces, view) ?? (shape.region ? interior(shape, view) : null) : lastVisible(pieces, view);
     if (end) labels.push({ text: entry.label, colour: colourOf(style), ...toCanvas(end) });
+  }
+  // Pieces' ends (open or closed as written), path ends and the dots of sequences, over the curves (#363).
+  for (const [position, entry] of input.entries.entries()) {
+    const colour = colourOf(styleOf(position));
+    if (entry.marks?.marks.length) drawEnds(ctx, view, rect, entry.marks.marks, colour, paint);
+    if (entry.path?.ends.length) drawEnds(ctx, view, rect, entry.path.ends.map(end => ({ x: end.x, y: end.y, closed: end.closed })), colour, paint);
+    if (entry.sequence?.terms.length) {
+      const last = drawDots(ctx, view, rect, entry.sequence.terms.map(term => ({ x: term.n, y: term.y })), colour, paint);
+      if (last) labels.push({ text: entry.label, colour, ...toCanvas(last) });
+    }
   }
   ctx.fillStyle = paint.axis;
   for (const { x, y } of input.scatter ?? []) {
@@ -194,8 +216,10 @@ export function drawGraph(ctx: Context2D, input: DrawInput): void {
     ctx.fill();
   }
   drawEndLabels(ctx, rect, labels, input.fontFamily, paint);
+  if (input.notes?.length) drawNotes(ctx, rect, input.notes, input.fontFamily, paint, forced);
   if (input.points?.length) drawPoints(ctx, view, rect, input.points, paint, forced);
   if (input.trace) drawTrace(ctx, view, rect, input.trace, input.fontFamily, paint, forced);
+  if (input.pathTrace) drawTrace(ctx, view, rect, { ...input.pathTrace, guide: false }, input.fontFamily, paint, forced);
   ctx.restore();
 
   ctx.strokeStyle = paint.frame;
@@ -539,12 +563,14 @@ function drawTrace(ctx: Context2D, view: Viewport, rect: PlotRect, trace: TraceM
   const colour = forced ? paint.ink : trace.style.colour;
   ctx.strokeStyle = colour;
   ctx.lineWidth = 1;
-  ctx.setLineDash([4, 4]);
-  ctx.beginPath();
-  ctx.moveTo(x, MARGINS.top);
-  ctx.lineTo(x, MARGINS.top + rect.height);
-  ctx.stroke();
-  ctx.setLineDash([]);
+  if (trace.guide !== false) {
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x, MARGINS.top);
+    ctx.lineTo(x, MARGINS.top + rect.height);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
   if (trace.y === undefined || trace.y < view.yMin || trace.y > view.yMax) return;
   const y = MARGINS.top + yToPx(view, rect, trace.y);
   ctx.beginPath();
@@ -573,4 +599,99 @@ function drawTrace(ctx: Context2D, view: Viewport, rect: PlotRect, trace: TraceM
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, boxX + 6, boxY + 11);
+}
+
+/** Radius of an end marker and of a dot of a sequence, in CSS pixels. */
+const END_RADIUS = 4.5;
+const DOT_RADIUS = 3.5;
+
+/**
+ * The ends of pieces and paths as markers that say open or closed without colour (#363): a closed end is a solid dot, an open end a
+ * ring with the page showing through. A closed marker is drawn after an open one, so where the two meet the dot shows.
+ */
+function drawEnds(
+  ctx: Context2D, view: Viewport, rect: PlotRect, ends: readonly { readonly x: number; readonly y: number; readonly closed: boolean }[], colour: string, paint: Paint
+): void {
+  ctx.setLineDash([]);
+  for (const end of [...ends].sort((a, b) => Number(a.closed) - Number(b.closed))) {
+    if (end.x < view.xMin || end.x > view.xMax || end.y < view.yMin || end.y > view.yMax) continue;
+    const x = MARGINS.left + xToPx(view, rect, end.x);
+    const y = MARGINS.top + yToPx(view, rect, end.y);
+    ctx.beginPath();
+    ctx.arc(x, y, END_RADIUS, 0, Math.PI * 2);
+    ctx.fillStyle = end.closed ? colour : paint.page;
+    ctx.fill();
+    ctx.strokeStyle = end.closed ? paint.page : colour;
+    ctx.lineWidth = end.closed ? 1.5 : 2;
+    ctx.stroke();
+    if (end.closed) {
+      ctx.beginPath();
+      ctx.arc(x, y, END_RADIUS + 1.5, 0, Math.PI * 2);
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+}
+
+/** The terms of a sequence as dots; returns the last one inside the view, where the row is named. */
+function drawDots(
+  ctx: Context2D, view: Viewport, rect: PlotRect, dots: readonly { readonly x: number; readonly y: number }[], colour: string, paint: Paint
+): { x: number; y: number } | null {
+  ctx.setLineDash([]);
+  let last: { x: number; y: number } | null = null;
+  for (const dot of dots) {
+    if (dot.x < view.xMin || dot.x > view.xMax || dot.y < view.yMin || dot.y > view.yMax) continue;
+    ctx.beginPath();
+    ctx.arc(MARGINS.left + xToPx(view, rect, dot.x), MARGINS.top + yToPx(view, rect, dot.y), DOT_RADIUS, 0, Math.PI * 2);
+    ctx.fillStyle = colour;
+    ctx.fill();
+    ctx.strokeStyle = paint.page;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    last = dot;
+  }
+  return last;
+}
+
+/** Most cues listed on the canvas; the rest are counted in one line. */
+const NOTES_SHOWN = 3;
+
+/**
+ * Cues for rows that draw nothing (#363): one line each at the top left of the plot, under a dashed rule in the row's own colour
+ * and dash, so the row can be told from its legend entry and a reader of the canvas is not left to think the row is missing.
+ * A line that is wider than the plot is cut short with an ellipsis; more than a few rows are summed in one last line.
+ */
+function drawNotes(ctx: Context2D, rect: PlotRect, notes: readonly CanvasNote[], fontFamily: string, paint: Paint, forced: boolean): void {
+  ctx.font = `600 12px ${fontFamily}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  const shown = notes.slice(0, NOTES_SHOWN);
+  const lines = shown.map(note => ({ text: note.text, style: note.style }));
+  if (notes.length > shown.length) lines.push({ text: `${notes.length - shown.length} more not drawn.`, style: shown[shown.length - 1]!.style });
+  const room = rect.width - 16;
+  let top = MARGINS.top + 8;
+  for (const line of lines) {
+    let text = line.text;
+    const width = (): number => ctx.measureText(text).width + 36;
+    while (text.length > 4 && width() > room) text = `${text.slice(0, -2).trimEnd()}…`;
+    const box = Math.min(room, width());
+    ctx.setLineDash([]);
+    ctx.fillStyle = paint.page;
+    ctx.fillRect(MARGINS.left + 8, top, box, 20);
+    ctx.strokeStyle = paint.frame;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(MARGINS.left + 8.5, top + 0.5, box - 1, 19);
+    ctx.strokeStyle = forced ? paint.ink : line.style.colour;
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([...(line.style.dash.length ? line.style.dash : [6, 4])]);
+    ctx.beginPath();
+    ctx.moveTo(MARGINS.left + 14, top + 10);
+    ctx.lineTo(MARGINS.left + 36, top + 10);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = paint.ink;
+    ctx.fillText(text, MARGINS.left + 42, top + 10);
+    top += 24;
+  }
 }

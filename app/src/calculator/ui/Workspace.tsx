@@ -29,6 +29,12 @@ export interface CalculatorWorkspaceProps {
   readonly graphPanel?: ComponentChildren;
   /** Put focus in the expression the keypad types into when the workspace mounts. */
   readonly autoFocus?: boolean;
+  /**
+   * Draw the mode switch of a module that allows two modes in the toolbar (the default, for a workspace on its own).
+   * A host that draws the switch itself turns it off, so there is always exactly one: the frame's panel draws it in
+   * its title bar (#377). The workspace says a change of mode wherever it came from.
+   */
+  readonly modeSwitch?: boolean;
 }
 
 /**
@@ -83,7 +89,7 @@ const NO_LABELS: ReadonlyMap<string, string> = new Map();
  * Backspace in an empty expression deletes it; Ctrl+Z (Cmd+Z), Ctrl+Shift+Z and Ctrl+Y undo and redo for the whole
  * workspace, including keypad input. Every change is said once in the status region.
  */
-export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphPanel, autoFocus = false }: CalculatorWorkspaceProps) {
+export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphPanel, autoFocus = false, modeSwitch = true }: CalculatorWorkspaceProps) {
   useStore(store);
   const { state } = store;
   const { expressions } = state;
@@ -136,6 +142,14 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     if (autoFocus) requestFocusNow(target.id);
     // Once, on mount.
   }, []);
+
+  // A change of mode is said once, whichever switch made it: the toolbar's own, or the panel's in its title bar.
+  const saidMode = useRef(state.mode);
+  useLayoutEffect(() => {
+    if (saidMode.current === state.mode) return;
+    saidMode.current = state.mode;
+    announce(ct('announceMode', { mode: state.mode === 'graphing' ? calculatorText.modeGraphing : calculatorText.modeScientific }));
+  }, [state.mode]);
 
   // Inputs shown that could not be computed are said once, when they fail (if a shown row has text to say it for);
   // their rows say it until the inputs change. When commits of exactly those inputs were waiting, each says it itself,
@@ -398,7 +412,6 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
 
   function setMode(mode: CalculatorMode) {
     store.setMode(mode);
-    announce(ct('announceMode', { mode: mode === 'graphing' ? calculatorText.modeGraphing : calculatorText.modeScientific }));
   }
 
   function reuse(text: string) {
@@ -421,7 +434,7 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     </div> : null}
 
     <div class="Calc__toolbar" role="group" aria-label={calculatorText.controls}>
-      {store.modes.length > 1 ? <Segmented name={within(idPrefix, 'mode')} legend={calculatorText.mode} hideLegend size={COMPACT}
+      {modeSwitch && store.modes.length > 1 ? <Segmented name={within(idPrefix, 'mode')} legend={calculatorText.mode} hideLegend size={COMPACT}
         options={[{ value: 'scientific', label: calculatorText.modeScientific }, { value: 'graphing', label: calculatorText.modeGraphing }]}
         value={state.mode} onChange={setMode} /> : null}
       <Segmented name={within(idPrefix, 'angle')} legend={calculatorText.angle} hideLegend size={COMPACT}

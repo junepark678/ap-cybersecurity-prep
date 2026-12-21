@@ -47,6 +47,7 @@ GRAPHIC_KINDS = {
     "coordinate-graph": ("function-graph",),
     "data-display": ("bar-graph", "line-graph", "scatterplot"),
     "bar-graph": ("bar-graph",),
+    "figure": ("geometry",),
     "line-graph": ("line-graph",),
 }
 DIRECTIONS = {

@@ -77,6 +77,14 @@ def test_the_nine_pilot_slots_are_drafted(items: dict[str, dict[str, Any]]) -> N
     assert set(PILOT) <= set(items)
 
 
+def test_every_drafted_record_is_a_reserved_slot_of_the_form(
+    record: dict[str, Any], items: dict[str, dict[str, Any]]
+) -> None:
+    """The nine pilot records remain; every other drafted record is a reserved slot of the form."""
+    assert set(PILOT) <= set(items)
+    assert set(items) <= set(I.reservations(record))
+
+
 def test_the_committed_pilot_passes_every_rule(
     record: dict[str, Any], items: dict[str, dict[str, Any]]
 ) -> None:

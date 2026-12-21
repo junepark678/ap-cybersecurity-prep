@@ -1,5 +1,6 @@
 import { useMemo } from 'preact/hooks';
-import { compileAll, GraphPanel, restorePlotState, type PlotState } from '../plot';
+import { compileAll, GraphPanel, restorePlotState, type PlotState, type PlottablePath, type PlottableSequence } from '../plot';
+import { finish } from '../scheduler';
 import { isFailure, type Angle, type RowOutput } from '../types';
 import type { CalculatorExpression } from './state';
 import type { CalculatorStore } from './store';
@@ -11,13 +12,24 @@ export interface WorkspaceGraphProps {
 }
 
 /**
- * The graph's name for each row it draws (`y1`, `f(x)`, `r2`), by row id: only parsing and resolving names, no evaluation. The
+ * Whether a path or sequence has a range to draw: its bounds are numbers within the limits (#363). The bounds are read here, a few
+ * steps each, so that a row the graph refuses (`seq(n, n, 1, 501)`) is not reported as graphed.
+ */
+function drawable(source: PlottablePath | PlottableSequence | undefined): boolean {
+  if (!source) return false;
+  if (finish(source.definition())) return false;
+  const range = finish(source.range());
+  return !('code' in range);
+}
+
+/**
+ * The graph's name for each row it draws (`y1`, `f(x)`, `r2`), by row id: parsing and resolving names, and for a path or sequence the evaluation of its bounds. The
  * graph reads a bare expression in x (`x^2-2`) as a function of x, which the row evaluator cannot give one value, and a
  * comparison or a definition of x or y (`y < 2x + 1`, `x = 3`) as a relation it draws (#376).
  */
 export function graphedRows(expressions: readonly CalculatorExpression[], angle: Angle): ReadonlyMap<string, string> {
   const labels = new Map<string, string>();
-  for (const fn of compileAll(expressions, angle)) if (fn.ok || fn.relation) labels.set(fn.id, fn.label);
+  for (const fn of compileAll(expressions, angle)) if (fn.ok || fn.relation || drawable(fn.ok ? undefined : fn.path ?? fn.sequence)) labels.set(fn.id, fn.label);
   return labels;
 }
 
@@ -29,7 +41,7 @@ export function graphedRows(expressions: readonly CalculatorExpression[], angle:
  */
 export function graphedAs(output: RowOutput | undefined, label: string | undefined): string | null {
   if (label === undefined || output === undefined) return null;
-  if (output.kind === 'relation' || output.kind === 'variable') return label;
+  if (output.kind === 'relation' || output.kind === 'variable' || output.kind === 'parametric' || output.kind === 'polar' || output.kind === 'sequence') return label;
   return isFailure(output.result) && output.result.code === 'unknownName' ? label : null;
 }
 
@@ -43,6 +55,6 @@ export function graphedAs(output: RowOutput | undefined, label: string | undefin
 export function WorkspaceGraph({ store, active = true }: WorkspaceGraphProps) {
   const { expressions, angle, viewport, tables } = store.state;
   const plot = useMemo(() => restorePlotState(viewport, tables).state, [viewport, tables]);
-  return <GraphPanel functions={expressions} angle={angle} state={plot} active={active}
+  return <GraphPanel functions={expressions} angle={angle} state={plot} active={active} onRowText={(id, text) => store.edit(id, text)}
     onStateChange={(next: PlotState) => store.setPlotState({ ...next.viewport }, next.tables)} />;
 }

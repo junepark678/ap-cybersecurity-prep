@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="98" viewBox="0 0 132 98" role="img">
+<title>Pyramid with a rectangular base of length l and width w, and height h from the apex to the base</title>
+<polygon points="8,80 88,80 62,8" fill="#eeeeee" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="88,80 116,60 62,8" fill="#cccccc" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M8 80 L36 60 L116 60 M36 60 L62 8" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="62" y1="8" x2="62" y2="70" stroke="#444444" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M62 64 H68 V70" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="48" y="95" text-anchor="middle" font-family="serif" font-style="italic" font-size="15" fill="#111111">ℓ</text>
+<text x="106" y="83" font-family="serif" font-style="italic" font-size="15" fill="#111111">w</text>
+<text x="59" y="44" text-anchor="end" font-family="serif" font-style="italic" font-size="15" fill="#111111">h</text>
+</svg>

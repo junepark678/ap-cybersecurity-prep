@@ -204,6 +204,27 @@ describe('the calculator store (#347)', () => {
     expect(readFitTable(restored.state.tables)).toEqual(data);
   });
 
+  it('keeps the graph-owned parameter ranges across a save of the view and an undo (#363)', () => {
+    const { store, saved } = setup({
+      v: 1, angle: 'radians', mode: 'graphing', viewport: null, tables: [null],
+      expressions: [{ id: 'e1', text: 'a = 2', visible: true }, { id: 'e2', text: 'y = a x', visible: true }]
+    }, ['graphing']);
+    const ranges = { kind: 'parameters', list: [{ name: 'a', min: 0, max: 4, step: 0.5 }] };
+    store.setPlotState({ xMin: -5, xMax: 5, yMin: -5, yMax: 5 }, [null, ranges]);
+    expect(store.state.tables).toEqual([null, ranges]);
+    // Moving the slider rewrites the row; undo brings the old value back and keeps the range as it now is.
+    store.edit('e1', 'a = 2.5');
+    store.undo();
+    expect(texts(store)).toEqual(['a = 2', 'y = a x']);
+    expect(store.state.tables).toEqual([null, ranges]);
+    // A save of the view without ranges leaves the saved ones alone.
+    store.setPlotState({ xMin: -4, xMax: 4, yMin: -4, yMax: 4 }, [null]);
+    expect(store.state.tables).toEqual([null, ranges]);
+    // They survive being written out and read back.
+    const restored = setup(JSON.parse(JSON.stringify(saved[saved.length - 1])), ['graphing']).store;
+    expect(restored.state.tables).toEqual([null, ranges]);
+  });
+
   it('keeps history newest first, once for a repeat, capped, and clears it without touching the expressions', () => {
     const { store } = setup();
     store.edit('e1', '1+1');

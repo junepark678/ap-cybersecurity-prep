@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q03
+slot:
+  number: 3
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus: {kind: context, graphic: none}
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The orchard project, the pump and the rates are invented for this form; the question is composed from general knowledge of unit rates and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    settings: [vineyard watering project]
+    objects: [transfer pump]
+fingerprint:
+  task_shape: scale-a-rate-with-unit-change
+  concept: unit-rate-and-time-conversion
+  evidence_kind: verbal-context
+  direction: find-total
+stem:
+  - type: paragraph
+    text: A crew on a vineyard watering project runs a transfer pump. The pump moves 40 liters of water every 5 minutes, at a constant rate. At this rate, how many liters of water does the pump move in 2 hours?
+options:
+  A: '\(16\)'
+  B: '\(80\)'
+  C: '\(960\)'
+  D: '\(4800\)'
+key: C
+rationale:
+  - type: paragraph
+    text: 'Choice C is correct. The pump moves \(40 \div 5 = 8\) liters per minute. Two hours is \(2 \times 60 = 120\) minutes, so the pump moves \(8 \times 120 = 960\) liters.'
+  - type: paragraph
+    text: 'Choice A is incorrect because it multiplies the rate of 8 liters per minute by 2, the number of hours, without changing hours to minutes. Choice B is incorrect because it multiplies 40 liters by 2 hours, as if 40 liters were the amount for one hour. Choice D is incorrect because it multiplies 40 liters by 120 minutes, as if 40 liters were the amount for one minute.'
+distractors:
+  - option: A
+    error: rate-times-hours
+    note: Finds the 8 liters per minute correctly, then multiplies by 2 hours without converting hours to minutes.
+  - option: B
+    error: scales-by-hours-only
+    note: Treats 40 liters as the amount for one hour and multiplies it by 2.
+  - option: D
+    error: scales-by-minutes
+    note: Treats 40 liters as the amount for one minute and multiplies it by the 120 minutes in 2 hours.
+calculator_path:
+  - op: evaluate
+    expr: 40/5*(2*60)
+    reads: "960"
+skeleton: Find the unit rate from the stated amount and interval, change the hours to the unit of the rate, and multiply.
+params:
+  liters: 40
+  minutes: 5
+  hours: 2
+task: how many liters of water does the pump move in 2 hours?
+bindings:
+  - {in: stem, text: 'moves <<liters>> liters of water every <<minutes>> minutes'}
+  - {in: stem, text: 'in <<hours>> hours'}
+  - {in: path, text: '<<liters>>/<<minutes>>*(<<hours>>*60)'}

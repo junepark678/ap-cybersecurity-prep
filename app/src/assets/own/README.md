@@ -1,7 +1,8 @@
 # Our own artwork
 
 Every drawing in this folder is original to this project (#73, B0.4) and drawn from its function alone. Nothing here
-is traced or copied. There are no raster images, no embedded images, no text and no marks. `scripts/icons.mjs`
+is traced or copied. There are no raster images, no embedded images and no marks, and no text outside the reference
+sheet's figure labels. `scripts/icons.mjs`
 checks every UI icon on each `pnpm gen`. Each one must start with a `<!-- Function: ... -->` line and carry a
 `viewBox`. It may use only plain vector elements, painted with `currentColor`, `none` or white. The checked icons
 become `src/assets/generated/icons.ts`, which `components/Icon` draws as inline SVG.
@@ -73,3 +74,30 @@ who drew it. `scripts/icons.mjs` checks both lines and the drawing on each `pnpm
 |---|---|---|
 | `artwork/completion-illustration.svg` | Completion card illustration: a finished answer sheet, an emptied timer and a tick badge, for the end-of-exam card. | Claude (Opus 5.5), the implementation agent for issue #94, on 2026-12-17, from the screen's function alone. |
 | `artwork/completion-motif.svg` | Completion background motif: faint linked nodes and rings in two corners of the dark end-of-exam screen. | Claude (Opus 5.5), the implementation agent for issue #94, on 2026-12-17, from the screen's function alone. |
+
+## Reference sheet figures
+
+`reference/` holds the figures of the Math reference sheet (#377). They were drawn for this project by Claude (Opus
+5.5), the implementation agent for issue #377, on 2026-12-21, from general geometry alone; nothing is traced, copied or
+adapted from another sheet or drawing. Each figure is in the closed figure subset of ADR 0008, which
+`tests/test_reference_figures.py` runs over them, so it carries no comment. Its first element is a `<title>` that says
+what it shows, repeated below. They use gray paint only and label their parts with italic letters in a generic serif
+face. `scripts/icons.mjs` reads them on each `pnpm gen` and writes `src/assets/generated/reference-figures.ts`, which
+the sheet (`screens/frame/ReferencePanel`) draws as inline SVG beside its own description of each figure. Under forced
+colours the sheet redraws them in the system's colours, keyed on the grays they use.
+
+| File | What it shows |
+|---|---|
+| `reference/circle.svg` | Circle with centre marked and radius r |
+| `reference/cone.svg` | Cone with base radius r and height h from the apex to the centre of the base |
+| `reference/cylinder.svg` | Cylinder with radius r and height h |
+| `reference/full-turn.svg` | A ray from a point turning once all the way around it: one full turn |
+| `reference/pyramid.svg` | Pyramid with a rectangular base of length l and width w, and height h from the apex to the base |
+| `reference/rectangle.svg` | Rectangle with length l and width w |
+| `reference/rectangular-prism.svg` | Rectangular box with length l, width w and height h |
+| `reference/right-triangle.svg` | Right triangle with legs a and b and hypotenuse c |
+| `reference/sphere.svg` | Sphere with centre marked and radius r |
+| `reference/triangle-30-60-90.svg` | Right triangle with angles of 30, 60 and 90 degrees: the side opposite 30 degrees is x, the side opposite 60 degrees is x times the square root of 3, and the hypotenuse is 2x |
+| `reference/triangle-45-45-90.svg` | Right triangle with angles of 45, 45 and 90 degrees: both legs are s and the hypotenuse is s times the square root of 2 |
+| `reference/triangle-angles.svg` | Triangle with interior angles a, b and c degrees |
+| `reference/triangle.svg` | Triangle with base b and height h drawn at a right angle to the base |

@@ -40,9 +40,12 @@ export function useRadioFocus() {
 
 /**
  * The frame's focus regions (UI-KEY-02, UI-FOCUS-03): the attribute F6 and Shift+F6 cycle through, and the region
- * names. The header, content band and footer carry it, and so does the annotation sheet, which covers the footer, and
- * the calculator panel docked beside the content band where a module allows one (#347).
+ * names. The header, content band and footer carry it, and so does the annotation sheet, which covers the footer, the
+ * calculator panel docked beside the content band where a module allows one (#347), and the reference sheet's panel
+ * where a module allows that (#377).
  */
 export const REGION_ATTRIBUTE = 'data-region';
-export const REGIONS = { header: 'header', content: 'content', footer: 'footer', sheet: 'sheet', calculator: 'calculator' } as const;
+export const REGIONS = {
+  header: 'header', content: 'content', footer: 'footer', sheet: 'sheet', calculator: 'calculator', reference: 'reference'
+} as const;
 export const region = (name: keyof typeof REGIONS) => ({ [REGION_ATTRIBUTE]: REGIONS[name] });
