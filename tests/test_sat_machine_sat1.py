@@ -48,6 +48,9 @@ def test_the_ledger_is_the_recomputed_ledger() -> None:
     assert load_yaml(LEDGER) == yaml.safe_load(yaml.safe_dump(machine.ledger(), sort_keys=False))
 
 
+STRUCTURAL = {"sat-1-m1-q02", "sat-1-m2-lower-q01", "sat-1-m2-lower-q19"}
+
+
 def test_the_records_name_two_methods_and_reproduce_the_distractors(
     recomputed: dict[str, dict],
 ) -> None:
@@ -78,6 +81,14 @@ M2_UPPER_SPR = {
     "sat-1-m2-upper-q18": ["2.666", "2.667", "8/3"],
 }
 SPR_ALL = {**SPR, **M2_UPPER_SPR}
+M2_LOWER_SPR = {
+    "sat-1-m2-lower-q04": [".32"],
+    "sat-1-m2-lower-q06": ["15/4"],
+    "sat-1-m2-lower-q07": ["3"],
+    "sat-1-m2-lower-q11": ["9/4"],
+    "sat-1-m2-lower-q18": ["11"],
+}
+SPR_ALL = {**SPR_ALL, **M2_LOWER_SPR}
 
 
 def test_only_the_student_produced_responses_list_accepted_forms(

@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q16
+slot:
+  number: 16
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The quadratic equation and its four answer choices are composed for this form from general knowledge of quadratic equations; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-a-solution-of-a-quadratic-equation
+  concept: factor-or-use-the-quadratic-formula
+  evidence_kind: symbolic
+  direction: choose-a-solution
+stem:
+- type: paragraph
+  text: Which of the following is a solution to the equation \(2x^2 - 5x = 12\)?
+options:
+  A: \(-6\)
+  B: \(-4\)
+  C: \(\frac{5}{4}\)
+  D: \(4\)
+key: D
+rationale:
+- type: paragraph
+  text: Choice D is correct. Rewriting the equation as \(2x^2 - 5x - 12 = 0\) and factoring gives \((2x + 3)(x - 4) = 0\), so \(x = -\frac{3}{2}\) or \(x = 4\). The graph of \(y = 2x^2 - 5x - 12\) crosses the \(x\)-axis at the same two points. Of the choices, only 4 is a solution.
+- type: paragraph
+  text: Choice A is incorrect because \(-6\) is the product of the solutions, \(\frac{c}{a}\), not a solution. Choice B is incorrect because \(-4\) is the opposite of the solution 4; substituting gives \(2(16) + 20 - 12 = 40\), not 0. Choice C is incorrect because \(\frac{5}{4}\) is the \(x\)-coordinate of the vertex, \(\frac{-b}{2a}\), not a solution.
+distractors:
+- option: A
+  error: reports-the-product-of-the-solutions
+  note: Reports c/a = -6, the product of the solutions, as a solution.
+- option: B
+  error: negates-the-solution
+  note: Gets the solution 4 from the factors and gives the opposite sign, -4, as if it came from (x + 4).
+- option: C
+  error: reports-the-vertex-x-coordinate
+  note: Reports -b/(2a) = 5/4, the x-coordinate of the vertex, which is the midpoint of the solutions, not a solution.
+calculator_path:
+- op: plot
+  expr: 2*x^2-5*x-12
+  reads: the parabola crosses the x-axis at x = -1.5 and x = 4
+skeleton: Move every term to one side, factor or apply the quadratic formula and choose the option that makes the equation true, rejecting values from the vertex or from the product of the roots.
+params:
+  lead: 2
+  power: 2
+  b: 5
+  c: 12
+task: Which of the following is a solution to the equation \(2x^2 - 5x = 12\)?
+bindings:
+- in: stem
+  text: \(<<lead>>x^<<power>> - <<b>>x = <<c>>\)
+- in: path
+  text: <<lead>>*x^<<power>>-<<b>>*x-<<c>>

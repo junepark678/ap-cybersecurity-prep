@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the Vantry Road trial, the test sections and every number in the table are invented for this form; no engineering study, data set or published text was consulted, and no real road trial is described.
+  registered:
+    objects:
+    - Vantry Road trial
+fingerprint:
+  task_shape: choose-data-to-support-hypothesis
+  concept: benefit-rises-then-reverses
+  evidence_kind: table
+  direction: nonmonotonic-relationship
+passage:
+  kind: text
+  paragraphs:
+  - Engineers running the invented Vantry Road trial suspected that adding crushed recycled glass to asphalt reduces cracking only up to a moderate share, and that a high share erases most of the benefit. They laid test sections with five shares of glass in the mix and counted the cracks per kilometer in each after two years of traffic.
+  table:
+    columns:
+    - Glass in the mix (percent)
+    - Cracks per kilometer
+    rows:
+    - - '0'
+      - '14'
+    - - '5'
+      - '9'
+    - - '10'
+      - '6'
+    - - '20'
+      - '7'
+    - - '30'
+      - '12'
+    alt: 'Table with the columns Glass in the mix (percent) and then Cracks per kilometer. 0: 14; 5: 9; 10: 6; 20: 7; 30: 12.'
+stem:
+- type: paragraph
+  text: Which choice most effectively uses data from the table to support the engineers' suspicion?
+options:
+  A: Sections with 10 percent glass had 6 cracks per kilometer, 8 fewer than sections with none, but sections with 30 percent glass had 12, only 2 fewer than sections with none.
+  B: Sections with 10 percent glass had 6 cracks per kilometer, 8 fewer than sections with none, but sections with 30 percent glass had 11, only 3 fewer than sections with none.
+  C: Sections with 10 percent glass had 6 cracks per kilometer, 8 fewer than sections with none, so a moderate share of glass cut cracking by more than half.
+  D: Sections with 20 percent glass had 7 cracks per kilometer, 1 more than sections with 10 percent glass, so the benefit had begun to shrink.
+key: A
+support:
+  quotes:
+  - a high share erases most of the benefit
+rationale:
+- type: paragraph
+  text: Choice A is correct. Sections with no glass had 14 cracks per kilometer. At 10 percent glass the figure was 6, which is 8 fewer cracks, and at 30 percent it was 12, only 2 fewer than with none, so most of the benefit had disappeared. This shows both the benefit at a moderate share and most of it erased at a high share.
+- type: paragraph
+  text: Choice B makes both comparisons but misreads the 30 percent figure, so its count is not the one in the table. Choice C shows the benefit at 10 percent but leaves out the high share, so it never shows most of the benefit erased. Choice D shows the benefit beginning to shrink at 20 percent, but a rise of 1 crack does not show most of it erased.
+distractors:
+- option: B
+  error: wrong-cell
+  note: Makes both comparisons but reads the 30 percent sections as 11 cracks per kilometer, when the table gives a different figure.
+- option: C
+  error: omits-high-share
+  note: An accurate comparison that shows the benefit at a moderate share, but it leaves out the high share, so it never shows the benefit being erased.
+- option: D
+  error: partial-reversal
+  note: Accurate readings that show the benefit starting to shrink, but a rise of 1 crack does not show a high share erasing most of the benefit.

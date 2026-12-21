@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q22
+slot:
+  number: 22
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage is invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: common-description-and-exception
+  evidence_kind: concession
+  direction: contradicts-description
+passage:
+  kind: text
+  paragraphs:
+  - Mosses are often described as plants that can live only where water is always close at hand. ______ some mosses of the high desert survive months of drought by drying out almost completely and then turning green again within hours of the next rain.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Nevertheless,
+  B: For example,
+  C: Therefore,
+  D: Similarly,
+key: A
+support:
+  quotes:
+  - plants that can live only where water is always close at hand
+rationale:
+- type: paragraph
+  text: Choice A is correct. The first sentence reports a common description of mosses as needing water at hand, and the second describes mosses that survive months of drought, which goes against that description. Nevertheless introduces a statement that holds in spite of what was just said.
+- type: paragraph
+  text: Choice B would present drought survival as an example of the description, but it contradicts it. Choice C would present it as a result of needing water, which it is not. Choice D would suggest that the two sentences agree, when they do not.
+distractors:
+- option: B
+  error: example-for-contrast
+  note: Introduces an example of the description, but the second sentence goes against it.
+- option: C
+  error: result-for-contrast
+  note: Signals a result of the description, but drought survival is not a consequence of needing constant water.
+- option: D
+  error: likeness-for-contrast
+  note: Signals that the second sentence matches the first, when it describes mosses that behave differently from the description.

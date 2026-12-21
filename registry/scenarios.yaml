@@ -1,79 +1,585 @@
-# Fictional pools for the five forms and study materials. Lists for people and
-# usernames start with matching pairs. Each exam's first host anchors Section II.
 namespaces:
   exam-1:
-    organizations: [Elmloop Transit, Cloudspur Bindery, Barrowmere Archives, Brightquay Textiles, Settlefin Tours, Needlethorn Labs]
-    sectors: [passenger rail, bookbinding, document preservation, textile finishing, walking tours, materials testing]
-    settings: [platform ticket hall, foil stamping room, deed vault, dye loft, coastal guide desk, fiber lab, commuter dispatch office, junction staff lounge]
-    people: [Inez Pike, Finn Amari, Hana Daro, Asher Lind, Jo Melin, Devi Toma, Eli Quill, Zara Rist]
-    usernames: [ipike, famari, hdaro, alind, jmelin, dtoma, equill, zrist, elmops, railtech, spoolsrv, printlead]
-    hostnames: [press-elm, rail-gate, seam-station, hall-radio, loop-edge, vault-scan, bindery-nas, fiber-03, dye-tab, tour-ap, line-ops, elm-watch, ap-north, ap-south, ap-lounge]
-    domains: [elmloop.test, cloudspur.test, barrowmere.test, brightquay.test, settlefin.test, needlethorn.test]
-    address_blocks: [10.51.0.0/16, 172.20.0.0/16, 203.0.113.80/28]
-    file_names: [release.csv, fares.txt, stamp.sh, folios.pdf, weave.csv, shifts.log, trail.txt, rail.key, swatch.png, seal.bin]
+    organizations:
+    - Elmloop Transit
+    - Cloudspur Bindery
+    - Barrowmere Archives
+    - Brightquay Textiles
+    - Settlefin Tours
+    - Needlethorn Labs
+    sectors:
+    - passenger rail
+    - bookbinding
+    - document preservation
+    - textile finishing
+    - walking tours
+    - materials testing
+    settings:
+    - platform ticket hall
+    - foil stamping room
+    - deed vault
+    - dye loft
+    - coastal guide desk
+    - fiber lab
+    - commuter dispatch office
+    - junction staff lounge
+    people:
+    - Inez Pike
+    - Finn Amari
+    - Hana Daro
+    - Asher Lind
+    - Jo Melin
+    - Devi Toma
+    - Eli Quill
+    - Zara Rist
+    usernames:
+    - ipike
+    - famari
+    - hdaro
+    - alind
+    - jmelin
+    - dtoma
+    - equill
+    - zrist
+    - elmops
+    - railtech
+    - spoolsrv
+    - printlead
+    hostnames:
+    - press-elm
+    - rail-gate
+    - seam-station
+    - hall-radio
+    - loop-edge
+    - vault-scan
+    - bindery-nas
+    - fiber-03
+    - dye-tab
+    - tour-ap
+    - line-ops
+    - elm-watch
+    - ap-north
+    - ap-south
+    - ap-lounge
+    domains:
+    - elmloop.test
+    - cloudspur.test
+    - barrowmere.test
+    - brightquay.test
+    - settlefin.test
+    - needlethorn.test
+    address_blocks:
+    - 10.51.0.0/16
+    - 172.20.0.0/16
+    - 203.0.113.80/28
+    file_names:
+    - release.csv
+    - fares.txt
+    - stamp.sh
+    - folios.pdf
+    - weave.csv
+    - shifts.log
+    - trail.txt
+    - rail.key
+    - swatch.png
+    - seal.bin
   exam-2:
-    organizations: [Dewbasket Orchards, Spiralfin Hatchery, Russetwheel Repair, Cinderbay Kilns, Reedmarsh Storage, Oatspire Radio]
-    sectors: [fruit growing, aquaculture, cycle maintenance, ceramics, records storage, community broadcasting]
-    settings: [orchard irrigation shed, fish nursery, shared cycle workshop, glaze studio, cold storage annex, local broadcast booth, barrel store, ridge pump house, packing barn, hilltop well house, grading hut]
-    people: [Owen Tern, Nia Leto, Rina Weiss, Arturo Beck, Maris Ivo, Kai Oren, Jules Benet, Ina Corso]
-    usernames: [otern, nleto, rweiss, abeck, mivo, koren, jbenet, icorso, dewops, pumptech, pondshift, kilnlead]
-    hostnames: [dew-hub, grove-ap, rainpost, pond-fs, kiln-log, pedal-04, shed-edge, harvest-ws, tank-probe, oat-cast, repair-tab, reed-store]
-    domains: [dewbasket.test, spiralfin.test, russetwheel.test, cinderbay.test, reedmarsh.test, oatspire.test]
-    address_blocks: [10.52.0.0/16, 172.21.0.0/16, 203.0.113.96/28]
-    file_names: [calibration.csv, moisture.log, pump.sh, stockroom.pdf, spawn.txt, spoke.csv, glaze.png, pond.key, rotation.txt, kettle.bin]
+    organizations:
+    - Dewbasket Orchards
+    - Spiralfin Hatchery
+    - Russetwheel Repair
+    - Cinderbay Kilns
+    - Reedmarsh Storage
+    - Oatspire Radio
+    sectors:
+    - fruit growing
+    - aquaculture
+    - cycle maintenance
+    - ceramics
+    - records storage
+    - community broadcasting
+    settings:
+    - orchard irrigation shed
+    - fish nursery
+    - shared cycle workshop
+    - glaze studio
+    - cold storage annex
+    - local broadcast booth
+    - barrel store
+    - ridge pump house
+    - packing barn
+    - hilltop well house
+    - grading hut
+    people:
+    - Owen Tern
+    - Nia Leto
+    - Rina Weiss
+    - Arturo Beck
+    - Maris Ivo
+    - Kai Oren
+    - Jules Benet
+    - Ina Corso
+    usernames:
+    - otern
+    - nleto
+    - rweiss
+    - abeck
+    - mivo
+    - koren
+    - jbenet
+    - icorso
+    - dewops
+    - pumptech
+    - pondshift
+    - kilnlead
+    hostnames:
+    - dew-hub
+    - grove-ap
+    - rainpost
+    - pond-fs
+    - kiln-log
+    - pedal-04
+    - shed-edge
+    - harvest-ws
+    - tank-probe
+    - oat-cast
+    - repair-tab
+    - reed-store
+    domains:
+    - dewbasket.test
+    - spiralfin.test
+    - russetwheel.test
+    - cinderbay.test
+    - reedmarsh.test
+    - oatspire.test
+    address_blocks:
+    - 10.52.0.0/16
+    - 172.21.0.0/16
+    - 203.0.113.96/28
+    file_names:
+    - calibration.csv
+    - moisture.log
+    - pump.sh
+    - stockroom.pdf
+    - spawn.txt
+    - spoke.csv
+    - glaze.png
+    - pond.key
+    - rotation.txt
+    - kettle.bin
   exam-3:
-    organizations: [Celgrove Studio, Highreed Conservatory, Thorncap Costume Hire, Glassmoth Editions, Firline Sports, Whiteplume Acoustics]
-    sectors: [animation production, music education, costume rental, print publishing, league administration, sound engineering]
-    settings: [render suite, rehearsal wing, fitting room, editorial office, indoor playing court, soundproof mixing room, wardrobe entrance, production screening room]
-    people: [Lina Roe, Tomas Del, Aki Sorrel, Nora Kern, Remi Pal, Mina Cole, Bela Sung, Mateo Noll, Ira Pell]
-    usernames: [lroe, tdel, asorrel, nkern, rpal, mcole, bsung, mnoll, ipell, celops, riglead, reedstaff, soundcrew]
-    hostnames: [cel-forge, tone-desk, rig-02, prop-bay, leaf-edge, cutroom-ap, reed-cache, kit-scan, score-ws, plume-mix, court-pad, frame-nas, cel-01, cel-02, mix-desk, mix-02, audio-nas, club-ws, reed-pc, volley-mon, serve-mon]
-    domains: [celgrove.test, highreed.test, thorncap.test, glassmoth.test, firline.test, whiteplume.test]
-    address_blocks: [10.53.0.0/16, 172.22.0.0/16, 203.0.113.112/28]
-    file_names: [render.sh, cue.txt, dialog.csv, jacket.pdf, cel.png, track.log, cast.key, frames.bin, teams.csv, timings.txt, mix.txt, beats.txt, takes.csv, music.txt, tempo.txt, part.txt, cast.txt]
+    organizations:
+    - Celgrove Studio
+    - Highreed Conservatory
+    - Thorncap Costume Hire
+    - Glassmoth Editions
+    - Firline Sports
+    - Whiteplume Acoustics
+    sectors:
+    - animation production
+    - music education
+    - costume rental
+    - print publishing
+    - league administration
+    - sound engineering
+    settings:
+    - render suite
+    - rehearsal wing
+    - fitting room
+    - editorial office
+    - indoor playing court
+    - soundproof mixing room
+    - wardrobe entrance
+    - production screening room
+    people:
+    - Lina Roe
+    - Tomas Del
+    - Aki Sorrel
+    - Nora Kern
+    - Remi Pal
+    - Mina Cole
+    - Bela Sung
+    - Mateo Noll
+    - Ira Pell
+    usernames:
+    - lroe
+    - tdel
+    - asorrel
+    - nkern
+    - rpal
+    - mcole
+    - bsung
+    - mnoll
+    - ipell
+    - celops
+    - riglead
+    - reedstaff
+    - soundcrew
+    hostnames:
+    - cel-forge
+    - tone-desk
+    - rig-02
+    - prop-bay
+    - leaf-edge
+    - cutroom-ap
+    - reed-cache
+    - kit-scan
+    - score-ws
+    - plume-mix
+    - court-pad
+    - frame-nas
+    - cel-01
+    - cel-02
+    - mix-desk
+    - mix-02
+    - audio-nas
+    - club-ws
+    - reed-pc
+    - volley-mon
+    - serve-mon
+    domains:
+    - celgrove.test
+    - highreed.test
+    - thorncap.test
+    - glassmoth.test
+    - firline.test
+    - whiteplume.test
+    address_blocks:
+    - 10.53.0.0/16
+    - 172.22.0.0/16
+    - 203.0.113.112/28
+    file_names:
+    - render.sh
+    - cue.txt
+    - dialog.csv
+    - jacket.pdf
+    - cel.png
+    - track.log
+    - cast.key
+    - frames.bin
+    - teams.csv
+    - timings.txt
+    - mix.txt
+    - beats.txt
+    - takes.csv
+    - music.txt
+    - tempo.txt
+    - part.txt
+    - cast.txt
   exam-4:
-    organizations: [Cairnpath Survey, Fernpocket Refuge, Lowbell Ferry, Blueheath Observatory, Spindlevale Camping, Marblebrook Maps]
-    sectors: [terrain mapping, wildlife rescue, ferry operations, astronomy, outdoor recreation, atlas distribution]
-    settings: [summit field camp, aviary intake, riverside terminal, mountain dome, trailhead office, atlas warehouse, visitor wireless lounge, night observation post]
-    people: [Sol Arlen, Kenji Foss, Emmy Alto, Petra Han, Luca Reed, Teo Bain, Ana Sorel, Luz Demir]
-    usernames: [sarlen, kfoss, ealto, phan, lreed, tbain, asorel, ldemir, fieldops, domecrew, camptech, ferryshift]
-    hostnames: [cairn-kit, cairn-base, aviary-net, ferry-07, peak-edge, dome-fw, camp-radio, atlas-pc, route-ws, basalt-tablet, heath-gw, ridge-mon]
-    domains: [cairnpath.test, fernpocket.test, lowbell.test, blueheath.test, spindlevale.test, marblebrook.test]
-    address_blocks: [10.54.0.0/16, 172.23.0.0/16, 203.0.113.128/27]
-    file_names: [survey.key, bearings.csv, ridges.png, dome.sh, stars.txt, passage.pdf, manifest.log, contours.bin, camps.csv, arrival.txt]
+    organizations:
+    - Cairnpath Survey
+    - Fernpocket Refuge
+    - Lowbell Ferry
+    - Blueheath Observatory
+    - Spindlevale Camping
+    - Marblebrook Maps
+    sectors:
+    - terrain mapping
+    - wildlife rescue
+    - ferry operations
+    - astronomy
+    - outdoor recreation
+    - atlas distribution
+    settings:
+    - summit field camp
+    - aviary intake
+    - riverside terminal
+    - mountain dome
+    - trailhead office
+    - atlas warehouse
+    - visitor wireless lounge
+    - night observation post
+    people:
+    - Sol Arlen
+    - Kenji Foss
+    - Emmy Alto
+    - Petra Han
+    - Luca Reed
+    - Teo Bain
+    - Ana Sorel
+    - Luz Demir
+    usernames:
+    - sarlen
+    - kfoss
+    - ealto
+    - phan
+    - lreed
+    - tbain
+    - asorel
+    - ldemir
+    - fieldops
+    - domecrew
+    - camptech
+    - ferryshift
+    hostnames:
+    - cairn-kit
+    - cairn-base
+    - aviary-net
+    - ferry-07
+    - peak-edge
+    - dome-fw
+    - camp-radio
+    - atlas-pc
+    - route-ws
+    - basalt-tablet
+    - heath-gw
+    - ridge-mon
+    domains:
+    - cairnpath.test
+    - fernpocket.test
+    - lowbell.test
+    - blueheath.test
+    - spindlevale.test
+    - marblebrook.test
+    address_blocks:
+    - 10.54.0.0/16
+    - 172.23.0.0/16
+    - 203.0.113.128/27
+    file_names:
+    - survey.key
+    - bearings.csv
+    - ridges.png
+    - dome.sh
+    - stars.txt
+    - passage.pdf
+    - manifest.log
+    - contours.bin
+    - camps.csv
+    - arrival.txt
   exam-5:
-    organizations: [Tallyfern Supply, Northspool Fabrication, Goldfinch Bay Bakery, Slatebird Design, Rivermint Dispatch, Bricklace Workshops]
-    sectors: [parts wholesale, precision manufacturing, bread making, interior design, courier services, craft instruction]
-    settings: [parts counter, tooling floor, bakery loading door, color sample library, courier sorting hub, craft classroom, packing station, component cage]
-    people: [Ravi Eames, Eva Jin, Dara Neal, Omar Glen, Lilah Perri, Sam Irie, Tess Novik, Benno Yu]
-    usernames: [reames, ejin, dneal, oglen, lperri, sirie, tnovik, byu, bayops, stockclerk, floorlead, shifttech]
-    hostnames: [tally-bay, fern-dock, tool-06, proof-box, slate-ws, mint-sort, parcel-mon, bench-ap, part-scan, bin-tablet, craft-fw, lace-kiosk, mint-scan, mint-pad, mint-kiosk, mint-ws, lace-sensor]
-    domains: [tallyfern.test, northspool.test, goldfinchbay.test, slatebird.test, rivermint.test, bricklace.test]
-    address_blocks: [10.55.0.0/16, 172.24.0.0/16, 203.0.113.160/27]
-    file_names: [counts.csv, binmap.txt, parcels.log, joinery.sh, colors.png, steps.pdf, bench.key, orders.csv, racks.bin, flour.txt]
+    organizations:
+    - Tallyfern Supply
+    - Northspool Fabrication
+    - Goldfinch Bay Bakery
+    - Slatebird Design
+    - Rivermint Dispatch
+    - Bricklace Workshops
+    sectors:
+    - parts wholesale
+    - precision manufacturing
+    - bread making
+    - interior design
+    - courier services
+    - craft instruction
+    settings:
+    - parts counter
+    - tooling floor
+    - bakery loading door
+    - color sample library
+    - courier sorting hub
+    - craft classroom
+    - packing station
+    - component cage
+    people:
+    - Ravi Eames
+    - Eva Jin
+    - Dara Neal
+    - Omar Glen
+    - Lilah Perri
+    - Sam Irie
+    - Tess Novik
+    - Benno Yu
+    usernames:
+    - reames
+    - ejin
+    - dneal
+    - oglen
+    - lperri
+    - sirie
+    - tnovik
+    - byu
+    - bayops
+    - stockclerk
+    - floorlead
+    - shifttech
+    hostnames:
+    - tally-bay
+    - fern-dock
+    - tool-06
+    - proof-box
+    - slate-ws
+    - mint-sort
+    - parcel-mon
+    - bench-ap
+    - part-scan
+    - bin-tablet
+    - craft-fw
+    - lace-kiosk
+    - mint-scan
+    - mint-pad
+    - mint-kiosk
+    - mint-ws
+    - lace-sensor
+    domains:
+    - tallyfern.test
+    - northspool.test
+    - goldfinchbay.test
+    - slatebird.test
+    - rivermint.test
+    - bricklace.test
+    address_blocks:
+    - 10.55.0.0/16
+    - 172.24.0.0/16
+    - 203.0.113.160/27
+    file_names:
+    - counts.csv
+    - binmap.txt
+    - parcels.log
+    - joinery.sh
+    - colors.png
+    - steps.pdf
+    - bench.key
+    - orders.csv
+    - racks.bin
+    - flour.txt
   study:
-    organizations: [Pinecross Library, Alderplait Gardens, Kitewater College, Thimblerock Press, Crocusmere Theater, Opalstream Club]
-    sectors: [public lending, botanical collections, continuing education, letterpress, community theater, recreational rowing]
-    settings: [library returns desk, seed collection room, evening study hall, printing workshop, stage entrance, racing boathouse, archive reading room, training lab]
-    people: [Mira Vale, Nico Bell, Leah Neri, Asha Flint, Nicolette Grey, Ren Mori, Kim Soto, Olav Renn]
-    usernames: [mvale, nbell, lneri, aflint, ngrey, rmori, ksoto, orenn, pineops, stackteam, tutorlab, studytech]
-    hostnames: [desk-01, pine-edge, seed-lab, study-02, kiteloan, class-ap, row-club, press-node, shelf-srv, pine-mon, opal-tab, crocus-door]
-    domains: [pinecross.test, alderplait.test, kitewater.test, thimblerock.test, crocusmere.test, opalstream.test]
-    address_blocks: [10.42.0.0/16, 172.25.0.0/16, 203.0.113.192/26]
-    file_names: [loans.csv, index.txt, shelf.sh, seeds.pdf, stacks.png, catalog.log, library.key, lessons.bin, seats.csv, boats.txt]
+    organizations:
+    - Pinecross Library
+    - Alderplait Gardens
+    - Kitewater College
+    - Thimblerock Press
+    - Crocusmere Theater
+    - Opalstream Club
+    sectors:
+    - public lending
+    - botanical collections
+    - continuing education
+    - letterpress
+    - community theater
+    - recreational rowing
+    settings:
+    - library returns desk
+    - seed collection room
+    - evening study hall
+    - printing workshop
+    - stage entrance
+    - racing boathouse
+    - archive reading room
+    - training lab
+    people:
+    - Mira Vale
+    - Nico Bell
+    - Leah Neri
+    - Asha Flint
+    - Nicolette Grey
+    - Ren Mori
+    - Kim Soto
+    - Olav Renn
+    usernames:
+    - mvale
+    - nbell
+    - lneri
+    - aflint
+    - ngrey
+    - rmori
+    - ksoto
+    - orenn
+    - pineops
+    - stackteam
+    - tutorlab
+    - studytech
+    hostnames:
+    - desk-01
+    - pine-edge
+    - seed-lab
+    - study-02
+    - kiteloan
+    - class-ap
+    - row-club
+    - press-node
+    - shelf-srv
+    - pine-mon
+    - opal-tab
+    - crocus-door
+    domains:
+    - pinecross.test
+    - alderplait.test
+    - kitewater.test
+    - thimblerock.test
+    - crocusmere.test
+    - opalstream.test
+    address_blocks:
+    - 10.42.0.0/16
+    - 172.25.0.0/16
+    - 203.0.113.192/26
+    file_names:
+    - loans.csv
+    - index.txt
+    - shelf.sh
+    - seeds.pdf
+    - stacks.png
+    - catalog.log
+    - library.key
+    - lessons.bin
+    - seats.csv
+    - boats.txt
   fixtures:
     organizations: []
     sectors: []
     settings: []
     people: []
-    usernames: [a, b, fixture, fixture-sender, fixture-team, admin, guest, kiosk, root]
-    hostnames: [host-a, host-b, gallery]
-    domains: [example.invalid]
-    address_blocks: [10.0.0.0/24, 10.0.1.0/24, 198.51.100.0/24, 192.0.2.9/32, 192.0.2.10/32, 192.0.2.80/31, 192.0.2.90/32, 192.0.2.200/32, 203.0.113.0/26, 203.0.113.64/32]
-    file_names: [a.txt, b.txt, c.txt, run.sh]
+    usernames:
+    - a
+    - b
+    - fixture
+    - fixture-sender
+    - fixture-team
+    - admin
+    - guest
+    - kiosk
+    - root
+    hostnames:
+    - host-a
+    - host-b
+    - gallery
+    domains:
+    - example.invalid
+    address_blocks:
+    - 10.0.0.0/24
+    - 10.0.1.0/24
+    - 198.51.100.0/24
+    - 192.0.2.9/32
+    - 192.0.2.10/32
+    - 192.0.2.80/31
+    - 192.0.2.90/32
+    - 192.0.2.200/32
+    - 203.0.113.0/26
+    - 203.0.113.64/32
+    file_names:
+    - a.txt
+    - b.txt
+    - c.txt
+    - run.sh
   bc-1:
-    settings: [film set lighting rig, papermaking rinse station, fungal culture incubator, lake algae monitoring buoy, hillside reservoir spillway, tower face window-cleaning route, harvest-day grain silo]
-    objects: [camera dolly, spotlight, vertical mast, steel cable, horizontal track, pulp screen, rinse nozzle, fungal colony, culture plate, monitoring buoy, algae population, spillway gate, hillside reservoir, cleaning robot, glass tower face, guard rail, grain silo, loading conveyor, shipping truck]
+    settings:
+    - film set lighting rig
+    - papermaking rinse station
+    - fungal culture incubator
+    - lake algae monitoring buoy
+    - hillside reservoir spillway
+    - tower face window-cleaning route
+    - harvest-day grain silo
+    objects:
+    - camera dolly
+    - spotlight
+    - vertical mast
+    - steel cable
+    - horizontal track
+    - pulp screen
+    - rinse nozzle
+    - fungal colony
+    - culture plate
+    - monitoring buoy
+    - algae population
+    - spillway gate
+    - hillside reservoir
+    - cleaning robot
+    - glass tower face
+    - guard rail
+    - grain silo
+    - loading conveyor
+    - shipping truck
     people: []
   bc-2:
     settings: []
@@ -92,9 +598,122 @@ namespaces:
     objects: []
     people: []
   sat-1:
-    settings: [Harlow Valley, Larkspur Museum of Textiles, Marlowe Street Reading Room, tile mosaic workshop, camera shop, school reading challenge, vineyard watering project, neighborhood playhouse, greenhouse sunflower trial, Brannock Ford, Lessing Quay, Calder Landing, Orlen, Dunmere, Orsa Basin, Wexcombe, Daybrook Library, Pelham Creek, Hesketh, Dunlow, Marrow River, Veskan Confederation, Ashgrove, Kessel Row, Alder Pond, Birch Pond, Cedar Pond, Dunn Pond, Linden Street Film Club, Cooper Stage, Tanner Stage, Chandler Stage, Ochre Plateau, Orin Hollow, Corrin Heights, Harrow Bend, Wick Crossing, Skerrow Island, Haldane, Brisken, Tessin Flats, commuter survey, coastal lookout, garden supply store, moth survey, kayak rental shop]
-    objects: [Harlow Valley songbook, mosaic panel, mirrorless camera, transfer pump, rain barrel, sunflower seedling, Merrow, Salt Harbor, Karsley Accord, Teller's wren, The Salt Road, Lowen Dam, glass pane, signal flare, fertilizer, scheduling app]
-    people: [Ines Calloway, Marit Voss, Dev Aldous, Ada Pruitt, Tomas, Lucia, Maren, Nadia, Ilka, Bruna Halvik, Leona, Petra Lindqvist, Soren, Cleo Marchetti, Anselm Roy, Edda Lund]
+    settings:
+    - Harlow Valley
+    - Larkspur Museum of Textiles
+    - Marlowe Street Reading Room
+    - tile mosaic workshop
+    - camera shop
+    - school reading challenge
+    - vineyard watering project
+    - neighborhood playhouse
+    - greenhouse sunflower trial
+    - Brannock Ford
+    - Lessing Quay
+    - Calder Landing
+    - Orlen
+    - Dunmere
+    - Orsa Basin
+    - Wexcombe
+    - Daybrook Library
+    - Pelham Creek
+    - Hesketh
+    - Dunlow
+    - Marrow River
+    - Veskan Confederation
+    - Ashgrove
+    - Kessel Row
+    - Alder Pond
+    - Birch Pond
+    - Cedar Pond
+    - Dunn Pond
+    - Linden Street Film Club
+    - Cooper Stage
+    - Tanner Stage
+    - Chandler Stage
+    - Ochre Plateau
+    - Orin Hollow
+    - Corrin Heights
+    - Harrow Bend
+    - Wick Crossing
+    - Skerrow Island
+    - Haldane
+    - Brisken
+    - Tessin Flats
+    - commuter survey
+    - coastal lookout
+    - garden supply store
+    - moth survey
+    - kayak rental shop
+    - Fenwick Dale
+    - Torvale
+    - Lowmere
+    - Sarnia
+    - Tarrow
+    - Pinecrest Academy
+    - Daleford
+    - St. Aldric's Chapel
+    - Orrin Karst
+    - Kinnet River
+    - Corvane Observatory
+    - Dunmoor Glassworks
+    - Cedar Fork community garden
+    - Orchard Lane Community Orchestra
+    - Brightwater footbridge
+    - Tamarack Hollow trail
+    - Pell Street bakery stall
+    - Eastgate Transit Agency
+    - Ridgeway Running Club
+    objects:
+    - Harlow Valley songbook
+    - mosaic panel
+    - mirrorless camera
+    - transfer pump
+    - rain barrel
+    - sunflower seedling
+    - Merrow
+    - Salt Harbor
+    - Karsley Accord
+    - Teller's wren
+    - The Salt Road
+    - Lowen Dam
+    - glass pane
+    - signal flare
+    - fertilizer
+    - scheduling app
+    - Salters' Guild
+    - Daleford Women's Savings Bank
+    - Maddox Memory Laboratory
+    - Vantry Road trial
+    - Aldane
+    - Fenrow Regional Dictionary
+    people:
+    - Ines Calloway
+    - Marit Voss
+    - Dev Aldous
+    - Ada Pruitt
+    - Tomas
+    - Lucia
+    - Maren
+    - Nadia
+    - Ilka
+    - Bruna Halvik
+    - Leona
+    - Petra Lindqvist
+    - Soren
+    - Cleo Marchetti
+    - Anselm Roy
+    - Edda Lund
+    - Hollis
+    - Odalys Brandt
+    - Tove Ekwueme
+    - Teodor
+    - Joaquim Perrin
+    - Ivo Kessar
+    - Ilse Torrance
+    - Odile
+    - Anneke Vos
+    - Hana Seto
   sat-2:
     settings: []
     objects: []

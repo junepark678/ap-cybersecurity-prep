@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q05
+slot:
+  number: 5
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The footbridge, the stone and the height model are invented for this form from general knowledge of quadratic models; no published, practice or public-domain question was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Brightwater footbridge
+fingerprint:
+  task_shape: solve-quadratic-height-model-for-time
+  concept: isolate-the-squared-term-then-root
+  evidence_kind: verbal-context
+  direction: find-time
+stem:
+- type: paragraph
+  text: A stone is dropped from the Brightwater footbridge. The stone's height above the river, in meters, \(t\) seconds after it is dropped is modeled by \(h(t) = 90 - 5t^2\). After how many seconds is the stone 10 meters above the river?
+options:
+  A: \(4\)
+  B: \(10\)
+  C: \(16\)
+  D: \(80\)
+key: A
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. Setting \(90 - 5t^2 = 10\) gives \(5t^2 = 80\), so \(t^2 = 16\) and \(t = 4\) (the negative root is not a time after the drop). Check: \(90 - 5(4)^2 = 90 - 80 = 10\).'
+- type: paragraph
+  text: Choice B is incorrect because 10 is the target height, not a number of seconds. Choice C is incorrect because 16 is the value of \(t^2\); the square root was not taken. Choice D is incorrect because 80 is the drop in height, \(90 - 10\), and was never divided by 5 or square rooted.
+distractors:
+- option: B
+  error: reports-the-target-height
+  note: Answers with the 10 meters from the question, which is a height and not a time.
+- option: C
+  error: reports-t-squared
+  note: Solves 5t^2 = 80 for t^2 = 16 and reports it without taking the square root.
+- option: D
+  error: reports-the-drop-in-height
+  note: Subtracts 10 from 90 and reports the 80-meter drop, not the time.
+skeleton: Set a quadratic height model equal to the target height, isolate the squared term, take the positive square root and keep the root that is a time after the start.
+params:
+  height: 90
+  coef: 5
+  power: 2
+  target: 10
+task: After how many seconds is the stone 10 meters above the river?
+bindings:
+- in: stem
+  text: \(h(t) = <<height>> - <<coef>>t^<<power>>\)
+- in: stem
+  text: <<target>> meters above the river

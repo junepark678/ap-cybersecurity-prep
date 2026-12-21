@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q08
+slot:
+  number: 8
+  module: m2-lower
+  domain: M-A
+  skill: M-A-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The line and the four answer choices are composed for this form from general knowledge of linear equations in two variables; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: y-intercept-of-a-line-in-standard-form
+  concept: set-x-to-zero
+  evidence_kind: symbolic
+  direction: find-intercept
+stem:
+- type: paragraph
+  text: In the \(xy\)-plane, the graph of \(4x + 5y = 60\) crosses the \(y\)-axis at the point \((0, b)\). What is the value of \(b\)?
+options:
+  A: \(5\)
+  B: \(12\)
+  C: \(15\)
+  D: \(60\)
+key: B
+rationale:
+- type: paragraph
+  text: Choice B is correct. On the \(y\)-axis, \(x = 0\), so \(4(0) + 5b = 60\) and \(b = \frac{60}{5} = 12\). Written as \(y = -\frac{4}{5}x + 12\), the equation has \(y\)-intercept 12.
+- type: paragraph
+  text: Choice A is incorrect because 5 is the coefficient of \(y\). Choice C is incorrect because 15 is the \(x\)-coordinate where the graph crosses the \(x\)-axis. Choice D is incorrect because 60 is the constant on the right side of the equation.
+distractors:
+- option: A
+  error: coefficient-as-intercept
+  note: Reads the coefficient of y, 5, as the y-intercept.
+- option: C
+  error: x-intercept-for-y-intercept
+  note: Sets y = 0 instead of x = 0 and reports the x-intercept, 60/4 = 15.
+- option: D
+  error: constant-as-intercept
+  note: Reads the constant 60 on the right side as the y-intercept without dividing by 5.
+skeleton: Substitute zero for the horizontal coordinate in a linear equation in standard form and divide the constant by the coefficient of the vertical variable to find the vertical intercept.
+params:
+  a: 4
+  b: 5
+  c: 60
+  zero: 0
+task: What is the value of \(b\)?
+bindings:
+- in: stem
+  text: \(<<a>>x + <<b>>y = <<c>>\)
+- in: stem
+  text: \((<<zero>>, b)\)

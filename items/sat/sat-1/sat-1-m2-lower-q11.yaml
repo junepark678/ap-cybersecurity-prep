@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-lower-q11
+slot:
+  number: 11
+  module: m2-lower
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The bakery stall, its items and both purchases are invented for this form from general knowledge of systems of linear equations; no published, practice or public-domain question was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Pell Street bakery stall
+fingerprint:
+  task_shape: price-of-one-item-from-two-purchases
+  concept: linear-system-with-decimal-solution
+  evidence_kind: verbal-context
+  direction: find-one-unknown
+stem:
+- type: paragraph
+  text: A customer at the Pell Street bakery stall pays 16.5 dollars for 4 muffins and 3 scones. Another customer pays 17 dollars for 2 muffins and 5 scones. Each muffin costs the same amount, and each scone costs the same amount. What is the price, in dollars, of one muffin?
+key:
+- '2.25'
+rationale:
+- type: paragraph
+  text: Let \(m\) be the price of a muffin and \(s\) the price of a scone, both in dollars. Then \(4m + 3s = 16.5\) and \(2m + 5s = 17\). Doubling the second equation gives \(4m + 10s = 34\). Subtracting the first equation leaves \(7s = 17.5\), so \(s = 2.5\).
+- type: paragraph
+  text: Substituting into the first equation gives \(4m + 3(2.5) = 16.5\), so \(4m = 9\) and \(m = 2.25\). A muffin costs 2.25 dollars. Either 9/4 or 2.25 is accepted.
+distractors:
+- value: '2.5'
+  error: price-of-the-other-item
+  note: Solves the system correctly but reports the price of a scone, 2.5, instead of a muffin.
+- value: '4.75'
+  error: sum-of-both-prices
+  note: Finds both prices, 2.25 and 2.5, and adds them instead of giving the price of a muffin.
+- value: '4.125'
+  error: ignores-the-scones
+  note: Divides 16.5 by 4 and charges the whole first bill to the 4 muffins, leaving out the 3 scones.
+skeleton: Write one equation for each purchase with the two unit prices as unknowns, eliminate one unknown by scaling and subtracting, and solve for the price the question asks for.
+params:
+  t1: '16.5'
+  m1: 4
+  s1: 3
+  t2: 17
+  m2: 2
+  s2: 5
+task: What is the price, in dollars, of one muffin?
+bindings:
+- in: stem
+  text: <<t1>> dollars for <<m1>> muffins and <<s1>> scones
+- in: stem
+  text: <<t2>> dollars for <<m2>> muffins and <<s2>> scones

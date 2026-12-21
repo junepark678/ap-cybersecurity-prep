@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and its characters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Hollis
+fingerprint:
+  task_shape: function-of-sentence
+  concept: model-lacks-life
+  evidence_kind: narrative-turn
+  direction: recognition-at-close
+passage:
+  kind: text
+  paragraphs:
+  - Hollis had spent his retirement building a model of the town where he was born, with every roofline in balsa and every lamp-post a bent pin. On the morning of the town's centenary he set it on a trestle table in the community hall, among the raffle prizes and lemon cakes. Then a child asked where the people were. Hollis, who had thought for an hour about the width of every alley, looked at the empty streets and, for the first time, saw how still they were.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the final sentence in the text as a whole?
+options:
+  A: It adds one more example of the care that Hollis took over the construction of the model.
+  B: It shows Hollis seeing that his careful model leaves out the life of the town it represents.
+  C: It reports a criticism of the model that Hollis dismisses as unfair.
+  D: It explains why the model was set among the raffle prizes and the lemon cakes.
+key: B
+support:
+  quotes:
+  - asked where the people were
+  - saw how still they were
+rationale:
+- type: paragraph
+  text: Choice B is correct. The child asks where the people are, and the last sentence then shows Hollis looking at the empty streets and seeing how still they are, so it marks his recognition that a model built with such care still lacks the people who made the town live.
+- type: paragraph
+  text: Choice A reads the width of the alleys as the point, but that detail only shows how much thought he gave the model before the moment of recognition. Choice C has Hollis dismiss a criticism, whereas he sees the stillness himself. Choice D concerns where the model was placed, which the final sentence does not discuss.
+distractors:
+- option: A
+  error: detail-for-turn
+  note: Mistakes the mention of the alleys for the point of the sentence, which is Hollis's new view of the model, not another detail of its making.
+- option: C
+  error: invented-dismissal
+  note: Has Hollis reject a criticism, but he reacts to the child's question by looking at the streets and seeing for himself.
+- option: D
+  error: unrelated-explanation
+  note: Gives a reason for where the model was placed, which the final sentence does not address.
