@@ -20,24 +20,24 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-status-from-records
-  concept: archival-map-notation
+  concept: instrument-reliability
   evidence_kind: contrast-and-caveat
   direction: proposal-not-proof
 passage:
   kind: text
   paragraphs:
-  - A museum archivist cataloging a set of hand-drawn transit maps finds that the earliest sheets label
-    a proposed tunnel with dotted lines. Later sheets show the tunnel as a solid line, but none includes
-    a construction date. In a folder of meeting notes, she finds a plan to test the route with a small
-    survey crew before approving the expensive excavation. The maps are carefully inked, yet the archivist
-    files the tunnel under ‘proposals’ until she can match it with a record of work actually completed.
+  - A materials scientist compares two batches of a new ceramic in a pressure chamber. In the first
+    trial, the chamber's gauge drifts upward even after the pressure setting is held steady; a second
+    gauge, calibrated against a reference instrument, stays stable. The scientist records both traces
+    but bases the reported fracture threshold on the stable gauge, noting that the drifting instrument
+    may have overstated the pressure. What can most reasonably be inferred about the first gauge?
 stem:
 - type: paragraph
-  text: What can most reasonably be inferred about the tunnel shown on the later maps?
+  text: What can most reasonably be inferred about the first gauge?
 options:
   A: The tunnel was built after the survey crew confirmed the route.
   B: The tunnel was removed from the plans because excavation proved too expensive.
@@ -46,28 +46,31 @@ options:
 key: C
 support:
   quotes:
-  - until she can match it with a record of work actually completed
+  - gauge drifts upward even after the pressure setting is held steady
+  - may have overstated the pressure
 rationale:
 - type: paragraph
-  text: Choice C is correct. Changing from dotted to solid lines suggests a shift in how the route was
-    represented, while the archivist still lacks evidence of construction.
+  text: Choice C is correct. Because it drifted while the setting was steady and may have overstated
+    pressure, its readings were less dependable for determining the threshold.
 - type: paragraph
-  text: Choice A is incorrect. The notes describe a plan to test the route, and the passage gives no evidence
-    that the survey or excavation occurred.
+  text: Choice A is incorrect. The passage describes a calibration problem and a drifting reading,
+    not confirmation of a fracture threshold.
 - type: paragraph
-  text: Choice B is incorrect. Cost is mentioned as a concern, but no cancellation or removal is reported.
+  text: Choice B is incorrect. The gauge’s upward drift is identified as a measurement problem;
+    it does not show that the material exceeded a safe limit.
 - type: paragraph
-  text: Choice D is incorrect. The absent construction date limits what can be concluded about completion,
-    but does not make the maps generally less reliable.
+  text: Choice D is incorrect. The stable comparison gauge supports the scientist’s conclusion;
+    nothing says the reference instrument or the test was unreliable.
 distractors:
 - option: A
-  error: assumes-unrecorded-completion
-  note: The notes describe a plan to test the route, and the passage gives no evidence that the survey
-    or excavation occurred.
+  error: unsupported-result
+  note: The passage describes a calibration problem and a drifting reading, not confirmation of
+    a fracture threshold.
 - option: B
-  error: reverses-project-status
-  note: Cost is mentioned as a concern, but no cancellation or removal is reported.
+  error: confuses-measurement-with-material
+  note: The gauge’s upward drift is identified as a measurement problem; it does not show that the
+    material exceeded a safe limit.
 - option: D
-  error: overgeneralizes-missing-date
-  note: The absent construction date limits what can be concluded about completion, but does not make
-    the maps generally less reliable.
+  error: reverses-evidence
+  note: The stable comparison gauge supports the scientist’s conclusion; nothing says the reference
+    instrument or the test was unreliable.

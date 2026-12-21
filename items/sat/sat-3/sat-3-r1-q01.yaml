@@ -20,20 +20,20 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: sampling-location
+  concept: transcript-detail
   evidence_kind: measurement-validity
   direction: invalidate
 passage:
   kind: text
   paragraphs:
-  - A town's soil survey initially seemed to show that the eastern allotments were unusually dry. But
-    technicians later found that the sampling probe had been inserted through a layer of coarse gravel,
-    which lets water drain quickly, rather than into the finer soil below where most roots grow. The team
-    therefore treated those readings as ______, and repeated the measurements at root depth.
+  - A city historian compares two transcriptions of a 1912 council hearing about a proposed public
+    market. One copy records only speakers’ names and motions; the other also preserves interruptions
+    and audience responses. Because the second transcript captures exchanges omitted from the first,
+    the historian treats it as ______ evidence of how residents reacted to the proposal.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -45,28 +45,29 @@ options:
 key: D
 support:
   quotes:
-  - rather than into the finer soil below where most roots grow
+  - also preserves interruptions and audience responses
 rationale:
 - type: paragraph
-  text: Choice D is correct. The gravel-layer readings did not represent the conditions around most roots,
-    so they could lead the team to a false conclusion.
+  text: Choice D is correct. The second transcript records audience reactions and interruptions,
+    making it more informative about residents’ responses.
 - type: paragraph
-  text: Choice A is incorrect. The readings came from a layer that did not represent root depth, so they
-    could not settle the question.
+  text: Choice A is incorrect. The second transcript adds details about the hearing rather than
+    proving that the account was exhaustive.
 - type: paragraph
-  text: Choice B is incorrect. Routine means customary; it does not describe why the team discounted the
-    readings.
+  text: Choice B is incorrect. Routine means customary; the passage compares what each copy preserves,
+    not how often it was made.
 - type: paragraph
-  text: Choice C is incorrect. The problem is where the probe sampled, not whether repeated readings agreed
-    with one another.
+  text: Choice C is incorrect. Both copies concern the same hearing, but only one preserves audience
+    responses.
 distractors:
 - option: A
   error: overstates-evidence
-  note: The readings came from a layer that did not represent root depth, so they could not settle the
-    question.
+  note: The second transcript adds details about the hearing rather than proving that the account
+    was exhaustive.
 - option: B
   error: wrong-meaning
-  note: Routine means customary; it does not describe why the team discounted the readings.
+  note: Routine means customary; the passage compares what each copy preserves, not how often it
+    was made.
 - option: C
   error: wrong-focus
-  note: The problem is where the probe sampled, not whether repeated readings agreed with one another.
+  note: Both copies concern the same hearing, but only one preserves audience responses.

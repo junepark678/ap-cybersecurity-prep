@@ -20,64 +20,63 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: compare-trends
-  concept: screen-and-moisture-loss
+  concept: digitization-readability
   evidence_kind: two-timepoint-gap
   direction: growing-treatment-difference
 passage:
   kind: text
   paragraphs:
-  - A horticulture group tested whether a reflective screen helps seedlings retain moisture during hot
-    afternoons. They placed matched trays under the screen or in an uncovered bed and measured the average
-    water lost from each tray over four hours. To learn whether any benefit depended on the potting mix,
-    the group repeated the test with two mixes. The plot reports water loss; a lower value indicates that
-    more moisture remained.
+  - A local history project examined two digitization methods for fragile newspaper pages. Volunteers
+    scanned matched pages either with a flatbed scanner or with a camera stand, then counted visible
+    text lines that could be read without zooming. Each method was tested on the same mix of paper
+    types; the graph shows the average readable lines per page across all pages in each trial. A
+    higher count means more text was legible at the initial display size.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses data from the graph to support the claim that the reflective
-    screen reduced water loss increasingly over time?
+  text: Which choice most effectively uses data from the graph to support the claim that the camera
+    stand’s advantage in readable lines increased across the trials?
 options:
-  A: The screened trays lost 29 milliliters by hour 4, compared with 50 milliliters in the uncovered bed.
-  B: By hour 1 the uncovered trays had lost 4 milliliters more, and by hour 4 they had lost 21 milliliters
-    more.
-  C: The screened trays lost 8 milliliters in the first hour and 23 by hour 3.
-  D: The uncovered trays lost 12 milliliters by hour 1 and 38 by hour 3, a 26-milliliter rise.
+  A: In trial 4, the camera stand averaged 50 readable lines per page, compared with 29 for the
+    flatbed scanner.
+  B: The camera stand’s lead was 4 lines in trial 1 and 21 lines in trial 4.
+  C: The flatbed scanner averaged 8 readable lines per page in trial 1 and 23 in trial 3.
+  D: The camera stand’s average rose from 12 lines in trial 1 to 38 in trial 3.
 key: B
 support:
   quotes:
-  - The plot reports water loss; a lower value indicates that more moisture remained.
+  - average readable lines per page across all pages in each trial
 rationale:
 - type: paragraph
-  text: Choice B is correct. The gap between uncovered and screened trays grows from 12−8=4 milliliters
-    at hour 1 to 50−29=21 at hour 4.
+  text: Choice B is correct. The gap grows from 12−8=4 lines in trial 1 to 50−29=21 lines in trial
+    4.
 - type: paragraph
-  text: Choice A is incorrect. This shows a difference at hour 4 but does not establish that the gap widened
-    over time.
+  text: Choice A is incorrect. This compares the methods only at the final trial and does not show
+    that the lead increased.
 - type: paragraph
-  text: Choice C is incorrect. These values track the screened trays but do not compare their loss with
-    the uncovered bed.
+  text: Choice C is incorrect. These values track only the flatbed scanner and do not compare the
+    methods.
 - type: paragraph
-  text: Choice D is incorrect. This is an increase within the uncovered series, not evidence that the
-    difference between conditions grew.
+  text: Choice D is incorrect. This tracks only the camera stand; it does not show how its lead
+    over the scanner changed.
 distractors:
 - option: A
   error: endpoint-only
-  note: This shows a difference at hour 4 but does not establish that the gap widened over time.
+  note: This compares the methods only at the final trial and does not show that the lead increased.
 - option: C
   error: one-series-only
-  note: These values track the screened trays but do not compare their loss with the uncovered bed.
+  note: These values track only the flatbed scanner and do not compare the methods.
 - option: D
   error: within-series-change
-  note: This is an increase within the uncovered series, not evidence that the difference between conditions
-    grew.
+  note: This tracks only the camera stand; it does not show how its lead over the scanner changed.
 figure:
   spec: figures/sat-3-r1-q12.fig.yaml
   svg: figures/sat-3-r1-q12.svg
-  alt: 'Line graph: Water lost by seedlings over four hours. The horizontal axis shows Elapsed time (hours),
-    with the categories 0, 1, 2, 3 and 4; the vertical axis shows Water lost (milliliters) from 0 to 50.
-    It shows Reflective screen and Uncovered bed.'
-  long_description: 'Reflective screen by elapsed time (hours): 0: 0; 1: 8; 2: 16; 3: 23; 4: 29. Uncovered
-    bed by elapsed time (hours): 0: 0; 1: 12; 2: 25; 3: 38; 4: 50.'
+  alt: 'Line graph: Readable newspaper text by digitization method across trials. The horizontal
+    axis shows Trial, with the categories 0, 1, 2, 3 and 4; the vertical axis shows Readable lines
+    per page from 0 to 50. It shows Flatbed scanner and Camera stand.'
+  long_description: 'Flatbed scanner by trial: 0: 0; 1: 8; 2: 16; 3: 23; 4: 29. Camera stand by
+    trial: 0: 0; 1: 12; 2: 25; 3: 38; 4: 50.'

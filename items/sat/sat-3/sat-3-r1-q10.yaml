@@ -20,55 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: main-idea
-  concept: field-study-controls
+  concept: translation-process
   evidence_kind: research-design
   direction: confounding-to-follow-up
 passage:
   kind: text
   paragraphs:
-  - A team studying an abandoned rail corridor compared two stretches where native grasses had returned.
-    One stretch had been left unmowed for six years; the other was cut twice each summer. The unmowed
-    stretch hosted more kinds of grasshoppers, but the researchers cautioned that it also had more shrubs
-    and deeper shade. They proposed a follow-up survey in open plots with similar soil and vegetation,
-    reasoning that the first comparison could not isolate mowing as the cause of the difference.
+  - In a memoir, a translator describes how she rendered a set of poems for a bilingual theater
+    program. She first drafted versions that kept the original line breaks, then read them aloud
+    with actors and revised phrases that repeatedly stalled the performance. In the printed program,
+    she placed the source text beside her translation and added brief notes explaining several choices
+    where rhythm and literal meaning pulled in different directions.
 stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
 options:
-  A: The researchers conclude that mowing directly reduces grasshopper diversity.
-  B: The unmowed stretch has more grasshopper species because it has deeper shade.
-  C: The researchers plan a better-controlled test of mowing’s effect.
-  D: The team plans to compare grasshopper numbers before and after mowing one stretch.
+  A: The translator abandoned the source poems’ structure to make the lines easier to perform.
+  B: The translator used rehearsal and notes to negotiate rhythm and meaning in her versions.
+  C: The actors selected the final wording after the translator presented several alternatives.
+  D: The program’s notes explain why the source poems cannot be translated literally.
 key: C
 support:
   quotes:
-  - could not isolate mowing as the cause
+  - read them aloud with actors and revised phrases
+  - where rhythm and literal meaning pulled in different directions
 rationale:
 - type: paragraph
-  text: Choice C is correct. The researchers note that the first sites differed in more than mowing and
-    propose matching other conditions in a follow-up.
+  text: Choice C is correct. She revised after reading with actors and explained choices where rhythm
+    and literal meaning competed.
 - type: paragraph
-  text: Choice A is incorrect. The passage says shrubs and shade differed too, so the initial comparison
-    cannot establish mowing as the cause.
+  text: Choice A is incorrect. The passage says she retained the original line breaks in her first
+    drafts, not that she abandoned the structure.
 - type: paragraph
-  text: Choice B is incorrect. Shade is mentioned as a possible confounding difference, not as an established
-    explanation.
+  text: Choice B is incorrect. The translator revised the phrases; the passage does not say actors
+    chose the wording.
 - type: paragraph
-  text: Choice D is incorrect. The proposed follow-up uses open plots with similar soil and vegetation;
-    no before-and-after plan is described.
+  text: Choice D is incorrect. The notes address several choices, not an inability to translate
+    the poems literally.
 distractors:
 - option: A
-  error: mistakes-association-for-cause
-  note: The passage says shrubs and shade differed too, so the initial comparison cannot establish mowing
-    as the cause.
+  error: overstates-change
+  note: The passage says she retained the original line breaks in her first drafts, not that she
+    abandoned the structure.
 - option: B
   error: asserts-untested-cause
-  note: Shade is mentioned as a possible confounding difference, not as an established explanation.
+  note: The translator revised the phrases; the passage does not say actors chose the wording.
 - option: D
-  error: changes-study-design
-  note: The proposed follow-up uses open plots with similar soil and vegetation; no before-and-after plan
-    is described.
+  error: overgeneralizes-notes
+  note: The notes address several choices, not an inability to translate the poems literally.
