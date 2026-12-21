@@ -9,11 +9,11 @@ from __future__ import annotations
 
 import copy
 import math
-import pkgutil
+import os
 import shutil
-from collections import Counter
+import subprocess
+import sys
 from collections.abc import Callable
-from importlib import import_module
 from pathlib import Path
 from typing import Any
 
@@ -35,53 +35,63 @@ def recomputed() -> dict[str, dict]:
     return machine.records()
 
 
-@pytest.fixture(scope="module")
-def batch_registries() -> list[dict[str, Callable]]:
-    prefix = "bc_machine_bc1_"
-    directory = Path(__file__).parent
-    return [
-        machine.CHECKS,
-        *(
-            import_module(module.name).CHECKS
-            for module in pkgutil.iter_modules([str(directory)])
-            if module.name.startswith(prefix)
-        ),
+def assert_registry_coverage(registries: dict[str, dict[str, Any]]) -> None:
+    """The registries are disjoint and together are exactly the drafted item records and the rows
+    of the ledger (nothing drafted without a check, no check without an item or a row)."""
+    ids = [item for registry in registries.values() for item in registry]
+    assert len(ids) == len(set(ids)), "an item is registered twice"
+    # The free-response questions are checked part by part in tests/bc_machine_frq.py.
+    records = {path.stem for path in (ITEMS / "bc-1").glob("*.yaml") if "-frq-" not in path.stem}
+    rows = {row["item"] for row in load_yaml(LEDGER)["rows"] if "part" not in row}
+    assert set(ids) == records == rows, "registries must cover each drafted item once"
+
+
+def test_the_check_registries_are_disjoint_and_cover_every_drafted_item() -> None:
+    registries = machine.registries()
+    assert "pilot" in registries and len(registries) >= 3
+    assert_registry_coverage(registries)
+    assert machine.fold_in_batches() == machine.CHECKS
+    # a guard finds a check by its function name, so no two batches may share one
+    for item, check in machine.CHECKS.items():
+        assert getattr(machine, check.__name__) is check, item
+
+
+@pytest.mark.parametrize("missing_from", ["pilot", "bc_machine_bc1_e", "bc_machine_bc1_n"])
+def test_a_check_missing_from_any_registry_fails_the_coverage(missing_from: str) -> None:
+    registries = machine.registries()
+    gone = next(iter(registries[missing_from]))
+    registries[missing_from] = {k: v for k, v in registries[missing_from].items() if k != gone}
+    with pytest.raises(AssertionError, match="cover each drafted item once"):
+        assert_registry_coverage(registries)
+    registries[missing_from][gone] = machine.CHECKS[gone]
+    registries["pilot" if missing_from != "pilot" else "bc_machine_bc1_n"][gone] = machine.CHECKS[
+        gone
     ]
+    with pytest.raises(AssertionError, match="registered twice"):
+        assert_registry_coverage(registries)
 
 
-def assert_registry_coverage(registries: list[dict[str, Callable]]) -> None:
-    items, problems = bc_items.load_form_items(ITEMS, "bc-1")
-    assert problems == []
-    registered = Counter(item for registry in registries for item in registry)
-    mcq = Counter(item for item in items if "-frq-" not in item)
-    assert registered == mcq, "registries must cover each drafted item once"
-    ledger = load_yaml(LEDGER)
-    rows = Counter(row["item"] for row in ledger["rows"] if "part" not in row)
-    assert registered == rows, "ledger coverage"
-
-
-def test_registries_cover_every_drafted_item_and_ledger_row(
-    batch_registries: list[dict[str, Callable]],
-) -> None:
-    assert_registry_coverage(batch_registries)
-
-
-def test_missing_batch_registration_fails_coverage(
-    batch_registries: list[dict[str, Callable]],
-) -> None:
-    missing = "bc-1-mcq-a-q03"
-    assert sum(missing in registry for registry in batch_registries) == 1
-    incomplete = [
-        {key: check for key, check in registry.items() if key != missing}
-        for registry in batch_registries
-    ]
-    with pytest.raises(AssertionError, match="registries must cover each drafted item once"):
-        assert_registry_coverage(incomplete)
+@pytest.mark.parametrize("batch", ["bc_machine_bc1_e", "bc_machine_bc1_n"])
+@pytest.mark.parametrize("batch_first", [True, False])
+def test_the_registries_do_not_depend_on_the_import_order(batch: str, batch_first: bool) -> None:
+    """Importing a batch module before the pilot module (or after) registers every check."""
+    order = [batch, "bc_machine_bc1"] if batch_first else ["bc_machine_bc1", batch]
+    code = (
+        f"import {order[0]}, {order[1]}, bc_machine_bc1 as m\n"
+        "print(len(m.CHECKS), len(m.registries()))\n"
+    )
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(["tools", "tests"])}
+    done = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, env=env, check=False
+    )
+    assert done.returncode == 0, done.stderr
+    expected = f"{len(machine.CHECKS)} {len(machine.registries())}"
+    assert done.stdout.strip() == expected
 
 
 def test_the_ledger_rows_are_the_recomputed_records(recomputed: dict[str, dict]) -> None:
     rows = {row["item"]: row for row in load_yaml(LEDGER)["rows"] if "part" not in row}
-    assert recomputed.keys() <= rows.keys()
+    assert sorted(rows) == sorted(recomputed)
     for item, record in recomputed.items():
         assert rows[item]["machine"] == record, item
 

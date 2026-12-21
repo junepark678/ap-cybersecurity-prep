@@ -624,7 +624,7 @@ the row's `clues` (and `duplicate`) screen: (1) the leak candidates of `apcy dup
 alt text and the long description against the key (a generated text may state what the figure shows, and
 may not state the answer); (3) every number of the answer against the stems and the figure text of the
 other parts and questions; (4) any constant of the stem that the answer makes obvious (a boundary value that
-is the answer without the oscillating term). Form 1 now has 23 multiple-choice items and eight parts: no failing pair,
+is the answer without the oscillating term). Form 1 now has 30 multiple-choice items and eight parts: no failing pair,
 no pair at the report limit, and four leak candidates of one kind (the key `2.2` of `bc-1-mcq-a-q23`, read
 as the words `2 2`, against the coordinates `(-2, 2)` in the long description of the free-response
 figure, once for each of its four parts), judged a tokenisation artefact. That adjudication is pinned
@@ -701,7 +701,7 @@ text for it cannot change here (every multiple-choice figure hash stays) so it i
 
 ## Work left under these conventions
 
-The other 34 multiple-choice slots of `bc-1`, and the four free-response questions not yet drafted
+The multiple-choice slots of `bc-1` not yet drafted (34 when this was written; batches E and N have drafted 22 of them), and the four free-response questions not yet drafted
 (`bc-1-frq-a-q01`, `bc-1-frq-b-q02`, `bc-1-frq-b-q03`, `bc-1-frq-b-q04`; see the end of this section for
 their estimate). By the plan: 15 `exact` (one scripted exact check plus a second numeric method each),
 8 `structural` (equation, expression and setup forms: a symbolic comparison by substitution at many
@@ -710,7 +710,7 @@ the options and the premature-rounding check), 4 `editorial` (statements: an ite
 only), 4 `applied` (each needs a new setting and objects), 3 with figures (2 `function-graph`, 1
 `region`; the generator is ready, a spec and its render take minutes), 7 calculator-active (each needs
 its `calculator_path`). A rough estimate, from drafting the pilot: 3 to 4 hours for a hard or numeric slot, under 2 hours for
-the rest, so about 70 to 90 hours for the 34, most of it in the two-method checks and the distractor
+the rest, so about 70 to 90 hours for the 34 open at the time, most of it in the two-method checks and the distractor
 design rather than the tooling. Two further tooling gaps will show up there: `structural` checks for
 expression and setup answers need a substitution helper (none is built), and the premature-rounding
 check is written per item.

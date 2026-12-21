@@ -1,0 +1,96 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-mcq-b-q10
+slot:
+  number: 39
+  module: mcq-b
+  unit: 5
+  strand: u5-evt-critical
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator: {class: active, ops: [extremum, evaluate]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: formula
+    concept: absolute-minimum-closed-interval
+stem:
+  - type: paragraph
+    text: >-
+      Let \(f\) be the function defined by \(f(x) = x^2 - 4x\ln x + 14\). Consider the closed
+      interval \([3, 8]\). What is the absolute minimum value of \(f\) on this interval?
+options:
+  A: '\(5.357\)'
+  B: '\(6.733\)'
+  C: '\(9.817\)'
+  D: '\(11.458\)'
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      The function \(f\) is continuous on \([3, 8]\), so by the Extreme Value Theorem it has an
+      absolute minimum there. By Fermat's theorem that minimum is at an endpoint or at a critical
+      point inside the interval, so the candidates are \(f(3)\), \(f(8)\) and the values at the
+      zeros of \(f'(x) = 2x - 4\ln x - 4\). Since \(f''(x) = 2 - \frac{4}{x} > 0\) for \(x > 2\),
+      \(f'\) is increasing on \([3, 8]\); it is negative at \(x = 3\) and positive at \(x = 8\), so it
+      has exactly one zero, \(x \approx 5.3567\), where \(f\) has a relative minimum (the
+      calculator's extremum).
+  - type: paragraph
+    text: >-
+      Evaluating gives \(f(5.3567) \approx 6.733\), \(f(3) \approx 9.817\) (the calculator's evaluate
+      at \(x = 3\)) and, repeating the evaluation at \(x = 8\), \(f(8) \approx 11.458\). The least
+      of the three is \(f(5.3567) \approx 6.733\), the absolute minimum value.
+methods:
+  - name: critical-point-and-endpoint-values
+    summary: >-
+      Find the interior critical point with the calculator's extremum, evaluate \(f\) there and
+      at both endpoints, and take the least value.
+distractors:
+  - option: A
+    error: x-coordinate-instead-of-the-value
+    note: >-
+      Gave the \(x\)-coordinate of the minimum, \(5.357\), instead of the minimum value of
+      \(f\).
+  - option: C
+    error: smaller-endpoint-value-only
+    note: >-
+      Compared only the values at the endpoints and gave the smaller one, \(f(3)\), without
+      testing the critical point.
+  - option: D
+    error: absolute-maximum-instead
+    note: >-
+      Gave the absolute maximum on the interval, the value at the right endpoint \(f(8)\),
+      instead of the minimum.
+calculator_path:
+  - op: extremum
+    expr: "x^2-4*x*ln(x)+14"
+    interval: ["3", "8"]
+    reads: the x-coordinate of the relative minimum, 5.3566940 to 7 decimal places, and the value there, 6.7326 to 4 decimal places
+  - op: evaluate
+    expr: "x^2-4*x*ln(x)+14"
+    at: "3"
+    reads: the value at the left endpoint, 9.8167 to 4 decimal places, which is greater than the minimum; the same evaluation at 8 gives 11.4579
+skeleton: >-
+  Find the interior critical point of a function with a power term and a logarithmic term
+  numerically and compare its value with the values at both endpoints of a closed interval to
+  find the absolute minimum.
+params:
+  power: 2
+  log_coefficient: 4
+  constant: 14
+  left_end: 3
+  right_end: 8
+bindings:
+  - {in: stem, text: 'Let \(f\) be the function defined by \(f(x) = x^<<power>> - <<log_coefficient>>x\ln x + <<constant>>\).'}
+  - {in: stem, text: 'Consider the closed interval \([<<left_end>>, <<right_end>>]\).'}
+  - {in: path, text: 'x^<<power>>-<<log_coefficient>>*x*ln(x)+<<constant>>'}
+task: 'What is the absolute minimum value of \(f\) on this interval?'
