@@ -30,30 +30,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - After the premiere, the director could ______ the actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
+  - After the premiere of the theater production, the director praised the cast and thanked the crew for rebuilding the set between scenes, but could name only one reason ______.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: 'name: only one reason the second act dragged'
-  B: 'name only one reason the second act: dragged'
-  C: 'name only one: reason the second act dragged'
-  D: 'name only one reason the second act dragged:'
+  A: 'the second act dragged: the actors, who had spent three weeks rehearsing on a bare stage had never once run the act with the full set'
+  B: 'the second act: dragged the actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set'
+  C: 'the second act: dragged the actors, who had spent three weeks rehearsing on a bare stage had never once run the act with the full set'
+  D: 'the second act dragged: the actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set'
 key: D
 support:
   convention: colon-before-explanation
 rationale:
 - type: paragraph
-  text: Choice D is correct. The words before the colon form a complete clause that promises a single reason, and the words after it state that reason, so a colon correctly introduces the explanation.
+  text: Choice D is correct. The words the second act dragged form a complete clause, so the colon correctly introduces the reason. The clause who had spent three weeks rehearsing on a bare stage is nonessential and is correctly enclosed by commas.
 - type: paragraph
-  text: Choice A wrongly puts a colon between the verb “name” and its object, “only one reason the second act dragged.” Choice B wrongly puts a colon between the noun phrase subject “the second act” and its predicate “dragged.” Choice C wrongly puts a colon inside the noun phrase “only one reason.”
+  text: >-
+    Choice A omits the comma that closes the nonessential clause before had never once run. Choice B puts a colon between the subject the second act and its verb dragged. Choice C makes both errors: it separates the subject from its verb with a colon and leaves the nonessential clause without its closing comma.
 distractors:
 - option: A
-  error: colon-between-verb-and-object
-  note: The colon separates the verb “name” from its object, “only one reason the second act dragged.”
+  error: missing-closing-comma
+  note: Omits the comma that closes the nonessential clause before had never once run.
 - option: B
-  error: colon-between-subject-and-predicate
-  note: The colon separates the noun phrase subject “the second act” from its predicate “dragged.”
+  error: colon-between-subject-and-verb
+  note: Puts a colon between the subject the second act and its verb dragged.
 - option: C
-  error: colon-within-noun-phrase
-  note: The colon splits the noun phrase “only one reason,” where no punctuation belongs.
+  error: colon-between-subject-and-verb-and-missing-closing-comma
+  note: Puts a colon between the subject and verb and omits the comma that closes the nonessential clause.
