@@ -64,6 +64,11 @@ parts:
           Differentiate both sides with respect to x (product rule on xy, chain rule on y squared),
           collect the dy/dx terms and solve; any form equal to (y − x)/(3y − x) on the curve is the
           same answer.
+      - name: explicit-branch
+        summary: >-
+          Solve the equation for y with the quadratic formula, y = (x − √(216 − 2x²))/3 on the
+          branch through (10, 2), and differentiate that function of x; on the curve its derivative
+          equals (y − x)/(3y − x).
     space:
       pages: 1
       fits: 'Three lines: the differentiated equation, the collected terms and the quotient.'
@@ -72,14 +77,16 @@ parts:
         skill_group: 1.E-1.F
         kind: procedure
         earns: >-
-          Differentiates both sides with respect to \(x\) correctly: the product rule on \(xy\)
-          (\(y + x\frac{dy}{dx}\)), the chain rule on \(y^2\) (\(2y\frac{dy}{dx}\)) and a right side
-          of 0, as \(2x - 2y - 2x\frac{dy}{dx} + 6y\frac{dy}{dx} = 0\) or an equivalent equation.
+          Differentiates both sides with respect to \(x\) correctly: the product rule on \(xy\), the
+          chain rule on \(y^2\) and a right side of 0, as
+          \(2x - 2y - 2x\frac{dy}{dx} + 6y\frac{dy}{dx} = 0\) or an equivalent equation. Equivalent
+          work earns the point: differentiating an equivalent form of the equation, or solving for
+          \(y\) on the branch through \((10, 2)\) and differentiating that function.
         not_earned: >-
           A missing product rule (treating \(x\) as a constant in \(xy\)), a missing chain rule
           factor on \(y^2\), a right side that is not 0, or a derivative taken with respect to
           \(y\).
-        methods: [implicit-differentiation]
+        methods: [implicit-differentiation, explicit-branch]
         examples:
           earning:
             response: >-
@@ -99,13 +106,14 @@ parts:
           States the result as an equation with \(\frac{dy}{dx}\) alone on the left and an
           expression in \(x\) and \(y\) on the right, equal on the curve to
           \(\frac{y - x}{3y - x}\) (for example \(\frac{2y - 2x}{6y - 2x}\)), with the derivative
-          written as \(\frac{dy}{dx}\) or \(y'\) throughout. A final expression that is consistent
-          with the student's own differentiation earns the point.
+          written as \(\frac{dy}{dx}\) or \(y'\) throughout, on either side of the equals sign. The
+          derivative of a stated branch, as an expression in \(x\), is an equivalent result. A
+          result consistent with the student's own differentiation earns the point.
         not_earned: >-
-          A result with \(\frac{dy}{dx}\) still on the right side, an expression with no
-          \(\frac{dy}{dx}\) on the left (an unfinished equation or a bare quotient), or an equals
+          A result with \(\frac{dy}{dx}\) still in the expression it equals, an expression with no
+          \(\frac{dy}{dx}\) named at all (an unfinished equation or a bare quotient), or an equals
           sign that joins unequal expressions in the work.
-        methods: [implicit-differentiation]
+        methods: [implicit-differentiation, explicit-branch]
         depends: {rule: follows, point: a1}
         examples:
           earning:
@@ -134,9 +142,9 @@ parts:
       - type: paragraph
         text: >-
           Write an equation for the line tangent to the curve at the point \((10, 2)\). Use the
-          tangent line to approximate the \(y\)-coordinate of the point on the curve with
-          \(x\)-coordinate \(9.9\).
-    task: 'Use the tangent line to approximate the \(y\)-coordinate of the point on the curve with \(x\)-coordinate \(9.9\)'
+          tangent line to approximate the \(y\)-coordinate of the point on the curve near
+          \((10, 2)\) with \(x\)-coordinate \(9.9\).
+    task: 'Use the tangent line to approximate the \(y\)-coordinate of the point on the curve near \((10, 2)\) with \(x\)-coordinate \(9.9\)'
     skeleton: >-
       Approximate a nearby value of an implicitly defined curve with the tangent line at a known
       point, whose slope comes from the implicit derivative evaluated there.
@@ -144,7 +152,7 @@ parts:
       b_x: 9.9
     bindings:
       - {in: stem, text: 'Write an equation for the line tangent to the curve at the point \((<<px>>, <<py>>)\)'}
-      - {in: stem, text: 'point on the curve with \(x\)-coordinate \(<<b_x>>\)'}
+      - {in: stem, text: 'point on the curve near \((<<px>>, <<py>>)\) with \(x\)-coordinate \(<<b_x>>\)'}
     answer:
       text: '\(y - 2 = 2(x - 10)\), so \(y \approx \frac{9}{5}\) at \(x = 9.9\)'
       value: '9/5'
@@ -160,7 +168,12 @@ parts:
       - name: tangent-line-at-the-point
         summary: >-
           Find the slope from the implicit derivative at (10, 2), write the tangent line through
-          that point and evaluate it at x = 9.9.
+          that point and evaluate it at x = 9.9; any equivalent form of the line (slope-intercept,
+          y = 2x − 18, or the linearization 2 + 2(x − 10)) is the same line.
+      - name: tangent-line-of-the-branch
+        summary: >-
+          Differentiate the explicit branch through (10, 2) at x = 10 to get the slope 2 and write
+          the tangent line of that function; the value at x = 9.9 is the same.
     space:
       pages: 1
       fits: 'Three lines: the slope, the tangent line and its value at the new x.'
@@ -171,12 +184,14 @@ parts:
         earns: >-
           Finds the slope of the tangent line at \((10, 2)\) from the implicit derivative, \(2\),
           and writes the tangent line through \((10, 2)\) with that slope (for example
-          \(y - 2 = 2(x - 10)\)).
+          \(y - 2 = 2(x - 10)\), or \(y = 2x - 18\), or \(y = 2 + 2(x - 10)\)). The slope may
+          come from the implicit derivative or from the derivative of the explicit branch through
+          \((10, 2)\).
         not_earned: >-
           A slope from the derivative evaluated at another point, the reciprocal slope
           (\(\frac{1}{2}\)), a line that does not pass through \((10, 2)\), or a slope that is not
           computed from the equation of the curve.
-        methods: [tangent-line-at-the-point]
+        methods: [tangent-line-at-the-point, tangent-line-of-the-branch]
         examples:
           earning:
             response: >-
@@ -198,9 +213,9 @@ parts:
           student's own tangent line earns the point.
         not_earned: >-
           A value that is not the tangent line's value at \(9.9\) (the value at \(x = 10\), the
-          slope, or the increment alone), or a value found by solving the equation of the curve
-          for \(y\) and presented as the tangent line approximation (about 1.81).
-        methods: [tangent-line-at-the-point]
+          slope, or the increment alone), or the value of the curve itself at \(x = 9.9\) (about
+          1.81) presented as the tangent line approximation.
+        methods: [tangent-line-at-the-point, tangent-line-of-the-branch]
         depends: {rule: follows, point: b1}
         examples:
           earning:
@@ -254,6 +269,10 @@ parts:
         summary: >-
           Set the numerator of dy/dx to zero (y = x), substitute into the equation of the curve to
           get x = 6 in the first quadrant, and check that the denominator is not zero there.
+      - name: greatest-height-of-the-branch
+        summary: >-
+          Write the curve as (x − y)² + 2y² = 72, so y is greatest where (x − y)² = 0, that is
+          at y = x = 6; the upper branch is smooth there, so its tangent line is horizontal.
     space:
       pages: 1
       fits: 'Four short lines: the numerator condition, the substitution, the point and the check.'
@@ -264,13 +283,15 @@ parts:
         earns: >-
           Sets \(\frac{dy}{dx} = 0\) and reduces it to the numerator condition \(y - x = 0\) (that
           is \(y = x\)), using the student's own derivative from the implicit differentiation.
+          Locating the point of greatest \(y\) on the curve by another valid route (for example
+          from \((x - y)^2 + 2y^2 = 72\)) earns the point for the condition it finds.
         not_earned: >-
           Setting the denominator to zero (which gives a vertical tangent line), setting
           \(\frac{dx}{dy}\) to zero, or setting the equation of the curve equal to zero.
         setup: >-
           \(\frac{dy}{dx} = 0\) with the numerator of the derivative set to zero: \(y - x = 0\), or
           \(2y - 2x = 0\), from the student's own derivative.
-        methods: [numerator-zero-and-substitute]
+        methods: [numerator-zero-and-substitute, greatest-height-of-the-branch]
         examples:
           earning:
             response: >-
@@ -293,7 +314,7 @@ parts:
           Substituting into \(\frac{dy}{dx}\) instead of the curve, an algebra error in
           \(x^2 - 2x^2 + 3x^2\), or both signs given as the answer to a question about the first
           quadrant.
-        methods: [numerator-zero-and-substitute]
+        methods: [numerator-zero-and-substitute, greatest-height-of-the-branch]
         depends: {rule: follows, point: c1}
         examples:
           earning:
@@ -313,12 +334,15 @@ parts:
         earns: >-
           Justifies that the tangent line at the point is horizontal: shows that the denominator
           \(3y - x\) is not zero at \((6, 6)\) (it is 12), so the derivative is defined and equals
-          0 there.
+          0 there; or shows by another valid argument that the curve is smooth at \((6, 6)\) and
+          that \(y\) is greatest there on the curve (for example from
+          \((x - y)^2 + 2y^2 = 72\)). The denominator need not be written as \(3y - x\) if the
+          student's own derivative has an equivalent one.
         not_earned: >-
           A statement that the slope is 0 because the numerator is 0 with no check of the
           denominator, a check at a point that is not on the curve, or a check of the second
           derivative.
-        methods: [numerator-zero-and-substitute]
+        methods: [numerator-zero-and-substitute, greatest-height-of-the-branch]
         depends: {rule: requires, point: c2}
         examples:
           earning:
@@ -380,6 +404,10 @@ parts:
         summary: >-
           Differentiate the equation (6y − 2x) dy/dx = 2y − 2x again with respect to x, then
           substitute x = 10, y = 2 and dy/dx = 2 and solve for the second derivative (9/4).
+      - name: second-derivative-of-the-branch
+        summary: >-
+          Differentiate the explicit branch y = (x − √(216 − 2x²))/3 twice and evaluate at x = 10,
+          which gives 9/4.
     space:
       pages: 1
       fits: 'Four short lines: the second derivative, the substitution and the sign.'
@@ -391,12 +419,13 @@ parts:
           Finds the second derivative at \((10, 2)\): differentiates \(\frac{dy}{dx}\) (or the
           equation for it) with respect to \(x\), replaces \(\frac{dy}{dx}\) by its value 2 at the
           point, and evaluates to \(\frac{9}{4}\) (or to a value that follows from the student's
-          own work).
+          own work). The second derivative of the explicit branch through \((10, 2)\), evaluated at
+          \(x = 10\), is equivalent work.
         not_earned: >-
           A second derivative found by differentiating \(\frac{dy}{dx}\) as if \(y\) were a
           constant, a derivative that does not replace \(\frac{dy}{dx}\) by its value at the point,
           or the first derivative reported as the second.
-        methods: [quotient-rule-on-the-derivative, differentiate-the-derivative-equation]
+        methods: [quotient-rule-on-the-derivative, differentiate-the-derivative-equation, second-derivative-of-the-branch]
         examples:
           earning:
             response: >-
@@ -420,7 +449,7 @@ parts:
         not_earned: >-
           A conclusion with no reason, a reason from the sign of the first derivative, or a
           conclusion that disagrees with the sign of the student's own second derivative.
-        methods: [quotient-rule-on-the-derivative, differentiate-the-derivative-equation]
+        methods: [quotient-rule-on-the-derivative, differentiate-the-derivative-equation, second-derivative-of-the-branch]
         depends: {rule: follows, point: d1}
         examples:
           earning:

@@ -1997,12 +1997,12 @@ rows:
 - item: bc-1-frq-a-q01
   part: b
   response_format: paper
-  item_hash: 968f77e5ae89a6dd82d6ada81c5e8fb65625ee113b2336aa16dc40a95f9edfe3
+  item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
   author:
     model: claude-sonnet-5-5
     family: claude
-  reference_answer: 'Decreasing: the rate of change of the amount of grain at t = 9 is −10.460 tons per
-    hour, which is negative'
+  reference_answer: 'Increasing: the rate of change of the amount of grain at t = 7.7 is 0.688 tons per
+    hour, which is positive'
   points:
   - id: b1
     reference: true
@@ -2013,11 +2013,11 @@ rows:
   solves: []
   machine:
     kind: numeric
-    reference: '-10.45983985492'
+    reference: '0.6879082038157'
     methods:
     - net-rate-at-the-time
     - derivative-of-the-closed-form-change
-    agreement: '1.5e-14'
+    agreement: '1.8e-12'
     rounded: null
     truncated: null
     margin_ok: null
@@ -2031,8 +2031,9 @@ rows:
         or figure text.'
     clues:
       result: clear
-      detail: Increasing or decreasing is a two-way guess, but the point needs the value of the net rate
-        at t = 9 and its sign, so a guess earns nothing. No stem states the answer.
+      detail: The part names t = 7.7 and asks only for the direction. The rates are close (33.788 and
+        33.1), so the bound sin > 1/2 (L > 33) does not decide it. The answer (increasing) shows only
+        that the maximum of part c is after 7.7; 7.785 is not stated.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -2048,7 +2049,7 @@ rows:
 - item: bc-1-frq-a-q01
   part: c
   response_format: paper
-  item_hash: ca3cb1a66a067519c0f92f6c23d3ea6944380372ee3ea423707f4c10dbe7e9a6
+  item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -2069,8 +2070,8 @@ rows:
     reference: '268.2128920578'
     methods:
     - root-and-closed-form-antiderivative
-    - typed-root-and-quadrature
-    agreement: '2.1e-16'
+    - secant-root-and-quadrature
+    agreement: '0'
     rounded: '268.213'
     truncated: '268.212'
     margin_ok: true
@@ -2101,7 +2102,7 @@ rows:
 - item: bc-1-frq-a-q01
   part: d
   response_format: paper
-  item_hash: ab2cf7cbef076b9016db3f551004c1d46bb7922b13f26b28c2226bebe898b52c
+  item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -2573,7 +2574,7 @@ rows:
 - item: bc-1-frq-b-q02
   part: a
   response_format: paper
-  item_hash: 36a7750e6145164e5bb0927d17723a18f268faa3b7f617b366fa9f1dce7a3350
+  item_hash: f6d3c4eb6d35c2f166ab70342705d91485391eb01f8338ef0dec887ec56a1df2
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -2623,7 +2624,7 @@ rows:
 - item: bc-1-frq-b-q02
   part: b
   response_format: paper
-  item_hash: edbde82ad890a902fc2e964b5b019e0c162d26ef76b889bdc68aa994caeb0102
+  item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -2656,9 +2657,9 @@ rows:
         or figure text.'
     clues:
       result: clear
-      detail: The stem names the point and the x-value of the estimate; the slope 2 and the value 9/5
-        are not stated elsewhere. Small whole numbers that match (2, 9) occur elsewhere only as unrelated
-        quantities.
+      detail: The stem names the point and the nearby x-value; the slope 2 and the value 9/5 are not stated
+        elsewhere. The wording `near (10, 2)` picks the branch; the other point with x = 9.9 is about
+        4.79, far from the tangent value.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -2674,7 +2675,7 @@ rows:
 - item: bc-1-frq-b-q02
   part: c
   response_format: paper
-  item_hash: b69ed42f41a8d58a5bbf6b1810ae61b3b0290b4096b162a917ed700c73efaa23
+  item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -2727,7 +2728,7 @@ rows:
 - item: bc-1-frq-b-q02
   part: d
   response_format: paper
-  item_hash: c294b16280753c0277d8aefa33a7b2c4eda49eb351e8ac39f0457af4d8eaeb8a
+  item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -2793,7 +2794,7 @@ rows:
     reference: 255/64
     methods:
     - euler-step-table
-    - euler-step-map-composed
+    - euler-gap-recurrence
     agreement: '0'
     rounded: null
     truncated: null
@@ -2824,12 +2825,13 @@ rows:
 - item: bc-1-frq-b-q03
   part: b
   response_format: paper
-  item_hash: 99e1b04e083f7c1d8846aaf703f6613ead3e8ecd93c8b755875bc62f38ae00a6
+  item_hash: ea21873d7670beb2ba3c9151db302e03b6ec4160adaf4980e39f58f4903cf27c
   author:
     model: claude-sonnet-5-5
     family: claude
-  reference_answer: 'Greater than f(1): d²y/dx² = (2 − y)·dy/dx is negative for y > 2, so f is concave
-    down and the tangent segments lie above the graph'
+  reference_answer: 'Greater than f(1): f is concave down (d²y/dx² = (2 − y)·dy/dx < 0), so each step
+    ends above the graph, and the second step, which starts higher than the graph, still ends above it
+    because 2y − y²/4 increases with y on [3, 4]'
   points:
   - id: b1
     reference: true
@@ -2856,8 +2858,9 @@ rows:
         or figure text.'
     clues:
       result: clear
-      detail: Over or under is a two-way guess, but the point needs the reason from the sign of the second
-        derivative on the solution path, which the stem does not state.
+      detail: Over or under is a two-way guess, but the point needs the reason for both steps (concave
+        down, and the second step starts above the graph), which the stem does not give. A bare concavity
+        statement does not earn it.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -2872,7 +2875,7 @@ rows:
 - item: bc-1-frq-b-q03
   part: c
   response_format: paper
-  item_hash: 3ba9eaa472165acab97a57b83941ffba156bd550a20b25295f8e2b6585a0732d
+  item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -2896,7 +2899,7 @@ rows:
     reference: \(y = \frac{12e^{2x}}{1 + 3e^{2x}}\)
     methods:
     - substitution-into-the-differential-equation
-    - runge-kutta-from-the-condition
+    - separated-integral-from-the-condition
     agreement: '0'
     rounded: null
     truncated: null
@@ -2973,7 +2976,7 @@ rows:
 - item: bc-1-frq-b-q04
   part: a
   response_format: paper
-  item_hash: 7fae48c31fc3dbc6b0e55b3485fd79086cd265d91682216d705613b8cdebedcc
+  item_hash: 75eb14945cc6fe7258bef7c8a50ff14c958dcc02d5c6b779cecacdda126f03c3
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -3026,7 +3029,7 @@ rows:
 - item: bc-1-frq-b-q04
   part: b
   response_format: paper
-  item_hash: 8c0eda3ffc99c4f4641798f0f75a20d7cd0bb6cc24f7725556b15ea8b81bed4b
+  item_hash: 236d1ed9b1551bd82fcf7b474345ec6367e5a7ad93a77b7564b031b05fe168cb
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -3047,7 +3050,7 @@ rows:
     reference: '[-1/3, 1/3]'
     methods:
     - ratio-of-coefficients-and-end-point-terms
-    - partial-sums-against-arctan
+    - radius-from-the-terms-and-end-point-sums
     agreement: '0'
     rounded: null
     truncated: null
@@ -3079,7 +3082,7 @@ rows:
 - item: bc-1-frq-b-q04
   part: c
   response_format: paper
-  item_hash: 824f5596078662393f076cb19b2c06af9d8f6f44fcbe39ba0052c2d2603dc30c
+  item_hash: 53afa1ff0d6fae716b9a5bb5e65e0e3db3c3f3e4cb4a26f4e3be3b4b7faca8d1
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -3100,7 +3103,7 @@ rows:
     reference: 1/2688
     methods:
     - first-omitted-term-exact
-    - actual-error-against-the-bound
+    - arctangent-series-term
     agreement: '0'
     rounded: null
     truncated: null

@@ -59,7 +59,6 @@ from bc_machine_bc1 import (
     need,
     num,
     numeric_record,
-    poly_eval,
     record,
     spec_of,
 )
@@ -720,7 +719,7 @@ A01_PARTS: PartConstants = {
         ],
     ),
     "b": (
-        r"Is the amount of grain in the silo increasing or decreasing at time \(t = 9\)",
+        r"Is the amount of grain in the silo increasing or decreasing at time \(t = 7.7\)",
         [bound("stem", r"\(t = <<b_t>>\)"), bound("path", NET)],
     ),
     "c": (
@@ -779,14 +778,18 @@ def check_a_q01() -> dict[str, dict[str, Any]]:
         abs(gauss_kronrod(loading, 0.0, ta) - gauss_kronrod(shipping, 0.0, ta) - first) < 1e-9,
         "the difference of the two integrals is the net change",
     )
-    need("tons" in part_a["answer"]["text"], "the answer carries its unit")
+    need(
+        part_a["answer"]["text"] == f"{rounded_text(first)} tons",
+        f"the answer text is not {rounded_text(first)} tons: {part_a['answer']['text']!r}",
+    )
     need(
         next(c for c in part_a["rubric"] if c["id"] == "a2")["units"] == "tons",
         "the units point names tons",
     )
 
-    # (b) increasing or decreasing at t = 9: the sign of the net rate, and of the derivative of
-    # the closed-form change.
+    # (b) increasing or decreasing at t = 7.7: the sign of the net rate, and of the derivative of
+    # the closed-form change. The two rates are close (the loading rate is 33.788 and the shipping
+    # rate 33.1), so a bound such as sin(t/3) > 1/2 does not settle the sign without the values.
     tb = float(v["b_t"])
     part_b = part_of(item, "b")
     step = follow(part_b, "evaluate", filled(NET, v))
@@ -796,13 +799,23 @@ def check_a_q01() -> dict[str, dict[str, Any]]:
     gap = relative_gap(rate, rate2)
     need(gap <= 1e-9, f"the methods differ by {gap}")
     need(abs(typed_net(tb) - rate) < 1e-12, "the path's value")
-    need(rate < 0 and "Decreasing" in part_b["answer"]["text"], "the amount is decreasing")
+    need(rate > 0, "the amount is increasing")
+    need(
+        part_b["answer"]["text"]
+        == f"Increasing: the rate of change of the amount of grain at t = {num(v['b_t'])} is "
+        f"{rounded_text(rate)} tons per hour, which is positive",
+        f"the answer text of part b: {part_b['answer']['text']!r}",
+    )
     need(rounded_text(rate) == part_b["answer"]["value"], "the answer value of part b")
     need(
-        rounded_text(loading(tb)) == "26.540" and shipping(tb) == 37,
+        rounded_text(loading(tb)) == "33.788" and abs(shipping(tb) - 33.1) < 1e-9,
         "the two rates named in the rubric",
     )
-    need(rounded_text(derivative(net, tb)) == "-8.940", "the derivative named in the rubric")
+    need(
+        math.sin(tb / lc) > 0.5 and la + lb * 0.5 < shipping(tb) < loading(tb),
+        "the bound sin > 1/2 gives only L > 33, which is below S = 33.1",
+    )
+    need(rounded_text(derivative(net, tb)) == "-8.035", "the derivative named in the rubric")
     b_record = record(
         "numeric",
         reference_text(rate),
@@ -821,6 +834,17 @@ def check_a_q01() -> dict[str, dict[str, Any]]:
     need(root_step["interval"] == [num(v["t_lo"]), num(v["t_hi"])], "the root interval")
     need(integral_step["from"] == num(v["t_lo"]), "the integral starts at t = 0")
     root = bisect(net, lo, hi)
+    # The second route finds the root on its own: the secant rule on the typed expression.
+    older, newer = lo, hi
+    for _ in range(100):
+        if typed_net(newer) == typed_net(older):
+            break
+        older, newer = (
+            newer,
+            newer - typed_net(newer) * (newer - older) / (typed_net(newer) - typed_net(older)),
+        )
+    root2 = newer
+    need(abs(root - root2) < 1e-9, f"the two roots differ: {root} and {root2}")
     need(abs(root - float(integral_step["to"])) < 1e-7, "the typed upper limit is the root")
     need(rounded_text(root) == "7.785", "the root named in the rubric")
     samples = [lo + (hi - lo) * i / 2000 for i in range(2001)]
@@ -830,17 +854,20 @@ def check_a_q01() -> dict[str, dict[str, Any]]:
         "the net rate is positive before the root and negative after it",
     )
     best = start + change(root)
-    typed_root = float(integral_step["to"])
-    best2 = start + gauss_kronrod(typed_net, float(integral_step["from"]), typed_root)
+    best2 = start + gauss_kronrod(typed_net, float(integral_step["from"]), root2)
     end_amount = start + change(hi)
     need(best > start and best > end_amount, "the candidates test: the root is the greatest")
     need(rounded_text(end_amount) == "247.010", "the amount at the end named in the solution")
     need(rounded_text(best - start) == "118.213", "the net change to the root named in the rubric")
+    need(
+        part_c["answer"]["text"] == f"{rounded_text(best)} tons, at time t = {rounded_text(root)}",
+        f"the answer text of part c: {part_c['answer']['text']!r}",
+    )
     c_record = decimal_part(
         part_c,
         best,
         best2,
-        ["root-and-closed-form-antiderivative", "typed-root-and-quadrature"],
+        ["root-and-closed-form-antiderivative", "secant-root-and-quadrature"],
         None,
     )
     need(
@@ -870,10 +897,10 @@ def check_a_q01() -> dict[str, dict[str, Any]]:
     need(rounded_text(loading(td) - loading(lo)) == "16.367", "the difference named in the rubric")
     need(rounded_text(loading(td)) == "40.367", "L(6) named in the worked solution")
     need(
-        "tons per hour per hour" in part_d["answer"]["text"]
+        part_d["answer"]["text"] == f"{rounded_text(quotient)} tons per hour per hour"
         and next(c for c in part_d["rubric"] if c["id"] == "d2")["units"]
         == "tons per hour per hour",
-        "the unit of part d",
+        f"the answer text and the unit of part d: {part_d['answer']['text']!r}",
     )
     return {"a": a_record, "b": b_record, "c": c_record, "d": d_record}
 
@@ -887,15 +914,18 @@ B02_SHARED = [
 B02_PARTS: PartConstants = {
     "a": (r"Find \(\frac{dy}{dx}\)", []),
     "b": (
-        r"Use the tangent line to approximate the \(y\)-coordinate of the point on the curve with "
-        r"\(x\)-coordinate \(9.9\)",
+        r"Use the tangent line to approximate the \(y\)-coordinate of the point on the curve near "
+        r"\((10, 2)\) with \(x\)-coordinate \(9.9\)",
         [
             bound(
                 "stem",
                 r"Write an equation for the line tangent to the curve at the point "
                 r"\((<<px>>, <<py>>)\)",
             ),
-            bound("stem", r"point on the curve with \(x\)-coordinate \(<<b_x>>\)"),
+            bound(
+                "stem",
+                r"point on the curve near \((<<px>>, <<py>>)\) with \(x\)-coordinate \(<<b_x>>\)",
+            ),
         ],
     ),
     "c": (
@@ -995,6 +1025,12 @@ def check_b_q02() -> dict[str, dict[str, Any]]:
         part_b["answer"]["value"] == fraction_text(target) and target == Fraction(9, 5),
         f"the answer value is not {target}",
     )
+    need(
+        part_b["answer"]["text"]
+        == rf"\(y - {py} = {slope}(x - {px})\), so \(y \approx \frac{{{target.numerator}}}"
+        rf"{{{target.denominator}}}\) at \(x = {num(v['b_x'])}\)",
+        f"the answer text of part b: {part_b['answer']['text']!r}",
+    )
     actual = branch(float(v["b_x"]), sign)
     need(
         f"{actual:.2f}" == "1.81" and actual > float(target),
@@ -1044,6 +1080,11 @@ def check_b_q02() -> dict[str, dict[str, Any]]:
         abs(other) > 0.1 and lib.close(other, 2 / 3, 1e-9), "the other point with x = 6 is not flat"
     )
     need(part_c["answer"]["value"] == fraction_text(root_x), f"the answer value is not {root_x}")
+    need(
+        part_c["answer"]["text"]
+        == f"x = {fraction_text(root_x)}, at the point ({root_x}, {y_at}), where dy/dx = 0",
+        f"the answer text of part c: {part_c['answer']['text']!r}",
+    )
     c_record = exact_part(
         fraction_text(root_x), ["numerator-zero-exact", "greatest-height-of-the-branch"]
     )
@@ -1061,7 +1102,12 @@ def check_b_q02() -> dict[str, dict[str, Any]]:
         lambda t: derivative(lambda u: branch(u, sign), t, 1e-2), float(px), 5e-2
     )
     need(abs(second_branch - 9 / 4) < 1e-3, f"the branch's second derivative is {second_branch}")
-    need("Concave up" in part_d["answer"]["text"] and "9/4" in part_d["answer"]["text"], "answer")
+    need(
+        part_d["answer"]["text"]
+        == f"Concave up: d²y/dx² = {fraction_text(second_exact)} at ({px}, {py}), "
+        "which is positive",
+        f"the answer text of part d: {part_d['answer']['text']!r}",
+    )
     need(num_q == 36 and (3 * py - px) ** 2 == 16, "the numbers of the worked solution")
     return {"a": a_record, "b": b_record, "c": c_record, "d": record("none")}
 
@@ -1135,12 +1181,13 @@ def check_b_q03() -> dict[str, dict[str, Any]]:
         x, y = rows[-1]
         rows.append((x + h, y + h * y * (cap - y) / den))
     first = rows[-1][1]
-    step_map = [Fraction(0), 1 + h * cap / den, -h / den]  # y + h y (cap - y) / den
-
-    def apply_map(y: Fraction) -> Fraction:
-        return poly_eval(step_map, y)
-
-    second = apply_map(apply_map(y0))
+    # Method 2 follows the gap to the cap instead of the value: one step turns the gap g = cap - y
+    # into g (1 - h y / den) (algebra on y + h y (cap - y) / den), so two steps need no table.
+    half = Fraction(1, 2) * (end - x0)
+    gap_to_cap = cap - y0
+    for _ in range(2):
+        gap_to_cap *= 1 - half * (cap - gap_to_cap) / den
+    second = cap - gap_to_cap
     need(first == second == Fraction(255, 64), f"Euler gives {first} and {second}")
     need(rows[1][1] == Fraction(15, 4), "the first step named in the rubric")
     need(
@@ -1153,7 +1200,13 @@ def check_b_q03() -> dict[str, dict[str, Any]]:
         "the first step without the step size gives 9/2",
     )
     need(part_a["answer"]["value"] == fraction_text(first), f"the answer value is not {first}")
-    a_record = exact_part(fraction_text(first), ["euler-step-table", "euler-step-map-composed"])
+    need(
+        part_a["answer"]["text"]
+        == rf"\(f({end}) \approx \frac{{{first.numerator}}}{{{first.denominator}}}\) "
+        f"({float(first)})",
+        f"the answer text of part a: {part_a['answer']['text']!r}",
+    )
+    a_record = exact_part(fraction_text(first), ["euler-step-table", "euler-gap-recurrence"])
 
     # The solution f, rebuilt from its differential equation and the condition.
     exact = rk4(slope, 0.0, float(y0), 1.0, 2000)
@@ -1170,13 +1223,35 @@ def check_b_q03() -> dict[str, dict[str, Any]]:
         )
         formula = (float(cap) / 2 - y) * slope(x, y)
         need(abs(d2 - formula) < 1e-6 and d2 < 0 and y > 2, f"d2y/dx2 at x = {x}: {d2}, {formula}")
+
+    # The two-step argument: the first Euler value is above f(1/2), the step map T is increasing on
+    # [3, 4], and the tangent line at the graph point at 1/2 is above the graph, so
+    # f(1) < T(f(1/2)) < T(15/4) = 255/64.
+    def step_value(y: float) -> float:
+        return y + float(h) * slope(0.0, y)
+
+    f_half = rk4(slope, 0.0, float(y0), float(h), 400)
+    need(float(y0) <= f_half < float(rows[1][1]), "f(1/2) lies between 3 and the first Euler value")
     need(
-        "Greater than" in part_b["answer"]["text"] and "concave down" in part_b["answer"]["text"],
-        "the statement of part b",
+        all(step_value(y + 1e-3) > step_value(y) for y in (3.0, 3.3, 3.6, 3.9)),
+        "the step map increases on [3, 4]",
+    )
+    f_one = rk4(slope, 0.0, float(y0), float(end), 800)
+    need(
+        f_one < step_value(f_half) < step_value(float(rows[1][1])) == float(first),
+        "f(1) < T(f(1/2)) < T(15/4) = Euler's value",
+    )
+    need(math.exp(2) < 85 and float(first) > 12 * math.exp(2) / (1 + 3 * math.exp(2)), "e^2 < 85")
+    need(
+        part_b["answer"]["text"].startswith("Greater than f(1): f is concave down (")
+        and "increases with y on [3, 4]" in part_b["answer"]["text"],
+        f"the statement of part b: {part_b['answer']['text']!r}",
     )
 
-    # (c) structural: the answer's own text satisfies the differential equation and the condition
-    # (method 1), and equals a Runge-Kutta solution from the condition (method 2).
+    # (c) structural: the answer's own text is the solution by two routes that share no function:
+    # method 1 substitutes it into the differential equation as written (derivative against the
+    # right side) and the condition; method 2 puts it into the separated integral, which must equal
+    # x. A Runge-Kutta run from the condition is a third check.
     part_c = part_of(item, "c")
     left, right = lib.tex_equation(part_c["answer"]["text"])
     need(left == "y", f"the answer is not y = ..., it starts {left!r}")
@@ -1186,19 +1261,40 @@ def check_b_q03() -> dict[str, dict[str, Any]]:
         raise CheckFailure(f"the answer of part c: {error}") from error
     xs = [-1.0, -0.4, 0.0, 0.25, 0.7, 1.3, 2.0]
     need(abs(answer(0.0) - float(y0)) < 1e-12, "the answer meets the initial condition")
-    by_equation = all(lib.close(derivative(answer, x, 1e-2), slope(x, answer(x)), 1e-8) for x in xs)
-    by_numerics = all(
-        lib.close(answer(x), rk4(slope, 0.0, float(y0), x, 4000), 1e-8) for x in xs if x != 0.0
+    by_equation = all(
+        lib.close(
+            derivative(answer, x, 1e-2),
+            answer(x) * (float(cap) - answer(x)) / float(den),
+            1e-8,
+        )
+        for x in xs
+    )
+    by_separation = all(
+        abs(
+            float(den) * gauss_kronrod(lambda y: 1 / (y * (float(cap) - y)), float(y0), answer(x))
+            - x
+        )
+        < 1e-9
+        for x in xs
     )
     need(
-        by_equation and by_numerics, f"the answer is not the solution: {by_equation}, {by_numerics}"
+        by_equation and by_separation,
+        f"the answer is not the solution: {by_equation}, {by_separation}",
+    )
+    need(
+        all(
+            lib.close(answer(x), rk4(slope, 0.0, float(y0), x, 4000), 1e-8) for x in xs if x != 0.0
+        ),
+        "the answer against a Runge-Kutta run from the condition",
     )
     other_form = lib.tex_function(r"\frac{12}{3 + e^{-2x}}", ("x",))
     need(
         all(lib.close(other_form(x), answer(x), 1e-9) for x in xs),
         "the equal form the rubric names",
     )
-    # The separated integral and the decomposition the rubric names.
+    logistic = lib.tex_function(r"\frac{4}{1 + \frac{1}{3}e^{-2x}}", ("x",))
+    need(all(lib.close(logistic(x), answer(x), 1e-9) for x in xs), "the logistic form")
+    # The decomposition the rubric names.
     for y in (0.7, 1.9, 3.3):
         need(
             lib.close(
@@ -1206,14 +1302,10 @@ def check_b_q03() -> dict[str, dict[str, Any]]:
             ),
             "partial fractions",
         )
-    gaps = [
-        2 * gauss_kronrod(lambda y: 1 / (y * (4.0 - y)), 3.0, answer(x)) - x for x in (0.4, 1.1)
-    ]
-    need(all(abs(g) < 1e-9 for g in gaps), f"the separated integral: {gaps}")
     c_record = record(
         "structural",
         part_c["answer"]["text"],
-        ["substitution-into-the-differential-equation", "runge-kutta-from-the-condition"],
+        ["substitution-into-the-differential-equation", "separated-integral-from-the-condition"],
         "0",
     )
 
@@ -1221,7 +1313,10 @@ def check_b_q03() -> dict[str, dict[str, Any]]:
     part_d = part_of(item, "d")
     late = rk4(slope, 0.0, float(y0), 8.0, 4000)
     need(abs(late - float(cap)) < 1e-4 and abs(answer(8.0) - float(cap)) < 1e-4, "the limit is 4")
-    need("limit is 4" in part_d["answer"]["text"], "the statement of part d")
+    need(
+        part_d["answer"]["text"].startswith(f"The limit is {int(cap)}: f increases from {int(y0)}"),
+        f"the statement of part d: {part_d['answer']['text']!r}",
+    )
     return {"a": a_record, "b": record("none"), "c": c_record, "d": record("none")}
 
 
@@ -1279,8 +1374,9 @@ def check_b_q04() -> dict[str, dict[str, Any]]:
         len(sides) == 3 and sides[0] == "f(x)",
         f"the answer has the form f(x) = terms = sum: {sides}",
     )
-    terms_text = sides[1].replace(r"+ \cdots", "").strip()
-    need(r"\cdots" not in terms_text, "the terms end with an ellipsis")
+    need(sides[1].endswith(r"+ \cdots"), f"the four terms end with an ellipsis: {sides[1]!r}")
+    terms_text = sides[1].removesuffix(r"+ \cdots").strip()
+    need(r"\cdots" not in terms_text, "one ellipsis")
     try:
         four_terms = lib.tex_function(terms_text, ("x",))
         start, general = lib.tex_series(sides[2])
@@ -1315,7 +1411,10 @@ def check_b_q04() -> dict[str, dict[str, Any]]:
         "0",
     )
 
-    # (b) the interval of convergence: the ratio of coefficients (exact) and partial sums.
+    # (b) the interval of convergence. Method 1: the ratio of coefficients (exact) gives the radius,
+    # and the end point terms are R / (2n + 1). Method 2 finds the radius on its own, by bisecting
+    # on whether the terms of the series grow or shrink, rounds it to a fraction, and sums the
+    # series at both end points and just inside and outside.
     part_b = part_of(item, "b")
     ratios = [abs(coefficient(n + 1) / coefficient(n)) for n in range(1, 40)]
     need(
@@ -1329,7 +1428,6 @@ def check_b_q04() -> dict[str, dict[str, Any]]:
     need(all(a > b > 0 for a, b in zip(ends, ends[1:], strict=False)), "end point terms decrease")
     need(all(e == radius / (2 * n + 1) for n, e in enumerate(ends)), "end point terms are R/(2n+1)")
 
-    # method 2: partial sums at the end points tend to arctan(1)/3, and the terms inside/outside
     def term_of(n: int, x: float) -> float:
         """The nth term (-q x^2)^n x / (2n + 1), built without the huge coefficient."""
         return (-float(q) * x * x) ** n * x / (2 * n + 1)
@@ -1337,7 +1435,20 @@ def check_b_q04() -> dict[str, dict[str, Any]]:
     def partial(x: float, n_terms: int) -> float:
         return sum(term_of(n, x) for n in range(n_terms))
 
-    r = float(radius)
+    # The radius from the terms alone: the nth term is smaller than the (n-1)th when x is inside.
+    low, high = 0.05, 0.6
+    for _ in range(60):
+        middle = (low + high) / 2
+        if abs(term_of(401, middle)) < abs(term_of(400, middle)):
+            low = middle
+        else:
+            high = middle
+    found_radius = Fraction((low + high) / 2).limit_denominator(40)
+    need(
+        abs((low + high) / 2 - float(radius)) < 2e-3, f"the numerical radius is {(low + high) / 2}"
+    )
+    need(found_radius == radius, f"the radius found from the terms is {found_radius}")
+    r = float(found_radius)
     target = math.atan(float(q) ** 0.5 * r) / float(q) ** 0.5
     need(
         abs(partial(r, 4000) - target) < 1e-4 and abs(partial(-r, 4000) + target) < 1e-4,
@@ -1354,9 +1465,18 @@ def check_b_q04() -> dict[str, dict[str, Any]]:
         [Fraction(e) for e in part_b["answer"]["interval"]] == [-radius, radius],
         "the answer's interval",
     )
+    # Both end points are in the interval: the text has square brackets and no parentheses, and
+    # the end points are the ones the check found.
+    need(
+        part_b["answer"]["text"]
+        == r"The interval of convergence is \(\left[-\frac{"
+        + f"{radius.numerator}}}{{{radius.denominator}}}, \\frac{{{radius.numerator}}}"
+        + f"{{{radius.denominator}}}\\right]\\)",
+        f"the answer text of part b: {part_b['answer']['text']!r}",
+    )
     b_record = exact_part(
         f"[{fraction_text(-radius)}, {fraction_text(radius)}]",
-        ["ratio-of-coefficients-and-end-point-terms", "partial-sums-against-arctan"],
+        ["ratio-of-coefficients-and-end-point-terms", "radius-from-the-terms-and-end-point-sums"],
     )
 
     # (c) the error bound at x = 1/6 with three terms: the first omitted term.
@@ -1390,8 +1510,22 @@ def check_b_q04() -> dict[str, dict[str, Any]]:
         part_c["answer"]["value"] == fraction_text(bound_exact),
         f"the answer value is not {bound_exact}",
     )
+    # Method 2 never forms a coefficient of f: f(x) = arctan(3x)/3 and the arctangent series has
+    # the term u^(2n+1) / (2n + 1) at u = 3x, so the term of f is u^(2n+1) / (3 (2n + 1)).
+    sqrt_q = Fraction(math.isqrt(q.numerator))
+    need(sqrt_q * sqrt_q == q, "q is a square")
+    u = sqrt_q * x
+    bound_arctan = u ** (2 * terms + 1) / (sqrt_q * (2 * terms + 1))
+    need(bound_arctan == bound_exact, f"the arctangent series gives {bound_arctan}")
+    need(
+        part_c["answer"]["text"]
+        == r"The error is at most \(\frac{"
+        + f"{bound_exact.numerator}}}{{{bound_exact.denominator}}}"
+        + r"\), the magnitude of the first omitted term",
+        f"the answer text of part c: {part_c['answer']['text']!r}",
+    )
     c_record = exact_part(
-        fraction_text(bound_exact), ["first-omitted-term-exact", "actual-error-against-the-bound"]
+        fraction_text(bound_exact), ["first-omitted-term-exact", "arctangent-series-term"]
     )
     return {"a": a_record, "b": b_record, "c": c_record}
 

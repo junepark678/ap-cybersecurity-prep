@@ -170,44 +170,45 @@ parts:
     stem:
       - type: paragraph
         text: >-
-          Is the amount of grain in the silo increasing or decreasing at time \(t = 9\)? Give a
+          Is the amount of grain in the silo increasing or decreasing at time \(t = 7.7\)? Give a
           reason for your answer.
-    task: 'Is the amount of grain in the silo increasing or decreasing at time \(t = 9\)'
+    task: 'Is the amount of grain in the silo increasing or decreasing at time \(t = 7.7\)'
     skeleton: >-
       Decide whether a stored amount is rising or falling at one time from the sign of the loading
       rate minus the shipping rate at that time.
     params:
-      b_t: 9
+      b_t: 7.7
     bindings:
       - {in: stem, text: '\(t = <<b_t>>\)'}
       - {in: path, text: '<<l_a>>+<<l_b>>*sin(x/<<l_c>>)-(<<s_a>>+<<s_b>>*x)'}
     calculator_path:
       - op: evaluate
         expr: "24+18*sin(x/3)-(10+3*x)"
-        at: "9"
-        reads: the rate of change of the amount of grain at t = 9 (the variable x stands for t), −10.4598399 to 7 decimal places
+        at: "7.7"
+        reads: the rate of change of the amount of grain at t = 7.7 (the variable x stands for t), 0.6879082 to 7 decimal places
     answer:
-      text: 'Decreasing: the rate of change of the amount of grain at t = 9 is −10.460 tons per hour, which is negative'
-      value: '-10.460'
+      text: 'Increasing: the rate of change of the amount of grain at t = 7.7 is 0.688 tons per hour, which is positive'
+      value: '0.688'
     solution:
       - type: paragraph
         text: >-
-          The rate of change of the amount of grain is \(L(t) - S(t)\). At \(t = 9\),
-          \(L(9) \approx 26.540\) and \(S(9) = 37\).
+          The rate of change of the amount of grain is \(L(t) - S(t)\). At \(t = 7.7\),
+          \(L(7.7) \approx 33.788\) and \(S(7.7) = 33.1\).
       - type: math-display
-        tex: 'L(9) - S(9) \approx 26.540 - 37 = -10.460'
+        tex: 'L(7.7) - S(7.7) \approx 33.788 - 33.1 = 0.688'
       - type: paragraph
         text: >-
-          The rate of change of the amount of grain is negative at \(t = 9\), so the amount of
-          grain in the silo is decreasing then.
+          The rate of change of the amount of grain is positive at \(t = 7.7\), so the amount of
+          grain in the silo is increasing then. The two rates are close, which is why the values
+          are needed: the loading rate is only a little greater than the shipping rate.
     methods:
       - name: net-rate-at-the-time
         summary: >-
-          Evaluate L(9) − S(9) with the calculator (about −10.460) and read its sign.
+          Evaluate L(7.7) − S(7.7) with the calculator (about 0.688) and read its sign.
       - name: compare-the-two-rates
         summary: >-
-          Evaluate L(9) (about 26.540) and S(9) (37) separately and say the loading rate is less
-          than the shipping rate.
+          Evaluate L(7.7) (about 33.788) and S(7.7) (33.1) separately and say the loading rate is
+          greater than the shipping rate.
     space:
       pages: 1
       fits: 'Two lines: the two rates or their difference at the time, and the conclusion.'
@@ -216,49 +217,49 @@ parts:
         skill_group: 2.A-2.B
         kind: procedure
         earns: >-
-          Finds the rate of change of the amount of grain at \(t = 9\): the difference
-          \(L(9) - S(9) \approx -10.460\), or both rates, \(L(9) \approx 26.540\) and \(S(9) = 37\),
-          taken together.
+          Finds the rate of change of the amount of grain at \(t = 7.7\): the difference
+          \(L(7.7) - S(7.7) \approx 0.688\), or both rates, \(L(7.7) \approx 33.788\) and
+          \(S(7.7) = 33.1\), taken together.
         not_earned: >-
-          \(L(9)\) alone or \(S(9)\) alone with no comparison, the derivative of \(L(t) - S(t)\) at
-          \(t = 9\) (about \(-8.940\)) used as the rate of change of the amount, or the amount of
-          grain itself.
+          \(L(7.7)\) alone or \(S(7.7)\) alone with no comparison, the derivative of \(L(t) - S(t)\)
+          at \(t = 7.7\) (about \(-8.035\)) used as the rate of change of the amount, or the amount
+          of grain itself.
         methods: [net-rate-at-the-time, compare-the-two-rates]
         examples:
           earning:
             response: >-
-              \(L(9) - S(9) = 26.540 - 37 = -10.460\)
+              \(L(7.7) - S(7.7) = 33.788 - 33.1 = 0.688\)
             verdict: >-
-              Earned: the rate of change of the amount of grain at \(t = 9\) is found as the loading
+              Earned: the rate of change of the amount of grain at \(t = 7.7\) is found as the loading
               rate minus the shipping rate.
           not_earning:
             response: >-
-              The derivative of \(L(t) - S(t)\) at \(t = 9\) is \(-8.940\).
+              The derivative of \(L(t) - S(t)\) at \(t = 7.7\) is \(-8.035\).
             verdict: >-
               Not earned: the derivative of the net rate is not the rate of change of the amount.
       - id: b2
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Concludes that the amount of grain is decreasing at \(t = 9\) because the rate of change
-          of the amount, \(L(9) - S(9)\), is negative (equivalently, the loading rate is less than
-          the shipping rate).
+          Concludes that the amount of grain is increasing at \(t = 7.7\) because the rate of
+          change of the amount, \(L(7.7) - S(7.7)\), is positive (equivalently, the loading rate is
+          greater than the shipping rate).
         not_earned: >-
           A conclusion with no reason about the rates, a reason about the loading rate alone (for
-          example that \(L\) is decreasing), or the wrong conclusion.
+          example that \(L\) is decreasing), or the wrong conclusion (decreasing).
         methods: [net-rate-at-the-time, compare-the-two-rates]
         depends: {rule: requires, point: b1}
         examples:
           earning:
             response: >-
-              The amount of grain is decreasing because \(L(9) - S(9) = -10.460\) is negative: the
-              shipping rate is greater than the loading rate.
+              The amount of grain is increasing because \(L(7.7) - S(7.7) = 0.688\) is positive: the
+              loading rate is greater than the shipping rate.
             verdict: >-
               Earned: the sign of the rate of change of the amount is the stated reason.
           not_earning:
             response: >-
               The amount of grain is decreasing because the loading rate \(L\) is decreasing at
-              \(t = 9\).
+              \(t = 7.7\).
             verdict: >-
               Not earned: the reason is about the loading rate alone, not the rate of change of the
               amount.
@@ -333,7 +334,9 @@ parts:
         earns: >-
           Sets the rate of change of the amount of grain equal to zero, \(L(t) = S(t)\) (or
           \(L(t) - S(t) = 0\)) with the given rates, and finds the solution \(t = 7.785\) in
-          \([0, 10]\) (agreeing to three places).
+          \([0, 10]\) (agreeing to three places). Equivalent evidence of the zero earns the same:
+          a sign chart or table of \(L(t) - S(t)\) that locates the sign change at
+          \(t = 7.785\).
         not_earned: >-
           An equation that sets the amount of grain, \(L\) or \(S\) alone equal to zero, or that
           equates an integral of the rates, or a solution that is not the one in \([0, 10]\).
@@ -373,10 +376,11 @@ parts:
         examples:
           earning:
             response: >-
+              \(L(t) = S(t)\) gives \(t = 7.785\), and
               \(A(7.785) = 150 + \int_0^{7.785} \left(L(t) - S(t)\right)dt = 268.213\)
             verdict: >-
-              Earned: the starting amount and the integral of the net rate are shown and the value
-              is correct to three places.
+              Earned: the zero of the net rate is found (point c1), and the starting amount and the
+              integral of the net rate are shown with a value correct to three places.
           not_earning:
             response: >-
               \(\int_0^{7.785} \left(L(t) - S(t)\right)dt = 118.213\)
@@ -387,16 +391,16 @@ parts:
         skill_group: 3.B-3.D
         kind: justification
         earns: >-
-          Justifies that the amount is greatest at \(t = 7.785\): the net rate \(L(t) - S(t)\) is
-          positive before it and negative after it on \([0, 10]\) (the amount increases and then
-          decreases), or the amounts at the end points \(t = 0\) and \(t = 10\) are found and are
+          Justifies that the amount is greatest at \(t = 7.785\) (or at the student's own zero of
+          point c1): the net rate \(L(t) - S(t)\) is positive before it and negative after it on
+          \([0, 10]\) (the amount increases and then decreases), or the amounts at the end points \(t = 0\) and \(t = 10\) are found and are
           less than the amount at \(t = 7.785\).
         not_earned: >-
           A conclusion that rests only on the equation \(L(t) = S(t)\), a sign change of \(L\)
           or of \(S\) alone, a claim that the amount is greatest at \(t = 10\) with no comparison,
           or a sign chart that does not use the net rate.
         methods: [sign-change-of-the-net-rate, candidates-test]
-        depends: {rule: requires, point: c1}
+        depends: {rule: follows, point: c1}
         examples:
           earning:
             response: >-
@@ -472,8 +476,9 @@ parts:
         kind: interpretation
         earns: >-
           Writes the average rate of change of \(L\) as the difference quotient
-          \(\frac{L(6) - L(0)}{6 - 0}\) and says, in the context, that it is the average change in
-          the loading rate, per hour, over the first six hours.
+          \(\frac{L(6) - L(0)}{6 - 0}\), or as \(\frac{1}{6}\int_0^6 L'(t)\,dt\) with
+          \(L'(t) = 6\cos\left(\frac{t}{3}\right)\), and says, in the context, that it is the
+          average change in the loading rate, per hour, over the first six hours.
         not_earned: >-
           The average value of \(L\) (the integral of \(L\) divided by 6), the difference
           \(L(6) - L(0)\) with no division, a meaning about the amount of grain loaded or stored, or
@@ -496,9 +501,10 @@ parts:
         skill_group: 4.A-4.E
         kind: units
         earns: >-
-          States \(2.728\) tons per hour per hour for the quotient of point d1. The value is
-          accepted rounded (2.728) or truncated (2.727) to three places, and as a longer decimal
-          that agrees with it to three places, with the unit tons per hour per hour.
+          States \(2.728\) tons per hour per hour for the quotient of point d1 (the difference
+          quotient or the mean of \(L'\) over the interval). The value is accepted rounded (2.728)
+          or truncated (2.727) to three places, and as a longer decimal that agrees with it to
+          three places, with the unit tons per hour per hour.
         not_earned: >-
           A bare value with no quotient shown, a correct value with units of tons, or tons per
           hour only, or any other value, including 16.367 (the difference without the division).
@@ -511,10 +517,11 @@ parts:
         examples:
           earning:
             response: >-
-              \(\frac{L(6) - L(0)}{6 - 0} = 2.728\) tons per hour per hour
+              \(\frac{L(6) - L(0)}{6 - 0} = 2.728\) tons per hour per hour: on average the loading
+              rate rises by 2.728 tons per hour in each hour from \(t = 0\) to \(t = 6\).
             verdict: >-
-              Earned: the quotient is shown, the value is correct to three places and the unit is a
-              rate per hour.
+              Earned: the average change in the loading rate is explained (point d1), and the
+              quotient is shown with a value correct to three places and the unit per hour per hour.
           not_earning:
             response: >-
               \(L(6) - L(0) = 16.367\) tons per hour

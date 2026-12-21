@@ -350,7 +350,7 @@ MUTANT_ANSWERS = [
     ),
     pytest.param(
         A01,
-        lambda i: part_record(i, "b")["answer"].update(text="Increasing: the rate is positive"),
+        lambda i: part_record(i, "b")["answer"].update(text="Decreasing: the rate is negative"),
         id="a-q01 b the wrong direction",
     ),
     pytest.param(
@@ -433,6 +433,54 @@ MUTANT_ANSWERS = [
     ),
     pytest.param(
         B04, lambda i: part_record(i, "c")["answer"].update(value="1/480"), id="b-q04 c value"
+    ),
+    # Text-only changes of a reference answer, with every numeric field left as it was: the text
+    # is compared with the recomputed value, so each one fails the check.
+    pytest.param(
+        A01,
+        lambda i: part_record(i, "a")["answer"].update(text="106.473 tons"),
+        id="a-q01 a text value",
+    ),
+    pytest.param(
+        A01,
+        lambda i: part_record(i, "c")["answer"].update(text="268.213 tons, at time t = 7.875"),
+        id="a-q01 c text time",
+    ),
+    pytest.param(
+        B02,
+        lambda i: part_record(i, "b")["answer"].update(
+            text=r"\(y - 2 = 3(x - 10)\), so \(y \approx \frac{9}{5}\) at \(x = 9.9\)"
+        ),
+        id="b-q02 b text slope",
+    ),
+    pytest.param(
+        B03,
+        lambda i: part_record(i, "a")["answer"].update(
+            text=r"\(f(1) \approx \frac{245}{64}\) (3.984375)"
+        ),
+        id="b-q03 a text value",
+    ),
+    pytest.param(
+        B04,
+        lambda i: part_record(i, "a")["answer"].update(
+            text=r"\(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 = "
+            r"\sum_{n=0}^{\infty} \frac{(-9)^n x^{2n+1}}{2n+1}\)"
+        ),
+        id="b-q04 a text without the ellipsis",
+    ),
+    pytest.param(
+        B04,
+        lambda i: part_record(i, "b")["answer"].update(
+            text=r"The interval of convergence is \(\left(-\frac{1}{3}, \frac{1}{3}\right)\)"
+        ),
+        id="b-q04 b text open interval",
+    ),
+    pytest.param(
+        B04,
+        lambda i: part_record(i, "c")["answer"].update(
+            text=r"The error is at most \(\frac{1}{480}\), the magnitude of the first omitted term"
+        ),
+        id="b-q04 c text bound",
     ),
 ]
 

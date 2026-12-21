@@ -146,8 +146,9 @@ parts:
           for your answer.
     task: "Is the approximation less than \\(f(1)\\) or greater than \\(f(1)\\)"
     skeleton: >-
-      Decide whether an Euler approximation is an underestimate or an overestimate from the sign of
-      the second derivative of the solution, found by differentiating the differential equation.
+      Decide whether a two-step Euler approximation is an underestimate or an overestimate from the
+      sign of the second derivative of the solution, and account for the second step, which starts
+      at the first Euler point and not on the graph.
     params:
       b_end: 1
     bindings:
@@ -159,7 +160,7 @@ parts:
         text: >-
           Is the approximation less than \(f(<<b_end>>)\) or greater than \(f(<<b_end>>)\)
     answer:
-      text: 'Greater than f(1): d²y/dx² = (2 − y)·dy/dx is negative for y > 2, so f is concave down and the tangent segments lie above the graph'
+      text: 'Greater than f(1): f is concave down (d²y/dx² = (2 − y)·dy/dx < 0), so each step ends above the graph, and the second step, which starts higher than the graph, still ends above it because 2y − y²/4 increases with y on [3, 4]'
     solution:
       - type: paragraph
         text: >-
@@ -170,18 +171,39 @@ parts:
       - type: paragraph
         text: >-
           On the solution, \(f(0) = 3\) and \(\frac{dy}{dx} > 0\) when \(0 < y < 4\), so \(f\)
-          increases and \(y > 3 > 2\) for \(x \ge 0\). Then \(2 - y < 0\) and
-          \(\frac{dy}{dx} > 0\), so \(\frac{d^2y}{dx^2} < 0\): the graph of \(f\) is concave down.
-          Tangent segments of a concave down graph lie above it, so Euler's approximation of
-          \(f(1)\) is greater than \(f(1)\).
+          increases and \(3 \le f(x) < 4\) for \(x \ge 0\). Then \(2 - y < 0\) and
+          \(\frac{dy}{dx} > 0\), so \(\frac{d^2y}{dx^2} < 0\) on \([0, 1]\): the graph of \(f\) is
+          concave down, and a tangent segment lies above the graph.
+      - type: paragraph
+        text: >-
+          The first step follows the tangent line at \((0, 3)\), so \(\frac{15}{4} > f\left(\frac{1}{2}\right)\).
+          The second step starts at \(\left(\frac{1}{2}, \frac{15}{4}\right)\), which is above the
+          graph, so concavity alone does not compare it with \(f(1)\). One step of size
+          \(\frac{1}{2}\) takes the value \(y\) to \(T(y) = y + \frac{1}{2}\cdot\frac{y(4 - y)}{2} = 2y - \frac{y^2}{4}\),
+          and \(T'(y) = 2 - \frac{y}{2} > 0\) on \([3, 4]\), so a higher start gives a higher end.
+      - type: math-display
+        tex: 'f(1) < T\left(f\left(\tfrac{1}{2}\right)\right) < T\left(\tfrac{15}{4}\right) = \frac{255}{64}'
+      - type: paragraph
+        text: >-
+          The first inequality is the tangent line at \(\left(\frac{1}{2}, f\left(\frac{1}{2}\right)\right)\)
+          lying above the concave down graph, and the second uses \(f\left(\frac{1}{2}\right) < \frac{15}{4}\)
+          and \(T\) increasing. The approximation is greater than \(f(1)\). (With the solution of
+          part (c), the same conclusion is \(\frac{12e^2}{1 + 3e^2} < \frac{255}{64}\), that is
+          \(e^2 < 85\).)
     methods:
       - name: sign-of-the-second-derivative
         summary: >-
           Differentiate the differential equation to get d²y/dx² = (2 − y) dy/dx, note y stays
-          above 2 and dy/dx stays positive, so f is concave down and Euler overestimates.
+          above 2 and dy/dx stays positive, so f is concave down; then follow the two steps: the
+          first ends above the graph, and the step map T(y) = 2y − y²/4 is increasing on [3, 4], so
+          the second ends above the graph too.
+      - name: explicit-solution-comparison
+        summary: >-
+          Use the solution of part (c): f(1) = 12e²/(1 + 3e²) is less than 255/64 because
+          e² < 85.
     space:
       pages: 1
-      fits: 'Three lines: the second derivative, its sign and the conclusion.'
+      fits: 'Five lines: the second derivative, its sign, the first step, the second step and the conclusion.'
     rubric:
       - id: b1
         skill_group: 1.E-1.F
@@ -189,13 +211,14 @@ parts:
         earns: >-
           Finds the second derivative from the differential equation:
           \(\frac{d^2y}{dx^2} = \left(2 - y\right)\frac{dy}{dx}\) (or
-          \(\frac{(4 - 2y)}{2}\cdot\frac{dy}{dx}\)), differentiating with respect to \(x\) with the
-          chain rule.
+          \(\frac{(4 - 2y)}{2}\cdot\frac{dy}{dx}\)), with the chain rule. Alternatively, finds the
+          value of the solution at \(x = 1\) from the explicit solution,
+          \(f(1) = \frac{12e^2}{1 + 3e^2} \approx 3.827\).
         not_earned: >-
           A derivative of the right side with respect to \(y\) only, with no factor of
-          \(\frac{dy}{dx}\), or a second derivative found from the Euler steps instead of the
-          differential equation.
-        methods: [sign-of-the-second-derivative]
+          \(\frac{dy}{dx}\), a second derivative found from the Euler steps instead of the
+          differential equation, or a value of \(f(1)\) that is not from a solution of the equation.
+        methods: [sign-of-the-second-derivative, explicit-solution-comparison]
         examples:
           earning:
             response: >-
@@ -212,30 +235,35 @@ parts:
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Concludes that the approximation is greater than \(f(1)\) because the second derivative is
-          negative where \(y > 2\), so \(f\) is concave down on the interval and the tangent
-          segments of Euler's method lie above the graph. The reason names the sign of the second
-          derivative on the interval (using \(y > 2\) and \(\frac{dy}{dx} > 0\)), not only at the
-          starting point. A conclusion that agrees with the sign of the student's own second
-          derivative earns the point.
+          Concludes that the approximation is greater than \(f(1)\), with a reason that covers both
+          steps: \(f\) is concave down (\(y > 2\) and \(\frac{dy}{dx} > 0\) give a negative second
+          derivative), and the second step, which starts above the graph, still ends above it
+          because the new value increases with the starting value on \([3, 4]\). Comparing with
+          \(f(1) = \frac{12e^2}{1 + 3e^2}\) (since \(e^2 < 85\)) is equally valid. A conclusion that
+          follows from the student's own point b1 earns the point.
         not_earned: >-
-          A conclusion with no reason, a reason that says only that the solution is increasing, a
-          sign of the second derivative given at \((0, 3)\) only, or the wrong conclusion that the
-          approximation is less than \(f(1)\).
-        methods: [sign-of-the-second-derivative]
+          A conclusion with no reason, concavity of \(f\) alone with no account of the second step
+          (which starts off the graph), a reason that says only that the solution is increasing, a
+          sign of the second derivative at \((0, 3)\) only, or a conclusion that disagrees with the
+          student's own point b1.
+        methods: [sign-of-the-second-derivative, explicit-solution-comparison]
         depends: {rule: follows, point: b1}
         examples:
           earning:
             response: >-
-              Since \(y > 2\) and \(\frac{dy}{dx} > 0\) on the interval, \(\frac{d^2y}{dx^2} < 0\), so \(f\) is concave down and the Euler approximation is greater than \(f(1)\).
+              \(y > 2\), \(\frac{dy}{dx} > 0\), so \(\frac{d^2y}{dx^2} < 0\) and \(\frac{15}{4} > f\left(\frac{1}{2}\right)\).
+              As \(2y - \frac{y^2}{4}\) increases on \([3, 4]\), the second value is above the tangent
+              value at the graph point, which is above \(f(1)\).
             verdict: >-
-              Earned: the sign of the second derivative on the interval gives concave down and an
-              overestimate.
+              Earned: the sign of the second derivative on the interval and the effect of the second
+              step's higher start are both given.
           not_earning:
             response: >-
-              The solution is increasing, so Euler's method gives an approximation less than \(f(1)\).
+              \(\frac{d^2y}{dx^2} < 0\), so \(f\) is concave down and the Euler approximation is
+              greater than \(f(1)\).
             verdict: >-
-              Not earned: the reason is about the first derivative and the conclusion is wrong.
+              Not earned: concavity alone is not enough for two steps; the second step starts at the
+              first Euler point, off the graph, and this is not addressed.
   - part: c
     slot:
       strand: u6-partial-fractions
@@ -277,7 +305,12 @@ parts:
       - name: separation-with-partial-fractions
         summary: >-
           Separate to dy/(y(4 − y)) = dx/2, write 1/(y(4 − y)) = (1/4)(1/y + 1/(4 − y)), integrate,
-          use f(0) = 3 to get y/(4 − y) = 3e^(2x) and solve for y.
+          use f(0) = 3 to get y/(4 − y) = 3e^(2x) and solve for y; definite integrals from (0, 3)
+          to (x, y) put the condition in without a constant.
+      - name: logistic-family-and-verify
+        summary: >-
+          Recognize the logistic equation with cap 4 and rate 2, so y = 4/(1 + Ce^(−2x)); verify it
+          in the differential equation and use f(0) = 3 to get C = 1/3.
     space:
       pages: 1
       fits: 'Five short lines: the separated equation, the decomposition, the integrals, the constant and y.'
@@ -286,17 +319,19 @@ parts:
         skill_group: 1.C-1.D
         kind: setup
         earns: >-
-          Separates the variables with \(y\) on one side and \(x\) on the other:
-          \(\frac{dy}{y(4 - y)} = \frac{1}{2}\,dx\) (or an equivalent separated equation, such as
-          \(\frac{2\,dy}{y(4 - y)} = dx\)).
+          Separates the variables with \(y\) on one side and \(x\) on the other,
+          \(\frac{dy}{y(4 - y)} = \frac{1}{2}\,dx\) (or an equivalent separated equation), or, on the
+          logistic route, states the family \(y = \frac{4}{1 + Ce^{-2x}}\) as the solutions of the
+          equation.
         not_earned: >-
           An equation that still has \(y\) and \(x\) mixed on a side, a separation that multiplies by
-          \(y(4 - y)\) instead of dividing, or the integral signs written on an equation that has not
-          been separated.
+          \(y(4 - y)\) instead of dividing, the integral signs written on an equation that has not
+          been separated, or a family with the wrong cap or rate.
         setup: >-
           \(\frac{dy}{y(4 - y)} = \frac{1}{2}\,dx\), or an equivalent equation with \(y\) and
-          \(dy\) on the left and \(x\) and \(dx\) on the right.
-        methods: [separation-with-partial-fractions]
+          \(dy\) on the left and \(x\) and \(dx\) on the right, or the logistic family with cap 4 and
+          rate 2.
+        methods: [separation-with-partial-fractions, logistic-family-and-verify]
         examples:
           earning:
             response: >-
@@ -315,13 +350,15 @@ parts:
         earns: >-
           Writes the partial fraction decomposition
           \(\frac{1}{y(4 - y)} = \frac{1}{4}\left(\frac{1}{y} + \frac{1}{4 - y}\right)\) and
-          antidifferentiates the left side,
-          \(\frac{1}{4}\left(\ln|y| - \ln|4 - y|\right)\), for the student's own separated equation.
+          antidifferentiates the left side, \(\frac{1}{4}\left(\ln|y| - \ln|4 - y|\right)\), for the
+          student's own separated equation; or, on the logistic route, verifies by substitution that
+          the family satisfies the differential equation.
         not_earned: >-
           A decomposition with the wrong constants (for example \(\frac{1}{y} + \frac{1}{4 - y}\)
           without the factor \(\frac{1}{4}\)), an antiderivative of \(\frac{1}{4 - y}\) with the wrong
-          sign (\(+\ln|4 - y|\)), or a left side that is integrated without a decomposition.
-        methods: [separation-with-partial-fractions]
+          sign (\(+\ln|4 - y|\)), a left side integrated without a decomposition, or a family stated
+          with no check.
+        methods: [separation-with-partial-fractions, logistic-family-and-verify]
         depends: {rule: follows, point: c1}
         examples:
           earning:
@@ -339,14 +376,16 @@ parts:
         skill_group: 1.E-1.F
         kind: procedure
         earns: >-
-          Antidifferentiates the right side with a constant of integration and uses
-          \(f(0) = 3\) to find it, obtaining \(\ln\left|\frac{y}{4 - y}\right| = 2x + \ln 3\) (or
-          \(\frac{y}{4 - y} = 3e^{2x}\)), consistent with the student's own left side.
+          Antidifferentiates the right side and uses \(f(0) = 3\) to find the constant,
+          \(\ln\left|\frac{y}{4 - y}\right| = 2x + \ln 3\) (or \(\frac{y}{4 - y} = 3e^{2x}\)); or
+          takes definite integrals from \((0, 3)\) to \((x, y)\), which need no \(+C\); or, on the
+          logistic route, finds \(C = \frac{1}{3}\) from the condition. Consistent with the student's
+          own left side.
         not_earned: >-
-          No constant of integration, a constant found without the initial condition, the initial
-          condition used with \(x\) and \(y\) exchanged, or an exponential with the wrong exponent
-          (\(e^{x}\) in place of \(e^{2x}\) for the student's own coefficients).
-        methods: [separation-with-partial-fractions]
+          No constant of integration and no limits, a constant found without the initial condition,
+          the initial condition used with \(x\) and \(y\) exchanged, or an exponential with the wrong
+          exponent (\(e^{x}\) in place of \(e^{2x}\) for the student's own coefficients).
+        methods: [separation-with-partial-fractions, logistic-family-and-verify]
         depends: {rule: follows, point: c2}
         examples:
           earning:
@@ -363,21 +402,25 @@ parts:
         skill_group: 4.A-4.E
         kind: notation
         earns: >-
-          States the particular solution as an equation \(y = \) (an expression in \(x\) alone),
-          equal to \(\frac{12e^{2x}}{1 + 3e^{2x}}\) (for example \(\frac{12}{3 + e^{-2x}}\)), with
-          the absolute values removed with a reason from the initial condition. A solution that is
-          consistent with the student's own earlier work earns the point.
+          States the particular solution as an equation \(y = \) (an expression in \(x\) alone), equal
+          to \(\frac{12e^{2x}}{1 + 3e^{2x}}\) (for example \(\frac{12}{3 + e^{-2x}}\)). Absolute
+          values in the work are removed with a reason from the initial condition: the ratio
+          \(\frac{y}{4 - y}\) is \(3 > 0\) at \(x = 0\). A solution consistent with the student's own
+          earlier work earns the point.
         not_earned: >-
           An equation that is not solved for \(y\), an expression with a constant of integration
-          left in it, absolute values left in the final answer, or an expression in \(x\) and \(y\).
-        methods: [separation-with-partial-fractions]
+          left in it, absolute values left in the final answer or dropped with no reason, or an
+          expression in \(x\) and \(y\).
+        methods: [separation-with-partial-fractions, logistic-family-and-verify]
         depends: {rule: follows, point: c3}
         examples:
           earning:
             response: >-
-              \(\frac{y}{4 - y} = 3e^{2x}\), so \(y = \frac{12e^{2x}}{1 + 3e^{2x}}\)
+              \(\frac{y}{4 - y} = 3e^{2x}\) (the ratio is \(3 > 0\) at \(x = 0\), so the absolute
+              values are dropped), so \(y = \frac{12e^{2x}}{1 + 3e^{2x}}\)
             verdict: >-
-              Earned: the equation is solved for \(y\) as an expression in \(x\).
+              Earned: the absolute values are removed with a reason from the initial condition and
+              the equation is solved for \(y\) as an expression in \(x\).
           not_earning:
             response: >-
               \(\ln\left|\frac{y}{4 - y}\right| = 2x + \ln 3\)
