@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q08
+slot:
+  number: 8
+  module: r1
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-claim-qualification
+  concept: dune-restoration-evidence
+  evidence_kind: cross-text-limitation
+  direction: accept-benefit-limit-scope
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - Coastal planners often use planted dunes to reduce erosion, but the effect depends on where sand
+      moves during storms. In a pilot on a sheltered beach, researchers placed low brush fences across
+      two gaps in the dune ridge. The fences trapped windblown sand and helped the ridge rebuild between
+      storms. Because the beach had little wave exposure, the team cautioned that the result might not
+      apply to open coasts, where waves can cut through a dune’s seaward face.
+  - label: Text 2
+    paragraphs:
+    - A second group studied an exposed shoreline after a sequence of storms. There, a broad dune with
+      dense grass lost less land than a nearby narrow dune, yet both suffered severe scarping where waves
+      struck directly. The researchers argued that dune width and vegetation can reduce ordinary retreat,
+      but neither guarantees protection under intense wave attack. They recommended measuring storm exposure
+      before choosing a restoration design.
+stem:
+- type: paragraph
+  text: How would the researchers in Text 2 most likely qualify the conclusion suggested by Text 1 about
+    brush fences?
+options:
+  A: They would reject the idea that fences can trap sand, since wind cannot move material on a coast.
+  B: They would accept that fences may help rebuild a sheltered ridge but caution that this does not ensure
+    protection from strong waves.
+  C: They would argue that fences work only when planted dunes are already broad and densely grassed.
+  D: They would conclude that the sheltered-beach pilot proves brush fences prevent erosion on exposed
+    shores.
+key: A
+support:
+  quotes:
+  - The fences trapped windblown sand and helped the ridge rebuild between storms
+  - neither guarantees protection under intense wave attack
+rationale:
+- type: paragraph
+  text: Choice A is correct. Text 1 reports that fences trapped windblown sand and helped a sheltered
+    ridge rebuild, while noting its limited wave exposure. Text 2 says width and grass reduce ordinary
+    retreat but cannot guarantee protection under intense wave attack. Its researchers would allow the
+    pilot’s limited benefit while qualifying it for exposed coasts.
+- type: paragraph
+  text: Choice B is incorrect. Text 2 never disputes that wind can move sand, and Text 1 observed sand
+    trapped by the fences.
+- type: paragraph
+  text: Choice C is incorrect. Text 2 discusses width and vegetation in its own study but never says fences
+    require them.
+- type: paragraph
+  text: Choice D is incorrect. Text 1 explicitly limits the pilot to a sheltered beach; Text 2 warns that
+    strong waves can still cause severe damage.
+distractors:
+- option: B
+  error: denies-supported-finding
+  note: Text 2 never disputes that wind can move sand, and Text 1 observed sand trapped by the fences.
+- option: C
+  error: adds-condition
+  note: Text 2 discusses width and vegetation in its own study but never says fences require them.
+- option: D
+  error: overgeneralizes-pilot
+  note: Text 1 explicitly limits the pilot to a sheltered beach; Text 2 warns that strong waves can still
+    cause severe damage.

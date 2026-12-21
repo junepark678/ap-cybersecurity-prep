@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q04
+slot:
+  number: 4
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: shoreline-erosion-comparison
+  evidence_kind: study-limitation
+  direction: limit-causal-claim
+passage:
+  kind: text
+  paragraphs:
+  - A coastal monitoring team compared two stretches of shoreline after winter storms. On the first stretch,
+    a low dune had been replanted with native grasses; on the second, the dune remained bare. Survey stakes
+    showed that both stretches lost sand during the strongest storm, but the planted dune retained more
+    of its crest. The team cautioned that the comparison covered one season and that the two stretches
+    differed slightly in slope, so the result could not isolate the effect of vegetation.
+stem:
+- type: paragraph
+  text: The team’s caution chiefly ______ the conclusion readers can draw from the comparison.
+options:
+  A: extends
+  B: weakens
+  C: conceals
+  D: repeats
+key: C
+support:
+  quotes:
+  - both stretches lost sand during the strongest storm
+  - could not isolate the effect of vegetation
+rationale:
+- type: paragraph
+  text: Choice C is correct. The measured difference is consistent with a benefit from grasses, but the
+    one-season comparison and slope difference prevent attributing the result to vegetation alone. That
+    caveat limits the conclusion.
+- type: paragraph
+  text: Choice A is incorrect. The caveat limits what can be inferred; it does not extend the result beyond
+    the observed season.
+- type: paragraph
+  text: Choice B is incorrect. The team reports a measurable difference in crest retention, so it does
+    not conceal the comparison’s result.
+- type: paragraph
+  text: Choice D is incorrect. The caution adds limits that were not in the reported finding; it does
+    not merely repeat it.
+distractors:
+- option: A
+  error: unsupported-extension
+  note: The caveat limits what can be inferred; it does not extend the result beyond the observed season.
+- option: B
+  error: misstates-result
+  note: The team reports a measurable difference in crest retention, so it does not conceal the comparison’s
+    result.
+- option: D
+  error: wrong-function
+  note: The caution adds limits that were not in the reported finding; it does not merely repeat it.

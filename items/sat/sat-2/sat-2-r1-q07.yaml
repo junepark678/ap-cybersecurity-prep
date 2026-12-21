@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: structure-problem-revision
+  concept: textile-display-conservation
+  evidence_kind: problem-and-response
+  direction: balanced-revision
+passage:
+  kind: text
+  paragraphs:
+  - A museum’s textile room had displayed a damaged woven panel flat beneath bright lamps so visitors
+    could see its full pattern. Conservators later found that prolonged light was fading the remaining
+    dye, while keeping the cloth flat strained a weakened edge. The museum first tried dimmer lamps, which
+    slowed fading but did not relieve the strain. It then mounted the panel at a slight angle on a supportive
+    backing, reducing tension while preserving a clear view. The revised display reflects a compromise
+    between access and care.
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It presents a display practice, identifies two harms it caused, and describes a revision addressing
+    both.
+  B: It compares two textiles and argues that one deserves greater public attention.
+  C: It explains how fading improved the panel’s visibility before recommending brighter lamps.
+  D: It lists conservation methods and concludes that none can protect a fragile object.
+key: B
+support:
+  quotes:
+  - prolonged light was fading the remaining dye
+  - mounted the panel at a slight angle on a supportive backing
+rationale:
+- type: paragraph
+  text: Choice B is correct. The passage begins with the flat, brightly lit display, reports fading and
+    strain, then explains how dimmer lighting and angled supportive mounting addressed those problems
+    while keeping the panel visible.
+- type: paragraph
+  text: Choice A is incorrect. Only one panel is discussed; the passage does not compare textiles or their
+    importance.
+- type: paragraph
+  text: Choice C is incorrect. Bright lamps caused fading, and the museum dimmed them; the passage does
+    not say fading improved visibility.
+- type: paragraph
+  text: Choice D is incorrect. The revised mount reduces tension and preserves a view, so the text does
+    not conclude that all methods fail.
+distractors:
+- option: A
+  error: changes-subject
+  note: Only one panel is discussed; the passage does not compare textiles or their importance.
+- option: C
+  error: reverses-effect
+  note: Bright lamps caused fading, and the museum dimmed them; the passage does not say fading improved
+    visibility.
+- option: D
+  error: overgeneralizes
+  note: The revised mount reduces tension and preserves a view, so the text does not conclude that all
+    methods fail.

@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q02
+slot:
+  number: 2
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: purpose-of-record
+  concept: rehearsal-cue-review
+  evidence_kind: sequence-of-actions
+  direction: deferred-feedback
+passage:
+  kind: text
+  paragraphs:
+  - In a backstage rehearsal room, the stage manager kept a notebook of every cue that had failed during
+    the previous run. Rather than interrupting actors after each mistake, she marked the cue and let the
+    scene continue. At the end, she gathered the lighting and sound crews, reconstructed the timing around
+    each failure, and asked them to test revised signals. The actors then rehearsed the full scene again,
+    this time without stopping.
+stem:
+- type: paragraph
+  text: The notebook primarily helped the stage manager ______.
+options:
+  A: preserve a record of problems for a focused review
+  B: give actors immediate feedback after every missed cue
+  C: replace the lighting crew’s signals with her own
+  D: shorten the scene by removing difficult transitions
+key: A
+support:
+  quotes:
+  - marked the cue and let the scene continue
+  - gathered the lighting and sound crews
+rationale:
+- type: paragraph
+  text: Choice A is correct. She records each failed cue without stopping the scene, then uses the notes
+    to review timing with the crews and test revised signals.
+- type: paragraph
+  text: Choice B is incorrect. The manager deliberately does not interrupt actors after each mistake;
+    review happens at the end.
+- type: paragraph
+  text: Choice C is incorrect. She works with the lighting and sound crews to revise signals rather than
+    replacing their work herself.
+- type: paragraph
+  text: Choice D is incorrect. Nothing says that a transition or any part of the scene is removed.
+distractors:
+- option: B
+  error: reverses-sequence
+  note: The manager deliberately does not interrupt actors after each mistake; review happens at the end.
+- option: C
+  error: invented-action
+  note: She works with the lighting and sound crews to revise signals rather than replacing their work
+    herself.
+- option: D
+  error: unsupported-change
+  note: Nothing says that a transition or any part of the scene is removed.

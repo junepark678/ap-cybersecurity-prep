@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q06
+slot:
+  number: 6
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-function
+  concept: rehearsal-order-of-work
+  evidence_kind: sequence-and-outcome
+  direction: state-lesson
+passage:
+  kind: text
+  paragraphs:
+  - During the first week of a community theater’s rehearsal, the director asked the cast to read a new
+    scene without props or movement. The plain reading exposed several lines whose meaning was unclear
+    even when spoken slowly. In the next rehearsal, actors added gestures and furniture, and the scene
+    became livelier, but two confusing exchanges remained. The director therefore returned to the script,
+    revised those exchanges, and only then resumed staging. The sequence shows that performance choices
+    could not substitute for clear dialogue.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the final sentence in the text as a whole?
+options:
+  A: It states a lesson supported by the sequence of rehearsal steps.
+  B: It introduces a new problem that the director has not yet addressed.
+  C: It explains why the cast preferred rehearsing without furniture.
+  D: It challenges the claim that the scene became livelier when staged.
+key: A
+support:
+  quotes:
+  - two confusing exchanges remained
+  - performance choices could not substitute for clear dialogue
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. The cast first tested the words plainly, then staging improved liveliness
+    but did not fix confusing exchanges, which the director revised. The last sentence generalizes from
+    that sequence: clear dialogue remained necessary despite performance choices.'
+- type: paragraph
+  text: Choice B is incorrect. The final sentence draws a lesson from steps already described; the director
+    has already revised the exchanges.
+- type: paragraph
+  text: Choice C is incorrect. The passage gives no preference from the cast and says furniture was used
+    in the later rehearsal.
+- type: paragraph
+  text: Choice D is incorrect. The text explicitly says the scene became livelier when actors added gestures
+    and furniture.
+distractors:
+- option: B
+  error: misreads-resolution
+  note: The final sentence draws a lesson from steps already described; the director has already revised
+    the exchanges.
+- option: C
+  error: invented-preference
+  note: The passage gives no preference from the cast and says furniture was used in the later rehearsal.
+- option: D
+  error: contradicts-text
+  note: The text explicitly says the scene became livelier when actors added gestures and furniture.

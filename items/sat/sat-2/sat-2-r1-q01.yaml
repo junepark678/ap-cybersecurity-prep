@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q01
+slot:
+  number: 1
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: market-stall-allocation
+  evidence_kind: policy-effect
+  direction: equity
+passage:
+  kind: text
+  paragraphs:
+  - In the early 1900s, a city’s public market rented stalls to farmers on a first-come basis. As the
+    market grew, vendors arriving before dawn claimed the best locations, while those traveling farther
+    often found only narrow corners. A committee proposed a lottery, but some sellers feared that random
+    assignment would ignore the needs of vendors with bulky goods. The council instead introduced numbered
+    zones and rotated each vendor’s zone weekly, so no seller could count on holding a prime spot.
+stem:
+- type: paragraph
+  text: Because the council’s plan changed stall locations on a schedule, its effect was to make access
+    to desirable spaces more ______.
+options:
+  A: predictable
+  B: equitable
+  C: profitable
+  D: permanent
+key: B
+support:
+  quotes:
+  - rotated each vendor’s zone weekly
+  - no seller could count on holding a prime spot
+rationale:
+- type: paragraph
+  text: Choice B is correct. Rotating the numbered zones prevents the same vendors from keeping prime
+    spaces, making access more equitable. The text says nothing about increasing sales or fixing locations.
+- type: paragraph
+  text: Choice A is incorrect. A schedule is predictable, but the passage emphasizes that vendors lose
+    any assurance of keeping a prime stall.
+- type: paragraph
+  text: Choice C is incorrect. The policy reallocates stalls; it gives no evidence that vendors earn more
+    money.
+- type: paragraph
+  text: Choice D is incorrect. The plan rotates locations weekly, so it makes them less permanent.
+distractors:
+- option: A
+  error: wrong-sense
+  note: A schedule is predictable, but the passage emphasizes that vendors lose any assurance of keeping
+    a prime stall.
+- option: C
+  error: unsupported-benefit
+  note: The policy reallocates stalls; it gives no evidence that vendors earn more money.
+- option: D
+  error: opposite-effect
+  note: The plan rotates locations weekly, so it makes them less permanent.

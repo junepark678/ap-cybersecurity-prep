@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: weaving-border-interpretation
+  evidence_kind: material-evidence
+  direction: qualify-generalization
+passage:
+  kind: text
+  paragraphs:
+  - 'Some textile historians once treated a woven border as a decorative flourish added after a garment’s
+    main panels were complete. Recent examination of surviving cloth has complicated that view: in several
+    pieces, the border’s threads turn into the panel’s structure, and the weave changes direction at the
+    edge. The evidence does not establish that every border was structural, but it suggests that at least
+    some weavers planned the edge as part of the fabric from the beginning.'
+stem:
+- type: paragraph
+  text: The new examination most directly ______ the earlier account of woven borders.
+options:
+  A: confirms
+  B: qualifies
+  C: duplicates
+  D: conceals
+key: C
+support:
+  quotes:
+  - the border’s threads turn into the panel’s structure
+  - does not establish that every border was structural
+rationale:
+- type: paragraph
+  text: Choice C is correct. The physical thread paths show that some borders connect with the panel’s
+    structure, so they were not necessarily added afterward as decoration. The evidence qualifies the
+    broad earlier account without establishing a rule for all borders.
+- type: paragraph
+  text: Choice A is incorrect. The passage says only that several pieces complicate the earlier view,
+    not that they confirm it.
+- type: paragraph
+  text: Choice B is incorrect. The examination presents new evidence that limits the earlier account;
+    it does more than repeat it.
+- type: paragraph
+  text: Choice D is incorrect. The evidence is visible and directly discussed, rather than concealed.
+distractors:
+- option: A
+  error: too-strong
+  note: The passage says only that several pieces complicate the earlier view, not that they confirm it.
+- option: B
+  error: too-weak
+  note: The examination presents new evidence that limits the earlier account; it does more than repeat
+    it.
+- option: D
+  error: wrong-relation
+  note: The evidence is visible and directly discussed, rather than concealed.

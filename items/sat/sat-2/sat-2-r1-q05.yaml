@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q05
+slot:
+  number: 5
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: market-stall-trial
+  evidence_kind: observations-and-limitations
+  direction: cautious-inference
+passage:
+  kind: text
+  paragraphs:
+  - At a public market, a vendor cooperative tested two ways to assign the covered stalls during a month
+    of construction. A simple rotation gave each vendor the same number of days beneath the roof, but
+    several sellers handling delicate produce reported losses on rainy days. A second plan reserved a
+    few sheltered days for goods most vulnerable to moisture and rotated the remaining days among everyone.
+    The cooperative kept daily sales records, yet those totals varied with weather and weekend foot traffic;
+    the trial was too short to show whether either plan raised overall income.
+stem:
+- type: paragraph
+  text: Taken together, the records and trial limits ______.
+options:
+  A: show that equal rotation raised vendor incomes
+  B: explain the revision without proving a sales benefit
+  C: establish delicate produce caused the largest losses
+  D: show weather did not affect market sales
+key: B
+support:
+  quotes:
+  - reported losses on rainy days
+  - trial was too short to show whether either plan raised overall income
+rationale:
+- type: paragraph
+  text: Choice B is correct. Reports of rain damage explain the move toward reserving some sheltered days
+    for vulnerable goods. But the short trial and fluctuating sales do not establish that either arrangement
+    raised income.
+- type: paragraph
+  text: Choice A is incorrect. Sales varied, and the passage explicitly says the trial cannot show that
+    either plan raised income.
+- type: paragraph
+  text: Choice C is incorrect. The passage identifies losses for several sellers but gives no comparison
+    establishing which goods had the largest losses.
+- type: paragraph
+  text: Choice D is incorrect. Sales totals varied with weather, so the passage does not show that weather
+    had no effect.
+distractors:
+- option: A
+  error: overclaims-outcome
+  note: Sales varied, and the passage explicitly says the trial cannot show that either plan raised income.
+- option: C
+  error: unsupported-ranking
+  note: The passage identifies losses for several sellers but gives no comparison establishing which goods
+    had the largest losses.
+- option: D
+  error: contradicts-evidence
+  note: Sales totals varied with weather, so the passage does not show that weather had no effect.
