@@ -56425,4 +56425,74 @@ rounds:
   pair_count: 10731
   detector_version: 1
   report: reviews/sat/batch/sat1-screen.md
-  adjudications: []
+  adjudications:
+  - id: sat-d-3060
+    rule: manual
+    items:
+    - sat-1-m2-lower-q12
+    - sat-1-m2-upper-q12
+    hashes:
+    - 6d65ab3b1fedccde59a033628f448fb709ff3e8b42de6687f7a583f19a17be1f
+    - 85c2224e2d54fd9b72a5ba966fe8aaa28002f32d1435c6ec07504b0bc97d0e8e
+    evidence: sat-1-F109 in math-round-supplemental-cross.md
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: The interval gives margin of error 1.4 mm, but B12 already tests interpreting a population-mean margin
+      of error; revise to test a distinct M-PDA-06 reasoning task.
+    reviewer_model: gpt-6-luna
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-3061
+    rule: manual
+    items:
+    - sat-1-m2-lower-q12
+    - sat-1-m2-upper-q12
+    hashes:
+    - 6d65ab3b1fedccde59a033628f448fb709ff3e8b42de6687f7a583f19a17be1f
+    - 85c2224e2d54fd9b72a5ba966fe8aaa28002f32d1435c6ec07504b0bc97d0e8e
+    evidence: Compared both tasks and checked each solution against sat-d-3060.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Lower 12 constructs the interval 29 to 35 minutes from a rider mean and a stated margin. Upper 12 recovers
+      the 1.4 mm half-width and distinguishes a population estimate from a prediction for another sample. The interpretation
+      is shared, but neither prompt supplies the other’s inputs, direction or distractor decision.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: sat-d-3060
+  - id: sat-d-3062
+    rule: manual
+    items:
+    - sat-1-m2-lower-q17
+    - sat-1-m2-upper-q17
+    hashes:
+    - 5a862450d76a7f7d721840ea6ad5fe8435677eda7a6ca2023d4219c603e142a5
+    - db3d9d1d55910381b8608f6102ec72179dd5f9965c323ca606f1e9e62df5688c
+    evidence: sat-1-F110 in math-round-supplemental-cross.md
+    score_ppm: null
+    status: open
+    decision: pending
+    reason: Matching coefficients and constants for infinitely many solutions repeats B17’s core reasoning; revise
+      to use a distinct M-A-01 task structure.
+    reviewer_model: gpt-6-luna
+    date: '2026-12-22'
+    supersedes: null
+  - id: sat-d-3063
+    rule: manual
+    items:
+    - sat-1-m2-lower-q17
+    - sat-1-m2-upper-q17
+    hashes:
+    - 5a862450d76a7f7d721840ea6ad5fe8435677eda7a6ca2023d4219c603e142a5
+    - db3d9d1d55910381b8608f6102ec72179dd5f9965c323ca606f1e9e62df5688c
+    evidence: Compared both tasks and checked each solution against sat-d-3062.
+    score_ppm: null
+    status: withdrawn
+    decision: false-positive
+    reason: Lower 17 already has equal x-coefficients. Expanding and matching the constant gives -9. Upper 17 needs
+      both 3a = b + 23 and 5 − 4a = b, then b − a. The identity principle is shared, but the single constant in the
+      first equation cannot determine either parameter in the second.
+    reviewer_model: gpt-6.3-astra
+    date: '2026-12-22'
+    supersedes: sat-d-3062

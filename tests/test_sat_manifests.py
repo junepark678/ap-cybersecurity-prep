@@ -104,10 +104,17 @@ def test_all_eleven_strict_freeze_files_and_the_batch_screen_exist() -> None:
     assert (ROOT / first["report"]).is_file()
     events = first["adjudications"]
     assert events
-    # The draft-stage records are the drafting issues' (#368 to #370), not this freeze's.
     for name in FORMS:
         checks = load_yaml(REVIEWS / name / "checks.yaml")
-        assert checks == {"schema_version": 1, "form": name, "rounds": []}
+        assert E.check_checks(load_yaml(MANIFESTS / f"{name}.yaml"), checks) == []
+        if name == "sat-1":
+            current = checks["rounds"][-1]
+            assert len(current["covered_items"]) == 147
+            inventory = {row["id"]: row["hash"] for row in screen["rounds"][-1]["items"]}
+            assert all(inventory[row["id"]] == row["hash"] for row in current["covered_items"])
+            assert (ROOT / current["report"]).is_file()
+        else:
+            assert checks == {"schema_version": 1, "form": name, "rounds": []}
 
 
 def test_committed_evidence_is_exactly_what_the_tooling_writes(evidence) -> None:

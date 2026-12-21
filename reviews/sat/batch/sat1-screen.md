@@ -181,3 +181,11 @@ covers all 147 items and 10,731 pairs. All 442 detector hits had prior
 dispositions on the same hashes. The two changed Reading items were
 reviewed in both passes in [E020](../sat-1/editorial/reading-round-fourteen.md).
 Neither produced a new hit.
+
+### Two manual comparisons across Math alternatives
+
+GPT-6 Luna reported these concerns in [E018](../sat-1/editorial/math-round-supplemental-cross.md). GPT-6.3 Astra compared the actual tasks with the earlier [uncertainty](../sat-1/editorial/math-round-three-cross.md) and [identity](../sat-1/editorial/math-round-five-cross.md) reviews. Both pairs are on alternate routes. Both were evaluated even though a single sitting cannot present both items in a pair.
+
+**sat-1-F109 withdrawn in sat-d-3061.** Lower 12 constructs the interval 29 to 35 minutes from a rider mean and a stated margin. Upper 12 recovers the 1.4 mm half-width and distinguishes a population estimate from a prediction for another sample. The interpretation is shared, but neither prompt supplies the other’s inputs, direction or distractor decision.
+
+**sat-1-F110 withdrawn in sat-d-3063.** Lower 17 already has equal x-coefficients. Expanding and matching the constant gives -9. Upper 17 needs both 3a = b + 23 and 5 − 4a = b, then b − a. The identity principle is shared, but the single constant in the first equation cannot determine either parameter in the second.

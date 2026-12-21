@@ -301,8 +301,7 @@ def test_committed_live_editorial_history_keeps_e001_and_e002(world: Any) -> Non
     assert {"sat-1-E001", "sat-1-E002"} <= by_id.keys()
     assert by_id["sat-1-E001"]["source_sha256"] != by_id["sat-1-E002"]["source_sha256"]
     assert all(
-        entry["items"] and entry["report"]
-        for entry in (by_id["sat-1-E001"], by_id["sat-1-E002"])
+        entry["items"] and entry["report"] for entry in (by_id["sat-1-E001"], by_id["sat-1-E002"])
     )
     authors = [row["author"] for row in world[2]["rows"]]
     assert all(
@@ -310,3 +309,63 @@ def test_committed_live_editorial_history_keeps_e001_and_e002(world: Any) -> Non
         and event["reviewer"]["family"] not in {author["family"] for author in authors}
         for event in (by_id["sat-1-E001"], by_id["sat-1-E002"])
     )
+
+
+def test_pilot_checks_join_current_items_and_measured_primary_returns(world: Any) -> None:
+    _, items, ledger, _ = world
+    current = load_yaml(LEDGER.with_name("checks.yaml"))["rounds"][-1]
+    checks = {row["id"]: row for row in current["covered_items"]}
+    assert checks.keys() == items.keys()
+    assert all(f["status"] in ("fixed", "withdrawn") for f in ledger["findings"])
+    for row in ledger["rows"]:
+        name = row["item"]
+        item, check = items[name], checks[name]
+        assert check["hash"] == row["item_hash"] == I.item_hash(item, BASE)
+        assert check["slot_hash"] == row["slot_hash"]
+        assert check["fingerprint"] == item["fingerprint"]
+        assert row["status"] == "checked"
+        assert all(
+            check[field]
+            for field in (
+                "full_solve",
+                "answer_ok",
+                "rationale_ok",
+                "accessibility_ok",
+                "independence_ok",
+                "clue_ok",
+            )
+        )
+        assert Path(check["blind_result_ref"]).is_file()
+        primary = [s for s in row["solves"] if s["solver"]["line"] in {"gpt-astra", "gpt-terra"}]
+        assert len(primary) == len({s["solver"]["line"] for s in primary}) == 2
+        assert len({s["sealed_sha256"] for s in primary}) == 2
+        assert all(s["blind"] and s["agrees"] for s in primary)
+        assert check["elapsed_seconds"] == max(s["seconds"] for s in primary)
+        for solve in row["solves"]:
+            answer = solve["answer"]
+            correct = (
+                D.numeric_entry_matches(answer, item["key"])
+                if row["response_format"] == "spr"
+                else answer == item["key"]
+            )
+            assert solve["agrees"] == correct, name
+
+
+@pytest.mark.parametrize("section", ["r", "m"])
+@pytest.mark.parametrize("scored", [False, True])
+def test_pilot_observed_branch_separation(world: Any, section: str, scored: bool) -> None:
+    checks = load_yaml(LEDGER.with_name("checks.yaml"))["rounds"][-1]["covered_items"]
+    indices = {"easy": 1, "medium": 2, "hard": 3}
+    means = []
+    for suffix in ("2-lower", "1", "2-upper"):
+        bands = [
+            indices[row["review_band"]]
+            for row in checks
+            if (slot := world[1][row["id"]]["slot"])["module"] == section + suffix
+            and not (scored and slot["pretest"])
+        ]
+        assert len(bands) == (27 if section == "r" else 22) - (2 if scored else 0)
+        means.append(sum(bands) / len(bands))
+    lower, first, upper = means
+    assert lower < first < upper
+    assert upper - lower >= 0.5
