@@ -21,6 +21,12 @@ provenance:
     family: claude
   original: true
   statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Veskan Confederation
+    objects:
+    - Salt Harbor
+    - Karsley Accord
 fingerprint:
   task_shape: choose-boundary-punctuation
   concept: paired-commas-around-clause
@@ -29,21 +35,21 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In 1902, delegates from six nations met to end a long-running border dispute. The resulting agreement, which a small committee drafted over five weeks of talks in a ______ in force for forty years.
+  - The historical novel Salt Harbor imagines a conference held in 1902 in the invented Veskan Confederation, where delegates from six states meet to end a long-running border dispute. In the story, the resulting Karsley Accord, which a small committee drafts over five weeks of talks in a ______ in force for forty years.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: coastal city, remained
-  B: coastal city remained
-  C: coastal city; remained
-  D: 'coastal city: remained'
+  A: coastal city, remains
+  B: coastal city remains
+  C: coastal city; remains
+  D: 'coastal city: remains'
 key: A
 support:
   convention: paired-commas-around-nonrestrictive-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. The clause beginning with which is extra information, and it is opened by the comma after the word agreement. The matching comma after city closes it, so that the subject agreement and its verb remained are joined once the extra clause is set aside.
+  text: Choice A is correct. The clause beginning with which is extra information, and it is opened by the comma after the words Karsley Accord. The matching comma after city closes it, so that the subject Karsley Accord and its verb remains are joined once the extra clause is set aside.
 - type: paragraph
   text: Choice B leaves the opening comma unmatched, so the extra clause is never closed. Choice C puts a semicolon between the subject and its verb, but a semicolon must join two complete clauses. Choice D puts a colon between the subject and its verb, and a colon must follow a complete clause.
 distractors:

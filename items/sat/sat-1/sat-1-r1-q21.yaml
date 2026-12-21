@@ -39,23 +39,23 @@ stem:
 options:
   A: a detailed report was submitted to the council before the autumn storms.
   B: the engineers submitted a detailed report to the council before the autumn storms.
-  C: the council received a detailed report from the engineers before the autumn storms.
+  C: a plan for the new sea wall was presented to the council before the autumn storms.
   D: the condition of the shoreline was described in a detailed report for the council.
 key: B
 support:
   convention: dangling-modifier
 rationale:
 - type: paragraph
-  text: Choice B is correct. The opening phrase having surveyed the shoreline for three weeks must describe whoever did the surveying, and the engineers are the ones who surveyed. Choice B places the engineers directly after the phrase.
+  text: Choice B is correct. The opening phrase having surveyed the shoreline for three weeks must describe whoever did the surveying, and the people who can have done it are the engineers. Choice B places the engineers directly after the phrase.
 - type: paragraph
-  text: Choice A makes a report the subject, so the phrase seems to say that the report surveyed the shoreline. Choice C makes the council the subject, so the phrase seems to say that the council surveyed the shoreline, which the text does not say. Choice D makes the condition of the shoreline the subject, which cannot have done any surveying.
+  text: Choice A makes a report the subject, so the phrase seems to say that the report surveyed the shoreline. Choice C makes a plan the subject, so the phrase seems to say that a plan surveyed the shoreline. Choice D makes the condition of the shoreline the subject, which cannot have done any surveying either.
 distractors:
 - option: A
   error: dangling-report
   note: The subject is a report, which cannot have surveyed the shoreline, so the opening phrase has no doer.
 - option: C
-  error: dangling-council
-  note: The subject is the council, which hired the engineers and did not survey the shoreline, so the opening phrase describes the wrong party.
+  error: dangling-plan
+  note: The subject is a plan, which cannot have surveyed the shoreline, so the opening phrase has no doer.
 - option: D
   error: dangling-shoreline
   note: The subject is the condition of the shoreline, which cannot survey anything, so the opening phrase has no doer.

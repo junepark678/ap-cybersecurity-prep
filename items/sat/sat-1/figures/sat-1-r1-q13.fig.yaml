@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-1-r1-q13
 kind: bar-graph
-title: Average fish species counted per reef
+title: Average fish species per reef
 x_label: Reef size
 y_label: Species per reef
 categories:
@@ -25,5 +25,5 @@ y:
   min: 0
   max: 24
   step: 4
-scale: 28
+scale: 16
 value_labels: true

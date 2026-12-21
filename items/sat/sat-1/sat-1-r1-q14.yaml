@@ -44,13 +44,13 @@ support:
   - set down her baton and smiled at the players
 rationale:
 - type: paragraph
-  text: Choice B is correct. After weeks of rehearsal the orchestra played the piece without a stumble, and the conductor, who had frowned most of the term, set down her baton and smiled. Her smile shows that she was pleased with the orchestra's progress.
+  text: Choice B is correct. After weeks of rehearsal the orchestra played the piece without a stumble, and the conductor, who had frowned most of the term, set down her baton and smiled. The change from frowning to smiling after a flawless performance is the strongest evidence in the text, and it points to pleasure at the orchestra's progress.
 - type: paragraph
-  text: Choice A conflicts with her smile, since a disappointed conductor would not smile at a flawless performance. Choice C suggests she wants to drop the piece, though the orchestra has just mastered it and nothing mentions the spring program. Choice D describes doubt about the players, but they played without a stumble and the text gives no sign that she doubts them.
+  text: 'Choice A is not supported: nothing in the text suggests that she minded how long the piece took, while her smile after the flawless performance is evidence of pleasure. Choice C suggests she wants to drop the piece, though the orchestra has just mastered it and nothing mentions the spring program. Choice D describes doubt about the players, but they played without a stumble and the text gives no sign that she doubts them.'
 distractors:
 - option: A
-  error: contradicts-behaviour
-  note: A disappointed conductor would not smile at a performance without a single stumble.
+  error: unsupported-disappointment
+  note: Nothing in the text suggests she minded how long the piece took, and her smile after the flawless performance is evidence of pleasure.
 - option: C
   error: unsupported-plan
   note: Introduces a plan to remove the piece from the program, which nothing in the text suggests after a successful performance.

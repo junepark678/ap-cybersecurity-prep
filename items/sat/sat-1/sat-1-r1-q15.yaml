@@ -29,35 +29,35 @@ fingerprint:
   task_shape: infer-from-details
   concept: records-versus-trade
   evidence_kind: absence-of-evidence
-  direction: question-conclusion
+  direction: limits-of-records
 passage:
   kind: text
   paragraphs:
-  - Two neighboring towns left very different paper trails. Customs officials at the port of Orlen recorded every shipment that passed through its harbor, and those records survive almost intact. Dunmere, a market town inland, had no customs house; its trade passed through informal agreements between families, and few written records of it exist. A historian who simply counts the surviving documents might conclude that Orlen traded far more than Dunmere, but that conclusion would be ______
+  - Two neighboring towns left very different paper trails. Customs officials at the port of Orlen recorded every shipment that passed through its harbor, and those records survive almost intact. Dunmere, a market town inland, had no customs house; its trade passed through informal agreements between families, and few written records of it exist. Considered by themselves, the surviving documents of the two towns ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: justified, because surviving written records are the most reliable measure of trade.
-  B: justified, because a town without a customs house usually has little trade at all.
-  C: questionable, because the gap in records may reflect how trade was recorded, not how much occurred.
-  D: questionable, because Orlen's harbor was probably too shallow for most trading ships.
+  A: show that Orlen traded far more than Dunmere, since the town with more records must have had more trade.
+  B: show that Dunmere traded very little, because informal agreements seldom involve large amounts of goods.
+  C: reveal how each town's trade was recorded but not how large the two towns' trade was in comparison.
+  D: show that Orlen traded more than Dunmere at least in the years for which its customs records are complete.
 key: C
 support:
   quotes:
   - its trade passed through informal agreements between families
 rationale:
 - type: paragraph
-  text: Choice C is correct. Orlen had customs officials who recorded every shipment, while Dunmere's trade ran through informal agreements that left few written records. The difference in surviving documents may therefore come from how trade was recorded, so counting documents does not show which town traded more.
+  text: Choice C is correct. Orlen had customs officials who recorded every shipment, while Dunmere's trade ran through informal agreements that left few written records. The two sets of documents therefore reflect different ways of recording trade, and counting them cannot show how the towns' trade compared in size.
 - type: paragraph
-  text: Choice A treats surviving records as a reliable measure of trade, which the text undercuts by explaining why Dunmere's records are few. Choice B assumes that a town without a customs house has little trade, but the text says Dunmere traded through informal agreements. Choice D introduces a claim about the depth of Orlen's harbor that the text never makes.
+  text: Choice A treats the number of surviving records as a measure of trade, though the text explains why Dunmere would have left few. Choice B assumes that informal agreements involve little trade, which the text does not say. Choice D narrows the claim to years with complete customs records, but Dunmere left no comparable records for those years, so the comparison still cannot be made.
 distractors:
 - option: A
   error: assumes-records-measure-trade
-  note: Treats surviving documents as a reliable measure of trade, though the text explains why Dunmere would have left few.
+  note: Treats the number of surviving documents as a measure of trade, though the text explains why Dunmere would have left few.
 - option: B
   error: unsupported-assumption
-  note: Assumes a town with no customs house had little trade, but the text says Dunmere's trade ran through informal agreements.
+  note: Assumes informal agreements involve small amounts of goods, which the text never says.
 - option: D
-  error: invented-fact
-  note: Brings in the depth of Orlen's harbor, which the text never mentions, to reach a conclusion the passage does not support.
+  error: comparison-without-baseline
+  note: Limits the claim to years with complete customs records, but Dunmere left no comparable records, so the two towns still cannot be compared.

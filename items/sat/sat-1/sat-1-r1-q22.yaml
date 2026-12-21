@@ -32,30 +32,30 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Among the objects recovered from the wreck of the Merrow, a trading vessel that sank off the coast in the third century, ______ a set of bronze lamps and a small stone mortar.
+  - In 1998, divers working on the wreck of the Merrow, a trading vessel that sank off the coast in the third century, raised a sealed wooden crate from the seabed. When the crate was opened on deck, inside ______ three bronze lamps and a small stone mortar, all wrapped in straw.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: was
   B: were
-  C: has been
-  D: is
+  C: are
+  D: have been
 key: B
 support:
   convention: subject-verb-agreement-inverted-compound-subject
 rationale:
 - type: paragraph
-  text: Choice B is correct. The verb comes before its subject, which is the compound a set of bronze lamps and a small stone mortar. Two items joined by and are plural, and the objects were recovered in the past, so the plural past verb were is needed.
+  text: 'Choice B is correct. The verb comes before its subject, which is the compound three bronze lamps and a small stone mortar. Two or more items joined by and are plural, so the verb must be plural, and the crate was opened in the past, so the verb must be past: were.'
 - type: paragraph
-  text: Choice A is singular and agrees with only the nearest noun, set, ignoring the second item joined by and. Choice C is singular and in the present perfect, so it fails both agreement and the past setting. Choice D is singular and present, so it fails agreement and does not fit a ship that sank long ago.
+  text: Choice A has the right tense but is singular, agreeing only with the nearest noun, mortar, and ignoring the lamps. Choice C is plural but present, which does not fit the past event of the crate being opened. Choice D is plural, but the present perfect also does not fit that past event.
 distractors:
 - option: A
   error: agrees-with-nearest-noun
-  note: Singular, agreeing with only the first noun set and overlooking that two items are joined by and.
+  note: Singular, agreeing only with the nearest noun mortar and overlooking the lamps joined to it by and.
 - option: C
-  error: present-perfect-singular
-  note: Singular and in the present perfect, so it fails to agree with the compound subject and does not fit the past setting.
+  error: present-tense-plural
+  note: Plural, so it agrees with the compound subject, but the present tense does not fit a crate that was opened in the past.
 - option: D
-  error: present-singular
-  note: Singular and in the present, so it fails to agree with the compound subject and does not fit the past setting.
+  error: present-perfect-plural
+  note: Plural, so it agrees with the compound subject, but the present perfect does not fit a crate that was opened in the past.

@@ -23,13 +23,13 @@ provenance:
   statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-text-with-word
-  concept: regular-source-irregular-signal
+  concept: steady-source-intermittent-signal
   evidence_kind: contrast-clue
   direction: interrupted
 passage:
   kind: text
   paragraphs:
-  - Although a pulsar spins with a regularity that lets astronomers time its pulses to a fraction of a millisecond, an observer on Earth does not receive a steady stream of energy from it. The beam sweeps across our planet only once per turn, so the signal that arrives is ______ even though its source is among the steadiest clocks known.
+  - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. An observer on Earth still does not receive a steady stream of energy from it. The beam sweeps across our planet only once per turn, so the signal that arrives is ______ even though its source is among the steadiest clocks known.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -44,13 +44,13 @@ support:
   - The beam sweeps across our planet only once per turn
 rationale:
 - type: paragraph
-  text: Choice D is correct. The beam reaches Earth only once per turn, so the signal arrives in separate pulses with gaps between them. Intermittent means starting and stopping at intervals, which describes the signal while still allowing that the source spins very regularly.
+  text: Choice D is correct. The beam reaches Earth only once per turn, so the signal arrives in separate pulses with gaps between them. Intermittent means starting and stopping at intervals, which describes the signal while still allowing that the star spins at a steady rate.
 - type: paragraph
-  text: Choice A conflicts with the text, because erratic means irregular and the pulses can be timed to a fraction of a millisecond. Choice B means thin or weak, a description of strength that the text does not give. Choice C also conflicts with the text, which says the observer does not receive a steady stream.
+  text: 'Choice A conflicts with the text: erratic means unpredictable, but the text says each pulse''s arrival can be predicted from the star''s steady spin, so the gaps follow a regular pattern. Choice B means thin or weak, a description of strength that the text does not give. Choice C also conflicts with the text, which says the observer does not receive a steady stream.'
 distractors:
 - option: A
-  error: contradicts-regularity
-  note: Erratic means irregular, but the text says the pulses can be timed to a fraction of a millisecond, so the signal is not irregular.
+  error: contradicts-predictability
+  note: Erratic means unpredictable, but the text says each pulse can be predicted from the star's steady spin, so the gaps are regular.
 - option: B
   error: unsupported-strength
   note: Tenuous describes a thin or weak signal, but the text says nothing about how strong the pulses are.

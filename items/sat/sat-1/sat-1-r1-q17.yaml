@@ -37,7 +37,7 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: rain; and
+  A: rain, which
   B: rain,
   C: 'rain: and'
   D: rain, and
@@ -46,16 +46,16 @@ support:
   convention: comma-before-coordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice D is correct. The words before the blank and the words after it are each a complete sentence, and the word and is a coordinating conjunction. A comma followed by and joins two such clauses correctly.
+  text: Choice D is correct. With the word rain restored, the words up to rain and the words after the blank are each a complete clause, and and is a coordinating conjunction. A comma followed by and joins two such clauses correctly.
 - type: paragraph
-  text: Choice A joins the clauses with a semicolon and also adds and, but a semicolon already joins the clauses on its own and does not take a conjunction after it. Choice B joins the two clauses with only a comma, a comma splice. Choice C follows the first clause with a colon and and, and a colon must introduce an explanation or a list, not a conjunction.
+  text: Choice A puts the relative pronoun which after the first clause, so the words that follow cannot form a clause and the sentence runs on. Choice B joins the two clauses with only a comma, a comma splice. Choice C follows the first clause with a colon and and, and a colon must introduce an explanation or a list, not a conjunction.
 distractors:
 - option: A
-  error: semicolon-with-conjunction
-  note: A semicolon already joins two complete sentences, so the conjunction that follows it is out of place.
+  error: relative-pronoun-run-on
+  note: Which would have to begin a modifying clause, but the words that follow are a separate complete clause, so the sentence runs on.
 - option: B
   error: comma-splice
-  note: Two complete sentences joined by a comma alone, with no conjunction to join them.
+  note: Two complete clauses joined by a comma alone, with no conjunction to join them.
 - option: C
   error: colon-with-conjunction
   note: A colon introduces an explanation or a list, not a coordinating conjunction.
