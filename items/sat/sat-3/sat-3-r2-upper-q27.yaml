@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes
-  concept: marker-repair-and-record-limit
-  evidence_kind: repair-outcomes-and-archive-gap
-  direction: summarizes-actions-with-documentary-limit
+  concept: marker-repair-observed-outcomes
+  evidence_kind: observed-repair-outcomes
+  direction: summarizes-repair-outcomes
 passage:
   kind: notes
   lead: 'A county museum is preparing a concise caption about a repaired stone marker beside an
@@ -41,10 +41,10 @@ stem:
 - type: paragraph
   text: Which choice best uses the notes to meet the museum’s goal?
 options:
-  A: The original builders set the marker beside the channel to keep it upright during storms.
-  B: The gravel bed redirected stormwater, while the channel was closed to protect the marker.
-  C: Workers straightened the marker and cleared its channel, but the records do not identify its
-    builders.
+  A: The original builders placed the marker beside the channel to keep it upright during storms.
+  B: The gravel bed redirected stormwater, and workers closed the channel to protect the marker.
+  C: Workers reset the marker, which now stands upright, and cleared its channel, where water flows
+    after storms.
   D: The dated photograph proves that the marker tilted before the county built the drainage channel.
 key: C
 support:
@@ -56,16 +56,15 @@ support:
   quotes:
   - Workers reset the marker on a gravel bed and cleared the channel.
   - The marker now stands upright, and water flows through the cleared channel after storms.
-  - no records identifying the original builders.
 rationale:
 - type: paragraph
-  text: Choice C is correct. This combines the two documented repair outcomes and accurately states
-    the limit of the museum’s records.
+  text: 'Choice C is correct. The notes confirm both outcomes: the marker stands upright and the
+    cleared channel carries water after storms.'
 - type: paragraph
-  text: Choice A is incorrect. The notes do not identify the builders or explain why the marker
-    was placed there.
+  text: Choice A is incorrect. The notes identify neither the builders nor their reason for placing
+    the marker.
 - type: paragraph
-  text: Choice B is incorrect. Workers cleared the channel, and the notes say water now flows through
+  text: Choice B is incorrect. The notes say workers cleared the channel and that water flows through
     it after storms.
 - type: paragraph
   text: Choice D is incorrect. The photograph predates the repair, but the notes do not date construction
@@ -73,10 +72,10 @@ rationale:
 distractors:
 - option: A
   error: invented-builder-intent
-  note: The notes do not identify the builders or explain why the marker was placed there.
+  note: The notes identify neither the builders nor their reason for placing the marker.
 - option: B
   error: reverses-repair-actions
-  note: Workers cleared the channel, and the notes say water now flows through it after storms.
+  note: The notes say workers cleared the channel and that water flows through it after storms.
 - option: D
   error: unsupported-chronology
   note: The photograph predates the repair, but the notes do not date construction of the channel.
