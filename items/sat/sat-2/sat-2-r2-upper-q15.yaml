@@ -23,52 +23,50 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: complete-clause-colon
-  concept: colon-introduces-result
+  task_shape: semicolon-plus-conjunctive-adverb
+  concept: conjunctive-adverb-contrast
   evidence_kind: punctuation-structure
-  direction: general-to-specific
+  direction: signal-contrast
 passage:
   kind: text
   paragraphs:
-  - During a survey of tidal marshes, an ecologist recorded one unexpected ______ plots nearest
-    the inlet contained the most juvenile crabs. The team had assumed that sheltered interior pools
-    would be safer, but those pools held fewer young crabs despite having similar water temperatures.
-    The ecologist proposed that incoming tides deliver plankton to inlet-side grasses, where juveniles
-    feed. A second season of sampling will test whether the pattern persists.
+  - At a tidal marsh, a technician compared crab counts from three sampling stations. The inlet
+    station held the most juveniles, while the sheltered pools held fewer despite similar water
+    temperatures. Earlier surveys had predicted the opposite pattern; ______ inlet-side samples
+    did contain the most young crabs. Another season of sampling will show whether the pattern persists.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: result, the plots nearest the inlet contained the most juvenile crabs
-  B: 'result: the plots nearest the inlet contained the most juvenile crabs'
-  C: result because the plots nearest the inlet contained the most juvenile crabs
-  D: result; which plots nearest the inlet contained the most juvenile crabs
+  A: because,
+  B: however,
+  C: therefore
+  D: although,
 key: B
 support:
   quotes:
-  - recorded one unexpected result
-  - plots nearest the inlet contained the most juvenile crabs
-  convention: colon-after-independent-clause
+  - Earlier surveys had predicted the opposite pattern
+  - inlet-side samples did contain the most young crabs
+  convention: conjunctive-adverb-after-semicolon
 rationale:
 - type: paragraph
-  text: Choice B is correct. The colon introduces the specific result that follows the complete
-    clause.
+  text: Choice B is correct. The second independent clause contrasts directly with the earlier prediction;
+    the comma properly follows the conjunctive adverb after a semicolon.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice A is incorrect. A subordinating conjunction cannot follow the semicolon in this construction.
 - type: paragraph
-  text: Choice C is incorrect. “Because” makes the plot location a cause, but the sentence needs
-    punctuation to introduce the reported result.
+  text: Choice C is incorrect. A conjunctive adverb needs a comma after it.
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot be followed by the dependent relative clause beginning
-    with “which.”
+  text: Choice D is incorrect. Although introduces a dependent clause, but the following clause
+    is independent and no main clause completes it.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
-- option: C
   error: misused-subordinator
-  note: “Because” makes the plot location a cause, but the sentence needs punctuation to introduce
-    the reported result.
+  note: A subordinating conjunction cannot follow the semicolon in this construction.
+- option: C
+  error: missing-transition-comma
+  note: A conjunctive adverb needs a comma after it.
 - option: D
-  error: semicolon-before-dependent-clause
-  note: A semicolon cannot be followed by the dependent relative clause beginning with “which.”
+  error: dependent-clause-fragment
+  note: Although introduces a dependent clause, but the following clause is independent and no main
+    clause completes it.

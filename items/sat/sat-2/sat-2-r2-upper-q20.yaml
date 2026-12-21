@@ -24,52 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: verb-tense-and-agreement
-  concept: past-perfect-sequence
+  concept: past-perfect-before-past-event
   evidence_kind: plural-subject-and-time-marker
   direction: match-completed-prior-action
 passage:
   kind: text
   paragraphs:
-  - A botanist tracked the growth of a vine whose leaves unfurl at night. In the greenhouse, the
-    leaves opened after dusk even when the air temperature stayed nearly constant. The botanist
-    then shaded half the plants during the day, while the rest received ordinary daylight. By the
-    end of the week, the shaded plants ______ fewer new leaves than the others.
+  - A local-history researcher reconstructed the schedule of a neighborhood lecture series from
+    dated programs. The first surviving program is from 1938, but a newspaper notice confirms that
+    the talks began earlier. By the time the library hosted the final lecture in 1942, organizers
+    ______ five seasons of talks in the same hall.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: had produced
-  B: produce
-  C: has produced
-  D: was producing
+  A: had completed
+  B: complete
+  C: has completed
+  D: were completing
 key: A
 support:
   quotes:
-  - By the end of the week
-  - the shaded plants
+  - By the time the library hosted the final lecture in 1942
+  - five seasons of talks
   convention: past-perfect-sequence
 rationale:
 - type: paragraph
-  text: Choice A is correct. “By the end of the week” places the completed production before a later
-    past reference point, so past perfect fits.
+  text: Choice A is correct. The five seasons were completed before the later past reference point,
+    the final lecture in 1942, so the past perfect marks the sequence.
 - type: paragraph
-  text: Choice B is incorrect. “Produce” is a plural present form, but the sentence locates the
-    comparison at a completed point in the past.
+  text: Choice B is incorrect. The sentence locates the completed seasons before a past event, not
+    in the present.
 - type: paragraph
-  text: Choice C is incorrect. “Has produced” is present perfect and does not fit the completed
-    past reference point.
+  text: Choice C is incorrect. The singular present-perfect form does not agree with plural “organizers”
+    and does not fit the past reference point.
 - type: paragraph
-  text: Choice D is incorrect. “Was producing” has singular agreement with the plural subject “plants”
-    and presents an ongoing action rather than the completed count.
+  text: Choice D is incorrect. This past-progressive form describes an ongoing action rather than
+    the completed seasons.
 distractors:
 - option: B
-  error: present-tense-for-past
-  note: “Produce” is a plural present form, but the sentence locates the comparison at a completed
-    point in the past.
+  error: present-for-past-sequence
+  note: The sentence locates the completed seasons before a past event, not in the present.
 - option: C
-  error: present-perfect-for-past-sequence
-  note: “Has produced” is present perfect and does not fit the completed past reference point.
+  error: present-perfect-for-past-reference
+  note: The singular present-perfect form does not agree with plural “organizers” and does not fit
+    the past reference point.
 - option: D
-  error: agreement-and-aspect
-  note: “Was producing” has singular agreement with the plural subject “plants” and presents an
-    ongoing action rather than the completed count.
+  error: ongoing-action-for-completed-total
+  note: This past-progressive form describes an ongoing action rather than the completed seasons.

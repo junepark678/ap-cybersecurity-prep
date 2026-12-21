@@ -23,49 +23,52 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: introductory-modifier
-  concept: colon-introduces-description
-  evidence_kind: syntax-cue
-  direction: attach-action-to-artist
+  task_shape: dependent-introductory-clause
+  concept: introductory-dependent-clause-comma
+  evidence_kind: clause-boundary
+  direction: separate-introduction-from-main-clause
 passage:
   kind: text
   paragraphs:
-  - In a series of charcoal studies, an artist depicted the same harbor at dawn, noon, and dusk.
-    The works differ in tone, but each preserves the angular silhouette of the breakwater. One feature
-    links the ______ a narrow band of unmarked paper represents reflected light on the water. The
-    technique makes the otherwise dense scenes feel open without softening their sharp outlines.
+  - A city archivist compared three editions of a neighborhood theater program. The earliest places
+    the stage near the river, while a later edition locates a permanent hall on the same street.
+    Although the editions identify different venues ______ the archive catalogued both locations
+    under the theater’s current address, so researchers could overlook the earlier site.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: scenes, a narrow band of unmarked paper represents reflected light on the water
-  B: 'scenes: a narrow band of unmarked paper represents reflected light on the water'
-  C: scenes; and a narrow band of unmarked paper represents reflected light on the water
-  D: scenes, which a narrow band of unmarked paper represents reflected light on the water
+  A: '; '
+  B: ':'
+  C: ','
+  D: .
 key: C
 support:
   quotes:
-  - One feature links the scenes
-  - a narrow band of unmarked paper represents reflected light on the water
-  convention: introductory-modifier
+  - Although the editions identify different venues
+  - the archive catalogued both locations
+  convention: comma-after-introductory-clause
 rationale:
 - type: paragraph
-  text: Choice C is correct. The semicolon is incorrectly followed by “and.”
+  text: Choice C is correct. The opening dependent clause ends after “venues,” so a comma separates
+    it from the main clause.
 - type: paragraph
-  text: Choice A is incorrect. The comma joins two independent clauses without a conjunction.
+  text: Choice A is incorrect. A dependent introductory clause cannot be separated from its main
+    clause with a semicolon.
 - type: paragraph
-  text: Choice B is incorrect. The colon introduces the specific feature described by the following
-    independent clause.
+  text: Choice B is incorrect. The introductory dependent clause does not stand alone to introduce
+    the main clause with a colon.
 - type: paragraph
-  text: Choice D is incorrect. The relative pronoun “which” does not form a grammatical connection
-    between these clauses.
+  text: Choice D is incorrect. A period would leave “Although the editions identify different venues”
+    as a sentence fragment.
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma joins two independent clauses without a conjunction.
+  error: semicolon-after-dependent-clause
+  note: A dependent introductory clause cannot be separated from its main clause with a semicolon.
 - option: B
-  error: sentence-fragment
-  note: The colon introduces the specific feature described by the following independent clause.
+  error: colon-after-dependent-clause
+  note: The introductory dependent clause does not stand alone to introduce the main clause with
+    a colon.
 - option: D
-  error: misused-relative-pronoun
-  note: The relative pronoun “which” does not form a grammatical connection between these clauses.
+  error: period-after-dependent-clause
+  note: A period would leave “Although the editions identify different venues” as a sentence fragment.

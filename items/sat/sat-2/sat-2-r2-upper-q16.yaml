@@ -24,49 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: possessive-apostrophe
-  concept: colon-introduces-detail
+  concept: singular-owner-possessive
   evidence_kind: apostrophe-placement
   direction: attribute-ownership
 passage:
   kind: text
   paragraphs:
-  - At a regional archive, conservators compared two batches of paper exposed to the same light.
-    The first batch yellowed rapidly, while the second remained nearly unchanged. Notes on the cabinet
-    documented an unexpected ______ the coating on the second batch had been developed decades earlier.
-    The conservators plan to test whether the coating, rather than a difference in paper pulp, accounts
-    for the contrast. Their next experiment will use samples from the same sheet.
+  - In a town council archive, a clerk compared two sets of meeting minutes from the same decade.
+    One set records debates over a new ferry schedule; the other lists motions about market hours.
+    The ______ request for a schedule change appears in both sets, though the dates differ. A historian
+    is checking whether the ledger dates match the labels on the boxes.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: detail, the coating on the second batch had been developed decades earlier
-  B: 'detail: the coating on the second batch had been developed decades earlier'
-  C: detail; and the coating on the second batch had been developed decades earlier
-  D: detail, which the coating on the second batch had been developed decades earlier
+  A: councils’
+  B: councils
+  C: council's
+  D: council
 key: C
 support:
   quotes:
-  - documented an unexpected detail
-  - the coating on the second batch had been developed decades earlier
+  - a town council archive
+  - The ______ request for a schedule change appears in both sets
   convention: singular-possessive-noun
 rationale:
 - type: paragraph
-  text: Choice C is correct. A semicolon should not be followed by the coordinating conjunction
-    “and.”
+  text: Choice C is correct. The singular noun “council” owns the request, so the possessive apostrophe
+    belongs before the s.
 - type: paragraph
-  text: Choice A is incorrect. The comma creates a splice between two independent clauses.
+  text: Choice A is incorrect. This spelling makes “councils” plural, but the passage describes
+    one town council.
 - type: paragraph
-  text: Choice B is incorrect. The colon follows a complete clause and introduces the specific detail.
+  text: Choice B is incorrect. The plural noun cannot modify “request” here without a possessive
+    apostrophe.
 - type: paragraph
-  text: Choice D is incorrect. “Which” cannot connect the independent clause to the following complete
-    clause in this construction.
+  text: Choice D is incorrect. The singular noun needs a possessive ending before “request.”
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma creates a splice between two independent clauses.
-- option: B
   error: plural-possessive
-  note: The colon follows a complete clause and introduces the specific detail.
+  note: This spelling makes “councils” plural, but the passage describes one town council.
+- option: B
+  error: plural-noun-without-possessive
+  note: The plural noun cannot modify “request” here without a possessive apostrophe.
 - option: D
-  error: misused-relative-pronoun
-  note: “Which” cannot connect the independent clause to the following complete clause in this construction.
+  error: singular-noun-without-possessive
+  note: The singular noun needs a possessive ending before “request.”
