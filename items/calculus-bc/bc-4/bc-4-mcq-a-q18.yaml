@@ -28,7 +28,10 @@ stem:
       The table gives the sign of \(f'(x)\) for a differentiable function \(f\). Which graph
       could be the graph of \(f\)?
   - type: paragraph
-    text: '| Interval or point | x < -1 | x = -1 | -1 < x < 2 | x = 2 | x > 2 |\n|:--|:--:|:--:|:--:|:--:|:--:|\n| Sign of f-prime(x) | - | 0 | - | 0 | + |'
+    text: >-
+      | Interval or point | \(x< -1\) | \(x=-1\) | \(-1<x<2\) | \(x=2\) | \(x>2\) |
+      |:--|:--:|:--:|:--:|:--:|:--:|
+      | Sign of \(f'(x)\) | − | 0 | − | 0 | + |
   - type: figure
 options:
   A: Graph A
@@ -40,16 +43,16 @@ figure:
   svg: figures/bc-4-mcq-a-q18.svg
   alt: Four candidate function graphs labeled A through D on identical coordinate axes.
   long_description: >-
-    Each panel shows one candidate curve. Graph C decreases on both sides of x = −1 with a
-    horizontal tangent there, continues to a local minimum at x = 2, then increases. Graph A
-    has a local maximum at x = −1 and a local minimum at x = 2. Graph B decreases throughout
-    the displayed interval. Graph D decreases to a local minimum at x = −1 and increases after
-    that point.
+    Each panel shows one candidate curve. Graph C decreases through a horizontal stationary
+    point at x = −1, reaches its only local minimum at x = 2, then increases. Graph A has a
+    local maximum at x = −1 and local minimum at x = 2. Graph B has the opposite monotonicity
+    pattern, increasing before x = 2 and decreasing after. Graph D has a local minimum at
+    x = −1 and increases thereafter.
 key: C
 solution:
   - type: paragraph
     text: >-
-      Since (f'(x)<0) on both intervals to the left of (2), (f) decreases through
+      The table says (f'(x)<0) on both intervals to the left of (2), so (f) decreases through
       (x=-1); the zero derivative there does not produce an extremum because the sign does
       not change. At (x=2), (f') changes from negative to positive, so (f) has a local
       minimum and increases afterward. Graph C has exactly this behavior.
@@ -72,8 +75,9 @@ skeleton: Match a derivative sign table to monotonicity, distinguishing a statio
 params: {stationary: -1, minimum: 2}
 bindings:
   - {in: stem, at: '0', text: "The table gives the sign of \\(f'(x)\\) for a differentiable function \\(f\\). Which graph could be the graph of \\(f\\)?"}
-  - {in: figure, at: graphs.a, text: 'x^4/4-2*x^3/3-3*x^2+6*x'}
-  - {in: figure, at: graphs.b, text: '-x^4/4+3*x^2/2+2*x'}
+  - {in: stem, at: '1', text: '| Interval or point | \(x< <<stationary>>\) | \(x=<<stationary>>\) | \(<<stationary>><x<<minimum>>\) | \(x=<<minimum>>\) | \(x><<minimum>>\) |'}
+  - {in: figure, at: graphs.a, text: 'x^3/3-x^2/2-2*x'}
+  - {in: figure, at: graphs.b, text: '-x^3/3+x^2/2+2*x'}
   - {in: figure, at: graphs.c, text: 'x^4/4-3*x^2/2-2*x'}
-  - {in: figure, at: graphs.d, text: 'x^3/3-x^2/2-x'}
+  - {in: figure, at: graphs.d, text: 'x^2/2+x'}
 task: Which graph could be the graph of f?
