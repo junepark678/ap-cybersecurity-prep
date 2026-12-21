@@ -25,7 +25,7 @@ stem:
 options:
   A: \(0\)
   B: \(1/3\)
-  C: \(5/2\)
+  C: \(2\)
   D: \(3\)
 key: D
 solution:
@@ -35,8 +35,8 @@ methods:
 - {name: continuity-definition-at-join, summary: Find the value of the piecewise function at the join and require it to equal the limit from the other side.}
 distractors:
 - {option: A, error: use-exponent-as-parameter, note: Reads the zero exponent at the join as the desired parameter instead of evaluating the exponential.}
-- {option: B, error: halve-join-value, note: Introduces an unjustified factor of one-half when matching the two branch values.}
-- {option: C, error: double-join-value, note: Doubles the left branch limit rather than setting it equal to the right branch value.}
+- {option: B, error: invert-scale, note: Divides by the scale instead of multiplying the exponential factor by it.}
+- {option: C, error: subtract-join-from-scale, note: Subtracts the join value from the scale instead of evaluating the exponential branch.}
 skeleton: Match the one-sided values of exponential and linear branches at their joining point.
 params: {join: 1, scale: 3}
 bindings:
