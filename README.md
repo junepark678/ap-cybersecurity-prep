@@ -7,6 +7,8 @@ reference sheets, glossary and extra practice sets. Keep the `study/` folder
 together to use its Markdown files and diagrams offline.
 
 For calculus, start with the [Calculus BC study plan](study-bc/plan.md).
+For SAT practice, use the [SAT study plan](study-sat/plan.md) to choose a
+worksheet and review the corresponding skills.
 
 **For a full practice sitting, [print the pilot](#print-the-pilot).**
 The print instructions use `exam-1`. Each draft with a print manifest has
