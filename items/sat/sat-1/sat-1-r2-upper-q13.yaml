@@ -39,7 +39,7 @@ stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: the gardener's warning as more convincing, though the characters still follow their original plan in both drafts.
+  A: the gardener's warning as more convincing, though the characters open the gate at the originally planned time in both drafts.
   B: the gardener as more consequential, since his later warning changes the plan and the hero's longest speech contracts.
   C: the gardener as replacing the hero, since the later draft postpones the gate opening while the hero's speech contracts.
   D: the hero's speech as the cause of the delay, since it becomes shorter in the same draft as the plan changes.
@@ -52,11 +52,11 @@ rationale:
 - type: paragraph
   text: Choice B is correct. The early warning leaves the plan unchanged, while the later warning causes the others to postpone opening the gate. That altered cause and effect shows the gardener's greater influence; the hero's longest speech contracts at the same time. The speech change alone does not establish who causes the delay.
 - type: paragraph
-  text: Choice A conflicts with the later draft, where the warning changes the plan. Choice C confuses a change to the gate plan with replacing the hero, which the passage does not establish. Choice D assigns the delay to the hero's shorter speech, though the gardener's warning is what prompts the change.
+  text: Choice A conflicts with the later draft, where the warning postpones the opening beyond its originally planned time. Choice C confuses a change to the gate plan with replacing the hero, which the passage does not establish. Choice D assigns the delay to the hero's shorter speech, though the gardener's warning is what prompts the change.
 distractors:
 - option: A
   error: one-revision-detail
-  note: It claims the plan is unchanged, but only the later draft's warning prompts the others to postpone opening the gate.
+  note: It claims the characters open the gate at the originally planned time in both drafts, but the later draft's warning prompts them to postpone the opening.
 - option: C
   error: confuses-expansion-with-replacement
   note: A changed plan does not show that the gardener replaces the hero; the text only establishes a new response to the warning.

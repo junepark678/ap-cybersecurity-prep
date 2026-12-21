@@ -67,12 +67,14 @@ support:
 rationale:
 - type: paragraph
   text: Choice A is correct. The panel’s canal suggestion mattered, while the wall’s position led Ekwueme
-    to include the market route too. Both resident input and site context informed her final design, consistent
-    with her rejection of a binding vote.
+    to include the market route too. Both resident input and site context informed her final design. Although
+    Brandt argues that a vote gives residents a stake, the passage gives no evidence that Ekwueme would seek
+    a later vote after selecting a design; it shows her weighing panel advice before making her choice.
 - type: paragraph
   text: Choice B treats advice as decisive and ignores the site context. Choice C treats site context
-    as a reason to disregard residents, though Ekwueme retained the canal suggestion. Choice D places
-    consultation after the decision, contrary to the panel’s role.
+    as a reason to disregard residents, though Ekwueme retained the canal suggestion. Choice D proposes
+    a vote after design selection, but the passage only describes a panel advising Ekwueme before her choice;
+    it gives no evidence she would seek a later vote.
 distractors:
 - option: B
   error: treats-advice-as-binding
@@ -82,4 +84,4 @@ distractors:
   note: Rejects resident advice, though her final design retained the canal suggestion.
 - option: D
   error: consultation-after-decision
-  note: Moves advice after the choice, whereas the panel advised Ekwueme during the project.
+  note: Proposes a vote after design selection, though the passage only establishes that a resident panel advised Ekwueme before her choice and gives no evidence she would seek a later vote.

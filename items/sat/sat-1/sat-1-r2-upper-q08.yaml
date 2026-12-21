@@ -39,9 +39,9 @@ stem:
 - type: paragraph
   text: Which concern about the new loom is best supported by the sample, given the order and the comparison cloth?
 options:
-  A: Because the comparison sample has a soft edge too, the order's border may already be difficult to distinguish in the pattern.
+  A: The comparison sample's faint edge may reflect dye pooling, though the passage does not say whether its commissioned border is distinct.
   B: Since the new loom's sample shows a blur, the comparison sample must have been woven under easier conditions.
-  C: The new loom's sample raises a concern that the specified border may be harder to distinguish, though the soft edge alone does not establish why.
+  C: The new loom's sample raises concern about whether it shows the commissioned border distinctly, though the soft edge alone does not establish why.
   D: Because both samples have softened edges, the new loom's sample shows that its border is as legible as the comparison cloth's.
 key: C
 support:
@@ -52,22 +52,23 @@ rationale:
 - type: paragraph
   text: >-
     Choice C is correct. The order requires the pattern marked by the border, and
-    the new loom's trial sample blurs that border. The comparison cloth shows a
-    faint softened edge from dye pooling, so the blur does not establish that the
-    new loom caused it. Still, the sample raises a concern about how readily the
-    specified border can be distinguished. The faster shuttle and frame that
+    the new loom's trial sample blurs that border. The comparison cloth also has a
+    faint edge where dye pooled, but that detail does not establish whether its
+    commissioned border is distinct. The new loom's sample therefore raises a
+    concern about whether it shows the commissioned border distinctly, without
+    establishing the cause of the blur. The faster shuttle and frame that
     would not need yearly adjustment offer production advantages.
 - type: paragraph
   text: >-
-    Choice A overreads the comparison sample: its faint edge is attributed to dye
-    pooling, and the passage does not say the ordered border itself is difficult
-    to distinguish. Choice B invents a difference in weaving conditions; none is
+    Choice A addresses only the comparison sample: its faint edge may reflect dye
+    pooling, and the passage does not establish whether its commissioned border is
+    distinct. Choice B invents a difference in weaving conditions; none is
     given. Choice D treats two softened edges as proof of equal legibility, though
     the samples do not establish that the borders are equally clear.
 distractors:
 - option: A
   error: overreads-comparison-sample
-  note: The faint edge on the comparison cloth is attributed to dye pooling; the passage does not say the specified border is hard to distinguish there.
+  note: Addresses only the comparison sample's faint edge, which may reflect dye pooling; the passage does not establish whether its commissioned border is distinct.
 - option: B
   error: invents-condition-difference
   note: The passage gives no difference in conditions between the two samples, so the new loom's blur does not show that the comparison cloth was woven more easily.
