@@ -1,0 +1,63 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q12
+slot:
+  number: 41
+  module: mcq-b
+  unit: 5
+  strand: u5-mvt
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: logarithmic
+  context: none
+  calculator: {class: active, ops: [derivative, root]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: compute, given: formula, concept: mvt-point-numerical}
+stem:
+  - type: paragraph
+    text: >-
+      For \(f(x)=\ln(x+1)\) on the interval \([0,1]\), the Mean Value Theorem guarantees a value
+      \(c\) in \((0,1)\) such that \(f'(c)=\frac{f(1)-f(0)}{1-0}\). What is \(c\), to the nearest thousandth?
+options:
+  A: '\(0.100\)'
+  B: '\(0.250\)'
+  C: '\(0.400\)'
+  D: '\(0.443\)'
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      Since \(f'(x)=\frac{1}{x+1}\), the secant slope on \([0,1]\) is \(\ln 2\). Solve
+      \(\frac{1}{c+1}=\ln 2\), so \(c=\frac{1}{\ln 2}-1\approx0.442695\), which rounds to \(0.443\).
+  - type: math-display
+    tex: 'c=\frac{1}{\ln 2}-1\approx0.442695'
+methods:
+  - {name: solve-mvt-equation, summary: Set the derivative equal to the secant slope and solve for c.}
+  - {name: compare-derivative-and-average-rate, summary: Find where the derivative matches the average rate.}
+distractors:
+  - {option: A, error: halve-the-interval, note: Uses one tenth of the interval as the guaranteed point without equating the derivative and secant slope.}
+  - {option: B, error: use-midpoint-derivative, note: Substitutes the midpoint into the derivative and misreports the resulting slope as c.}
+  - {option: C, error: round-root-down, note: Rounds the root downward to the nearest tenth before expressing it to three decimal places.}
+calculator_path:
+  - op: derivative
+    expr: "ln(x+1)"
+    at: "1"
+    reads: f'(x)=1/(x+1).
+  - op: root
+    expr: "1/(x+1)-ln(2)"
+    interval: ["0", "1"]
+    reads: The MVT point c, approximately 0.442695.
+skeleton: Equate the derivative to the secant slope, then solve the resulting equation numerically for the interior point.
+params: {left: 0, right: 1, shift: 1}
+bindings:
+  - {in: stem, text: 'For \(f(x)=\ln(x+<<shift>>)\) on the interval \([<<left>>,<<right>>]\), the Mean Value Theorem guarantees a value \(c\) in \((<<left>>,<<right>>)\) such that \(f''(c)=\frac{f(<<right>>)-f(<<left>>)}{<<right>>-<<left>>}\).'}
+  - {in: path, text: 'ln(x+<<shift>>)'}
+  - {in: path, text: '1/(x+<<shift>>)-ln(2)'}
+task: What is \(c\), to the nearest thousandth?
