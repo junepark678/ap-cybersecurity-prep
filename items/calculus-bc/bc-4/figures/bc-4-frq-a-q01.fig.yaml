@@ -8,5 +8,4 @@ scale: 150
 curves:
   - {id: line, expr: 'x+1.5', domain: ['0', '1.25'], label: {text: 'y = x + 1.5', x: '0.25', y: '2.0'}}
   - {id: quintic, expr: 'x^5+0.2*sin(x)', domain: ['0', '1.25'], label: {text: 'y = x^5 + 0.2 sin(x)', x: '0.8', y: '0.8'}}
-region: {upper: line, lower: quintic, from: 0, to: 1.2026640546945782}
-points: []
+region: {upper: line, lower: quintic, from: 0, to: intersection}

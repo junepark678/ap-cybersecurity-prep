@@ -4,38 +4,39 @@ form: bc-4
 id: bc-4-frq-a-q01
 slot: {number: 1, module: frq-a, scope: ab-common, theme: area-volume, archetype: area-volume-calc, setting: none, representations: [graphical], figure: region, practice_points: [5, 1, 1, 2]}
 stem:
-  - {type: paragraph, text: 'The shaded region \(R\) is bounded in the first quadrant by the y-axis and the curves \(f(x)=x+1.5\) and \(g(x)=x^5+0.2\sin(x)\), where sine is evaluated in radians. Let \(b\) be their positive intersection, with \(1<b<1.25\), as shown.'}
+  - {type: paragraph, text: 'The shaded region \(R\) is bounded by the y-axis and \(f(x)=x+1.5\), \(g(x)=x^5+0.2\sin(x)\) (radians). Let \(b\) be the x-coordinate of their positive intersection, as shown.'}
   - {type: figure}
 figure:
   spec: figures/bc-4-frq-a-q01.fig.yaml
   svg: figures/bc-4-frq-a-q01.svg
-  alt: 'Graph of y = x + 1.5 and y = x^5 + 0.2 sin(x), with the region bounded by the y-axis and their positive intersection shaded; the curves are shown on [0, 1.25].'
-  long_description: 'The line y = x + 1.5 and curve y = x^5 + 0.2 sin(x) are shown for 0 <= x <= 1.25. The region between them is shaded from the y-axis to their positive intersection at x = b, approximately 1.2026640547. The line is above the curve on this interval. No points are marked.'
-params: {power: 5}
+  alt: 'Graph of y = x + 1.5 and y = x^5 + 0.2 sin(x) with the region between them shaded from x = 0 to the point where the curves meet, and no marked points.'
+  long_description: 'Reading from left to right, the curve y = x + 1.5 starts at (0, 1.5), rises to (1.25, 2.75). Reading from left to right, the curve y = x^5 + 0.2 sin(x) starts at (0, 0), rises to (1.25, about 3.24). The shaded region is bounded above by the curve y = x + 1.5, below by the curve y = x^5 + 0.2 sin(x) and on the left by the vertical line x = 0; on the right the two curves meet at (about 1.2, about 2.7).'
+params: {offset: 1.5, power: 5, scale: 0.2, left: 0}
 bindings:
-  - {in: stem, text: 'The shaded region \(R\) is bounded in the first quadrant by the y-axis and \(f(x)=x+1.5\), \(g(x)=x^<<power>>+0.2\sin(x)\) (radians), from \(x=0\) to their positive intersection \(x=b\), as shown.'}
-  - {in: figure, at: curves.line.expr, text: 'x+1.5'}
-  - {in: figure, at: curves.quintic.expr, text: 'x^<<power>>+0.2*sin(x)'}
-  - {in: figure, at: curves.line.label, text: 'y = x + 1.5'}
-  - {in: figure, at: curves.quintic.label, text: 'y = x^5 + 0.2 sin(x)'}
-  - {in: figure, at: region.from, text: '0'}
-  - {in: figure, at: region.to, text: '1.2026640546945782'}
+  - {in: stem, text: 'The shaded region \(R\) is bounded by the y-axis and \(f(x)=x+<<offset>>\), \(g(x)=x^<<power>>+<<scale>>\sin(x)\) (radians). Let \(b\) be the x-coordinate of their positive intersection, as shown.'}
+  - {in: figure, at: curves.line.expr, text: 'x+<<offset>>'}
+  - {in: figure, at: curves.quintic.expr, text: 'x^<<power>>+<<scale>>*sin(x)'}
+  - {in: figure, at: curves.line.label, text: 'y = x + <<offset>>'}
+  - {in: figure, at: curves.quintic.label, text: 'y = x^<<power>> + <<scale>> sin(x)'}
+  - {in: figure, at: region.from, text: '<<left>>'}
+  - {in: figure, at: region.to, text: intersection}
 parts:
   - part: a
     slot: {strand: u8-area, calculator: {class: active, ops: [intersect, integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
     tags: {unit: 8, skill_groups: ['1.C-1.D', '1.E-1.F', '4.A-4.E']}
-    stem: [{type: paragraph, text: 'Use a calculator to find the positive intersection b in (1, 1.25). Find the area of R in square units by showing and evaluating the definite integral from 0 to b; retain the full calculator precision for b and report the area to three decimal places.'}]
-    task: Use a calculator to find the positive intersection b in (1, 1.25). Find the area of R in square units by showing and evaluating the definite integral from 0 to b; retain the full calculator precision for b and report the area to three decimal places.
-    skeleton: Use a calculator to find b in (1, 1.25), then integrate f-g using the unrounded intersection. Report the area in square units to three decimals.
-    params: {}
+    stem: [{type: paragraph, text: 'Use a calculator to find b in (1, 1.25), then find the area of R in square units by showing and evaluating the definite integral from 0 to b. Use the unrounded intersection value and report the area to three decimal places.'}]
+    task: Use a calculator to find b in (1, 1.25), then find the area of R in square units by showing and evaluating the definite integral from 0 to b. Use the unrounded intersection value and report the area to three decimal places.
+    skeleton: Use a calculator to find b, then integrate f-g from the left bound to b. Report the area in square units to three decimals.
+    params: {lower: 1, upper: 1.25}
     bindings:
+      - {in: stem, at: '0', text: 'Use a calculator to find b in (<<lower>>, <<upper>>), then find the area of R in square units by showing and evaluating the definite integral from 0 to b. Use the unrounded intersection value and report the area to three decimal places.'}
       - {in: path, text: '(x+1.5)-(x^5+0.2*sin(x))'}
     calculator_path:
       - {op: intersect, exprs: ['x+1.5', 'x^5+0.2*sin(x)'], interval: ['1', '1.25'], reads: 'The positive intersection is b = 1.2026640546945782; retain full precision.'}
       - {op: integral, expr: '(x+1.5)-(x^5+0.2*sin(x))', from: '0', to: '1.2026640546945782', reads: 'Area = 1.894841268474686, which rounds to 1.895 or truncates to 1.894.'}
     answer: {text: 'The area is \(1.895\) square units.', value: '1.895'}
     solution:
-      - {type: math-display, tex: '\text{Area} = \int_0^b [(x+1.5)-(x^5+0.2\sin x)]\,dx = 1.894841268474686 \approx 1.895'}
+      - {type: math-display, tex: 'b \approx 1.2026640546945782; \quad \text{Area} = \int_0^b [(x+1.5)-(x^5+0.2\sin x)]\,dx = 1.894841268474686 \approx 1.895'}
       - {type: paragraph, text: 'The area is \(1.895\) square units.'}
     methods:
       - {name: upper-minus-lower, summary: Integrate the upper curve minus the lower curve between the intersection points.}
