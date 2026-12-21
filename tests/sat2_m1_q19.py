@@ -94,71 +94,80 @@ def q20():
 
 def q21():
     item = load("sat-2-m1-q21")
-    base, given, coeff, other = inputs(
+    base, given, power, coefficient = inputs(
         item,
         "base",
-        "x_value",
-        "coeff",
-        "other",
+        "given",
+        "power",
+        "coefficient",
         task="what is the value of",
         bindings=[
             bound(
                 "stem",
-                r"If \(<<base>>^x=<<x_value>>\), what is the value of "
-                r"\(\frac{<<coeff>>\cdot <<base>>\cdot <<base>>^x+<<other>>\cdot <<base>>^x}{<<base>>^x}\)?",  # noqa: E501
+                r"If \(<<base>>^x=<<given>>\), what is the value of "
+                r"\(\frac{<<base>>^{<<power>>x}+<<coefficient>>\cdot<<base>>^x}{<<base>>^x}\)?",
             )
         ],
     )
-    by_factoring = coeff * base + other
-    by_cancellation = (coeff * base * given + other * given) / given
-    need(by_factoring == by_cancellation, "q21 methods disagree")
-    value = by_factoring
-    need(given == 4, "q21 substitution value changed")
+    by_exponent_law = given ** (power - 1) + coefficient
+    by_termwise_cancellation = (given**power + coefficient * given) / given
+    need(by_exponent_law == by_termwise_cancellation, "q21 methods disagree")
+    value = by_exponent_law
+    need(base == 3 and power == 2, "q21 exponential parameters changed")
     options = numeric_options(item)
     keyed(item, [k for k, v in options.items() if v == value])
     need(
-        options["A"] == coeff + other
-        and options["C"] == coeff * base + (other + 2)
-        and options["D"] == coeff * base**2 + other,
+        options["A"] == coefficient
+        and options["C"] == power * base + coefficient
+        and options["D"] == given**power + coefficient * given,
         "q21 distractors do not reproduce",
     )
     return record(
         "exact",
-        f"{coeff}*{base}+{other} = {value}",
-        ["factor common exponential", "cancel denominator term by term"],
+        f"{given}^{power - 1}+{coefficient} = {value}",
+        ["apply quotient exponent law then substitute", "substitute into both terms and divide"],
         None,
     )
 
 
 def q22():
     item = load("sat-2-m1-q22")
-    a, b, c1, d = inputs(
+    a, b, rhs, ycoef = inputs(
         item,
         "a",
         "b",
-        "c1",
-        "d",
-        task=r"What is the value of \(k+c\)?",
+        "rhs",
+        "ycoef",
+        task=r"What is the value of \(kc\)?",
         bindings=[
             bound(
                 "stem",
-                r"The system \(<<a>>x−<<b>>y=<<c1>>\) and \(kx+<<d>>y=c\) has infinitely many solutions, where \(k\) and \(c\) are constants. What is the value of \(k+c\)?",  # noqa: E501
+                r"The system \(<<a>>x+<<b>>y=<<rhs>>\) and "
+                r"\(kx+<<ycoef>>y=c\) has infinitely many solutions, where "
+                r"\(k\) and \(c\) are constants. What is the value of \(kc\)?",
             )
         ],
     )
-    scale = -d / b
-    val = scale * a + scale * c1
-    need(val == (a * (-d) - c1 * d) / b, "q22 methods disagree")
+    scale = ycoef / b
+    k, c = scale * a, scale * rhs
+    val = k * c
+    need(val == (a * ycoef / b) * (rhs * ycoef / b), "q22 methods disagree")
     options = numeric_options(item)
     keyed(item, [k for k, v in options.items() if v == val])
+    wrong_c = rhs - b
     need(
-        options["B"] == val + 3 and options["C"] == a * d / b + scale * c1 and options["D"] == -val,
+        options["B"] == k * wrong_c
+        and options["C"] == a * b
+        and options["D"] == a * a + c,
         "q22 distractors do not reproduce",
     )
     return record(
         "exact",
-        f"scale={scale}; k+c={val}",
-        ["scale both coefficients", "combine scaled constants algebraically"],
+        f"scale={scale}; k={k}, c={c}; kc={val}",
+        [
+            "compare y-coefficients then multiply constants",
+            "scale x-coefficient and constant independently",
+        ],
         None,
     )
 
@@ -172,28 +181,29 @@ def test_real_items():
 
 
 def test_changed_key_is_rejected():
-    item = load("sat-2-m1-q20")
+    item = load("sat-2-m1-q21")
     item["key"] = "A"
     with pytest.raises(checks.CheckFailure):
-        keyed(item, ["C"])
+        keyed(item, ["B"])
 
 
 def test_changed_parameter_is_rejected():
-    item = load("sat-2-m1-q20")
-    item["params"]["extra"] += 1
+    item = load("sat-2-m1-q22")
+    item["params"]["a"] += 1
     with pytest.raises(checks.CheckFailure):
         inputs(
             item,
-            "boxes",
-            "bolts",
-            "extra",
-            task="How many bolts are in each box afterward?",
+            "a",
+            "b",
+            "rhs",
+            "ycoef",
+            task=r"What is the value of \(kc\)?",
             bindings=[
                 bound(
                     "stem",
-                    "A workshop packs <<boxes>> identical boxes with a total of <<bolts>> bolts, distributing them equally. Each box is then given <<extra>> additional bolts. How many bolts are in each box afterward?",  # noqa: E501
+                    r"The system \(<<a>>x+<<b>>y=<<rhs>>\) and "
+                    r"\(kx+<<ycoef>>y=c\) has infinitely many solutions, where "
+                    r"\(k\) and \(c\) are constants. What is the value of \(kc\)?",
                 ),
-                bound("path", "<<bolts>>/<<boxes>>"),
-                bound("path", "<<bolts>>/<<boxes>>+<<extra>>"),
             ],
         )

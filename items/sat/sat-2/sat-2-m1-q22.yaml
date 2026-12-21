@@ -24,48 +24,49 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: dependent-linear-system
+  task_shape: scale-dependent-system-and-find-product
   concept: proportional-equations
   evidence_kind: symbolic
-  direction: determine-constant-sum
+  direction: determine-constant-product
 stem:
 - type: paragraph
-  text: The system \(7x−4y=12\) and \(kx+12y=c\) has infinitely many solutions, where \(k\) and \(c\)
-    are constants. What is the value of \(k+c\)?
+  text: The system \(6x+4y=10\) and \(kx+2y=c\) has infinitely many solutions, where \(k\) and \(c\) are
+    constants. What is the value of \(kc\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. Multiplying the first equation by −3 matches the y-coefficient 12, giving
-    \(k=−21\) and \(c=−36\). Thus \(k+c=−57\).
+  text: 'Choice A is correct. For infinitely many solutions, the second equation must be half the first:
+    \(k=3\) and \(c=5\). Their product is \(kc=3\cdot5=15\).'
 - type: paragraph
-  text: Choice B is incorrect. After finding the correct sum, subtracts the scale factor 3 once more.
+  text: Choice B is incorrect. If the constant is mistakenly found as (10-4=6), the product is (3cdot6=18).
 - type: paragraph
-  text: Choice C is incorrect. Reverses the sign of k while retaining c=−36, giving 21−36=−15.
+  text: Choice C is incorrect. Multiplies the first equation’s coefficients, (6cdot4=24), instead of finding
+    k and c.
 - type: paragraph
-  text: Choice D is incorrect. Uses multiplier 3 instead of −3 and obtains positive constants.
+  text: 'Choice D is incorrect. Uses the unscaled first x-coefficient and right side, then adds 1: (6cdot6+5=41).'
 distractors:
 - option: B
-  error: arithmetic-in-sum
-  note: After finding the correct sum, subtracts the scale factor 3 once more.
+  error: adds-constants
+  note: Uses (10-4=6) for c instead of scaling the right side, then computes (3cdot6=18).
 - option: C
-  error: sign-error-x-coefficient
-  note: Reverses the sign of k while retaining c=−36, giving 21−36=−15.
+  error: reports-original-constant
+  note: Multiplies the first equation’s coefficients, (6cdot4=24), instead of finding k and c.
 - option: D
-  error: positive-scale
-  note: Uses multiplier 3 instead of −3 and obtains positive constants.
-skeleton: For infinitely many solutions, scale one equation completely to match the other.
+  error: does-not-scale-constant
+  note: 'Uses the unscaled x-coefficient and adds the scaled right side: (6\cdot6+5=41).'
+skeleton: Match coefficients in dependent equations to find both constants, then apply the requested operation.
 params:
-  a: 7
+  a: 6
   b: 4
-  c1: 12
-  d: 12
-task: What is the value of \(k+c\)?
+  rhs: 10
+  ycoef: 2
+task: What is the value of \(kc\)?
 bindings:
 - in: stem
-  text: The system \(<<a>>x−<<b>>y=<<c1>>\) and \(kx+<<d>>y=c\) has infinitely many solutions, where \(k\)
-    and \(c\) are constants. What is the value of \(k+c\)?
+  text: The system \(<<a>>x+<<b>>y=<<rhs>>\) and \(kx+<<ycoef>>y=c\) has infinitely many solutions, where
+    \(k\) and \(c\) are constants. What is the value of \(kc\)?
 options:
-  A: '-57'
-  B: '-54'
-  C: '-15'
-  D: '57'
+  A: '15'
+  B: '18'
+  C: '24'
+  D: '41'
 key: A
