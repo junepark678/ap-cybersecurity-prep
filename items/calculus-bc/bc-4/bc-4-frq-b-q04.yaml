@@ -1,0 +1,158 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-frq-b-q04
+slot:
+  number: 6
+  module: frq-b
+  scope: bc
+  theme: series
+  archetype: taylor-derivative-pattern
+  setting: none
+  representations: [analytic]
+  figure: none
+  practice_points: [2, 1, 5, 1]
+stem:
+- type: paragraph
+  text: 'Let \\(f(x)=\\ln(1+x)\\), defined for \\(x>-1\\). Let \\(P_<<degree>>(x)\\) be the degree-<<degree>> Taylor polynomial for \\(f\\) centered at \\(<<center>>\\).'
+params: {degree: 3, center: 0, test_point: 0.5, start: 1}
+bindings:
+- in: stem
+  text: 'Let \(f(x)=\ln(1+x)\), defined for \(x>-1\). Let \(P_<<degree>>(x)\) be the degree-<<degree>> Taylor polynomial for \(f\) centered at \(<<center>>\).'
+parts:
+- part: a
+  slot: {strand: u10-taylor-series, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 360}
+  tags: {unit: 10, skill_groups: ['1.E-1.F', '2.C-2.E', '4.A-4.E']}
+  stem: [{type: paragraph, text: 'Find \(f^{(n)}(x)\) for integers \(n\geq <<start>>\), and use the derivative pattern to find \(P_<<degree>>(x)\).'}]
+  task: 'Find \(f^{(n)}(x)\) for integers \(n\geq <<start>>\), and use the derivative pattern to find \(P_<<degree>>(x)\).'
+  skeleton: Differentiate a logarithm repeatedly to identify the general derivative pattern and construct a Taylor polynomial.
+  params: {}
+  bindings: [{in: stem, text: 'Find \(f^{(n)}(x)\) for integers \(n\geq <<start>>\), and use the derivative pattern to find \(P_<<degree>>(x)\).'}]
+  answer: {text: '\(f^{(n)}(x)=(-1)^{n-1}(n-1)!/(1+x)^n\), so \(P_<<degree>>(x)=x-x^2/2+x^3/3\).'}
+  solution:
+  - {type: paragraph, text: 'The first derivatives are \(f\prime(x)=1/(1+x)\), \(f\prime\prime(x)=-1/(1+x)^2\), and \(f^{(3)}(x)=2/(1+x)^3\). Differentiating the pattern gives \(f^{(n)}(x)=(-1)^{n-1}(n-1)!/(1+x)^n\).'}
+  - {type: math-display, tex: 'P_3(x)=f(0)+f\prime(0)x+\frac{f\prime\prime(0)}{2!}x^2+\frac{f^{(3)}(0)}{3!}x^3=x-\frac{x^2}{2}+\frac{x^3}{3}'}
+  methods:
+  - {name: repeated-derivative-pattern, summary: "Differentiate repeatedly, identify the factorial and sign pattern, then form the Taylor polynomial."}
+  space: {pages: 1, fits: The derivative pattern and polynomial fit in four lines.}
+  rubric:
+  - id: a1
+    skill_group: '2.C-2.E'
+    kind: procedure
+    earns: Gives the general derivative \((-1)^{n-1}(n-1)!/(1+x)^n\), or correctly gives the first three derivatives showing the pattern.
+    not_earned: Gives an incorrect sign, factorial, or denominator power.
+    methods: [repeated-derivative-pattern]
+    examples:
+      earning: {response: 'The first three derivatives are \(1/(1+x),-1/(1+x)^2,2/(1+x)^3\).', verdict: 'Earned: these establish the required alternating factorial pattern.'}
+      not_earning: {response: '\(f^{(2)}(x)=1/(1+x)^2\).', verdict: 'Not earned: the second derivative sign is incorrect.'}
+  - id: a2
+    skill_group: '1.E-1.F'
+    kind: procedure
+    earns: Gives \(P_<<degree>>(x)=x-x^2/2+x^3/3\) or an equivalent polynomial.
+    not_earned: Omits a term or uses an incorrect Taylor coefficient.
+    depends: {rule: follows, point: a1}
+    methods: [repeated-derivative-pattern]
+    examples:
+      earning: {response: '\(x-x^2/2+x^3/3\)', verdict: 'Earned: the coefficients use the derivatives at zero and factorial denominators.'}
+      not_earning: {response: '\(x-x^2/2+x^3/6\)', verdict: 'Not earned: the cubic coefficient is incorrect.'}
+  - id: a3
+    skill_group: '1.E-1.F'
+    kind: procedure
+    earns: Correctly evaluates the derivatives at the center and forms the Taylor coefficients through degree \(<<degree>>\).
+    not_earned: Uses incorrect derivative values or factorial denominators.
+    depends: {rule: follows, point: a2}
+    methods: [repeated-derivative-pattern]
+    examples:
+      earning: {response: ' \(f(0)=0, f\prime(0)=1, f\prime\prime(0)=-1, f^{(3)}(0)=2\)', verdict: 'Earned: the coefficient inputs come from evaluating the derivative pattern at the center.'}
+      not_earning: {response: '\(f\prime\prime(0)=1\)', verdict: 'Not earned: the second derivative value has the wrong sign.'}
+  - id: a4
+    skill_group: '4.A-4.E'
+    kind: notation
+    earns: Gives the Taylor polynomial in standard polynomial notation with correct coefficients.
+    not_earned: Gives an expression that is not a polynomial of the requested degree or has incorrect coefficients.
+    depends: {rule: follows, point: a3}
+    methods: [repeated-derivative-pattern]
+    examples:
+      earning: {response: '\(P_3(x)=x-x^2/2+x^3/3\)', verdict: 'Earned: this is the correctly formed Taylor polynomial.'}
+      not_earning: {response: '\(P_3(x)=x-x^2/2+x^3/6\)', verdict: 'Not earned: the cubic coefficient is incorrect.'}
+- part: b
+  slot: {strand: u10-interval, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
+  tags: {unit: 10, skill_groups: ['3.B-3.D', '3.E-3.G']}
+  stem: [{type: paragraph, text: 'Find the interval of convergence of the Taylor series for (f). Test each endpoint.'}]
+  task: 'Find the interval of convergence of the Taylor series for (f). Test each endpoint.'
+  skeleton: Use the derivative coefficients to find the radius and test both endpoints in the original series.
+  params: {}
+  bindings: [{in: stem, text: 'Find the interval of convergence of the Taylor series for \(f\). Test each endpoint.'}]
+  answer: {text: 'The interval of convergence is \((-1,1]\).', interval: ['-1', '1']}
+  solution:
+  - {type: math-display, tex: '\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^n}{n},\qquad \lim_{n\to\infty}\left|\frac{x^{n+1}}{n+1}\frac{n}{x^n}\right|=|x|'}
+  - {type: paragraph, text: 'The radius is 1, so the open interval is \((-1,1)\). At \(x=1\), the alternating harmonic series converges. At \(x=-1\), the terms are \(-1/n\), so the harmonic series diverges. The interval is \((-1,1]\).'}
+  methods:
+  - {name: ratio-test-endpoints, summary: Use the Ratio Test for the radius and test each endpoint in the original series.}
+  - {name: root-test-endpoints, summary: Use the Root Test for the radius and test each endpoint in the original series.}
+  space: {pages: 1, fits: "The ratio, open interval, and endpoint tests fit in three lines."}
+  rubric:
+  - id: b1
+    skill_group: '3.B-3.D'
+    kind: justification
+    earns: Finds radius 1 and open interval \((-1,1)\) by a valid ratio or root argument, then tests both endpoints in the original series and concludes \((-1,1]\); consistently carried radius and endpoints earn follow-through.
+    not_earned: Omits an endpoint, treats the ratio test as deciding an endpoint, or gives an unsupported endpoint classification.
+    methods: [ratio-test-endpoints, root-test-endpoints]
+    examples:
+      earning: {response: 'The radius is 1. At 1 the alternating harmonic series converges; at -1 the negative harmonic series diverges, giving \((-1,1]\).', verdict: 'Earned: both endpoints are tested in the original series.'}
+      not_earning: {response: 'The ratio test gives \(|x|<1\), so the interval is \([-1,1]\).', verdict: 'Not earned: neither endpoint is established by the Ratio Test.'}
+- part: c
+  slot: {strand: u10-lagrange, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
+  tags: {unit: 10, skill_groups: ['1.E-1.F', '3.B-3.D', '3.E-3.G']}
+  stem: [{type: paragraph, text: 'Use the Lagrange error bound to find an upper bound for \(|f(<<test_point>>)-P_<<degree>>(<<test_point>>)|\). Show how you choose the maximum derivative bound.'}]
+  task: 'Use the Lagrange error bound to find an upper bound for \(|f(<<test_point>>)-P_<<degree>>(<<test_point>>)|\). Show how you choose the maximum derivative bound.'
+  skeleton: Bound the fourth derivative on the interval between center and evaluation point and apply the Lagrange remainder formula.
+  params: {}
+  bindings: [{in: stem, text: 'Use the Lagrange error bound to find an upper bound for \(|f(<<test_point>>)-P_<<degree>>(<<test_point>>)|\). Show how you choose the maximum derivative bound.'}]
+  answer: {text: 'The error is at most \(1/64\).', value: '0.09375'}
+  solution:
+  - {type: paragraph, text: 'The Lagrange remainder satisfies \(|R_3(<<test_point>>)|\leq M(<<test_point>>)^4/4!\), where \(M\) bounds \(|f^{(4)}(x)|\) on \([0,<<test_point>>]\). Since \(f^{(4)}(x)=-6/(1+x)^4\), we may take \(M=6\).'}
+  - {type: math-display, tex: '|R_3(<<test_point>>)|\leq\frac{6(<<test_point>>)^4}{4!}=\frac{1}{64}'}
+  methods:
+  - {name: lagrange-remainder-bound, summary: Bound the next derivative on the interval and apply the Lagrange remainder formula.}
+  space: {pages: 1, fits: The fourth derivative bound and substitution fit in three lines.}
+  rubric:
+  - id: c1
+    skill_group: '3.B-3.D'
+    kind: justification
+    earns: Gives \(f^{(4)}(x)=-6/(1+x)^4\) and a valid maximum absolute bound on \([0,<<test_point>>]\), including \(M=6\).
+    not_earned: Uses a wrong derivative or a value of M that does not bound the derivative on the interval.
+    methods: [lagrange-remainder-bound]
+    examples:
+      earning: {response: '\(|f^{(4)}(x)|=6/(1+x)^4\leq6\) on \([0,<<test_point>>]\), so take \(M=6\).', verdict: 'Earned: the bound holds throughout the required interval.'}
+      not_earning: {response: 'Take \(M=6/(3/2)^4\) because that is the value at the far endpoint.', verdict: 'Not earned: the absolute derivative is largest at zero, not at the far endpoint.'}
+  - id: c2
+    skill_group: '3.B-3.D'
+    kind: justification
+    earns: Applies \(M|x-a|^4/4!\) with center \(a=0\) and evaluation point \(x=<<test_point>>\), carrying forward a valid M from c1.
+    not_earned: Uses the wrong order factorial or distance, or applies a Taylor bound centered elsewhere.
+    depends: {rule: follows, point: c1}
+    methods: [lagrange-remainder-bound]
+    examples:
+      earning: {response: '\(6(<<test_point>>)^4/4!\)', verdict: 'Earned: the degree-three Lagrange bound uses the fourth derivative.'}
+      not_earning: {response: '\(6(<<test_point>>)^3/3!\)', verdict: 'Not earned: the degree-three remainder uses power four and denominator 4!.'}
+  - id: c3
+    skill_group: '3.E-3.G'
+    kind: justification
+    earns: Simplifies the valid carried bound to \(1/64\) or a weaker correct numerical upper bound.
+    not_earned: Gives an error estimate smaller than the valid bound or an arithmetic result inconsistent with the carried expression.
+    depends: {rule: follows, point: c2}
+    methods: [lagrange-remainder-bound]
+    examples:
+      earning: {response: '\(6/16/24=1/64\)', verdict: 'Earned: the Lagrange expression simplifies correctly.'}
+      not_earning: {response: '\(6(<<test_point>>)^4/4!=1/32\)', verdict: 'Not earned: the arithmetic does not match the expression.'}
+  - id: c4
+    skill_group: '3.E-3.G'
+    kind: justification
+    earns: Explains why M bounds \(|f^{(4)}|\) over the full interval, states the error is at most \(1/64\), and compares this with 0.1.
+    not_earned: States M without establishing a bound on the full interval, or reports the bound as the actual error.
+    depends: {rule: follows, point: c1}
+    methods: [lagrange-remainder-bound]
+    examples:
+      earning: {response: 'For \(0\leq x\leq<<test_point>>\), \(1+x\geq1\), so \(6/(1+x)^4\leq6\); hence error \(\leq1/64<0.1\).', verdict: 'Earned: the inequality covers the interval and establishes the tolerance.'}
+      not_earning: {response: 'At \(x=<<test_point>>\), the fourth derivative has magnitude less than 6.', verdict: 'Not earned: checking one point does not bound the derivative throughout the interval.'}
