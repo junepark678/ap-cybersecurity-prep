@@ -1,9 +1,9 @@
 schema_version: 1
 id: sat-3-r1-q12
 kind: line-graph
-title: Readable newspaper text by digitization method across trials
+title: Water uptake by timber coating across treatment cycles
 x_label: Trial
-y_label: Readable lines per page
+y_label: Water uptake (mL)
 categories:
 - '0'
 - '1'
@@ -12,21 +12,21 @@ categories:
 - '4'
 series:
 - id: screened
-  label: Flatbed scanner
+  label: Wax coating
   values:
-  - 0
-  - 8
+  - 40
+  - 32
+  - 24
+  - 19
   - 16
-  - 23
-  - 29
 - id: open
-  label: Camera stand
+  label: Ceramic coating
   values:
-  - 0
+  - 40
+  - 30
+  - 18
   - 12
-  - 25
-  - 38
-  - 50
+  - 9
 y:
   min: 0
   max: 50

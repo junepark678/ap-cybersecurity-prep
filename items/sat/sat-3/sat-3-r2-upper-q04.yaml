@@ -24,52 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: design-adapted-to-commission-purpose
-  evidence_kind: commission-aim-and-design-response
-  direction: characterize-choices-by-purpose
+  concept: made-for-specific-productions
+  evidence_kind: paired-commission-details
+  direction: characterize-artifacts
 passage:
   kind: text
   paragraphs:
-  - A design workshop received two commissions for civic halls. The first hall was intended for
-    ceremonies honoring local builders, so the workshop placed carved tools around a broad central
-    mural. The second was a reading hall meant to feel quiet and open; the workshop instead used
-    low shelves, pale wood, and narrow bands of light. The workshop’s choices were ______, responding
-    to what each hall was meant to do.
+  - A small theater company asked a metalworker to make two stage pieces. For a comedy set in a
+    crowded train station, the worker assembled a rack of luggage tags that could be rearranged
+    between scenes. For a play about a lighthouse keeper, the worker made one fixed brass dial,
+    its face worn smooth around a single mark. The two objects were ______, each taking a different
+    form within the company’s productions.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: repetitive
-  B: purposeful
-  C: coincidental
-  D: technical
+  A: mass-produced
+  B: bespoke
+  C: interchangeable
+  D: improvised
 key: B
 support:
   quotes:
-  - intended for ceremonies honoring local builders
-  - a reading hall meant to feel quiet and open
+  - For a comedy set in a crowded train station
+  - For a play about a lighthouse keeper
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. The workshop chose different features to suit each hall’s stated use:
-    ceremonial imagery for honoring builders and open, quiet finishes for reading.'
+  text: 'Choice B is correct. The worker made distinct objects for two particular productions, including
+    details tied to each setting: rearrangeable luggage tags and a worn lighthouse dial.'
 - type: paragraph
-  text: Choice A is incorrect. The two halls received different features suited to different uses,
-    rather than the same design repeated.
+  text: Choice A is incorrect. Nothing suggests the objects were manufactured in quantity; each
+    is described as a particular stage piece.
 - type: paragraph
-  text: Choice C is incorrect. The described choices correspond directly to each hall’s intended
-    use, not to chance.
+  text: Choice C is incorrect. The luggage rack changes between scenes, but the fixed dial has a
+    different form and role.
 - type: paragraph
-  text: Choice D is incorrect. The passage emphasizes why features were selected for each hall,
-    rather than a change in construction technique.
+  text: Choice D is incorrect. The passage describes what was made, not whether the worker created
+    it spontaneously or without preparation.
 distractors:
 - option: A
-  error: ignores-distinct-commission-aims
-  note: The two halls received different features suited to different uses, rather than the same
-    design repeated.
+  error: ignores-specificity
+  note: Nothing suggests the objects were manufactured in quantity; each is described as a particular
+    stage piece.
 - option: C
-  error: ignores-design-response
-  note: The described choices correspond directly to each hall’s intended use, not to chance.
+  error: ignores-difference
+  note: The luggage rack changes between scenes, but the fixed dial has a different form and role.
 - option: D
-  error: overfocuses-on-method
-  note: The passage emphasizes why features were selected for each hall, rather than a change in
-    construction technique.
+  error: unsupported-process
+  note: The passage describes what was made, not whether the worker created it spontaneously or
+    without preparation.
