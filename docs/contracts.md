@@ -936,12 +936,14 @@ names that mode.
 A plan sitting offers the reference sheet (#377, ADR 0003 section 5) wherever the open part's `tools.reference` is
 true, and nowhere else: a Reading and Writing module, a break and every legacy sitting draw no Reference control. The
 sheet opens as a non-modal panel docked at the left of the content band, with focus on the sheet, which scrolls; the
-band narrows by its width. Below 1280 px (the 960 px floor plus the sheet) an open sheet floats a docked calculator
-at the band's right, without Dock, and a floating calculator is kept beside the sheet, never over it. Expiry and a
-confirmed finish withdraw the sheet with the calculator, and it stays withdrawn while a failed save waits for Retry.
-It stays open from prompt to prompt and closes when its part ends, at a break, a pause or leaving; whether it is open
-belongs to the window, never to the attempt. Escape and Close return focus to the Reference button. The sheet's
-content and figures are the app's own and contain no exam brand; its figures pass the ADR 0008 figure subset.
+band narrows by its width. Below 1280 px (the 960 px floor plus the sheet) an open sheet floats a docked calculator at
+the band's right, without Dock, and a floating calculator is kept beside the sheet, never over it. Expiry and a
+confirmed finish withdraw the sheet with the calculator. After expiry it stays withdrawn while a failed save waits for
+Retry; a confirmed finish whose save fails does not take effect, and the part's Reference and Calculator buttons come
+back with Retry in view. The sheet stays open from prompt to prompt and closes when its part ends, at a break, a pause
+or leaving; whether it is open belongs to the window, never to the attempt. Escape and Close return focus to the
+Reference button. The sheet's content and figures are the app's own and contain no exam brand; its figures pass the
+ADR 0008 figure subset.
 
 Each new v2 attempt records `state.times` (#373): for each timed module it locks, `{ used, endedBy }`. `used` is the
 time the module took in whole milliseconds: its allowed time under the attempt's timing less what was left on its clock

@@ -785,6 +785,21 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
     act(() => { render(h(Host, { crowded: false }), host); });
     expect([panel().dataset.placement, docked]).toEqual(['floating', false]);
     expect(button(calculatorText.dockPanel)).toBeDefined();
+    // Narrowed again with focus on Dock: Dock goes, and focus moves to Move calculator, not to the page.
+    act(() => { button(calculatorText.dockPanel)!.focus(); });
+    act(() => { render(h(Host, { crowded: true }), host); });
+    expect(button(calculatorText.dockPanel)).toBeUndefined();
+    expect(document.activeElement).toBe(button(calculatorText.movePanel));
+    // Focus elsewhere in the panel stays where it is.
+    act(() => { render(h(Host, { crowded: false }), host); });
+    act(() => { button(calculatorText.closeCalculator)!.focus(); });
+    act(() => { render(h(Host, { crowded: true }), host); });
+    expect(document.activeElement).toBe(button(calculatorText.closeCalculator));
+    // Dock itself still hands focus to Move calculator once the panel is docked.
+    act(() => { render(h(Host, { crowded: false }), host); });
+    act(() => { button(calculatorText.dockPanel)!.click(); });
+    expect([panel().dataset.placement, docked]).toEqual(['docked', true]);
+    expect(document.activeElement).toBe(button(calculatorText.movePanel));
   });
 
   it('a workspace on its own keeps its toolbar mode switch (#347)', () => {

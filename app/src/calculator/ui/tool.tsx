@@ -233,6 +233,24 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
   const floating = !placement.docked || crowded;
   const movable = !!onPlacement;
   const moveHandle = useRef<HTMLButtonElement>(null);
+  // #377: Dock goes while the band has no room to dock, so a window narrowed with focus on Dock would drop focus to
+  // the page. Its ref is let go while it is still in the document, so whether it had focus is known before it goes,
+  // and focus moves to Move calculator, the bar's handle, once the panel is drawn without it. The ref stays one
+  // function, so it is let go only when Dock goes.
+  const dockHadFocus = useRef(false);
+  const dockButton = useRef<HTMLButtonElement | null>(null);
+  const trackDock = useRef((button: HTMLButtonElement | null) => {
+    if (!button && dockButton.current && dockButton.current === document.activeElement) dockHadFocus.current = true;
+    dockButton.current = button;
+  }).current;
+  useLayoutEffect(() => {
+    if (!dockHadFocus.current) return;
+    dockHadFocus.current = false;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    moveHandle.current?.focus({ preventScroll: true });
+    revealFocus(panel.current);
+  });
 
   // Below the frame's 960 x 540 floor (a 320 px window, 200% zoom) the frame scrolls, and a move from the keyboard,
   // Dock, or a band that changes size under the panel can carry the focused control out of the window. So once the
@@ -327,7 +345,7 @@ export function CalculatorPanel({ store, onClose, graphPanel, placement = DOCKED
       <span class="CalcPanel__actions">
         {/* Dock goes once the panel is docked, so focus stays in the panel, on the handle that floats it again. While
             the band has no room to dock (#377) it is not offered: the panel docks again by itself once there is. */}
-        {movable && floating && !crowded ? <IconButton icon="dock" label={calculatorText.dockPanel} onClick={() => {
+        {movable && floating && !crowded ? <IconButton icon="dock" label={calculatorText.dockPanel} buttonRef={trackDock} onClick={() => {
           reveal.current = true;
           onPlacement(DOCKED);
           // Shown where it lands, once the panel is docked, not where it was.
