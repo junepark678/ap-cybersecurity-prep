@@ -109,6 +109,34 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "figure curve or displayed label disagrees with bound functions",
     )
     need(
+        float(spec["window"]["x"][1]) > 2.5,
+        "figure x window must leave room for the right intersection label",
+    )
+    b1 = part_of(item, "b")["rubric"][0]["examples"]["not_earning"]
+    need(
+        "omits the outer disk" in b1["verdict"].lower(),
+        "b1 non-earning example must identify the omitted outer disk",
+    )
+    for part_id in ("b", "c"):
+        need(
+            "consistent additional decimal places" in part_of(item, part_id)["rubric"][1]["earns"],
+            f"{part_id}2 must allow consistent additional decimal places",
+        )
+    c2 = part_of(item, "c")["rubric"][1]
+    need(
+        {"1.066", "1.067"}.issubset(set(c2["rounding"]["accepted"]))
+        and "truncated" in c2["examples"]["earning"]["verdict"].lower(),
+        "c2 must explicitly accept three-place truncation and rounding",
+    )
+    c3 = part_of(item, "c")["rubric"][2]["examples"]["earning"]["response"].lower()
+    need(
+        all(
+            word in c3
+            for word in ("area", "integrating", "volume", "square units", "cubic units")
+        ),
+        "c3 example must connect square side, area, integration, volume, and units",
+    )
+    need(
         len(item["parts"]) == 3 and sum(len(p["rubric"]) for p in item["parts"]) == 9,
         "all nine scoring points must be present",
     )
@@ -133,6 +161,9 @@ def records() -> dict[str, dict[str, Any]]:
         (("parts", 0, "calculator_path", 0, "to"), "1"),
         (("parts", 1, "rubric", 1, "rounding", "accepted"), ["13.400"]),
         (("parts", 2, "rubric", 0, "examples", "earning", "response"), "wrong"),
+        (("parts", 2, "rubric", 1, "rounding", "accepted"), ["1.067"]),
+        (("parts", 2, "rubric", 2, "examples", "earning", "response"), "The side is known."),
+        (("parts", 1, "rubric", 0, "examples", "not_earning", "verdict"), "Not earned: incorrect."),
     ],
 )
 def test_rejects_deliberate_mutations(path: tuple[str | int, ...], replacement: Any) -> None:
