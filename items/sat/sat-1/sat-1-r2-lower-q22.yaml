@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q22
+slot:
+  number: 22
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage is invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: common-belief-corrected
+  evidence_kind: correction
+  direction: contradicts-belief
+passage:
+  kind: text
+  paragraphs:
+  - Many people believe that bats cannot see. ______ bats can see, and some species can pick out shapes in dim light that a human eye would miss. Many bats also use echolocation to find their way in the dark, but sight remains useful to them at dusk.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For instance,
+  B: In fact,
+  C: Meanwhile,
+  D: As a result,
+key: B
+support:
+  quotes:
+  - Many people believe that bats cannot see.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The first sentence reports a common belief, that bats cannot see, and the second corrects it by saying that bats can see. In fact introduces a statement of what is actually true.
+- type: paragraph
+  text: Choice A would introduce an example of the belief, but the second sentence disproves it. Choice C would suggest that the two statements are simultaneous, though the second corrects the first. Choice D would present the second sentence as a result of the belief, which it is not.
+distractors:
+- option: A
+  error: example-for-correction
+  note: Introduces an example, but the second sentence corrects the belief in the first and does not illustrate it.
+- option: C
+  error: time-for-correction
+  note: Signals that the second sentence happens at the same time as the first, when it corrects the first.
+- option: D
+  error: cause-for-correction
+  note: Signals a result of the common belief, but the belief does not cause what the second sentence says.

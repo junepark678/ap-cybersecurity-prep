@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q08
+slot:
+  number: 8
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the clock and the character are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Leona
+fingerprint:
+  task_shape: identify-stated-detail
+  concept: broken-clock-as-keepsake
+  evidence_kind: narrative-detail
+  direction: memory-of-routine
+passage:
+  kind: text
+  paragraphs:
+  - Leona's uncle left her the old wall clock from his shop, though it had not kept time in years. Every repairer in town told her the gears were beyond saving, and her friends suggested she sell it for parts. She hung it above her desk anyway. When she looked up from her homework, she liked to see the hands stopped at ten past four, the hour her uncle used to close the shop and walk her home.
+stem:
+- type: paragraph
+  text: According to the text, why does Leona keep the broken clock above her desk?
+options:
+  A: One repairer in town told her that the clock could be mended for a small price.
+  B: She plans to sell its gears for parts as soon as she finishes her schoolwork.
+  C: She relies on it to keep track of the time while she does her homework at night.
+  D: The stopped hands recall the hour when her uncle closed the shop and walked her home.
+key: D
+support:
+  quotes:
+  - the hour her uncle used to close the shop and walk her home
+rationale:
+- type: paragraph
+  text: Choice D is correct. The text says she likes to see the hands stopped at ten past four, the hour her uncle used to close the shop and walk her home, so the clock reminds her of those walks.
+- type: paragraph
+  text: Choice A contradicts the text, since every repairer said the gears were beyond saving. Choice B turns her friends' suggestion into her own plan, though she hung the clock up instead. Choice C cannot be right because the clock has not kept time in years.
+distractors:
+- option: A
+  error: contradicts-text
+  note: The text says every repairer told her the gears were beyond saving.
+- option: B
+  error: misread-suggestion
+  note: Selling for parts was her friends' suggestion, which she did not take.
+- option: C
+  error: contradicts-clock-state
+  note: The clock has not kept time in years, so she cannot rely on it to tell the hour.
