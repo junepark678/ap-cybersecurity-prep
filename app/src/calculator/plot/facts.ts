@@ -24,17 +24,20 @@ export interface CheckedRoots {
  * (`null`) the text says so. Without `checked` they are the sampling's own, for looking at the sampling alone.
  */
 export function factsOf(curve: Curve, view: Viewport, columns: number, checked?: CheckedRoots | null): string {
-  if (curve.coarse) return graphText.tooCoarse;
+  if (curve.coarse && !curve.illConditioned?.length) return graphText.tooCoarse;
   const resolution = (view.xMax - view.xMin) / Math.max(1, columns);
   const some = (values: readonly number[]): string => formatDistinct(values.slice(0, SHOWN), resolution).join(', ') + (values.length > SHOWN ? ', ...' : '');
   const parts: string[] = [];
   const visible = curve.segments.length;
   const unsettled = curve.unresolved.length > 0;
-  if (visible === 0) parts.push(graphText.nothingInView);
+  if (curve.coarse) return graphText.tooCoarse + ' ' + graphLine('illConditionedAt', { list: some(curve.illConditioned!) });
+  if (visible === 0 && !curve.illConditioned?.length) parts.push(graphText.nothingInView);
   else if (visible > 1) parts.push(graphLine('plottedPieces', { count: visible }));
-  else if (!unsettled) parts.push(graphText.plottedOnePiece);
+  else if (visible === 1 && !unsettled) parts.push(graphText.plottedOnePiece);
   if (curve.breaks.length) parts.push(graphLine('breaksAt', { list: some(curve.breaks) }));
-  if (unsettled) parts.push(graphLine('unresolvedAt', { list: some(curve.unresolved) }));
+  if (curve.illConditioned?.length) parts.push(graphLine('illConditionedAt', { list: some(curve.illConditioned) }));
+  const otherUnresolved = curve.unresolved.filter(x => !curve.illConditioned?.includes(x));
+  if (otherUnresolved.length) parts.push(graphLine('unresolvedAt', { list: some(otherUnresolved) }));
   if (checked === null) {
     if (visible > 0) parts.push(graphText.rootsChecking);
     return parts.join(' ');
