@@ -128,12 +128,18 @@ it('covers the reciprocal exponent and inversion in nthroot', () => {
   coversExact(inverse!, 0, divide(whole(-1), whole(100)));
 });
 
-it('covers an odd fractional power of a base that can round through zero', () => {
-  const [row] = rowsOf(['(x^3-3*x^2+3*x-1)^(1/3)']);
+it.each([1, 2, 4, 5])('covers the power %s/3 of a base that can round through zero', numerator => {
+  const [row] = rowsOf([`(x^3-3*x^2+3*x-1)^(${numerator}/3)`]);
   for (const offset of [-1024, -7, -1, 0, 1, 7, 1024]) {
     const x = 1 + offset / 2 ** 24;
-    coversExact(row!, x, add(binaryFraction(x), whole(-1)));
+    coversExact(row!, x, pow(add(binaryFraction(x), whole(-1)), numerator));
   }
+});
+
+it('does not use rounded integers to certify an odd-denominator power', () => {
+  const [real, uncertain] = rowsOf(['x^(4/3)', 'x^(4/3.00000000000000001)']);
+  expect(boundOf(real!, -1, true)).toBeLessThan(1e-15);
+  expect(boundOf(uncertain!, -1, true)).toBe(Infinity);
 });
 
 it('carries distinct decimal errors through a subtraction even when the stored values are equal', () => {

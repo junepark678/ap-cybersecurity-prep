@@ -1,4 +1,4 @@
-import type { Node } from '../ast';
+import type { Node, NumberNode } from '../ast';
 import { MathFailure } from '../errors';
 import { literalRatio, type Binding, type Budget } from '../evaluator';
 import { BUILTINS, CONSTANTS, factorial, power } from '../functions';
@@ -17,10 +17,9 @@ import type { Angle } from '../types';
  *
  * Where a root's slope is infinite (sqrt or nthroot of an inexact 0), the root of the error bounds it instead: sqrt(0 + e) is at
  * most sqrt(e). The root search uses the certified mode, which keeps higher-order terms or bounds the slope on the
- * whole operand interval. Both modes allow for library rounding. There is no bound (null) where the row is not computed
- * by rounding alone or the walk cannot give a finite bound: a
- * derivative or an integral (numeric, with errors of their own), the factorial of an inexact number, a negative base to an
- * inexact power, asin or acos of an inexact +/-1, or a failure.
+ * whole operand interval. Both modes allow for library rounding. The certified walk returns Infinity when rounding may
+ * place a power outside its real domain. Null means no bound is available, for example with a derivative or an integral,
+ * the factorial of an inexact number, asin or acos of an inexact +/-1, or a failure.
  */
 
 /** One unit of rounding: 2^-52. */
@@ -40,9 +39,8 @@ export interface Names {
 
 interface Frame { readonly name: string; readonly bound: Bounded; readonly parent: Frame | null }
 
-/** Why a walk stopped: the budget ran out, or there is no bound to give. */
 class Stop {
-  constructor(readonly budget: boolean) {}
+  constructor(readonly budget: boolean, readonly uncertainDomain = false) {}
 }
 
 /**
@@ -71,9 +69,11 @@ export function roundingOf(
     if ((visits += 1) > MAX_VISITS) throw new Stop(false);
     budget.remaining -= 1;
     switch (node.type) {
-      case 'number':
-        return track(exactly(node.value, certified ? literalError(node.value, node.literal) : Number.isInteger(node.value) ? 0 : U / 2 * Math.abs(node.value)),
-          'literal ' + node.literal);
+      case 'number': {
+        if (!certified) return exactly(node.value, Number.isInteger(node.value) ? 0 : U / 2 * Math.abs(node.value));
+        const { key, error } = decimalLiteral(node);
+        return track(exactly(node.value, error), 'literal ' + key);
+      }
       case 'name': {
         for (let frame = scope; frame; frame = frame.parent) if (frame.name === node.name) return frame.bound;
         const constant = CONSTANTS.get(node.name);
@@ -81,6 +81,7 @@ export function roundingOf(
         const binding = names.binding(node.name);
         const error = names.error(node.name);
         if (binding?.kind !== 'value' || error === null || (certified && error === undefined)) throw new Stop(false);
+        if (error === Infinity) throw new Stop(false, true);
         return track(exactly(binding.value, error ?? U * Math.abs(binding.value)), 'name ' + node.name);
       }
       case 'unary': {
@@ -115,7 +116,7 @@ export function roundingOf(
     const result = visit(body, parameter === null ? null : { name: parameter, bound: { value: x, error: 0 }, parent: null });
     return Number.isFinite(result.error) ? result.error : null;
   } catch (error) {
-    if (error instanceof Stop) return error.budget ? 'budget' : null;
+    if (error instanceof Stop) return error.budget ? 'budget' : error.uncertainDomain ? Infinity : null;
     // A domain failure: the evaluation fails there too, so there is nothing to bound.
     if (error instanceof MathFailure) return null;
     throw error;
@@ -128,17 +129,33 @@ function exactly(value: number, error: number): Bounded {
   return { value, error };
 }
 
-/** Small dyadic decimal literals, including integer coefficients, need no rounding allowance. */
-function literalError(value: number, literal: string | undefined): number {
-  if (literal === undefined) return 0;
-  const plain = literal.match(/^(\d*)(?:\.(\d*))?$/);
-  if (plain) {
-    const fractional = (plain[2] ?? '').replace(/0+$/, '');
-    const numerator = Number(plain[1] + fractional);
-    if (fractional.length <= 15 && Number.isSafeInteger(numerator) && numerator % 5 ** fractional.length === 0) return 0;
-  }
-  return U / 2 * (1 + U) * Math.abs(value) + Number.MIN_VALUE;
+const decimals = new WeakMap<NumberNode, { readonly key: string; readonly error: number }>();
+
+/** Normalize the written decimal before using it as provenance. Equal doubles can represent distinct decimals. */
+function decimalLiteral(node: NumberNode): { readonly key: string; readonly error: number } {
+  const { value, literal } = node;
+  if (literal === undefined) return { key: '', error: 0 };
+  const cached = decimals.get(node);
+  if (cached) return cached;
+  const [mantissa, exponent = '0'] = literal.split(/[eE]/);
+  const [whole, fractional = ''] = mantissa!.split('.');
+  const digits = (whole + fractional).replace(/^0+/, '');
+  const coefficient = digits.replace(/0+$/, '');
+  const decimalExponent = Number(exponent);
+  const shift = decimalExponent + (digits.length - coefficient.length - fractional.length);
+  const normalized = Number.isSafeInteger(decimalExponent) && Number.isSafeInteger(shift);
+  // Small dyadic decimals, including integer coefficients, are exactly representable.
+  const exact = !coefficient || (normalized && (shift >= 0 ? Number.isSafeInteger(value) :
+    shift >= -15 && Number.isSafeInteger(Number(coefficient)) && Number(coefficient) % 5 ** -shift === 0));
+  const result = {
+    key: normalized ? `${coefficient}e${shift}` : literal,
+    error: exact ? 0 : U / 2 * (1 + U) * Math.abs(value) + Number.MIN_VALUE,
+  };
+  decimals.set(node, result);
+  return result;
 }
+
+const exactLiteral = (node: NumberNode): boolean => decimalLiteral(node).error === 0;
 
 function binary(op: '+' | '-' | '*' | '/' | '^', left: Bounded, right: Bounded, exponent: Node | null): Bounded {
   const l = left.value, r = right.value;
@@ -171,20 +188,24 @@ function binary(op: '+' | '-' | '*' | '/' | '^', left: Bounded, right: Bounded, 
       const ratio = exponent ? literalRatio(exponent) : null;
       const value = power(l, r, ratio);
       const e = left.error;
-      if (right.error === 0 && Number.isInteger(r) && r >= 0) {
+      const integer = right.error === 0 && Number.isInteger(r);
+      if (integer && r >= 0) {
         // The mean-value bound for (|l|+e)^r - |l|^r avoids subtracting nearly equal powers.
         const carried = r === 0 || e === 0 ? 0 : r * Math.pow((Math.abs(l) + e) * (1 + U), r - 1) * e;
         const exact = r === 0 || (e === 0 && (r === 1 || l === 0 || Math.abs(l) === 1 ||
           (r === 2 && safeIntegerProduct(l, l))));
         return rounded(value, carried, exact);
       }
-      if (ratio && ratio.denominator % 2 === 1 && r > 0 && r < 1) {
-        // An odd-denominator literal power is real on both sides of zero, including when the base has rounded through it.
-        const p = l < 0 ? ratio.numerator / ratio.denominator : r;
+      if ((l <= e || (r > 0 && r < 1)) &&
+          (integer || (exponent && ratio && ratio.denominator % 2 === 1 && literalRatio(exponent, exactLiteral)))) {
+        // Odd-denominator powers are real on either side. A negative exponent still has a pole at zero.
+        if (r < 0 && Math.abs(l) <= e) throw new Stop(false, true);
+        const p = l < 0 && ratio && !Number.isInteger(r) ? ratio.numerator / ratio.denominator : r;
         return rounded(value, rootPowerError(Math.abs(l), e, p, right.error + Math.abs(p - r)), e === 0 && l === 0);
       }
       if (e === 0 && right.error === 0) return rounded(value, 0);
-      if (l - e <= 0) throw new Stop(false);
+      if (l === 0 && e === 0 && r > right.error) return exactly(0, 0);
+      if (l - e <= 0) throw new Stop(false, true);
       const low = (l - e) * (1 - U), high = (l + e) * (1 + U);
       const rLow = (r - right.error) - U * Math.abs(r - right.error);
       const rHigh = (r + right.error) + U * Math.abs(r + right.error);
@@ -206,7 +227,7 @@ const inflate = (error: number): number => error === 0 ? 0 : error * (1 + 8 * U)
 const rounded = (value: number, carried: number, exact = false): Bounded =>
   exactly(value, inflate(carried + (exact ? 0 : U * Math.abs(value) + Number.MIN_VALUE)));
 
-/** Carry base and exponent errors for a real root. At zero use the Hölder bound for a signed fractional power. */
+/** Carry errors for a real power. Sublinear powers have a Hölder bound even across zero. */
 function rootPowerError(a: number, e: number, p: number, pError: number): number {
   const pLow = (p - pError) - (pError === 0 ? 0 : U * Math.abs(p - pError));
   const pHigh = (p + pError) + (pError === 0 ? 0 : U * Math.abs(p + pError));
@@ -215,8 +236,11 @@ function rootPowerError(a: number, e: number, p: number, pError: number): number
   if (e === 0) return exponentError;
   const low = Math.max(0, (a - e) * (1 - U));
   if (pLow < 0 && low === 0) throw new Stop(false);
-  const slope = pLow === 1 ? 1 : low === 0 ? Infinity : Math.max(Math.abs(pLow), Math.abs(pHigh)) * raised(low) / low;
-  const acrossZero = pLow > 0 && pHigh < 1 ? raised(e) * 2 ** (1 - pLow) : Infinity;
+  const high = (a + e) * (1 + U);
+  const magnitude = Math.max(Math.abs(pLow), Math.abs(pHigh));
+  const slopeAt = (x: number): number => x > 0 ? magnitude * raised(x) / x : pLow < 1 ? Infinity : pLow === 1 ? magnitude : 0;
+  const slope = pLow >= 1 ? slopeAt(high) : pHigh <= 1 ? slopeAt(low) : Math.max(slopeAt(low), slopeAt(high));
+  const acrossZero = pLow <= 0 ? Infinity : pHigh <= 1 ? raised(e) * 2 ** (1 - pLow) : raised(high) + raised(a);
   return exponentError + Math.min(slope * e, acrossZero);
 }
 

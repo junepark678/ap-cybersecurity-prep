@@ -1086,6 +1086,7 @@ function* rootBand(
   const ends: number[] = [];
   const signs: number[] = [];
   let exhausted = false;
+  let uncertainDomain = false;
   for (const [edge, limit, side] of [[seed.from, lower, -1], [seed.to, upper, 1]] as const) {
     let inner = edge;
     let outer: number | undefined, sign = 0;
@@ -1099,6 +1100,7 @@ function* rootBand(
         const value = yield* valueOf(fn, x, budget);
         if (value === undefined) break;
         const bound = yield* roundingBound([fn], x, budget, true);
+        uncertainDomain ||= bound === Infinity;
         if (bound !== null && Math.abs(value) > clearance * bound) {
           outer = x;
           sign = Math.sign(value);
@@ -1116,7 +1118,18 @@ function* rootBand(
     ends.push(outer ?? inner);
     signs.push(sign);
   }
-  return { from: ends[0]!, to: ends[1]!, unresolved: exhausted || signs.includes(0) || (!mayTouch && signs[0] === signs[1]) };
+  let unresolved = exhausted || uncertainDomain || signs.includes(0) || (!mayTouch && signs[0] === signs[1]);
+  if (!unresolved) {
+    // Reliable signs outside the seed cannot establish continuity through an uncertain power domain inside it.
+    try {
+      const x = seed.from + (seed.to - seed.from) / 2;
+      unresolved = (yield* roundingBound([fn], x, budget, true)) === Infinity;
+    } catch (error) {
+      if (!(error instanceof Exhausted)) throw error;
+      unresolved = true;
+    }
+  }
+  return { from: ends[0]!, to: ends[1]!, unresolved };
 }
 
 /** A simple interior coordinate can expose a hole that the search's probes stepped over. */
@@ -1207,6 +1220,10 @@ function* functionPoints(fn: PlottableFunction, curve: Curve, context: Context, 
     if (end.zero && inFlat(flats.covered, end.x, context)) continue;
     if (end.open) { found.notes.push({ kind: 'gap', ids, at: Number(end.xText), atText: end.xText }); continue; }
     const root = end.zero && !knownIn(zeros, end.x, end.xError, context);
+    if (root && (yield* roundingBound([fn], end.x, budget, true)) === Infinity) {
+      if (!broad.some(band => band.from <= end.x && end.x <= band.to)) found.notes.push({ kind: 'unresolved', ids, at: [end.x] });
+      continue;
+    }
     found.points.push(root
       ? pointOf(['root', 'endpoint'], ids, end.x, 0, end.xError, Math.max(end.yError, Math.abs(end.y)), false, end.xText)
       : pointOf(['endpoint'], ids, end.x, end.y, end.xError, end.yError, false, end.xText));

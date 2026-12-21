@@ -40,7 +40,7 @@ export interface PlottableFunction {
    * derivative or an integral in it). Absent: none is known.
    */
   readonly rounding?: (x: number, budget: Budget) => Generator<void, number | Failure | null>;
-  /** Absolute error used to certify a sampled sign for root brackets. Null when no bound is known. */
+  /** Absolute error for root brackets. Infinity indicates an uncertain power domain, and null means no bound is known. */
   readonly rootRounding?: PlottableFunction['rounding'];
   /**
    * Why the function cannot be evaluated at any x (a row it names failed), or null. Evaluates the rows it names, once,

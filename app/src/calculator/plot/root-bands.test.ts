@@ -86,6 +86,8 @@ it.each([
   ['nthroot(x,3)+100', 800, -1000001, -999999, -1000000],
   ['(x^3-3*x^2+3*x-1)^(1/3)', 160, 0.99, 1.01, 1],
   ['(x^3-3*x^2+3*x-1)^(1/3)', 261, 0.99, 1.01, 1],
+  ['(x^3-3*x^2+3*x-1)^(4/3)', 160, 0.99, 1.01, 1],
+  ['(x^3-3*x^2+3*x-1)^(5/3)', 160, 0.99, 1.01, 1],
 ] as const)('brackets the unique root of %s at %s columns', (text, columns, xMin, xMax, root) => {
   const { points, notes } = plot(text, columns, { ...DEFAULT, xMin, xMax });
   expect(points.filter(point => shownBy('roots', point))).toEqual([]);
@@ -95,6 +97,25 @@ it.each([
   expect(band!.from).toBeLessThan(root);
   expect(band!.to).toBeGreaterThan(root);
   expect(band!.unresolved).toBe(false);
+});
+
+it.each(['(x^3-3*x^2+3*x-1)^0.5', '(x^3-3*x^2+3*x-1)^(-1/3)', '(x^3-3*x^2+3*x-1)^(4/3)+1e-12'])(
+  'does not certify a root from ambiguous power samples of %s', text => {
+    const { points, notes } = plot(text, 160, { ...DEFAULT, xMin: 0.99, xMax: 1.01 });
+    expect(points.filter(point => shownBy('roots', point))).toEqual([]);
+    expect(notes.filter(note => note.kind === 'rootBand' && !note.unresolved)).toEqual([]);
+  }
+);
+
+it('keeps reliable power crossings and an exact domain endpoint', () => {
+  const crossings = plot('x^(4/3)-1', 800, { ...DEFAULT, xMin: -2, xMax: 2 });
+  expect(crossings.points.filter(point => shownBy('roots', point)).map(point => point.x)).toEqual([-1, 1]);
+  const inverse = plot('(0.1*x)^(-1-1)-1', 800, { ...DEFAULT, xMin: -20, xMax: 20 });
+  expect(inverse.points.filter(point => shownBy('roots', point)).map(point => point.x)).toEqual([-10, 10]);
+  const endpoint = plot('(x-1)^0.5', 160, { ...DEFAULT, xMin: 0.99, xMax: 1.01 });
+  expect(endpoint.points.filter(point => shownBy('roots', point))).toEqual([
+    expect.objectContaining({ x: 1, kinds: ['root', 'endpoint'] }),
+  ]);
 });
 
 it('does not report a resolved root at the removable hole at any width', () => {
@@ -135,11 +156,18 @@ it.each([
 
 it.each([
   ['max(x,0.1)-0.1', -10, 10, '-10', '0.1'],
+  ['max(x,0.1)-0.10', -10, 10, '-10', '0.1'],
+  ['max(x,.100)-01.0E-01', -10, 10, '-10', '0.1'],
   ['floor(x)/3-1/3', -10, 10, '1', '2'],
   ['abs(x+1)-(x+1)', 0.1, 1.1, '0.1', '1.1'],
 ] as const)('keeps the exact zero stretch after cancellation in %s', (text, xMin, xMax, fromText, toText) => {
   const { notes } = plot(text, 800, { ...DEFAULT, xMin, xMax });
   expect(notes).toEqual([expect.objectContaining({ kind: 'zero', fromText, toText })]);
+});
+
+it('keeps a stretch uncertain when distinct decimal spellings round to the same double', () => {
+  const { notes } = plot('max(x,0.1)-0.10000000000000001', 800);
+  expect(notes).toEqual([expect.objectContaining({ kind: 'rootBand', unresolved: true })]);
 });
 
 it('marks the band being refined when the points budget runs out', () => {

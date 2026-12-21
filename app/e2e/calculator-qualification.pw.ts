@@ -409,6 +409,7 @@ test('ME1.7 expanded multiple roots probe', async ({ page, appUrl }, info) => {
   for (const [text, xMin, xMax, root, widths] of [
     ['nthroot(x,3)+100', -1000001, -999999, -1000000, [800]],
     ['(x^3-3*x^2+3*x-1)^(1/3)', 0.99, 1.01, 1, [160, 261]],
+    ['(x^3-3*x^2+3*x-1)^(4/3)', 0.99, 1.01, 1, [160]],
   ] as const) {
     const records = await page.evaluate(({ text, specs }) => window.qualificationEngine.rootRecords(text, specs), {
       text, specs: widths.map(columns => ({ view: { ...view, xMin, xMax }, columns, height: 400 })),
@@ -421,6 +422,19 @@ test('ME1.7 expanded multiple roots probe', async ({ page, appUrl }, info) => {
       expect.soft(bands.every(band => !band.unresolved && band.from <= root && root <= band.to), label).toBe(true);
     }
   }
+  for (const [text, expected] of [
+    ['max(x,0.1)-0.10', { kind: 'zero', fromText: '-10', toText: '0.1' }],
+    ['max(x,0.1)-0.10000000000000001', { kind: 'rootBand', unresolved: true }],
+  ] as const) {
+    const [record] = await page.evaluate(({ text, spec }) => window.qualificationEngine.rootRecords(text, [spec]),
+      { text, spec: { view, columns: 800, height: 400 } });
+    expect.soft(record.roots, text).toEqual([]);
+    expect.soft(record.notes, text).toEqual([expect.objectContaining(expected)]);
+  }
+  const [powerEdge] = await page.evaluate(spec => window.qualificationEngine.rootRecords('(x^3-3*x^2+3*x-1)^0.5', [spec]),
+    { view: { ...view, xMin: 0.99, xMax: 1.01 }, columns: 160, height: 400 });
+  expect.soft(powerEdge.roots).toEqual([]);
+  expect.soft(powerEdge.notes.filter(note => note.kind === 'rootBand' && !note.unresolved)).toEqual([]);
   const [hole] = await page.evaluate(spec => window.qualificationEngine.rootRecords('(x^2-6*x+9)/(x-3)', [spec]),
     { view, columns: 980, height: 400 });
   expect(hole.roots).toEqual([]);
