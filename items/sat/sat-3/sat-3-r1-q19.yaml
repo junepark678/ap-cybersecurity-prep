@@ -23,47 +23,60 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: subject-verb-agreement
-  concept: semicolon-between-independent-clauses
+  task_shape: sentence-boundaries
+  concept: interrupted-subject-semicolon-boundary
   evidence_kind: syntax
   direction: sentence-boundary
 passage:
   kind: text
   paragraphs:
-  - A harbor study logged ferry departures during six weeks of changing weather. On several windy
-    days, crews waited for a lull before loading freight, while on calmer days they followed the
-    posted timetable. Researchers compared the logs with interviews conducted after each shift.
-    ______
+  - A harbor historian reconstructed freight schedules from ledgers kept during a canal expansion.
+    The records list shipments in the order they arrived, but a clerk sometimes inserted a note
+    after reconciling a disputed tally. In the final ledger, the entries for that week, after the
+    clerk reconciled the tally, ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The log records each delay, the interviews explain how crews responded.
-  B: The log records each delay; because the interviews explain how crews responded.
-  C: The log records each delay the interviews explain how crews responded.
-  D: The log records each delay; the interviews explain how crews responded.
+  A: were cross-checked against the dock receipts, the receipts showed which shipments had been
+    delayed
+  B: were cross-checked against the dock receipts because the receipts showed which shipments had
+    been delayed
+  C: were cross-checked against the dock receipts; showing which shipments had been delayed
+  D: were cross-checked against the dock receipts; the receipts showed which shipments had been
+    delayed
 key: D
 support:
   convention: sentence-boundary
   quotes:
-  - Researchers compared the logs with interviews conducted after each shift
+  - The records list shipments in the order they arrived, but a clerk sometimes inserted a note
+    after reconciling a disputed tally.
+  - the entries for that week, after the clerk reconciled the tally, were cross-checked against
+    the dock receipts; the receipts showed which shipments had been delayed
 rationale:
 - type: paragraph
-  text: Choice D is correct. A semicolon correctly joins the two closely related independent clauses.
+  text: 'Choice D is correct. The completion gives two independent clauses: “the entries ... were
+    cross-checked” and “the receipts showed.” The semicolon correctly separates those clauses even
+    though the subject and verb in the first are interrupted by a modifier.'
 - type: paragraph
-  text: Choice A is incorrect. The comma alone joins two independent clauses.
+  text: Choice A is incorrect. A comma alone joins the independent clauses “the entries ... were
+    cross-checked” and “the receipts showed.”
 - type: paragraph
-  text: Choice B is incorrect. Because introduces a dependent clause, so the semicolon leaves the
-    second clause incomplete.
+  text: Choice B is incorrect. Because makes the receipts clause dependent, so the completion has
+    no independent clause explaining what the entries did.
 - type: paragraph
-  text: Choice C is incorrect. Two independent clauses run together without punctuation or a conjunction.
+  text: Choice C is incorrect. After the semicolon, “showing” is a participial phrase rather than
+    an independent clause, so it cannot follow the first independent clause this way.
 distractors:
 - option: A
   error: comma-splice
-  note: The comma alone joins two independent clauses.
+  note: A comma alone joins the independent clauses “the entries ... were cross-checked” and “the
+    receipts showed.”
 - option: B
-  error: semicolon-before-dependent-clause
-  note: Because introduces a dependent clause, so the semicolon leaves the second clause incomplete.
+  error: fragmented-cause
+  note: Because makes the receipts clause dependent, so the completion has no independent clause
+    explaining what the entries did.
 - option: C
-  error: fused-sentence
-  note: Two independent clauses run together without punctuation or a conjunction.
+  error: dangling-participial-clause
+  note: After the semicolon, “showing” is a participial phrase rather than an independent clause,
+    so it cannot follow the first independent clause this way.

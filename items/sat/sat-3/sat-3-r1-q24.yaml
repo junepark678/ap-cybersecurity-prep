@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: survey-completion-despite-access-cost
+  concept: survey-completion-despite-route-obstacles
   evidence_kind: fieldwork-obstacle-and-outcome
   direction: concede-obstacle
 passage:
@@ -32,8 +32,8 @@ passage:
   paragraphs:
   - A marine biology team moved its tide-pool survey to a rocky cove after a storm damaged the usual
     path to the shore. The cove was farther from the lab, and reaching it required carrying equipment
-    over uneven ground. The team recorded the added travel time but kept the survey protocol unchanged.
-    ______ the researchers completed every planned count before the next high tide.
+    over uneven ground. ______ The researchers completed every planned count before the next high
+    tide.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -41,35 +41,34 @@ options:
   A: For example,
   B: As a result,
   C: Even so,
-  D: Afterward,
+  D: Likewise,
 key: C
 support:
   quotes:
   - The cove was farther from the lab, and reaching it required carrying equipment over uneven ground.
-  - the researchers completed every planned count before the next high tide.
+  - The researchers completed every planned count before the next high tide.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The team faced extra distance and difficult footing but still completed
-    all the counts in the limited tide window.
+  text: Choice C is correct. The long detour and uneven footing establish obstacles, while completing
+    every planned count states an outcome contrary to what those obstacles might suggest.
 - type: paragraph
-  text: Choice A is incorrect. Completing every planned count is an outcome, not an example of the
-    route conditions described.
+  text: Choice A is incorrect. The completed counts illustrate no category or example introduced
+    in the obstacle description.
 - type: paragraph
-  text: Choice B is incorrect. The counts were completed despite the added obstacles; the preceding
-    conditions do not by themselves cause that success.
+  text: Choice B is incorrect. The added distance and difficult footing do not explain why the team
+    completed its counts; the sentence emphasizes success in spite of them.
 - type: paragraph
-  text: Choice D is incorrect. The final sentence reports what happened within the tide window,
-    not a later event after the challenge had ended.
+  text: Choice D is incorrect. The completed counts are not another condition parallel to the longer
+    route and uneven ground; they are the outcome despite those conditions.
 distractors:
 - option: A
-  error: wrong-example
-  note: Completing every planned count is the outcome of adapting to the difficult route, not an
-    example of that route.
+  error: unsupported-example
+  note: The completed counts illustrate no category or example introduced in the obstacle description.
 - option: B
-  error: causal-reversal
-  note: The researchers made no change to their protocol; the final sentence emphasizes that they
-    completed the counts despite the added obstacles.
+  error: unsupported-cause
+  note: The added distance and difficult footing do not explain why the team completed its counts;
+    the sentence emphasizes success in spite of them.
 - option: D
-  error: wrong-sequence
-  note: The final sentence reports what happened within the tide window, not a later event after
-    the challenge had ended.
+  error: false-parallel
+  note: The completed counts are not another condition parallel to the longer route and uneven ground;
+    they are the outcome despite those conditions.
