@@ -41,7 +41,7 @@ STRUCTURAL = {U.format(1), U.format(6), U.format(19)}
 SPR_M2_UPPER = {
     U.format(4): [".45"],
     U.format(6): ["6"],
-    U.format(7): ["17.33", "52/3"],
+    U.format(7): ["20"],
     U.format(11): ["7.2"],
     U.format(18): ["2.666", "2.667", "8/3"],
 }
@@ -132,7 +132,7 @@ M2_UPPER_PARAMS = [
     (4, "n02: 27", "n02: 28"),
     (5, "b: 30", "b: 31"),
     (6, "rate: 3", "rate: 4"),
-    (7, "b: 9", "b: 8"),
+    (7, "b: 11", "b: 8"),
     (8, "a_sum: 4", "a_sum: 3"),
     (9, "side_sum: 16", "side_sum: 17"),
     (10, "c: 3", "c: 4"),
@@ -190,13 +190,13 @@ def test_a_changed_m2_upper_key_fails_its_check(copy_of_items: Path, number: int
         (3, "reads: '140'", "reads: '141'"),
         (3, "expr: 10*8+10*12/2", "expr: 10*8+10*13/2"),
         (3, "op: evaluate", "op: plot"),
-        (7, "lowest point at (4.5, 0)", "lowest point at (3.4, 0)"),
-        (7, "lowest point at (4.5, 0)", "highest point at (4.5, 0)"),
-        (7, "two points, (2.333, 4.333)", "two points, (2.333, 4.433)"),
-        (7, "two points, (2.333, 4.333) and (11, 13)", "two points, (4.333, 2.333) and (13, 11)"),
+        (7, "lowest point at (5.5, 0)", "lowest point at (3.4, 0)"),
+        (7, "lowest point at (5.5, 0)", "highest point at (5.5, 0)"),
+        (7, "two points, (3, 5)", "two points, (3, 6)"),
+        (7, "two points, (3, 5) and (13, 15)", "two points, (5, 3) and (15, 13)"),
         (7, "the line crosses the V", "the line is tangent to the V"),
-        (7, "y from -2 to 16", "y from -2 to 10"),
-        (7, "and (11, 13)", "and (11, 14)"),
+        (7, "y from -2 to 18", "y from -2 to 10"),
+        (7, "and (13, 15)", "and (13, 14)"),
         (7, "expr: x+2", "expr: x+3"),
         (7, "a V-shaped curve with", "a V-shaped curve that the line meets at two points, with"),
         (12, "reads: '1.4'", "reads: '1.5'"),
@@ -228,7 +228,7 @@ def test_the_m2_upper_calculator_paths_are_checked_for_what_they_read(
 
 @pytest.mark.parametrize(
     ("number", "first", "second"),
-    [(7, "abs(2*x-9)", "x+2"), (16, "abs(x^2-6*x)", "'5'")],
+    [(7, "abs(2*x-11)", "x+2"), (16, "abs(x^2-6*x)", "'5'")],
 )
 def test_two_m2_upper_plots_swapped_fail(
     copy_of_items: Path, number: int, first: str, second: str
