@@ -233,7 +233,7 @@ export function compileAll(inputs: readonly PlotFunction[], angle: Angle): Compi
     }
     if (parsed?.kind === 'relation') { result.push(relationRow(input, row, parsed.comparison, position, definitions, angle)); continue; }
     if (parsed?.kind === 'parametric' || parsed?.kind === 'polar') { result.push(pathRow(input, row, parsed, position, definitions, angle)); continue; }
-    if (parsed?.kind === 'sequence') { result.push(sequenceRow(input, row, parsed, position, definitions)); continue; }
+    if (parsed?.kind === 'sequence') { result.push(sequenceRow(input, row, parsed, position, definitions, angle)); continue; }
     const label = parsed?.kind === 'function' && !isHidden(row) ? `${parsed.name}(${parsed.parameter})` : fallback;
     if (row.staticFailure || !parsed || !row.defines) { result.push(unplottable('failure', row.staticFailure, label)); continue; }
     const marked = parsed.kind === 'function' ? markedPiecewise(parsed.expression, parsed.parameter, definitions, angle) : null;
@@ -541,13 +541,12 @@ function pathRow(
 
 /** A `seq(term, n, from, to)` row as a sequence (#363): whole-number bounds, at most `LIMITS.maxSequenceTerms` terms. */
 function sequenceRow(
-  input: PlotFunction, row: AnalyzedRow, parsed: Extract<ParsedRow, { kind: 'sequence' }>, position: number, definitions: Definitions
+  input: PlotFunction, row: AnalyzedRow, parsed: Extract<ParsedRow, { kind: 'sequence' }>, position: number, definitions: Definitions, angle: Angle
 ): UnplottableFunction {
   const label = `seq${position + 1}`;
   const unplottable = (reason: UnplottableFunction['reason'], failure: Failure | null, sequence?: PlottableSequence): UnplottableFunction =>
     ({ ok: false, id: input.id, text: input.text, label, reason, failure, ...(sequence ? { sequence } : {}) });
   if (row.staticFailure) return unplottable('failure', row.staticFailure);
-  const angle: Angle = 'radians';
   function* range(): Generator<void, { readonly from: number; readonly to: number } | Failure> {
     const ctx = yield* evaluationContext(definitions, angle, { remaining: LIMITS.maxSteps });
     const bounds: number[] = [];

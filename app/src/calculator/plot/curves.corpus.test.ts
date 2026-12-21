@@ -153,7 +153,7 @@ describe('sequences', () => {
   for (const record of records.filter(item => item.kind === 'sequence')) {
     for (const sequence of record.sequences!) {
       it(sequence.row, () => {
-        const { entry } = draw([sequence.row]);
+        const { entry } = draw([sequence.row], record.angle);
         expect(entry.sequence, JSON.stringify(entry.failure)).toBeTruthy();
         expect(entry.sequence!.terms).toHaveLength(sequence.terms.length);
         for (const [index, [n, y]] of sequence.terms.entries()) {

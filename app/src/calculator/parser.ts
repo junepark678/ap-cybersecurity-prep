@@ -95,9 +95,16 @@ class RowParser {
     if (head) {
       const expression = this.parseExpression(0, 0);
       // `r = f(theta)` is a polar curve when it uses theta (#363): such a row defines no `r`, and `theta` is its parameter.
-      if (head.kind === 'variable' && head.name === POLAR_RADIUS && mentionsName(expression, PATH_PARAMETER.polar)) {
-        const range = this.parseRange();
-        return { kind: 'polar', radius: expression, range, span: { start: head.nameSpan.start, end: (range ?? expression).span.end } };
+      // So is `r = 3 : 0 <= theta <= 2pi`: a radius that does not change, with the range that says it is a curve and not a value.
+      if (head.kind === 'variable' && head.name === POLAR_RADIUS) {
+        const uses = mentionsName(expression, PATH_PARAMETER.polar);
+        const colon = this.peek();
+        if (uses || colon.kind === ':') {
+          const range = this.parseRange();
+          const names = range?.operands.length === 3 && range.operands[1]!.type === 'name' && range.operands[1]!.name === PATH_PARAMETER.polar;
+          if (!uses && !names) throw this.unexpected(colon);
+          return { kind: 'polar', radius: expression, range, span: { start: head.nameSpan.start, end: (range ?? expression).span.end } };
+        }
       }
       const leftover = this.peek();
       if (leftover.kind !== 'end') throw this.unexpected(leftover);

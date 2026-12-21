@@ -33,7 +33,6 @@ export function pathFacts(shape: PathShape, kind: 'parametric' | 'polar', parame
     if (shape.gaps.length) parts.push(graphLine('pathGaps', { parameter: kind === 'polar' ? 'theta' : parameter, list: list(shape.gaps) }));
     if (shape.unresolved.length) parts.push(graphLine('pathUnresolved', { parameter: kind === 'polar' ? 'theta' : parameter, list: list(shape.unresolved) }));
   }
-  parts.push(graphText.piecesKey, graphText.pathNoPoints);
   return parts.join(' ');
 }
 
@@ -42,7 +41,6 @@ export function sequenceFacts(shape: SequenceShape, view: Viewport): string {
   const parts = [graphLine('sequenceTerms', { from: shape.from, to: shape.to, count: shape.terms.length })];
   if (shape.undefinedAt.length) parts.push(graphLine('sequenceUndefined', { list: shape.undefinedAt.join(', ') }));
   if (shape.terms.length && !shape.terms.some(term => inView(view, term.n, term.y))) parts.push(graphText.sequenceOutOfView);
-  parts.push(graphText.pathNoPoints);
   return parts.join(' ');
 }
 
@@ -55,7 +53,7 @@ export function marksFacts(marks: PieceMarks, view: Viewport): string {
   const parts: string[] = [];
   if (marks.marks.length) {
     const ends = [...marks.marks].sort((a, b) => a.x - b.x || a.y - b.y).map(mark => graphLine(mark.closed ? 'pieceClosed' : 'pieceOpen', { x: x(mark.x), y: y(mark.y) }));
-    parts.push(graphLine('piecesEnds', { list: ends.join('; ') }), graphText.piecesKey);
+    parts.push(graphLine('piecesEnds', { list: ends.join('; ') }));
   }
   if (marks.unmarked.length) parts.push(graphLine('piecesUnmarked', { list: marks.unmarked.map(end => x(end.x)).join(', ') }));
   return parts.join(' ');

@@ -97,6 +97,8 @@ def evaluate(tree, env):
         if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
             return D(getattr(node, "digits", None) or str(node.value))
         if isinstance(node, ast.Name):
+            if node.id == "pi" and node.id not in scope:
+                return PI
             if node.id not in scope:
                 raise KeyError(node.id)
             return scope[node.id]
@@ -125,6 +127,8 @@ def evaluate(tree, env):
                     angle = angle * PI / 180
                 sine, cosine = sin_cos(angle)
                 return sine if name == "sin" else cosine
+            if name == "floor":
+                return visit(node.args[0], scope).to_integral_value(rounding="ROUND_FLOOR")
             if name == "sqrt":
                 value = visit(node.args[0], scope)
                 if value < 0:
@@ -421,19 +425,34 @@ def test_path(record):
         x, y, _ = point_at(kind, parts, parameter, angle, env, variable)
         assert close(x, end["x"]) and close(y, end["y"])
         assert end["closed"] == (low_closed if parameter == low else high_closed)
-    # Where the path has no value: on a lattice of the range, only at the listed gaps.
-    undefined = []
+    # Where the path has no value or jumps: on a lattice of the range (an eighth of a unit apart in
+    # the fixtures), a point is a break when it has no value, or when the path a hair to either side
+    # of it (inside the range) is at a different place. Those are the listed gaps; the pieces are
+    # the stretches of positive length between them.
+    breaks = []
     for k in range(0, 8 * 4 + 1):
         parameter = low + (high - low) * k / 32
         try:
-            point_at(kind, parts, parameter, angle, env, variable)
+            here = point_at(kind, parts, parameter, angle, env, variable)
         except Undefined:
-            undefined.append(parameter)
+            breaks.append(parameter)
+            continue
+        for offset in (-DELTA, DELTA):
+            if not low <= parameter + offset <= high:
+                continue
+            try:
+                side = point_at(kind, parts, parameter + offset, angle, env, variable)
+            except Undefined:
+                continue
+            if abs(side[0] - here[0]) > D("1e-12") or abs(side[1] - here[1]) > D("1e-12"):
+                breaks.append(parameter)
+                break
     listed = [D(g) for g in record["gaps"]]
-    assert len(undefined) == len(listed), (undefined, listed)
-    for gap, expected_gap in zip(undefined, listed):
+    assert len(breaks) == len(listed), (breaks, listed)
+    for gap, expected_gap in zip(breaks, listed):
         assert abs(gap - expected_gap) < D("1e-6")
-    assert record["segments"] == len(listed) + 1 if listed else record["segments"] == 1
+    edges = [low] + [b for b in breaks if low < b < high] + [high]
+    assert record["segments"] == sum(1 for a, b in zip(edges, edges[1:]) if b > a)
 
 
 # ---------------------------------------------------------------- sums and sequences
@@ -453,16 +472,22 @@ def test_sum(case):
 
 @pytest.mark.parametrize(
     "case",
-    [s for r in DATA["records"] if r["kind"] == "sequence" for s in r["sequences"]],
-    ids=lambda c: c["row"],
+    [
+        (s, r.get("angle", "radians"))
+        for r in DATA["records"]
+        if r["kind"] == "sequence"
+        for s in r["sequences"]
+    ],
+    ids=lambda c: c[0]["row"],
 )
 def test_sequence(case):
+    case, angle = case
     match = re.fullmatch(r"seq\((.*),\s*([a-z]+),\s*([^,]+),\s*([^,]+)\)", case["row"])
     term, index, low, high = match.groups()
     tree, terms, undefined = parse(term), [], []
     for n in range(int(value_of(low)), int(value_of(high)) + 1):
         try:
-            terms.append((str(n), evaluate(tree, {index: D(n)})))
+            terms.append((str(n), evaluate(tree, {index: D(n), "__angle__": angle})))
         except Undefined:
             undefined.append(str(n))
     assert [n for n, _ in terms] == [n for n, _ in case["terms"]]

@@ -600,6 +600,13 @@ export function GraphPanel(props: GraphPanelProps) {
   return <section class="Graph" aria-labelledby={id('title')}>
     <h2 class="Graph__title" id={id('title')}>{graphText.title}</h2>
 
+    <details class="Graph__syntax">
+      <summary>{graphText.syntaxHelp}</summary>
+      <p class="Graph__hint">{graphText.syntaxForms}</p>
+      <p class="Graph__hint">{graphText.syntaxValues}</p>
+      <p class="Graph__hint">{graphText.syntaxAngles}</p>
+    </details>
+
     <ul class="Graph__legend" aria-label={graphText.legend}>
       {compiled.flatMap(fn => (fn.ok || fn.reason !== 'blank' ? [fn] : [])).map(fn => {
         const entry = entries.find(candidate => candidate.id === fn.id);
@@ -634,6 +641,9 @@ export function GraphPanel(props: GraphPanelProps) {
       </li>}
       {regression.points.length === 0 && plottable.length === 0 && compiled.every(fn => !fn.ok && fn.reason === 'blank') && <li class="Graph__empty">{graphText.noFunctions}</li>}
     </ul>
+    {(entries.some(entry => entry.marks?.marks.length || entry.path?.ends.length) || entries.some(entry => entry.path || entry.sequence)) && <p class="Graph__hint">
+      {[entries.some(entry => entry.marks?.marks.length || entry.path?.ends.length) ? graphText.piecesKey : '', entries.some(entry => entry.path || entry.sequence) ? graphText.pathNoPoints : ''].filter(Boolean).join(' ')}
+    </p>}
     {shadedNow.length > 1 && <p class="Graph__overlap" role="status">{overlapText(overlap, labelOf)}</p>}
 
     <div class="Graph__tools" role="group" aria-label={graphText.viewControls}>
@@ -676,7 +686,7 @@ export function GraphPanel(props: GraphPanelProps) {
       {parameterList.length > PARAMETERS_SHOWN && <p class="Graph__hint">{graphLine('parametersMore', { count: parameterList.length - PARAMETERS_SHOWN })}</p>}
     </fieldset>}
 
-    <fieldset class="Graph__group Graph__trace">
+    {(traceFn || curves.length === 0) && <fieldset class="Graph__group Graph__trace">
       <legend class="Graph__legendTitle">{graphText.traceTitle}</legend>
       {plottable.length > 1 && <div class="Graph__field">
         <label class="Graph__fieldLabel" for={id('trace-function')}>{graphText.traceFunction}</label>
@@ -712,7 +722,7 @@ export function GraphPanel(props: GraphPanelProps) {
         <button type="button" class="Graph__button" disabled={!traceFn} onClick={() => stepRoot(1)}>{graphText.traceNext}</button>
       </div>
       <p class="Graph__readout" role="status">{traceText}</p>
-    </fieldset>
+    </fieldset>}
 
     {curves.length > 0 && <fieldset class="Graph__group Graph__trace Graph__curveTrace">
       <legend class="Graph__legendTitle">{graphText.curveTraceTitle}</legend>
@@ -867,7 +877,7 @@ function failureText(failure: Failure): string {
 }
 
 function unplottableText(fn: Extract<CompiledFunction, { ok: false }>): string {
-  if (fn.reason === 'notFunction') return graphLine('notFunction', { name: fn.label });
+  if (fn.reason === 'notFunction') return graphLine(fn.label === 'r' ? 'notFunctionRadius' : 'notFunction', { name: fn.label });
   if (fn.reason === 'unsupported' && fn.failure) return graphLine('unsupported', { reason: fn.failure.message });
   if (fn.reason === 'relation') return '';
   return fn.failure ? fn.failure.message : graphText.blankRow;

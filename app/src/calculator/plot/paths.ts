@@ -33,6 +33,8 @@ export const PATHS = {
   chordPx: 0.25,
   /** ...and its golden-section probe within this many. */
   verifyPx: 0.5,
+  /** A chord longer than this whose midpoint is near either end of it is a step, and is halved. */
+  stepPx: 4,
   /** ...and its chord no longer than this many pixels. */
   acceptPx: 16,
   /** An interval the finest spacing leaves this many pixels apart is a jump. */
@@ -147,13 +149,13 @@ export function* samplePath(path: PathSource, spec: SampleSpec, allowance: Budge
   const offView = (...points: PathPoint[]): boolean =>
     points.every(p => p.x < view.xMin) || points.every(p => p.x > view.xMax) || points.every(p => p.y < view.yMin) || points.every(p => p.y > view.yMax);
   /** Distance in pixels of `m` from the segment `a`-`b`, and the length of the segment. */
-  const deviation = (a: PathPoint, m: PathPoint, b: PathPoint): { off: number; length: number } => {
+  const deviation = (a: PathPoint, m: PathPoint, b: PathPoint): { off: number; length: number; along: number } => {
     const pa = pixel(a), pm = pixel(m), pb = pixel(b);
     const dx = pb.x - pa.x, dy = pb.y - pa.y;
     const length = Math.hypot(dx, dy);
-    if (length === 0) return { off: Math.hypot(pm.x - pa.x, pm.y - pa.y), length };
+    if (length === 0) return { off: Math.hypot(pm.x - pa.x, pm.y - pa.y), length, along: 0.5 };
     const along = clamp(((pm.x - pa.x) * dx + (pm.y - pa.y) * dy) / (length * length), 0, 1);
-    return { off: Math.hypot(pm.x - (pa.x + along * dx), pm.y - (pa.y + along * dy)), length };
+    return { off: Math.hypot(pm.x - (pa.x + along * dx), pm.y - (pa.y + along * dy)), length, along };
   };
 
   const leaves: Leaf[] = [];
@@ -210,8 +212,10 @@ export function* samplePath(path: PathSource, spec: SampleSpec, allowance: Budge
     const m = yield* valueAt(middle);
     if (!m) { next.push([lo, middle], [middle, hi]); return; }
     if (offView(a, m, b)) { leaves.push({ lo, hi, a, b, tag: 'ok' }); return; }
-    const { off, length } = deviation(a, m, b);
-    if (off <= PATHS.chordPx && length <= PATHS.acceptPx) {
+    const { off, length, along } = deviation(a, m, b);
+    // A long chord whose midpoint sits at one end of it is a step, not a curve: a jump can lie between two samples that are on its chord.
+    const stepLike = length > PATHS.stepPx && (along < 0.15 || along > 0.85);
+    if (off <= PATHS.chordPx && length <= PATHS.acceptPx && !stepLike) {
       const probe = lo + Math.max(1, Math.round((hi - lo) * 0.381966));
       const p = probe > lo && probe < hi ? yield* valueAt(probe) : m;
       if (p && deviation(a, p, b).off <= PATHS.verifyPx) { leaves.push({ lo, hi, a, b, tag: 'ok' }); return; }

@@ -12,204 +12,1003 @@
     "tests/test_graph_curves_corpus.py checks every claim with stdlib Decimal arithmetic, apart from the app, and",
     "curves.corpus.test.ts checks the implementation against this file."
   ],
-  "defaults": { "columns": 600, "height": 380, "view": { "xMin": -10, "xMax": 10, "yMin": -10, "yMax": 10 }, "tolerance": "1e-9" },
+  "defaults": {
+    "columns": 600,
+    "height": 380,
+    "view": {
+      "xMin": -10,
+      "xMax": 10,
+      "yMin": -10,
+      "yMax": 10
+    },
+    "tolerance": "1e-9"
+  },
   "records": [
     {
       "kind": "piecewise",
       "name": "a jump with an open and a closed end",
-      "rows": ["{x < 1: x, x >= 1: 3}"],
+      "rows": [
+        "{x < 1: x, x >= 1: 3}"
+      ],
       "derivation": "Left of 1 the function is x, which heads to 1 and never reaches it, so the left piece ends in an open end at (1, 1). From 1 on it is the constant 3, which includes 1, so a closed end at (1, 3). The two ends are 2 apart in y, a jump: two pieces, never joined.",
-      "marks": [{ "x": "1", "y": "1", "closed": false }, { "x": "1", "y": "3", "closed": true }],
-      "values": [{ "x": "-2", "y": "-2" }, { "x": "0.5", "y": "0.5" }, { "x": "1", "y": "3" }, { "x": "4", "y": "3" }],
+      "marks": [
+        {
+          "x": "1",
+          "y": "1",
+          "closed": false
+        },
+        {
+          "x": "1",
+          "y": "3",
+          "closed": true
+        }
+      ],
+      "values": [
+        {
+          "x": "-2",
+          "y": "-2"
+        },
+        {
+          "x": "0.5",
+          "y": "0.5"
+        },
+        {
+          "x": "1",
+          "y": "3"
+        },
+        {
+          "x": "4",
+          "y": "3"
+        }
+      ],
       "segments": 2,
-      "jumps": ["1"]
+      "jumps": [
+        "1"
+      ]
     },
     {
       "kind": "piecewise",
       "name": "a domain restriction with closed ends",
-      "rows": ["y = {0 <= x <= 3: x^2}"],
+      "rows": [
+        "y = {0 <= x <= 3: x^2}"
+      ],
       "derivation": "One piece, x^2 on 0 <= x <= 3, with no piece elsewhere, so the function has no value outside [0, 3]. Both ends are included: closed ends at (0, 0) and (3, 9).",
-      "marks": [{ "x": "0", "y": "0", "closed": true }, { "x": "3", "y": "9", "closed": true }],
-      "values": [{ "x": "-1", "y": null }, { "x": "0", "y": "0" }, { "x": "2", "y": "4" }, { "x": "3", "y": "9" }, { "x": "3.5", "y": null }],
+      "marks": [
+        {
+          "x": "0",
+          "y": "0",
+          "closed": true
+        },
+        {
+          "x": "3",
+          "y": "9",
+          "closed": true
+        }
+      ],
+      "values": [
+        {
+          "x": "-1",
+          "y": null
+        },
+        {
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "x": "2",
+          "y": "4"
+        },
+        {
+          "x": "3",
+          "y": "9"
+        },
+        {
+          "x": "3.5",
+          "y": null
+        }
+      ],
       "segments": 1,
       "jumps": []
     },
     {
       "kind": "piecewise",
       "name": "a hole at an open end, then a continuous join",
-      "rows": ["{x < 0: -x, 0 < x < 2: x^2, 2 <= x: 4}"],
+      "rows": [
+        "{x < 0: -x, 0 < x < 2: x^2, 2 <= x: 4}"
+      ],
       "derivation": "-x on x < 0 heads to 0 and 0 < x < 2 starts at 0 with x^2, both open, and no piece has x = 0: a hole at (0, 0), an open end. At 2 the middle piece heads to 4 (open) and 2 <= x is 4 (closed), the same point, so one closed end at (2, 4) and the curve is continuous there. Two drawn pieces: left of 0 and right of 0.",
-      "marks": [{ "x": "0", "y": "0", "closed": false }, { "x": "2", "y": "4", "closed": true }],
-      "values": [{ "x": "-3", "y": "3" }, { "x": "0", "y": null }, { "x": "1", "y": "1" }, { "x": "2", "y": "4" }, { "x": "5", "y": "4" }],
+      "marks": [
+        {
+          "x": "0",
+          "y": "0",
+          "closed": false
+        },
+        {
+          "x": "2",
+          "y": "4",
+          "closed": true
+        }
+      ],
+      "values": [
+        {
+          "x": "-3",
+          "y": "3"
+        },
+        {
+          "x": "0",
+          "y": null
+        },
+        {
+          "x": "1",
+          "y": "1"
+        },
+        {
+          "x": "2",
+          "y": "4"
+        },
+        {
+          "x": "5",
+          "y": "4"
+        }
+      ],
       "segments": 2,
-      "jumps": ["0"]
+      "jumps": [
+        "0"
+      ]
     },
     {
       "kind": "piecewise",
       "name": "an earlier piece covers the start of a later one",
-      "rows": ["{x <= 1: 0, 0 < x < 2: 5}"],
+      "rows": [
+        "{x <= 1: 0, 0 < x < 2: 5}"
+      ],
       "derivation": "x <= 1 is 0, so on (0, 1] the later piece never applies; the 5 level really starts just after 1, where the first piece stops. At 1: closed end (1, 0) of the first piece and open end (1, 5) of the second. The second piece's own lower bound 0 is covered by the first, so it has no mark. At 2 the second piece heads to 5 (open): (2, 5). Left of 1 the curve is 0, between 1 and 2 it is 5, beyond 2 nothing.",
-      "marks": [{ "x": "1", "y": "0", "closed": true }, { "x": "1", "y": "5", "closed": false }, { "x": "2", "y": "5", "closed": false }],
-      "values": [{ "x": "-4", "y": "0" }, { "x": "0.5", "y": "0" }, { "x": "1", "y": "0" }, { "x": "1.5", "y": "5" }, { "x": "2", "y": null }],
+      "marks": [
+        {
+          "x": "1",
+          "y": "0",
+          "closed": true
+        },
+        {
+          "x": "1",
+          "y": "5",
+          "closed": false
+        },
+        {
+          "x": "2",
+          "y": "5",
+          "closed": false
+        }
+      ],
+      "values": [
+        {
+          "x": "-4",
+          "y": "0"
+        },
+        {
+          "x": "0.5",
+          "y": "0"
+        },
+        {
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "x": "1.5",
+          "y": "5"
+        },
+        {
+          "x": "2",
+          "y": null
+        }
+      ],
       "segments": 2,
-      "jumps": ["1", "2"]
+      "jumps": [
+        "1",
+        "2"
+      ]
     },
     {
       "kind": "piecewise",
       "name": "a single point piece fills a hole",
-      "rows": ["{x = 1: 3, 0 <= x <= 2: x}"],
+      "rows": [
+        "{x = 1: 3, 0 <= x <= 2: x}"
+      ],
       "derivation": "The piece x = 1 applies only at 1, where it is 3. Every other x in [0, 2] takes the second piece, x, which at 1 would be 1 and is skipped there: a hole at (1, 1), an open end, with a closed dot at (1, 3). The line y = x has closed ends at (0, 0) and (2, 2). Beyond [0, 2] there is no value.",
-      "marks": [{ "x": "0", "y": "0", "closed": true }, { "x": "1", "y": "1", "closed": false }, { "x": "1", "y": "3", "closed": true }, { "x": "2", "y": "2", "closed": true }],
-      "values": [{ "x": "0.5", "y": "0.5" }, { "x": "1", "y": "3" }, { "x": "1.5", "y": "1.5" }, { "x": "3", "y": null }],
+      "marks": [
+        {
+          "x": "0",
+          "y": "0",
+          "closed": true
+        },
+        {
+          "x": "1",
+          "y": "1",
+          "closed": false
+        },
+        {
+          "x": "1",
+          "y": "3",
+          "closed": true
+        },
+        {
+          "x": "2",
+          "y": "2",
+          "closed": true
+        }
+      ],
+      "values": [
+        {
+          "x": "0.5",
+          "y": "0.5"
+        },
+        {
+          "x": "1",
+          "y": "3"
+        },
+        {
+          "x": "1.5",
+          "y": "1.5"
+        },
+        {
+          "x": "3",
+          "y": null
+        }
+      ],
       "segments": 2,
-      "jumps": ["1"]
+      "jumps": [
+        "1"
+      ]
     },
     {
       "kind": "piecewise",
       "name": "a bound that is another row's value",
-      "rows": ["a = 2", "{x < a: x, 3}"],
+      "rows": [
+        "a = 2",
+        "{x < a: x, 3}"
+      ],
       "derivation": "With a = 2 the function is x for x < 2 and 3 for the rest. The first piece heads to 2 and does not reach it: open end (2, 2). The piece with no condition applies at 2: closed end (2, 3).",
-      "marks": [{ "x": "2", "y": "2", "closed": false }, { "x": "2", "y": "3", "closed": true }],
-      "values": [{ "x": "1", "y": "1" }, { "x": "2", "y": "3" }, { "x": "6", "y": "3" }],
+      "marks": [
+        {
+          "x": "2",
+          "y": "2",
+          "closed": false
+        },
+        {
+          "x": "2",
+          "y": "3",
+          "closed": true
+        }
+      ],
+      "values": [
+        {
+          "x": "1",
+          "y": "1"
+        },
+        {
+          "x": "2",
+          "y": "3"
+        },
+        {
+          "x": "6",
+          "y": "3"
+        }
+      ],
       "segments": 2,
-      "jumps": ["2"]
+      "jumps": [
+        "2"
+      ]
     },
     {
       "kind": "parametric",
       "name": "the unit circle",
-      "rows": ["(cos(t), sin(t))"],
+      "rows": [
+        "(cos(t), sin(t))"
+      ],
       "derivation": "With no range written the parameter runs over one turn, 0 to 2 pi, both ends included. x = cos t and y = sin t give x^2 + y^2 = 1. At t = 0, pi/2, pi and 3pi/2 the point is (1, 0), (0, 1), (-1, 0) and (0, -1). The path is closed: it starts and ends at (1, 0).",
-      "range": { "from": "0", "to": "6.283185307179586", "fromClosed": true, "toClosed": true },
+      "range": {
+        "from": "0",
+        "to": "6.283185307179586",
+        "fromClosed": true,
+        "toClosed": true
+      },
       "samples": [
-        { "parameter": "0", "x": "1", "y": "0" },
-        { "parameter": "1.5707963267948966", "x": "0", "y": "1" },
-        { "parameter": "3.141592653589793", "x": "-1", "y": "0" },
-        { "parameter": "4.71238898038469", "x": "0", "y": "-1" }
+        {
+          "parameter": "0",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "parameter": "1.5707963267948966",
+          "x": "0",
+          "y": "1"
+        },
+        {
+          "parameter": "3.141592653589793",
+          "x": "-1",
+          "y": "0"
+        },
+        {
+          "parameter": "4.71238898038469",
+          "x": "0",
+          "y": "-1"
+        }
       ],
       "segments": 1,
-      "ends": [{ "x": "1", "y": "0", "closed": true }, { "x": "1", "y": "0", "closed": true }],
-      "on": { "circle": "1" },
+      "ends": [
+        {
+          "x": "1",
+          "y": "0",
+          "closed": true
+        },
+        {
+          "x": "1",
+          "y": "0",
+          "closed": true
+        }
+      ],
+      "on": {
+        "circle": "1"
+      },
       "gaps": []
     },
     {
       "kind": "parametric",
       "name": "a line with a written range and an open end",
-      "rows": ["(t, 2t + 1) : -1 <= t < 3"],
+      "rows": [
+        "(t, 2t + 1) : -1 <= t < 3"
+      ],
       "derivation": "x = t and y = 2t + 1 is the line y = 2x + 1. The range -1 <= t < 3 includes -1 and leaves out 3: a closed start at (-1, -1) and an open end at (3, 7). At t = 0 the point is (0, 1) and at t = 2 it is (2, 5).",
-      "range": { "from": "-1", "to": "3", "fromClosed": true, "toClosed": false },
-      "samples": [{ "parameter": "0", "x": "0", "y": "1" }, { "parameter": "2", "x": "2", "y": "5" }],
+      "range": {
+        "from": "-1",
+        "to": "3",
+        "fromClosed": true,
+        "toClosed": false
+      },
+      "samples": [
+        {
+          "parameter": "0",
+          "x": "0",
+          "y": "1"
+        },
+        {
+          "parameter": "2",
+          "x": "2",
+          "y": "5"
+        }
+      ],
       "segments": 1,
-      "ends": [{ "x": "-1", "y": "-1", "closed": true }, { "x": "3", "y": "7", "closed": false }],
-      "on": { "line": { "m": "2", "b": "1" } },
+      "ends": [
+        {
+          "x": "-1",
+          "y": "-1",
+          "closed": true
+        },
+        {
+          "x": "3",
+          "y": "7",
+          "closed": false
+        }
+      ],
+      "on": {
+        "line": {
+          "m": "2",
+          "b": "1"
+        }
+      },
       "gaps": []
     },
     {
       "kind": "parametric",
       "name": "a path with no value at t = 0",
-      "rows": ["(t, 1/t) : -2 <= t <= 2"],
+      "rows": [
+        "(t, 1/t) : -2 <= t <= 2"
+      ],
       "derivation": "y = 1/t has no value at t = 0, so the path has two pieces, t < 0 and t > 0, and nothing is drawn between them. At t = 0.5 the point is (0.5, 2); at t = -2 it is (-2, -0.5).",
-      "range": { "from": "-2", "to": "2", "fromClosed": true, "toClosed": true },
-      "samples": [{ "parameter": "0.5", "x": "0.5", "y": "2" }, { "parameter": "-2", "x": "-2", "y": "-0.5" }],
+      "range": {
+        "from": "-2",
+        "to": "2",
+        "fromClosed": true,
+        "toClosed": true
+      },
+      "samples": [
+        {
+          "parameter": "0.5",
+          "x": "0.5",
+          "y": "2"
+        },
+        {
+          "parameter": "-2",
+          "x": "-2",
+          "y": "-0.5"
+        }
+      ],
       "segments": 2,
-      "ends": [{ "x": "-2", "y": "-0.5", "closed": true }, { "x": "2", "y": "0.5", "closed": true }],
-      "gaps": ["0"]
+      "ends": [
+        {
+          "x": "-2",
+          "y": "-0.5",
+          "closed": true
+        },
+        {
+          "x": "2",
+          "y": "0.5",
+          "closed": true
+        }
+      ],
+      "gaps": [
+        "0"
+      ]
     },
     {
       "kind": "parametric",
       "name": "a range bound that is another row's value",
-      "rows": ["a = 1.5", "(cos(t), sin(t)) : 0 <= t <= a"],
+      "rows": [
+        "a = 1.5",
+        "(cos(t), sin(t)) : 0 <= t <= a"
+      ],
       "derivation": "With a = 1.5 the range is 0 <= t <= 1.5: an arc of the unit circle from (1, 0) to (cos 1.5, sin 1.5) = (0.0707372016677029, 0.9974949866040544).",
-      "range": { "from": "0", "to": "1.5", "fromClosed": true, "toClosed": true },
-      "samples": [{ "parameter": "1.5", "x": "0.0707372016677029", "y": "0.9974949866040544" }],
+      "range": {
+        "from": "0",
+        "to": "1.5",
+        "fromClosed": true,
+        "toClosed": true
+      },
+      "samples": [
+        {
+          "parameter": "1.5",
+          "x": "0.0707372016677029",
+          "y": "0.9974949866040544"
+        }
+      ],
       "segments": 1,
-      "ends": [{ "x": "1", "y": "0", "closed": true }, { "x": "0.0707372016677029", "y": "0.9974949866040544", "closed": true }],
-      "on": { "circle": "1" },
+      "ends": [
+        {
+          "x": "1",
+          "y": "0",
+          "closed": true
+        },
+        {
+          "x": "0.0707372016677029",
+          "y": "0.9974949866040544",
+          "closed": true
+        }
+      ],
+      "on": {
+        "circle": "1"
+      },
       "gaps": []
     },
     {
       "kind": "polar",
       "name": "a cardioid in radians",
-      "rows": ["r = 1 + cos(theta)"],
+      "rows": [
+        "r = 1 + cos(theta)"
+      ],
       "angle": "radians",
       "derivation": "With no range the angle runs over one turn, 0 to 2 pi. At theta = 0, pi/2, pi, 3pi/2 the radius is 2, 1, 0, 1 and the points are (2, 0), (0, 1), (0, 0), (0, -1). Every point satisfies (x^2 + y^2 - x)^2 = x^2 + y^2, because r^2 - r cos(theta) = r.",
-      "range": { "from": "0", "to": "6.283185307179586", "fromClosed": true, "toClosed": true },
+      "range": {
+        "from": "0",
+        "to": "6.283185307179586",
+        "fromClosed": true,
+        "toClosed": true
+      },
       "samples": [
-        { "parameter": "0", "r": "2", "x": "2", "y": "0" },
-        { "parameter": "1.5707963267948966", "r": "1", "x": "0", "y": "1" },
-        { "parameter": "3.141592653589793", "r": "0", "x": "0", "y": "0" },
-        { "parameter": "4.71238898038469", "r": "1", "x": "0", "y": "-1" }
+        {
+          "parameter": "0",
+          "r": "2",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "parameter": "1.5707963267948966",
+          "r": "1",
+          "x": "0",
+          "y": "1"
+        },
+        {
+          "parameter": "3.141592653589793",
+          "r": "0",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "parameter": "4.71238898038469",
+          "r": "1",
+          "x": "0",
+          "y": "-1"
+        }
       ],
       "segments": 1,
-      "on": { "cardioid": true },
+      "on": {
+        "cardioid": true
+      },
       "gaps": []
     },
     {
       "kind": "polar",
       "name": "the same cardioid in degrees",
-      "rows": ["r = 1 + cos(theta)"],
+      "rows": [
+        "r = 1 + cos(theta)"
+      ],
       "angle": "degrees",
       "derivation": "In degree mode the angle is in degrees, so the default range is a whole turn, 0 to 360, and cos is the degree cosine. theta = 90 gives r = 1 and (0, 1); theta = 180 gives r = 0; theta = 60 gives r = 1.5, so x = 1.5 cos 60 = 0.75 and y = 1.5 sin 60 = 3 sqrt(3) / 4 = 1.299038105676658. The same shape as in radians.",
-      "range": { "from": "0", "to": "360", "fromClosed": true, "toClosed": true },
+      "range": {
+        "from": "0",
+        "to": "360",
+        "fromClosed": true,
+        "toClosed": true
+      },
       "samples": [
-        { "parameter": "90", "r": "1", "x": "0", "y": "1" },
-        { "parameter": "180", "r": "0", "x": "0", "y": "0" },
-        { "parameter": "60", "r": "1.5", "x": "0.75", "y": "1.299038105676658" }
+        {
+          "parameter": "90",
+          "r": "1",
+          "x": "0",
+          "y": "1"
+        },
+        {
+          "parameter": "180",
+          "r": "0",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "parameter": "60",
+          "r": "1.5",
+          "x": "0.75",
+          "y": "1.299038105676658"
+        }
       ],
       "segments": 1,
-      "on": { "cardioid": true },
+      "on": {
+        "cardioid": true
+      },
       "gaps": []
     },
     {
       "kind": "polar",
       "name": "half a cardioid, a written range in degrees",
-      "rows": ["r = 1 + cos(theta) : 0 <= theta <= 180"],
+      "rows": [
+        "r = 1 + cos(theta) : 0 <= theta <= 180"
+      ],
       "angle": "degrees",
       "derivation": "0 <= theta <= 180 in degrees is the upper half of the cardioid: from (2, 0) at theta = 0 round to (0, 0) at theta = 180, both ends included. At theta = 90 the point is (0, 1).",
-      "range": { "from": "0", "to": "180", "fromClosed": true, "toClosed": true },
-      "samples": [{ "parameter": "90", "r": "1", "x": "0", "y": "1" }],
+      "range": {
+        "from": "0",
+        "to": "180",
+        "fromClosed": true,
+        "toClosed": true
+      },
+      "samples": [
+        {
+          "parameter": "90",
+          "r": "1",
+          "x": "0",
+          "y": "1"
+        }
+      ],
       "segments": 1,
-      "ends": [{ "x": "2", "y": "0", "closed": true }, { "x": "0", "y": "0", "closed": true }],
-      "on": { "cardioid": true },
+      "ends": [
+        {
+          "x": "2",
+          "y": "0",
+          "closed": true
+        },
+        {
+          "x": "0",
+          "y": "0",
+          "closed": true
+        }
+      ],
+      "on": {
+        "cardioid": true
+      },
       "gaps": []
+    },
+    {
+      "kind": "polar",
+      "name": "a constant radius with a written range",
+      "rows": [
+        "r = 3 : 0 <= theta <= 2pi"
+      ],
+      "derivation": "r = 3 for every theta is the circle of radius 3 about the origin, traced once from theta = 0 to 2 pi. The row is a curve, not the value of r, because its range names theta. theta = 0 is (3, 0), pi/2 is (0, 3), pi is (-3, 0).",
+      "range": {
+        "from": "0",
+        "to": "6.283185307179586",
+        "fromClosed": true,
+        "toClosed": true
+      },
+      "samples": [
+        {
+          "parameter": "0",
+          "r": "3",
+          "x": "3",
+          "y": "0"
+        },
+        {
+          "parameter": "1.5707963267948966",
+          "r": "3",
+          "x": "0",
+          "y": "3"
+        },
+        {
+          "parameter": "3.141592653589793",
+          "r": "3",
+          "x": "-3",
+          "y": "0"
+        }
+      ],
+      "segments": 1,
+      "on": {
+        "circle": "3"
+      },
+      "ends": [
+        {
+          "x": "3",
+          "y": "0",
+          "closed": true
+        },
+        {
+          "x": "3",
+          "y": "0",
+          "closed": true
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "kind": "polar",
+      "name": "a constant radius in degrees",
+      "angle": "degrees",
+      "rows": [
+        "r = 3 : 0 <= theta <= 90"
+      ],
+      "derivation": "The same circle in degrees: theta runs 0 to 90 degrees, a quarter of it, from (3, 0) to (0, 3). At 45 degrees the point is (3 cos 45, 3 sin 45) = (2.1213203435596424, 2.1213203435596424).",
+      "range": {
+        "from": "0",
+        "to": "90",
+        "fromClosed": true,
+        "toClosed": true
+      },
+      "samples": [
+        {
+          "parameter": "0",
+          "r": "3",
+          "x": "3",
+          "y": "0"
+        },
+        {
+          "parameter": "45",
+          "r": "3",
+          "x": "2.1213203435596424",
+          "y": "2.1213203435596424"
+        },
+        {
+          "parameter": "90",
+          "r": "3",
+          "x": "0",
+          "y": "3"
+        }
+      ],
+      "segments": 1,
+      "on": {
+        "circle": "3"
+      },
+      "ends": [
+        {
+          "x": "3",
+          "y": "0",
+          "closed": true
+        },
+        {
+          "x": "0",
+          "y": "3",
+          "closed": true
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "kind": "parametric",
+      "name": "a path that jumps at each whole number of t",
+      "rows": [
+        "(t, 0.5floor(t)) : -2 <= t <= 2"
+      ],
+      "derivation": "y = 0.5 floor(t) is -1 on [-2, -1), -0.5 on [-1, 0), 0 on [0, 1), 0.5 on [1, 2) and 1 at t = 2. Each of the jumps at t = -1, 0, 1 and 2 is half a unit, which is 5 pixels in a 400-pixel view of 20 units: the stroke must break there, not run across it. Four level pieces are drawn. At t = 1.5 the point is (1.5, 0.5); at t = -1.5 it is (-1.5, -1).",
+      "range": {
+        "from": "-2",
+        "to": "2",
+        "fromClosed": true,
+        "toClosed": true
+      },
+      "samples": [
+        {
+          "parameter": "1.5",
+          "x": "1.5",
+          "y": "0.5"
+        },
+        {
+          "parameter": "-1.5",
+          "x": "-1.5",
+          "y": "-1"
+        },
+        {
+          "parameter": "-1",
+          "x": "-1",
+          "y": "-0.5"
+        },
+        {
+          "parameter": "2",
+          "x": "2",
+          "y": "1"
+        }
+      ],
+      "segments": 4,
+      "ends": [
+        {
+          "x": "-2",
+          "y": "-1",
+          "closed": true
+        },
+        {
+          "x": "2",
+          "y": "1",
+          "closed": true
+        }
+      ],
+      "gaps": [
+        "-1",
+        "0",
+        "1",
+        "2"
+      ]
     },
     {
       "kind": "sum",
       "name": "finite sums with explicit whole bounds",
       "sums": [
-        { "row": "sum(k^2, k, 1, 10)", "value": "385", "derivation": "1 + 4 + 9 + ... + 100 = 10 * 11 * 21 / 6" },
-        { "row": "sum(1/k, k, 1, 4)", "value": "2.083333333333333", "derivation": "1 + 1/2 + 1/3 + 1/4 = 25/12" },
-        { "row": "sum(k, k, 5, 4)", "value": "0", "derivation": "the upper bound is below the lower: no terms, the empty sum" },
-        { "row": "sum(2^k, k, 0, 10)", "value": "2047", "derivation": "2^11 - 1" },
-        { "row": "sum(k, k, -3, 3)", "value": "0", "derivation": "the terms cancel in pairs" },
-        { "row": "sum(sum(i * j, i, 1, 3), j, 1, 3)", "value": "36", "derivation": "(1 + 2 + 3)^2" },
-        { "rows": ["n = 4", "sum(k, k, 1, n)"], "value": "10", "derivation": "a bound from another row: 1 + 2 + 3 + 4" },
-        { "row": "sum(0.1, k, 1, 10)", "value": "1", "derivation": "ten tenths: compensated summation makes it exactly 1" }
+        {
+          "row": "sum(k^2, k, 1, 10)",
+          "value": "385",
+          "derivation": "1 + 4 + 9 + ... + 100 = 10 * 11 * 21 / 6"
+        },
+        {
+          "row": "sum(1/k, k, 1, 4)",
+          "value": "2.083333333333333",
+          "derivation": "1 + 1/2 + 1/3 + 1/4 = 25/12"
+        },
+        {
+          "row": "sum(k, k, 5, 4)",
+          "value": "0",
+          "derivation": "the upper bound is below the lower: no terms, the empty sum"
+        },
+        {
+          "row": "sum(2^k, k, 0, 10)",
+          "value": "2047",
+          "derivation": "2^11 - 1"
+        },
+        {
+          "row": "sum(k, k, -3, 3)",
+          "value": "0",
+          "derivation": "the terms cancel in pairs"
+        },
+        {
+          "row": "sum(sum(i * j, i, 1, 3), j, 1, 3)",
+          "value": "36",
+          "derivation": "(1 + 2 + 3)^2"
+        },
+        {
+          "rows": [
+            "n = 4",
+            "sum(k, k, 1, n)"
+          ],
+          "value": "10",
+          "derivation": "a bound from another row: 1 + 2 + 3 + 4"
+        },
+        {
+          "row": "sum(0.1, k, 1, 10)",
+          "value": "1",
+          "derivation": "ten tenths: compensated summation makes it exactly 1"
+        }
       ]
     },
     {
       "kind": "sequence",
       "name": "a sequence with a range, and one with a term that has no value",
       "sequences": [
-        { "row": "seq(2n + 1, n, 1, 6)", "terms": [["1", "3"], ["2", "5"], ["3", "7"], ["4", "9"], ["5", "11"], ["6", "13"]], "undefined": [], "derivation": "2n + 1 for n = 1 to 6" },
-        { "row": "seq(n^2 - 3, n, -2, 2)", "terms": [["-2", "1"], ["-1", "-2"], ["0", "-3"], ["1", "-2"], ["2", "1"]], "undefined": [], "derivation": "n^2 - 3 for n = -2 to 2" },
-        { "row": "seq(1/(n - 2), n, 0, 4)", "terms": [["0", "-0.5"], ["1", "-1"], ["3", "1"], ["4", "0.5"]], "undefined": ["2"], "derivation": "1/(n - 2) has no value at n = 2; the other four terms are -1/2, -1, 1, 1/2" }
+        {
+          "row": "seq(2n + 1, n, 1, 6)",
+          "terms": [
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "5"
+            ],
+            [
+              "3",
+              "7"
+            ],
+            [
+              "4",
+              "9"
+            ],
+            [
+              "5",
+              "11"
+            ],
+            [
+              "6",
+              "13"
+            ]
+          ],
+          "undefined": [],
+          "derivation": "2n + 1 for n = 1 to 6"
+        },
+        {
+          "row": "seq(n^2 - 3, n, -2, 2)",
+          "terms": [
+            [
+              "-2",
+              "1"
+            ],
+            [
+              "-1",
+              "-2"
+            ],
+            [
+              "0",
+              "-3"
+            ],
+            [
+              "1",
+              "-2"
+            ],
+            [
+              "2",
+              "1"
+            ]
+          ],
+          "undefined": [],
+          "derivation": "n^2 - 3 for n = -2 to 2"
+        },
+        {
+          "row": "seq(1/(n - 2), n, 0, 4)",
+          "terms": [
+            [
+              "0",
+              "-0.5"
+            ],
+            [
+              "1",
+              "-1"
+            ],
+            [
+              "3",
+              "1"
+            ],
+            [
+              "4",
+              "0.5"
+            ]
+          ],
+          "undefined": [
+            "2"
+          ],
+          "derivation": "1/(n - 2) has no value at n = 2; the other four terms are -1/2, -1, 1, 1/2"
+        }
+      ]
+    },
+    {
+      "kind": "sequence",
+      "name": "a sequence in degrees",
+      "angle": "degrees",
+      "sequences": [
+        {
+          "row": "seq(sin(90n), n, 1, 4)",
+          "terms": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "0"
+            ],
+            [
+              "3",
+              "-1"
+            ],
+            [
+              "4",
+              "0"
+            ]
+          ],
+          "undefined": [],
+          "derivation": "In degrees sin(90n) is sin 90, sin 180, sin 270, sin 360 = 1, 0, -1, 0. Read as radians it would give 0.894, -0.801, ..."
+        }
       ]
     },
     {
       "kind": "rejects",
       "name": "rows that are refused, with the diagnostic",
       "rejects": [
-        { "row": "{x^2 < 4: 1, 0}", "where": "graph", "reason": "unsupported", "derivation": "a condition that is not x compared with numbers: its ends cannot be drawn open or closed, so the graph says so and draws nothing" },
-        { "row": "{0 < x > 3: 1}", "where": "graph", "reason": "unsupported", "derivation": "a chain that turns back is not an interval" },
-        { "row": "(cos(t), sin(t)) : 0 <= t", "where": "graph", "reason": "unsupported", "derivation": "a range needs both bounds, lo <= t <= hi" },
-        { "row": "(cos(t), sin(t)) : 3 <= t <= 1", "where": "graph", "reason": "failure", "code": "invalidDomain", "derivation": "the range runs downward" },
-        { "row": "(t, t) : 0 <= t <= 2000000", "where": "graph", "reason": "failure", "code": "limitExceeded", "derivation": "the range is beyond 1e6" },
-        { "row": "seq(n, n, 1, 501)", "where": "graph", "reason": "failure", "code": "limitExceeded", "terms": 501, "limit": "maxSequenceTerms", "derivation": "501 terms, one more than the limit of 500" },
-        { "row": "seq(n, n, 1.5, 4)", "where": "graph", "reason": "failure", "code": "invalidDomain", "derivation": "an index bound must be a whole number" },
-        { "row": "sum(k, k, 1, 1001)", "where": "calculator", "code": "limitExceeded", "terms": 1001, "limit": "maxSumTerms", "derivation": "1001 terms, one more than the limit of 1000" },
-        { "row": "sum(k, k, 1, 2.5)", "where": "calculator", "code": "invalidDomain", "derivation": "a bound of a sum must be a whole number" },
-        { "row": "sum(k, 1, 1, 3)", "where": "calculator", "code": "syntax", "derivation": "the second argument names the index" },
-        { "row": "{x < 0: 1, 2, 3}", "where": "calculator", "code": "syntax", "derivation": "only the last piece may have no condition" }
+        {
+          "row": "{x^2 < 4: 1, 0}",
+          "where": "graph",
+          "reason": "unsupported",
+          "derivation": "a condition that is not x compared with numbers: its ends cannot be drawn open or closed, so the graph says so and draws nothing"
+        },
+        {
+          "row": "{0 < x > 3: 1}",
+          "where": "graph",
+          "reason": "unsupported",
+          "derivation": "a chain that turns back is not an interval"
+        },
+        {
+          "row": "(cos(t), sin(t)) : 0 <= t",
+          "where": "graph",
+          "reason": "unsupported",
+          "derivation": "a range needs both bounds, lo <= t <= hi"
+        },
+        {
+          "row": "(cos(t), sin(t)) : 3 <= t <= 1",
+          "where": "graph",
+          "reason": "failure",
+          "code": "invalidDomain",
+          "derivation": "the range runs downward"
+        },
+        {
+          "row": "(t, t) : 0 <= t <= 2000000",
+          "where": "graph",
+          "reason": "failure",
+          "code": "limitExceeded",
+          "derivation": "the range is beyond 1e6"
+        },
+        {
+          "row": "seq(n, n, 1, 501)",
+          "where": "graph",
+          "reason": "failure",
+          "code": "limitExceeded",
+          "terms": 501,
+          "limit": "maxSequenceTerms",
+          "derivation": "501 terms, one more than the limit of 500"
+        },
+        {
+          "row": "seq(n, n, 1.5, 4)",
+          "where": "graph",
+          "reason": "failure",
+          "code": "invalidDomain",
+          "derivation": "an index bound must be a whole number"
+        },
+        {
+          "row": "sum(k, k, 1, 1001)",
+          "where": "calculator",
+          "code": "limitExceeded",
+          "terms": 1001,
+          "limit": "maxSumTerms",
+          "derivation": "1001 terms, one more than the limit of 1000"
+        },
+        {
+          "row": "sum(k, k, 1, 2.5)",
+          "where": "calculator",
+          "code": "invalidDomain",
+          "derivation": "a bound of a sum must be a whole number"
+        },
+        {
+          "row": "sum(k, 1, 1, 3)",
+          "where": "calculator",
+          "code": "syntax",
+          "derivation": "the second argument names the index"
+        },
+        {
+          "row": "{x < 0: 1, 2, 3}",
+          "where": "calculator",
+          "code": "syntax",
+          "derivation": "only the last piece may have no condition"
+        }
       ]
     }
   ]

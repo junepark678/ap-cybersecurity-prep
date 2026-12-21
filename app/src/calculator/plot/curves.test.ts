@@ -11,7 +11,7 @@ import {
   withParameters
 } from './parameters';
 import { compileAll } from './compile';
-import { plotJob } from './jobs';
+import { pathTraceJob, plotJob, sequenceTraceJob } from './jobs';
 
 const spec = { view: { xMin: -10, xMax: 10, yMin: -10, yMax: 10 }, columns: 600, height: 380 };
 const budget = () => ({ remaining: LIMITS.maxSteps });
@@ -105,6 +105,13 @@ describe('parametric, polar and sequence rows', () => {
     expect(plain.ok && plain.row.kind).not.toBe('polar');
     const constant = parseRow('r = 2');
     expect(constant.ok && constant.row.kind).not.toBe('polar');
+    // A constant radius is polar when its range names theta, and only then.
+    const circle = parseRow('r = 3 : 0 <= theta <= 2pi');
+    expect(circle.ok && circle.row.kind).toBe('polar');
+    for (const row of ['r = 3 : 0 <= t <= 2', 'r = 3 : 5', 'r = 3 :']) {
+      const refused = parseRow(row);
+      expect(refused.ok, row).toBe(false);
+    }
   });
 
   it('allows seq only as a whole row', () => {
@@ -289,5 +296,44 @@ describe('parameter ranges (#363)', () => {
     expect(adoptParameters(stored, [null])).toEqual(stored);
     const older = [{ start: 0 }, { kind: 'paired' }, { kind: 'parameters', list: [] }];
     expect(carryParameters(older, [null, own])).toEqual([{ start: 0 }, { kind: 'paired' }, own]);
+  });
+});
+
+describe('tracing a path or sequence (#363)', () => {
+  const compiled = (rows: string[], angle: 'radians' | 'degrees' = 'radians') => compileAll(rows.map((text, index) => ({ id: `r${index}`, text })), angle);
+  const pathOf = (row: string) => {
+    const fn = compiled([row])[0]!;
+    if (fn.ok || !fn.path) throw new Error('not a path');
+    return fn.path;
+  };
+  it('reads inside the range and refuses the parameter where the range ends and does not include it', () => {
+    const path = pathOf('(t, 2t) : 0 <= t < 3');
+    expect(finish(pathTraceJob(path, 0))).toMatchObject({ x: 0, y: 0 });
+    expect(finish(pathTraceJob(path, 2.5))).toMatchObject({ x: 2.5, y: 5 });
+    for (const t of [3, 4, -0.5]) expect(finish(pathTraceJob(path, t)), `t = ${t}`).toMatchObject({ code: 'invalidDomain' });
+    const open = pathOf('(t, 2t) : 0 < t <= 3');
+    expect(finish(pathTraceJob(open, 0))).toMatchObject({ code: 'invalidDomain' });
+    expect(finish(pathTraceJob(open, 3))).toMatchObject({ x: 3, y: 6 });
+  });
+  it('reads a sequence only at its indexes', () => {
+    const fn = compiled(['seq(n^2, n, 1, 4)'])[0]!;
+    if (fn.ok || !fn.sequence) throw new Error('not a sequence');
+    expect(finish(sequenceTraceJob(fn.sequence, 3))).toBe(9);
+    for (const n of [0, 5, 2.5]) expect(finish(sequenceTraceJob(fn.sequence, n)), `n = ${n}`).toMatchObject({ code: 'invalidDomain' });
+  });
+  it('takes a sequence in the angle unit of the calculator', () => {
+    const entry = finish(plotJob(compiled(['seq(sin(90n), n, 1, 4)'], 'degrees'), spec))[0]!;
+    expect(entry.sequence!.terms.map(term => Math.round(term.y * 1e9) / 1e9)).toEqual([1, 0, -1, 0]);
+  });
+});
+
+describe('a path that steps is never joined across the step (#363)', () => {
+  it('breaks the stroke at every jump of (t, 0.5 floor(t)), however short the step', () => {
+    const entry = finish(plotJob(compileAll([{ id: 'a', text: '(t, 0.5floor(t)) : -2 <= t <= 2' }], 'radians'), spec))[0]!;
+    expect(entry.path!.segments).toHaveLength(4);
+    for (const segment of entry.path!.segments) {
+      const ys = segment.filter((_, at) => at % 2 === 1);
+      expect(Math.max(...ys) - Math.min(...ys), 'a level piece').toBeLessThan(1e-9);
+    }
   });
 });

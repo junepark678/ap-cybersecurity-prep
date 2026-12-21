@@ -96,7 +96,9 @@ test.describe('piecewise functions in the calculator tool of a sitting (#363)', 
     await typeRows(panel, ['{x < -4: x + 2, x >= -4: 4}']);
     await expect(rowResult(panel, 1)).toHaveText('Graphed as y1');
     await expect(facts(panel, 0)).toContainText('Ends of its pieces: open at x = -4, y = -2; closed at x = -4, y = 4.');
-    await expect(facts(panel, 0)).toContainText('A solid dot is an end the piece includes; a ring is an end it does not.');
+    // The key to the dots and rings is written once under the legend, not in every row's facts.
+    await expect(facts(panel, 0)).not.toContainText('A solid dot');
+    await expect(graph(panel).locator('.Graph__hint', { hasText: graphText.piecesKey })).toHaveCount(1);
     await snap('piecewise-jump', panel, graph(panel));
     // Open at (-4, -2): the centre of the ring is the page colour; closed at (-4, 4): the centre is the curve colour.
     const [open, closed] = await pixelsAt(panel, [await at(panel, -4, -2), await at(panel, -4, 4)]);
@@ -110,6 +112,20 @@ test.describe('piecewise functions in the calculator tool of a sitting (#363)', 
     for (let y = -1; y <= 3; y += 0.25) expect(await hasInk(panel, -4, y, BLUE, 1), `x = -4 at y = ${y}`).toBe(false);
     // The piece x + 2 ends at x = -4: none of it beyond (it would pass through (-2, 0) and (2, 4)).
     expect(await hasInk(panel, -2, 0, BLUE, 3)).toBe(false);
+  });
+
+  test('shows the plot syntax in a disclosure that is closed until it is opened, and the key sentence once', async ({ page, appUrl }) => {
+    const panel = await openGraphingSitting(page, appUrl, 'e2e-curves-syntax');
+    const help = panel.locator('details.Graph__syntax');
+    await expect(help).toBeVisible();
+    await expect(help).not.toHaveAttribute('open', '');
+    await expect(help.getByText('seq(2n + 1, n, 1, 8)')).toBeHidden();
+    await help.getByText(graphText.syntaxHelp, { exact: true }).click();
+    await expect(help.getByText('seq(2n + 1, n, 1, 8)')).toBeVisible();
+    await expect(help).toContainText('r = 3 : 0 <= theta <= 2pi');
+    await snap('syntax-help-open', panel, graph(panel));
+    await typeRows(panel, ['{x < 0: -x, 0 <= x < 3: x^2, 5}', '(cos(t), sin(t))']);
+    await expect(graph(panel).locator('.Graph__hint', { hasText: graphText.piecesKey })).toHaveCount(1);
   });
 
   test('draws only inside a written domain, with closed ends, and says where a piece has no value', async ({ page, appUrl }) => {
@@ -188,11 +204,37 @@ test.describe('parametric and polar paths, traced by their parameter (#363)', ()
     expect(white(ring!), 'the ring at t = 3, (3, 7)').toBe(true);
     expect(dot!.some(value => value < 200), 'the dot at t = -1, (-1, -1)').toBe(true);
     await expect(facts(panel, 1)).toContainText('Drawn for t from -1 (included) to 3 (not included).');
-    // Tracing the line at t = 3, which is not included, is still read where it stands, with the end said.
+    // Tracing the line inside its range reads where it stands.
     await curveTrace(panel).getByLabel(graphText.curveTraceCurve, { exact: true }).selectOption({ label: 'path2' });
     await traceValue(panel, 't').fill('2');
     await traceValue(panel, 't').press('Enter');
     await expect(curveReadout(panel)).toHaveText('path2: t = 2, x = 2, y = 5.');
+  });
+
+  test('breaks the stroke where a path jumps, so no chord is drawn across a step', async ({ page, appUrl }) => {
+    const panel = await openGraphingSitting(page, appUrl, 'e2e-curves-floor');
+    await typeRows(panel, ['(t, 4floor(t)) : -2 <= t <= 2']);
+    await expect(rowResult(panel, 1)).toHaveText('Graphed as path1');
+    // The trace label sits to the right of the traced point and covers pixels: trace near the right end, where it covers none of the steps read below.
+    await traceValue(panel, 't').fill('1.9');
+    await traceValue(panel, 't').press('Enter');
+    await expect(curveReadout(panel)).toHaveText('path1: t = 1.9, x = 1.9, y = 4.');
+    await snap('path-floor-jumps', panel, graph(panel));
+    // Level steps y = -8, -4, 4 over x in [-2, -1), [-1, 0), [1, 2); each is drawn.
+    for (const [x, y] of [[-1.5, -8], [-0.5, -4], [1.2, 4]] as const) expect(await hasAnyInk(panel, x, y, 1), `a step at (${x}, ${y})`).toBe(true);
+    // The risers between them are not: a chord would pass through these points.
+    for (const [x, y] of [[-1, -6], [0, -2], [1, 2]] as const) expect(await hasAnyInk(panel, x, y, 1), `no chord at (${x}, ${y})`).toBe(false);
+  });
+
+  test('draws a circle from a constant radius with a written range, and points a bare r = 3 to that form', async ({ page, appUrl }) => {
+    const panel = await openGraphingSitting(page, appUrl, 'e2e-curves-circle');
+    await typeRows(panel, ['r = 3']);
+    await expect(legend(panel).nth(0)).toContainText('r = 3 : 0 <= theta <= 2pi');
+    await typeRows(panel, ['r = 3 : 0 <= theta <= 2pi']);
+    await expect(rowResult(panel, 1)).toHaveText('Graphed as polar1');
+    await snap('polar-constant-radius', panel, graph(panel));
+    for (const [x, y] of [[3, 0], [0, 3], [-3, 0], [0, -3]] as const) expect(await hasAnyInk(panel, x, y, 2), `on the circle at (${x}, ${y})`).toBe(true);
+    for (const [x, y] of [[0, 0], [2, 0], [4, 0]] as const) expect(await hasAnyInk(panel, x, y, 2), `off the circle at (${x}, ${y})`).toBe(false);
   });
 
   test('draws a cardioid in radians and in degrees, over one turn by default, and says which unit theta is in', async ({ page, appUrl }) => {
@@ -265,6 +307,20 @@ test.describe('finite sums and sequences (#363)', () => {
     await page.keyboard.press('ArrowLeft');
     await expect(curveReadout(panel)).toHaveText('seq1: n = 4, term = 13.');
     await snap('sequence-and-sum', panel, graph(panel));
+  });
+
+  test('reads the angle unit in a sequence: sin(90n) in degrees is 1, 0, -1, 0', async ({ page, appUrl }) => {
+    const panel = await openGraphingSitting(page, appUrl, 'e2e-curves-seq-degrees');
+    await angleOption(panel, words.degrees).click();
+    await typeRows(panel, ['seq(sin(90n), n, 1, 4)']);
+    await expect(rowResult(panel, 1)).toHaveText('Graphed as seq1');
+    await snap('sequence-degrees', panel, graph(panel));
+    for (const [x, y] of [[1, 1], [3, -1]] as const) {
+      await expect.poll(async () => { const [centre] = await pixelsAt(panel, [await at(panel, x, y)]); return near(centre!, BLUE, 40) || near(centre!, ORANGE, 40); }, `a dot at (${x}, ${y})`).toBe(true);
+    }
+    await traceValue(panel, 'n').fill('3');
+    await traceValue(panel, 'n').press('Enter');
+    await expect(curveReadout(panel)).toHaveText(/^seq1: n = 3, term = -1\.$/);
   });
 
   test('says which index has no term, and refuses a sum or sequence over the length limit with its count', async ({ page, appUrl }) => {

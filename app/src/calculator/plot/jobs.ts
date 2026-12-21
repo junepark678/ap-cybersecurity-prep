@@ -134,6 +134,13 @@ export type PathTraceResult = PathPoint | Failure;
 export function* pathTraceJob(path: PlottablePath, parameter: number): Generator<void, PathTraceResult> {
   const broken = yield* path.definition();
   if (broken) return broken;
+  const range = yield* path.range();
+  if ('code' in range) return range;
+  const outside = parameter < range.from || parameter > range.to || (parameter === range.from && !range.fromClosed) || (parameter === range.to && !range.toClosed);
+  if (outside) {
+    const written = (value: number, closed: boolean): string => `${value} (${closed ? 'included' : 'not included'})`;
+    return { code: 'invalidDomain', span: { start: 0, end: 0 }, message: `${parameter} is outside the range, ${written(range.from, range.fromClosed)} to ${written(range.to, range.toClosed)}.` };
+  }
   return yield* path.evaluate(parameter, { remaining: LIMITS.maxSteps });
 }
 
@@ -141,6 +148,11 @@ export function* pathTraceJob(path: PlottablePath, parameter: number): Generator
 export function* sequenceTraceJob(sequence: PlottableSequence, n: number): Generator<void, number | Failure> {
   const broken = yield* sequence.definition();
   if (broken) return broken;
+  const range = yield* sequence.range();
+  if ('code' in range) return range;
+  if (n < range.from || n > range.to || !Number.isInteger(n)) {
+    return { code: 'invalidDomain', span: { start: 0, end: 0 }, message: `${n} is not an index of this sequence, which runs from ${range.from} to ${range.to}.` };
+  }
   return yield* sequence.evaluate(n, { remaining: LIMITS.maxSteps });
 }
 
