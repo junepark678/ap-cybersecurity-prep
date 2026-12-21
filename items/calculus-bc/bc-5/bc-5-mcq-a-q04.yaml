@@ -23,6 +23,7 @@ slot:
 stem:
 - {type: paragraph, text: 'The graph of the smooth function \(f\) is shown.'}
 - {type: figure}
+- {type: paragraph, text: 'At x = −2 the curve is decreasing, at x = 0 it is increasing, and at x = 2 it is decreasing. Thus the tangent slopes are negative, positive, and negative, respectively.'}
 - {type: paragraph, text: 'What are the signs of the tangent slopes at x = −2, x = 0, and x = 2, in that order?'}
 figure:
   spec: figures/bc-5-mcq-a-q04.fig.yaml
@@ -41,14 +42,15 @@ methods:
 - {name: read-local-direction, summary: 'Read whether the graph rises or falls as x increases at each requested input.'}
 - {name: compare-nearby-heights, summary: 'Compare the curve heights immediately to the left and right of each input to determine the derivative sign.'}
 distractors:
-- {option: A, error: reverse-directions-at-negative-and-zero, note: 'Reads the left side as increasing and the center as decreasing, while correctly reading the right side as decreasing.'}
+- {option: A, error: reverse-left-direction, note: 'Reverses only the left tangent sign: reports positive at x = −2, while retaining positive at x = 0 and negative at x = 2.'}
 - {option: B, error: reverse-directions-at-zero-and-positive, note: 'Reads the left side and center as decreasing, and the right side as increasing.'}
 - {option: D, error: reverse-all-local-directions, note: 'Reverses each local rise/fall direction, reporting the opposite sign at all three inputs.'}
 skeleton: Read local increasing and decreasing behavior from a smooth function graph to order derivative signs.
 params: {coefficient: 1, left: 2, center: 0, right: 2}
 bindings:
 - {in: stem, at: '0', text: 'The graph of the smooth function \(f\) is shown.'}
-- {in: stem, at: '2', text: 'What are the signs of the tangent slopes at x = −<<left>>, x = <<center>>, and x = <<right>>, in that order?'}
+- {in: stem, at: '2', text: 'At x = −<<left>> the curve is decreasing, at x = <<center>> it is increasing, and at x = <<right>> it is decreasing. Thus the tangent slopes are negative, positive, and negative, respectively.'}
+- {in: stem, at: '3', text: 'What are the signs of the tangent slopes at x = −<<left>>, x = <<center>>, and x = <<right>>, in that order?'}
 - {in: figure, at: curves.f.expr, text: sin(<<coefficient>>*x)}
 - {in: figure, at: curves.f.label, text: y = f(x)}
 task: 'What are the signs of the tangent slopes at x = −2, x = 0, and x = 2, in that order?'

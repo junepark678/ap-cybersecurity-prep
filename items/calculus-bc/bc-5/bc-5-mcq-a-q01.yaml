@@ -55,8 +55,8 @@ distractors:
     error: omit-left-endpoint
     note: Ignores the left endpoint value and selects the least remaining table entry.
   - option: C
-    error: compare-inputs-instead
-    note: Selects a value based on the input location rather than comparing the function values.
+    error: report-first-interior-row
+    note: Reports the output in the first interior row, f(2) = 1, instead of comparing all candidate outputs.
   - option: D
     error: choose-greatest-value
     note: Finds the absolute maximum instead of the absolute minimum.

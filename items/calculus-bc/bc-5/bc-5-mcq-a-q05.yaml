@@ -21,24 +21,24 @@ slot:
   planned_key: D
   fingerprint: {task_shape: classify, given: formula, concept: indeterminate-form-identification}
 stem:
-- {type: paragraph, text: 'Consider \(\lim_{x\to 0}\frac{e^{2x}-1-2x}{x^2}\). Which statement correctly identifies the form obtained by direct substitution and whether L’Hôpital’s Rule can be applied?' }
+- {type: paragraph, text: 'Consider \(\lim_{x\to 0}\frac{\ln(1+2x)-2x}{x^2}\). Which statement correctly identifies the form obtained by direct substitution and whether L’Hôpital’s Rule can be applied?' }
 options:
   A: 'The form is \(0/0\); the rule cannot be applied because the denominator derivative vanishes at the limit point.'
-  B: 'The form is \(1/0\); the rule can be applied because the numerator is differentiable.'
-  C: 'The form is \(0/0\); the rule can be applied twice because both derivatives exist.'
+  B: 'The form is \(0/0\); the rule cannot be applied because the numerator derivative is zero at the limit point.'
+  C: 'The form is \(0/0\); the rule cannot be applied a second time because the first derivative quotient is still \(0/0\).'
   D: 'The form is \(0/0\); the rule can be applied once nearby because the denominator derivative is nonzero.'
 key: D
 solution:
-- {type: paragraph, text: 'Direct substitution gives numerator 1 − 1 − 0 = 0 and denominator 0. The numerator and denominator are differentiable near 0, and the derivative of the denominator is 2x, which is nonzero for x ≠ 0 sufficiently close to 0. These are the required conditions for one application.'}
+- {type: paragraph, text: 'Direct substitution gives numerator ln(1) − 0 = 0 and denominator 0. The numerator and denominator are differentiable near 0, and the derivative of the denominator is 2x, which is nonzero for x ≠ 0 sufficiently close to 0. After one application the quotient is (2/(1+2x) − 2)/(2x), still 0/0, so the rule applies a second time; the resulting derivative quotient tends to −2.'}
 methods:
 - {name: substitute-then-check-hypotheses, summary: 'Evaluate numerator and denominator at the limiting input, then check differentiability and that the denominator derivative is nonzero nearby.'}
 - {name: local-domain-test, summary: 'Inspect the original denominator derivative on a deleted interval around 0 to verify it does not vanish there.'}
 distractors:
 - {option: A, error: test-denominator-derivative-at-limit, note: 'Rejects the rule because 2x equals zero at the limit point, even though 2x is nonzero at all nearby x ≠ 0.'}
-- {option: B, error: substitute-exponential-only, note: 'Uses e⁰ = 1 for the numerator while omitting the subtracted 1 and 2x terms, then labels the quotient 1/0.'}
-- {option: C, error: differentiate-twice-without-rechecking, note: 'Assumes existence of derivatives alone permits repeated applications, without checking the resulting quotient form and hypotheses again.'}
+- {option: B, error: test-numerator-derivative-at-limit, note: 'Rejects the rule because the numerator derivative 2/(1+2x) − 2 is zero at x = 0, though it is nonzero for nearby x ≠ 0.'}
+- {option: C, error: mistake-zero-over-zero-for-disqualification, note: 'Treats the first derivative quotient (2/(1+2x) − 2)/(2x), whose numerator and denominator both tend to 0, as a reason the second application is forbidden; that 0/0 form is eligible for the rule.'}
 skeleton: Classify a limit and check local hypotheses for one application of L’Hôpital’s Rule.
 params: {rate: 2, limit_point: 0, offset: 1}
 bindings:
-- {in: stem, at: '0', text: 'Consider \(\lim_{x\to <<limit_point>>}\frac{e^{<<rate>>x}-<<offset>>-<<rate>>x}{x^2}\). Which statement correctly identifies the form obtained by direct substitution and whether L’Hôpital’s Rule can be applied?'}
+- {in: stem, at: '0', text: 'Consider \(\lim_{x\to <<limit_point>>}\frac{\ln(<<offset>>+<<rate>>x)-<<rate>>x}{x^2}\). Which statement correctly identifies the form obtained by direct substitution and whether L’Hôpital’s Rule can be applied?'}
 task: 'Which statement correctly identifies the form obtained by direct substitution and whether L’Hôpital’s Rule can be applied?'

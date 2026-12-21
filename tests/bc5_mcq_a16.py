@@ -18,40 +18,50 @@ Q18 = "bc-5-mcq-a-q18"
 
 def check_q16(item: dict[str, Any]) -> dict[str, Any]:
     need(item["id"] == Q16, "q16 full item ID")
-    x0, y0, numerator, target = inputs(
+    x0, y0, numerator, target, denominator_offset = inputs(
         item,
         "initial_x",
         "initial_y",
         "fraction_num",
         "target_y",
-        task=r"What is y when x=\(\ln 3+\frac{2}{3}\)?",
+        "denominator_offset",
+        task=r"What is y when x=\(\ln\frac{3+1}{3}-\ln\frac{1+1}{1}+\frac{4}{3}\)?",
         bindings=[
             bound(
                 "stem",
                 r"A solution y of the differential equation "
-                r"\(\frac{dy}{dx}=\frac{y^2}{y+1}\) satisfies "
+                r"\(\frac{dy}{dx}=\frac{y^2(y+1)}{y+<<denominator_offset>>}\) satisfies "
                 r"\(y(<<initial_x>>)=<<initial_y>>\) and remains positive.",
                 "0",
             ),
             bound(
                 "stem",
-                r"What is y when x=\(\ln <<target_y>>+\frac{<<fraction_num>>}{<<target_y>>}\)?",
+                r"What is y when x=\(\ln\frac{<<target_y>>+1}{<<target_y>>}"
+                r"-\ln\frac{<<initial_y>>+1}{<<initial_y>>}+\frac{<<fraction_num>>}{<<target_y>>}\)?",
                 "0",
             ),
         ],
     )
-    need((x0, y0, numerator, target) == (0, 1, 2, 3), "frozen initial state and target")
-    # Route 1: partial fractions and an antiderivative.
-    need(Fraction(numerator, target) == Fraction(2, 3), "bound rational part of target time")
-    elapsed_by_integral = log(target) + 1 / y0 - 1 / target
-    # Route 2: evaluate F(y)=ln(y)-1/y at both endpoints and subtract.
-    implicit_solution_change = log(target / y0) + Fraction(1, y0) - Fraction(1, target)
     need(
-        isclose(elapsed_by_integral, log(3) + Fraction(numerator, target)),
+        (x0, y0, numerator, target, denominator_offset) == (0, 1, 4, 3, 2),
+        "frozen initial state and target",
+    )
+    # Route 1: partial fractions and an antiderivative.
+    need(Fraction(numerator, target) == Fraction(4, 3), "bound rational part of target time")
+    elapsed_by_integral = log((target + 1) / target) - log((y0 + 1) / y0) + 2 / y0 - 2 / target
+    # Route 2: evaluate F(y)=ln(y+1)-ln(y)-2/y at both endpoints and subtract.
+    implicit_solution_change = (
+        log((target + 1) / target)
+        - log((y0 + 1) / y0)
+        + Fraction(2, y0)
+        - Fraction(2, target)
+    )
+    need(
+        isclose(elapsed_by_integral, log(Fraction(2, 3)) + Fraction(numerator, target)),
         "partial-fraction integral reaches stated x",
     )
     need(
-        isclose(implicit_solution_change, log(3) + Fraction(numerator, target)),
+        isclose(implicit_solution_change, log(Fraction(2, 3)) + Fraction(numerator, target)),
         "implicit solution difference reaches the same x",
     )
     need(
@@ -69,7 +79,8 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
                 "the given initial state and target state."
             ),
             "implicit-solution-difference": (
-                "Find the antiderivative of (y+1)/y² and evaluate its change from y=1 to y=3."
+                "Find the antiderivative after partial fraction decomposition and evaluate its "
+                "change from y=1 to y=3."
             ),
         },
         "both independently stated solution methods",
@@ -85,7 +96,8 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
     )
     solution = item["solution"][0]["text"]
     need(
-        "y=3" in solution and r"\ln 3+\frac{2}{3}" in solution, "rationale reaches the keyed value"
+        "y=3" in solution and r"\ln\frac{2}{3}+\frac{4}{3}" in solution,
+        "rationale reaches the keyed value",
     )
     need(item["slot"]["check"] == "exact", "frozen exact check type")
     return record("exact", "3", list(methods))
@@ -150,14 +162,13 @@ def check_q18(item: dict[str, Any]) -> dict[str, Any]:
         "s2",
         "n3",
         "s3",
-        task="Which interval is guaranteed to contain the sum of the series?",
+        task="Which is the narrowest listed interval guaranteed to contain the sum?",
         bindings=[
             bound(
                 "stem",
-                "A convergent alternating series has partial sums S_n, and its terms alternate "
-                "in sign with the even-indexed partial sums increasing and the odd-indexed "
-                "partial sums decreasing. The table gives several partial sums. Which interval "
-                "is guaranteed to contain the sum of the series?",
+                "A convergent alternating series has even partial sums increasing and odd partial "
+                "sums decreasing. The table lists partial sums. Which is the narrowest listed "
+                "interval guaranteed to contain the sum?",
                 "0",
             ),
             bound("stem", "n", "1.columns.0"),
