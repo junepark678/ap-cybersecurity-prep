@@ -20,53 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-completion
-  concept: restoration-versus-retention
-  evidence_kind: proposal-contrast
-  direction: return-to-earlier-state
+  concept: evidence-based-theater-restoration
+  evidence_kind: documented-design-evidence
+  direction: historical-fidelity
 passage:
   kind: text
   paragraphs:
-  - A city council compared two proposals for converting an empty rail depot. The first would preserve
-    the depot's brick shell but lease the interior to private offices. The second would remove later additions
-    and restore the original waiting hall for public use. Council members called the second plan ______
-    because it emphasized returning the structure to an earlier form rather than merely retaining its
-    outer walls.
+  - A city is planning work on a century-old theater. One proposal would update the lobby and repaint
+    the street-facing facade while keeping the current auditorium. Another would use surviving blueprints
+    and fragments to rebuild the lost balcony, while leaving a later-added wing untouched. Preservationists
+    favored the second plan as the more ______ approach, since its changes followed documented features
+    of the theater's earlier design.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: profitable
-  B: cosmetic
-  C: innovative
-  D: restorative
+  A: cosmetic
+  B: speculative
+  C: adaptive
+  D: historically faithful
 key: D
 support:
   quotes:
-  - remove later additions and restore the original waiting hall
-  - returning the structure to an earlier form
+  - use surviving blueprints and fragments to rebuild the lost balcony
+  - changes followed documented features
 rationale:
 - type: paragraph
-  text: Choice D is correct. The second plan removes later additions and returns the depot to an earlier
-    form, so restorative precisely describes its aim.
+  text: Choice D is correct. Its proposed reconstruction follows documented features of the earlier
+    theater design, making historically faithful the precise description.
 - type: paragraph
-  text: Choice A is incorrect. Profit is not the distinction given between the proposals.
+  text: Choice A is incorrect. The second proposal reconstructs a lost balcony, so its work goes
+    beyond surface changes to the facade.
 - type: paragraph
-  text: Choice B is incorrect. The plan changes the building's interior and removes additions, going beyond
-    surface appearance.
+  text: Choice B is incorrect. The plan relies on surviving blueprints and fragments rather than
+    conjecture about the missing balcony.
 - type: paragraph
-  text: Choice C is incorrect. The defining goal is recovering an earlier form, not introducing a new
-    one.
+  text: Choice C is incorrect. The first proposal updates the building for current use; the second
+    instead follows evidence about its earlier design.
 distractors:
 - option: A
-  error: criterion-substitution
-  note: Profit is not the distinction given between the proposals.
-- option: B
   error: scope-minimization
-  note: The plan changes the building's interior and removes additions, going beyond surface appearance.
+  note: The second proposal reconstructs a lost balcony, so its work goes beyond surface changes
+    to the facade.
+- option: B
+  error: evidence-misread
+  note: The plan relies on surviving blueprints and fragments rather than conjecture about the missing
+    balcony.
 - option: C
-  error: time-direction
-  note: The defining goal is recovering an earlier form, not introducing a new one.
+  error: criterion-substitution
+  note: The first proposal updates the building for current use; the second instead follows evidence
+    about its earlier design.

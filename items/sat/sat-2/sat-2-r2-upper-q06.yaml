@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: overall-structure
   concept: memorial-purpose-dispute
@@ -33,16 +33,20 @@ passage:
   - 'An essay on public memorials first recounts how a riverside monument was designed to commemorate
     workers who built a flood barrier. It then details an argument over a later plaque: some residents
     want it to name the workers'' families, while others fear that adding names will make the monument''s
-    message less focused. The essay ends by noting that the city has delayed installation until it can
-    hold another public meeting. Taken together, these details show how the debate has unfolded.'
+    message less focused. The essay ends by noting that the city has delayed installation until
+    it can hold another public meeting. Taken together, these details show how the debate has unfolded.'
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It contrasts two monuments and argues that the newer one is more effective.
-  B: It presents a settled historical account and then lists unrelated city projects.
-  C: It moves from the monument's purpose to a dispute, then a pause.
-  D: It traces the plaque dispute from its origin to a final vote approving the addition.
+  A: It introduces the monument’s original purpose, then shows how the plaque debate led to a scheduled
+    vote.
+  B: It recounts the monument’s history, then weighs two completed plaques before describing their
+    installation.
+  C: It explains the monument’s commemorative aim, presents competing views on a plaque, and ends
+    with the decision deferred.
+  D: It compares the workers’ accounts of the flood barrier, then explains why the city changed
+    the monument’s location.
 key: C
 support:
   quotes:
@@ -51,22 +55,27 @@ support:
   - delayed installation until it can hold another public meeting
 rationale:
 - type: paragraph
-  text: Choice C is correct. The essay establishes why the monument exists, describes disagreement over
-    a proposed addition to its message, and closes with the city's decision to postpone installation.
+  text: Choice C is correct. The text begins with the monument’s purpose, turns to disagreement
+    over adding family names, and ends with installation delayed pending another meeting.
 - type: paragraph
-  text: Choice A is incorrect. Only one monument is discussed; the debate concerns a plaque added to it.
+  text: Choice A is incorrect. The text gives the monument’s purpose, but reports no scheduled vote;
+    the next step is another public meeting.
 - type: paragraph
-  text: Choice B is incorrect. The plaque debate remains unresolved, and no unrelated projects are mentioned.
+  text: Choice B is incorrect. The plaque has not been completed or installed; the city has delayed
+    installation while debate continues.
 - type: paragraph
-  text: Choice D is incorrect. The city delayed installation pending another meeting rather than approving
-    the plaque.
+  text: Choice D is incorrect. The dispute concerns what a plaque should say, not competing worker
+    accounts or a change of location.
 distractors:
 - option: A
-  error: invented-comparison
-  note: Only one monument is discussed; the debate concerns a plaque added to it.
+  error: invented-next-step
+  note: The text gives the monument’s purpose, but reports no scheduled vote; the next step is another
+    public meeting.
 - option: B
   error: misstates-resolution
-  note: The plaque debate remains unresolved, and no unrelated projects are mentioned.
+  note: The plaque has not been completed or installed; the city has delayed installation while
+    debate continues.
 - option: D
-  error: false-finality
-  note: The city delayed installation pending another meeting rather than approving the plaque.
+  error: invented-topic
+  note: The dispute concerns what a plaque should say, not competing worker accounts or a change
+    of location.

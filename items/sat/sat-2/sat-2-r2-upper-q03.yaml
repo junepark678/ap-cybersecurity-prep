@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-completion
   concept: stress-tolerance
@@ -30,18 +30,18 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'A field team studying a desert moss found that its cells remained intact after long dry spells. In
-    laboratory trials, however, the moss resumed growth only when rehydrated gradually; sudden soaking
-    ruptured many cells. The team therefore called the organism ______: its survival depends on enduring
-    dehydration, but recovery requires careful conditions.'
+  - 'A field team studying a desert moss found that its cells remained intact after long dry spells.
+    In laboratory trials, however, the moss resumed growth only when rehydrated gradually; sudden
+    soaking ruptured many cells. The team therefore called the organism ______: its survival depends
+    on enduring dehydration, but recovery requires careful conditions.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: desiccation-tolerant
-  B: waterproof
-  C: drought-intolerant
-  D: self-sufficient
+  B: drought-escaping
+  C: drought-avoiding
+  D: drought-dependent
 key: A
 support:
   quotes:
@@ -49,23 +49,27 @@ support:
   - resumed growth only when rehydrated gradually
 rationale:
 - type: paragraph
-  text: Choice A is correct. The moss withstands prolonged dryness, so desiccation-tolerant captures its
-    ability to survive water loss without implying it can recover under any conditions.
+  text: Choice A is correct. The cells remain intact through prolonged dryness, which shows tolerance
+    of dehydration; gradual rehydration is still needed for recovery.
 - type: paragraph
-  text: Choice B is incorrect. Waterproof implies complete exclusion of water, not survival during dehydration.
+  text: Choice B is incorrect. A drought-escaping organism avoids dry conditions by completing its
+    life cycle before drought; this moss instead survives long dry spells.
 - type: paragraph
-  text: Choice C is incorrect. Cells remained intact through long dry spells, contrary to intolerance
-    of drought.
+  text: Choice C is incorrect. A drought-avoiding organism limits exposure to dry conditions, whereas
+    the trials show these cells enduring dehydration.
 - type: paragraph
-  text: Choice D is incorrect. Nothing says the moss needs no resources; the result concerns its response
-    to dryness and rehydration.
+  text: Choice D is incorrect. The passage does not show that dry conditions are necessary for the
+    moss; it describes survival during them and careful recovery afterward.
 distractors:
 - option: B
-  error: absolute-resistance
-  note: Waterproof implies complete exclusion of water, not survival during dehydration.
+  error: life-cycle-strategy
+  note: A drought-escaping organism avoids dry conditions by completing its life cycle before drought;
+    this moss instead survives long dry spells.
 - option: C
-  error: reversal
-  note: Cells remained intact through long dry spells, contrary to intolerance of drought.
+  error: exposure-strategy
+  note: A drought-avoiding organism limits exposure to dry conditions, whereas the trials show these
+    cells enduring dehydration.
 - option: D
-  error: irrelevant-capacity
-  note: Nothing says the moss needs no resources; the result concerns its response to dryness and rehydration.
+  error: unsupported-dependence
+  note: The passage does not show that dry conditions are necessary for the moss; it describes survival
+    during them and careful recovery afterward.
