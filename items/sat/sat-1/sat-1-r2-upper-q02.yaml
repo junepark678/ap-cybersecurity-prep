@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the novel it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and the novel it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
 fingerprint:
   task_shape: complete-with-word
   concept: precision-versus-reconstruction
@@ -35,7 +36,7 @@ stem:
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: exacting
-  B: fanciful
+  B: melancholy
   C: sparing
   D: ornamental
 key: A
@@ -47,11 +48,11 @@ rationale:
 - type: paragraph
   text: Choice A is correct. The narrator lists specifics as small as the number of steps on each porch and the color of every shutter, and reviewers praised the author's memory for them. Such a list makes the description seem painstaking, and exacting means precise and demanding in this way. The final chapter shows that the street was rebuilt from memory, but the reviewers' praise concerns the impression the detail makes.
 - type: paragraph
-  text: Choice B draws on the closing admission that the street was rebuilt from half-remembered scraps, but it conflicts with the reviewers' praise for the abundance of specific detail. Choice C means scant, the reverse of describing every step and shutter. Choice D suggests decoration, but a list of counted steps and shutter colors reads as painstaking, and ornament alone would not explain the praise for memory.
+  text: Choice B means sad or thoughtful; the passage gives no evidence about the mood of the description. Choice C means scant, the reverse of describing every step and shutter. Choice D suggests decoration, but a list of counted steps and shutter colors reads as painstaking, and ornament alone would not explain the praise for memory.
 distractors:
 - option: B
-  error: fits-the-admission-not-the-praise
-  note: Draws on the narrator's closing admission but conflicts with the reviewers' praise, which treats the abundance of specific detail as a sign of a remarkable memory.
+  error: unsupported-mood
+  note: Introduces a mood that the passage never describes.
 - option: C
   error: opposite-meaning
   note: Means economical or scant, the reverse of describing every porch step and every shutter.

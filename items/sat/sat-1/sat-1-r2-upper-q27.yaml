@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The notes, the chapel, the organ and its restorers are invented for this form and written from the author's own ideas; no published text, restoration report or reference was consulted, quoted or adapted.
+  statement: >-
+    The notes, the chapel, the organ and its restorers are invented for this form and written from the author's own ideas; no published text, restoration report or reference was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the task goal, choices and explanations to require evidence selection against explicit constraints.
   registered:
     settings:
     - St. Aldric's Chapel
@@ -40,12 +41,12 @@ passage:
   - The chapel's choir meets to sing every Thursday evening.
 stem:
 - type: paragraph
-  text: The student wants to explain why the restorers kept the hand-pumped bellows. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants one sentence explaining why the restorers kept the hand-pumped bellows. It must state their action and attribute their reason to the report, without substituting another cause. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: Because a fire in 1955 left the pipes and bellows of the organ at St. Aldric's Chapel intact, the restorers kept the hand-pumped bellows in 2018 and added no electric blower.
-  B: The organ at St. Aldric's Chapel was built in 1871 by a local joiner, and the chapel's choir meets to sing there every Thursday evening.
-  C: The restorers kept the hand-pumped bellows of the organ at St. Aldric's Chapel because, they wrote, hand pumping gives the pipes a slightly uneven air supply that was part of the original sound.
-  D: In 2018 the restorers of the organ at St. Aldric's Chapel kept the hand-pumped bellows and added no electric blower, and the chapel's choir meets to sing there every Thursday evening.
+  A: Although a 1955 fire left the pipes and bellows intact, the 2018 restorers kept the hand-pumped bellows and added no electric blower because the report says the uneven air supply was part of the organ's original construction.
+  B: Because a 1955 fire left the pipes and bellows intact, the 2018 restorers kept the hand-pumped bellows and added no electric blower; their report also says its uneven air supply was part of the original sound.
+  C: In 2018 the restorers kept the hand-pumped bellows and added no electric blower because their report says they believed hand pumping produced a slightly uneven air supply that was part of the organ's original sound.
+  D: In 2018 the restorers kept the hand-pumped bellows and added no electric blower because their report established that hand pumping's uneven air supply was part of the organ's original sound.
 key: C
 support:
   notes:
@@ -53,16 +54,16 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. It joins note 3, which says that the restorers kept the hand-pumped bellows and added no electric blower, with note 4, which gives the reason the restorers wrote in their report: uneven air supply that they believed was part of the original sound.'
+  text: "Choice C is correct. It states the restorers' decision from note 3 and explicitly attributes the explanation to their report in note 4: the report says they believed hand pumping's slightly uneven air supply was part of the organ's original sound. It therefore includes the action and the reason as they reported it, without presenting their belief as established fact."
 - type: paragraph
-  text: Choice A draws on notes 2 and 3 and offers the intact bellows as the reason, but the notes give the restorers' own reason in note 4 and never link the fire to the decision. Choice B draws on notes 1 and 5 and gives background only. Choice D draws on notes 3 and 5 and reports what the restorers did and when the choir meets, but gives no reason.
+  text: Choice A gives the decision and report attribution but changes the report's claim about original sound into a claim about original construction. Choice B mentions the fire's survival evidence and report's sound evidence but wrongly makes the fire the cause; the notes never link it to the decision. Choice D states the decision and report's explanation but turns the restorers' belief into an established fact. Choice C states both actions and expressly attributes the reported reason to the restorers' belief, matching the notes.
 distractors:
 - option: A
-  error: reason-not-in-notes
-  note: Gives the fire as the reason for the decision, but the notes give a different reason in the restorers' own report and never link the fire to the choice.
+  error: sound-confused-with-construction
+  note: The report links uneven airflow to the organ's original sound, not to its original construction.
 - option: B
-  error: background-without-reason
-  note: Gives the builder, the date and the choir's meetings, but says nothing about the restorers or their reason for keeping the bellows.
+  error: survival-mistaken-for-motivation
+  note: Combines the bellows' survival and the report's sound observation but assigns the decision to the fire, a link the notes do not establish.
 - option: D
-  error: decision-without-reason
-  note: Reports what the restorers did and the choir's meetings, but gives no reason for keeping the bellows.
+  error: belief-stated-as-fact
+  note: The report says the restorers believed the sound was part of the organ's original sound; it does not establish that belief as fact.

@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
   registered:
     settings:
     - Daybrook Library
@@ -37,7 +38,7 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Accordingly,
+  A: Conversely,
   B: For instance,
   C: In addition,
   D: In fact,
@@ -49,11 +50,11 @@ rationale:
 - type: paragraph
   text: Choice D is correct. The first sentence says the archivists expected the letters to reveal little, and the third reports that, read together, the notes are a rare record of ordinary prices, which is far more than was expected. In fact signals that what follows is the truth about the letters, set against the expectation in the first sentence.
 - type: paragraph
-  text: Choice A signals that the third sentence is a result of the second, but short notes about errands do not cause a rare record of prices. Choice B signals an example of the second sentence, but the third sentence is not an instance of notes listing what was paid. Choice C fits the second sentence taken alone, since it adds one more fact about the notes, but it treats the third sentence as only another detail and ignores the expectation in the first that the third overturns.
+  text: Choice A signals a contrast between the preceding detail and the final sentence, but the final sentence does not reverse or oppose that detail. Choice B signals an example of the second sentence, but the third sentence is not an instance of notes listing what was paid. Choice C fits the second sentence taken alone, since it adds one more fact about the notes, but it treats the third sentence as only another detail and ignores the expectation in the first that the third overturns.
 distractors:
 - option: A
   error: consequence-for-reversal
-  note: Accordingly signals a result, but a rare record of prices is not caused by short notes about errands.
+  note: Conversely signals opposition, but the final sentence adds what the notes reveal when considered together.
 - option: B
   error: example-for-reversal
   note: For instance introduces an example, but the third sentence is not an instance of notes listing what was paid.

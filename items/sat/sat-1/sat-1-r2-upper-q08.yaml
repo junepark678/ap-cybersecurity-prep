@@ -17,10 +17,12 @@ slot:
   subject_area: literature
 provenance:
   author:
-    model: claude-sonnet-5-5
-    family: claude
+    model: gpt-6-luna
+    family: openai
   original: true
-  statement: The passage and its weaver are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage and its weaver are invented for this form and written from the author''s own
+    ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna
+    (openai) revised the stem to avoid asserting an unshown refusal. Editorial revision: gpt-6-luna (openai).'
   registered:
     people:
     - Teodor
@@ -32,32 +34,41 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'The offer from the cooperative was generous: a newer loom with a faster shuttle and a frame that would not need adjusting every spring. Teodor thanked the visitors and said he would think about it, though everyone knew he had already decided. His loom had belonged to his mother, and the left treadle still held the groove her foot had worn into it. A faster shuttle would weave more cloth, he thought, but not anything a stranger could recognize as his mother''s pattern, and that pattern was what the village still came to him to buy.'
+  - The cooperative offered Teodor a loom with a faster shuttle and a frame that would not need yearly
+    adjustment. He thanked its visitors, though his mother's loom still carried the groove of her foot
+    in the left treadle. The faster shuttle, he conceded, could make more cloth per day. Yet the village's
+    orders specified his mother's pattern, and a sample woven on the new loom blurred the small border
+    that marked it.
 stem:
 - type: paragraph
-  text: According to the text, why does Teodor decline the cooperative's offer?
+  text: According to the text, why might Teodor be reluctant to accept the cooperative's offer?
 options:
-  A: He doubts that the newer loom would really weave cloth faster than his own loom does, whatever the cooperative claims.
-  B: He cannot bear to part with the treadle his mother's foot wore down, and his reason is purely sentimental.
-  C: He believes a newer loom could not weave his mother's pattern, which the village still comes to him to buy.
-  D: He dislikes that the newer loom would need its frame adjusted every spring, as his own loom does.
+  A: He is attached to the treadle his mother wore down, even apart from questions of output.
+  B: The sample blurs the pattern’s border, regardless of whether the village still wants that pattern.
+  C: The village orders the pattern, and the faster loom’s sample blurs its identifying border.
+  D: He expects the offered frame to need yearly repairs that would interrupt production.
 key: C
 support:
   quotes:
-  - that pattern was what the village still came to him to buy
-  - not anything a stranger could recognize as his mother's pattern
+  - could make more cloth per day
+  - the village's orders specified his mother's pattern
 rationale:
 - type: paragraph
-  text: Choice C is correct. The text says that a faster shuttle would not weave anything a stranger could recognize as his mother's pattern, and that this pattern is what the village still comes to him to buy.
+  text: Choice C is correct. The sample blurs the border that identifies the pattern, and the village’s
+    orders specify that pattern. Either detail matters, but together they explain why the faster loom’s
+    greater output does not meet the village’s stated demand.
 - type: paragraph
-  text: Choice A says he doubts the loom is faster, but the text says he thinks a faster shuttle would weave more cloth. Choice B uses the detail of the worn treadle and calls his reason purely sentimental, but the text ends with the demand for the pattern. Choice D reverses the offer, since the newer frame would not need adjusting every spring.
+  text: 'Choice A uses the worn treadle as a plausible attachment but does not account for the production
+    and order details. Choice B notes the sample but ignores whether the village still wants that pattern.
+    Choice D reverses the offer: the new frame would not need yearly adjustment.'
 distractors:
 - option: A
-  error: contradicts-text
-  note: States a doubt that the text rules out, since Teodor accepts that a faster shuttle would weave more cloth.
+  error: single-sentimental-detail
+  note: The treadle suggests attachment to his mother’s loom, but alone does not explain the village’s
+    pattern orders.
 - option: B
-  error: partial-detail-overstated
-  note: Uses a true detail about the treadle but calls the reason purely sentimental, though the text gives the village's demand for the pattern as the reason.
+  error: single-production-detail
+  note: The sample blurs the border, but this matters to the decision in light of the village’s orders.
 - option: D
-  error: reverses-detail
-  note: Reverses the offer, since the text says the newer loom would not need adjusting every spring.
+  error: reverses-frame-offer
+  note: The offered frame would not need yearly adjustment.

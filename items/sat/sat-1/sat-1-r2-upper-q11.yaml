@@ -20,7 +20,9 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the Kinnet River, the hydrologist and every reading in the graph are invented for this form; no field study, data set or published text was consulted, quoted or adapted.
+  statement: 'The passage, the Kinnet River, the hydrologist and every reading in the graph are invented
+    for this form; no field study, data set or published text was consulted, quoted or adapted. Copy edit:
+    gpt-6-luna (openai) revised the item following independent editorial review.'
   registered:
     settings:
     - Kinnet River
@@ -32,36 +34,56 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A hydrologist studying the invented Kinnet River wondered whether a restored wetland softens the surge that a heavy storm sends downstream. She read one gauge upstream of the wetland (solid line, filled dots) and one downstream of it (dashed line, open dots) every two hours after a storm began. She hypothesized that the downstream gauge would record a lower peak than the upstream gauge and that its peak would come later.
+  - A hydrologist studying the invented Kinnet River wondered whether a restored wetland softens the surge
+    that a heavy storm sends downstream. She read one gauge upstream of the wetland (solid line, filled
+    dots) and one downstream of it (dashed line, open dots) every two hours after a storm began. She hypothesized
+    that the downstream gauge would record a lower peak than the upstream gauge and that its peak would
+    come later.
 stem:
 - type: paragraph
   text: Which choice most effectively uses data from the graph to support the hydrologist's hypothesis?
 figure:
   spec: figures/sat-1-r2-upper-q11.fig.yaml
   svg: figures/sat-1-r2-upper-q11.svg
-  alt: 'Line graph: River height after a storm. The horizontal axis shows Hours after the storm began, with the categories 0, 2, 4, 6, 8, 10 and 12; the vertical axis shows River height (feet) from 0 to 14. It shows Upstream gauge and Downstream gauge.'
-  long_description: 'Upstream gauge by hours after the storm began: 0: 2; 2: 7; 4: 12; 6: 9; 8: 6; 10: 4; 12: 3. Downstream gauge by hours after the storm began: 0: 3; 2: 4; 4: 8; 6: 10; 8: 7; 10: 5; 12: 4.'
+  alt: 'Line graph: River height after a storm. The horizontal axis shows Hours after the storm began,
+    with the categories 0, 2, 4, 6, 8, 10 and 12; the vertical axis shows River height (feet) from 0 to
+    14. It shows Upstream gauge and Downstream gauge.'
+  long_description: 'Upstream gauge by hours after the storm began: 0: 2; 2: 7; 4: 12; 6: 9; 8: 6; 10:
+    4; 12: 3. Downstream gauge by hours after the storm began: 0: 3; 2: 4; 4: 8; 6: 10; 8: 7; 10: 5; 12:
+    4.'
 options:
-  A: The upstream gauge peaked at 12 feet after 4 hours, while the downstream gauge peaked lower, at 9 feet, after 8 hours.
-  B: At the first reading, before the storm's surge arrived, the downstream gauge stood at 3 feet, higher than the upstream gauge's 2 feet.
-  C: The upstream gauge peaked at 12 feet after 4 hours, while the downstream gauge peaked lower, at 10 feet, after 6 hours.
-  D: Both gauges rose to a peak and then fell, and the peak at the downstream gauge was lower than the peak at the upstream gauge.
-key: C
+  A: The upstream peak was 12 feet at 4 hours; downstream it was 10 feet at 6 hours, a peak 2 feet lower that came 2 hours later.
+  B: The upstream peak was 12 feet at 4 hours; downstream it was 11 feet at 6 hours, a peak 1 foot lower that came 2 hours later.
+  C: The upstream peak was 12 feet at 4 hours; downstream it was 10 feet at 8 hours, a peak 2 feet lower that came 4 hours later.
+  D: The upstream peak was 12 feet at 4 hours; downstream it was 11 feet at 8 hours, a peak 1 foot lower that came 4 hours later.
+key: A
 support:
   quotes:
-  - the downstream gauge would record a lower peak than the upstream gauge and that its peak would come later
+  - the downstream gauge would record a lower peak than the upstream gauge and that its peak would come
+    later
 rationale:
 - type: paragraph
-  text: Choice C is correct. The hypothesis is that the downstream peak is lower and later than the upstream peak. The graph shows the upstream gauge peaking at 12 feet after 4 hours and the downstream gauge peaking at 10 feet after 6 hours, so this choice supports both parts.
+  text: Choice A is correct. The upstream readings peak at 12 feet at 4 hours. Downstream they peak at 10 feet at 6 hours. The downstream peak is therefore 2 feet lower and occurs 2 hours later, supporting both parts of the hypothesis.
 - type: paragraph
-  text: Choice A has the predicted pattern but reports a downstream peak of 9 feet after 8 hours; on the graph the downstream gauge reads 10 feet at 6 hours and 7 feet at 8 hours. Choice B gives true readings at the first reading, but they compare the gauges at one early time and say nothing about either peak. Choice D is accurate about the heights of the peaks but says nothing about when they came, so it supports only half of the hypothesis.
+  text: >-
+    Choice B has the right 2-hour delay but gives 11 feet downstream, 1 foot below the upstream peak; the
+    graph's downstream maximum is 10 feet, a 2-foot reduction. Choice C gives the right 2-foot reduction
+    but places the downstream peak at 8 hours, 4 hours after the upstream peak; the graph shows it at 6
+    hours, 2 hours later. Choice D gives neither amount correctly: 11 feet is only 1 foot below 12, and
+    8 hours is 4 hours after 4.
 distractors:
-- option: A
-  error: misread-peak
-  note: Gives the predicted pattern, but the downstream peak it reports does not match the graph in height or in time.
 - option: B
-  error: single-time-comparison
-  note: Accurate readings, but a comparison at one early time that makes the downstream gauge higher, which says nothing about either peak.
+  error: understates-height-reduction
+  note: >-
+    The 2-hour delay matches the graph, but 11 feet is only 1 foot below the 12-foot upstream peak; the
+    downstream maximum is 10 feet, a 2-foot reduction.
+- option: C
+  error: overstates-delay
+  note: >-
+    The 2-foot reduction matches the graph, but 8 hours is 4 hours after the upstream peak at 4; the
+    downstream peak is at 6, 2 hours later.
 - option: D
-  error: height-only
-  note: Accurate, but it says nothing about when the peaks came, so it supports only the half of the hypothesis about a lower peak.
+  error: understates-reduction-overstates-delay
+  note: >-
+    Both comparisons are off: 11 feet is 1 foot below the 12-foot upstream peak, and 8 hours is 4 hours
+    after 4. The graph shows a 2-foot reduction and a 2-hour delay.

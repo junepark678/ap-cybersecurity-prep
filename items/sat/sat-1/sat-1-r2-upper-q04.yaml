@@ -20,7 +20,9 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The survey, the Orrin Karst and its ponds and every finding in the passage are invented for this form; no study or published text was consulted, quoted or adapted.
+  statement: 'The survey, the Orrin Karst and its ponds and every finding in the passage are invented
+    for this form; no study or published text was consulted, quoted or adapted. Copy edit: gpt-6-luna
+    (openai) revised the item following independent editorial review.'
   registered:
     settings:
     - Orrin Karst
@@ -32,7 +34,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'A survey of the cave ponds of the invented Orrin Karst appeared at first to ______ the hypothesis that high salinity limits the number of crustacean species a pond can support: the saltiest pond held more species than any other. A second analysis corrected for the saltiest pond also being the largest. It showed that larger ponds held more species at every salinity and that, with size held constant, species did decline as salinity rose.'
+  - 'A survey of the cave ponds of the invented Orrin Karst appeared at first to ______ the hypothesis
+    that high salinity limits the number of crustacean species a pond can support: the saltiest pond held
+    more species than any other. A second analysis corrected for the saltiest pond also being the largest.
+    It showed that larger ponds held more species at every salinity and that, with size held constant,
+    species did decline as salinity rose.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -48,16 +54,25 @@ support:
   - with size held constant, species did decline as salinity rose
 rationale:
 - type: paragraph
-  text: Choice B is correct. The hypothesis says that high salinity limits the number of species, yet the saltiest pond held the most species, so the first result appeared to weaken the hypothesis. The second analysis then removed that appearance by accounting for pond size. Undermine means to weaken.
+  text: 'Choice B is correct. Before pond size is accounted for, the saltiest pond’s unusually high species
+    count seems to run against the hypothesis that salinity limits species. The second analysis shows
+    why that comparison misleads: the pond is also the largest, and at equal size species decline as salinity
+    rises.'
 - type: paragraph
-  text: Choice A describes what the second analysis did once size was held constant, not what the first result appeared to do. Choice C would treat the saltiest pond's high count as an example of the hypothesis, when it runs against it. Choice D says the survey foresaw the hypothesis, which is not a way a result relates to a claim.
+  text: Choice A describes the size-controlled pattern from the second analysis, not the apparent implication
+    of the first comparison. Choice C treats the high count in the saltiest pond as an example of a limit,
+    though that result initially points the other way. Choice D confuses a result about species counts
+    with a forecast.
 distractors:
 - option: A
-  error: second-analysis-for-first
-  note: Describes what the second analysis did, not what the first result appeared to do when the saltiest pond held the most species.
+  error: later-evidence-for-first-result
+  note: Uses the size-controlled pattern from the second analysis to describe what the first, unadjusted
+    comparison appeared to show.
 - option: C
-  error: treats-result-as-example
-  note: Treats the saltiest pond's high count as an example of the hypothesis, when a high count at high salinity runs against it.
+  error: misreads-direction-of-evidence
+  note: Treats the saltiest pond’s high count as support, although that count initially appears to conflict
+    with the proposed limit.
 - option: D
-  error: unrelated-relation
-  note: Suggests the survey foresaw the hypothesis, which does not describe how a result relates to a claim about salinity and species.
+  error: confuses-result-and-forecast
+  note: Describes a prediction, although the passage asks how an observed result initially related to
+    a hypothesis.

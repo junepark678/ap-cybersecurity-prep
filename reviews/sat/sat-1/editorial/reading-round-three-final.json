@@ -1,0 +1,861 @@
+[
+  {
+    "id": "A01",
+    "item": "sat-1-r1-q01",
+    "item_hash": "5fc7aa83cb7daeb3c5e6d438739d184b0f19ee3b1ad6a265802751863790c888",
+    "slot_hash": "c0c5b4d8a05ed8618e08267be46c03fe3130a9d20e1bd6d7529b29c31585084f",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Sudden changes in temperature and salinity establish the need for hardiness.",
+    "findings": []
+  },
+  {
+    "id": "A02",
+    "item": "sat-1-r1-q02",
+    "item_hash": "6bf7998d24eb330fcbf6a294ec6c8c431223d33726dd612c6611fb41ee7afd03",
+    "slot_hash": "9454f515fe2deb7ea76a80c71e3462ab8cb28152fe4821270a650bfc235388b9",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The ferryman's hints and the visitors' uncertainty support ambiguity.",
+    "findings": []
+  },
+  {
+    "id": "A03",
+    "item": "sat-1-r1-q03",
+    "item_hash": "29f6f0f82d475da347da028a8609f776f5b82a7cec0944d80cbaf4cba76ef59f",
+    "slot_hash": "119099a3b5a420202c458b3fcb9c01d066defb1bf35ad4a9c1e335d370a01224",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The milling shifts govern the town's daily schedule, supporting dominate.",
+    "findings": []
+  },
+  {
+    "id": "A04",
+    "item": "sat-1-r1-q04",
+    "item_hash": "9db3e702b052adc5862e83fee7a9d0404f1aa9e4c9ab312fbcb55c5e3bbf50e4",
+    "slot_hash": "fe209cfc9d0f49a57d5772398c00787ec82d84dffcac97b25cdfefae7faea469",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The critic's reservations show that doubt moderates her enthusiasm.",
+    "findings": []
+  },
+  {
+    "id": "A05",
+    "item": "sat-1-r1-q05",
+    "item_hash": "441ec400e9505ab9d1b043592db1e0975598805029dff404e4bcee7dc2481b72",
+    "slot_hash": "32dbbd01ec0bfb2e41b6464583bdb60c40c1932e49114450bc132c3fe27bc30d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "One pulse per steady rotation makes periodic the precise description.",
+    "findings": []
+  },
+  {
+    "id": "A06",
+    "item": "sat-1-r1-q06",
+    "item_hash": "5d45695fcd8b845fde659351e69ab1ea6d54b7caf4797a78b5f40585ff800ff4",
+    "slot_hash": "fe8c1856c7c0035d9d48d48d4ef7c69fe83b73ae707901f336ed97e5fa0a3d0b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The opening requests to leave and the final wish for rain trace Tomas's changed feelings.",
+    "findings": []
+  },
+  {
+    "id": "A07",
+    "item": "sat-1-r1-q07",
+    "item_hash": "1fa912dc8af3d801a6ec720633586a2783155c763cbcf3e50c8202ab22b97723",
+    "slot_hash": "b871d2ab32637acddd794d8ac8bcdd79ea57067797be473d437cf72ea0185731",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The complaints and blame explain the problem that the inspection rule addressed.",
+    "findings": []
+  },
+  {
+    "id": "A08",
+    "item": "sat-1-r1-q08",
+    "item_hash": "57465fdca97ef963a66678af19a80165454961275f80036630cc600c247b7116",
+    "slot_hash": "b753f75aaa662ab2151c66d5ed26f3f379a9018443ca00978fe1d8365e00e800",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Aldous's stated priority supports putting the preservation of dialect ahead of easier sight-reading.",
+    "findings": []
+  },
+  {
+    "id": "A09",
+    "item": "sat-1-r1-q09",
+    "item_hash": "5ca033d49354d3572df43e6cd6b61487b4856c386cc83c66bcc15ae020084c94",
+    "slot_hash": "b5b03f9d652a8af2bfe1394f7713ebe9b8035b181cd2fa2964746edaf7920c0e",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The final sentence connects Lucia's sweeping to her hope that her grandfather will return.",
+    "findings": []
+  },
+  {
+    "id": "A10",
+    "item": "sat-1-r1-q10",
+    "item_hash": "ffc5d5e8b161a074f41a1a7c7bacb50aa195e451a1eecca839320e1492db51d7",
+    "slot_hash": "467a6d92e3af3c6356cc15634138803911700578f6bf7108f8a35c38ba608463",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key is strongest, but the explanation misstates what the passage establishes about the inherited pattern and what choice D claims.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "D asserts that the inherited pattern stayed unchanged. The passage does not establish whether that underlying pattern changed when birds added phrases. The distractor note also says D compares singing accuracy, which it never does."
+      }
+    ]
+  },
+  {
+    "id": "A11",
+    "item": "sat-1-r1-q11",
+    "item_hash": "bfb9d4ee922488340b481bc6eab7b61b580dee82436cd7c252f23f2a03fc348b",
+    "slot_hash": "c0aa16fd0f9c7873758cef8be79d2c8d52285da4df1bc9561db93bc070f1fb38",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Fewer boats unloading after the opening would directly support the proposed loss of river trade.",
+    "findings": []
+  },
+  {
+    "id": "A12",
+    "item": "sat-1-r1-q12",
+    "item_hash": "38ece21711280e607d44d26f88c7037ed7a9f370e771c499af6ca1d49aa813be",
+    "slot_hash": "76c66bdf5f0d5254bb222f5f04fa43ccf81eee36e47bbe494dc5897aef9af4ec",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The 9-day and 2-day reductions directly illustrate that the benefit differs across species.",
+    "findings": []
+  },
+  {
+    "id": "A13",
+    "item": "sat-1-r1-q13",
+    "item_hash": "4fcd3061c57ee48966790d6c9566e52fddb60211b7f19d9468e706828a9e4e82",
+    "slot_hash": "8115ea41ecdd633cb4de6d0a8c38734cd2401f20b2c7edac77c62f2dd25bd9f3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key gives all three gaps, but the explanation incorrectly dismisses the support that choice A provides at the endpoints.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "A provides matched protected/open-water counts at the smallest and largest sizes, which imply gains of 1 and 12 and do support the hypothesis. D is stronger because it explicitly compares all three gaps, including the medium reefs."
+      }
+    ]
+  },
+  {
+    "id": "A14",
+    "item": "sat-1-r1-q14",
+    "item_hash": "815cab4ed599777c31665d02cccb1fac3c9354cea77932b2f3507e55eee49c95",
+    "slot_hash": "f88dfe7c9fd9cd4443b1472a93deafc7a1025183c32f1d054d93c03d62e5140c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The successful rehearsal and the conductor's smile support pleasure at the orchestra's progress.",
+    "findings": []
+  },
+  {
+    "id": "A15",
+    "item": "sat-1-r1-q15",
+    "item_hash": "2cc412590e5d8ac7bdeb9dd7ba0d139277702f78b945980b333e377d76b81bde",
+    "slot_hash": "ea18db6caa23660414877b4178de5900dfb70d199c7c47c714449002a47eb6de",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The uneven recordkeeping prevents a comparison of the towns' trade volumes.",
+    "findings": []
+  },
+  {
+    "id": "A16",
+    "item": "sat-1-r1-q16",
+    "item_hash": "7aff69e259f02925a6198cf705f9b55a240cb2efddde9756caa88252dd3d37d8",
+    "slot_hash": "985a1e656f96562100778ef6a3bac366ee50fca38282d5e2e649d013a24b129d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The semicolon joins the two independent clauses, and the comma sets off the introductory however.",
+    "findings": []
+  },
+  {
+    "id": "A17",
+    "item": "sat-1-r1-q17",
+    "item_hash": "6e9861de1b96da57a9a9d53749861827866a67ce3d9d877051a515a6b2eeabd4",
+    "slot_hash": "eb8735e60ae4fbf8d521fd144011760b9727cc192ffec3ba67c110af1fba9dd9",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A comma and coordinating conjunction join the two complete clauses.",
+    "findings": []
+  },
+  {
+    "id": "A18",
+    "item": "sat-1-r1-q18",
+    "item_hash": "11cf95cbe943eec70ce94f7dac5389e2beeb19c26fbee31ba84e89e229c0224b",
+    "slot_hash": "791acb2bcc5846c77bac2e2396554d1efa6e54d84ddebbe58d0f29712741db69",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The comma after city closes the relative clause before the main verb.",
+    "findings": []
+  },
+  {
+    "id": "A19",
+    "item": "sat-1-r1-q19",
+    "item_hash": "10b2a14330857e59b75e2e295685cd574b3358a26fba3533f726d567116b5546",
+    "slot_hash": "4270d965800c00bb52312808a616d0fe5fc11b15810c7a061da625aed6056fbd",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The singular production and the ongoing period since June call for has been.",
+    "findings": []
+  },
+  {
+    "id": "A20",
+    "item": "sat-1-r1-q20",
+    "item_hash": "47f35596b49956e203d93dc45a8bcf726b070cd1cecc1d8fe133243bdd8d06c8",
+    "slot_hash": "961f633594ecf63a92b434fddec05b4e0ba5a974d8db25bf065b38c8c9f9e1bc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The blank requires a possessive relative pronoun introducing the beekeeper's hives.",
+    "findings": []
+  },
+  {
+    "id": "A21",
+    "item": "sat-1-r1-q21",
+    "item_hash": "367dd2c0bf19e0ed7257385be200ceae4e3715001b07d41ada1093806ab2b48a",
+    "slot_hash": "5973a5b913274d307facfa8a1bcdcb6295a1efbde277752206431f36e04b77e1",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The engineers can perform the action in the introductory modifier.",
+    "findings": []
+  },
+  {
+    "id": "A22",
+    "item": "sat-1-r1-q22",
+    "item_hash": "405a4ac110903c1215ad4d1c2aad1712a3cbbb9fa220021514289247156cb5bb",
+    "slot_hash": "b1405f42090c743e311eab395dbfbe35598166ae014662569bad3a62ae513c73",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The inverted plural subject and the past event require were.",
+    "findings": []
+  },
+  {
+    "id": "A23",
+    "item": "sat-1-r1-q23",
+    "item_hash": "8456f961bea10917dabd08029c52348354ca751cbb887953ea30279240250dcb",
+    "slot_hash": "668f664f50091c7abdf30d7dd1efef58bcf4226da48ba071d89d229c8cf61753",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The cactus's water reach follows from the wide root system.",
+    "findings": []
+  },
+  {
+    "id": "A24",
+    "item": "sat-1-r1-q24",
+    "item_hash": "10f26b04caa16da0ef58261635b7a0a88b71374e1edcf3be03742b7634626a5b",
+    "slot_hash": "8e66bad1199d25e1f97a61271bece07152abcd714aeb16904a00807269fdcbe1",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "In fact introduces the finding that overturns the archivists' initial expectation.",
+    "findings": []
+  },
+  {
+    "id": "A25",
+    "item": "sat-1-r1-q25",
+    "item_hash": "1357d6e236707c63c503bd83fbb5562b693f333eba5537ac8a29b0196b60fae7",
+    "slot_hash": "a899d2e692c6a6a06f3db25766d20cb3edbf4c2203c9343d9e935dee17a4473e",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The late closing time and the workers' evening shifts directly address the goal.",
+    "findings": []
+  },
+  {
+    "id": "A26",
+    "item": "sat-1-r1-q26",
+    "item_hash": "94fe405c48afefa22e117d9e355da064738268946c492a44c1729315593943f5",
+    "slot_hash": "29b069bcd9e73cba52d7560c0524dcd2bd8e8738baa50aeb4e7220b2673ce52e",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The key compares water temperature and insect diversity under both shade conditions.",
+    "findings": []
+  },
+  {
+    "id": "A27",
+    "item": "sat-1-r1-q27",
+    "item_hash": "8d95325fee3bc608b3c3c2d30cd43dc1d7ff0ef2ddb789111e2879100496443a",
+    "slot_hash": "54f851903a766360fca17155275ae3b3ee4ef0f8ecb0a41a2f5f468df757f274",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The bridge inference works, but the distractor note for D describes facts that its wording does not contain.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The D distractor note says D gives the market's founding and omits the bridge. D explicitly mentions the bridge and gives only the ferry's former capacity and frequency. Its actual omission is the later growth in shipments."
+      }
+    ]
+  },
+  {
+    "id": "B01",
+    "item": "sat-1-r2-lower-q01",
+    "item_hash": "33d9eba8aa91c80e95ff738257ac026ca52396276316a3d42dd32d6173bb2438",
+    "slot_hash": "6b103da362a2e6dad370296208703a0c9e2c259fd76f3b7a2cfca792b2ee0db3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The scheduled noon arrivals establish punctuality.",
+    "findings": []
+  },
+  {
+    "id": "B02",
+    "item": "sat-1-r2-lower-q02",
+    "item_hash": "8ae8a97784264e3a7f5adce03b869281d228e83ba3abc7c73b6d331bcc7f3393",
+    "slot_hash": "44ac89697673ed9699c3982ef09a1bffacf23322cfbf54eeca3792b78d05448d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Returning after twelve losses supports determination.",
+    "findings": []
+  },
+  {
+    "id": "B03",
+    "item": "sat-1-r2-lower-q03",
+    "item_hash": "79e99aa71aa9f5f9149615f9894d033f67a7ca0c0ba2aa27b2c76944dd2c1522",
+    "slot_hash": "6ebc24ee5ff30a333fbdcd244fdb61350de5086b076800bbe4f17d5594189400",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Testing four different entrances makes exploratory the precise description.",
+    "findings": []
+  },
+  {
+    "id": "B04",
+    "item": "sat-1-r2-lower-q04",
+    "item_hash": "b681ac72c1670d4840cf39077850f7e3563548ac12bdcdda0f25bde149952168",
+    "slot_hash": "4765e6074c2e64ee1623a7756d996a644f4ac77742cc3ea7bfbc03730e18341b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The recorded variation by intruder undercuts the original indiscriminate-call interpretation.",
+    "findings": []
+  },
+  {
+    "id": "B05",
+    "item": "sat-1-r2-lower-q05",
+    "item_hash": "5e0bec3ebf911538ecdd2d210a0ff1e694f7729875efe807c0564bbb5bf34d48",
+    "slot_hash": "550246020e18b2279e275a374429250c7ab2e79084abe1d8416729a36f30338a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The dropped notes explain the shift from rehearsal to plain speech.",
+    "findings": []
+  },
+  {
+    "id": "B06",
+    "item": "sat-1-r2-lower-q06",
+    "item_hash": "298bae6dcea73cd6074535775fa2e86bdfd9709199849e7b4611f0bcd8c43382",
+    "slot_hash": "8689f001447fe8a69f6eeef4fc8ca760418eccf57aec50cde313c8d3734a7eb0",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The travelers illustrate an additional social use for the fountain.",
+    "findings": []
+  },
+  {
+    "id": "B07",
+    "item": "sat-1-r2-lower-q07",
+    "item_hash": "76afe4e4760ad623a0181e1d85e08ee53ea80b6105b71a16de88e803c2847146",
+    "slot_hash": "5737b17f15a7fac46772e7d4a405b7fc90885ed47223a02326dac1d408974104",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The potter's example instantiates the general account of learning by observation.",
+    "findings": []
+  },
+  {
+    "id": "B08",
+    "item": "sat-1-r2-lower-q08",
+    "item_hash": "473f522406baf146e932d54cf0f54f4f1e29e7b671cccf004da987a2ca4d4451",
+    "slot_hash": "c791500dc777fe9218cc40c9bfc28e1a1ea5c8fabc2d10eb432d16b900d95185",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The stopped hands recall the time when Leona's uncle walked her home.",
+    "findings": []
+  },
+  {
+    "id": "B09",
+    "item": "sat-1-r2-lower-q09",
+    "item_hash": "7e759eb7f382be3f4e81d4d895724d03462bbbdbfa1734ad8ccb9ae9454c564e",
+    "slot_hash": "ab7711c5f747fb9c5b360945c1bc162c0ff21b90a504fd877d285b45081de09a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The decline and recovery of kelp show the effect of changing predator numbers.",
+    "findings": []
+  },
+  {
+    "id": "B10",
+    "item": "sat-1-r2-lower-q10",
+    "item_hash": "f0bb5bbcbbb1819eb9b2c73973347ca306e2a57006542ec44e4480bdaca8aa85",
+    "slot_hash": "47496104ada1f4959f553c817508fcbe0f17d120b99d2ea21b38c88446135bbe",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The letter writer both meets friends and buys salt, supporting the market's social role.",
+    "findings": []
+  },
+  {
+    "id": "B11",
+    "item": "sat-1-r2-lower-q11",
+    "item_hash": "790fefc8d4fe8a6749aec3c84df3a5b95a2b32626cabf91c471c03602e261de4",
+    "slot_hash": "877ae645cdf88eb93a753a1b9adf23f41b559082501f00fa08d7290d4d5260c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The graph and transcript agree on the early difference and the shared noon count.",
+    "findings": []
+  },
+  {
+    "id": "B12",
+    "item": "sat-1-r2-lower-q12",
+    "item_hash": "1304f9d9f9d35e30d2c07cad8952e386fa98659fe0b00bbc1465fdb9bd41c9d7",
+    "slot_hash": "ab752533d775e9e81ccd4049521f10fc13e1ece9077fe46801e5397ccccc3ec3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The key correctly compares two ponds and applies the supplied pH scale.",
+    "findings": []
+  },
+  {
+    "id": "B13",
+    "item": "sat-1-r2-lower-q13",
+    "item_hash": "81a094d1270b1081296f9526e68c4577cca84ca3d5f6f91989fc3b3e20cdaa2d",
+    "slot_hash": "15614d5f69ccb72124133bdcd6968c04945e5cfb52d595eae9f0980ef28882f4",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The steaming cider and scarf at the meeting place support the inference that the sister stepped away briefly.",
+    "findings": []
+  },
+  {
+    "id": "B14",
+    "item": "sat-1-r2-lower-q14",
+    "item_hash": "00515fa6145a13a15e39b9374bc142b54ba9188b6811db008aa24158d3ce178b",
+    "slot_hash": "8c3dd09aa511522bb3ab7b89e1df33b1d978c43891f2cade8db730abed0c284c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Prior addresses provide the direct evidence that new arrivals accounted for most added households.",
+    "findings": []
+  },
+  {
+    "id": "B15",
+    "item": "sat-1-r2-lower-q15",
+    "item_hash": "6ff6755a0620fec93407cca8d9be748620d93f0e0547d9d5b04e57c46b937cd4",
+    "slot_hash": "617581c9d78a3ed45738bc9e0e7a1caa3e37ff88f164bf171f8ab61bccfcfc47",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A comma separates the first two entries of the simple list.",
+    "findings": []
+  },
+  {
+    "id": "B16",
+    "item": "sat-1-r2-lower-q16",
+    "item_hash": "2e83099e1c9704888184ab5e247d99a8f7602efd7136276db39bf12e6caa4a6e",
+    "slot_hash": "032b6e928cf27b043da6c88f900f6f9060c292d102d733370c01f20f93ec8347",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A comma closes the introductory although clause before the main clause.",
+    "findings": []
+  },
+  {
+    "id": "B17",
+    "item": "sat-1-r2-lower-q17",
+    "item_hash": "fe50b956a98bcc3eeefe6e22fd54dfbfaca65722c2998f8bbe3d9454548779fb",
+    "slot_hash": "25c90a825e2266300351389b1189cb20cf37c9d2fa8db8d188f558658126ee5d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The identifying relative clause needs no separator before the main verb.",
+    "findings": []
+  },
+  {
+    "id": "B18",
+    "item": "sat-1-r2-lower-q18",
+    "item_hash": "9d40bc995c7257505df9042aa2b8e10ab472ebdc89d5d11428a44a5fd16556f7",
+    "slot_hash": "a3a2e3be412b048a3bbf09992e29345af8a876ad52ade190bad900d211253e97",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Semicolons separate the three stage entries while commas retain their internal descriptions.",
+    "findings": []
+  },
+  {
+    "id": "B19",
+    "item": "sat-1-r2-lower-q19",
+    "item_hash": "6da7ffe8dc1192039dc52797063b787753fe76a716e80cd7981225e77951fefe",
+    "slot_hash": "8eb61ba766d3fadcad48e6392975d4662574d32858e1d9e77ebbea852a727027",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The ice had already broken away by the time of the helicopter landing.",
+    "findings": []
+  },
+  {
+    "id": "B20",
+    "item": "sat-1-r2-lower-q20",
+    "item_hash": "3b97b1ec5352385ff483dcfe9c5ea1e185bd189dddec5f05ff4f585e344c9f95",
+    "slot_hash": "76885aa2ee4ac7ca048eb38b95d35051e3da9d5d35843d5875b920365f0eef7c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Better is the irregular comparative required before than.",
+    "findings": []
+  },
+  {
+    "id": "B21",
+    "item": "sat-1-r2-lower-q21",
+    "item_hash": "bb32101d2dfc52e64aa9c4f3c9b8749fe3bf182093099598e060ff4d7fe10355",
+    "slot_hash": "d9457f5cd7f6cbc0af4c32aa7ffad81ac34fd533efd4dd8b980e273afde60747",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The second infinitive matches the form introduced by not only.",
+    "findings": []
+  },
+  {
+    "id": "B22",
+    "item": "sat-1-r2-lower-q22",
+    "item_hash": "de4330488e6d815341dae9d6f6ccfb8bbc5086d5f13abac05386c84826f5395a",
+    "slot_hash": "d0c5ecd42833407998bb296198cbbfe535dbb8ad33b89e360ef9d61cebe8468f",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The next sentence directly corrects the belief about bats' sight.",
+    "findings": []
+  },
+  {
+    "id": "B23",
+    "item": "sat-1-r2-lower-q23",
+    "item_hash": "6a1916b784cd63eaebcd74935b90cdf0a1a769c4e4e6a29a9c0753ecfa2a3050",
+    "slot_hash": "73bd18cc4452f41230464593fe657d2be94fc114d465a65065fb7565d6c05d54",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Instead links the council's alternative action to residents' expectation of closure.",
+    "findings": []
+  },
+  {
+    "id": "B24",
+    "item": "sat-1-r2-lower-q24",
+    "item_hash": "3441594c2b89224176338bb45f662902c18200b247b38bd1e6a26d46ee62540c",
+    "slot_hash": "8700435ead531993822959b20058136038d16fa64b158fc6087c8b6d7b12ef71",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Similarly points to the shared method of building work from thin layers.",
+    "findings": []
+  },
+  {
+    "id": "B25",
+    "item": "sat-1-r2-lower-q25",
+    "item_hash": "4830e8569d9eae50a9fe10e69cb29f2309818b594fbd0f3245765bd64e517c50",
+    "slot_hash": "77f0521f23a223dff24346be6d8d600f3c69ea61d7113b9ff3c394fe3ec6fc19",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The key introduces the bird's appearance and habitat alongside its nest's form and location.",
+    "findings": []
+  },
+  {
+    "id": "B26",
+    "item": "sat-1-r2-lower-q26",
+    "item_hash": "9ec24dcd5b3e9d0a073392e7fddba47fe600620a08992093c560082144879fad",
+    "slot_hash": "f2851384109f65d3203cad10af85f42cbea964572a095a9102e750ce11c66e54",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The key contrasts hand-lighting individual lamps with turning the electric lights on from one box.",
+    "findings": []
+  },
+  {
+    "id": "B27",
+    "item": "sat-1-r2-lower-q27",
+    "item_hash": "07b9fd81f009c04a851e393b5e89466c793fb2792fadcbc0986704c28a8c0322",
+    "slot_hash": "ec6777961158f4658316b2aec053427f9bdea6accff81ba843f138b3211c35d0",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The key covers the reversal in critical judgment for both pacing and structure.",
+    "findings": []
+  },
+  {
+    "id": "C01",
+    "item": "sat-1-r2-upper-q01",
+    "item_hash": "0e4590889f5b8c39faf9ea3cc1aa4109e6e70702c4da51ac96a09db5e13a9a5a",
+    "slot_hash": "d26f89301d71ff54e183ea2a5e2627f7fd57e3e194fdb876e702f5d4609e7167",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The farmers' distrust and delayed participation support reluctant.",
+    "findings": []
+  },
+  {
+    "id": "C02",
+    "item": "sat-1-r2-upper-q02",
+    "item_hash": "1e54533a84823d42e2fcf63b76fbd7737a3b115354a91deeae89530e7c33bb7b",
+    "slot_hash": "94656cf3d5182af0a8f6b1f9a37c67038799b05a42bb01a1982f1dcabdf105e3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The fine-grained details and praise for memory support exacting.",
+    "findings": []
+  },
+  {
+    "id": "C03",
+    "item": "sat-1-r2-upper-q03",
+    "item_hash": "1d512ef1d32d4681d313822afd0a11eab80dc1cef4991ecaefb6196dbdce8f13",
+    "slot_hash": "914a2e2037361c54569315be07cc9faa1173f88729a4535186496bc62eeeb0d4",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The essay weighs aims and shortcomings without exaggerating either, supporting judicious.",
+    "findings": []
+  },
+  {
+    "id": "C04",
+    "item": "sat-1-r2-upper-q04",
+    "item_hash": "8eb41b0977bf5cce9b736ad4e6c7be588df24ca998a2057b596253385a677d19",
+    "slot_hash": "9b2d509d247b4bdbd03803e5e23e060271a22ac74369b86216982d6d44271bef",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The initial species count appears to undermine the hypothesis before pond size is accounted for.",
+    "findings": []
+  },
+  {
+    "id": "C05",
+    "item": "sat-1-r2-upper-q05",
+    "item_hash": "cf51298fe33d271a8c5634d4664da263352ee72cfc5a346224a43ce5f24e6183",
+    "slot_hash": "fdecf7f39acb9d8f7118473d2e392e326a8ef91578519428417a3f54ee561daf",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The last sentence shows Hollis recognizing what his meticulously built model lacks.",
+    "findings": []
+  },
+  {
+    "id": "C06",
+    "item": "sat-1-r2-upper-q06",
+    "item_hash": "13850c988ae508eb4014de16cb06a3221900634769edd3313ddce0b834ce3e24",
+    "slot_hash": "661c75e020946a37f2b2a05ee302b1ddf20a7ac92c8a496426f3d55f7360e95c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The intended option gets the order of purposes right but misidentifies what the passage dates.",
+    "findings": [
+      {
+        "kind": "choice-accuracy",
+        "summary": "Choice A says the passage then dates the familiar account's evidence. The city accounts instead date construction before the raids, supplying the chronological evidence for the revised explanation. State the pre-raid construction date or sequence in the option."
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "item": "sat-1-r2-upper-q07",
+    "item_hash": "07ccfb2ce86a11585d0a687dc668fc24497ab0ee781ab7936e6735dc6c888163",
+    "slot_hash": "dacd87d67ede93bd9d1876d16ccd9e35ee7c88f51b61e738642d2e96e2e6323a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The muralist supports resident input while reserving the final decision for the artist.",
+    "findings": []
+  },
+  {
+    "id": "C08",
+    "item": "sat-1-r2-upper-q08",
+    "item_hash": "940818e701d9241549c1f0ee75f1704d3a23926db2830104dc8484415b638fd3",
+    "slot_hash": "fc1df98f9b4eb1dbe590f0db7da0676b5a01e591cd0407174644d65bcfe0d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Teodor links the old loom's pattern to the village's continuing demand for his cloth.",
+    "findings": []
+  },
+  {
+    "id": "C09",
+    "item": "sat-1-r2-upper-q09",
+    "item_hash": "9cc2cbabda1453dd1fd84c8fcebd264323b071209efff41acd677244e3eca797",
+    "slot_hash": "d32ca4bdec478a371546e9d240090b06736d36363b0dfdb8769c61db3077bc12",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The key locates the larger recall gap among pairs volunteers had not marked confidently.",
+    "findings": []
+  },
+  {
+    "id": "C10",
+    "item": "sat-1-r2-upper-q10",
+    "item_hash": "90c04d91945e01d7408b9fff6e4e7d36e241df0afe760c4e1e80b6d654fa11e1",
+    "slot_hash": "9c8903aabd1c6bb626820d697c4853ff5d685478e324ccd860dc3b8720cb3269",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The freight share in the keyed quotation directly supports dairy being the predominant cargo.",
+    "findings": []
+  },
+  {
+    "id": "C11",
+    "item": "sat-1-r2-upper-q11",
+    "item_hash": "088e8a090e627e73e3957b01bebfb111ad953a87f66e458ebb326897ec8bd37d",
+    "slot_hash": "b36a8e12ab0b7ac67cc2a647fdeb47e7cb6aa0f950377c2116066e21b6f2ddd1",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The peak values are correct in the key, but the choices cue the answer and the explanations misdescribe the alternatives.",
+    "findings": [
+      {
+        "kind": "answer-cue",
+        "summary": "Three choices repeat the actual downstream height and time. The only choice that changes the time otherwise copies the key, while the remaining two contradict their own stated numbers. This makes the keyed time recoverable from the options alone."
+      },
+      {
+        "kind": "rationale",
+        "summary": "B claims 10 feet at 8 hours, when the plotted value is 7 feet. C gives the correct heights and times but calls the peaks simultaneous. The rationale misdescribes both options, and the distractor notes also miss those distinctions."
+      }
+    ]
+  },
+  {
+    "id": "C12",
+    "item": "sat-1-r2-upper-q12",
+    "item_hash": "35fccc81f007ca08975001ac538375d520ad969eefca4baf992c1ee2108e66d6",
+    "slot_hash": "39e00ce0eafb1be7f560a1b0a0dceff203c912d898ee21104af19c0b88b40de7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key shows a smaller remaining benefit at the high share, but one distractor note says that benefit disappears.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The C distractor note says it fails to show the benefit being erased. The tested hypothesis and data retain a benefit of 2 fewer cracks per kilometer at 30 percent glass. C omits the high-share comparison."
+      }
+    ]
+  },
+  {
+    "id": "C13",
+    "item": "sat-1-r2-upper-q13",
+    "item_hash": "1e7b3ac4fc2969efdb83d803868e1e02e802cba9dcc8bad8ffae70820d95c729",
+    "slot_hash": "6b35f8b1fb647c7a0d561914952ffbddf9b2448b0d4e74888e6bc85dd7f0eadc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The gardener's expanded dialogue supports the inference that Kessar came to give the character greater weight.",
+    "findings": []
+  },
+  {
+    "id": "C14",
+    "item": "sat-1-r2-upper-q14",
+    "item_hash": "d684176ca61493fbe6ac2249c0e2b3e9a3805bbd2bd917fcf8c3b6cd4fc4bf3a",
+    "slot_hash": "14c54526bf1e7cb2b1b7a57544f74ec7a35557b75e31d990ea56ec34205b47cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The key's time-bounded inference works, but the explanation overstates what choice B claims.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "Both explanations for B turn 'had little bearing' into 'could never affect price.' B draws a broader inference than the observation supports. The later fall leaves the repeal's possible contribution unresolved."
+      }
+    ]
+  },
+  {
+    "id": "C15",
+    "item": "sat-1-r2-upper-q15",
+    "item_hash": "c7e88c9058dc39275dd18a2484001dd6f15738828a9b1f3bc64ee278db9cbbe7",
+    "slot_hash": "856aebf85924d586944da74e1e7d566ffa468e9d47657e626f389b57fa0ebd4b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The two complete seasonal clauses call for a semicolon in the offered choices.",
+    "findings": []
+  },
+  {
+    "id": "C16",
+    "item": "sat-1-r2-upper-q16",
+    "item_hash": "fb533c6ac3bfe552e5387d8d12714dc1580f8a426ba50decc143ba47516e0b7c",
+    "slot_hash": "128ce992489ac3f6b1ffbdaee5508b41370005f50e6d85c57fca5618cda8a377",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "Every option repeats words already printed around the blank. The keyed punctuation explanation describes a different sentence.",
+    "findings": [
+      {
+        "kind": "unanswerable",
+        "summary": "The passage already contains across, the closing dash and sharply. The keyed insertion repeats across and sharply, and every other insertion also repeats those words. Align the blank and choices so the keyed answer completes the sentence actually shown."
+      }
+    ]
+  },
+  {
+    "id": "C17",
+    "item": "sat-1-r2-upper-q17",
+    "item_hash": "1df9688234ce1e2a59cfd2ff7e9fb9f6d5c90fba3379ff74927fff0167686c02",
+    "slot_hash": "9767c53c8bf3641d8867514e18722bfbfd6acf720ba4ac22df39b0b3a6ea053b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The keyed option leaves a descriptive relative clause unpunctuated after an already identifying name.",
+    "findings": [
+      {
+        "kind": "punctuation",
+        "summary": "Odile already identifies which sister is meant, so the following description of her journal calls for paired commas. No choice supplies the closing comma after letters. Supply that comma and align the key and explanation with the resulting sentence."
+      }
+    ]
+  },
+  {
+    "id": "C18",
+    "item": "sat-1-r2-upper-q18",
+    "item_hash": "def33b352b59eb5264b750bfda6681b345ef56ffc46301e6c791269d66d2e28e",
+    "slot_hash": "585e4ebcc0b14aad6a4e78312b05edceb693aa03a5ad311d1c4a0f1b9e3f4e9a",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "A colon introduces the explanation promised by a complete first clause.",
+    "findings": []
+  },
+  {
+    "id": "C19",
+    "item": "sat-1-r2-upper-q19",
+    "item_hash": "e28751f82c93cc77116c6e89d4f6500897d31a6fb9356b26fe951381b1804a5e",
+    "slot_hash": "a8d6b502aacdadb805d782d6455fff1d33e7d512fd8768fa8f24d44e087247be",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Had been held establishes the unreal condition in the completed firing.",
+    "findings": []
+  },
+  {
+    "id": "C20",
+    "item": "sat-1-r2-upper-q20",
+    "item_hash": "7f17674364e48840f1d39aaffa61ceb0da76576f5c95af4cd5893fdce5824ac5",
+    "slot_hash": "69195c8a1f107dca73e57dfe653e564e0d2e0715417d3b15de80f2837d2a8db7",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Who refers to the plural historians, and the sentence frames their earlier study in relation to the present.",
+    "findings": []
+  },
+  {
+    "id": "C21",
+    "item": "sat-1-r2-upper-q21",
+    "item_hash": "06269220cb9e0d9650c3f2b2f75fef41e95243bd66b602c31ea2d03ca6b1bf23",
+    "slot_hash": "aab3b9bf59ad3fe6de6131c83f6952bd442ceffff8a4a63cc55925d174bdeabc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Those supplies the parallel set of arguments from the later essays.",
+    "findings": []
+  },
+  {
+    "id": "C22",
+    "item": "sat-1-r2-upper-q22",
+    "item_hash": "a062b7c91e253a24836269cb76c4f27770a95c576c40bff45ee0d8376e435384",
+    "slot_hash": "23325aaf2ed1fb301d11b396c7f67963f7a92a7ecd932c4d52181546e8a2daf6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The high-desert moss illustrates survival through a period without visible growth.",
+    "findings": []
+  },
+  {
+    "id": "C23",
+    "item": "sat-1-r2-upper-q23",
+    "item_hash": "9ac37d4ded320acfee26f34e3e0d597c6cd65d0865078d79be702be6522a8f18",
+    "slot_hash": "0497c3ae724917acab304a10165a6b3675f9674b3d53004aaa55ffc3de3c54c4",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Even so marks the shift from the plausible account to minutes that undermine it.",
+    "findings": []
+  },
+  {
+    "id": "C24",
+    "item": "sat-1-r2-upper-q24",
+    "item_hash": "9ae1d9f2429351313cadec095b77a93413cf4da24485940329f6269fa8ff2865",
+    "slot_hash": "e5e28b2715a3f77a1471763e8de8e05a6b102f956f0b0453e830f527c54b8f73",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Accordingly connects enforcement to the editor's previously stated rule.",
+    "findings": []
+  },
+  {
+    "id": "C25",
+    "item": "sat-1-r2-upper-q25",
+    "item_hash": "73778d48858f2cbcc3520d5396602cbb5a9469573203c43473c337961ca67778",
+    "slot_hash": "5d7d9e9156ff7690476bfd4a5a4291d63add5cf84bba4f2ba9f98542e91d3cb8",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The key gives the garden's roof area and the measured retention in the 2022 storm.",
+    "findings": []
+  },
+  {
+    "id": "C26",
+    "item": "sat-1-r2-upper-q26",
+    "item_hash": "99eed10bcc8f4b7979c4ad6213820bb31510df0b7a026d2af414f93b6493750c",
+    "slot_hash": "7b0531db6d33c743bc9b28c15b3b3e8aefeb994fe821395376699610f6770273",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The total and business subtotal within the stated period establish that business loans were the majority.",
+    "findings": []
+  },
+  {
+    "id": "C27",
+    "item": "sat-1-r2-upper-q27",
+    "item_hash": "eb9a4724f1cc1d8ced1c9a2d6e2d2e52c170e81142c1bf225d0ee9a04957d218",
+    "slot_hash": "28209e01afac64b3574b0f628c01c324ec5a508705f7bde000228536da03e84b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The key attributes the restorers' reason for their decision to their report.",
+    "findings": []
+  }
+]

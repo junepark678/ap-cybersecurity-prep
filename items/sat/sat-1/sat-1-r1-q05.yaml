@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
 fingerprint:
   task_shape: complete-text-with-word
   concept: steady-source-intermittent-signal
@@ -29,31 +30,32 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. An observer on Earth still does not receive a steady stream of energy from it. The beam sweeps across our planet only once per turn, so the signal that arrives is ______ even though its source is among the steadiest clocks known.
+  - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. An observer on Earth still does not receive a steady stream of energy from it. The beam sweeps across our planet only once per turn, so the signal that arrives is ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: erratic
-  B: tenuous
-  C: uniform
+  A: continuous
+  B: predictable
+  C: steady
   D: intermittent
 key: D
 support:
   quotes:
+  - An observer on Earth still does not receive a steady stream of energy from it.
   - The beam sweeps across our planet only once per turn
 rationale:
 - type: paragraph
-  text: Choice D is correct. The beam reaches Earth only once per turn, so the signal arrives in separate pulses with gaps between them. Intermittent means starting and stopping at intervals, which describes the signal while still allowing that the star spins at a steady rate.
+  text: 'Choice D is correct. The observer receives energy only when the beam sweeps across Earth once per turn, so the signal arrives at intervals rather than continuously: it is intermittent. The steady spin makes those intervals predictable, but it does not make reception continuous.'
 - type: paragraph
-  text: 'Choice A conflicts with the text: erratic means unpredictable, but the text says each pulse''s arrival can be predicted from the star''s steady spin, so the gaps follow a regular pattern. Choice B means thin or weak, a description of strength that the text does not give. Choice C also conflicts with the text, which says the observer does not receive a steady stream.'
+  text: Choice A confuses the star's steady rotation with continuous reception; the observer receives the beam only once per turn. Choice B describes the predictable timing of arrivals, not whether energy arrives without interruption. Choice C likewise transfers the steady rotation to the received signal, despite the gaps between beam sweeps.
 distractors:
 - option: A
-  error: contradicts-predictability
-  note: Erratic means unpredictable, but the text says each pulse can be predicted from the star's steady spin, so the gaps are regular.
+  error: assumes-continuous-reception
+  note: Continuous could describe uninterrupted emission from a steady source, but the text says the observer receives the beam only once per turn.
 - option: B
-  error: unsupported-strength
-  note: Tenuous describes a thin or weak signal, but the text says nothing about how strong the pulses are.
+  error: confuses-timing-and-continuity
+  note: Predictable fits the forecastable pulse arrivals, but it describes their timing rather than the interrupted reception the blank asks about.
 - option: C
-  error: opposite-meaning
-  note: Uniform means even and steady, the opposite of a signal that arrives only when the beam sweeps past once per turn.
+  error: misapplies-source-steady-state
+  note: Steady fits the star's rotation, but the received signal has gaps because the beam sweeps across Earth only once per turn.

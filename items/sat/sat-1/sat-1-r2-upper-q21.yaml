@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the philosopher it names are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and the philosopher it names are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
   registered:
     people:
     - Hana Seto
@@ -32,7 +33,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The arguments in the philosopher Hana Seto's early essays are far more technical than ______ in her later ones, which she wrote for general readers. Her style changed only after she began to lecture at public libraries.
+  - The arguments in the philosopher Hana Seto's early essays, many of which were revised after she began teaching, are far more technical than ______ in her later ones, which she wrote for general readers. Her style changed only after she began to lecture at public libraries.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
