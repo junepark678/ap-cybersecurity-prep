@@ -28,35 +28,35 @@ fingerprint:
   direction: find-sum
 stem:
 - type: paragraph
-  text: In the \(xy\)-plane, the graphs of \(y = \lvert 2x - 9 \rvert\) and \(y = x + 2\) intersect at two points. What is the sum of the \(y\)-coordinates of the two solutions?
+  text: In the \(xy\)-plane, the graphs of \(y = \lvert 2x - 11 \rvert\) and \(y = x + 2\) intersect at two points. Let the solutions be \((x_P,y_P)\) and \((x_Q,y_Q)\). What is the sum of the \(y\)-coordinates of the two solutions?
 key:
-- 52/3
+- '20'
 rationale:
 - type: paragraph
-  text: At each intersection, \(\lvert 2x - 9 \rvert = x + 2\). If \(2x - 9 = x + 2\), then \(x = 11\) and \(y = 13\). If \(-(2x - 9) = x + 2\), then \(9 - 2x = x + 2\), so \(x = \frac{7}{3}\) and \(y = \frac{13}{3}\). Both intersections are valid because each has \(y \ge 0\).
+  text: At each intersection, \(\lvert 2x - 11 \rvert = x + 2\). If \(2x - 11 = x + 2\), then \(x = 13\) and \(y = 15\). If \(-(2x - 11) = x + 2\), then \(11 - 2x = x + 2\), so \(x = 3\) and \(y = 5\). Both intersections are valid because each has \(y \ge 0\).
 - type: paragraph
-  text: The sum of the y-coordinates is \(13 + \frac{13}{3} = \frac{52}{3}\). Graphing both equations shows the same two crossings, at about \((2.333, 4.333)\) and \((11, 13)\). Entering 52/3 is accepted.
+  text: The solutions are \((x_P,y_P)=(3,5)\) and \((x_Q,y_Q)=(13,15)\). The sum of the y-coordinates is \(5 + 15 = 20\). Graphing both equations shows the same two crossings, at \((3,5)\) and \((13,15)\). Entering 20 is accepted.
 distractors:
-- value: 40/3
+- value: '16'
   error: sums-the-x-coordinates
-  note: Solves both cases, x = 11 and x = 7/3, but adds the x-coordinates, 11 + 7/3 = 40/3, instead of the y-coordinates.
-- value: '13'
+  note: Solves both cases, x = 13 and x = 3, but adds the x-coordinates, 13 + 3 = 16, instead of the y-coordinates.
+- value: '15'
   error: keeps-one-solution
-  note: Solves only the case 2x - 9 = x + 2, so x = 11, and reports its y-coordinate, 11 + 2 = 13.
+  note: Solves only the case 2x - 11 = x + 2, so x = 13, and reports its y-coordinate, 13 + 2 = 15.
 - value: '8'
   error: wrong-sign-in-second-case
-  note: Writes the second case as 2x + 9 = x + 2, so x = -7 and y = -5, then adds 13 + (-5) = 8.
+  note: Writes the second case as 2x + 11 = x + 2, so x = -9 and y = -7, then adds 15 + (-7) = 8.
 calculator_path:
 - op: plot
-  expr: abs(2*x-9)
-  reads: a V-shaped curve with its lowest point at (4.5, 0)
+  expr: abs(2*x-11)
+  reads: a V-shaped curve with its lowest point at (5.5, 0)
 - op: plot
   expr: x+2
-  reads: with the window set to x from -2 to 14 and y from -2 to 16, the line crosses the V at two points, (2.333, 4.333) and (11, 13)
+  reads: with the window set to x from -2 to 16 and y from -2 to 18, the line crosses the V at two points, (3, 5) and (13, 15)
 skeleton: Split an absolute value equation into its two cases, solve each against the line, check that each solution is valid and add the requested coordinates.
 params:
   a: 2
-  b: 9
+  b: 11
   c: 2
 task: What is the sum of the \(y\)-coordinates of the two solutions?
 bindings:
