@@ -78,6 +78,7 @@ namespaces:
   bc-2:
     settings:
     - rice hopper filling station
+    - Kestrel Glasshouse nutrient tank
     - pottery glazing bench
     - riverside field station
     - medication vial decay observation
@@ -86,6 +87,8 @@ namespaces:
     - rice hopper
     - feed belt
     - rice
+    - recirculating tank
+    - temperature probe
     - dry glaze powder
     - glaze mixing bowl
     - native-plant plot
