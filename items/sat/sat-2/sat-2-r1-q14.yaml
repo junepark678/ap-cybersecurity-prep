@@ -24,52 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-comparative-method-purpose
-  concept: school-board-election-comparison
-  evidence_kind: matched-election-records-under-different-rules
-  direction: compare-rules-control-timing
+  concept: matched-topic-across-election-systems
+  evidence_kind: different-representation-rules-and-matched-topic-timing
+  direction: infer-comparable-debate-not-turnout
 passage:
   kind: text
   paragraphs:
-  - In the 1890s, two neighboring towns adopted different rules for electing school boards. One
-    used ward-based seats; the other elected every member citywide. A historian compares newspaper
-    accounts and council minutes from both towns, noting that turnout records are incomplete in
-    several years. The records also show that both towns held elections in the same months, allowing
-    the historian to compare public debate under the two arrangements.
+  - 'A historian compares two districts that adopted different rules for choosing council members:
+    one elects a representative from each ward, while the other elects all members across the district.
+    In surviving newspaper coverage, debates about street repairs appear in both districts during
+    the same spring election seasons. Turnout figures survive for only two election years in either
+    district, and the newspaper archive is organized by election season.'
 stem:
 - type: paragraph
-  text: Why did the historian compare records from both towns and focus on elections held in the
-    same months?
+  text: Which conclusion is best supported by the historian’s comparison?
 options:
-  A: To compare debate under different rules while matching election timing.
-  B: To prove that ward elections always increased voter turnout.
-  C: To determine which town first created its school system.
-  D: To show that newspaper accounts replaced council minutes in both towns.
+  A: The shared issue and election timing help isolate differences in how the two systems framed
+    local debate.
+  B: Ward elections produced more debate about street repairs than districtwide elections did.
+  C: The election systems caused residents to disagree about how street repairs should be funded.
+  D: The matching election seasons show that both districts adopted the same council structure.
 key: A
 support:
   quotes:
-  - One used ward-based seats; the other elected every member citywide
-  - turnout records are incomplete in several years
-  - both towns held elections in the same months
+  - different rules for choosing council members
+  - debates about street repairs appear in both districts during the same spring election seasons
+  - Turnout figures survive for only two election years in either district
 rationale:
 - type: paragraph
-  text: Choice A is correct. The towns used different seat-allocation rules, and matching election
-    months makes the comparison more informative.
+  text: Choice A is correct. The districts used different election systems, yet coverage treats
+    the same issue during matching election seasons; together these clues support a comparison of
+    debate framing, while the sparse turnout figures do not support a turnout conclusion.
 - type: paragraph
-  text: Choice B is incorrect. The turnout records are incomplete, and no consistent increase is
-    established.
+  text: Choice B is incorrect. The passage gives no counts showing that one system produced more
+    coverage.
 - type: paragraph
-  text: Choice C is incorrect. The records concern election rules and public debate, not school-system
-    origins.
+  text: Choice C is incorrect. The passage reports newspaper topics, not residents’ opinions or
+    what caused them.
 - type: paragraph
-  text: Choice D is incorrect. The historian compares both kinds of records; neither is said to
-    replace the other.
+  text: Choice D is incorrect. Their election calendars align, but their rules for choosing members
+    differ.
 distractors:
 - option: B
-  error: overstates-evidence
-  note: The turnout records are incomplete, and no consistent increase is established.
+  error: claims-unsupported-quantity
+  note: The passage gives no counts showing that one system produced more coverage.
 - option: C
-  error: wrong-historical-question
-  note: The records concern election rules and public debate, not school-system origins.
+  error: infers-cause-and-view
+  note: The passage reports newspaper topics, not residents’ opinions or what caused them.
 - option: D
-  error: misreads-sources
-  note: The historian compares both kinds of records; neither is said to replace the other.
+  error: confuses-timing-with-rule
+  note: Their election calendars align, but their rules for choosing members differ.

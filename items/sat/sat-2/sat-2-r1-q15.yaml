@@ -24,49 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-qualified-presentation-effect
-  concept: clinic-pamphlet-evening-emphasis
-  evidence_kind: document-emphasis-and-audience-cue
-  direction: infer-visibility-not-service-change
+  concept: prominence-without-response-measurement
+  evidence_kind: cover-emphasis-and-uninformative-ridership-measures
+  direction: infer-prominence-not-behavior
 passage:
   kind: text
   paragraphs:
-  - A university archive holds two versions of a public health pamphlet issued several years apart.
-    Both versions list the same clinic addresses, but the later one moves a paragraph about evening
-    appointments to the front page and adds a heading inviting shift workers to call. The archive
-    has no correspondence from the pamphlet's editors, and appointment records from those years
-    are incomplete.
+  - A transit authority's two rider guides list the same bus routes, but the newer guide places
+    the late-night schedule on its cover and adds a note that the service may help hospital staff
+    leaving overnight shifts. The authority's monthly reports show no clear change in late-night
+    boardings, and a separate survey did not ask riders why they chose a route.
 stem:
 - type: paragraph
-  text: What is the strongest inference from the passage?
+  text: Which inference is best supported by the passage?
 options:
-  A: The later pamphlet may have made evening care more visible to shift workers.
-  B: The clinics definitely extended their evening hours in those years.
-  C: The later pamphlet removed the addresses of several clinics.
-  D: The archive can establish why the editors rearranged the pamphlet.
+  A: The redesign may have increased the prominence of late-night service without showing whether
+    use changed.
+  B: The newer guide likely caused more hospital staff to use late-night buses.
+  C: The authority probably added late-night trips when it revised the guide.
+  D: The authority may have highlighted late-night service because hospital staff had recently stopped
+    using it.
 key: A
 support:
   quotes:
-  - moves a paragraph about evening appointments to the front page
-  - adds a heading inviting shift workers to call
-  - appointment records from those years are incomplete
+  - places the late-night schedule on its cover
+  - adds a note that the service may help hospital staff leaving overnight shifts
+  - show no clear change in late-night boardings
+  - did not ask riders why they chose a route
 rationale:
 - type: paragraph
-  text: Choice A is correct. Moving the appointment information and adding a targeted heading support
-    an inference about emphasis, while incomplete records leave actual use unknown.
+  text: Choice A is correct. Cover placement and a note for a named audience support greater prominence;
+    the reports and survey do not establish a change in ridership or riders’ reasons.
 - type: paragraph
-  text: Choice B is incorrect. The pamphlets describe appointments but do not establish a change
-    in clinic hours.
+  text: Choice B is incorrect. The reports show no clear boarding change, and the survey did not
+    identify riders’ reasons.
 - type: paragraph
-  text: Choice C is incorrect. Both versions list the same clinic addresses.
+  text: Choice C is incorrect. Both guides list the same routes, and no service change is reported.
 - type: paragraph
-  text: Choice D is incorrect. No correspondence from the editors is available.
+  text: Choice D is incorrect. The passage gives no earlier staff-use trend or explanation for the
+    redesign.
 distractors:
 - option: B
-  error: infers-operation-from-presentation
-  note: The pamphlets describe appointments but do not establish a change in clinic hours.
+  error: causal-inference
+  note: The reports show no clear boarding change, and the survey did not identify riders’ reasons.
 - option: C
-  error: contradicts-stable-detail
-  note: Both versions list the same clinic addresses.
+  error: confuses-information-with-service
+  note: Both guides list the same routes, and no service change is reported.
 - option: D
-  error: unsupported-motive
-  note: No correspondence from the editors is available.
+  error: unsupported-motive-and-trend
+  note: The passage gives no earlier staff-use trend or explanation for the redesign.
