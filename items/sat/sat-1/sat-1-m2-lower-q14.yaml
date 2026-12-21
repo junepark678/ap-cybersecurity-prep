@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The right triangle, its two labelled sides and the four ratios are composed for this form from general knowledge of right-triangle trigonometry; no published, practice or public-domain question was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) changed the right-triangle values, ratios and supporting explanation to distinguish this item from another SAT-1 item.
+    The triangle, side labels and ratios are original and composed from general knowledge of right-triangle trigonometry; no published or practice question was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) changed the values and explanation to distinguish this item from another SAT-1 item. Review edit: gpt-6-luna (openai).
 fingerprint:
   task_shape: tangent-from-hypotenuse-and-leg
   concept: find-the-missing-leg-first
@@ -36,7 +36,7 @@ stem:
 figure:
   spec: figures/sat-1-m2-lower-q14.fig.yaml
   svg: figures/sat-1-m2-lower-q14.svg
-  alt: 'Diagram: Right triangle ABC with two labelled sides. It shows 3 labelled points, 3 segments and 1 marked angle.'
+  alt: 'Diagram: Right triangle ABC. It shows 3 labelled points, 3 segments and 1 marked angle.'
   long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment AB is labelled 13. Segment BC is labelled 5. Segment CA has no label. Angle ACB is marked as a right angle.
 options:
   A: \(\frac{5}{13}\)
@@ -73,4 +73,4 @@ bindings:
   text: <<leg>>
 - in: figure
   at: title
-  text: Right triangle ABC with two labelled sides
+  text: Right triangle ABC

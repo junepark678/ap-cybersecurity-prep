@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="280" height="168" viewBox="0 0 280 168" role="img" font-family="sans-serif" font-size="14">
-<title>Right triangle ABC with two labelled sides</title>
+<title>Right triangle ABC</title>
 <rect width="280" height="168" fill="#ffffff"/>
 <g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="16" data-xmin="0" data-ymax="5">
-<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Right triangle ABC with two labelled sides</text>
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Right triangle ABC</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
 <line class="segment" data-from="A" data-to="B" x1="236" y1="128" x2="44" y2="48"/>
 <line class="segment" data-from="B" data-to="C" x1="44" y1="48" x2="44" y2="128"/>

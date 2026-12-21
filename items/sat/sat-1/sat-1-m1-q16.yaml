@@ -45,7 +45,7 @@ distractors:
     note: Finds g(4) correctly but reports only g(10), leaving out g(4).
   - option: D
     error: plugs-into-composite
-    note: Treats 6x + 1 as the rule for g and substitutes 4 for x.
+    note: Treats 6x + 1 as the rule for g, substitutes 4 and 10 for x to get 25 and 61, then adds them to get 86.
 skeleton: Find the input that the inner linear function maps to the requested value, then evaluate the composite function at that input.
 params:
   f_slope: 3
