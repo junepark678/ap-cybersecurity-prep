@@ -24,54 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: semicolon-with-conjunctive-adverb-still
-  evidence_kind: syntax-and-connector-sense
-  direction: contrast
+  concept: introductory-dependent-clause-comma
+  evidence_kind: syntax-and-clause-structure
+  direction: dependent-introductory-clause-to-main-clause
 passage:
   kind: text
   paragraphs:
-  - A municipal archive is digitizing council minutes about street lighting, market hours, and fountain
-    repairs. The original volumes are too fragile for general circulation, but searchable scans
-    can still help local researchers locate debates in the first decade of records. The archive
-    has indexed that decade______ many volumes remain too fragile for researchers to consult in
-    person.
+  - A municipal archive is cataloging a collection of neighborhood maps. Although volunteers have
+    scanned every map from the eastern district______ staff have not yet entered those scans into
+    the public database.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ; still,
-  B: ', still,'
-  C: ': still,'
-  D: ; still
+  A: ','
+  B: ;
+  C: ':'
+  D: ', and'
 key: A
 support:
   quotes:
-  - The archive has indexed that decade
-  - many volumes remain too fragile for researchers to consult in person
-  convention: semicolon-with-conjunctive-adverb
+  - Although volunteers have scanned every map from the eastern district
+  - staff have not yet entered those scans into the public database
+  convention: introductory-dependent-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. The semicolon joins the independent clauses, and the comma after “still”
-    sets off the conjunctive adverb introducing the contrast.
+  text: Choice A is correct. “Although volunteers have scanned every map from the eastern district”
+    is a dependent clause, so a comma correctly separates it from the main clause.
 - type: paragraph
-  text: Choice B is incorrect. The comma before “still” cannot join the two independent clauses;
-    the adverb does not make the comma sufficient.
+  text: Choice B is incorrect. A semicolon cannot separate an introductory dependent clause from
+    its main clause.
 - type: paragraph
-  text: Choice C is incorrect. The second clause gives a contrasting limitation, not an explanation
-    or elaboration introduced by a colon.
+  text: Choice C is incorrect. A colon cannot separate an introductory dependent clause from its
+    main clause.
 - type: paragraph
-  text: Choice D is incorrect. The semicolon joins the clauses, but the conjunctive adverb “still”
-    needs a comma after it in this construction.
+  text: Choice D is incorrect. The dependent clause already joins to the main clause; adding “and”
+    creates an unnecessary coordinator in this construction.
 distractors:
 - option: B
-  error: comma-splice-with-adverb
-  note: The comma before “still” cannot join the two independent clauses; the adverb does not make
-    the comma sufficient.
+  error: semicolon-after-dependent-clause
+  note: A semicolon cannot separate an introductory dependent clause from its main clause.
 - option: C
-  error: colon-with-contrast
-  note: The second clause gives a contrasting limitation, not an explanation or elaboration introduced
-    by a colon.
+  error: colon-after-dependent-clause
+  note: A colon cannot separate an introductory dependent clause from its main clause.
 - option: D
-  error: missing-conjunctive-adverb-comma
-  note: The semicolon joins the clauses, but the conjunctive adverb “still” needs a comma after
-    it in this construction.
+  error: unneeded-coordinator
+  note: The dependent clause already joins to the main clause; adding “and” creates an unnecessary
+    coordinator in this construction.
