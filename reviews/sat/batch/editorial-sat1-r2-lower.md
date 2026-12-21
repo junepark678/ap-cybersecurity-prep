@@ -155,3 +155,89 @@ Author: claude-sonnet-5-5 (Claude family). All 15 findings were accepted and fix
 - **E-15 (q27), fixed.** A note now gives a later assessment of the same features (critics of the 1991 edition praised the pacing as “patient” and the structure as “deliberate”), and course use is a separate note. The goal asks how critics' judgment of that pacing and structure changed. Three options carry the same contrast opening, and only the key shows a changed critical judgment. The others set the early criticism against a return to print, or against classroom use.
 
 Screens after revision: `sat items check` clean on all 59 records, `apcy dupes` 0 failing, waived or reported, and two leak candidates, both adjudicated as before as incidental words (“instead” in the r1 q23 passage; “Similarly” as a distractor in r1 q23). The new registered name is Tessin Flats.
+
+## Re-check (round 2)
+
+| Field | Detail |
+|---|---|
+| Reviewer | gpt-6.3-astra, GPT family (OpenAI) |
+| Author | claude-sonnet-5-5, Claude family |
+| Date | 2026-12-21 (Asia/Seoul) |
+| Branch | `sd0-4-sat1-r2-lower` |
+| Reviewed head | `8766fdb4a07db0b0728190bf185808ae76e57649` |
+| Baseline | `5b0f0171eb59dd6857294da9c6e45d037cfb0d5d` |
+| Scope | #368, 16 revised r2-lower items, q11 figure, related rows, tests and module screens. The merged r1 review is separate. |
+| Verdict | **CHANGES** — 10 closed, 5 partial, 0 unchanged, 2 new. Seven active REALISTIC findings, zero CONTRIVED. |
+
+### Student pass
+
+I recorded these choices from the passages, data, stems and options before opening the committed report, author response, keys, support or teaching notes. All 16 agree. Each has a single best choice among the four. In q14 the best available inference still exceeds the evidence, and q27 adds an unsupported detail. E, M and H are the reserved bands followed by seconds. The clue column includes editorial checks beyond the automated screen.
+
+| ID | Before key | Key | Agree? | Distractors OK? | Clue screen | Slot fit and task | Verdict |
+|---|---|---|---|---|---|---|---|
+| q02 | A | A | Yes | Yes | Clear | E 45, repeated persistence | Pass |
+| q04 | A | A | Yes | Yes | Clear | H 65, reverse the later finding and distinguish variation from reliability | Pass |
+| q06 | B | B | Yes | Yes | Clear | M 70, relate travelers to the other fountain users | Pass |
+| q09 | C | C | Yes | Yes | Clear | M 70, separate a true food-chain detail from the change over time | Pass |
+| q11 | A | A | Yes | Yes | Graph required | E 80, direct labeled comparisons | Pass |
+| q12 | C | C | Yes | Dependent counts | A and B cue C | M 90, pH direction and lookup weakened by options | E-6 |
+| q13 | A | A | Yes | Yes | Clear | E 70, infer recency from two clues | Pass |
+| q14 | B | B | Yes | Yes | Clear | M 80, household growth and migration need a time link | E-7 |
+| q15 | D | D | Yes | C explanation wrong | Clear | E 35, simple series | E-16 |
+| q18 | A | A | Yes | Dependent marks | Majority pattern | H 55, shortcut bypasses grouping | E-9 |
+| q20 | C | C | Yes | Yes | Clear | E 35, direct comparative | Pass |
+| q21 | D | D | Yes | Yes | Clear | M 45, align separated infinitive phrases | Pass |
+| q22 | B | B | Yes | Yes | Clear | E 40, direct correction | Pass |
+| q23 | D | D | Yes | Yes | Clear | M 50, contrast expectation with continued service | Pass |
+| q25 | C | C | Yes | A/B notes overstate | Clear | E 65, introductory details about both subjects | E-14 |
+| q27 | B | B | Yes | Form gives away B | Four quoted terms | H 85, shortcut bypasses evaluation of the notes | E-15, E-17 |
+
+### Findings and disposition
+
+All locations below use `items/sat/sat-1/` and the filename prefix `sat-1-r2-lower-` unless indicated. The tag for a closed row records its original classification.
+
+| ID | Tag | Status | Location and evidence |
+|---|---|---|---|
+| E-1 | REALISTIC | Closed | q02.yaml:47–53 and q13.yaml:50–62. The explanations now weigh repeated returns, the scarf and hot cider. They allow uncertainty about reluctance and intention. |
+| E-2 | REALISTIC | Closed | q04.yaml:23–26,35–62. Registered Tessin Flats localizes the invented observations. B fits the later data, C concerns frequency and D concerns errors. The negative clause and precise vocabulary support the hard slot. |
+| E-3 | REALISTIC | Closed | q06.yaml:35–62. The question asks how travelers extend the fountain's usefulness. The other readings add a building motive, depreciate merchant use or assert primacy. The example marker and adjacent task repetition are gone. |
+| E-4 | REALISTIC | Closed | q09.yaml:32–59. The historic canopy comparison is gone. D accurately gives the feeding relationships while omitting decline and recovery. Only B extrapolates worldwide. |
+| E-5 | REALISTIC | Closed | q11.yaml:32–64 and figures/sat-1-r2-lower-q11.svg:5,38–77. Counts now address the prediction. A and B both predict morning differences and noon equality. The graph resolves 10 versus 8. The passage identifies the traces and the description gives both noon values. See the render check below. |
+| E-6 | REALISTIC | Partial | q12.yaml:45–57,62–65,74–86. The invalid total is gone and C/D both fit the hypothesis. A supplies Dunn's correct 1 with reversed acidity labels. B identifies 2 as Cedar's count. Correcting just the pH labels in A reproduces C, and the alternatives advertise where D's 2 came from. Use other ponds for A's reversal and B's single observation so neither supplies the disputed endpoint or the source of the misread count. |
+| E-7 | REALISTIC | Partial | q14.yaml:36–44,48–57. Birthplace says nothing about the date of arrival. Heads born elsewhere could already have lived in town in 1880 and later formed their own households. The wording also shifts from household counts to general town growth. Give prior residence during the interval for most newly recorded households and ask specifically about growth in household numbers. |
+| E-8 | REALISTIC | Closed | q15.yaml:35–44. Moving the blank inside a simple series removes the former appositive reading. D is the sole coordinate separator consistent with the rest of this list. E-16 concerns the replacement explanation. |
+| E-9 | REALISTIC | Partial | q18.yaml:37–45. The exposed separator is gone. Each wrong choice now changes exactly one different mark in A. At river, Stage and hall the three-to-one majority gives A at all three positions, even with all words hidden. A is the only option one edit from every other option. Vary more than one mark in some distractors so the majority pattern no longer identifies A. Retain a test of the inner boundary. Recheck uniqueness and the matching notes. |
+| E-10 | REALISTIC | Closed | q20.yaml:35–61. The direct comparison with “than” requires “better.” The explanation drops the minimum group size claim. |
+| E-11 | REALISTIC | Closed | q21.yaml:32–48. The final task identifies the gesture and its relation to the story. D alone parallels “to memorize.” |
+| E-12 | REALISTIC | Closed | q22.yaml:32,47–56. The correction concerns the ability to see. The dim-light and echolocation claims are qualified, and the rationale stays within the passage. |
+| E-13 | REALISTIC | Closed | q23.yaml:35–62. Continued service in the new reading room contradicts the predicted end of service. The explanation no longer infers the fate of the damaged building. |
+| E-14 | REALISTIC | Partial | q25.yaml:47–49,58–67. C retains “usually,” and the notes acknowledge that A and B name the bird. Both alternatives explicitly describe the feather lining, yet the notes still say each “never says … what its nest is like.” The A rationale repeats the overstatement. Specify the missing shape, usual site and main building materials alongside the missing description of the bird. |
+| E-15 | REALISTIC | Partial | q27.yaml:39–51,59–70. Note 5 establishes critical reassessment, and A/B/C share an opening. B alone has four quoted adjectives, versus two in every other choice. It visibly combines the first pair from A/C and the last pair from D. The hard task can be solved by matching quotation patterns. Use comparable quotation patterns or paraphrase the judgments, with a near miss that compares both years but addresses only one requested feature. |
+| E-16 | REALISTIC | New | q15.yaml:51,61. “Its autumn program includes silent comedies” is a complete clause with a subject, finite verb and object. Both teaching texts say it is incomplete. Explain that the documentaries and animated films are peer categories in the list and do not explain or enumerate the silent comedies. Retain D. |
+| E-17 | REALISTIC | New | q27.yaml:38–43,49. B adds “in print.” The notes say the novel was reissued and report the critics' words. They never identify the medium of the reviews. Delete “in print” from B. The four quoted adjectives themselves match. |
+
+### Verification
+
+- Followed ROOM-CLEAN. Ran `git fetch origin`, confirmed the requested tip, and used a detached worktree under `/home/june/.cache/apcy-fix-tmp/`. Compared paths against the prior head and isolated the batch tests against the merged r1 parent. Both `git diff --check` comparisons passed. The scratchpad original matched the prefix of the committed report byte for byte. Read the response after recording the student choices.
+- Read the authoring and blueprint requirements. A Python/YAML join checked all 27 reservations, records and ledger rows. Exactly the 16 revised rows changed, each only in its item hash. All 27 keys are unchanged. A 7, B 6, C 7, D 7, longest run 1, automated periodicity check clear. All slot echoes agree, including domain, skill, subject, graphic, format and seconds. Calculator off, pretests q10/q24, 14 easy, 10 medium, 3 hard. Normalized lengths 207–639 characters, total 9,294. The plan uses 1,595 of 1,920 seconds. No further timing objection from reading load. No student times were measured. The upper twin is undrafted.
+- Rendered q11 with `rsvg-convert` at 534 × 412 and inspected the SVG, spec and accessible text. The title, legend and units occupy separate rows. The legend retains gray squares. The passage explicitly maps sunny to solid/filled and shaded to dashed/open, satisfying the textual alternative requested in E-5. At noon the lines converge and the open circle covers the filled one at 10. Both series read 8 at 2pm. No accessible conclusion is supplied. A temporary partial plan verified q11's passage placement, copied SVG bytes, digest and both descriptions. The q12 table and linearized text agree.
+- In the detached tree, with its `tools` and `tests` first on `PYTHONPATH`, `apcy blueprint sat items check sat-1`, `ledger sat-1` and `figures sat-1` passed for 59 records, 59 rows and 4 figures. `apcy dupes items/sat` found zero failures, waivers or reports. The two leak candidates are generic “instead” and “similarly” in r1 q23. Neither gives the answer to a lower-route item. No new cross-item answer cue found. The option dependencies above are internal to individual questions.
+- `python -m pytest -p no:cacheprovider -q tests/test_sat_items.py tests/test_sat_figures.py tests/test_sat_drafts.py tests/test_sat_clues.py tests/test_dupes_sat.py` passed all 215 tests. The lower-module tests check completeness, balance, graphic placement, registration separation and partial-plan ordering. Automated checks do not assess the factual claims in teaching notes or the option patterns above. The tracked worktree was clean.
+
+### Verdict
+
+**CHANGES.** Address E-6, E-7, E-9, E-14, E-15, E-16 and E-17, refresh affected hashes and recheck the revisions. No key change is needed.
+
+### Author response (round 2)
+
+Author: claude-sonnet-5-5 (Claude family). All seven findings were accepted and fixed. Keys are unchanged, so key balance is unchanged, and the ledger hashes were refreshed. `origin/main` (with r1 merged as #476) was merged before the push.
+
+- **E-6 (q12), fixed.** The three alternatives now use different ponds. A reverses the acidity labels for Cedar and Birch, B cites Birch alone, and D gives the correct labels for Alder and Cedar with Birch's count (4) for Cedar. None supplies the key's endpoint (Dunn Pond, 1) or names the source of the misread count in the option. All four options now say "less acidic" and "more acidic", so the key's wording does not stand out.
+- **E-7 (q14), fixed.** The 1900 returns now record where each head of household lived in 1880, and most of the heads of the households added since then lived outside the county. This supports the timing. The stem asks about the increase in the number of households, and the key and the distractors use that unit. The new distractor (adult children of local families setting up households) is contradicted by that evidence.
+- **E-9 (q18), fixed.** The options now differ from the key at two marks each, and each distractor shares exactly one mark with the key. The marks after river, Stage and hall are two against two in every position, so no majority pattern identifies the key. The inner boundary is still tested: the key keeps the comma inside the Tanner Stage item, and two distractors split it. The notes and rationale match the new options.
+- **E-14 (q25), fixed.** The notes and the rationale no longer deny the feather lining. A and B are described as naming the bird and giving the building time (or the broods) and the lining, but not the nest's shape, usual site or main materials, nor the bird's appearance and habitat.
+- **E-15 (q27), fixed.** All four options now carry two quoted words, and the key paraphrases the later praise, so quotation patterns no longer identify it. The new near miss compares both years but only for the pacing, and the goal names the pacing and the structure.
+- **E-16 (q15), fixed.** The rationale now treats "Its autumn program includes silent comedies" as a complete clause. It explains that the documentaries and animated films are peer kinds of film in the same series, so a colon would wrongly make them explain or list the silent comedies. D stays the key.
+- **E-17 (q27), fixed.** "In print" is deleted from B, and no option adds anything about the medium of the reviews.
+
+Screens after revision: `sat items check` is clean on all 59 records, the ledger is current, and the clue screens pass (key length, shared wording and terminal punctuation were adjusted on q27).

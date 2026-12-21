@@ -40,24 +40,24 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: river; the Tanner Stage, behind the old market hall;
-  B: river, the Tanner Stage, behind the old market hall;
-  C: river; the Tanner Stage; behind the old market hall;
-  D: river; the Tanner Stage, behind the old market hall,
+  B: river, the Tanner Stage, behind the old market hall,
+  C: river; the Tanner Stage; behind the old market hall,
+  D: river, the Tanner Stage; behind the old market hall;
 key: A
 support:
   convention: semicolons-in-complex-series
 rationale:
 - type: paragraph
-  text: Choice A is correct. Each stage in the series is followed by a descriptive phrase set off with a comma, so semicolons must separate the items. A semicolon after river ends the first item and a semicolon after hall ends the second, while the comma inside the second item keeps its description attached to the Tanner Stage.
+  text: Choice A is correct. Each stage in the series is followed by a descriptive phrase set off with a comma, so semicolons must separate the items. A semicolon after river ends the first item, the comma inside the second item keeps its description attached to the Tanner Stage, and a semicolon after hall ends the second item.
 - type: paragraph
-  text: Choice B uses a comma between the first two items, which already contain commas, so their boundary is unclear. Choice C separates the items correctly but adds a semicolon inside the second item, which splits the description from the stage it describes. Choice D ends the second item with a comma, so the boundary before the third item is not marked as a boundary between items.
+  text: Choice B uses commas at both item boundaries although the items already contain commas, so the boundaries are unclear. Choice C splits the second item with a semicolon and ends it with a comma, so its description is cut off and its boundary is unmarked. Choice D starts with a comma at the first boundary and also splits the second item, so the grouping of the words is wrong in two places.
 distractors:
 - option: B
-  error: comma-between-items-with-commas
-  note: Separates the first two items with a comma, though each item contains commas, so the reader cannot tell where the first item ends.
+  error: commas-between-items-with-commas
+  note: Separates the items with commas although each item already contains a comma, so the reader cannot tell where one stage ends and the next begins.
 - option: C
   error: semicolon-inside-an-item
-  note: Separates the items correctly but also puts a semicolon inside the second item, cutting its descriptive phrase from the name it describes.
+  note: Puts a semicolon between the stage's name and its description, splitting the second item, and ends it with a comma that does not mark the boundary.
 - option: D
-  error: comma-before-final-item
-  note: Separates the first two items correctly but ends the second with a comma, so the second and third items are not clearly separated.
+  error: comma-first-boundary-and-split-item
+  note: Opens with a comma at the first boundary and splits the second item with a semicolon, so neither the first boundary nor the description is grouped correctly.

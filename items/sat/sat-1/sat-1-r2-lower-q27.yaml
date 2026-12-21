@@ -45,10 +45,10 @@ stem:
 - type: paragraph
   text: The student wants to emphasize how critics' judgment of the novel's pacing and structure changed between 1952 and 1991. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: Although reviewers in 1952 faulted Edda Lund's The Salt Road for its "slow" pacing and "shapeless" structure, a new edition appeared in 1991 after a literature teacher campaigned for it.
-  B: Although reviewers in 1952 faulted Edda Lund's The Salt Road for its "slow" pacing and "shapeless" structure, critics of the 1991 edition described the same qualities as "patient" and "deliberate" in print.
-  C: Although reviewers in 1952 faulted Edda Lund's The Salt Road for its "slow" pacing and "shapeless" structure, it has been assigned in more than forty high school courses since 1991.
-  D: Critics who reviewed the 1991 edition of Edda Lund's The Salt Road described its pacing as "patient" and its structure as "deliberate" in their reviews.
+  A: Reviewers in 1952 called the pacing of Edda Lund's The Salt Road "slow" and its structure "shapeless," but a new edition appeared in 1991 after a literature teacher campaigned for it.
+  B: Reviewers in 1952 called the pacing of Edda Lund's The Salt Road "slow" and its structure "shapeless," but critics of the 1991 edition praised the same pacing and structure.
+  C: Reviewers in 1952 called the pacing of Edda Lund's The Salt Road "slow" and its structure "shapeless," but since 1991 it has been assigned in more than forty high school courses.
+  D: Reviewers in 1952 called the pacing of Edda Lund's The Salt Road "slow," but critics of the 1991 edition found its pacing "patient" in their reviews of the new edition.
 key: B
 support:
   notes:
@@ -56,9 +56,9 @@ support:
   - 5
 rationale:
 - type: paragraph
-  text: Choice B is correct. It joins note 2, in which the 1952 reviewers judged the pacing slow and the structure shapeless, with note 5, in which critics of the 1991 edition praised the same pacing and structure, so it shows how critics' judgment of the same qualities changed.
+  text: Choice B is correct. It joins note 2, in which the 1952 reviewers judged the pacing slow and the structure shapeless, with note 5, in which critics of the 1991 edition praised the same pacing and structure, so it shows how critics' judgment of both features changed.
 - type: paragraph
-  text: Choice A draws on notes 2 and 4 and contrasts the early criticism with the novel's return to print, which says nothing about how critics judged it later. Choice C draws on notes 2 and 6 and contrasts the early criticism with classroom use, but a book can be taught without any change in critics' judgment. Choice D draws on note 5 alone and gives only the later praise, so it does not show a change.
+  text: Choice A draws on notes 2 and 4 and contrasts the early criticism with the novel's return to print, which says nothing about how critics judged it later. Choice C draws on notes 2 and 6 and contrasts the early criticism with classroom use, but a book can be taught without any change in critics' judgment. Choice D draws on notes 2 and 5 and compares the two years, but only for the pacing, so it leaves out the structure that the goal names.
 distractors:
 - option: A
   error: availability-not-judgment
@@ -67,5 +67,5 @@ distractors:
   error: classroom-use-not-judgment
   note: Sets the early criticism against classroom use, which shows that the book is taught but not that critics changed their judgment.
 - option: D
-  error: later-judgment-only
-  note: Gives only the later praise, so it does not show how the judgment changed from the early reviews.
+  error: one-feature-only
+  note: Compares the two years but only for the pacing, so it leaves out the change in judgment of the structure that the goal also names.

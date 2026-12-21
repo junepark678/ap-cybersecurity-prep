@@ -57,14 +57,14 @@ rationale:
 - type: paragraph
   text: Choice C is correct. It combines note 1, which gives the bird's size, color and habitat, with note 2, which gives the nest's shape, materials and usual site, so it describes both the bird and its nest for readers who know nothing about it. Naming the bird, as other choices do, is not the same as introducing it.
 - type: paragraph
-  text: Choice A draws on notes 3 and 4 and names the bird, but it gives only how long the nest takes to build and how it is lined, so an audience still would not know what the bird looks like, where it lives or what its nest is like. Choice B draws on notes 4 and 5 and also names the bird, but it gives only the number of broods and the lining, which says nothing about the bird's appearance, habitat or the form of the nest. Choice D draws on notes 1 and 5 and describes the bird and its habitat, but it leaves out the nest.
+  text: Choice A draws on notes 3 and 4 and names the bird, but it gives only how long the nest takes to build and that it is lined with feathers, so an audience still would not know the nest's shape, usual site or main materials, or what the bird looks like and where it lives. Choice B draws on notes 4 and 5 and also names the bird, but it gives only the number of broods and the feather lining, which leaves out the same details about the nest and the bird. Choice D draws on notes 1 and 5 and describes the bird and its habitat, but it leaves out the nest.
 distractors:
 - option: A
   error: wrong-notes-nest-work
-  note: Names the bird but gives only who builds and lines the nest and how long it takes; it never says what the bird looks like, where it lives or what its nest is like.
+  note: Names the bird and gives the building time and the feather lining, but it never gives the nest's shape, usual site or main materials, or what the bird looks like and where it lives.
 - option: B
   error: wrong-notes-broods
-  note: Names the bird but gives only the number of broods and the lining of the nest; it never says what the bird looks like, where it lives or what its nest is like.
+  note: Names the bird and gives the number of broods and the feather lining, but it never gives the nest's shape, usual site or main materials, or what the bird looks like and where it lives.
 - option: D
   error: bird-without-nest
   note: Describes the bird and where it lives but says nothing about its nest, so half of the goal is missing.

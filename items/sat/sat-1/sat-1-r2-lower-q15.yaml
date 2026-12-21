@@ -46,9 +46,9 @@ support:
   convention: comma-in-simple-series
 rationale:
 - type: paragraph
-  text: Choice D is correct. The sentence lists three kinds of film, and the items are short and contain no commas of their own, so commas separate them. The comma after documentaries already marks the second boundary, and a comma after comedies marks the first.
+  text: 'Choice D is correct. The sentence lists three kinds of film: silent comedies, short documentaries and animated films. The items are short and contain no commas of their own, so commas separate them. The comma after documentaries already marks the second boundary, and a comma after comedies marks the first.'
 - type: paragraph
-  text: Choice A leaves no mark between the first two items, so they run together. Choice B uses a semicolon, which is for items that already contain commas, and these do not. Choice C uses a colon, which must follow a complete clause, but the words before it do not form one.
+  text: Choice A leaves no mark between the first two items, so they run together. Choice B uses a semicolon, which is for items that already contain commas, and these do not. Choice C uses a colon, which would make the later items explain or list the silent comedies, but short documentaries and animated films are peer kinds of film in the same series, not parts of the first.
 distractors:
 - option: A
   error: no-mark-between-series-items
@@ -58,4 +58,4 @@ distractors:
   note: Semicolons separate items that already contain commas, but these items are short, and the rest of the series uses commas.
 - option: C
   error: colon-in-series
-  note: A colon introduces a list or an explanation after a complete clause, but the words before it are not a complete clause.
+  note: A colon would make the later items explain or list the silent comedies, but they are peer kinds of film in the same series, and the series continues with commas.

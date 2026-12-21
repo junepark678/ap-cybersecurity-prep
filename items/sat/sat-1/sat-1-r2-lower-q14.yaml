@@ -33,31 +33,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Demographers comparing the census returns of two neighboring river towns, Harrow Bend and Wick Crossing, found that between 1880 and 1900 the number of households recorded in each town rose by about half. During the same years, the number of births recorded in each town stayed almost exactly the same. The returns also show that most of the heads of the added households gave a birthplace outside the county. These findings suggest that most of the growth of the towns in that period came from ______
+  - Demographers comparing the census returns of two neighboring river towns, Harrow Bend and Wick Crossing, found that between 1880 and 1900 the number of households recorded in each town rose by about half. During the same years, the number of births recorded in each town stayed almost exactly the same. The 1900 returns also ask where each head of household lived in 1880, and most of the heads of the households added since then gave a place outside the county. These findings suggest that most of the increase in the number of households came from ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
   A: a rise in the number of children born in the towns each year.
-  B: settlers arriving from outside the county, not from a rise in births.
-  C: a drop in the number of households that made their homes in the towns.
+  B: families that had moved in from outside the county, not from a rise in births.
+  C: adult children of local families setting up households of their own.
   D: census takers recording households more fully than they recorded births.
 key: B
 support:
   quotes:
-  - most of the heads of the added households gave a birthplace outside the county
+  - most of the heads of the households added since then gave a place outside the county
 rationale:
 - type: paragraph
-  text: Choice B is correct. Households rose by about half while births stayed almost the same, and most of the heads of the added households were born outside the county. Together these facts point to settlers arriving from elsewhere as the main source of growth.
+  text: Choice B is correct. Households rose by about half while births stayed almost the same, and most of the heads of the added households had lived outside the county in 1880. Together these facts point to families moving in from elsewhere during those years as the main source of the increase.
 - type: paragraph
-  text: Choice A conflicts with the birth figures, which stayed almost the same. Choice C conflicts with the rise in households. Choice D offers a reason about how the counting was done, which nothing in the text supports.
+  text: Choice A conflicts with the birth figures, which stayed almost the same. Choice C conflicts with the evidence that most of the added households were headed by people who lived outside the county in 1880. Choice D offers a reason about how the counting was done, which nothing in the text supports.
 distractors:
 - option: A
   error: contradicts-birth-figures
-  note: The number of births recorded each year stayed almost the same, so a rise in births cannot explain the growth.
+  note: The number of births recorded each year stayed almost the same, so a rise in births cannot explain the increase.
 - option: C
-  error: contradicts-household-figures
-  note: The number of households rose by about half, so it did not drop.
+  error: contradicts-residence-evidence
+  note: Most of the added households were headed by people who had lived outside the county in 1880, not by local residents.
 - option: D
   error: unsupported-speculation
   note: Offers a reason about how the counting was done, which nothing in the text suggests or supports.
