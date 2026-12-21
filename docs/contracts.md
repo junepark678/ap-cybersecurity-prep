@@ -938,6 +938,7 @@ in place of ruled space. The answer sheet names the same pages. The render check
 a question booklet, answer sheet or response booklet that prints a key, worked
 answer or rubric line of the form. The check compares the authored text before
 typesetting, then the text extracted from the PDF. Both sides drop white space and math delimiters.
+A line with fewer than 16 characters of content, counted without TeX syntax, is not checked and is left to editorial review.
 
 In an adaptive form, each routing module and each second-stage module has its own
 booklet. After a routing module is completed, use its separate routing page to

@@ -49,7 +49,9 @@ def runs(value: str, *, in_cell: bool = False, owner: str = "unlabelled formula"
 CALCULATOR_WORDS = {
     "scientific": "scientific", "graphing": "graphing", "switchable": "scientific or graphing",
 }
-# Worked answers and rubric lines shorter than this, without whitespace, are too generic to test.
+# Keys, worked answers and rubric lines with less content than this are too generic to test: a
+# short result such as \(\frac{1}{\sqrt{2}}\) may well recur in another prompt. Editorial review
+# covers those. Content is counted without white space or TeX syntax (see _content).
 WITHHELD_MINIMUM = 16
 
 
@@ -73,6 +75,16 @@ def _comparable(value: str) -> str:
     delimiters or white space, so a rubric line matches the prompt or page that repeats it
     whether its formulas were written as math or as plain text."""
     return _flat(MATH_DELIMITERS.sub("", value))
+
+
+# TeX syntax: control words and symbols (math delimiters included), braces and script marks.
+TEX_SYNTAX = re.compile(r"\\(?:[A-Za-z]+|.)|[{}^_]")
+
+
+def _content(value: str) -> str:
+    r"""What a withheld line says, for its length: without white space or TeX syntax.
+    \(\frac{1}{\sqrt{2}}\) says "12"."""
+    return _flat(TEX_SYNTAX.sub("", value))
 
 
 class PlanDocument(Document):
@@ -254,7 +266,7 @@ def _withheld(answers: dict[str, Record]) -> list[str]:
         values.append(answer.get("rationale", ""))
         criteria = answer.get("scoring", {}).get("criteria", [])
         values.extend(criterion["text"] for criterion in criteria)
-    return sorted({value for value in values if len(_comparable(value)) >= WITHHELD_MINIMUM})
+    return sorted({value for value in values if len(_content(value)) >= WITHHELD_MINIMUM})
 
 
 def _rubric(item: Record, answer: Record) -> Record | None:

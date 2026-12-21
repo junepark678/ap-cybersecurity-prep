@@ -81,7 +81,9 @@ LuaLaTeX template as the other plan documents. No second PDF stack is added.
   booklet, answer sheet or response booklet that prints a key, worked answer or rubric line from the form. The check
   runs twice. Before typesetting, it compares the authored text the document prints. After typesetting, it compares
   the text extracted from the PDF. Both sides drop white space and math delimiters, so a line whose formula was typed
-  as math or as plain text still matches.
+  as math or as plain text still matches. A line with fewer than 16 characters of content is not checked, because a
+  short result such as \(\frac{1}{\sqrt{2}}\) recurs in ordinary prompts. Content is counted without white space
+  or TeX syntax. Editorial review covers those lines.
 
 Items without parts keep their ruled space, and their forms produce no response booklet.
 

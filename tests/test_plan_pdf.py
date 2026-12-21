@@ -662,21 +662,35 @@ LEAKED = (
 )
 
 
-def _leaking_frq(tmp_path: Path, prompt: str) -> Path:
-    """fx-bc-frq with LEAKED as the rubric line for question 1 (b) and `prompt` added to its
-    student stem."""
+def _edited_frq(
+    tmp_path: Path, rubric: tuple[int, int, int], line: str,
+    prompt: tuple[int, int, int] | None = None, added: str = "",
+) -> Path:
+    """fx-bc-frq with `line` as one rubric criterion (module, item, criterion indices) and, if
+    `prompt` names a part (module, item, part indices), `added` appended to its student stem."""
     import shutil
 
     form = tmp_path / "fx-bc-frq"
     shutil.copytree(ROOT / "exams/fixtures/fx-bc-frq", form)
     plan = json.loads((form / "plan.json").read_text())
-    item = plan["modules"][0]["items"][0]
-    item["parts"][1]["stem"].append({"type": "paragraph", "text": prompt})
+    if prompt:
+        module, item, part = prompt
+        stem = plan["modules"][module]["items"][item]["parts"][part]["stem"]
+        stem.append({"type": "paragraph", "text": added})
     (form / "plan.json").write_text(json.dumps(plan, ensure_ascii=False))
-    keys = json.loads((form / "keys/frq-a.json").read_text())
-    keys[item["id"]]["scoring"]["criteria"][1]["text"] = LEAKED
-    (form / "keys/frq-a.json").write_text(json.dumps(keys, ensure_ascii=False))
+    module, item, criterion = rubric
+    mid = plan["modules"][module]["id"]
+    keys = json.loads((form / f"keys/{mid}.json").read_text())
+    criteria = keys[plan["modules"][module]["items"][item]["id"]]["scoring"]["criteria"]
+    criteria[criterion]["text"] = line
+    (form / f"keys/{mid}.json").write_text(json.dumps(keys, ensure_ascii=False))
     return form
+
+
+def _leaking_frq(tmp_path: Path, prompt: str) -> Path:
+    """fx-bc-frq with LEAKED as the rubric line for question 1 (b) and `prompt` added to its
+    student stem."""
+    return _edited_frq(tmp_path, (0, 0, 1), LEAKED, (0, 0, 1), prompt)
 
 
 @pytest.mark.parametrize("prompt", [
@@ -703,6 +717,45 @@ def test_rubric_text_with_math_in_a_prompt_is_refused_before_typesetting(tmp_pat
         books[name].check_withheld_source()
     # The worked key prints the line by design.
     books["review-frq-a"].check_withheld_source()
+
+
+@pytest.mark.parametrize(("rubric", "line", "prompt", "added", "refused"), [
+    # Review r2 of #459: a short result as question 1's rubric answer, and the same constant in
+    # an unrelated part of question 6. Its TeX is 18 characters; what it says is "12".
+    pytest.param((0, 0, 0), r"\(\frac{1}{\sqrt{2}}\)", (1, 3, 0),
+                 r"Find the tangent line at \(x = \frac{1}{\sqrt{2}}\).", False,
+                 id="short-constant"),
+    # Question 3 (a)'s derivative as its rubric answer, which 3 (c) already integrates.
+    pytest.param((1, 0, 0), r"\(\frac{2x}{x^2 + 1}\)", None, "", False, id="earlier-result"),
+    # Review r1: a rubric sentence with inline math, copied into its prompt, is still refused.
+    pytest.param((0, 0, 1), LEAKED, (0, 0, 1), LEAKED, True, id="rubric-sentence"),
+])
+def test_withheld_length_counts_content_not_tex(tmp_path, rubric, line, prompt, added, refused):
+    """A key, worked answer or rubric line is tested for leaks only when what it says, without
+    TeX syntax, reaches WITHHELD_MINIMUM. Short math results recur in ordinary prompts and are
+    left to editorial review; sentences with or without math are still caught."""
+    from apcy.pdf.plan import WITHHELD_MINIMUM, _comparable, _content, documents
+    from apcy.versioned import package_from_plan
+
+    manifest, assets = package_from_plan(_edited_frq(tmp_path, rubric, line, prompt, added))
+    books = documents(manifest, assets)
+    # Counted as TeX, the line would have been tested.
+    assert len(_comparable(line)) >= WITHHELD_MINIMUM
+    assert (len(_content(line)) >= WITHHELD_MINIMUM) is refused
+    assert (line in books["booklet-frq-a"].withheld) is refused
+    printed = [name for name, doc in books.items() if not name.startswith("review-")]
+    if refused:
+        for name in ("booklet-frq-a", "booklet-frq-b"):
+            with pytest.raises(ValueError, match="key or rubric"):
+                books[name].check_withheld_source()
+    else:
+        # The prompt really does repeat the answer's TeX.
+        stems = [part["stem"] for module in assets["questions"].values()
+                 for item in module["items"] for part in item["parts"]]
+        assert any(_comparable(line) in _comparable(block["text"])
+                   for stem in stems for block in stem if block["type"] == "paragraph")
+        for name in printed:
+            books[name].check_withheld_source()
 
 
 def test_committed_plans_print_no_withheld_text():
