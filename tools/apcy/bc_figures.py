@@ -28,9 +28,10 @@ from apcy.yamlio import LoadError, load_yaml
 
 KINDS = (
     "function-graph", "derivative-graph", "slope-field", "region", "polar-curve",
-    "option-graphs", "diagram",
+    "option-graphs", "diagram", "parametric-path",
 )
 COMPOSED_KINDS = frozenset({"option-graphs", "diagram"})
+CANONICAL_CHECK_KINDS = COMPOSED_KINDS | {"parametric-path"}
 GRAPH_LETTERS = "ABCD"
 # The inputs each kind takes besides the common ones: an input of another kind is refused (a
 # `field` on a graph, a `polar` on a region), so a figure carries only what its kind draws.
@@ -67,7 +68,10 @@ def load_spec(path: Path) -> dict[str, Any]:
         raise FigureError(str(error)) from error
     found = [str(v) for v in schema_violations(path, "bc-figure", data)]
     if not found:
-        data = normalize(data)
+        try:
+            data = normalize(data)
+        except OverflowError as error:
+            raise FigureError("a numeric field is too large to plot") from error
         found = spec_problems(data)
     if found:
         raise FigureError("\n".join(found))
@@ -140,6 +144,10 @@ def normalize(spec: dict[str, Any]) -> dict[str, Any]:
         out["region"] = region
     if "polar" in spec and "label" in spec["polar"]:
         out["polar"] = {**spec["polar"], "label": label(spec["polar"]["label"])}
+    if "parametric" in spec:
+        out["parametric"] = {
+            **spec["parametric"], "domain": pair(spec["parametric"]["domain"])
+        }
     if "axis" in spec:
         out["axis"] = {
             **spec["axis"],
@@ -158,6 +166,10 @@ def _label(value: float) -> str:
     return text.replace("-", MINUS)
 
 
+def _parameter_label(t: float) -> str:
+    return f"t = {str(t + 0.0).removesuffix('.0').replace('-', MINUS)}"
+
+
 def _fn(text: str, variables: tuple[str, ...] = ("x",)):
     return expr.compile_expr(text, variables)
 
@@ -173,6 +185,8 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
     kind = spec["kind"]
     if kind in COMPOSED_KINDS:
         return _composed_problems(spec)
+    if kind == "parametric-path":
+        return _parametric_problems(spec)
     window = spec["window"]
     for axis in ("x", "y"):
         low, high = window[axis]
@@ -340,6 +354,51 @@ def _range_problems(spec: dict[str, Any], curves: dict[str, Any]) -> list[str]:
     return found
 
 
+def _parametric_points(path: dict[str, Any]) -> list[tuple[float, float]]:
+    x = _fn(path["x"], ("t",))
+    y = _fn(path["y"], ("t",))
+    low, high = path["domain"]
+    times = [low + (high - low) * (i / SAMPLES) for i in range(SAMPLES)] + [high]
+    return [(x(t), y(t)) for t in times]
+
+
+def _parametric_problems(spec: dict[str, Any]) -> list[str]:
+    path = spec["parametric"]
+    low, high = path["domain"]
+    if not low < high or not math.isfinite(high - low):
+        return ["parametric.domain: expected a finite increasing interval"]
+    scale, step = spec.get("scale", 40), spec["grid"]["step"]
+    if not all(math.isfinite(value) and value >= 0.01 for value in (scale, step)):
+        return ["parametric-path: scale and grid.step must be finite and at least 0.01"]
+    for axis, (lower, upper) in spec["window"].items():
+        span = upper - lower
+        if not 0 < span * scale <= 4000 or span / step > 200:
+            return [f"window.{axis}: expected an increasing range within plot and grid limits"]
+    found = [
+        f"parametric.{axis}: {problem}"
+        for axis in ("x", "y")
+        for problem in expr.problems(path[axis], ("t",))
+    ]
+    if found:
+        return found
+    try:
+        points = _parametric_points(path)
+    except (ArithmeticError, ValueError):
+        return ["parametric: sampled coordinates must be real and finite"]
+    for point in points:
+        if any(isinstance(value, complex) or not math.isfinite(value) for value in point):
+            return ["parametric: sampled coordinates must be real and finite"]
+        if any(
+            not spec["window"][axis][0] - 1e-9 <= value <= spec["window"][axis][1] + 1e-9
+            for axis, value in zip(("x", "y"), point, strict=True)
+        ):
+            return ["parametric: the sampled path leaves the window"]
+    start, tip = points[SAMPLES // 2 - 1 : SAMPLES // 2 + 1]
+    if math.dist(start, tip) * scale < 0.01:
+        return ["parametric: the midpoint needs a direction for the arrow"]
+    return []
+
+
 def _curve_points(curve: dict[str, Any]) -> list[tuple[float, float]]:
     if "data" in curve:
         return [(float(x), float(y)) for x, y in curve["data"]]
@@ -460,6 +519,8 @@ def render(spec: dict[str, Any]) -> str:
     if "axis" in spec:
         _axis_line(add, frame, spec["axis"])
     add("</g>")
+    if kind == "parametric-path":
+        _draw_parametric(add, frame, spec["parametric"])
     for curve in spec.get("curves", []):
         _curve_label(add, frame, curve)
     for point in spec.get("points", []):
@@ -644,6 +705,41 @@ def _curve(
     )
 
 
+def _draw_parametric(add: Any, frame: _Frame, path: dict[str, Any]) -> None:
+    points = [(frame.px(x), frame.py(y)) for x, y in _parametric_points(path)]
+    drawn = " ".join(f"{_text(x)},{_text(y)}" for x, y in points)
+    add(
+        f'<polyline class="parametric-curve" fill="none" stroke="{INK}" '
+        f'stroke-width="2.2" points="{drawn}"/>'
+    )
+    before, tip = points[SAMPLES // 2 - 1 : SAMPLES // 2 + 1]
+    x, y = tip
+    length = math.dist(before, tip)
+    dx, dy = (x - before[0]) / length, (y - before[1]) / length
+    arrow = [
+        tip,
+        (x - 10 * dx - 4 * dy, y - 10 * dy + 4 * dx),
+        (x - 10 * dx + 4 * dy, y - 10 * dy - 4 * dx),
+    ]
+    drawn_arrow = " ".join(f"{_text(x)},{_text(y)}" for x, y in arrow)
+    add(f'<polygon class="parametric-arrow" fill="{INK}" points="{drawn_arrow}"/>')
+    for (x, y), t, offset_y in zip(
+        (points[0], points[-1]), path["domain"], (15, -9), strict=True
+    ):
+        add(
+            f'<circle class="parametric-endpoint" fill="{INK}" r="3" '
+            f'cx="{_text(x)}" cy="{_text(y)}"/>'
+        )
+        left = x > frame.left + frame.width / 2
+        anchor = "end" if left else "start"
+        offset_x = -8 if left else 8
+        add(
+            f'<text class="parametric-label" x="{_text(x + offset_x)}" '
+            f'y="{_text(y + offset_y)}" text-anchor="{anchor}" fill="{INK}">'
+            f'{_parameter_label(t)}</text>'
+        )
+
+
 def _region(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
     curves = {c["id"]: c for c in spec["curves"]}
     region = spec["region"]
@@ -771,8 +867,8 @@ def check_svg(spec: dict[str, Any], svg: str) -> list[str]:
     The rule of the protocol: every marked key point lies within half a minor grid unit of the
     function value. It is judged on the pixels of the SVG itself.
     """
-    if spec["kind"] in COMPOSED_KINDS:
-        # The canonical comparison checks panel placement, label text, styles and all geometry.
+    if spec["kind"] in CANONICAL_CHECK_KINDS:
+        # The canonical comparison checks placement, direction, labels and all geometry.
         return [] if svg == render(spec) else ["the SVG differs from a fresh render"]
     try:
         root = ET.fromstring(svg)
@@ -1209,6 +1305,8 @@ def describe_alt(spec: dict[str, Any]) -> str:
         return "Four coordinate graphs labeled A through D, all on the same scale."
     if kind == "diagram":
         return spec["title"] + "."
+    if kind == "parametric-path":
+        return "A path on coordinate axes with two labeled endpoints and a direction arrow."
     marks = len(spec.get("points", []))
     count = f"{marks} marked point{'s' if marks != 1 else ''}" if marks else "no marked points"
     if kind == "slope-field":
@@ -1280,6 +1378,17 @@ def describe_long(spec: dict[str, Any]) -> str:
         return describe_slope_field(spec)
     if kind == "polar-curve":
         return _describe_polar(spec)
+    if kind == "parametric-path":
+        path = spec["parametric"]
+        points = _parametric_points(path)
+        start, end = path["domain"]
+        between = _join([_coords(*points[i]) for i in range(SAMPLES // 4, SAMPLES, SAMPLES // 4)])
+        return (
+            f"The path starts at {_coords(*points[0])}, labeled {_parameter_label(start)}, "
+            f"and ends at {_coords(*points[-1])}, labeled {_parameter_label(end)}. "
+            f"The curve passes through {between} in that order. "
+            "The arrow points along the curve from the starting label toward the ending label."
+        )
     sentences: list[str] = []
     for curve in spec["curves"]:
         if spec.get("describe") == "vertices":
@@ -1461,7 +1570,7 @@ def check_files(spec_path: Path, svg_path: Path) -> list[str]:
     except OSError as error:
         return [f"{svg_path}: cannot read: {error.strerror or error}"]
     found = [f"{svg_path}: {line}" for line in check_svg(spec, have)]
-    if spec["kind"] not in COMPOSED_KINDS and have != render(spec):
+    if spec["kind"] not in CANONICAL_CHECK_KINDS and have != render(spec):
         found.append(f"{svg_path}: differs from a fresh render of {spec_path}; run `figure render`")
     return found
 
