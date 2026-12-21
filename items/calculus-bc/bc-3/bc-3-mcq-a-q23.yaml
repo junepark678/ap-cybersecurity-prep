@@ -1,0 +1,57 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q23
+slot:
+  number: 23
+  module: mcq-a
+  unit: 6
+  strand: u6-integral-properties
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: formula, concept: integral-of-piecewise-and-absolute-value}
+stem:
+- type: paragraph
+  text: 'Evaluate the integral: \(\int_{-1}^{2} |x-1|\,dx\).'
+options:
+  A: \(1.5\)
+  B: \(2\)
+  C: \(2.5\)
+  D: \(3.7\)
+key: C
+solution:
+- type: paragraph
+  text: >-
+    The expression inside the absolute value is negative on \([-1,1]\) and positive on \([1,2]\). Thus the integral is
+    \(\int_{-1}^{1}(1-x)\,dx+\int_{1}^{2}(x-1)\,dx=2+\frac12=\frac52\).
+methods:
+- name: split-at-sign-change
+  summary: Split the interval where the absolute-value expression changes sign and integrate each nonnegative piece.
+- name: geometric-areas
+  summary: Add the areas of the two triangles formed by the V-shaped graph.
+distractors:
+- option: A
+  error: omit-absolute-value-on-negative-interval
+  note: Integrates x-1 over the entire interval, allowing the negative portion to cancel positive area.
+- option: B
+  error: omit-short-triangle
+  note: Counts only the area on [-1,1] and leaves out the interval from 1 to 2.
+- option: D
+  error: reverse-first-piece-sign
+  note: Replaces |x-1| with x+1 throughout, integrating the wrong expression over the full interval.
+skeleton: Split an absolute-value integral at the zero of its interior expression, then add the resulting signed integrals.
+task: 'Evaluate the integral: \\(\\int_{-1}^{2} |x-1|\\,dx\\).'
+params: {lower: -1, breakpoint: 1, upper: 2}
+bindings:
+- {in: stem, at: '0', text: 'Evaluate the integral: \\(\\int_{<<lower>>}^{<<upper>>} |x-<<breakpoint>>|\\,dx\\).'}
+- {in: stem, at: '0', text: 'Evaluate the integral: \\(\\int_{-1}^{2} |x-1|\\,dx\\).'}

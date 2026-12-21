@@ -1,0 +1,68 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q25
+slot:
+  number: 25
+  module: mcq-a
+  unit: 6
+  strand: u6-parts
+  skill_group: 1.E-1.F
+  representation: tabular
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: hard
+  seconds: 170
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: compute, given: table, concept: parts-with-tabulated-function-values}
+stem:
+- type: paragraph
+  text: 'The table gives values of the constant function \(f(x)=2\). What is \(\int_0^2 x f(x)\,dx\)?'
+- type: table
+  columns: ['\(x\)', '\(f(x)\)']
+  rows:
+  - ['\(0\)', '\(2\)']
+  - ['\(2\)', '\(2\)']
+  alt: 'Table of values. x = 0, 2; f(x) = 2, 2.'
+options:
+  A: \(2\)
+  B: \(3\)
+  C: \(4\)
+  D: \(5\)
+key: C
+solution:
+- type: paragraph
+  text: >-
+    Since the table gives the constant function f(x)=2, the integral is \(\int_0^2 2x\,dx=[x^2]_0^2=4\).
+methods:
+- name: constant-multiple-rule
+  summary: Pull the constant value of f outside the integral and integrate x.
+- name: power-rule
+  summary: Differentiate x squared and evaluate at the endpoints.
+distractors:
+- option: A
+  error: omit-integral-remainder
+  note: Keeps only the boundary term [xe^x] from integration by parts.
+- option: B
+  error: omit-x-boundary-factor
+  note: Reports the integral of e^x on the interval and leaves out the boundary term.
+- option: D
+  error: add-integral-remainder
+  note: Adds rather than subtracts the remaining integral after applying integration by parts.
+skeleton: Apply integration by parts to x times the exponential and use the tabulated endpoint values.
+task: 'What is \\(\\int_0^2 x f(x)\\,dx\\) when f(x)=2?'
+
+params: {lower: 0, upper: 2, f_lower: 2, f_upper: 2}
+bindings:
+- {in: stem, at: '0', text: 'The table gives values of the constant function \\(f(x)=2\\). What is \\(\\int_{<<lower>>}^{<<upper>>} x f(x)\\,dx\\)?'}
+- {in: stem, at: 1.columns.0, text: '\(x\)'}
+- {in: stem, at: 1.columns.1, text: '\(f(x)\)'}
+- {in: stem, at: 1.rows.0.0, text: '\(<<lower>>\)'}
+- {in: stem, at: 1.rows.0.1, text: '\(<<f_lower>>\)'}
+- {in: stem, at: 1.rows.1.0, text: '\(<<upper>>\)'}
+- {in: stem, at: 1.rows.1.1, text: '\(<<f_upper>>\)'}
