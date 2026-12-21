@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -58,35 +59,36 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m1-q02") if item is None else item
-    a, b, c, d = checks.inputs(
-        item,
-        "a",
-        "b",
-        "c",
-        "d",
-        task="Which expression is equivalent to",
+    shift, power, radicand = checks.inputs(
+        item, "shift", "square", "radicand",
+        task="What is the positive solution to the equation",
         bindings=[
             checks.bound(
-                "stem", r"Which expression is equivalent to \((<<a>>x+<<b>>)+(<<c>>x-<<d>>)\)?"
+                "stem",
+                r"What is the positive solution to the equation "
+                r"\((x-<<shift>>)^<<square>>=<<radicand>>\)?",
             )
         ],
     )
-    target = (a + c, b - d)
-    opts = item["options"]
-    correct = [letter for letter, expr in opts.items() if expr == f"{a + c}x+{b - d}"]
-    checks.keyed(item, correct)
-    # Independent checks: compare x and constant coefficients, then evaluate at two x-values.
-    checks.keyed(
-        item, [letter for letter, expr in opts.items() if expr == f"{target[0]}x+{target[1]}"]
-    )
-    for x in (Fraction(0), Fraction(2)):
-        value = (a * x + b) + (c * x - d)
-        checks.need(
-            value == target[0] * x + target[1], "substitution disagrees with coefficient collection"
-        )
-    checks.need(opts[item["key"]] == f"{target[0]}x+{target[1]}", "key expression mismatch")
+    checks.need(power == 2, "equation is not a square equation")
+    root = int(radicand**0.5)
+    checks.need(root * root == radicand, "radicand does not have an integer square root")
+    positive = shift + root
+    negative = shift - root
+    opts = checks.numeric_options(item)
+    checks.keyed(item, [letter for letter, value in opts.items() if value == positive])
+    checks.need(opts[item["key"]] == positive, "key is not the positive solution")
+    expected = {"other-root": negative, "reversed-shift": root - shift, "misses-shift": root}
+    for d in item["distractors"]:
+        checks.need(opts[d["option"]] == expected[d["error"]], f"unreproduced {d['error']}")
+    # Check both branches by substitution and verify the positive branch directly.
+    checks.need((positive - shift) ** power == radicand, "positive branch fails substitution")
+    checks.need((negative - shift) ** power == radicand, "other branch fails substitution")
+    checks.need(positive > 0 and negative < 0, "branches do not match requested positive root")
     return checks.record(
-        "exact", f"{target[0]}x + {target[1]}", ["combine like terms", "evaluate at x=0 and x=2"]
+        "exact",
+        f"positive solution {positive}",
+        ["square-root branches and shift", "substitute both roots"],
     )
 
 
@@ -141,16 +143,13 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
 def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m1-q04") if item is None else item
     opposite, adjacent, hypotenuse = checks.inputs(
-        item,
-        "opposite",
-        "adjacent",
-        "hypotenuse",
+        item, "opposite", "adjacent", "hypotenuse",
         task=r"What is the sine of angle \(A\)?",
         bindings=[
             checks.bound("figure", "<<adjacent>>", "segments.ab.label"),
             checks.bound("figure", "<<opposite>>", "segments.bc.label"),
             checks.bound("figure", "<<hypotenuse>>", "segments.ac.label"),
-            checks.bound("figure", "Right triangle ABC with right angle at B", "title"),
+            checks.bound("figure", "Right triangle ABC", "title"),
         ],
     )
     base = ROOT / "items/sat/sat-2"
@@ -163,29 +162,29 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     answer = Fraction(int(opposite), int(hypotenuse))
     opts = item["options"]
-    fractions = {
-        r"\(\frac{12}{13}\)": Fraction(12, 13),
-        r"\(\frac{5}{13}\)": Fraction(5, 13),
-        r"\(\frac{5}{12}\)": Fraction(5, 12),
-        r"\(\frac{13}{5}\)": Fraction(13, 5),
-    }
-    matching = [k for k, value in opts.items() if fractions[value] == answer]
-    checks.keyed(item, matching)
-    checks.need(item["options"][item["key"]] == r"\(\frac{5}{13}\)", "key is not the exact sine")
-    wrong_expected = {
-        "cosine-instead-of-sine": Fraction(12, 13),
-        "tangent-instead-of-sine": Fraction(5, 12),
-        "inverted-sine-ratio": Fraction(13, 5),
+    def fraction(value: str) -> Fraction:
+        return Fraction(*map(int, re.findall(r"\d+", value)))
+    values = {letter: fraction(value) for letter, value in opts.items()}
+    checks.keyed(item, [letter for letter, value in values.items() if value == answer])
+    wrong = {
+        "cosine-instead-of-sine": Fraction(int(adjacent), int(hypotenuse)),
+        "tangent-instead-of-sine": Fraction(int(opposite), int(adjacent)),
+        "inverted-sine-ratio": Fraction(int(hypotenuse), int(opposite)),
     }
     for d in item["distractors"]:
-        checks.need(
-            fractions[item["options"][d["option"]]] == wrong_expected[d["error"]],
-            f"unreproduced {d['error']}",
-        )
+        checks.need(values[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    checks.need(
+        Fraction(int(opposite), int(hypotenuse)) == answer,
+        "opposite/hypotenuse calculation failed",
+    )
+    checks.need(
+        Fraction(int(opposite), int(hypotenuse)) * hypotenuse == opposite,
+        "ratio check failed",
+    )
     return checks.record(
         "exact",
-        "sin(A)=BC/AC=5/13",
-        ["identify opposite side", "divide by hypotenuse"],
+        f"sin(A)={opposite}/{hypotenuse}",
+        ["opposite over hypotenuse", "verify ratio by multiplication"],
     )
 
 
@@ -225,3 +224,22 @@ def test_q03_source_and_calculator_mutations_are_rejected() -> None:
     item["calculator_path"][0]["expr"] = "9"
     with pytest.raises(checks.CheckFailure):
         q03(item)
+
+
+@pytest.mark.parametrize("item_id, function", [("sat-2-m1-q02", q02), ("sat-2-m1-q04", q04)])
+def test_changed_assigned_key_is_rejected(item_id: str, function: Any) -> None:
+    item = checks.load(item_id)
+    item["key"] = "A" if item["key"] != "A" else "B"
+    with pytest.raises(checks.CheckFailure):
+        function(item)
+
+
+@pytest.mark.parametrize(
+    "item_id, function, parameter",
+    [("sat-2-m1-q02", q02, "radicand"), ("sat-2-m1-q04", q04, "opposite")],
+)
+def test_changed_assigned_param_is_rejected(item_id: str, function: Any, parameter: str) -> None:
+    item = checks.load(item_id)
+    item["params"][parameter] += 1
+    with pytest.raises(checks.CheckFailure):
+        function(item)
