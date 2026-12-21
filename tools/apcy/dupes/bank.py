@@ -8,6 +8,7 @@ FRQ, one with `kind`, `title` and `blocks` and an `id` is a stimulus. Schema che
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -117,6 +118,33 @@ def _figure_lines(data: dict[str, Any]) -> list[str]:
     if not isinstance(figure, dict):
         return []
     return [text for key in ("alt", "long_description") if isinstance(text := figure.get(key), str)]
+
+
+def _graph_option_descriptions(data: dict[str, Any]) -> dict[str, str] | None:
+    """Read lettered graph descriptions for BC graph-choice options, when complete and valid."""
+    slot, figure = data.get("slot"), data.get("figure")
+    if (
+        not isinstance(slot, dict)
+        or slot.get("figure") != "option-graphs"
+        or not isinstance(figure, dict)
+    ):
+        return None
+    description = figure.get("long_description")
+    if not isinstance(description, str):
+        return None
+    matches = list(re.finditer(r"(?m)(?:^|\s)([A-D]):\s*", description))
+    if len(matches) != len(OPTION_LETTERS) or {
+        match.group(1) for match in matches
+    } != set(OPTION_LETTERS):
+        return None
+    result = {}
+    for index, match in enumerate(matches):
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(description)
+        text = description[match.end():end].strip()
+        if not text:
+            return None
+        result[match.group(1)] = text
+    return result
 
 
 def _passage_lines(data: dict[str, Any]) -> list[str]:
@@ -294,13 +322,26 @@ def _item_unit(
             return None
         group = f"{exam}:{ref}"
         stimulus_id = ref
+    graph_descriptions = _graph_option_descriptions(data)
     context_raw = [
         *_stimulus_lines(resolve_stimulus(data, known)),
         *_passage_lines(data),
-        *_figure_lines(data),
+        *(
+            [text for text in _figure_lines(data) if text != data["figure"].get("long_description")]
+            if graph_descriptions is not None
+            else _figure_lines(data)
+        ),
     ]
     letters = [letter for letter in OPTION_LETTERS if letter in options] or sorted(options)
     raw_options = {letter: " ".join(_option_lines(options[letter])) for letter in letters}
+    if graph_descriptions is not None:
+        raw_options = {
+            letter: graph_descriptions[letter]
+            if isinstance(value, str) and re.fullmatch(r"\s*Graph\s+[A-D]\s*", value, re.IGNORECASE)
+            else " ".join(_option_lines(options[letter]))
+            for letter, value in options.items()
+            if letter in letters
+        }
     stem_lines = block_lines(data.get("stem"))
     worked = data.get("explanation", data.get("solution", data.get("rationale")))
     explanation_lines = block_lines(worked)
