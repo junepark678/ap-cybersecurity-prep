@@ -18,7 +18,7 @@ Q07_TASK = (
     r"\(\sin t\) is obtained by substituting \(x=\sin t\) into this series and "
     r"multiplying by \(\sin t\)?"
 )
-Q08_TASK = "What is the value of the derivative of the composite function f(g(x)) at x=1?"
+Q08_TASK = "What is the value of the derivative of the composite function f(g(x)) at x=0.5?"
 Q09_TASK = "Which conclusion is justified by this information?"
 
 
@@ -100,8 +100,8 @@ def check_q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
             "stem",
             (
                 "The graphs of f and g are shown. Both graphs are straight line segments "
-                "between the plotted endpoints: f runs from (0, −1) to (4, 19), and g "
-                "runs from (0, 0) to (2, 4). What is the value of the derivative of the "
+                "on 0 ≤ x ≤ 2.5: f runs from (0, 4) to (2.5, 14), and g "
+                "runs from (0, 0) to (2.5, 6.25). What is the value of the derivative of the "
                 "composite function f(g(x)) at x=<<ix>>?"
             ),
             "0",
@@ -122,14 +122,15 @@ def check_q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bound("figure", "y = g(x)", "curves.g.label"),
     ]
     (x,) = inputs(item, "ix", task=Q08_TASK, bindings=graph_bindings)
-    need(x == 1, "frozen composite input")
+    need(x == Fraction(1, 2), "frozen composite input")
     spec = spec_of(item)
     need(spec["kind"] == "function-graph", "q08 figure is a function graph")
     curves = {curve["id"]: curve for curve in spec["curves"]}
     fp = [(Fraction(a), Fraction(b)) for a, b in curves["f"]["data"]]
     gp = [(Fraction(a), Fraction(b)) for a, b in curves["g"]["data"]]
     need(
-        fp == [(0, -1), (2, 9), (4, 19)] and gp == [(0, 0), (1, 2), (2, 4)],
+        fp == [(0, 4), (1, 8), (Fraction(5, 2), 14)]
+        and gp == [(0, 0), (1, Fraction(5, 2)), (Fraction(5, 2), Fraction(25, 4))],
         "frozen plotted vertices",
     )
     need(
@@ -139,31 +140,32 @@ def check_q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     stem_text = item["stem"][0]["text"]
     need(
         "straight line segments" in stem_text
-        and "(4, 19)" in stem_text
-        and "(2, 4)" in stem_text,
+        and "(2.5, 14)" in stem_text
+        and "(2.5, 6.25)" in stem_text,
         "visible stem supplies graph linearity and endpoint facts",
     )
-    # Read slopes and g(1) from the plotted secants, then apply the chain rule.
-    g_value = gp[1][1]
+    # Read slopes and g(x) from the plotted secants, then apply the chain rule.
     g_slope = (gp[1][1] - gp[0][1]) / (gp[1][0] - gp[0][0])
+    g_value = gp[0][1] + g_slope * x
     f_slope = (fp[1][1] - fp[0][1]) / (fp[1][0] - fp[0][0])
     answer = f_slope * g_slope
     # Directly compose values on each graph at nearby inputs, then take the
     # centered difference without using the chain-rule product.
     need((gp[2][1] - gp[1][1]) / (gp[2][0] - gp[1][0]) == g_slope, "g secants agree at x=1")
-    need((fp[2][1] - fp[1][1]) / (fp[2][0] - fp[1][0]) == f_slope, "f secants agree at g(1)")
+    need((fp[2][1] - fp[1][1]) / (fp[2][0] - fp[1][0]) == f_slope, "f secants agree at g(x)")
     h = Fraction(1, 4)
-    g_left, g_right = gp[1][1] - h * g_slope, gp[1][1] + h * g_slope
-    composed_difference = (fp[1][1] + (g_right - fp[1][0]) * f_slope) - (
-        fp[1][1] + (g_left - fp[1][0]) * f_slope
+    g_left, g_right = g_value - h * g_slope, g_value + h * g_slope
+    f_at_g = fp[0][1] + (g_value - fp[0][0]) * f_slope
+    composed_difference = (f_at_g + (g_right - g_value) * f_slope) - (
+        f_at_g + (g_left - g_value) * f_slope
     )
     direct_rate = composed_difference / (2 * h)
-    need(g_value == 2 and answer == 10, "chain-rule graph reads")
-    wrong_a = Fraction(2) * g_slope  # use the inner slope twice: 2(2)=4
-    wrong_b = f_slope + g_slope  # add the two rates: 5+2=7
-    wrong_c = fp[1][1]  # report the height f(g(1))=f(2)=9
+    need(g_value == Fraction(5, 4) and answer == 10, "chain-rule graph reads")
+    wrong_a = f_slope  # report only the outer slope: 4
+    wrong_b = f_slope + g_slope  # add the two rates: 4+2.5=6.5
+    wrong_c = f_at_g  # report the height f(g(0.5))=f(1.25)=9
     need(
-        (wrong_a, wrong_b, wrong_c) == (4, 7, 9),
+        (wrong_a, wrong_b, wrong_c) == (4, Fraction(13, 2), 9),
         "each graph distractor follows from its stated error",
     )
     need(direct_rate == answer, "direct composite difference quotient agrees")
@@ -171,13 +173,13 @@ def check_q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         letter: Fraction(text.strip().removeprefix(r"\(").removesuffix(r"\)"))
         for letter, text in item["options"].items()
     }
-    need(options == {"A": 4, "B": 7, "C": 9, "D": 10}, "all numeric choices")
+    need(options == {"A": 4, "B": Fraction(13, 2), "C": 9, "D": 10}, "all numeric choices")
     keyed(item, [letter for letter, value in options.items() if value == answer])
     need(item["key"] == item["slot"]["planned_key"] == "D", "key must match frozen plan")
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "multiply-misread-slope",
+            "A": "omit-inner-rate",
             "B": "add-rates",
             "C": "report-outer-function-value",
         },
