@@ -23,55 +23,53 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: process-inference
-  concept: protected-pigment-test
-  evidence_kind: narrative-sequence
-  direction: test-before-repaint
+  task_shape: infer-restoration-priority
+  concept: ceramic-repair-prioritizes-pattern-integrity
+  evidence_kind: repair-order-and-preservation-constraint
+  direction: visual-continuity-over-damage-size
 passage:
   kind: text
   paragraphs:
-  - At the coastal theater, Mina was asked to restore a painted backdrop before the touring company
-    arrived. The old canvas had a blue strip along its lower edge, but a fold concealed the strip
-    in the storage photograph. Mina found the same blue pigment on the frame's underside, where
-    it had transferred in a narrow line. Rather than repaint the entire canvas, she first tested
-    a small patch and compared it with the color protected beneath the frame. The patch dried darker
-    than the protected trace, so she mixed in a little white. When the canvas was unfurled, the
-    narrow blue border appeared continuous, though its shade varied slightly where earlier repairs
-    had been made.
+  - A ceramic artist repairs a shallow bowl whose rim is chipped in several places. She first marks
+    each chip on a paper tracing, then turns the bowl beneath a lamp to see which edges catch the
+    light. Although one gap is the largest, she fills two smaller chips first because they interrupt
+    the bowl’s repeating painted arcs. She leaves the largest gap until she can match the curve
+    without covering any of the original brushwork.
 stem:
 - type: paragraph
-  text: What can most reasonably be inferred about Mina's restoration process?
+  text: What can most reasonably be inferred about the artist’s approach?
 options:
-  A: She copied the darkest old repair for a uniform border.
-  B: She replaced the strip after seeing it faded in a photo.
-  C: She tested color against protected pigment, then adjusted the mixture.
-  D: She painted the full border before testing a small patch.
+  A: She repairs the largest damaged area before considering the painted design.
+  B: She plans to repaint the bowl’s entire rim with a new pattern.
+  C: She weighs how repairs affect the painted pattern as well as the size of each chip.
+  D: She uses the paper tracing to determine which clay the bowl contains.
 key: C
 support:
   quotes:
-  - compared it with the color protected beneath the frame
-  - The patch dried darker
-  - she mixed in a little white
-  - she first tested a small patch
+  - fills two smaller chips first because they interrupt the bowl’s repeating painted arcs
+  - leaves the largest gap until she can match the curve without covering any of the original brushwork
 rationale:
 - type: paragraph
-  text: Choice C is correct. Mina used the sheltered pigment as a reference and mixed white into
-    the paint after the patch dried darker.
+  text: Choice C is correct. She chooses the smaller chips first because they interrupt the arcs,
+    then delays the largest repair to avoid covering original brushwork; her decisions account for
+    visual relationships, not size alone.
 - type: paragraph
-  text: Choice A is incorrect. Her comparison was with protected pigment, and old repairs varied
-    in shade.
+  text: Choice A is incorrect. She explicitly postpones the largest gap and first repairs smaller
+    chips that interrupt the arcs.
 - type: paragraph
-  text: Choice B is incorrect. The fold concealed the strip; the photograph does not show fading.
+  text: Choice B is incorrect. She aims to preserve original brushwork and describes only filling
+    separate chips.
 - type: paragraph
-  text: Choice D is incorrect. She first tested a small patch rather than repainting the entire
-    canvas.
+  text: Choice D is incorrect. The tracing marks chip locations; the lamp reveals edges, and no
+    clay analysis is mentioned.
 distractors:
 - option: A
-  error: mistakes-reference
-  note: Her comparison was with protected pigment, and old repairs varied in shade.
+  error: reverses-priority
+  note: She explicitly postpones the largest gap and first repairs smaller chips that interrupt
+    the arcs.
 - option: B
-  error: invented-fading
-  note: The fold concealed the strip; the photograph does not show fading.
+  error: invented-scope
+  note: She aims to preserve original brushwork and describes only filling separate chips.
 - option: D
-  error: reverses-sequence
-  note: She first tested a small patch rather than repainting the entire canvas.
+  error: misreads-tool-purpose
+  note: The tracing marks chip locations; the lamp reveals edges, and no clay analysis is mentioned.

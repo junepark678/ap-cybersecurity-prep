@@ -24,48 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: explain-detail-function
-  concept: council-response-to-competing-concerns
-  evidence_kind: debate-record-and-decision
-  direction: connect-concern-to-outcome
+  concept: weekend-use-contextualizes-road-rule
+  evidence_kind: usage-detail-and-split-schedule
+  direction: connect-user-pattern-to-access-rule
 passage:
   kind: text
   paragraphs:
-  - A port city’s council debated whether to replace its crowded fish market with a covered hall.
-    Speakers cited complaints about rain and spoiled goods, but the clerk’s notes also recorded
-    that many sellers feared fixed stall fees. The council approved a smaller roof over the existing
-    market and postponed any fee change. The account includes the sellers’ concern chiefly to show
-    the council’s limited response to the debate.
+  - At a mountain pass, a county board considered closing a narrow road after spring rockfalls.
+    Delivery drivers asked that it remain open, while trail stewards urged a closure until a new
+    barrier could be installed. The board kept the road open on weekdays, when crews could inspect
+    it, and closed it on weekends, when inspection staff were unavailable. The minutes note that
+    weekend hikers make up most of the road’s recreational traffic.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the detail about sellers’ concern in the text?
+  text: What is the main function of the detail about weekend hikers?
 options:
-  A: that sellers opposed any roof over the market
-  B: that the council had approved new seller fees
-  C: that rain was the only problem under discussion
-  D: why the council addressed weather but deferred fees
+  A: It identifies hikers as the source of the rockfalls.
+  B: It connects drivers’ requests to the proposed barrier.
+  C: It shows that the board expected a permanent closure.
+  D: It identifies who was affected by weekend closures.
 key: D
 support:
   quotes:
-  - many sellers feared fixed stall fees
-  - approved a smaller roof
-  - postponed any fee change
+  - kept the road open on weekdays, when crews could inspect it
+  - closed it on weekends, when inspection staff were unavailable
+  - weekend hikers make up most of the road’s recreational traffic
 rationale:
 - type: paragraph
-  text: Choice D is correct. The fee concern adds another issue; the council chose a smaller roof
-    but postponed any fee change.
+  text: Choice D is correct. The detail identifies weekend hikers as the road’s main recreational
+    users, showing which users the closure affected while inspections were unavailable.
 - type: paragraph
-  text: Choice A is incorrect. They feared fixed fees; the text does not say they opposed a roof.
+  text: Choice A is incorrect. The minutes report hikers’ traffic pattern, not that hikers caused
+    rockfalls.
 - type: paragraph
-  text: Choice B is incorrect. The council postponed a fee change.
+  text: Choice B is incorrect. The passage says drivers wanted the road open and trail stewards
+    wanted a temporary closure; it gives no driver view about the barrier.
 - type: paragraph
-  text: Choice C is incorrect. The fee concern adds a separate issue to rain and spoiled goods.
+  text: Choice C is incorrect. The board set different weekday and weekend rules; no permanent closure
+    is stated.
 distractors:
 - option: A
-  error: reverses-evidence
-  note: They feared fixed fees; the text does not say they opposed a roof.
+  error: assigns-unsupported-cause
+  note: The minutes report hikers’ traffic pattern, not that hikers caused rockfalls.
 - option: B
-  error: contradicts-outcome
-  note: The council postponed a fee change.
+  error: misattributes-position
+  note: The passage says drivers wanted the road open and trail stewards wanted a temporary closure;
+    it gives no driver view about the barrier.
 - option: C
-  error: omits-counterpoint
-  note: The fee concern adds a separate issue to rain and spoiled goods.
+  error: overstates-decision
+  note: The board set different weekday and weekend rules; no permanent closure is stated.

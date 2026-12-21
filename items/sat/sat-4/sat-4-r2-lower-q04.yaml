@@ -24,55 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-precision
-  concept: repeatable-position-response
-  evidence_kind: repeated-condition-response
-  direction: consistent-effect-despite-unknown-source
+  concept: greenhouse-threshold-repeatability
+  evidence_kind: repeated-trigger-under-variable-conditions
+  direction: dependable-trigger-not-fixed-output
 passage:
   kind: text
   paragraphs:
-  - 'A high-altitude survey station records brief radio bursts from a ridge during clear weather.
-    Each time its receiver is moved behind a metal panel, the bursts stop; each time it is returned
-    to the open, they resume. The team has not compared other receivers or weather conditions, so
-    it calls the receiver-position effect ______: the response repeats, but the signal’s source
-    remains uncertain.'
+  - At a university greenhouse, a controller opens a roof vent whenever a heat sensor crosses a
+    set point. On six sunny days the mechanism opened near the same temperature, although wind pushed
+    the door to different widths. During two cloudy trials, the sensor never reached its threshold
+    and the vent stayed shut. The technician calls the temperature trigger ______, while noting
+    that the opening’s size depends on other conditions.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: intermittent
+  A: sporadic
   B: conclusive
-  C: inaudible
-  D: consistent
+  C: independent
+  D: reliable
 key: D
 support:
   quotes:
-  - Each time its receiver is moved behind a metal panel, the bursts stop; each time it is returned
-    to the open, they resume.
-  - The team has not compared other receivers or weather conditions
+  - On six sunny days the mechanism opened near the same temperature
+  - wind pushed the door to different widths
 rationale:
 - type: paragraph
-  text: Choice D is correct. Each time the receiver moves behind the panel the bursts stop, and
-    each time it returns to the open the bursts return. That repeated relationship is consistent
-    even though reception is interrupted and the source is unknown.
+  text: Choice D is correct. Across six sunny trials the vent opened at nearly the same sensor reading;
+    the changing wind affected how far it opened, not whether the trigger worked.
 - type: paragraph
-  text: Choice A is incorrect. The bursts are interrupted, but the blank describes the repeatable
-    relationship between receiver position and reception.
+  text: Choice A is incorrect. The vent responded on each of the six days when the sensor crossed
+    the threshold, so the observed trigger was not occasional or erratic.
 - type: paragraph
-  text: Choice B is incorrect. The repeated observation does not establish the signal’s source;
-    the team has not compared other receivers or weather conditions.
+  text: Choice B is incorrect. The trials support repeatability of the trigger, but they do not
+    establish how the mechanism will behave in every weather condition.
 - type: paragraph
-  text: Choice C is incorrect. The station records the bursts, and the passage gives no evidence
-    about whether people can hear them.
+  text: Choice C is incorrect. The vent’s opening is tied to the sensor crossing a threshold, so
+    its trigger is not independent of the measured temperature.
 distractors:
 - option: A
-  error: confuses-observation-with-relationship
-  note: The bursts are interrupted, but the blank describes the repeatable relationship between
-    receiver position and reception.
+  error: confuses-frequency-with-dependability
+  note: The vent responded on each of the six days when the sensor crossed the threshold, so the
+    observed trigger was not occasional or erratic.
 - option: B
-  error: overstates-evidence
-  note: The repeated observation does not establish the signal’s source; the team has not compared
-    other receivers or weather conditions.
+  error: overstates-scope
+  note: The trials support repeatability of the trigger, but they do not establish how the mechanism
+    will behave in every weather condition.
 - option: C
-  error: wrong-property
-  note: The station records the bursts, and the passage gives no evidence about whether people can
-    hear them.
+  error: misstates-causation
+  note: The vent’s opening is tied to the sensor crossing a threshold, so its trigger is not independent
+    of the measured temperature.
