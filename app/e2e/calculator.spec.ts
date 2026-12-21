@@ -926,7 +926,7 @@ test.describe('the Calculator tool in the exam frame (#347)', () => {
     const inside = field(panel, 1);
     await expect(inside).toBeFocused();
     // F6 and Shift+F6, through the shell's own key dispatcher, visit the panel as a region of its own, between the
-    // content band and the footer; arriving there focuses its first control.
+    // content band and the footer; arriving there focuses its first control, the handle that moves it (#350).
     const region = () => page.evaluate(() => document.activeElement?.closest('[data-region]')?.getAttribute('data-region') ?? null);
     const cycle = async (steps: readonly (readonly [string, boolean])[]) => {
       for (const [name, back] of steps) {
@@ -936,12 +936,13 @@ test.describe('the Calculator tool in the exam frame (#347)', () => {
     };
     await cycle([['footer', false], ['header', false], ['content', false], ['calculator', false],
       ['content', true], ['header', true], ['footer', true], ['calculator', true]]);
-    await expect(page.getByRole('button', { name: words.closeCalculator })).toBeFocused();
+    await expect(page.getByRole('button', { name: words.movePanel })).toBeFocused();
     await inside.focus();
     await commit(panel, 1, '2^10');
     await expect(result(panel, 1)).toHaveText('= 1024');
-    // The content band narrows instead of being covered.
-    const [content, dock] = [await measure(page.locator('.ExamFrame__content')), await measure(page.locator('.ExamFrame__toolPanel'))];
+    // Docked, as it opens, the content band narrows instead of being covered.
+    await expect(panel).toHaveAttribute('data-placement', 'docked');
+    const [content, dock] = [await measure(page.locator('.ExamFrame__content')), await measure(panel)];
     expect(content.x + content.width).toBeLessThanOrEqual(dock.x + 0.5);
     await expectNoHorizontalOverflow(page);
     await shot('frame-panel-open', 'viewport');
@@ -953,7 +954,7 @@ test.describe('the Calculator tool in the exam frame (#347)', () => {
     await expect(texts(page.getByRole('dialog', { name: words.calculator }))).resolves.toEqual(['2^10', '']);
     await page.getByRole('button', { name: words.closeCalculator }).click();
     await expect(opener).toBeFocused();
-    await expect(page.locator('.ExamFrame__toolPanel')).toHaveCount(0);
+    await expect(page.locator('.ExamFrame__toolLayer, .CalcPanel')).toHaveCount(0);
     // With the panel gone, the regions are the header, content band and footer again.
     await cycle([['content', false], ['footer', false], ['header', false], ['footer', true], ['content', true]]);
     await expect(page.locator('[data-region="calculator"]')).toHaveCount(0);
@@ -979,7 +980,8 @@ test('a Cybersecurity sitting draws no Calculator tool and keeps its stored reco
   const tools = page.locator('.ExamFrame__zone--right .ToolButton');
   await expect(tools).toHaveText([text.annotate, text.more]);
   await expect(page.getByRole('button', { name: words.calculator })).toHaveCount(0);
-  await expect(page.locator('.ExamFrame__toolPanel, .Calc, [data-region="calculator"]')).toHaveCount(0);
+  await expect(page.locator('.ExamFrame__toolLayer, .CalcPanel, .Calc, [data-region="calculator"]')).toHaveCount(0);
+  await shot('cybersecurity-sitting', 'viewport');
   // The header tools keep their axes: More 56 px and Annotate 112 px from the right edge.
   const width = await page.evaluate(() => document.documentElement.clientWidth);
   const centre = async (selector: string) => { const box = await measure(page.locator(selector)); return width - (box.x + box.width / 2); };

@@ -13,8 +13,8 @@ import { graphText } from '../src/text/graph.ts';
 
 /**
  * Point discovery (#349) in the production calculator tool, inside a sitting (G5 of #348). The app is the shipped
- * `src/main.tsx`, built here with one change: the module's tools say `graphing` where every package today says `off`
- * (screens/frame/tools.ts; no exam package runs a calculator module yet, #339 and #341 bring them). Everything else, the
+ * `src/main.tsx`, built here with one change: the legacy sections' tools say `graphing` where every legacy package says
+ * `off` (content/subject.ts, DEC-15), so the frame's own rule (`model.tools`) offers the Calculator. Everything else, the
  * sitting, the frame's Calculator tool, its panel, the workspace and its graph, is the real code: what the student sees.
  * Each test seeds the same Cybersecurity sitting from an empty profile, so the data is the same on every run. Set
  * `APCY_POINTS_SHOTS` to a directory to keep a screenshot of every state.
@@ -24,15 +24,14 @@ test.use({ deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US' });
 const ID = 'e2e-points';
 const SHOTS = process.env.APCY_POINTS_SHOTS;
 
-/** The module's tools, as a calculator module would give them: the one change to the shipped app. */
+/** The legacy sections' tools, as a graphing part would give them: the one change to the shipped app. */
 const graphingModule: Plugin = {
   name: 'graphing-module',
   setup(builder) {
-    builder.onLoad({ filter: /[\\/]src[\\/]screens[\\/]frame[\\/]tools\.ts$/ }, async args => {
+    builder.onLoad({ filter: /[\\/]src[\\/]content[\\/]subject\.ts$/ }, async args => {
       const source = await readFile(args.path, 'utf8');
-      const patched = source.replace('return LEGACY_TOOLS;',
-        "return Object.freeze({ calculator: Object.freeze({ mode: 'graphing', onEnter: 'keep' }), reference: false }) as ModuleTools;");
-      if (patched === source) throw new Error('screens/frame/tools.ts no longer returns LEGACY_TOOLS: update this harness');
+      const patched = source.replace("calculator: 'off' as const", "calculator: 'graphing' as const");
+      if (patched === source) throw new Error("content/subject.ts no longer gives legacy parts calculator: 'off': update this harness");
       return { contents: patched, loader: 'ts' };
     });
   }

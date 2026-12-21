@@ -2,7 +2,6 @@ import type { ComponentChildren, Ref } from 'preact';
 import type { Command } from '../../engine';
 import { Pill, PopoverAnchor, revealIn, revealWithRing, Separator, TextButton, ToolButton } from '../../components';
 import { region } from '../../components/focus';
-import { calculatorText } from '../../text/calculator';
 import { text } from '../../text/catalogue';
 import type { FrameTool, FrameView } from './model';
 import { Timer } from './Timer';
@@ -107,20 +106,15 @@ export interface FrameControls {
   onNavigator: () => void;
   /** B3.3: review Next opens the early-end confirmation (S5, DEC-25). */
   onEndSection: () => void;
-  /** #341: the policy tool whose panel is open, and its toggle. */
+  /**
+   * #341: the policy tool whose popover is open (the reference sheet), and the toggle of every policy tool. The
+   * Calculator's panel is not a popover: it stays open beside the work, so it has its own state below.
+   */
   toolOpen: FrameTool['id'] | null;
   onTool: (tool: FrameTool['id']) => void;
-}
-
-/**
- * The Calculator tool (#347), drawn only where the active module's tool policy allows a calculator (ADR 0003 section
- * 5, ADR 0004). It sits left of Annotate (UI-HEAD-13); a module whose policy is off, and every
- * Cybersecurity sitting (DEC-15), has no Calculator control, panel, shortcut or focus stop.
- */
-export interface FrameCalculator {
-  open: boolean;
-  onToggle: () => void;
-  buttonRef?: Ref<HTMLButtonElement>;
+  /** #350: the calculator panel is open, and the Calculator button, so the panel can return focus to it. */
+  calculatorOpen: boolean;
+  calculatorRef: Ref<HTMLButtonElement>;
 }
 
 export interface ExamFrameProps {
@@ -154,15 +148,14 @@ export interface ExamFrameProps {
   /** Layers over the whole frame: the annotation sheet, dialogs and scrims (B2.x). The timer draws its own notice. */
   overlay?: ComponentChildren;
   /**
-   * The docked Calculator tool (#347), where the active module allows one; absent otherwise. Where it is given, the
-   * policy tools (`model.tools`, #341) draw no Calculator of their own, so a frame never shows two (#350 joins them).
+   * The calculator panel (#347, #350) while it is open, laid in a layer over the content band, between the header and
+   * the footer, which it never leaves. It is drawn only where the part's tools (`model.tools`) allow a calculator, the
+   * same rule that draws the Calculator button, so a part whose policy is off, and every Cybersecurity sitting (DEC-15),
+   * has no Calculator control, panel or focus stop whatever a host passes.
    */
-  calculator?: FrameCalculator;
-  /**
-   * A tool panel docked at the right of the content band, between the header and the footer: the calculator panel
-   * (#347) while it is open. The content band narrows by the panel's width, so nothing is covered.
-   */
-  dockPanel?: ComponentChildren;
+  calculatorPanel?: ComponentChildren;
+  /** The open panel is docked at the right of the band: the band narrows by the panel's width, so nothing is covered. */
+  calculatorDocked?: boolean;
   modalOpen?: boolean;
   /**
    * The annotation sheet is open (B2.4): it covers the whole footer (UI-ANN-17), so the footer leaves the Tab order
@@ -187,11 +180,10 @@ export interface ExamFrameProps {
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer. The three bands
  * carry `data-region`, which F6 and Shift+F6 cycle through (UI-KEY-02, UI-FOCUS-03; the shell's `regions.ts`).
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, toolPanel, overlay, modalOpen = false, sheetOpen = false, calculator, dockPanel, annotateMenu }: ExamFrameProps) {
-  const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false, toolOpen = null } = controls;
-  // Until #350 joins them, the docked calculator (#347) and the policy tools (#341) can both offer a Calculator: where
-  // the docked one is given, the policy one is skipped.
-  const policyTools = calculator || dockPanel ? model.tools.filter(tool => tool.id !== 'calculator') : model.tools;
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, toolPanel, overlay, modalOpen = false, sheetOpen = false, calculatorPanel, calculatorDocked = false, annotateMenu }: ExamFrameProps) {
+  const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false, toolOpen = null, calculatorOpen = false } = controls;
+  // One rule for the Calculator (#350): the button and its panel follow the part's tools, never the host's props alone.
+  const panel = model.tools.some(tool => tool.id === 'calculator') && calculatorPanel ? calculatorPanel : null;
   // Inert removes the dimmed or covered bands from focus and accessibility navigation.
   // Also intercept direct activation from clients holding a previous button reference.
   const blocked = (inactive: boolean) => ({
@@ -208,7 +200,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       {text.smallWindow}
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>
     </div>}
-    <div class={dockPanel ? 'ExamFrame__body ExamFrame__body--tool' : 'ExamFrame__body'} ref={model.timer?.noticeOpen ? reserveNotice : undefined}>
+    <div class={panel && calculatorDocked ? 'ExamFrame__body ExamFrame__body--tool' : 'ExamFrame__body'} ref={model.timer?.noticeOpen ? reserveNotice : undefined}>
     <header {...blocked(modalOpen)} class="ExamFrame__header" aria-label={text.examHeader} {...region('header')}>
       <div class="ExamFrame__head">
         <div class="ExamFrame__zone ExamFrame__zone--left">
@@ -222,17 +214,18 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
           {model.timer ? <Timer timer={model.timer} onCommand={onCommand} /> : null}
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
-          {calculator ? <span class="ExamFrame__tool ExamFrame__tool--docked">
-            <ToolButton icon="calculator" open={calculator.open} aria-haspopup="dialog" buttonRef={calculator.buttonRef} onClick={calculator.onToggle}>{calculatorText.calculator}</ToolButton>
-          </span> : null}
-          {/* #341: the tools the active part's policy allows, before Annotate. A legacy section has none (DEC-15). */}
-          {policyTools.map(tool => <span key={tool.id} class={`ExamFrame__tool ExamFrame__tool--${tool.id}`}>
-            <PopoverAnchor>
-              <ToolButton icon={tool.id} open={toolOpen === tool.id} aria-haspopup="dialog" onClick={() => controls.onTool?.(tool.id)}>
-                {tool.id === 'calculator' ? text.toolCalculator : text.toolReference}
-              </ToolButton>
-              {toolOpen === tool.id ? toolPanel : null}
-            </PopoverAnchor>
+          {/* #341: the tools the active part's policy allows, before Annotate. A legacy section has none (DEC-15). The
+              Calculator opens its panel over the content band (#350); the reference sheet drops under its button. */}
+          {model.tools.map(tool => <span key={tool.id} class={`ExamFrame__tool ExamFrame__tool--${tool.id}`}>
+            {tool.id === 'calculator'
+              ? <ToolButton icon="calculator" open={calculatorOpen} aria-haspopup="dialog" buttonRef={controls.calculatorRef}
+                onClick={() => controls.onTool?.('calculator')}>{text.toolCalculator}</ToolButton>
+              : <PopoverAnchor>
+                <ToolButton icon={tool.id} open={toolOpen === tool.id} aria-haspopup="dialog" onClick={() => controls.onTool?.(tool.id)}>
+                  {text.toolReference}
+                </ToolButton>
+                {toolOpen === tool.id ? toolPanel : null}
+              </PopoverAnchor>}
           </span>)}
           {/* A press on Annotate must not take the student's text selection or focus away before it is read (DEC-47). */}
           <span class="ExamFrame__tool ExamFrame__tool--annotate" onMouseDown={controls.onAnnotate ? (event: MouseEvent) => event.preventDefault() : undefined}>
@@ -257,7 +250,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
       aria-label={text.examContent} {...region('content')}>{children}</main>
     {contentOverlay ? <div class="ExamFrame__contentOverlay">{contentOverlay}</div> : null}
-    {dockPanel ? <div {...blocked(directionsOpen || modalOpen)} class="ExamFrame__toolPanel" {...region('calculator')}>{dockPanel}</div> : null}
+    {panel ? <div {...blocked(directionsOpen || modalOpen)} class="ExamFrame__toolLayer" {...region('calculator')}>{panel}</div> : null}
 
     <footer {...blocked(directionsOpen || modalOpen || sheetOpen)} class="ExamFrame__footer" aria-label={text.examFooter} {...region('footer')}>
       <Separator placement="band" />

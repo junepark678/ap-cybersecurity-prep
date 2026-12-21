@@ -4,10 +4,11 @@ import {
   annotationsFor, parsePlanScope, planAnnotationEdit, planAnnotationStore, planScope, planSurface, type AnnotationCommand,
   type AnnotationStore,
 } from '../annotations';
+import { CalculatorStores, useCalculatorTool } from '../calculator/ui';
 import { Checkbox, Dialog, Icon, IconButton, Menu, Pill, Separator, SPLIT_RATIO, SplitPanes, TextButton, type MenuItem } from '../components';
 import { optionLetters, type SubjectPart } from '../content/subject';
 import type { Command, OptionId } from '../engine';
-import type { PlanCommand, PlanItemState, PlanSession, PlanState } from '../engine/plan-session';
+import type { CalculatorState as PlanCalculatorState, PlanCommand, PlanItemState, PlanSession, PlanState } from '../engine/plan-session';
 import { maxPlanStringLength, maxTypedResponseLength } from '../engine/validation';
 import { PlanBlocks, type FigureSource } from '../render';
 import { versionedWithSeparateStops } from '../render/VersionedBlocks';
@@ -59,8 +60,8 @@ export interface PlanSittingProps {
   /** The attempt is kept in this window only, as when storage is unavailable: the pages say so rather than "this device". */
   memoryOnly?: boolean;
   /**
-   * A stand-in drawn above the open prompt for the part's tool policy, for a harness whose calculator panel is
-   * developed separately (#347, #350). The frame's own policy tools are drawn either way.
+   * A stand-in drawn above the open prompt for the part's tool policy, for a harness that reads the policy itself. The
+   * frame's own policy tools, the calculator's panel among them (#350), are drawn either way.
    */
   tools?: (policy: ToolPolicy) => ComponentChildren;
 }
@@ -411,7 +412,7 @@ function Confirm({ title, before, acknowledge, confirm, onCancel, onConfirm }: {
   </Dialog>;
 }
 
-type Panel = 'directions' | 'navigator' | 'more' | FrameTool['id'] | null;
+type Panel = 'directions' | 'navigator' | 'more' | Exclude<FrameTool['id'], 'calculator'> | null;
 type Dialogs = 'pause' | 'leave' | 'end' | null;
 
 /**
@@ -475,6 +476,28 @@ export function PlanSittingScreen({ session, title, figures, results, onLeave, o
       return accepted;
     },
     wholeBlocks,
+  });
+  // #350: the calculator the part's policy allows (ADR 0003 section 5, ADR 0004). Its state is the attempt's own
+  // (`tools.calculator`): every change goes to the session as an edit, so it is saved, exported and resumed with the
+  // responses, and a refused change says so as a refused response does. Each part reads it afresh when it first opens
+  // the calculator, after the session has applied the profile's rule for entering the part (`onEnter`: a `clear` part
+  // starts empty, a `keep` part goes on from the one before), so the stores are keyed by part, never shared. Whether
+  // the panel is open, and where it sits, is this window's view: it stays open from prompt to prompt, closes with the
+  // part, and closes at once when access ends (expiry, a confirmed finish, a pause, leaving), which stops its work.
+  const calculatorStores = useMemo(() => new CalculatorStores({
+    read: () => session.getState().tools.calculator,
+    write: (_part, value) => {
+      let accepted = false;
+      // The same ADR 0004 shape; the session copies it, so the store's read-only arrays are never written through.
+      void session.dispatch({ type: 'calculator', value: value as PlanCalculatorState }, () => { accepted = true; }).then(() => {
+        if (accepted) setEditRejected(false);
+        else if (session.owns() && session.policy()?.tools.calculator.mode !== 'off') setEditRejected(true);
+      });
+    },
+  }), [session]);
+  const calculator = useCalculatorTool({
+    policy: policy?.tools.calculator.mode ?? 'off', stores: calculatorStores,
+    attempt: working && state.active ? `${session.id}/${state.active}` : null,
   });
   useEffect(() => {
     if (panel !== 'more') return undefined;
@@ -630,7 +653,7 @@ export function PlanSittingScreen({ session, title, figures, results, onLeave, o
   const model = planFrameView(session, state, subject, part, policy);
   const reviewGrid = planReviewGrid(subject, part, policy, state);
   const earlyEnd = planEarlyEnd(session, state, part, policy);
-  const open = model.tools.find(tool => tool.id === panel) ?? null;
+  const open = model.tools.find(tool => tool.id === 'reference' && tool.id === panel) ?? null;
   const go = (id: string) => { setPanel(null); void send({ type: 'go', id }); };
   const onCommand = (command: Command) => {
     switch (command.type) {
@@ -684,7 +707,13 @@ export function PlanSittingScreen({ session, title, figures, results, onLeave, o
       controls={{
         annotateMuted: tool.open, onAnnotate,
         directionsOpen: panel === 'directions', onDirections: () => toggle('directions'),
-        toolOpen: open ? open.id : null, onTool: id => toggle(id),
+        toolOpen: open ? open.id : null,
+        onTool: id => {
+          if (id !== 'calculator') return toggle(id);
+          setPanel(null);
+          calculator.toggle();
+        },
+        calculatorOpen: calculator.open, calculatorRef: calculator.buttonRef,
         navigatorOpen: panel === 'navigator', onNavigator: () => toggle('navigator'),
         moreOpen: panel === 'more', onMore: () => toggle('more'), moreRef,
         questionButton: button => {
@@ -695,7 +724,8 @@ export function PlanSittingScreen({ session, title, figures, results, onLeave, o
       }}
       directionsPanel={panel === 'directions' ? <DirectionsPanel section={part.id} title={model.title} exam={session.manifest.plan.form} blocks={[]}
         content={directionsContent(planDirectionLines(subject, part, model.timer !== null), `panel-${part.id}`)} onClose={() => setPanel(null)} /> : null}
-      toolPanel={open ? <ToolPanel tool={open} section={model.title} onClose={() => setPanel(null)} /> : null}
+      toolPanel={open ? <ToolPanel section={model.title} onClose={() => setPanel(null)} /> : null}
+      calculatorPanel={calculator.panel} calculatorDocked={calculator.docked}
       navigatorPopover={panel === 'navigator' ? <NavigatorPopover model={planNavigatorGrid(subject, part, policy, state)} onClose={() => setPanel(null)}
         onChoose={(cell: GridCell) => go(cell.id!)} onReview={reviewGrid ? () => { setPanel(null); void send({ type: 'review' }); } : undefined} /> : null}
       moreMenu={panel === 'more' ? <div class="MoreMenu">

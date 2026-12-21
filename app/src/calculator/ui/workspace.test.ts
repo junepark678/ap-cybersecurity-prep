@@ -7,6 +7,7 @@ import { graphText } from '../../text/graph';
 import { RowEngine } from '../engine';
 import { CalculatorSession } from '../session';
 import type { CalculatorPolicy, CalculatorState } from './state';
+import { MAX_WAITING_COMMITS } from './evaluation';
 import { CalculatorStore } from './store';
 import { CalculatorStores, useCalculatorTool } from './tool';
 import { CalculatorWorkspace } from './Workspace';
@@ -44,9 +45,12 @@ class HeldChannels {
 
   get queued(): number { return this.held.length; }
 
-  /** Delivers the held messages, and every message they post in turn, until none is left. */
+  /**
+   * Delivers the held messages, and every message they post in turn, until none is left: each its own task, with the
+   * workspace drawn after it, as a browser runs them.
+   */
   deliver() {
-    act(() => { while (this.held.length) this.held.shift()!(); });
+    while (this.held.length) act(() => { this.held.shift()!(); });
   }
 
   /** Delivers held messages one at a time until `done` holds; false if none is left first. */
@@ -179,7 +183,8 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
     expect(store.history).toEqual([]);
     channels.deliver();
     expect(recorded(store)).toEqual([['3+5', '= 8'], ['3+4', '= 7']]);
-    expect(status()).toBe(ct('announceValue', { number: 2, result: '= 8' }));
+    // Both settle in the same turn, and both are said, in Enter order (#350, from #437): neither replaces the other.
+    expect(status()).toBe(`${ct('announceValue', { number: 1, result: '= 7' })} ${ct('announceValue', { number: 2, result: '= 8' })}`);
   });
 
   it.each([
@@ -214,7 +219,10 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
       keydown(field(2), 'Enter');
       channels.deliver();
       expect(recorded(store)).toEqual([['5+5', '= 10'], ['3+4', '= 7']]);
-      expect(status()).toBe(ct('announceValue', { number: 2, result: '= 10' }));
+      // The failed commit says so in its turn, by its committed text (the row reads 5+5 now), before the newer result.
+      const failed = ct('announceValueOf', { text: 'boom', result: calculatorText.resultFailed });
+      expect(status()).toContain(`${failed} ${ct('announceValue', { number: 2, result: '= 10' })}`);
+      expect(status().endsWith(ct('announceValue', { number: 2, result: '= 10' }))).toBe(true);
       expect(result(2).textContent).toBe('= 10');
       // The failure is reported, not swallowed.
       expect(reported.length).toBeGreaterThan(0);
@@ -243,7 +251,7 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
       // Each Enter that can say or record anything settles once, in Enter order: 3+4, then 3+5 once.
       expect(record).toHaveBeenCalledTimes(2);
       expect(recorded(store)).toEqual([['3+5', '= 8'], ['3+4', '= 7']]);
-      expect(status()).toBe(ct('announceValue', { number: 1, result: '= 8' }));
+      expect(status()).toBe(`${ct('announceValueOf', { text: '3+4', result: '= 7' })} ${ct('announceValue', { number: 1, result: '= 8' })}`);
     } finally {
       vi.restoreAllMocks();
     }
@@ -341,9 +349,113 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
       channels.deliver();
       expect(result(1).textContent).toBe('= 7');
       expect(recorded(store)).toEqual([['3+4', '= 7'], ['1+1', '= 2']]);
-      expect(status()).toBe(ct('announceValue', { number: 1, result: '= 7' }));
+      // In Enter order: 1+1, the commit of 3+4 that failed, and its retry.
+      expect(status()).toBe([
+        ct('announceValueOf', { text: '1+1', result: '= 2' }), ct('announceValue', { number: 1, result: calculatorText.resultFailed }),
+        ct('announceValue', { number: 1, result: '= 7' }),
+      ].join(' '));
     } finally {
       window.removeEventListener('error', listener);
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('Enter on a row that shows it could not be computed, failing again, says so again by its row (#350, from #437)', () => {
+    const listener = (event: ErrorEvent) => { event.preventDefault(); };
+    window.addEventListener('error', listener);
+    const planSteps = RowEngine.prototype.planSteps;
+    vi.spyOn(RowEngine.prototype, 'planSteps').mockImplementation(function (this: RowEngine, rows, angle) {
+      if (!rows.some(({ text }) => text === 'boom')) return planSteps.call(this, rows, angle);
+      return (function* () { throw new Error('slice failed'); })() as ReturnType<RowEngine['planSteps']>;
+    });
+    try {
+      mount();
+      type(field(1), 'boom');
+      channels.deliver();
+      expect(row(1).dataset.state).toBe('failed');
+      expect(status()).toBe(calculatorText.resultFailed);
+      const said = ct('announceValue', { number: 1, result: calculatorText.resultFailed });
+      keydown(field(1), 'Enter');
+      channels.deliver();
+      expect(status()).toBe(said);
+      // And again: each Enter that fails is said, not only the first.
+      keydown(field(1), 'Enter');
+      channels.deliver();
+      expect(status().replace(/\u00a0$/, '')).toBe(said);
+    } finally {
+      window.removeEventListener('error', listener);
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('a row shown again whose inputs could not be computed says so again, after every row was hidden (#350, from #437)', () => {
+    const listener = (event: ErrorEvent) => { event.preventDefault(); };
+    window.addEventListener('error', listener);
+    const planSteps = RowEngine.prototype.planSteps;
+    vi.spyOn(RowEngine.prototype, 'planSteps').mockImplementation(function (this: RowEngine, rows, angle) {
+      if (!rows.some(({ text }) => text === 'boom')) return planSteps.call(this, rows, angle);
+      return (function* () { throw new Error('slice failed'); })() as ReturnType<RowEngine['planSteps']>;
+    });
+    try {
+      mount();
+      type(field(1), 'boom');
+      channels.deliver();
+      expect(row(1).dataset.state).toBe('failed');
+      activate(button(ct('showExpression', { number: 1 })));
+      expect(row(1).dataset.state).toBe('hidden');
+      expect(status()).toBe(ct('announceHidden', { number: 1 }));
+      activate(button(ct('showExpression', { number: 1 })));
+      expect(row(1).dataset.state).toBe('failed');
+      expect(status()).toBe(`${ct('announceShown', { number: 1 })} ${calculatorText.resultFailed}`);
+    } finally {
+      window.removeEventListener('error', listener);
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('a commit skipped past the cap of waiting commits is said, by its text, and kept out of History (#350, from #437)', () => {
+    const store = mount();
+    type(field(1), '7*7');
+    keydown(field(1), 'Enter');
+    // The commit of 7*7 waits, its slice held; sixteen more different commits come after it, one past the cap.
+    for (let index = 0; index < MAX_WAITING_COMMITS; index += 1) {
+      type(field(1), `${index}+${index}`);
+      keydown(field(1), 'Enter');
+    }
+    expect(status()).toBe(ct('announceSkipped', { text: '7*7' }));
+    channels.deliver();
+    expect(recorded(store).map(([text]) => text)).not.toContain('7*7');
+    expect(recorded(store)[0]).toEqual(['15+15', '= 30']);
+    expect(recorded(store)).toHaveLength(MAX_WAITING_COMMITS);
+  });
+
+  it('a pending row lets go of the height kept from its last answer when its width changes, as when the panel is resized (#350, from #437)', () => {
+    let width = 300;
+    const observers: (() => void)[] = [];
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(private readonly callback: () => void) {}
+      observe() { observers.push(this.callback); }
+      disconnect() { observers.splice(observers.indexOf(this.callback), 1); }
+    });
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() =>
+      ({ x: 0, y: 0, top: 0, left: 0, right: width, bottom: 64, width, height: 64, toJSON: () => ({}) }));
+    try {
+      mount();
+      type(field(1), '2+*3');
+      channels.deliver();
+      const main = () => row(1).querySelector<HTMLElement>('.CalcRow__main')!;
+      type(field(1), '2+3');
+      expect(row(1).dataset.state).toBe('pending');
+      expect(main().style.minHeight).toBe('64px');
+      // The same width keeps the height; a new one lets it go until the answer is drawn and measured again.
+      act(() => { for (const observer of [...observers]) observer(); });
+      expect(main().style.minHeight).toBe('64px');
+      width = 240;
+      act(() => { for (const observer of [...observers]) observer(); });
+      expect(main().style.minHeight).toBe('');
+      channels.deliver();
+      expect(result(1).textContent).toBe('= 5');
+    } finally {
       vi.restoreAllMocks();
     }
   });

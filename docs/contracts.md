@@ -894,6 +894,19 @@ Home and End reach those limits and Enter restores equal halves. Its position is
 Option Eliminator: the mode is kept for the sitting window only, while the eliminated options are saved with the
 item's response as before. Annotate stays deferred to #452.
 
+A plan sitting mounts the shipped calculator (#350, ADR 0004 section 5) wherever the open part's `tools.calculator`
+mode is not `off`. A part that is `off`, and every legacy sitting, draws no Calculator. The calculator's state is the
+attempt's `tools.calculator`: each change is a `calculator` edit, and it is saved, exported, imported and resumed with
+the responses and never shared between attempts. Entering a part applies its `onEnter` rule first. A `clear` part
+starts empty; a `keep` part continues from the one before, and an `off` part leaves it untouched. The panel stays open
+from prompt to prompt and closes with its part. Expiry, a confirmed finish, a pause or leaving closes it at once and
+stops its work, so later keys reach nothing. It opens docked at the right of the content band, which narrows by its
+width. Dragging it, or the arrow keys on its Move and Resize handles (Shift for larger steps), make it float over the
+band, always wholly inside it, even as the window or the five-minute notice changes the band's size. Dock returns it to
+the right. Escape and Close return focus to the Calculator button. Where the panel sits and whether it is open belong
+to the window, never to the attempt. Under `switchable` the panel shows the mode it is in, and the workspace's own mode
+choice (#347) changes it.
+
 Each new v2 attempt records `state.times` (#373): for each timed module it locks, `{ used, endedBy }`. `used` is the
 time the module took in whole milliseconds: its allowed time under the attempt's timing less what was left on its clock
 when the student ended it (`endedBy: 'student'`), or all of it when its time ran out (`endedBy: 'timeUp'`). A clock

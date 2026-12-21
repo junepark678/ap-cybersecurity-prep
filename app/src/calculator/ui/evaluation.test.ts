@@ -11,9 +11,11 @@ const answer = (label: string): Outputs => new Map([[label, { id: label, kind: '
 function queue() {
   const commits = new CommitQueue();
   const settled: string[] = [];
+  const missed: string[] = [];
   const add = (key: string, row: string, known: Outputs | null = null) =>
-    commits.add(inputs(key), row, known, outputs => settled.push(`${row}:${key}:${[...outputs.keys()].join()}`));
-  return { commits, settled, add };
+    commits.add(inputs(key), row, known, outputs => settled.push(`${row}:${key}:${[...outputs.keys()].join()}`),
+      reason => missed.push(`${row}:${key}:${reason}`));
+  return { commits, settled, missed, add };
 }
 
 describe('the commit queue (#347)', () => {
@@ -95,5 +97,24 @@ describe('the commit queue (#347)', () => {
     add('S', 'r1');
     for (let index = 0; index < MAX_WAITING_COMMITS; index += 1) add('S', `s${index}`);
     expect(commits.next()?.key).toBe('S');
+  });
+
+  it('tells each commit that will never settle why, in its turn: a failed computation, or a drop past the cap (#350)', () => {
+    const { commits, settled, missed, add } = queue();
+    add('A', 'r1');
+    add('B', 'r2');
+    add('C', 'r3');
+    commits.resolve('B', 'failed');
+    // B waits behind A: it is said to have failed in its turn, not before.
+    expect(missed).toEqual([]);
+    commits.resolve('A', answer('a'));
+    expect(settled).toEqual(['r1:A:a']);
+    expect(missed).toEqual(['r2:B:failed']);
+    for (let index = 0; index < MAX_WAITING_COMMITS; index += 1) add(`D${index}`, 'r4');
+    // C and the sixteen after it: one past the cap, so the oldest, C, is dropped at once.
+    expect(missed).toEqual(['r2:B:failed', 'r3:C:dropped']);
+    // Clearing (the workspace unmounting) tells no one.
+    commits.clear();
+    expect(missed).toHaveLength(2);
   });
 });
