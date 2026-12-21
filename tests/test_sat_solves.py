@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import xml.etree.ElementTree as ET
 from dataclasses import replace
 from pathlib import Path
 
@@ -50,6 +51,16 @@ def test_packet_exposes_only_student_material(module: str, count: int, tmp_path:
         for path in output.rglob("*")
         if path.is_file() and path.name != "manifest.json"
     }
+    assert manifest["files"]["solver-instructions.md"] == S.digest(
+        (output / "solver-instructions.md").read_bytes()
+    )
+    instructions = (output / "solver-instructions.md").read_text()
+    for required in (
+        "packet_sha256", "elapsed_seconds", "measured", "estimated", "easy", "medium",
+        "hard", "7200", "ambiguity", "accessibility", "signature.blind: true",
+    ):
+        assert required in instructions
+    assert "module, student, author, key" in instructions
     for path in manifest["files"]:
         data = (output / path).read_text()
         for private in ("sat-1-", "pretest", "r2-lower", "r2-upper", "data-expr", "data-value"):
@@ -60,6 +71,16 @@ def test_packet_exposes_only_student_material(module: str, count: int, tmp_path:
             number = q.slot["number"]
             assert f"![{item['figure']['alt']}](figures/q{number:02d}.svg)" in questions
             assert item["figure"]["long_description"] in questions
+            emitted = (output / f"figures/q{number:02d}.svg").read_bytes()
+            assert emitted.startswith(b'<svg xmlns="http://www.w3.org/2000/svg"')
+            assert b"ns0:svg" not in emitted
+            root = ET.fromstring(emitted)
+            source_root = ET.fromstring(S.read_figure(source.base, item["figure"]["svg"]))
+            assert root.tag == source_root.tag
+            assert [element.attrib for element in root.iter()] == [
+                {k: v for k, v in element.attrib.items() if not k.startswith("data-")}
+                for element in source_root.iter()
+            ]
         for letter, option in item.get("options", {}).items():
             assert f"**{letter}.** {option}" in questions
     if module == "m1":
@@ -82,7 +103,7 @@ def _signed_table(source: S.SolveModule, model: str, tmp_path: Path) -> dict:
     for row, q in zip(table["answers"], source.questions, strict=True):
         row.update(
             answer="A" if q.slot["format"] == "choice-4" else "8",
-            reasoning="Synthetic answer for a tooling test.",
+            reasoning=f"Synthetic explanation from {model} for a tooling test.",
             elapsed_seconds=32,
             time_kind="estimated",
             blind_band="medium",
@@ -187,6 +208,19 @@ def test_seals_must_be_current_distinct_and_untampered(
         pytest.fail("numeric grading ran before both seals verified")
 
     monkeypatch.setattr(S, "_grade_numeric", unexpected_grade)
+    first_table = load_yaml(first.parent / "answers.yaml")
+    second_table = load_yaml(second.parent / "answers.yaml")
+    second_table["answers"] = list(reversed(first_table["answers"]))
+    # Keep the second identity and packet binding, but duplicate all normalized answer records.
+    duplicate_answers = tmp_path / "reordered-copy.yaml"
+    duplicate_answers.write_bytes(S.yaml_bytes(second_table))
+    duplicate_seal = S._seal_record(math, S._actor(ASTRA), duplicate_answers.read_bytes())
+    duplicate_store = tmp_path / "reordered-seal"
+    (duplicate_store / "gpt-astra").mkdir(parents=True)
+    (duplicate_store / "gpt-astra" / "answers.yaml").write_bytes(duplicate_answers.read_bytes())
+    (duplicate_store / "gpt-astra" / "seal.json").write_bytes(S._json_bytes(duplicate_seal))
+    with pytest.raises(S.SolveError, match="duplicate normalized answer records"):
+        S.compare(math, [first, duplicate_store / "gpt-astra" / "seal.json"])
     with pytest.raises(S.SolveError, match="two sealed"):
         S.compare(math, [first])
     with pytest.raises(S.SolveError, match="two distinct"):

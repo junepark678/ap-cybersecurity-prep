@@ -2,7 +2,9 @@
 
 Run the commands from the repository root with the module's complete source records and current
 `drafts.yaml` rows. The packet follows the blueprint order and includes every reserved question.
-Use the same workflow for each of the six modules. Other modules may still be in progress.
+Use the same workflow for each completed module. The packet command refuses an incomplete module;
+at the tooling base, `r1`, `r2-lower`, `r2-upper` and `m1` are complete, while the two `m2` modules
+are still in progress.
 
 ## Give each solver a separate packet
 
@@ -19,8 +21,10 @@ uv run apcy blueprint sat packet sat-1 m1 --model "$SAT_SOLVER_B" -o "$TMPDIR/pa
 
 Give each solver only its own packet, from a neutrally named folder outside the checkout.
 `questions.md` contains the student prompts, options, stimuli and tool policy. Any figures are
-linked as SVGs with accessible descriptions. Math packets also include a reference sheet. A
-packet's manifest hashes the files it ships. Keep the blank table intact and have the solver fill
+linked as SVGs with accessible descriptions. Math packets also include a reference sheet.
+`solver-instructions.md` states the neutral YAML return format and limits, allowed fields and issue
+kinds, timing labels, signature and material boundary. The packet hash binds these instructions,
+and the manifest hashes every file it ships. Keep the blank table intact and have the solver fill
 a copy. Assign the solves independently, with the same permitted offline tools and original
 repository material. Use an offline scientific or graphing calculator without CAS or direct Desmos.
 
@@ -54,7 +58,10 @@ uv run apcy blueprint sat import-solves sat-1 m1 --seals "$seal_a" "$seal_b" \
 Each seal publishes the verbatim signed YAML and its metadata together under the external store.
 The command refuses to overwrite an existing seal for the same source and solver line. Keep both
 files together. Comparison revalidates both complete tables against the current packet, item and
-slot hashes and registered identities before grading either table. If the question source or slot
+slot hashes and registered identities before grading either table. It rejects complete normalized
+duplicates of answer records across the two returns regardless of row order or signature metadata;
+identical choices can still be independent when their reasoning or other answer records differ. If
+the question source or slot
 policy changes, obtain new solves of the current packet. Numeric comparison uses the app's
 TypeScript grader and requires the Node version declared in `app/package.json`.
 

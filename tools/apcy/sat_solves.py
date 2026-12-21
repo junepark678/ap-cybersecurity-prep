@@ -38,6 +38,20 @@ ISSUE_KINDS = (
     "other",
 )
 ANSWER_FIELDS = ("answer", "reasoning", "elapsed_seconds", "time_kind", "blind_band", "issues")
+SOLVER_INSTRUCTIONS = """# Blind solve return instructions
+
+Solve every question independently from this packet. Return this YAML table, preserving
+`schema_version`, `packet_sha256`, every question number, and the `signature` object. Fill each
+answer row with exactly these fields: `answer`, `reasoning`, `elapsed_seconds`, `time_kind`,
+`blind_band`, and `issues`. Quote every answer as a YAML string: use A through D for a choice, or
+the numeric entry for a numeric response. Give concise reasoning (1–500 characters), elapsed whole
+seconds from 1 to 7200, `time_kind` as `measured` or `estimated`, and `blind_band` as `easy`,
+`medium`, or `hard`. Use `issues: []` when there are none; otherwise each issue has a `kind` from
+`ambiguity`, `accessibility`, `clue`, `duplicate`, `figure`, `scope`, `time`, or `other`, and a
+short `detail` (1–500 characters). Put your assigned registered model ID in `signature.model` and
+set `signature.blind: true`. Do not add fields. Do not seek or use module, student, author, key,
+answer, rationale, or other solver material outside this packet.
+"""
 
 # The facts from the project's Math reference sheet (app/src/text/reference.ts).
 REFERENCE = r"""# Math reference sheet
@@ -196,6 +210,7 @@ class SolveModule:
             else:
                 lines.append("Numeric response.")
         files["questions.md"] = ("\n\n".join(lines) + "\n").encode()
+        files["solver-instructions.md"] = SOLVER_INSTRUCTIONS.encode()
         return files
 
     @cached_property
@@ -242,7 +257,20 @@ def _student_svg(base: Path, block: dict) -> bytes:
             if name.startswith("data-"):
                 # Read-back metadata can expose an unlabelled value or function expression.
                 del element.attrib[name]
-    return ET.tostring(root, encoding="utf-8") + b"\n"
+    # Register the default namespace only for serialization, then restore ElementTree's global
+    # namespace map so other serializers in the process retain their own prefixes.
+    namespace_map = ET._namespace_map.copy()
+    try:
+        ET.register_namespace("", "http://www.w3.org/2000/svg")
+        result = ET.tostring(root, encoding="utf-8") + b"\n"
+    finally:
+        ET._namespace_map.clear()
+        ET._namespace_map.update(namespace_map)
+    try:
+        check_svg(result, block["src"])
+    except FigureProblem as error:
+        raise SolveError(f"{block['src']}: stripped packet figure is invalid: {error}") from error
+    return result
 
 
 def _render_block(block: dict) -> str:
@@ -449,8 +477,18 @@ def compare(source: SolveModule, seals: list[Path]) -> dict:
     tables.sort(key=lambda table: table[0]["solver"]["line"])
     if tables[0][0]["solver"]["line"] == tables[1][0]["solver"]["line"]:
         raise SolveError("comparison requires two distinct solver lines")
-    if tables[0][0]["answers_sha256"] == tables[1][0]["answers_sha256"]:
-        raise SolveError("duplicate sealed answer digest")
+    record_fields = ("answer", "reasoning", "elapsed_seconds", "time_kind", "blind_band", "issues")
+    signatures = [
+        canonical_json(
+            [
+                {"number": number, **{field: entry[field] for field in record_fields}}
+                for number, entry in sorted(answers.items())
+            ]
+        )
+        for _, answers in tables
+    ]
+    if signatures[0] == signatures[1]:
+        raise SolveError("duplicate normalized answer records across solver tables")
     # Both complete tables have verified before any answer is graded against an author key.
     numeric = iter(
         _grade_numeric(
