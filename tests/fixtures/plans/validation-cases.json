@@ -57,5 +57,11 @@
   {"name": "duplicate-passage-diagram-node", "fixture": "exams/fixtures/fx-paper4/plan.json", "code": "diagram.duplicate-node", "path": ["modules", 0, "items", 0, "passage"], "value": [{"type": "diagram", "kind": "flow", "alt": "A request moves from client to client", "data": {"nodes": [{"id": "client", "label": "Client"}, {"id": "client", "label": "Server"}], "edges": [{"from": "client", "to": "client"}]}}]},
   {"name": "domain-without-profile-domains", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "profile.domain", "path": ["modules", 0, "items", 0, "domain"], "value": "D-1"},
   {"name": "skill-without-domain", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "profile.skill", "path": ["modules", 0, "items", 0, "skill"], "value": "D-1-01"},
-  {"name": "empty-domain", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "schema.invalid", "path": ["modules", 0, "items", 0, "domain"], "value": ""}
+  {"name": "empty-domain", "fixture": "exams/fixtures/fx-branch/plan.json", "code": "schema.invalid", "path": ["modules", 0, "items", 0, "domain"], "value": ""},
+  {"name": "written-parts-on-choice-item", "fixture": "exams/fixtures/fx-math/plan.json", "code": "item.parts", "path": ["modules", 0, "items", 0, "parts"], "value": [{"part": "a", "stem": [{"type": "paragraph", "text": "A part."}]}]},
+  {"name": "written-part-out-of-order", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "item.parts", "path": ["modules", 0, "items", 0, "parts", 1, "part"], "value": "c"},
+  {"name": "written-part-repeated", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "item.parts", "path": ["modules", 0, "items", 0, "parts", 1, "part"], "value": "a"},
+  {"name": "written-part-math-syntax", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "math.syntax", "path": ["modules", 1, "items", 0, "parts", 0, "stem", 0, "text"], "value": "Find \\(\\frac{1}\\)."},
+  {"name": "written-part-capital-letter", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "schema.invalid", "path": ["modules", 0, "items", 0, "parts", 0, "part"], "value": "A"},
+  {"name": "written-question-number-repeated-in-module", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "item.number", "path": ["modules", 0, "items", 1, "number"], "value": 1}
 ]

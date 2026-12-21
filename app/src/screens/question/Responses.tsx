@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { Checkbox, Disclosure, Icon } from '../../components';
 import type { MathNode } from '../../content/math';
@@ -138,6 +139,81 @@ export function PaperResponse({ done, onDone, readOnly = false }: PaperResponseP
     <p class="Response__hint">{readOnly ? text.paperReadOnlyHint : text.paperHint}</p>
     <Checkbox checked={done} disabled={readOnly} onChange={onDone}>{text.paperDone}</Checkbox>
   </div>;
+}
+
+/** One written part of a handwritten question (#360): its letter and its stem, drawn by the host. */
+export interface PaperPartView { part: string; content: ComponentChildren }
+
+export interface PaperPartsProps {
+  /** Unique on the page: the prefix of each part's heading id. */
+  id: string;
+  /** The question's display number, which the booklet's page headings repeat. */
+  number: number;
+  parts: readonly PaperPartView[];
+  /** The letters of the parts marked complete. */
+  done: readonly string[];
+  /** The calculator rule of the question's own section, stated for every part. */
+  calculator: string;
+  /** The name of the question's own section, for a prompt shown to read in a later one. */
+  section: string;
+  onDone: (part: string, done: boolean) => void;
+  /** An earlier part's prompt shown to read: the marks show and cannot change. */
+  readOnly?: boolean;
+}
+
+/**
+ * A handwritten question in written parts (#360, ADR 0006). The guide says the work is done by hand in the response
+ * booklet, with nothing typed, and states the section's calculator rule once for every part. Each part follows under
+ * its own heading, "Part (a)", with its stem, the booklet page it is written on (the booklet prints the same
+ * heading), and its completion mark. The count of parts marked complete closes the list. Keys and rubrics never load
+ * here: they come only with the results.
+ */
+export function PaperParts({ id, number, parts, done, calculator, section, onDone, readOnly = false }: PaperPartsProps) {
+  const marked = parts.filter(part => done.includes(part.part)).length;
+  const total = parts.length;
+  return <div class="Response Response--paper PaperParts" data-kind={PAPER} data-readonly={readOnly ? '' : undefined}>
+    <div class="PaperParts__guide">
+      <Icon icon="pencil" class="PaperParts__guideIcon" />
+      <div class="PaperParts__guideText">
+        <p class="PaperParts__lead">{readOnly ? t('paperPartsReadOnlyLead', { section }) : t('paperPartsLead', { number })}</p>
+        <p class="PaperParts__hint">{readOnly ? text.paperPartsReadOnlyHint : text.paperPartsHint}</p>
+        {readOnly ? null : <p class="PaperParts__calculator" data-calculator={calculator}>
+          <Icon icon="calculator" class="PaperParts__calculatorIcon" />
+          <span>{calculator === OFF ? text.paperPartsNoCalculator : t('paperPartsCalculator', { mode: calculatorWords(calculator) })}</span>
+        </p>}
+      </div>
+    </div>
+    <ol class="PaperParts__list" aria-label={t('paperPartsList', { number })}>
+      {parts.map(({ part, content }) => {
+        const complete = done.includes(part);
+        const heading = `${id}--${part}`;
+        return <li class="PaperPart" key={part} data-part={part} data-done={complete ? '' : undefined}>
+          <section class="PaperPart__section" aria-labelledby={heading}>
+            <div class="PaperPart__bar">
+              <h2 class="PaperPart__title" id={heading}>{t('paperPart', { part })}</h2>
+              {complete ? <span class="PaperPart__state"><Icon icon="check" class="PaperPart__stateIcon" />{text.reviewPartsDone}</span> : null}
+            </div>
+            <div class="PaperPart__stem">{content}</div>
+            <div class="PaperPart__foot">
+              <p class="PaperPart__where">
+                <Icon icon="pencil" class="PaperPart__whereIcon" />
+                <span>{t(readOnly ? 'paperPartWhereReadOnly' : 'paperPartWhere', { part, number })}</span>
+              </p>
+              <Checkbox checked={complete} disabled={readOnly} onChange={value => onDone(part, value)}>{t('paperPartDone', { part })}</Checkbox>
+            </div>
+          </section>
+        </li>;
+      })}
+    </ol>
+    <p class="PaperParts__progress" data-done={marked === total ? '' : undefined}>
+      {marked === total ? t('paperPartsProgressAll', { total }) : t('paperPartsProgress', { done: marked, total })}
+    </p>
+  </div>;
+}
+
+/** A calculator mode as the sentence names it: scientific, graphing, or scientific or graphing. */
+function calculatorWords(mode: string) {
+  return mode === 'scientific' ? text.calculatorScientific : mode === 'switchable' ? text.calculatorSwitchable : text.calculatorGraphing;
 }
 
 export interface TypedResponseProps {

@@ -44,19 +44,78 @@ def runs(value: str, *, in_cell: bool = False, owner: str = "unlabelled formula"
     return result
 
 
+# A part's own calculator rule on its response page (#360). The mode is the module's, as the
+# sitting states it.
+CALCULATOR_WORDS = {
+    "scientific": "scientific", "graphing": "graphing", "switchable": "scientific or graphing",
+}
+# Keys, worked answers and rubric lines with less content than this are too generic to test: a
+# short result such as \(\frac{1}{\sqrt{2}}\) may well recur in another prompt. Editorial review
+# covers those. Content is counted without white space or TeX syntax (see _content).
+WITHHELD_MINIMUM = 16
+
+
+def calculator_rule(mode: str, scope: str = "part") -> str:
+    if mode == "off":
+        return f"No calculator is permitted for this {scope}."
+    return f"A {CALCULATOR_WORDS[mode]} calculator is permitted for this {scope}."
+
+
+def _flat(value: str) -> str:
+    # Poppler may insert whitespace at line wraps or leave a continuation arrow.
+    return "".join(value.replace("→", "").split())
+
+
+# The math delimiters \( \) \[ \], which typesetting removes.
+MATH_DELIMITERS = re.compile(r"\\[()\[\]]")
+
+
+def _comparable(value: str) -> str:
+    """Authored text as the leak checks compare it, the same way on both sides: without math
+    delimiters or white space, so a rubric line matches the prompt or page that repeats it
+    whether its formulas were written as math or as plain text."""
+    return _flat(MATH_DELIMITERS.sub("", value))
+
+
+# TeX syntax: control words and symbols (math delimiters included), braces and script marks.
+TEX_SYNTAX = re.compile(r"\\(?:[A-Za-z]+|.)|[{}^_]")
+
+
+def _content(value: str) -> str:
+    r"""What a withheld line says, for its length: without white space or TeX syntax.
+    \(\frac{1}{\sqrt{2}}\) says "12"."""
+    return _flat(TEX_SYNTAX.sub("", value))
+
+
 class PlanDocument(Document):
     def __init__(self, title: str, section: str, heading: str):
         super().__init__(title, section, heading)
         self.references: list[str] = []
         self.owner = section
+        # Key and rubric text a student document must not print: keys, worked answers and criteria.
+        self.withheld: list[str] = []
+        # The authored text the document prints, as written, for the check before typesetting.
+        self.sources: list[str] = []
 
     def check_references(self, content: str) -> None:
-        # Poppler may insert whitespace at line wraps or leave a continuation arrow.
-        remaining = "".join(content.replace("→", "").split())
+        remaining = _flat(content)
         for item_id in self.references:
             _, found, remaining = remaining.partition(item_id)
             if not found:
                 raise ValueError(f"printed item ID missing or out of sequence: {item_id}")
+
+    def check_withheld(self, content: str) -> None:
+        """The text extracted from the typeset PDF."""
+        self._refuse_withheld(_flat(content))
+
+    def check_withheld_source(self) -> None:
+        """The authored text before typesetting, with its math still in TeX."""
+        self._refuse_withheld("\0".join(_comparable(value) for value in self.sources))
+
+    def _refuse_withheld(self, printed: str) -> None:
+        for value in self.withheld:
+            if _comparable(value) in printed:
+                raise ValueError(f"student document prints key or rubric text: {value[:40]}")
 
     def pandoc(self, version: list[int]) -> Record:
         result = super().pandoc(version)
@@ -64,6 +123,7 @@ class PlanDocument(Document):
         return result
 
     def paragraph(self, value: str) -> None:
+        self.sources.append(value)
         self.line(runs(value, owner=self.owner), r"\par")
 
     def plan_blocks(self, blocks: list[Record]) -> None:
@@ -72,8 +132,11 @@ class PlanDocument(Document):
             if kind == "paragraph":
                 self.paragraph(block["text"])
             elif kind.startswith("math-"):
+                self.sources.append(block["tex"])
                 self.line(formula(block["tex"], kind == "math-display", owner=self.owner))
             elif kind == "table":
+                self.sources.extend([block.get("alt", ""), *block["columns"]])
+                self.sources.extend(cell for row in block["rows"] for cell in row)
                 if "alt" in block:
                     self.line(r"\capline{TABLE}{", text(block["alt"]), "}")
                 self.grid_rows(
@@ -84,6 +147,7 @@ class PlanDocument(Document):
             elif kind == "diagram":
                 self.line(r"\capline{FLOW DIAGRAM}{", text(block["alt"]), "}")
                 nodes = block["data"]["nodes"]
+                self.sources.extend([block["alt"], *(node["label"] for node in nodes)])
                 numbers = {node["id"]: i for i, node in enumerate(nodes, 1)}
                 edges = block["data"]["edges"]
                 for node in nodes:
@@ -115,7 +179,15 @@ def _prompt(doc: PlanDocument, item: Record) -> None:
         doc.line(r"\capline{QUESTION}{}")
     doc.plan_blocks(item["stem"])
     for letter, option in zip(string.ascii_uppercase, item.get("options", [])):
+        doc.sources.append(option)
         doc.line(rf"\choice{{{letter}}}", runs(option, owner=doc.owner), r"\par")
+    for part in item.get("parts", []):
+        doc.line(r"\planpart{", text(f"Part ({part['part']})"), "}")
+        doc.plan_blocks(part["stem"])
+
+
+def _part_headings(item: Record) -> list[str]:
+    return [f"Question {item['number']} ({part['part']})" for part in item.get("parts", [])]
 
 
 def _booklet(doc: PlanDocument, module: Record, questions: dict, items: list[Record]) -> None:
@@ -127,7 +199,15 @@ def _booklet(doc: PlanDocument, module: Record, questions: dict, items: list[Rec
         paper = item["kind"] in {"paper", "typed"}
         doc.line(r"\newpage" if paper else r"\begin{unit}")
         _prompt(doc, item)
-        if paper:
+        if headings := _part_headings(item):
+            # A question in written parts is answered in the module's response booklet (#360).
+            doc.line(
+                r"\planelsewhere{",
+                text(f"Write each part by hand in the response booklet, on its own page: "
+                     f"{headings[0]} to {headings[-1]}."),
+                "}",
+            )
+        elif paper:
             doc.line(r"\planresponse")
         else:
             doc.line(r"\par\end{unit}")
@@ -149,9 +229,49 @@ def _sheet(doc: PlanDocument, items: list[Record]) -> None:
                 letters = string.ascii_uppercase[: len(options)]
                 bubbles = [rf"\bubble{{{letter}}}" for letter in letters]
                 doc.line(r"\quad", r"\quad".join(bubbles), r"\par")
+            elif headings := _part_headings(item):
+                doc.paragraph(f"Written in the response booklet: {headings[0]} to {headings[-1]}")
             else:
                 doc.line(r"\vskip4pt\rule{.55\linewidth}{.4pt}\par")
             doc.line(r"\end{unit}")
+
+
+def _responses(doc: PlanDocument, module: Record, items: list[Record]) -> None:
+    """A blank, framed page for each written part (#360). The page carries the part's heading,
+    item ID and calculator rule and nothing of the prompt, key or rubric. The cover lists the
+    pages in order with their page numbers."""
+    mode = module["tools"]["calculator"]["mode"]
+    rule = calculator_rule(mode)
+    pages = [(item, heading) for item in items for heading in _part_headings(item)]
+    doc.paragraph(
+        "Write each answer by hand on the page headed with its question and part. The question "
+        "booklet and the screen show each part under the same heading. Write only that part on "
+        "its page."
+    )
+    doc.paragraph(f"{module['minutes']} minutes · {calculator_rule(mode, 'section')}")
+    doc.grid_rows(
+        [1, 3, 6],
+        [[text("Page"), text("Heading"), text("Calculator")],
+         *([text(str(page)), text(heading), text(rule)]
+           for page, (_, heading) in enumerate(pages, 2))],
+    )
+    for page, (item, heading) in enumerate(pages, 2):
+        doc.references.append(item["id"])
+        doc.line(
+            r"\responsepage{", text(heading), "}{", text(item["id"]), "}{", text(rule),
+            "}{" + str(page) + "}",
+        )
+
+
+def _withheld(answers: dict[str, Record]) -> list[str]:
+    values = []
+    for answer in answers.values():
+        key = answer.get("key", [])
+        values.extend(key if isinstance(key, list) else [key])
+        values.append(answer.get("rationale", ""))
+        criteria = answer.get("scoring", {}).get("criteria", [])
+        values.extend(criterion["text"] for criterion in criteria)
+    return sorted({value for value in values if len(_content(value)) >= WITHHELD_MINIMUM})
 
 
 def _rubric(item: Record, answer: Record) -> Record | None:
@@ -226,6 +346,11 @@ def documents(manifest: Record, assets: Record) -> dict[str, PlanDocument]:
     questions = assets["questions"]
     output = {}
     denominators = {}
+    withheld = _withheld({
+        iid: answer
+        for asset in assets["answers"].values()
+        for iid, answer in asset["items"].items()
+    })
     for module in plan["modules"]:
         mid = module["id"]
         items = questions[mid]["items"]
@@ -236,6 +361,13 @@ def documents(manifest: Record, assets: Record) -> dict[str, PlanDocument]:
         _booklet(booklet, module, questions, items)
         sheet = output[f"sheet-{mid}"] = PlanDocument(plan["title"], section, "Answer sheet")
         _sheet(sheet, items)
+        if any("parts" in item for item in items):
+            responses = PlanDocument(plan["title"], section, "Response booklet")
+            output[f"responses-{mid}"] = responses
+            _responses(responses, module, items)
+        for name in (f"booklet-{mid}", f"sheet-{mid}", f"responses-{mid}"):
+            if name in output:
+                output[name].withheld = withheld
         key = output[f"review-{mid}"] = PlanDocument(plan["title"], section, "Answers and scoring")
         _key(key, items, answers, worked=True)
         denominators[mid] = sum(_points(item, answers.get(item["id"], {})) for item in items)

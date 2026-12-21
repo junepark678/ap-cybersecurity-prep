@@ -111,6 +111,15 @@
                     "skill": {
                       "type": "string",
                       "minLength": 1
+                    },
+                    "parts": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 26,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z]$"
+                      }
                     }
                   },
                   "additionalProperties": false

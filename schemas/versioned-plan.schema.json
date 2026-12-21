@@ -49,8 +49,16 @@
         "response": { "enum": ["text", "structured", "paper"] },
         "subject": { "type": "string", "minLength": 1 },
         "domain": { "type": "string", "minLength": 1 },
-        "skill": { "type": "string", "minLength": 1 }
+        "skill": { "type": "string", "minLength": 1 },
+        "parts": { "$ref": "#/$defs/parts" }
       }, "additionalProperties": false
+    },
+    "parts": {
+      "type": "array", "minItems": 1, "maxItems": 26,
+      "items": { "type": "object", "required": ["part", "stem"], "properties": {
+        "part": { "type": "string", "pattern": "^[a-z]$" },
+        "stem": { "$ref": "#/$defs/blocks" }
+      }, "additionalProperties": false }
     },
     "blocks": { "type": "array", "minItems": 1, "items": { "oneOf": [
       { "type": "object", "required": ["type", "text"], "properties": { "type": { "const": "paragraph" }, "text": { "type": "string", "minLength": 1 } }, "additionalProperties": false },

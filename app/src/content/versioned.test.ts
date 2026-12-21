@@ -32,6 +32,16 @@ describe('shared authoring plan validation cases', () => {
     else expect(problems.map(problem => problem.code)).toContain(code);
   });
 
+  it('refuses two handwritten questions of one module with one number, and allows it across modules (#360)', () => {
+    const repeated = readRepoJson('exams/fixtures/fx-bc-frq/plan.json');
+    repeated.modules[0].items[1].number = 1;
+    expect(checkVersionedPlan(repeated).map(problem => [problem.code, problem.path]))
+      .toContainEqual(['item.number', 'modules.frq-a.items.fx-bc-frq-frq-a-q02.number']);
+    const across = readRepoJson('exams/fixtures/fx-bc-frq/plan.json');
+    across.modules[1].items[0].number = 1;
+    expect(checkVersionedPlan(across)).toEqual([]);
+  });
+
   it('compares branch tool values independently of object member order', () => {
     const plan = readRepoJson('exams/fixtures/fx-branch/plan.json');
     const { reference, calculator: { mode, onEnter } } = plan.modules[1].tools;
@@ -66,7 +76,7 @@ describe('compiled classic-script versioned packages', () => {
 
   beforeAll(() => {
     work = mkdtempSync(join(tmpdir(), 'apcy-versioned-'));
-    for (const form of ['fx-branch', 'fx-paper4', 'fx-sat-routing']) {
+    for (const form of ['fx-branch', 'fx-paper4', 'fx-sat-routing', 'fx-bc-frq']) {
       execFileSync('uv', ['run', '--offline', '--locked', 'apcy', 'compile-plan', `exams/fixtures/${form}`, '-o', join(work, form)], {
         cwd: repoRoot, stdio: 'pipe'
       });
@@ -79,7 +89,7 @@ describe('compiled classic-script versioned packages', () => {
 
   function fixture(form = 'fx-branch', change?: (file: string, envelope: Envelope) => void,
     reseal?: (manifest: Envelope['payload']) => void) {
-    const id = `${form === 'fx-sat-routing' ? 'sat' : 'cyber'}/1/${form}`;
+    const id = form === 'fx-bc-frq' ? `calculus-bc/may-2027/${form}` : `${form === 'fx-sat-routing' ? 'sat' : 'cyber'}/1/${form}`;
     const directory = join(work, form);
     const metadata: Record<string, Envelope> = {};
     runInNewContext(readFileSync(join(directory, 'plan.js'), 'utf8'), { self: { APCY_DATA: metadata } });
@@ -213,6 +223,21 @@ describe('compiled classic-script versioned packages', () => {
     });
     await expect((await changed.loader.open(changed.entry)).questions('r1'))
       .rejects.toMatchObject({ code: 'asset.hash' });
+  });
+
+  it('loads written parts by letter, and rejects question parts that disagree with the manifest (#360)', async () => {
+    const good = fixture('fx-bc-frq');
+    const open = await good.loader.open(good.entry);
+    expect(open.manifest.plan.modules.map(module => module.items.map(item => item.parts)))
+      .toEqual([[['a', 'b', 'c', 'd'], ['a', 'b', 'c']], [['a', 'b', 'c'], ['a', 'b', 'c'], ['a', 'b', 'c', 'd'], ['a', 'b', 'c']]]);
+    const questions = await open.questions('frq-a');
+    expect(questions.items[0].parts!.map(part => [part.part, part.stem.length])).toEqual([['a', 1], ['b', 1], ['c', 1], ['d', 1]]);
+    const dropped = fixture('fx-bc-frq', (file, envelope) => {
+      if (file === 'questions/frq-a.js') envelope.payload.items[0].parts.pop();
+    });
+    await expect((await dropped.loader.open(dropped.entry)).questions('frq-a')).rejects.toMatchObject({ code: 'questions.mismatch' });
+    const relettered = fixture('fx-bc-frq', undefined, manifest => { manifest.plan.modules[0].items[0].parts = ['a', 'c', 'b', 'd']; });
+    await expect(relettered.loader.open(relettered.entry)).rejects.toMatchObject({ code: 'item.parts' });
   });
 
   it('rejects a key inside a question asset', async () => {

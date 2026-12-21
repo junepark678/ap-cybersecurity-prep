@@ -140,7 +140,7 @@ for changes in drawings, type and spacing.
 
 Pass a directory containing `plan.json` and module keys to `apcy render`.
 The [versioned print contract](contracts.md#versioned-print-materials) describes
-the module booklets, answer sheets, routing pages and local tally. LuaLaTeX
+the module booklets, answer sheets, response booklets, routing pages and local tally. LuaLaTeX
 uses `amsmath`, `unicode-math` and Latin Modern Math for these PDFs. To put
 a formula in study Markdown, write `\(…\)` for inline math or `\[…\]` for a
 display, using the subset in ADR 0005. Keep each math span on one line inside

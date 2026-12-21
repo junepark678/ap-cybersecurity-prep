@@ -36,6 +36,8 @@ export interface SubjectItem {
   /** The profile domain and skill the item practises (#373), or null where it names none. */
   domain: string | null;
   skill: string | null;
+  /** A handwritten question's written parts by letter (#360), from the manifest; absent for an item without parts. */
+  parts?: readonly string[];
 }
 
 /** A profile's domains with their skills, in the profile's order (#373). */
@@ -143,7 +145,7 @@ function planPart(module: Module, label: string, numbers: ReadonlyMap<string, nu
     if (number === undefined) throw new RangeError(`No question asset gives a number for item ${item.id}`);
     return {
       id: item.id, kind: item.kind, number, pretest: item.pretest === true, subject: item.subject ?? null,
-      domain: item.domain ?? null, skill: item.skill ?? null
+      domain: item.domain ?? null, skill: item.skill ?? null, ...(item.parts ? { parts: item.parts } : {}),
     };
   });
   return {

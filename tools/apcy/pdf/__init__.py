@@ -148,7 +148,7 @@ def _reset(output: Path, stage: Path, outputs: list[str]) -> None:
     if "print-plan.json" in outputs:
         # A revised plan can remove a module. Clear its reserved proof names too.
         owned = re.compile(
-            r"(?:(?:booklet|sheet|review|routing)-[a-z0-9-]+|local-tally)\.(?:pdf|log)"
+            r"(?:(?:booklet|sheet|responses|review|routing)-[a-z0-9-]+|local-tally)\.(?:pdf|log)"
         )
         prior = {
             path.name
@@ -218,6 +218,11 @@ def _run(
         manifest, books = versioned
         figures = set()
         inventory = _plan_inventory(books)
+        # Before typesetting, the authored text with its math still in TeX (#360). The extracted
+        # text of each PDF is checked again after.
+        for name, doc in books.items():
+            with report.check("leak", name + " source"):
+                doc.check_withheld_source()
         if check:
             with report.check("inventory", str(proof)):
                 _check_plan_inventory(proof, inventory)

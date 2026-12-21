@@ -113,6 +113,26 @@ $if(planmath)$
   \par
   \ifdim\dimexpr\pagegoal-\pagetotal\relax<216pt\newpage\fi
   \response}
+% A question in written parts (#360): each part's heading in the question booklet, the pointer to the response
+% booklet in place of ruled space, and a response booklet page. The page is a heading with the item ID, the part's
+% calculator rule and a blank frame to the foot of the text block; #4 is the page it must fall on, as the cover lists.
+\newcommand{\planpart}[1]{\par\vskip6pt{\sffamily\bfseries #1\par}\nobreak\vskip2pt}
+\newcommand{\planelsewhere}[1]{%
+  \par\vskip12pt\labeltext{RESPONSE}\par\nobreak{\sffamily\small #1\par}}
+\newbox\responsehead
+\newdimen\responsespace
+\newcommand{\responsepage}[4]{%
+  \newpage
+  \setbox\responsehead=\vbox{\hsize=\linewidth
+    {\sffamily\bfseries\Large #1\hfill\labeltext{#2}\par}\vskip3pt
+    {\sffamily\small #3\par}}%
+  \responsespace=\dimexpr\textheight-\ht\responsehead-\dp\responsehead-18pt\relax
+  \nointerlineskip\box\responsehead
+  \ifnum\value{page}=#4\relax\else
+    \PackageError{apcy}{Response page #1 is on page \thepage, not #4 as the cover lists}{}\fi
+  \par\nointerlineskip\vskip8pt
+  {\color{line}\fboxrule=.6pt\fboxsep=0pt
+   \fbox{\hbox to \dimexpr\linewidth-1.2pt\relax{\vrule width 0pt height \responsespace\hfil}}}\par}
 \newsavebox{\formulabox}
 \newsavebox{\formulaline}
 \newsavebox{\formulapart}
