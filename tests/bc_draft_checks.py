@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -39,6 +40,22 @@ def records(form: str) -> dict[str, dict[str, Any]]:
 
 def author(item_id: str, sol_items: frozenset[str]) -> dict[str, str]:
     return {"model": "gpt-6.2-sol" if item_id in sol_items else "gpt-6-luna", "family": "openai"}
+
+
+def draft_snapshot(ledger):
+    """Reconstruct the pre-solve state in memory without touching the sealed evidence."""
+    draft = deepcopy(ledger)
+    draft["findings"] = []
+    draft["events"] = [event for event in draft["events"] if event["phase"] in {"plan", "draft"}]
+    for slot in draft["inventory"]:
+        slot["state"] = "drafted"
+    for row in draft["rows"]:
+        row.update(solves=[], status="agree", adjudication=None)
+        if row["machine"]["calc_path"] == "verified":
+            row["machine"]["calc_path"] = "pending"
+        for point in row.get("points", []):
+            point["solvers"] = []
+    return draft
 
 
 def draft_screens(
