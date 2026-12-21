@@ -31,14 +31,14 @@ stem:
   text: For every value of x, \((x+5)^2-(x-5)^2=ax\). What is the value of a?
 rationale:
 - type: paragraph
-  text: Expanding and collecting like terms gives x² + 2ax + a² − (x² − 2ax + a²) = 4ax, so a = 4 × 5 = 20. Alternatively, the difference of squares is ((x + 5) − (x − 5))((x + 5) + (x − 5)) = 10 × 2x = 20x; its coefficient is 20.
+  text: Expanding with the given offset 5 gives x² + 10x + 25 − (x² − 10x + 25) = 20x. Matching coefficients in the identity ax = 20x gives a = 20. Alternatively, the difference of squares is ((x + 5) − (x − 5))((x + 5) + (x − 5)) = 10 × 2x = 20x, so its coefficient is 20.
 distractors:
 - value: '10'
   error: omits-second-factor-variable
   note: Uses only the first difference-of-squares factor, 10, and drops the second factor 2x, reporting 10 as the coefficient.
 - value: '0'
   error: combines-opposite-linear-terms
-  note: Treats the two linear terms as +2ax and −2ax after subtracting the second square, so they cancel and the reported coefficient is 0.
+  note: Incorrectly treats the expanded linear terms as +10x and −10x and cancels them, reporting coefficient 0.
 - value: '100'
   error: squares-first-factor
   note: Squares the constant first factor 10 and ignores the second factor 2x, reporting 10² = 100.
