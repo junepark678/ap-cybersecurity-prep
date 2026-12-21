@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: unstated-character-trait
   concept: craft-standards
@@ -30,40 +30,42 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a story, a ceramics apprentice is asked to glaze a set of bowls for a market. She notices that
-    the workshop’s kiln has been cooling unevenly, leaving the test tiles pale on one side. Although the
-    master potter says the bowls can still be sent, the apprentice keeps them overnight and runs another
-    firing after adjusting the shelf positions. At dawn she finds the colors even, then places the bowls
-    in the market crate without mentioning the delay.
+  - In a story, a ceramics apprentice is asked to glaze a set of bowls for a market. She notices
+    that the workshop’s kiln has been cooling unevenly, leaving the test tiles pale on one side.
+    Although the master potter says the bowls can still be sent, the apprentice keeps them overnight
+    and runs another firing after adjusting the shelf positions. At dawn she finds the colors even,
+    then places the bowls in the market crate without mentioning the delay.
 stem:
 - type: paragraph
   text: What can most reasonably be inferred about the apprentice?
 options:
-  A: She believes the master potter cannot operate the kiln correctly.
-  B: She puts the quality of her work ahead of finishing on schedule.
-  C: She hopes the market buyers will recognize her personal contribution.
-  D: She plans to leave the workshop because her ideas are ignored.
+  A: She doubts that the master potter knows how to fire ceramics.
+  B: She is willing to delay sending the bowls so she can improve their finish.
+  C: She wants buyers to know that she corrected the kiln’s uneven cooling.
+  D: She intends to leave the workshop if the master ignores her advice.
 key: B
 support:
   quotes:
   - keeps them overnight and runs another firing
 rationale:
 - type: paragraph
-  text: Choice B is correct. She reruns the firing despite permission to ship, and the even result suggests
-    she values the finished work’s quality.
+  text: Choice B is correct. Although the master says the bowls can be sent, she keeps them overnight
+    for another firing, prioritizing the finish over immediate shipment.
 - type: paragraph
-  text: Choice A is incorrect. She adjusts the shelf positions but never criticizes the master’s ability.
+  text: Choice A is incorrect. She makes an adjustment but never questions the master potter’s general
+    ability.
 - type: paragraph
-  text: Choice C is incorrect. She does not mention the delay or seek credit for the improved bowls.
+  text: Choice C is incorrect. She places them in the crate without mentioning the delay, so she
+    does not seek recognition.
 - type: paragraph
-  text: Choice D is incorrect. Nothing indicates that she intends to leave or feels ignored.
+  text: Choice D is incorrect. Nothing indicates that she plans to leave or that her idea was ignored.
 distractors:
 - option: A
   error: unsupported-judgment
-  note: She adjusts the shelf positions but never criticizes the master’s ability.
+  note: She makes an adjustment but never questions the master potter’s general ability.
 - option: C
   error: unsupported-recognition
-  note: She does not mention the delay or seek credit for the improved bowls.
+  note: She places them in the crate without mentioning the delay, so she does not seek recognition.
 - option: D
   error: invented-intention
-  note: Nothing indicates that she intends to leave or feels ignored.
+  note: Nothing indicates that she plans to leave or that her idea was ignored.

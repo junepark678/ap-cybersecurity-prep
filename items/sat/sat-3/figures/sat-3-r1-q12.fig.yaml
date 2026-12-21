@@ -1,9 +1,9 @@
 schema_version: 1
 id: sat-3-r1-q12
 kind: line-graph
-title: Water lost by seedlings over four hours
-x_label: Elapsed time (hours)
-y_label: Water lost (milliliters)
+title: Readable newspaper text by digitization method across trials
+x_label: Trial
+y_label: Readable lines per page
 categories:
 - '0'
 - '1'
@@ -12,7 +12,7 @@ categories:
 - '4'
 series:
 - id: screened
-  label: Reflective screen
+  label: Flatbed scanner
   values:
   - 0
   - 8
@@ -20,7 +20,7 @@ series:
   - 23
   - 29
 - id: open
-  label: Uncovered bed
+  label: Camera stand
   values:
   - 0
   - 12
