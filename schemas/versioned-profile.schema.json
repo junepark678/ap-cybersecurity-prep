@@ -39,6 +39,7 @@
         "weighted-rubric"
       ]
     },
+    "calculus_strand_scope": { "enum": ["ab", "ab-and-bc"] },
     "domains": {
       "type": "array",
       "items": {

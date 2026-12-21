@@ -12,6 +12,7 @@ import { maxTypedResponseLength } from '../engine/validation';
 import { createPlanAttempts, maxPlanFileBytes, parsePlanFile, readPlanFile, serializePlanAttempt } from '../storage/plan-attempts';
 import { local } from '../testing/local-storage';
 import { response } from '../testing/session-fixtures';
+import { planFixture } from '../testing/plan-fixture';
 import { text } from '../text/catalogue';
 import { PlanSittingScreen } from './plan-sitting';
 
@@ -19,6 +20,14 @@ const snapshotValidation = { inspect: inspectPlanSnapshot, fits: fitsPlanSnapsho
 
 const options: PlanOptions = { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'freezes' };
 const clock = { now: () => 1000 };
+
+it('keeps same-named AB and BC synthetic forms in separate save and import identities', () => {
+  const ab = planFixture('fx-ab-score').exam;
+  const bc = planFixture('fx-bc-score').exam;
+  expect(planIdentity(ab)).toBe('calculus-ab/may-2027/fx-ab-score');
+  expect(planIdentity(bc)).toBe('calculus-bc/may-2027/fx-bc-score');
+  expect(planIdentity(ab)).not.toBe(planIdentity(bc));
+});
 
 function deferred<T = void>() {
   let resolve!: (value: T) => void;
@@ -134,11 +143,11 @@ it.each(['before commit', 'after commit'])('recovers %s and repeatedly restores 
   expect(store.export(exam, 'first')).toBe(good);
 });
 
-it('isolates two q01 items and rejects an exact-hash snapshot offered to a different form', async () => {
+it('isolates two q01 items and rejects a BC snapshot offered to an AB program', async () => {
   const first = fixture();
   const other = fixture();
   first.manifest.plan.modules[0].items[0].id = other.manifest.plan.modules[0].items[0].id = 'q01';
-  other.manifest.plan.form = 'other-form';
+  other.manifest.plan.program = 'calculus-ab';
   const store = createPlanAttempts(snapshotValidation, null);
   const a = start(first, store);
   const b = start(other, store, 'second');

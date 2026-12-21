@@ -50,6 +50,7 @@
         "subject": { "type": "string", "minLength": 1 },
         "domain": { "type": "string", "minLength": 1 },
         "skill": { "type": "string", "minLength": 1 },
+        "strand": { "type": "string", "minLength": 1 },
         "parts": { "$ref": "#/$defs/parts" }
       }, "additionalProperties": false
     },
