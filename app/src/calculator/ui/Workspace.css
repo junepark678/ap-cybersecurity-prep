@@ -122,12 +122,50 @@
   .CalcHistory__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
 
   /* ------------------------------------------------------------------------------------------- frame panel */
-  .CalcPanel { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--colour-page);
-    border-left: 1px solid var(--colour-divider); box-shadow: var(--shadow-popup); }
-  .CalcPanel__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 4px 8px 4px 16px;
-    border-bottom: 1px solid var(--colour-divider); }
-  .CalcPanel__title { margin: 0; font-size: var(--type-popup-title); font-weight: var(--weight-medium); line-height: 24px; }
+  /*
+   * #350: the panel lies in the frame's tool layer, which covers the content band exactly (ExamFrame.css). Docked (the
+   * default, #347's dock) it fills the band's right side at --tool-panel-width and the band narrows to match, so its
+   * workspace keeps the dock's width, and its graph the calculator's own size. Floating, it is drawn at the box the
+   * student chose (placement.ts), and these rules keep that box inside the band whatever the band's size: no larger
+   * than the band, then moved the least distance that puts it wholly inside, as `clampRect` does.
+   */
+  .CalcPanel { position: absolute; display: flex; flex-direction: column; min-height: 0; background: var(--colour-page);
+    box-shadow: var(--shadow-popup); }
+  .CalcPanel--docked { top: 0; right: 0; bottom: 0; width: min(var(--tool-panel-width), 100%); border-left: 1px solid var(--colour-divider); }
+  .CalcPanel--floating {
+    --calc-panel-w: min(var(--calc-panel-width), 100%);
+    --calc-panel-h: min(var(--calc-panel-height), 100%);
+    width: var(--calc-panel-w); height: var(--calc-panel-h);
+    left: max(0px, min(var(--calc-panel-x), 100% - var(--calc-panel-w)));
+    top: max(0px, min(var(--calc-panel-y), 100% - var(--calc-panel-h)));
+    border: 1px solid var(--colour-divider); border-radius: var(--radius-popup);
+  }
+  .CalcPanel__bar { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 8px;
+    border-bottom: 1px solid var(--colour-divider); touch-action: none; user-select: none; }
+  .CalcPanel__bar:has(.CalcPanel__move) { cursor: move; }
+  .CalcPanel__title { margin: 0; font-size: var(--type-popup-title); font-weight: var(--weight-medium); line-height: 24px; white-space: nowrap; }
+  .CalcPanel__bar > .CalcPanel__title:first-child { margin-left: 8px; }
+  /* The mode the calculator is in: under a switchable policy, which of the two it shows now. */
+  .CalcPanel__mode { padding: 0 8px; border-radius: var(--radius-pill); background: var(--colour-chip); font-size: 13px; line-height: 22px;
+    white-space: nowrap; }
+  .CalcPanel__actions { display: flex; align-items: center; gap: 4px; margin-left: auto; cursor: auto; }
+  .CalcPanel__move, .CalcPanel__resize { display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 32px; height: 32px; border: 1px solid transparent; border-radius: var(--focus-radius); color: var(--colour-ink); touch-action: none; }
+  .CalcPanel__move { cursor: move; }
+  .CalcPanel__resize { width: 28px; height: 28px; cursor: nwse-resize; }
+  .CalcPanel__move:hover, .CalcPanel__resize:hover { background: var(--colour-hover); }
+  .CalcPanel__move:active, .CalcPanel__resize:active { background: var(--colour-pressed); }
+  .CalcPanel__handleIcon { width: 18px; height: 18px; }
   .CalcPanel__body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+  .CalcPanel__foot { display: flex; justify-content: flex-end; flex: none; padding: 0 2px 2px; border-top: 1px solid var(--colour-divider); }
+  /* Read as the handles' descriptions; not shown. */
+  .CalcPanel__hint { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* The edges of a floating panel resize it by pointer; the grip does from the keyboard as well. */
+  .CalcPanel__edge { position: absolute; touch-action: none; }
+  .CalcPanel__edge--left { top: 48px; bottom: 12px; left: -4px; width: 8px; cursor: ew-resize; }
+  .CalcPanel__edge--right { top: 48px; bottom: 32px; right: -4px; width: 8px; cursor: ew-resize; }
+  .CalcPanel__edge--bottom { left: 12px; right: 32px; bottom: -4px; height: 8px; cursor: ns-resize; }
+  .CalcPanel__edge--bottomLeft { left: -4px; bottom: -4px; width: 16px; height: 16px; cursor: nesw-resize; }
 
   @media (forced-colors: active) {
     .CalcRow__mark { forced-color-adjust: none; background: Mark; color: MarkText; }

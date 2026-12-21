@@ -225,7 +225,6 @@
     --chip-pad: 3px;                                           /* UI-TYPE-04 (own design) */
     --colour-rule: #a9a9a9;                                    /* DEC-41, DEC-39 (own design) */
     --colour-gutter: #5f5f5f;                                  /* DEC-41 (own design) */
-    --tool-calculator-axis: 176px;                             /* UI-HEAD-13, UI-HEAD-07 (own design) */
     --tool-panel-width: 400px;                                 /* UI-HEAD-13 (own design) */
     --focus-width: 3px;                                        /* UI-FOCUS-01, UI-DIR-05, DEC-10 */
     --focus-radius: 4px;                                       /* UI-FOCUS-01, DEC-10 */

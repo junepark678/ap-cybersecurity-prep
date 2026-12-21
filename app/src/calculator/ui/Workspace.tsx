@@ -43,11 +43,19 @@ function useStore(store: CalculatorStore): void {
 
 /**
  * One polite status region that stays mounted (so every message is announced), and the function that says a message.
- * Saying the same words twice alternates a trailing no-break space, so the second is announced too.
+ * Saying the same words twice alternates a trailing no-break space, so the second is announced too. Messages said
+ * before the region is next drawn (two commits that settle in the same turn, say) are said together, in order, so
+ * none replaces another before it is heard (#350, from #437).
  */
 function useAnnouncer(): [string, (message: string) => void] {
   const [message, setMessage] = useState('');
-  return [message, next => setMessage(previous => previous === next ? `${next} ` : next)];
+  const joining = useRef(false);
+  useLayoutEffect(() => { joining.current = false; });
+  return [message, next => {
+    const join = joining.current;
+    joining.current = true;
+    setMessage(previous => join ? `${previous.trimEnd()} ${next}` : previous === next ? `${next} ` : next);
+  }];
 }
 
 type FocusRequest = { readonly id: string; readonly part: RowPart; readonly start?: number; readonly end?: number };
@@ -130,9 +138,12 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
   }, []);
 
   // Inputs shown that could not be computed are said once, when they fail (if a shown row has text to say it for);
-  // their rows say it until the inputs change.
-  useEffect(() => {
-    if (evaluation.failed && store.state.expressions.some(item => item.visible && item.text.trim())) announce(calculatorText.resultFailed);
+  // their rows say it until the inputs change. When commits of exactly those inputs were waiting, each says it itself,
+  // by its row, in its turn (`miss`): at once, or after older commits settle. So it is not said here as well (#350).
+  // The evaluation knows that when the inputs fail, in the same draw, whatever order the draws, paints and slices come in.
+  useLayoutEffect(() => {
+    if (evaluation.failed && !evaluation.failedCommitted && store.state.expressions.some(item => item.visible && item.text.trim()))
+      announce(calculatorText.resultFailed);
   }, [evaluation.failed]);
 
   function requestFocusNow(rowId: string) {
@@ -165,6 +176,18 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     if (isValue(output.result) || isDefined(output.result)) store.record(row.text, description);
   }
 
+  /**
+   * Says a commit that has no result to say (#350, from #437): its computation failed (again, on a row that already
+   * shows the failure, too), named as `settle` names a row; or more commits waited than are kept, and it was skipped.
+   */
+  function miss(row: CalculatorExpression, reason: 'failed' | 'dropped') {
+    if (reason === 'dropped') { announce(ct('announceSkipped', { text: row.text })); return; }
+    const rows = store.state.expressions;
+    const index = rows.findIndex(item => item.id === row.id);
+    announce(index >= 0 && rows[index]!.text === row.text ? ct('announceValue', { number: index + 1, result: calculatorText.resultFailed })
+      : ct('announceValueOf', { text: row.text, result: calculatorText.resultFailed }));
+  }
+
   /** Gives an unfocused field the selection the keypad left in it, so focus coming back to the field finds it there. */
   function syncSelection(rowId: string) {
     const input = inputs.current.get(rowId);
@@ -192,7 +215,7 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
     // recorded, even when the row is edited again before it is computed. Several Enters can wait at once. A blank or
     // hidden row has nothing to say or record, so Enter there only moves on.
     if (row.visible && row.text.trim()) {
-      evaluation.commit(store.state.expressions, store.state.angle, row.id, outputs => settle(row, outputs));
+      evaluation.commit(store.state.expressions, store.state.angle, row.id, outputs => settle(row, outputs), reason => miss(row, reason));
     }
     if (!next) return;
     setTargetId(next);
@@ -328,6 +351,9 @@ export function CalculatorWorkspace({ store, id: idPrefix = 'calculator', graphP
       const visible = store.toggleVisible(rowId);
       if (visible === null) return;
       announce(ct(visible ? 'announceShown' : 'announceHidden', { number: numberOf(rowId) }));
+      // A row shown again whose inputs could not be computed says so again, as its result line does (#350, from #437).
+      if (visible && evaluation.failed && store.state.expressions.find(item => item.id === rowId)?.text.trim())
+        announce(calculatorText.resultFailed);
     },
     onMove(rowId, by) {
       const position = store.move(rowId, by);

@@ -9,6 +9,8 @@ import {
   assistiveClick, characterMiddle, collected, countedClick, doubleClickReleasedAt, drag, holdWeakly, onePixelDrag, outside, pressEnterOn,
   scriptedClickInside, selectedText, selectionReaches, shiftClick,
 } from './support/choice-gestures.ts';
+import { EXAM_PROFILES } from '../src/content/generated/profiles.ts';
+import { calculatorText, ct } from '../src/text/calculator.ts';
 import { t, text } from '../src/text/catalogue.ts';
 
 /**
@@ -124,12 +126,16 @@ test('a typed item names its pending box, and the graphing calculator policy ope
   await expect(ui.calculator).toBeVisible();
   await expect(ui.calculator).toHaveAttribute('aria-haspopup', 'dialog');
   await ui.calculator.click();
-  const panel = page.getByRole('dialog', { name: t('toolPanel', { tool: text.toolCalculator, section: section('2') }) });
+  // The shipped calculator (#350), in the mode the part allows; Close hands focus back to the button.
+  const panel = page.getByRole('dialog', { name: calculatorText.calculator });
   await expect(panel).toBeVisible();
-  await expect(panel).toContainText(t('calculatorAllowed', { section: section('2'), mode: text.calculatorGraphing }));
+  await expect(panel).toHaveAttribute('data-mode', 'graphing');
+  await expect(panel.locator('.Calc')).toHaveAttribute('data-mode', 'graphing');
+  await expect(ui.calculator).toHaveAttribute('aria-expanded', 'true');
   await shot('frame-typed-calculator', 'viewport');
-  await panel.getByRole('button', { name: text.close }).click();
+  await panel.getByRole('button', { name: calculatorText.closeCalculator }).click();
   await expect(panel).toHaveCount(0);
+  await expect(ui.calculator).toBeFocused();
 
   // Header order: Directions, then the policy tool, then Annotate and More.
   await ui.directions.focus();
@@ -174,13 +180,13 @@ test('a part that includes earlier parts shows them read-only, and its direction
   await shot('frame-includes-directions', 'viewport');
 });
 
-test('a permitted calculator is described as permitted and not yet built, and an untimed part has no timer guidance (R10)', async ({ page, appUrl }) => {
+test('a permitted calculator is described as permitted with how to open it, and an untimed part has no timer guidance (R10)', async ({ page, appUrl }) => {
   await openLab(page, appUrl, 'form=fx-paper4');
   await nextPart(page, '2');
   await frame(page).directions.click();
   const directions = page.locator('.DirectionsPanel');
   await expect(directions).toContainText(t('toolsCalculator', { mode: text.calculatorGraphing }));
-  await expect(directions).toContainText('not part of this build');
+  await expect(directions).not.toContainText('not part of this build');
   await expect(directions).not.toContainText('is available');
   await expect(directions).not.toContainText(text.defaultTimer);
 });
@@ -556,25 +562,40 @@ test('an included prompt is named with the part it comes from and gives read-onl
   expect(includedPrompt('1')).not.toBe(includedPrompt('2'));
 });
 
-test('the tool panel returns focus to its tool button on Escape and Close, and closes when focus leaves it (R4)', async ({ page, appUrl, shot }) => {
+/** fx-paper4 under a test copy of its profile that allows the reference sheet, offered by the parts at `modules`. */
+function withReference(data: LabData, modules: number[]) {
+  const profile = structuredClone(EXAM_PROFILES['fixture-paper/1']) as Json;
+  profile.id = 'test-paper/1';
+  profile.policies.reference = [false, true];
+  data['fx-paper4'].profile = profile;
+  data['fx-paper4'].plan.profile = profile.id;
+  for (const index of modules) data['fx-paper4'].plan.modules[index].tools.reference = true;
+}
+
+test('the reference panel returns focus to its tool button on Escape and Close, and closes when focus leaves it (R4)', async ({ page, appUrl, shot }) => {
+  await serveLab(page, data => withReference(data, [1]));
   await openLab(page, appUrl, 'form=fx-paper4');
   await nextPart(page, '2');
   const ui = frame(page);
-  const panel = page.getByRole('dialog', { name: t('toolPanel', { tool: text.toolCalculator, section: section('2') }) });
+  // Both policy tools, each on its own axis: Reference nearest Annotate, the Calculator left of it, never overlapping.
+  await expect(ui.calculator).toBeVisible();
+  const [calculatorBox, referenceBox] = [await ui.calculator.boundingBox(), await ui.reference.boundingBox()];
+  expect(calculatorBox!.x + calculatorBox!.width).toBeLessThanOrEqual(referenceBox!.x);
+  const panel = page.getByRole('dialog', { name: t('toolPanel', { tool: text.toolReference, section: section('2') }) });
   const close = panel.getByRole('button', { name: text.close });
 
-  await ui.calculator.click();
+  await ui.reference.click();
   await expect(close).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(panel).toHaveCount(0);
-  await expect(ui.calculator).toBeFocused();
+  await expect(ui.reference).toBeFocused();
   await shot('tool-panel-focus-return', 'viewport');
 
   await page.keyboard.press('Enter');
   await expect(close).toBeFocused();
   await close.click();
   await expect(panel).toHaveCount(0);
-  await expect(ui.calculator).toBeFocused();
+  await expect(ui.reference).toBeFocused();
 
   // Tab past Close leaves the panel: it closes, focus stays where Tab put it, and Escape has nothing left to close.
   await page.keyboard.press('Enter');
@@ -587,7 +608,7 @@ test('the tool panel returns focus to its tool button on Escape and Close, and c
   await expect(panel).toHaveCount(0);
 
   // A press elsewhere on the page closes it too.
-  await ui.calculator.click();
+  await ui.reference.click();
   await expect(panel).toBeVisible();
   await page.locator('.QuestionPane__stem').click();
   await expect(panel).toHaveCount(0);
@@ -727,12 +748,21 @@ for (const [name, viewport, scale] of [
       await expect(ui.calculator).toBeFocused();
       await expect(ui.calculator).toBeInViewport();
       await page.keyboard.press('Enter');
-      const panel = page.getByRole('dialog', { name: t('toolPanel', { tool: text.toolCalculator, section: section('3') }) });
+      // The calculator's panel (#350) opens with focus in its expression, in view; its controls come into view as focus
+      // reaches them, and Escape hands focus back to the Calculator.
+      const panel = page.getByRole('dialog', { name: calculatorText.calculator });
       await expect(panel).toBeVisible();
-      await expect(panel.getByRole('button', { name: text.close })).toBeInViewport();
+      const expression = panel.getByRole('textbox', { name: ct('expressionLabel', { number: 1 }), exact: true });
+      await expect(expression).toBeFocused();
+      await expect(expression).toBeInViewport();
+      for (const control of [calculatorText.movePanel, calculatorText.closeCalculator, calculatorText.resizePanel]) {
+        await panel.getByRole('button', { name: control, exact: true }).focus();
+        await expect(panel.getByRole('button', { name: control, exact: true })).toBeInViewport();
+      }
       await shot(`tool-panel-${name}`, 'viewport');
       await page.keyboard.press('Escape');
       await expect(panel).toHaveCount(0);
+      await expect(ui.calculator).toBeFocused();
       const field = page.getByRole('textbox', { name: t('numericName', { number: 1 }) });
       await field.focus();
       await expect(field).toBeInViewport();
