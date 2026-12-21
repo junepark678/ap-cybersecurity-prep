@@ -1,0 +1,182 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-frq-b-q01
+slot:
+  number: 3
+  module: frq-b
+  scope: ab-common
+  theme: accumulation
+  archetype: rate-graph-context
+  setting: applied
+  representations: [graphical]
+  figure: function-graph
+  practice_points: [1, 3, 3, 2]
+scenario: {setting: water tank filling station, objects: [storage tank]}
+stem:
+  - type: paragraph
+    text: >-
+      Water flows into a storage tank at a rate \(r(t)\) liters per minute, where \(t\) is measured
+      in minutes. The graph of \(r\) is shown. The tank contains 12 liters at \(t=0\), and its
+      volume \(V(t)\) satisfies \(V\prime(t)=r(t)\) for \(0\leq t\leq8\).
+  - type: figure
+params: {start_volume: 12, first_time: 2, middle_time: 5, end_time: 8, initial_rate: 2, peak_rate: 6}
+bindings:
+  - {in: stem, text: 'The tank contains <<start_volume>> liters at \(t=0\), and its volume \(V(t)\) satisfies \(V\prime(t)=r(t)\) for \(0\leq t\leq<<end_time>>\).'}
+  - {in: figure, at: curves.r.expr, text: 'r(t)=2t+2 on [0,2], r(t)=6 on [2,5], and r(t)=16-2t on [5,8].'}
+parts:
+  - part: a
+    slot: {strand: u8-net-change, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+    tags: {unit: 8, skill_groups: ['2.A-2.B', '1.E-1.F']}
+    stem: [{type: paragraph, text: 'Find the net change in the volume of water from (t=0) to (t=5). Show how the graph gives your answer.'}]
+    task: Find the net change in volume from (t=0) to (t=5)
+    skeleton: Add the areas under the piecewise linear inflow rate graph over the first two intervals.
+    params: {end_time: 5}
+    bindings: [{in: stem, text: 'Find the net change in the volume of water from (t=0) to (t=<<end_time>>). Show how the graph gives your answer.'}]
+    answer: {text: 'The net change is 26 liters.', value: '26'}
+    solution:
+      - {type: math-display, tex: '\int_0^5 r(t)\,dt=\frac{1}{2}(2)(2+6)+(5-2)(6)=8+18=26'}
+      - {type: paragraph, text: 'Because (r(t)) is nonnegative, this signed area is a 26-liter increase.'}
+    methods: [{name: geometric-net-change, summary: 'Add the geometric areas under the rate graph; areas above the axis contribute positively.'}]
+    space: {pages: 1, fits: 'The two geometric areas and their sum fit in a few lines.'}
+    rubric:
+      - id: a1
+        skill_group: '2.A-2.B'
+        kind: procedure
+        earns: 'Represents the net change with the areas on [0,2] and [2,5], namely a triangle or trapezoid of area 8 and a rectangle of area 18.'
+        not_earned: 'Uses an interval outside [0,5], subtracts positive area, or does not use the rate graph to represent change.'
+        methods: [geometric-net-change]
+        examples:
+          earning: {response: '\(\frac12(2)(2+6)+3(6)\)', verdict: 'Earned: the trapezoid and rectangle cover the requested interval.'}
+          not_earning: {response: '\(\frac12(3)(6)=9\)', verdict: 'Not earned: this omits the area from 0 to 2 and misuses the constant-rate interval.'}
+      - id: a2
+        skill_group: '1.E-1.F'
+        kind: answer
+        earns: 'Gives a net increase of 26 liters.'
+        not_earned: 'Gives an incorrect total or reports a rate instead of an amount.'
+        units: liters
+        depends: {rule: follows, point: a1}
+        methods: [geometric-net-change]
+        examples:
+          earning: {response: 'The tank gains \(8+18=26\) liters.', verdict: 'Earned: the area sum is correctly evaluated and expressed as volume.'}
+          not_earning: {response: 'The tank gains 26 liters per minute.', verdict: 'Not earned: liters per minute is a rate unit.'}
+  - part: b
+    slot: {strand: u6-accumulation-function, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+    tags: {unit: 6, skill_groups: ['2.A-2.B', '3.B-3.D']}
+    stem: [{type: paragraph, text: 'Find (V(5)), the volume of water in the tank at (t=5). Explain how the initial volume is used.'}]
+    task: Find the tank volume at t=5 and explain the initial value
+    skeleton: Add the accumulated rate integral to the tank's initial volume.
+    params: {initial: 12, target: 5}
+    bindings: [{in: stem, text: 'Find (V(<<target>>)), the volume of water in the tank at (t=<<target>>). Explain how the initial volume is used.'}]
+    answer: {text: 'The tank contains 38 liters at (t=5).', value: '38'}
+    solution:
+      - {type: math-display, tex: 'V(5)=V(0)+\int_0^5r(t)\,dt=12+26=38'}
+      - {type: paragraph, text: 'The accumulated inflow is added to the 12 liters already in the tank.'}
+    methods: [{name: accumulation-initial-value, summary: 'Add the definite integral of the rate to the initial amount.'}]
+    space: {pages: 1, fits: 'The initial value equation and exact result fit in two lines.'}
+    rubric:
+      - id: b1
+        skill_group: '2.A-2.B'
+        kind: procedure
+        earns: 'Writes (V(5)=12+\int_0^5r(t)\,dt) or an equivalent accumulation equation.'
+        not_earned: 'Omits the initial volume, uses the wrong endpoint, or subtracts the positive inflow.'
+        methods: [accumulation-initial-value]
+        examples:
+          earning: {response: '\(V(5)=12+\int_0^5r(t)\,dt\)', verdict: 'Earned: the initial amount and accumulated inflow are combined.'}
+          not_earning: {response: '\(V(5)=\int_0^5r(t)\,dt\)', verdict: 'Not earned: this gives only the change, not the tank volume.'}
+      - id: b2
+        skill_group: '3.B-3.D'
+        kind: justification
+        earns: 'Uses the area 26 liters and initial volume 12 liters to obtain (V(5)=38) liters, with a statement that the initial volume is added.'
+        not_earned: 'Adds or subtracts incorrectly, or gives no connection between the initial volume and accumulated rate.'
+        depends: {rule: follows, point: b1}
+        methods: [accumulation-initial-value]
+        examples:
+          earning: {response: 'The inflow adds 26 liters to the initial 12, so \(V(5)=38\) liters.', verdict: 'Earned: explains the accumulation and gives the correct volume.'}
+          not_earning: {response: '\(12-26=-14\) liters.', verdict: 'Not earned: positive inflow increases the tank volume.'}
+  - part: c
+    slot: {strand: u8-average-value, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
+    tags: {unit: 8, skill_groups: ['2.C-2.E', '4.A-4.E']}
+    stem: [{type: paragraph, text: 'Find the average inflow rate over (0\leq t\leq8). Include units and show the integral or an equivalent area calculation.'}]
+    task: Find the average inflow rate over the eight-minute interval
+    skeleton: Divide the total rate-graph area by the length of the interval.
+    params: {end_time: 8}
+    bindings: [{in: stem, text: 'Find the average inflow rate over (0\leq t\leq<<end_time>>). Include units and show the integral or an equivalent area calculation.'}]
+    answer: {text: 'The average inflow rate is (35/8) liters per minute.', value: '35/8'}
+    solution:
+      - {type: math-display, tex: '\frac{1}{8-0}\int_0^8r(t)\,dt=\frac{8+18+9}{8}=\frac{35}{8}'}
+      - {type: paragraph, text: 'The total area is 35 liters and the interval lasts 8 minutes, so the average rate is (35/8) liters per minute.'}
+    methods: [{name: average-value-rate, summary: 'Divide the integral of the rate on the interval by the interval length.'}]
+    space: {pages: 1, fits: 'The average value setup, areas, and units fit in a few lines.'}
+    rubric:
+      - id: c1
+        skill_group: '2.C-2.E'
+        kind: procedure
+        earns: 'Uses \(\frac18\int_0^8r(t)\,dt\) or an equivalent total-area-over-eight calculation.'
+        not_earned: 'Reports total accumulated volume as the average rate or divides by an incorrect interval length.'
+        methods: [average-value-rate]
+        examples:
+          earning: {response: '\(\frac18(8+18+9)\)', verdict: 'Earned: the total graph area is divided by the interval length.'}
+          not_earning: {response: '\(8+18+9=35\)', verdict: 'Not earned: 35 liters is the total inflow, not the average rate.'}
+      - id: c2
+        skill_group: '4.A-4.E'
+        kind: units
+        earns: 'Reports (35/8) liters per minute, or the equivalent exact average rate, with rate units.'
+        not_earned: 'Gives an incorrect value, omits units, or gives liters as the units.'
+        units: liters per minute
+        depends: {rule: follows, point: c1}
+        methods: [average-value-rate]
+        examples:
+          earning: {response: 'The average rate is \(35/8\) liters per minute.', verdict: 'Earned: the exact average rate and units are correct.'}
+          not_earning: {response: 'The average rate is 35 liters.', verdict: 'Not earned: this is the total amount and has volume units.'}
+  - part: d
+    slot: {strand: u5-first-derivative, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
+    tags: {unit: 5, skill_groups: ['3.B-3.D', '3.E-3.G', '4.A-4.E']}
+    stem: [{type: paragraph, text: 'On what open interval is (V) concave down? Justify your answer using the graph of (r), and explain what concave down means for the inflow rate.'}]
+    task: Identify and justify the interval where tank volume is concave down
+    skeleton: Use (V''=r') and identify where the displayed rate graph is decreasing.
+    params: {left: 5, right: 8}
+    bindings: [{in: stem, text: 'On what open interval is (V) concave down? Justify your answer using the graph of (r), and explain what concave down means for the inflow rate.'}]
+    answer: {text: 'The volume is concave down on ((5,8)), where the inflow rate decreases.'}
+    solution:
+      - {type: paragraph, text: 'Since (V\prime(t)=r(t)), (V\prime\prime(t)=r\prime(t)). The graph of (r) decreases on (5<t<8), so (r\prime(t)<0) and (V) is concave down on ((5,8)).'}
+      - {type: paragraph, text: 'The tank volume still increases there because (r(t)>0) for (5<t<8), but it increases at a decreasing rate.'}
+    methods: [{name: rate-derivative-concavity, summary: 'Relate the derivative of accumulated volume to the rate and its second derivative to the rate graph slope.'}]
+    space: {pages: 1, fits: 'The derivative relationship, interval, and contextual interpretation fit in a few lines.'}
+    rubric:
+      - id: d1
+        skill_group: '3.B-3.D'
+        kind: justification
+        earns: 'States that (V\prime=r), so (V\prime\prime=r\prime), or gives the equivalent relationship between rate slope and volume concavity.'
+        not_earned: 'Confuses (r) with (V\prime\prime) or gives no derivative relationship.'
+        methods: [rate-derivative-concavity]
+        examples:
+          earning: {response: 'Because \(V\prime=r\), the slope of \(r\) is \(V\prime\prime\).', verdict: 'Earned: connects the rate graph slope to volume concavity.'}
+          not_earning: {response: 'The value of \(r\) is the concavity of \(V\).', verdict: 'Not earned: the rate is the first derivative, not the second derivative.'}
+      - id: d2
+        skill_group: '3.E-3.G'
+        kind: justification
+        earns: 'Identifies ((5,8)) as the interval where the graph of (r) is decreasing and concludes that (V\prime\prime<0) there.'
+        not_earned: 'Includes an interval where (r) is constant or increasing, or gives an unsupported interval.'
+        depends: {rule: requires, point: d1}
+        methods: [rate-derivative-concavity]
+        examples:
+          earning: {response: 'On \((5,8)\), \(r\) decreases, so \(r\prime<0\) and \(V\) is concave down.', verdict: 'Earned: the graph behavior gives the correct concavity interval.'}
+          not_earning: {response: 'On \((2,5)\), \(r\) is constant, so \(V\) is concave down.', verdict: 'Not earned: constant rate means zero second derivative on that interval.'}
+      - id: d3
+        skill_group: '4.A-4.E'
+        kind: units
+        earns: 'Explains that the tank volume increases at a decreasing rate on this interval; a statement that inflow rate is decreasing is also accepted.'
+        not_earned: 'Says the tank volume decreases, or gives no interpretation in context.'
+        units: liters per minute
+        depends: {rule: follows, point: d2}
+        methods: [rate-derivative-concavity]
+        examples:
+          earning: {response: 'Water continues to enter, but the volume increases more slowly because the inflow rate is falling.', verdict: 'Earned: distinguishes decreasing rate from decreasing volume.'}
+          not_earning: {response: 'The tank loses water from 5 to 8 minutes.', verdict: 'Not earned: the graph remains above zero, so volume is still increasing.'}
+
+figure:
+  alt: The rate rises from 2 to 6, stays at 6, then falls linearly to 0.
+  long_description: The graph starts at (0,2), rises linearly to (2,6), remains horizontal to (5,6), then falls linearly to (8,0). The entire graph is on or above the t-axis.
+  spec: figures/bc-4-frq-b-q01.fig.yaml
+  svg: figures/bc-4-frq-b-q01.svg
