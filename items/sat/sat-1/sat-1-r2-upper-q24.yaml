@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the Fenrow Regional Dictionary and its volunteers are invented for this form and written from the author's own ideas; no published text, reference work or editorial practice was consulted, quoted or adapted.
+  statement: >-
+    The passage, the Fenrow Regional Dictionary and its volunteers are invented for this form and written from the author's own ideas; no published text, reference work or editorial practice was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the transition choices, explanation and distractor notes to clarify the whole-argument link.
   registered:
     objects:
     - Fenrow Regional Dictionary
@@ -37,10 +38,10 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Nevertheless,
-  B: Previously,
+  A: Even so,
+  B: At first,
   C: Accordingly,
-  D: In contrast,
+  D: Meanwhile,
 key: C
 support:
   quotes:
@@ -49,14 +50,14 @@ rationale:
 - type: paragraph
   text: Choice C is correct. The first sentence states the editor's rule that every word needs a quotation of actual use, the second says that none of the new entries had one, and the last describes the editor sending every entry back for such a sentence. The action follows from the rule, and Accordingly introduces a consequence.
 - type: paragraph
-  text: Choice A would signal that the editor acted despite the rule or the entries, but the editor acts because of them. Choice B would put the action before the entries were submitted, but the entries had to arrive first. Choice D would set the editor's action against what the volunteers did, though it carries out the editor's belief.
+  text: Choice A would present the editor's response as surprising despite the missing quotations, though it follows directly from the rule. Choice B would suggest the editor initially responded this way before later changing course, but no later change is described. Choice D would place the response alongside the volunteers' submission, while the argument links it to the rule and the entries' failure to meet it.
 distractors:
 - option: A
   error: contrast-for-consequence
-  note: Signals that the editor acted despite the entries or the stated rule, when the editor's action follows from the rule.
+  note: Frames the response as surprising despite the missing quotations, though the editor's rule explains the response.
 - option: B
-  error: earlier-time-for-consequence
-  note: Signals that the editor's action happened before the entries were submitted, but the entries had to arrive first.
+  error: initial-time-for-consequence
+  note: Suggests this was the editor's initial response before a later change, but the passage describes no change in policy or action.
 - option: D
-  error: opposition-for-consequence
-  note: Signals that the editor's action differs from what the volunteers did, but the sentence carries out the editor's stated belief and does not oppose anything.
+  error: simultaneity-for-consequence
+  note: Places the response alongside the volunteers' submission, but the argument explains it as enforcement of the rule after the entries fail to meet it.
