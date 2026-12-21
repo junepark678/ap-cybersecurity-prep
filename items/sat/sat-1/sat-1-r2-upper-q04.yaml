@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q04
+slot:
+  number: 4
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The survey, the Orrin Karst and its ponds and every finding in the passage are invented for this form; no study or published text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Orrin Karst
+fingerprint:
+  task_shape: complete-with-word
+  concept: first-analysis-confounded
+  evidence_kind: logical-reversal
+  direction: apparent-then-corrected
+passage:
+  kind: text
+  paragraphs:
+  - 'A survey of the cave ponds of the invented Orrin Karst appeared at first to ______ the hypothesis that high salinity limits the number of crustacean species a pond can support: the saltiest pond held more species than any other. A second analysis corrected for the saltiest pond also being the largest. It showed that larger ponds held more species at every salinity and that, with size held constant, species did decline as salinity rose.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: corroborate
+  B: undermine
+  C: illustrate
+  D: anticipate
+key: B
+support:
+  quotes:
+  - the saltiest pond held more species than any other
+  - with size held constant, species did decline as salinity rose
+rationale:
+- type: paragraph
+  text: Choice B is correct. The hypothesis says that high salinity limits the number of species, yet the saltiest pond held the most species, so the first result appeared to weaken the hypothesis. The second analysis then removed that appearance by accounting for pond size. Undermine means to weaken.
+- type: paragraph
+  text: Choice A describes what the second analysis did once size was held constant, not what the first result appeared to do. Choice C would treat the saltiest pond's high count as an example of the hypothesis, when it runs against it. Choice D says the survey foresaw the hypothesis, which is not a way a result relates to a claim.
+distractors:
+- option: A
+  error: second-analysis-for-first
+  note: Describes what the second analysis did, not what the first result appeared to do when the saltiest pond held the most species.
+- option: C
+  error: treats-result-as-example
+  note: Treats the saltiest pond's high count as an example of the hypothesis, when a high count at high salinity runs against it.
+- option: D
+  error: unrelated-relation
+  note: Suggests the survey foresaw the hypothesis, which does not describe how a result relates to a claim about salinity and species.
