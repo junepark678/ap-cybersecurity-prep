@@ -1,8 +1,0 @@
-- line: claude-fable
-  model: claude-fable-5-2
-  date: '2026-12-21'
-  sha256: 9b22be815c6ba805d4611c18b31da9bbbf97fdc25655a889ec80026eb6cc4fba
-- line: gpt-astra
-  model: gpt-6.3-astra
-  date: '2026-12-21'
-  sha256: b20260768dfeb6f8d6ead2d5965a5d5b05416481f237879d31ec2893270924ca

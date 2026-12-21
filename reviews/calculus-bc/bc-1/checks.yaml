@@ -117,7 +117,7 @@ inventory:
   state: checked
 - id: bc-1-mcq-b-q09
   slot_sha256: 473349860172d978a95e2172559e20e28c074167fee74e8c13c36c92cb5e21b4
-  state: checked
+  state: drafted
 - id: bc-1-mcq-b-q10
   slot_sha256: 7a737f19a078822965220565d60a272420aa96675fcd3c0e364ad6d9ac182920
   state: checked
@@ -1790,36 +1790,12 @@ rows:
   adjudication: null
 - item: bc-1-mcq-a-q25
   response_format: choice-4
-  item_hash: bb35a5dac299ccd6a80b3d2e2b6ac183aa1cd670adacb27d1ef0922fa4589397
+  item_hash: ed33b105c8bf4414159ded8bd98cdbd9fd6504891e7aa1f09eac20509d1cb6e4
   author:
     model: claude-sonnet-5-5
     family: claude
   key: A
-  solves:
-  - solver:
-      model: claude-fable-5-2
-      family: claude
-    blind: true
-    sealed_sha256: 9b22be815c6ba805d4611c18b31da9bbbf97fdc25655a889ec80026eb6cc4fba
-    item_hash: bb35a5dac299ccd6a80b3d2e2b6ac183aa1cd670adacb27d1ef0922fa4589397
-    answer: A
-    value: null
-    method: 'Horizontal slices for 0 <= y <= 3: right curve x = 3y, left curve x =
-      y^2, so area = integral of (3y - y^2) dy.'
-    seconds: 70
-    agrees: true
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: b20260768dfeb6f8d6ead2d5965a5d5b05416481f237879d31ec2893270924ca
-    item_hash: bb35a5dac299ccd6a80b3d2e2b6ac183aa1cd670adacb27d1ef0922fa4589397
-    answer: A
-    value: null
-    method: A horizontal strip extends from x = y² to x = 3y. Integrate its width
-      3y − y² from y = 0 to y = 3.
-    seconds: 65
-    agrees: true
+  solves: []
   machine:
     kind: structural
     reference: A
@@ -1846,27 +1822,29 @@ rows:
         so the picture does not pick an option.
     figure:
       result: adjudicated
-      detail: 'bc-1-F008: rounded values in the long description now read "about";
-        the SVG is unchanged, still drawn to its spec, and neither text states the
-        key.'
+      detail: 'bc-1-F018: the left end, where the curves meet at the origin, no longer
+        reads as the edge x = 0; both ends are given as the points where the curves
+        meet. The SVG is unchanged, still drawn to its spec, and neither text states
+        the key.'
     scope:
       result: n/a
       detail: multiple-choice item
     time:
-      result: clear
-      detail: Blind solves claude-fable 70 s, gpt-astra 65 s; within 180 s (1.5 x
-        the planned 120 s).
+      result: n/a
+      detail: revised item; time is judged after the blind re-solve
   status: adjudicated
   adjudication:
     id: bc-1-A003
     outcome: item-revised
     by: *id001
     date: '2026-12-21'
-    rationale: 'Figure text only: the long description now reads "about" for the rounded
-      curve ends (same generator fix as bc-1-F005). Stem, options, key and figure
-      are unchanged. No solve dissented. Re-solved blind by both lines from whole-form
-      packets (seals b2026076, 9b22be81); both agree.'
-    supersedes_hash: 9ea0b2854db3eddc78417ff70696734510fad36163cc42ed5c55e5de47d9685d
+    rationale: 'Figure text only, revised twice. After round 1 (supersedes 9ea0b285):
+      rounded curve ends read "about" (bc-1-F008). After the round-2 re-solve (bc-1-F018):
+      the long description named the vertical line x = 0 as the left boundary of a
+      region that touches it only at the origin; both ends are now the points where
+      the curves meet. Stem, options, key and SVG are unchanged. No solve dissented
+      in either round. Both lines re-solve the new hash blind.'
+    supersedes_hash: bb35a5dac299ccd6a80b3d2e2b6ac183aa1cd670adacb27d1ef0922fa4589397
     superseded_dissenting_lines: []
 - item: bc-1-mcq-a-q26
   response_format: choice-4
@@ -2672,37 +2650,13 @@ rows:
   adjudication: null
 - item: bc-1-mcq-b-q09
   response_format: choice-4
-  item_hash: 8bcec7f4ba56c53c51ad885c5f8d11225d575f5cccb9d1e9050cd2727a9ec1c1
+  item_hash: 2af05eae5a9f80951bd62b7bbbd9dceb1838d3e42ebe03280286b60603351d9b
   author:
     model: claude-sonnet-5-5
     family: claude
   key: C
   key_value: '232.802'
-  solves:
-  - solver:
-      model: claude-fable-5-2
-      family: claude
-    blind: true
-    sealed_sha256: 9b22be815c6ba805d4611c18b31da9bbbf97fdc25655a889ec80026eb6cc4fba
-    item_hash: 8bcec7f4ba56c53c51ad885c5f8d11225d575f5cccb9d1e9050cd2727a9ec1c1
-    answer: C
-    value: '232.802'
-    method: 'Curves meet at x = 2.5035. Washers about y = -2: pi * integral from 0
-      to 2.5035 of [(8 - x)^2 - (e^(x/2) + 2)^2] dx = 232.802.'
-    seconds: 150
-    agrees: true
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: b20260768dfeb6f8d6ead2d5965a5d5b05416481f237879d31ec2893270924ca
-    item_hash: 8bcec7f4ba56c53c51ad885c5f8d11225d575f5cccb9d1e9050cd2727a9ec1c1
-    answer: C
-    value: '232.802'
-    method: Solve 6 − a = e^(a/2) for a ≈ 2.504. Numerically integrate the washer
-      area π[(8 − x)² − (e^(x/2) + 2)²] from 0 to the unrounded a.
-    seconds: 145
-    agrees: true
+  solves: []
   machine:
     kind: numeric
     reference: '232.8023274037'
@@ -2728,28 +2682,28 @@ rows:
         in the stem or the figure.
     figure:
       result: adjudicated
-      detail: 'bc-1-F005: rounded values in the long description now read "about";
-        the SVG is unchanged, still drawn to its spec, and neither text states the
-        key.'
+      detail: 'bc-1-F019: the right end, where the curves meet, is given as that point
+        and no longer as the edge x = about 2.5; the y-axis edge stays. The SVG is
+        unchanged, still drawn to its spec, and neither text states the key.'
     scope:
       result: n/a
       detail: multiple-choice item
     time:
-      result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 145 s; within 330 s (1.5
-        x the planned 220 s).
+      result: n/a
+      detail: revised item; time is judged after the blind re-solve
   status: adjudicated
   adjudication:
     id: bc-1-A004
     outcome: item-revised
     by: *id001
     date: '2026-12-21'
-    rationale: 'Figure text only: the intersection and the rounded marked coordinates
-      now read "about" (bc_figures marks any value two decimals round). No key value
-      is stated. Stem, options, key and SVG are unchanged. No solve dissented. Re-solved
-      blind by both lines from whole-form packets (seals b2026076, 9b22be81); both
-      agree.'
-    supersedes_hash: aa43ff06f64f44faeb1e1471c5de3ae719726d3bb1dccc7c58fb85939916858e
+    rationale: 'Figure text only, revised twice. After round 1 (supersedes aa43ff06):
+      the intersection and rounded marked coordinates read "about" (bc-1-F005). After
+      the round-2 re-solve (bc-1-F019, from the audit of bc-1-F018): the right end
+      is given as the point where the curves meet, not as an edge. No key value is
+      stated. Stem, options, key and SVG are unchanged. No solve dissented in either
+      round. Both lines re-solve the new hash blind.'
+    supersedes_hash: 8bcec7f4ba56c53c51ad885c5f8d11225d575f5cccb9d1e9050cd2727a9ec1c1
     superseded_dissenting_lines: []
 - item: bc-1-mcq-b-q10
   response_format: choice-4
@@ -5194,3 +5148,20 @@ findings:
     "both steps" asks for. The revision under bc-1-F003 and bc-1-A008 does: b2 names
     the three accepted accounts of the second step, and both lines earned b2 under
     it in the re-solve.'
+- id: bc-1-F018
+  item: bc-1-mcq-a-q25
+  kind: figure
+  status: fixed
+  summary: 'claude-fable, round-2 note: the long description said the region is bounded
+    "on the left by the vertical line x = 0", but the curves meet there only at the
+    origin, so the y-axis is no edge of the region and the phrase points toward integrating
+    against it. Ruled a misleading clue (tracker #336). The generator now gives an
+    end where the curves meet as that point (bc-1-A003).'
+- id: bc-1-F019
+  item: bc-1-mcq-b-q09
+  kind: figure
+  status: fixed
+  summary: 'Adjudicator, from the generator audit of bc-1-F018: "on the right by x
+    = about 2.5 where the two curves meet" named a right edge of no length. It now
+    reads "on the right the two curves meet at (about 2.5, about 3.5)"; the left edge
+    on the y-axis is real and stays (bc-1-A004).'
