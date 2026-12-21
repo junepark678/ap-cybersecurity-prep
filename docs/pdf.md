@@ -43,8 +43,8 @@ pull request runs separate fixture and study jobs. Manual dispatch accepts
 and `all`. The last option includes the study collection, fixtures and all
 exam directories with a manifest.
 
-Every fixture with a manifest builds on A4, including `fx-mini`, `fx-full` and
-`fx-verify`. The mini fixture also builds on Letter. The script keeps
+Every fixture with a manifest or versioned plan builds on A4, including
+`fx-mini`, `fx-full`, `fx-verify` and the BC and SAT fixtures. The mini fixture also builds on Letter. The script keeps
 available PDFs, 150 dpi page images, per-document TeX logs, checksums and the
 render log even if a check fails. The fast tests run in core CI. The PDF job
 sets `APCY_PDF_PROOFS` to the output root for the additional end-to-end tests.
@@ -135,3 +135,14 @@ the final empty segment. Hash each page including spaces and newlines, excluding
 the form feed. Match rows in `pages` by PDF filename (`document`) and one-based
 `page`, then compare `sha256`. This measures text changes. Inspect the images
 for changes in drawings, type and spacing.
+
+## Versioned plans and mathematical study material
+
+Pass a directory containing `plan.json` and module keys to `apcy render`.
+The [versioned print contract](contracts.md#versioned-print-materials) describes
+the module booklets, answer sheets, routing pages and local tally. LuaLaTeX
+uses `amsmath`, `unicode-math` and Latin Modern Math for these PDFs. To put
+a formula in study Markdown, write `\(…\)` for inline math or `\[…\]` for a
+display, using the subset in ADR 0005. Keep each math span on one line inside
+a blockquote or list item. Elsewhere, math spans can cross blank lines. Escapes
+outside formulas follow Markdown rules, and code spans and fences remain literal.

@@ -60,10 +60,10 @@ export const SAMPLING = {
   /** A sign change is a root only when |f| at both ends of the closed bracket is below this many pixels of height. */
   rootResidualPx: 1e-3,
   /**
-   * A touching root needs |f| at the minimum within this many rounding errors (2^-52) of the magnitude of the values nearby,
-   * or of 1 where they are smaller: what evaluating the expression near its minimum can leave over, and no more. It does not
-   * depend on the height of the view (a vertex at 0.0001 is not a touch on a view a billion tall). Sixteen covers a
-   * handful of terms cancelling (x^2 - 2x + 1), each with half a unit of rounding.
+   * The rounding allowance, in rounding errors (2^-52), of every test that tells a root, a jump and a touch from the noise of
+   * evaluating the expression: it is taken of the values the test itself looked at (the converged bracket and the probes
+   * beside it), never of a size of one, so multiplying f by a constant changes no decision. Sixteen covers a handful of terms
+   * cancelling (x^2 - 2x + 1), each with half a unit of rounding. A touch is judged by `touchLimit`, a jump by `twoLevels`.
    */
   touchEpsilons: 16,
   /** A bracket is closed when it is narrower than this share of a column (a hundred-billionth), or its ends are adjacent doubles. */
@@ -125,6 +125,8 @@ const GOLDEN = (Math.sqrt(5) - 1) / 2;
 /** Halvings over which the step between the ends of a closing bracket must stay level to be a jump on a slope. */
 const LEVEL_HALVINGS = 6;
 /** Bracket widths outside it at which a jump on a slope must still be at its two levels: far enough that rounding noise, which repeats from one double to the next, has changed. */
+/** How many spacings of doubles from the minimum the touch test looks at (32, 64, 96). */
+const TOUCH_REACH = [32, 64, 96] as const;
 const LEVEL_REACH = [1, 2, 4, 16, 256, 4096, 65536] as const;
 /** 0.707...: with its complement, two more fractions that are neither dyadic nor the golden ones, for what the others cannot rule out. */
 const SQRT_HALF = Math.SQRT1_2;
@@ -441,37 +443,39 @@ export function* sampleFunction(
     // least as the fifth root of the bracket (a vertical tangent falls as the cube root).
     // The test is against the step the search started with: a bracket that closed in a few probes (adjacent doubles, in a deep
     // zoom) has no earlier step of its own to be compared with.
-    if (persists() && (!tiny() || (yield* twoLevels(a, b, low, high)))) return { kind: 'break', low, high, at };
+    if (persists() && (!tiny() || (yield* twoLevels(low, high, LEVEL_REACH)))) return { kind: 'break', low, high, at };
     // A step that fell from the start (a slope) and then stopped falling is a jump on a slope (x - 0.3 + 0.002 floor(x - 0.3)
     // + 0.001: the slope gives the start step, the jump is what stays): a break, though it is smaller than the start-referenced
-    // test allows for. It must stay level (within a factor of two) over the last six halvings, be more than rounding leaves
-    // over near a zero (the touch allowance), and the values just outside the bracket must stay at its two levels (`twoLevels`):
-    // the rounding noise of a root (x^3 - 9x^2 + 27x - 27 near 3, whose terms are 81) can stay level for a few halvings, but wanders.
+    // test allows for. It must stay level (within a factor of two) over the last six halvings, and the values just outside the
+    // bracket must stay at its two levels (`twoLevels`): the rounding noise of a root (x^3 - 9x^2 + 27x - 27 near 3, whose terms
+    // are 81) can stay level for a few halvings, but wanders.
     if (steps.length >= LEVEL_HALVINGS) {
       const last = steps.slice(-LEVEL_HALVINGS);
-      const smallest = Math.min(...last);
-      if (smallest > SAMPLING.touchEpsilons * Number.EPSILON * Math.max(1, Math.abs(a.y), Math.abs(b.y)) && Math.max(...last) <= 2 * smallest && (yield* twoLevels(a, b, low, high, LEVEL_REACH))) return { kind: 'break', low, high, at };
+      if (Math.max(...last) <= 2 * Math.min(...last) && (yield* twoLevels(low, high, LEVEL_REACH))) return { kind: 'break', low, high, at };
     }
     if (closed && Math.max(Math.abs(low.y), Math.abs(high.y)) <= rootBar) return { kind: 'root', x: Math.abs(low.y) <= Math.abs(high.y) ? low.x : high.x };
     return { kind: 'unresolved', low, high, at };
   }
 
   /**
-   * Whether a closed bracket whose ends are both under the root bar holds a jump: the step is more than rounding leaves over
-   * near a zero (the touch allowance), and the values just outside the bracket stay at its two levels. Rounding noise around a
-   * root (x^5 - 5x^4 + ... - 1 near 1) is under the allowance or wanders by as much as the step.
+   * Whether a closed bracket holds a jump: the values on each side of it, looked at well outside the bracket, stay at the level
+   * of the end beside them (within a quarter of the step, however large or small the step is), where the rounding noise of a
+   * root wanders by as much as the step does. Nothing in it has a size of its own: the step is measured against the variation
+   * seen on each side, and against what rounding leaves of the largest value looked at (`touchEpsilons` of them).
    */
-  function* twoLevels(a: Point, b: Point, low: Point, high: Point, multiples: readonly number[] = [1, 2, 4]): Generator<void, boolean> {
+  function* twoLevels(low: Point, high: Point, multiples: readonly number[]): Generator<void, boolean> {
     const width = high.x - low.x;
     const step = Math.abs(high.y - low.y);
-    if (step <= SAMPLING.touchEpsilons * Number.EPSILON * Math.max(1, Math.abs(a.y), Math.abs(b.y))) return false;
+    let wander = 0;
+    let largest = Math.max(Math.abs(low.y), Math.abs(high.y));
     for (const k of multiples) {
       const left = yield* evaluate(low.x - k * width);
       const right = yield* evaluate(high.x + k * width);
       if (left === undefined || right === undefined) return true;
-      if (Math.abs(left - low.y) > step / 4 || Math.abs(right - high.y) > step / 4) return false;
+      wander = Math.max(wander, Math.abs(left - low.y), Math.abs(right - high.y));
+      largest = Math.max(largest, Math.abs(left), Math.abs(right));
     }
-    return true;
+    return step > 4 * wander && step > SAMPLING.touchEpsilons * Number.EPSILON * largest;
   }
 
   /** Whether a lone zero sample between values of opposite sign is a crossing: the values beside it must fall away to it. */
@@ -482,6 +486,41 @@ export function* sampleFunction(
     if (left === undefined || right === undefined) return false;
     const bound = 0.1 * Math.min(Math.abs(before.y), Math.abs(after.y));
     return Math.abs(left) <= bound && Math.abs(right) <= bound;
+  }
+
+  /**
+   * Whether the lowest |f| that was found (`found`) is a touch of zero: the bar f must meet to be taken for a root, or null.
+   * Where f is exactly zero it is one. Otherwise |f| has to reach zero to within what evaluating it leaves over, and that is
+   * read off f itself, not off a size of one. |f| is looked at on each side at 32, 64 and 96 spacings of doubles from the
+   * minimum, far enough that a corner (3 |x - 9|) or a vertex (a (x - r)^2) is what it looks like and the rounding noise of an
+   * expanded polynomial is not. The line through the nearest two samples of a side is carried back to the minimum; a corner
+   * lying between two doubles puts its two lines off by as much each way (|x + 1| at -1 + 1e-16: 1e-16 above zero from one
+   * side and the same below it from the other), so their mean is where |f| is at the corner, and it must be zero to within
+   * three times how far the third sample of each side is from its line (the noise, or the curvature) and `touchEpsilons`
+   * rounding errors of the largest sample. So `3 |x - 9| + 1e-14` is not a touch whatever the size of the numbers (the lines
+   * meet at 1e-14 and nothing wanders), `|x^2 - 2|` at its irrational corner is (they meet at zero, to within noise), and
+   * multiplying f by a constant changes neither.
+   */
+  function* touchLimit(found: Point): Generator<void, number | null> {
+    if (found.y === 0) return 0;
+    const spacing = Math.max(Math.abs(found.x) * 2 ** -52, dx * 2 ** -52);
+    let apex = 0;
+    let room = 0;
+    let largest = Math.abs(found.y);
+    for (const side of [-1, 1]) {
+      const levels: number[] = [];
+      for (const k of TOUCH_REACH) {
+        const y = yield* evaluate(found.x + side * k * spacing);
+        if (y === undefined) return null;
+        levels.push(Math.abs(y));
+      }
+      const [near, middle, far] = levels as [number, number, number];
+      apex += (2 * near - middle) / 2;
+      room += 3 * Math.abs(far - 2 * middle + near);
+      largest = Math.max(largest, near, middle, far);
+    }
+    room += SAMPLING.touchEpsilons * Number.EPSILON * largest;
+    return apex <= room ? Math.max(Math.abs(found.y), room) : null;
   }
 
   /** The smallest |f| on `[lo, hi]` by golden-section search, or undefined where the curve has no value. */
@@ -520,15 +559,14 @@ export function* sampleFunction(
       }
       if (Math.abs(best.y) <= 0) break;
     }
-    // A corner (3 |x - 9|) can sit exactly between the last two doubles the search reached, which tie: the double between them is
-    // the corner. When the two best samples tie to within the touch allowance and have a double between them, it is looked at.
+    // The minimum can sit exactly between the last two doubles the search reached (3 |x - 9| at 9, abs(exp(x) - 3) at ln 3, whose two
+    // best samples are 4e-16 and 9e-16 from it): the double between the two best samples is looked at, and kept if it is lower.
     if (best.y !== 0) {
       let second: Point | undefined;
       for (const point of seen) if (point.x !== best.x && (second === undefined || Math.abs(point.y) < Math.abs(second.y))) second = point;
       if (second !== undefined) {
-        const allowance = SAMPLING.touchEpsilons * Number.EPSILON * Math.max(1, Math.abs(best.y), Math.abs(second.y));
         const middle = best.x + (second.x - best.x) / 2;
-        if (Math.abs(Math.abs(second.y) - Math.abs(best.y)) <= allowance && middle !== best.x && middle !== second.x) {
+        if (middle !== best.x && middle !== second.x) {
           const y = yield* evaluate(middle);
           if (y !== undefined && Math.abs(y) < Math.abs(best.y)) best = { x: middle, y };
         }
@@ -729,6 +767,13 @@ export function* sampleFunction(
         return raw;
       }
     }
+    /** The column unit nearest `raw`, when it lies within `[lo, hi]` and f there is exactly zero; otherwise null. */
+    function* zeroNear(raw: number, lo: number, hi: number): Generator<void, number | null> {
+      const at = tidy(Math.round(raw / unit) * unit || 0);
+      if (at < lo || at > hi || Math.abs(at - raw) > unit) return null;
+      const y = yield* evaluate(at);
+      return y === 0 ? at : null;
+    }
     function* addRoot(found: number, bar: number): Generator<void> {
       const x = yield* snap(found, bar);
       if (roots.some(root => Math.abs(root - x) <= dx / 8)) return;
@@ -783,7 +828,7 @@ export function* sampleFunction(
             } else if (before !== 0 && after !== 0) {
               // An isolated zero sample between two values of one sign: the curve touches zero there. It is judged by the touch
               // allowance, not the crossing tolerance, so it moves (to 0, say) only where f is zero to within rounding there.
-              const limit = SAMPLING.touchEpsilons * Number.EPSILON * Math.max(1, Math.abs(before), Math.abs(after));
+              const limit = SAMPLING.touchEpsilons * Number.EPSILON * Math.max(Math.abs(before), Math.abs(after));
               yield* addRoot(px(k), limit);
             } else {
               yield* addRoot(px(k), rootBar);
@@ -802,8 +847,14 @@ export function* sampleFunction(
             if (near && !roots.some(root => Math.abs(root - x1) <= 2 * dx)) {
               touches += 1;
               const found = yield* guarded(lowest(x0, x2), x1);
-              const limit = SAMPLING.touchEpsilons * Number.EPSILON * Math.max(1, a0, a1, a2);
-              if (found && Math.abs(found.y) <= limit) yield* addRoot(found.x, limit);
+              const limit = found ? yield* guarded(touchLimit(found), found.x) : null;
+              if (found && limit !== null && limit !== undefined) yield* addRoot(found.x, limit);
+              else if (found) {
+                // Cancellation can leave the same small residual at every double beside the minimum (x^2 - 6x + 9 at 3, exp(x) - 1 - x at 0),
+                // which reads as an offset: the column unit nearest the minimum is a touch if f there is exactly zero.
+                const exact = yield* guarded(zeroNear(found.x, x0, x2), found.x);
+                if (exact !== null && exact !== undefined) yield* addRoot(exact, 0);
+              }
             }
           }
         }

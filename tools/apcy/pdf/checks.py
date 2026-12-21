@@ -10,6 +10,7 @@ import unicodedata
 from pathlib import Path
 
 from apcy.content_text import collapse
+from apcy.pdf.plan import PlanDocument
 from apcy.pdf.report import Report
 from apcy.pdf.student import STUDENT_DOCUMENTS, PrivateMaterial, check_sheet
 from apcy.pdf.study import StudyDocument
@@ -38,7 +39,7 @@ def check_text(value: str) -> None:
             raise ValueError(f"invalid character U+{ord(char):04X} in text layer")
 
 
-def check_fonts(report: str) -> None:
+def check_fonts(report: str, *, math: bool = False) -> None:
     rows = report.splitlines()[2:]
     if not rows or not (FONTS / "OFL.txt").is_file():
         raise ValueError("missing fonts or font licence")
@@ -47,7 +48,8 @@ def check_fonts(report: str) -> None:
         if len(fields) < 7:
             raise ValueError(f"invalid pdffonts row: {row}")
         name = fields[0].split("+")[-1]
-        if name not in FONT_NAMES or fields[-5] != "yes" or fields[-3] != "yes":
+        allowed = FONT_NAMES | ({"LatinModernMath-Regular"} if math else set())
+        if name not in allowed or fields[-5] != "yes" or fields[-3] != "yes":
             raise ValueError(f"unexpected, unembedded or unmapped font: {row}")
 
 
@@ -84,7 +86,7 @@ def check_worksheet(content: str) -> None:
 
 
 def inspect(
-    pdf: Path, paper: str, material: PrivateMaterial | StudyDocument, report: Report
+    pdf: Path, paper: str, material: PrivateMaterial | StudyDocument | PlanDocument, report: Report
 ) -> list[dict]:
     def poppler(*args: str) -> str:
         return subprocess.check_output(args).decode("utf-8")
@@ -96,7 +98,10 @@ def inspect(
         info = poppler("pdfinfo", str(pdf))
         check_info(info, paper)
     with report.check("fonts", pdf.name):
-        check_fonts(poppler("pdffonts", str(pdf)))
+        math = isinstance(material, PlanDocument) or (
+            isinstance(material, StudyDocument) and material.has_math
+        )
+        check_fonts(poppler("pdffonts", str(pdf)), math=math)
     texts = []
     with report.check("text", pdf.name):
         pages = poppler("pdftotext", "-layout", "-eol", "unix", str(pdf), "-")
@@ -112,6 +117,9 @@ def inspect(
     content = "\n".join(texts)
     if isinstance(material, StudyDocument):
         inspect_study(pdf, material, texts, report)
+    elif isinstance(material, PlanDocument):
+        with report.check("references", pdf.name):
+            material.check_references(content)
     elif pdf.stem in STUDENT_DOCUMENTS:
         with report.check("leak", pdf.name):
             material.check(content)

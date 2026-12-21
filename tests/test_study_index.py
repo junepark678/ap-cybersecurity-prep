@@ -12,6 +12,7 @@ import yaml
 from apcy import council
 from apcy.assemble import main as compile_exam
 from apcy.study import coverage, parse_guide
+from apcy.study import main as study_main
 from apcy.study_index import generate_index
 from apcy.yamlio import load_yaml
 from helpers import FIXTURES, edit_yaml
@@ -214,6 +215,34 @@ def test_failed_replacement_restores_existing_files_and_removes_new_ones(repo: P
     monkeypatch.setattr(Path, "replace", fail_third)
     assert "cannot publish glossary" in generate_index(repo)[0]
     assert _snapshot(repo) == before
+
+
+@pytest.mark.parametrize("check", [False, True])
+def test_study_index_reports_guide_constructor_line_and_exit(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], check: bool
+) -> None:
+    path = repo / "study/guides/unit-1.md"
+    path.write_text(
+        "---\nprobe: !!timestamp bad\n---\n# Guide [coverage: LO-1.1.A]\n", encoding="utf-8"
+    )
+    monkeypatch.chdir(repo)
+    args = ["index"] + (["--check"] if check else [])
+    assert study_main(args) == 1
+    diagnostic = capsys.readouterr().err
+    assert f"{path}:2: YAML error:" in diagnostic
+    assert "Traceback" not in diagnostic
+
+
+def test_study_index_reports_missing_guide_as_os_error(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = repo / "study/guides/unit-1.md"
+    path.unlink()
+    monkeypatch.chdir(repo)
+    assert study_main(["index", "--check"]) == 1
+    diagnostic = capsys.readouterr().err
+    assert str(path) in diagnostic and "No such file or directory" in diagnostic
+    assert "invalid UTF-8" not in diagnostic
 
 
 def _compile_fixture(root: Path, exam: str) -> Path:

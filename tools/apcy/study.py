@@ -12,20 +12,29 @@ import difflib
 import getpass
 import re
 import shlex
+import stat
 import subprocess
 import sys
 import tempfile
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Literal
 from urllib.parse import unquote
 
-import yaml
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 from apcy.content_text import CODE, Segment, scan_text
 from apcy.example_grammar import validate_argv
+from apcy.yamlio import (
+    LoadError,
+    LoadErrorKind,
+    guide_stat,
+    load_safe_yaml,
+    load_safe_yaml_text,
+    read_guide_text,
+)
 
 STUDY_PATHS = (Path("study/guides"), Path("study/reference"))
 TAG = re.compile(r"\[coverage:\s*([^\]]+)\]")
@@ -57,13 +66,19 @@ class Heading:
     slug: str
 
 
+@dataclass(frozen=True)
+class GuideError:
+    kind: LoadErrorKind | Literal["front-matter"]
+    message: str
+
+
 @dataclass
 class Guide:
     """Everything lint, coverage and run-examples need, from one parse."""
 
     path: Path
     front_matter: str | None
-    front_matter_error: str | None
+    front_matter_error: GuideError | None
     metadata: object
     headings: list[Heading] = field(default_factory=list)
     fences: list[Fence] = field(default_factory=list)
@@ -162,9 +177,15 @@ def _is_closed(fence: Token, lines: list[str]) -> bool:
 
 
 def parse_guide(path: Path) -> Guide:
-    text = path.read_text(encoding="utf-8")
+    try:
+        text = read_guide_text(path)
+    except LoadError as exc:
+        label = (
+            "invalid UTF-8" if exc.kind == LoadErrorKind.DECODE else "cannot read guide"
+        )
+        return Guide(path, None, GuideError(exc.kind, f"{label}: {exc}"), None)
     front: str | None = None
-    front_error: str | None = None
+    front_error: GuideError | None = None
     metadata: object = None
     body = text
     match = _FRONT.match(text)
@@ -172,13 +193,15 @@ def parse_guide(path: Path) -> Guide:
         front = match.group("body")
         body = text[match.end() :]
         try:
-            metadata = yaml.safe_load(front)
-        except (yaml.YAMLError, ValueError) as exc:  # e.g. date: 2026-02-31
-            front_error = f"invalid YAML front matter: {exc}"
+            metadata = load_safe_yaml_text(
+                front, path, line_offset=text[: match.start("body")].count("\n")
+            )
+        except LoadError as exc:  # e.g. date: 2026-02-31
+            front_error = GuideError(exc.kind, f"invalid YAML front matter: {exc}")
     elif _FRONT_START.match(text):
-        front_error = "unterminated YAML front matter"
+        front_error = GuideError("front-matter", "unterminated YAML front matter")
     else:
-        front_error = "missing YAML front matter"
+        front_error = GuideError("front-matter", "missing YAML front matter")
     guide = Guide(path, front, front_error, metadata)
     env: dict = {}
     tokens = _MD.parse(body, env)
@@ -279,8 +302,8 @@ def framework_ids(root: Path) -> tuple[set[str], set[str]]:
     for path in sorted((root / "specs/framework").rglob("*")):
         if path.is_file() and path.suffix.lower() in {".yaml", ".yml"}:
             try:
-                visit(yaml.safe_load(path.read_text(encoding="utf-8")))
-            except (yaml.YAMLError, ValueError) as exc:  # includes UnicodeDecodeError
+                visit(load_safe_yaml(path))
+            except LoadError as exc:
                 raise FrameworkError(f"{path}: cannot read framework YAML: {exc}") from exc
     return los, eks
 
@@ -294,13 +317,16 @@ def _guide_children(inline: Token) -> Iterator[Token]:
 
 def guide_artifacts(path: Path) -> Iterator[Segment]:
     """Keep code spans in their sentence so file verbs still apply across Markdown runs."""
-    text = path.read_text(encoding="utf-8")
+    text = read_guide_text(path)
     front = _FRONT.match(text)
     offset = 0
     if front:
+        yaml_line_offset = text[: front.start("body")].count("\n")
         offset = text[: front.end()].count("\n")
         text = text[front.end() :]
-        metadata = yaml.safe_load(front.group("body"))
+        metadata = load_safe_yaml_text(
+            front.group("body"), path, line_offset=yaml_line_offset
+        )
         if isinstance(metadata, dict) and isinstance(metadata.get("title"), str):
             yield Segment("line 1", metadata["title"])
     for token in _MD.parse(text):
@@ -328,10 +354,40 @@ def guide_artifacts(path: Path) -> Iterator[Segment]:
             yield Segment(field, rendered, inline_code=tuple(spans))
 
 
-def guide_files(path: Path) -> list[Path]:
-    if path.is_file():
+def guide_candidates(path: Path, *, missing_ok: bool = False) -> list[Path]:
+    """List candidate names without requiring discovered entries to be readable."""
+    try:
+        root = guide_stat(path, allow_directory=True)
+    except LoadError as error:
+        if missing_ok and isinstance(error.__cause__, FileNotFoundError) and not path.is_symlink():
+            return []
+        raise
+    if not stat.S_ISDIR(root.st_mode):
         return [path]
     return sorted(item for item in path.rglob("*.md") if item.name.lower() != "readme.md")
+
+
+def guide_files(
+    path: Path, *, missing_ok: bool = False, errors: list[str] | None = None
+) -> list[Path]:
+    try:
+        candidates = guide_candidates(path, missing_ok=missing_ok)
+    except (LoadError, OSError) as error:
+        if errors is None:
+            raise
+        errors.append(str(error))
+        return []
+    files = []
+    for item in candidates:
+        try:
+            guide_stat(item)
+        except LoadError as error:
+            if errors is None:
+                raise
+            errors.append(str(error))
+        else:
+            files.append(item)
+    return files
 
 
 def _link_errors(guide: Guide) -> list[str]:
@@ -340,21 +396,30 @@ def _link_errors(guide: Guide) -> list[str]:
         destination = raw.strip()
         if _EXTERNAL.match(destination):
             continue
-        target, _, fragment = destination.partition("#")
-        target = unquote(target)
+        encoded_target, _, fragment = destination.partition("#")
+        target = unquote(encoded_target)
+        if "\x00" in target:
+            errors.append(f"broken link or image: {encoded_target}")
+            continue
         fragment = unquote(fragment)
         local = guide.path.parent / target if target else guide.path
         if target.startswith("/"):
             errors.append(f"link or image must be relative: {target}")
             continue
-        if target and not local.exists():
+        markdown_fragment = bool(target and fragment and local.suffix.lower() == ".md")
+        if target and not markdown_fragment and not local.exists():
             errors.append(f"broken link or image: {target}")
             continue
         if fragment:
             if not target:
                 slugs = guide.slugs
-            elif local.suffix.lower() == ".md" and local.is_file():
-                slugs = parse_guide(local).slugs
+            elif markdown_fragment:
+                linked_guide = parse_guide(local)
+                issue = linked_guide.front_matter_error
+                if issue and issue.kind != "front-matter":
+                    errors.append(f"{local}: {issue.message}")
+                    continue
+                slugs = linked_guide.slugs
             else:
                 continue
             if fragment not in slugs:
@@ -381,7 +446,7 @@ def validate_guide(path: Path, known_los: set[str], known_eks: set[str]) -> list
 
     guide = parse_guide(path)
     if guide.front_matter_error:
-        return [relative(guide.front_matter_error)]
+        return [relative(guide.front_matter_error.message)]
     errors: list[str] = []
     if schema_error := front_matter_schema_error(guide):
         errors.append(relative(schema_error))
@@ -415,10 +480,14 @@ def _parse_block(content: str, directory: Path) -> list[list[str]]:
     return commands
 
 
-def run_examples(path: Path) -> list[str]:
+def run_examples(path: Path, *, missing_ok: bool = False) -> list[str]:
     errors: list[str] = []
-    for guide_path in guide_files(path):
+    for guide_path in guide_files(path, missing_ok=missing_ok, errors=errors):
         guide = parse_guide(guide_path)
+        issue = guide.front_matter_error
+        if issue and issue.kind != "front-matter":
+            errors.append(f"{guide_path}: {issue.message}")
+            continue
         if guide.errors or guide.pairing_malformed:
             errors.append(f"{guide_path}: malformed runnable/expected-output blocks")
             continue
@@ -476,7 +545,9 @@ def normalize_output(output: str) -> str:
     return output
 
 
-def coverage(path: Path, root: Path, require_full: bool) -> tuple[str, list[str]]:
+def coverage(
+    path: Path, root: Path, require_full: bool, *, missing_ok: bool = False
+) -> tuple[str, list[str]]:
     try:
         known_los, known_eks = framework_ids(root)
     except FrameworkError as exc:
@@ -484,10 +555,10 @@ def coverage(path: Path, root: Path, require_full: bool) -> tuple[str, list[str]
     mapped: dict[str, list[str]] = {key: [] for key in known_los | known_eks}
     units: dict[str, list[str]] = {}
     problems: list[str] = []
-    for guide_path in guide_files(path):
+    for guide_path in guide_files(path, missing_ok=missing_ok, errors=problems):
         guide = parse_guide(guide_path)
         if guide.front_matter_error:
-            problems.append(f"{guide_path}: {guide.front_matter_error}")
+            problems.append(f"{guide_path}: {guide.front_matter_error.message}")
         elif schema_error := front_matter_schema_error(guide):
             problems.append(f"{guide_path}: {schema_error}")
         metadata = guide.metadata
@@ -521,7 +592,7 @@ def main(argv: list[str] | None = None) -> int:
     lint = sub.add_parser("lint")
     lint.add_argument("path", nargs="?")
     cov = sub.add_parser("coverage")
-    cov.add_argument("path", nargs="?", default="study/guides")
+    cov.add_argument("path", nargs="?")
     cov.add_argument("--require-full", action="store_true")
     cov.add_argument("--root", default=".")
     run = sub.add_parser("run-examples")
@@ -553,17 +624,22 @@ def main(argv: list[str] | None = None) -> int:
             los, eks = set(), set()
             errors.append(str(exc))
         for path in paths:
-            for guide in guide_files(path):
+            for guide in guide_files(path, missing_ok=args.path is None, errors=errors):
                 errors.extend(validate_guide(guide, los, eks))
     elif args.action == "coverage":
-        report, errors = coverage(Path(args.path), Path(args.root), args.require_full)
+        report, errors = coverage(
+            Path(args.path or STUDY_PATHS[0]),
+            Path(args.root),
+            args.require_full,
+            missing_ok=args.path is None,
+        )
         output = Path(args.root) / "build/coverage.md"
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(report, encoding="utf-8")
         print(f"Wrote {output}")
     else:
         for path in paths:
-            errors.extend(run_examples(path))
+            errors.extend(run_examples(path, missing_ok=args.path is None))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

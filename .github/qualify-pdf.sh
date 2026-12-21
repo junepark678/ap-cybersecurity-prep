@@ -6,7 +6,7 @@ status=0
 exams=()
 case "$TARGET" in
   fixtures|all)
-    for manifest in exams/fixtures/*/manifest.yaml; do exams+=("${manifest%/*}"); done
+    for record in exams/fixtures/*/{manifest.yaml,plan.json}; do exams+=("${record%/*}"); done
     if [[ "$TARGET" == all ]]; then
       for manifest in exams/*/manifest.yaml; do exams+=("${manifest%/*}"); done
     fi
@@ -17,7 +17,9 @@ case "$TARGET" in
       exit 1
     fi
     path="exams/$EXAM"
-    if [[ -f "exams/fixtures/$EXAM/manifest.yaml" ]]; then path="exams/fixtures/$EXAM"; fi
+    if [[ -f "exams/fixtures/$EXAM/manifest.yaml" || -f "exams/fixtures/$EXAM/plan.json" ]]; then
+      path="exams/fixtures/$EXAM"
+    fi
     exams=("$path")
     ;;
   study) ;;
@@ -39,7 +41,7 @@ for exam in "${exams[@]}"; do
   fi
 done
 if [[ "$TARGET" == fixtures || "$TARGET" == all ]]; then
-  APCY_PDF_PROOFS=/out uv run pytest -p no:cacheprovider -v tests/test_pdf.py || status=1
+  APCY_PDF_PROOFS=/out uv run pytest -p no:cacheprovider -v tests/test_pdf.py tests/test_plan_pdf.py || status=1
 fi
 
 cd /out

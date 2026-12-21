@@ -1,5 +1,5 @@
 // Formulas of the closed TeX subset (content/math.ts) as native MathML Core, with the words a screen reader hears and
-// a plain ASCII form for a host without MathML layout (#342, ADR 0005). Everything here is built with `h`, never from
+// a linear text form for a host without MathML layout (#342, ADR 0005). Everything here is built with `h`, never from
 // markup, so nothing in a formula can become an element or attribute of its own: each token's text is a child string.
 import { h, type ComponentChild, type VNode } from 'preact';
 import type { MathNode } from '../content/math';
@@ -213,12 +213,13 @@ function speakScripts({ base, sub, sup }: Extract<MathNode, { t: 'scripts' }>, c
   if (base.t === 'mo' && base.role === 'large') {
     const supText = sup ? say(sup, context) : '';
     const name = word(base.text);
+    if (sup && !sub) return fillMath(mathSpeech.largeOnlyAbove, { name, sup: supText });
     if (base.text === '∑' || base.text === '∏') {
       const [fromTo, over] = base.text === '∑' ? [mathSpeech.sumFromTo, mathSpeech.sumOver] : [mathSpeech.productFromTo, mathSpeech.productOver];
-      return sub && sup ? fillMath(fromTo, { sub: subText, sup: supText }) : sub ? fillMath(over, { sub: subText }) : join([word(base.text), supText]);
+      return sub && sup ? fillMath(fromTo, { sub: subText, sup: supText }) : fillMath(over, { sub: subText });
     }
     return sub && sup ? fillMath(mathSpeech.integralFromTo, { name, sub: subText, sup: supText })
-      : sub ? fillMath(mathSpeech.integralOver, { name, sub: subText }) : join([fillMath(mathSpeech.integral, { name }), supText]);
+      : sub ? fillMath(mathSpeech.integralOver, { name, sub: subText }) : fillMath(mathSpeech.integral, { name });
   }
   if (base.t === 'fn' && base.limits) {
     // A limit function's scripts are limits, never a power: what is under it, then what is over it (`\max^{n}`).
@@ -301,10 +302,10 @@ function speakTable(node: Extract<MathNode, { t: 'table' }>, context: Context): 
 const ASCII: Record<string, string> = {
   '−': '-', '≤': '<=', '≥': '>=', '≠': '!=', '≈': '~=', '≡': '==', '∼': '~', '×': '*', '⋅': '*', '÷': '/', '±': '+-',
   '∓': '-+', '→': '->', '←': '<-', '⇒': '=>', '⟹': '=>', '⇐': '<=', '⇔': '<=>', '⟺': '<=>', '↦': '|->', '′': "'",
-  '…': '...', '⋯': '...', '∞': 'inf', '∈': ' in ', '∉': ' not in ', '∪': ' union ', '∩': ' intersect ', '‖': '||',
+  '…': '...', '⋯': '...', '∞': 'inf', '∪': ' union ', '∩': ' intersect ', '‖': '||',
   '⟨': '<', '⟩': '>', '⌊': 'floor(', '⌋': ')', '⌈': 'ceil(', '⌉': ')', '∑': 'sum', '∏': 'prod', '∫': 'int',
   '∬': 'iint', '∭': 'iiint', '∮': 'oint', '∂': 'd', '∇': 'grad', '∅': '{}', 'ℝ': 'R', 'ℕ': 'N', 'ℤ': 'Z', 'ℚ': 'Q',
-  'ℂ': 'C', '¯': 'bar', '^': 'hat', '∀': 'forall ', '∃': 'exists ', '¬': 'not ', '∧': ' and ', '∨': ' or ',
+  'ℂ': 'C', '¯': 'bar', '^': 'hat', '∀': 'forall', '∃': 'exists', '¬': 'not ', '∧': ' and ', '∨': ' or ',
 };
 const asciiOf = (text: string) => own(ASCII, text) ??
   (/^[\x20-\x7e]*$/.test(text) ? text : own(mathWords, text)?.replace(/^capital (\w)/, (_, letter: string) => letter.toUpperCase()) ?? text);
@@ -347,12 +348,14 @@ const juxtaposed = (node: MathNode | undefined, side: 'before' | 'after') => !!n
   (node.role === 'fence' && (side === 'after' ? '([{⟨⌊⌈' : ')]}⟩⌋⌉').includes(node.text)));
 
 
-/** The formula in plain ASCII: what a host without MathML layout draws (ADR 0004 section 5 fallback). */
+/** The linear form drawn by a host without MathML layout (ADR 0005 section 4). */
 export function linear(node: MathNode): string {
   switch (node.t) {
     case 'row': return node.items.map((item, index) => {
       let text = linear(item);
       if (item.t === 'mo' && item.role === 'rel') return ` ${text.trim()} `;
+      if ((item.t === 'mi' || item.t === 'mo') && '∀∃∇'.includes(item.text)) return ` ${text} `;
+      if (item.t === 'mo' && item.text === ',') return ', ';
       if (item.t === 'mo' && item.role === 'bin') return operand(node.items[index - 1]) ? ` ${text.trim()} ` : text.trim();
       const previous = neighbour(node.items, index, -1);
       const next = neighbour(node.items, index, 1);
@@ -369,7 +372,7 @@ export function linear(node: MathNode): string {
     }).join('').replace(/ {2,}/g, ' ').trim();
     case 'mi': return asciiOf(node.text);
     case 'mn': return node.text;
-    case 'mo': return asciiOf(node.text);
+    case 'mo': return node.role === 'rel' ? own(ASCII, node.text) ?? node.text : asciiOf(node.text);
     case 'fn': return node.name;
     case 'mtext': return node.text;
     case 'space': return ' ';

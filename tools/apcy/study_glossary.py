@@ -36,11 +36,11 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug
+from apcy.yamlio import LoadError, LoadErrorKind, load_safe_yaml, read_guide_text
 
 GUIDES = Path("study/guides")
 FRAMEWORK = Path("specs/framework")
@@ -192,7 +192,7 @@ def _blocks(path: Path, unit: str) -> Iterator[tuple[_Section, int, list[list[st
     Each item is (section, line, rows, is_table). A list contributes one row per
     paragraph; a table contributes one row per table row, one string per cell.
     """
-    text = path.read_text(encoding="utf-8")
+    text = read_guide_text(path)
     front = _FRONT.match(text)
     offset = text[: front.end()].count("\n") if front else 0
     body = text[front.end() :] if front else text
@@ -344,10 +344,7 @@ def framework_terms(root: Path) -> dict[str, list[str]]:
         match = _UNIT_FILE.fullmatch(path.name)
         if not match:
             continue
-        try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
-        except (yaml.YAMLError, ValueError) as exc:
-            raise ValueError(f"{path}: cannot read framework YAML: {exc}") from exc
+        data = load_safe_yaml(path)
         terms: list[str] = []
 
         def visit(value: object) -> None:
@@ -379,10 +376,16 @@ def collect(root: Path) -> tuple[dict[str, Entry], dict[str, list[str]]]:
     problems: list[str] = []
     for unit in sorted(units, key=int):
         path = root / GUIDES / f"unit-{unit}.md"
-        if not path.is_file():
-            problems.append(f"{path}: missing study guide for unit {unit}")
+        try:
+            found = guide_occurrences(path, unit)
+        except LoadError as error:
+            if error.kind != LoadErrorKind.OS:
+                raise
+            if isinstance(error.__cause__, FileNotFoundError):
+                problems.append(f"{path}: missing study guide for unit {unit}: {error}")
+            else:
+                problems.append(str(error))
             continue
-        found = guide_occurrences(path, unit)
         names = set()
         for occurrence in found:
             key = normalize(occurrence.text)
