@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: notes-synthesis
-  concept: street-tree-runoff-and-cooling
-  evidence_kind: urban-ecology
-  direction: two-effect-explanation
+  concept: rainfall-pathways-and-shade-cooling
+  evidence_kind: urban-ecology-notes
+  direction: specified-two-goal-explanation
 passage:
   kind: notes
   lead: 'A school ecology group gathered these notes for a display:'
@@ -37,11 +37,11 @@ passage:
   - Several local trees produce small berries eaten by birds.
 stem:
 - type: paragraph
-  text: Which choice most effectively combines relevant information from the notes to explain two
-    ways street trees can affect a neighborhood environment?
+  text: Which choice most effectively combines relevant information from the notes to explain how
+    street trees both manage rainfall and affect pavement temperature?
 options:
   A: Tree roots help rain soak into soil, while several local trees produce berries that birds eat.
-  B: Street trees intercept rain, roots help water soak into soil, and shade can cool pavement.
+  B: Trees intercept rain, roots help it soak into soil, and shade can keep pavement cooler.
   C: Street trees intercept some rainfall on their leaves and branches.
   D: Trees with small berries may attract birds, and their branches intercept rainfall.
 key: B
@@ -55,26 +55,26 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice B is correct. It combines root-assisted water absorption with the cooling effect
-    of shade, giving two distinct neighborhood effects.
+  text: Choice B is correct. Trees intercept rainfall, help it enter soil, and provide shade that
+    cools pavement, covering both requested effects.
 - type: paragraph
-  text: Choice A is incorrect. This pairs a water effect with a food detail instead of explaining
-    two neighborhood environmental effects.
+  text: Choice A is incorrect. The roots address rainfall, but the berry detail does not explain
+    pavement temperature.
 - type: paragraph
-  text: Choice C is incorrect. This gives one rainfall detail but omits the soil and temperature
-    effects.
+  text: Choice C is incorrect. This gives one rainfall process but omits infiltration and the requested
+    pavement-temperature effect.
 - type: paragraph
-  text: Choice D is incorrect. This combines a wildlife detail with intercepted rain but omits the
-    notes’ root and cooling effects.
+  text: Choice D is incorrect. The sentence includes a rainfall process, but the bird detail does
+    not address pavement temperature and it omits infiltration.
 distractors:
 - option: A
-  error: one-purpose-mismatch
-  note: This pairs a water effect with a food detail instead of explaining two neighborhood environmental
-    effects.
+  error: omits-temperature-effect
+  note: The roots address rainfall, but the berry detail does not explain pavement temperature.
 - option: C
-  error: single-detail
-  note: This gives one rainfall detail but omits the soil and temperature effects.
+  error: single-rainfall-detail
+  note: This gives one rainfall process but omits infiltration and the requested pavement-temperature
+    effect.
 - option: D
-  error: irrelevant-bundle
-  note: This combines a wildlife detail with intercepted rain but omits the notes’ root and cooling
-    effects.
+  error: irrelevant-effect-and-omission
+  note: The sentence includes a rainfall process, but the bird detail does not address pavement
+    temperature and it omits infiltration.

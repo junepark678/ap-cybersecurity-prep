@@ -47,27 +47,28 @@ options:
 key: A
 support:
   quotes:
-  - A centered lump of clay ______ easier to shape because its mass rotates evenly.
+  - A centered lump of clay ______ easier to shape because its mass rotates evenly around the wheel's
+    axis.
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The singular subject ‘A centered lump of clay’ takes the present-tense
-    verb ‘is.’
+  text: Choice A is correct. The subject is the singular noun phrase “A centered lump of clay,”
+    so the present-tense verb is “is.”
 - type: paragraph
-  text: Choice B is incorrect. The singular subject ‘A centered lump of clay’ does not take the
-    plural verb ‘are.’
+  text: Choice B is incorrect. “Are” is plural, but the subject “A centered lump of clay” is singular.
 - type: paragraph
-  text: Choice C is incorrect. The passage states a general present-tense fact, so ‘were’ does not
-    fit.
+  text: Choice C is incorrect. “Were” is plural and past-tense, while the passage states a general
+    present fact.
 - type: paragraph
-  text: Choice D is incorrect. ‘Have’ does not form a predicate with ‘easier to shape.’
+  text: Choice D is incorrect. “Have easier” is not a complete predicate; the sentence requires
+    the linking verb “is.”
 distractors:
 - option: B
-  error: agreement-number
-  note: The singular subject ‘A centered lump of clay’ does not take the plural verb ‘are.’
+  error: plural-agreement
+  note: “Are” is plural, but the subject “A centered lump of clay” is singular.
 - option: C
-  error: tense-mood
-  note: The passage states a general present-tense fact, so ‘were’ does not fit.
+  error: past-plural
+  note: “Were” is plural and past-tense, while the passage states a general present fact.
 - option: D
-  error: predicate-form
-  note: ‘Have’ does not form a predicate with ‘easier to shape.’
+  error: incomplete-predicate
+  note: “Have easier” is not a complete predicate; the sentence requires the linking verb “is.”
