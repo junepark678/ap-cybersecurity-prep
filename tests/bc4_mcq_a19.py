@@ -39,9 +39,9 @@ Q20_BINDINGS = [
 Q21_BINDINGS = [
     bound(
         "stem",
-        r"A region is bounded by the polar curve \(r=<<radius_coefficient>>\cos\theta\) and the "
-        r"rays \(\theta=-\frac{\pi}{<<theta_magnitude_den>>}\) and "
-        r"\(\theta=\frac{\pi}{<<theta_magnitude_den>>}\).",
+        r"A region in the first quadrant is bounded by the polar axis, the ray "
+        r"\(\theta=\frac{\pi}{<<theta_denominator>>}\), and the polar curve "
+        r"\(r=<<radius_coefficient>>\cos\theta\).",
         "0",
     ),
     bound(
@@ -189,28 +189,27 @@ def check_q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     diameter, angle_denominator, radical = inputs(
         item,
         "radius_coefficient",
-        "theta_magnitude_den",
+        "theta_denominator",
         "radical",
         task=Q21_TASK,
         bindings=Q21_BINDINGS,
     )
-    need(diameter > 0 and angle_denominator == radical == 3, "the two sixty-degree rays")
+    need(
+        diameter == 12 and angle_denominator == radical == 3,
+        "the specified first-quadrant circle",
+    )
 
-    # After power reduction the area integrand is diameter^2/4*(1+cos(2*theta)).
-    # The upper sine value is sqrt(3)/2, and the lower value is its opposite.
+    # Power reduction gives diameter^2/4*(1+cos(2*theta)) on [0, pi/3].
     prefactor = diameter**2 / 4
-    pi_coefficient = prefactor * 2 / angle_denominator
-    upper_radical = prefactor * Fraction(1, 2) / 2
-    radical_coefficient = upper_radical - (-upper_radical)
+    pi_coefficient = prefactor / angle_denominator
+    radical_coefficient = prefactor * Fraction(1, 2) / 2
 
-    # The circle's center lies one radius from the pole. Each triangle formed by
-    # the center, the pole, and a ray's far intersection is equilateral: the sides
-    # from the center are radii and the angle at the pole is 60 degrees.
+    # The endpoints on theta=0 and theta=pi/3 subtend 2pi/3 at center (6,0).
+    # The center, pole, and upper endpoint make one triangle with angle pi/3.
     radius = diameter / 2
-    sector_fraction = 1 - Fraction(2, 6)
+    sector_fraction = Fraction(2, 6)
     sector_pi = sector_fraction * radius**2
-    triangle_radical = radius * (radius / 2) / 2
-    triangles_radical = 2 * triangle_radical
+    triangles_radical = radius**2 / 4
     need(
         (pi_coefficient, radical_coefficient) == (sector_pi, triangles_radical),
         "integration and circle geometry agree on both area coefficients",
@@ -221,9 +220,9 @@ def check_q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         sector_pi + triangles_radical,
         "C",
         {
-            "A": ("reverse-the-sine-endpoints", pi_coefficient - radical_coefficient),
-            "B": ("use-only-upper-sine-value", pi_coefficient + upper_radical),
-            "D": ("use-the-full-circle-for-the-sector", radius**2 + triangles_radical),
+            "A": ("reverse-the-sine-sign", pi_coefficient - radical_coefficient),
+            "B": ("omit-the-sine-contribution", pi_coefficient),
+            "D": ("use-the-full-disk-for-the-sector", radius**2 + triangles_radical),
         },
         ("polar-area-integral", "circle-sector-and-triangles"),
     )
