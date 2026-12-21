@@ -6696,6 +6696,39 @@ editorial:
   findings:
   - sat-1-F091
   - sat-1-F092
+- id: sat-1-E015
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r2-upper-q02
+  - sat-1-r2-upper-q05
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q09
+  - sat-1-r2-upper-q10
+  - sat-1-r2-upper-q13
+  - sat-1-r2-upper-q14
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q22
+  - sat-1-r2-upper-q23
+  source_sha256: fe86b7748cce536d5ff0975ced05ef002f16cb528341f42946fecf7673aba72c
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-ten.md
+  findings:
+  - sat-1-F093
+  - sat-1-F094
+  - sat-1-F095
+  - sat-1-F096
+  - sat-1-F097
+  - sat-1-F098
+  - sat-1-F099
+  - sat-1-F100
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -7309,3 +7342,57 @@ findings:
   status: open
   summary: The explanation for D says a semicolon must join independent clauses. That wording also rules
     out semicolons in complex lists, a valid use tested by B18. Qualify the rule for this sentence boundary.
+- id: sat-1-F093
+  item: sat-1-r2-upper-q02
+  kind: provenance
+  status: open
+  summary: The statement identifies an invented novel that the current passage never describes. Update
+    the statement to identify the childhood account in this version.
+- id: sat-1-F094
+  item: sat-1-r2-upper-q07
+  kind: rationale
+  status: open
+  summary: D proposes a vote after design selection and leaves earlier advice possible. The explanation
+    rejects D by treating that vote as the panel consultation. Explain that the texts give no basis for
+    Ekwueme to seek a post-selection vote.
+- id: sat-1-F095
+  item: sat-1-r2-upper-q08
+  kind: ambiguity
+  status: open
+  summary: "C can imply lower legibility than the old loom\u2019s sample, yet the passage gives neither\
+    \ sample a clear legibility advantage. State the concern as whether the trial sample will show the\
+    \ commissioned border distinctly."
+- id: sat-1-F096
+  item: sat-1-r2-upper-q08
+  kind: rationale
+  status: open
+  summary: "The rationale rejects A because the passage never says the old sample\u2019s border is difficult\
+    \ to distinguish. A only says it may be difficult, so the explanation should address why C directly\
+    \ concerns the new loom\u2019s result."
+- id: sat-1-F097
+  item: sat-1-r2-upper-q13
+  kind: ambiguity
+  status: open
+  summary: "The later draft postpones the opening without abandoning it. A can describe the same opening\
+    \ plan carried out later, and \u201Cmore convincing\u201D fits the warning\u2019s greater effect.\
+    \ Make A specify that the opening proceeds at the originally planned time."
+- id: sat-1-F098
+  item: sat-1-r2-upper-q17
+  kind: ambiguity
+  status: open
+  summary: "The context can support a reading in which the relative clause identifies the journal by the\
+    \ fifty-year detail and \u201COdile\u201D supplements a particular-sister reference. The rationale\
+    \ treats three siblings as categorically excluding that reading."
+- id: sat-1-F099
+  item: sat-1-r2-upper-q22
+  kind: scope
+  status: open
+  summary: "The fingerprint labels the task \u201Cstatement-followed-by-example\u201D and \u201Cexemplifies-distinction,\u201D\
+    \ but the observed example precedes a conclusion. The example transition is a distractor."
+- id: sat-1-F100
+  item: sat-1-r2-upper-q23
+  kind: scope
+  status: open
+  summary: "The keyed option asserts an absence of substantive changes while the source establishes an\
+    \ absence of recorded changes. Keep \u201Cwere recorded\u201D in the answer and in the supporting\
+    \ explanation."

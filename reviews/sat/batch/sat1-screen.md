@@ -135,3 +135,14 @@ other hits. The new journal sentence removes two repetitions involving
 the comet and the initial module. Both second modules still invite the
 same way to eliminate a lone comma and a semicolon before the verb in
 question 17. That objection stays open.
+
+## Revised pilot at 8eed8377
+
+Inventory `4bae6bef0a1e7c40855d896d20983bfda1b387309957ec41967a5e6be0cad5f2`
+covers 147 items and 10,731 pairs. Of 467 hits, 425 retained their
+decisions. GPT-6.2 Sol cleared 31 of 34 fresh stem matches and all
+eight other hits. This includes a recheck of the previous comma
+objection. The journal item now requires distinguishing identifying
+and supplementary names. All three pairings of upper Reading questions
+22, 23 and 24 still ask for a concluding transition followed by an
+inference. These three findings require distinct transition tasks.
