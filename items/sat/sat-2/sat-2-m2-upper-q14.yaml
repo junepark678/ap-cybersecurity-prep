@@ -75,5 +75,5 @@ figure:
   alt: 'Diagram: Circle chord and center distance. It shows 4 labelled points, 3 segments, 1 marked
     angle and 1 circle. It is not drawn to scale.'
   long_description: The labelled points are O, M, A and B. Segment AB is labelled 12. Segment OA is labelled
-    10. Segment OM has no label. Angle OMA is marked as a right angle. A circle has its center at O. The
+    10. Segment OM has no label. Angle AMO is marked as a right angle. A circle has its center at O. The
     figure is not drawn to scale.
