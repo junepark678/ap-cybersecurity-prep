@@ -24,53 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: modifier-placement
-  concept: modifier-subject-alignment
-  evidence_kind: buoy-as-subject
+  concept: participial-modifier-attachment
+  evidence_kind: participial-phrase-subject-alignment
   direction: attach-description
 passage:
   kind: text
   paragraphs:
-  - During a survey of a hillside fort, archivists tested a newly uncovered signal bell that had
-    once hung near the eastern gate. ______, the bell rang clearly across the valley on a cool,
-    still morning.
+  - At a hillside fort, archivists mounted a recovered signal bell on a timber frame by the eastern
+    gate. ______, the instrument rang clearly across the valley on a cool morning.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Having tested the bell for an hour
-  B: Suspended from a timber frame
-  C: While testing the bell, the archivists
-  D: Tested by the archivists, the valley
+  A: Having suspended itself from a timber frame near the gate
+  B: Suspended from its frame beside the eastern gate
+  C: To suspend the bell beneath a timber frame near the gate
+  D: Suspended beneath the frame beside the eastern gate, the valley
 key: B
 support:
   quotes:
-  - During a survey of a hillside fort, archivists tested a newly uncovered signal bell that had
-    once hung near the eastern gate. ______, the bell rang clearly across the valley on a cool,
-    still morning.
+  - At a hillside fort, archivists mounted a recovered signal bell on a timber frame by the eastern
+    gate. ______, the instrument rang clearly across the valley on a cool morning.
   convention: modifier-attachment
 rationale:
 - type: paragraph
-  text: Choice B is correct. The participial phrase correctly describes the bell, the subject of
-    “rang.”
+  text: Choice B is correct. “Suspended” describes the signal bell, which is the subject of “rang.”
 - type: paragraph
-  text: Choice A is incorrect. This opening phrase makes the bell, the main-clause subject, appear
-    to have tested itself for an hour.
+  text: Choice A is incorrect. The phrase makes the bell appear to have suspended itself from the
+    frame.
 - type: paragraph
-  text: Choice C is incorrect. The opening clause names archivists as its subject, but the main
-    clause switches to the bell, leaving the construction incomplete.
+  text: Choice C is incorrect. The opening infinitive suggests that the instrument rang in order
+    to suspend the bell, although the archivists performed that action.
 - type: paragraph
-  text: Choice D is incorrect. The opening phrase describes the valley as tested, but the main clause
-    makes the bell the subject.
+  text: Choice D is incorrect. The opening phrase describes the valley as suspended beneath the
+    frame, although it is the bell that was suspended.
 distractors:
 - option: A
   error: dangling-modifier
-  note: This opening phrase makes the bell, the main-clause subject, appear to have tested itself
-    for an hour.
+  note: The phrase makes the bell appear to have suspended itself from the frame.
 - option: C
-  error: misattached-clause
-  note: The opening clause names archivists as its subject, but the main clause switches to the
-    bell, leaving the construction incomplete.
+  error: misattached-infinitive
+  note: The opening infinitive suggests that the instrument rang in order to suspend the bell, although
+    the archivists performed that action.
 - option: D
-  error: misplaced-agent
-  note: The opening phrase describes the valley as tested, but the main clause makes the bell the
-    subject.
+  error: misattached-modifier
+  note: The opening phrase describes the valley as suspended beneath the frame, although it is the
+    bell that was suspended.
