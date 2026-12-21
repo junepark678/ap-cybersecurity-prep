@@ -33,7 +33,7 @@ passage:
   - In the final scene of the fictional verse drama The Lantern Room, Ivo stands at a station just
     before dawn. “The train is here. Is it?” he asks, then folds a letter and opens it again. “You
     said tomorrow. Which tomorrow?” The stage direction gives no reply from the empty platform.
-    He steps aboard only after the bell sounds, still holding the unopened letter.
+    He steps aboard only after the bell sounds, still holding the letter.
 stem:
 - type: paragraph
   text: What does the scene’s use of brief statements and repeated questions chiefly suggest about
@@ -49,22 +49,22 @@ support:
   - “You said tomorrow. Which tomorrow?”
 rationale:
 - type: paragraph
-  text: Choice C is correct. The scene’s abrupt statements and repeated questions convey uncertainty
-    as Ivo boards while still holding the unopened letter.
+  text: Choice C is correct. The clipped lines and repeated questions convey uncertainty as Ivo
+    boards after the bell.
 - type: paragraph
-  text: Choice A is incorrect. The excerpt shows no orderly plan; his repeated questions signal
-    uncertainty.
+  text: Choice A is incorrect. Ivo asks uncertain questions rather than laying out a confident plan.
 - type: paragraph
-  text: Choice B is incorrect. No extended landscape description appears.
+  text: Choice B is incorrect. The excerpt gives no extended description of a landscape.
 - type: paragraph
-  text: Choice D is incorrect. The scene contains no jokes and leaves his questions unanswered.
+  text: Choice D is incorrect. The scene contains no jokes, and the unanswered questions keep the
+    farewell unsettled.
 distractors:
 - option: A
   error: opposite-tone
-  note: The excerpt shows no orderly plan; his repeated questions signal uncertainty.
+  note: Ivo asks uncertain questions rather than laying out a confident plan.
 - option: B
   error: unsupported-technique
-  note: No extended landscape description appears.
+  note: The excerpt gives no extended description of a landscape.
 - option: D
   error: unsupported-purpose
-  note: The scene contains no jokes and leaves his questions unanswered.
+  note: The scene contains no jokes, and the unanswered questions keep the farewell unsettled.

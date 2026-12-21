@@ -3,7 +3,7 @@ id: sat-4-r1-q13
 kind: bar-graph
 title: Average weekday boardings
 x_label: Transit stop
-y_label: Riders
+y_label: Boardings
 categories:
 - A
 - B

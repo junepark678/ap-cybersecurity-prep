@@ -24,52 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: compare-change-across-groups
-  concept: ridership-change-by-rack-status
+  concept: boarding-change-by-bike-rack-status
   evidence_kind: bar-graph
-  direction: larger-rack-stop-increases
+  direction: larger-gains-at-rack-stops
 passage:
   kind: text
   paragraphs:
   - A transit planner compared average weekday boardings before and after a protected bike lane
     opened nearby. Stops A and B had bike racks; stop C did not. The planner predicted that stops
-    with racks might gain more riders because people could combine cycling and transit. The chart
+    with racks might gain more boardings because people could combine cycling and transit. The chart
     reports each stop’s average boardings in the two periods.
 stem:
 - type: paragraph
   text: Which choice most effectively uses the graph to support the planner's hypothesis?
 options:
-  A: A and B each rose 20 riders, while C rose 5.
-  B: Rack stops A and B each rose 30; C (no rack) rose 5.
-  C: Stop C rose 30 riders, while rack stops A and B rose 5 each.
-  D: After opening, A had 70 riders and B had 60, more than C at 40.
+  A: A and B each rose 20 boardings, while C rose 5.
+  B: Rack stops A and B each rose 30 boardings; C (no rack) rose 5.
+  C: Stop C rose 30 boardings, while rack stops A and B rose 5 each.
+  D: After opening, A had 70 boardings and B had 60, more than C at 40.
 key: B
 support:
   quotes:
   - Stops A and B had bike racks; stop C did not.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The chart shows A rising 40 to 70 and B 30 to 60, while C rises 35
-    to 40; the accompanying stop descriptions identify racks at A and B only.
+  text: Choice B is correct. A and B, the rack stops, each gained 30 boardings; C, without a rack,
+    gained 5.
 - type: paragraph
-  text: Choice A is incorrect. The increases at A and B are 30, not 20.
+  text: Choice A is incorrect. A and B each increased by 30 boardings, not 20.
 - type: paragraph
-  text: Choice C is incorrect. A and B each rise by 30; C rises by 5.
+  text: Choice C is incorrect. The increases are 30 boardings at A and B and 5 at C, not the reverse.
 - type: paragraph
-  text: Choice D is incorrect. These endpoints do not compare the changes by rack status.
+  text: Choice D is incorrect. These after-period totals do not compare the changes across rack
+    categories.
 distractors:
 - option: A
   error: subtraction-error
-  note: The increases at A and B are 30, not 20.
+  note: A and B each increased by 30 boardings, not 20.
 - option: C
   error: misassigns-categories
-  note: A and B each rise by 30; C rises by 5.
+  note: The increases are 30 boardings at A and B and 5 at C, not the reverse.
 - option: D
   error: uses-endpoints-not-change
-  note: These endpoints do not compare the changes by rack status.
+  note: These after-period totals do not compare the changes across rack categories.
 figure:
   spec: figures/sat-4-r1-q13.fig.yaml
   svg: figures/sat-4-r1-q13.svg
   alt: 'Bar graph: Average weekday boardings. The horizontal axis shows Transit stop, with the categories
-    A, B and C; the vertical axis shows Riders from 0 to 80. It shows Before lane and After lane.'
+    A, B and C; the vertical axis shows Boardings from 0 to 80. It shows Before lane and After lane.'
   long_description: 'Before lane by transit stop: A: 40; B: 30; C: 35. After lane by transit stop:
     A: 70; B: 60; C: 40.'
