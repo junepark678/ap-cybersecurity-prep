@@ -27,7 +27,7 @@ slot:
     concept: squeeze-from-inequality-bounds
 stem:
 - type: paragraph
-  text: For sufficiently small positive values of x, \(\cos x\leq\frac{\sin x}{x}\leq 1\). What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?
+  text: For sufficiently small positive values of x, \(\cos{x}\leq\frac{\sin{x}}{x}\leq 1\). What is \(\lim_{x\to {0}^{+}}\frac{\sin{x}}{x}\)?
 options:
   A: \(0.71\)
   B: \(0.83\)
@@ -36,8 +36,8 @@ options:
 key: D
 solution:
 - type: paragraph
-  text: 'As x approaches 0 from the right, both bounding expressions approach 1: \(\lim_{x\to0^+}\cos x=1\) and \(\lim_{x\to0^+}1=1\).
-    The squeeze theorem therefore gives \(\lim_{x\to0^+}\frac{\sin x}{x}=1\).'
+  text: 'As x approaches 0 from the right, both bounding expressions approach 1: \(\lim_{x\to {0}^{+}}\cos{x}=1\) and \(\lim_{x\to {0}^{+}}1=1\).
+    The squeeze theorem therefore gives \(\lim_{x\to {0}^{+}}\frac{\sin{x}}{x}=1\).'
 methods:
 - name: squeeze-theorem
   summary: Take the limits of the lower and upper bounds and apply the squeeze theorem.
@@ -60,5 +60,5 @@ params:
 bindings:
 - in: stem
   at: '0'
-  text: 'For sufficiently small positive values of x, \(\cos x\leq\frac{\sin x}{x}\leq <<upper>>\). What is \(\lim_{x\to <<approach>>^+}\frac{\sin x}{x}\)?'
-task: For sufficiently small positive values of x, \(\cos x\leq\frac{\sin x}{x}\leq 1\). What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?
+  text: 'For sufficiently small positive values of x, \(\cos{x}\leq\frac{\sin{x}}{x}\leq <<upper>>\). What is \(\lim_{x\to {<<approach>>}^{+}}\frac{\sin{x}}{x}\)?'
+task: 'For sufficiently small positive values of x, \(\cos{x}\leq\frac{\sin{x}}{x}\leq 1\). What is \(\lim_{x\to {0}^{+}}\frac{\sin{x}}{x}\)?'

@@ -21,15 +21,15 @@ Q10_BINDINGS = [
     bound("stem", "What is the average value of f on [0,4]?", "2"),
 ]
 Q11_TASK = (
-    r"For sufficiently small positive values of x, \(\cos x\leq\frac{\sin x}{x}\leq 1\). "
-    r"What is \(\lim_{x\to 0^+}\frac{\sin x}{x}\)?"
+    r"For sufficiently small positive values of x, \(\cos{x}\leq\frac{\sin{x}}{x}\leq 1\). "
+    r"What is \(\lim_{x\to {0}^{+}}\frac{\sin{x}}{x}\)?"
 )
 Q11_BINDINGS = [
     bound(
         "stem",
         r"For sufficiently small positive values of x, "
-        r"\(\cos x\leq\frac{\sin x}{x}\leq <<upper>>\). "
-        r"What is \(\lim_{x\to <<approach>>^+}\frac{\sin x}{x}\)?",
+        r"\(\cos{x}\leq\frac{\sin{x}}{x}\leq <<upper>>\). "
+        r"What is \(\lim_{x\to {<<approach>>}^{+}}\frac{\sin{x}}{x}\)?",
         "0",
     )
 ]

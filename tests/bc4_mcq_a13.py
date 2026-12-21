@@ -19,7 +19,7 @@ Q13_TASK = (
 )
 Q14_TASK = (
     r"For which values of the real parameter \(p\) does the improper integral "
-    r"\(\int_0^1 \frac{1}{x^p}\,dx\) converge?"
+    r"\(\int_{0}^{1} \frac{1}{x^{p}}\,dx\) converge?"
 )
 Q15_TASK = (
     r"At what positive value of \(x\) does the graph of "
@@ -32,7 +32,7 @@ Q13_STEM = (
 )
 Q14_STEM = (
     r"For which values of the real parameter \(p\) does the improper integral "
-    r"\(\int_<<lower>>^<<upper>> \frac{1}{x^p}\,dx\) converge?"
+    r"\(\int_{<<lower>>}^{<<upper>>} \frac{1}{x^{p}}\,dx\) converge?"
 )
 Q15_STEM = (
     r"At what positive value of \(x\) does the graph of "
