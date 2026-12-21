@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The notes, the savings bank and every figure in them are invented for this form and written from the author's own ideas; no historical record, data set or published text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the task goal, choices and explanations to require evidence selection against explicit constraints.
+    The notes, the savings bank and every figure in them are invented for this form and written from the author's own ideas; no historical record, data set or published text was consulted, quoted or adapted. Editorial revision: gpt-6-luna (openai).
   registered:
     settings:
     - Daleford
@@ -43,12 +43,12 @@ passage:
   - A local newspaper in 1905 called the bank “a worthy charity.”
 stem:
 - type: paragraph
-  text: The student wants one sentence reporting the total loans during the stated period and the numbers in both non-overlapping business categories. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants to infer whether a majority of the bank's loans supported the two listed business uses, while observing the period for which the counts apply and avoiding claims about the number of individual borrowers. Which choice best meets the goal?
 options:
-  A: Between 1890 and 1910, the Daleford Women's Savings Bank made 412 loans, all to women; 180 supported shops or dairies and 88 supported sewing businesses, so most women borrowers used loans for business.
-  B: Between 1890 and 1910, the Daleford Women's Savings Bank made 412 loans, all to women; 180 supported shops or dairies and 88 supported sewing businesses, so these uses made up most loans in 1890–1905.
-  C: Between 1890 and 1910, the Daleford Women's Savings Bank made 412 loans, all to women; 180 supported shops or dairies and 88 supported sewing businesses, so most of the money lent went to those businesses.
-  D: Between 1890 and 1910, the Daleford Women's Savings Bank made 412 loans, all to women; 180 supported shops or dairies and 88 supported sewing businesses, which are the two non-overlapping categories.
+  A: Between 1890 and 1905, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, a majority for that shorter period, although the notes report the combined counts only for 1890–1910.
+  B: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, so most women borrowers used loans for those purposes, though the number of distinct borrowers is not stated.
+  C: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, a majority of the money lent, even though no amounts for individual loans are reported.
+  D: Between 1890 and 1910, 180 shop or dairy loans and 88 sewing-business loans totaled 268 of the bank's 412 loans, a majority; the counts do not show that a majority of individual women borrowed for those uses.
 key: D
 support:
   notes:
@@ -56,19 +56,16 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: >-
-    Choice D is correct. D reports the 1890–1910 total of 412 loans and the 180 shop or dairy loans and 88 sewing-business loans, correctly identifying the categories as non-overlapping. Choice A, Choice B, and Choice C report those same full-period counts but each adds an unsupported claim: Choice A about a majority of women borrowers, Choice B about the shorter 1890–1905 period, and Choice C about the majority of dollars lent.
+  text: Choice D is correct. Because the categories do not overlap, 180 + 88 = 268 loans. Since 268 exceeds half of 412 (206), the two business uses account for a majority of loans from 1890 to 1910. Loan counts do not reveal how many distinct women borrowed, so D limits its inference to loans and their stated period.
 - type: paragraph
-  text: >-
-    Each choice gives the same 1890–1910 total (412) and category counts (180 shop or dairy loans and 88 sewing-business loans); D alone adds no unsupported inference and explicitly identifies the categories as non-overlapping. A wrongly infers a majority of women borrowers from loan counts, B wrongly applies the counts to 1890–1905, and C infers a majority of dollars without loan amounts. The note that all loans were to women does not establish a majority of women borrowers.
+  text: Choice A assigns the counts to 1890–1905, though they cover 1890–1910. Choice B infers a majority of individual borrowers from loan counts; one woman could have received multiple loans. Choice C infers a majority of dollars from counts, but no loan amounts are given. Only D makes the supported majority comparison and keeps its scope precise.
 distractors:
 - option: A
-  error: denominator-switched
-  note: >-
-    The counts cover 1890–1910, but a majority of loans for business does not establish that most women borrowers used loans for business; the notes give no total number of women borrowers.
-- option: B
   error: period-overreach
-  note: The stated counts cover 1890–1910 and do not establish the proportion in 1890–1905.
+  note: The listed counts cover 1890–1910 and do not establish the total or proportion for 1890–1905.
+- option: B
+  error: loans-to-borrowers-inference
+  note: Loan counts do not establish a majority of individual borrowers; one woman could have received multiple loans.
 - option: C
   error: count-to-value-inference
-  note: Loan counts establish a majority of loans, but no loan amounts support a claim about most money lent.
+  note: Counts establish a majority of loans, but the notes give no amounts to establish a majority of money lent.

@@ -21,8 +21,8 @@ provenance:
     family: openai
   original: true
   statement: 'The passage and its weaver are invented for this form and written from the author''s own
-    ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna
-    (openai) revised the stem to avoid asserting an unshown refusal. Editorial revision: gpt-6-luna (openai).'
+    ideas; no published, practice or public-domain text was consulted, quoted or adapted. Editorial revision:
+    gpt-6-luna (openai).'
   registered:
     people:
     - Teodor
@@ -34,35 +34,32 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The village's current orders specified the pattern woven on his mother's loom. The cooperative offered Teodor a loom
-    with a faster shuttle and a frame that would not need yearly adjustment; a trial sample from it blurred
-    a small border. That border marked the pattern woven on his mother's loom, whose left treadle still
-    carried the groove of her foot. Teodor conceded that the faster shuttle could make more cloth per day.
+  - The village's current orders came from clients who had asked that each cloth match the pattern woven on Teodor's mother's loom. The cooperative offered him a loom with a faster shuttle and a frame that would not need yearly adjustment; a trial sample from it blurred a small border. That border marked the pattern woven on his mother's loom, whose left treadle still carried the groove of her foot. Teodor conceded that the faster shuttle could make more cloth per day.
 stem:
 - type: paragraph
-  text: What specific risk does the sample from the new loom pose to Teodor's ability to fulfill the village's current orders?
+  text: Which conclusion about the new loom is best supported by the clients' request and the trial sample?
 options:
-  A: The orders specify his mother's pattern, and her loom’s treadle bears the groove of her foot.
-  B: The trial sample blurs a border, and the faster shuttle can produce more cloth per day.
-  C: The orders specify his mother's pattern, and the trial sample blurs the border that identifies it.
-  D: The frame needs yearly adjustment, and the orders specify his mother's pattern.
-key: C
+  A: It may make the requested cloth harder to distinguish from other patterns, because its sample blurs the border that marks the requested pattern.
+  B: It may fail to produce enough cloth for the orders, because the sample does not show how much cloth its faster shuttle can make.
+  C: It may require more yearly maintenance than the old loom, because the trial sample came from a different frame.
+  D: It may reproduce the requested border more clearly, because the sample shows the pattern that clients asked to match.
+key: A
 support:
   quotes:
   - a trial sample from it blurred a small border
   - That border marked the pattern woven on his mother's loom
 rationale:
 - type: paragraph
-  text: Choice C is correct. The orders explicitly require the pattern woven on his mother's loom, and the trial sample blurs its identifying border. Together, those details show why this loom may prevent Teodor from meeting the current order.
+  text: Choice A is correct. The clients' request makes matching the mother's pattern important, and the sample blurs the very border that marks that pattern. Those linked details suggest the loom may make the requested cloth harder to distinguish from other patterns.
 - type: paragraph
-  text: 'Choice A pairs the required pattern with the worn treadle, which does not establish a production risk. Choice B pairs the blurred border with faster output but never connects the border to the order. Choice D reverses the offer: the new frame would not need yearly adjustment.'
+  text: "Choice B mistakes missing output information for evidence of insufficient production; Teodor says the shuttle can make more cloth per day. Choice C invents a maintenance burden, since the offered frame would not need yearly adjustment. Choice D reverses the sample's evidence: it blurs the identifying border instead of showing it more clearly."
 distractors:
-- option: A
-  error: irrelevant-attachment
-  note: The ordered pattern and her loom’s worn treadle do not establish a risk to producing what the village requires.
 - option: B
   error: ignores-current-orders
-  note: Pairs a blurred border with faster output but omits that the border identifies the pattern the orders require.
+  note: Faster output does not show that production will fall short; the text says it can make more cloth per day.
+- option: C
+  error: unrelated-detail-pair
+  note: The offered frame needs no yearly adjustment; this does not address whether the sample matches the requested pattern.
 - option: D
   error: reverses-frame-offer
-  note: 'Reverses the stated offer: the frame would not need yearly adjustment.'
+  note: The sample blurs, rather than clarifies, the border that marks the requested pattern.
