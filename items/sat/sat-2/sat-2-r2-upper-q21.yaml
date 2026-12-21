@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: conjunction-choice
   concept: concessive-clause
@@ -31,9 +31,10 @@ passage:
   kind: text
   paragraphs:
   - A cooperative of potters is testing a glaze made from crushed local stone. The first batch cooled
-    unevenly, so the makers changed the kiln's vent timing and recorded the temperature at several points.
-    The second batch showed a smoother finish across the test tiles. The cooperative hopes to repeat the
-    trial before offering the glaze to members, ______ the results still come from only two firings.
+    unevenly, so the makers changed the kiln's vent timing and recorded the temperature at several
+    points. The second batch showed a smoother finish across the test tiles. The cooperative hopes
+    to repeat the trial before offering the glaze to members, ______ the results still come from
+    only two firings.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -50,27 +51,27 @@ support:
   convention: concessive-subordinator
 rationale:
 - type: paragraph
-  text: Choice D is correct. Although introduces the contrast between the encouraging finish and the limitation
-    that only two firings have been observed.
+  text: 'Choice D is correct. “Although” marks the concession: despite the smoother finish, evidence
+    from only two firings remains limited.'
 - type: paragraph
-  text: Choice A is incorrect. The small number of firings limits confidence; it does not cause the cooperative
-    to repeat the trial.
+  text: Choice A is incorrect. The limited number of firings is a reason to repeat the trial, not
+    the relation expressed by “because” between the clauses as written.
 - type: paragraph
-  text: Choice B is incorrect. The clause states a limitation that contrasts with the promising finish,
-    rather than a consequence of it.
+  text: Choice B is incorrect. “Therefore” is a conjunctive adverb; preceded only by a comma, it
+    creates a comma splice between independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. A plain addition fails to express the concession between the promising
-    result and the limited evidence.
+  text: Choice C is incorrect. “And” merely adds the limitation and does not clearly express the
+    contrast between the promising finish and the limited evidence.
 distractors:
 - option: A
-  error: cause-for-concession
-  note: The small number of firings limits confidence; it does not cause the cooperative to repeat the
-    trial.
+  error: cause-misstates-clause-relation
+  note: The limited number of firings is a reason to repeat the trial, not the relation expressed
+    by “because” between the clauses as written.
 - option: B
-  error: result-for-concession
-  note: The clause states a limitation that contrasts with the promising finish, rather than a consequence
-    of it.
+  error: comma-splice-with-conjunctive-adverb
+  note: “Therefore” is a conjunctive adverb; preceded only by a comma, it creates a comma splice
+    between independent clauses.
 - option: C
-  error: coordination-erases-contrast
-  note: A plain addition fails to express the concession between the promising result and the limited
-    evidence.
+  error: addition-for-concession
+  note: “And” merely adds the limitation and does not clearly express the contrast between the promising
+    finish and the limited evidence.
