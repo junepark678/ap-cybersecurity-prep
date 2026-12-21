@@ -33,23 +33,23 @@ stem:
   text: For every value of \(x\), the expression \((2x-3)(x^2+4x+5)-2x(x^2+2x-1)\) is equivalent to which expression?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Expanding the first product gives \(2x^3+8x^2+10x-3x^2-12x-15=2x^3+5x^2-2x-15\). Expanding the subtracted product gives \(2x^3+4x^2-2x\); subtracting it cancels the cubic terms and leaves \(x^2-15\). As an independent check, at \(x=0\) the original and \(3x^2-15\) both equal \(-15\), and at \(x=1\) they both equal \(-14\); the resulting quadratic is confirmed by these evaluations after expansion.
+  text: Choice B is correct. The first product expands to \(2x^3+8x^2+10x-3x^2-12x-15=2x^3+5x^2-2x-15\). The second product is \(2x^3+4x^2-2x\). Subtracting its coefficients gives \((2-2)x^3+(5-4)x^2+(-2-(-2))x-15=x^2-15\). For a direct check, substituting \(x=0\) and \(x=1\) into the original expression gives \(-15\) and \(-14\), respectively, matching \(x^2-15\).
 - type: paragraph
-  text: 'Choice A is incorrect. It comes from subtracting the second product’s cubic and quadratic terms but forgetting to subtract its \(-2x\) term, leaving \(3x^2-2x-15\).'
+  text: 'Choice A is incorrect. It comes from subtracting the second product’s cubic and quadratic terms but forgetting to subtract its \(-2x\) term, leaving \(x^2-2x-15\).'
 - type: paragraph
   text: 'Choice C is incorrect. It combines the first product correctly but subtracts only \(2x^3\) from the second product, leaving \(5x^2-2x-15\).'
 - type: paragraph
-  text: 'Choice D is incorrect. It expands the first product correctly but adds rather than subtracts the second product, giving \(4x^3+7x^2-4x-15\).'
+  text: 'Choice D is incorrect. It expands the first product correctly but adds rather than subtracts the second product, giving \(4x^3+9x^2-4x-15\).'
 distractors:
 - option: A
-  error: omits-final-term-in-first-product
-  note: Forgets to subtract the second product’s \(-2x\) term, leaving \(3x^2-2x-15\).
+  error: omits-subtraction-of-negative-linear-term
+  note: Forgets to subtract the second product’s \(-2x\) term, leaving \(x^2-2x-15\).
 - option: C
   error: incomplete-subtraction
   note: Subtracts only the second product's \(2x^3\) term, leaving \(5x^2-2x-15\).'
 - option: D
   error: adds-subtracted-product
-  note: Adds \(2x^3+4x^2-2x\) instead of subtracting it.
+  note: Adds \(2x^3+4x^2-2x\) instead of subtracting it, giving \(4x^3+9x^2-4x-15\).
 skeleton: Expand two polynomial products, account for subtraction of the second product, and combine like terms.
 params:
   a: 2
@@ -64,7 +64,7 @@ bindings:
 - in: stem
   text: For every value of \(x\), the expression \((<<a>>x-<<b>>)(x^2+<<c>>x+<<d>>)-<<e>>x(x^2+<<f>>x-<<g>>)\) is equivalent to which expression?
 options:
-  A: 3x² − 2x − 15
+  A: x² − 2x − 15
   B: x² − 15
   C: 5x² − 2x − 15
   D: 4x³ + 9x² − 4x − 15

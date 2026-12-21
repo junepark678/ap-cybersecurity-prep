@@ -86,32 +86,31 @@ def check_q16(item=None):
             )
         ],
     )
-    # Expand each product and collect the coefficients independently.
-    cubic = a - e
-    quadratic = a * c - b - e * f
-    linear = a * d - b * c + e * g
-    constant = -b * d
-    need((cubic, quadratic, linear, constant) == (0, 1, 0, -15), "q16 expansion result is wrong")
+    # Coefficients are stored in descending powers: x^3, x^2, x, constant.
+    first = (a, a * c - b, a * d - b * c, -b * d)
+    second = (e, e * f, -e * g, 0)
+    difference = tuple(left - right for left, right in zip(first, second))
+    need(first == (2, 5, -2, -15), "q16 first product expansion is wrong")
+    need(second == (2, 4, -2, 0), "q16 second product expansion is wrong")
+    need(difference == (0, 1, 0, -15), "q16 coefficient subtraction is wrong")
 
     def expr(x):
         return (a * x - b) * (x * x + c * x + d) - e * x * (x * x + f * x - g)
 
-    need(
-        expr(0) == -15 and expr(1) == -14 and 0**2 - 15 == -15 and 1**2 - 15 == -14,
-        "q16 independent substitutions disagree",
-    )
+    need(expr(0) == -15 and expr(1) == -14, "q16 direct substitution disagrees with expansion")
     opts = {k: v.replace(" ", "") for k, v in item["options"].items()}
-    expected = {"A": "3x²−2x−15", "B": "x²−15", "C": "5x²−2x−15", "D": "4x³+9x²−4x−15"}
+    expected = {"A": "x²−2x−15", "B": "x²−15", "C": "5x²−2x−15", "D": "4x³+9x²−4x−15"}
     need(opts == expected, "q16 options changed")
     keyed(item, [k for k, v in expected.items() if v == "x²−15"])
     need(
-        (a * c - b - e * f, a * d - b * c, -b * d) == (1, -2, -15)
-        and (a * c - b, a * d - b * c, -b * d) == (5, -2, -15),
+        (first[1] - second[1], first[2], first[3]) == (1, -2, -15)
+        and (first[1], first[2], first[3]) == (5, -2, -15)
+        and tuple(left + right for left, right in zip(first, second)) == (4, 9, -4, -15),
         "q16 distractors do not reproduce stated errors",
     )
     return record(
         "exact",
-        "Expand both products, track the subtraction, and check the result at x=0 and x=1.",
+        "Expand and subtract coefficients; verify by substitution at x=0 and x=1.",
         ["polynomial coefficient collection", "direct substitution at two inputs"],
     )
 
