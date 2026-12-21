@@ -81,8 +81,9 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
         raise ValueError("plan.md: link all eight guides and all eight worksheets")
     if any("answers/" in target or target.startswith("answers-") for target in targets):
         raise ValueError("plan.md: answer keys are linked only from practice")
-    if not any(target.startswith("sets/") and target.endswith(".md") for target in targets):
-        raise ValueError("plan.md: link at least one registered set")
+    set_paths = {f"sets/{slug}.md" for slug in SETS if f"set-{slug}" in books}
+    if not set_paths or not set_paths <= targets:
+        raise ValueError("plan.md: link all registered sets")
 
     docs = documents(root, books, keep_sections=True)
     covered = 0
@@ -156,13 +157,19 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
                 section_heading(node),
                 re.I,
             )
-            for node in nodes
+            for block in nodes
+            for node in block.walk()
+            if node.type == "heading"
         ):
             raise ValueError(f"{source}: worked-answer headings belong in the matching key")
         answer = f"../answers/{slug}.md"
-        found = [target for target in links(nodes) if target.startswith("../answers/")]
-        if found != [answer] and set(found) != {answer}:
-            raise ValueError(f"{source}: link only its matching worked key")
+        # The renderer resolves relative paths and retains repeated links in order.
+        key_links = [
+            target for target, _ in docs[f"set-{slug}"].links
+            if target.startswith(("answers-", "set-answers-"))
+        ]
+        if key_links != [f"set-answers-{slug}"]:
+            raise ValueError(f"{source}: link only its matching worked key once")
         last = nodes[-1] if nodes else None
         inline = last.children[-1] if last and last.children else None
         if not inline or inline.type != "inline" or not inline.children:
@@ -183,6 +190,8 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
 
     for name, doc in docs.items():
         for target, _ in doc.links:
+            if target.startswith("set-answers-") and target.replace("set-answers-", "set-") != name:
+                raise ValueError(f"{name}: link a set key only from its matching worksheet")
             if target.startswith("answers-") and target.replace("answers-", "practice-") != name:
                 raise ValueError(f"{name}: answer keys are linked only from practice")
         for source in sorted(doc.figures):

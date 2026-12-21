@@ -45,9 +45,10 @@ def collection(tmp_path):
             (root / role / f"{slug}.md").write_text(body)
     (root / "plan.md").write_text("# SAT study\n\n" + "\n".join(rows) + "\n")
     plan = root / "plan.md"
-    plan.write_text(plan.read_text() + "\n[Timed sets](sets/mixed.md)\n")
+    sets = ("mixed", "mixed-two", "graphing", "regression", "reference")
+    plan.write_text(plan.read_text() + "".join(f"\n[{name}](sets/{name}.md)\n" for name in sets))
     (root / "sets/README.md").write_text("# Sets\n\n[Mixed](mixed.md)\n")
-    for name in ("mixed", "mixed-two", "graphing", "regression", "reference"):
+    for name in sets:
         (root / "sets" / f"{name}.md").write_text(
             f"# {name.title()}\n\n## Tasks\n\n### Task 1\n\nOriginal prompt.\n\n"
             f"[Open the worked key.](../answers/{name}.md)\n"
@@ -141,6 +142,8 @@ def test_complete_flag_requires_every_set_and_key(collection, monkeypatch, capsy
     monkeypatch.setattr("apcy.sat_study.ROOT", root)
     monkeypatch.setattr("apcy.sat_study.PROFILE", profile)
     for name in ("graphing", "mixed-two", "reference"):
+        plan = root / "plan.md"
+        plan.write_text(plan.read_text().replace(f"[{name}](sets/{name}.md)", ""))
         (root / "sets" / f"{name}.md").unlink()
         (root / "answers" / f"{name}.md").unlink()
     assert main(["check", "--complete"]) == 1
@@ -183,4 +186,28 @@ def test_rejects_worked_answer_inside_practice(collection, placement):
     solution = "\n### Worked answer\n\nThe solution is 4.\n\n"
     sheet.write_text(text[:offset] + solution + text[offset:])
     with pytest.raises(ValueError, match="unexpected subheading on practice page"):
+        check_collection(root, profile)
+
+@pytest.mark.parametrize("href", ["../answers/mixed.md", "../answers/./mixed.md"])
+def test_rejects_early_duplicate_key_link(collection, href):
+    root, profile = collection
+    sheet = root / "sets/mixed.md"
+    sheet.write_text(sheet.read_text().replace("Original prompt.", f"[Peek]({href})"))
+    with pytest.raises(ValueError, match="link only its matching worked key once"):
+        check_collection(root, profile)
+
+
+def test_requires_plan_link_for_each_set(collection):
+    root, profile = collection
+    plan = root / "plan.md"
+    plan.write_text(plan.read_text().replace("[graphing](sets/graphing.md)", ""))
+    with pytest.raises(ValueError, match="link all registered sets"):
+        check_collection(root, profile)
+
+
+def test_rejects_set_key_link_from_another_key(collection):
+    root, profile = collection
+    key = root / "answers/mixed.md"
+    key.write_text(key.read_text() + "\n[Other](graphing.md)\n")
+    with pytest.raises(ValueError, match="only from its matching worksheet"):
         check_collection(root, profile)
