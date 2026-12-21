@@ -33,7 +33,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The arguments in the philosopher Hana Seto's early essays are more technical than ______ for general readers after she began teaching; those revisions retained the essays' original examples. Her style changed only after she began to lecture at public libraries.
+  - The arguments in the philosopher Hana Seto's early essays are more technical than ______ for general readers after she began teaching. Her three later essays each advance a different central argument, and those revisions retained the essays' original examples. Her style changed only after she began to lecture at public libraries.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -47,16 +47,16 @@ support:
   convention: logical-comparison-with-plural-pronoun
 rationale:
 - type: paragraph
-  text: Choice D is correct. The comparison is between the arguments in the early essays and those in the later essays, so those supplies the plural parallel referent. The relative pronoun which refers to the plural later essays, requiring were; the singular teaching mentioned nearby does not control agreement.
+  text: Choice D is correct. The comparison is between the arguments in the early essays and those in the later essays. Because the passage explicitly says the three later essays each advance a different central argument, only plural those can refer to the multiple later arguments. The relative pronoun which refers to the plural essays, requiring were.
 - type: paragraph
-  text: 'Choice A uses was with the plural antecedent essays. Choice B uses singular that for the plural arguments and does not create the intended parallel comparison, though were agrees with essays. Choice C makes both errors: that fails to stand for plural arguments, and was disagrees with essays.'
+  text: 'Choice A uses was with the plural antecedent essays. Choice B uses singular that even though the passage establishes multiple later arguments; were correctly agrees with essays. Choice C makes both errors: that fails to stand for plural arguments, and was disagrees with essays.'
 distractors:
 - option: A
   error: agreement-with-relative-antecedent
   note: Correctly uses those for the plural comparison, but was disagrees with the plural antecedent essays of which.
 - option: B
   error: singular-comparison
-  note: Uses singular that for the plural arguments being compared; were correctly agrees with the plural antecedent essays.
+  note: Uses singular that even though the passage establishes multiple later arguments; were correctly agrees with the plural antecedent essays.
 - option: C
   error: dual-comparison-and-agreement
-  note: Uses singular that for the plural argument sets and was with the plural antecedent essays.
+  note: Uses singular that for the explicitly plural later arguments and was with the plural antecedent essays.
