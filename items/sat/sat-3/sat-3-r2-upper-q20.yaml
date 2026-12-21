@@ -20,50 +20,58 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: volcanic-soil-seedlings
+  concept: moisture-readings-intervening-phrase
   evidence_kind: sentence-structure
   direction: neither-nor-nearest-subject-agreement
 passage:
   kind: text
   paragraphs:
-  - A botanist studying plants on a volcanic slope compares seedlings growing in ash with others planted
-    in nearby soil. Ash holds little water but contains minerals released as rock breaks down. To separate
-    the effects of moisture and minerals, the botanist grows another group in a controlled mixture and
-    records each plant's height at regular intervals. ______
+  - A botanist studying plants on a volcanic slope compares seedlings growing in ash with others
+    planted in nearby soil. Ash holds little water but contains minerals released as rock breaks
+    down. In a controlled trial, the botanist tracks moisture and mineral levels separately and
+    records plant growth at regular intervals. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Neither the ash nor the mineral-rich mixture retain moisture for long.
-  B: Neither the ash nor the mineral-rich mixture retaining moisture for long.
-  C: Neither the ash nor the mineral-rich mixture have retained moisture for long.
-  D: Neither the ash nor the mineral-rich mixture retains moisture for long.
+  A: The moisture readings from ash, together with the mineral analysis, indicates a steady decline
+    over time.
+  B: The moisture readings from ash, together with the mineral analysis, indicating a steady decline
+    over time.
+  C: The moisture readings from ash, together with the mineral analysis, has indicated a steady
+    decline over time.
+  D: The moisture readings from ash, together with the mineral analysis, indicate a steady decline
+    over time.
 key: D
 support:
   quotes:
-  - A botanist studying plants on a volcanic slope compares seed
-  convention: neither-nor-nearest-subject-agreement
+  - The moisture readings from ash, together with the mineral analysis, indicate a steady decline
+    over time.
+  convention: subject-verb-agreement-with-intervening-phrase
 rationale:
 - type: paragraph
-  text: Choice D is correct. The correct answer applies neither nor nearest subject agreement.
+  text: Choice D is correct. Readings is plural and takes indicate; the intervening singular noun
+    analysis does not control the verb.
 - type: paragraph
-  text: 'Choice A is incorrect. With neither...nor, the verb agrees with the nearer singular subject mixture:
-    retains.'
+  text: Choice A is incorrect. The plural subject readings takes indicate; the intervening phrase
+    together with the mineral analysis does not change the subject number.
 - type: paragraph
-  text: Choice B is incorrect. The sentence needs a finite verb; retaining alone cannot serve as one here.
+  text: Choice B is incorrect. Indicating is not a finite verb and leaves the sentence without a
+    complete predicate.
 - type: paragraph
-  text: Choice C is incorrect. The auxiliary have does not agree with the nearer singular subject mixture.
+  text: Choice C is incorrect. The plural subject readings requires have indicated, not has indicated.
 distractors:
 - option: A
-  error: neither-nor-agreement
-  note: 'With neither...nor, the verb agrees with the nearer singular subject mixture: retains.'
+  error: plural-subject-singular-verb
+  note: The plural subject readings takes indicate; the intervening phrase together with the mineral
+    analysis does not change the subject number.
 - option: B
-  error: sentence-fragment
-  note: The sentence needs a finite verb; retaining alone cannot serve as one here.
+  error: nonfinite-predicate
+  note: Indicating is not a finite verb and leaves the sentence without a complete predicate.
 - option: C
-  error: subject-verb-agreement
-  note: The auxiliary have does not agree with the nearer singular subject mixture.
+  error: plural-subject-singular-auxiliary
+  note: The plural subject readings requires have indicated, not has indicated.

@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
   concept: municipal-archive-trade-ledger
@@ -30,9 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a town-history exhibit, curators paired a map of an old canal with a ledger listing tolls at each
-    lock. The map shows where boats stopped; the ledger records what merchants paid. Although the documents
-    were created decades apart, together they help visitors trace how trade moved through the region.
+  - In a town-history exhibit, curators paired a canal map with a ledger listing tolls at each lock.
+    The map shows where boats stopped; the ledger records what merchants paid. A separate column
+    names each cargo, so visitors can connect payments with the goods carried through the region.
     ______
 stem:
 - type: paragraph
@@ -45,24 +45,27 @@ options:
 key: A
 support:
   quotes:
-  - In a town-history exhibit, curators paired a map of an old c
+  - The ledger records what merchants paid. A separate column names each cargo, so visitors can
+    connect payments with the goods carried through the region.
+  - The ledger's yearly totals reveal which goods traveled most often.
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The correct answer applies subject verb agreement.
+  text: Choice A is correct. The plural subject totals correctly takes the plural verb reveal; the
+    cargo column makes the claim relevant.
 - type: paragraph
-  text: Choice B is incorrect. The plural subject totals requires the plural verb reveal.
+  text: Choice B is incorrect. Totals is plural, so it takes reveal, not reveals.
 - type: paragraph
-  text: Choice C is incorrect. No comma separates the subject totals from its verb reveal.
+  text: Choice C is incorrect. The comma wrongly separates the subject totals from its verb reveal.
 - type: paragraph
-  text: Choice D is incorrect. The plural noun goods requires travel, not the singular verb travels.
+  text: Choice D is incorrect. Plural goods takes traveled; travels is singular.
 distractors:
 - option: B
-  error: subject-verb-agreement
-  note: The plural subject totals requires the plural verb reveal.
+  error: plural-subject-singular-verb
+  note: Totals is plural, so it takes reveal, not reveals.
 - option: C
-  error: misplaced-comma
-  note: No comma separates the subject totals from its verb reveal.
+  error: subject-verb-comma
+  note: The comma wrongly separates the subject totals from its verb reveal.
 - option: D
-  error: inconsistent-tense
-  note: The plural noun goods requires travel, not the singular verb travels.
+  error: embedded-subject-number
+  note: Plural goods takes traveled; travels is singular.
