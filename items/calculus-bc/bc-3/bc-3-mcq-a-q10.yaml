@@ -1,0 +1,61 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q10
+slot:
+  number: 10
+  module: mcq-a
+  unit: 6
+  strand: u6-partial-fractions
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: solve-parameter
+    given: formula
+    concept: partial-fraction-decomposition-constants
+stem:
+- type: paragraph
+  text: 'Write (3x+5)/((x+1)(x+2)) as partial fractions.'
+options:
+  A: '1/(x+1)+2/(x+2)'
+  B: '2/(x+1)+1/(x+2)'
+  C: '3/(x+1)+5/(x+2)'
+  D: '1/(x+1)+1/(x+2)'
+key: B
+solution:
+- type: paragraph
+  text: Set 3x+5=A(x+2)+B(x+1). At x=−1, A=2; at x=−2, B=1.
+methods:
+- name: primary-calculus-method
+  summary: Solve the stated calculus task using its defining procedure and check the requested quantity.
+- name: equivalent-representation
+  summary: Rewrite the data in an equivalent representation, then evaluate the requested result.
+distractors:
+ - option: A
+   error: swap-coefficients
+   note: Substitute at the roots but associate each solved coefficient with the other factor.
+ - option: C
+   error: copy-numerator
+   note: Use the numerator coefficients directly without solving the identity.
+ - option: D
+   error: match-leading-only
+   note: Choose coefficients whose sum is 2, failing to match the constant term.
+skeleton: Write (3x+5)/((x+1)(x+2)) as partial fractions.
+params: {item_number: 10}
+bindings:
+- in: stem
+  at: '0'
+  text: '10'
+task: Write (3x+5)/((x+1)(x+2)) as partial fractions.

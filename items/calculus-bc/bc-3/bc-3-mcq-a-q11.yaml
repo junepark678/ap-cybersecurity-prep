@@ -1,0 +1,61 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q11
+slot:
+  number: 11
+  module: mcq-a
+  unit: 7
+  strand: u7-separable
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: equation
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint:
+    task_shape: compute
+    given: de
+    concept: separable-general-solution-implicit-form
+stem:
+- type: paragraph
+  text: 'Solve the differential equation dy/dx = (1+x^2)/(1+y^2) for its implicit general solution.'
+options:
+  A: 'y+y^3/3 = x+x^3/3+C'
+  B: 'y+y^3/3 = x+x^2/2+C'
+  C: '1+y^2 = 1+x^2+C'
+  D: 'y^2/2+y^4/4 = x+x^3/3+C'
+key: C
+solution:
+- type: paragraph
+  text: Separate to (1+y²)dy=(1+x²)dx, then integrate each side to obtain y+y³/3=x+x³/3+C.
+methods:
+- name: primary-calculus-method
+  summary: Solve the stated calculus task using its defining procedure and check the requested quantity.
+- name: equivalent-representation
+  summary: Rewrite the data in an equivalent representation, then evaluate the requested result.
+distractors:
+ - option: A
+   error: omit-square-integral
+   note: Integrate x² as x²/2 rather than x³/3.
+ - option: B
+   error: integrate-derivative-as-function
+   note: Treat the separated factors as direct equalities and omit integration.
+ - option: D
+   error: integrate-extra-y-factor
+   note: Multiply the left integrand by y before integrating.
+skeleton: Solve the differential equation dy/dx = (1+x^2)/(1+y^2) for its implicit general solution.
+params: {item_number: 11}
+bindings:
+- in: stem
+  at: '0'
+  text: '11'
+task: Solve the differential equation dy/dx = (1+x^2)/(1+y^2) for its implicit general solution.

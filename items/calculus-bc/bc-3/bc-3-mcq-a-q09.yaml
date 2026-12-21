@@ -1,0 +1,67 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q09
+slot:
+  number: 9
+  module: mcq-a
+  unit: 2
+  strand: u2-tangent-line
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint:
+    task_shape: estimate
+    given: graph-f
+    concept: derivative-value-from-drawn-tangent
+stem:
+- type: paragraph
+  text: "The graph of f and its tangent line at x = 1 are shown. Estimate f\'(1)."
+- type: figure
+figure:
+  spec: figures/bc-3-mcq-a-q09.fig.yaml
+  svg: figures/bc-3-mcq-a-q09.svg
+  alt: A smooth increasing curve and a tangent line at the marked point, on axes with unit grid spacing.
+  long_description: The curve passes through (1, 2) and increases nearby. The tangent line passes through (1, 2) and (3, 6), with equal unit spacing on the axes.
+options:
+  A: '1'
+  B: '3/2'
+  C: '5/2'
+  D: '2'
+key: D
+solution:
+- type: paragraph
+  text: The tangent passes through (1, 2) and (3, 6), so its slope is (6−2)/(3−1)=2.
+methods:
+- name: primary-calculus-method
+  summary: Solve the stated calculus task using its defining procedure and check the requested quantity.
+- name: equivalent-representation
+  summary: Rewrite the data in an equivalent representation, then evaluate the requested result.
+distractors:
+ - option: A
+   error: use-y-coordinate
+   note: Report f(1)=2 instead of the tangent slope.
+ - option: B
+   error: reverse-rise-run
+   note: Use the horizontal change as denominator incorrectly to obtain 3/2.
+ - option: C
+   error: use-distant-curve-slope
+   note: Estimate a nearby secant using a point away from tangency, giving 5/2.
+skeleton: The graph of f and its tangent line at x = 1 are shown. Estimate f'(1).
+params: {item_number: 9}
+bindings:
+- in: stem
+  at: '0'
+  text: '9'
+task: The graph of f and its tangent line at x = 1 are shown. Estimate f'(1).
