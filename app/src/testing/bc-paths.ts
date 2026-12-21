@@ -1,0 +1,55 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+
+type Scalar = { op: 'evaluate' | 'derivative' | 'integral'; expr: string; at?: string; from?: string; to?: string };
+type Graph = { op: 'plot'; expr: string }
+  | { op: 'root'; expr: string; interval: [string, string] }
+  | { op: 'intersect'; exprs: [string, string]; interval: [string, string] };
+type Step = Scalar | Graph;
+type Task = { slot: { calculator?: { class: string } }; calculator_path?: Step[] };
+type Item = Task & { id: string; parts?: (Task & { part: string })[] };
+
+export function activePaths(form: string) {
+  const dir = join(import.meta.dirname, '../../../items/calculus-bc', form);
+  const cases: { id: string; step: Step }[] = [];
+  function add(id: string, task: Task) {
+    if (task.slot.calculator?.class !== 'active') return;
+    if (!task.calculator_path?.length) throw new Error(`Missing active path for ${id}`);
+    task.calculator_path.forEach((step, i) => cases.push({ id: `${id}.${i + 1}`, step }));
+  }
+  for (const file of readdirSync(dir).filter(name => name.endsWith('.yaml')).sort()) {
+    const item = parse(readFileSync(join(dir, file), 'utf8')) as Item;
+    add(item.id, item);
+    for (const part of item.parts ?? []) add(`${item.id}.${part.part}`, part);
+  }
+  return cases;
+}
+
+export function scalarInput(step: Scalar) {
+  switch (step.op) {
+    case 'integral': return `integral(${step.expr},${step.from},${step.to})`;
+    case 'derivative': return `derivative(${step.expr},${step.at})`;
+    case 'evaluate': return step.at ? step.expr.replace(/\bx\b/g, `(${step.at})`) : step.expr;
+  }
+}
+
+export function tolerance(op: Step['op'], target: number) {
+  switch (op) {
+    case 'evaluate': return Math.abs(target) * 1e-12;
+    case 'integral': return 1e-9;
+    case 'derivative': return Math.abs(target) * 1e-8;
+    default: return 1e-8;
+  }
+}
+
+// Constants are computed from closed forms or independent high precision quadrature/root solving.
+export const expected: Record<string, number> = {
+  'bc-2-mcq-b-q01.1': 2.957885715089195, 'bc-2-mcq-b-q03.1': Math.cos(1), 'bc-2-mcq-b-q03.2': Math.acos(2 / Math.PI),
+  'bc-2-mcq-b-q04.1': 1.23370055013617, 'bc-2-mcq-b-q05.1': Math.cos(2) + 0.2, 'bc-2-mcq-b-q05.2': Math.acos(-0.2),
+  'bc-2-mcq-b-q06.1': 1.819270893798021, 'bc-2-mcq-b-q08.1': Math.log(102 / 240) / Math.log(0.82),
+  'bc-2-mcq-b-q10.1': Math.LN2, 'bc-2-mcq-b-q12.1': Math.PI / 3, 'bc-2-mcq-b-q12.2': 14.196919941068604,
+  'bc-2-frq-a-q01.b.1': 144.9937620385657, 'bc-2-frq-a-q01.d.1': 2 + 0.75 * Math.cos(0.75),
+  'bc-2-frq-a-q02.a.1': Math.PI / 2, 'bc-2-frq-a-q02.a.2': 2.392699081698724,
+  'bc-2-frq-a-q02.b.1': 0.665685424949238, 'bc-2-frq-a-q02.c.1': -0.866025403784439,
+};

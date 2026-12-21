@@ -1026,7 +1026,9 @@ def table_alt(block: dict[str, Any]) -> str:
     return "Table of values. " + "; ".join(lines) + "."
 
 
-def stem_table_rules(item: dict[str, Any]) -> list[Violation]:
+def stem_table_rules(
+    item: dict[str, Any], *, describe: Callable[[dict[str, Any]], str] = table_alt,
+) -> list[Violation]:
     """Check dimensions before generating each BC or SAT Math table description."""
     found = []
     for index, block in enumerate(item["stem"]):
@@ -1047,7 +1049,7 @@ def stem_table_rules(item: dict[str, Any]) -> list[Violation]:
         if errors:
             found.extend(errors)
             continue
-        expected = table_alt(block)
+        expected = describe(block)
         if block["alt"] != expected:
             found.append(
                 Violation(

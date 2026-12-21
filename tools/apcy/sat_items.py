@@ -703,7 +703,7 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
                 found.append(Violation("item figure", where, "a graphic", "none for this slot"))
             return found
         if graphic == "data-display" and figure is None and table_in_stem and not markers:
-            return bc.stem_table_rules(item)
+            return bc.stem_table_rules(item, describe=math_table_alt)
         if figure is None or markers != 1:
             return [
                 Violation(

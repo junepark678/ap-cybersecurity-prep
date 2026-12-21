@@ -1,5 +1,7 @@
 # Calculus BC form 2 draft review
 
+> Historical draft at `d8dd6c9f`. Use that revision for the draft reproduction below. The [checked form and retest](revision.md) supersede this snapshot.
+
 The [ledger](checks.yaml) maps 48 questions to the [frozen slots](../../../blueprints/calculus-bc/bc-2.yaml)
 at revision `bc-2027-r1`. It records 42 choices and 22 written parts, with 54 independent
 point decisions and 108 scoring examples. All 48 questions are **drafted**. The keyed
