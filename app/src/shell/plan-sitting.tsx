@@ -9,7 +9,7 @@ import { optionLetters, type SubjectPart } from '../content/subject';
 import type { Command, OptionId } from '../engine';
 import type { PlanCommand, PlanItemState, PlanSession, PlanState } from '../engine/plan-session';
 import { maxPlanStringLength, maxTypedResponseLength } from '../engine/validation';
-import { PlanBlocks } from '../render';
+import { PlanBlocks, type FigureSource } from '../render';
 import { versionedWithSeparateStops } from '../render/VersionedBlocks';
 import { paragraphs } from '../render/versioned-plan';
 import {
@@ -32,6 +32,8 @@ export interface PlanResultsView {
   session: PlanSession;
   state: PlanState;
   onJudge: (id: string, criterion: string, value: 0 | 1 | null) => Promise<boolean>;
+  /** The package the prompts' figures come from (ADR 0008). */
+  figures?: FigureSource;
 }
 
 type Send = (command: PlanCommand) => Promise<boolean>;
@@ -41,6 +43,12 @@ export interface PlanSittingProps {
   session: PlanSession;
   /** The form's name as Home lists it. */
   title: string;
+  /**
+   * The package the prompts' figures come from (ADR 0008): the catalogue entry's directory and the manifest's figure
+   * inventory. Every view of a prompt draws its figures from it: the open prompt, an included prompt, a prompt reopened
+   * from review and the results.
+   */
+  figures?: FigureSource;
   /** The results of a finished sitting. The shell supplies the results screen's. */
   results?: (view: PlanResultsView) => ComponentChildren;
   /** Back to Home. The attempt has already been left, or this window no longer owns it. */
@@ -216,8 +224,9 @@ function PlanChoices({ session, item, question, value, writable, send, eliminato
  * queued before it, so the marks keep the student's latest until every edit has settled, and the next mark starts
  * from them: two quick marks both stand. An edit the session refuses puts back its saved marks once all have settled.
  */
-function PlanPaperParts({ session, item, question, value, writable, owner, send }: {
+function PlanPaperParts({ session, item, question, value, writable, owner, send, figures }: {
   session: PlanSession; item: { id: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; owner: SubjectPart; send: Send;
+  figures?: FigureSource;
 }) {
   const intended = useRef<{ done: readonly string[]; pending: number } | null>(null);
   const [, redraw] = useState(0);
@@ -238,7 +247,7 @@ function PlanPaperParts({ session, item, question, value, writable, owner, send 
   return <PaperParts id={`paper-${item.id}`} number={question.number} calculator={owner.calculator} section={partTitle(owner)}
     done={intended.current?.done ?? partsDone(value.response)} readOnly={!writable} onDone={onDone}
     parts={parts.map(entry => ({
-      part: entry.part, content: <PlanBlocks blocks={entry.stem} scope={['part', item.id, entry.part].join('-')} />,
+      part: entry.part, content: <PlanBlocks blocks={entry.stem} scope={['part', item.id, entry.part].join('-')} figures={figures} />,
     }))} />;
 }
 
@@ -248,9 +257,9 @@ function PlanPaperParts({ session, item, question, value, writable, owner, send 
  * typed response box. A field shows what was typed until its edit settles; an edit the session refuses puts back the
  * saved response and says so.
  */
-function PlanResponse({ session, item, question, value, writable, owner, send, refuse, eliminatorMode, highlights }: {
+function PlanResponse({ session, item, question, value, writable, owner, send, refuse, eliminatorMode, highlights, figures }: {
   session: PlanSession; item: { id: string; kind: string }; question: PlanQuestion; value: PlanItemState; writable: boolean;
-  owner: SubjectPart; send: Send; refuse: () => void; eliminatorMode: boolean; highlights: PlanHighlights;
+  owner: SubjectPart; send: Send; refuse: () => void; eliminatorMode: boolean; highlights: PlanHighlights; figures?: FigureSource;
 }) {
   const [draft, setDraft] = useState<{ text: string }>();
   const respond = (response: PlanItemState['response']) => send({ type: 'respond', id: item.id, value: response });
@@ -270,7 +279,8 @@ function PlanResponse({ session, item, question, value, writable, owner, send, r
       readOnly={!writable} onInput={typed => edit(typed, typed)} />
   </div>;
   if (item.kind === 'paper') return question.parts
-    ? <PlanPaperParts session={session} item={item} question={question} value={value} writable={writable} owner={owner} send={send} />
+    ? <PlanPaperParts session={session} item={item} question={question} value={value} writable={writable} owner={owner} send={send}
+      figures={figures} />
     : <PaperResponse done={response === true} readOnly={!writable} onDone={done => { void respond(done); }} />;
   return <TypedResponse id={`typed-${item.id}`} number={question.number} limit={maxTypedResponseLength} readOnly={!writable}
     value={draft?.text ?? typedText(response)} onPaste={(event, field) => guardPaste(event, field, maxTypedResponseLength, refuse)}
@@ -293,9 +303,9 @@ interface PaneView {
  * on the right, each scrolling on its own, with the divider between them. An included prompt of an earlier part
  * (ADR 0003 section 5) is named with its part and shown to read, with its answer fixed.
  */
-function PlanItemPane({ session, state, policy, send, refuse, view, highlights: shown }: {
+function PlanItemPane({ session, state, policy, send, refuse, view, highlights: shown, figures }: {
   session: PlanSession; state: PlanState; policy: PlanPolicy; send: Send; refuse: () => void; view: PaneView;
-  highlights: Omit<PlanHighlights, 'writable'>;
+  highlights: Omit<PlanHighlights, 'writable'>; figures?: FigureSource;
 }) {
   const entry = policy.current!;
   const question = session.question(entry.id);
@@ -324,9 +334,9 @@ function PlanItemPane({ session, state, policy, send, refuse, view, highlights: 
     <Separator placement="bar" />
     {/* The stem is one surface (`stem`), its tables and diagram labels included (ADR 0007). */}
     <div class="QuestionPane__stem"><PlanBlocks blocks={question.stem} scope={['stem', entry.id].join('-')}
-      annotations={surfaceLayer(highlights, entry.id, planSurface.stem)} /></div>
+      annotations={surfaceLayer(highlights, entry.id, planSurface.stem)} figures={figures} /></div>
     {value ? <PlanResponse key={entry.id} session={session} item={entry} question={question} value={value} writable={writable} owner={owner}
-      send={send} refuse={refuse} eliminatorMode={view.eliminatorMode} highlights={highlights} /> : null}
+      send={send} refuse={refuse} eliminatorMode={view.eliminatorMode} highlights={highlights} figures={figures} /> : null}
   </section>;
   if (!question.passage) return <div class="QuestionColumn PlanColumn">{pane}</div>;
   // Each prompt has its own passage, so each opens both panes at the top; the divider keeps its place for the part. The
@@ -335,7 +345,7 @@ function PlanItemPane({ session, state, policy, send, refuse, view, highlights: 
     leftLabel={text.passagePane} rightLabel={text.questionArea}
     left={<div class="StimulusColumn PlanPassage" data-passage={entry.id}>
       <PlanBlocks blocks={question.passage} scope={['passage', entry.id].join('-')} class="StimulusColumn__blocks"
-        annotations={surfaceLayer(highlights, entry.id, planSurface.passage)} />
+        annotations={surfaceLayer(highlights, entry.id, planSurface.passage)} figures={figures} />
     </div>}
     right={<div class="QuestionColumn QuestionColumn--split PlanColumn">{pane}</div>} />;
 }
@@ -410,7 +420,7 @@ type Dialogs = 'pause' | 'leave' | 'end' | null;
  * loading and routing, a part that could not load, leaving, a takeover and the finished results each have their own
  * screen. Every move is a command to #339's plan session, which decides it: the frame only draws the session's state.
  */
-export function PlanSittingScreen({ session, title, results, onLeave, onExport, notice, tools, memoryOnly = false }: PlanSittingProps) {
+export function PlanSittingScreen({ session, title, figures, results, onLeave, onExport, notice, tools, memoryOnly = false }: PlanSittingProps) {
   const state = useSessionState(session);
   useTicker(session);
   const owns = session.owns();
@@ -579,7 +589,7 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
       </div>
     </header>
     <div class="Results__body">
-      {results?.({ session, state, onJudge: (id, criterion, value) => send({ type: 'judge', id, criterion, value }) })}
+      {results?.({ session, state, figures, onJudge: (id, criterion, value) => send({ type: 'judge', id, criterion, value }) })}
     </div>
     {alerts}
   </main>;
@@ -698,7 +708,7 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
           <PartsReview subject={subject} policy={policy} state={state} onChoose={id => { returning.current = true; go(id); }} />
         </ReviewCard>
         : <PlanItemPane key={policy.current?.id} session={session} state={state} policy={policy} send={send} refuse={() => setEditRejected(true)}
-          view={{ eliminatorMode, onEliminator: setEliminatorMode, ratio, onRatio: setRatio }} highlights={tool.view} />}
+          view={{ eliminatorMode, onEliminator: setEliminatorMode, ratio, onRatio: setRatio }} highlights={tool.view} figures={figures} />}
     </ExamFrame>
     {alerts}
   </>;

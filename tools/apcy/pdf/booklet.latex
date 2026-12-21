@@ -116,6 +116,19 @@ $if(planmath)$
 % A question in written parts (#360): each part's heading in the question booklet, the pointer to the response
 % booklet in place of ruled space, and a response booklet page. The page is a heading with the item ID, the part's
 % calculator rule and a blank frame to the foot of the text block; #4 is the page it must fall on, as the cover lists.
+% A v2 figure (ADR 0008): the converted SVG #1 at its own size (#2 by #3 points, 0.75pt per user unit), no wider
+% than .94 of the line and no taller than 135mm, its aspect kept and centred. #4 is its caption, if any
+% (\planfigurecaption): one box with the drawing, so a page never parts them.
+\newdimen\planfigwd
+\newdimen\planfight
+\newcommand{\planfigure}[4]{%
+  \par\vskip4pt
+  \planfigwd=#2pt\relax\ifdim\planfigwd>.94\linewidth\planfigwd=.94\linewidth\fi
+  \planfight=#3pt\relax\ifdim\planfight>135mm\planfight=135mm\fi
+  \vbox{\hsize=\linewidth\centering
+    \includegraphics[width=\planfigwd,height=\planfight,keepaspectratio]{#1}\par#4}%
+  \par\vskip4pt}
+\newcommand{\planfigurecaption}[1]{\vskip3pt{\sffamily\small #1\par}}
 \newcommand{\planpart}[1]{\par\vskip6pt{\sffamily\bfseries #1\par}\nobreak\vskip2pt}
 \newcommand{\planelsewhere}[1]{%
   \par\vskip12pt\labeltext{RESPONSE}\par\nobreak{\sffamily\small #1\par}}

@@ -246,6 +246,10 @@ where "no setting, object or person is shared between forms" can be checked.
 * **Hash.** The item hash (Decision 6) covers the SVG's own SHA-256, the alt text and the long
   description, so a changed pixel, a changed caption or an edited description is a new item version and
   repeats every check. The spec is not hashed: it is the means, the SVG is what a student sees.
+* **In the v2 package** (ADR 0008, #448), `bc items plan` writes the figure as a `figure` block naming
+  the SVG by its file name and its SHA-256, with the alt text and long description. `apcy compile-plan`
+  then checks the file against the closed SVG subset of `tools/apcy/svg_safe.py`, which every generated
+  figure meets unchanged; the item hash and the ledger are untouched.
 * The fifth kind, `function-graph`, is exercised by a fixture
   (`tests/fixtures/bc_figures/function-graph.fig.yaml`) that the generator test renders and checks; no
   pilot item carries it.
@@ -400,10 +404,10 @@ have no home and no test.
 
 ## Unsettled
 
-* **No figure block in schema v2.** `apcy compile-plan` accepts paragraphs, math, tables and flow
-  diagrams only. `bc items plan` carries a figure as a paragraph holding its alt text and copies the SVG
-  to `figures/` beside `plan.json`. A figure block is a schema and runtime decision (v2 and the exam
-  app) that this issue does not make.
+* **Figure blocks (settled by ADR 0008, #448).** `bc items plan` now writes each figure as a schema-v2
+  `figure` block in place: the SVG's file name under `figures/`, the record's own digest, and its
+  generated alt text and long description. `apcy compile-plan` checks the file and the app and print
+  draw it.
 * **`--complete` also rejects `planned` slots.** D1 names the drafted row and inventory entry; the
   gate here asks for `checked` or `accepted` on every slot, because a planned slot is not complete
   either. Say so if the gate should be narrower.

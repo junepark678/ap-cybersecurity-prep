@@ -699,13 +699,14 @@ or `switchable`. Its `onEnter` policy is `keep` or `clear`. The `reference` poli
 Item kinds are `choice`, `numeric`, `typed`, and `paper`. The optional `response` field
 describes text, structured, or paper input. Stems may contain paragraph text, inline or display
 `tex`, tables, and flow diagrams with alternative text. Diagram `data` has `nodes` with an ID
-and a `label`, and `edges` with `from` and `to` node IDs. Authoring files under `keys/` map
+and a `label`, and `edges` with `from` and `to` node IDs. A stem, a passage or a written part's stem may also hold a
+figure (ADR 0008, #448), described below. Authoring files under `keys/` map
 item IDs to answer records. These records can carry a key, a `rationale`, and scoring points
 and `criteria`. Scored choice and numeric items require keys.
 Typed and paper rubrics may carry scoring criteria and rationales.
 
 An item may carry a `passage` (#373): a non-empty list of blocks in the stem's grammar, shown beside the question
-rather than above it. The compiler and loader check its formulas and diagrams as they check the stem's, with paths under
+rather than above it. The compiler and loader check its formulas, diagrams and figures as they check the stem's, with paths under
 `passage`. A paired text is one passage whose paragraphs are labelled `Text 1` and `Text 2`. An item may also carry a
 `domain` and a `skill`, IDs from its profile's `domains`. An unknown domain is `profile.domain`; a skill without the
 item's domain, or one its domain does not list, is `profile.skill`. Both are optional: an item without them is
@@ -723,6 +724,30 @@ items of one module cannot share a display number, which heads their booklet pag
 an item in parts is the list of letters marked complete, once each and in the item's order. It counts as answered when
 every part is marked. An item without parts keeps its completion flag. Notes stay in an item's `annotations`, apart
 from its response. Digital scratchwork is deferred.
+
+A figure block is `{type: "figure", src, sha256, alt, long_description, caption?}` and nothing else, in the plan
+source and the compiled questions asset alike (ADR 0008). `src` is `figures/<name>.svg` with a lower-case name of
+letters, digits, `.`, `_` and `-`, relative to the plan directory; `sha256` is the digest of the file's raw bytes.
+`alt` (1 to 300 characters), `long_description` (1 to 4000, paragraphs split at line breaks) and the optional
+`caption` (1 to 200) are plain text: a math delimiter, a blank paragraph, a control character or a line break in `alt`
+or `caption` fails as `figure.text`. Figures may stand in item stems, passages and written-part stems, never in options,
+directions, rationales or worked answers. `apcy compile-plan` reads each file once through `tools/apcy/svg_safe.py`:
+a regular file reached by no symbolic link, strict UTF-8, at most 256 KiB, whose digest matches (checked before the
+content is judged), holding one SVG of a closed subset. Its root has unitless `width` and `height` of at most 4096
+and `viewBox` `0 0 width height`; only the listed shape, text, group, `clipPath` and `pattern` elements and
+attributes occur; paint is `none`, a grey hex colour or `url(#id)` naming a local `pattern`, and `clip-path` names a
+local `clipPath`; `font-family` is a generic family. Geometry is well formed: path data in SVG 1.1's grammar, each
+transform function with its own count of arguments, no negative `width`, `height`, `r`, `rx` or `ry`, `points` in
+pairs and every number finite. A DTD, entity, processing instruction, comment, style, script, link, image or any
+other URL is refused.
+Failures are `figure.missing`, `figure.digest`, `figure.unsafe`, `figure.size` and `figure.text`, each naming the
+item, the block and the reason. The checked bytes are copied to `figures/` in the output, and the manifest's
+optional `figures` map lists them, sorted, as `{src: sha256}` under `manifest_hash`. A plan without figures has
+neither the map nor the directory, so its package is unchanged. The app draws a figure as an image of
+`<catalogue directory>/<src>` only when the inventory lists it by the block's digest, at its own width capped at the
+column and never shrunk below 15rem (a smaller drawing keeps its own size), with its long description in a
+disclosure, and refuses a question asset that names a figure the inventory does not hold (`figure.inventory`).
+The build's plan catalogue checks every figure file against the inventory, and `apcy render` prints the same bytes.
 
 Every string in a versioned package, including plan text, metadata, and answer records, must be
 well-formed Unicode and encode as UTF-8. Unpaired UTF-16 surrogates are invalid whether they
@@ -1030,7 +1055,7 @@ Study render output directories are renderer-owned, and cleanup may remove hand-
 
 `apcy render PLAN_DIR -o OUTPUT` uses the validated output of the same compiler
 as `apcy compile-plan`. Use a fresh, external proof directory per form and paper
-size. `print-plan.json` records the compiler manifest and asset hashes.
+size. `print-plan.json` records the compiler manifest and asset hashes, its `figures` inventory included.
 `apcy render PLAN_DIR -o OUTPUT --check` checks existing proofs against the
 current canonical inputs.
 
@@ -1050,6 +1075,11 @@ a question booklet, answer sheet or response booklet that prints a key, worked
 answer or rubric line of the form. The check compares the authored text before
 typesetting, then the text extracted from the PDF. Both sides drop white space and math delimiters.
 A line with fewer than 16 characters of content, counted without TeX syntax, is not checked and is left to editorial review.
+
+A figure (ADR 0008) prints in the question booklet only, from the bytes the compile
+checked, converted by `rsvg-convert`: 0.75 pt per SVG user unit, at most 0.94 of the
+line width and 135 mm high, its aspect kept, centred, with its caption in the same
+box. Its alt text and long description are not printed.
 
 In an adaptive form, each routing module and each second-stage module has its own
 booklet. After a routing module is completed, use its separate routing page to

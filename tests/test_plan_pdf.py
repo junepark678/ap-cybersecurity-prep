@@ -806,3 +806,152 @@ def test_render_and_check_report_rubric_text_with_math(tmp_path, capsys):
     capsys.readouterr()
     assert render(form, output, "a4", check=True) == 1
     assert "FAIL leak booklet-frq-a source" in capsys.readouterr().err
+
+
+# ADR 0008 (#448): v2 figures in print.
+FIGURE_FORM = ROOT / "exams/fixtures/fx-figure"
+
+
+def _figure_documents(source=FIGURE_FORM):
+    from apcy.pdf.plan import documents
+    from apcy.svg_safe import check_svg
+    from apcy.versioned import package_with_figures
+
+    manifest, assets, staged = package_with_figures(source)
+    sizes = {}
+    for src, data in staged.items():
+        drawing = check_svg(data, src)
+        sizes[src] = (drawing.width, drawing.height)
+    return manifest, assets, staged, documents(manifest, assets, sizes)
+
+
+def _figure_latex(doc):
+    return "".join(node["c"][1] for node in doc.inlines if node["t"] == "RawInline")
+
+
+def _figure_words(doc):
+    return "".join(
+        node["c"] if node["t"] == "Str" else " " if node["t"] == "Space" else ""
+        for node in doc.inlines
+    )
+
+
+def test_figures_print_in_the_question_booklet_only_at_their_own_size():
+    manifest, assets, _, books = _figure_documents()
+    single, panels, data, part, chart = (
+        "figures/graph-single.svg", "figures/graph-panels.svg",
+        "figures/data-two-panel.svg", "figures/part-velocity.svg", "figures/sign-chart.svg",
+    )
+    # 0.75 pt per user unit; the caption goes in the same box as the drawing.
+    first, second = _figure_latex(books["booklet-m1"]), _figure_latex(books["booklet-m2"])
+    captioned = r"\planfigure{figures/graph-single.svg.pdf}{270.000}{240.000}{\planfigurecaption{"
+    assert captioned in first
+    assert r"\planfigure{figures/graph-panels.svg.pdf}{360.000}{285.000}{}" in first
+    assert r"\planfigure{figures/part-velocity.svg.pdf}{300.000}{234.000}{}" in second
+    # A small drawing prints at its own size too, never scaled up.
+    assert r"\planfigure{figures/sign-chart.svg.pdf}{120.000}{48.000}{}" in second
+    assert books["booklet-m1"].figures == {single, panels, data}
+    # The written question's passage and part figures, and the included prompts' figures under
+    # "Earlier prompts".
+    assert books["booklet-m2"].figures == {single, panels, data, part, chart}
+    for name, doc in books.items():
+        if not name.startswith("booklet-"):
+            assert doc.figures == set() and r"\planfigure" not in _figure_latex(doc), name
+    # Alt text and long descriptions are for the screen; captions print.
+    figures = [
+        block
+        for asset in assets["questions"].values()
+        for item in asset["items"]
+        for blocks in [
+            item["stem"], item.get("passage", []), *(p["stem"] for p in item.get("parts", []))
+        ]
+        for block in blocks
+        if block["type"] == "figure"
+    ]
+    for doc in books.values():
+        words = _figure_words(doc)
+        for block in figures:
+            assert block["alt"] not in words
+            for paragraph in block["long_description"].split("\n"):
+                assert paragraph not in words
+    assert "Figure 1. The graph of f" in _figure_words(books["booklet-m1"])
+    assert "Figure 1. The graph of f" in books["booklet-m1"].sources
+    assert sorted(manifest["figures"]) == sorted({single, panels, data, part, chart})
+
+
+@pytest.mark.parametrize(
+    "book, number, src",
+    [("booklet-m1", 3, "data-two-panel"), ("booklet-m2", 4, "sign-chart")],
+)
+def test_a_figure_in_a_passage_prints_above_the_question(book, number, src):
+    """#373 prints a passage above its question; the data graphic in fx-figure's third question
+    and the sign chart in its written question print in place, between the two captions."""
+    _, _, _, books = _figure_documents()
+    latex = _figure_latex(books[book])
+    question = latex.index(rf"\question{{{number}}}")
+    passage = latex.index(r"\capline{PASSAGE}", question)
+    figure = latex.index(rf"\planfigure{{figures/{src}.svg.pdf}}", question)
+    assert passage < figure < latex.index(r"\capline{QUESTION}", question)
+
+
+def test_a_figure_without_a_checked_size_does_not_print():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_with_figures
+
+    manifest, assets, _ = package_with_figures(FIGURE_FORM)
+    message = "figure figures/graph-single.svg has no checked drawing size"
+    with pytest.raises(ValueError, match=message):
+        documents(manifest, assets)
+
+
+def test_figure_proofs_render_check_and_stay_grey(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    import shutil
+
+    from apcy.pdf import render
+
+    proof = tmp_path / "proof"
+    assert render(FIGURE_FORM, proof, "a4", check=False) == 0
+    assert render(FIGURE_FORM, proof, "a4", check=True) == 0
+    manifest, _, staged, books = _figure_documents()
+    # The print plan records the figure inventory by digest.
+    recorded = json.loads((proof / "print-plan.json").read_text())["figures"]
+    assert recorded == manifest["figures"]
+    # The caption stays on the drawing's page, and no alt text or description is printed.
+    booklet = proof / "booklet-m1.pdf"
+    info = subprocess.check_output(["pdfinfo", booklet], text=True)
+    pages = int(re.search(r"Pages:\s+(\d+)", info)[1])
+    for number in range(1, pages + 1):
+        page = subprocess.check_output(
+            ["pdftotext", "-f", str(number), "-l", str(number), booklet, "-"], text=True
+        )
+        if "Figure 1. The graph of f" in page:
+            assert "y = f(x)" in page
+            break
+    else:
+        pytest.fail("the caption is not printed")
+    for name in books:
+        extracted = subprocess.check_output(["pdftotext", proof / f"{name}.pdf", "-"], text=True)
+        printed = re.sub(r"\s+", " ", extracted)
+        assert "five marked points" not in printed, name
+        assert "grid lines at every unit" not in printed, name
+    # Every converted figure is grey: each pixel's three channels are equal.
+    work = tmp_path / "work"
+    (work / "staged").mkdir(parents=True)
+    for src, data in staged.items():
+        (work / "staged" / src).parent.mkdir(parents=True, exist_ok=True)
+        (work / "staged" / src).write_bytes(data)
+    prepare(work / "staged", set(staged), work)
+    for src in staged:
+        raster = subprocess.check_output(["pdftoppm", "-r", "50", work / f"{src}.pdf"])
+        header = re.match(rb"P6\s+(\d+)\s+(\d+)\s+255\s", raster)
+        pixels = raster[header.end():]
+        triples = range(0, len(pixels), 3)
+        assert all(pixels[i] == pixels[i + 1] == pixels[i + 2] for i in triples), src
+    # A changed figure fails the check: the bytes are verified against the block's digest.
+    changed = tmp_path / "fx-figure"
+    shutil.copytree(FIGURE_FORM, changed)
+    with (changed / "figures/graph-single.svg").open("ab") as handle:
+        handle.write(b" ")
+    assert render(changed, proof, "a4", check=True) == 1

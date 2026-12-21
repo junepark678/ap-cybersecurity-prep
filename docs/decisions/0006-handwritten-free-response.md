@@ -57,8 +57,8 @@ attempt free of answers. It also keeps the record small and lets results show ea
 - **Read-only includes.** These show their marks disabled.
 - **No keys.** The sitting loads no answer asset (ADR 0003 §6). The browser tests check that no `answers/` or
   `route-keys/` request is made and that no key or rubric text shows.
-- **Figures.** Tables and flow diagrams take their `alt` text as their accessible name. Plots and other artwork come
-  with #448.
+- **Figures.** Tables and flow diagrams take their `alt` text as their accessible name. Plots and other artwork are
+  figure blocks (ADR 0008, #448), which a part's stem may hold.
 - **Narrow windows and zoom.** The frame keeps its 960 px minimum (DEC-02) and scrolls inside itself. Every part's mark
   stays reachable and keyboard operable at 320 px and at 200% zoom. Tab reaches the marks in reading order.
 

@@ -5,6 +5,7 @@ import { createVersionedDataLoader } from '../content/versioned';
 import type { OpenVersionedExam } from '../engine/plan';
 import { createPlanSession, type PlanOptions, type PlanSession } from '../engine/plan-session';
 import { fitsPlanSnapshot, inspectPlanSnapshot } from '../engine/plan-snapshot';
+import type { FigureSource } from '../render';
 import type { HomeFocus, ImportOutcome, PlanFormInput } from '../screens/home';
 import { PlanResults } from '../screens/results';
 import { PlanSetup, type PlanChoices } from '../screens/setup';
@@ -21,6 +22,13 @@ const ATTEMPT_FORMAT = 'apcy-attempt';
 type PlanView =
   | { kind: 'setup'; entry: PlanCatalogueEntry; exam: OpenVersionedExam; subject: SubjectView }
   | { kind: 'sitting'; entry: PlanCatalogueEntry; session: PlanSession; onExport: () => Promise<boolean>; notice: string };
+
+/**
+ * Where a sitting's figures come from (ADR 0008): the catalogue entry's directory, which the catalogue has checked, and
+ * the figure inventory of the manifest the loader verified. Never a path made from the form id.
+ */
+const figureSource = (entry: PlanCatalogueEntry, session: PlanSession): FigureSource =>
+  ({ directory: entry.directory, inventory: session.manifest.figures ?? {} });
 
 /** Whether a file's text is a version 2 attempt file (#340), which the plan store imports rather than the legacy one. */
 export function isPlanFile(json: string): boolean {
@@ -154,6 +162,7 @@ export function usePlanHost(entries: readonly PlanCatalogueEntry[]) {
       onBack={() => home({ kind: 'choose', id: view.entry.id })} onBegin={begin} />
     : view?.kind === 'sitting'
       ? <PlanSittingScreen key={view.session.id} session={view.session} title={view.entry.title} notice={view.notice} onExport={view.onExport}
+        figures={figureSource(view.entry, view.session)}
         memoryOnly={store.memoryOnly}
         results={results => <PlanResults {...results} />} onLeave={() => home({ kind: 'plan', id: view.session.id })} />
       : null;
