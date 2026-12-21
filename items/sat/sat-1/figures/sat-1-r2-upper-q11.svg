@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="478" height="460" viewBox="0 0 478 460" role="img" font-family="sans-serif" font-size="12">
+<title>River height after a storm</title>
+<rect width="478" height="460" fill="#ffffff"/>
+<g id="frame" data-kind="line-graph" data-ymin="0" data-ymax="14" data-left="62" data-top="62" data-scale="24" data-count="7" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">River height after a storm</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="398" x2="454" y2="398"/>
+<line x1="62" y1="350" x2="454" y2="350"/>
+<line x1="62" y1="302" x2="454" y2="302"/>
+<line x1="62" y1="254" x2="454" y2="254"/>
+<line x1="62" y1="206" x2="454" y2="206"/>
+<line x1="62" y1="158" x2="454" y2="158"/>
+<line x1="62" y1="110" x2="454" y2="110"/>
+<line x1="62" y1="62" x2="454" y2="62"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="398" x2="454" y2="398"/>
+<line x1="62" y1="62" x2="62" y2="398"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="402">0</text>
+<text x="54" y="354">2</text>
+<text x="54" y="306">4</text>
+<text x="54" y="258">6</text>
+<text x="54" y="210">8</text>
+<text x="54" y="162">10</text>
+<text x="54" y="114">12</text>
+<text x="54" y="66">14</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="416">0</text>
+<text x="146" y="416">2</text>
+<text x="202" y="416">4</text>
+<text x="258" y="416">6</text>
+<text x="314" y="416">8</text>
+<text x="370" y="416">10</text>
+<text x="426" y="416">12</text>
+</g>
+<polyline class="series" data-series="upstream" fill="none" stroke="#111111" stroke-width="2.2" points="90,350 146,230 202,110 258,182 314,254 370,302 426,326"/>
+<circle class="mark" data-series="upstream" data-category="0" data-value="2" cx="90" cy="350" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="341" text-anchor="middle" fill="#111111">2</text>
+<circle class="mark" data-series="upstream" data-category="2" data-value="7" cx="146" cy="230" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="221" text-anchor="middle" fill="#111111">7</text>
+<circle class="mark" data-series="upstream" data-category="4" data-value="12" cx="202" cy="110" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="101" text-anchor="middle" fill="#111111">12</text>
+<circle class="mark" data-series="upstream" data-category="6" data-value="9" cx="258" cy="182" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="173" text-anchor="middle" fill="#111111">9</text>
+<circle class="mark" data-series="upstream" data-category="8" data-value="6" cx="314" cy="254" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="245" text-anchor="middle" fill="#111111">6</text>
+<circle class="mark" data-series="upstream" data-category="10" data-value="4" cx="370" cy="302" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="370" y="293" text-anchor="middle" fill="#111111">4</text>
+<circle class="mark" data-series="upstream" data-category="12" data-value="3" cx="426" cy="326" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="426" y="317" text-anchor="middle" fill="#111111">3</text>
+<polyline class="series" data-series="downstream" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,326 146,302 202,206 258,158 314,230 370,278 426,302"/>
+<circle class="mark" data-series="downstream" data-category="0" data-value="3" cx="90" cy="326" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="90" y="317" text-anchor="middle" fill="#111111">3</text>
+<circle class="mark" data-series="downstream" data-category="2" data-value="4" cx="146" cy="302" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="293" text-anchor="middle" fill="#111111">4</text>
+<circle class="mark" data-series="downstream" data-category="4" data-value="8" cx="202" cy="206" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="197" text-anchor="middle" fill="#111111">8</text>
+<circle class="mark" data-series="downstream" data-category="6" data-value="10" cx="258" cy="158" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="149" text-anchor="middle" fill="#111111">10</text>
+<circle class="mark" data-series="downstream" data-category="8" data-value="7" cx="314" cy="230" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="221" text-anchor="middle" fill="#111111">7</text>
+<circle class="mark" data-series="downstream" data-category="10" data-value="5" cx="370" cy="278" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="370" y="269" text-anchor="middle" fill="#111111">5</text>
+<circle class="mark" data-series="downstream" data-category="12" data-value="4" cx="426" cy="302" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="426" y="293" text-anchor="middle" fill="#111111">4</text>
+<text class="x-title" x="258" y="442" text-anchor="middle" fill="#111111">Hours after the storm began</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">River height (feet)</text>
+<rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="80" y="40" fill="#111111">Upstream gauge</text>
+<rect class="swatch" x="194" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="212" y="40" fill="#111111">Downstream gauge</text>
+</g>
+</svg>

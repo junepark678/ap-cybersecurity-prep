@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q10
+slot:
+  number: 10
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The district, the rail halt, the historian, the logbook and every quotation are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Lowmere
+    people:
+    - Joaquim Perrin
+fingerprint:
+  task_shape: choose-supporting-quotation
+  concept: halt-used-for-dairy
+  evidence_kind: textual-evidence
+  direction: support-claim-from-source
+passage:
+  kind: text
+  paragraphs:
+  - In a study of the invented farming district of Lowmere, the historian Joaquim Perrin argues that the rail halt opened there in 1894 was used mainly to ship dairy products. To make his case, he quotes from the logbook of the halt's first stationmaster.
+stem:
+- type: paragraph
+  text: Which quotation from the logbook would most directly support Perrin's argument?
+options:
+  A: “The halt has a shelter of planks and a single lamp, and the company has promised a proper roof before winter.”
+  B: “Every morning this month, forty or more cream cans have stood in a row on the platform, waiting for the 7:10 train.”
+  C: “The 7:10 train was twelve minutes late on Tuesday and nearly half an hour late on Friday because of fog.”
+  D: “Several families came to watch the first train arrive and stayed on the platform talking until dark.”
+key: B
+support:
+  quotes:
+  - was used mainly to ship dairy products
+rationale:
+- type: paragraph
+  text: Choice B is correct. Perrin argues that the halt was used mainly to ship dairy products, and the stationmaster reports forty or more cream cans waiting on the platform every morning.
+- type: paragraph
+  text: Choice A describes the shelter and the lamp, which does not show what was shipped. Choice C reports train delays, which says nothing about cargo. Choice D describes a gathering of families, not any shipping of dairy products.
+distractors:
+- option: A
+  error: facilities-not-use
+  note: Describes the halt's buildings, which says nothing about what was shipped from it.
+- option: C
+  error: delay-not-cargo
+  note: Reports delays to a train, which does not show what the halt was used to ship.
+- option: D
+  error: event-not-cargo
+  note: Describes a gathering at the opening, which does not show that dairy products were shipped.

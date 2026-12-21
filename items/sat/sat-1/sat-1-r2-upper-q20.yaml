@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the historian it names are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    people:
+    - Anneke Vos
+fingerprint:
+  task_shape: choose-verb-form
+  concept: relative-pronoun-agreement
+  evidence_kind: who-with-plural-antecedent
+  direction: plural-antecedent
+passage:
+  kind: text
+  paragraphs:
+  - Anneke Vos works alongside the few historians who, like her mentor, ______ studied the surviving election pamphlets of the 1840s in full. Her catalogue of them is the one that other scholars cite most often, since most researchers read only the dozen pamphlets reprinted in later collections.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: have
+  B: has
+  C: had
+  D: having
+key: A
+support:
+  convention: relative-pronoun-agreement
+rationale:
+- type: paragraph
+  text: Choice A is correct. The verb belongs to the relative pronoun who, whose antecedent is the plural noun historians, so the plural have agrees with it. The phrase like her mentor only interrupts the clause.
+- type: paragraph
+  text: Choice B agrees with the singular mentor, but the subject of the clause is who, which stands for historians. Choice C shifts to the past perfect, though the sentence states a present fact. Choice D is not a finite verb, so the who clause would have no verb.
+distractors:
+- option: B
+  error: agrees-with-mentor
+  note: Agrees with the singular mentor next to it, but the subject of the clause is who, which stands for the plural historians.
+- option: C
+  error: tense-shift
+  note: Shifts into the past perfect, though the sentence describes a present fact about scholars still working.
+- option: D
+  error: nonfinite-form
+  note: Is not a finite verb, so the clause beginning with who would have no verb of its own.

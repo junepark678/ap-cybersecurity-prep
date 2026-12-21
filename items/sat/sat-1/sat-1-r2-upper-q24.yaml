@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q24
+slot:
+  number: 24
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: humanities
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the Fenrow Regional Dictionary and its volunteers are invented for this form and written from the author's own ideas; no published text, reference work or editorial practice was consulted, quoted or adapted.
+  registered:
+    objects:
+    - Fenrow Regional Dictionary
+fingerprint:
+  task_shape: choose-transition
+  concept: principle-and-its-consequence
+  evidence_kind: consequence-of-stated-belief
+  direction: action-follows-from-rule
+passage:
+  kind: text
+  paragraphs:
+  - The editor of the invented Fenrow Regional Dictionary held that no word should be defined without a quotation showing how people actually used it. In 1986, volunteers submitted a thousand new entries, none with a quotation of the word in use. ______ the editor sent every one back to the contributors with a request for a sentence in which the word appeared in ordinary speech.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Nevertheless,
+  B: Previously,
+  C: Accordingly,
+  D: In contrast,
+key: C
+support:
+  quotes:
+  - no word should be defined without a quotation showing how people actually used it
+rationale:
+- type: paragraph
+  text: Choice C is correct. The first sentence states the editor's rule that every word needs a quotation of actual use, the second says that none of the new entries had one, and the last describes the editor sending every entry back for such a sentence. The action follows from the rule, and Accordingly introduces a consequence.
+- type: paragraph
+  text: Choice A would signal that the editor acted despite the rule or the entries, but the editor acts because of them. Choice B would put the action before the entries were submitted, but the entries had to arrive first. Choice D would set the editor's action against what the volunteers did, though it carries out the editor's belief.
+distractors:
+- option: A
+  error: contrast-for-consequence
+  note: Signals that the editor acted despite the entries or the stated rule, when the editor's action follows from the rule.
+- option: B
+  error: earlier-time-for-consequence
+  note: Signals that the editor's action happened before the entries were submitted, but the entries had to arrive first.
+- option: D
+  error: opposition-for-consequence
+  note: Signals that the editor's action differs from what the volunteers did, but the sentence carries out the editor's stated belief and does not oppose anything.

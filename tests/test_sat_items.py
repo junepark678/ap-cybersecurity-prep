@@ -16,6 +16,7 @@ from typing import Any
 
 import pytest
 import yaml
+from apcy import sat_blueprint_constants as K
 from apcy import sat_clues, sat_figures, svg_safe
 from apcy import sat_items as I  # noqa: E741
 from apcy.blueprint import schema_violations
@@ -161,6 +162,52 @@ def test_the_names_of_the_lower_second_module_are_its_own(items: dict[str, dict[
         }
 
     assert registered("r2-lower") and not registered("r2-lower") & registered("r1")
+
+
+def test_the_upper_second_reading_and_writing_module_is_whole_and_its_keys_are_balanced(
+    record: dict[str, Any], items: dict[str, dict[str, Any]]
+) -> None:
+    module = next(m for m in record["modules"] if m["id"] == "r2-upper")
+    drafted = [n for n in items if items[n]["slot"]["module"] == "r2-upper"]
+    assert len(drafted) == 27 and sorted(drafted) == sorted(s["id"] for s in module["slots"])
+    keys = [items[s["id"]]["key"] for s in module["slots"]]
+    assert len(keys) == 27 and sat_clues.key_balance_problems("sat-1/r2-upper", keys, "rw") == []
+    assert {s["stimulus"]["graphic"] for s in module["slots"]} == {"none", "table", "line-graph"}
+    for slot in module["slots"]:
+        item = items[slot["id"]]
+        graphic = slot["stimulus"]["graphic"]
+        assert ("figure" in item) == (graphic == "line-graph"), slot["id"]
+        assert ("table" in item["passage"]) == (graphic == "table"), slot["id"]
+        assert not any(block["type"] == "figure" for block in item["stem"]), slot["id"]
+        assert item["slot"]["difficulty"] == slot["difficulty"], slot["id"]
+    assert [items[s["id"]]["slot"]["difficulty"] for s in module["slots"]].count("hard") == 14
+    figured = items["sat-1-r2-upper-q11"]
+    assert figured["figure"]["spec"] == "figures/sat-1-r2-upper-q11.fig.yaml"
+    blocks = I.passage_blocks(figured, BASE)
+    assert [b["type"] for b in blocks] == ["paragraph", "figure"]
+    assert_figure_block(blocks[-1], figured)
+    table = items["sat-1-r2-upper-q12"]["passage"]["table"]
+    assert table["alt"] == I.table_alt(table) and len(table["rows"]) == 5
+
+    def stimulus_total(module_id: str) -> int:
+        return sum(I.passage_length(i) for i in items.values() if i["slot"]["module"] == module_id)
+
+    upper, lower = stimulus_total("r2-upper"), stimulus_total("r2-lower")
+    assert 100 * abs(upper - lower) <= K.STIMULUS_PAIR_TOLERANCE_PERCENT * min(upper, lower)
+
+
+def test_the_names_of_the_upper_second_module_are_its_own(items: dict[str, dict[str, Any]]) -> None:
+    def registered(module_id: str) -> set[str]:
+        return {
+            name
+            for item in items.values()
+            if item["slot"]["module"] == module_id
+            for group in item["provenance"].get("registered", {}).values()
+            for name in group
+        }
+
+    upper = registered("r2-upper")
+    assert upper and not upper & registered("r1") and not upper & registered("r2-lower")
 
 
 def test_the_pilot_keys_and_formats(items: dict[str, dict[str, Any]]) -> None:
@@ -346,7 +393,7 @@ def test_the_partial_plan_names_only_drafted_modules_and_carries_the_figures(
 ) -> None:
     out = I.plan_source(record, items, BASE, tmp_path, complete=False)
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
-    assert [m["id"] for m in plan["modules"]] == ["r1", "r2-lower", "m1"]
+    assert [m["id"] for m in plan["modules"]] == ["r1", "r2-lower", "r2-upper", "m1"]
     for module in plan["modules"]:
         assert [i["id"] for i in module["items"]] == sorted(
             n for n in items if items[n]["slot"]["module"] == module["id"]
@@ -361,7 +408,7 @@ def test_the_partial_plan_names_only_drafted_modules_and_carries_the_figures(
     assert notes["passage"][0]["type"] == "paragraph" and notes["passage"][1]["text"].startswith(
         "• "
     )
-    spr = {i["id"]: i for i in plan["modules"][2]["items"]}["sat-1-m1-q09"]
+    spr = {i["id"]: i for i in plan["modules"][3]["items"]}["sat-1-m1-q09"]
     assert spr["kind"] == "numeric" and "options" not in spr
     assert (
         json.loads((out / "keys" / "m1.json").read_text(encoding="utf-8"))["sat-1-m1-q09"]["key"]

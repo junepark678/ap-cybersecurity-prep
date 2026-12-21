@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-upper-q26
+slot:
+  number: 26
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The notes, the savings bank and every figure in them are invented for this form and written from the author's own ideas; no historical record, data set or published text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Daleford
+    objects:
+    - Daleford Women's Savings Bank
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: loans-mostly-for-business
+  evidence_kind: notes
+  direction: proportion-needs-total
+passage:
+  kind: notes
+  lead: 'A student is writing about the Daleford Women''s Savings Bank, an invented bank from a classroom case study, and has taken the following notes:'
+  notes:
+  - The Daleford Women's Savings Bank opened in 1887 and took deposits only from women.
+  - Between 1890 and 1910 the bank made 412 loans to women.
+  - Of those 412 loans, 268 paid for equipment or stock for a shop, dairy or sewing business.
+  - In 31 cases the borrower fell behind on payments, though every loan was eventually settled.
+  - A local newspaper in 1905 called the bank “a worthy charity.”
+stem:
+- type: paragraph
+  text: The student wants to suggest that the bank's loans were used mainly to help women run small businesses. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: Between 1890 and 1910, the Daleford Women's Savings Bank made 268 loans that paid for equipment or stock for a shop, dairy or sewing business.
+  B: Between 1890 and 1910, the Daleford Women's Savings Bank made 412 loans to women, and in 31 cases the borrower fell behind on payments, though every loan was eventually settled.
+  C: Opened in 1887 to accept deposits only from women, the Daleford Women's Savings Bank was called “a worthy charity” by a local newspaper in 1905.
+  D: Of the 412 loans that the Daleford Women's Savings Bank made to women between 1890 and 1910, 268 paid for equipment or stock for a shop, dairy or sewing business.
+key: D
+support:
+  notes:
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice D is correct. It combines note 2, which gives the 412 loans made between 1890 and 1910, with note 3, which says that 268 of them paid for equipment or stock for a business. Giving both numbers lets a reader see that business loans were well over half, which supports the word mainly.
+- type: paragraph
+  text: Choice A gives the 268 business loans without the total, so a reader cannot tell whether they were most of the loans. Choice B draws on notes 2 and 4 and describes repayment, not the use of the loans. Choice C draws on notes 1 and 5 and gives the founding policy and a newspaper's opinion, neither of which shows how loans were used.
+distractors:
+- option: A
+  error: count-without-total
+  note: Gives the count of business loans but not the total of 412, so a reader cannot tell whether business loans were the main use.
+- option: B
+  error: repayment-not-use
+  note: Gives the number of loans and the repayment record, but says nothing about what the loans were used for.
+- option: C
+  error: reputation-not-use
+  note: Reports the bank's founding policy and a newspaper's opinion, neither of which shows how the loans were used.
