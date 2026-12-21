@@ -38,24 +38,21 @@ rationale:
     = 27 square inches, so the remaining area is 198 − 27 = 171. This also follows by subtracting the
     circle's area directly from the rectangle's area.
 - type: paragraph
-  text: Choice A is incorrect. Calculates the area of the circular opening, 3 × 3², but reports it instead
-    of subtracting it from the panel.
+  text: Choice A is incorrect. Calculates the opening area, 3 × 3² = 27, but reports it instead of the remaining panel area.
 - type: paragraph
-  text: Choice C is incorrect. Uses the rectangle's full area and does not account for the circular opening.
+  text: Choice C is incorrect. Makes an arithmetic error when multiplying 18 × 11 and uses 199 as the rectangle area.
 - type: paragraph
-  text: Choice D is incorrect. Adds the circular opening area, 27, to the panel area, 198, rather than
-    removing it.
+  text: Choice D is incorrect. Miscalculates the rectangle as 203, then adds the opening area 27 instead of subtracting it.
 distractors:
 - option: A
   error: reports-opening-area
-  note: Calculates the area of the circular opening, 3 × 3², but reports it instead of subtracting it
-    from the panel.
+  note: Calculates the opening area, 3 × 3² = 27, but reports it instead of the remaining panel area.
 - option: C
-  error: ignores-opening
-  note: Uses the rectangle's full area and does not account for the circular opening.
+  error: miscalculates-rectangle
+  note: Makes an arithmetic error when multiplying 18 × 11 and uses 199 as the rectangle area.
 - option: D
-  error: adds-opening-area
-  note: Adds the circular opening area, 27, to the panel area, 198, rather than removing it.
+  error: adds-opening-to-miscalculated-rectangle
+  note: Miscalculates the rectangle as 203, then adds the opening area 27 instead of subtracting it.
 skeleton: Find the rectangle's area and subtract the area of the circular opening, using the supplied
   value of pi.
 params:
@@ -72,10 +69,10 @@ bindings:
 - in: path
   text: <<length>>*<<width>>-<<pi>>*<<radius>>^2
 options:
-  A: '35'
+  A: '27'
   B: '171'
-  C: '205'
-  D: '244'
+  C: '199'
+  D: '230'
 key: B
 calculator_path:
 - op: evaluate

@@ -40,8 +40,7 @@ rationale:
   text: Choice A is incorrect. Finds the roots 4 and −2 but then multiplies their product by an incorrect
     coefficient-based factor.
 - type: paragraph
-  text: Choice B is incorrect. Combines the roots by addition, 4 + (−2) = 2, and then incorrectly changes
-    the sign and scales the result.
+  text: Choice B is incorrect. Finds the correct product, −8, then subtracts 2 again to obtain −10.
 - type: paragraph
   text: Choice D is incorrect. Reports the constant term of the expanded quadratic, −24 with its sign
     lost and an adjustment, rather than finding the product of the roots.
@@ -50,9 +49,8 @@ distractors:
   error: multiplies-by-leading-coefficient
   note: Finds the roots 4 and −2 but then multiplies their product by an incorrect coefficient-based factor.
 - option: B
-  error: uses-root-sum
-  note: Combines the roots by addition, 4 + (−2) = 2, and then incorrectly changes the sign and scales
-    the result.
+  error: shifts-root-before-product
+  note: Finds the correct product, −8, then subtracts 2 again to obtain −10.
 - option: D
   error: reports-coefficient
   note: Reports the constant term of the expanded quadratic, −24 with its sign lost and an adjustment,
@@ -70,8 +68,8 @@ bindings:
   text: A nonlinear function is defined by f(x) = (x − <<root1>>)(<<lead>>x + <<constant>>). What is the
     product of all values of x for which f(x) = <<zero>>?
 options:
-  A: −23
-  B: −12
+  A: −24
+  B: −10
   C: −8
-  D: '7'
+  D: '8'
 key: C

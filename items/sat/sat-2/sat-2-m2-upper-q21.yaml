@@ -38,27 +38,21 @@ rationale:
     x > 3. Together, 3 < x ≤ 6, and the greatest integer that works is 6. Checking directly, 6 satisfies
     both while 7 fails the first.
 - type: paragraph
-  text: Choice A is incorrect. Reverses 5x > 15 to x < 3, then treats 0 as the greatest integer satisfying
-    that incorrect upper bound.
+  text: Choice A is incorrect. Reverses 5x > 15 to x < 3 and reports 2, the greatest integer below 3, without intersecting with the first bound.
 - type: paragraph
-  text: Choice C is incorrect. Finds x > 3 from the second inequality but mistakes the lower boundary
-    for the greatest integer in the overlap.
+  text: Choice C is incorrect. Solves the first inequality as x ≤ 6, then adds the second inequality's coefficient 5 to that bound to get 11.
 - type: paragraph
-  text: Choice D is incorrect. Reverses the first inequality's constant operation and takes (19 + 7) ÷
-    2 = 13 as an upper bound, then selects an unsupported nearby value.
+  text: Choice D is incorrect. Uses the first inequality's right-hand side, 19, as the answer without solving either inequality.
 distractors:
 - option: A
   error: reverses-second-bound
-  note: Reverses 5x > 15 to x < 3, then treats 0 as the greatest integer satisfying that incorrect upper
-    bound.
+  note: Reverses 5x > 15 to x < 3 and reports 2, the greatest integer below 3, without intersecting with the first bound.
 - option: C
   error: includes-strict-boundary
-  note: Finds x > 3 from the second inequality but mistakes the lower boundary for the greatest integer
-    in the overlap.
+  note: Solves the first inequality as x ≤ 6, then adds the second inequality's coefficient 5 to that bound to get 11.
 - option: D
   error: adds-constant-to-bound
-  note: Reverses the first inequality's constant operation and takes (19 + 7) ÷ 2 = 13 as an upper bound,
-    then selects an unsupported nearby value.
+  note: Uses the first inequality's right-hand side, 19, as the answer without solving either inequality.
 skeleton: Solve each linear inequality, intersect the resulting bounds, and identify the greatest integer
   in the intersection.
 params:

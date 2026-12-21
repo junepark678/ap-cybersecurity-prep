@@ -38,25 +38,22 @@ rationale:
     gives 24 ÷ 4 = 6 gallons. Equivalently, the rate is 3 ÷ 4 = 0.75 gallon per minute, and 0.75 × 8 =
     6.
 - type: paragraph
-  text: Choice B is incorrect. Treats the rate after conversion, 3 ÷ 4 = 0.75 gallon per minute, as the
-    total and ignores the 8 minutes.
+  text: Choice B is incorrect. Reports the 8-minute operating time as the number of gallons and ignores the rate and conversion.
 - type: paragraph
   text: Choice C is incorrect. Divides 24 liters by 8/3 instead of by 4, reversing the stated conversion
     relationship.
 - type: paragraph
-  text: Choice D is incorrect. Finds 24 liters, then divides by 2 instead of by the stated 4 liters per
-    gallon.
+  text: Choice D is incorrect. Reverses the conversion factor and multiplies 24 liters by 4/3, giving 32.
 distractors:
 - option: B
   error: forgets-operating-time
-  note: Treats the rate after conversion, 3 ÷ 4 = 0.75 gallon per minute, as the total and ignores the
-    8 minutes.
+  note: Reports the 8-minute operating time as the number of gallons and ignores the rate and conversion.
 - option: C
   error: misapplies-conversion-factor
-  note: Reverses the conversion factor and multiplies 24 liters by 4 ÷ 3, giving 32 rather than dividing by 4.
+  note: Uses 8/3 liters per gallon, obtained by dividing time by rate, instead of 4; 24 ÷ (8/3) = 9.
 - option: D
   error: uses-half-conversion-factor
-  note: Uses 8/3 liters per gallon instead of 4, giving 24 ÷ (8/3) = 9 gallons.
+  note: Reverses the conversion factor and multiplies 24 liters by 4/3, giving 32.
 skeleton: Multiply the constant rate by the operating time to find the total volume, then divide by the
   number of liters in one gallon.
 params:
