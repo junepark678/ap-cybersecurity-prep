@@ -132,7 +132,7 @@ export function graphSearches(id: string, step: Graph): Search[] {
     ];
   }
   if (id === 'bc-4-frq-a-q01.a.1') {
-    return [{ range, kind: 'intersection', features: [{ ...target, y: 2.702664054694578 }] }];
+    return [{ range, kind: 'intersection', features: [{ ...target, y: target.x + 1.5 }] }];
   }
   const kind = step.op === 'intersect' ? 'intersection' : step.op === 'root' ? 'root'
     : id === 'bc-3-mcq-b-q09.1' ? 'maximum' : 'minimum';
