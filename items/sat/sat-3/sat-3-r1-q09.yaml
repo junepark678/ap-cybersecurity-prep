@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q09
+slot:
+  number: 9
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: main-idea
+  concept: maintenance-as-care
+  evidence_kind: character-action
+  direction: routine-to-significance
+passage:
+  kind: text
+  paragraphs:
+  - 'In a novel set on a tidal island, Mara keeps a ledger of the lighthouse’s daily chores. She records
+    polishing the lens, hauling lamp oil, and checking the fog bell, but rarely describes the surrounding
+    sea. Near the end, she notes that the bell rope has frayed and quietly replaces it before a storm.
+    The brief entry gives the routine a different weight: these small tasks are not merely habits but
+    the work that keeps the island’s warning system dependable.'
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the text?
+options:
+  A: Mara is eager to leave the island and abandon her duties.
+  B: The lighthouse ledger is an unreliable record because Mara omits the sea.
+  C: The storm damages the lighthouse despite Mara’s preparations.
+  D: Mara’s practical attention to routine helps protect the island community.
+key: D
+support:
+  quotes:
+  - quietly replaces it before a storm
+rationale:
+- type: paragraph
+  text: Choice D is correct. The passage presents Mara’s chores as ordinary actions whose importance becomes
+    clear when she repairs the bell rope before a storm.
+- type: paragraph
+  text: Choice A is incorrect. Her unannounced repair shows care for the warning system, not a desire
+    to leave.
+- type: paragraph
+  text: Choice B is incorrect. The passage says she rarely describes the sea, but gives no reason to distrust
+    her task records.
+- type: paragraph
+  text: Choice C is incorrect. The text ends with her preparing for a storm and never says damage occurs.
+distractors:
+- option: A
+  error: reverses-motivation
+  note: Her unannounced repair shows care for the warning system, not a desire to leave.
+- option: B
+  error: overstates-omission
+  note: The passage says she rarely describes the sea, but gives no reason to distrust her task records.
+- option: C
+  error: adds-outcome
+  note: The text ends with her preparing for a storm and never says damage occurs.

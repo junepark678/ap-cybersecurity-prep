@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q27
+slot:
+  number: 27
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes
+  concept: schedule-change
+  evidence_kind: individual-testimony-and-total
+  direction: illustrates-redistribution
+passage:
+  kind: notes
+  lead: 'A regional history society wants to illustrate how a new ferry schedule changed access to a weekly
+    market, using a brief account of one resident''s experience:'
+  notes:
+  - The ferry formerly made two crossings on market day, both before noon.
+  - A revised schedule added an afternoon crossing but removed one morning crossing.
+  - A resident who worked mornings said the new afternoon trip let her visit the market after her shift.
+  - The society's records show that total weekly ferry crossings stayed the same.
+stem:
+- type: paragraph
+  text: Which choice best uses the notes to illustrate the schedule's effect without overstating it?
+options:
+  A: One morning-shift worker could visit the market after work on the added afternoon trip, although
+    weekly crossings did not increase.
+  B: The resident used the added afternoon crossing after her shift, not the removed morning crossing
+    before work.
+  C: For one morning-shift worker, an afternoon crossing made a post-work market visit possible; weekly
+    crossings stayed level.
+  D: The schedule moved one crossing to afternoon and kept the weekly total unchanged; market busyness
+    was not reported.
+key: C
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice C is correct. The requested individual example is the resident's after-shift visit. The
+    total number of weekly crossings stayed constant, so the change redistributed access rather than increasing
+    service for everyone or traffic overall.
+- type: paragraph
+  text: Choice A is incorrect. The notes give one resident's experience and say total crossings stayed
+    the same, not that everyone gained service.
+- type: paragraph
+  text: Choice B is incorrect. The resident used the new afternoon trip after her morning shift; the removed
+    crossing was in the morning.
+- type: paragraph
+  text: Choice D is incorrect. Total weekly crossings stayed the same; the notes say nothing about market
+    busyness.
+distractors:
+- option: A
+  error: generalizes-one-case
+  note: The notes give one resident's experience and say total crossings stayed the same, not that everyone
+    gained service.
+- option: B
+  error: wrong-direction
+  note: The resident used the new afternoon trip after her morning shift; the removed crossing was in
+    the morning.
+- option: D
+  error: contradicts-total
+  note: Total weekly crossings stayed the same; the notes say nothing about market busyness.
