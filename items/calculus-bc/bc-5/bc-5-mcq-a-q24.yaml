@@ -51,7 +51,7 @@ distractors:
     note: Reads the value at x = 2 instead of x = 4.
   - option: C
     error: confuse-accumulation-and-derivative
-    note: Adds nearby table entries rather than using the integrand value at x = 4.
+    note: 'Subtracts the first listed value from the value at the requested input: \(f(4)-f(1)=5-(-2)=7\), confusing a change in f-values with \(G′(4)\).'
   - option: D
     error: use-last-row
     note: Reads the value at x = 6 rather than the requested input x = 4.
