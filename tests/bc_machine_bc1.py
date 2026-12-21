@@ -28,6 +28,7 @@ import math
 import re
 import sys
 from collections.abc import Callable
+from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -533,9 +534,13 @@ def numeric_record(
     gap = relative_gap(value, second)
     need(gap <= 1e-9, f"the methods differ by {gap}")
     need(rounds_stably(value), f"1000 x value is {margin_distance(value)} from a multiple of 0.5")
+    reference = reference_text(value)
+    # Short terminating decimals lose trailing significant zeros under general formatting.
+    if len(Decimal(reference).as_tuple().digits) < 10:
+        reference = f"{value:#.13g}"
     return record(
         "numeric",
-        reference_text(value),
+        reference,
         methods,
         agreement_text(gap),
         active=active,

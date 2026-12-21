@@ -1,0 +1,65 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q01
+slot:
+  number: 30
+  module: mcq-b
+  unit: 1
+  strand: u1-limit-graph-table
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [table]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: easy
+  seconds: 110
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: estimate, given: formula, concept: limit-estimate-by-table}
+stem:
+  - type: paragraph
+    text: 'Using a calculator table in radian mode, what is the estimated value of \(\lim_{x\to 0}\frac{\sin(5x)}{7x}\), to the nearest thousandth?'
+options:
+  A: '\(0.012\)'
+  B: '\(0.143\)'
+  C: '\(0.714\)'
+  D: '\(1.400\)'
+key: C
+solution:
+  - type: paragraph
+    text: 'In radian mode, enter \(\sin(5x)/(7x)\) as a function. In the table, set Start x to \(-0.003\) and Step to \(0.002\).'
+  - type: paragraph
+    text: 'At \(x=-0.003\) and \(x=0.003\) the quotient is about \(0.714259\). At \(x=-0.001\) and \(x=0.001\) it is about \(0.714283\). The values close to zero on both sides give an estimate of \(0.714\) to the nearest thousandth.'
+  - type: paragraph
+    text: 'For an exact check, set \(u=5x\) and use the standard sine limit.'
+  - type: math-display
+    tex: '\lim_{x\to 0}\frac{\sin(5x)}{7x}=\frac{5}{7}\lim_{u\to 0}\frac{\sin u}{u}=\frac{5}{7}'
+methods:
+  - name: two-sided-table-estimate
+    summary: Read the quotient for small negative and positive inputs and compare the values as the inputs approach zero.
+  - name: standard-sine-limit
+    summary: Substitute the sine argument for the variable and apply the standard sine limit in radians.
+distractors:
+  - option: A
+    error: use-degree-mode
+    note: 'Read the same table in degree mode. The small-angle factor is then \(5\pi/180\), giving \(5\pi/(180\cdot 7)\approx 0.012\).'
+  - option: B
+    error: omit-sine-input-multiplier
+    note: 'Tabulate \(\sin(x)/(7x)\), which approaches \(1/7\approx 0.143\).'
+  - option: D
+    error: reverse-the-quotient
+    note: 'Tabulate \(7x/\sin(5x)\), which approaches \(7/5=1.400\).'
+calculator_path:
+  - op: table
+    expr: sin(5*x)/(7*x)
+    reads: 'In radian mode, set Start x to -0.003 and Step to 0.002. At x = -0.001 and 0.001 the values are about 0.714283.'
+skeleton: Estimate a two-sided trigonometric limit by tabulating nearby inputs.
+params: {factor: 5, denominator_factor: 7, point: 0}
+bindings:
+  - {in: stem, at: '0', text: 'Using a calculator table in radian mode, what is the estimated value of \(\lim_{x\to <<point>>}\frac{\sin(<<factor>>x)}{<<denominator_factor>>x}\), to the nearest thousandth?'}
+  - {in: path, text: 'sin(<<factor>>*x)/(<<denominator_factor>>*x)'}
+task: 'Using a calculator table in radian mode, what is the estimated value of \(\lim_{x\to 0}\frac{\sin(5x)}{7x}\), to the nearest thousandth?'

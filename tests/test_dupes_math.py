@@ -115,6 +115,52 @@ def test_text_without_a_formula_is_read_as_before() -> None:
     )
 
 
+def graph_item(exam: str, number: int, descriptions: dict[str, str]) -> dict[str, Any]:
+    record = item(
+        exam, number, "Choose the correct graph.", [f"Graph {letter}" for letter in "ABCD"]
+    )
+    record["options"] = {letter: f"Graph {letter}" for letter in "ABCD"}
+    record["form"] = exam
+    record["slot"] = {"figure": "option-graphs"}
+    record["figure"] = {
+        "alt": "Four coordinate graphs labeled A through D.",
+        "long_description": " ".join(f"{letter}: {descriptions[letter]}" for letter in "ABCD"),
+    }
+    return record
+
+
+def test_graph_options_compare_their_descriptions_and_distinguish_different_sets(
+    tmp_path: Path,
+) -> None:
+    first = graph_item("bc-1", 1, dict(zip("ABCD", ["rises", "falls", "peaks", "valleys"])))
+    second = graph_item("bc-2", 1, dict(zip("ABCD", ["rises", "falls", "peaks", "turns"])))
+    (finding,) = scan(tmp_path, first, second)
+    assert finding.options_equal is False
+
+
+def test_graph_option_descriptions_find_duplicates_and_ignore_letter_order(tmp_path: Path) -> None:
+    first_set = ["rises", "falls", "peaks", "valleys"]
+    first = graph_item("bc-1", 1, dict(zip("ABCD", first_set)))
+    duplicate = graph_item("bc-2", 1, dict(zip("ABCD", ["rises", "falls", "peaks", "valleys"])))
+    reordered = graph_item("bc-3", 1, dict(zip("ABCD", ["valleys", "peaks", "falls", "rises"])))
+    write_pack(tmp_path, "bc-1", [first])
+    write_pack(tmp_path, "bc-2", [duplicate])
+    write_pack(tmp_path, "bc-3", [reordered])
+    bank = load_bank([tmp_path / f"bc-{index}" for index in range(1, 4)], [], None, False)
+    findings = compare(bank.units)
+    assert len(findings) == 3
+    assert all(finding.options_equal for finding in findings)
+
+
+def test_non_graph_choices_keep_their_original_text(tmp_path: Path) -> None:
+    record = graph_item("bc-1", 1, dict(zip("ABCD", ["rises", "falls", "peaks", "valleys"])))
+    record["slot"]["figure"] = "regular-figure"
+    write_pack(tmp_path, "bc-1", [record])
+    (unit,) = load_bank([tmp_path / "bc-1"], [], None, False).units
+    assert unit.options == sorted(normalize(f"Graph {letter}") for letter in "ABCD")
+    assert any("rises" in line for line in unit.context)
+
+
 def test_literal_numbers_keep_constants_for_the_leak_search() -> None:
     assert normalize_formula("3x + 7", literal=True) == "3x+7"
     assert "3x+7" in normalize(r"The key is \(3x + 7\).", literal_numbers=True)
@@ -332,3 +378,13 @@ def test_a_duplicate_with_a_tight_log_base_and_mixed_fractions_is_found(tmp_path
     )
     (finding,) = scan(tmp_path, first, second)
     assert finding.score == 1.0
+
+
+def test_form_three_decimal_key_matches_only_unrelated_coordinates() -> None:
+    # 5.0 for the absolute value integral matches a midpoint graph's (5, 0)
+    # and the digits across (0.5, 0.25) on the shared particle path.
+    hits = find_leaks(bc_bank(BC_ITEMS.parent / "bc-3"))
+    assert {(hit.source, hit.target, hit.where, hit.phrase) for hit in hits} == {
+        ("bc-3-mcq-a-q23", target, "stimulus", "5 0")
+        for target in ["bc-3-mcq-a-q05", *(f"bc-3-frq-a-q02/{part}" for part in "abcd")]
+    }

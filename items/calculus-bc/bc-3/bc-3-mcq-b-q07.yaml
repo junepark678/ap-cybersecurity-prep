@@ -1,0 +1,60 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-b-q07
+slot:
+  number: 36
+  module: mcq-b
+  unit: 8
+  strand: u8-area
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: active, ops: [intersect, integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint: {task_shape: compute, given: formula, concept: area-between-curves-numerical-intersections}
+stem:
+  - type: paragraph
+    text: >-
+      Find the area of the region between \(y=\sin x\) and \(y=\cos x\) on
+      \(0\le x\le\frac{\pi}{2}\). Give your answer to the nearest thousandth.
+options:
+  A: '\(0.828\)'
+  B: '\(1.500\)'
+  C: '\(2.000\)'
+  D: '\(2.399\)'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      The curves intersect at \(x=\frac{\pi}{4}\). On the first half of the interval
+      cosine is above sine, and on the second half sine is above cosine. Therefore
+      the area is \(\int_0^{\pi/4}(\cos x-\sin x)\,dx+\int_{\pi/4}^{\pi/2}(\sin x-\cos x)\,dx
+      =2(\sqrt{2}-1)\approx0.828\).
+methods:
+  - name: split-at-intersection
+    summary: Find the intersection, identify the upper curve on each subinterval, and add the two integrals of upper minus lower.
+  - {name: integrate-absolute-difference, summary: Integrate the absolute value of the difference of the two functions across the stated interval.}
+distractors:
+  - {option: B, error: coarsely-round-interval-length, note: "Reports the interval width after rounding it to the nearest half unit, without integrating the curves."}
+  - {option: C, error: add-curves-as-area, note: Adds the integrals of sine and cosine instead of integrating their difference.}
+  - {option: D, error: add-interval-width-to-area, note: Adds the interval width to the actual area.}
+calculator_path:
+  - {op: intersect, exprs: ["sin(x)", "cos(x)"], interval: ["0", "1.571"], reads: "intersection at x approximately 0.785"}
+  - {op: integral, expr: abs(sin(x)-cos(x)), from: '0', to: pi/2, reads: total area approximately 0.828}
+skeleton: Find the trigonometric curves' intersection and add the integrals of upper minus lower on each side.
+params: {lower: 0, half_pi_power: 2}
+bindings:
+  - in: stem
+    text: 'Find the area of the region between \(y=\sin x\) and \(y=\cos x\) on \(<<lower>>\le x\le\frac{\pi}{<<half_pi_power>>}\). Give your answer to the nearest thousandth.'
+  - {in: path, text: 'sin(x)'}
+  - {in: path, text: 'cos(x)'}
+  - {in: path, text: 'abs(sin(x)-cos(x))'}
+task: Give your answer to the nearest thousandth.

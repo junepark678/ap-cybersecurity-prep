@@ -266,7 +266,7 @@ def check_item(item: dict[str, Any], slot: dict[str, Any] | None, base: Path) ->
     found += param_problems(item, base)
     found += _figure_rules(item, slot, base)
     found += _figure_disclosure(item)
-    found += _table_rules(item)
+    found += stem_table_rules(item)
     found += _calculator_rules(item, slot)
     found += _scenario_rules(item, slot)
     return found
@@ -480,7 +480,8 @@ def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
     """The strings of a figure spec that carry its mathematics, by label: curve, field and polar
     expressions (`curves.<id>.expr`, `field.expr`, `polar.expr`), data vertices
     (`curves.<id>.data.<vertex>.<coordinate>`), the polar interval
-    (`polar.theta.0`, `polar.theta.1`), the axis of revolution (`axis.x`, `axis.y`), the bounds
+    (`polar.theta.0`, `polar.theta.1`), the parametric coordinate expressions and domain,
+    the axis of revolution (`axis.x`, `axis.y`), the bounds
     of a shaded region (`region.from`, `region.to`), option graph expressions (`graphs.<letter>`),
     diagram connections (`segments.<id>.from`, `segments.<id>.to`) and written labels. Drawing
     extents and label positions are layout inputs."""
@@ -501,6 +502,12 @@ def figure_input_map(spec: dict[str, Any]) -> dict[str, str]:
             out[f"polar.theta.{index}"] = str(value)
         if "label" in spec["polar"]:
             out["polar.label"] = str(spec["polar"]["label"]["text"])
+    if "parametric" in spec:
+        path = spec["parametric"]
+        for axis in ("x", "y"):
+            out[f"parametric.{axis}"] = path[axis]
+        for index, value in enumerate(path["domain"]):
+            out[f"parametric.domain.{index}"] = str(value)
     for name in ("x", "y"):
         if name in (spec.get("axis") or {}):
             out[f"axis.{name}"] = str(spec["axis"][name])
@@ -899,7 +906,9 @@ def _figure_rules(item: dict[str, Any], slot: dict[str, Any], base: Path) -> lis
             if item["options"][letter] != f"Graph {letter}":
                 found.append(
                     Violation(
-                        "item figure", f"{where} option {letter}", item["options"][letter],
+                        "item figure",
+                        f"{where} option {letter}",
+                        item["options"][letter],
                         f"Graph {letter}",
                     )
                 )
@@ -974,25 +983,55 @@ def table_alt(block: dict[str, Any]) -> str:
     """The alt text of a table, read from its cells: every row, headers first."""
 
     def cell(text: str) -> str:
-        plain = plain_option(text)
+        plain = re.sub(
+            r"\\[dt]?frac\s*\{\s*([+-]?\d+)\s*\}\s*\{\s*(\d+)\s*\}",
+            r"\1/\2",
+            plain_option(text),
+        )
         return "\u2212" + plain[1:] if plain.startswith("-") else plain
 
     head = [cell(c) for c in block["columns"]]
     rows = [[cell(c) for c in row] for row in block["rows"]]
+    number = re.compile(r"[+-]?(?:\d+(?:/\d+)?|(?:\d*\.\d+))")
+    if rows and all(number.fullmatch(row[0].replace("−", "-")) for row in rows):
+        named = [
+            ", ".join(f"{header} = {value}" for header, value in zip(head, row, strict=True))
+            for row in rows
+        ]
+        return "Table of values. " + "; ".join(named) + "."
     lines = [f"{line[0]} = {', '.join(line[1:])}" for line in [head, *rows]]
     return "Table of values. " + "; ".join(lines) + "."
 
 
-def _table_rules(item: dict[str, Any]) -> list[Violation]:
+def stem_table_rules(item: dict[str, Any]) -> list[Violation]:
+    """Check dimensions before generating each BC or SAT Math table description."""
     found = []
     for index, block in enumerate(item["stem"]):
-        if block["type"] == "table" and block["alt"] != table_alt(block):
+        if block["type"] != "table":
+            continue
+        where = f"{item['id']} stem[{index}]"
+        width = len(block["columns"])
+        errors = [
+            Violation(
+                "item figure",
+                f"{where}.rows[{i}]",
+                f"{len(row)} cells",
+                f"{width} cells matching the table columns",
+            )
+            for i, row in enumerate(block["rows"])
+            if len(row) != width
+        ]
+        if errors:
+            found.extend(errors)
+            continue
+        expected = table_alt(block)
+        if block["alt"] != expected:
             found.append(
                 Violation(
                     "item figure",
-                    f"{item['id']} stem[{index}].alt",
+                    f"{where}.alt",
                     f"text that differs from the table: {block['alt'][:60]!r}",
-                    f"the text generated from the cells: {table_alt(block)}",
+                    f"the text generated from the cells: {expected}",
                 )
             )
     return found

@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q13
+slot:
+  number: 13
+  module: mcq-a
+  unit: 10
+  strand: u10-alt-error
+  skill_group: 3.B-3.D
+  representation: verbal
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: B
+  fingerprint: {task_shape: justify, given: words, concept: alternating-remainder-sign-and-size}
+stem:
+- type: paragraph
+  text: An alternating series has partial sum \(S_6\), and its nonzero term magnitudes strictly decrease to zero. The first omitted term is positive and has magnitude \(0.04\). Which statement must be true about the sum \(S\) of the series?
+options:
+  A: \(S_6-0.04<S<S_6\)
+  B: \(S_6<S<S_6+0.04\)
+  C: \(S_6<S<S_6+0.08\)
+  D: \(S_6-0.04<S<S_6+0.04\)
+key: B
+solution:
+- type: paragraph
+  text: The alternating-series remainder has the sign of the first omitted term, so \(S-S_6\) is positive. Its magnitude is no greater than the first omitted magnitude, \(0.04\), and is strictly less because later nonzero alternating terms reduce the signed remainder. Therefore \(S_6<S<S_6+0.04\).
+methods:
+- name: alternating-remainder-sign-and-bound
+  summary: Use the first omitted term to determine the direction of the error, then bound its magnitude by that term.
+- name: pair-consecutive-tail-terms
+  summary: Group the alternating tail into consecutive positive-negative pairs to see that the tail has the first omitted term's sign and a magnitude below that term.
+distractors:
+- option: A
+  error: reverse-remainder-sign
+  note: Treats the approximation error as pointing below the sixth partial sum even though the next omitted term is positive.
+- option: C
+  error: double-first-omitted-bound
+  note: Uses twice the first omitted magnitude as the error bound instead of the first omitted magnitude itself.
+- option: D
+  error: ignore-remainder-direction
+  note: Applies a symmetric error interval and ignores that the first omitted term determines the tail's positive sign.
+skeleton: Determine the signed tail of an alternating series from its first omitted term and bound its magnitude.
+params: {partial_index: 6, remainder_bound: "0.04"}
+bindings:
+- {in: stem, at: '0', text: 'An alternating series has partial sum \(S_<<partial_index>>\), and its nonzero term magnitudes strictly decrease to zero. The first omitted term is positive and has magnitude \(<<remainder_bound>>\).'}
+task: Which statement must be true about the sum \(S\) of the series?
