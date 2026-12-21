@@ -22,3 +22,4 @@ uv run apcy blueprint check blueprints/fixtures --index blueprints/fixtures/inde
 uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat --require-freeze
 uv run apcy council check
 uv run apcy study-bc check --complete
+uv run apcy study-sat check --complete

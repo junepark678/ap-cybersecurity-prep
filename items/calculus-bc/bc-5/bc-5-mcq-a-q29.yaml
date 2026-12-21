@@ -29,16 +29,16 @@ options:
   D: '\(0<\frac{1}{2^n+n}\geq\frac{1}{n}\), and \(\sum_{n=1}^{\infty}\frac{1}{n}\) diverges.'
 key: B
 solution:
-- {type: paragraph, text: 'Because (2^n+n\geq 2^n>0), taking reciprocals gives (0<1/(2^n+n)\leq1/2^n). The comparison series is geometric with ratio (1/2<1), so it converges. By the direct comparison test, the given series converges; choice B is correct.'}
+- {type: paragraph, text: 'Because \(2^n+n\geq 2^n>0\), taking reciprocals gives \(0<1/(2^n+n)\leq1/2^n\). The comparison series is geometric with ratio \(1/2<1\), so it converges. By the direct comparison test, the given series converges; choice B is correct.'}
 methods:
 - {name: compare-with-geometric-series, summary: 'Bound each positive term above by the corresponding term of a convergent geometric series and apply the direct comparison test.'}
-- {name: denominator-lower-bound, summary: 'Use (2^n+n\geq e^n) to obtain the termwise upper bound, then identify geometric convergence.'}
+- {name: denominator-lower-bound, summary: 'Use the denominator bound \(2^n+n\geq 2^n\) to obtain the termwise upper bound, then identify geometric convergence.'}
 distractors:
 - {option: A, error: reverse-reciprocal-inequality, note: 'Reverses the inequality after taking reciprocals of positive denominators; the actual terms are at most (1/2^n), not at least that amount.'}
 - {option: C, error: infer-harmonic-convergence, note: 'The displayed upper bound is valid, but the harmonic series diverges, so it cannot establish convergence by direct comparison.'}
-- {option: D, error: reverse-denominator-order, note: 'Claims (1/(2^n+n)\geq1/n) despite (2^n+n>n), and also incorrectly labels the harmonic series divergent as the conclusion of a convergence comparison.'}
+- {option: D, error: reverse-denominator-order, note: 'Claims \(1/(2^n+n)\geq1/n\) despite \(2^n+n>n\); this incorrectly bounds the terms from below by the divergent harmonic series.'}
 skeleton: Prove convergence of a positive series by bounding its terms above by a convergent geometric series.
 params: {index_start: 1, exponential_base: 2}
 bindings:
-- {in: stem, at: '0', text: 'Which inequality gives a direct comparison that proves the series \\(\\sum_{n=<<index_start>>}^{\\infty} \\frac{1}{<<exponential_base>>^n+n}\\) converges?'}
+- {in: stem, at: '0', text: 'Which inequality gives a direct comparison that proves the series \(\sum_{n=<<index_start>>}^{\infty} \frac{1}{<<exponential_base>>^n+n}\) converges?'}
 task: Which inequality gives a direct comparison that proves the series \(\sum_{n=1}^{\infty} \frac{1}{2^n+n}\) converges?

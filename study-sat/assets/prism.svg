@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="210" viewBox="0 0 520 210" role="img">
+  <title>Rectangular prism dimensions</title>
+  <desc>A perspective drawing of a rectangular prism. Its front base edge is 6 units, its side base edge is 4 units, and its vertical height is 5 units.</desc>
+  <polygon points="105,85 315,85 395,125 185,125" fill="#ffffff" stroke="#111111" stroke-width="3" />
+  <polygon points="105,85 185,125 185,190 105,150" fill="#cccccc" stroke="#111111" stroke-width="3" />
+  <polygon points="185,125 395,125 395,190 185,190" fill="#eeeeee" stroke="#111111" stroke-width="3" />
+  <line x1="105" y1="150" x2="315" y2="150" stroke="#111111" stroke-width="3" stroke-dasharray="7 5" />
+  <line x1="315" y1="85" x2="315" y2="150" stroke="#111111" stroke-width="3" stroke-dasharray="7 5" />
+  <text x="290" y="181" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111111">6 units</text>
+  <text x="389" y="85" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#111111">4 units</text>
+  <text x="88" y="124" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="end" fill="#111111">5 units</text>
+</svg>
