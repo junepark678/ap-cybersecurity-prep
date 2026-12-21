@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the festival stages are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and the festival stages are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the comma-only option and its rationale.
   registered:
     settings:
     - Cooper Stage
@@ -40,7 +41,7 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: river; the Tanner Stage, behind the old market hall;
-  B: river, the Tanner Stage, behind the old market hall,
+  B: river. The Tanner Stage, behind the old market hall,
   C: river; the Tanner Stage; behind the old market hall,
   D: river, the Tanner Stage; behind the old market hall;
 key: A
@@ -50,11 +51,11 @@ rationale:
 - type: paragraph
   text: Choice A is correct. Each stage in the series is followed by a descriptive phrase set off with a comma, so semicolons must separate the items. A semicolon after river ends the first item, the comma inside the second item keeps its description attached to the Tanner Stage, and a semicolon after hall ends the second item.
 - type: paragraph
-  text: Choice B uses commas at both item boundaries although the items already contain commas, so the boundaries are unclear. Choice C splits the second item with a semicolon and ends it with a comma, so its description is cut off and its boundary is unmarked. Choice D starts with a comma at the first boundary and also splits the second item, so the grouping of the words is wrong in two places.
+  text: Choice B ends the sentence after river, leaving the remaining two stage names as a fragment rather than completing the list. Choice C splits the second item with a semicolon and ends it with a comma, so its description is cut off and its boundary is unmarked. Choice D starts with a comma at the first boundary and also splits the second item, so the grouping of the words is wrong in two places.
 distractors:
 - option: B
   error: commas-between-items-with-commas
-  note: Separates the items with commas although each item already contains a comma, so the reader cannot tell where one stage ends and the next begins.
+  note: Ends the sentence after the first stage, leaving the remaining stage names as a fragment.
 - option: C
   error: semicolon-inside-an-item
   note: Puts a semicolon between the stage's name and its description, splitting the second item, and ends it with a comma that does not mark the boundary.

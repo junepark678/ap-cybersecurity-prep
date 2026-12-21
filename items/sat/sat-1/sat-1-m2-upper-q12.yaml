@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The moth survey, the sample and the measurements are invented for this form; the question is composed from general knowledge of margin of error and no published, practice or public-domain question was consulted or adapted.
+  statement: The moth survey, the sample and the measurements are invented for this form; the question is composed from general knowledge of margin of error and no published, practice or public-domain question was consulted or adapted. Edited by gpt-6-luna (openai) after independent review.
   registered:
     settings:
     - moth survey
@@ -33,26 +33,26 @@ stem:
 - type: paragraph
   text: In a moth survey, a biologist measured the wing length of each moth in a random sample of 90 moths, all taken from one field. The 95% confidence interval for the mean wing length of all moths in the field was 24.6 millimeters to 27.4 millimeters. Which of the following gives the margin of error and its correct interpretation?
 options:
-  A: The margin of error is 2.8 millimeters, so the mean wing length of all moths in the field is likely within 2.8 millimeters of the sample mean.
-  B: The margin of error is 1.4 millimeters, so the mean wing length of a second random sample of moths from the field is likely within 1.4 millimeters of the first sample mean.
-  C: The margin of error is 2.8 millimeters, so the wing length of each moth in the field is likely within 2.8 millimeters of the sample mean.
-  D: The margin of error is 1.4 millimeters, so the mean wing length of all moths in the field is likely within 1.4 millimeters of the sample mean.
+  A: The margin of error is 2.8 millimeters, so the mean wing length of all moths in the field is plausibly within 2.8 millimeters of the sample mean.
+  B: The margin of error is 1.4 millimeters, so the mean wing length of a second random sample of moths from the field is plausibly within 1.4 millimeters of the first sample mean.
+  C: The margin of error is 2.8 millimeters, so the wing length of each moth in the field is plausibly within 2.8 millimeters of the sample mean.
+  D: The margin of error is 1.4 millimeters, so the mean wing length of all moths in the field is plausibly within 1.4 millimeters of the sample mean.
 key: D
 rationale:
 - type: paragraph
-  text: Choice D is correct. The margin of error is half the width of the confidence interval, \(\frac{27.4 - 24.6}{2} = 1.4\) millimeters, and the sample mean is the midpoint, 26.0 millimeters. The interval says that the mean wing length of all moths in the field is likely within 1.4 millimeters of the sample mean.
+  text: Choice D is correct. The margin of error is half the width of the confidence interval, \(\frac{27.4 - 24.6}{2} = 1.4\) millimeters, and the sample mean is the midpoint, 26.0 millimeters. The interval says that the mean wing length of all moths in the field is plausibly within 1.4 millimeters of the sample mean. A 95% confidence level means that, over repeated random samples using this method, about 95% of the resulting intervals would contain the population mean.
 - type: paragraph
-  text: Choice A is incorrect because 2.8 millimeters is the full width of the interval. The margin of error is half that width, or 1.4 millimeters. Choice B is incorrect because the margin describes how far the mean of all moths in the field is likely to be from this sample mean, not the mean of a second sample. Choice C is incorrect because it also takes the whole width, 2.8, as the margin, and because the interval is about the mean wing length of all moths, and individual moths vary much more than their mean does.
+  text: Choice A is incorrect because 2.8 millimeters is the full width of the interval. The margin of error is half that width, or 1.4 millimeters. Choice B is incorrect because the margin describes how far the mean of all moths in the field is plausibly from this sample mean, not the mean of a second sample. Choice C is incorrect because it also takes the whole width, 2.8, as the margin, and because it applies the interval to individual moths instead of the population mean.
 distractors:
 - option: A
   error: width-as-margin
   note: Takes the whole width of the interval, 27.4 - 24.6 = 2.8, as the margin of error instead of half of it, 2.8 / 2 = 1.4, and then interprets it correctly for the mean of all moths in the field.
 - option: B
   error: applies-to-a-second-sample
-  note: Finds the margin (27.4 - 24.6) / 2 = 1.4 correctly but says it describes the mean of a second sample, though it describes how far the mean of all moths in the field is likely to be from this sample mean.
+  note: Finds the margin (27.4 - 24.6) / 2 = 1.4 correctly but says it describes the mean of a second sample, though the interval estimates the population mean from this sample.
 - option: C
   error: width-applied-to-each-moth
-  note: Takes the whole width of the interval, 27.4 - 24.6 = 2.8, as the margin and says each moth in the field is likely within 2.8 millimeters of the sample mean, which confuses the mean with individual moths.
+  note: Takes the whole width of the interval, 27.4 - 24.6 = 2.8, as the margin and says each moth in the field is plausibly within 2.8 millimeters of the sample mean, which confuses the mean with individual moths.
 calculator_path:
 - op: evaluate
   expr: (27.4-24.6)/2

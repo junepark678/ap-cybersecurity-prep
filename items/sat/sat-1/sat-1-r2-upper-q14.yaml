@@ -17,10 +17,13 @@ slot:
   subject_area: history-social-studies
 provenance:
   author:
-    model: claude-sonnet-5-5
-    family: claude
+    model: gpt-6-luna
+    family: openai
   original: true
-  statement: The teaching case, the republic of Sarnia, its guild and every date and price in the passage are invented for this form; no historical account, data set or published text was consulted, quoted or adapted.
+  statement: 'The teaching case, the republic of Sarnia, its guild and every date and price in the passage
+    are invented for this form; no historical account, data set or published text was consulted, quoted
+    or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
+    Editorial revision: gpt-6-luna (openai).'
   registered:
     settings:
     - Sarnia
@@ -34,32 +37,42 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a teaching case about the invented republic of Sarnia, the government abolishes its tax on imported salt in 1840, and merchants predict that the price of salt in the capital will fall at once. Price lists show that it held steady until 1846 and then dropped sharply. Under Sarnian law, only members of the Salters' Guild could import salt, and the guild fixed its members' selling price until a statute dissolved it in 1845. These facts suggest that the abolition of the tax ______
+  - In the invented republic of Sarnia, the salt import tax ended in 1840. Merchants predicted an immediate
+    price fall, but capital price lists stayed level through 1845 and fell in 1846. From 1840 until the guild was dissolved in 1845, only Salters' Guild members could import salt, and the guild set a common selling price; its charter
+    required that price to cover listed storage and harbor charges. An 1845 statute dissolved the guild,
+    while records show that the 1846 price covered lower charges after a new harbor opened. These details
+    suggest that the tax change alone ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: did not by itself lower the price of salt in the capital while the guild still controlled who could import it.
-  B: had no effect on the price of salt in the capital at any time, since the price dropped only after the guild was dissolved.
-  C: caused the price drop of 1846, which came when the merchants had finally adjusted to the lower cost of importing salt.
-  D: made it easier for the guild to keep the price high until the statute of 1845 ended its power.
+  A: did not suffice to lower the listed price under guild control, and its contribution to the later drop cannot be isolated.
+  B: caused the 1846 drop, because lower charges and the end of the guild occurred after the
+    tax was removed.
+  C: had no possible effect on price, since the guild controlled imports and a new harbor later lowered
+    charges.
+  D: enabled the guild to keep its posted price high after the tax was repealed, even though the guild’s
+    listed price had to cover storage and harbor charges.
 key: A
 support:
   quotes:
-  - it held steady until 1846
-  - the guild fixed its members' selling price
+  - the guild set a common selling price
+  - the 1846 price covered lower charges after a new harbor opened
 rationale:
 - type: paragraph
-  text: Choice A is correct. The tax was abolished in 1840, but the price did not move until 1846. Until the statute of 1845 dissolved it, only guild members could import salt and the guild fixed the price, so while the guild controlled imports, abolishing the tax did not lower the price.
+  text: Choice A is correct. The tax removal could lower an importer’s cost, but the guild’s price rule
+    and required charge coverage constrained the posted price while the guild remained. The guild dissolved in 1845, but prices stayed level through that year and fell in 1846, when lower harbor charges also applied. Because the price drop followed both the guild's dissolution and the new harbor's lower charges, the passage cannot isolate the tax repeal's contribution.
 - type: paragraph
-  text: Choice B goes beyond the text by saying the abolished tax could never have mattered, when the text shows only that the price did not move while the guild controlled imports. Choice C credits the tax for the 1846 drop and invents a delay for merchants, which the text does not mention. Choice D claims the lower tax helped the guild, which nothing in the text says.
+  text: Choice B assigns the later drop to the tax despite two intervening changes. Choice C turns a limited
+    period of price control into a claim of no possible tax effect. Choice D says repeal of the tax enabled the guild to maintain its posted price, a causal link the passage
+    does not provide.
 distractors:
 - option: B
-  error: overreaches-never
-  note: 'Goes beyond the evidence: the text shows that the price did not move while the guild controlled imports, not that the abolished tax could never have mattered.'
+  error: confounds-later-changes
+  note: Attributes the 1846 drop to the tax even though the guild dissolved in 1845, prices stayed level through 1845, and lower harbor charges applied when prices fell in 1846.
 - option: C
-  error: unsupported-cause
-  note: Credits the tax for the drop and invents a delay of adjustment, while the text points to the end of the guild as the change that came just before the drop.
+  error: overstates-no-effect
+  note: The observed constraint does not establish that tax changes could never affect price.
 - option: D
-  error: unsupported-effect
-  note: Claims that the lower tax helped the guild, which nothing in the text says; the text says only that the guild fixed the price.
+  error: unsupported-tax-effect
+  note: The guild’s pricing rule is stated, but no evidence says repeal of the tax enabled it to maintain the posted price.

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "A05",
+    "item": "sat-1-r1-q05",
+    "item_hash": "c9e211c8e0f37890007ac60ac147622307d6296cb4504783dbcad17270a7059f",
+    "slot_hash": "32dbbd01ec0bfb2e41b6464583bdb60c40c1932e49114450bc132c3fe27bc30d",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The gaps establish intermittent reception, and predictable arrivals rule out erratic timing.",
+    "findings": []
+  },
+  {
+    "id": "A10",
+    "item": "sat-1-r1-q10",
+    "item_hash": "12bc8fbf7faabafbd5f140887f71b03240534b6c22cbd5fcfcf238dba1957de3",
+    "slot_hash": "467a6d92e3af3c6356cc15634138803911700578f6bf7108f8a35c38ba608463",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "Choice A covers both rearing observations. The explanation for D addresses a different claim than the displayed choice.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "Both the rationale and the D alternative note discuss an accuracy comparison. D instead claims isolated birds acquire local phrases from their parents, which the controlled observations do not support."
+      }
+    ]
+  },
+  {
+    "id": "A13",
+    "item": "sat-1-r1-q13",
+    "item_hash": "5fd97f42b5c5aca4e2a48f550b05f5d7a982d87dc17cc074a7f0d4197a6937a7",
+    "slot_hash": "8115ea41ecdd633cb4de6d0a8c38734cd2401f20b2c7edac77c62f2dd25bd9f3",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The graph and text give matching averages. The protected-area advantages are 1, 5 and 12 species.",
+    "findings": []
+  },
+  {
+    "id": "A15",
+    "item": "sat-1-r1-q15",
+    "item_hash": "75b0fe30e1fe42fbad66cddbd30fbe9a5baf3dd9da54f4336ec50fc465188dc6",
+    "slot_hash": "ea18db6caa23660414877b4178de5900dfb70d199c7c47c714449002a47eb6de",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Comparison of the surviving records cannot establish which town traded more because their coverage differs.",
+    "findings": []
+  },
+  {
+    "id": "C06",
+    "item": "sat-1-r2-upper-q06",
+    "item_hash": "6e27e3fc5ba090ad70bbf22c38322f7e24a0c577e945b00181b83aa3759d4da6",
+    "slot_hash": "661c75e020946a37f2b2a05ee302b1ddf20a7ac92c8a496426f3d55f7360e95c",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Choice A preserves the order of the defense account, chronological evidence and revised interpretation.",
+    "findings": []
+  },
+  {
+    "id": "C08",
+    "item": "sat-1-r2-upper-q08",
+    "item_hash": "adf6fc541a31c3cec379d392fbef1f806ec1d35bd46d0fc2941ce0d6fc380685",
+    "slot_hash": "fc1df98f9b4eb1dbe590f0db7da0676b5a01e591cd0407174644d65bcfe0d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The blurred border identifies the required pattern, so it creates a specific risk to fulfilling current orders.",
+    "findings": []
+  },
+  {
+    "id": "C09",
+    "item": "sat-1-r2-upper-q09",
+    "item_hash": "25aecfdae0d037cad6bac899a18ad4313f8887eced4eeb8e2f8b653c3e3a6752",
+    "slot_hash": "d32ca4bdec478a371546e9d240090b06736d36363b0dfdb8769c61db3077bc12",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The marked recall rates tie at 80 percent, and the sleep group has the higher unmarked recall rate.",
+    "findings": []
+  },
+  {
+    "id": "C10",
+    "item": "sat-1-r2-upper-q10",
+    "item_hash": "29ed139592b425613c2de17e96081347bedf648a62a13b4b5d773abd0c4fd220",
+    "slot_hash": "9c8903aabd1c6bb626820d697c4853ff5d685478e324ccd860dc3b8720cb3269",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Cream and butter total 56 percent of first-season loaded freight by weight, matching the claim.",
+    "findings": []
+  },
+  {
+    "id": "C11",
+    "item": "sat-1-r2-upper-q11",
+    "item_hash": "9da8e970d4b642e143dda2633d130ca2b04934adb4ec4fa49dd17232a4035c0b",
+    "slot_hash": "b36a8e12ab0b7ac67cc2a647fdeb47e7cb6aa0f950377c2116066e21b6f2ddd1",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The two plotted peaks are two hours apart and the downstream peak is one-sixth lower, so only the delay meets its threshold.",
+    "findings": []
+  },
+  {
+    "id": "C13",
+    "item": "sat-1-r2-upper-q13",
+    "item_hash": "1dec4a6b25a82e2f20fc631f9124ff91294172a99562f9a7ee551aa08ab91066",
+    "slot_hash": "6b35f8b1fb647c7a0d561914952ffbddf9b2448b0d4e74888e6bc85dd7f0eadc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The gardener’s plan-changing line supports B. The explanation reverses what A claims about influence.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The second rationale paragraph says A mistakes added script space for increased influence. A expressly denies increased influence. It dismisses the gardener’s plan-changing line despite recognizing the added script space."
+      }
+    ]
+  },
+  {
+    "id": "C14",
+    "item": "sat-1-r2-upper-q14",
+    "item_hash": "8ff1e236b35df1967c5c9ae4519916f80182095a2d477c95ca36bc8cb8c3f09b",
+    "slot_hash": "14c54526bf1e7cb2b1b7a57544f74ec7a35557b75e31d990ea56ec34205b47cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The chronology supports A. The rationale should distinguish the 1845 guild dissolution from the 1846 price drop.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The rationale says the price drop coincided with guild dissolution. The guild dissolved in 1845 and prices held through 1845 before falling in 1846. The changed conditions prevent isolating the tax repeal’s contribution."
+      }
+    ]
+  },
+  {
+    "id": "C21",
+    "item": "sat-1-r2-upper-q21",
+    "item_hash": "082f64a489f4a16e351fa74c55e5ecc0b6f6245bf079da0837cf13ad70a0a4ec",
+    "slot_hash": "aab3b9bf59ad3fe6de6131c83f6952bd442ceffff8a4a63cc55925d174bdeabc",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "The parallel plural comparison requires “those.” The explanation for “them” should address the full phrase “them in her later ones.”",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The rationale and B alternative note say “them” points to the early arguments, creating a self-comparison. This explanation drops “in her later ones” from the completed phrase. Explain that the demonstrative supplies a parallel second set of arguments in the later essays. Object case after “than” alone does not supply that parallel construction."
+      }
+    ]
+  },
+  {
+    "id": "C22",
+    "item": "sat-1-r2-upper-q22",
+    "item_hash": "5237b1210018049e864a69e45d0770b26b7567a6deca81c114273bd6db030e96",
+    "slot_hash": "23325aaf2ed1fb301d11b396c7f67963f7a92a7ecd932c4d52181546e8a2daf6",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The high-desert moss illustrates survival through dormancy and renewed activity after rain.",
+    "findings": []
+  },
+  {
+    "id": "C23",
+    "item": "sat-1-r2-upper-q23",
+    "item_hash": "f714e488bfa8b742515396cb068b1daff7f6f4809721f4540d2418abb9ad372f",
+    "slot_hash": "0497c3ae724917acab304a10165a6b3675f9674b3d53004aaa55ffc3de3c54c4",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "The earlier committee work and decision undercut the apparent support for crediting the mayor’s speech.",
+    "findings": []
+  },
+  {
+    "id": "C24",
+    "item": "sat-1-r2-upper-q24",
+    "item_hash": "1327258cdd92b0c092bb923068d8df9cdbf3eb3a987a31521e51a76b097425f4",
+    "slot_hash": "e5e28b2715a3f77a1471763e8de8e05a6b102f956f0b0453e830f527c54b8f73",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "Returning current terms without use quotations follows from the editor’s stated rule.",
+    "findings": []
+  },
+  {
+    "id": "C25",
+    "item": "sat-1-r2-upper-q25",
+    "item_hash": "73d8fb1340318dd65c2d368a32d39ac14a641b74d1ae07a1abb46fde24796418",
+    "slot_hash": "5d7d9e9156ff7690476bfd4a5a4291d63add5cf84bba4f2ba9f98542e91d3cb8",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "D preserves the whole-roof denominator and one 2022 storm. The explanation for B incorrectly says it gives both dates.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The B alternative note says that B “gives both dates,” although B repeats 2019 and omits 2022. The storm date is the specific error."
+      }
+    ]
+  },
+  {
+    "id": "C26",
+    "item": "sat-1-r2-upper-q26",
+    "item_hash": "527bce13550c42a2d65fdaed2819461a68d8b84d46f7ec06e86833015436a060",
+    "slot_hash": "7b0531db6d33c743bc9b28c15b3b3e8aefeb994fe821395376699610f6770273",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "revise",
+    "note": "D reports the requested counts without adding an unsupported claim. The rationale should acknowledge that all choices give the full-period counts.",
+    "findings": [
+      {
+        "kind": "rationale",
+        "summary": "The rationale says D alone reports the total and category counts for the full period. All four choices give those same counts for 1890–1910. D is uniquely supported because A, B and C append claims about unique borrowers, a shorter period or dollar value that the notes do not establish."
+      }
+    ]
+  },
+  {
+    "id": "C27",
+    "item": "sat-1-r2-upper-q27",
+    "item_hash": "014d198e32c6399e9a082932afb93b4221ce3feef908dc089ffb19d9ee9b4f1c",
+    "slot_hash": "28209e01afac64b3574b0f628c01c324ec5a508705f7bde000228536da03e84b",
+    "reviewer_model": "gpt-6.2-sol",
+    "verdict": "pass",
+    "note": "C preserves the reported belief as the motivation for retaining the bellows.",
+    "findings": []
+  }
+]

@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the dam in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted, and no real dam or region is described.
+  statement: >-
+    The passage and the dam in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted, and no real dam or region is described. Copy edit: gpt-6-luna (openai) narrowed the punctuation rationale.
   registered:
     objects:
     - Lowen Dam
@@ -46,7 +47,7 @@ support:
   convention: no-mark-between-subject-and-verb
 rationale:
 - type: paragraph
-  text: Choice C is correct. The subject is the families who had farmed the low fields beside the river for generations, and its verb is sold. No punctuation may separate a subject from its verb, even when the subject is long.
+  text: Choice C is correct. The subject is the families who had farmed the low fields beside the river for generations, and its verb is sold. An unpaired punctuation mark cannot separate a subject from its verb, even when the subject is long; paired marks may enclose a parenthetical interruption.
 - type: paragraph
   text: Choice A places a single comma between the subject and the verb, which splits them without any matching mark. Choice B places a semicolon there, and a semicolon needs a complete clause on each side. Choice D places a colon there, and a colon must follow a complete clause.
 distractors:

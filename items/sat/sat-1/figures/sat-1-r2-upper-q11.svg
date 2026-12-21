@@ -52,25 +52,27 @@
 <circle class="mark" data-series="upstream" data-category="12" data-value="3" cx="426" cy="326" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="426" y="317" text-anchor="middle" fill="#111111">3</text>
 <polyline class="series" data-series="downstream" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,326 146,302 202,206 258,158 314,230 370,278 426,302"/>
-<circle class="mark" data-series="downstream" data-category="0" data-value="3" cx="90" cy="326" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="downstream" data-category="0" data-value="3" cx="90" cy="326" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="90" y="317" text-anchor="middle" fill="#111111">3</text>
-<circle class="mark" data-series="downstream" data-category="2" data-value="4" cx="146" cy="302" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="downstream" data-category="2" data-value="4" cx="146" cy="302" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="146" y="293" text-anchor="middle" fill="#111111">4</text>
-<circle class="mark" data-series="downstream" data-category="4" data-value="8" cx="202" cy="206" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="downstream" data-category="4" data-value="8" cx="202" cy="206" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="202" y="197" text-anchor="middle" fill="#111111">8</text>
-<circle class="mark" data-series="downstream" data-category="6" data-value="10" cx="258" cy="158" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="downstream" data-category="6" data-value="10" cx="258" cy="158" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="258" y="149" text-anchor="middle" fill="#111111">10</text>
-<circle class="mark" data-series="downstream" data-category="8" data-value="7" cx="314" cy="230" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="downstream" data-category="8" data-value="7" cx="314" cy="230" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="314" y="221" text-anchor="middle" fill="#111111">7</text>
-<circle class="mark" data-series="downstream" data-category="10" data-value="5" cx="370" cy="278" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="downstream" data-category="10" data-value="5" cx="370" cy="278" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="370" y="269" text-anchor="middle" fill="#111111">5</text>
-<circle class="mark" data-series="downstream" data-category="12" data-value="4" cx="426" cy="302" r="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-series="downstream" data-category="12" data-value="4" cx="426" cy="302" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="426" y="293" text-anchor="middle" fill="#111111">4</text>
 <text class="x-title" x="258" y="442" text-anchor="middle" fill="#111111">Hours after the storm began</text>
 <text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">River height (feet)</text>
-<rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="legend" x="80" y="40" fill="#111111">Upstream gauge</text>
-<rect class="swatch" x="194" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="legend" x="212" y="40" fill="#111111">Downstream gauge</text>
+<line class="swatch" x1="62" y1="36" x2="78" y2="36" stroke="#111111" stroke-width="2"/>
+<circle class="swatch-marker" cx="70" cy="36" r="3.5" fill="#111111" stroke="#111111" stroke-width="1.25"/>
+<text class="legend" x="84" y="40" fill="#111111">Upstream gauge</text>
+<line class="swatch" x1="198" y1="36" x2="214" y2="36" stroke="#111111" stroke-width="2" stroke-dasharray="5 3"/>
+<circle class="swatch-marker" cx="206" cy="36" r="3.5" fill="none" stroke="#111111" stroke-width="1.25"/>
+<text class="legend" x="220" y="40" fill="#111111">Downstream gauge</text>
 </g>
 </svg>

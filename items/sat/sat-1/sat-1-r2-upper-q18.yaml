@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised three non-key punctuation options, their explanations, and distractor codes.
 fingerprint:
   task_shape: choose-boundary-punctuation
   concept: colon-before-explanation
@@ -29,30 +30,31 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - After the premiere, the director could name only one reason the second act ______ actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
+  - After the premiere of the theater production, the director praised the cast and thanked the crew for rebuilding the set between scenes, but could name only one reason ______.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: dragged, the
-  B: dragged the
-  C: dragged; because the
-  D: 'dragged: the'
+  A: 'the second act dragged: the actors, who had spent three weeks rehearsing on a bare stage had never once run the act with the full set'
+  B: 'the second act: dragged the actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set'
+  C: 'the second act: dragged the actors, who had spent three weeks rehearsing on a bare stage had never once run the act with the full set'
+  D: 'the second act dragged: the actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set'
 key: D
 support:
   convention: colon-before-explanation
 rationale:
 - type: paragraph
-  text: Choice D is correct. The words before the blank are a complete clause that promises a single reason, and the words after it state that reason, so a colon is the correct mark to introduce the explanation.
+  text: Choice D is correct. The words the second act dragged form a complete clause, so the colon correctly introduces the reason. The clause who had spent three weeks rehearsing on a bare stage is nonessential and is correctly enclosed by commas.
 - type: paragraph
-  text: Choice A joins the two independent clauses with only a comma, which makes a comma splice. Choice B uses no mark, so the clauses run together. Choice C uses a semicolon before a clause that begins with because, so the words that follow cannot stand alone.
+  text: >-
+    Choice A omits the comma that closes the nonessential clause before had never once run. Choice B puts a colon between the subject the second act and its verb dragged. Choice C makes both errors: it separates the subject from its verb with a colon and leaves the nonessential clause without its closing comma.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join two independent clauses, so the explanation is spliced to the clause before it.
+  error: missing-closing-comma
+  note: Omits the comma that closes the nonessential clause before had never once run.
 - option: B
-  error: run-on
-  note: Without a mark, the reason runs into the clause before it.
+  error: colon-between-subject-and-verb
+  note: Puts a colon between the subject the second act and its verb dragged.
 - option: C
-  error: semicolon-before-dependent-clause
-  note: A semicolon must join independent clauses, but the words that follow begin with because and cannot stand alone.
+  error: colon-between-subject-and-verb-and-missing-closing-comma
+  note: Puts a colon between the subject and verb and omits the comma that closes the nonessential clause.

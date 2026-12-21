@@ -1,0 +1,5 @@
+{
+  "C04": "The bicycle column determines the sample space, and its student count determines the numerator. The prose reproduces all table entries with their labels, so the numeric response can be worked out without relying on table layout.",
+  "C17": "Matching coefficients and constants gives a unique value for the requested difference. The options include the value of one constant and the reversed difference, both plausible errors. The complete equation is given in text.",
+  "C21": "The inequalities give a finite upper bound on y, and the point where the two sloped boundaries meet attains the resulting upper bound on the objective. The question is solvable directly from the written inequalities without a graph."
+}
