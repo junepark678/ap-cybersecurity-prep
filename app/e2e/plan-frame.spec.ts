@@ -116,7 +116,7 @@ test('focus order in the frame: header tools, the content band, the prompt, the 
   await expect(promptPane(page)).toHaveAccessibleName('Question 1');
   const order: string[] = [];
   await page.getByRole('button', { name: 'Directions', exact: true }).focus();
-  for (let step = 0; step < 8; step++) {
+  for (let step = 0; step < 9; step++) {
     order.push(await page.evaluate(() => {
       const element = document.activeElement as HTMLElement;
       return element.getAttribute('aria-label') ?? element.getAttribute('role') ?? element.textContent!.trim();

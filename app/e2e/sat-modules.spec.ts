@@ -284,9 +284,9 @@ test.describe('the Reading and Writing sitting', () => {
     await beginPlan(page, TITLE);
     await startSection(page);
     await expect(passage(page)).toBeVisible();
-    expect(await tabOrder(page, button(page, 'Directions'), 10)).toEqual([
-      'Directions', 'More', 'Passage for this question', 'Resize panes', 'Question area', 'Mark for Review', 'Option Eliminator',
-      'radio', 'Question 1 of 27', 'Next',
+    expect(await tabOrder(page, button(page, 'Directions'), 11)).toEqual([
+      'Directions', 'Annotate', 'More', 'Passage for this question', 'Resize panes', 'Question area', 'Mark for Review',
+      'Option Eliminator', 'radio', 'Question 1 of 27', 'Next',
     ]);
     // The Math single column: the header's tools, then the content band and the prompt.
     await endSection(page);
@@ -295,8 +295,8 @@ test.describe('the Reading and Writing sitting', () => {
     await button(page, 'Skip Break').press('Enter');
     await startSection(page);
     await nextTo(page, 2);
-    expect(await tabOrder(page, button(page, 'Directions'), 11)).toEqual([
-      'Directions', 'Calculator', 'Reference', 'More', 'Exam content', 'Mark for Review', 'Option Eliminator', 'radio',
+    expect(await tabOrder(page, button(page, 'Directions'), 12)).toEqual([
+      'Directions', 'Calculator', 'Reference', 'Annotate', 'More', 'Exam content', 'Mark for Review', 'Option Eliminator', 'radio',
       'Question 2 of 22', 'Back', 'Next',
     ]);
   });
