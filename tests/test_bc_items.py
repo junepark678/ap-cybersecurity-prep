@@ -838,6 +838,7 @@ def test_the_plan_source_compiles_with_the_v2_tooling(
         "frq-a",
         "frq-b",
     ]
+    assert "(drafted items only)" not in plan["title"]
     counts = {m["id"]: len(m["items"]) for m in plan["modules"]}
     assert counts == {
         module: sum(i["slot"]["module"] == module for i in items.values()) for module in counts
@@ -847,6 +848,14 @@ def test_the_plan_source_compiles_with_the_v2_tooling(
     assert (source / "figures/bc-1-mcq-b-q11.svg").is_file()
     digest = compile_plan(source, tmp_path / "package")
     assert len(digest) == 64 and (tmp_path / "package").is_dir()
+
+
+def test_partial_plan_source_keeps_drafted_items_title(
+    form: bp.Form, items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    source = bc_items.plan_source(form, dict(list(items.items())[:-1]), BASE, tmp_path / "partial")
+    plan = json.loads((source / "plan.json").read_text(encoding="utf-8"))
+    assert plan["title"].endswith("(drafted items only)")
 
 
 def test_the_plan_source_carries_each_figure_as_a_figure_block(

@@ -584,7 +584,7 @@ STEM = {
             bound(
                 "stem",
                 "What are all values of \\(x\\) for which the graph of "
-                "\\(f(x)=(x-<<shift>>)e^x\\) concave up?",
+                "\\(f(x)=(x-<<shift>>)e^x\\) is concave up?",
                 "0",
             ),
         ],

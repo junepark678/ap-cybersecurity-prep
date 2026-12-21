@@ -1357,13 +1357,16 @@ def plan_source(form: Form, items: dict[str, dict[str, Any]], base: Path, out: P
         record = bc_frq.plan_module(module, chosen, base, out)
         if record is not None:
             modules.append(record)
+    expected_mcq = {slot["id"] for slot in form["slots"]}
+    complete = expected_mcq <= set(items) and len(items) == len(expected_mcq) + K.FRQ_COUNT
     plan = {
         "schema_version": 2,
         "program": K.PROGRAM,
         "edition": K.EDITION,
         "form": form["form"],
         "profile": "calculus-bc/1",
-        "title": f"Calculus BC practice form {form['form'][3:]} (drafted items only)",
+        "title": f"Calculus BC practice form {form['form'][3:]}"
+        + ("" if complete else " (drafted items only)"),
         "slots": _plan_slots(modules),
         "modules": modules,
     }
