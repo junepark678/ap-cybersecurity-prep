@@ -718,6 +718,53 @@ describe('the calculator workspace over a held evaluation (#347)', () => {
     expect(channels.ran).toBe(ran);
   });
 
+  it('a switchable frame panel draws one mode switch, in its title bar, on the tool\'s seam, and says each change once (#377)', () => {
+    const stores = new CalculatorStores();
+    let seen: { mode: string | null; modes: readonly string[] } = { mode: null, modes: [] };
+    function Host({ policy, attempt }: { policy: CalculatorPolicy; attempt: string }) {
+      const tool = useCalculatorTool({ policy, attempt, stores });
+      seen = { mode: tool.mode, modes: tool.modes };
+      return h('div', null, h('button', { type: 'button', id: 'open', onClick: tool.toggle }, 'Calculator'),
+        h('button', { type: 'button', id: 'graph', onClick: () => tool.setMode('graphing') }, 'Graph'), tool.panel);
+    }
+    act(() => { render(h(Host, { policy: 'switchable', attempt: 'A' }), host); });
+    act(() => { $('#open')!.click(); });
+    channels.deliver();
+    const radios = () => Array.from(host.querySelectorAll<HTMLInputElement>('input[type="radio"]')).filter(radio => /mode/.test(radio.name));
+    expect(radios().map(radio => [radio.name, radio.value, radio.checked])).toEqual([
+      ['calculator-panel-mode', 'scientific', true], ['calculator-panel-mode', 'graphing', false]]);
+    expect(radios().every(radio => radio.closest('.CalcPanel__bar'))).toBe(true);
+    expect($('.Calc__toolbar input[name$="mode"]')).toBeNull();
+    expect($('.CalcPanel__mode')).toBeNull();
+    const said = listen();
+    act(() => { radios()[1]!.click(); });
+    expect(seen).toEqual({ mode: 'graphing', modes: ['scientific', 'graphing'] });
+    expect(radios()[1]!.checked).toBe(true);
+    expect($('.Calc__graph')).not.toBeNull();
+    // The seam itself moves the same switch, and a change from either is said once.
+    act(() => { radios()[0]!.click(); });
+    act(() => { $('#graph')!.click(); });
+    expect(radios()[1]!.checked).toBe(true);
+    expect(said()).toEqual([
+      ct('announceMode', { mode: calculatorText.modeGraphing }), ct('announceMode', { mode: calculatorText.modeScientific }),
+      ct('announceMode', { mode: calculatorText.modeGraphing })]);
+    // A policy of one mode names it in the bar and offers no switch anywhere.
+    act(() => { render(null, host); });
+    act(() => { render(h(Host, { policy: 'scientific', attempt: 'B' }), host); });
+    act(() => { $('#open')!.click(); });
+    channels.deliver();
+    expect(radios()).toEqual([]);
+    expect($('.CalcPanel__mode')!.textContent).toBe(calculatorText.modeScientific);
+  });
+
+  it('a workspace on its own keeps its toolbar mode switch (#347)', () => {
+    const store = new CalculatorStore({ modes: ['scientific', 'graphing'] });
+    act(() => { render(h(CalculatorWorkspace, { store, id: 'w' }), host); });
+    expect(Array.from(host.querySelectorAll<HTMLInputElement>('.Calc__toolbar input[name="w-mode"]')).map(radio => radio.value)).toEqual(['scientific', 'graphing']);
+    act(() => { render(h(CalculatorWorkspace, { store, id: 'w', modeSwitch: false }), host); });
+    expect($('.Calc__toolbar input[name="w-mode"]')).toBeNull();
+  });
+
   it('keypad caret keys from the keyboard move the field\'s own caret, keep focus on the key and say where it is', () => {
     mount();
     type(field(1), '23');

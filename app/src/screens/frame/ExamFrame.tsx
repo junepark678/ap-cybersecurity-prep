@@ -106,15 +106,14 @@ export interface FrameControls {
   onNavigator: () => void;
   /** B3.3: review Next opens the early-end confirmation (S5, DEC-25). */
   onEndSection: () => void;
-  /**
-   * #341: the policy tool whose popover is open (the reference sheet), and the toggle of every policy tool. The
-   * Calculator's panel is not a popover: it stays open beside the work, so it has its own state below.
-   */
-  toolOpen: FrameTool['id'] | null;
+  /** #341: the toggle of every policy tool. Each tool's panel stays open beside the work, so each has its own state. */
   onTool: (tool: FrameTool['id']) => void;
   /** #350: the calculator panel is open, and the Calculator button, so the panel can return focus to it. */
   calculatorOpen: boolean;
   calculatorRef: Ref<HTMLButtonElement>;
+  /** #377: the reference sheet's panel is open, and the Reference button, so the panel can return focus to it. */
+  referenceOpen: boolean;
+  referenceRef: Ref<HTMLButtonElement>;
 }
 
 export interface ExamFrameProps {
@@ -143,8 +142,6 @@ export interface ExamFrameProps {
   navigatorPopover?: ComponentChildren;
   /** Drops under the More button (B2.5, UI-MORE-03). */
   moreMenu?: ComponentChildren;
-  /** Drops under the open policy tool's button (#341). */
-  toolPanel?: ComponentChildren;
   /** Layers over the whole frame: the annotation sheet, dialogs and scrims (B2.x). The timer draws its own notice. */
   overlay?: ComponentChildren;
   /**
@@ -156,6 +153,13 @@ export interface ExamFrameProps {
   calculatorPanel?: ComponentChildren;
   /** The open panel is docked at the right of the band: the band narrows by the panel's width, so nothing is covered. */
   calculatorDocked?: boolean;
+  /**
+   * The reference sheet's panel (#377) while it is open, laid in its own layer over the content band, docked at the
+   * band's left, which narrows by its width. It is drawn only where the part's tools allow the sheet, the rule that
+   * draws the Reference button, so Reading and Writing, a break and every Cybersecurity sitting have no Reference
+   * control, panel or focus stop whatever a host passes.
+   */
+  referencePanel?: ComponentChildren;
   modalOpen?: boolean;
   /**
    * The annotation sheet is open (B2.4): it covers the whole footer (UI-ANN-17), so the footer leaves the Tab order
@@ -180,10 +184,14 @@ export interface ExamFrameProps {
  * Document order is visual order, so Tab visits the controls left to right, header, content, footer. The three bands
  * carry `data-region`, which F6 and Shift+F6 cycle through (UI-KEY-02, UI-FOCUS-03; the shell's `regions.ts`).
  */
-export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, toolPanel, overlay, modalOpen = false, sheetOpen = false, calculatorPanel, calculatorDocked = false, annotateMenu }: ExamFrameProps) {
-  const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false, toolOpen = null, calculatorOpen = false } = controls;
-  // One rule for the Calculator (#350): the button and its panel follow the part's tools, never the host's props alone.
+export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = {}, children, panes = false, contentRef, contentOverlay, directionsPanel, navigatorPopover, moreMenu, overlay, modalOpen = false, sheetOpen = false, calculatorPanel, calculatorDocked = false, referencePanel, annotateMenu }: ExamFrameProps) {
+  const { directionsOpen = false, navigatorOpen = false, moreOpen = false, annotateMuted = false, calculatorOpen = false, referenceOpen = false } = controls;
+  // One rule for each policy tool (#350, #377): the button and its panel follow the part's tools, never the host's props
+  // alone.
   const panel = model.tools.some(tool => tool.id === 'calculator') && calculatorPanel ? calculatorPanel : null;
+  const sheet = model.tools.some(tool => tool.id === 'reference') && referencePanel ? referencePanel : null;
+  const bodyClass = ['ExamFrame__body', panel && calculatorDocked && 'ExamFrame__body--tool', sheet && 'ExamFrame__body--reference']
+    .filter(Boolean).join(' ');
   // Inert removes the dimmed or covered bands from focus and accessibility navigation.
   // Also intercept direct activation from clients holding a previous button reference.
   const blocked = (inactive: boolean) => ({
@@ -200,7 +208,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       {text.smallWindow}
       <TextButton variant="underlined" onClick={onDismissWindowNotice}>{text.close}</TextButton>
     </div>}
-    <div class={panel && calculatorDocked ? 'ExamFrame__body ExamFrame__body--tool' : 'ExamFrame__body'} ref={model.timer?.noticeOpen ? reserveNotice : undefined}>
+    <div class={bodyClass} ref={model.timer?.noticeOpen ? reserveNotice : undefined}>
     <header {...blocked(modalOpen)} class="ExamFrame__header" aria-label={text.examHeader} {...region('header')}>
       <div class="ExamFrame__head">
         <div class="ExamFrame__zone ExamFrame__zone--left">
@@ -214,18 +222,15 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
           {model.timer ? <Timer timer={model.timer} onCommand={onCommand} /> : null}
         </div>
         <div class="ExamFrame__zone ExamFrame__zone--right">
-          {/* #341: the tools the active part's policy allows, before Annotate. A legacy section has none (DEC-15). The
-              Calculator opens its panel over the content band (#350); the reference sheet drops under its button. */}
+          {/* #341: the tools the active part's policy allows, before Annotate. A legacy section has none (DEC-15). Each
+              opens its panel over the content band: the Calculator at the band's right (#350), the reference sheet at
+              its left (#377). */}
           {model.tools.map(tool => <span key={tool.id} class={`ExamFrame__tool ExamFrame__tool--${tool.id}`}>
             {tool.id === 'calculator'
               ? <ToolButton icon="calculator" open={calculatorOpen} aria-haspopup="dialog" buttonRef={controls.calculatorRef}
                 onClick={() => controls.onTool?.('calculator')}>{text.toolCalculator}</ToolButton>
-              : <PopoverAnchor>
-                <ToolButton icon={tool.id} open={toolOpen === tool.id} aria-haspopup="dialog" onClick={() => controls.onTool?.(tool.id)}>
-                  {text.toolReference}
-                </ToolButton>
-                {toolOpen === tool.id ? toolPanel : null}
-              </PopoverAnchor>}
+              : <ToolButton icon="reference" open={referenceOpen} aria-haspopup="dialog" buttonRef={controls.referenceRef}
+                onClick={() => controls.onTool?.('reference')}>{text.toolReference}</ToolButton>}
           </span>)}
           {/* A press on Annotate must not take the student's text selection or focus away before it is read (DEC-47). */}
           <span class="ExamFrame__tool ExamFrame__tool--annotate" onMouseDown={controls.onAnnotate ? (event: MouseEvent) => event.preventDefault() : undefined}>
@@ -250,6 +255,7 @@ export function ExamFrame({ model, onCommand, onDismissWindowNotice, controls = 
       class={panes ? 'ExamFrame__content ExamFrame__content--panes' : 'ExamFrame__content'} tabIndex={panes ? undefined : 0}
       aria-label={text.examContent} {...region('content')}>{children}</main>
     {contentOverlay ? <div class="ExamFrame__contentOverlay">{contentOverlay}</div> : null}
+    {sheet ? <div {...blocked(directionsOpen || modalOpen)} class="ExamFrame__referenceLayer" {...region('reference')}>{sheet}</div> : null}
     {panel ? <div {...blocked(directionsOpen || modalOpen)} class="ExamFrame__toolLayer" {...region('calculator')}>{panel}</div> : null}
 
     <footer {...blocked(directionsOpen || modalOpen || sheetOpen)} class="ExamFrame__footer" aria-label={text.examFooter} {...region('footer')}>

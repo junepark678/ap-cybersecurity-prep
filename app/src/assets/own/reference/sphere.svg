@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="84" viewBox="0 0 120 84" role="img">
+<title>Sphere with centre marked and radius r</title>
+<circle cx="56" cy="42" r="36" fill="#eeeeee" stroke="#222222" stroke-width="1.5"/>
+<path d="M20 42 A36 10 0 0 0 92 42" fill="none" stroke="#555555" stroke-width="1"/>
+<path d="M20 42 A36 10 0 0 1 92 42" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="56" y1="42" x2="92" y2="42" stroke="#222222" stroke-width="1.5"/>
+<circle cx="56" cy="42" r="2.5" fill="#222222"/>
+<text x="74" y="37" text-anchor="middle" font-family="serif" font-style="italic" font-size="15" fill="#111111">r</text>
+</svg>

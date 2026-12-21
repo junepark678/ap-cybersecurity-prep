@@ -7,7 +7,7 @@ import { Separator, TextButton } from '../components';
 import type { OptionId } from '../engine';
 import { PlanBlocks } from '../render';
 import {
-  DirectionsPanel, DirectionsScrim, ExamFrame, partTitle, partTools, planDirections, questionPosition, ToolPanel, type FrameTool,
+  DirectionsPanel, DirectionsScrim, ExamFrame, partTitle, partTools, planDirections, questionPosition, useReferenceTool,
   type FrameView
 } from '../screens/frame';
 import { NavigatorPopover, ReviewCard, visibleGrid, type GridCell, type VisibleEntry } from '../screens/navigator';
@@ -141,7 +141,6 @@ const calculatorStores = new CalculatorStores();
 function Sitting({ form }: { form: LabForm }) {
   const [work, setWork] = useState(() => readWork(form));
   const [directions, setDirections] = useState(false);
-  const [tool, setTool] = useState<Exclude<FrameTool['id'], 'calculator'> | null>(null);
   const [navigator, setNavigator] = useState(false);
   const pill = useRef<HTMLButtonElement | null>(null);
   useEffect(() => { localStorage.setItem(storageKey(form.id), JSON.stringify(work)); }, [form.id, work]);
@@ -163,6 +162,8 @@ function Sitting({ form }: { form: LabForm }) {
   const tools = partTools(part);
   // The shipped calculator panel (#350) under the part's policy, as a sitting mounts it.
   const calculator = useCalculatorTool({ policy: part.calculator, attempt: `${form.id}/${part.id}`, stores: calculatorStores });
+  // The reference sheet (#377) under the part's policy, as a sitting mounts it: open from prompt to prompt, closed by a new part.
+  const reference = useReferenceTool({ allowed: part.reference, scope: `${form.id}/${part.id}` });
   const itemWork = {
     answered: (item: { id: string; kind: LabItem['kind'] }) => answered(work, item.id, item.kind),
     marked: (item: { id: string }) => work.marks[item.id] === true,
@@ -171,7 +172,6 @@ function Sitting({ form }: { form: LabForm }) {
   const reviewGrid = access.review ? visibleGrid(form.subject, part, access.review, itemWork, null) : null;
   const jumpGrid = visibleGrid(form.subject, part, access.items, itemWork, onReview ? null : current.id);
   const go = (next: Partial<LabWork>) => {
-    setTool(null);
     setNavigator(false);
     update(previous => ({ ...previous, ...next }));
   };
@@ -200,13 +200,12 @@ function Sitting({ form }: { form: LabForm }) {
       else if (nextPart !== null) go({ part: nextPart, index: 0, review: false });
     }
   };
-  const open = tools.find(entry => entry.id === 'reference' && entry.id === tool) ?? null;
   return <ExamFrame model={model} onCommand={onCommand}
     controls={{
       directionsOpen: directions, onDirections: () => setDirections(value => !value),
-      toolOpen: open ? open.id : null,
+      referenceOpen: reference.open, referenceRef: reference.buttonRef,
       onTool: id => {
-        if (id === 'calculator') { setTool(null); calculator.toggle(); } else setTool(value => value === id ? null : id);
+        if (id === 'calculator') calculator.toggle(); else reference.toggle();
       },
       calculatorOpen: calculator.open, calculatorRef: calculator.buttonRef,
       navigatorOpen: navigator, onNavigator: () => setNavigator(value => !value),
@@ -215,8 +214,7 @@ function Sitting({ form }: { form: LabForm }) {
     }}
     directionsPanel={directions ? <DirectionsPanel section={part.id} title={model.title} exam={form.id}
       blocks={planDirections(part, form.subject, { timed: model.timer !== null })} onClose={() => setDirections(false)} /> : null}
-    toolPanel={open ? <ToolPanel section={model.title} onClose={() => setTool(null)} /> : null}
-    calculatorPanel={calculator.panel} calculatorDocked={calculator.docked}
+    calculatorPanel={calculator.panel} calculatorDocked={calculator.docked} referencePanel={reference.panel}
     navigatorPopover={navigator ? <NavigatorPopover model={jumpGrid} onClose={() => setNavigator(false)}
       onChoose={(cell: GridCell) => goTo(cell.id!)} onReview={reviewGrid ? () => go({ review: true }) : undefined} /> : null}
     overlay={directions ? <DirectionsScrim onPress={() => setDirections(false)} /> : null}>

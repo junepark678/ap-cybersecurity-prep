@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="84" viewBox="0 0 120 84" role="img">
+<title>Right triangle with legs a and b and hypotenuse c</title>
+<polygon points="22,64 104,64 22,10" fill="#eeeeee" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M22 56 H30 V64" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="15" y="42" text-anchor="end" font-family="serif" font-style="italic" font-size="15" fill="#111111">a</text>
+<text x="63" y="80" text-anchor="middle" font-family="serif" font-style="italic" font-size="15" fill="#111111">b</text>
+<text x="68" y="32" font-family="serif" font-style="italic" font-size="15" fill="#111111">c</text>
+</svg>

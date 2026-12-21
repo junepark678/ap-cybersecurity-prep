@@ -140,14 +140,18 @@
     top: max(0px, min(var(--calc-panel-y), 100% - var(--calc-panel-h)));
     border: 1px solid var(--colour-divider); border-radius: var(--radius-popup);
   }
-  .CalcPanel__bar { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 8px;
+  /* The bar wraps when a floating panel is too narrow for it: the mode switch and the actions go to a second line, in
+     the order focus visits them. */
+  .CalcPanel__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; padding: 4px 8px;
     border-bottom: 1px solid var(--colour-divider); touch-action: none; user-select: none; }
   .CalcPanel__bar:has(.CalcPanel__move) { cursor: move; }
   .CalcPanel__title { margin: 0; font-size: var(--type-popup-title); font-weight: var(--weight-medium); line-height: 24px; white-space: nowrap; }
   .CalcPanel__bar > .CalcPanel__title:first-child { margin-left: 8px; }
-  /* The mode the calculator is in: under a switchable policy, which of the two it shows now. */
+  /* The mode the calculator is in where the policy allows only one; under a switchable policy, the switch (#377). The
+     switch keeps the default cursor and takes presses: it is never a drag handle. */
   .CalcPanel__mode { padding: 0 8px; border-radius: var(--radius-pill); background: var(--colour-chip); font-size: 13px; line-height: 22px;
     white-space: nowrap; }
+  .CalcPanel__modes { display: flex; flex: none; cursor: auto; user-select: none; }
   .CalcPanel__actions { display: flex; align-items: center; gap: 4px; margin-left: auto; cursor: auto; }
   .CalcPanel__move, .CalcPanel__resize { display: inline-flex; align-items: center; justify-content: center; flex: none;
     width: 32px; height: 32px; border: 1px solid transparent; border-radius: var(--focus-radius); color: var(--colour-ink); touch-action: none; }
