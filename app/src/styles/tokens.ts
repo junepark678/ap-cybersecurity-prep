@@ -268,6 +268,9 @@ export const TOKENS: Token[] = [
 
   // ------------------------------------------------------------------------------------------ calculator (#347)
   { name: '--tool-panel-width', value: px(400), ids: ['UI-HEAD-13'], note: 'Docked calculator panel at the right of the content band, and its default floating width', own: true },
+  // ------------------------------------------------------------------------------------------ reference sheet (#377)
+  { name: '--reference-panel-width', value: px(320), ids: ['UI-HEAD-13'], note: 'Reference sheet panel docked at the left of the content band', own: true },
+  { name: '--reference-figure-width', value: px(112), ids: ['UI-HEAD-13'], note: 'Column of the reference sheet\'s figures, beside their formulas', own: true },
 
   // ------------------------------------------------------------------------------------------------- focus
   { name: '--focus-width', value: px(3), ids: ['UI-FOCUS-01', 'UI-DIR-05', 'DEC-10'], note: 'Focus ring thickness' },

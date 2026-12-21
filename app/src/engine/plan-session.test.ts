@@ -112,6 +112,33 @@ describe('plan clocks and locks', () => {
     expect(exam.routeKeys).toHaveBeenCalledExactlyOnceWith('r1');
   });
 
+  it.each(['expiry', 'a confirmed finish'] as const)('withdraws the reference sheet with the calculator at %s, before the part moves on (#377)', async end => {
+    const { start, setTime } = fixture('fx-sat-routing');
+    const session = start();
+    await session.ready;
+    for (const _module of ['r1', 'r2']) {
+      await session.dispatch({ type: 'begin' });
+      await finish(session);
+    }
+    await session.dispatch({ type: 'skipBreak' });
+    await session.dispatch({ type: 'begin' });
+    expect(session.policy()?.tools).toEqual({ calculator: { mode: 'switchable', onEnter: 'clear' }, reference: true });
+    // Every policy m1 publishes from here until it closes; the next module's own follow.
+    const seen: unknown[] = [];
+    session.subscribe(() => { const tools = session.policy()?.tools; if (tools && session.getState().active === 'm1') seen.push(tools); });
+    if (end === 'expiry') {
+      setTime(session.getState().deadline!);
+      await session.dispatch({ type: 'tick' });
+    } else {
+      await session.dispatch({ type: 'review' });
+      seen.length = 0;
+      expect(await session.dispatch({ type: 'finish', confirmed: true })).toBe(true);
+    }
+    expect(seen.length).toBeGreaterThan(0);
+    expect(seen).toEqual(seen.map(() => ({ calculator: { mode: 'off', onEnter: 'clear' }, reference: false })));
+    expect(session.getState().phase).toEqual({ kind: 'intro', module: expect.stringMatching(/^m2-/) });
+  });
+
   it('skips the scheduled break exactly once and starts the next clock on Begin', async () => {
     const { start, exam } = fixture();
     const session = start();

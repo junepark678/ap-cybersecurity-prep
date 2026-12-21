@@ -57,10 +57,6 @@
   .ExamFrame__head { --tool-policy-step: 76px; }
   .ExamFrame__tool--reference, .ExamFrame__tool--calculator { right: calc(var(--tool-annotate-axis) + var(--tool-policy-step)); }
   .ExamFrame__zone--right:has(.ExamFrame__tool--reference) .ExamFrame__tool--calculator { right: calc(var(--tool-annotate-axis) + 2 * var(--tool-policy-step)); }
-  .ExamFrame__tool .ToolPanel { left: auto; right: -64px; transform: none; width: min(320px, calc(100vw - 2 * var(--column-gutter))); }
-  .ExamFrame__tool .ToolPanel .Popover__caret { left: auto; right: 64px; transform: translate(50%, -50%) rotate(45deg); }
-  .ToolPanel__text { margin: 0; font-size: var(--type-control); line-height: 20px; white-space: normal; }
-  .ToolPanel__actions { display: flex; justify-content: flex-end; margin-top: 8px; }
   /* UI-MORE-03: the More dropdown's right edge sits 30 px inside the window's right edge, measured from the tool's
      axis column rather than from the button, whose width follows its label. */
   .ExamFrame__tool--more > .PopoverAnchor { position: static; }
@@ -90,6 +86,21 @@
   .ExamFrame__toolLayer > * { pointer-events: auto; }
   .ExamFrame__body--tool > .ExamFrame__content { margin-right: min(var(--tool-panel-width), 100%); }
   .ExamFrame__body--tool > .ExamFrame__contentOverlay { right: min(var(--tool-panel-width), 100%); }
+  /* #377: the reference sheet's layer is placed as the calculator's is, before it, so a floating calculator lies over
+     the sheet. Its panel is docked at the band's left, and the band and its overlay give up that width, as they give
+     up the calculator's at the right: the question stays whole between the two. */
+  .ExamFrame__referenceLayer { grid-row: 2 / 3; grid-column: 1 / 2; position: absolute; inset: 0; z-index: 1; min-height: 0;
+    overflow: clip; pointer-events: none; }
+  .ExamFrame__referenceLayer > * { pointer-events: auto; }
+  .ExamFrame__body--reference > .ExamFrame__content { margin-left: min(var(--reference-panel-width), 100%); }
+  .ExamFrame__body--reference > .ExamFrame__contentOverlay { left: min(var(--reference-panel-width), 100%); }
+  /* The calculator never lies over the open sheet: its layer starts at the sheet's right edge, so it docks and floats
+     in the rest of the band, and a floating box clear of the sheet keeps its place (Workspace.css). Where the band is
+     too narrow for both to dock beside the question, the calculator floats at its right instead (ReferencePanel's
+     `crowds`), so the frame keeps its 960 x 540 floor. */
+  .ExamFrame__body--reference > .ExamFrame__toolLayer {
+    left: min(var(--reference-panel-width), 100%); --calc-panel-inset: min(var(--reference-panel-width), 100%);
+  }
   /* DEC-10: the scroll region takes the ring on keyboard focus, drawn inside its edges so the bands never cover it. */
   .ExamFrame__content:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 
