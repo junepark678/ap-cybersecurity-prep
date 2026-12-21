@@ -29,21 +29,21 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - After the premiere, the director could name only one reason the second act ______ actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
+  - After the premiere, the director could ______ actors, who had spent three weeks rehearsing on a bare stage, had never once run the act with the full set.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: dragged, the
-  B: dragged the
-  C: dragged; because the
-  D: 'dragged: the'
+  A: name only one reason the second act dragged, the
+  B: name only one reason the second act dragged the
+  C: name only one reason the second act dragged; because the
+  D: 'name only one reason the second act dragged: the'
 key: D
 support:
   convention: colon-before-explanation
 rationale:
 - type: paragraph
-  text: Choice D is correct. The words before the blank are a complete clause that promises a single reason, and the words after it state that reason, so a colon is the correct mark to introduce the explanation.
+  text: Choice D is correct. The words before the colon form a complete clause that promises a single reason, and the words after it state that reason, so a colon correctly introduces the explanation.
 - type: paragraph
   text: Choice A joins the two independent clauses with only a comma, which makes a comma splice. Choice B uses no mark, so the clauses run together. Choice C uses a semicolon before a clause that begins with because, so the words that follow cannot stand alone.
 distractors:
