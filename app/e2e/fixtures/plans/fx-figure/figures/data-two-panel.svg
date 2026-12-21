@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="270" viewBox="0 0 600 270" role="img" font-family="sans-serif" font-size="12">
+<title>Visitors and average visit length for weeks 1 to 4</title>
+<rect width="600" height="270" fill="#ffffff"/>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#555555" stroke-width="1.4"/></pattern></defs>
+<text x="70" y="24" font-size="14" font-weight="bold" fill="#111111">Panel 1: Visitors</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="70" y1="216" x2="270" y2="216"/>
+<line x1="70" y1="184" x2="270" y2="184"/>
+<line x1="70" y1="152" x2="270" y2="152"/>
+<line x1="70" y1="120" x2="270" y2="120"/>
+<line x1="70" y1="88" x2="270" y2="88"/>
+<line x1="70" y1="56" x2="270" y2="56"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="64" y="220">0</text>
+<text x="64" y="188">50</text>
+<text x="64" y="156">100</text>
+<text x="64" y="124">150</text>
+<text x="64" y="92">200</text>
+<text x="64" y="60">250</text>
+</g>
+<rect class="bar" data-week="1" data-value="120" x="84" y="139.2" width="30" height="76.8" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="99" y="232" text-anchor="middle" fill="#111111">1</text>
+<rect class="bar" data-week="2" data-value="180" x="132" y="100.8" width="30" height="115.2" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="147" y="232" text-anchor="middle" fill="#111111">2</text>
+<rect class="bar" data-week="3" data-value="150" x="180" y="120" width="30" height="96" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="195" y="232" text-anchor="middle" fill="#111111">3</text>
+<rect class="bar" data-week="4" data-value="210" x="228" y="81.6" width="30" height="134.4" fill="url(#hatch)" stroke="#111111" stroke-width="1"/>
+<text x="243" y="232" text-anchor="middle" fill="#111111">4</text>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none"><line x1="70" y1="216" x2="270" y2="216"/><line x1="70" y1="56" x2="70" y2="216"/></g>
+<text x="170.0" y="252" text-anchor="middle" fill="#111111">Week</text>
+<text x="18" y="46" fill="#111111">Visitors</text>
+<text x="360" y="24" font-size="14" font-weight="bold" fill="#111111">Panel 2: Average visit length</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="360" y1="216" x2="560" y2="216"/>
+<line x1="360" y1="184" x2="560" y2="184"/>
+<line x1="360" y1="152" x2="560" y2="152"/>
+<line x1="360" y1="120" x2="560" y2="120"/>
+<line x1="360" y1="88" x2="560" y2="88"/>
+<line x1="360" y1="56" x2="560" y2="56"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="354" y="220">0</text>
+<text x="354" y="188">10</text>
+<text x="354" y="156">20</text>
+<text x="354" y="124">30</text>
+<text x="354" y="92">40</text>
+<text x="354" y="60">50</text>
+</g>
+<text x="389" y="232" text-anchor="middle" fill="#111111">1</text>
+<text x="437" y="232" text-anchor="middle" fill="#111111">2</text>
+<text x="485" y="232" text-anchor="middle" fill="#111111">3</text>
+<text x="533" y="232" text-anchor="middle" fill="#111111">4</text>
+<polyline class="series" points="389,88 437,104 485,72 533,120" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4"/>
+<rect class="mark" data-week="1" data-value="40" x="385" y="84" width="8" height="8" fill="#111111"/>
+<rect class="mark" data-week="2" data-value="35" x="433" y="100" width="8" height="8" fill="#111111"/>
+<rect class="mark" data-week="3" data-value="45" x="481" y="68" width="8" height="8" fill="#111111"/>
+<rect class="mark" data-week="4" data-value="30" x="529" y="116" width="8" height="8" fill="#111111"/>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none"><line x1="360" y1="216" x2="560" y2="216"/><line x1="360" y1="56" x2="360" y2="216"/></g>
+<text x="460.0" y="252" text-anchor="middle" fill="#111111">Week</text>
+<text x="320" y="46" fill="#111111">Minutes</text>
+</svg>

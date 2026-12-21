@@ -161,6 +161,16 @@
       },
       "additionalProperties": false
     },
+    "figures": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "versioned-plan.schema.json#/$defs/figureSrc"
+      },
+      "additionalProperties": {
+        "$ref": "versioned-plan.schema.json#/$defs/sha256"
+      }
+    },
     "manifest_hash": {
       "type": "string",
       "pattern": "^[a-f0-9]{64}$"

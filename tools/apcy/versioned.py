@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -10,6 +11,7 @@ import shutil
 import stat
 import sys
 import tempfile
+import unicodedata
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
@@ -17,6 +19,7 @@ from typing import Any, Iterator
 
 from jsonschema.exceptions import ValidationError
 
+from apcy import svg_safe
 from apcy.mathtex import MathProblem, check_math_text, check_tex
 from apcy.package import sha256_hex
 from apcy.schemas import validator
@@ -33,6 +36,10 @@ SCRIPT_SUFFIX = ");})(self.APCY_DATA=self.APCY_DATA||{});\n"
 NUMERIC_KEY = re.compile(r"-?(?:[0-9]+/[0-9]+|[0-9]*\.[0-9]+|[0-9]+)")
 NUMERIC_KEY_BOUND = 100_000
 SUMMARY_FIELDS = ("id", "kind", "pretest", "subject")
+# The plain-text fields of a figure block (ADR 0008 section 1): the long description alone may
+# hold paragraphs, split by a line feed. A math delimiter is refused in all of them.
+FIGURE_TEXTS = ("alt", "long_description", "caption")
+MATH_DELIMITER = re.compile(r"\\[()\[\]]")
 
 Diagnostic = tuple[str, str, str]
 
@@ -430,6 +437,7 @@ def _validate_semantics(plan: dict, profile: dict | None) -> list[Diagnostic]:
                 if problem is not None:
                     report(problem.code, field, _math_message(problem))
             _check_diagrams(item, item_path, report)
+            _check_figure_texts(item, item_path, report)
 
     for index, raw_slot in enumerate(slots):
         slot = _object(raw_slot)
@@ -603,6 +611,89 @@ def _check_diagrams(item: dict, item_path: str, report) -> None:
                     )
 
 
+def _figure_blocks(item: dict, item_path: str) -> Iterator[tuple[str, dict]]:
+    """Every figure block of an item's stem and of its written parts, with its pointer path."""
+    for stem_path, stem in _stems(item, item_path):
+        for index, raw_block in enumerate(stem):
+            block = _object(raw_block)
+            if block.get("type") == "figure":
+                yield f"{stem_path}/{index}", block
+
+
+def figure_text_problem(field: str, value: str) -> str | None:
+    """Why a figure's alt text, long description or caption is not plain text, or None."""
+    if MATH_DELIMITER.search(value):
+        return "holds a math delimiter; figure text is plain text"
+    lines = value.split("\n") if field == "long_description" else [value]
+    for line in lines:
+        if not line.strip():
+            return "is blank" if len(lines) == 1 else "has a blank paragraph"
+        if any(unicodedata.category(char) == "Cc" for char in line):
+            return "holds a control character" + (
+                "" if field == "long_description" else " or a line break"
+            )
+    return None
+
+
+def _check_figure_texts(item: dict, item_path: str, report) -> None:
+    """ADR 0008 section 1: the alt text, long description and caption are plain text."""
+    name = item.get("id") if _text(item.get("id")) else "?"
+    for block_path, block in _figure_blocks(item, item_path):
+        for field in FIGURE_TEXTS:
+            value = block.get(field)
+            if not _text(value):
+                continue
+            problem = figure_text_problem(field, value)
+            if problem is not None:
+                report("figure.text", f"{block_path}/{field}", f"item {name}: {field} {problem}")
+
+
+def _figure_files(source: Path, plan: Any) -> tuple[list[Diagnostic], dict[str, bytes]]:
+    """ADR 0008 section 2: read each referenced file once, check its digest, then its content.
+
+    Every module and branch is checked, hidden alternatives included. Returns the diagnostics and
+    the checked bytes by `src`: the exact bytes that are packaged and printed.
+    """
+    errors: list[Diagnostic] = []
+    # Per file: its bytes and digest, or the problem that stopped the read;
+    # then the content problem.
+    files: dict[str, tuple[bytes | None, str, svg_safe.FigureProblem | None]] = {}
+    checked: dict[str, bytes] = {}
+    for index, raw_module in enumerate(_array(_object(plan).get("modules"))):
+        for number, raw_item in enumerate(_array(_object(raw_module).get("items"))):
+            item = _object(raw_item)
+            name = item.get("id") if _text(item.get("id")) else "?"
+            for block_path, block in _figure_blocks(item, f"$/modules/{index}/items/{number}"):
+                src, digest = block.get("src"), block.get("sha256")
+                if not (_text(src) and svg_safe.SRC.fullmatch(src) and _text(digest)):
+                    continue  # the schema reports the block
+                if src not in files:
+                    try:
+                        data = svg_safe.read_figure(source, src)
+                    except svg_safe.FigureProblem as problem:
+                        files[src] = (None, "", problem)
+                    else:
+                        try:
+                            svg_safe.check_svg(data, src)
+                            content = None
+                        except svg_safe.FigureProblem as problem:
+                            content = problem
+                        files[src] = (data, hashlib.sha256(data).hexdigest(), content)
+                data, actual, problem = files[src]
+                where = f"item {name}"
+                if data is not None and actual != digest:
+                    errors.append((
+                        "figure.digest",
+                        f"{block_path}/sha256",
+                        f"{where}: {src} has SHA-256 {actual}, the block names {digest}",
+                    ))
+                if problem is not None:
+                    errors.append((problem.code, f"{block_path}/src", f"{where}: {problem.detail}"))
+                if data is not None and actual == digest and problem is None:
+                    checked[src] = data
+    return errors, checked
+
+
 def _require_valid(errors: list[Diagnostic]) -> None:
     if errors:
         raise ValueError("\n".join(f"{code} {path}: {message}" for code, path, message in errors))
@@ -691,6 +782,16 @@ def _answer_errors(
 
 def package_from_plan(source: Path) -> tuple[dict, dict]:
     """Resolve canonical authoring records into a validated manifest and assets."""
+    manifest, assets, _ = package_with_figures(source)
+    return manifest, assets
+
+
+def package_with_figures(source: Path) -> tuple[dict, dict, dict[str, bytes]]:
+    """The validated manifest and assets, and the checked bytes of every figure by `src`.
+
+    The figure check (ADR 0008 section 2, `svg_safe`) reads each referenced file once; packaging
+    and print use these bytes and never read the file again.
+    """
     load_failures: list[LoadError] = []
     errors: list[Diagnostic] = []
 
@@ -732,6 +833,8 @@ def package_from_plan(source: Path) -> tuple[dict, dict]:
         if loaded:
             errors.extend(_answer_errors(answers, module, profile, root))
             module_answers[mid] = answers
+    figure_errors, figures = _figure_files(source, plan)
+    errors.extend(figure_errors)
     if len(errors) == 1 and load_failures:
         raise load_failures[0]
     _require_valid(sorted(set(errors)))
@@ -762,6 +865,8 @@ def package_from_plan(source: Path) -> tuple[dict, dict]:
                 if "key" in answer
             }
             assets["route-keys"][mid] = {"rule": slot["rule"], "keys": keys}
+    # Each figure block carries its file's digest, so the question assets, and with them the
+    # plan hash, already cover the bytes (ADR 0008 section 3); the recipe is unchanged.
     semantic = {"plan": metadata, "profile": profile, "assets": assets}
     manifest = {
         "plan": metadata,
@@ -772,7 +877,13 @@ def package_from_plan(source: Path) -> tuple[dict, dict]:
             for kind, modules in assets.items()
         },
     }
-    return {**manifest, "manifest_hash": sha256_hex(manifest)}, assets
+    # The exact file inventory for packaging, staging and print, covered by the manifest hash.
+    # A plan with no figure has no field, so its manifest is the one it had before figures.
+    if figures:
+        manifest["figures"] = {
+            src: hashlib.sha256(data).hexdigest() for src, data in sorted(figures.items())
+        }
+    return {**manifest, "manifest_hash": sha256_hex(manifest)}, assets, figures
 
 
 def _script(path: Path, key: str, kind: str, manifest: dict, payload: dict) -> None:
@@ -822,6 +933,9 @@ def _owned_output(output: Path) -> bool:
     for kind, modules in manifest["asset_hashes"].items():
         expected_files.update(Path(kind, f"{mid}.js") for mid in modules)
     expected_dirs = {Path(kind) for kind in ASSET_KINDS}
+    if manifest.get("figures"):
+        expected_files.update(Path(src) for src in manifest["figures"])
+        expected_dirs.add(Path("figures"))
     actual_files = {path for path, entry in found.items() if entry.is_file()}
     actual_dirs = {path for path, entry in found.items() if entry.is_dir()}
     return (
@@ -844,7 +958,7 @@ def compile_plan(source: Path, output: Path) -> str:
     destination = output.resolve()
     if source == destination or destination in source.parents:
         raise ValueError("output cannot be the authoring directory or an ancestor")
-    manifest, assets = package_from_plan(source)
+    manifest, assets, figures = package_with_figures(source)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     lock = output.parent / f".{output.name}.apcy-lock"
@@ -859,6 +973,11 @@ def compile_plan(source: Path, output: Path) -> str:
             (new / kind).mkdir()
             for mid, payload in modules.items():
                 _script(new / kind / f"{mid}.js", f"{kind}/{mid}", kind, manifest, payload)
+        if figures:
+            # The checked bytes, as read: compile never repairs or reserializes a figure.
+            (new / "figures").mkdir()
+            for src, data in figures.items():
+                (new / src).write_bytes(data)
         backup = staging / "previous"
         if output.exists() or output.is_symlink():
             if not _owned_output(output):

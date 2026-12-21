@@ -1176,12 +1176,25 @@ def solution_text(item: dict[str, Any]) -> str:
     return "\n\n".join(parts)
 
 
+def plan_figure(item: dict[str, Any], base: Path) -> dict[str, str]:
+    """The v2 figure block of an item's figure: the same file, its digest and its two texts."""
+    figure = item["figure"]
+    return {
+        "type": "figure",
+        "src": figure["svg"],
+        "sha256": figure_bytes_sha256(item, base),
+        "alt": figure["alt"],
+        "long_description": figure["long_description"],
+    }
+
+
 def plan_source(form: Form, items: dict[str, dict[str, Any]], base: Path, out: Path) -> Path:
     """Write the schema-v2 authoring directory of the drafted items and return it.
 
-    The v2 vocabulary has no figure block yet, so a figure is carried as a paragraph holding its
-    alt text, and its SVG is copied to `figures/` beside `plan.json` where a figure block will
-    point when one exists. Only the modules that hold a drafted item are written.
+    The figure marker of a stem becomes a v2 figure block in place (ADR 0008): the record's own
+    file name and digest (`figure_bytes_sha256`), with its generated alt text and long
+    description, and the SVG is copied byte for byte to `figures/` beside `plan.json`, where the
+    block points. Only the modules that hold a drafted item are written.
     """
     out.mkdir(parents=True, exist_ok=True)
     (out / "keys").mkdir(exist_ok=True)
@@ -1199,7 +1212,7 @@ def plan_source(form: Form, items: dict[str, dict[str, Any]], base: Path, out: P
             stem = []
             for block in item["stem"]:
                 if block["type"] == "figure":
-                    stem.append({"type": "paragraph", "text": "Figure. " + item["figure"]["alt"]})
+                    stem.append(plan_figure(item, base))
                 else:
                     stem.append(dict(block))
             entries.append(
