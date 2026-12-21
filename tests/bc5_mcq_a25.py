@@ -68,7 +68,7 @@ def check_q25(item: dict[str, Any]) -> dict[str, Any]:
     need(
         spec["kind"] == "parametric-path"
         and spec["parametric"] == {"x": "t^2+0.1*t", "y": "t^3", "domain": [-1.2, -0.8]}
-        and spec["window"] == {"x": [0.4, 1.5], "y": [-2.1, -0.2]},
+        and spec["window"] == {"x": [0, 1.8], "y": [-2.1, -0.2]},
         "figure plots the stated path and domain in a focused window",
     )
     need(
@@ -89,7 +89,7 @@ def check_q25(item: dict[str, Any]) -> dict[str, Any]:
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
-            "A": "reverse-horizontal-velocity",
+            "A": "reverse-both-velocity-components",
             "C": "use-position-sign-for-horizontal-direction",
             "D": "reverse-vertical-velocity",
         },
