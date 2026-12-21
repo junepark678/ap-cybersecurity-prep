@@ -1,22 +1,22 @@
 schema_version: 1
 id: sat-1-m2-upper-q06
 kind: function-graph
-title: Water in a storage tank by minutes
+title: Total cost of a kayak rental by hours
 window:
-  x: [0, 12]
-  y: [0, 24]
+  x: [0, 10]
+  y: [0, 32]
 grid:
   step: 2
 label_every: 2
-scale: 22
+scale: 18
 curves:
   - id: f
-    expr: "4+2*x"
-    domain: [3, 9]
+    expr: "6+3*x"
+    domain: [2, 8]
     label:
-      text: Water in tank
-      x: "0.6"
-      y: "17"
+      text: Total cost
+      x: "0.5"
+      y: "24"
 points:
-  - {curve: f, x: 4, y: 12, mark: filled}
-  - {curve: f, x: 8, y: 20, mark: filled}
+  - {curve: f, x: 3, y: 15, mark: filled}
+  - {curve: f, x: 5, y: 21, mark: filled}

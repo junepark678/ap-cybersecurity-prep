@@ -200,3 +200,38 @@ record and check changes are listed by finding; the ledger rows were regenerated
   the test reaches, and asserts, the item's own readback message.
 
 Key string after the changes (17 choice items): `CDCCACBDBABAABCCD`, A4 B4 C6 D3, no key moved.
+
+## Round 2 response (author, claude-sonnet-5-5)
+
+Round-1 findings E-1 to E-9 and E-13 to E-15 were closed in round 2 and are unchanged. The
+partial and new findings are answered below, one line each.
+
+- **E-10 (q12, partial):** the sampling sentence and the interval sentence are now exact whole
+  sentences of the stem (`stem_sentences`), so "not all taken from one field" and "each male moth"
+  fail at the design check. Method two parses all five fields of every option (margin, population
+  or subject, hedge, distance, reference) and compares each wrong option with the claim its named
+  error says it makes, so B with "the population mean", C or A with the distance changed from 2.8 to
+  1.4, and the reverse for B, each fail at the claim check. Each is a one-field regression test.
+- **E-11 (q19, partial):** the three stem sentences (district sampling frame, group sizes, and the
+  full result sentence with both groups in order, the measure, the direction and "larger than") are
+  exact strings. Method two now reads every option's second clause from a closed list of forms, so
+  C's "says nothing about the other teachers in the district" is what eliminates it by scope, and an
+  unknown clause ("suggests the same pattern for other teachers") fails at the claim check. Tests:
+  "A school", reversed group order, "than they had before using it", "no larger"/"not larger", and
+  the changed C clause.
+- **E-12 (q03, partial):** the pentagon sentence with the named boundary ABCDE and the sentence "The
+  lengths are given in inches." are exact, so "ABCED" and "given in feet" fail at the design check
+  (one-field tests for each).
+- **E-16 (q06, new):** q06 is replaced by a kayak rental fee read from a partly drawn line (rate 3
+  dollars per hour, a different intercept, other marked points, domain 2 to 8), so it no longer
+  shares setting, rate, intercept or marked points with the m1 graph. Figure spec, drawing, long
+  description, key, wrong values, checks and ledger are regenerated. The new line is distinct from
+  every m1 graph and from the two m2-lower graphs (read from `origin/sd0-5-sat1-m2-lower`, not
+  merged). Registry: the setting `kayak rental shop` replaces the unused object `storage tank`.
+- **E-17 (q12, new):** A now makes the same population claim as the key with the width as margin,
+  so the key's population wording is no longer unique. The margins are balanced across the options
+  (two 2.8 and two 1.4), the question still asks for the reported margin, and the distractor notes
+  and checks are updated.
+
+Key string unchanged: `CDCCACBDBABAABCCD` (A4 B4 C6 D3); q06 is a student-produced response and
+q12 is still keyed D.

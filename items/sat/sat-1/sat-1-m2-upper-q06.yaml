@@ -20,52 +20,52 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The storage tank and its filling rate are invented for this form; the graph and the question are composed from general knowledge of linear functions and no published, practice or public-domain question was consulted or adapted.
+  statement: The kayak rental shop and its prices are invented for this form; the graph and the question are composed from general knowledge of linear functions and no published, practice or public-domain question was consulted or adapted.
   registered:
-    objects:
-    - storage tank
+    settings:
+    - kayak rental shop
 fingerprint:
-  task_shape: initial-value-from-a-partial-graph
-  concept: increasing-linear-model-before-the-graph
+  task_shape: fixed-fee-from-a-partial-graph
+  concept: linear-cost-model-before-the-graph
   evidence_kind: coordinate-graph
   direction: find-initial-value
 stem:
 - type: paragraph
-  text: A storage tank is filled with water at a constant rate. The graph shows the number of liters of water in the tank, \(y\), \(x\) minutes after the filling began, for part of the filling time.
+  text: A kayak rental shop charges a one-time fee plus a fixed amount for each hour. The graph shows the total cost, in dollars, \(y\), of renting a kayak for \(x\) hours, for part of the possible rental times.
 - type: figure
 - type: paragraph
-  text: How many liters of water were in the tank when the filling began?
+  text: What is the one-time fee, in dollars?
 figure:
   spec: figures/sat-1-m2-upper-q06.fig.yaml
   svg: figures/sat-1-m2-upper-q06.svg
-  alt: Graph of the curve Water in tank on the interval from x = 3 to 9, with 2 marked points.
-  long_description: Reading from left to right, the curve Water in tank starts at (3, 10), rises to (9, 22). The curve Water in tank has the marked points (4, 12) and (8, 20).
+  alt: Graph of the curve Total cost on the interval from x = 2 to 8, with 2 marked points.
+  long_description: Reading from left to right, the curve Total cost starts at (2, 12), rises to (8, 30). The curve Total cost has the marked points (3, 15) and (5, 21).
 key:
-- '4'
+- '6'
 rationale:
 - type: paragraph
-  text: 'The graph passes through \((4, 12)\) and \((8, 20)\). The amount of water rises \(20 - 12 = 8\) liters in 4 minutes, a rate of 2 liters per minute. The graph is drawn only from \(x = 3\), so the starting amount is found by going back from \(x = 4\) to \(x = 0\): \(12 - 2(4) = 4\) liters, which is \(y = 4 + 2x\) evaluated at \(x = 0\).'
+  text: 'The graph passes through \((3, 15)\) and \((5, 21)\). The total cost rises \(21 - 15 = 6\) dollars in 2 hours, a rate of 3 dollars per hour. The graph is drawn only from \(x = 2\), so the one-time fee, the cost for 0 hours, is found by going back from \(x = 3\) to \(x = 0\): \(15 - 3(3) = 6\) dollars.'
 - type: paragraph
-  text: The tank held 4 liters when the filling began. The same answer is the \(y\)-intercept of the line, which the drawn part does not reach.
+  text: The one-time fee is 6 dollars. The same value is the \(y\)-intercept of the line, \(y = 6 + 3x\), which the drawn part does not reach.
 distractors:
-- value: '2'
-  error: rate-for-start
-  note: Finds the rate, (20 - 12) / (8 - 4) = 2 liters per minute, and reports it as the starting amount.
-- value: '10'
-  error: first-drawn-point
-  note: Reads the height of the first drawn point, (3, 10), as the amount at the start, though the filling began at x = 0.
+- value: '3'
+  error: rate-for-fee
+  note: Finds the hourly rate, (21 - 15) / (5 - 3) = 3 dollars per hour, and reports it as the one-time fee.
 - value: '12'
+  error: first-drawn-point
+  note: Reads the cost at the first drawn point, (2, 12), as the fee, though the fee is the cost at 0 hours.
+- value: '15'
   error: first-marked-point
-  note: Reads the height of the marked point (4, 12) as the amount at the start, though that point is at x = 4.
-skeleton: Find the constant rate of a rising line from two marked points and use it to step back from the drawn part of the graph to the starting value at the start of the time axis.
+  note: Reads the cost of the marked point (3, 15) as the fee, though that point is at 3 hours.
+skeleton: Find the constant rate of a rising line from two marked points and use it to step back from the drawn part of the graph to the value at the start of the horizontal axis, the fixed part of a cost.
 params:
-  start: 4
-  rate: 2
-task: How many liters of water were in the tank when the filling began?
+  start: 6
+  rate: 3
+task: What is the one-time fee, in dollars?
 bindings:
 - in: figure
   at: curves.f.expr
   text: <<start>>+<<rate>>*x
 - in: figure
   at: curves.f.label
-  text: Water in tank
+  text: Total cost

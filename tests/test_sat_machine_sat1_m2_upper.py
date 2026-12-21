@@ -40,7 +40,7 @@ U = machine.U
 STRUCTURAL = {U.format(1), U.format(6), U.format(19)}
 SPR_M2_UPPER = {
     U.format(4): [".45"],
-    U.format(6): ["4"],
+    U.format(6): ["6"],
     U.format(7): ["14.66", "14.67", "44/3"],
     U.format(11): ["7.2"],
     U.format(18): ["2.666", "2.667", "8/3"],
@@ -128,7 +128,7 @@ M2_UPPER_PARAMS = [
     (3, "width: 10", "width: 11"),
     (4, "n02: 27", "n02: 28"),
     (5, "b: 30", "b: 31"),
-    (6, "rate: 2", "rate: 3"),
+    (6, "rate: 3", "rate: 4"),
     (7, "b: 7", "b: 8"),
     (8, "xi: 8", "xi: 9"),
     (9, "de: 10", "de: 11"),
@@ -250,8 +250,9 @@ def test_two_m2_upper_plots_swapped_fail(
         (3, "x: 5, y: 20", "x: 5, y: 21"),
         (3, "x: 10, y: 8", "x: 10, y: 9"),
         (3, 'label: "12"', 'label: "11"'),
-        (6, "y: 12, mark", "y: 13, mark"),
-        (6, "4+2*x", "4+3*x"),
+        (6, "y: 15, mark", "y: 16, mark"),
+        (6, "6+3*x", "6+4*x"),
+        (6, "x: 5, y: 21", "x: 6, y: 21"),
         (14, 'label: "8"', 'label: "9"'),
         (14, "x: 8, y: 0", "x: 9, y: 0"),
         (14, "x: 0, y: 15", "x: 0, y: 16"),
@@ -354,7 +355,7 @@ def test_the_m2_upper_figure_text_never_gives_the_key() -> None:
     for number, forbidden in (
         (1, ("distance",)),
         (3, ("140",)),
-        (6, ("(0, 4)", "intercept")),
+        (6, ("(0, 6)", "intercept", "fee")),
         (14, ("36/85",)),
     ):
         record = machine.load(U.format(number))
@@ -386,7 +387,7 @@ def test_the_m2_upper_survey_item_refuses_a_result_that_is_not_beyond_chance(
         "larger than would be expected from random selection alone",
         "smaller than would be expected from random selection alone",
     )
-    with pytest.raises(machine.CheckFailure, match="beyond chance"):
+    with pytest.raises(machine.CheckFailure, match="has no sentence"):
         machine.check_u19()
 
 
@@ -432,23 +433,62 @@ def test_the_pattern_of_the_options_must_not_name_the_key_at_q10() -> None:
         (8, r"crosses the \(x\)-axis at \(x = 8\)", r"crosses the \(y\)-axis at \(x = 8\)"),
         (3, r"Quadrilateral \(ABCE\) is a rectangle", r"Quadrilateral \(ABCD\) is a rectangle"),
         (3, r"midpoint of \(EC\)", r"midpoint of \(DC\)"),
-        (6, "filled with water at a constant rate", "filled with water at a varying rate"),
+        (6, "a fixed amount for each hour", "a fixed amount for each day"),
+        (6, "a one-time fee plus", "a one-time discount plus"),
         (
             6,
-            r"\(y\), \(x\) minutes after the filling began",
-            r"\(x\), \(y\) minutes after the filling began",
+            r"of renting a kayak for \(x\) hours",
+            r"of renting a kayak for \(y\) hours",
         ),
+        (6, "What is the one-time fee, in dollars?", "What is the cost of one hour, in dollars?"),
+        (3, "The lengths are given in inches.", "The lengths are given in feet."),
+        (3, r"pentagon \(ABCDE\)", r"pentagon \(ABCED\)"),
         (14, r"right angle at \(B\)", r"right angle at \(D\)"),
         (22, r"a \cdot b^x", "a + b^x"),
+        (12, "all taken from one field", "not all taken from one field"),
+        (12, "wing length of each moth in a random", "wing length of each male moth in a random"),
+        (12, "of the first sample mean", "of the population mean"),
         (
             12,
-            "all moths in the field is likely within 1.4 millimeters",
-            "all moths in the barn is likely within 1.4 millimeters",
+            "all moths in the field is likely within 2.8",
+            "all moths in the field is likely within 1.4",
         ),
         (
             12,
-            "all moths in the field is likely within 1.4 millimeters",
-            "all moths in the field is unlikely to be within 1.4 millimeters",
+            "all moths in the field is likely within 1.4",
+            "all moths in the barn is likely within 1.4",
+        ),
+        (
+            12,
+            "is likely within 1.4 millimeters of the sample",
+            "is unlikely to be within 1.4 millimeters of the sample",
+        ),
+        (
+            12,
+            "each moth in the field is likely within 2.8",
+            "each moth in the field is likely within 1.4",
+        ),
+        (
+            12,
+            "mean wing length of all moths in the field was",
+            "mean wing length of all moths in the barn was",
+        ),
+        (12, "The 95% confidence interval", "A 95% confidence interval"),
+        (19, "A school district randomly selected", "A school randomly selected"),
+        (
+            19,
+            "The teachers who used the app had a lower mean weekly planning time than the teachers "
+            "who did not,",
+            "The teachers who did not use the app had a lower mean weekly planning time than the "
+            "teachers who did,",
+        ),
+        (19, "than the teachers who did not, and", "than they had before using it, and"),
+        (19, "the difference was larger than would", "the difference was no larger than would"),
+        (19, "the difference was larger than would", "the difference was not larger than would"),
+        (
+            19,
+            "the survey says nothing about the other teachers in the district",
+            "the survey suggests the same pattern for other teachers in the district",
         ),
         (
             19,

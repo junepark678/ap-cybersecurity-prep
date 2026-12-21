@@ -3225,7 +3225,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q06
   response_format: spr
-  item_hash: 7680e6f168ae8bf9abf26e3b89869b36a94a85a42d8d22eac59822bcd8db0e2c
+  item_hash: dea8262b360dc6493b290536998545201d6beed73544061e991c6982506b4555
   slot_hash: 930b2c8f5494a29f03d1bd0200b671cfa7627377e5949e7cf95f481dde5b419c
   author:
     model: claude-sonnet-5-5
@@ -3236,9 +3236,9 @@ rows:
     methods:
     - slope and intercept from the two marked points
     - line read back from the drawn pixels
-    reference: y = 4 + 2x, y = 4 at x = 0
+    reference: y = 6 + 3x, fee 6 at x = 0
     accepted_forms:
-    - '4'
+    - '6'
     distractors: reproduced
     result: pass
   screens:
@@ -3476,7 +3476,7 @@ rows:
   status: drafted
 - item: sat-1-m2-upper-q12
   response_format: choice-4
-  item_hash: f485053c707219d9643da3a38de2ed1cd6fdd4cba8413177234bab00b54cd124
+  item_hash: 802a83d1fbf42f761fabf9cba934597cce5e9d14722e7ba00cd4dc62aaf6e6bf
   slot_hash: 78d410c1659ae1905a0376484d18091473d5038925c50f16cea6b226400968b4
   author:
     model: claude-sonnet-5-5

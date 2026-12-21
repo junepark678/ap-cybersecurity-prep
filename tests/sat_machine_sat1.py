@@ -1507,6 +1507,15 @@ def stem_says(item: dict[str, Any], *clauses: str) -> None:
         need(clause in stem, f"the stem no longer says {clause!r}")
 
 
+def stem_sentences(item: dict[str, Any], *sentences: str) -> None:
+    """Each sentence is a whole sentence of the stem, word for word: a negation, a swapped group, a
+    changed unit or a changed vertex order leaves the substring behind and still fails here."""
+    stem = " ".join(b["text"] for b in item["stem"] if b["type"] == "paragraph")
+    have = re.split(r"(?<=[.?!])\s+(?=[A-Z])", stem)
+    for sentence in sentences:
+        need(sentence in have, f"the stem has no sentence {sentence!r}")
+
+
 _NUMBER = r"(-?\d+(?:\.\d+)?)"
 WINDOW = re.compile(rf"x from {_NUMBER} to {_NUMBER} and y from {_NUMBER} to {_NUMBER}")
 
@@ -1656,10 +1665,12 @@ def check_u03() -> dict[str, Any]:
     width, wall, slant, rise = inputs(
         item, "width", "wall", "slant", "rise", task=U03_TASK, bindings=U03_BINDINGS
     )
-    stem_says(
+    stem_sentences(
         item,
+        r"A glass pane is cut in the shape of pentagon \(ABCDE\), shown in the figure.",
         r"Quadrilateral \(ABCE\) is a rectangle, point \(F\) is the midpoint of \(EC\), and "
         r"\(DF\) is perpendicular to \(EC\).",
+        "The lengths are given in inches.",
     )
     spec = spec_of(item)
     need(
@@ -1809,21 +1820,21 @@ def check_u05() -> dict[str, Any]:
 
 # -- q06: the starting value of a filling tank from a partly drawn line (spr) --------------------
 
-U06_TASK = "How many liters of water were in the tank when the filling began?"
+U06_TASK = "What is the one-time fee, in dollars?"
 U06_BINDINGS = [
     bound("figure", "<<start>>+<<rate>>*x", "curves.f.expr"),
-    bound("figure", "Water in tank", "curves.f.label"),
+    bound("figure", "Total cost", "curves.f.label"),
 ]
 
 
 def check_u06() -> dict[str, Any]:
     item = lu(6)
     start, rate = inputs(item, "start", "rate", task=U06_TASK, bindings=U06_BINDINGS)
-    stem_says(
+    stem_sentences(
         item,
-        "A storage tank is filled with water at a constant rate.",
-        r"The graph shows the number of liters of water in the tank, \(y\), \(x\) minutes "
-        "after the filling began, for part of the filling time.",
+        "A kayak rental shop charges a one-time fee plus a fixed amount for each hour.",
+        r"The graph shows the total cost, in dollars, \(y\), of renting a kayak for \(x\) hours, "
+        "for part of the possible rental times.",
     )
     spec = spec_of(item)
     need(spec["curves"][0]["expr"] == f"{start}+{rate}*x", "the curve is not the params")
@@ -1845,12 +1856,12 @@ def check_u06() -> dict[str, Any]:
     need(abs(by_pixels - float(by_points)) < 0.05, f"the drawing gives {by_pixels:.3f} at x = 0")
     key = entry_checks(item, [by_points])
     wrong = named_wrong(item)
-    need(lib.parse(wrong["rate-for-start"]) == rate, "rate-for-start")
+    need(lib.parse(wrong["rate-for-fee"]) == rate, "rate-for-fee")
     need(lib.parse(wrong["first-drawn-point"]) == start + rate * first, "first-drawn-point")
     need(lib.parse(wrong["first-marked-point"]) == y1, "first-marked-point")
     return record(
         "structural",
-        f"y = {int(start)} + {int(rate)}x, y = {by_points} at x = 0",
+        f"y = {int(start)} + {int(rate)}x, fee {by_points} at x = 0",
         ["slope and intercept from the two marked points", "line read back from the drawn pixels"],
         key,
     )
@@ -2183,7 +2194,13 @@ def check_u12() -> dict[str, Any]:
     size, level, lo, hi = inputs(
         item, "size", "level", "lo", "hi", task=U12_TASK, bindings=U12_BINDINGS
     )
-    stem_says(item, "all taken from one field.")
+    stem_sentences(
+        item,
+        f"In a moth survey, a biologist measured the wing length of each moth in a random sample "
+        f"of {int(size)} moths, all taken from one field.",
+        f"The {int(level)}% confidence interval for the mean wing length of all moths in the field "
+        f"was {bc_items.number_text(lo)} millimeters to {bc_items.number_text(hi)} millimeters.",
+    )
     options = item["options"]
     # Method 1: the margin is half the width of the interval; build the whole statement it makes
     # about the mean of all the moths and find the option that is exactly that statement.
@@ -2194,11 +2211,8 @@ def check_u12() -> dict[str, Any]:
         f"the field is likely within {shown} millimeters of the sample mean."
     )
     keyed(item, [k for k, t in options.items() if t == expected])
-    # Method 2: read the four statements the other way, from their own words: each names a margin
-    # and a distance that must agree, and a margin is right only when the sample mean it is taken
-    # from sits at the middle of the interval, with the population of the stem (all the moths of
-    # the field), the mean and no certainty. The first-sample mean of the options is the interval's
-    # midpoint, (lo + hi) / 2, and the half-width is read from the midpoint outward.
+    # Method 2: read the four statements from their own words and keep the one whose margin sits
+    # at the middle of the interval on both sides, for the mean of all the moths of the field.
     middle = (lo + hi) / 2
     read = {k: margin_claim(t) for k, t in options.items()}
     fits = [
@@ -2212,14 +2226,32 @@ def check_u12() -> dict[str, Any]:
         and origin == "the sample mean"
     ]
     keyed(item, fits)
+    # Every claim is validated in all five fields: the margin it names, what it describes, how sure
+    # it is, the distance it claims and what that distance is measured from. A wrong option is
+    # wrong in exactly the field its note names and agrees with the key in the others.
     wrong = named_wrong(item)
-    width, other = hi - lo, "a second random sample of moths from the field"
-    a = read[wrong["width-as-margin-for-a-second-sample"]]
-    need(a[0] == width and a[1] == f"the mean wing length of {other}", "width as margin")
-    b = read[wrong["applies-to-a-second-sample"]]
-    need(b[0] == (hi - lo) / 2 and b[1] == f"the mean wing length of {other}", "second sample")
-    c = read[wrong["applies-to-each-moth"]]
-    need(c[0] == (hi - lo) / 2 and c[1] == "the wing length of each moth in the field", "each moth")
+    width = hi - lo
+    mean_all = "the mean wing length of all moths in the field"
+    second = "the mean wing length of a second random sample of moths from the field"
+    each = "the wing length of each moth in the field"
+    expected_claims = {
+        "width-as-margin": (width, mean_all, "likely", width, "the sample mean"),
+        "applies-to-a-second-sample": (margin, second, "likely", margin, "the first sample mean"),
+        "width-applied-to-each-moth": (width, each, "likely", width, "the sample mean"),
+    }
+    for error, claim in expected_claims.items():
+        need(
+            read[wrong[error]] == claim,
+            f"{error}: option {wrong[error]} reads {read[wrong[error]]}",
+        )
+    # The two margins are balanced over the options, and the key's reading of the population is
+    # shared by a wrong option, so that the phrase alone does not name the key.
+    named = sorted(c[0] for c in read.values())
+    need(named == sorted([margin, margin, width, width]), f"the margins are not balanced: {named}")
+    need(
+        [k for k, c in read.items() if c[1] == mean_all and k != item["key"]] != [],
+        "no wrong option shares the key's reading of the population",
+    )
     need({r[2] for r in read.values()} == {"likely"}, "every option is hedged the same way")
     path_is(item, "evaluate")
     path_exprs(item, f"({bc_items.number_text(hi)}-{bc_items.number_text(lo)})/2")
@@ -2641,26 +2673,70 @@ def design_of(stem: str) -> dict[str, Any]:
     }
 
 
+SECOND_CLAUSES = {
+    "the survey does not show that the app is the reason": "no-cause",
+    "the survey shows that the app is the reason": "cause",
+    "the survey says nothing about the other teachers in the district": "nothing-about-others",
+}
+REASONS = {
+    "the surveyed teachers were selected at random": "random-selection",
+    "the teachers chose whether to use the app": "self-chosen",
+}
+FIRST_CLAUSES = [
+    (
+        re.compile(r"The app probably reduces weekly planning time for teachers in the district"),
+        lambda m: ("district", "lower", True),
+    ),
+    (
+        re.compile(
+            r"(Teachers in the district who use the app|The teachers who were surveyed and use "
+            r"the app) probably have a (lower|higher) mean weekly planning time than those who "
+            r"do not"
+        ),
+        lambda m: (
+            "district" if m.group(1).startswith("Teachers") else "surveyed",
+            m.group(2),
+            False,
+        ),
+    ),
+    (
+        re.compile(
+            r"Teachers in the district who use the app and those who do not probably have the "
+            r"same mean weekly planning time"
+        ),
+        lambda m: ("district", "same", False),
+    ),
+]
+
+
 def claim_read(text: str) -> dict[str, Any]:
-    """What an option claims, read from its own words (not from the design)."""
-    main = text.split(", but ")[0].split(", because ")[0]
+    """What an option claims, read clause by clause from its own words (not from the design): the
+    main clause (who it covers, the direction, whether it asserts cause) and the second clause,
+    which must be one of the known forms, so that an unknown second clause fails here."""
+    split = re.fullmatch(r"(.+?)(?:, (but|because) (.+))?\.", text)
+    need(split is not None, f"the option {text!r} is not a main clause and an optional second one")
+    first, joiner, rest = split.groups()  # type: ignore[union-attr]
+    parsed = None
+    for pattern, read in FIRST_CLAUSES:
+        found = pattern.fullmatch(first)
+        if found:
+            parsed = read(found)
+    need(parsed is not None, f"the main clause {first!r} is not one this check reads")
+    covers, direction, cause_in_main = parsed  # type: ignore[misc]
+    second = reason = None
+    if joiner == "but":
+        second = SECOND_CLAUSES.get(rest)
+        need(second is not None, f"the second clause {rest!r} is not one this check reads")
+    if joiner == "because":
+        reason = REASONS.get(rest)
+        need(reason is not None, f"the reason {rest!r} is not one this check reads")
     return {
-        "covers": "district"
-        if "in the district" in main
-        else "surveyed"
-        if "who were surveyed" in main
-        else None,
-        "direction": "lower"
-        if "reduces" in main or "a lower mean" in main
-        else "higher"
-        if "a higher mean" in main
-        else "same"
-        if "the same mean" in main
-        else None,
-        "claims_cause": "reduces" in main
-        or "is the reason" in text
-        and "does not show" not in text,
-        "denies_wider": "says nothing about the other teachers" in text,
+        "covers": covers,
+        "direction": direction,
+        "claims_cause": cause_in_main or second == "cause",
+        "denies_wider": second == "nothing-about-others",
+        "second": second,
+        "reason": reason,
     }
 
 
@@ -2681,6 +2757,16 @@ def check_u19() -> dict[str, Any]:
     item = lu(19)
     n, users, others = inputs(item, "n", "users", "others", task=U19_TASK, bindings=U19_BINDINGS)
     need(users + others == n, "the two groups must be the surveyed teachers")
+    stem_sentences(
+        item,
+        f"A school district randomly selected {int(n)} of its teachers for a survey about a "
+        "scheduling app.",
+        f"Of the {int(n)} teachers, {int(users)} had chosen to use the app and {int(others)} had "
+        "not.",
+        "The teachers who used the app had a lower mean weekly planning time than the teachers who "
+        "did not, and the difference was larger than would be expected from random selection "
+        "alone.",
+    )
     stem = " ".join(b["text"] for b in item["stem"] if b["type"] == "paragraph")
     design = design_of(stem)
     need(design["selected_at_random"] and not design["assigned_at_random"], "random selection only")
@@ -2708,6 +2794,12 @@ def check_u19() -> dict[str, Any]:
     why = {k: eliminated_by(c, design) for k, c in claims.items()}
     keyed(item, [k for k, reason_ in why.items() if reason_ is None])
     wrong = named_wrong(item)
+    a_claim = claims[wrong["random-selection-implies-cause"]]
+    need(a_claim["reason"] == "random-selection", "A does not rest on the random selection")
+    c_claim = claims[wrong["random-selection-ignored"]]
+    need(c_claim["second"] == "nothing-about-others", "C does not rule out the other teachers")
+    d_claim = claims[wrong["choice-reverses-the-result"]]
+    need(d_claim["reason"] == "self-chosen", "D does not rest on the teachers' own choice")
     need(why[wrong["random-selection-implies-cause"]] == "cause", "A is not ruled out by cause")
     need(why[wrong["random-selection-ignored"]] == "scope", "C is not ruled out by scope")
     need(why[wrong["choice-reverses-the-result"]] == "the result", "D is not ruled out by result")
