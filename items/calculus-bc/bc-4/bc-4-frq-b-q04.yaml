@@ -14,47 +14,67 @@ slot:
   practice_points: [2, 1, 5, 1]
 stem:
 - type: paragraph
-  text: Let (f(x)=\ln(1+x)), defined for (x>-1). Let (P_3(x)) be the third-degree Taylor polynomial for (f) centered at (0).
-params: {degree: 3, test_point: 2}
+  text: 'Let \\(f(x)=\\ln(1+x)\\), defined for \\(x>-1\\). Let \\(P_<<degree>>(x)\\) be the degree-<<degree>> Taylor polynomial for \\(f\\) centered at \\(<<center>>\\).'
+params: {degree: 3, center: 0, test_point: 0.5, start: 1}
 bindings:
 - in: stem
-  text: Let \(f(x)=\ln(1+x)\), defined for \(x>-1\). Let \(P_<<degree>>(x)\) be the third-degree Taylor polynomial for \(f\) centered at \(0\).
+  text: 'Let \(f(x)=\ln(1+x)\), defined for \(x>-1\). Let \(P_<<degree>>(x)\) be the degree-<<degree>> Taylor polynomial for \(f\) centered at \(<<center>>\).'
 parts:
 - part: a
   slot: {strand: u10-taylor-series, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 360}
   tags: {unit: 10, skill_groups: ['1.E-1.F', '2.C-2.E', '4.A-4.E']}
-  stem: [{type: paragraph, text: 'Find (f^{(n)}(x)) for integers (n\geq 1), and use the derivative pattern to find (P_3(x)).'}]
-  task: 'Find (f^{(n)}(x)) for integers (n\geq 1), and use the derivative pattern to find (P_3(x)).'
+  stem: [{type: paragraph, text: 'Find \(f^{(n)}(x)\) for integers \(n\geq <<start>>\), and use the derivative pattern to find \(P_<<degree>>(x)\).'}]
+  task: 'Find \(f^{(n)}(x)\) for integers \(n\geq <<start>>\), and use the derivative pattern to find \(P_<<degree>>(x)\).'
   skeleton: Differentiate a logarithm repeatedly to identify the general derivative pattern and construct a Taylor polynomial.
   params: {}
-  bindings: [{in: stem, text: 'Find \(f^{(n)}(x)\) for integers \(n\geq 1\), and use the derivative pattern to find \(P_3(x)\).'}]
-  answer: {text: '\(f^{(n)}(x)=(-1)^{n-1}(n-1)!/(1+x)^n\), so \(P_3(x)=x-x^2/2+x^3/3\).'}
+  bindings: [{in: stem, text: 'Find \(f^{(n)}(x)\) for integers \(n\geq <<start>>\), and use the derivative pattern to find \(P_<<degree>>(x)\).'}]
+  answer: {text: '\(f^{(n)}(x)=(-1)^{n-1}(n-1)!/(1+x)^n\), so \(P_<<degree>>(x)=x-x^2/2+x^3/3\).'}
   solution:
-  - {type: paragraph, text: 'The first derivatives are \(f\prime(x)=1/(1+x)\), \(f\prime\prime(x)=-1/(1+x)^2\), and \(f\prime\prime\prime(x)=2/(1+x)^3\). Differentiating the pattern gives \(f^{(n)}(x)=(-1)^{n-1}(n-1)!/(1+x)^n\).'}
-  - {type: math-display, tex: 'P_3(x)=f(0)+f\prime(0)x+\frac{f\prime\prime(0)}{2!}x^2+\frac{f\prime\prime\prime(0)}{3!}x^3=x-\frac{x^2}{2}+\frac{x^3}{3}'}
+  - {type: paragraph, text: 'The first derivatives are \(f\prime(x)=1/(1+x)\), \(f\prime\prime(x)=-1/(1+x)^2\), and \(f^{(3)}(x)=2/(1+x)^3\). Differentiating the pattern gives \(f^{(n)}(x)=(-1)^{n-1}(n-1)!/(1+x)^n\).'}
+  - {type: math-display, tex: 'P_3(x)=f(0)+f\prime(0)x+\frac{f\prime\prime(0)}{2!}x^2+\frac{f^{(3)}(0)}{3!}x^3=x-\frac{x^2}{2}+\frac{x^3}{3}'}
   methods:
   - {name: repeated-derivative-pattern, summary: "Differentiate repeatedly, identify the factorial and sign pattern, then form the Taylor polynomial."}
   space: {pages: 1, fits: The derivative pattern and polynomial fit in four lines.}
   rubric:
   - id: a1
-    skill_group: '1.E-1.F'
+    skill_group: '2.C-2.E'
     kind: procedure
     earns: Gives the general derivative \((-1)^{n-1}(n-1)!/(1+x)^n\), or correctly gives the first three derivatives showing the pattern.
     not_earned: Gives an incorrect sign, factorial, or denominator power.
     methods: [repeated-derivative-pattern]
     examples:
       earning: {response: 'The first three derivatives are \(1/(1+x),-1/(1+x)^2,2/(1+x)^3\).', verdict: 'Earned: these establish the required alternating factorial pattern.'}
-      not_earning: {response: '\(f\prime\prime(x)=1/(1+x)^2\).', verdict: 'Not earned: the second derivative sign is incorrect.'}
+      not_earning: {response: '\(f^{(2)}(x)=1/(1+x)^2\).', verdict: 'Not earned: the second derivative sign is incorrect.'}
   - id: a2
     skill_group: '1.E-1.F'
-    kind: answer
-    earns: Gives \(P_3(x)=x-x^2/2+x^3/3\) or an equivalent polynomial.
+    kind: procedure
+    earns: Gives \(P_<<degree>>(x)=x-x^2/2+x^3/3\) or an equivalent polynomial.
     not_earned: Omits a term or uses an incorrect Taylor coefficient.
     depends: {rule: follows, point: a1}
     methods: [repeated-derivative-pattern]
     examples:
       earning: {response: '\(x-x^2/2+x^3/3\)', verdict: 'Earned: the coefficients use the derivatives at zero and factorial denominators.'}
       not_earning: {response: '\(x-x^2/2+x^3/6\)', verdict: 'Not earned: the cubic coefficient is incorrect.'}
+  - id: a3
+    skill_group: '1.E-1.F'
+    kind: procedure
+    earns: Correctly evaluates the derivatives at the center and forms the Taylor coefficients through degree \(<<degree>>\).
+    not_earned: Uses incorrect derivative values or factorial denominators.
+    depends: {rule: follows, point: a2}
+    methods: [repeated-derivative-pattern]
+    examples:
+      earning: {response: ' \(f(0)=0, f\prime(0)=1, f\prime\prime(0)=-1, f^{(3)}(0)=2\)', verdict: 'Earned: the coefficient inputs come from evaluating the derivative pattern at the center.'}
+      not_earning: {response: '\(f\prime\prime(0)=1\)', verdict: 'Not earned: the second derivative value has the wrong sign.'}
+  - id: a4
+    skill_group: '4.A-4.E'
+    kind: notation
+    earns: Gives the Taylor polynomial in standard polynomial notation with correct coefficients.
+    not_earned: Gives an expression that is not a polynomial of the requested degree or has incorrect coefficients.
+    depends: {rule: follows, point: a3}
+    methods: [repeated-derivative-pattern]
+    examples:
+      earning: {response: '\(P_3(x)=x-x^2/2+x^3/3\)', verdict: 'Earned: this is the correctly formed Taylor polynomial.'}
+      not_earning: {response: '\(P_3(x)=x-x^2/2+x^3/6\)', verdict: 'Not earned: the cubic coefficient is incorrect.'}
 - part: b
   slot: {strand: u10-interval, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 180}
   tags: {unit: 10, skill_groups: ['3.B-3.D', '3.E-3.G']}
@@ -84,48 +104,48 @@ parts:
 - part: c
   slot: {strand: u10-lagrange, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
   tags: {unit: 10, skill_groups: ['1.E-1.F', '3.B-3.D', '3.E-3.G']}
-  stem: [{type: paragraph, text: 'Use the Lagrange error bound to find an upper bound for \(|f(1/2)-P_3(1/2)|\). Show how you choose the maximum derivative bound.'}]
-  task: 'Use the Lagrange error bound to find an upper bound for \(|f(1/2)-P_3(1/2)|\). Show how you choose the maximum derivative bound.'
+  stem: [{type: paragraph, text: 'Use the Lagrange error bound to find an upper bound for \(|f(<<test_point>>)-P_<<degree>>(<<test_point>>)|\). Show how you choose the maximum derivative bound.'}]
+  task: 'Use the Lagrange error bound to find an upper bound for \(|f(<<test_point>>)-P_<<degree>>(<<test_point>>)|\). Show how you choose the maximum derivative bound.'
   skeleton: Bound the fourth derivative on the interval between center and evaluation point and apply the Lagrange remainder formula.
   params: {}
-  bindings: [{in: stem, text: 'Use the Lagrange error bound to find an upper bound for \(|f(1/2)-P_3(1/2)|\). Show how you choose the maximum derivative bound.'}]
+  bindings: [{in: stem, text: 'Use the Lagrange error bound to find an upper bound for \(|f(<<test_point>>)-P_<<degree>>(<<test_point>>)|\). Show how you choose the maximum derivative bound.'}]
   answer: {text: 'The error is at most \(1/64\).', value: '0.09375'}
   solution:
-  - {type: paragraph, text: 'The Lagrange remainder satisfies \(|R_3(1/2)|\leq M(1/2)^4/4!\), where \(M\) bounds \(|f^{(4)}(x)|\) on \([0,1/2]\). Since \(f^{(4)}(x)=-6/(1+x)^4\), we may take \(M=6\).'}
-  - {type: math-display, tex: '|R_3(1/2)|\leq\frac{6(1/2)^4}{4!}=\frac{1}{64}'}
+  - {type: paragraph, text: 'The Lagrange remainder satisfies \(|R_3(<<test_point>>)|\leq M(<<test_point>>)^4/4!\), where \(M\) bounds \(|f^{(4)}(x)|\) on \([0,<<test_point>>]\). Since \(f^{(4)}(x)=-6/(1+x)^4\), we may take \(M=6\).'}
+  - {type: math-display, tex: '|R_3(<<test_point>>)|\leq\frac{6(<<test_point>>)^4}{4!}=\frac{1}{64}'}
   methods:
   - {name: lagrange-remainder-bound, summary: Bound the next derivative on the interval and apply the Lagrange remainder formula.}
   space: {pages: 1, fits: The fourth derivative bound and substitution fit in three lines.}
   rubric:
   - id: c1
-    skill_group: '1.E-1.F'
-    kind: procedure
-    earns: Gives \(f^{(4)}(x)=-6/(1+x)^4\) and a valid maximum absolute bound on \([0,1/2]\), including \(M=6\).
+    skill_group: '3.B-3.D'
+    kind: justification
+    earns: Gives \(f^{(4)}(x)=-6/(1+x)^4\) and a valid maximum absolute bound on \([0,<<test_point>>]\), including \(M=6\).
     not_earned: Uses a wrong derivative or a value of M that does not bound the derivative on the interval.
     methods: [lagrange-remainder-bound]
     examples:
-      earning: {response: '\(|f^{(4)}(x)|=6/(1+x)^4\leq6\) on \([0,1/2]\), so take M=6.', verdict: 'Earned: the bound holds throughout the required interval.'}
-      not_earning: {response: 'Take M=6/(3/2)^4 because that is the value at the far endpoint.', verdict: 'Not earned: the absolute derivative is largest at zero, not at the far endpoint.'}
+      earning: {response: '\(|f^{(4)}(x)|=6/(1+x)^4\leq6\) on \([0,<<test_point>>]\), so take \(M=6\).', verdict: 'Earned: the bound holds throughout the required interval.'}
+      not_earning: {response: 'Take \(M=6/(3/2)^4\) because that is the value at the far endpoint.', verdict: 'Not earned: the absolute derivative is largest at zero, not at the far endpoint.'}
   - id: c2
     skill_group: '3.B-3.D'
-    kind: procedure
-    earns: Applies \(M|x-a|^4/4!\) with center \(a=0\) and evaluation point \(x=1/2\), carrying forward a valid M from c1.
+    kind: justification
+    earns: Applies \(M|x-a|^4/4!\) with center \(a=0\) and evaluation point \(x=<<test_point>>\), carrying forward a valid M from c1.
     not_earned: Uses the wrong order factorial or distance, or applies a Taylor bound centered elsewhere.
     depends: {rule: follows, point: c1}
     methods: [lagrange-remainder-bound]
     examples:
-      earning: {response: '\(6(1/2)^4/4!\)', verdict: 'Earned: the degree-three Lagrange bound uses the fourth derivative.'}
-      not_earning: {response: '\(6(1/2)^3/3!\)', verdict: 'Not earned: the degree-three remainder uses power four and denominator 4!.'}
+      earning: {response: '\(6(<<test_point>>)^4/4!\)', verdict: 'Earned: the degree-three Lagrange bound uses the fourth derivative.'}
+      not_earning: {response: '\(6(<<test_point>>)^3/3!\)', verdict: 'Not earned: the degree-three remainder uses power four and denominator 4!.'}
   - id: c3
-    skill_group: '3.B-3.D'
-    kind: answer
+    skill_group: '3.E-3.G'
+    kind: justification
     earns: Simplifies the valid carried bound to \(1/64\) or a weaker correct numerical upper bound.
     not_earned: Gives an error estimate smaller than the valid bound or an arithmetic result inconsistent with the carried expression.
     depends: {rule: follows, point: c2}
     methods: [lagrange-remainder-bound]
     examples:
       earning: {response: '\(6/16/24=1/64\)', verdict: 'Earned: the Lagrange expression simplifies correctly.'}
-      not_earning: {response: '\(6(1/2)^4/4!=1/32\)', verdict: 'Not earned: the arithmetic does not match the expression.'}
+      not_earning: {response: '\(6(<<test_point>>)^4/4!=1/32\)', verdict: 'Not earned: the arithmetic does not match the expression.'}
   - id: c4
     skill_group: '3.E-3.G'
     kind: justification
@@ -134,5 +154,5 @@ parts:
     depends: {rule: follows, point: c1}
     methods: [lagrange-remainder-bound]
     examples:
-      earning: {response: 'For \(0\leq x\leq1/2\), \(1+x\geq1\), so \(6/(1+x)^4\leq6\); hence error \(\leq1/64<0.1\).', verdict: 'Earned: the inequality covers the interval and establishes the tolerance.'}
-      not_earning: {response: 'At x=1/2, the fourth derivative has magnitude less than 6.', verdict: 'Not earned: checking one point does not bound the derivative throughout the interval.'}
+      earning: {response: 'For \(0\leq x\leq<<test_point>>\), \(1+x\geq1\), so \(6/(1+x)^4\leq6\); hence error \(\leq1/64<0.1\).', verdict: 'Earned: the inequality covers the interval and establishes the tolerance.'}
+      not_earning: {response: 'At \(x=<<test_point>>\), the fourth derivative has magnitude less than 6.', verdict: 'Not earned: checking one point does not bound the derivative throughout the interval.'}
