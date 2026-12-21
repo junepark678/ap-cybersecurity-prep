@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: compare-series-and-variable-gap-over-time
-  concept: seedling-irrigation-water-retention
+  concept: irrigation-schedule-water-gap-over-time
   evidence_kind: paired-medium-water-measurements
   direction: compare-baseline-and-later-values
 passage:
@@ -39,41 +39,42 @@ stem:
 - type: paragraph
   text: Which statement about the results is best supported by the graph?
 options:
-  A: The two schedules began with different amounts of water in the medium.
-  B: The daily schedule left more water at each later point, with gaps that varied.
-  C: The two schedules left exactly the same amount at every measurement.
-  D: The daily schedule produced more plant growth at every measurement.
+  A: After week 1, the difference between schedules narrowed at each measurement.
+  B: The daily schedule left more water later; its advantage stayed level, narrowed, then widened.
+  C: The larger-dose schedule left more water after week 1, although both series declined.
+  D: The daily schedule’s advantage grew by the same amount from one week to the next.
 key: B
 support:
   quotes:
-  - Both schedules delivered the same weekly volume of water
   - weighed the trays at the end of each week to estimate water remaining
-  - it does not measure plant growth
 rationale:
 - type: paragraph
-  text: Choice B is correct. At each post-start measurement the daily-schedule series is higher;
-    the vertical gaps are not constant.
+  text: Choice B is correct. At weeks 1–4 the daily values (82, 68, 55, 46) exceed the larger-dose
+    values (75, 61, 51, 39); the gaps are 7, 7, 4, then 7 mL.
 - type: paragraph
-  text: Choice A is incorrect. The plotted series share the same starting value.
+  text: Choice A is incorrect. The gap holds at 7 mL from weeks 1 to 2 and then widens from 4 to
+    7 mL.
 - type: paragraph
-  text: Choice C is incorrect. Their later plotted values differ.
+  text: Choice C is incorrect. At every later week, the larger-dose value is lower than the small-daily
+    value.
 - type: paragraph
-  text: Choice D is incorrect. The graph measures remaining water, not plant growth.
+  text: Choice D is incorrect. The gaps change 7, 7, 4, and 7 mL, so the advantage does not grow
+    by a constant amount.
 distractors:
 - option: A
   error: misreads-baseline
-  note: The plotted series share the same starting value.
+  note: The gap holds at 7 mL from weeks 1 to 2 and then widens from 4 to 7 mL.
 - option: C
   error: false-equality
-  note: Their later plotted values differ.
+  note: At every later week, the larger-dose value is lower than the small-daily value.
 - option: D
   error: unsupported-outcome
-  note: The graph measures remaining water, not plant growth.
+  note: The gaps change 7, 7, 4, and 7 mL, so the advantage does not grow by a constant amount.
 figure:
   spec: figures/sat-2-r1-q12.fig.yaml
   svg: figures/sat-2-r1-q12.svg
   alt: 'Line graph: Water remaining under two irrigation schedules. The horizontal axis shows Week,
     with the categories 0, 1, 2, 3 and 4; the vertical axis shows Water remaining (mL) from 0 to
-    100. It shows Small daily doses and Two larger doses.'
-  long_description: 'Small daily doses by week: 0: 100; 1: 82; 2: 68; 3: 55; 4: 44. Two larger doses
-    by week: 0: 100; 1: 75; 2: 61; 3: 51; 4: 43.'
+    120. It shows Small daily doses and Two larger doses.'
+  long_description: 'Small daily doses by week: 0: 100; 1: 82; 2: 68; 3: 55; 4: 46. Two larger doses
+    by week: 0: 100; 1: 75; 2: 61; 3: 51; 4: 39.'
