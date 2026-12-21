@@ -24,54 +24,57 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: notes-synthesis
-  concept: sediment-stability-and-animal-shelter
-  evidence_kind: habitat-function
-  direction: audience-explanation
+  concept: street-tree-runoff-and-cooling
+  evidence_kind: urban-ecology
+  direction: two-effect-explanation
 passage:
   kind: notes
-  lead: 'A marine science club gathered these notes for its display:'
+  lead: 'A school ecology group gathered these notes for a display:'
   notes:
-  - Seagrass leaves slow moving water, allowing suspended particles to settle.
-  - The roots and rhizomes help hold sediment in place during waves.
-  - Juvenile blue crabs shelter among the blades while they grow.
-  - Some seagrass species flower underwater and release pollen into the water.
+  - Street trees intercept some rainfall on their leaves and branches.
+  - Tree roots create openings in soil that help water soak in.
+  - Shaded pavement can remain cooler than pavement in direct sun.
+  - Several local trees produce small berries eaten by birds.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to explain how seagrass
-    can both stabilize coastal sediment and provide shelter for young animals?
+  text: Which choice most effectively combines relevant information from the notes to explain two
+    ways street trees can affect a neighborhood environment?
 options:
-  A: Seagrass leaves slow moving water, allowing suspended particles to settle.
-  B: Seagrass slows water and traps sediment, while its blades shelter young blue crabs.
-  C: Juvenile blue crabs shelter among seagrass blades while they grow.
-  D: Some seagrass species flower underwater and release pollen into the water.
+  A: Tree roots help rain soak into soil, while several local trees produce berries that birds eat.
+  B: Street trees intercept rain, roots help water soak into soil, and shade can cool pavement.
+  C: Street trees intercept some rainfall on their leaves and branches.
+  D: Trees with small berries may attract birds, and their branches intercept rainfall.
 key: B
 support:
   quotes:
-  - Seagrass leaves slow moving water, allowing suspended particles to settle.
+  - Tree roots create openings in soil that help water soak in.
+  - Shaded pavement can remain cooler than pavement in direct sun.
   notes:
   - 1
   - 2
   - 3
 rationale:
 - type: paragraph
-  text: Choice B is correct. It links the leaves and roots to two sediment effects and identifies
-    young blue crabs as animals sheltered by the blades.
+  text: Choice B is correct. It combines root-assisted water absorption with the cooling effect
+    of shade, giving two distinct neighborhood effects.
 - type: paragraph
-  text: Choice A is incorrect. This describes settling particles but omits the roots’ role and the
-    shelter example.
+  text: Choice A is incorrect. This pairs a water effect with a food detail instead of explaining
+    two neighborhood environmental effects.
 - type: paragraph
-  text: Choice C is incorrect. This gives the shelter example without explaining either sediment
-    effect.
+  text: Choice C is incorrect. This gives one rainfall detail but omits the soil and temperature
+    effects.
 - type: paragraph
-  text: Choice D is incorrect. Flowering is in the notes but does not address sediment stability
-    or animal shelter.
+  text: Choice D is incorrect. This combines a wildlife detail with intercepted rain but omits the
+    notes’ root and cooling effects.
 distractors:
 - option: A
-  error: single-process
-  note: This describes settling particles but omits the roots’ role and the shelter example.
+  error: one-purpose-mismatch
+  note: This pairs a water effect with a food detail instead of explaining two neighborhood environmental
+    effects.
 - option: C
-  error: animal-only
-  note: This gives the shelter example without explaining either sediment effect.
+  error: single-detail
+  note: This gives one rainfall detail but omits the soil and temperature effects.
 - option: D
-  error: off-goal-detail
-  note: Flowering is in the notes but does not address sediment stability or animal shelter.
+  error: irrelevant-bundle
+  note: This combines a wildlife detail with intercepted rain but omits the notes’ root and cooling
+    effects.

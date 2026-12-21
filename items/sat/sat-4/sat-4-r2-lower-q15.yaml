@@ -24,18 +24,18 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: singular-subject
+  concept: centered-clay-singular-subject
   evidence_kind: present-tense
   direction: predicate
 passage:
   kind: text
   paragraphs:
   - At a neighborhood pottery studio, beginners learn to center clay on a wheel. Instructors explain
-    that clay rotates evenly on a centered wheel. A centered lump ______ easier to shape because
-    its mass rotates evenly. The instructor asks students to keep the wheel at a steady speed and
-    watch the rim for wobbling. A log tracks each piece's dimensions after firing. Wet clay can
-    make the floor slippery, so spills are wiped up at once. Unused clay is covered tightly to keep
-    it workable.
+    that clay rotates evenly when the clay itself is centered. A centered lump of clay ______ easier
+    to shape because its mass rotates evenly around the wheel's axis. The instructor asks students
+    to keep the wheel at a steady speed and watch the rim for wobbling. A log tracks each piece's
+    dimensions after firing. Wet clay can make the floor slippery, so spills are wiped up at once.
+    Unused clay is covered tightly to keep it workable.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -47,27 +47,27 @@ options:
 key: A
 support:
   quotes:
-  - A centered lump ______ easier to shape because its mass rotates evenly.
+  - A centered lump of clay ______ easier to shape because its mass rotates evenly.
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The singular subject ‘A centered lump’ takes the present-tense verb
-    ‘is.’
+  text: Choice A is correct. The singular subject ‘A centered lump of clay’ takes the present-tense
+    verb ‘is.’
 - type: paragraph
-  text: Choice B is incorrect. ‘A centered lump’ is singular and cannot take the plural verb ‘are.’
+  text: Choice B is incorrect. The singular subject ‘A centered lump of clay’ does not take the
+    plural verb ‘are.’
 - type: paragraph
-  text: Choice C is incorrect. The sentence states a general fact in the present, so past ‘were’
-    does not fit.
+  text: Choice C is incorrect. The passage states a general present-tense fact, so ‘were’ does not
+    fit.
 - type: paragraph
-  text: Choice D is incorrect. ‘Have’ neither agrees with the singular subject nor forms the predicate
-    ‘easier to shape.’
+  text: Choice D is incorrect. ‘Have’ does not form a predicate with ‘easier to shape.’
 distractors:
 - option: B
   error: agreement-number
-  note: ‘A centered lump’ is singular and cannot take the plural verb ‘are.’
+  note: The singular subject ‘A centered lump of clay’ does not take the plural verb ‘are.’
 - option: C
   error: tense-mood
-  note: The sentence states a general fact in the present, so past ‘were’ does not fit.
+  note: The passage states a general present-tense fact, so ‘were’ does not fit.
 - option: D
-  error: agreement-and-predicate
-  note: ‘Have’ neither agrees with the singular subject nor forms the predicate ‘easier to shape.’
+  error: predicate-form
+  note: ‘Have’ does not form a predicate with ‘easier to shape.’
