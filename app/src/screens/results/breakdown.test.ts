@@ -122,7 +122,7 @@ describe('the plan providers', () => {
       { item: item('d', 'paper'), outcome: null, rubric: null },
     ]));
     // No route was taken, so only the raw-count and pretest statements (#373).
-    expect(breakdown.notes).toEqual([text.summaryRawCounts, text.summaryPretestUnscored]);
+    expect(breakdown.notes).toEqual([text.summaryRawCounts, text.summaryPretest]);
     expect(breakdown.cards[0].figure.text).toBe(t('summaryCorrect', { correct: 1, total: 2 }));
     expect(figures(breakdown)['section-1-unscored']).toBe(text.summaryUnscoredOne);
     // A form with no domains, whose items name none, has no domain table and no times without the sitting's options.

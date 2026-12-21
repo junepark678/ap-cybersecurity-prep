@@ -226,7 +226,7 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
     </section> : null}
     {reviewing ? <section {...tabPanel(VIEWS, REVIEW, view)} class="PlanResults__panel">
       {view === REVIEW ? <QuestionReview parts={model.review} questions={questions} letters={model.input.subject.letters}
-        domains={model.input.subject.domains} exam={session.manifest.plan.form} /> : null}
+        domains={model.input.subject.domains} grader={model.numericGrader} exam={session.manifest.plan.form} /> : null}
     </section> : null}
   </section>;
 }

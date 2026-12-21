@@ -37,7 +37,15 @@
   .PlanReview__answers { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin: 0; }
   .PlanReview__answers div { display: flex; gap: .5rem; min-inline-size: 0; }
   .PlanReview__answers dt { font-weight: 600; }
-  .PlanReview__answers dd { margin: 0; overflow-wrap: anywhere; }
+  .PlanReview__answers dd { margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
+  /* A typed white-space character is drawn, not left as a gap: an open box on the baseline, read as "space". */
+  .PlanReview__space {
+    position: relative; display: inline-block; inline-size: .6em; block-size: .35em; margin-inline: .06em;
+    border: .1em solid currentColor; border-block-start: 0; vertical-align: baseline;
+  }
+  .PlanReview__hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .PlanReview__problem, .PlanReview__keyNote { display: block; margin-block-start: .125rem; font-size: .875rem; }
+  .PlanReview__problem { font-weight: 600; }
   .PlanReview__detail { display: grid; gap: .75rem; min-inline-size: 0; }
   .PlanReview__detail[hidden] { display: none; }
   .PlanReview__block { min-inline-size: 0; }

@@ -57,7 +57,11 @@ export interface ReviewItem {
 /** The keyed questions of one part on the path, in order, for the question review. */
 export interface ReviewPart { module: string; label: string; items: ReviewItem[] }
 
-export interface PlanResultsModel { input: PlanScoreInput; frqs: FrqView[]; review: ReviewPart[] }
+export interface PlanResultsModel {
+  input: PlanScoreInput; frqs: FrqView[]; review: ReviewPart[];
+  /** The grader the outcomes were decided by, so the review words each numeric key and entry as it did. */
+  numericGrader: NumericGrader;
+}
 
 export interface PlanResultsData {
   manifest: Pick<VersionedManifest, 'plan' | 'profile'>;
@@ -160,7 +164,8 @@ export function planResultsModel(data: PlanResultsData): PlanResultsModel {
     if (!criteria || Object.keys(judged).some(criterion => !criteria.has(criterion)))
       throw new RangeError(`A judgment names a criterion that item ${id} does not have`);
   }
-  return { input: { subject, path, results, ...partTimes(data, path), routes: routeOutcomes(plan, data.routes) }, frqs, review };
+  return { input: { subject, path, results, ...partTimes(data, path), routes: routeOutcomes(plan, data.routes) }, frqs, review,
+    numericGrader: data.numericGrader };
 }
 
 /**

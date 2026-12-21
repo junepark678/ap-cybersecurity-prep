@@ -437,6 +437,8 @@ export const text = {
   kindParts: '{count} written parts',
   listPair: '{first} and {second}',
   listMore: '{rest}, and {last}',
+  listPairOr: '{first} or {second}',
+  listMoreOr: '{rest}, or {last}',
   durationMinutes: '{minutes} minutes',
   durationUntimed: 'untimed',
   setupName: 'Name or alias',
@@ -574,7 +576,6 @@ export const text = {
   // Raw diagnostics of routed plan forms (#373): counts only, by the path the sitting took. No scaled or estimated score.
   summaryRawCounts: 'These are raw counts for practice diagnosis only. A scaled score cannot be worked out from them: scaling depends on how each question performed across many test takers and on how the modules were assembled, and a count of correct answers carries neither. No scaled or estimated score is shown.',
   summaryPathOnly: 'Only the modules you sat are counted. The module a route did not choose is not part of any total.',
-  summaryPretestUnscored: 'Pretest questions are unscored: the question review shows them, but they are left out of every count.',
   summaryUnscored: '{count} unscored pretest questions',
   summaryUnscoredOne: '1 unscored pretest question',
   summaryRouteUpper: 'Routing: {correct}/{total} correct met the local threshold of {threshold}, so Section {section} was the upper module.',
@@ -600,6 +601,14 @@ export const text = {
   planReviewNoAnswer: 'No answer',
   planReviewNoKey: 'None: this question is not scored',
   planReviewNumericKey: '{value}, or any equal value',
+  planReviewNumericKeys: '{values}, or any value equal to one of them',
+  // A key whose exact decimal does not fit also accepts it cut off or rounded at each written form's last place (#372).
+  planReviewNumericRounded: '{value} has a decimal too long to fit, so it is also accepted cut off or rounded at the last place that fits: {forms}.',
+  planReviewNumericLeads: '{bare}, or {zero} with the 0 before the point',
+  // An attempt begun before #372 keeps routing v1's matching: the listed forms, as text, after trimming.
+  planReviewListedKey: '{forms}, exactly as written. This attempt was begun before other equal forms were accepted.',
+  planReviewInvalidEntry: 'Not a valid entry, so it cannot be correct. {problem}',
+  planReviewSpace: 'space',
   planReviewShow: 'Show question and explanation',
   planReviewHide: 'Hide question and explanation',
   planReviewShowName: 'Show question {number} and its explanation',
@@ -933,3 +942,22 @@ export function listOf(values: readonly string[]): string {
   if (values.length === 2) return t('listPair', { first: values[0], second: values[1] });
   return t('listMore', { rest: values.slice(0, -1).join(', '), last: values[values.length - 1] });
 }
+
+/** "A", "A or B", "A, B, or C": alternatives, in the catalogue's own words. */
+export function alternativesOf(values: readonly string[]): string {
+  if (values.length < 2) return values[0] ?? '';
+  if (values.length === 2) return t('listPairOr', { first: values[0], second: values[1] });
+  return t('listMoreOr', { rest: values.slice(0, -1).join(', '), last: values[values.length - 1] });
+}
+
+/**
+ * The wording for each problem the shared response grader finds with a numeric entry (`EntryProblem` in
+ * contracts/numeric-entry.ts, #372), for the response field and the question review alike. Keyed by name, since the
+ * catalogue imports nothing; each user types it as `Record<EntryProblem, …>`, so a problem without wording fails there.
+ */
+export const entryProblemText = {
+  space: 'numericProblemSpace', mixed: 'numericProblemMixed', comma: 'numericProblemComma',
+  percent: 'numericProblemPercent', symbol: 'numericProblemSymbol', minus: 'numericProblemMinus',
+  sign: 'numericProblemSign', unfinished: 'numericProblemUnfinished', room: 'numericProblemRoom',
+  shape: 'numericProblemShape', zero: 'numericProblemZero', long: 'numericProblemLong',
+} as const satisfies Record<string, keyof typeof text>;

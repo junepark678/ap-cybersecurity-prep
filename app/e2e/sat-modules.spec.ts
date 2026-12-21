@@ -155,6 +155,8 @@ test.describe('timed modules', () => {
     await page.getByRole('switch', { name: 'Allow ending a section early' }).check();
     await button(page, 'Begin').press('Enter');
     await startSection(page);
+    // The module's clock is running before time moves on: Start returns before the module has begun.
+    await expect(timer(page)).toContainText('32:00');
     await page.clock.fastForward(10 * 60_000);
     await expect(timer(page)).toContainText('22:00');
     await endSection(page);
@@ -389,6 +391,39 @@ for (const name of ['upper-lower', 'lower-upper']) {
     await expect(last).toHaveText(name === 'upper-lower' ? 'Geometry and Trigonometry: no skill given' : 'Unclassified: no domain given');
   });
 }
+
+test('the question review shows a numeric entry exactly as typed, and why the grader refused it', async ({ page, appUrl, shot }) => {
+  await open(page, appUrl);
+  await beginPlan(page, TITLE);
+  for (let module = 0; module < 2; module++) {
+    await startSection(page);
+    await endSection(page);
+  }
+  await button(page, 'Skip Break').press('Enter');
+  await startSection(page);
+  // A leading space: the shared grader refuses the entry, so 0.5 with a space before it is not correct (#372).
+  await page.getByRole('textbox').fill(' 0.5');
+  await expect.poll(async () => (await attempt(page)).state.items[item('m1', 1)]?.response).toBe(' 0.5');
+  await endSection(page);
+  await startSection(page);
+  await endSection(page);
+  await expect(heading(page, 'Practice exam complete')).toBeFocused();
+  await page.getByRole('tab', { name: 'Question review' }).press('Enter');
+  const review = page.locator('.PlanReview');
+  await review.getByRole('tab', { name: 'Section 3' }).press('Enter');
+  const first = review.locator(`[data-review="${item('m1', 1)}"]`);
+  await expect(first.locator('[data-figure="review-outcome"]')).toHaveText('Incorrect');
+  // The space is drawn, and read as "space", before the digits; the reason is the response field's own.
+  const space = first.locator('[data-figure="review-response"] .PlanReview__space');
+  await expect(space).toHaveCount(1);
+  await expect(space).toBeVisible();
+  expect((await space.boundingBox())!.width).toBeGreaterThan(4);
+  await expect(first.locator('.PlanReview__entry')).toHaveText('space0.5');
+  await expect(first.locator('[data-figure="review-problem"]')).toHaveText('Not a valid entry, so it cannot be correct. Take out the spaces.');
+  // The key lists 0.5, .5 and 1/2: one value, named once.
+  await expect(first.locator('[data-figure="review-key"]')).toHaveText('0.5, or any equal value');
+  await shot('review-invalid-entry', first);
+});
 
 // Below the 960 × 540 floor the frame scrolls as a whole (ADR 0001 section 13), so each control must come into view
 // when it takes focus. The last case is 200% webview zoom of a 1280 × 768 window, as ADR 0002 models it: half the CSS

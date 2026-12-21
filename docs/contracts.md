@@ -853,7 +853,12 @@ and skill, in the profile's order and under its descriptive names, counts the ke
 domain goes to "Unclassified: no domain given" and one with a domain but no skill to that domain's "Unclassified: no
 skill given" row, never to a failure. The table by subject follows. A Question review tab lists each question of the
 modules sat, by module, with its outcome, category, the student's answer and the key, and opens its passage, stem,
-options and worked explanation; a pretest question is marked unscored and shows no key. The results never show a
+options and worked explanation; a pretest question is marked unscored and shows no key. A numeric question is worded by
+the attempt's own grader, so the review never disagrees with its outcome: under the shared grader the key names each
+distinct accepted value once and, for a value whose decimal does not fit, the cut-off and rounded forms the grader also
+accepts (any that no entry can hold is left out); under routing v1 it names the listed forms only. The answer shows what
+was typed, each white-space character drawn as a mark and read as "space", and an entry the shared grader refuses says
+why in the response field's own words. The results never show a
 scaled, estimated or official score. They say why: a scaled score depends on how each question performed across many
 test takers and on how the modules were assembled, and a count of correct answers carries neither, so no score can be
 inferred from the counts. The local routing threshold is a practice rule, not an official cut. The counts of

@@ -310,11 +310,7 @@ export function rawTallies(input: PlanScoreInput): ScoreBreakdown {
   const domains = domainTable(input, results);
   return {
     scoring: 'raw-tallies',
-    notes: [
-      text.summaryRawCounts,
-      ...(routed ? [text.summaryPathOnly] : []),
-      ...(results.some(result => result.item.pretest) ? [text.summaryPretestUnscored] : []),
-    ],
+    notes: [text.summaryRawCounts, ...(routed ? [text.summaryPathOnly] : []), ...pretestNote(results)],
     times: partTimes(input, parts),
     cards: parts.map(({ part, results }) => rawCard(input, part, results)),
     tables: [sectionTable(parts), ...(domains ? [domains] : []), subjectTable(input, results)],

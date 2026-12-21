@@ -146,7 +146,7 @@ describe.each(Object.entries(fixture.paths))('the %s path', (_name, expected) =>
     expect(scored.filter(result => result.outcome === 'blank')).toHaveLength(expected.omitted);
 
     // Raw counts only: the notes say a scaled score cannot be worked out, and name the path and pretest rules.
-    expect(breakdown.notes).toEqual([text.summaryRawCounts, text.summaryPathOnly, text.summaryPretestUnscored]);
+    expect(breakdown.notes).toEqual([text.summaryRawCounts, text.summaryPathOnly, text.summaryPretest]);
 
     // Time used: the first module of each section finished early, the second ran out of time.
     expect(breakdown.times.map(time => [time.id, time.text, time.how])).toEqual([

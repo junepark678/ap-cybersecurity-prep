@@ -2,9 +2,11 @@ import { useState } from 'preact/hooks';
 import { Disclosure, Tabs, tabPanel } from '../../components';
 import type { SubjectDomain } from '../../content/subject';
 import type { VersionedQuestions } from '../../content/types';
+import type { NumericGrader } from '../../engine/plan';
 import { PlanBlocks } from '../../render';
 import { paragraphs } from '../../render/versioned-plan';
 import { t, text } from '../../text/catalogue';
+import { numericKeyText, shownEntry } from './numeric-review';
 import type { ReviewItem, ReviewPart } from './plan-results';
 
 /**
@@ -37,18 +39,37 @@ function categoryText(entry: ReviewItem, domains: readonly SubjectDomain[]) {
   return skill ? t('planReviewCategory', { domain: domain.label, skill: skill.label }) : t('planReviewDomainOnly', { domain: domain.label });
 }
 
-const responseText = (response: ReviewItem['response']) =>
-  typeof response === 'string' && response.trim() ? response : text.planReviewNoAnswer;
-
-function keyText(entry: ReviewItem) {
-  const { key } = entry;
-  if (key === null) return text.planReviewNoKey;
-  if (entry.item.kind === 'numeric') return t('planReviewNumericKey', { value: typeof key === 'string' ? key : key[0] });
-  return typeof key === 'string' ? key : key[0];
+/**
+ * The answer as it was given. A numeric entry shows exactly what was typed: each white-space character is drawn as a
+ * mark and read as "space", since the grader counts it, and an entry the grader refused says why in the field's words.
+ */
+function Response({ entry, grader }: { entry: ReviewItem; grader: NumericGrader }) {
+  const { response } = entry;
+  if (typeof response !== 'string' || !response.trim()) return <>{text.planReviewNoAnswer}</>;
+  if (entry.item.kind !== 'numeric') return <>{response}</>;
+  const { runs, problem } = shownEntry(response, grader);
+  return <>
+    <span class="PlanReview__entry">{runs.map(({ text: run, space }, index) => space
+      ? [...run].map((_, at) => <span key={`${index}-${at}`} class="PlanReview__space"><span class="PlanReview__hidden">{text.planReviewSpace}</span></span>)
+      : <span key={index}>{run}</span>)}</span>
+    {problem ? <span class="PlanReview__problem" {...data('figure', 'review-problem')}>{problem}</span> : null}
+  </>;
 }
 
-function Entry({ entry, question, letters, domains, exam }: {
-  entry: ReviewItem; question: Question | undefined; letters: readonly string[]; domains: readonly SubjectDomain[]; exam: string;
+function Key({ entry, grader }: { entry: ReviewItem; grader: NumericGrader }) {
+  const { key } = entry;
+  if (key === null) return <>{text.planReviewNoKey}</>;
+  if (entry.item.kind !== 'numeric') return <>{typeof key === 'string' ? key : key[0]}</>;
+  const { accepts, rounding } = numericKeyText(key, grader);
+  return <>
+    {accepts}
+    {rounding.map(note => <span key={note} class="PlanReview__keyNote" {...data('figure', 'review-key-rounding')}>{note}</span>)}
+  </>;
+}
+
+function Entry({ entry, question, letters, domains, grader, exam }: {
+  entry: ReviewItem; question: Question | undefined; letters: readonly string[]; domains: readonly SubjectDomain[];
+  grader: NumericGrader; exam: string;
 }) {
   const [open, setOpen] = useState(false);
   const { id, number } = entry.item;
@@ -61,8 +82,8 @@ function Entry({ entry, question, letters, domains, exam }: {
     </div>
     <p class="PlanReview__category" {...data('figure', 'review-category')}>{categoryText(entry, domains)}</p>
     <dl class="PlanReview__answers">
-      <div><dt>{text.planReviewYourAnswer}</dt><dd {...data('figure', 'review-response')}>{responseText(entry.response)}</dd></div>
-      <div><dt>{text.planReviewKey}</dt><dd {...data('figure', 'review-key')}>{keyText(entry)}</dd></div>
+      <div><dt>{text.planReviewYourAnswer}</dt><dd {...data('figure', 'review-response')}><Response entry={entry} grader={grader} /></dd></div>
+      <div><dt>{text.planReviewKey}</dt><dd {...data('figure', 'review-key')}><Key entry={entry} grader={grader} /></dd></div>
     </dl>
     <Disclosure open={open} onToggle={() => setOpen(!open)} controls={detail} label={t(open ? 'planReviewHideName' : 'planReviewShowName', { number })}>
       {open ? text.planReviewHide : text.planReviewShow}
@@ -98,11 +119,11 @@ function Entry({ entry, question, letters, domains, exam }: {
   </li>;
 }
 
-export function QuestionReview({ parts, questions, letters, domains, exam }: {
+export function QuestionReview({ parts, questions, letters, domains, grader, exam }: {
   parts: readonly ReviewPart[]; questions: ReadonlyMap<string, VersionedQuestions>; letters: readonly string[];
-  domains: readonly SubjectDomain[]; exam: string;
+  domains: readonly SubjectDomain[]; grader: NumericGrader; exam: string;
 }) {
-  // Which module is open stays with the results, so going to the summary and back returns to it.
+  // The tab opens on the first module each time; which module was open is not kept once the tab closes.
   const [selected, setSelected] = useState(parts[0]?.module ?? '');
   return <div class="PlanReview">
     <p class="PlanReview__intro">{text.planReviewIntro}</p>
@@ -110,7 +131,7 @@ export function QuestionReview({ parts, questions, letters, domains, exam }: {
       tabs={parts.map(part => ({ id: part.module, label: t('sectionTitle', { label: part.label }) }))} />
     {parts.map(part => <div key={part.module} {...tabPanel(PARTS, part.module, selected)} {...data('section', part.label)}>
       {part.module === selected ? <ol class="PlanReview__list">{part.items.map(entry =>
-        <Entry key={entry.item.id} entry={entry} letters={letters} domains={domains} exam={exam}
+        <Entry key={entry.item.id} entry={entry} letters={letters} domains={domains} grader={grader} exam={exam}
           question={questions.get(part.module)?.items.find(item => item.id === entry.item.id)} />)}</ol> : null}
     </div>)}
   </div>;
