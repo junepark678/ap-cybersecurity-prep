@@ -3,6 +3,8 @@ import { useState } from 'preact/hooks';
 import '../styles/index.css';
 import './graph-lab.css';
 import { browserScheduler, GraphPanel, restorePlotState, defaultPlotState, type PlotFunction, type PlotState, type Viewport } from '../calculator/plot';
+import { readFitTable, withFitTable } from '../calculator/fit/state';
+import { FitTable } from '../calculator/ui/FitTable';
 import { graphLabText } from '../text/graph-lab';
 import { graphLab } from './graph-lab-data';
 
@@ -141,6 +143,11 @@ function Lab() {
             <input class="GraphLab__input" type="text" value={row.text} {...PLAIN_FIELD} onInput={event => setRow(row.id, event.currentTarget.value)} />
           </label>)}
           {stored.expressions.length < 8 && <button type="button" class="GraphLab__button" onClick={() => update({ ...stored, expressions: [...stored.expressions, { id: `row-${stored.expressions.length + 1}`, text: '', visible: true }] })}>{graphLabText.addRow}</button>}
+          {params.has('fit') && <FitTable table={readFitTable(stored.tables)}
+            onChange={table => {
+              const next = restorePlotState(stored.viewport, withFitTable(stored.tables, table)).state;
+              update({ ...stored, tables: next.tables });
+            }} />}
         </fieldset>
         <GraphPanel
           key={attempt}

@@ -1,0 +1,55 @@
+@layer screens {
+  .CalcFit {
+    min-width: 0;
+    padding: 12px;
+    border-bottom: 1px solid var(--colour-divider);
+  }
+
+  .CalcFit > summary {
+    width: fit-content;
+    min-height: 28px;
+    cursor: pointer;
+    font-weight: var(--weight-medium);
+  }
+
+  .CalcFit__body {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    margin-top: 10px;
+    min-width: 0;
+  }
+
+  .CalcFit__table {
+    width: min(100%, 26rem);
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: start;
+  }
+
+  .CalcFit__table th { text-align: start; }
+  .CalcFit__table th:first-child { width: 3em; }
+  .CalcFit__table td { padding: 2px 4px 2px 0; }
+
+  .CalcFit :is(input, select, button) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 32px;
+    padding: 4px 8px;
+    border: 1px solid var(--colour-choice-border);
+    border-radius: 4px;
+    background: var(--colour-page, #fff);
+    color: inherit;
+    font: inherit;
+  }
+
+  .CalcFit__table input { width: 100%; }
+  .CalcFit__control { display: grid; gap: 4px; max-width: 100%; }
+  .CalcFit__formula, .CalcFit__values, .CalcFit__issues { margin: 0; }
+  .CalcFit__issues { padding-inline-start: 1.2em; }
+  .CalcFit__values { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+  .CalcFit__values > div { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .CalcFit__values dd { margin: 0; }
+  .CalcFit output:empty, .CalcFit [role="status"]:empty { display: none; }
+}

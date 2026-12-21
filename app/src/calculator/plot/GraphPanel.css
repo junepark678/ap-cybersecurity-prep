@@ -7,6 +7,7 @@
   .Graph__legend { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .Graph__function { display: grid; grid-template-columns: 44px auto minmax(0, 1fr); align-items: center; gap: 4px 10px; padding: 6px 10px; border: 1px solid var(--colour-divider); border-radius: 8px; }
   .Graph__swatch { display: flex; align-items: center; }
+  .Graph__pointSwatch { width: 8px; height: 8px; margin: 0 18px; border-radius: 50%; background: var(--colour-ink); }
   .Graph__name { font-weight: var(--weight-bold); white-space: nowrap; }
   .Graph__expression { min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
   .Graph__facts { grid-column: 1 / -1; color: #3a3a3a; font-size: 14px; overflow-wrap: anywhere; }
