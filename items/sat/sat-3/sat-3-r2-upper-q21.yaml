@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
   concept: port-customs-ledgers
@@ -31,39 +31,48 @@ passage:
   kind: text
   paragraphs:
   - A historian examining a port city's customs records found that officials grouped imported ceramics
-    by origin and intended use. The ledgers list bowls from several workshops, and note whether merchants
-    sold them to households or inns. Because the categories changed over time, the historian is comparing
-    entries from multiple decades before drawing conclusions about consumer habits. ______
+    by origin and intended use. The ledgers list bowls from several workshops and note whether merchants
+    sold them to households or inns. Because the categories changed over time, the historian is
+    comparing entries from multiple decades before drawing conclusions about consumer habits. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: The ledger's shifting category complicate comparisons, which requires careful interpretation.
-  B: The ledgers' shifting categories complicate comparisons, and they require careful interpretation.
+  B: The ledgers' shifting categories complicate comparisons, and the resulting pattern requires
+    careful interpretation.
   C: The ledgers shifting categories complicate comparisons, and they require careful interpretation.
-  D: The ledgers' shifting categories complicates comparisons, and they require careful interpretation.
+  D: The ledgers' shifting categories complicates comparisons, and the resulting pattern requires
+    careful interpretation.
 key: B
 support:
   quotes:
-  - A historian examining a port city's customs records found th
+  - The ledgers list bowls from several workshops and note whether merchants sold them to households
+    or inns.
+  - The ledgers' shifting categories complicate comparisons, and the resulting pattern requires
+    careful interpretation.
   convention: plural-possessive-apostrophe
 rationale:
 - type: paragraph
-  text: Choice B is correct. The correct answer applies plural possessive apostrophe.
+  text: Choice B is correct. The plural possessive ledgers' correctly modifies categories, complicate
+    agrees with plural categories, and the resulting pattern clearly names what requires interpretation.
 - type: paragraph
-  text: Choice A is incorrect. The sentence identifies multiple ledgers, so its possessive needs the plural form ledgers’.
+  text: Choice A is incorrect. The possessive ledger's is singular while the context identifies
+    multiple ledgers; category is singular but is paired with the plural verb complicate.
 - type: paragraph
-  text: Choice C is incorrect. The possessive ledgers' needs an apostrophe to show the categories belong
-    to the ledgers.
+  text: Choice C is incorrect. Ledgers needs an apostrophe to show possession, and the pronoun they
+    has no single clear antecedent among categories and comparisons.
 - type: paragraph
-  text: Choice D is incorrect. The plural subject categories requires complicate.
+  text: Choice D is incorrect. The plural subject categories takes complicate, not complicates.
 distractors:
 - option: A
-  error: plural-possessive-apostrophe
-  note: The sentence identifies multiple ledgers, so its possessive needs the plural form ledgers’.
+  error: possessive-and-agreement
+  note: The possessive ledger's is singular while the context identifies multiple ledgers; category
+    is singular but is paired with the plural verb complicate.
 - option: C
-  error: missing-possessive-apostrophe
-  note: Ledgers is plural but needs an apostrophe after the s to show possession.
+  error: possessive-ambiguity
+  note: Ledgers needs an apostrophe to show possession, and the pronoun they has no single clear
+    antecedent among categories and comparisons.
 - option: D
   error: subject-verb-agreement
-  note: The plural subject categories requires complicate.
+  note: The plural subject categories takes complicate, not complicates.

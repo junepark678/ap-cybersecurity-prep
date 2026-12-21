@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
   concept: tidal-sensor-study
@@ -30,40 +30,49 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At a coastal research station, technicians lower sensors from a floating platform to measure salt
-    levels at several depths. A cable keeps each sensor connected to a recorder, while a marker logs the
-    water's position. The team repeats readings during changing tides so brief fluctuations are not mistaken
-    for lasting patterns. ______
+  - At a coastal research station, technicians lower sensors from a floating platform to measure
+    salt levels at several depths. A cable connects each sensor to a recorder, and a marker logs
+    the water's position. During a single tidal cycle, the team records readings at regular intervals
+    to track changes in salinity. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Recording measurements every hour, the readings can be compared across the tide by technicians.
-  B: Recording measurements every hour, technicians compares readings across the tide.
-  C: Recording measurements every hour, the technicians can compare readings across the tide.
-  D: Recording measurements every hour, the technicians comparing readings across the tide.
+  A: Recording measurements every hour, the readings can be compared throughout one tidal cycle
+    by technicians.
+  B: Recording measurements every hour, technicians compares readings throughout one tidal cycle.
+  C: Recording measurements every hour, the technicians can compare readings throughout one tidal
+    cycle.
+  D: Recording measurements every hour, the technicians comparing readings throughout one tidal
+    cycle.
 key: C
 support:
   quotes:
-  - At a coastal research station, technicians lower sensors fro
+  - Recording measurements every hour, the technicians can compare readings throughout a single
+    tidal cycle.
   convention: introductory-modifier
 rationale:
 - type: paragraph
-  text: Choice C is correct. The correct answer applies introductory modifier.
+  text: Choice C is correct. Technicians is plural, so its verb must be compare, not compares.
 - type: paragraph
-  text: Choice A is incorrect. The readings did not record measurements; the introductory phrase must
-    modify technicians.
+  text: Choice A is incorrect. The introductory modifier Recording measurements every hour correctly
+    describes the technicians, who are the subject of the complete clause.
 - type: paragraph
-  text: Choice B is incorrect. The plural subject technicians requires compare.
+  text: Choice B is incorrect. The opening modifier describes readings, but readings do not record
+    measurements; technicians must be the subject performing that action.
 - type: paragraph
-  text: Choice D is incorrect. The clause lacks a finite verb after its subject technicians.
+  text: 'Choice D is incorrect. The clause has no finite verb: comparing cannot complete the predicate
+    after the subject technicians.'
 distractors:
 - option: A
   error: dangling-modifier
-  note: The readings did not record measurements; the introductory phrase must modify technicians.
+  note: The introductory modifier Recording measurements every hour correctly describes the technicians,
+    who are the subject of the complete clause.
 - option: B
-  error: plural-subject-verb
-  note: The plural subject technicians requires compare.
+  error: subject-verb-agreement
+  note: The opening modifier describes readings, but readings do not record measurements; technicians
+    must be the subject performing that action.
 - option: D
   error: sentence-fragment
-  note: The clause lacks a finite verb after its subject technicians.
+  note: 'The clause has no finite verb: comparing cannot complete the predicate after the subject
+    technicians.'

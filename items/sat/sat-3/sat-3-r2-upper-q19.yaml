@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
   concept: printmaking-workshop
@@ -30,39 +30,43 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a printmaking workshop, an instructor demonstrates how a carved block transfers ink to paper. Students
-    inspect the shallow grooves, roll ink across the raised surface, and press a sheet onto the block.
-    The instructor asks them to clean each tool between colors; otherwise, stray pigment may blur the
-    crisp edges of a design. ______
+  - In a printmaking workshop, an instructor demonstrates how a carved block transfers ink to paper.
+    Students inspect the shallow grooves, roll ink across the raised surface, and press a sheet
+    onto the block. The instructor asks them to clean each tool between colors so stray pigment
+    does not blur a design's crisp edges. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: Careful cleaning keeps the next color distinct and prevents residue to collect in the grooves.
-  B: Careful cleaning keeps the next color distinct and prevents residue from collecting in the grooves.
+  B: Careful cleaning keeps the next color distinct and prevents residue from collecting in the
+    grooves.
   C: Careful cleaning keeps the next color distinct and prevents residue from collect in the grooves.
-  D: Careful cleaning keeps the next color distinct and prevents residue from being collect in the grooves.
+  D: Careful cleaning keeps the next color distinct and prevents residue from being collect in the
+    grooves.
 key: B
 support:
   quotes:
-  - 'In a printmaking workshop, an instructor demonstrates how a '
+  - Careful cleaning keeps the next color distinct and prevents residue from collecting in the grooves.
   convention: gerund-complement-after-prevent
 rationale:
 - type: paragraph
-  text: Choice B is correct. The correct answer applies gerund complement after prevent.
+  text: 'Choice B is correct. The phrase prevents residue from collecting is grammatical: from is
+    followed by the gerund collecting.'
 - type: paragraph
-  text: 'Choice A is incorrect. The verb prevents takes a gerund complement: collecting.'
+  text: Choice A is incorrect. After the preposition from, collecting is the required gerund form.
 - type: paragraph
-  text: Choice C is incorrect. The passive phrase requires the past participle collected after being.
+  text: Choice C is incorrect. After from, collect should be the gerund collecting.
 - type: paragraph
-  text: Choice D is incorrect. The passive phrase requires the past participle collected after being.
+  text: Choice D is incorrect. After the auxiliary being, use the past participle collected, not
+    the base form collect.
 distractors:
 - option: A
-  error: gerund-complement
-  note: 'The verb prevents takes a gerund complement: collecting.'
+  error: infinitive-after-preposition
+  note: After the preposition from, collecting is the required gerund form.
 - option: C
-  error: past-participle-error
-  note: The passive phrase requires the past participle collected after being.
+  error: base-form-after-preposition
+  note: After from, collect should be the gerund collecting.
 - option: D
-  error: participle-after-being
-  note: The passive phrase requires the past participle collected after being.
+  error: base-form-after-being
+  note: After the auxiliary being, use the past participle collected, not the base form collect.

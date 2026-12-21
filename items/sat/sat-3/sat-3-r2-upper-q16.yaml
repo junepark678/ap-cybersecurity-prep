@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
   concept: theater-archive
@@ -30,10 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A community theater is preparing a program about a playwright whose early comedies were staged in
-    a converted warehouse. The team has found reviews, rehearsal notes, and a hand-drawn seating plan.
-    Each source offers a clue about how audiences experienced the plays, and the program will introduce
-    those materials before opening night. ______
+  - A community theater is preparing a program about a playwright whose early comedies were staged
+    in a converted warehouse. The team has found reviews, rehearsal notes, and a hand-drawn seating
+    plan. The seating plan, unlike the reviews, ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -45,24 +44,24 @@ options:
 key: D
 support:
   quotes:
-  - A community theater is preparing a program about a playwrigh
+  - The seating plan, unlike the reviews, shows how closely the audience sat to the actors.
   convention: subject-verb-agreement-with-intervening-phrase
 rationale:
 - type: paragraph
-  text: Choice D is correct. The correct answer applies subject verb agreement with intervening phrase.
+  text: Choice D is correct. Plans is plural and takes show, not shows.
 - type: paragraph
-  text: Choice A is incorrect. The singular subject plan requires shows.
+  text: Choice A is incorrect. Seating plan is singular, so it takes shows.
 - type: paragraph
-  text: Choice B is incorrect. The inserted they leaves the singular subject plan without a matching verb.
+  text: Choice B is incorrect. The singular subject seating plan takes shows, not show.
 - type: paragraph
-  text: Choice C is incorrect. The plural subject plans requires show.
+  text: Choice C is incorrect. They repeats the subject as a second subject.
 distractors:
 - option: A
-  error: subject-verb-agreement
-  note: The singular subject plan requires shows.
+  error: plural-verb-singular-subject
+  note: Seating plan is singular, so it takes shows.
 - option: B
-  error: pronoun-agreement
-  note: The inserted they leaves the singular subject plan without a matching verb.
+  error: doubled-subject
+  note: The singular subject seating plan takes shows, not show.
 - option: C
-  error: agreement-with-plural-subject
-  note: The plural subject plans requires show.
+  error: plural-head-singular-verb
+  note: They repeats the subject as a second subject.
