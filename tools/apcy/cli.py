@@ -16,6 +16,7 @@ from apcy.frq import gate_main as frq_gate_main
 from apcy.frq import main as frq_main
 from apcy.guard import main as guard_main
 from apcy.pdf import default_output, render
+from apcy.sat_study import main as sat_study_main
 from apcy.study import main as study_main
 from apcy.validate import main as validate_main
 from apcy.verify import main as verify_main
@@ -31,6 +32,8 @@ def main() -> None:
     study.add_argument("args", nargs=argparse.REMAINDER)
     bc_study = subparsers.add_parser("study-bc", help="check and print Calculus BC study material")
     bc_study.add_argument("args", nargs=argparse.REMAINDER)
+    sat_study = subparsers.add_parser("study-sat", help="check and print SAT study material")
+    sat_study.add_argument("args", nargs=argparse.REMAINDER)
     drills.configure(subparsers.add_parser("drills", help="practice procedural skills"))
     compile_parser = subparsers.add_parser("compile", help="assemble derived exam artifacts")
     compile_parser.add_argument("exam_dir", type=Path)
@@ -97,6 +100,8 @@ def main() -> None:
         raise SystemExit(study_main(arguments.args))
     if arguments.command == "study-bc":
         raise SystemExit(bc_study_main(arguments.args))
+    if arguments.command == "study-sat":
+        raise SystemExit(sat_study_main(arguments.args))
     if arguments.command == "drills":
         raise SystemExit(arguments.drill_main(arguments))
     if arguments.command == "render":
