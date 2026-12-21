@@ -23,8 +23,8 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      A curve is given in polar form by \(r=2e^{\theta}\). What is the slope of its tangent
-      line at the point where \(\theta=<<angle>>\), to the nearest thousandth?
+      A curve is given in polar form by \(r=<<coefficient>>e^{\theta}\). What is the slope of its tangent
+      line at the point where \(\theta=0.25\), to the nearest thousandth?
 options:
   A: '\(0.000\)'
   B: '\(1.686\)'
@@ -35,7 +35,7 @@ solution:
   - type: paragraph
     text: >-
       For a polar curve, \(\frac{dy}{dx}=\frac{(dr/d\theta)\sin\theta+r\cos\theta}
-      {(dr/d\theta)\cos\theta-r\sin\theta}\). Here \(dr/d\theta=r=2e^{\theta}\), so
+      {(dr/d\theta)\cos\theta-r\sin\theta}\). Here \(dr/d\theta=r=<<coefficient>>e^{\theta}\), so
       the slope simplifies to \(\frac{\sin\theta+\cos\theta}{\cos\theta-\sin\theta}\).
       At \(\theta=0.25\), this is \(\frac{\sin(0.25)+\cos(0.25)}{\cos(0.25)-\sin(0.25)}\approx1.685796\), which rounds
       to 1.686. The denominator is nonzero, so the tangent is not vertical.
@@ -58,5 +58,5 @@ calculator_path:
 skeleton: Differentiate the polar coordinate equations and evaluate the tangent slope at a specified angle.
 params: {coefficient: 2, angle: 0.25}
 bindings:
-  - {in: stem, text: 'A curve is given in polar form by \(r=<<coefficient>>e^{\theta}\). What is the slope of its tangent line at the point where \(\theta=<<angle>>\), to the nearest thousandth?'}
-task: What is the slope of its tangent line at the point where \(\theta=<<angle>>\), to the nearest thousandth?
+  - {in: stem, text: 'A curve is given in polar form by \(r=<<coefficient>>e^{\theta}\). What is the slope of its tangent line at the point where \(\theta=0.25\), to the nearest thousandth?'}
+task: A curve is given in polar form by \(r=<<coefficient>>e^{\theta}\). What is the slope of its tangent line at the point where \(\theta=0.25\), to the nearest thousandth?

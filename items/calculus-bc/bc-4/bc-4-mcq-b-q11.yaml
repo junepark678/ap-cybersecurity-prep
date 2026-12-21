@@ -22,7 +22,7 @@ slot:
   fingerprint: {task_shape: match, given: graph-f, concept: taylor-polynomial-graph-match}
 stem:
   - type: paragraph
-    text: 'The graph of f is shown. Which labeled curve is the second-degree Taylor polynomial for f centered at x=<<center>>?'
+    text: 'The graph of f is shown. Which labeled curve is the second-degree Taylor polynomial for f centered at x=0?'
   - type: figure
 figure:
   spec: figures/bc-4-mcq-b-q11.fig.yaml
@@ -52,7 +52,7 @@ distractors:
 skeleton: Match the local value, slope, and concavity of a function to its second-degree Taylor polynomial.
 params: {center: 0, one: 1, degree: 2}
 bindings:
-  - {in: stem, text: 'The graph of f is shown. Which labeled curve is the second-degree Taylor polynomial for f centered at x=<<center>>?'}
+  - {in: stem, text: 'The graph of f is shown. Which labeled curve is the second-degree Taylor polynomial for f centered at x=0?'}
   - {in: figure, at: curves.f.expr, text: cos(x)}
   - {in: figure, at: curves.f.label, text: 'y = f(x)'}
   - {in: figure, at: curves.a.expr, text: '<<one>>'}
@@ -63,4 +63,5 @@ bindings:
   - {in: figure, at: curves.c.label, text: C}
   - {in: figure, at: curves.d.expr, text: '<<one>>-x^<<degree>>/<<degree>>'}
   - {in: figure, at: curves.d.label, text: D}
-task: Which labeled curve is the second-degree Taylor polynomial for f centered at x=<<center>>?
+
+task: Which labeled curve is the second-degree Taylor polynomial for f centered at x=0?
