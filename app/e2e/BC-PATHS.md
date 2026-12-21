@@ -1,6 +1,6 @@
 # Calculus BC calculator paths
 
-Use both checks for BC-2 and BC-3. They load the active steps from the authored multiple
+Use both checks for BC-2, BC-3 and BC-4. They load the active steps from the authored multiple
 choice and written questions. Each compares the complete list of step IDs with
 the [reference values](../src/testing/bc-paths.ts). No reference is read from
 the displayed answer key.
@@ -31,8 +31,14 @@ inspect the rows at −0.001 and 0.001. The numerical reference for these rows
 is `sin(0.005)/0.007`, so the test distinguishes the finite samples from the
 limiting value. BC-3 B09 must locate a maximum within the revenue search
 interval. Both suites read the vertical bounds from the instructions for BC-3
-B09 (0 to 12,000) and B10 (−8 to 65). Across both forms, the inventory includes 36 steps, 17 on Form 2
-and 19 on Form 3.
+B09 (0 to 12,000) and B10 (−8 to 65). The inventory covers 59 steps across the three forms.
+Form 2 has 17, Form 3 has 19 and Form 4 has 23.
+
+On BC-4 B02 the plot must show both local minima. The subsequent searches
+check both locations and heights, including the deeper minimum to the right
+of zero. On written A01 the crossing check compares both coordinates. The
+area, rotation and triangular cross section use the numerical crossing
+without first rounding it to three decimals.
 
 Two negative controls exercise the distinctions. In a scratch copy, changing
 BC-2 B03's search interval to [0, 0.5] must fail because the root is outside the
