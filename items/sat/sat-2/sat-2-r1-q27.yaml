@@ -24,60 +24,63 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: goal-directed-synthesis
-  concept: student-growing-and-water-conservation
+  concept: restoration-reveals-fragile-historical-evidence
   evidence_kind: selected-notes
-  direction: integrated-purpose
+  direction: historical-interpretation
 passage:
   kind: notes
-  lead: 'A student is preparing a paragraph for a school science newsletter:'
+  lead: 'A student is preparing a paragraph for a humanities seminar on the interpretation of historic
+    buildings:'
   notes:
-  - A rooftop greenhouse opened at the school in 2021.
-  - Students grow leafy greens in the greenhouse during the academic year.
-  - Collected rainwater supplies most irrigation, reducing the school’s reliance on treated water.
-  - Produce from the greenhouse is served in the cafeteria twice each month.
+  - North Quay Assembly Hall opened in 1908 and hosted neighborhood meetings for decades.
+  - A 1970s renovation covered its painted timber ceiling with plain panels.
+  - During recent restoration, conservators removed panels in sections, photographed each area,
+    and found layers of hand-painted symbols and dates.
+  - On public tours, guides explain that some markings remain uncertain because later repairs obscured
+    their original arrangement.
 stem:
 - type: paragraph
-  text: The student wants to connect students’ greenhouse work with the school's reduced reliance
-    on treated water. Which choice best uses relevant information from the notes to accomplish this
-    goal?
+  text: The student wants to explain how the restoration changed what visitors can learn about the
+    hall's past. Which choice best uses relevant information from the notes to accomplish this goal?
 options:
-  A: The school opened its rooftop greenhouse in 2021, where collected rainwater supplies most irrigation
-    and helps reduce the school's reliance on treated water.
-  B: Students grow leafy greens during the academic year, and the resulting produce is served in
-    the school cafeteria twice each month.
-  C: Collected rainwater supplies most irrigation in the rooftop greenhouse, lowering the school's
-    reliance on treated water for this regular growing program.
-  D: As students grow leafy greens during the school year, collected rainwater supplies most greenhouse
-    irrigation and reduces the school's reliance on treated water.
+  A: The hall opened in 1908 and hosted neighborhood meetings for decades before a renovation covered
+    its painted ceiling.
+  B: Conservators removed panels in sections and photographed each exposed area as they completed
+    the restoration.
+  C: Guides explain that repairs obscured some markings, leaving their original arrangement uncertain
+    to visitors.
+  D: Restoration exposed painted symbols and dates; guides note that repairs left some markings'
+    original arrangement uncertain.
 key: D
 support:
   notes:
-  - 2
   - 3
+  - 4
   quotes:
-  - Students grow leafy greens in the greenhouse during the academic year.
-  - Collected rainwater supplies most irrigation, reducing the school’s reliance on treated water.
+  - During recent restoration, conservators removed panels in sections, photographed each area,
+    and found layers of hand-painted symbols and dates.
+  - On public tours, guides explain that some markings remain uncertain because later repairs obscured
+    their original arrangement.
 rationale:
 - type: paragraph
-  text: Choice D is correct. It links student activity to the specific practical benefit named in
-    the goal and accurately describes the rainwater supply.
+  text: Choice D is correct. This links the newly visible historical evidence with the uncertainty
+    guides explain on tours.
 - type: paragraph
-  text: Choice A is incorrect. It reports the opening and rainwater use but does not connect the
-    resource benefit with students' greenhouse work.
+  text: Choice A is incorrect. This gives the hall’s earlier history but omits what the restoration
+    revealed to visitors.
 - type: paragraph
-  text: Choice B is incorrect. It connects student activity with cafeteria use, but the stated goal
-    is reduced reliance on treated water.
+  text: Choice B is incorrect. This describes the conservators’ method but omits the historical
+    evidence the work uncovered.
 - type: paragraph
-  text: Choice C is incorrect. It states the practical benefit but omits students' work in the greenhouse.
+  text: Choice C is incorrect. This explains an interpretive limit but omits the markings newly
+    visible after restoration.
 distractors:
 - option: A
-  error: opening-and-resource
-  note: It reports the opening and rainwater use but does not connect the resource benefit with
-    students' greenhouse work.
+  error: building-history-only
+  note: This gives the hall’s earlier history but omits what the restoration revealed to visitors.
 - option: B
-  error: activity-and-meals
-  note: It connects student activity with cafeteria use, but the stated goal is reduced reliance
-    on treated water.
+  error: method-without-finding
+  note: This describes the conservators’ method but omits the historical evidence the work uncovered.
 - option: C
-  error: resource-only
-  note: It states the practical benefit but omits students' work in the greenhouse.
+  error: uncertainty-without-finding
+  note: This explains an interpretive limit but omits the markings newly visible after restoration.
