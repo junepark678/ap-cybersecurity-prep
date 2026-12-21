@@ -1,32 +1,35 @@
 schema_version: 1
 id: sat-2-m2-upper-q14
 kind: geometry
-title: Circle chord and perpendicular radius
+title: Circle chord and center distance
 points:
 - id: o
   x: 0
-  y: 0
+  y: 2
+  label: O
 - id: m
   x: 0
   y: -2
+  label: M
 - id: a
-  x: -2.5
+  x: -3
   y: -2
   label: A
 - id: b
-  x: 2.5
+  x: 3
   y: -2
   label: B
 circles:
 - center: o
-  radius: 3.25
+  radius: 5
 segments:
 - from: a
   to: b
-  label: '10'
+  label: '12'
+  side: left
 - from: o
   to: a
-  label: '13'
+  label: '10'
 - from: o
   to: m
 angles:

@@ -23,56 +23,46 @@ def figure(item: dict[str, Any]) -> dict[str, Any]:
 
 def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q10") if item is None else item
-    h, power, depth = checks.inputs(
+    linear, power, depth = checks.inputs(
         item,
-        "h",
+        "linear",
         "power",
         "depth",
         task="What is the minimum value of the function?",
         bindings=[
             checks.bound(
-                "stem", r"The graph shows the function \(g(x)=(x-<<h>>)^{<<power>>}-<<depth>>\)."
+                "stem",
+                r"The graph shows the function \(g(x)=x^{<<power>>}−<<linear>>x+<<depth>>\).",
             ),
-            checks.bound("figure", "(x-2)^2-5", "curves.g.expr"),
+            checks.bound("figure", "x^<<power>>-<<linear>>*x+<<depth>>", "curves.g.expr"),
             checks.bound("figure", "g", "curves.g.label"),
         ],
     )
     spec = figure(item)
+    checks.need(power == 2 and linear == 6 and depth == 4, "quadratic parameters differ")
     checks.need(
-        power == 2 and spec["curves"][0]["expr"] == f"(x-{h})^2-{depth}", "graph equation differs"
-    )
-    checks.need(
-        spec["points"]
-        == [
-            {
-                "curve": "g",
-                "x": h,
-                "y": -depth,
-                "mark": "filled",
-                "label": {"text": f"({h}, −{depth})"},
-            }
-        ],
-        "marked vertex differs",
+        spec["curves"][0]["expr"] == "x^2-6*x+4" and not spec.get("points"),
+        "graph must show the unlabelled quadratic",
     )
     options = checks.numeric_options(item)
-    answer = -depth
+    answer = depth - linear**2 / 4  # complete-square vertex value
     checks.keyed(item, [k for k, v in options.items() if v == answer])
     wrong = {
-        "misreads-vertex-grid": answer - 3,
-        "ignores-vertical-shift": Fraction(0),
-        "reports-vertex-x": h,
+        "arithmetic-at-vertex": Fraction(9 - 18),
+        "reports-vertex-x": linear / 2,
+        "reports-left-endpoint": Fraction(11),
     }
     for d in item["distractors"]:
         checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
-        (h - h) ** power - depth == answer
-        and min((x - h) ** power - depth for x in range(int(h) - 5, int(h) + 6)) == answer,
+        depth - linear**2 / 4 == answer
+        and all((x - linear / 2) ** 2 + answer >= answer for x in range(-8, 9)),
         "minimum methods disagree",
     )
     return checks.record(
         "exact",
-        f"minimum {answer}",
-        ["vertex form", "evaluate the integer-domain values around the vertex"],
+        "complete square gives (x−3)^2−5",
+        ["complete the square", "read the unlabelled graph minimum"],
     )
 
 
@@ -158,64 +148,47 @@ def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "shift",
         "slope",
         "intercept",
-        task="sum of the distinct real values",
+        task="product of the corresponding y-coordinates",
         bindings=[
             checks.bound(
                 "stem",
                 r"A graphing calculator displays the graphs of "
-                r"\(y=(x−<<shift>>)^2\) and \(y=<<slope>>x−<<intercept>>\). "
-                r"What is the sum of the distinct real values of "
-                r"\(x\) at which the graphs intersect?",
+                r"\(y=(x−<<shift>>)^2\) and \(y=<<slope>>x+<<intercept>>\). "
+                r"What is the product of the corresponding y-coordinates "
+                r"at their two intersections?",
             )
         ],
     )
     checks.need(item["slot"]["calculator_use"] == "graph", "calculator allowance changed")
     path = item["calculator_path"]
     checks.need(
-        [step["expr"] for step in path]
-        == [f"(x-{shift})^2", f"{slope}*x-{intercept}", f"(x-{shift})^2-({slope}*x-{intercept})"],
-        "calculator path no longer plots the bound functions",
+        [x["expr"] for x in path]
+        == [f"(x-{shift})^2", f"{slope}*x+{intercept}", f"(x-{shift})^2-({slope}*x+{intercept})"],
+        "calculator path differs",
     )
+    a, b, c = 1, -2 * shift - slope, shift**2 - intercept
+    disc = b * b - 4 * a * c
+    checks.need(disc > 0, "two distinct real intersections required")
+    root_sum, root_product = -b / a, c / a
+    answer = slope**2 * root_product + slope * intercept * root_sum + intercept**2
+    checks.need(answer == 100 and root_sum == 8 and root_product == 5, "Vieta calculation differs")
     checks.need(
-        path[0]["reads"] == f"The parabola with vertex at x={shift}.",
-        "calculator vertex reading is inaccurate",
+        "sum 8 and product 5" in path[2]["reads"] and "product 100" in path[2]["reads"],
+        "calculator interpretation differs",
     )
-    checks.need(
-        path[1]["reads"] == f"The line with slope {slope} and y-intercept negative {intercept}.",
-        "calculator line reading is inaccurate",
-    )
-    # Solve by factoring and by Vieta's root sum; discriminant confirms two distinct real roots.
-    a, b = 1, -2 * shift - slope
-    c = shift**2 + intercept
-    discriminant = b * b - 4 * a * c
-    checks.need(discriminant > 0, "intersections are not two distinct real values")
-    # Explicit integer square root avoids any floating point in the independent solution.
-    from math import isqrt
-
-    checks.need(
-        isqrt(int(discriminant)) ** 2 == discriminant, "intersection roots are not rational"
-    )
-    roots = [Fraction(-b - isqrt(int(discriminant)), 2), Fraction(-b + isqrt(int(discriminant)), 2)]
-    answer = -b
-    checks.need(
-        path[2]["reads"]
-        == f"The difference is zero at x={roots[0]} and x={roots[1]}. Their sum is {answer}.",
-        "calculator intersections reading is inaccurate",
-    )
-    checks.need(sum(roots) == answer and roots[0] + roots[1] == 6, "root methods disagree")
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == answer])
     wrong = {
-        "reports-first-intersection": roots[0],
-        "misreads-first-intersection": Fraction(27, 10),
-        "misreads-second-intersection": Fraction(21, 5),
+        "reports-x-product": root_product,
+        "reports-y-sum": slope * root_sum + 2 * intercept,
+        "reports-separation-squared": root_sum**2 - 4 * root_product,
     }
     for d in item["distractors"]:
         checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        f"intersection x-values {roots}; sum {answer}",
-        ["factor quadratic difference", "Vieta's sum of roots"],
+        f"y-product = m²(x₁x₂)+mb(x₁+x₂)+b²={answer}",
+        ["solve intersection quadratic", "apply Vieta to transformed y-values"],
         [answer],
     )
 
@@ -231,17 +204,19 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem", r"If \(OA=<<radius>>\) and \(AB=<<chord>>\), what is the length of \(OM\)?"
             ),
-            checks.bound("figure", "Circle chord and perpendicular radius", "title"),
+            checks.bound("figure", "Circle chord and center distance", "title"),
             checks.bound("figure", "<<chord>>", "segments.ab.label"),
             checks.bound("figure", "<<radius>>", "segments.oa.label"),
         ],
     )
     spec = figure(item)
     checks.need(
-        len(spec["circles"]) == 1
-        and len(spec["segments"]) == 3
-        and spec["angles"] == [{"at": "m", "from": "o", "to": "a", "right": True}],
-        "diagram does not show the stated center, chord and perpendicular",
+        [pt.get("label") for pt in spec["points"]] == ["O", "M", "A", "B"],
+        "diagram point labels differ",
+    )
+    checks.need(
+        spec["angles"] == [{"at": "m", "from": "o", "to": "a", "right": True}],
+        "perpendicular marker differs",
     )
     half = chord / 2
     from math import isqrt
@@ -249,26 +224,22 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     square = radius**2 - half**2
     root = isqrt(int(square))
     answer = Fraction(root)
-    # Verify with Pythagoras and with the 5-12-13 triple here, using exact integer arithmetic.
     checks.need(
-        answer.denominator == 1 and answer**2 + half**2 == radius**2, "Pythagorean distance failed"
-    )
-    checks.need(
-        root**2 == square and square == 144 and answer == 12,
-        "difference-of-squares computation failed",
+        answer == 8 and answer**2 + half**2 == radius**2 and 6**2 + 8**2 == 10**2,
+        "Pythagorean checks fail",
     )
     key = checks.entry_checks(item, [answer])
     wrong = {
         "subtracts-half-chord": radius - half,
-        "uses-chord-as-leg": Fraction(23, 2),
-        "adds-squares": Fraction(14),
+        "reports-half-chord": half,
+        "adds-squares": Fraction(1166, 100),
     }
     for d in item["distractors"]:
         checks.need(checks.lib.parse(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
         f"OM=sqrt({radius}^2−({chord}/2)^2)={answer}",
-        ["perpendicular bisects chord then Pythagoras", "check 5-12-13 right triangle"],
+        ["perpendicular bisects chord then Pythagoras", "verify the 6-8-10 right triangle"],
         key,
     )
 

@@ -30,54 +30,52 @@ fingerprint:
   direction: count-real-solutions
 stem:
 - type: paragraph
-  text: A graphing calculator displays the graphs of \(y=(x−2)^2\) and \(y=2x−1\). What is the sum of
-    the distinct real values of \(x\) at which the graphs intersect?
+  text: A graphing calculator displays the graphs of \(y=(x−3)^2\) and \(y=2x+4\). What is the product
+    of the corresponding y-coordinates at their two intersections?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Equating the functions gives (x−2)²=2x−1, or x²−6x+5=0=(x−1)(x−5). The two
-    intersection values are x=1 and x=5, whose sum is 6.
+  text: Choice D is correct. Equating the functions gives x²−8x+5=0, so the intersection x-values have
+    sum 8 and product 5. Since each y-coordinate is 2x+4, their product is 4(5)+8(8)+16=100.
 - type: paragraph
-  text: Choice A is incorrect. Reports the first intersection x-coordinate instead of adding both.
+  text: Choice A is incorrect. Reports the product of the x-coordinates, 5, instead of transforming them
+    through the line to find the requested y-coordinate product.
 - type: paragraph
-  text: Choice B is incorrect. Misreads the graphing calculator cursor near the first intersection
-    and records an approximate x-coordinate of 2.7.
+  text: Choice B is incorrect. Adds the y-coordinates, giving 2(8)+8=24.
 - type: paragraph
-  text: Choice C is incorrect. Misreads the graphing calculator cursor near the second intersection
-    and records an approximate x-coordinate of 4.2.
+  text: Choice C is incorrect. Reports the square of the horizontal separation, calculated as (x₂−x₁)²=(x₁+x₂)²−4x₁x₂=64−20=44.
 distractors:
 - option: A
-  error: reports-first-intersection
-  note: Reports the first intersection x-coordinate instead of adding both.
+  error: reports-x-product
+  note: Reports the product of the x-coordinates instead of transforming to y-coordinates.
 - option: B
-  error: misreads-first-intersection
-  note: Misreads the graphing calculator cursor near the first intersection and records an approximate x-coordinate of 2.7.
+  error: reports-y-sum
+  note: Adds the y-coordinates, giving 2(8)−8=8.
 - option: C
-  error: misreads-second-intersection
-  note: Misreads the graphing calculator cursor near the second intersection and records an approximate x-coordinate of 4.2.
-skeleton: Set a quadratic function equal to a linear function and determine the number of real solutions
-  from their intersections.
+  error: reports-separation-squared
+  note: Reports squared horizontal separation, (x₁+x₂)²−4x₁x₂=64−20=44.
+skeleton: Use symmetric information about nonlinear intersections to calculate a product of transformed coordinates.
 params:
-  shift: 2
+  shift: 3
   slope: 2
-  intercept: 1
-task: sum of the distinct real values
+  intercept: 4
+task: product of the corresponding y-coordinates
 bindings:
 - in: stem
-  text: A graphing calculator displays the graphs of \(y=(x−<<shift>>)^2\) and \(y=<<slope>>x−<<intercept>>\).
-    What is the sum of the distinct real values of \(x\) at which the graphs intersect?
+  text: A graphing calculator displays the graphs of \(y=(x−<<shift>>)^2\) and \(y=<<slope>>x+<<intercept>>\).
+    What is the product of the corresponding y-coordinates at their two intersections?
 options:
-  A: '1.0'
-  B: '2.7'
-  C: '4.2'
-  D: '6.0'
+  A: '5'
+  B: '24'
+  C: '44'
+  D: '100'
 key: D
 calculator_path:
 - op: plot
-  expr: (x-2)^2
-  reads: The parabola with vertex at x=2.
+  expr: (x-3)^2
+  reads: The parabola with vertex at x=3.
 - op: plot
-  expr: 2*x-1
-  reads: The line with slope 2 and y-intercept negative 1.
+  expr: 2*x+4
+  reads: The line with slope 2 and y-intercept positive 4.
 - op: plot
-  expr: (x-2)^2-(2*x-1)
-  reads: The difference is zero at x=1 and x=5. Their sum is 6.
+  expr: (x-3)^2-(2*x+4)
+  reads: The difference has two real zeros with sum 8 and product 5. The corresponding line outputs have product 100.
