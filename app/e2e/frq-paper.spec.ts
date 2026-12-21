@@ -24,7 +24,7 @@ const PARTS: Record<number, readonly string[]> = {
 const MODULE_OF = (number: number) => number <= 2 ? 'frq-a' : 'frq-b';
 const itemId = (number: number) => `fx-bc-frq-${MODULE_OF(number)}-q${String(number <= 2 ? number : number - 2).padStart(2, '0')}`;
 /** Text the keys and rubrics of the fixture hold, which must never reach the sitting. */
-const KEY_TEXT = ['Worked answer', 'Rubric point'];
+const KEY_TEXT = ['Worked answer', 'Rubric point', 'both endpoint rates contribute', 'right endpoints for a rectangle sum'];
 
 let entry: PlanEntry;
 test.beforeAll(async () => { entry = await planEntry('fx-bc-frq'); });
@@ -307,7 +307,7 @@ for (const { label, viewport, scale } of [
   });
 }
 
-test('the results show each part’s prompt and whether it was marked complete, and only then load the worked answers', async ({ page, appUrl, shot, browserName }) => {
+test('results load written-part feedback, rubric examples and the worked answer after the sitting', async ({ page, appUrl, shot, browserName }) => {
   const requests = await open(page, appUrl);
   await beginPlan(page, TITLE);
   await startSection(page);
@@ -330,4 +330,53 @@ test('the results show each part’s prompt and whether it was marked complete, 
   // The worked answers load with the results, never before.
   expect(requests.slice(0, 3)).toEqual(['fx-bc-frq/plan.js', 'fx-bc-frq/questions/frq-a.js', 'fx-bc-frq/questions/frq-b.js']);
   expect(requests.slice(3).sort()).toEqual(['fx-bc-frq/answers/frq-a.js', 'fx-bc-frq/answers/frq-b.js']);
+
+  const first = mark.locator('[data-criterion="a1"]');
+  await expect(first.locator('.PlanMark__tags span')).toHaveText(['Part (a)', 'Unit 6', 'Skill group 1.E-1.F']);
+  const earning = first.locator('[data-example="earning"]');
+  const nonEarning = first.locator('[data-example="not-earning"]');
+  await expect(earning).toContainText('Earning example');
+  await expect(earning).toContainText('both endpoint rates contribute');
+  await expect(earning.locator('math')).toHaveCount(2); // response and verdict
+  await expect(earning.locator('math mfrac')).toHaveCount(3);
+  await expect(nonEarning).toContainText('Non-earning example');
+  await expect(nonEarning).toContainText('right endpoints for a rectangle sum');
+  await expect(nonEarning.locator('math')).toBeVisible();
+  await expect(first.getByRole('group', { name: 'Point 1 of Section 1, question 1, part (a)' })).toBeVisible();
+  await shot('rubric-examples', first);
+
+  const worked = 'Worked answer for synthetic prompt 1: each part is set up, carried out and stated with units.';
+  await expect(mark.getByText(worked)).toBeHidden();
+  await mark.getByRole('button', { name: 'Show worked answer' }).click();
+  await expect(mark.getByRole('region', { name: 'Worked answer' })).toHaveText(worked);
+  await mark.getByRole('button', { name: 'Hide worked answer' }).click();
+
+  // Keep a synthetic long formula in the example: real pilot examples expose this intrinsic-width case.
+  await earning.locator('math').first().evaluate((math) => {
+    math.replaceChildren(Object.assign(document.createElementNS('http://www.w3.org/1998/Math/MathML', 'mtext'), {
+      textContent: 'x₁ + x₂ + x₃ + x₄ + x₅ + x₆ + x₇ + x₈ + x₉ + x₁₀ + x₁₁ + x₁₂ + x₁₃ + x₁₄ + x₁₅ + x₁₆ + x₁₇ + x₁₈ + x₁₉ + x₂₀',
+    }));
+  });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expect(earning.locator('math').first()).toBeVisible();
+  await first.getByRole('radio', { name: 'Earned', exact: true }).press('Space');
+  await expect(first).toHaveAttribute('data-judgment', 'earned');
+  const second = mark.locator('[data-criterion="b1"]');
+  await second.getByRole('radio', { name: 'Not earned', exact: true }).press('Space');
+  await expect(second).toHaveAttribute('data-judgment', 'not');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await shot('rubric-examples-narrow', first);
+
+  await page.getByRole('tab', { name: 'Summary', exact: true }).click();
+  const unit = page.getByRole('region', { name: 'Written points by unit' });
+  const skill = page.getByRole('region', { name: 'Written points by skill group' });
+  await expect(unit.locator('[data-figure="frq-unit-6"]')).toHaveText('1/2');
+  await expect(unit.locator('[data-figure="frq-unit-8"]')).toHaveText('0/1 judged');
+  await expect(skill.locator('[data-figure="frq-skill-1.E-1.F"]')).toHaveText('1/2 judged');
+  await expect(skill.locator('[data-figure="frq-skill-3.E-3.G"]')).toHaveText('1/2 judged');
+  await expect(unit.locator('[data-figure="frq-unit-unclassified"]')).toHaveText('0/16 judged');
+  await expect(skill.locator('[data-figure="frq-skills-total"]')).toHaveText('2/20 judged');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await shot('rubric-summary', page.locator('.Summary__tables'));
 });
