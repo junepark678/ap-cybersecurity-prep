@@ -45,4 +45,6 @@
   /* UI-UBK-07: two lines of guidance, then the yellow resume pill (UI-UBK-08, UI-UBK-12). */
   .UnscheduledBreak__list { margin: 0 0 28px; padding-left: 20px; font-size: var(--type-reading); line-height: 24px; }
   .UnscheduledBreak__list li + li { margin-top: 8px; }
+  /* A plan sitting's Export and Leave Attempt, after Resume (#435). */
+  .UnscheduledBreak__actions { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 16px; }
 }

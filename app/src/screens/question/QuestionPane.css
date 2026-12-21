@@ -47,6 +47,11 @@
   }
   /* UI-QBAR-04: the icon starts 16 px after the number box; the text control's own 6 px side padding is inside that. */
   .QuestionBar__mark { display: flex; margin-left: calc(var(--mark-offset) - 6px); }
+  /* An included prompt's bar (#435): where Mark for Review would be, the section it comes from, to read only. */
+  .QuestionBar__readOnly {
+    align-self: center; min-width: 0; margin-left: var(--mark-offset); color: var(--colour-ink);
+    font-family: var(--font-ui); font-size: var(--type-control); line-height: 20px; overflow-wrap: anywhere;
+  }
   /* UI-QBAR-06: 28 x 26 px at the right end of the bar, 9 px in. */
   .QuestionBar__eliminator { display: flex; margin-left: auto; margin-right: var(--eliminator-inset); }
 
@@ -147,6 +152,10 @@
     font-size: var(--type-reading); }
   .Response__lead { margin: 0; font-size: var(--type-reading); font-weight: var(--weight-medium); }
   .Response__hint { margin: 0; max-width: 60ch; color: var(--colour-disabled-ink); font-size: var(--type-control); line-height: 20px; }
+  /* A typed plan item's response box (#435): the column's width, in the reading face, growing with the student's text. */
+  .Response--editor { justify-items: stretch; }
+  .Response__area { box-sizing: border-box; width: 100%; min-height: 12em; resize: vertical; font-family: var(--font-reading);
+    line-height: var(--line-stem); }
 
   /*
    * Numeric entry (#372, own design). The field and its character count share a row that wraps under 320 px; the rules

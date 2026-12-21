@@ -62,6 +62,20 @@ describe('formulas in the DOM', () => {
     expect(scope.querySelectorAll('.Math--inline')).toHaveLength(3);
   });
 
+  it('keeps closing punctuation with the inline formula before it, and only that punctuation (#435)', () => {
+    const source = 'Is \\(v = 1\\). Then \\(x\\), and \\(y\\)?! done. \\(z\\)';
+    const one: VersionedBlock[] = [{ type: 'paragraph', text: source }] as VersionedBlock[];
+    render(h(VersionedBlocks, { blocks: one, scope: SCOPE }), host);
+    const scope = host.firstElementChild!;
+    expect(scopeText(scope)).toBe(source);
+    const groups = [...scope.querySelectorAll('.Math__attach')];
+    expect(groups.map(group => [group.querySelector('[data-apcy-atom]')!.getAttribute('data-apcy-atom'), group.lastElementChild!.textContent]))
+      .toEqual([['\\(v = 1\\)', '.'], ['\\(x\\)', ','], ['\\(y\\)', '?!']]);
+    expect(groups.every(group => group.lastElementChild!.classList.contains('Blocks__text'))).toBe(true);
+    expect(scope.querySelectorAll('[data-apcy-atom]')).toHaveLength(4);
+    expect(atoms(scope).find(atom => atom.getAttribute('data-apcy-atom') === '\\(z\\)')!.closest('.Math__attach')).toBeNull();
+  });
+
   it('reads tables by header and diagrams step by step', () => {
     const scope = draw();
     expect([...scope.querySelectorAll('th')].map(cell => cell.getAttribute('scope'))).toEqual(['col', 'col']);

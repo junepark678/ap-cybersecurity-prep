@@ -3,6 +3,7 @@ import { Disclosure, Segmented, Tabs, tabIds, tabPanel } from '../../components'
 import type { VersionedAnswers, VersionedQuestions } from '../../content/types';
 import { numericGraderOf, type PlanSession, type PlanState } from '../../engine/plan-session';
 import { PlanBlocks } from '../../render';
+import { paragraphs } from '../../render/versioned-plan';
 import { t, text } from '../../text/catalogue';
 import { planBreakdown } from './breakdown';
 import { planResultsModel, type FrqCriterion, type FrqView } from './plan-results';
@@ -69,11 +70,12 @@ function Question({ frq, prompt, exam, onJudge, shown, saving }: {
       {frq.criteria === null ? <p>{text.planMarkNoRubric}</p> : <>
         <ol class="PlanMark__criteria">{frq.criteria.map((criterion, index) => <li key={criterion.id} class="PlanMark__criterion"
           {...data('criterion', criterion.id)} {...data('judgment', toJudgment(criterion.decision))}>
-          <p class="PlanMark__rule">
+          <div class="PlanMark__rule">
             <span class="PlanMark__number">{t('planMarkCriterion', { number: index + 1 })}</span>
             <span class="PlanMark__points">{criterion.points === 1 ? text.planMarkCriterionPointOne : t('planMarkCriterionPoints', { points: criterion.points })}</span>
-            <span class="PlanMark__text">{criterion.text}</span>
-          </p>
+            {/* The criterion is answer content: its formulas are drawn as MathML, as the prompt's are (ADR 0005). */}
+            <PlanBlocks blocks={paragraphs([criterion.text])} scope={domId('mark-criterion', key, criterion.id)} exam={exam} class="PlanMark__text" />
+          </div>
           <Segmented name={domId('judge', key, criterion.id)} size={COMPACT} hideLegend
             legend={t('planMarkCriterionName', { number: index + 1, part, question: frq.item.number })}
             options={CHOICES} value={toJudgment(shown(key, criterion.id, criterion.decision))}
@@ -90,7 +92,8 @@ function Question({ frq, prompt, exam, onJudge, shown, saving }: {
         {worked ? text.planMarkWorkedHide : text.planMarkWorkedShow}
       </Disclosure>
       <div id={domId('worked', key)} hidden={!worked} aria-label={text.planMarkWorked} role="region">
-        {worked ? frq.worked === null ? <p>{text.planMarkNoWorked}</p> : <p class="PlanMark__written">{frq.worked}</p> : null}
+        {worked ? frq.worked === null ? <p>{text.planMarkNoWorked}</p>
+          : <PlanBlocks blocks={paragraphs([frq.worked])} scope={domId('mark-worked', key)} exam={exam} class="PlanMark__answer" /> : null}
       </div>
     </section>
   </div>;

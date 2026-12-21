@@ -7,14 +7,15 @@ import './Home.css';
 
 /** What an import came to, as the shell reports it: done, refused with a sentence, or waiting for the student's word. */
 export type ImportOutcome =
-  | { kind: 'done'; id: string; memoryOnly: boolean }
+  | { kind: 'done'; id: string; memoryOnly: boolean; plan?: string }
   | { kind: 'error'; message: string }
   | { kind: 'confirm'; message: string; replace: () => Promise<ImportOutcome> };
 
 export interface HomeNotice { tone: 'info' | 'error'; text: string; retry?: () => void }
 
 /** The control home moves focus to when it opens (B3.1: returning from a sitting lands on that attempt). */
-export type HomeFocus = { kind: 'choose'; id: string } | { kind: 'attempt'; id: string; record?: RecordIdentity; examId?: string; examHash?: string } | { kind: 'heading' } | null;
+export type HomeFocus = { kind: 'choose'; id: string } | { kind: 'attempt'; id: string; record?: RecordIdentity; examId?: string; examHash?: string }
+  | { kind: 'plan'; id: string } | { kind: 'heading' } | null;
 
 export interface HomeActions {
   onChoose(examId: string): void;
@@ -24,6 +25,10 @@ export interface HomeActions {
   onDelete(attemptId: string): boolean;
   onImport(file: File): Promise<ImportOutcome>;
   onRetrySave(): void;
+  /** Choose on a versioned form's card opens its plan setup (#435). */
+  onChoosePlan?(formId: string): void;
+  /** Resume on one of a versioned form's saved attempts reopens it. */
+  onResumePlan?(formId: string, attemptId: string): void;
 }
 
 export interface HomeProps extends HomeActions {
@@ -53,6 +58,9 @@ const ACCEPT = '.json,application/json';
 const FILE = 'file';
 const PROGRAM_GROUP = 'home-program';
 const EDITION_GROUP = 'home-edition';
+// A card's `data-kind`: a versioned form (#435) or a legacy one.
+const KIND_PLAN = 'plan';
+const KIND_LEGACY = 'legacy';
 
 function Facts({ row }: { row: AttemptRow }) {
   return <dl class="Attempt__facts">
@@ -136,6 +144,15 @@ export function HomeScreen(props: HomeProps) {
     if (outcome.kind === 'confirm') { setDialog({ kind: 'replace', message: outcome.message, replace: outcome.replace }); return; }
     setDialog(null);
     if (outcome.kind === 'error') { setImportNotice({ tone: 'error', text: outcome.message }); return; }
+    // A versioned form's attempt (#435) is listed on its form's card, which the shell selects before focusing it.
+    if (outcome.plan !== undefined) {
+      setImportNotice({ tone: 'info', text: outcome.memoryOnly ? text.importDoneMemory : text.importDone });
+      const card = model.exams.find(exam => exam.id === outcome.plan);
+      if (card && props.onSelect && (card.program !== chosen?.program || card.edition !== chosen?.edition))
+        props.onSelect({ program: card.program, edition: card.edition });
+      setPendingFocus({ kind: 'plan', id: outcome.id });
+      return;
+    }
     setImportNotice(outcome.memoryOnly ? { tone: 'info', text: text.importDoneMemory, memoryId: outcome.id }
       : { tone: 'info', text: text.importDone });
     setPendingFocus({ kind: 'attempt', id: outcome.id });
@@ -211,19 +228,28 @@ export function HomeScreen(props: HomeProps) {
   const examCard = (exam: ExamCard) => {
     const loading = props.loadingExam === exam.id;
     const error = props.examErrors[exam.id];
-    return <li class="ExamCard" key={exam.id} data-exam={exam.id} data-status={exam.status}>
+    return <li class={exam.plan ? 'ExamCard ExamCard--plan' : 'ExamCard'} key={exam.id} data-exam={exam.id} data-status={exam.status}
+      data-kind={exam.plan ? KIND_PLAN : KIND_LEGACY}>
       <div class="ExamCard__head">
         <div>
           <h3 class="ExamCard__title">{exam.title}</h3>
           <p class="ExamCard__meta">{exam.questions}</p>
         </div>
         <Pill variant="primary" size="nav" disabled={props.busy || loading} buttonRef={target(`choose:${exam.id}`)}
-          aria-label={loading ? undefined : t('examAction', { action: text.choose, exam: exam.name })} onClick={() => props.onChoose(exam.id)}>
+          aria-label={loading ? undefined : t('examAction', { action: text.choose, exam: exam.name })}
+          onClick={() => exam.plan ? props.onChoosePlan?.(exam.id) : props.onChoose(exam.id)}>
           {loading ? text.loadingExam : text.choose}
         </Pill>
       </div>
       <p class={`ExamCard__status ExamCard__status--${exam.status}`}>{exam.statusText}</p>
       {error ? <p class="ExamCard__error" role="alert">{error}</p> : null}
+      {exam.plan?.attempts.length ? <div class="ExamCard__finished">
+        <h4 class="ExamCard__subhead">{text.planCardAttempts}</h4>
+        <ul class="ExamCard__plans">{exam.plan.attempts.map(attempt => <li key={attempt.id} data-plan-attempt={attempt.id}>
+          <Pill variant="outlined" size="nav" disabled={props.busy || loading} buttonRef={target(`plan:${attempt.id}`)}
+            onClick={() => props.onResumePlan?.(exam.id, attempt.id)}>{attempt.label}</Pill>
+        </li>)}</ul>
+      </div> : null}
       {exam.finished.length ? <div class="ExamCard__finished">
         <h4 class="ExamCard__subhead">{text.finishedHeading}</h4>
         <ul class="AttemptList">{exam.finished.map(finishedRow)}</ul>
