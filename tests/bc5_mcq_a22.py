@@ -52,7 +52,7 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
     need(
         abs(integral - 2) < 1e-12 and symmetric == 2, "polar integral and symmetry evaluation agree"
     )
-    expected = {"A": r"\(1.73\)", "B": r"\(2\)", "C": r"\(3.6\)", "D": r"\(5\)"}
+    expected = {"A": r"\(1.7\)", "B": r"\(2\)", "C": r"\(5\)", "D": r"\(8\)"}
     need(item["options"] == expected, "all four area choices")
     keyed(item, ["B"] if integral == 2 else [])
     need(item["key"] == item["slot"]["planned_key"] == "B", "key and frozen plan")
@@ -63,15 +63,25 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
     need("=2." in item["solution"][0]["text"], "rationale states evaluated area")
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
-        == {"A": "wrong-intersection-angle", "C": "omit-inner-radius", "D": "omit-inner-area"},
+        == {
+            "A": "wrong-intersection-angle",
+            "C": "approximate-outer-sector",
+            "D": "double-symmetry",
+        },
         "all distractor diagnoses",
     )
     notes = {d["option"]: d["note"] for d in item["distractors"]}
-    need("\\sqrt3\\approx1.73" in notes["A"], "A shows the wrong-intersection calculation")
-    need("2+\\pi/2\\approx3.6" in notes["C"], "C shows the incorrect inner-radius calculation")
     need(
-        "2+\\pi" in notes["D"] and "\\approx5" in notes["D"],
-        "D shows the outer-only sector calculation",
+        "\\sqrt3" in notes["A"] and "rounds to 1.7" in notes["A"],
+        "A shows the wrong-intersection calculation",
+    )
+    need(
+        "2+\\pi" in notes["C"] and "approximates" in notes["C"],
+        "C shows the outer-sector approximation",
+    )
+    need(
+        "full interval" in notes["D"] and "obtaining 8" in notes["D"],
+        "D doubles after using full bounds",
     )
     need(item["slot"]["check"] == "exact", "frozen exact check type")
     return record(
@@ -81,33 +91,31 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
 
 def check_q23(item: dict[str, Any]) -> dict[str, Any]:
     need(item["id"] == Q23, "q23 full item ID")
-    degree, order, maximum, lower, numerator, denominator = inputs(
+    degree, maximum, lower, numerator, denominator = inputs(
         item,
         "degree",
-        "remainder_order",
         "maximum",
         "lower_endpoint",
         "upper_numerator",
         "upper_denominator",
-        task="Calculate the bound.",
+        task="derive and apply the degree-3 Lagrange remainder bound",
         bindings=[
             bound(
                 "stem",
                 (
-                    "Given degree <<degree>> and "
-                    "\\(P_<<degree>>(x)=x-x^<<degree>>/<<degree>>!\\), use "
-                    "\\(|R_<<degree>>(x)|\\le M|x|^<<remainder_order>>/<<remainder_order>>!\\) "
-                    "with \\(M=<<maximum>>\\) on "
+                    "For \\(f(x)=\\sin x\\), use "
+                    "\\(P_<<degree>>(x)=x-x^<<degree>>/<<degree>>!\\) on "
                     "\\(<<lower_endpoint>>\\le x\\le "
-                    "<<upper_numerator>>/<<upper_denominator>>\\). "
-                    "Calculate the bound."
+                    "<<upper_numerator>>/<<upper_denominator>>\\), derive and apply the "
+                    "degree-<<degree>> Lagrange remainder bound with "
+                    "\\(M=<<maximum>>\\) for \\(|f(x)-P_<<degree>>(x)|\\)."
                 ),
                 "0",
             )
         ],
     )
     need(
-        (degree, order, maximum, lower, numerator, denominator) == (3, 4, 1, 0, 1, 2),
+        (degree, maximum, lower, numerator, denominator) == (3, 1, 0, 1, 2),
         "frozen polynomial degree and interval",
     )
     # Route 1 uses M=1 in the Lagrange formula; route 2 bounds the integral remainder.
@@ -127,6 +135,15 @@ def check_q23(item: dict[str, Any]) -> dict[str, Any]:
         and "(1/2)^4/4!" in rationale
         and "1/384" in rationale,
         "rationale retains the nondecimal endpoint and factorial reference while evaluating it",
+    )
+    stem_text = item["stem"][0]["text"]
+    need(
+        "\\sin x" in stem_text and "derive and apply" in stem_text,
+        "stem identifies sine and requires deriving the bound",
+    )
+    need(
+        "M|x|" not in stem_text and "4!" not in stem_text,
+        "stem does not supply the Lagrange formula",
     )
     need(
         {d["option"]: d["error"] for d in item["distractors"]}

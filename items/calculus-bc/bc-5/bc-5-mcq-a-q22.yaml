@@ -24,10 +24,10 @@ stem:
   - type: paragraph
     text: 'The polar curves \(r=2\) and \(r=2\sqrt{2}\cos\theta\) intersect at \(\theta=\pm\frac{\pi}{4}\). What is the area inside \(r=2\sqrt{2}\cos\theta\) and outside \(r=2\)?'
 options:
-  A: '\(1.73\)'
+  A: '\(1.7\)'
   B: '\(2\)'
-  C: '\(3.6\)'
-  D: '\(5\)'
+  C: '\(5\)'
+  D: '\(8\)'
 key: B
 solution:
   - type: paragraph
@@ -40,13 +40,13 @@ methods:
 distractors:
   - option: A
     error: wrong-intersection-angle
-    note: 'Uses incorrect intersections \(\theta=\pm\pi/6\), obtaining \(\int_{-\pi/6}^{\pi/6}2\cos(2\theta)\,d\theta=\sqrt3\approx1.73\).'
+    note: 'Uses incorrect intersections \(\theta=\pm\pi/6\), obtaining \(\sqrt3\), then rounds to 1.7.'
   - option: C
-    error: omit-inner-radius
-    note: 'Uses \(r^2=2\) instead of \(r^2=4\) for the inner curve: \(\frac12\int_{-\pi/4}^{\pi/4}(8\cos^2\theta-2)\,d\theta=2+\pi/2\approx3.6\).'
+    error: approximate-outer-sector
+    note: 'Integrates only the outer sector, obtaining \(2+\pi\), then approximates \(\pi\) as 3 to get 5.'
   - option: D
-    error: omit-inner-area
-    note: 'Integrates only the outer curve sector, then uses \(\pi\approx3\): \(\frac12\int_{-\pi/4}^{\pi/4}8\cos^2\theta\,d\theta=2+\pi\approx5\).'
+    error: double-symmetry
+    note: 'Uses symmetry to double the integral over the full interval \([-\pi/4,\pi/4]\), then omits the polar-area factor, obtaining 8.'
 skeleton: Find the exact area between intersecting polar curves by integrating the difference of squared radii.
 params:
   inner_radius: 2
