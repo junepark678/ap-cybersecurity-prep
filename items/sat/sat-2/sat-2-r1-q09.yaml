@@ -23,49 +23,47 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: state-qualified-process
-  concept: tidal-marsh-plants
-  evidence_kind: mechanism-and-caveat
-  direction: summarize-limited-effect
+  task_shape: central-idea
+  concept: stage-crossing-blocking
+  evidence_kind: repeated-movement-and-delay
+  direction: summarize-action-and-effect
 passage:
   kind: text
   paragraphs:
-  - At the edge of a tidal marsh, a botanist records how a low-growing plant spreads across patches of
-    exposed mud. The plant’s leaves trap fine sediment, and its roots slow the water that would otherwise
-    carry that sediment away. After several seasons, the patches with the densest growth have a slightly
-    higher surface than nearby bare mud. The botanist cautions that storms can still remove the accumulated
-    material, so the plants do not permanently reshape every part of the marsh.
+  - In a stage play, a character trying to cross a dark room pauses whenever a floorboard creaks. The
+    playwright’s directions have the actor repeat the same three steps, then stop just short of a door.
+    In a later revision, the actor must wait through a long silence before moving again. The sequence
+    makes the audience attend to each delay; the character reaches the door only after several attempts.
 stem:
 - type: paragraph
   text: Which statement best expresses the passage’s central idea?
 options:
-  A: The plant permanently raises the surface of the entire marsh.
-  B: Plants may raise some marsh patches, but storms can remove the sediment.
-  C: The roots carry fine sediment away faster than water can move it.
-  D: Storms cause the plant to spread across every exposed mud patch.
+  A: The character crosses the room in one uninterrupted movement.
+  B: Repeated pauses make the crossing feel slow and difficult.
+  C: The creaks reveal that another character is hiding behind the door.
+  D: The actor uses a clock to mark each step toward the door.
 key: B
 support:
   quotes:
-  - The plant’s leaves trap fine sediment, and its roots slow the water that would otherwise carry that
-    sediment away
+  - repeat the same three steps, then stop just short of a door
+  - wait through a long silence before moving again
+  - reaches the door only after several attempts
 rationale:
 - type: paragraph
-  text: Choice B is correct. Plants trap sediment and raise patches; storms can remove it.
+  text: Choice B is correct. Repeated pauses and waiting slow the character’s progress toward the door.
 - type: paragraph
-  text: Choice A is incorrect. Only patches with dense growth are said to rise, and storms can remove
-    sediment.
+  text: Choice A is incorrect. The directions interrupt the crossing with several pauses.
 - type: paragraph
-  text: Choice C is incorrect. Roots slow water and leaves trap sediment, rather than washing sediment
-    away.
+  text: Choice C is incorrect. No other character is identified as the source of the creaks.
 - type: paragraph
-  text: Choice D is incorrect. Buildup is linked to trapped material, not to a change in the tides.
+  text: Choice D is incorrect. No clock is mentioned in the scene.
 distractors:
 - option: A
-  error: overgeneralization
-  note: Only patches with dense growth are said to rise, and storms can remove sediment.
+  error: reverses-pace
+  note: The directions interrupt the crossing with several pauses.
 - option: C
-  error: reversal
-  note: Roots slow water and leaves trap sediment, rather than washing sediment away.
+  error: invented-character
+  note: No other character is identified as the source of the creaks.
 - option: D
-  error: unsupported-cause
-  note: Buildup is linked to trapped material, not to a change in the tides.
+  error: invented-prop
+  note: No clock is mentioned in the scene.

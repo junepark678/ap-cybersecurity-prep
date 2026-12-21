@@ -24,50 +24,51 @@ provenance:
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-qualified-explanation
-  concept: transit-map-keys
-  evidence_kind: dated-wording-change
-  direction: identify-archivist-hypothesis
+  concept: transit-map-public-language
+  evidence_kind: stable-symbol-and-audience
+  direction: infer-tentative-presentation-change
 passage:
   kind: text
   paragraphs:
-  - A city archivist cataloging old transit maps noticed that several editions use the same symbol for
-    a ferry stop, even though the accompanying key changed from “seasonal landing” to “regular service.”
-    The dates printed on the maps show that the wording changed over a decade, but the routes themselves
-    were redrawn more than once. Because the maps were made for passengers, the archivist suspects the
-    altered key reflects a change in how the city described the service to the public.
+  - An archivist compares several editions of a city transit map. Each edition keeps the same ferry symbol,
+    but the key changes the label beside it from “seasonal landing” to “regular service.” The dates show
+    that the wording changed over a decade, while route lines were redrawn more than once. Because the
+    maps were prepared for passengers, the archivist suspects that the revised phrase reflects a shift
+    in how the city presented ferry service to map readers, though the maps alone cannot reveal why officials
+    made that choice.
 stem:
 - type: paragraph
   text: What is the strongest inference from the passage?
 options:
-  A: The archivist thinks the ferry route itself changed in the same way as the key.
-  B: The archivist has proved that the city changed its description of the ferry service.
-  C: The archivist thinks the city’s public description of the ferry service changed over time.
-  D: The archivist noticed that the ferry symbol changed in each edition.
-key: C
+  A: Officials may have changed how they presented the ferry service to passengers.
+  B: The ferry’s actual schedule definitely changed from seasonal to regular service.
+  C: The symbol itself likely changed as the route lines were redrawn.
+  D: The maps establish why city officials revised the wording.
+key: A
 support:
   quotes:
-  - ” The dates printed on the maps show that the wording changed over a decade, but the routes themselves
-    were redrawn more than once
+  - same ferry symbol
+  - maps were prepared for passengers
+  - archivist suspects that the revised phrase reflects a shift in how the city presented ferry service
+    to map readers
 rationale:
 - type: paragraph
-  text: Choice C is correct. The change from “seasonal” to “regular” is the detail that leads the archivist
-    to suspect a shift in public description.
+  text: Choice A is correct. The stable symbol, changed wording, and passenger audience support the archivist’s
+    tentative interpretation of a change in public presentation.
 - type: paragraph
-  text: Choice A is incorrect. The passage notes route redrawings but does not connect them to the changed
-    wording in the key.
+  text: Choice B is incorrect. A changed label does not prove that the operating schedule changed.
 - type: paragraph
-  text: Choice B is incorrect. The archivist suspects this explanation; the passage does not establish
-    it as fact.
+  text: Choice C is incorrect. The passage says the ferry symbol stayed the same.
 - type: paragraph
-  text: Choice D is incorrect. The same symbol was used across editions, so the evidence concerns the
-    key’s wording.
+  text: Choice D is incorrect. The archivist suspects a reason, but the maps do not establish officials’
+    motives.
 distractors:
-- option: A
-  error: route-inference
-  note: The passage notes route redrawings but does not connect them to the changed wording in the key.
 - option: B
   error: certainty-overstatement
-  note: The archivist suspects this explanation; the passage does not establish it as fact.
-- option: D
+  note: A changed label does not prove that the operating schedule changed.
+- option: C
   error: symbol-change
-  note: The same symbol was used across editions, so the evidence concerns the key’s wording.
+  note: The passage says the ferry symbol stayed the same.
+- option: D
+  error: unsupported-motive
+  note: The archivist suspects a reason, but the maps do not establish officials’ motives.

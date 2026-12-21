@@ -24,46 +24,51 @@ provenance:
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: river-map-digitization
-  evidence_kind: archival-access
-  direction: searchability-with-caveat
+  concept: council-minutes-index
+  evidence_kind: source-tracing-and-uncertainty
+  direction: link-record-to-source
 passage:
   kind: text
   paragraphs:
-  - A regional archive began digitizing hand-drawn river maps. The first scans preserved the lines clearly
-    but rendered pale annotations nearly invisible. Archivists adjusted contrast and added a note field
-    where staff could transcribe uncertain labels without altering the image. The revision made records
-    easier to search, although a transcription could not replace the original when a label’s exact shape
-    mattered. The note field made the records more ______.
+  - A county archive is indexing handwritten minutes from neighborhood councils. Its new catalog records
+    each meeting’s date, district, and agenda topics, so researchers can locate discussions across decades.
+    It also flags pages whose ink has faded enough to make a vote count uncertain. Staff declined to infer
+    missing totals, and they link each catalog entry to a scan so readers can inspect the source. With
+    both navigation and uncertainty made visible, the catalog is more ______ for comparing decisions over
+    time.
 stem:
 - type: paragraph
   text: Which choice best completes the text?
 options:
-  A: conclusive
-  B: useful
-  C: decorative
-  D: permanent
+  A: legible
+  B: traceable
+  C: definitive
+  D: uniform
 key: B
 support:
   quotes:
-  - easier to search
-  - transcribe uncertain labels without altering the image
+  - records each meeting’s date, district, and agenda topics
+  - flags pages whose ink has faded enough to make a vote count uncertain
+  - link each catalog entry to a scan
 rationale:
 - type: paragraph
-  text: Choice B is correct. The field helps users search while preserving uncertainty about faint labels.
+  text: Choice B is correct. The catalog helps readers follow a decision back to its dated meeting and
+    source scan, while flagging uncertain counts.
 - type: paragraph
-  text: Choice A is incorrect. Uncertain readings remain marked as such.
+  text: Choice A is incorrect. The scan links aid inspection, but the faded handwriting itself has not
+    become easier to read.
 - type: paragraph
-  text: Choice C is incorrect. The field supports searching, not appearance.
+  text: Choice C is incorrect. Uncertain vote totals remain unresolved rather than established conclusively.
 - type: paragraph
-  text: Choice D is incorrect. No claim is made about record longevity.
+  text: Choice D is incorrect. The catalog organizes records but does not make the historical decisions
+    or records alike.
 distractors:
 - option: A
-  error: overstates-certainty
-  note: Uncertain readings remain marked as such.
+  error: confuses-access-with-clarity
+  note: The scan links aid inspection, but the faded handwriting itself has not become easier to read.
 - option: C
-  error: wrong-purpose
-  note: The field supports searching, not appearance.
+  error: overstates-certainty
+  note: Uncertain vote totals remain unresolved rather than established conclusively.
 - option: D
-  error: unsupported-duration
-  note: No claim is made about record longevity.
+  error: confuses-index-with-standardization
+  note: The catalog organizes records but does not make the historical decisions or records alike.

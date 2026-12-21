@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: track-treatment-gap-over-time
+  task_shape: compare-series-and-gap-over-time
   concept: fabric-light-exposure
-  evidence_kind: retention-measurements
-  direction: compare-series-at-timepoints
+  evidence_kind: paired-retention-measurements
+  direction: compare-baseline-and-changing-gap
 passage:
   kind: text
   paragraphs:
@@ -39,35 +39,35 @@ stem:
 - type: paragraph
   text: Which statement about the test results is best supported by the graph?
 options:
-  A: The coated fabric retained less color than the control at every later measurement.
-  B: After exposure began, coated fabric retained more color at every measurement.
-  C: The coating will prevent fading after any number of washes.
-  D: Both fabrics retained the same color throughout the exposure period.
+  A: At every later measurement, the control retained more color than the coated fabric.
+  B: Coated fabric retained more color at each later point, with a widening gap.
+  C: The two fabrics began at different retention levels before exposure.
+  D: The coated fabric’s retention remained unchanged after the first measurement.
 key: B
 support:
   quotes:
   - higher values indicate less fading
 rationale:
 - type: paragraph
-  text: Choice B is correct. The coated line remains above the control at each later time, supporting
-    better retention.
+  text: Choice B is correct. Both series begin at 95, then the coated values exceed the control at each
+    time; the difference grows from 8 points at 3 hours to 26 at 12 hours.
 - type: paragraph
-  text: Choice A is incorrect. The coated line is higher, not lower, at the later measurements.
+  text: Choice A is incorrect. After the shared starting value, the coated series is higher at every measurement.
 - type: paragraph
-  text: Choice C is incorrect. The graph ends at 12 hours and gives no results after repeated washing.
+  text: Choice C is incorrect. Both fabrics start at 95 before exposure.
 - type: paragraph
-  text: Choice D is incorrect. The question concerns the pattern after exposure begins; the lines separate
-    across later measurements.
+  text: Choice D is incorrect. The coated value falls from 95 to 72, though it falls less than the control
+    value.
 distractors:
 - option: A
-  error: reversed-series
-  note: The coated line is higher, not lower, at the later measurements.
+  error: reverses-series
+  note: After the shared starting value, the coated series is higher at every measurement.
 - option: C
-  error: extrapolation
-  note: The graph ends at 12 hours and gives no results after repeated washing.
+  error: misreads-baseline
+  note: Both fabrics start at 95 before exposure.
 - option: D
-  error: first-point-only
-  note: The question concerns the pattern after exposure begins; the lines separate across later measurements.
+  error: confuses-relative-with-constant
+  note: The coated value falls from 95 to 72, though it falls less than the control value.
 figure:
   spec: figures/sat-2-r1-q12.fig.yaml
   svg: figures/sat-2-r1-q12.svg

@@ -46,27 +46,27 @@ options:
 key: C
 support:
   quotes:
-  - In the earliest draft, each tree is described as silent
+  - The next version replaces that adjective with “waiting,” and the final version calls the branches
+    “patient.”
+  - revising the poem to make the landscape seem less empty
 rationale:
 - type: paragraph
-  text: Choice C is correct. “Patient” fits the stated effort to make the landscape feel less empty and
-    suggests a quality beyond silence.
+  text: Choice C is correct. “Patient” suggests quiet expectation, fitting the poet’s stated aim of making
+    the landscape seem less empty.
 - type: paragraph
-  text: Choice A is incorrect. The final draft replaces “silent,” so the revision does more than preserve
-    quietness.
+  text: Choice A is incorrect. The final draft replaces “silent” with a word that adds a sense of expectation.
 - type: paragraph
-  text: Choice B is incorrect. The final word suggests a quality, but the passage does not say the branches
-    literally act or speak.
+  text: Choice B is incorrect. The passage does not suggest the branches literally speak or interact.
 - type: paragraph
-  text: Choice D is incorrect. Making the landscape seem less empty does not suggest making it more vacant.
+  text: Choice D is incorrect. The poet was revising toward a less empty landscape, not a more abandoned
+    one.
 distractors:
 - option: A
   error: literal-repetition
-  note: The final draft replaces “silent,” so the revision does more than preserve quietness.
+  note: The final draft replaces “silent” with a word that adds a sense of expectation.
 - option: B
   error: unsupported-personification
-  note: The final word suggests a quality, but the passage does not say the branches literally act or
-    speak.
+  note: The passage does not suggest the branches literally speak or interact.
 - option: D
   error: opposite-purpose
-  note: Making the landscape seem less empty does not suggest making it more vacant.
+  note: The poet was revising toward a less empty landscape, not a more abandoned one.
