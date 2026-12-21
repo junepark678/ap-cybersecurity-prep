@@ -14,7 +14,10 @@ from bc_machine_lib import rounded_text
 Q12 = "bc-5-mcq-b-q12"
 Q13 = "bc-5-mcq-b-q13"
 TASK12 = r"What amount does the model predict at \(t=3\) days, to the nearest thousandth?"
-TASK13 = "Give the alternating-series error bound to the nearest thousandth."
+TASK13 = (
+    "What is the smallest listed guaranteed absolute error bound "
+    "rounded to the nearest thousandth?"
+)
 
 
 def check_q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -70,76 +73,82 @@ def check_q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def check_q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = item or load(Q13)
-    arg, count, omitted = inputs(
+    arg, count, scale, constant, base = inputs(
         item,
         "argument",
         "term_count",
-        "omitted_index",
+        "scale",
+        "constant",
+        "base",
         task=TASK13,
         bindings=[
             bound(
                 "stem",
-                (
-                    r"For \(\arctan(<<argument>>)\), use the first \(<<term_count>>\) terms "
-                    r"of its alternating power series. The first omitted term is "
-                    r"\(-x^<<omitted_index>>/<<omitted_index>>\); its magnitude is "
-                    r"\(x^<<omitted_index>>/<<omitted_index>>\). Give the alternating-series "
-                    "error bound to the nearest thousandth."
-                ),
+                r"For \(f(x)=\ln(<<base>>+x)\), use general term "
+                r"\((-1)^{k+1}x^k/k\) to approximate "
+                r"\(<<scale>>f(<<argument>>)-<<constant>>\) with the first "
+                r"\(<<term_count>>\) terms. What is the smallest listed guaranteed "
+                r"absolute error bound rounded to the nearest thousandth?",
                 "0",
             ),
-            bound("path", "<<argument>>^<<omitted_index>>/<<omitted_index>>"),
+            bound("path", "<<scale>>*<<argument>>^(<<term_count>>+1)/(<<term_count>>+1)"),
         ],
     )
     need(
-        (arg, count, omitted) == (Fraction(9, 10), 3, 7),
-        "frozen alternating-series inputs",
+        (arg, count, scale, constant, base) == (Fraction(51, 100), 5, 5, 2, 1),
+        "frozen logarithmic inputs",
     )
-    x, n = float(arg), int(omitted)
-    value = x**n / n
-    # Independent verification by bounding the alternating tail and direct partial-sum remainder.
-    partial = sum((-1) ** j * x ** (2 * j + 1) / (2 * j + 1) for j in range(int(count)))
-    actual_error = abs(math.atan(x) - partial)
+    x, n, c = float(arg), int(count), float(scale)
+    omitted_index = n + 1
+    value = c * x**omitted_index / omitted_index
+    partial = sum((-1) ** (j + 1) * x**j / j for j in range(1, n + 1))
+    actual_error = c * abs(math.log1p(x) - partial)
+    next_term = c * x ** (omitted_index + 1) / (omitted_index + 1)
     need(
-        actual_error <= value and value - actual_error < x ** (n + 2) / (n + 2),
-        "alternating remainder is bounded by first omitted term",
+        actual_error <= value and value - actual_error < next_term,
+        "alternating logarithmic remainder bound",
     )
     need(
-        rounded_text(value) == "0.068" and abs(value - 0.0685) > 0.0001,
+        rounded_text(value) == "0.015" and abs(value - 0.0155) > 0.0001,
         "stable thousandth rounding",
     )
     opts = item["options"]
     need(
-        opts["A"] == r"\(0.068\)"
-        and opts["B"] == r"\(0.118\)"
-        and opts["C"] == r"\(0.159\)"
-        and opts["D"] == r"\(0.478\)",
+        opts["A"] == r"\(0.015\)" and opts["B"] == r"\(0.035\)"
+        and opts["C"] == r"\(0.088\)" and opts["D"] == r"\(0.113\)",
         "every numeric distractor",
     )
     need(item["key"] == item["slot"]["planned_key"] == "A", "frozen key")
+    stem = item["stem"][0]["text"]
     need(
-        "first omitted term is \\(-x^7/7\\)" in item["stem"][0]["text"]
-        and "alternating-series error bound" in item["stem"][0]["text"],
-        "stem states the signed omitted term and requests its error bound",
+        "use general term" in stem and "smallest listed guaranteed absolute error bound" in stem,
+        "series and task wording",
+    )
+    need(
+        "first omitted term" not in stem and "alternating-series" not in stem,
+        "stem leaves theorem step to student",
     )
     need(
         [d["error"] for d in item["distractors"]]
-        == ["use-last-included-term", "divide-next-power-by-term-count", "omit-denominator"],
+        == ["use-last-included-term-index", "omit-denominator", "wrong-power-and-index"],
         "distractor diagnoses",
+    )
+    need(
+        all(float(opts[k].strip(r"\()")) > value - 0.0005 for k in ("B", "C", "D")),
+        "all distractors exceed keyed rounded bound",
     )
     return checked_numeric(
         item,
         value,
-        x**n * (1 / n),
-        ["first-omitted-term-bound", "direct-omitted-term-evaluation"],
+        c * (x**omitted_index / omitted_index),
+        ["logarithmic-maclaurin-bound", "scaled-first-omitted-term"],
         "A",
         {
-            "B": ("use-last-included-term", x**5 / 5),
-            "C": ("divide-next-power-by-term-count", x**7 / 3),
-            "D": ("omit-denominator", x**7),
+            "B": ("use-last-included-term-index", c * x**n / n),
+            "C": ("omit-denominator", c * x**omitted_index),
+            "D": ("wrong-power-and-index", c * x**4 / 3),
         },
     )
-
 
 def mutation_checks() -> None:
     for iid, fn, param, bad in [
