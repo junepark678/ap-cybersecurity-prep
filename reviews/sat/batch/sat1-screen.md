@@ -74,3 +74,15 @@ comparison and their shared stem show that the same three punctuation errors rem
 The coach and pulsar also use a clock cue to signal regularity. The moss and bat
 transition questions now distinguish the intended relations. A separate defect in
 the comet sentence is recorded under the Reading and Writing editorial pass.
+
+## Revised pilot at 4fcba4df
+
+Inventory `0a9830e91c8c7a9004cad19a5661becf7f857f362d8255e2c6a2b7ba4bba8ec2`
+covers all 147 items and 10,731 pairs. Of 482 hits, 386 had unchanged hashes
+and existing dispositions. A separate GPT-6.2 Sol editor reviewed 54 new stem
+matches and 42 other candidates, finding no cross-item clue. All four earlier
+objections were resolved. The theater question now compares colon positions
+and the pulsar question no longer uses the clock analogy. Two new observations
+also cover prior objections. The ledger combines both reasons at each of these
+ordered pairs. Standalone defects in upper reading items 9, 25 and 27 remain
+in the editorial and solve reports.

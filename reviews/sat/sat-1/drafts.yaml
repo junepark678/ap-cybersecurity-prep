@@ -6454,6 +6454,67 @@ editorial:
   - sat-1-F044
   - sat-1-F045
   - sat-1-F046
+- id: sat-1-E007
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r1-q05
+  - sat-1-r1-q10
+  - sat-1-r1-q13
+  - sat-1-r1-q27
+  - sat-1-r2-upper-q05
+  - sat-1-r2-upper-q06
+  - sat-1-r2-upper-q07
+  - sat-1-r2-upper-q08
+  - sat-1-r2-upper-q09
+  - sat-1-r2-upper-q11
+  - sat-1-r2-upper-q12
+  - sat-1-r2-upper-q13
+  - sat-1-r2-upper-q14
+  - sat-1-r2-upper-q16
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q18
+  - sat-1-r2-upper-q25
+  - sat-1-r2-upper-q26
+  - sat-1-r2-upper-q27
+  source_sha256: 493c045befa363b89a8917ab9afc752c2b8b6dd3295d9a23794701ae02cf0304
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-four.md
+  findings:
+  - sat-1-F047
+  - sat-1-F048
+  - sat-1-F049
+  - sat-1-F050
+  - sat-1-F051
+  - sat-1-F052
+  - sat-1-F053
+  - sat-1-F054
+  - sat-1-F055
+  - sat-1-F056
+- id: sat-1-E008
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-m1-q16
+  - sat-1-m2-upper-q04
+  - sat-1-m2-upper-q09
+  - sat-1-m2-upper-q17
+  - sat-1-m2-upper-q21
+  source_sha256: 0ca3641153856303c16f71a5baca6536e39fec0497c85b9f733c8dd9e945f837
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/math-round-four.md
+  findings:
+  - sat-1-F057
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -6500,13 +6561,13 @@ findings:
 - id: sat-1-F007
   item: sat-1-r2-upper-q11
   kind: figure
-  status: open
+  status: fixed
   summary: Replace the gray square legend keys with the actual solid/filled and dashed/open line samples.
     The current legend encodes series by a grayscale difference the plotted lines do not use.
 - id: sat-1-F008
   item: sat-1-r2-upper-q11
   kind: rationale
-  status: open
+  status: fixed
   summary: "B\u2019s initial readings are accurate, but the graph does not establish that the storm surge\
     \ had yet to arrive. Remove that timing claim from B or acknowledge its lack of support in the explanation."
 - id: sat-1-F009
@@ -6525,7 +6586,7 @@ findings:
 - id: sat-1-F011
   item: sat-1-m1-q16
   kind: time
-  status: open
+  status: fixed
   summary: The shortest route is one two-step linear equation and one substitution. Recalibrate the hard
     105-second estimate or add reasoning demand within linear-function composition.
 - id: sat-1-F012
@@ -6583,7 +6644,7 @@ findings:
 - id: sat-1-F020
   item: sat-1-m2-upper-q21
   kind: rationale
-  status: open
+  status: fixed
   summary: "Give the direct bound 3x + y = 3(x + 2y) \u2212 5y \u2264 42 and show (14, 0) satisfies all\
     \ three constraints. The existing vertex argument invokes an optimization rule without explaining\
     \ it."
@@ -6596,7 +6657,7 @@ findings:
 - id: sat-1-F022
   item: sat-1-m1-q16
   kind: clue
-  status: open
+  status: fixed
   summary: 'Independent round-two evidence: The D metadata stops after substituting 4 into 6x + 1, which
     yields 25. Include substituting 10 and adding 25 + 61 to reproduce choice D.'
 - id: sat-1-F023
@@ -6664,14 +6725,14 @@ findings:
 - id: sat-1-F032
   item: sat-1-r2-upper-q12
   kind: ambiguity
-  status: open
+  status: fixed
   summary: 'Independent round-two evidence: Describe the improvement as greatest at a moderate glass share
     and smaller at a high share. This makes the hypothesis compatible with the 30 percent result retaining
     part of the improvement over zero glass.'
 - id: sat-1-F033
   item: sat-1-r1-q10
   kind: rationale
-  status: open
+  status: fixed
   summary: D asserts that the inherited pattern stayed unchanged. The passage does not establish whether
     that underlying pattern changed when birds added phrases. The distractor note also says D compares
     singing accuracy, which it never does.
@@ -6699,21 +6760,21 @@ findings:
 - id: sat-1-F037
   item: sat-1-r2-upper-q11
   kind: clue
-  status: open
+  status: fixed
   summary: Three choices repeat the actual downstream height and time. The only choice that changes the
     time otherwise copies the key, while the remaining two contradict their own stated numbers. This makes
     the keyed time recoverable from the options alone.
 - id: sat-1-F038
   item: sat-1-r2-upper-q11
   kind: rationale
-  status: open
+  status: fixed
   summary: B claims 10 feet at 8 hours, when the plotted value is 7 feet. C gives the correct heights
     and times but calls the peaks simultaneous. The rationale misdescribes both options, and the distractor
     notes also miss those distinctions.
 - id: sat-1-F039
   item: sat-1-r2-upper-q12
   kind: rationale
-  status: open
+  status: fixed
   summary: The C distractor note says it fails to show the benefit being erased. The tested hypothesis
     and data retain a benefit of 2 fewer cracks per kilometer at 30 percent glass. C omits the high-share
     comparison.
@@ -6727,21 +6788,21 @@ findings:
 - id: sat-1-F041
   item: sat-1-r2-upper-q16
   kind: ambiguity
-  status: open
+  status: fixed
   summary: The passage already contains across, the closing dash and sharply. The keyed insertion repeats
     across and sharply, and every other insertion also repeats those words. Align the blank and choices
     so the keyed answer completes the sentence actually shown.
 - id: sat-1-F042
   item: sat-1-r2-upper-q17
   kind: ambiguity
-  status: open
+  status: fixed
   summary: Odile already identifies which sister is meant, so the following description of her journal
     calls for paired commas. No choice supplies the closing comma after letters. Supply that comma and
     align the key and explanation with the resulting sentence.
 - id: sat-1-F043
   item: sat-1-m1-q16
   kind: rationale
-  status: open
+  status: fixed
   summary: Option B is tagged evaluates-f-not-g, but its note and rationale both describe reporting only
     g(10) = 31. Use an error tag for omitting the first addend.
 - id: sat-1-F044
@@ -6760,6 +6821,83 @@ findings:
 - id: sat-1-F046
   item: sat-1-m2-upper-q21
   kind: rationale
-  status: open
+  status: fixed
   summary: The rationale says option D (46) is obtained at (14, 4), where x + 9y is 50. The distractor
     metadata obtains 46 by using 8y. Align the choice and explanation with a single stated error.
+- id: sat-1-F047
+  item: sat-1-r1-q13
+  kind: rationale
+  status: open
+  summary: The distractor note says A does not compare matched sizes, but A gives matched counts at both
+    the small and large endpoints. Its implied gaps of 1 and 12 already support the hypothesis. D is stronger
+    because it also gives the medium result and states all three gaps explicitly.
+- id: sat-1-F048
+  item: sat-1-r1-q27
+  kind: rationale
+  status: open
+  summary: B invents a motive for building the bridge. The 1893 and 1900 shipment rates do not establish
+    when growth began, so the rationale and distractor note cannot rule out growth before the bridge opened
+    simply by calling growth the later event.
+- id: sat-1-F049
+  item: sat-1-r2-upper-q06
+  kind: rationale
+  status: open
+  summary: C says gate control continued after the raids began. It does not explicitly rule out a defensive
+    use, as the rationale and distractor note claim. The passage explicitly introduces a later defensive
+    purpose and does not establish continued gate control.
+- id: sat-1-F050
+  item: sat-1-r2-upper-q08
+  kind: ambiguity
+  status: open
+  summary: "The worn treadle suggests attachment to his mother\u2019s loom. The open-ended stem accepts\
+    \ a possible reason, and neither the stem nor the text requires that reason to account for the village\u2019\
+    s orders. Asking about fulfilling current orders would distinguish C."
+- id: sat-1-F051
+  item: sat-1-r2-upper-q09
+  kind: key
+  status: open
+  summary: D does not identify which condition had higher recall for initially unconfident pairs. The
+    passage supplies no absolute rates for confident pairs, so it cannot show that initially unconfident
+    pairs had higher recall overall.
+- id: sat-1-F052
+  item: sat-1-r2-upper-q09
+  kind: ambiguity
+  status: open
+  summary: "The stem does not require a comparison across both sets of pairs. A accurately describes the\
+    \ similarity for confident pairs without a causal claim. B\u2019s phrase \u201Csleep-related difference\u201D\
+    \ can also be read as a difference between the two groups."
+- id: sat-1-F053
+  item: sat-1-r2-upper-q09
+  kind: ambiguity
+  status: open
+  summary: The final sentence says volunteers were assigned to subgroups using confidence, but confidence
+    was recorded for each word pair. The two sleep conditions group volunteers and the confidence marks
+    classify their pairs.
+- id: sat-1-F054
+  item: sat-1-r2-upper-q14
+  kind: rationale
+  status: open
+  summary: "Completing the sentence with D says the tax change enabled the guild to keep prices high.\
+    \ The rationale and distractor note instead discuss whether the tax itself enabled high prices. The\
+    \ evidence does not connect the repeal to the guild\u2019s ability to maintain its posted price."
+- id: sat-1-F055
+  item: sat-1-r2-upper-q25
+  kind: rationale
+  status: open
+  summary: The rationale and distractor note reject C for omitting the planting year, which D also omits.
+    C gives the storm year and measurement but does not explicitly identify the garden as rooftop, specify
+    that the area is roof area, or identify roof rainfall as the denominator.
+- id: sat-1-F056
+  item: sat-1-r2-upper-q27
+  kind: ambiguity
+  status: open
+  summary: The stem explicitly requires attribution to the report. C attributes the belief to the restorers
+    without mentioning the report, contrary to its rationale. D says the report established what the notes
+    present as a belief. A changes the belief to a claim about construction, and B substitutes the fire
+    as the cause.
+- id: sat-1-F057
+  item: sat-1-m2-upper-q04
+  kind: figure
+  status: open
+  summary: The text fallback presents Bus, Bicycle, and Car as values of Commuter type, then lists three
+    unlabeled counts per group. Identify the modes as column headers and pair each count with its mode.
