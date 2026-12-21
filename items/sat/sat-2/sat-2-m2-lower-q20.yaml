@@ -25,57 +25,70 @@ provenance:
     or adapted.
 fingerprint:
   task_shape: rectangular-prism-surface-area
-  concept: sum-of-three-face-pairs
+  concept: infer-dimensions-from-base-perimeter-and-volume
   evidence_kind: symbolic-measurement
   direction: find-total-face-area
 stem:
 - type: paragraph
-  text: A rectangular storage container has interior dimensions of 4 centimeters by 7 centimeters by 9
-    centimeters. What is the total area, in square centimeters, of its six interior rectangular faces?
+  text: A rectangular storage container has a rectangular base with a perimeter of 30 centimeters. Its
+    length is 9 centimeters, and its interior volume is 810 cubic centimeters. What is the total area,
+    in square centimeters, of its six interior rectangular faces?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The three distinct face areas are \(4(7)=28\), \(4(9)=36\), and \(7(9)=63\)
-    square centimeters. Each occurs twice, so the total is \(2(28+36+63)=2(127)=254\). Independently,
-    the two faces of each type have areas 56, 72, and 126, whose sum is 254.
+  text: Choice B is correct. Since the base perimeter is 30 centimeters, twice the sum of its length and
+    width is 30, so the width is 15-9=6 centimeters. The volume is length times width times height, so
+    the height is 810/(9*6)=15 centimeters. The three distinct face areas are 9*6=54, 9*15=135, and
+    6*15=90 square centimeters. Each occurs twice, giving 2*(54+135+90)=558.
 - type: paragraph
-  text: 'Choice A is incorrect. Uses only the 4-by-7 and 7-by-9 pairs, doubling their areas but omitting
-    the two 4-by-9 faces: 2(28+63)=182.'
+  text: Choice A is incorrect. Correctly infers the width and height but omits one pair of opposite faces,
+    giving 2*(54+135)=378.
 - type: paragraph
-  text: Choice C is incorrect. Doubles the three face areas but calculates 7 times 9 as 69, giving 266.
+  text: Choice C is incorrect. Treats the base perimeter as the width, then finds a height of 810/(9*30)=3
+    centimeters. The resulting surface area is 2*(270+27+90)=774.
 - type: paragraph
-  text: Choice D is incorrect. Doubles the three face areas but calculates 4 times 9 as 48, giving 2(28+48+63)=278.
+  text: Choice D is incorrect. Finds the correct base width of 6 centimeters but divides the volume only
+    by the length, giving a height of 90 centimeters. The resulting surface area is 2*(54+810+540)=2808.
 distractors:
+- option: C
+  error: treats-perimeter-as-width
+  note: Uses width 30 and height 3, then gets 2*(270+27+90)=774.
+- option: D
+  error: divides-volume-by-length-only
+  note: Finds height 90 by dividing 810 only by 9, then gets 2*(54+810+540)=2808.
 - option: A
   error: omits-one-face-pair
-  note: 'Uses only the 4-by-7 and 7-by-9 pairs, doubling their areas but omitting the two 4-by-9 faces:
-    2(28+63)=182.'
-- option: C
-  error: miscomputes-face-product
-  note: Doubles the three face areas but calculates 7 times 9 as 69, giving 266.
-- option: D
-  error: miscomputes-other-face-product
-  note: Doubles the three face areas but calculates 4 times 9 as 48, giving 2(28+48+63)=278.
-skeleton: Calculate the areas of the three different pairs of opposite rectangular faces and add all six
-  face areas.
+  note: Omits the pair of 6-by-15 faces, giving 2*(54+135)=378.
+skeleton: Infer the base width from its perimeter, infer the height from volume, then sum the areas of the
+  three pairs of opposite faces.
 params:
-  l: 4
-  w: 7
-  h: 9
+  l: 9
+  p: 30
+  v: 810
 task: What is the total area, in square centimeters, of its six interior rectangular faces?
 bindings:
 - in: stem
-  text: A rectangular storage container has interior dimensions of <<l>> centimeters by <<w>> centimeters
-    by <<h>> centimeters. What is the total area, in square centimeters, of its six interior rectangular
-    faces?
+  text: A rectangular storage container has a rectangular base with a perimeter of <<p>> centimeters. Its
+    length is <<l>> centimeters, and its interior volume is <<v>> cubic centimeters. What is the total area,
+    in square centimeters, of its six interior rectangular faces?
 - in: path
-  text: 2*(<<l>>*<<w>>+<<l>>*<<h>>+<<w>>*<<h>>)
+  text: <<p>>/2-<<l>>
+- in: path
+  text: <<v>>/(<<l>>*6)
+- in: path
+  text: 2*(<<l>>*6+<<l>>*15+6*15)
 options:
-  A: '182'
-  B: '254'
-  C: '266'
-  D: '278'
+  A: '378'
+  B: '558'
+  C: '774'
+  D: '2808'
 key: B
 calculator_path:
 - op: evaluate
-  expr: 2*(4*7+4*9+7*9)
-  reads: '254'
+  expr: 30/2-9
+  reads: '6'
+- op: evaluate
+  expr: 810/(9*6)
+  reads: '15'
+- op: evaluate
+  expr: 2*(9*6+9*15+6*15)
+  reads: '558'
