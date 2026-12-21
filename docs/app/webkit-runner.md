@@ -168,3 +168,18 @@ The local evidence directory is `/home/june/.cache/apcy-487-proof/`: it holds
 Playwright `results.json` files, `control-checked-in.log`, `runner-diff.log`, `vitest.log`,
 `vitest-read-package-offline.log`, `make-control.py`, and `independent.woff2`.
 These are local artifacts, not checked-in files or native AppImage evidence.
+
+## Reproducing the release tests on a fresh checkout
+
+If Vitest reports that exam 1 needs council clearance, check the print
+inputs before investigating browser fonts. From the repository root, run
+`node app/scripts/released.ts --renders`. For each listed exam the release
+check needs `build/<exam>/pdf/pages.json` and `build/<exam>/pdf/key.csv`.
+Run [the release render script](../../.github/render-release.sh) in the
+[print environment](../pdf.md) to reproduce those inputs. A mismatch with
+the reviewed inventory still blocks the release.
+
+At `282046a0`, fresh inventories and keys for all five legacy exams matched
+the reviewed files byte for byte. With those inputs the two files above
+passed all 17 tests. The full Vitest run passed 3,890 tests, with two
+expected failures, two skips and one todo. No clearance record changed.
