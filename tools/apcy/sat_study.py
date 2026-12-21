@@ -12,6 +12,7 @@ from apcy.pdf import render
 from apcy.pdf.report import ERRORS
 from apcy.pdf.study import documents
 from apcy.study import _slug
+from apcy.study_sections import heading as section_heading
 from apcy.study_sections import links, page, require_body, split_sections
 from apcy.svg_safe import check_svg
 
@@ -19,6 +20,7 @@ ROOT = Path("study-sat")
 PROFILE = Path("profiles/sat/1.json")
 PLAN = Path("plan.md")
 ROLES = ("guides", "practice", "answers")
+SETS = ("mixed", "mixed-two", "graphing", "regression", "reference")
 DOMAIN_ID = re.compile(r"[A-Z]+(?:-[A-Z]+)*")
 
 
@@ -62,6 +64,15 @@ def books_for(domains: list[dict]) -> dict[str, tuple[Path, ...]]:
 def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, int]:
     domains = load_profile(profile)
     books = books_for(domains)
+    for slug in SETS:
+        student = Path("sets", f"{slug}.md")
+        key = Path("answers", f"{slug}.md")
+        has_student, has_key = (root / student).is_file(), (root / key).is_file()
+        if has_student != has_key:
+            raise ValueError(f"{student}: set and matching worked key must both exist")
+        if has_student:
+            books[f"set-{slug}"] = (student,)
+            books[f"set-answers-{slug}"] = (key,)
     plan = page(root, PLAN)
     targets = links(plan)
     guide_paths = {f"guides/{d['id'].lower()}.md" for d in domains}
@@ -70,6 +81,8 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
         raise ValueError("plan.md: link all eight guides and all eight worksheets")
     if any("answers/" in target or target.startswith("answers-") for target in targets):
         raise ValueError("plan.md: answer keys are linked only from practice")
+    if not any(target.startswith("sets/") and target.endswith(".md") for target in targets):
+        raise ValueError("plan.md: link at least one registered set")
 
     docs = documents(root, books, keep_sections=True)
     covered = 0
@@ -129,6 +142,45 @@ def check_collection(root: Path = ROOT, profile: Path = PROFILE) -> tuple[dict, 
                         raise ValueError(f"{where}: link the matching practice prompt")
         covered += len(domain["skills"])
 
+    for slug in SETS:
+        if f"set-{slug}" not in books:
+            continue
+        source = Path("sets", f"{slug}.md")
+        nodes = page(root, source)
+        if any(node.tag in {"h4", "h5", "h6"} for node in nodes):
+            raise ValueError(f"{source}: use only a title and task sections")
+        if any(
+            node.tag in {"h2", "h3"}
+            and re.search(
+                r"worked\s+answers?|answers?|answer\s+keys?|solutions?",
+                section_heading(node),
+                re.I,
+            )
+            for node in nodes
+        ):
+            raise ValueError(f"{source}: worked-answer headings belong in the matching key")
+        answer = f"../answers/{slug}.md"
+        found = [target for target in links(nodes) if target.startswith("../answers/")]
+        if found != [answer] and set(found) != {answer}:
+            raise ValueError(f"{source}: link only its matching worked key")
+        last = nodes[-1] if nodes else None
+        inline = last.children[-1] if last and last.children else None
+        if not inline or inline.type != "inline" or not inline.children:
+            raise ValueError(f"{source}: matching worked key link must be at the end")
+        final = inline.children[-1]
+        if final.type != "link" or final.attrs.get("href") != answer:
+            raise ValueError(f"{source}: matching worked key link must be at the end")
+        _, sections = split_sections(nodes, "h2", source)
+        if not sections:
+            raise ValueError(f"{source}: add task sections")
+        for title, body in sections.items():
+            _, tasks = split_sections(body, "h3", source)
+            if tasks:
+                if any(not part for part in tasks.values()):
+                    raise ValueError(f"{source}: task sections need content")
+            elif not body:
+                raise ValueError(f"{source} / {title}: add content")
+
     for name, doc in docs.items():
         for target, _ in doc.links:
             if target.startswith("answers-") and target.replace("answers-", "practice-") != name:
@@ -155,6 +207,13 @@ def main(argv: list[str]) -> int:
         books, covered = check_collection(ROOT, PROFILE)
         print(f"SAT study coverage: {covered}/30 skills")
         if args.action == "check":
+            complete_sets = all(f"set-{slug}" in books for slug in SETS)
+            if args.complete and not complete_sets:
+                print(
+                    "SAT study: --complete requires all five sets and worked keys",
+                    file=sys.stderr,
+                )
+                return 1
             return int(args.complete and covered != 30)
         return render(ROOT, args.output, args.paper, args.check, study_sources=books)
     except (*ERRORS, OSError, ValueError, json.JSONDecodeError) as error:

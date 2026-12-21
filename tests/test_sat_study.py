@@ -1,5 +1,6 @@
 import json
 import shutil
+from pathlib import Path
 
 import pytest
 from apcy.sat_study import PROFILE as PROFILE_PATH
@@ -13,7 +14,7 @@ def collection(tmp_path):
     shutil.copyfile(PROFILE_PATH, profile_path)
     domains = json.loads(profile_path.read_text())["domains"]
     root = tmp_path / "study-sat"
-    for role in ("guides", "practice", "answers"):
+    for role in ("guides", "practice", "answers", "sets"):
         (root / role).mkdir(parents=True)
     rows = []
     for domain in domains:
@@ -43,6 +44,17 @@ def collection(tmp_path):
             body = f"# {domain['label']}\n\n{' · '.join(links)}\n\n" + "\n".join(sections)
             (root / role / f"{slug}.md").write_text(body)
     (root / "plan.md").write_text("# SAT study\n\n" + "\n".join(rows) + "\n")
+    plan = root / "plan.md"
+    plan.write_text(plan.read_text() + "\n[Timed sets](sets/mixed.md)\n")
+    (root / "sets/README.md").write_text("# Sets\n\n[Mixed](mixed.md)\n")
+    for name in ("mixed", "mixed-two", "graphing", "regression", "reference"):
+        (root / "sets" / f"{name}.md").write_text(
+            f"# {name.title()}\n\n## Tasks\n\n### Task 1\n\nOriginal prompt.\n\n"
+            f"[Open the worked key.](../answers/{name}.md)\n"
+        )
+        (root / "answers" / f"{name}.md").write_text(
+            f"# {name.title()} key\n\n## Task 1\n\nWorked reasoning.\n"
+        )
     return root, profile_path
 
 
@@ -50,7 +62,15 @@ def test_complete_profile_collection_is_covered(collection):
     root, profile = collection
     books, covered = check_collection(root, profile)
     assert covered == 30
-    assert len(books) == 25
+    assert len(books) == 35
+
+
+def test_sets_index_is_excluded_from_render_manifest(collection):
+    root, profile = collection
+    books, _ = check_collection(root, profile)
+    assert "set-mixed" in books
+    assert "set-answers-mixed" in books
+    assert all(Path("sets/README.md") not in paths for paths in books.values())
 
 
 def test_rejects_missing_skill_and_wrong_order(collection):
@@ -116,6 +136,17 @@ def test_cli_complete_flag_uses_checked_collection(collection, monkeypatch, caps
     assert "30/30 skills" in capsys.readouterr().out
 
 
+def test_complete_flag_requires_every_set_and_key(collection, monkeypatch, capsys):
+    root, profile = collection
+    monkeypatch.setattr("apcy.sat_study.ROOT", root)
+    monkeypatch.setattr("apcy.sat_study.PROFILE", profile)
+    for name in ("graphing", "mixed-two", "reference"):
+        (root / "sets" / f"{name}.md").unlink()
+        (root / "answers" / f"{name}.md").unlink()
+    assert main(["check", "--complete"]) == 1
+    assert "requires all five sets and worked keys" in capsys.readouterr().err
+
+
 def test_rejects_a_link_to_the_wrong_skill(collection):
     root, profile = collection
     guide = root / "guides/rw-c.md"
@@ -123,6 +154,22 @@ def test_rejects_a_link_to_the_wrong_skill(collection):
     targets = [line for line in body.splitlines() if "(../practice/rw-c.md#" in line]
     guide.write_text(body.replace(targets[0], targets[1]))
     with pytest.raises(ValueError, match="link the matching practice prompt"):
+        check_collection(root, profile)
+
+
+def test_rejects_set_link_to_another_worked_key(collection):
+    root, profile = collection
+    path = root / "sets/mixed.md"
+    path.write_text(path.read_text().replace("answers/mixed.md", "answers/regression.md"))
+    with pytest.raises(ValueError, match="link only its matching worked key"):
+        check_collection(root, profile)
+
+
+def test_rejects_worked_answer_heading_in_set(collection):
+    root, profile = collection
+    path = root / "sets/mixed.md"
+    path.write_text(path.read_text().replace("### Task 1", "### Worked answer"))
+    with pytest.raises(ValueError, match="worked-answer headings belong"):
         check_collection(root, profile)
 
 
