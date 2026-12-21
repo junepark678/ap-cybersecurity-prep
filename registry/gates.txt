@@ -19,5 +19,5 @@ uv run apcy dupes
 uv run apcy verify exams/fixtures
 uv run apcy blueprint check
 uv run apcy blueprint check blueprints/fixtures --index blueprints/fixtures/index.yaml --exams 2
-uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat
+uv run apcy blueprint sat check --root blueprints/sat --reviews reviews/sat --require-freeze
 uv run apcy council check
