@@ -43,16 +43,16 @@
 <text class="value-label" x="258" y="248" text-anchor="middle" fill="#111111">55</text>
 <circle class="mark" data-series="daily" data-category="4" data-value="46" cx="314" cy="284" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="314" y="275" text-anchor="middle" fill="#111111">46</text>
-<polyline class="series" data-series="twice" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,122 146,197 202,239 258,269 314,305"/>
+<polyline class="series" data-series="twice" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,122 146,218 202,260 258,293 314,326"/>
 <circle class="mark" data-series="twice" data-category="0" data-value="100" cx="90" cy="122" r="6.5" fill="none" stroke="#111111" stroke-width="2.2"/>
-<circle class="mark" data-series="twice" data-category="1" data-value="75" cx="146" cy="197" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="146" y="188" text-anchor="middle" fill="#111111">75</text>
-<circle class="mark" data-series="twice" data-category="2" data-value="61" cx="202" cy="239" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="202" y="230" text-anchor="middle" fill="#111111">61</text>
-<circle class="mark" data-series="twice" data-category="3" data-value="51" cx="258" cy="269" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="258" y="260" text-anchor="middle" fill="#111111">51</text>
-<circle class="mark" data-series="twice" data-category="4" data-value="39" cx="314" cy="305" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="314" y="296" text-anchor="middle" fill="#111111">39</text>
+<circle class="mark" data-series="twice" data-category="1" data-value="68" cx="146" cy="218" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="146" y="209" text-anchor="middle" fill="#111111">68</text>
+<circle class="mark" data-series="twice" data-category="2" data-value="54" cx="202" cy="260" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="251" text-anchor="middle" fill="#111111">54</text>
+<circle class="mark" data-series="twice" data-category="3" data-value="43" cx="258" cy="293" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="258" y="284" text-anchor="middle" fill="#111111">43</text>
+<circle class="mark" data-series="twice" data-category="4" data-value="32" cx="314" cy="326" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="317" text-anchor="middle" fill="#111111">32</text>
 <text class="x-title" x="202" y="466" text-anchor="middle" fill="#111111">Week</text>
 <text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Water remaining (mL)</text>
 <line class="swatch" x1="62" y1="36" x2="78" y2="36" stroke="#111111" stroke-width="2"/>

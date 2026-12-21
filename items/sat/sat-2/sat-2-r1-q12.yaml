@@ -39,8 +39,8 @@ stem:
 - type: paragraph
   text: Which statement about the results is best supported by the graph?
 options:
-  A: After week 1, the difference between schedules narrowed at each measurement.
-  B: The daily schedule left more water later; its advantage stayed level, narrowed, then widened.
+  A: From week 1 onward, the gap narrowed at every measurement.
+  B: The daily schedule left more water; its advantage was 14, 14, 12, then 14 mL.
   C: The larger-dose schedule left more water after week 1, although both series declined.
   D: The daily schedule’s advantage grew by the same amount from one week to the next.
 key: B
@@ -49,27 +49,29 @@ support:
   - weighed the trays at the end of each week to estimate water remaining
 rationale:
 - type: paragraph
-  text: Choice B is correct. At weeks 1–4 the daily values (82, 68, 55, 46) exceed the larger-dose
-    values (75, 61, 51, 39); the gaps are 7, 7, 4, then 7 mL.
+  text: Choice B is correct. The daily values (82, 68, 55, 46) exceed the larger-dose values (68,
+    54, 43, 32) at weeks 1–4; subtracting gives gaps of 14, 14, 12, and 14 mL.
 - type: paragraph
-  text: Choice A is incorrect. The gap holds at 7 mL from weeks 1 to 2 and then widens from 4 to
-    7 mL.
+  text: Choice A is incorrect. The gaps hold at 14 mL from weeks 1 to 2, narrow to 12 at week 3,
+    then widen to 14 at week 4.
 - type: paragraph
-  text: Choice C is incorrect. At every later week, the larger-dose value is lower than the small-daily
+  text: Choice C is incorrect. At each later week, the larger-dose value is lower than the small-daily
     value.
 - type: paragraph
-  text: Choice D is incorrect. The gaps change 7, 7, 4, and 7 mL, so the advantage does not grow
-    by a constant amount.
+  text: Choice D is incorrect. The daily schedule’s advantage changes by 0, 2, and −2 mL across
+    successive weeks, not by a constant amount.
 distractors:
 - option: A
-  error: misreads-baseline
-  note: The gap holds at 7 mL from weeks 1 to 2 and then widens from 4 to 7 mL.
+  error: misreads-trend
+  note: The gaps hold at 14 mL from weeks 1 to 2, narrow to 12 at week 3, then widen to 14 at week
+    4.
 - option: C
-  error: false-equality
-  note: At every later week, the larger-dose value is lower than the small-daily value.
+  error: reverses-series
+  note: At each later week, the larger-dose value is lower than the small-daily value.
 - option: D
-  error: unsupported-outcome
-  note: The gaps change 7, 7, 4, and 7 mL, so the advantage does not grow by a constant amount.
+  error: false-constant-change
+  note: The daily schedule’s advantage changes by 0, 2, and −2 mL across successive weeks, not by
+    a constant amount.
 figure:
   spec: figures/sat-2-r1-q12.fig.yaml
   svg: figures/sat-2-r1-q12.svg
@@ -77,4 +79,4 @@ figure:
     with the categories 0, 1, 2, 3 and 4; the vertical axis shows Water remaining (mL) from 0 to
     120. It shows Small daily doses and Two larger doses.'
   long_description: 'Small daily doses by week: 0: 100; 1: 82; 2: 68; 3: 55; 4: 46. Two larger doses
-    by week: 0: 100; 1: 75; 2: 61; 3: 51; 4: 39.'
+    by week: 0: 100; 1: 68; 2: 54; 3: 43; 4: 32.'

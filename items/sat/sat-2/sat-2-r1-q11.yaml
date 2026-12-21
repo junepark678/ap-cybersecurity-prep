@@ -38,7 +38,7 @@ stem:
 - type: paragraph
   text: Which conclusion is best supported by the graph?
 options:
-  A: The shoreline-following method saved the most time at Point.
+  A: The shoreline-following method saved the most time at Inlet.
   B: The fixed-baseline method took fewer minutes at each site.
   C: The shoreline-following method took fewer minutes at every site.
   D: The two methods differed by exactly 8 minutes at all three sites.
@@ -51,22 +51,25 @@ rationale:
   text: Choice C is correct. At Cove, Point, and Inlet, the shoreline-following values (30, 38,
     40) are below the fixed-baseline values (42, 55, 48).
 - type: paragraph
-  text: Choice A is incorrect. At Point the gap is 55 − 38 = 17 minutes, larger than at Cove (12)
-    or Inlet (8).
+  text: Choice A is incorrect. At Inlet the gap is 48 − 40 = 8 minutes; the largest gap is Point’s
+    55 − 38 = 17 minutes.
 - type: paragraph
-  text: Choice B is incorrect. At each site the fixed-baseline value is higher, so it takes longer.
+  text: Choice B is incorrect. The fixed-baseline values are higher at all three sites (42 vs. 30,
+    55 vs. 38, and 48 vs. 40).
 - type: paragraph
-  text: Choice D is incorrect. The gaps are 12, 17, and 8 minutes, so they are not all 8.
+  text: Choice D is incorrect. The gaps are 12 minutes at Cove, 17 at Point, and 8 at Inlet, not
+    8 minutes at every site.
 distractors:
 - option: A
-  error: reverses-series
-  note: At Point the gap is 55 − 38 = 17 minutes, larger than at Cove (12) or Inlet (8).
+  error: misidentifies-largest-gap
+  note: At Inlet the gap is 48 − 40 = 8 minutes; the largest gap is Point’s 55 − 38 = 17 minutes.
 - option: B
-  error: false-equality
-  note: At each site the fixed-baseline value is higher, so it takes longer.
+  error: reverses-series
+  note: The fixed-baseline values are higher at all three sites (42 vs. 30, 55 vs. 38, and 48 vs.
+    40).
 - option: D
-  error: unsupported-cause
-  note: The gaps are 12, 17, and 8 minutes, so they are not all 8.
+  error: false-equality
+  note: The gaps are 12 minutes at Cove, 17 at Point, and 8 at Inlet, not 8 minutes at every site.
 figure:
   spec: figures/sat-2-r1-q11.fig.yaml
   svg: figures/sat-2-r1-q11.svg
