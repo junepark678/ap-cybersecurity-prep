@@ -124,9 +124,10 @@ skippable break, and it refuses while any slot has no record. Each item gets `do
 question is presented and not scored, so the package carries no key for it (the record keeps its key
 and rationale). The plan title is neutral ("Reading, Writing and Math Practice, form N"): no test
 name or trademark reaches a student-visible title, and a test fails if one does. A figure becomes
-two paragraphs, its alt text and its long description (so the question can be answered from the
-compiled package alone), and the SVG is copied to `figures/` until the v2 figure block (#448)
-exists. The accessible text says what the figure shows and never the answer: rule `item figure`
+the v2 figure block of ADR 0008, exactly as `bc items plan` writes it (`src`, `sha256` of the SVG
+bytes, `alt` and `long_description`), in place of the record's marker or after the passage; there
+is no paragraph fallback, and compile copies the SVG to `figures/` and lists it in the manifest.
+The accessible text says what the figure shows and never the answer: rule `item figure`
 refuses an alt text or description that contains the keyed expression, or a keyed number the spec
 does not itself draw. `--scaffold` (with `--complete`) fills each undrafted slot with a labelled placeholder so a
 partly drafted form can still be compiled as a whole; it is a build check and is never committed
@@ -195,14 +196,15 @@ from a spec by a `geometry` kind of `sat_figures` that is declared and not built
 `sat-1` need it and no pilot slot does. Every figure is grayscale (ink `#111111`, grid `#d0d0d0`, two
 grays for fills), carries a title and axis texts, and passes `safety_problems`: a fixed allowlist of
 elements and attributes, no script, `href`, `style`, external `url()` or non-gray colour, and a
-65,536-byte provisional cap until #448 sets its own. A value a student must read lies on a gridline
+256 KiB cap of ADR 0008; `safety_problems` also runs `svg_safe.check_svg`, the compile-time check,
+so a figure drawn here always compiles. A value a student must read lies on a gridline
 (a multiple of the axis step) or is labelled (`value_labels`, `point_labels`); a bar graph's axis
 starts at 0. The alt text and the long description are generated from the spec and compared whole.
 `check_svg` reads the drawing, not the spec, and recomputes every mark from its pixels.
 
 **Reason.** The BC generator already does the hard part for a function graph, and the SAT data
 displays share one frame, so a pie or any new kind would not be worth the code; the allowlist is
-checkable and will be replaced by the #448 numbers.
+checkable and sits inside the ADR 0008 rules.
 
 **Rejected.** A third-party plotting library (online assets, nondeterministic SVG); copying the BC
 generator into `sat_figures` (two sets of drift); hand-drawn SVG (nothing to read back); a
@@ -321,8 +323,8 @@ item, not of a module); drafting by skill across modules (the module mix is what
 * **Calculator mode (settled).** The blueprint's `switchable` mode is now permitted by the `sat/1`
   profile (`policies.calculator` gained `switchable`), and the plan source writes the blueprint's
   mode unchanged; a complete scaffolded `sat-1` compiles with no override.
-* **Figure block (#448).** Figures are alt-text paragraphs plus a copied SVG until the block exists;
-  the allowlist cap is provisional.
+* **Figure block (settled).** Figures are v2 figure blocks (ADR 0008) and no longer paragraphs; the
+  SVGs `sat_figures` draws pass `svg_safe` at compile time (a test compiles the complete form).
 * **Notes as bullets.** There is no list block, so notes compile to `• ` paragraphs (decision 2).
 * **Geometry figures.** The `geometry` kind is declared, not built; six `sat-1` slots need it.
 * **Mixed namespaces.** `sat-N` uses the BC namespace shape (settings, objects, people).

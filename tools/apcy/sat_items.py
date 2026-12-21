@@ -1100,10 +1100,10 @@ def hashes(items: dict[str, dict[str, Any]], base: Path) -> dict[str, str]:
 # -- the v2 package source ----------------------------------------------------------------------
 
 
-def passage_blocks(item: dict[str, Any]) -> list[dict[str, Any]]:
+def passage_blocks(item: dict[str, Any], base: Path) -> list[dict[str, Any]]:
     """The v2 `passage` of a Reading and Writing item (#373): a paired text is paragraphs labelled
     `Text 1` and `Text 2`; notes are a lead-in paragraph and one bulleted paragraph each (the v2
-    vocabulary has no list block); a table block or the alt-text paragraph of a figure follows."""
+    vocabulary has no list block); a table block or the figure block of a figure follows."""
     passage = item["passage"]
     blocks: list[dict[str, Any]] = []
     if passage["kind"] == "text":
@@ -1126,25 +1126,28 @@ def passage_blocks(item: dict[str, Any]) -> list[dict[str, Any]]:
             }
         )
     if "figure" in item:
-        blocks += figure_blocks(item)
+        blocks.append(figure_block(item, base))
     return blocks
 
 
-def figure_blocks(item: dict[str, Any]) -> list[dict[str, Any]]:
-    """The text stand-in of a figure until the v2 figure block (#448) exists: the alt text, then the
-    long description, so the question can be answered from the compiled package alone."""
+def figure_block(item: dict[str, Any], base: Path) -> dict[str, Any]:
+    """The v2 figure block of an item's figure (ADR 0008): the SVG's file name and digest and its
+    two generated texts, the same block `bc items plan` writes."""
     figure = item["figure"]
-    return [
-        {"type": "paragraph", "text": "Figure. " + figure["alt"]},
-        {"type": "paragraph", "text": "Figure description. " + figure["long_description"]},
-    ]
+    return {
+        "type": "figure",
+        "src": figure["svg"],
+        "sha256": figure_bytes_sha256(item, base),
+        "alt": figure["alt"],
+        "long_description": figure["long_description"],
+    }
 
 
-def stem_blocks(item: dict[str, Any]) -> list[dict[str, Any]]:
+def stem_blocks(item: dict[str, Any], base: Path) -> list[dict[str, Any]]:
     blocks = []
     for block in item["stem"]:
         if block["type"] == "figure":
-            blocks += figure_blocks(item)
+            blocks.append(figure_block(item, base))
         else:
             blocks.append(dict(block))
     return blocks
@@ -1209,8 +1212,8 @@ def plan_source(
     break, with the route thresholds read from the profile; it needs every slot drafted. Otherwise
     only the modules that hold a drafted item are written, in blueprint order, as plain module
     slots (a route needs both its alternatives and every item), which is what the pilot compiles.
-    A figure is carried as the paragraph of its alt text with the SVG copied to `figures/`, as the
-    Calculus BC pilot does until the v2 figure block (#448) exists.
+    A figure is carried as the v2 figure block (ADR 0008), as `bc items plan` writes it: the SVG
+    is copied to `figures/` and the block holds its digest, alt text and long description.
     """
     slots = reservations(record)
     if complete and not scaffold:
@@ -1245,12 +1248,12 @@ def plan_source(
                 "subject": SUBJECT[module["section"]],
                 "domain": slot["domain"],
                 "skill": slot["skill"],
-                "stem": stem_blocks(item),
+                "stem": stem_blocks(item, base),
             }
             if slot["pretest"]:
                 entry["pretest"] = True
             if "passage" in item:
-                entry["passage"] = passage_blocks(item)
+                entry["passage"] = passage_blocks(item, base)
             if slot["format"] == "choice-4":
                 entry["options"] = [item["options"][letter] for letter in LETTERS]
                 key: Any = item["key"]

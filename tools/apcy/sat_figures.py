@@ -12,9 +12,9 @@ docs/drafting/calculus-bc-authoring.md, decision 2). Two generators draw them:
   printed beside its mark (`value_labels`, `point_labels`).
 
 `safety_problems` is the offline-figure allowlist: a fixed set of elements and attributes, no
-script, no `href`, no `style`, no external `url(...)`, grayscale colours only and a size cap. It
-follows the rules #448 sets for the v2 figure block (no scripts, no external references, grayscale,
-a size cap). #448 has not landed; its numbers replace the provisional cap here when it does.
+script, no `href`, no `style`, no external `url(...)`, grayscale colours only and a size cap. It is
+stricter than, and then also runs, the compile-time check of the v2 figure block (ADR 0008,
+`svg_safe.check_svg`, with its 256 KiB cap), so a figure this module draws always compiles.
 
 Geometry figures (triangles, circles, labelled points) are the one SAT figure kind not drawn yet.
 They are drawn by a `geometry` kind of this module when the first geometry slot is drafted (see
@@ -29,7 +29,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-from apcy import bc_figures, bc_items
+from apcy import bc_figures, bc_items, svg_safe
 from apcy.blueprint import schema_violations
 from apcy.yamlio import LoadError, load_yaml
 
@@ -42,8 +42,7 @@ SVG_NS = "http://www.w3.org/2000/svg"
 MARGIN = {"left": 62, "right": 24, "top": 40, "bottom": 62}
 CATEGORY_WIDTH = 56
 BAR_FRACTION = 0.62
-# Provisional until #448 fixes the cap of the figure block.
-SVG_BYTE_CAP = 65536
+SVG_BYTE_CAP = svg_safe.MAX_BYTES
 MINUS = "−"
 
 ALLOWED_ELEMENTS = frozenset(
@@ -517,7 +516,7 @@ def check_svg(spec: dict[str, Any], svg: str) -> list[str]:
     return found
 
 
-# -- the safety allowlist (#448) ----------------------------------------------------------------
+# -- the safety allowlist (ADR 0008) --------------------------------------------------------------
 
 
 def safety_problems(svg: str) -> list[str]:
@@ -550,6 +549,10 @@ def safety_problems(svg: str) -> list[str]:
                 found.append(f"{name} {local}: an external or script reference")
     if re.search(r"(?i)<!ENTITY|<!DOCTYPE", svg):
         found.append("a DOCTYPE or ENTITY declaration")
+    try:
+        svg_safe.check_svg(svg.encode("utf-8"), "figure")
+    except svg_safe.FigureProblem as error:
+        found.append(f"the compile-time figure check refuses it: {error}")
     return found
 
 

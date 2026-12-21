@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from apcy import sat_figures
+from apcy import sat_figures, svg_safe
 
 FIGURES = Path("items/sat/sat-1/figures")
 BAR = FIGURES / "sat-1-m1-q14.fig.yaml"
@@ -64,6 +64,27 @@ def test_every_kind_draws_and_reads_back_to_its_values(make: Any) -> None:
     svg = sat_figures.render(spec)
     assert sat_figures.check_svg(spec, svg) == []
     assert sat_figures.render(spec) == svg  # deterministic
+
+
+def test_every_drawn_figure_passes_the_compile_time_figure_check() -> None:
+    """ADR 0008: each kind's SVG (and each committed one) is accepted by `svg_safe.check_svg`, so a
+    figure the generator draws always compiles."""
+    spec = sat_figures.load_spec(FUNCTION)
+    svgs = [sat_figures.render(make()) for make in (bar, scatter, line)]
+    svgs.append(sat_figures.render(spec))
+    svgs += [path.read_text(encoding="utf-8") for path in FIGURES.glob("*.svg")]
+    assert len(svgs) >= 6
+    for svg in svgs:
+        assert sat_figures.safety_problems(svg) == []
+        svg_safe.check_svg(svg.encode("utf-8"), "figure")
+
+
+def test_a_figure_the_compile_time_check_refuses_is_refused_here() -> None:
+    too_big = "<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'>"
+    too_big += "<!--" + "x" * svg_safe.MAX_BYTES + "--></svg>"
+    assert sat_figures.safety_problems(too_big) != []
+    lowered = sat_figures.render(bar()).replace("viewBox", "viewbox")
+    assert sat_figures.safety_problems(lowered) != []
 
 
 def test_a_moved_bar_is_found_from_the_pixels() -> None:

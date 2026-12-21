@@ -7,6 +7,7 @@ mutated copy, so a rule that stops working fails here and not silently."""
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import re
 import shutil
@@ -16,6 +17,7 @@ from typing import Any
 import pytest
 import yaml
 from apcy import sat_items as I  # noqa: E741
+from apcy import svg_safe
 from apcy.blueprint import schema_violations
 from apcy.sat_cli import sat_main
 from apcy.sat_conform import conform
@@ -406,25 +408,38 @@ def test_a_pretest_question_has_no_key_in_the_package_and_every_route_compiles(
     assert {"r1", "r2-lower", "r2-upper", "m1", "m2-lower", "m2-upper"} == set(scored)
 
 
-def test_the_package_carries_the_long_description_of_a_figure(
-    record: dict[str, Any], items: dict[str, dict[str, Any]]
+def test_the_package_carries_a_figure_as_a_v2_figure_block(
+    record: dict[str, Any], items: dict[str, dict[str, Any]], tmp_path: Path
 ) -> None:
     for name in ("sat-1-m1-q02", "sat-1-m1-q14"):
         item = items[name]
-        texts = [b["text"] for b in I.stem_blocks(item) if b["type"] == "paragraph"]
-        assert any(t == "Figure. " + item["figure"]["alt"] for t in texts), name
-        assert any(
-            t == "Figure description. " + item["figure"]["long_description"] for t in texts
+        blocks = I.stem_blocks(item, BASE)
+        assert not any(
+            b["type"] == "paragraph" and b["text"].startswith("Figure") for b in blocks
         ), name
+        figures = [b for b in blocks if b["type"] == "figure"]
+        assert len(figures) == 1, name
+        digest = hashlib.sha256((BASE / item["figure"]["svg"]).read_bytes()).hexdigest()
+        assert figures[0] == {
+            "type": "figure",
+            "src": item["figure"]["svg"],
+            "sha256": digest,
+            "alt": item["figure"]["alt"],
+            "long_description": item["figure"]["long_description"],
+        }, name
+        # in place: the block sits where the record's marker sits
+        assert [b["type"] for b in item["stem"]] == [b["type"] for b in blocks], name
 
 
 def test_the_figure_text_does_not_state_the_key(
     record: dict[str, Any], items: dict[str, dict[str, Any]]
 ) -> None:
     q02 = items["sat-1-m1-q02"]
-    text = " ".join(b["text"] for b in I.stem_blocks(q02) if b["type"] == "paragraph")
+    block = next(b for b in I.stem_blocks(q02, BASE) if b["type"] == "figure")
+    text = block["alt"] + " " + block["long_description"]
     squashed = text.replace(" ", "").replace("\u2212", "-")
     assert "(x-1)^2-4" not in squashed and "f(x)=" not in squashed.replace("y=f(x)", "")
+    assert "f(3)" not in squashed
     assert check(record, q02) == []
     # a description that works the answer out is refused
     leaky = copy.deepcopy(q02)
@@ -433,6 +448,28 @@ def test_the_figure_text_does_not_state_the_key(
     q14 = copy.deepcopy(items["sat-1-m1-q14"])
     q14["figure"]["alt"] += " The mean is 2.65 books."
     assert "item figure" in rules(check(record, q14))
+
+
+def test_the_complete_form_compiles_with_its_figures_listed(
+    record: dict[str, Any], items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    """Every SVG the SAT generators drew passes ADR 0008's compile-time checks, and the compiled
+    package lists the figures and carries them byte for byte."""
+    source = I.plan_source(record, items, BASE, tmp_path / "src", complete=True, scaffold=True)
+    out = tmp_path / "out"
+    compile_plan(source, out)
+    names = {"sat-1-m1-q02", "sat-1-m1-q14"}
+    for name in names:
+        svg = items[name]["figure"]["svg"]
+        data = (BASE / svg).read_bytes()
+        svg_safe.check_svg(data, svg)
+        assert (out / "figures" / Path(svg).name).read_bytes() == data
+    package = (out / "plan.js").read_text(encoding="utf-8")
+    shipped = {q["id"]: q for q in js_json(out / "questions" / "m1.js")["payload"]["items"]}
+    for name in names:
+        assert Path(items[name]["figure"]["svg"]).name in package
+        figures = [b for b in shipped[name]["stem"] if b["type"] == "figure"]
+        assert figures == [b for b in I.stem_blocks(items[name], BASE) if b["type"] == "figure"]
 
 
 def test_no_trademark_reaches_a_title(

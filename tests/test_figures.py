@@ -51,9 +51,11 @@ PINNED = {
     "fx-paper4": ("1ef42a3d12560960fbec2047d3668499ef6f70300a53f45ac0d3e856df8e574b",
                   "968ee1a9898e4a0ed255de54cf9dac285849c9319ff41e41afdb8f58c6e264ce",
                   "b9b850fd008f1ec4d73dcd46060caab4ea0b13f2044959e2a688f6aa095df1b7"),
-    "fx-sat-routing": ("f33b772846a22179b07165fd6a7d65c28417f03f352f24f438f99f67ea736665",
-                       "38596feb97f44511ed9ec11f88b05af9cac30070df9bd670d8651f0a49349aff",
-                       "e835d5ccd035e5848e9869ddaee339f83589fcc643b550561842a48bc62cafb8"),
+    # Re-pinned by #368/#369: the sat/1 profile's calculator policy gained `switchable`, and the
+    # profile is part of the plan hash; the fixture still carries no figure.
+    "fx-sat-routing": ("59edf01c4b930db9ab180fee7c01e9c9cff0a50f382b6da932158f4214798c8e",
+                       "9ca442cd4e511f70ebb1538ffc0d3717549db920db1ad8ec1ec8761c3ddca82d",
+                       "694fafbc4a77c33b334f9e0d9d4f7da443897dc9a2d843a3f342620702cae673"),
 }
 
 
