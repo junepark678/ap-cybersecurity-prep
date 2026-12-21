@@ -23,7 +23,7 @@ export interface CheckedRoots {
  * otherwise read alike. The roots and stretches of zeros are the `checked` ones; while those are still being found
  * (`null`) the text says so. Without `checked` they are the sampling's own, for looking at the sampling alone.
  */
-export function factsOf(curve: Curve, view: Viewport, columns: number, checked?: CheckedRoots | null): string {
+export function factsOf(curve: Curve, view: Viewport, columns: number, checked?: CheckedRoots | null, hasRootBands = false): string {
   if (curve.coarse && !curve.illConditioned?.length) return graphText.tooCoarse;
   const resolution = (view.xMax - view.xMin) / Math.max(1, columns);
   const some = (values: readonly number[]): string => formatDistinct(values.slice(0, SHOWN), resolution).join(', ') + (values.length > SHOWN ? ', ...' : '');
@@ -43,6 +43,7 @@ export function factsOf(curve: Curve, view: Viewport, columns: number, checked?:
     return parts.join(' ');
   }
   const spans = checked ? checked.zeroSpans : curve.zeroSpans.map(([from, to]) => [formatAt(from, resolution), formatAt(to, resolution)] as const);
+  if (hasRootBands) parts.push(graphText.pointsBandsFound);
   if (spans.length) {
     const list = spans.slice(0, 4).map(([from, to]) => graphLine('spanFromTo', { from, to })).join(', ') + (spans.length > 4 ? ', ...' : '');
     parts.push(graphLine(checked ? 'zeroFrom' : 'zeroOn', { list }));
@@ -52,6 +53,6 @@ export function factsOf(curve: Curve, view: Viewport, columns: number, checked?:
   if (roots.length) {
     const id = partial ? (curve.rootsLimited ? 'rootsFoundMore' : 'rootsFound') : curve.rootsLimited ? 'rootsMore' : 'rootsAt';
     parts.push(graphLine(id, { list: formatDistinct(roots, resolution).join(', ') }));
-  } else if (visible > 0 && spans.length === 0) parts.push(partial ? graphText.noRootsFound : graphText.noRoots);
+  } else if (visible > 0 && spans.length === 0 && !hasRootBands) parts.push(partial ? graphText.noRootsFound : graphText.noRoots);
   return parts.join(' ');
 }

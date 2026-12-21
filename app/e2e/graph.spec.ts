@@ -87,7 +87,7 @@ const PRESETS = {
   },
   curvature: {
     expressions: ['f(x)=sin(40x)', 'g(x)=x^3-6x', 'h(x)=1/(1+25x^2)'],
-    facts: [/Appears as one piece at this zoom\. Roots at x = .*and more that are not listed\./, /Roots at x = -2\.44949, 0, 2\.44949\./, /Appears as one piece at this zoom\. No sign change or touch of zero found in view\./]
+    facts: [/Appears as one piece at this zoom\..*Root intervals are listed below\..*Roots found at x = .*and more that are not listed; there may be others where the curve is too fine to resolve\./, /Roots at x = -2\.44949, 0, 2\.44949\./, /Appears as one piece at this zoom\. No sign change or touch of zero found in view\./]
   },
   roots: {
     expressions: ['f(x)=x^3-4x', 'g(x)=sin(x)', 'h(x)=x^2-2'],
@@ -919,7 +919,12 @@ test.describe('graph panel: nothing is claimed that was not settled (round 3 of 
       await rowField(page, 1).fill(text);
       for (const columns of [800, 850]) {
         await fitColumns(page, columns);
-        await expect(facts).toHaveText(`Appears as one piece at this zoom. Roots at x = ${root}.`);
+        if (text === '(x-pi)^2') {
+          await expect(facts).toContainText('Root intervals are listed below.');
+          await expect(page.locator('.Graph__pointsStatus')).toContainText(/possible root between 3\.1[0-9]* and 3\.1[0-9]*\./);
+          await expect(facts).not.toContainText('Roots at x = 3.14159.');
+          await expect(facts).not.toContainText('No roots found');
+        } else await expect(facts).toHaveText(`Appears as one piece at this zoom. Roots at x = ${root}.`);
       }
     }
     await rowField(page, 1).fill('(x-1)^2');
@@ -1059,7 +1064,11 @@ test.describe('graph panel: the sampler paths that passed by chance (round 4 of 
     await rowField(page, 1).fill('1-cos(x)');
     for (const columns of [618, 646, 850]) {
       await fitColumns(page, columns);
-      await expect(facts).toHaveText('Appears as one piece at this zoom. Roots at x = -6.28319, 0, 6.28319.');
+      await expect(facts).toContainText('Root intervals are listed below.');
+      await expect(page.locator('.Graph__pointsStatus')).toContainText(/possible root between -6\.28318[0-9]* and -6\.28318[0-9]*\./);
+      await expect(page.locator('.Graph__pointsStatus')).toContainText(/possible root between 6\.28318[0-9]* and 6\.28318[0-9]*\./);
+      await expect(facts).not.toContainText('Roots at x = -6.28319, 0, 6.28319.');
+      await expect(facts).not.toContainText('No roots found');
     }
     await snap(page, 'one-minus-cos');
   });
