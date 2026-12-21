@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The right triangle, the point on its leg and the four ratios are composed for this form from general knowledge of right triangles, area and trigonometric ratios; no published, practice or public-domain question was consulted, quoted or adapted.
+  statement: The right triangle, the point on its leg and the four ratios are composed for this form from general knowledge of right triangles, area and trigonometric ratios; no published, practice or public-domain question was consulted, quoted or adapted. Edited by gpt-6-luna (openai) after independent review.
 fingerprint:
   task_shape: sine-of-angle-between-a-segment-and-the-hypotenuse
   concept: area-two-ways-in-a-triangle
@@ -45,7 +45,7 @@ options:
 key: A
 rationale:
 - type: paragraph
-  text: Choice A is correct. Triangle \(ADC\) has base \(DC = 12\) and its height from \(A\) is \(AB = 15\), so its area is \(\frac{1}{2}(12)(15) = 90\). Also \(BC = 8 + 12 = 20\), so \(AC = \sqrt{15^2 + 20^2} = 25\), and \(AD = \sqrt{15^2 + 8^2} = 17\). The area is also one half the product of \(AD\) and \(AC\) and the sine of the angle between them, so \(90 = \frac{1}{2}(17)(25)\sin\theta\), where \(\theta\) is angle \(DAC\), and \(\sin\theta = \frac{180}{425} = \frac{36}{85}\).
+  text: Choice A is correct. Drop a perpendicular from \(D\) to \(AC\), meeting it at \(E\). By the triangle area formula, using base \(DC=12\) and perpendicular height \(AB=15\), area \(ADC=\frac12(12)(15)=90\). Using base \(AC\) and height \(DE\), the same formula gives \(90=\frac12 AC\cdot DE\). Since \(AC=25\), \(DE=\frac{180}{25}=\frac{36}{5}\). Also \(BC = 8 + 12 = 20\), so \(AC = \sqrt{15^2 + 20^2} = 25\), and \(AD = \sqrt{15^2 + 8^2} = 17\). Triangle \(ADE\) is right at \(E\), so \(\sin(DAC)=\frac{DE}{AD}=\frac{36/5}{17}=\frac{36}{85}\).
 - type: paragraph
   text: Choice B is incorrect because \(\frac{28}{85} = \frac{4}{5} - \frac{8}{17}\) subtracts the sine of angle \(BAD\) from the sine of angle \(BAC\), and a sine of a difference of angles is not a difference of sines. Choice C is incorrect because \(\frac{12}{25}\) is \(\frac{DC}{AC}\), which would be the sine of angle \(DAC\) only if angle \(ADC\) were a right angle. Choice D is incorrect because \(\frac{4}{5}\) is \(\frac{BC}{AC}\), the sine of the larger angle \(BAC\).
 distractors:

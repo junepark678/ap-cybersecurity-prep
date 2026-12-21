@@ -16,7 +16,8 @@ slot:
 provenance:
   author: {model: claude-sonnet-5-5, family: claude}
   original: true
-  statement: The notes, the reading room and its founder are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The notes, the reading room and its founder are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
   registered:
     settings: [Marlowe Street Reading Room]
     people: [Ada Pruitt]
@@ -41,7 +42,7 @@ options:
   A: Founded by the bookbinder Ada Pruitt, the Marlowe Street Reading Room began with about 400 volumes from her own shelves.
   B: Opened in 1931 for dock workers, the Marlowe Street Reading Room stayed open until ten each night so they could visit after work.
   C: By 1950, the Marlowe Street Reading Room had grown from its first shelves of donated books to a collection of 3,200 volumes.
-  D: Opened in 1931 as a free library, the Marlowe Street Reading Room now shares its building with a small neighborhood archive.
+  D: Opened in 1931 as a free library, the Marlowe Street Reading Room is housed in a building that now holds a small neighborhood archive.
 key: B
 support:
   notes: [1, 3]

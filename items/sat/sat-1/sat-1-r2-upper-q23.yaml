@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The teaching case, the town of Tarrow, its mayor and its water law are invented for this form; no historical account or published text was consulted, quoted or adapted.
+  statement: >-
+    The teaching case, the town of Tarrow, its mayor and its water law are invented for this form; no historical account or published text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the transition choices, explanation and distractor notes to clarify the argument structure.
   registered:
     settings:
     - Tarrow
@@ -37,26 +38,26 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Still,
-  B: Moreover,
-  C: Consequently,
-  D: Likewise,
+  A: Even so,
+  B: Similarly,
+  C: For example,
+  D: As a result,
 key: A
 support:
   quotes:
   - many accounts credit the mayor's speech of 1891 for the town's clean-water law
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The first two sentences give reasons to credit the speech: it was admired and the law followed it. The last sentence says that, according to the minutes, a committee had drafted the law two years earlier and the speech announced a decision already made, which undercuts that credit, and Still marks a point that holds despite the concession just made.'
+  text: 'Choice A is correct. The first two sentences present the case for crediting the speech: it was admired, and the law followed it. The final sentence turns to the minutes, whose earlier draft and already-made decision undermine that apparent link. Even so marks this reversal in the argument.'
 - type: paragraph
-  text: Choice B would add a point in the same direction, but the minutes weaken the claim for the speech. Choice C would make the minutes a result of the speech and the law, though they report a decision already made before the speech. Choice D would suggest the minutes agree with the earlier sentences, but they point away from the speech as the cause.
+  text: Choice B would signal that the minutes support a parallel account, but their timeline challenges the speech's credited role. Choice C would frame the minutes as an instance of the speech's influence, though they show the decision preceded it. Choice D would make the minutes a consequence of the speech, though they document earlier work and a decision already made.
 distractors:
 - option: B
   error: addition-for-counter
-  note: Adds a further point in the same direction, but the minutes undercut the credit given to the speech.
+  note: Signals a parallel account supporting the speech's credited role, but the minutes' timeline challenges that role.
 - option: C
-  error: result-for-counter
-  note: Signals that the minutes follow from the speech and the law, but the minutes report a decision already made before the speech.
+  error: example-for-counter
+  note: Would make the minutes an instance of the speech's influence, but the minutes show the decision preceded the speech.
 - option: D
-  error: likeness-for-counter
-  note: Signals that the minutes match what came before, but the minutes point away from the speech as the cause.
+  error: result-for-counter
+  note: Makes the minutes a consequence of the speech, but they document earlier drafting and a decision already made.

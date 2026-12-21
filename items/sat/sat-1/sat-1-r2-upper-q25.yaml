@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The notes, the school and the garden are invented for this form and written from the author's own ideas; no published text, study or measurement was consulted, quoted or adapted.
+  statement: >-
+    The notes, the school and the garden are invented for this form and written from the author's own ideas; no published text, study or measurement was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the task goal, choices and explanations to require evidence selection against explicit constraints.
   registered:
     settings:
     - Pinecrest Academy
@@ -39,12 +40,12 @@ passage:
   - On a hot day that summer, the roof under the garden was about 8 degrees Celsius cooler than the bare roof next door.
 stem:
 - type: paragraph
-  text: The student wants to introduce the garden and describe its effect on storm runoff. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants to identify the garden, planting year, roof area, and retention result with the storm year, all in one sentence. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: Pinecrest Academy's rooftop garden, which was planted in 2019, sat above a roof about 8 degrees Celsius cooler than the bare roof next door on one hot day.
-  B: According to the school's flow meter, about 60 percent of the rain that fell on the roof of Pinecrest Academy was held back in one large storm in 2022.
-  C: Pinecrest Academy's rooftop garden, which was planted in 2019, has beds of sedum and native grasses chosen to survive dry spells.
-  D: During one large storm, the rooftop garden planted on about 400 square meters of flat roof at Pinecrest Academy held back about 60 percent of the rain that fell on the roof.
+  A: Planted in 2019 across about 400 square meters, Pinecrest Academy's garden held back about 60 percent of the rain in every storm, while the roof was 8 degrees Celsius cooler on one hot day.
+  B: Planted in 2019 across about 400 square meters, Pinecrest Academy's garden held back about 60 percent of the rain in one large storm; its roof was about 8 degrees Celsius cooler on one hot day.
+  C: Across about 400 square meters, Pinecrest Academy's garden held back about 60 percent of the rain in one large storm in 2022, as measured by the school's flow meter.
+  D: Pinecrest Academy’s rooftop garden, planted in 2019 on about 400 square meters of flat roof, held back about 60 percent of the rain that fell on the roof during one large storm in 2022.
 key: D
 support:
   notes:
@@ -52,16 +53,16 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice D is correct. It combines note 1, which introduces the garden and the area it was planted on, with note 3, which reports that the garden held back about 60 percent of the rain in one large storm, so it both introduces the garden and describes its effect on storm runoff.
+  text: Choice D is correct. It identifies the garden at Pinecrest Academy, gives its 2019 planting year and area of about 400 square meters of flat roof, and reports the retention result with the storm year, all in one sentence. Choice A includes the planting year, area, and outcomes, but falsely extends the storm result to every storm and omits the year. Choice B includes the planting year, area, runoff result, and cooling comparison, but omits the storm year. Choice C gives the area and correctly scoped retention result with the storm year, but omits the planting year. Only D meets every part of the goal.
 - type: paragraph
-  text: Choice A draws on notes 1 and 4 and introduces the garden, but reports a cooler roof on one day, which is a different effect. Choice B draws on note 3 and reports the runoff result, but it never names or describes the garden. Choice C draws on notes 1 and 2 and introduces the garden but gives no effect on runoff.
+  text: Choice A combines the area and both measured outcomes, but improperly generalizes the runoff result from one large storm to every storm. Choice B combines the area, the runoff result, and the separate temperature comparison, but omits the storm's year. Choice C gives the area and correctly bounded flow-meter result with its year, but omits when the garden was planted; D alone meets the full goal.
 distractors:
 - option: A
-  error: wrong-effect-temperature
-  note: Introduces the garden, but reports the roof temperature on one day, which is a different effect from the effect on storm runoff.
+  error: runoff-scope-overclaim
+  note: Gives the planting year and roof area, but overstates the result from one storm as applying to every storm and omits the storm year.
 - option: B
-  error: result-without-introduction
-  note: Gives an accurate runoff result, but it never names or describes the garden, so it meets only half of the goal.
+  error: storm-year-omitted
+  note: Gives the planting year, roof area, and runoff result, but leaves out the storm's stated year.
 - option: C
-  error: description-without-effect
-  note: Introduces the garden, but gives no effect on storm runoff, so it meets only half of the goal.
+  error: planting-year-omitted
+  note: Gives the roof area and correctly scoped retention result with the storm year, but omits when the garden was planted.

@@ -17,10 +17,13 @@ slot:
   subject_area: literature
 provenance:
   author:
-    model: claude-sonnet-5-5
-    family: claude
+    model: gpt-6-luna
+    family: openai
   original: true
-  statement: The passage, the playwright and the drafts it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage, the playwright and the drafts it describes are invented for this form and written
+    from the author''s own ideas; no published, practice or public-domain text was consulted, quoted or
+    adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review. Editorial
+    revision: gpt-6-luna (openai).'
   registered:
     people:
     - Ivo Kessar
@@ -32,32 +35,41 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'In the surviving drafts of the playwright Ivo Kessar''s last comedy, the gardener, a minor character at first, gets longer lines with each revision, while the lines of the hero, a celebrated actor-manager, are trimmed again and again: his longest speech runs to forty lines in the first draft and four in the last. This pattern suggests that Kessar came to regard ______'
+  - In the surviving drafts of Ivo Kessar's last comedy, the gardener's lines grow longer in each revision.
+    The hero's longest speech, by contrast, contracts from forty lines to four. In the final draft, the
+    gardener also delivers the only line that prompts the other characters to change their plans, though
+    the hero still appears in the final scene. These changes suggest that Kessar came to regard ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: the hero as a character who needed more lines than the first draft gave him.
-  B: the gardener as more important to the comedy than he had first thought.
-  C: the whole comedy as too long and in need of further cutting from every part.
-  D: the gardener as a role that could be dropped without loss to the comedy.
+  A: the gardener as receiving more stage time, as his lines lengthen through the revisions.
+  B: the gardener as more consequential, as his role expands while the hero’s speech contracts.
+  C: the comedy as needing uniform cuts because one speech was shortened substantially.
+  D: the hero as still important, since he remains present in the final scene.
 key: B
 support:
   quotes:
-  - gets longer lines with each revision
-  - are trimmed again and again
+  - the gardener's lines grow longer in each revision
+  - the only line that prompts the other characters to change their plans
 rationale:
 - type: paragraph
-  text: Choice B is correct. The gardener began as a minor character and received longer lines in every revision, while the hero's longest speech fell from forty lines to four, so the pattern suggests that Kessar came to see the gardener as more important than he had first thought.
+  text: Choice B is correct. A captures only the expanding lines, and D only the hero’s continued presence.
+    The gardener’s line that changes the others’ plans, paired with his growing role and the hero’s shrinking
+    speech, supports the broader conclusion that the gardener became more consequential.
 - type: paragraph
-  text: Choice A reverses the pattern, since the hero's lines were cut with each revision. Choice C goes beyond the text, which describes cuts for one character and additions for another and not general trimming. Choice D contradicts the lengthening of the gardener's lines.
+  text: Choice A is supported by the longer lines but does not account for their effect on the plot or
+    the hero’s contraction. Choice C generalizes one speech’s cut to the whole comedy. Choice D relies
+    on the hero’s presence while overlooking the paired changes in dramatic function and emphasis.
 distractors:
 - option: A
-  error: reverses-pattern
-  note: Reverses the pattern, since the hero's lines were cut with each revision.
+  error: one-revision-detail
+  note: The gardener’s lines do expand, but this alone does not establish the shift in dramatic consequence
+    shown by the other evidence.
 - option: C
-  error: unsupported-extension
-  note: Goes beyond the evidence, since the text shows cuts to one character and additions to another, not a general trimming.
+  error: generalizes-one-cut
+  note: One shortened speech does not show uniform cuts, especially as the gardener’s lines expand.
 - option: D
-  error: contradicts-lengthening
-  note: Contradicts the lengthening of the gardener's lines in every revision.
+  error: one-presence-detail
+  note: The hero remains in the final scene, but this alone does not account for the gardener’s expanding
+    role and change-making line.

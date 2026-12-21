@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The kayak rental shop and its prices are invented for this form; the graph and the question are composed from general knowledge of linear functions and no published, practice or public-domain question was consulted or adapted.
+  statement: The kayak rental shop and its prices are invented for this form; the graph and the question are composed from general knowledge of linear functions and no published, practice or public-domain question was consulted or adapted. Edited by gpt-6-luna (openai) after independent review.
   registered:
     settings:
     - kayak rental shop
@@ -39,7 +39,7 @@ figure:
   spec: figures/sat-1-m2-upper-q06.fig.yaml
   svg: figures/sat-1-m2-upper-q06.svg
   alt: Graph of the curve Total cost on the interval from x = 2 to 8, with 2 marked points.
-  long_description: Reading from left to right, the curve Total cost starts at (2, 12), rises to (8, 30). The curve Total cost has the marked points (3, 15) and (5, 21).
+  long_description: Reading from left to right, the curve Total cost starts at (2, 12), rises to (8, 30). The curve Total cost has the marked points (3, 15) (labelled) and (5, 21) (labelled).
 key:
 - '6'
 rationale:
