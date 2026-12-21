@@ -24,17 +24,17 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: frequency-selective-signal-attenuation
+  concept: archival-playback-hiss-reduction
   evidence_kind: measured-band-specific-signal-loss
   direction: identify-uneven-attenuation
 passage:
   kind: text
   paragraphs:
-  - At a coastal monitoring station, technicians tested a filter that separates radio transmissions
-    into frequency bands before they reach a receiver. With the filter in place, interference in
-    the upper band fell by 18 units, while interference in the lower band fell by 4 units. Some
-    interference remained in both bands. The filter therefore ______ interference more strongly
-    in the upper band.
+  - At the Bellweather Sound Archive, conservators compared two playback filters while preparing
+    a fragile 1930s interview for a public exhibition. In the upper frequency band, the filter reduced
+    the hiss recorded on the archival copy by 18 units; in the lower band, it reduced hiss by 4
+    units. The transfer notes say some hiss remained in each band. In the conservators’ account
+    of the listening test, the filter ______ the upper-band hiss more strongly.
 stem:
 - type: paragraph
   text: Which choice best completes the text?
@@ -46,35 +46,34 @@ options:
 key: B
 support:
   quotes:
-  - interference in the upper band fell by 18 units
-  - interference in the lower band fell by 4 units
-  - Some interference remained in both bands
+  - reduced the hiss recorded on the archival copy by 18 units
+  - it reduced hiss by 4 units
+  - some hiss remained in each band
 rationale:
 - type: paragraph
   text: Choice B is correct. “Attenuated” means reduced in strength, matching the measured falls
     in both bands and the larger fall in the upper band.
 - type: paragraph
-  text: Choice A is incorrect. The readings show that interference fell in both bands, rather than
-    increasing.
+  text: Choice A is incorrect. The transfer notes report that the filter reduced hiss in both frequency
+    bands, rather than increasing it.
 - type: paragraph
-  text: Choice C is incorrect. The unequal drops do not show whether the final interference levels
-    are equal or unequal, because their starting levels are not given; the passage establishes only
-    that the upper-band reduction is larger. The readings show less interference within each band,
-    not a transfer between bands.
+  text: Choice C is incorrect. The unequal drops do not show whether the final hiss levels are equal,
+    because their starting levels are not given; the passage establishes only that the upper-band
+    reduction is larger. It shows less hiss within each band, not a transfer between bands.
 - type: paragraph
-  text: Choice D is incorrect. The readings measure a reduction in interference itself, not merely
+  text: Choice D is incorrect. The listening test measures a reduction in hiss itself, not merely
     a concealment of its effects.
 distractors:
 - option: A
   error: reverses-effect
-  note: The readings show that interference fell in both bands, rather than increasing.
+  note: The transfer notes report that the filter reduced hiss in both frequency bands, rather than
+    increasing it.
 - option: C
   error: changes-location
-  note: The unequal drops do not show whether the final interference levels are equal or unequal,
-    because their starting levels are not given; the passage establishes only that the upper-band
-    reduction is larger. The readings show less interference within each band, not a transfer between
-    bands.
+  note: The unequal drops do not show whether the final hiss levels are equal, because their starting
+    levels are not given; the passage establishes only that the upper-band reduction is larger.
+    It shows less hiss within each band, not a transfer between bands.
 - option: D
   error: substitutes-appearance
-  note: The readings measure a reduction in interference itself, not merely a concealment of its
+  note: The listening test measures a reduction in hiss itself, not merely a concealment of its
     effects.
