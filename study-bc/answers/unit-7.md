@@ -12,8 +12,10 @@ The derivative is \(-8e^{-2x}\), equal to \(-2y\). At \(x=0\), \(y=4\). Both the
 
 **Calculator lab — Check a proposed solution**
 
-By the power rule, \(y'=6x^2-6x\), so at \(x=1\), \(y'=0\). The app row
-`derivative(2*x^3-3*x^2+1,1)` returns \(0\), in \(y\)-units per \(x\)-unit;
+Substitution gives \(y(0)=1\). The power rule gives
+\(y'=6x^2-6x=6x(x-1)\), as required for every real input. At \(x=1\)
+the equation predicts zero slope. The app row
+`derivative(2*x^3-3*x^2+1,1)` gives a value near zero and
 the hand derivative independently confirms it. This checks the proposed
 derivative value at one input only: the incorrect constant proposal \(y'=0\)
 also matches at \(x=1\), but fails at \(x=2\), where the actual derivative is

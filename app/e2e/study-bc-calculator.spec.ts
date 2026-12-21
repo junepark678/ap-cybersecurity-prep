@@ -77,10 +77,46 @@ test('Unit 9 worksheet inputs draw polar paths, find the angle roots, and evalua
   await expect(row(calculator, 4)).toHaveAccessibleDescription(/^= 41\.20123\d*$/);
 });
 
-test('authoring examples use the same graph trace and scalar row for sequences and derivatives @file', async ({ page, appUrl }) => {
+for (const [unit, result] of [[2, 4], [3, 108], [4, -2], [6, 1.5], [7, 0], [8, 2]] as const) {
+  test(`Unit ${unit} worksheet evaluates the hand result in the calculator @file`, async ({ page, appUrl }) => {
+    const calculator = await openLab(page, appUrl);
+    const inputs = await labBlocks(unit);
+    expect(inputs).toHaveLength(1);
+    await enterRows(calculator, inputs);
+    const field = row(calculator, 1);
+    await expect(field).toHaveAccessibleDescription(/^= /);
+    const description = await field.evaluate(element => {
+      const ids = element.getAttribute('aria-describedby')?.split(/\s+/) ?? [];
+      return ids.map(id => document.getElementById(id)?.textContent).join(' ').trim();
+    });
+    expect(Number(description.replace(/^= /, '').replace('−', '-'))).toBeCloseTo(result, 6);
+  });
+}
+
+for (const [unit, radius] of [[1, Math.SQRT2], [5, 2]] as const) {
+  test(`Unit ${unit} worksheet finds both crossings in the text list @file`, async ({ page, appUrl }) => {
+    const calculator = await openLab(page, appUrl);
+    const inputs = await labBlocks(unit);
+    expect(inputs).toHaveLength(1);
+    await enterRows(calculator, inputs);
+    await calculator.getByLabel('Show', { exact: true }).selectOption({ label: 'Roots' });
+    const roots = calculator.getByRole('listbox', { name: 'Points found' }).getByRole('option');
+    await expect(roots).toHaveCount(2);
+    const labels = await roots.allTextContents();
+    for (const [index, expected] of [-radius, radius].entries()) {
+      const match = /^Root of y1\(([-\d.]+), 0\)$/.exec(labels[index]!.replace('−', '-'));
+      expect(Number(match?.[1])).toBeCloseTo(expected, 5);
+    }
+  });
+}
+
+test('Unit 10 worksheet traces three finite geometric sums @file', async ({ page, appUrl }) => {
   const calculator = await openLab(page, appUrl);
-  await enterRows(calculator, ['seq(1/2^n,n,1,5)', 'derivative(x^3,2)']);
+  const inputs = await labBlocks(10);
+  expect(inputs).toHaveLength(1);
+  await enterRows(calculator, inputs);
   await expect(row(calculator, 1)).toHaveAccessibleDescription('Graphed as seq1');
-  await trace(calculator, 'n', '3', 'seq1: n = 3, term = 0.125.');
-  await expect(row(calculator, 2)).toHaveAccessibleDescription('= 12');
+  for (const n of [1, 3, 5]) {
+    await trace(calculator, 'n', String(n), `seq1: n = ${n}, term = ${1 - 2 ** -n}.`);
+  }
 });

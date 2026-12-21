@@ -11,8 +11,8 @@ A reservoir starts with \(40\) \(\text{m}^3\). Its net inflow rate is \(3t-2\) \
 **Calculator lab — Net inflow over a time interval**
 
 Use the reservoir rate above. Predict the signed net change by integrating by
-hand, then check it with a definite integral. Explain why a negative rate at
-some times does not make the total change negative. The output is a volume in
+hand, then check it with a definite integral. Decide whether a negative rate at
+some times forces the total change to be negative. The output is a volume in
 \(\text{m}^3\).
 
 Open **Calculator** in a section that allows graphing, select **Graphing** under
@@ -20,7 +20,6 @@ Open **Calculator** in a section that allows graphing, select **Graphing** under
 **Reset view**. Type each row and press **Enter** after each.
 
 ```text
-f(x)=3*x-2
 integral(3*x-2,0,2)
 ```
 

@@ -27,7 +27,7 @@ Under **Trace a path or sequence**, choose the sequence and enter \(n=1\), then
 accessible text readout at every trace value.
 
 **Paper route.** Compute the three requested finite sums directly and use
-\(S_5=\frac{(1/2)(1-(1/2)^5)}{1-1/2}\) as an independent check.
+the finite geometric sum formula as an independent check.
 
 ## Geometric series
 

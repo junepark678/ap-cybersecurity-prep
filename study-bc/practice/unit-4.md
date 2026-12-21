@@ -22,9 +22,9 @@ Use a tangent line at \(x=9\) to estimate \(\sqrt{9.2}\). State whether the esti
 
 A particle has position \(s(t)=t^2-4t+1\) meters for \(0\le t\le5\) seconds. Find (v(t)), (a(t)), and when it changes direction.
 
-**Calculator lab — A cart’s instantaneous speed**
+**Calculator lab — Velocity and speed on a track**
 
-A cart moves along a straight track with position \(s(t)=t^2+3t\) meters, where
+A cart moves along a straight track with position \(s(t)=20+6t-2t^2\) meters, where
 \(t\) is measured in seconds. Predict its instantaneous velocity at \(t=2\),
 including the sign and units. Set up a numerical derivative with position as
 the input function and time as the evaluation point. Start with an empty
@@ -32,12 +32,13 @@ graphing calculator, select **Radians**, press **Reset view**, then type the
 row below and press **Enter**.
 
 ```text
-derivative(x^2+3*x,2)
+derivative(20+6*x-2*x^2,2)
 ```
 
 Read the result from the calculator’s text readout. Compare it with your hand
 prediction and explain what the sign says about the cart’s direction. State the
-units of the result and name one limitation of using a numerical estimate.
+speed at that instant and explain why velocity and speed can differ in sign.
+Give both units and one limitation of numerical estimation.
 
 **Paper route.** Differentiate \(s(t)\) by hand and evaluate at \(t=2\). Check
 the sign using positions just before and after \(t=2\), and include meters per

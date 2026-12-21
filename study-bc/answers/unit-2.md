@@ -10,6 +10,15 @@
 
 The average rate is \((10-2)/(3-1)=4\) meters per second. Since (r'(t)=2t), the instantaneous rate at (1) is (2) meters per second. The nearby secant from (1) to (1+h) has slope (2+h), tending to (2).
 
+**Calculator lab — Read an instantaneous rate**
+
+By the power rule, \(s'(t)=2t\), so the instantaneous velocity at \(t=2\) s
+is \(4\) m/s, positive in the direction of increasing position. The app row
+`derivative(x^2+1,2)` returns \(4\). The secant slope from \(2\) to \(2+h\)
+is \(((2+h)^2+1-5)/h=4+h\), which tends to \(4\); this supports both the
+size and sign of the result. The calculator error against the exact hand result
+is \(|4-4|=0\) m/s.
+
 ## Power, sum and exponential rules
 
 \(g'(x)=12x^3-10x+2e^x\), so (g'(0)=2). At zero the polynomial derivative terms vanish, leaving the exponential contribution.
@@ -25,12 +34,3 @@ The outputs \(|x-2|\) approach zero from both sides and (k(2)=0), so the functio
 ## Tangent line equations
 
 Here (m(1)=0) and \(m'(x)=3x^2-1\), so the slope is (2). The line is (y=2(x-1)), which gives (y=0=m(1)) at \(x=1\).
-
-**Calculator lab — Read an instantaneous rate**
-
-By the power rule, \(s'(t)=2t\), so the instantaneous velocity at \(t=2\) s
-is \(4\) m/s, positive in the direction of increasing position. The app row
-`derivative(t^2+1,2)` returns \(4\). The secant slope from \(2\) to \(2+h\)
-is \(((2+h)^2+1-5)/h=4+h\), which tends to \(4\); this supports both the
-size and sign of the result. The calculator error against the exact hand result
-is \(|4-4|=0\) m/s.

@@ -44,15 +44,15 @@ and ask students to interpret each output with units. Give a paper route using
 the same model for students without a calculator build.
 
 Put the static expression rows in fenced `text` blocks in the order students
-enter them. The Unit 9 browser test reads these directly from the worksheet,
-uses the public Calculator controls, and feeds the displayed roots back into
-the area row. For each new lab, use the same controls in
+enter them. The browser tests read the inputs directly from all ten worksheets
+and use the public Calculator controls. In Unit 9 the displayed roots become
+the integration bounds. For each new lab, use the same controls in
 [study-bc-calculator.spec.ts](../app/e2e/study-bc-calculator.spec.ts) and compare
 the trace, points or row result with values derived independently of the app.
 Allow for the displayed precision. For a sequence, the test shows how to enter
-`seq(1/2^n,n,1,5)` as a whole row and trace `n=3` to see `0.125`. For a
-numerical derivative, it checks the scalar row `derivative(x^3,2)` against
-`12`. Integration uses `integral(expression,lower,upper)`. Write the
+`seq(1-1/2^n,n,1,5)` as a whole row and trace `n=3` to see `0.875`. For a
+numerical derivative, it checks the scalar row `derivative(x^2+1,2)` against
+`4`. Integration uses `integral(expression,lower,upper)`. Write the
 expression in `x` even when the worksheet uses another variable.
 
 From `app/`, build once and run the focused test. Use the existing locked

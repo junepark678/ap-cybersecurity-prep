@@ -22,10 +22,13 @@ For \(f(x)=\sqrt{x}\), \(f(9)=3\) and \(f'(9)=1/6\). Thus \(L(9.2)=3+(1/6)(0.2)=
 
 \(v(t)=2t-4\) meters per second and \(a(t)=2\) meters per second squared. Velocity is zero at \(t=2\), negative before and positive after, so direction changes at 2 seconds. The positive acceleration is consistent with velocity increasing through zero.
 
-**Calculator lab — A cart’s instantaneous speed**
+**Calculator lab — Velocity and speed on a track**
 
-For \(s(t)=t^2+3t\), \(s'(t)=2t+3\), so \(s'(2)=7\). The exact numerical
-derivative result is \(7\) meters per second. It is positive, so the cart moves
-in the positive track direction. As a check, \(s(2+h)-s(2)=7h+h^2\), whose
-quotient by \(h\) tends to \(7\) as \(h\to0\). A numerical estimate depends on
-finite precision and a finite step size.
+Differentiating \(s(t)=20+6t-2t^2\) gives \(v(t)=6-4t\). The calculator
+displays a velocity of \(-2\) meters per second at \(t=2\). The cart
+moves toward decreasing position. Its speed is the magnitude, \(2\) meters
+per second. Copying the signed velocity as the speed would make it negative.
+
+As a check, \(s(2+h)-s(2)=-2h-2h^2\), so the difference quotient tends
+to \(-2\). A numerical estimate can lose precision when nearby positions
+are rounded before subtraction.
