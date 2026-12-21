@@ -1,0 +1,82 @@
+import json
+import shutil
+
+import pytest
+from apcy.sat_study import PROFILE as PROFILE_PATH
+from apcy.sat_study import check_collection, main
+
+
+@pytest.fixture
+def collection(tmp_path):
+    profile_path = tmp_path / "profile.json"
+    shutil.copyfile(PROFILE_PATH, profile_path)
+    domains = json.loads(profile_path.read_text())["domains"]
+    root = tmp_path / "study-sat"
+    for role in ("guides", "practice", "answers"):
+        (root / role).mkdir(parents=True)
+    rows = []
+    for domain in domains:
+        slug = domain["id"].lower()
+        rows.append(
+            f"| {domain['label']} | [Guide](guides/{slug}.md) "
+            f"| [Worksheet](practice/{slug}.md) |"
+        )
+        for role in ("guides", "practice", "answers"):
+            links = ["[Collection](../plan.md)"]
+            if role == "guides":
+                links.append(f"[Practice](../practice/{slug}.md)")
+            if role == "practice":
+                links.append(f"[Answers](../answers/{slug}.md)")
+            sections = []
+            for skill in domain["skills"]:
+                sections.extend([
+                    f"## {skill['id']} {skill['label']}", "", "Original practice content.", "",
+                ])
+            body = f"# {domain['label']}\n\n{' · '.join(links)}\n\n" + "\n".join(sections)
+            (root / role / f"{slug}.md").write_text(body)
+    (root / "plan.md").write_text("# SAT study\n\n" + "\n".join(rows) + "\n")
+    return root, profile_path
+
+
+def test_complete_profile_collection_is_covered(collection):
+    root, profile = collection
+    books, covered = check_collection(root, profile)
+    assert covered == 30
+    assert len(books) == 25
+
+
+def test_rejects_missing_skill_and_wrong_order(collection):
+    root, profile = collection
+    path = root / "guides/m-pda.md"
+    body = path.read_text()
+    body = body.replace("## M-PDA-02 Percentages", "## M-PDA-99 Percentages")
+    path.write_text(body)
+    with pytest.raises(ValueError, match="expected profile skill headings in order"):
+        check_collection(root, profile)
+
+
+def test_rejects_missing_guide_link(collection):
+    root, profile = collection
+    readme = root / "plan.md"
+    readme.write_text(readme.read_text().replace("[Guide](guides/rw-c.md)", "Guide pending"))
+    with pytest.raises(ValueError, match="link all eight guides"):
+        check_collection(root, profile)
+
+
+def test_rejects_answers_linked_from_guide(collection):
+    root, profile = collection
+    guide = root / "guides/rw-i.md"
+    body = guide.read_text().replace(
+        "[Practice]", "[Answers](../answers/rw-i.md) · [Practice]"
+    )
+    guide.write_text(body)
+    with pytest.raises(ValueError, match="only practice may link answers"):
+        check_collection(root, profile)
+
+
+def test_cli_complete_flag_uses_checked_collection(collection, monkeypatch, capsys):
+    root, profile = collection
+    monkeypatch.setattr("apcy.sat_study.ROOT", root)
+    monkeypatch.setattr("apcy.sat_study.PROFILE", profile)
+    assert main(["check", "--complete"]) == 0
+    assert "30/30 skills" in capsys.readouterr().out
