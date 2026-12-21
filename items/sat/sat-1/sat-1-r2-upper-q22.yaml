@@ -33,28 +33,30 @@ passage:
   - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. ______ high-desert moss can survive months dried out, then green after rain.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice completes the text with the most logical transition and supporting inference?
 options:
-  A: For instance,
-  B: Meanwhile,
-  C: Therefore,
-  D: Similarly,
+  A: "For instance, the moss remains alive while dried, then resumes growth after rain."
+  B: "Meanwhile, the moss continues growing while dried, then resumes growth after rain."
+  C: "Therefore, the moss remains alive while dried, so it must have grown throughout the drought."
+  D: "Similarly, rain reveals the moss endured dry months, with green color marking uninterrupted growth."
 key: A
 support:
   quotes:
   - survival means the moss stayed alive
 rationale:
 - type: paragraph
-  text: Choice A is correct. The prior claims distinguish the observable return of activity from the continued life that makes a return possible. The example's dried interval establishes survival; turning green marks resumed activity, not growth throughout the drought. For instance introduces the case that makes both claims concrete.
+  text: >-
+    Choice A is correct. The prior claims distinguish survival during dormancy from the return of growth after rain. The example supports both parts: the moss remains alive while dried, and greening marks renewed activity. For instance introduces a case illustrating that distinction. Choice B uses the right relation but wrongly says growth continues during dormancy; C gives the appropriate inference about survival but claims growth continued; D correctly notes survival but wrongly treats the rain as merely revealing ongoing growth.
 - type: paragraph
-  text: Choice B would shift to something occurring at the same time, but the final sentence gives a specific example of survival during dormancy. Choice C would present drought survival as a result of the distinction. Choice D would suggest a likeness rather than introduce a specific example.
+  text: >-
+    Choice B's transition suits an accompanying event, but its claim that growth continues while dried contradicts dormancy. Choice C wrongly presents continued growth as a consequence, despite correctly recognizing survival. Choice D's comparison is not the needed example, and its claim that green color marks uninterrupted growth confuses resumed activity with growth during dormancy.
 distractors:
 - option: B
   error: time-shift-for-example
-  note: Shifts attention to simultaneous events, but the final sentence gives a specific example of survival during dormancy.
+  note: The simultaneous-event transition could connect related observations, but the sentence wrongly claims growth continues during dormancy.
 - option: C
   error: result-for-example
-  note: Signals a result, but the final sentence illustrates the distinction rather than giving its consequence.
+  note: The survival inference is sound, but the sentence incorrectly says the moss grew throughout the drought.
 - option: D
   error: likeness-for-example
-  note: Signals a likeness, but the final sentence gives a specific case of survival during dormancy.
+  note: The sentence correctly implies survival through dry months, but wrongly says growth was uninterrupted.
