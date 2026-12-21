@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage is invented for this form and written from the author's own ideas about predators and kelp; no study, data set or published text was consulted, quoted or adapted.
+  statement: The passage is invented for this form and written from the author's own ideas about predators and kelp; no study, data set or published text was consulted, quoted or adapted. Copy edit by gpt-6-luna (openai).
 fingerprint:
   task_shape: identify-main-idea
   concept: predator-shapes-kelp-forest
@@ -29,7 +29,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - When sea otters were hunted nearly to extinction along one northern coast, the kelp forests there began to vanish. Sea urchins, which otters eat, multiplied without check and grazed the kelp down to bare rock. After the otters were protected and their numbers recovered, the urchins grew scarce and the kelp returned.
+  - When sea otters were hunted nearly to extinction along one northern coast, the kelp forests there began to vanish. Sea urchins, which otters eat, multiplied without check and grazed the kelp down to bare rock. After the otters were protected and their numbers recovered, the urchins grew scarce and the kelp returned. Along the coast, long kelp fronds formed a canopy near the surface. Small fish sheltered among the stems.
 stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
