@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q13
+slot:
+  number: 13
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: find-a-quadratic-zero
+  concept: factoring-and-graph-intercepts
+  evidence_kind: symbolic
+  direction: select-solution
+stem:
+- type: paragraph
+  text: What is the smaller solution to the equation \(x^2 - 7x + 10 = 0\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The expression factors as (x - 2)(x - 5), so its zeros are 2 and 5. The graph
+    of y = x^2 - 7x + 10 crosses the x-axis at both values; the smaller zero is 2.
+- type: paragraph
+  text: Choice B is incorrect. Uses the x-coordinate of the vertex, halfway between the two zeros, instead of a zero.
+- type: paragraph
+  text: Choice C is incorrect. Identifies the larger x-intercept instead of the smaller one.
+- type: paragraph
+  text: Choice D is incorrect. Squares the larger zero 5 and reports 25 instead of a zero.
+distractors:
+- option: B
+  error: vertex-x-coordinate
+  note: Uses the x-coordinate of the vertex, halfway between the two zeros, instead of a zero.
+- option: C
+  error: larger-zero
+  note: Identifies the larger x-intercept instead of the smaller one.
+- option: D
+  error: square-of-larger-zero
+  note: Squares the larger zero 5 and reports 25 instead of a zero.
+skeleton: Find the zeros of a quadratic and identify the smaller zero from the graph or its factors.
+params:
+  a: 7
+  b: 10
+  zero: 0
+  power: 2
+task: the smaller solution
+bindings:
+- in: stem
+  text: What is the smaller solution to the equation \(x^<<power>> - <<a>>x + <<b>> = <<zero>>\)?
+- in: path
+  text: x^<<power>>-<<a>>*x+<<b>>
+options:
+  A: '2.0'
+  B: '3.5'
+  C: '5.0'
+  D: '25.0'
+key: A
+calculator_path:
+- op: plot
+  expr: x^2-7*x+10
+  reads: The graph crosses the x-axis at x = 2 and x = 5.
