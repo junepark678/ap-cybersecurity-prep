@@ -7,7 +7,7 @@ Historical evidence recorded before the planned revisions. These are independent
 - First-pass observations: [`math-round-two-first.json`](math-round-two-first.json); SHA-256 `247fd0eab0c11afa7a4b35b5c2407d2634f4f9216ba3b115a7990553249d751c`.
 - Second-pass item records: [`math-round-two-final.json`](math-round-two-final.json); SHA-256 `72728f886297c2b55e5016fc925b51d399cb5a1d6d3952a83013d98d2d7c60d1`.
 - Cross-item notes: [`math-round-two-cross.md`](math-round-two-cross.md); SHA-256 `69f6356e76fc4a5ef06a64bf9edf6947fdccedf9a6572363c19ae79783e0c5b3`.
-- Reviewer model: `gpt-6.2-sol`; reviewed items: 66; source binding SHA-256 (sorted item ID, item hash, slot hash tuples): `e6e8a289eb980d581225540cb3a99b4dffa41202558d10896485a5ba3f250205`.
+- Reviewer model: `gpt-6.2-sol`; reviewed items: 66; ledger source SHA-256 of the item hashes in ID order is `f75318a1a9ea648698c4996cb050a1ae61fddf6493fb023f9f22120cd9a4cff1`.
 - The item and slot hashes in every second-pass record are retained exactly as supplied and bind this review to the pre-revision drafts.
 
 ## Second-pass verdicts
