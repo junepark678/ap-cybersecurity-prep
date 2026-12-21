@@ -1,11 +1,16 @@
 import { legacySubject, type CalculatorMode, type SubjectPart } from '../../content/subject';
 import { partLetters, type EngineState, type QuestionPackage, type SectionId } from '../../engine';
 import { canFinishEarly } from '../../engine/plan';
-import { t } from '../../text/catalogue';
+import { t, text } from '../../text/catalogue';
 import { timerModel, type TimerModel } from './timer-model';
 
 /** A header tool the active part's policy allows (#341, ADR 0003 section 5). */
 export type FrameTool = { id: 'calculator'; mode: Exclude<CalculatorMode, 'off'> } | { id: 'reference' };
+
+const MODES = { scientific: text.calculatorScientific, graphing: text.calculatorGraphing, switchable: text.calculatorSwitchable } as const;
+
+/** The words for a calculator mode the policy allows ("graphing", "scientific or graphing"). */
+export const calculatorMode = (mode: Extract<FrameTool, { id: 'calculator' }>['mode']) => MODES[mode];
 
 /** The tools a part allows, calculator first. A legacy section allows neither (DEC-15). */
 export function partTools(part: Pick<SubjectPart, 'calculator' | 'reference'>): FrameTool[] {

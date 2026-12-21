@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="96" viewBox="0 0 132 96" role="img">
+<title>Rectangular box with length l, width w and height h</title>
+<polygon points="10,32 82,32 82,78 10,78" fill="#eeeeee" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="10,32 36,12 108,12 82,32" fill="#dddddd" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="82,32 108,12 108,58 82,78" fill="#cccccc" stroke="#222222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M36 12 V58 H108 M36 58 L10 78" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="46" y="93" text-anchor="middle" font-family="serif" font-style="italic" font-size="15" fill="#111111">ℓ</text>
+<text x="100" y="78" font-family="serif" font-style="italic" font-size="15" fill="#111111">w</text>
+<text x="113" y="40" font-family="serif" font-style="italic" font-size="15" fill="#111111">h</text>
+</svg>

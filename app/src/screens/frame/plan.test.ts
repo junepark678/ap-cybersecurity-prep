@@ -5,7 +5,7 @@ import { t, text } from '../../text/catalogue';
 import { full } from '../../testing/session-support';
 import { defaultDirections, planDirections } from './directions';
 import { partTitle, partTools, questionPosition } from './model';
-import { calculatorMode } from './ToolPanel';
+import { calculatorMode } from './model';
 
 const paper = fixtureSubject('fx-paper4');
 const [m1, m2, , m4] = pathParts(paper);
@@ -39,14 +39,15 @@ describe('the frame read from the profile (#341)', () => {
       t('toolsIncludes', { parts: t('listPair', { first: 'Section 1', second: 'Section 2' }) }), text.defaultTimer]);
   });
 
-  it('says how to open a permitted calculator, that the reference sheet is not in this build yet, and gives timer guidance only to a timed part (R10)', () => {
+  it('says how to open a permitted calculator and reference sheet, and gives timer guidance only to a timed part (R10, #377)', () => {
     const untimed = paragraphs(planDirections(m2, paper, { timed: false }));
     expect(untimed).toEqual(['Read each prompt carefully.', t('toolsCalculator', { mode: text.calculatorGraphing })]);
     expect(untimed).not.toContain(text.defaultTimer);
     expect(t('toolsCalculator', { mode: text.calculatorGraphing })).toMatch(/permits a graphing calculator\. Select Calculator/);
     expect(paragraphs(planDirections({ ...m1, reference: true }, paper, { timed: false }))).toEqual([
       'Read each prompt carefully.', text.toolsNoCalculator, text.toolsReference]);
-    expect(text.toolsReference).toMatch(/not part of this build/);
+    expect(text.toolsReference).toMatch(/permits the reference sheet\. Select Reference/);
+    expect(text.toolsReference).not.toMatch(/not part of this build/);
     expect(JSON.stringify(untimed)).not.toMatch(/is available/);
   });
 

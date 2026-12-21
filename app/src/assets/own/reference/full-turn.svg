@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="84" viewBox="0 0 120 84" role="img">
+<title>A ray from a point turning once all the way around it: one full turn</title>
+<circle cx="56" cy="42" r="36" fill="#eeeeee" stroke="#222222" stroke-width="1.5"/>
+<line x1="56" y1="42" x2="92" y2="42" stroke="#222222" stroke-width="1.5"/>
+<circle cx="56" cy="42" r="2.5" fill="#222222"/>
+<path d="M74 42 A18 18 0 1 0 72.5 49.2" fill="none" stroke="#222222" stroke-width="1.2"/>
+<polygon points="74.6,51.6 69.4,50.3 74.3,46" fill="#222222"/>
+</svg>
