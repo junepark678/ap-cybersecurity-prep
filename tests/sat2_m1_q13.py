@@ -183,74 +183,83 @@ def check_q16(item=None):
 
 def check_q17(item=None):
     item = load("sat-2-m1-q17") if item is None else item
-    a, b, c, d, e, f = inputs(
+    p, q, r, s = inputs(
         item,
-        "a",
-        "b",
-        "c",
-        "d",
-        "e",
-        "f",
-        task="For all values of",
+        "p",
+        "q",
+        "r",
+        "s",
+        task="What is the value of",
         bindings=[
             bound(
                 "stem",
                 "For all values of \\(x\\), "
-                "\\(<<a>>(<<b>>x+<<c>>)-<<d>>(x-<<e>>)=kx+<<f>>\\). "
-                "What is the value of \\(k\\)?",
+                "\\(m(<<p>>x+<<q>>)-n(x-<<p>>)=kx+<<r>>\\), "
+                "and \\(m+n=<<s>>\\). What is the value of \\(k\\)?",
             )
         ],
     )
-    value1 = a * b - d
-    value2 = a * (b * 1 + c) - d * (1 - e) - 19
-    need(value1 == value2 == 2, "q17 coefficient matching and x=1 check disagree")
+    # Match constants, solve the resulting 2×2 system, then match x coefficients.
+    det = q - p
+    m1 = (r - p * s) / det
+    n1 = s - m1
+    value1 = p * m1 - n1
+    # Eliminate n using m+n=s and verify the identity at two distinct x values.
+    n2 = (q * s - r) / (q - p)
+    m2 = s - n2
+    value2 = m2 * (p + q) - n2 * (1 - p)
+    # The second route directly checks the full expression's slope after recovering m,n.
+    need(
+        m1 == m2 and n1 == n2 and value1 == 11 and value2 == 31,
+        "q17 coefficient-solving routes disagree",
+    )
+    need(q * m1 + p * n1 == r, "q17 constant terms do not match the identity")
     key = entry_checks(item, [value1])
     need(
-        Fraction(6) == a * b and Fraction(-2) == d - a * b and f == a * c + d * e,
+        2 * m1 == 12 and n1 - p * m1 == -11 and r == 20,
         "q17 distractors do not match stated mistakes",
     )
     return record(
         "exact",
-        "Expand both products, match x coefficients, then check at x=1.",
-        ["expand_match_coefficients", "substitute_nonzero_x"],
+        "Match constants to infer both coefficients, then match x coefficients.",
+        [
+            "solve_coefficient_system_then_match_slope",
+            "eliminate_one_coefficient_then_verify_identity",
+        ],
         key,
     )
 
 
 def check_q18(item=None):
     item = load("sat-2-m1-q18") if item is None else item
-    a, b, c, x = inputs(
+    a, c, x0, y0 = inputs(
         item,
         "a",
-        "b",
         "c",
-        "x",
-        task="A pair of values",
+        "x0",
+        "y0",
+        task="What is the x-intercept minus the y-intercept of the line?",
         bindings=[
             bound(
                 "stem",
-                "A pair of values \\((x,y)\\) satisfies "
-                "\\(<<a>>x+<<b>>y=<<c>>\\) and \\(y=x-<<x>>\\). "
-                "What is the value of \\(y\\)?",
+                "A line with equation \\(<<a>>x+by=<<c>>\\) passes through the point "
+                "\\((<<x0>>,<<y0>>)\\). What is the x-intercept minus the y-intercept of the line?",
             )
         ],
     )
-    # Substitute y=x−3 and, independently, x=y+3.
-    x_coordinate = (c + b * x) / (a + b)
-    value1 = x_coordinate - x
-    value2 = (c - a * x) / (a + b)
-    need(value1 == value2 == 3, "q18 relation substitution routes disagree")
+    b = (c - a * x0) / y0
+    value1 = c / a - c / b
+    value2 = c * (b - a) / (a * b)
+    need(b == 4 and value1 == value2 == Fraction(3, 2), "q18 coefficient/intercept routes disagree")
     key = entry_checks(item, [value1])
     need(
-        Fraction(6) == (c + b * x) / (a + b)
-        and Fraction(39) == c
-        and Fraction(39, 8) == c / (a + b),
+        c / a == 6 and c / b == Fraction(9, 2) and c / a + c / b == Fraction(21, 2),
         "q18 wrong entries are not reproduced",
     )
     return record(
         "exact",
-        "Substitute the coordinate relation, solve, and recover the requested coordinate.",
-        ["substitute_y_expression", "substitute_x_expression"],
+        "Use the point to infer the coefficient, then calculate the two intercepts.",
+        ["solve_point_equation_then_subtract_intercepts", "use_intercept_formula_difference"],
         key,
     )
 

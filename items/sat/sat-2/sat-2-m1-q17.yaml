@@ -27,37 +27,36 @@ fingerprint:
   task_shape: simplify-linear-expression
   concept: distributive-property
   evidence_kind: symbolic-identity
-  direction: find-constant-term
+  direction: infer-interacting-coefficients-then-find-x-coefficient
 stem:
 - type: paragraph
-  text: For all values of \(x\), \(3(2x+5)-4(x-1)=kx+19\). What is the value of \(k\)?
+  text: For all values of \(x\), \(m(2x+3)-n(x-2)=kx+20\), and \(m+n=7\). What is the value of \(k\)?
 rationale:
 - type: paragraph
-  text: 'Distribute both factors to get 6x+15−4x+4=2x+19. Combining like terms gives 2x+19=kx+19,
-    so matching the coefficients of x gives k=2. As a check, substitute x=1: the left side is 21, so
-    k+19=21 and k=2.'
+  text: 'Matching constant terms in the identity gives 3m+2n=20. Together with m+n=7, subtracting
+    twice the second equation from the first gives m=6, so n=1. The coefficient of x on the left
+    is 2m−n, so k=2(6)−1=11. As a separate check, the left side at x=0 is 20, and at x=1 it is
+    31, so the coefficient k is 31−20=11.'
 distractors:
-- value: '6'
-  error: omits-negative-x-term
-  note: Drops the −4x contribution and uses the first product's x coefficient, 3·2=6, as k.
-- value: '-2'
-  error: reverses-coefficient-subtraction
-  note: Subtracts the first x coefficient from the second, 4−(3·2)=−2, reversing the required order.
-- value: '19'
-  error: reports-constant
-  note: Reports the shared constant term 19 instead of matching the coefficients of x.
-skeleton: Expand products, combine like terms and match variable coefficients in an identity.
+  - value: '12'
+    error: omits-subtracted-x-term
+    note: Uses only the x coefficient 2m=12 from the first product and omits the subtracted nx term.
+  - value: '-11'
+    error: reverses-coefficient-subtraction
+    note: Subtracts 2m from n, reversing the order in the coefficient 2m−n.
+  - value: '20'
+    error: reports-constant-term
+    note: Reports the identity's constant term rather than its x coefficient.
+skeleton: Infer two coefficients from a linear identity and a coefficient relation, then match x coefficients.
 params:
-  a: 3
-  b: 2
-  c: 5
-  d: 4
-  e: 1
-  f: 19
-task: For all values of
+  p: 2
+  q: 3
+  r: 20
+  s: 7
+task: What is the value of
 bindings:
 - in: stem
-  text: For all values of \(x\), \(<<a>>(<<b>>x+<<c>>)-<<d>>(x-<<e>>)=kx+<<f>>\). What is the value of
-    \(k\)?
+  text: For all values of \(x\), \(m(<<p>>x+<<q>>)-n(x-<<p>>)=kx+<<r>>\), and \(m+n=<<s>>\).
+    What is the value of \(k\)?
 key:
-- '2'
+- '11'
