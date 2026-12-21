@@ -20,45 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: modifier
-  concept: introductory-participle
+  concept: participial-agent-and-sequence
   evidence_kind: research-sequence
   direction: agent-match
 passage:
   kind: text
   paragraphs:
-  - A team studying migrating moths placed light sensors along a mountain pass. ______ the researchers compared those measurements with nightly counts from nearby observation stations. Their records suggested that the timing of peak movement shifted with temperature.
+  - At a mountain observatory, researchers placed light sensors along a pass used by migrating moths.
+    ______ they compared the hourly sensor logs with counts recorded by observers at nearby stations.
+    The combined records showed that peak movement shifted with temperature.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: After the sensors recorded three nights of readings,
-  B: After collecting the sensor readings,
-  C: The sensor readings collected at several depths,
-  D: Having compared the nightly counts,
+  A: Having been recorded at hourly intervals,
+  B: After logging each sensor’s hourly readings,
+  C: The hourly sensor logs collected along the pass,
+  D: Having checked the observers’ counts,
 key: B
 support:
   quotes:
-  - A team studying migrating moths placed light sensors along a mountain pass. ______ the researchers compared those measurements with nightly counts from nearby observation stations. Their records suggested that the timing of peak movement shifted with temperature.
+  - ______ they compared the hourly sensor logs with counts recorded by observers at nearby stations.
   convention: introductory-modifier
 rationale:
 - type: paragraph
-  text: Choice B is correct. The introductory modifier describes the researchers, who collected the readings before comparing them with the counts.
+  text: Choice B is correct. The introductory participial phrase identifies the researchers as the
+    agents who logged the readings before comparing them with observers’ counts.
 - type: paragraph
-  text: Choice A is incorrect. The sensors cannot perform the researchers’ later comparison, and this clause leaves the comparison agent mismatched.
+  text: Choice A is incorrect. This passive participial phrase would describe the researchers as
+    having been recorded, rather than describe their logging of the data.
 - type: paragraph
-  text: Choice C is incorrect. This noun phrase cannot connect grammatically to the independent clause beginning the researchers compared.
+  text: Choice C is incorrect. This noun phrase leaves the sentence without a main verb before the
+    next clause.
 - type: paragraph
-  text: Choice D is incorrect. This modifier says the researchers compared the counts before the main clause says they compared those same counts.
+  text: Choice D is incorrect. This says the researchers checked the counts before the sentence
+    introduces their comparison of the logs with those counts.
 distractors:
 - option: A
-  error: unattached-passive-modifier
-  note: The sensors are not the researchers who perform the comparison.
+  error: misattached-passive-modifier
+  note: This passive participial phrase would describe the researchers as having been recorded,
+    rather than describe their logging of the data.
 - option: C
   error: fragment-subject
-  note: This noun phrase cannot connect grammatically to the independent clause beginning the researchers compared.
+  note: This noun phrase leaves the sentence without a main verb before the next clause.
 - option: D
   error: misordered-participial-action
-  note: This modifier says the researchers compared the counts before the main clause says they compared those same counts.
+  note: This says the researchers checked the counts before the sentence introduces their comparison
+    of the logs with those counts.

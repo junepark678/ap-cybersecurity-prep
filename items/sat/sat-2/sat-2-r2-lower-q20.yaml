@@ -20,45 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: modifier
-  concept: infinitive-purpose
+  concept: infinitive-purpose-addressing-evidence-gap
   evidence_kind: historical-method
   direction: logical-agent
 passage:
   kind: text
   paragraphs:
-  - A historian examining household inventories found that many contained lists of tools but few descriptions of how those tools were used. ______ the historian compared the inventories with workshop diaries, which recorded daily tasks in greater detail.
+  - A historian studying household inventories found detailed tool lists but few accounts of how
+    the tools were used. ______ the historian turned to workshop diaries, which recorded daily tasks
+    and repairs.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Because the gap remained,
-  B: For filling that gap,
-  C: That gap filled,
-  D: The gap was filled,
+  A: Despite the gap remained,
+  B: To address that gap,
+  C: That gap having been addressed,
+  D: The gap was addressed,
 key: B
 support:
   quotes:
-  - A historian examining household inventories found that many contained lists of tools but few descriptions of how those tools were used. ______ the historian compared the inventories with workshop diaries, which recorded daily tasks in great
+  - A historian studying household inventories found detailed tool lists but few accounts of how
+    the tools were used. ______ the historian turned to workshop diaries, which recorded daily tasks
+    and repairs.
   convention: infinitive-of-purpose
 rationale:
 - type: paragraph
-  text: Choice B is correct. The infinitive phrase expresses the historian's purpose in comparing inventories with diaries, directly addressing the lack of information about use.
+  text: Choice B is correct. The infinitive phrase states the historian’s purpose in consulting
+    diaries after finding that the inventories lacked descriptions of use.
 - type: paragraph
-  text: Choice A is incorrect. Because introduces a cause, but the sentence needs to state the historian’s purpose in comparing inventories with diaries.
+  text: Choice A is incorrect. Despite must be followed by a noun phrase or gerund, not the clause
+    “the gap remained.”
 - type: paragraph
-  text: Choice C is incorrect. This absolute phrase falsely suggests that the gap was already filled before the comparison.
+  text: Choice C is incorrect. This absolute construction says the gap was already addressed before
+    the historian turned to the diaries.
 - type: paragraph
-  text: Choice D is incorrect. This creates a complete clause that cannot be joined to the following independent clause with only a comma.
+  text: Choice D is incorrect. This independent clause cannot be joined to the following independent
+    clause with only a comma.
 distractors:
 - option: A
-  error: misformed-purpose-participle
-  note: Because supplies a cause rather than the historian’s purpose.
+  error: malformed-concession
+  note: Despite must be followed by a noun phrase or gerund, not the clause “the gap remained.”
 - option: C
-  error: false-absolute-phrase
-  note: This absolute phrase falsely suggests that the gap was already filled before the comparison.
+  error: completed-action-absolute
+  note: This absolute construction says the gap was already addressed before the historian turned
+    to the diaries.
 - option: D
   error: comma-splice
-  note: This creates a complete clause that cannot be joined to the following independent clause with only a comma.
+  note: This independent clause cannot be joined to the following independent clause with only a
+    comma.
