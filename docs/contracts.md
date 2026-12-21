@@ -871,9 +871,4 @@ The renderer writes an independent copy of the compiler's `key.csv` under `build
 
 The renderer writes `pdf/pages.json` with a `pages` list after checking the PDFs. Without that inventory, `next` scopes all pages when presentation is due and `bundle` refuses to publish. Bundling checks PDF headers and separates files by name. Reviewers still need to verify the rendered contents.
 
-Study renders also record `reference_outputs` in `pages.json`. It maps each
-published reference booklet's relative PDF and log paths to its byte `size` and
-`sha256` digest. The renderer publishes this manifest last, by atomic rename.
-Cleanup can remove a reference file only when its exact path and content match
-the previous manifest. A mismatched file is kept and reported as a warning.
-A legacy or invalid manifest grants no reference cleanup ownership.
+Study render output directories are renderer-owned, and cleanup may remove hand-placed files.

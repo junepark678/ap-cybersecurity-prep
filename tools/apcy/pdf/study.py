@@ -3,15 +3,9 @@
 from __future__ import annotations
 
 import hashlib
-import os
 import posixpath
 import re
-import stat
-import sys
-from collections.abc import Iterator
-from contextlib import contextmanager
 from pathlib import Path
-from typing import BinaryIO
 from urllib.parse import unquote
 from xml.etree import ElementTree
 
@@ -23,18 +17,13 @@ from apcy.drills import collection
 from apcy.framework_constants import TOPICS_PER_UNIT
 from apcy.pdf.blocks import Document, Record, text
 from apcy.study import _FRONT, TAG, _plain_text, _slug, _unique_slug, guide_candidates, guide_files
-from apcy.yamlio import LoadError, load_json_text, read_guide_text
+from apcy.yamlio import LoadError, read_guide_text
 
 MARKDOWN = MarkdownIt("commonmark").enable("table")
-_REFERENCE_NAME = re.compile(r"[a-z0-9-]+")
-_SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
 def inventory(
-    root: Path,
-    *,
-    errors: list[LoadError | OSError] | None = None,
-    fixed_names: set[str] | None = None,
+    root: Path, *, errors: list[LoadError | OSError] | None = None
 ) -> dict[str, tuple[Path, ...]]:
     """Map each output stem to its source pages in print order, including skipped seeds."""
     books = {name: (Path(name + ".md"),) for name in ("plan", "checklist", "glossary")}
@@ -44,8 +33,6 @@ def inventory(
             topic = f"topic-{unit}.{number}"
             folder = Path(f"drills/unit-{unit}") / topic
             books[topic] = tuple(folder / sheet for sheet in SHEETS)
-    if fixed_names is not None:
-        fixed_names.update(books)
     try:
         references = guide_candidates(root / "reference", missing_ok=True)
     except (LoadError, OSError) as error:
@@ -53,110 +40,20 @@ def inventory(
             raise
         errors.append(error)
         references = []
+    # Preserve names of unreadable entries so their previous proofs are invalidated.
     for source in references:
-        # The inventory comparison rejects sources we cannot map to a booklet.
-        if _REFERENCE_NAME.fullmatch(source.stem) and source.stem not in books:
+        # Only allow safe, distinct names into the output cleanup list. The inventory
+        # comparison after cleanup rejects any source we cannot map to a booklet.
+        if re.fullmatch(r"[a-z0-9-]+", source.stem) and source.stem not in books:
             books[source.stem] = (source.relative_to(root),)
     for page in collection():
         if not page.stem.endswith("-answers"):
             sheet = Path("drills/generated") / page
-            name = f"{page.parent.name}-{page.stem}"
-            books[name] = (sheet, sheet.with_name(sheet.stem + "-answers.md"))
-            if fixed_names is not None:
-                fixed_names.add(name)
+            books[f"{page.parent.name}-{page.stem}"] = (
+                sheet,
+                sheet.with_name(sheet.stem + "-answers.md"),
+            )
     return books
-
-
-@contextmanager
-def _regular_binary(path: Path) -> Iterator[BinaryIO]:
-    with open(
-        path, "rb", opener=lambda name, flags: os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK)
-    ) as file:
-        if not stat.S_ISREG(os.fstat(file.fileno()).st_mode):
-            raise ValueError(f"{path}: expected a regular file")
-        yield file
-
-
-def _fingerprint(path: Path) -> dict[str, str | int]:
-    with _regular_binary(path) as file:
-        return {
-            "size": os.fstat(file.fileno()).st_size,
-            "sha256": hashlib.file_digest(file, "sha256").hexdigest(),
-        }
-
-
-def reference_output_records(directory: Path, names: set[str]) -> dict[str, dict]:
-    return {
-        name + suffix: _fingerprint(directory / (name + suffix))
-        for name in sorted(names)
-        for suffix in (".log", ".pdf")
-    }
-
-
-def previous_reference_outputs(output: Path) -> dict[str, dict]:
-    """Read cleanup ownership from the last completed study publication."""
-    path = output / "pages.json"
-    try:
-        with _regular_binary(path) as file:
-            data = load_json_text(file.read().decode("utf-8"), path)
-    except (OSError, ValueError, RecursionError, LoadError):
-        return {}
-    if not isinstance(data, dict) or set(data) != {"pages", "reference_outputs"}:
-        return {}
-    rows, records = data["pages"], data["reference_outputs"]
-    if not isinstance(rows, list) or not rows or not isinstance(records, dict):
-        return {}
-    pages: set[tuple[str, int]] = set()
-    for row in rows:
-        if not isinstance(row, dict):
-            return {}
-        document, page, digest = row.get("document"), row.get("page"), row.get("sha256")
-        if (
-            not isinstance(document, str)
-            or not re.fullmatch(r"[a-z0-9.-]+\.pdf", document)
-            or type(page) is not int
-            or page < 1
-            or not isinstance(digest, str)
-            or not _SHA256.fullmatch(digest)
-            or (document, page) in pages
-        ):
-            return {}
-        pages.add((document, page))
-    documents = {document for document, _ in pages}
-    for name, record in records.items():
-        relative = Path(name)
-        if (
-            relative.as_posix() != name
-            or relative.parent not in {Path("."), Path("failed")}
-            or not _REFERENCE_NAME.fullmatch(relative.stem)
-            or relative.suffix not in {".pdf", ".log"}
-            or f"{relative.stem}.pdf" not in documents
-            or not isinstance(record, dict)
-            or set(record) != {"size", "sha256"}
-            or type(record["size"]) is not int
-            or record["size"] < 0
-            or not isinstance(record["sha256"], str)
-            or not _SHA256.fullmatch(record["sha256"])
-        ):
-            return {}
-    return records
-
-
-def cleanup_previous_references(output: Path) -> None:
-    for name, record in previous_reference_outputs(output).items():
-        path = output / name
-        try:
-            if _fingerprint(path) == record:
-                path.unlink()
-                continue
-        except FileNotFoundError:
-            continue
-        except (OSError, ValueError):
-            pass
-        print(
-            f"warning: keeping {path}: differs from the published reference output",
-            file=sys.stderr,
-        )
 
 
 def destination(source: Path, fragment: str = "") -> str:

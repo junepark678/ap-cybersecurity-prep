@@ -13,13 +13,7 @@ from xml.etree import ElementTree
 
 import pytest
 from apcy.pdf import default_output, is_study, render
-from apcy.pdf.study import (
-    StudyDocument,
-    destination,
-    documents,
-    inventory,
-    previous_reference_outputs,
-)
+from apcy.pdf.study import StudyDocument, destination, documents, inventory
 from apcy.pdf.study_checks import check_bounds, check_links, check_literals
 from apcy.study import guide_files
 
@@ -77,104 +71,12 @@ def test_missing_drill_invalidates_old_build_without_touching_other_files(tmp_pa
     assert sorted(output.rglob("*")) == before
 
 
-def publication(references: dict[str, bytes]) -> bytes:
-    documents = {"plan.pdf", *(f"{Path(name).stem}.pdf" for name in references)}
-    pages = [
-        {"document": name, "page": 1, "sha256": hashlib.sha256(name.encode()).hexdigest()}
-        for name in sorted(documents)
-    ]
-    outputs = {
-        name: {"size": len(content), "sha256": hashlib.sha256(content).hexdigest()}
-        for name, content in references.items()
-    }
-    return json.dumps({"pages": pages, "reference_outputs": outputs}).encode()
-
-
-@pytest.mark.parametrize("variant", ["tampered-sources", "malformed-pages", "external-symlink"])
-def test_unpublished_reference_files_survive_failed_render(tmp_path, capsys, variant):
-    root = tmp_path / "study"
-    (root / "reference").mkdir(parents=True)
-    source = root / "reference/keep.md"
-    external = tmp_path / "external.pdf"
-    external.write_bytes(b"external")
-    if variant == "external-symlink":
-        source.symlink_to(external)
-    output = tmp_path / "proofs"
-    (output / "failed").mkdir(parents=True)
-    prior = b"prior reference proof"
-    digest = hashlib.sha256(b"reference source").hexdigest()
-    (output / "sources.json").write_text(json.dumps({
-        "reference/permissions.md": digest, "reference/keep.md": digest,
-    }))
-    (output / "pages.json").write_bytes(
-        b"{" if variant == "malformed-pages" else publication({"permissions.pdf": prior})
-    )
-    (output / "permissions.pdf").write_bytes(prior)
-    unrelated = {
-        "keep.pdf": b"unrelated PDF",
-        "keep.log": b"unrelated log",
-        "failed/keep.pdf": b"unrelated staged PDF",
-    }
-    for name, contents in unrelated.items():
-        path = output / name
-        if variant == "external-symlink" and name == "keep.pdf":
-            path.symlink_to(external)
-            unrelated[name] = external.read_bytes()
-        else:
-            path.write_bytes(contents)
-
-    assert render(root, output, "a4", False) == 1
-    assert "plan.md" in capsys.readouterr().err
-    assert not (output / "pages.json").exists()
-    assert json.loads((output / "render-check.json").read_text())["failures"] == 1
-    actual = {
-        name: (output / name).read_bytes()
-        for name in unrelated if (output / name).exists()
-    }
-    assert actual == unrelated
-    if variant == "external-symlink":
-        assert (output / "keep.pdf").is_symlink()
-        assert external.read_bytes() == b"external"
-
-
-@pytest.mark.parametrize("record_staged", [False, True], ids=["unrecorded-stage", "recorded-stage"])
-def test_modified_published_reference_is_kept_with_warning(tmp_path, capsys, record_staged):
-    root = tmp_path / "study"
-    root.mkdir()
-    output = tmp_path / "proofs"
-    (output / "failed").mkdir(parents=True)
-    original = b"prior reference proof"
-    (output / "sources.json").write_text(json.dumps({"reference/permissions.md": "a" * 64}))
-    recorded = {"permissions.pdf": original}
-    if record_staged:
-        recorded["failed/permissions.pdf"] = original
-    (output / "pages.json").write_bytes(publication(recorded))
-    changed = output / "permissions.pdf"
-    changed.write_bytes(b"other reference proof")
-    staged = output / "failed/permissions.pdf"
-    staged.write_bytes(original)
-
-    assert render(root, output, "a4", False) == 1
-    assert changed.read_bytes() == b"other reference proof"
-    if record_staged:
-        assert not staged.exists()
-    else:
-        assert staged.read_bytes() == original
-    warning = capsys.readouterr().err
-    assert "warning" in warning.lower()
-    assert str(changed) in warning
-
-
 @pytest.mark.parametrize("failure", ["dangling", "directory", "loop"])
-@pytest.mark.parametrize("published", [True, False], ids=["published-reference", "new-reference"])
-def test_bad_reference_invalidates_previous_proofs(tmp_path, capsys, failure, published):
+def test_bad_reference_invalidates_previous_proofs(tmp_path, capsys, failure):
     root = tmp_path / "study"
     shutil.copytree(ROOT, root)
-    old_reference = root / "reference/permissions.md"
-    digest = hashlib.sha256(old_reference.read_bytes()).hexdigest()
-    bad = old_reference if published else root / "reference/keep.md"
-    if published:
-        bad.unlink()
+    bad = root / "reference/permissions.md"
+    bad.unlink()
     if failure == "directory":
         bad.mkdir()
     else:
@@ -182,64 +84,26 @@ def test_bad_reference_invalidates_previous_proofs(tmp_path, capsys, failure, pu
     output = tmp_path / "proofs"
     output.mkdir()
     previous = {
-        "pages.json": publication({
-            "permissions.pdf": b"prior reference proof", "permissions.log": b"prior reference log",
-        }),
-        "sources.json": json.dumps({"reference/permissions.md": digest}).encode(),
+        "pages.json": b'{"pages": []}',
+        "sources.json": b"{}",
         "render-check.json": b'{"failures": 0, "checks": []}',
         "plan.pdf": b"prior proof",
         "permissions.pdf": b"prior reference proof",
-        "permissions.log": b"prior reference log",
         "keep.txt": b"unrelated file",
     }
-    unrelated = {
-        "keep.pdf": b"unrelated PDF",
-        "keep.log": b"unrelated log",
-        "failed/keep.pdf": b"unrelated staged PDF",
-    }
-    (output / "failed").mkdir()
-    for name, content in (previous | unrelated).items():
+    for name, content in previous.items():
         (output / name).write_bytes(content)
 
     assert render(root, output, "a4", True) == 1
-    assert {
-        path.relative_to(output).as_posix(): path.read_bytes()
-        for path in output.rglob("*")
-        if path.is_file()
-    } == previous | unrelated
+    assert {path.name: path.read_bytes() for path in output.iterdir()} == previous
     assert str(bad) in capsys.readouterr().err
 
     assert render(root, output, "a4", False) == 1
     assert str(bad) in capsys.readouterr().err
-    for name in ("pages.json", "sources.json", "plan.pdf", "permissions.pdf", "permissions.log"):
+    for name in ("pages.json", "sources.json", "plan.pdf", "permissions.pdf"):
         assert not (output / name).exists()
     assert json.loads((output / "render-check.json").read_text())["failures"] == 1
     assert (output / "keep.txt").read_bytes() == previous["keep.txt"]
-    for name, content in unrelated.items():
-        path = output / name
-        assert path.exists(), name
-        assert path.read_bytes() == content
-
-
-@pytest.mark.parametrize("failure", ["legacy", "digest", "traversal", "symlink", "unpublished"])
-def test_invalid_reference_inventory_confers_no_cleanup_ownership(tmp_path, failure):
-    marker = tmp_path / "pages.json"
-    data = json.loads(publication({"keep.pdf": b"keep"}))
-    if failure == "legacy":
-        del data["reference_outputs"]
-    elif failure == "digest":
-        data["reference_outputs"]["keep.pdf"]["sha256"] = "bad"
-    elif failure == "traversal":
-        data["reference_outputs"]["../keep.pdf"] = data["reference_outputs"].pop("keep.pdf")
-    elif failure == "unpublished":
-        data["pages"] = [row for row in data["pages"] if row["document"] != "keep.pdf"]
-    elif failure == "symlink":
-        target = tmp_path / "elsewhere.json"
-        target.write_text(json.dumps(data))
-        marker.symlink_to(target)
-    if failure != "symlink":
-        marker.write_text(json.dumps(data))
-    assert previous_reference_outputs(tmp_path) == {}
 
 
 def test_cross_document_fragments_and_pdf_annotations(tmp_path):
@@ -285,27 +149,47 @@ def proofs() -> Path:
     return Path(os.environ["APCY_PDF_PROOFS"]) / "study" / "pdf"
 
 
+def test_failed_study_render_can_be_retried(proofs, tmp_path, capsys):
+    root = tmp_path / "study"
+    shutil.copytree(ROOT, root)
+    reference = root / "reference/permissions.md"
+    original = reference.read_text(encoding="utf-8")
+    extra = ("Review the permissions before granting access. " * 12).strip()
+    reference.write_text(original + "\n\n" + "\n\n".join([extra] * 70), encoding="utf-8")
+    output = tmp_path / "proofs"
+
+    assert render(root, output, "a4", False) == 1
+    diagnostic = capsys.readouterr().err
+    assert "reference permissions.pdf:" in diagnostic
+    assert "maximum 4" in diagnostic
+    assert (output / "failed/crypto-and-hashing.pdf").is_file()
+    assert not (output / "pages.json").exists()
+
+    reference.write_text(original, encoding="utf-8")
+    assert render(root, output, "a4", False) == 0
+    assert not (output / "failed").exists()
+    assert render(root, output, "a4", True) == 0
+
+
+def test_rebuild_study_publication_with_pages_only_manifest(proofs, tmp_path):
+    legacy_root = os.environ.get("APCY_LEGACY_STUDY_PROOFS")
+    legacy = Path(legacy_root) / "study/pdf" if legacy_root else proofs
+    assert set(json.loads((legacy / "pages.json").read_text())) == {"pages"}
+    output = tmp_path / "proofs"
+    shutil.copytree(legacy, output, ignore=shutil.ignore_patterns("images"))
+    assert (output / "crypto-and-hashing.pdf").is_file()
+    assert render(ROOT, output, "a4", True) == 0
+    assert render(ROOT, output, "a4", False) == 0
+    assert render(ROOT, output, "a4", True) == 0
+
+
 def test_all_printed_pages_have_matching_proofs(proofs):
     books = inventory(ROOT)
     assert {path.stem for path in proofs.glob("*.pdf")} == books.keys()
     report = json.loads((proofs / "render-check.json").read_text())
     assert report["failures"] == 0
     checks = {(row["check"], row["subject"]) for row in report["checks"] if row["ok"]}
-    publication_manifest = json.loads((proofs / "pages.json").read_text())
-    manifest = publication_manifest["pages"]
-    reference_files = {
-        name + ext
-        for name, sources in books.items()
-        if sources[0].parts[0] == "reference"
-        for ext in (".pdf", ".log")
-    }
-    assert publication_manifest["reference_outputs"] == {
-        name: {
-            "size": (proofs / name).stat().st_size,
-            "sha256": hashlib.sha256((proofs / name).read_bytes()).hexdigest(),
-        }
-        for name in reference_files
-    }
+    manifest = json.loads((proofs / "pages.json").read_text())["pages"]
     counts = Counter(row["document"] for row in manifest)
     assert len(list((proofs / "images").glob("*.png"))) == len(manifest)
     expected = []

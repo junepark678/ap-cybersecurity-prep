@@ -116,17 +116,13 @@ def default_output(root: Path, paper: str) -> Path:
     return Path("build") / name / ("pdf" if paper == "a4" else "pdf-letter")
 
 
-def _reset(output: Path, stage: Path, outputs: list[str], *, collection: bool) -> None:
+def _reset(output: Path, stage: Path, outputs: list[str]) -> None:
     """Invalidate the published build before validation or external tool calls."""
     if (output / "manifest.yaml").exists():
         raise ValueError("use a separate output directory for PDFs")
     other = "key.csv" if "sources.json" in outputs else "sources.json"
     if (output / other).exists() or (stage / other).exists():
         raise ValueError("use separate output directories for exam and study proofs")
-    if stage.is_symlink():
-        raise ValueError(f"refusing to write into symlink {stage}")
-    if collection:
-        study.cleanup_previous_references(output)
     output.mkdir(exist_ok=True, parents=True)
     (output / "pages.json").unlink(missing_ok=True)
     (output / "render-check.json").unlink(missing_ok=True)
@@ -146,18 +142,9 @@ def _run(
     check: bool,
     report: Report,
     sources: dict[str, tuple[Path, ...]],
-    reference_names: set[str],
 ) -> list[dict]:
     if sources:
         books = study.documents(root, sources)
-        if not check:
-            for name in sorted(reference_names):
-                for parent in (proof.parent, proof):
-                    for suffix in (".pdf", ".log"):
-                        path = parent / (name + suffix)
-                        if path.exists() or path.is_symlink():
-                            source = root / sources[name][0]
-                            raise ValueError(f"{source}: refusing to replace {path}")
         figures = {figure for doc in books.values() for figure in doc.figures}
         inputs = {source for paths in sources.values() for source in paths}
         inputs.update(map(Path, figures))
@@ -202,15 +189,7 @@ def _run(
         pages.extend(inspect(pdf, paper, books[name] if sources else material, report))
     if check:
         with report.check("pages", "pages.json"):
-            recorded = load_json(proof / "pages.json")
-            expected = {"pages": pages}
-            if sources and isinstance(recorded, dict) and "reference_outputs" in recorded:
-                expected["reference_outputs"] = study.reference_output_records(
-                    proof, reference_names
-                )
-            if recorded != expected:
-                if sources:
-                    raise ValueError("page or reference output hashes differ")
+            if load_json(proof / "pages.json") != {"pages": pages}:
                 raise ValueError("page hashes differ")
     return pages
 
@@ -222,36 +201,17 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
     print(f"{'Checking' if check else 'Rendering'} {root} ({paper}) in {output}", flush=True)
     try:
         discovery_errors: list[LoadError | OSError] = []
-        collection = is_study(root)
-        fixed_names: set[str] = set()
-        sources = (
-            study.inventory(root, errors=discovery_errors, fixed_names=fixed_names)
-            if collection else {}
-        )
-        manifest = "sources.json" if collection else "key.csv"
-        outputs = [manifest]
+        sources = study.inventory(root, errors=discovery_errors) if is_study(root) else {}
+        outputs = ["sources.json" if sources else "key.csv"]
         outputs.extend(name + ext for name in sources or DOCUMENTS for ext in (".log", ".pdf"))
-        reference_names = sources.keys() - fixed_names
         if not check:
-            cleanup = outputs
-            if collection:
-                cleanup = [manifest]
-                cleanup.extend(
-                    name + ext for name in sorted(fixed_names) for ext in (".log", ".pdf")
-                )
-            _reset(output, proof, cleanup, collection=collection)
-        page_manifest: dict = {}
+            _reset(output, proof, outputs)
+        pages = []
         for error in discovery_errors:
             report.record("input", str(root), error)
         if not report.failures:
             try:
-                pages = _run(root, proof, paper, check, report, sources, reference_names)
-                if not check and not report.failures:
-                    page_manifest = {"pages": pages}
-                    if collection:
-                        page_manifest["reference_outputs"] = study.reference_output_records(
-                            proof, reference_names
-                        )
+                pages = _run(root, proof, paper, check, report, sources)
             except ERRORS as error:
                 report.record("input", str(root), error)
         if not check:
@@ -259,11 +219,10 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
             if not report.failures:
                 for name in outputs:
                     (proof / name).replace(output / name)
-                marker = proof / "pages.json"
-                marker.write_text(json.dumps(page_manifest, indent=2) + "\n", encoding="utf-8")
-                marker.replace(output / marker.name)
                 if not any(proof.iterdir()):
                     proof.rmdir()
+                manifest = json.dumps({"pages": pages}, indent=2) + "\n"
+                (output / "pages.json").write_text(manifest, encoding="utf-8")
     except ERRORS as error:
         report.record("output", str(output), error)
     report.print()
