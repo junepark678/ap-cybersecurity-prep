@@ -20,56 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-choice
-  concept: archive-access
+  concept: archive-digitization-summary-with-access-limits
   evidence_kind: paired-benefit-and-limit
   direction: restatement
 passage:
   kind: text
   paragraphs:
-  - A coastal archive has digitized handwritten ship logs that were previously available only in its reading
-    room. The archive's new search interface lets researchers locate entries by vessel, date, or port,
-    and each result links to a high-resolution scan of the original page. Staff still recommend consulting
-    the physical log when ink is faded or a page is damaged. ______, digitization has widened access to
-    the records while leaving some cases dependent on in-person inspection.
+  - A regional archive has scanned a collection of handwritten ferry timetables from the 1930s.
+    Its catalog records each timetable's route and date, and scans let readers enlarge faint entries
+    from home. Several sheets have torn corners that hide departure times, however, so staff keep
+    the originals available for consultation. ______, the online collection makes many schedules
+    easier to inspect, but it cannot recover information missing from the damaged sheets.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: For instance,
-  B: By contrast,
-  C: As a result,
-  D: In other words,
+  A: For example
+  B: Instead
+  C: As a result
+  D: In sum
 key: D
 support:
   quotes:
-  - digitization has widened access to the records while leaving some cases dependent on in-person inspection.
+  - scans let readers enlarge faint entries from home
+  - Several sheets have torn corners that hide departure times
+  - staff keep the originals available for consultation
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The final sentence restates the two-part situation described above: digital
-    access is broader, but damaged or faded pages may still require the originals.'
+  text: Choice D is correct. The final sentence condenses both benefits and limits stated in the
+    passage, matching the balanced conclusion that follows.
 - type: paragraph
-  text: Choice A is incorrect. The final sentence summarizes both access and inspection limits rather
-    than supplying a single example.
+  text: Choice A is incorrect. The final sentence summarizes the collection’s benefits and limits
+    instead of giving one instance.
 - type: paragraph
-  text: Choice B is incorrect. The final sentence combines the benefits and remaining limits; it does
-    not set digitization against a competing approach.
+  text: Choice B is incorrect. The online scans supplement access to the originals; they do not
+    replace the originals.
 - type: paragraph
-  text: Choice C is incorrect. The preceding details describe what the interface offers, while the final
-    sentence paraphrases their combined implication rather than naming a new consequence.
+  text: Choice C is incorrect. This wording presents the final sentence as a consequence, although
+    it summarizes two established points.
 distractors:
 - option: A
-  error: example-marker
-  note: The final sentence summarizes both access and inspection limits rather than supplying a single
-    example.
+  error: unsupported-example
+  note: The final sentence summarizes the collection’s benefits and limits instead of giving one
+    instance.
 - option: B
-  error: opposition-marker
-  note: The final sentence combines the benefits and remaining limits; it does not set digitization against
-    a competing approach.
+  error: unsupported-replacement
+  note: The online scans supplement access to the originals; they do not replace the originals.
 - option: C
-  error: causal-marker
-  note: The preceding details describe what the interface offers, while the final sentence paraphrases
-    their combined implication rather than naming a new consequence.
+  error: unsupported-causation
+  note: This wording presents the final sentence as a consequence, although it summarizes two established
+    points.
