@@ -1,0 +1,76 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q05
+slot:
+  number: 5
+  module: mcq-a
+  unit: 5
+  strand: u5-mvt
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: count
+    given: graph-f
+    concept: mvt-points-count-from-graph
+stem:
+- type: paragraph
+  text: The graph of the smooth function \(f(x)=\sin(2\pi x)\) is shown on \([0,2]\). How many values of \(c\) in \((0,2)\) satisfy the conclusion of the Mean Value Theorem on \([0,2]\)?
+- type: figure
+figure:
+  spec: figures/bc-4-mcq-a-q05.fig.yaml
+  svg: figures/bc-4-mcq-a-q05.svg
+  alt: Graph of the curve y = f(x) on the interval from x = 0 to 2, with no marked points.
+  long_description: Reading from left to right, the curve y = f(x) starts at (0, 0), rises to a high point at (0.25, 1), falls to a low point at (0.75, −1), rises to a high point at (1.25, 1), falls to a low point at (1.75, −1) and rises to (2, 0). The curve y = f(x) crosses the x-axis from above to below at x = 0.5, crosses the x-axis from below to above at x = 1 and crosses the x-axis from above to below at x = 1.5.
+options:
+  A: \(4\)
+  B: \(5\)
+  C: \(6\)
+  D: \(7\)
+key: A
+solution:
+- type: paragraph
+  text: The endpoint values are both 0, so the secant slope is 0. Since \(f'(x)=2\pi\cos(2\pi x)\), the Mean Value Theorem values satisfy \(\cos(2\pi c)=0\). In \((0,2)\), this occurs at \(c=1/4, 3/4, 5/4, 7/4\), giving 4 values.
+methods:
+- name: solve-secant-slope-equation
+  summary: Compute the endpoint secant slope and count interior points where the tangent slope matches it.
+- name: read-parallel-tangents
+  summary: The endpoints have equal height, so count the horizontal tangents to the smooth graph in the open interval.
+distractors:
+- option: B
+  error: count-closed-interval-function-zeros
+  note: Counts the five zeros of the function on the closed interval, including both endpoints.
+- option: C
+  error: include-endpoints-with-extrema
+  note: Counts both endpoints as candidates in addition to all four extrema in the closed-interval extrema procedure.
+- option: D
+  error: count-zero-crossings-and-turning-points
+  note: Counts all three interior zero crossings along with all four turning points.
+skeleton: Find the endpoint secant slope of a smooth sinusoidal graph and count interior points with matching tangent slope.
+params:
+  left: 0
+  right: 2
+  coefficient: 2
+bindings:
+- in: stem
+  at: '0'
+  text: 'The graph of the smooth function \(f(x)=\sin(<<coefficient>>\pi x)\) is shown on \([<<left>>,<<right>>]\). How many values of \(c\) in \((<<left>>,<<right>>)\) satisfy the conclusion of the Mean Value Theorem on \([<<left>>,<<right>>]\)?'
+- in: figure
+  at: curves.f.expr
+  text: sin(<<coefficient>>*pi*x)
+- in: figure
+  at: curves.f.label
+  text: y = f(x)
+task: How many values of \(c\) in \((0,2)\) satisfy the conclusion of the Mean Value Theorem on \([0,2]\)?

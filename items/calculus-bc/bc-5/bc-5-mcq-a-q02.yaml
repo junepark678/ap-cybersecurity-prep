@@ -1,0 +1,62 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-a-q02
+slot:
+  number: 2
+  module: mcq-a
+  unit: 10
+  strand: u10-geometric
+  skill_group: '1.E-1.F'
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: interval
+  check: exact
+  difficulty: easy
+  seconds: 75
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: solve-parameter
+    given: series-term
+    concept: geometric-convergence-values-of-x
+stem:
+  - type: paragraph
+    text: 'For what values of x does the geometric series \(\sum_{n=0}^{\infty} \left(\frac{x-1}{4}\right)^n\) converge?'
+options:
+  A: '\([-3, 5]\)'
+  B: '\((-3, 5)\)'
+  C: '\((-4, 4)\)'
+  D: '\(( -\infty, \infty )\)'
+key: B
+solution:
+  - type: paragraph
+    text: 'A geometric series with common ratio r converges exactly when |r| < 1. Here the common ratio is (x−1)/4, so |x−1| < 4, which gives −3 < x < 5. At each endpoint the terms do not approach zero, so neither endpoint is included.'
+methods:
+  - name: geometric-ratio-test
+    summary: Identify the common ratio and apply the strict condition that its absolute value is less than one.
+  - name: geometric-series-endpoints
+    summary: Solve the ratio inequality and check that each endpoint produces nonzero terms.
+distractors:
+  - option: A
+    error: include-divergent-endpoints
+    note: Solves the ratio inequality but incorrectly includes equality at both endpoints.
+  - option: C
+    error: use-ratio-as-variable-bound
+    note: Treats the numerator x−1 as the entire ratio and uses |x−1| < 4 incorrectly as |x| < 4.
+  - option: D
+    error: ignore-ratio-condition
+    note: Assumes a geometric series converges for every value of its ratio.
+skeleton: Apply the strict ratio condition for a geometric series and exclude endpoint values where terms fail to vanish.
+params:
+  center: 1
+  denominator: 4
+  index_start: 0
+bindings:
+  - {in: stem, at: '0', text: 'For what values of x does the geometric series \(\sum_{n=<<index_start>>}^{\infty} \left(\frac{x-<<center>>}{<<denominator>>}\right)^n\) converge?'}
+task: For what values of x does the geometric series \(\sum_{n=0}^{\infty} \left(\frac{x-1}{4}\right)^n\) converge?

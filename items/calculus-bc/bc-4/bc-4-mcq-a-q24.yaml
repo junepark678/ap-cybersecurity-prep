@@ -1,0 +1,66 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q24
+slot:
+  number: 24
+  module: mcq-a
+  unit: 4
+  strand: u4-linearization
+  skill_group: 3.E-3.G
+  representation: verbal
+  figure: none
+  family: general
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: justify, given: words, concept: linear-estimate-over-or-under}
+stem:
+- type: paragraph
+  text: >-
+    The derivative of a twice differentiable function \(f\) is positive and strictly decreasing
+    on an open interval \(I\) containing \(x=1\). Let \(L\) be the linearization of \(f\)
+    at \(x=1\).
+- type: paragraph
+  text: 'How does \(L(x)\) compare with \(f(x)\) for \(x\) in \(I\) with \(x\ne 1\)?'
+options:
+  A: '\(L(x)<f(x)\) throughout, because \(f\) is increasing on \(I\).'
+  B: '\(L(x)=f(x)\) throughout, because the two functions have the same slope at the point of tangency.'
+  C: '\(L(x)>f(x)\) throughout, because \(f\) has a strictly decreasing derivative on \(I\).'
+  D: '\(L(x)>f(x)\) to the right and \(L(x)<f(x)\) to the left, because the displacement changes sign.'
+key: C
+solution:
+- type: paragraph
+  text: >-
+    By the Mean Value Theorem, the slope from \((1,f(1))\) to \((x,f(x))\) is
+    \(f'(c)\) for some \(c\) between \(1\) and \(x\). If \(x>1\), then
+    \(f'(c)<f'(1)\), so \(f(x)-f(1)<f'(1)(x-1)\).
+    If \(x<1\), then \(f'(c)>f'(1)\) and multiplying by \(x-1<0\)
+    again gives \(f(x)-f(1)<f'(1)(x-1)\).
+    Thus \(f(x)<L(x)\) on both sides of the point of tangency in \(I\).
+methods:
+- name: mean-value-theorem-on-each-side
+  summary: Compare the secant and tangent slopes and account for the sign of the displacement when comparing the heights.
+- name: integrate-slope-error
+  summary: 'In \(L(x)-f(x)=\int_{1}^{x}(f''(1)-f''(t))\,dt\), the integrand is positive to the right. To the left it is negative and the limits are reversed, so the integral is positive there too.'
+distractors:
+- option: A
+  error: use-increase-instead-of-concavity
+  note: Uses the positive slope of the function to decide where it lies relative to the tangent, even though the changing slope determines that comparison.
+- option: B
+  error: confuse-tangent-contact-with-local-equality
+  note: Extends the agreement of slopes at the point of tangency to agreement of values throughout the interval.
+- option: D
+  error: track-displacement-without-slope-change
+  note: Reverses the sign of the displacement on the left without also reversing the sign of the tangent slope minus the secant slope.
+skeleton: Compare the tangent and secant slopes using a decreasing derivative and determine the sign of the height error on either side.
+params: {center: 1}
+bindings:
+- {in: stem, at: '0', text: 'The derivative of a twice differentiable function \(f\) is positive and strictly decreasing on an open interval \(I\) containing \(x=<<center>>\). Let \(L\) be the linearization of \(f\) at \(x=<<center>>\).'}
+- {in: stem, at: '1', text: 'How does \(L(x)\) compare with \(f(x)\) for \(x\) in \(I\) with \(x\ne <<center>>\)?'}
+task: 'How does \(L(x)\) compare with \(f(x)\) for \(x\) in \(I\) with \(x\ne 1\)?'
