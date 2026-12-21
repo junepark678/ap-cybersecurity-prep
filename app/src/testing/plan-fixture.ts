@@ -38,8 +38,17 @@ export function planFixture(
     }
   };
   const checkpoint: RouteCheckpointPort = { read: vi.fn(backing.read), write: vi.fn(backing.write) };
+  // The manifest names a handwritten item's written parts by letter (#360); its question asset holds their stems. A
+  // form without parts keeps the one plan object, which some tests change in place.
+  type Authored = { items: { parts?: { part: string }[] }[] };
+  const parted = (data.modules as Authored[]).some(module => module.items.some(item => item.parts));
+  const summary = !parted ? data : {
+    ...data, modules: (data.modules as Authored[]).map(module => ({
+      ...module, items: module.items.map(item => item.parts ? { ...item, parts: item.parts.map(part => part.part) } : item)
+    }))
+  };
   const exam: OpenVersionedExam = {
-    manifest: { plan: data, plan_hash: form, profile: { option_count: 4 } } as OpenVersionedExam['manifest'],
+    manifest: { plan: summary, plan_hash: form, profile: { option_count: 4 } } as OpenVersionedExam['manifest'],
     questions: vi.fn(async mid => ({ items: data.modules.find((module: { id: string }) => module.id === mid).items })),
     answers: vi.fn(async mid => ({ items: readRepoJson(`exams/fixtures/${form}/keys/${mid}.json`) })),
     routeKeys: vi.fn(async mid => ({

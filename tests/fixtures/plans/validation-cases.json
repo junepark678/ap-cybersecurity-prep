@@ -50,5 +50,11 @@
   {"name": "math-option", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.syntax", "path": ["modules", 0, "items", 0, "options", 1], "value": "\\(\\frac{1}\\)"},
   {"name": "math-table-cell", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.unsupported", "path": ["modules", 0, "items", 7, "stem", 1, "rows", 0, 1], "value": "\\(\\href{x}{y}\\)"},
   {"name": "math-table-column", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.delimiter", "path": ["modules", 0, "items", 7, "stem", 1, "columns", 0], "value": "\\[x"},
-  {"name": "math-diagram-label", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.unsupported", "path": ["modules", 1, "items", 0, "stem", 1, "data", "nodes", 0, "label"], "value": "\\(\\def\\x{1}\\)"}
+  {"name": "math-diagram-label", "fixture": "exams/fixtures/fx-math/plan.json", "code": "math.unsupported", "path": ["modules", 1, "items", 0, "stem", 1, "data", "nodes", 0, "label"], "value": "\\(\\def\\x{1}\\)"},
+  {"name": "written-parts-on-choice-item", "fixture": "exams/fixtures/fx-math/plan.json", "code": "item.parts", "path": ["modules", 0, "items", 0, "parts"], "value": [{"part": "a", "stem": [{"type": "paragraph", "text": "A part."}]}]},
+  {"name": "written-part-out-of-order", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "item.parts", "path": ["modules", 0, "items", 0, "parts", 1, "part"], "value": "c"},
+  {"name": "written-part-repeated", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "item.parts", "path": ["modules", 0, "items", 0, "parts", 1, "part"], "value": "a"},
+  {"name": "written-part-math-syntax", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "math.syntax", "path": ["modules", 1, "items", 0, "parts", 0, "stem", 0, "text"], "value": "Find \\(\\frac{1}\\)."},
+  {"name": "written-part-capital-letter", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "schema.invalid", "path": ["modules", 0, "items", 0, "parts", 0, "part"], "value": "A"},
+  {"name": "written-question-number-repeated-in-module", "fixture": "exams/fixtures/fx-bc-frq/plan.json", "code": "item.number", "path": ["modules", 0, "items", 1, "number"], "value": 1}
 ]

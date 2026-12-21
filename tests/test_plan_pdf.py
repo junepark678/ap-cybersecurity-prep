@@ -518,3 +518,268 @@ def test_study_math_reference_annotations(tmp_path):
     inspect(tmp_path / "reference.pdf", "a4", study, report)
     assert study.links
     assert not report.failures, report.json()
+
+
+def _frq_documents():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    return documents(*package_from_plan(ROOT / "exams/fixtures/fx-bc-frq"))
+
+
+def _raw(doc: PlanDocument) -> list[str]:
+    return [part["c"][1] for part in doc.inlines if part["t"] == "RawInline"]
+
+
+def _plain(doc: PlanDocument) -> str:
+    """The document's words, with a space for each TeX command between them."""
+    words = "".join(
+        part["c"] if part["t"] == "Str" else "" if part["t"] == "Math" else " "
+        for part in doc.inlines
+    )
+    return " ".join(words.split())
+
+
+def test_response_booklet_maps_a_page_to_each_written_part():
+    """#360: one blank page per question part, headed as the screen heads it, with the section's
+    calculator rule for the part and the item ID, in order after a cover that lists each page's
+    number. No prompt, key or rubric text."""
+    from apcy.versioned import package_from_plan
+
+    books = _frq_documents()
+    responses = [name for name in books if name.startswith("responses-")]
+    assert responses == ["responses-frq-a", "responses-frq-b"]
+    manifest, assets = package_from_plan(ROOT / "exams/fixtures/fx-bc-frq")
+    rules = {"frq-a": "A graphing calculator is permitted for this part.",
+             "frq-b": "No calculator is permitted for this part."}
+    for module in ("frq-a", "frq-b"):
+        doc = books[f"responses-{module}"]
+        items = assets["questions"][module]["items"]
+        expected = [(item, part["part"]) for item in items for part in item["parts"]]
+        pages = [line for line in _raw(doc) if line.startswith(r"\responsepage{")]
+        assert len(pages) == len(expected) == len(doc.references)
+        assert doc.references == [item["id"] for item, _ in expected]
+        numbers = [line[2:-1] for line in _raw(doc) if re.fullmatch(r"\}\{\d+\}", line)]
+        assert numbers == [str(page) for page in range(2, len(expected) + 2)]
+        # Blank pages: no prompt blocks, parts or formulas, and no ruled response area.
+        prompts = (r"\planpart", r"\question", r"\planresponse")
+        assert not [line for line in _raw(doc) if line.startswith(prompts)]
+        assert not [part for part in doc.inlines if part["t"] == "Math"]
+        plain = _plain(doc)
+        for page, (item, letter) in enumerate(expected, 2):
+            assert f"{page} Question {item['number']} ({letter})" in plain
+        assert plain.count(rules[module]) == 2 * len(expected)
+        for item in items:
+            for part in item["parts"]:
+                assert part["stem"][0]["text"] not in plain
+            answer = assets["answers"][module]["items"][item["id"]]
+            assert answer["rationale"] not in plain
+            assert not any(c["text"] in plain for c in answer["scoring"]["criteria"])
+        first = assets["answers"][module]["items"][items[0]["id"]]
+        assert first["rationale"] in doc.withheld
+
+
+def test_question_booklet_prints_parts_and_points_to_the_response_booklet():
+    books = _frq_documents()
+    booklet = books["booklet-frq-b"]
+    raw = _raw(booklet)
+    # Each part of the section's four prompts, then of the two read-only earlier prompts.
+    assert raw.count(r"\planpart{") == 3 + 3 + 4 + 3 + 4 + 3
+    assert r"\planresponse" not in raw
+    pointers = [index for index, line in enumerate(raw) if line == r"\planelsewhere{"]
+    assert len(pointers) == 4
+    plain = _plain(booklet)
+    assert "on its own page: Question 5 (a) to Question 5 (d)." in plain
+    sheet = _plain(books["sheet-frq-b"])
+    assert "Written in the response booklet: Question 3 (a) to Question 3 (c)" in sheet
+    assert "Worked answer" not in plain and "Rubric point" not in plain
+    # The worked key still holds every criterion.
+    assert "Rubric point for part (d) of synthetic prompt 5" in _plain(books["review-frq-b"])
+
+
+def test_forms_without_written_parts_keep_their_documents():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    for form in ("fx-math", "fx-paper4", "fx-bc-score", "fx-bc-timed"):
+        books = documents(*package_from_plan(ROOT / f"exams/fixtures/{form}"))
+        assert not [name for name in books if name.startswith("responses-")], form
+        for doc in books.values():
+            assert r"\planpart{" not in _raw(doc) and r"\planelsewhere{" not in _raw(doc)
+
+
+def test_student_documents_refuse_key_or_rubric_text():
+    books = _frq_documents()
+    doc = books["responses-frq-a"]
+    rationale = next(value for value in doc.withheld if value.startswith("Worked answer"))
+    doc.check_withheld("Question 1 (a)\nfx-bc-frq-frq-a-q01\n")
+    with pytest.raises(ValueError, match="key or rubric"):
+        # Wrapped across lines as Poppler may extract it.
+        doc.check_withheld("Question 1 (a)\n" + rationale.replace(" ", "\n", 3))
+    assert books["review-frq-a"].withheld == []
+
+
+def test_response_booklet_pages_are_blank_frames(tmp_path):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    books = _frq_documents()
+    work = tmp_path / "work"
+    work.mkdir()
+    version = prepare(ROOT, set(), work)
+    doc = books["responses-frq-b"]
+    typeset("responses", doc, work, tmp_path, "a4", version)
+    pdf = tmp_path / "responses.pdf"
+    report = Report()
+    inspect(pdf, "a4", doc, report)
+    assert not report.failures, report.json()
+    extracted = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
+    pages = extracted.removesuffix("\f").split("\f")
+    questions = ((3, "abc"), (4, "abc"), (5, "abcd"), (6, "abc"))
+    headings = [f"Question {n} ({p})" for n, parts in questions for p in parts]
+    assert len(pages) == 1 + len(headings)
+    for page, heading in zip(pages[1:], headings, strict=True):
+        lines = [line.strip() for line in page.splitlines() if line.strip()]
+        # Running head, the part's heading with its item ID, its calculator rule, then nothing
+        # but the running foot.
+        assert lines[1].startswith(heading)
+        assert lines[2] == "No calculator is permitted for this part."
+        assert len(lines) == 4
+    # The frame spans the text block: its sides run from under the heading to near the foot on
+    # every part page.
+    for number in range(2, len(pages) + 1):
+        raster = subprocess.check_output(
+            ["pdftoppm", "-gray", "-r", "72", "-f", str(number), "-singlefile", pdf]
+        )
+        _, size, _, pixels = raster.split(b"\n", 3)
+        width, height = map(int, size.split())
+        left = next(x for x in range(width) if pixels[(height // 2) * width + x] < 245)
+        column = [pixels[y * width + left] < 245 for y in range(height)]
+        assert sum(column) > height * 0.7, number
+
+
+LEAKED = (
+    r"The integral represents the volume of water added over the first \(12\) minutes, in litres."
+)
+
+
+def _edited_frq(
+    tmp_path: Path, rubric: tuple[int, int, int], line: str,
+    prompt: tuple[int, int, int] | None = None, added: str = "",
+) -> Path:
+    """fx-bc-frq with `line` as one rubric criterion (module, item, criterion indices) and, if
+    `prompt` names a part (module, item, part indices), `added` appended to its student stem."""
+    import shutil
+
+    form = tmp_path / "fx-bc-frq"
+    shutil.copytree(ROOT / "exams/fixtures/fx-bc-frq", form)
+    plan = json.loads((form / "plan.json").read_text())
+    if prompt:
+        module, item, part = prompt
+        stem = plan["modules"][module]["items"][item]["parts"][part]["stem"]
+        stem.append({"type": "paragraph", "text": added})
+    (form / "plan.json").write_text(json.dumps(plan, ensure_ascii=False))
+    module, item, criterion = rubric
+    mid = plan["modules"][module]["id"]
+    keys = json.loads((form / f"keys/{mid}.json").read_text())
+    criteria = keys[plan["modules"][module]["items"][item]["id"]]["scoring"]["criteria"]
+    criteria[criterion]["text"] = line
+    (form / f"keys/{mid}.json").write_text(json.dumps(keys, ensure_ascii=False))
+    return form
+
+
+def _leaking_frq(tmp_path: Path, prompt: str) -> Path:
+    """fx-bc-frq with LEAKED as the rubric line for question 1 (b) and `prompt` added to its
+    student stem."""
+    return _edited_frq(tmp_path, (0, 0, 1), LEAKED, (0, 0, 1), prompt)
+
+
+@pytest.mark.parametrize("prompt", [
+    LEAKED,
+    # The same line with its formula written as plain text, or spaced and set off differently.
+    LEAKED.replace(r"\(12\)", "12"),
+    LEAKED.replace(r"\(12\)", r"\( 12 \)").replace(" volume", "  volume"),
+])
+def test_rubric_text_with_math_in_a_prompt_is_refused_before_typesetting(tmp_path, prompt):
+    """Review of #459: the extracted-text check could miss a rubric line with math, because the
+    comparison kept the TeX delimiters that typesetting removes. Before typesetting, the authored
+    text is compared with the keys, worked answers and rubric lines, math normalised alike."""
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    books = documents(*package_from_plan(_leaking_frq(tmp_path, prompt)))
+    assert LEAKED in books["booklet-frq-a"].withheld
+    with pytest.raises(ValueError, match="key or rubric"):
+        books["booklet-frq-a"].check_withheld_source()
+    # Section 2 prints question 1 as an earlier prompt, so its booklet is refused too.
+    with pytest.raises(ValueError, match="key or rubric"):
+        books["booklet-frq-b"].check_withheld_source()
+    for name in ("sheet-frq-a", "responses-frq-a", "responses-frq-b"):
+        books[name].check_withheld_source()
+    # The worked key prints the line by design.
+    books["review-frq-a"].check_withheld_source()
+
+
+@pytest.mark.parametrize(("rubric", "line", "prompt", "added", "refused"), [
+    # Review r2 of #459: a short result as question 1's rubric answer, and the same constant in
+    # an unrelated part of question 6. Its TeX is 18 characters; what it says is "12".
+    pytest.param((0, 0, 0), r"\(\frac{1}{\sqrt{2}}\)", (1, 3, 0),
+                 r"Find the tangent line at \(x = \frac{1}{\sqrt{2}}\).", False,
+                 id="short-constant"),
+    # Question 3 (a)'s derivative as its rubric answer, which 3 (c) already integrates.
+    pytest.param((1, 0, 0), r"\(\frac{2x}{x^2 + 1}\)", None, "", False, id="earlier-result"),
+    # Review r1: a rubric sentence with inline math, copied into its prompt, is still refused.
+    pytest.param((0, 0, 1), LEAKED, (0, 0, 1), LEAKED, True, id="rubric-sentence"),
+])
+def test_withheld_length_counts_content_not_tex(tmp_path, rubric, line, prompt, added, refused):
+    """A key, worked answer or rubric line is tested for leaks only when what it says, without
+    TeX syntax, reaches WITHHELD_MINIMUM. Short math results recur in ordinary prompts and are
+    left to editorial review; sentences with or without math are still caught."""
+    from apcy.pdf.plan import WITHHELD_MINIMUM, _comparable, _content, documents
+    from apcy.versioned import package_from_plan
+
+    manifest, assets = package_from_plan(_edited_frq(tmp_path, rubric, line, prompt, added))
+    books = documents(manifest, assets)
+    # Counted as TeX, the line would have been tested.
+    assert len(_comparable(line)) >= WITHHELD_MINIMUM
+    assert (len(_content(line)) >= WITHHELD_MINIMUM) is refused
+    assert (line in books["booklet-frq-a"].withheld) is refused
+    printed = [name for name, doc in books.items() if not name.startswith("review-")]
+    if refused:
+        for name in ("booklet-frq-a", "booklet-frq-b"):
+            with pytest.raises(ValueError, match="key or rubric"):
+                books[name].check_withheld_source()
+    else:
+        # The prompt really does repeat the answer's TeX.
+        stems = [part["stem"] for module in assets["questions"].values()
+                 for item in module["items"] for part in item["parts"]]
+        assert any(_comparable(line) in _comparable(block["text"])
+                   for stem in stems for block in stem if block["type"] == "paragraph")
+        for name in printed:
+            books[name].check_withheld_source()
+
+
+def test_committed_plans_print_no_withheld_text():
+    from apcy.pdf.plan import documents
+    from apcy.versioned import package_from_plan
+
+    for form in ("fx-bc-frq", "fx-bc-score", "fx-bc-timed", "fx-math", "fx-paper4", "fx-branch",
+                 "fx-sat-routing"):
+        for doc in documents(*package_from_plan(ROOT / f"exams/fixtures/{form}")).values():
+            doc.check_withheld_source()
+
+
+def test_render_and_check_report_rubric_text_with_math(tmp_path, capsys):
+    if not os.environ.get("APCY_PDF_PROOFS"):
+        pytest.skip("set APCY_PDF_PROOFS to enable PDF proof tests")
+    from apcy.pdf import render
+
+    form = _leaking_frq(tmp_path, LEAKED)
+    output = tmp_path / "proof"
+    assert render(form, output, "a4", check=False) == 1
+    checks = json.loads((output / "render-check.json").read_text())["checks"]
+    refused = [(row["check"], row["subject"]) for row in checks if not row["ok"]]
+    assert ("leak", "booklet-frq-a source") in refused
+    assert ("leak", "booklet-frq-b source") in refused
+    capsys.readouterr()
+    assert render(form, output, "a4", check=True) == 1
+    assert "FAIL leak booklet-frq-a source" in capsys.readouterr().err

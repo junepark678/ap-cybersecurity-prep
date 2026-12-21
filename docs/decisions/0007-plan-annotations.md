@@ -79,6 +79,9 @@ the surface no longer has) paints nothing and cannot be reopened.
 - A prompt included to read in a later part, and a stem drawn in the results, paint their saved highlights to read.
   They have no keyboard stops, a click on a mark opens nothing, and Annotate on an included prompt says it cannot
   change them.
+- A handwritten question in written parts (#360, ADR 0006): its stem is the `stem` surface. Each part's stem is drawn
+  with that part's completion mark in the response, outside the stem surface, and cannot be annotated; the results show
+  it to read with no highlights. There is no surface key for a part. A highlight never changes a part's mark.
 - Explanations, rubrics and worked answers cannot be annotated.
 - Directions cannot be annotated. Most direction lines are app text, which `plan_hash` does not cover. A mark on an
   item would sit on directions shared by the whole part. A legacy sitting has none, and the frame closes the Directions

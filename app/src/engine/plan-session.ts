@@ -15,7 +15,11 @@ export type PlanOptions = {
   clockOnExit: 'runs' | 'freezes';
 };
 
-type Response = string | boolean | ResponseDoc | null;
+/**
+ * A response: a choice letter or a numeric entry as typed, a paper item's completion flag, the letters of a paper
+ * item's written parts marked complete (#360), a typed response document, or null for no work yet.
+ */
+type Response = string | boolean | readonly string[] | ResponseDoc | null;
 export interface PlanItemState {
   response: Response;
   marked: boolean;
@@ -86,9 +90,27 @@ export function validCalculator(value: unknown): value is CalculatorState {
 export const validPlanChoice = (value: unknown, count: number): value is string =>
   typeof value === 'string' && /^[A-Z]$/.test(value) && value.charCodeAt(0) - 65 < count;
 
-export function validPlanResponse(kind: string, value: unknown, count: number) {
+/**
+ * A paper item's work (ADR 0003 section 3): its completion flag, or, for an item with written parts (#360), the letters
+ * of the parts marked complete, each once and in the item's own order. Nothing else, so a saved attempt holds no
+ * response text for a handwritten question.
+ */
+export function validPaperResponse(value: unknown, parts: readonly string[] | undefined): boolean {
+  if (!parts) return typeof value === 'boolean';
+  if (!Array.isArray(value)) return false;
+  let previous = -1;
+  return value.every(letter => {
+    const at = typeof letter === 'string' ? parts.indexOf(letter) : -1;
+    if (at <= previous) return false;
+    previous = at;
+    return true;
+  });
+}
+
+/** `parts` are the item's written-part letters from the manifest, for a paper item that has them. */
+export function validPlanResponse(kind: string, value: unknown, count: number, parts?: readonly string[]) {
   return value === null || (kind === 'choice' ? validPlanChoice(value, count) :
-    kind === 'numeric' ? typeof value === 'string' && value.length <= maxPlanStringLength : kind === 'paper' ? typeof value === 'boolean' :
+    kind === 'numeric' ? typeof value === 'string' && value.length <= maxPlanStringLength : kind === 'paper' ? validPaperResponse(value, parts) :
       validResponse(value as ResponseDoc));
 }
 
@@ -631,7 +653,8 @@ export function createPlanSession({ exam, id, options, clock, checkpoint, persis
       if (command.eliminated && next.response === command.option) next.response = null;
     } else {
       const { value } = command;
-      if (!validPlanResponse(item.kind, value, profile.option_count)) return reject();
+      const parts = modules.get(item.module)?.items.find(entry => entry.id === item.id)?.parts;
+      if (!validPlanResponse(item.kind, value, profile.option_count, parts)) return reject();
       next.response = structuredClone(value);
       next.eliminated = saved.eliminated.filter(option => option !== value);
     }

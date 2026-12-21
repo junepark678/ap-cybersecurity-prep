@@ -4,8 +4,8 @@ import {
   annotationsFor, parsePlanScope, planAnnotationEdit, planAnnotationStore, planScope, planSurface, type AnnotationCommand,
   type AnnotationStore,
 } from '../annotations';
-import { Checkbox, Dialog, Menu, Pill, Separator, TextButton, type MenuItem } from '../components';
-import { optionLetters } from '../content/subject';
+import { Checkbox, Dialog, Icon, Menu, Pill, Separator, TextButton, type MenuItem } from '../components';
+import { optionLetters, type SubjectPart } from '../content/subject';
 import type { Command, OptionId } from '../engine';
 import type { PlanCommand, PlanItemState, PlanSession, PlanState } from '../engine/plan-session';
 import { maxPlanStringLength, maxTypedResponseLength } from '../engine/validation';
@@ -20,10 +20,10 @@ import { UnscheduledBreakView } from '../screens/more';
 import { NavigatorPopover, ReviewCard, type GridCell } from '../screens/navigator';
 import { useAnnotateTool, type WholeBlocks } from '../screens/annotate';
 import { PlanAction, PlanAlert, PlanPage } from '../screens/plan';
-import { Choices, NumericResponse, PaperResponse, TypedResponse, type ChoiceState, type Question } from '../screens/question';
+import { Choices, NumericResponse, PaperParts, PaperResponse, TypedResponse, type ChoiceState, type Question } from '../screens/question';
 import { t, text } from '../text/catalogue';
 import {
-  activePart, includedName, nextEnds, ownerOf, planBreak, planDirectionLines, planEarlyEnd, planFrameView, planIntroTime,
+  activePart, includedName, nextEnds, ownerOf, partsDone, planBreak, planDirectionLines, planEarlyEnd, planFrameView, planIntroTime,
   planLeaveWords, planNavigatorGrid, planReviewGrid, routed, sectionHeading, sittingSubject, type PlanPolicy, type PlanQuestion,
 } from './plan-frame';
 
@@ -106,7 +106,7 @@ function useScreenState<T>(screen: string, initial: T): [T, (next: T | ((current
 }
 
 /** The text of a typed response: its paragraphs, one per line. */
-const typedText = (response: PlanItemState['response']) => response && typeof response === 'object'
+const typedText = (response: PlanItemState['response']) => response && typeof response === 'object' && 'paragraphs' in response
   ? response.paragraphs.map(paragraph => paragraph.runs.map(run => run.text).join('')).join('\n') : '';
 
 /** Typed text as a response document: a paragraph per line, with no marks. */
@@ -209,13 +209,46 @@ function PlanChoices({ session, item, question, value, writable, send, highlight
 }
 
 /**
- * The response of a plan item through #341's response components: choices, numeric entry (where #372's component
- * drops in), the paper done mark, and the typed response box. A field shows what was typed until its edit settles; an
- * edit the session refuses puts back the saved response and says so.
+ * A handwritten question's written parts through #360's `PaperParts`. Each mark is an edit of the item's response:
+ * the letters of the parts marked complete, in the item's own order. The session applies an edit after the edits
+ * queued before it, so the marks keep the student's latest until every edit has settled, and the next mark starts
+ * from them: two quick marks both stand. An edit the session refuses puts back its saved marks once all have settled.
  */
-function PlanResponse({ session, item, question, value, writable, send, refuse, highlights }: {
-  session: PlanSession; item: { id: string; kind: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; send: Send; refuse: () => void;
-  highlights: PlanHighlights;
+function PlanPaperParts({ session, item, question, value, writable, owner, send }: {
+  session: PlanSession; item: { id: string }; question: PlanQuestion; value: PlanItemState; writable: boolean; owner: SubjectPart; send: Send;
+}) {
+  const intended = useRef<{ done: readonly string[]; pending: number } | null>(null);
+  const [, redraw] = useState(0);
+  const parts = question.parts ?? [];
+  const onDone = (part: string, done: boolean) => {
+    const now = intended.current?.done ?? partsDone(session.getState().items[item.id]?.response);
+    const next = parts.map(entry => entry.part).filter(letter => letter === part ? done : now.includes(letter));
+    intended.current = { done: next, pending: (intended.current?.pending ?? 0) + 1 };
+    redraw(count => count + 1);
+    void send({ type: 'respond', id: item.id, value: next }).finally(() => {
+      const current = intended.current;
+      if (current && --current.pending === 0) intended.current = null;
+      redraw(count => count + 1);
+    });
+  };
+  // A part's stem is drawn here, in the response, outside the question's `stem` surface: it has no annotation layer,
+  // so it is not annotatable and the Annotate menu never offers its blocks (ADR 0007 section 5).
+  return <PaperParts id={`paper-${item.id}`} number={question.number} calculator={owner.calculator} section={partTitle(owner)}
+    done={intended.current?.done ?? partsDone(value.response)} readOnly={!writable} onDone={onDone}
+    parts={parts.map(entry => ({
+      part: entry.part, content: <PlanBlocks blocks={entry.stem} scope={['part', item.id, entry.part].join('-')} />,
+    }))} />;
+}
+
+/**
+ * The response of a plan item through #341's response components: choices, numeric entry (where #372's component
+ * drops in), the paper done mark or, for a handwritten question in written parts, each part's mark (#360), and the
+ * typed response box. A field shows what was typed until its edit settles; an edit the session refuses puts back the
+ * saved response and says so.
+ */
+function PlanResponse({ session, item, question, value, writable, owner, send, refuse, highlights }: {
+  session: PlanSession; item: { id: string; kind: string }; question: PlanQuestion; value: PlanItemState; writable: boolean;
+  owner: SubjectPart; send: Send; refuse: () => void; highlights: PlanHighlights;
 }) {
   const [draft, setDraft] = useState<{ text: string }>();
   const respond = (response: PlanItemState['response']) => send({ type: 'respond', id: item.id, value: response });
@@ -233,7 +266,9 @@ function PlanResponse({ session, item, question, value, writable, send, refuse, 
     <NumericResponse id={`numeric-${item.id}`} number={question.number} value={draft?.text ?? (typeof response === 'string' ? response : '')}
       readOnly={!writable} onInput={typed => edit(typed, typed)} />
   </div>;
-  if (item.kind === 'paper') return <PaperResponse done={response === true} readOnly={!writable} onDone={done => { void respond(done); }} />;
+  if (item.kind === 'paper') return question.parts
+    ? <PlanPaperParts session={session} item={item} question={question} value={value} writable={writable} owner={owner} send={send} />
+    : <PaperResponse done={response === true} readOnly={!writable} onDone={done => { void respond(done); }} />;
   return <TypedResponse id={`typed-${item.id}`} number={question.number} limit={maxTypedResponseLength} readOnly={!writable}
     value={draft?.text ?? typedText(response)} onPaste={(event, field) => guardPaste(event, field, maxTypedResponseLength, refuse)}
     onInput={typed => edit(typed, typedDoc(typed))} />;
@@ -273,10 +308,44 @@ function PlanItemPane({ session, state, policy, send, refuse, highlights: view }
           item has one, is the `passage` surface. */}
       <div class="QuestionPane__stem"><PlanBlocks blocks={question.stem} scope={['stem', entry.id].join('-')}
         annotations={surfaceLayer(highlights, entry.id, planSurface.stem)} /></div>
-      {value ? <PlanResponse key={entry.id} session={session} item={entry} question={question} value={value} writable={writable} send={send} refuse={refuse}
-        highlights={highlights} /> : null}
+      {value ? <PlanResponse key={entry.id} session={session} item={entry} question={question} value={value} writable={writable} owner={owner}
+        send={send} refuse={refuse} highlights={highlights} /> : null}
     </section>
   </div>;
+}
+
+/**
+ * The review page's written parts (#360): each handwritten question in the review's scope that has written parts, and
+ * which of them are marked complete, so paper work is checked without typing anything. A question's name opens it.
+ */
+function PartsReview({ subject, policy, state, onChoose }: {
+  subject: ReturnType<typeof sittingSubject>; policy: PlanPolicy; state: PlanState; onChoose: (id: string) => void;
+}) {
+  const questions = (policy.review ?? []).map(entry => ownerOf(subject, entry).item).filter(item => item.parts?.length);
+  if (!questions.length) return null;
+  return <section class="PartsReview" aria-labelledby="parts-review-title">
+    <h3 class="PartsReview__title" id="parts-review-title">{text.reviewPartsTitle}</h3>
+    <p class="PartsReview__guidance">{text.reviewPartsGuidance}</p>
+    <ul class="PartsReview__list">{questions.map(item => {
+      const done = partsDone(state.items[item.id]?.response);
+      const letters = item.parts!;
+      const marked = letters.filter(letter => done.includes(letter)).length;
+      return <li class="PartsReview__row" key={item.id} data-item={item.id} data-done={marked === letters.length ? '' : undefined}>
+        <div class="PartsReview__head">
+          <TextButton variant="link" onClick={() => onChoose(item.id)}>{t('reviewPartsQuestion', { number: item.number })}</TextButton>
+          <span class="PartsReview__count">{marked === letters.length ? t('paperPartsProgressAll', { total: letters.length })
+            : t('paperPartsProgress', { done: marked, total: letters.length })}</span>
+        </div>
+        <ul class="PartsReview__parts">{letters.map(letter => {
+          const complete = done.includes(letter);
+          return <li class="PartsReview__part" key={letter} data-part={letter} data-done={complete ? '' : undefined}>
+            <Icon icon={complete ? 'check' : 'unanswered'} class="PartsReview__icon" />
+            <span>{t('reviewPartsStatus', { part: letter, status: complete ? text.reviewPartsDone : text.reviewPartsNotDone })}</span>
+          </li>;
+        })}</ul>
+      </li>;
+    })}</ul>
+  </section>;
 }
 
 /** The part's directions as v2 content, so a formula in them is drawn as MathML (ADR 0005). */
@@ -593,7 +662,9 @@ export function PlanSittingScreen({ session, title, results, onLeave, onExport, 
       modalOpen={dialog !== null} overlay={<>{overlay}{tool.overlay}</>}>
       {tools && (toolPolicy.calculator || toolPolicy.reference) ? <div class="PlanTools">{tools(toolPolicy)}</div> : null}
       {onReview && reviewGrid
-        ? <ReviewCard model={reviewGrid} onChoose={(_, cell) => { returning.current = true; go(cell.id!); }} />
+        ? <ReviewCard model={reviewGrid} onChoose={(_, cell) => { returning.current = true; go(cell.id!); }}>
+          <PartsReview subject={subject} policy={policy} state={state} onChoose={id => { returning.current = true; go(id); }} />
+        </ReviewCard>
         : <PlanItemPane key={policy.current?.id} session={session} state={state} policy={policy} send={send} refuse={() => setEditRejected(true)}
           highlights={tool.view} />}
     </ExamFrame>

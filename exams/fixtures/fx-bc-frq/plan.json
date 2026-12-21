@@ -1,0 +1,405 @@
+{
+  "schema_version": 2,
+  "program": "calculus-bc",
+  "edition": "may-2027",
+  "form": "fx-bc-frq",
+  "profile": "calculus-bc/1",
+  "title": "Synthetic Handwritten Free Response",
+  "slots": [
+    {
+      "type": "module",
+      "module": "frq-a"
+    },
+    {
+      "type": "module",
+      "module": "frq-b"
+    }
+  ],
+  "modules": [
+    {
+      "id": "frq-a",
+      "minutes": 30,
+      "review": "module",
+      "includes": [],
+      "directions": [
+        "Synthetic handwritten section. Read each question on screen and write every part in the response booklet, on the page for that question and part."
+      ],
+      "tools": {
+        "calculator": {
+          "mode": "graphing",
+          "onEnter": "clear"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-bc-frq-frq-a-q01",
+          "kind": "paper",
+          "number": 1,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 1. Water flows into a tank at a rate of \\(r(t)\\) litres per minute for \\(0 \\le t \\le 12\\), where \\(r\\) is differentiable and \\(t\\) is in minutes. Selected values of \\(r(t)\\) are shown in the table."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "\\(t\\) (minutes)",
+                "\\(0\\)",
+                "\\(4\\)",
+                "\\(8\\)",
+                "\\(12\\)"
+              ],
+              "rows": [
+                [
+                  "\\(r(t)\\) (litres per minute)",
+                  "\\(6\\)",
+                  "\\(9\\)",
+                  "\\(7\\)",
+                  "\\(10\\)"
+                ]
+              ],
+              "alt": "Rate of flow r at t equal to 0, 4, 8 and 12 minutes: 6, 9, 7 and 10 litres per minute"
+            }
+          ],
+          "subject": "synthetic",
+          "options": [],
+          "response": "paper",
+          "parts": [
+            {
+              "part": "a",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Use a trapezoidal sum with the three subintervals shown in the table to approximate \\(\\int_{0}^{12} r(t)\\,dt\\). Show the computations that lead to your answer."
+                }
+              ]
+            },
+            {
+              "part": "b",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Explain the meaning of \\(\\int_{0}^{12} r(t)\\,dt\\) in the context of the problem. Include units of measure."
+                }
+              ]
+            },
+            {
+              "part": "c",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "A model for the rate is \\(R(t) = 6 + 2\\sin\\left(\\frac{t}{2}\\right)\\). Use the model to find the average rate of flow over \\(0 \\le t \\le 12\\)."
+                }
+              ]
+            },
+            {
+              "part": "d",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Must there be a time \\(t\\) with \\(4 < t < 8\\) at which \\(r'(t) = -\\frac{1}{2}\\)? Justify your answer."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fx-bc-frq-frq-a-q02",
+          "kind": "paper",
+          "number": 2,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 2. A particle moves in the plane with position \\((x(t), y(t))\\) for \\(t \\ge 0\\). Its velocity components are given below, and at \\(t = 0\\) the particle is at the point \\((1, 2)\\)."
+            },
+            {
+              "type": "math-display",
+              "tex": "x'(t) = \\cos\\left(t^2\\right) \\qquad y'(t) = e^{-t/3}"
+            }
+          ],
+          "subject": "synthetic",
+          "options": [],
+          "response": "paper",
+          "parts": [
+            {
+              "part": "a",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Find the speed of the particle at \\(t = 1\\)."
+                }
+              ]
+            },
+            {
+              "part": "b",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Find the \\(x\\)-coordinate of the particle at \\(t = 2\\)."
+                }
+              ]
+            },
+            {
+              "part": "c",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Find the total distance the particle travels over \\(0 \\le t \\le 2\\)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frq-b",
+      "minutes": 60,
+      "review": "module",
+      "includes": [
+        "frq-a"
+      ],
+      "directions": [
+        "Synthetic handwritten section. Read each question on screen and write every part in the response booklet, on the page for that question and part."
+      ],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "clear"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-bc-frq-frq-b-q01",
+          "kind": "paper",
+          "number": 3,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 3. A function \\(g\\) is built from its input \\(x\\) by the steps in the diagram, for all real \\(x\\)."
+            },
+            {
+              "type": "diagram",
+              "kind": "flow",
+              "alt": "Four steps: start with x, square it, add 1, then take the natural logarithm of the result to get g of x",
+              "data": {
+                "nodes": [
+                  {
+                    "id": "start",
+                    "label": "Start with \\(x\\)"
+                  },
+                  {
+                    "id": "square",
+                    "label": "Square it: \\(x^2\\)"
+                  },
+                  {
+                    "id": "add",
+                    "label": "Add 1: \\(x^2 + 1\\)"
+                  },
+                  {
+                    "id": "log",
+                    "label": "Take the natural logarithm to get \\(g(x)\\)"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "start",
+                    "to": "square"
+                  },
+                  {
+                    "from": "square",
+                    "to": "add"
+                  },
+                  {
+                    "from": "add",
+                    "to": "log"
+                  }
+                ]
+              }
+            }
+          ],
+          "subject": "synthetic",
+          "options": [],
+          "response": "paper",
+          "parts": [
+            {
+              "part": "a",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Write an expression for \\(g(x)\\) and find \\(g'(x)\\)."
+                }
+              ]
+            },
+            {
+              "part": "b",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Find the \\(x\\)-coordinate of each critical point of \\(g\\). Classify each as a relative minimum, a relative maximum or neither, and justify your answer."
+                }
+              ]
+            },
+            {
+              "part": "c",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Evaluate \\(\\int_{0}^{1} \\frac{2x}{x^2 + 1}\\,dx\\)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fx-bc-frq-frq-b-q02",
+          "kind": "paper",
+          "number": 4,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 4. Consider the differential equation below."
+            },
+            {
+              "type": "math-display",
+              "tex": "\\frac{dy}{dx} = x(y - 1)"
+            }
+          ],
+          "subject": "synthetic",
+          "options": [],
+          "response": "paper",
+          "parts": [
+            {
+              "part": "a",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Find \\(\\dfrac{d^2y}{dx^2}\\) in terms of \\(x\\) and \\(y\\)."
+                }
+              ]
+            },
+            {
+              "part": "b",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Let \\(y = f(x)\\) be the solution with \\(f(0) = 3\\). Use Euler's method, starting at \\(x = 0\\) with two steps of equal size, to approximate \\(f(1)\\)."
+                }
+              ]
+            },
+            {
+              "part": "c",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Find \\(y = f(x)\\), the particular solution with \\(f(0) = 3\\)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fx-bc-frq-frq-b-q03",
+          "kind": "paper",
+          "number": 5,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 5. The Maclaurin series for a function \\(h\\) is given below. It converges to \\(h(x)\\) on its interval of convergence."
+            },
+            {
+              "type": "math-display",
+              "tex": "\\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1} x^{n}}{n \\cdot 3^{n}}"
+            }
+          ],
+          "subject": "synthetic",
+          "options": [],
+          "response": "paper",
+          "parts": [
+            {
+              "part": "a",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Find the interval of convergence of the series. Justify your answer."
+                }
+              ]
+            },
+            {
+              "part": "b",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Use the first two nonzero terms of the series to approximate \\(h(1)\\)."
+                }
+              ]
+            },
+            {
+              "part": "c",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Show that the approximation in part (b) differs from \\(h(1)\\) by less than \\(\\frac{1}{50}\\)."
+                }
+              ]
+            },
+            {
+              "part": "d",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Write the first three nonzero terms of the Maclaurin series for \\(h'(x)\\)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fx-bc-frq-frq-b-q04",
+          "kind": "paper",
+          "number": 6,
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "Synthetic prompt 6. Let \\(R\\) be the region in the first quadrant bounded by the graph of \\(y = \\sqrt{x}\\), the \\(x\\)-axis and the line \\(x = 4\\)."
+            }
+          ],
+          "subject": "synthetic",
+          "options": [],
+          "response": "paper",
+          "parts": [
+            {
+              "part": "a",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Find the area of \\(R\\)."
+                }
+              ]
+            },
+            {
+              "part": "b",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Find the volume of the solid generated when \\(R\\) is revolved about the \\(x\\)-axis."
+                }
+              ]
+            },
+            {
+              "part": "c",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Write, but do not evaluate, an integral expression for the length of the curve \\(y = \\sqrt{x}\\) from \\(x = 1\\) to \\(x = 4\\)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

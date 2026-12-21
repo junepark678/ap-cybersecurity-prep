@@ -176,13 +176,13 @@ export function validPlanSnapshot(value: unknown, exam: OpenVersionedExam): valu
   const choice = (value: unknown) => validPlanChoice(value, profile.option_count);
   const unstarted = phase.kind === 'intro' && active ? new Set(modules.get(active)!.items.map(item => item.id)) : null;
   if (!validPlanDecisions(state.decisions, phase.kind, expectedItems)) return false;
-  return fields(items, ...expectedItems.map(item => item.id)) && expectedItems.every(({ id, kind }) => {
+  return fields(items, ...expectedItems.map(item => item.id)) && expectedItems.every(({ id, kind, parts }) => {
     const item = items[id];
     return fields(item, 'response', 'marked', 'eliminated', ...(Object.prototype.hasOwnProperty.call(item ?? {}, 'annotations') ? ['annotations'] : [])) &&
       typeof item.marked === 'boolean' && Array.isArray(item.eliminated) &&
       (kind === 'choice' ? item.eliminated.every(choice) && new Set(item.eliminated).size === item.eliminated.length &&
         !item.eliminated.some(option => option === item.response) : item.eliminated.length === 0) &&
-      validPlanResponse(kind, item.response, profile.option_count) && (!unstarted?.has(id) ||
+      validPlanResponse(kind, item.response, profile.option_count, parts) && (!unstarted?.has(id) ||
         (item.response === null && !item.marked && !item.eliminated.length && item.annotations === undefined));
   });
 }

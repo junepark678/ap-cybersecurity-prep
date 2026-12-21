@@ -683,6 +683,16 @@ item IDs to answer records. These records can carry a key, a `rationale`, and sc
 and `criteria`. Scored choice and numeric items require keys.
 Typed and paper rubrics may carry scoring criteria and rationales.
 
+A `paper` item may be written in parts (ADR 0006, #360). Its `parts` list holds 1 to 26 records with a `part` letter
+and a `stem` of blocks. The letters run `a`, `b`, `c` and on, in order. Only `paper` items have parts. Any other use,
+or a letter out of sequence, fails as `item.parts`. A part's stem is checked like the item's stem. The manifest's
+item summary lists the letters as `parts`, and the loader requires the question asset's parts to match. Two `paper`
+items of one module cannot share a display number, which heads their booklet pages. Such a pair fails as
+`item.number`. Different modules may repeat a number. The response of
+an item in parts is the list of letters marked complete, once each and in the item's order. It counts as answered when
+every part is marked. An item without parts keeps its completion flag. Notes stay in an item's `annotations`, apart
+from its response. Digital scratchwork is deferred.
+
 Every string in a versioned package, including plan text, metadata, and answer records, must be
 well-formed Unicode and encode as UTF-8. Unpaired UTF-16 surrogates are invalid whether they
 arrive as JSON escapes or in an in-memory record; validation reports their field location.
@@ -953,6 +963,17 @@ sheet, and a separate worked key and scoring guide. Each of these identifies the
 form, module and items by their source IDs. Included earlier prompts are marked
 read-only. Paper and typed prompts have ruled response space in the booklet.
 For non-adaptive forms each module represents its section or part.
+
+A module with a paper item in written parts also has a response booklet,
+`responses-<module>` (ADR 0006). Its cover lists each page's number, heading and
+calculator rule. One blank, framed page follows for each part, headed
+“Question N (x)” with the item ID and the part's calculator rule, which is the module's mode.
+The question booklet prints each part under “Part (x)” and points to those pages
+in place of ruled space. The answer sheet names the same pages. The render check refuses
+a question booklet, answer sheet or response booklet that prints a key, worked
+answer or rubric line of the form. The check compares the authored text before
+typesetting, then the text extracted from the PDF. Both sides drop white space and math delimiters.
+A line with fewer than 16 characters of content, counted without TeX syntax, is not checked and is left to editorial review.
 
 In an adaptive form, each routing module and each second-stage module has its own
 booklet. After a routing module is completed, use its separate routing page to

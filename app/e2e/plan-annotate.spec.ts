@@ -4,10 +4,10 @@ import { build } from 'esbuild';
 import type { Page } from '@playwright/test';
 import { t, text } from '../src/text/catalogue.ts';
 import { expect, test } from './fixtures.ts';
-import { characterMiddle } from './support/choice-gestures.ts';
+import { characterMiddle, drag, selectedText } from './support/choice-gestures.ts';
 import { appRoot } from './support/paths.ts';
 import {
-  choosePlan, endSection, exportFromMore, leavePlan, planCard, planEntry, promptPane, resumeButton, routePlans,
+  beginPlan, choosePlan, endSection, exportFromMore, leavePlan, planCard, planEntry, promptPane, resumeButton, routePlans,
   savedPlans, startSection, type PlanEntry,
 } from './support/plan-flow.ts';
 
@@ -15,15 +15,18 @@ import {
  * Highlights and notes in a live plan sitting (#452, ADR 0007), in the built app over HTTP in Chromium and WebKit:
  * on a stem, a choice, a table, an inline formula and across a display formula; the note sheet; a choice's answer,
  * strike and mark left alone; the keyboard's whole-block offer; the reset of a payload this build cannot read; Export
- * and import; a save the attempt has no room for; a prompt included to read; the results; and a narrow and a zoomed
- * window. What Save writes is read back from what the app stored. Each state is captured.
+ * and import; a save the attempt has no room for; a prompt included to read; the results; a handwritten prompt in
+ * written parts (#360) whose part marks a highlight leaves alone; and a narrow and a zoomed window. What Save writes is read back from what the app stored. Each state is captured.
  */
 test.use({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US' });
 
 const MATH = 'Synthetic Math Notation';
 const entries: PlanEntry[] = [];
+/** #360's handwritten form, served alone so Home lists only its program. */
+let frq: PlanEntry;
 test.beforeAll(async () => {
   for (const form of ['fx-math', 'fx-paper4']) entries.push(await planEntry(form));
+  frq = await planEntry('fx-bc-frq');
 });
 
 const item = (number: number, module = 'm1') => `fx-math-${module}-q${String(number).padStart(2, '0')}`;
@@ -397,6 +400,82 @@ test('results paint a written prompt\'s highlights, its diagram labels included,
   await expect(page.locator('.AnnotationSheet')).toHaveCount(0);
   await stem.scrollIntoViewIfNeeded();
   await shot('results-read-only', 'viewport');
+});
+
+test('a highlight on a handwritten prompt in parts and its part marks each keep the other, through leaving and resuming', async ({ page, appUrl, shot }) => {
+  const FRQ = 'Synthetic Handwritten Free Response';
+  const id = 'fx-bc-frq-frq-a-q01';
+  const part = (letter: string) => page.getByRole('checkbox', { name: `I have finished part (${letter}) on paper`, exact: true });
+  const marks = () => page.locator('.PaperPart').evaluateAll(parts => parts.map(entry =>
+    `${(entry as HTMLElement).dataset.part}:${(entry as HTMLElement).dataset.done === undefined ? 'open' : 'done'}`));
+  const response = () => expect.poll(async () => (await stored(page, id))?.response, { timeout: 3_000 });
+  await routePlans(page, [frq]);
+  await page.goto(appUrl);
+  await expect(planCard(page, FRQ)).toBeVisible();
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await beginPlan(page, FRQ);
+  await startSection(page);
+  await expect(promptPane(page)).toHaveAttribute('data-item', id);
+  // The question's stem is its `stem` surface. Each part's stem is drawn with its mark in the response, outside that
+  // surface, so it has no annotation layer (ADR 0007 section 5).
+  await expect(surface(page, id, 'stem')).toHaveCount(1);
+  await expect(page.locator('.PaperPart')).toHaveCount(4);
+  await expect(page.locator('.PaperPart [data-apcy-annotations]')).toHaveCount(0);
+
+  await part('a').check();
+  await response().toEqual(['a']);
+
+  // A highlight with a note on the stem, its words selected by a real drag that starts away from the part's mark: the
+  // part marks stay as they were.
+  const start = 'Synthetic prompt 1. '.length;
+  const words = 'Water flows into a tank';
+  const edges = await surface(page, id, 'stem').locator('[data-apcy-o]:not([data-apcy-atom])').first().evaluate((element, [from, to]) => {
+    const node = document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode()!;
+    const range = document.createRange();
+    const box = (at: number) => { range.setStart(node, at); range.setEnd(node, at + 1); return range.getBoundingClientRect(); };
+    const first = box(from);
+    const last = box(to - 1);
+    return { from: { x: first.left + 1, y: first.top + first.height / 2 }, to: { x: last.right - 1, y: last.top + last.height / 2 } };
+  }, [start, start + words.length]);
+  await drag(page, edges.from, edges.to);
+  expect(await selectedText(page)).toBe(words);
+  await highlight(page, 'Rate, not amount');
+  const annotations = { v: 1, scopes: { stem: [record(start, start + words.length, 1, { note: 'Rate, not amount' })] } };
+  await saved(page, id).toEqual(annotations);
+  expect((await stored(page, id)).response).toEqual(['a']);
+  await expect.poll(marks).toEqual(['a:done', 'b:open', 'c:open', 'd:open']);
+
+  // A part marked after it keeps the highlight.
+  await part('c').check();
+  await response().toEqual(['a', 'c']);
+  expect((await stored(page, id)).annotations).toEqual(annotations);
+  await expect(surface(page, id, 'stem').locator('mark').first()).toContainText(words);
+  await rest(page);
+  await page.locator('.QuestionPane__stem').evaluate(element => element.scrollIntoView({ block: 'start' }));
+  await shot('frq-parts-highlight', 'viewport');
+
+  // Leave and resume: both are drawn again from the stored attempt, and the item is as it was saved.
+  const before = await stored(page, id);
+  expect(before).toEqual({ response: ['a', 'c'], marked: false, eliminated: [], annotations });
+  await leavePlan(page);
+  await page.reload();
+  await resumeButton(page, FRQ, 1).press('Enter');
+  await expect(promptPane(page)).toHaveAttribute('data-item', id);
+  await expect.poll(marks).toEqual(['a:done', 'b:open', 'c:done', 'd:open']);
+  await expect(part('a')).toBeChecked();
+  await expect(part('c')).toBeChecked();
+  const mark = surface(page, id, 'stem').locator('mark').first();
+  await expect(mark).toContainText(words);
+  expect(await stored(page, id)).toEqual(before);
+
+  // Opening the highlight again shows its note; closing it changes neither.
+  await mark.click();
+  await expect(view(page).sheet).toHaveAttribute('data-mode', 'edit');
+  await expect(view(page).notes).toHaveValue('Rate, not amount');
+  await page.keyboard.press('Escape');
+  await expect(view(page).sheet).toHaveCount(0);
+  await expect.poll(marks).toEqual(['a:done', 'b:open', 'c:done', 'd:open']);
+  expect(await stored(page, id)).toEqual(before);
 });
 
 test.describe('through the plan frame harness', () => {
