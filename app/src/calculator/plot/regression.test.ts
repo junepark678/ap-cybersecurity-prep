@@ -247,3 +247,35 @@ describe('C11: a corner touch whose search collapses is still found (round 6, As
     expect(sweep('3*abs(x-9)+1e-14', DEFAULT, EVERY, [400], ({ curve }) => (curve.roots.length ? `roots ${curve.roots}` : null)).slice(0, 12)).toEqual([]);
   }, 300_000);
 });
+
+describe('C12: tolerances scale with the function (round 7, Astra G1 and G2)', () => {
+  const SEVENTH = range(160, 1300, 7);
+  const cutAt03 = ({ curve, dx }: Result): string | null => {
+    if (curve.roots.length) return `roots ${curve.roots}`;
+    if (!near(curve.breaks, 0.3, 2 * dx)) return `no break at 0.3: ${curve.breaks}`;
+    const pieces = curve.segments.filter(segment => segment.length >= 4);
+    return pieces.length === 2 ? null : `${pieces.length} pieces`;
+  };
+  const noRoot = ({ curve }: Result): string | null => (curve.roots.length ? `roots ${curve.roots}` : null);
+  it('1e-12 times a small jump on a slope is still a break with no root, on the default view at every 7th width', () => {
+    expect(sweep('1e-12*(x-0.3+0.002*floor(x-0.3)+0.001)', DEFAULT, SEVENTH, [400], cutAt03).slice(0, 12)).toEqual([]);
+  });
+  it('1e12 times it is the same', () => {
+    expect(sweep('1e12*(x-0.3+0.002*floor(x-0.3)+0.001)', { xMin: -10, xMax: 10, yMin: -1e13, yMax: 1e13 }, SEVENTH, [400], cutAt03).slice(0, 12)).toEqual([]);
+  });
+  it('a corner that stays above zero (100 |x - 9| + 1e-14, 1e4 |x - 9| + 1e-12) lists no root at every 7th width', () => {
+    expect([
+      ...sweep('100*abs(x-9)+1e-14', tall(1000), SEVENTH, [400], noRoot),
+      ...sweep('10000*abs(x-9)+1e-12', tall(1e5), SEVENTH, [400], noRoot)
+    ].slice(0, 12)).toEqual([]);
+  });
+  it('the corners that do reach zero keep their touch at any scale (1e-12 |x^2 - 2|, 1e12 |x^2 - 2|, 1e6 |sin(x)|)', () => {
+    const problems: string[] = [];
+    for (const c of ['1e-12', '1e6', '1e12']) {
+      const half = 10 * Number(c);
+      problems.push(...sweep(`${c}*abs(x^2-2)`, tall(half), SEVENTH, [400], ({ curve, dx }) => (near(curve.roots, Math.SQRT2, dx) && near(curve.roots, -Math.SQRT2, dx) ? null : `roots ${curve.roots}`)));
+      problems.push(...sweep(`${c}*abs(sin(x))`, tall(half), SEVENTH, [400], ({ curve, dx }) => (range(-3, 3).every(k => near(curve.roots, k * Math.PI, Math.max(dx, 1e-6))) ? null : `roots ${curve.roots}`)));
+    }
+    expect(problems.slice(0, 12)).toEqual([]);
+  }, 300_000);
+});
