@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q01
+slot:
+  number: 1
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-text-with-word
+  concept: tolerance-of-changing-conditions
+  evidence_kind: context-clue
+  direction: endure
+passage:
+  kind: text
+  paragraphs:
+  - Tide pools are small basins of seawater left among the rocks when the ocean pulls back from the shore. Within a few hours, the water in a pool can grow much warmer or much saltier than the open sea, so the animals that live there must be ______ enough to survive sudden changes in their surroundings.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: fragile
+  B: hardy
+  C: curious
+  D: scarce
+key: B
+support:
+  quotes:
+  - the water in a pool can grow much warmer or much saltier than the open sea
+rationale:
+- type: paragraph
+  text: Choice B is correct. The text says the water in a tide pool can change quickly, growing much warmer or much saltier within a few hours, so the animals that live there must be able to withstand sudden changes. Hardy means able to endure difficult conditions, which is the quality the sentence calls for.
+- type: paragraph
+  text: 'Choice A has the opposite meaning: fragile animals would not survive sudden changes. Choice C names a trait, curiosity, that has nothing to do with surviving a change in the water. Choice D describes how few of the animals there are, not their ability to endure, so it does not fit the phrase enough to survive.'
+distractors:
+- option: A
+  error: opposite-meaning
+  note: Fragile animals would be harmed by sudden changes, so the word reverses what the context requires.
+- option: C
+  error: irrelevant-trait
+  note: Curiosity is a possible trait of an animal, but nothing in the text connects it to surviving warmer or saltier water.
+- option: D
+  error: wrong-sense
+  note: Scarce describes how few animals there are, not whether each one can survive, so it does not fit the sense of the sentence.

@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q14
+slot:
+  number: 14
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-from-details
+  concept: conductor-relief-and-pride
+  evidence_kind: behavioural-clue
+  direction: pleased
+passage:
+  kind: text
+  paragraphs:
+  - After weeks of rehearsal, the school orchestra finally played the new piece from beginning to end without a single stumble. The conductor, who had spent most of the term frowning at her music stand, set down her baton and smiled at the players. It was clear that she was ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: disappointed that the piece had taken the orchestra so many weeks to learn.
+  B: pleased that the orchestra had improved so much since the term began.
+  C: planning to remove the piece from the orchestra's spring program.
+  D: unsure whether the players had understood her instructions.
+key: B
+support:
+  quotes:
+  - set down her baton and smiled at the players
+rationale:
+- type: paragraph
+  text: Choice B is correct. After weeks of rehearsal the orchestra played the piece without a stumble, and the conductor, who had frowned most of the term, set down her baton and smiled. The change from frowning to smiling after a flawless performance is the strongest evidence in the text, and it points to pleasure at the orchestra's progress.
+- type: paragraph
+  text: 'Choice A is not supported: nothing in the text suggests that she minded how long the piece took, while her smile after the flawless performance is evidence of pleasure. Choice C suggests she wants to drop the piece, though the orchestra has just mastered it and nothing mentions the spring program. Choice D describes doubt about the players, but they played without a stumble and the text gives no sign that she doubts them.'
+distractors:
+- option: A
+  error: unsupported-disappointment
+  note: Nothing in the text suggests she minded how long the piece took, and her smile after the flawless performance is evidence of pleasure.
+- option: C
+  error: unsupported-plan
+  note: Introduces a plan to remove the piece from the program, which nothing in the text suggests after a successful performance.
+- option: D
+  error: contradicts-evidence
+  note: Says she doubts the players understood her, though they have just played the piece without a single stumble.
