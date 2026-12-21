@@ -101,8 +101,8 @@ namespaces:
     - horizontal guide slot
     people: []
   bc-3:
-    settings: [seed library, greenhouse nursery, river gauge at footbridge]
-    objects: [seed allotment, rare fern population, water depth measurements]
+    settings: [seed library, greenhouse nursery, river gauge at footbridge, brewery cooling vat heat balance]
+    objects: [seed allotment, rare fern population, water depth measurements, cooling vat, heat-removal coil]
     people: []
   bc-4:
     settings: []
