@@ -22,16 +22,16 @@ slot:
   fingerprint: {task_shape: analyze, given: formula, concept: horizontal-tangent-polynomial}
 stem:
 - type: paragraph
-  text: At what positive value of \(x\) does the graph of \(f(x)=x^3-3x\) have a horizontal tangent?
+  text: At what positive value of \(x\) does the graph of \(f(x)=x^{3}-48x\) have a horizontal tangent?
 options:
   A: \(-4\)
-  B: \(1\)
-  C: \(8\)
-  D: \(19\)
+  B: \(4\)
+  C: \(16\)
+  D: \(45\)
 key: B
 solution:
 - type: paragraph
-  text: A horizontal tangent occurs where \(f'(x)=0\). By the power rule, \(f'(x)=3x^2-3=3(x-1)(x+1)\), so the critical values are \(x=1\) and \(x=-1\). The positive value is \(x=1\).
+  text: A horizontal tangent occurs where \(f'(x)=0\). By the power rule, \(f'(x)=3x^2-12=3(x-2)(x+2)\), so the critical values are \(x=2\) and \(x=-2\). The positive value is \(x=2\).
 methods:
 - name: differentiate-and-factor
   summary: Differentiate the polynomial, factor the derivative and select its positive zero.
@@ -42,13 +42,13 @@ distractors:
   error: use-negative-critical-value
   note: Selects the negative derivative zero, although the question asks for the positive value.
 - option: C
-  error: confuse-coefficient-and-root
-  note: Reports the coefficient 3 from differentiating the cubic term as the x-coordinate instead of solving the derivative equation.
+  error: forget-square-root
+  note: Solves 3x²=48 as x²=48/3=16, then reports x²=16 as x=16 without taking the square root.
 - option: D
-  error: use-derivative-coefficient
-  note: Reports the coefficient 6 in the derivative as the tangent location rather than setting the derivative equal to zero.
+  error: wrong-transposition-and-no-square-root
+  note: From 3x²−48=0, incorrectly moves 3 by subtraction, writes x²=48−3=45 and reports x=45 without taking the square root.
 skeleton: Set the derivative of a polynomial equal to zero and select its positive root.
-params: {linear_coefficient: -3}
+params: {linear_coefficient: -48, degree: 3}
 bindings:
-- {in: stem, at: '0', text: 'At what positive value of \(x\) does the graph of \(f(x)=x^3<<linear_coefficient>>x\) have a horizontal tangent?'}
-task: At what positive value of \(x\) does the graph of \(f(x)=x^3-3x\) have a horizontal tangent?
+- {in: stem, at: '0', text: 'At what positive value of \(x\) does the graph of \(f(x)=x^{<<degree>>}<<linear_coefficient>>x\) have a horizontal tangent?'}
+task: At what positive value of \(x\) does the graph of \(f(x)=x^{3}-48x\) have a horizontal tangent?
