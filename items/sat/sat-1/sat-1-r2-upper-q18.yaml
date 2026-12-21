@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and the production it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) replaced one punctuation distractor and revised its explanation to distinguish the tested error.
 fingerprint:
   task_shape: choose-boundary-punctuation
   concept: colon-before-explanation
@@ -36,7 +37,7 @@ stem:
 options:
   A: dragged, the
   B: dragged the
-  C: dragged; because the
+  C: 'dragged because, the'
   D: 'dragged: the'
 key: D
 support:
@@ -45,7 +46,7 @@ rationale:
 - type: paragraph
   text: Choice D is correct. The words before the blank are a complete clause that promises a single reason, and the words after it state that reason, so a colon is the correct mark to introduce the explanation.
 - type: paragraph
-  text: Choice A joins the two independent clauses with only a comma, which makes a comma splice. Choice B uses no mark, so the clauses run together. Choice C uses a semicolon before a clause that begins with because, so the words that follow cannot stand alone.
+  text: Choice A joins the two independent clauses with only a comma, which makes a comma splice. Choice B uses no mark, so the clauses run together. Choice C incorrectly places a comma between the subordinating conjunction because and its subject, interrupting the reason clause.
 distractors:
 - option: A
   error: comma-splice
@@ -54,5 +55,5 @@ distractors:
   error: run-on
   note: Without a mark, the reason runs into the clause before it.
 - option: C
-  error: semicolon-before-dependent-clause
-  note: A semicolon must join independent clauses, but the words that follow begin with because and cannot stand alone.
+  error: comma-after-subordinator
+  note: The comma wrongly separates because from the subject of its reason clause.

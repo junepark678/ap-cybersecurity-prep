@@ -326,7 +326,7 @@ def test_unreadable_inventory_and_repeated_ids_fail(tmp_path: Path) -> None:
         screen(root, tmp_path / "registry.yaml")
 
 
-@pytest.mark.parametrize("command", ["text", "mathrm"])
+@pytest.mark.parametrize("command", ["text", "mathrm", "text ", "mathrm  "])
 def test_registered_names_in_tex_text(tmp_path: Path, command: str) -> None:
     report = audit(
         tmp_path,
@@ -344,6 +344,7 @@ def test_registered_names_in_tex_text(tmp_path: Path, command: str) -> None:
 @pytest.mark.parametrize(
     ("key", "equivalent", "different", "expected"),
     [
+        (r"\(12{,}000\ \mathrm {feet}\)", "12000 feet", "0 feet", "12000 feet"),
         ("12,000 feet", "12000 feet", "17,000 feet", "12000 feet"),
         (r"\(12{,}000\) feet", "12000 feet", "0 feet", "12000 feet"),
         ("$1,234,567.50", "1234567.5 dollars", "$1,234", "2469135/2 dollars"),
