@@ -50,27 +50,29 @@ support:
 rationale:
 - type: paragraph
   text: Choice B is correct. At day 12, the long-light group averaged 7 cm and the short-light group
-    5.4 cm; the study covered one variety indoors.
+    5.4 cm; the text limits the study to one variety in a controlled room.
 - type: paragraph
-  text: Choice A is incorrect. The long-light group stayed above the short-light group after their
-    shared 2 cm starting point, including 7 cm versus 5.4 cm at day 12.
+  text: Choice A is incorrect. The long-light series remains higher after the shared 2 cm starting
+    point, ending at 7 cm versus 5.4 cm.
 - type: paragraph
-  text: Choice C is incorrect. Both lines rise from their initial values, so neither group stays
-    at its starting height.
+  text: Choice C is incorrect. Both plotted series rise from their initial 2 cm values, so neither
+    stays at its starting height.
 - type: paragraph
-  text: Choice D is incorrect. The team tested one variety indoors, not all plant varieties or outdoor
-    conditions.
+  text: Choice D is incorrect. The experiment covered one variety indoors and does not establish
+    a result for all outdoor varieties.
 distractors:
 - option: A
-  error: missed-divergence
-  note: After the shared starting point, the long-light series remains higher; the short-light group
-    never overtakes it.
+  error: missed-series-order
+  note: The long-light series remains higher after the shared 2 cm starting point, ending at 7 cm
+    versus 5.4 cm.
 - option: C
-  error: reversed-series
-  note: Both lines rise from their initial values, so neither group stays at its starting height.
+  error: ignores-series-growth
+  note: Both plotted series rise from their initial 2 cm values, so neither stays at its starting
+    height.
 - option: D
   error: scope-expansion
-  note: The team tested one variety indoors, not all plant varieties or outdoor conditions.
+  note: The experiment covered one variety indoors and does not establish a result for all outdoor
+    varieties.
 figure:
   spec: figures/sat-3-r2-lower-q12.fig.yaml
   svg: figures/sat-3-r2-lower-q12.svg

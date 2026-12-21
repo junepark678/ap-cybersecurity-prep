@@ -24,17 +24,16 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word
-  concept: recurring-motif-unity
+  concept: repeated-shapes-link-varied-tiles
   evidence_kind: deliberate-sequence
   direction: cohesive
 passage:
   kind: text
   paragraphs:
-  - A conservator found twelve ceramic tiles from a demolished station, each bearing a different
-    small motif. Rather than mount them in a grid, she placed them along a curved wall, with motifs
-    that recur at intervals. Visitors can follow the curve and notice the repeated shapes gradually.
-    In the installation, the tiles form a ______ sequence, their relation emerging from the way
-    the conservator arranged them.
+  - A conservator found twelve ceramic tiles from a demolished station. The tiles came from several
+    platforms and decades, and each carries its own small motif. She arranged them along a curved
+    wall, placing a few related shapes at intervals so visitors could notice echoes among otherwise
+    varied pieces. In the installation, the tiles form a ______ sequence.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word?
@@ -46,28 +45,28 @@ options:
 key: C
 support:
   quotes:
-  - the way the conservator arranged them
+  - placing a few related shapes at intervals
 rationale:
 - type: paragraph
-  text: Choice C is correct. The recurring motifs and intentional order make the sequence unified
-    even though the individual tiles differ.
+  text: Choice C is correct. The related shapes recur across tiles from different platforms and
+    decades, linking varied pieces into a sequence.
 - type: paragraph
-  text: Choice A is incorrect. The recurring motifs and deliberate order connect the sequence, so
-    it is not random.
+  text: Choice A is incorrect. The repeated related shapes connect the pieces, so their arrangement
+    is not random.
 - type: paragraph
-  text: Choice B is incorrect. Although the tiles may be ornamental, this word misses the sentence’s
-    emphasis on their relation as a sequence.
+  text: Choice B is incorrect. The tiles may be decorative, but this word does not describe how
+    the arranged pieces relate as a sequence.
 - type: paragraph
-  text: Choice D is incorrect. The conservator arranged the motifs along a curve, so the sequence
-    is not fragmented.
+  text: Choice D is incorrect. The recurring shapes link the varied tiles rather than leaving them
+    as disconnected pieces.
 distractors:
 - option: A
   error: contradicted-by-pattern
-  note: The recurring motifs and deliberate order connect the sequence, so it is not random.
+  note: The repeated related shapes connect the pieces, so their arrangement is not random.
 - option: B
   error: focus-shift
-  note: Although the tiles may be ornamental, this word misses the sentence’s emphasis on their
-    relation as a sequence.
+  note: The tiles may be decorative, but this word does not describe how the arranged pieces relate
+    as a sequence.
 - option: D
-  error: unsupported-state
-  note: The conservator arranged the motifs along a curve, so the sequence is not fragmented.
+  error: unsupported-separation
+  note: The recurring shapes link the varied tiles rather than leaving them as disconnected pieces.
