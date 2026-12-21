@@ -24,48 +24,47 @@ provenance:
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-method-purpose
-  concept: plateau-soil-sorting
-  evidence_kind: sampling-across-slopes
-  direction: assess-pattern-consistency
+  concept: plateau-soil-sampling
+  evidence_kind: slope-and-vegetation-comparison
+  direction: account-for-alternative-influence
 passage:
   kind: text
   paragraphs:
-  - On a high plateau, a field team found that tiny dark stones were concentrated on the soil surface,
-    while lighter fragments of the same rock occurred more often just below it. The team proposed that
-    wind had gradually lifted and carried away finer, lighter particles, leaving the heavier pieces exposed.
-    They did not observe the process directly; instead, they compared soil samples from several slopes
-    and checked whether the pattern held where vegetation was sparse.
+  - On a high plateau, a field team found tiny dark stones concentrated at the soil surface, while lighter
+    fragments of the same rock occurred more often just below it. The team proposed that wind had gradually
+    carried away finer particles, leaving heavier pieces exposed. To see whether the pattern was local
+    or repeated, they compared samples from several slopes. They also checked areas with sparse vegetation,
+    where plant cover would be less likely to trap loose material.
 stem:
 - type: paragraph
-  text: Which inference about the team’s method is best supported?
+  text: Why did the team compare samples from several slopes and check areas with sparse vegetation?
 options:
-  A: The team tested whether the pattern appeared on several slopes.
+  A: To test recurrence across slopes and limit plant-cover effects.
   B: The team directly watched wind remove the lighter particles.
   C: The team concluded sparse vegetation caused the stones to become dark.
   D: The team investigated how the rock fragments originally formed.
 key: A
 support:
   quotes:
-  - The team proposed that wind had gradually lifted and carried away finer, lighter particles, leaving
-    the heavier pieces exposed
+  - compared samples from several slopes
+  - areas with sparse vegetation
 rationale:
 - type: paragraph
-  text: Choice A is correct. Sampling several slopes tests whether the pattern is broader than one location.
+  text: Choice A is correct. Multiple slopes test recurrence; sparse cover limits plant effects.
 - type: paragraph
-  text: Choice B is incorrect. The passage explicitly says the team did not directly observe the wind
-    process.
+  text: Choice B is incorrect. The team did not directly observe wind carrying particles.
 - type: paragraph
-  text: Choice C is incorrect. Sparse vegetation was a condition they checked, not identified as the cause
-    of the stones’ distribution.
+  text: Choice C is incorrect. Sparse vegetation is considered as a possible influence, not identified
+    as the cause of dark coloration.
 - type: paragraph
-  text: Choice D is incorrect. The team compares where fragments occur, not how the rock originally formed.
+  text: Choice D is incorrect. The team compares where fragments occur, not how the rock formed.
 distractors:
 - option: B
   error: direct-observation
-  note: The passage explicitly says the team did not directly observe the wind process.
+  note: The team did not directly observe wind carrying particles.
 - option: C
   error: vegetation-cause
-  note: Sparse vegetation was a condition they checked, not identified as the cause of the stones’ distribution.
+  note: Sparse vegetation is considered as a possible influence, not identified as the cause of dark coloration.
 - option: D
   error: rock-formation
-  note: The team compares where fragments occur, not how the rock originally formed.
+  note: The team compares where fragments occur, not how the rock formed.

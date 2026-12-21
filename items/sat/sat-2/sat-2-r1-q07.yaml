@@ -25,8 +25,8 @@ provenance:
 fingerprint:
   task_shape: text-structure
   concept: museum-specimen-access
-  evidence_kind: problem-and-revision
-  direction: incomplete-then-broader-fix
+  evidence_kind: access-problem-and-two-fixes
+  direction: track-scope-of-revision
 passage:
   kind: text
   paragraphs:
@@ -39,10 +39,10 @@ stem:
 - type: paragraph
   text: Which choice best describes the structure of the text?
 options:
-  A: It compares collections and ranks their value.
-  B: It gives a problem, a weak fix, then a broader revision.
-  C: It traces bird traits and explains their evolution.
-  D: It describes a revision that was later reversed.
+  A: It contrasts two museums and argues for one collecting policy.
+  B: It presents an access problem, a limited fix, then a broader redesign.
+  C: It follows a specimen from collection through its eventual release.
+  D: It lists catalog features without showing how they address a difficulty.
 key: B
 support:
   quotes:
@@ -50,20 +50,21 @@ support:
   - arranged selected specimens on sliding trays
 rationale:
 - type: paragraph
-  text: Choice B is correct. The text gives a problem, an inadequate fix, then a broader revision.
+  text: Choice B is correct. The label change improves retrieval but not comparison; the trays and linked
+    catalog address both.
 - type: paragraph
-  text: Choice A is incorrect. Only one collection is discussed.
+  text: Choice A is incorrect. The passage discusses one museum and does not advocate a policy comparison.
 - type: paragraph
-  text: Choice C is incorrect. The text concerns access, not evolution.
+  text: Choice C is incorrect. No specimen is released; the sequence concerns storage and access.
 - type: paragraph
-  text: Choice D is incorrect. The new arrangement is not reversed.
+  text: Choice D is incorrect. The passage explicitly connects each change to the comparison problem.
 distractors:
 - option: A
-  error: changes-subject
-  note: Only one collection is discussed.
+  error: invented-comparison
+  note: The passage discusses one museum and does not advocate a policy comparison.
 - option: C
-  error: unsupported-topic
-  note: The text concerns access, not evolution.
+  error: invented-sequence
+  note: No specimen is released; the sequence concerns storage and access.
 - option: D
-  error: reverses-outcome
-  note: The new arrangement is not reversed.
+  error: ignores-causal-structure
+  note: The passage explicitly connects each change to the comparison problem.

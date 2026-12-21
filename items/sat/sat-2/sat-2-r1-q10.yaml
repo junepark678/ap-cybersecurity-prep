@@ -47,29 +47,28 @@ options:
 key: D
 support:
   quotes:
-  - The branch also advertised the change in a monthly bulletin
+  - several of the new programs featured popular local craftspeople
+  - avoid claiming that longer hours alone produced the increase
 rationale:
 - type: paragraph
-  text: Choice D is correct. A similar rise where hours stayed fixed, alongside popular guests, supports
-    the possibility that presenters helped draw attendees.
+  text: Choice D is correct. A rise at branches with unchanged hours during programs featuring popular
+    presenters would support the possibility that the guests drew attendees.
 - type: paragraph
-  text: Choice A is incorrect. A decline at unchanged branches would not support the idea that popular
-    presenters contributed to an increase.
+  text: Choice A is incorrect. A decline would not support the idea that presenters contributed to higher
+    attendance.
 - type: paragraph
-  text: Choice B is incorrect. This finding would show another increase after hours changed, not distinguish
-    the effect of hours from presenters.
+  text: Choice B is incorrect. Hours and attendance would again change together, leaving the presenter
+    effect unclear.
 - type: paragraph
-  text: Choice C is incorrect. The number of programs says nothing about whether attendance rose when
-    popular guests appeared.
+  text: Choice C is incorrect. More scheduled programs without attendance data cannot show that presenters
+    attracted people.
 distractors:
 - option: A
-  error: wrong-comparison
-  note: A decline at unchanged branches would not support the idea that popular presenters contributed
-    to an increase.
+  error: opposite-outcome
+  note: A decline would not support the idea that presenters contributed to higher attendance.
 - option: B
-  error: repeats-treatment
-  note: This finding would show another increase after hours changed, not distinguish the effect of hours
-    from presenters.
+  error: confounded-comparison
+  note: Hours and attendance would again change together, leaving the presenter effect unclear.
 - option: C
-  error: no-attendance-measure
-  note: The number of programs says nothing about whether attendance rose when popular guests appeared.
+  error: missing-outcome-measure
+  note: More scheduled programs without attendance data cannot show that presenters attracted people.

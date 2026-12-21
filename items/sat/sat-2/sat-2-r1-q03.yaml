@@ -24,47 +24,49 @@ provenance:
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: woven-border-evidence
-  evidence_kind: material-evidence
-  direction: limit-generalization
+  concept: atlas-label-clarity
+  evidence_kind: edition-comparison
+  direction: retain-system-add-distinction
 passage:
   kind: text
   paragraphs:
-  - 'Some textile historians once treated a woven border as a decorative flourish added after a garment’s
-    main panels were complete. Recent examination has complicated that view: in several pieces, the border’s
-    threads turn into the panel’s structure, and the weave changes direction at the edge. The evidence
-    does not establish that every border was structural, but suggests that some weavers planned the edge
-    as part of the fabric from the beginning. This evidence ______ the earlier account.'
+  - A conservator comparing two editions of a hand-printed atlas noticed that the later edition uses the
+    same blue wash for rivers but changes the surrounding labels. A note in the printer’s ledger says
+    the revised labels were meant to help readers distinguish waterways from roads at a glance. Since
+    the colors remained constant, the later edition did not replace the earlier visual system; it ______
+    it by making one distinction clearer.
 stem:
 - type: paragraph
   text: Which choice best completes the text?
 options:
-  A: confirms
-  B: duplicates
-  C: qualifies
-  D: conceals
-key: C
+  A: obscured
+  B: refined
+  C: abandoned
+  D: imitated
+key: B
 support:
   quotes:
-  - threads turn into the panel’s structure
-  - does not establish that every border was structural
+  - the revised labels were meant to help readers distinguish waterways from roads
+  - the colors remained constant
+  - making one distinction clearer
 rationale:
 - type: paragraph
-  text: Choice C is correct. Thread paths show some borders integrated into the fabric, narrowing the
-    earlier account.
+  text: Choice B is correct. The added labels sharpen one distinction while retaining the earlier color
+    system.
 - type: paragraph
-  text: Choice A is incorrect. The new evidence complicates the claim of purely decorative borders.
+  text: Choice A is incorrect. The labels make waterways and roads easier to distinguish.
 - type: paragraph
-  text: Choice B is incorrect. The examination adds physical evidence rather than repeating the view.
+  text: Choice C is incorrect. The later edition retains the blue wash.
 - type: paragraph
-  text: Choice D is incorrect. The evidence is discussed openly, not hidden.
+  text: Choice D is incorrect. The labels add a clearer distinction instead of simply copying the earlier
+    system.
 distractors:
 - option: A
-  error: contradicts-evidence
-  note: The new evidence complicates the claim of purely decorative borders.
-- option: B
-  error: misses-relationship
-  note: The examination adds physical evidence rather than repeating the view.
+  error: reverses-effect
+  note: The labels make waterways and roads easier to distinguish.
+- option: C
+  error: overstates-change
+  note: The later edition retains the blue wash.
 - option: D
-  error: wrong-action
-  note: The evidence is discussed openly, not hidden.
+  error: misses-addition
+  note: The labels add a clearer distinction instead of simply copying the earlier system.

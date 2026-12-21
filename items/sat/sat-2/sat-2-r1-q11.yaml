@@ -30,11 +30,12 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A marine ecologist studying a sheltered inlet wondered whether a floating mesh boom reduced the amount
-    of plastic reaching a small eelgrass bed. She placed collection nets just beyond the boom and at a
-    similar unprotected inlet nearby. The nets were emptied on the same schedule over four weeks, and
-    the graph shows the average number of plastic pieces collected per week. Wind and tides varied during
-    the study, so the comparison matters more than any single week’s count.
+  - A marine ecologist studying a sheltered inlet wondered whether a floating mesh boom reduced plastic
+    reaching a small eelgrass bed. She placed collection nets just beyond the boom and at a similar unprotected
+    inlet nearby. Nets were emptied once at the end of each of four study weeks; the graph reports the
+    number of pieces collected in each week, not an average of multiple samples. The paired counts were
+    5 versus 9 in week 1, 4 versus 8 in week 2, 6 versus 10 in week 3, and 3 versus 7 in week 4. Wind
+    and tides varied, so the paired weekly counts matter more than any one count.
 stem:
 - type: paragraph
   text: Which conclusion is best supported by the graph?
@@ -46,29 +47,29 @@ options:
 key: C
 support:
   quotes:
-  - the comparison matters more than any single week’s count
+  - 5 versus 9 in week 1, 4 versus 8 in week 2
+  - 6 versus 10 in week 3, and 3 versus 7 in week 4
 rationale:
 - type: paragraph
-  text: Choice C is correct. Every paired weekly count is lower at the boom inlet, which is the relevant
-    consistent comparison.
+  text: 'Choice C is correct. Comparing week by week, the boom inlet has fewer pieces in all four pairs:
+    5 versus 9, 4 versus 8, 6 versus 10, and 3 versus 7.'
 - type: paragraph
-  text: Choice A is incorrect. The graph shows fewer pieces at the boom inlet in every week, not more.
+  text: Choice A is incorrect. Each paired count is lower at the boom inlet, not higher.
 - type: paragraph
-  text: Choice B is incorrect. The two inlets have different counts in each week shown.
+  text: Choice B is incorrect. None of the four paired counts is equal.
 - type: paragraph
-  text: Choice D is incorrect. The graph supports a consistent difference during the study, but does not
-    rule out every other cause.
+  text: Choice D is incorrect. The display shows a repeated difference but cannot isolate the boom from
+    all possible causes.
 distractors:
 - option: A
-  error: trend-reversal
-  note: The graph shows fewer pieces at the boom inlet in every week, not more.
+  error: reverses-series
+  note: Each paired count is lower at the boom inlet, not higher.
 - option: B
-  error: unsupported-equality
-  note: The two inlets have different counts in each week shown.
+  error: false-equality
+  note: None of the four paired counts is equal.
 - option: D
-  error: cause-overclaim
-  note: The graph supports a consistent difference during the study, but does not rule out every other
-    cause.
+  error: causal-overclaim
+  note: The display shows a repeated difference but cannot isolate the boom from all possible causes.
 figure:
   spec: figures/sat-2-r1-q11.fig.yaml
   svg: figures/sat-2-r1-q11.svg
