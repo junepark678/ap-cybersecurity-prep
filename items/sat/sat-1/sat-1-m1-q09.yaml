@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q09
+slot:
+  number: 9
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus: {kind: context, graphic: none}
+  seconds: 95
+  calculator_use: arithmetic
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The shop, the camera and the prices are invented for this form; the question is composed from general knowledge of percent change and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    settings: [camera shop]
+    objects: [mirrorless camera]
+fingerprint:
+  task_shape: undo-successive-percent-changes
+  concept: reverse-percent-order
+  evidence_kind: verbal-context
+  direction: find-original
+stem:
+  - type: paragraph
+    text: A camera shop raises the price of a mirrorless camera by 20%. During a sale, the shop then lowers the new price by 25%, and the sale price is 281.25 dollars. What was the price of the camera, in dollars, before the increase?
+key: ["312.5"]
+rationale:
+  - type: paragraph
+    text: 'Let \(p\) be the original price in dollars. A 20% increase multiplies the price by \(1.2\) and a 25% decrease multiplies it by \(0.75\), so \(p \times 1.2 \times 0.75 = 281.25\), which is \(0.9p = 281.25\).'
+  - type: paragraph
+    text: 'Dividing gives \(p = 281.25 \div 0.9 = 312.5\). The camera cost 312.5 dollars before the increase. Check: \(312.5 \times 1.2 = 375\) and \(375 \times 0.75 = 281.25\).'
+distractors:
+  - value: "375"
+    error: undoes-only-the-sale-cut
+    note: Divides the sale price by 0.75 to undo the sale but never undoes the 20% increase.
+  - value: "300"
+    error: undoes-increase-by-taking-off-percent
+    note: Undoes the sale correctly, then undoes the 20% increase by taking 20% of 375 off, which is multiplying by 0.8 instead of dividing by 1.2.
+  - value: "468.75"
+    error: divides-by-decrease-factor
+    note: Undoes the sale correctly, then divides by 0.8, treating the 20% increase as if it were a 20% decrease.
+calculator_path:
+  - op: evaluate
+    expr: 281.25/0.75/1.2
+    reads: 312.5
+skeleton: Undo two successive percent changes in reverse order by dividing the final amount by each growth factor to recover the original amount.
+params:
+  raise: 20
+  cut: 25
+  sale: "281.25"
+task: What was the price of the camera, in dollars, before the increase?
+bindings:
+  - {in: stem, text: 'raises the price of a mirrorless camera by <<raise>>%'}
+  - {in: stem, text: 'lowers the new price by <<cut>>%'}
+  - {in: stem, text: 'the sale price is <<sale>> dollars'}
+  - {in: path, text: '<<sale>>/0.75/1.2'}

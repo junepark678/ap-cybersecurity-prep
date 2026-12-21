@@ -21,6 +21,7 @@ import hashlib
 import itertools
 import json
 import re
+from collections.abc import Callable
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
@@ -724,7 +725,11 @@ def task_problems(item: dict[str, Any]) -> list[Violation]:
     ]
 
 
-def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
+def param_problems(
+    item: dict[str, Any],
+    base: Path,
+    figure_inputs_of: Callable[[dict[str, Any]], dict[str, str]] | None = None,
+) -> list[Violation]:
     """The numeric inputs of an item are its `params` and nothing else (decision D3, #336).
 
     Written form: a number is written in decimal, without a plus sign or trailing zeros, and a
@@ -733,6 +738,10 @@ def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
     be written in the stem or the figure. So a changed coefficient, in the stem or in a param,
     fails here, and the machine checks read their inputs from the same map. `bindings` then fix
     the role of each number (see `binding_problems`).
+
+    `figure_inputs_of` maps a figure spec to its inputs (default `figure_input_map`): a caller with
+    figure kinds of its own (the SAT data displays) passes its own map, so this module knows no
+    other generator.
     """
     where = item["id"]
     try:
@@ -746,7 +755,7 @@ def param_problems(item: dict[str, Any], base: Path) -> list[Violation]:
     if "figure" in item:
         spec_path = base / item["figure"]["spec"]
         try:
-            figure = figure_input_map(load_yaml(spec_path))
+            figure = (figure_inputs_of or figure_input_map)(load_yaml(spec_path))
             in_figure = numeric_tokens(list(figure.values()))
         except (LoadError, KeyError, TypeError):
             return []  # the figure rules report an unreadable spec

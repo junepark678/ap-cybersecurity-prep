@@ -1,0 +1,54 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q06
+slot:
+  number: 6
+  module: m1
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus: {kind: context, graphic: none}
+  seconds: 60
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The workshop, the panel and the numbers are invented for this form; the question is composed from general knowledge of quadratic equations and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    settings: [tile mosaic workshop]
+    objects: [mosaic panel]
+fingerprint:
+  task_shape: solve-area-equation
+  concept: quadratic-from-rectangle
+  evidence_kind: verbal-context
+  direction: positive-root
+stem:
+  - type: paragraph
+    text: A tile mosaic workshop is making a rectangular mosaic panel. The length of the panel is 7 inches more than its width, and the area of the panel is 120 square inches. What is the width, in inches, of the panel?
+key: ["8"]
+rationale:
+  - type: paragraph
+    text: 'Let \(w\) be the width in inches. The length is \(w + 7\), so the area gives \(w(w + 7) = 120\), which is \(w^2 + 7w - 120 = 0\).'
+  - type: paragraph
+    text: 'Factoring gives \((w + 15)(w - 8) = 0\), so \(w = -15\) or \(w = 8\). A width cannot be negative, so the width is 8 inches. Check: the length is 15 inches and \(8 \times 15 = 120\).'
+distractors:
+  - value: "15"
+    error: reports-length
+    note: Finds the correct positive root but answers with the length, 8 + 7, instead of the width.
+  - value: "-15"
+    error: keeps-negative-root
+    note: Solves the quadratic correctly but gives the negative root, which cannot be a width.
+  - value: "113"
+    error: subtracts-offset-from-area
+    note: Subtracts the 7-inch difference from the area instead of writing and solving an equation.
+skeleton: Write the area of a rectangle whose sides differ by a constant as a quadratic equation in the width, solve it and keep the positive root.
+params:
+  extra: 7
+  area: 120
+task: What is the width, in inches, of the panel?
+bindings:
+  - {in: stem, text: 'is <<extra>> inches more than its width'}
+  - {in: stem, text: 'the area of the panel is <<area>> square inches'}

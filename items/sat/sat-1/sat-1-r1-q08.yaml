@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q08
+slot:
+  number: 8
+  module: r1
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus: {kind: paired-text, graphic: none}
+  seconds: 95
+  subject_area: humanities
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: Both texts, the songbook and the three people are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings: [Harlow Valley]
+    objects: [Harlow Valley songbook]
+    people: [Ines Calloway, Marit Voss, Dev Aldous]
+fingerprint:
+  task_shape: predict-response-across-texts
+  concept: editing-choice-tradeoff
+  evidence_kind: paired-claims
+  direction: priority-ranking
+passage:
+  kind: paired-text
+  texts:
+    - label: Text 1
+      paragraphs:
+        - "Editors of folk-song collections must decide how to print the words their singers used. In the Harlow Valley songbook, the nineteenth-century collector Ines Calloway spelled each dialect word the way her singers pronounced it. The modern editor Marit Voss replaced those spellings with standard ones in her new edition, arguing that a choir reading at sight stumbles over unfamiliar spellings and may drop a song before ever learning it."
+    - label: Text 2
+      paragraphs:
+        - "Reviewing Voss's edition, the critic Dev Aldous writes that an edition's first duty is to the people who sang the songs rather than to those who will sing them next. Calloway's odd spellings, he points out, are the only surviving trace of how those people spoke a century and a half ago. Replace them, he warns, and that trace is gone from the printed page for good."
+stem:
+  - type: paragraph
+    text: "Based on the texts, how would Dev Aldous most likely respond to Marit Voss's reason for replacing Ines Calloway's spellings?"
+options:
+  A: He would agree that choirs deserve first consideration and add that old spellings should be modernised in modern editions.
+  B: He would deny that choirs ever stumble over unfamiliar spellings and say that the new edition solves a problem that does not exist.
+  C: He would allow that standard spellings help singers but hold that this benefit ranks below preserving how the original singers spoke.
+  D: He would agree that preserving how the original singers spoke comes first and charge Voss with replacing the spellings only to make the new edition cheaper to print.
+key: C
+support:
+  quotes:
+    - first duty is to the people who sang the songs rather than to those who will sing them next
+    - gone from the printed page for good
+rationale:
+  - type: paragraph
+    text: "Choice C is correct. Text 1 gives Voss's reason: a choir reading at sight stumbles over unfamiliar spellings, so standard ones help singers. Text 2 does not answer that reason directly; it says an edition's first duty is to the people who sang the songs rather than to those who will sing them next, and that replacing Calloway's spellings loses the only trace of how those people spoke. Putting the two together, Aldous would count the benefit to singers as real but rank it below preserving that record."
+  - type: paragraph
+    text: "Choice A reverses the ranking in Text 2, which puts the original singers before the singers of the future. Choice B denies Voss's observation about choirs, which Text 2 never disputes. Choice D shares Aldous's priority but misstates Voss's reason: Text 1 says she replaced the spellings because choirs stumble over them, and neither text mentions the cost of printing."
+distractors:
+  - option: A
+    error: reverses-priority
+    note: Gives first consideration to the choirs, the opposite of the order of duty that Text 2 states.
+  - option: B
+    error: denies-uncontested-claim
+    note: Has Aldous dispute Voss's point about choirs stumbling, which Text 2 does not address, so the claim goes beyond the evidence.
+  - option: D
+    error: misstated-motive
+    note: Keeps Aldous's priority but gives Voss a motive, cheaper printing, that Text 1 does not; only Text 1 shows her reason is the choirs.

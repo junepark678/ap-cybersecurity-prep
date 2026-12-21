@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q25
+slot:
+  number: 25
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus: {kind: notes, graphic: none}
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The notes, the reading room and its founder are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings: [Marlowe Street Reading Room]
+    people: [Ada Pruitt]
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: hours-serving-readers
+  evidence_kind: notes
+  direction: emphasize-service
+passage:
+  kind: notes
+  lead: "While researching a topic, a student has taken the following notes:"
+  notes:
+    - The Marlowe Street Reading Room opened in 1931 as a free library for dock workers.
+    - Its founder, Ada Pruitt, was a bookbinder who gave the room about 400 volumes from her own shelves.
+    - The room stayed open until ten each night so that workers could visit after their evening shifts.
+    - By 1950 the collection had grown to 3,200 volumes.
+    - The building now holds a small neighborhood archive.
+stem:
+  - type: paragraph
+    text: "The student wants to emphasize how the reading room's hours served its first readers. Which choice most effectively uses relevant information from the notes to accomplish this goal?"
+options:
+  A: Founded by the bookbinder Ada Pruitt, the Marlowe Street Reading Room began with about 400 volumes from her own shelves.
+  B: Opened in 1931 for dock workers, the Marlowe Street Reading Room stayed open until ten each night so they could visit after work.
+  C: By 1950, the Marlowe Street Reading Room had grown from its first shelves of donated books to a collection of 3,200 volumes.
+  D: Opened in 1931 as a free library, the Marlowe Street Reading Room now shares its building with a small neighborhood archive.
+key: B
+support:
+  notes: [1, 3]
+rationale:
+  - type: paragraph
+    text: "Choice B is correct. It combines note 1, which says the room was for dock workers, with note 3, which says it stayed open until ten each night so that workers could visit after their evening shifts, and so shows how the hours served its first readers."
+  - type: paragraph
+    text: "Choice A draws on note 2 and so stresses the founder and her gift of books. Choice C draws on note 4 and stresses growth in the collection. Choice D draws on notes 1 and 5 and stresses what the building holds today. None of these says anything about the room's hours."
+distractors:
+  - option: A
+    error: wrong-notes-founder
+    note: Uses the notes about the founder and her donation, which are true but not about the reading room's hours.
+  - option: C
+    error: wrong-notes-growth
+    note: Uses the note about the size of the collection in 1950, which does not address how the hours served readers.
+  - option: D
+    error: wrong-notes-present-day
+    note: Uses the notes about the opening and the present-day archive, so it leaves out the hours entirely.

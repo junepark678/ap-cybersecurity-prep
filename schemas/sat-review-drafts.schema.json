@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/sat-review-drafts.schema.json",
+  "title": "SAT author-side draft ledger",
+  "description": "reviews/sat/<form>/drafts.yaml: one row for each drafted item with what the author's side can record before any solver has seen it (the machine record, the screens, the hash), the editorial-check events of a reviewer from another model line, and findings. Solves are left empty: the sealed blind solves of the draft stage belong to #370, which moves a row into checks.yaml when it has them. Structure only; `apcy blueprint sat items ledger` joins it to the blueprint and to the item records.",
+  "type": "object",
+  "required": ["schema_version", "form", "revision", "blueprint_hash", "rows", "editorial", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "form": { "type": "string", "pattern": "^sat-[1-5](?![\\s\\S])" },
+    "revision": { "type": "integer", "minimum": 1, "maximum": 999 },
+    "blueprint_hash": { "$ref": "#/$defs/sha256" },
+    "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+    "editorial": { "type": "array", "items": { "$ref": "#/$defs/editorial" } },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])" },
+    "item_id": { "type": "string", "pattern": "^sat-[1-5]-(?:r1|r2-lower|r2-upper|m1|m2-lower|m2-upper)-q[0-9]{2}(?![\\s\\S])" },
+    "model": {
+      "description": "A model and its lines: `family` is the provider, `line` the model line (all versions of one line are one solver, #357).",
+      "type": "object",
+      "required": ["model", "family", "line"],
+      "additionalProperties": false,
+      "properties": {
+        "model": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "family": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 40 },
+        "line": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 40 }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "required": ["result", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "result": { "enum": ["clear", "flagged", "adjudicated", "n/a"] },
+        "detail": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "machine": {
+      "type": "object",
+      "required": ["kind", "methods", "reference", "accepted_forms", "distractors", "result"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["exact", "structural", "none"] },
+        "methods": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 60 } },
+        "reference": { "type": ["string", "null"], "maxLength": 100 },
+        "accepted_forms": {
+          "description": "An spr item: the spellings of every accepted entry, derived from the exact key by the independent enumeration of the machine check. Empty for a choice item.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 12 }
+        },
+        "distractors": { "enum": ["reproduced", "n/a"] },
+        "result": { "enum": ["pass", "fail", "n/a"] }
+      }
+    },
+    "solve": {
+      "type": "object",
+      "required": ["solver", "blind", "item_hash", "sealed_sha256", "answer", "seconds", "agrees"],
+      "additionalProperties": false,
+      "properties": {
+        "solver": { "$ref": "#/$defs/model" },
+        "blind": { "type": "boolean" },
+        "item_hash": { "$ref": "#/$defs/sha256" },
+        "sealed_sha256": { "$ref": "#/$defs/sha256" },
+        "answer": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "seconds": { "type": "integer", "minimum": 0, "maximum": 99999 },
+        "agrees": { "type": "boolean" }
+      }
+    },
+    "row": {
+      "type": "object",
+      "required": ["item", "response_format", "item_hash", "slot_hash", "author", "machine", "screens", "solves", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "item": { "$ref": "#/$defs/item_id" },
+        "response_format": { "enum": ["choice-4", "spr"] },
+        "item_hash": { "$ref": "#/$defs/sha256" },
+        "slot_hash": { "$ref": "#/$defs/sha256" },
+        "author": { "$ref": "#/$defs/model" },
+        "machine": { "$ref": "#/$defs/machine" },
+        "screens": {
+          "type": "object",
+          "required": ["structure", "duplicate", "clues", "figure", "accessibility", "scope", "time"],
+          "additionalProperties": false,
+          "properties": {
+            "structure": { "$ref": "#/$defs/screen" },
+            "duplicate": { "$ref": "#/$defs/screen" },
+            "clues": { "$ref": "#/$defs/screen" },
+            "figure": { "$ref": "#/$defs/screen" },
+            "accessibility": { "$ref": "#/$defs/screen" },
+            "scope": { "$ref": "#/$defs/screen" },
+            "time": { "$ref": "#/$defs/screen" }
+          }
+        },
+        "solves": { "type": "array", "items": { "$ref": "#/$defs/solve" } },
+        "status": { "enum": ["drafted", "checked"] }
+      }
+    },
+    "editorial": {
+      "description": "The editorial check of one batch, written by a reviewer of another model line (another family where the batch has any item of the reviewer's own family): what was read, the verdict and the findings it opened. An empty list means none has happened.",
+      "type": "object",
+      "required": ["id", "date", "author_lines", "reviewer", "items", "source_sha256", "verdict", "report", "findings"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^sat-[1-5]-E[0-9]{3}(?![\\s\\S])" },
+        "date": { "$ref": "#/$defs/date" },
+        "author_lines": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(?![\\s\\S])" } },
+        "reviewer": { "$ref": "#/$defs/model" },
+        "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/item_id" } },
+        "source_sha256": { "$ref": "#/$defs/sha256", "description": "The hash of the sorted item hashes the reviewer read." },
+        "verdict": { "enum": ["pass", "revise", "blocked"] },
+        "report": { "type": "string", "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9._/-]*\\.md(?![\\s\\S])", "maxLength": 200 },
+        "findings": { "type": "array", "items": { "type": "string", "pattern": "^sat-[1-5]-F[0-9]{3}(?![\\s\\S])" } }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "item", "kind", "status", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^sat-[1-5]-F[0-9]{3}(?![\\s\\S])" },
+        "item": { "$ref": "#/$defs/item_id" },
+        "kind": { "enum": ["key", "ambiguity", "duplicate", "clue", "figure", "scope", "time", "rationale", "provenance"] },
+        "status": { "enum": ["open", "fixed", "disputed", "withdrawn"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 }
+      }
+    }
+  }
+}

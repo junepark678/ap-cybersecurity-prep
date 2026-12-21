@@ -18,6 +18,8 @@ Owned by milestone A0.3 (content and exam-package contracts). Store data schemas
 | `samples/` | valid and invalid package samples with their expected verdicts (`verdicts.json`) |
 | `sat-blueprint.schema.json` | one SAT practice-form blueprint (`blueprints/sat/sat-N.yaml`), closed at every depth |
 | `sat-review-blueprint.schema.json`, `sat-review-checks.schema.json`, `sat-review-screen.schema.json` | SAT freeze evidence, draft checks and the cross-form screening ledger under `reviews/sat/` |
+| `sat-item.schema.json`, `sat-figure.schema.json` | a drafted SAT question of either section and the spec of its data display (`items/sat/`), read by `apcy blueprint sat items` |
+| `sat-review-drafts.schema.json` | the author-side ledger of a SAT form (`reviews/sat/<form>/drafts.yaml`) |
 | `sat-authored.schema.json` | the authored item annotations read by `apcy blueprint sat conform` |
 | `registry.schema.json` | the scenario registry `registry/scenarios.yaml`: fictional artifacts per namespace |
 
