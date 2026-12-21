@@ -1,0 +1,90 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q26
+slot:
+  number: 26
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: creative-reuse-exhibition
+  evidence_kind: curatorial-notes
+  direction: introduce-with-varied-examples
+passage:
+  kind: notes
+  lead: 'While researching a proposed exhibition, a student has taken the following notes:'
+  notes:
+  - A neighborhood arts center is planning a small exhibition about how people adapt household objects
+    for new uses.
+  - One contributor turned a damaged wooden ladder into a rack for drying herbs.
+  - Another contributor made a desk organizer from clean jars and a board left over from a shelf project.
+  - The exhibition will include photographs of each object before and after it was adapted.
+  - The organizers want visitors to see the examples as resourceful solutions rather than as instructions
+    for making identical objects.
+stem:
+- type: paragraph
+  text: The student wants to introduce the exhibition and emphasize the variety of creative reuse it presents.
+    Which choice most effectively uses relevant information from the notes to accomplish this goal?
+options:
+  A: At an arts center exhibition, before-and-after photographs will show a damaged ladder and a desk
+    organizer made from jars and a leftover board.
+  B: 'An arts center exhibition will show creative reuse: a damaged ladder becomes an herb rack, while
+    leftover jars and a board become a desk organizer.'
+  C: The exhibition will include photographs of household objects before and after they were adapted,
+    allowing visitors to compare each object’s two appearances.
+  D: A damaged ladder can be turned into a rack for drying herbs, while clean jars and a leftover board
+    can form a desk organizer.
+key: B
+support:
+  quotes:
+  - The organizers want visitors to see the examples as resourceful solutions rather than as instructions
+    for making identical objects.
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice B is correct. The choice introduces the exhibition and gives two distinct examples of reuse,
+    with the photographs reinforcing that visitors will see transformations rather than a single prescribed
+    project.
+- type: paragraph
+  text: Choice A is incorrect. The choice lists objects and mentions the photographs, but it does not
+    explain the different adaptations or clearly introduce the exhibition’s focus on creative reuse.
+- type: paragraph
+  text: Choice C is incorrect. It describes how the exhibition presents the objects but supplies no examples
+    of the different creative uses visitors will encounter.
+- type: paragraph
+  text: Choice D is incorrect. It gives two varied reuse examples but never identifies the exhibition
+    or its purpose, so it does not introduce the planned display.
+distractors:
+- option: A
+  error: examples-not-transformations
+  note: The choice lists objects and mentions the photographs, but it does not explain the different adaptations
+    or clearly introduce the exhibition’s focus on creative reuse.
+- option: C
+  error: method-over-variety
+  note: It describes how the exhibition presents the objects but supplies no examples of the different
+    creative uses visitors will encounter.
+- option: D
+  error: examples-without-exhibition
+  note: It gives two varied reuse examples but never identifies the exhibition or its purpose, so it does
+    not introduce the planned display.

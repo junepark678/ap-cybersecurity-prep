@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q06
+slot:
+  number: 6
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: organizational-structure
+  concept: distributed-measurement-improvement
+  evidence_kind: cause-and-effect
+  direction: explain-improvement
+passage:
+  kind: text
+  paragraphs:
+  - For years, a coastal observatory estimated fog from one sensor near the inlet. Its daily forecast
+    often missed conditions along the farther shore. Staff then added three sensors at separate
+    points on the coast. The forecasts subsequently agreed more often with reports from local visibility
+    stations. On some mornings one bay was fogbound while another stayed clear, a contrast the original
+    sensor could not register.
+stem:
+- type: paragraph
+  text: How is the text primarily organized?
+options:
+  A: It compares rival explanations, then rejects the one based on location.
+  B: It lists the sensors and ranks them by how often each detects fog.
+  C: It questions whether visibility reports can help predict any local weather.
+  D: It identifies a limit, describes a revised method, and reports its benefit.
+key: D
+support:
+  quotes:
+  - Its daily forecast often missed conditions along the farther shore
+rationale:
+- type: paragraph
+  text: Choice D is correct. The text starts with one sensor’s limitation, describes adding three
+    along the coast, and reports better agreement with local reports.
+- type: paragraph
+  text: Choice A is incorrect. The account does not present rival explanations or reject a location-based
+    one; it traces a shortcoming, a measurement change, and a better match with reports.
+- type: paragraph
+  text: Choice B is incorrect. No list ranks individual sensors by detection frequency; the text
+    contrasts the old setup with broader coverage.
+- type: paragraph
+  text: Choice C is incorrect. Visibility reports are used to compare the forecasts, not questioned
+    as predictors of weather.
+distractors:
+- option: A
+  error: invented-debate
+  note: The account does not present rival explanations or reject a location-based one; it traces
+    a shortcoming, a measurement change, and a better match with reports.
+- option: B
+  error: misstates-comparison
+  note: No list ranks individual sensors by detection frequency; the text contrasts the old setup
+    with broader coverage.
+- option: C
+  error: misstates-purpose
+  note: Visibility reports are used to compare the forecasts, not questioned as predictors of weather.

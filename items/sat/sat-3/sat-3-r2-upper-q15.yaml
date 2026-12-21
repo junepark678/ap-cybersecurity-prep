@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q15
+slot:
+  number: 15
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: canal-ledger-subject-agreement
+  evidence_kind: sentence-structure
+  direction: subject-verb-agreement
+passage:
+  kind: text
+  paragraphs:
+  - At a town museum, visitors follow a canal from its inland mills to the harbor. A painted map
+    marks the locks where barges paused, while a ledger lists tolls collected at each stop. In the
+    ledger, clerks recorded the date, vessel, and payment; a separate column names the cargo. Together,
+    those details show how goods moved through the region and how much merchants paid to use the
+    waterway. The curators have grouped the entries by decade so visitors can compare traffic before
+    and after a new lock opened. ______  A nearby exhibit displays a model barge beside the ledger
+    so that younger visitors can see how cargo fit on the boats. The curators have not inferred
+    the contents from the toll amounts; cargo names come directly from the clerks' entries.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The ledger's yearly totals reveal how the toll revenue changed after the new lock opened.
+  B: The ledger's yearly totals reveals how the toll revenue changed after the new lock opened.
+  C: The ledger's yearly totals, reveal how the toll revenue changed after the new lock opened.
+  D: The ledger's yearly totals reveal how the toll revenue changed after the new lock open.
+key: A
+support:
+  quotes:
+  - clerks recorded the date, vessel, and payment
+  - compare traffic before and after a new lock opened
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice A is correct. The plural subject totals takes reveal, and the ledger's payment records
+    support a claim about toll revenue.
+- type: paragraph
+  text: Choice B is incorrect. Totals is plural and requires reveal, not reveals.
+- type: paragraph
+  text: Choice C is incorrect. The comma incorrectly separates the subject totals from its verb.
+- type: paragraph
+  text: Choice D is incorrect. The past-tense account requires opened, not open.
+distractors:
+- option: B
+  error: plural-subject-singular-verb
+  note: Totals is plural and requires reveal, not reveals.
+- option: C
+  error: subject-verb-comma
+  note: The comma incorrectly separates the subject totals from its verb.
+- option: D
+  error: tense-shift
+  note: The past-tense account requires opened, not open.

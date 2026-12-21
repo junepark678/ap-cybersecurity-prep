@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q26
+slot:
+  number: 26
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesis
+  concept: lighthouse-signal-range-and-ship-service
+  evidence_kind: setting-and-mechanism
+  direction: audience-orientation
+passage:
+  kind: notes
+  lead: 'A student is preparing a short introduction to a public talk about a historic lighthouse:'
+  notes:
+  - The Bell Shoal Lighthouse was completed in 1884 on a low island at the mouth of a busy bay.
+  - Its masonry tower rises 31 meters above the island.
+  - The rotating Fresnel lens sends a beam visible to ships approaching the bay from as far as 27
+    kilometers on a clear night.
+  - The lighthouse was automated in 1972, and its light is still active.
+  - A small visitor center opened nearby in 1998.
+stem:
+- type: paragraph
+  text: The student wants to introduce the lighthouse and explain how its light helped approaching
+    ships. Which choice most effectively uses relevant information from the notes to accomplish
+    this goal?
+options:
+  A: Completed in 1884 on a low island, the Bell Shoal Lighthouse was automated in 1972 and remains
+    active today, but these details do not explain its signal to ships.
+  B: At the mouth of a busy bay, the Bell Shoal Lighthouse used a rotating lens to send a beam visible
+    to approaching ships from as far as 27 kilometers on a clear night.
+  C: The Bell Shoal Lighthouse stands on a low island at the mouth of a busy bay, and its masonry
+    tower rises 31 meters above the island.
+  D: The lighthouse sent a beam visible from 27 kilometers, allowing ships to enter the bay safely
+    in all weather conditions.
+key: B
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice B is correct. It names the lighthouse and explains its service to ships with the
+    notes’ visibility fact.
+- type: paragraph
+  text: Choice A is incorrect. Its dates and continued operation do not explain how the light served
+    approaching ships.
+- type: paragraph
+  text: Choice C is incorrect. This gives setting and height but omits the lens and its signal to
+    ships.
+- type: paragraph
+  text: Choice D is incorrect. The notes limit visibility to clear nights and do not establish safe
+    entry in all weather.
+distractors:
+- option: A
+  error: irrelevant-milestones
+  note: Its dates and continued operation do not explain how the light served approaching ships.
+- option: C
+  error: setting-without-function
+  note: This gives setting and height but omits the lens and its signal to ships.
+- option: D
+  error: overstated-conditions
+  note: The notes limit visibility to clear nights and do not establish safe entry in all weather.

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: comma-but-project-status-contrast
+  evidence_kind: syntax-and-punctuation
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - A city history project is digitizing council minutes from several decades. The minutes record
+    debates about street lighting, market hours, and repairs to public fountains. Because the original
+    volumes cannot circulate, archivists are making searchable scans for researchers and residents.
+    The project has already indexed the first decade ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', but the remaining volumes are still being prepared'
+  B: ; but the remaining volumes are still being prepared
+  C: ', and the remaining volumes are still being prepared'
+  D: ' although the remaining volumes are still being prepared'
+key: A
+support:
+  quotes:
+  - The project has already indexed the first decade
+  convention: comma-coordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice A is correct. “But” joins the complete clauses and accurately marks the contrast
+    between the decade already indexed and the volumes still in preparation.
+- type: paragraph
+  text: Choice B is incorrect. The printed comma before the blank would combine with the semicolon
+    to create an invalid boundary.
+- type: paragraph
+  text: Choice C is incorrect. “And” marks simple addition, while the second clause contrasts completed
+    and unfinished work.
+- type: paragraph
+  text: Choice D is incorrect. “Although” subordinates the second clause and leaves the first clause
+    without a completing main clause at the blank.
+distractors:
+- option: B
+  error: double-punctuation
+  note: The printed comma before the blank would combine with the semicolon to create an invalid
+    boundary.
+- option: C
+  error: relationship-mismatch
+  note: “And” marks simple addition, while the second clause contrasts completed and unfinished
+    work.
+- option: D
+  error: subordinator-fragment
+  note: “Although” subordinates the second clause and leaves the first clause without a completing
+    main clause at the blank.

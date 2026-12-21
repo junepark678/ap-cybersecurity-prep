@@ -1,0 +1,90 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q09
+slot:
+  number: 9
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-05
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: mean-from-four-counts
+  concept: arithmetic-mean
+  evidence_kind: data-display
+  direction: calculate-average
+stem:
+- type: paragraph
+  text: The graph shows trays sold in weeks 1, 2, 3, and 4. Find the mean number of trays sold per week.
+- type: figure
+rationale:
+- type: paragraph
+  text: The total is 18 + 25 + 21 + 32 = 96 trays. Dividing by the four weeks gives 96 ÷ 4 = 24 trays
+    per week. As a check, relative to 24 the deviations are −6, 1, −3, and 8, which sum to 0, so 24 is
+    the mean.
+distractors:
+- value: '96'
+  error: reports-total
+  note: Adds the four weekly counts but does not divide by the four weeks.
+- value: '23'
+  error: uses-median-instead
+  note: Uses the median, the average of the two middle values 21 and 25, instead of the mean.
+- value: '26'
+  error: omits-smallest-week
+  note: 'Leaves out the 18-tray week and averages 25, 21, and 32: their mean is 26.'
+skeleton: Add four weekly counts and divide their total by four to find the mean.
+params:
+  w1: 18
+  w2: 25
+  w3: 21
+  w4: 32
+  w1no: 1
+  w2no: 2
+  w3no: 3
+  w4no: 4
+task: Find the mean number of trays sold per week.
+bindings:
+- in: stem
+  text: The graph shows trays sold in weeks <<w1no>>, <<w2no>>, <<w3no>>, and <<w4no>>. Find the mean
+    number of trays sold per week.
+- in: figure
+  at: title
+  text: Seedling trays sold by week
+- in: figure
+  at: x_label
+  text: Week
+- in: figure
+  at: y_label
+  text: Trays sold
+- in: figure
+  at: categories
+  text: <<w1no>>, <<w2no>>, <<w3no>>, <<w4no>>
+- in: figure
+  at: series.trays.label
+  text: Trays
+- in: figure
+  at: series.trays.values
+  text: <<w1>>, <<w2>>, <<w3>>, <<w4>>
+key:
+- '24'
+figure:
+  spec: figures/sat-2-m1-q09.fig.yaml
+  svg: figures/sat-2-m1-q09.svg
+  alt: 'Bar graph: Seedling trays sold by week. The horizontal axis shows Week, with the categories 1,
+    2, 3 and 4; the vertical axis shows Trays sold from 0 to 35. It shows Trays.'
+  long_description: 'Trays by week: 1: 18; 2: 25; 3: 21; 4: 32.'

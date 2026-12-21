@@ -1,0 +1,86 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q25
+slot:
+  number: 25
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: close-fingerprint-resemblance-with-inference-limit
+  evidence_kind: research-findings-and-caveat
+  direction: introduce-and-qualify
+passage:
+  kind: notes
+  lead: 'A science center wants a short label that highlights the surprising resemblance between
+    koala and human fingerprints while making clear what the resemblance does not prove:'
+  notes:
+  - Researchers have found that koala fingerprints resemble human fingerprints in overall pattern.
+  - The resemblance is close enough that prints from the two species can be difficult to distinguish
+    in some cases.
+  - Koalas are mammals with distinctive fingertip patterns; other mammals also have such patterns.
+  - Fingerprint similarity does not show that koalas and humans share a recent evolutionary ancestor.
+stem:
+- type: paragraph
+  text: A science center wants a short label that highlights the surprising resemblance between
+    koala and human fingerprints while making clear what the resemblance does not prove. Which choice
+    most effectively uses relevant information from the notes to accomplish that goal?
+options:
+  A: Koalas and humans both have fingerprints, and other mammals have distinctive fingertip patterns
+    too.
+  B: Koala fingerprints can closely resemble human ones, but that similarity does not establish
+    a recent shared ancestor.
+  C: Koala fingerprints can be difficult to distinguish from human ones, proving a recent shared
+    ancestor.
+  D: Researchers found that koala fingerprints resemble human fingerprints in overall pattern.
+key: B
+support:
+  notes:
+  - 1
+  - 2
+  - 4
+  quotes:
+  - The resemblance is close enough that prints from the two species can be difficult to distinguish
+    in some cases.
+rationale:
+- type: paragraph
+  text: Choice B is correct. It reports the close resemblance and accurately limits the inference
+    that can be drawn from it.
+- type: paragraph
+  text: Choice A is incorrect. This gives broad context but omits the notable closeness of the koala-human
+    resemblance and its limit.
+- type: paragraph
+  text: Choice C is incorrect. The notes explicitly say the resemblance does not establish a recent
+    shared ancestor.
+- type: paragraph
+  text: Choice D is incorrect. This states the general resemblance but omits both its striking degree
+    and what it does not prove.
+distractors:
+- option: A
+  error: generic-similarity
+  note: This gives broad context but omits the notable closeness of the koala-human resemblance
+    and its limit.
+- option: C
+  error: unsupported-ancestry
+  note: The notes explicitly say the resemblance does not establish a recent shared ancestor.
+- option: D
+  error: omits-degree-and-limit
+  note: This states the general resemblance but omits both its striking degree and what it does
+    not prove.

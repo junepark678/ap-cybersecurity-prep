@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: singular-pronoun-reference
+  evidence_kind: independent-clauses
+  direction: conclusion-after-evidence
+passage:
+  kind: text
+  paragraphs:
+  - A city archive is digitizing handwritten notices posted at old ferry terminals. Curators scan
+    each sheet beside a scale, then record the paper, ink, and dimensions in a shared catalog. Because
+    some notices survive only as fragments, a scan must show the whole sheet whenever possible.
+    In the catalog, each image is linked to the terminal and date named on ______ label.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: their
+  B: its
+  C: it’s
+  D: it
+key: B
+support:
+  quotes:
+  - each image is linked to the terminal and date named on
+  convention: pronoun-antecedent-agreement
+rationale:
+- type: paragraph
+  text: Choice B is correct. The singular pronoun 'its' refers to the singular noun 'each image'
+    and correctly shows that the label belongs to that image.
+- type: paragraph
+  text: Choice A is incorrect. 'Their' is plural, while its antecedent 'each image' is singular.
+- type: paragraph
+  text: Choice C is incorrect. 'It’s' means 'it is' or 'it has'; the sentence needs a possessive
+    pronoun before 'label.'
+- type: paragraph
+  text: Choice D is incorrect. 'It' is a subject or object pronoun, not the possessive form required
+    before 'label.'
+distractors:
+- option: A
+  error: number-disagreement
+  note: '''Their'' is plural, while its antecedent ''each image'' is singular.'
+- option: C
+  error: apostrophe-error
+  note: '''It’s'' means ''it is'' or ''it has''; the sentence needs a possessive pronoun before
+    ''label.'''
+- option: D
+  error: case-error
+  note: '''It'' is a subject or object pronoun, not the possessive form required before ''label.'''

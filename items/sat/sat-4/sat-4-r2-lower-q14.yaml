@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q14
+slot:
+  number: 14
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-caution
+  concept: seed-germination
+  evidence_kind: response-to-variation
+  direction: test-alternative-cause
+passage:
+  kind: text
+  paragraphs:
+  - At the edge of a university campus, a student-run greenhouse keeps a shelf of seed packets collected
+    from local gardens. The volunteers record the month each packet was donated, but they do not record
+    the gardens' locations or the weather during collection. A biology class borrowed several packets
+    for a germination project. When some seeds sprouted more slowly than others, the volunteers resisted
+    labeling them defective; they first asked the students to check whether the packets had been stored
+    in equally warm, dry conditions.
+stem:
+- type: paragraph
+  text: What can most reasonably be inferred about the volunteers?
+options:
+  A: They recognize storage affects germination and want to check conditions.
+  B: They know which local gardens produced every packet.
+  C: They believe seeds sprout at the same rate regardless of storage.
+  D: They intend to stop lending seed packets to biology classes.
+key: A
+support:
+  quotes:
+  - check whether the packets had been stored in equally warm, dry conditions
+rationale:
+- type: paragraph
+  text: Choice A is correct. By asking students to compare storage conditions, the volunteers treat storage
+    as a factor that can explain slower sprouting.
+- type: paragraph
+  text: Choice B is incorrect. The passage explicitly says locations were not recorded.
+- type: paragraph
+  text: Choice C is incorrect. Their request to check storage conditions implies that conditions may matter.
+- type: paragraph
+  text: Choice D is incorrect. The class borrowed packets, and nothing suggests the volunteers plan to
+    end the arrangement.
+distractors:
+- option: B
+  error: unsupported-records
+  note: The passage explicitly says locations were not recorded.
+- option: C
+  error: contradicts-caution
+  note: Their request to check storage conditions implies that conditions may matter.
+- option: D
+  error: unsupported-intention
+  note: The class borrowed packets, and nothing suggests the volunteers plan to end the arrangement.

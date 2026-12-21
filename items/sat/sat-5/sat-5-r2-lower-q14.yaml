@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q14
+slot:
+  number: 14
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-cautiously-from-comparison
+  concept: marsh-restoration
+  evidence_kind: between-channel-observation
+  direction: possible-stabilization-with-confound
+passage:
+  kind: text
+  paragraphs:
+  - At a marsh restoration site, volunteers planted reeds along two channels. One channel received a low
+    woven barrier to slow the current; the other did not. After a storm, the protected channel had retained
+    more loose soil near the plantings, and fewer new reeds had tilted. The project log cautions that
+    the channels also differed slightly in depth, and it records only one storm. Volunteers plan to keep
+    monitoring both sites through the next season.
+stem:
+- type: paragraph
+  text: Which inference about the barrier is best supported by the passage?
+options:
+  A: The protected channel retained less soil and had more tilted reeds.
+  B: The barrier alone explains the difference between the channels.
+  C: The one storm establishes that the barrier reliably prevents tilting over time.
+  D: The barrier may have aided stability, though depth complicates comparison.
+key: D
+support:
+  quotes:
+  - retained more loose soil near the plantings, and fewer new reeds had tilted
+  - channels also differed slightly in depth, and it records only one storm
+rationale:
+- type: paragraph
+  text: Choice D is correct. The passage reports the linked outcomes but leaves their cause uncertain.
+- type: paragraph
+  text: Choice A is incorrect. The protected channel retained more soil and had fewer tilted reeds, not
+    less soil and more tilting.
+- type: paragraph
+  text: Choice B is incorrect. The channels differed in depth, so the observed contrast cannot be attributed
+    to the barrier alone.
+- type: paragraph
+  text: Choice C is incorrect. The log covers one storm and says monitoring will continue; it does not
+    establish a reliable long-term effect.
+distractors:
+- option: A
+  error: reverses-observation
+  note: The protected channel retained more soil and had fewer tilted reeds, not less soil and more tilting.
+- option: B
+  error: ignores-confound
+  note: The channels differed in depth, so the observed contrast cannot be attributed to the barrier alone.
+- option: C
+  error: overstates-repetition
+  note: The log covers one storm and says monitoring will continue; it does not establish a reliable long-term
+    effect.
