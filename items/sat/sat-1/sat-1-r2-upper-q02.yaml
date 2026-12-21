@@ -30,7 +30,12 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The narrator describes her childhood street in such ______ detail—twelve steps on the blue house's porch, green shutters on the corner house—that early reviewers praised her memory. In the final chapter, she explains that she copied the step count from a childhood notebook but reconstructed the corner house's shutters from a vague image. She had not seen the street in thirty years.
+  - >-
+    Her childhood-street account seemed ______: she recorded twelve steps on one
+    porch and green shutters on a corner house. Reviewers praised the close
+    attention those details suggested. Later, she explains that she copied the
+    count from a childhood notebook but reconstructed the shutter color from a
+    vague image; she had not seen the street in thirty years.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -42,22 +47,25 @@ options:
 key: A
 support:
   quotes:
-  - twelve steps on the blue house's porch, green shutters on the corner house
-  - copied the step count from a childhood notebook but reconstructed the corner house's shutters from a vague image
+  - she recorded twelve steps on one porch and green shutters on a corner house
+  - copied the count from a childhood notebook but reconstructed the shutter color from a vague image
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The porch's exact step count and the shutter color make the description seem painstaking, so exacting fits the reviewers' praise. The final chapter complicates that praise: one detail came from a notebook, while another was reconstructed vaguely. The specificity of the account therefore does not establish that the narrator remembers the street accurately or completely.
+    Choice A is correct. The count and color suggest close attention, which
+    explains why reviewers saw the account as exacting. But the narrator later
+    says the count came from a notebook and the color from a vague reconstruction.
+    Precision in presentation does not ensure reliable recollection.
 - type: paragraph
   text: >-
-    Choice B means sad or thoughtful; neither the praise nor the notebook and vague image concern mood. Choice C means scant, but the porch count and shutter color are precise particulars. Choice D suggests decoration, yet the passage distinguishes a documented count from a reconstructed color; the detail is not presented as embellishment.
+    Choice B, comprehensive, would suggest that the account covers the street broadly; two particulars do not show that. Choice C, reliable, is tempting because the description is precise, but the notebook and vague image show that its apparent precision does not ensure accurate recollection. Choice D, vivid, could describe memorable imagery, but the passage focuses on specificity and then questions its evidential basis.
 distractors:
 - option: B
-  error: unsupported-mood
-  note: The notebook and reconstructed image explain sources and reliability, not a sad or thoughtful mood.
+  error: scope-overreach
+  note: Two specific particulars do not show that the account covers the street comprehensively.
 - option: C
-  error: opposite-meaning
-  note: The passage gives a precise count and color; sparse description would not explain those particulars.
+  error: confuses-precision-with-reliability
+  note: The count comes from a notebook and the color from a vague reconstruction, so precision in the account does not establish reliable recollection.
 - option: D
-  error: decorative-for-painstaking
-  note: The count is copied from a notebook and the color is an attempted recollection, so the passage frames the details as evidence of apparent memory rather than decorative additions.
+  error: imagery-for-exacting-attention
+  note: The passage emphasizes precise particulars, then questions how securely they reflect memory.
