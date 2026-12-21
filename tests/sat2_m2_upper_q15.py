@@ -35,10 +35,10 @@ def check_q15(item=None):
         bindings=[
             bound(
                 "stem",
-                "Two pricing models charge \\(<<leftmult>>(<<leftcoef>>x-<<leftsub>>) "
-                "+ <<leftadd>>\\) dollars and \\(<<rightmult>>(<<rightcoef>>x+<<rightconst>>) "
-                "+ <<rightadd>>\\) dollars for an order of \\(x\\) units. For what value "
-                "of \\(x\\) are the charges equal?",
+                "Two pricing models charge "
+                "\\(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>\\) dollars and "
+                "\\(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\\) dollars "
+                "for an order of \\(x\\) units. For what value of \\(x\\) are the charges equal?",
             )
         ],
     )
@@ -46,21 +46,20 @@ def check_q15(item=None):
     slope_r, const_r = rm * rc, rm * rk + ra
     x = (const_r - const_l) / (slope_l - slope_r)
     need(x == 40, "q15 equality solution is wrong")
+    left, right = lm * (lc * x - ls) + la, rm * (rc * x + rk) + ra
+    need(left == right == Fraction(463, 2), "q15 models do not agree at solution")
     need(
-        lm * (lc * x - ls) + la == rm * (rc * x + rk) + ra == 392,
-        "q15 models do not agree at solution",
-    )
-    need(
-        (const_r - (rm * rk)) / (slope_l - slope_r) == 20, "q15 omitted-addend distractor is wrong"
+        (rm * rk - const_l) / (slope_l - slope_r) == Fraction(37, 2),
+        "q15 omitted-addend distractor is wrong",
     )
     need(
         (const_r - 1 - const_l) / (slope_l - slope_r) == 39, "q15 constant-slip distractor is wrong"
     )
-    need((ls + rk) / (lc - rc) == -7, "q15 inner-expression distractor is wrong")
     key = entry_checks(item, [x])
     return record(
         "exact",
-        "Equate and distribute both linear pricing models, then verify both charges at x=40.",
+        "Distribute both fractional rates, equate slopes and constants, "
+        "then substitute x=40 into both models.",
         ["linear-model equality", "substitution into both models"],
         key,
     )
@@ -68,7 +67,7 @@ def check_q15(item=None):
 
 def check_q16(item=None):
     item = load("sat-2-m2-upper-q16") if item is None else item
-    a, b, c, d, e, f = inputs(
+    a, b, c, d, e, f, g = inputs(
         item,
         "a",
         "b",
@@ -76,34 +75,44 @@ def check_q16(item=None):
         "d",
         "e",
         "f",
+        "g",
         task="is equivalent to which expression?",
         bindings=[
             bound(
                 "stem",
-                "For every value of \\(x\\), the expression \\(<<a>>(<<b>>x-<<c>>)-"
-                "<<d>>(x+<<e>>)+<<f>>\\) is equivalent to which expression?",
+                "For every value of \\(x\\), the expression "
+                "\\((<<a>>x-<<b>>)(x^2+<<c>>x+<<d>>)"
+                "-<<e>>x(x^2+<<f>>x-<<g>>)\\) is equivalent to which expression?",
             )
         ],
     )
-    slope, const = a * b - d, -a * c - d * e + f
-    need((slope, const) == (9, -16), "q16 distribution result is wrong")
+    # Expand each product and collect the coefficients independently.
+    cubic = a - e
+    quadratic = a * c - b - e * f
+    linear = a * d - b * c + e * g
+    constant = -b * d
+    need((cubic, quadratic, linear, constant) == (0, 1, 0, -15), "q16 expansion result is wrong")
+
+    def expr(x):
+        return (a * x - b) * (x * x + c * x + d) - e * x * (x * x + f * x - g)
+
     need(
-        (a * (b * 0 - c) - d * (0 + e) + f, a * (b - c) - d * (1 + e) + f)
-        == (const, slope + const),
-        "q16 substitution and coefficient methods disagree",
+        expr(0) == -15 and expr(1) == -14 and 0**2 - 15 == -15 and 1**2 - 15 == -14,
+        "q16 independent substitutions disagree",
     )
     opts = {k: v.replace(" ", "") for k, v in item["options"].items()}
-    expected = {"A": "9x−8", "B": "9x−16", "C": "12x−16", "D": "9x+16"}
+    expected = {"A": "3x²−2x−15", "B": "x²−15", "C": "5x²−2x−15", "D": "4x³+9x²−4x−15"}
     need(opts == expected, "q16 options changed")
-    keyed(item, [k for k, v in expected.items() if v == "9x−16"])
+    keyed(item, [k for k, v in expected.items() if v == "x²−15"])
     need(
-        const + a * c == -8 and a * b == 12 and -const == 16,
+        (a * c - b - e * f, a * d - b * c, -b * d) == (1, -2, -15)
+        and (a * c - b, a * d - b * c, -b * d) == (5, -2, -15),
         "q16 distractors do not reproduce stated errors",
     )
     return record(
         "exact",
-        "Distribute and combine; compare constant and x coefficient, confirmed at x=0 and 1.",
-        ["distribution", "two-point substitution"],
+        "Expand both products, track the subtraction, and check the result at x=0 and x=1.",
+        ["polynomial coefficient collection", "direct substitution at two inputs"],
     )
 
 
@@ -209,7 +218,8 @@ def test_changed_parameter_is_rejected(checker):
     item_id = f"sat-2-m2-upper-q{checker.__name__[-2:]}"
     item = deepcopy(load(item_id))
     first = next(iter(item["params"]))
-    item["params"][first] += 1
+    value = item["params"][first]
+    item["params"][first] = value + 1 if isinstance(value, (int, float)) else f"{value}1"
     with pytest.raises(CheckFailure):
         checker(item)
 

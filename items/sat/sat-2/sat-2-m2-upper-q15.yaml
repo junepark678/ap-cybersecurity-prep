@@ -30,41 +30,33 @@ fingerprint:
   direction: solve-variable
 stem:
 - type: paragraph
-  text: Two pricing models charge \(5(2x-3) + 7\) dollars and \(3(3x+4) + 20\) dollars for an order of
-    \(x\) units. For what value of \(x\) are the charges equal?
+  text: Two pricing models charge \(1.5(4x-6)+0.5\) dollars and \(1.25(4x+8)+21.5\) dollars for an order of \(x\) units. For what value of \(x\) are the charges equal?
 rationale:
 - type: paragraph
-  text: 'Equality requires \(5(2x-3)+7=3(3x+4)+20\). Distributing gives \(10x-8=9x+32\), so \(x=40\).
-    As a check, each model then gives \(392\) dollars: \(5(80-3)+7=392\) and \(3(120+4)+20=392\). Equivalently,
-    the left model exceeds the right by \(x-40\), which is zero only at \(x=40\). The exact response is
-    40.'
+  text: 'Distribute both rates before equating: the first model is \(6x-\frac{17}{2}\), and the second is \(5x+\frac{63}{2}\). Thus \(6x-\frac{17}{2}=5x+\frac{63}{2}\), so subtracting \(5x\) and adding \(\frac{17}{2}\) gives \(x=40\). Substitution checks the result: both charges are \(\frac{463}{2}\) dollars. Independently, their difference simplifies to \(x-40\), which vanishes only at 40. The exact response is 40.'
 distractors:
-- value: '20'
+- value: '18.5'
   error: omits-right-addend
-  note: Drops the final 20, leaving 10x−8=9x+12 and obtaining 20.
+  note: Drops the final 21.5, leaving right constant 10; equating then gives x=18.5.
 - value: '39'
   error: constant-collection-slip
-  note: Distributes correctly but combines the right constants as 31 rather than 32, obtaining x=39.
-- value: '-7'
+  note: After correct distribution, makes the right constant \(\frac{63}{2}\) one unit too small, so the slope difference of 1 gives \(x=39\).
+- value: '0'
   error: equates-inner-expressions-only
-  note: Sets the expressions inside the parentheses equal and ignores the multipliers and outside constants,
-    solving 2x−3=3x+4 to get −7.
-skeleton: Equate two expressions containing a linear expression inside parentheses, distribute both multipliers,
-  and solve the resulting linear equation.
+  note: Ignores both models’ constant terms and sets their variable parts equal, yielding x=0.
+skeleton: Distribute fractional rates over nested linear expressions, equate the resulting models, and solve the linear equation.
 params:
-  leftmult: 5
-  leftcoef: 2
-  leftsub: 3
-  leftadd: 7
-  rightmult: 3
-  rightcoef: 3
-  rightconst: 4
-  rightadd: 20
+  leftmult: 1.5
+  leftcoef: 4
+  leftsub: 6
+  leftadd: 0.5
+  rightmult: 1.25
+  rightcoef: 4
+  rightconst: 8
+  rightadd: 21.5
 task: For what value of \(x\) are the charges equal?
 bindings:
 - in: stem
-  text: Two pricing models charge \(<<leftmult>>(<<leftcoef>>x-<<leftsub>>) + <<leftadd>>\) dollars and
-    \(<<rightmult>>(<<rightcoef>>x+<<rightconst>>) + <<rightadd>>\) dollars for an order of \(x\) units.
-    For what value of \(x\) are the charges equal?
+  text: Two pricing models charge \(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>\) dollars and \(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\) dollars for an order of \(x\) units. For what value of \(x\) are the charges equal?
 key:
 - '40'
