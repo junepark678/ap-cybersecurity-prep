@@ -19,7 +19,7 @@ slot:
   - 0
 stem:
 - type: paragraph
-  text: Consider the function \\(f(x)=x+\frac{1}{x-1}\\) on the interval \\([\frac{3}{2},4]\\).
+  text: Consider the function \(f(x)=x+\frac{1}{x-1}\) on the interval \([\frac{3}{2},4]\).
 params:
   left_num: 3
   left_den: 2
@@ -27,7 +27,7 @@ params:
   denominator_shift: 1
 bindings:
 - in: stem
-  text: Consider the function \\(f(x)=x+\frac{1}{x-<<denominator_shift>>}\\) on the interval \\([\frac{<<left_num>>}{<<left_den>>},<<right_endpoint>>]\\).
+  text: Consider the function \(f(x)=x+\frac{1}{x-<<denominator_shift>>}\) on the interval \([\frac{<<left_num>>}{<<left_den>>},<<right_endpoint>>]\).
 parts:
 - part: a
   slot:
