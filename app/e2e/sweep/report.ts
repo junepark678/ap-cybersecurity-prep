@@ -115,6 +115,7 @@ function report() {
   const dir = join(out, 'sweep');
   const plan: Plan = json(join(dir, 'plan.json'));
   assert.equal(plan.runId, json(join(out, 'run.json')).runId);
+  if (plan.qualification) assert(!process.env.CI, 'qualification-only evidence cannot qualify a release');
   if (plan.development) assert(!process.env.CI, 'development evidence cannot qualify a build');
   else assert.deepEqual(plan.candidates, candidates(process.env.APCY_SWEEP_CANDIDATES));
   const observed = shards<Row>(dir, /^rows-\d+\.jsonl$/);
@@ -125,7 +126,8 @@ function report() {
   const coverage = shards<CoverageEntry>(join(out, 'coverage'), /^shard-\d+\.jsonl$/);
   const { assertions, problems: runProblems } = checkRun(plan, results, coverage);
   problems.push(...runProblems);
-  const title = plan.development ? 'DEVELOPMENT ONLY · fx-full repeated in five slots' : 'Release candidate browser sweep';
+  const title = plan.qualification ? 'QUALIFICATION ONLY · legacy parity sweep'
+    : plan.development ? 'DEVELOPMENT ONLY · fx-full repeated in five slots' : 'Release candidate browser sweep';
   const summary = [`## ${title}`, '', plan.commit, '', 'Native launch and list evidence is separate (#132).', '',
     '| Slot | Exam | Hash | Passed / planned | Break | Expected MCQ |', '|---|---|---|---|---|---|'];
   for (const form of plan.forms) {

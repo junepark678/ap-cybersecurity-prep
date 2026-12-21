@@ -902,6 +902,36 @@ for (const mode of ['sigterm', 'sigkill-app', 'sigkill-tree']) {
   });
 }
 
+add('app.plan-sitting', 'the v2 paper fixture opens question 1 and saves its choice without loading answers', async (ctx, a) => {
+  const form = 'cyber/1/fx-branch';
+  const question = '.QuestionPane[data-item="fx-branch-r1-q01"]';
+  const prefix = 'apcy:v2:attempt:';
+  const click = async selector => {
+    await waitForApp(ctx, selector);
+    await ctx.drive.clickSelector(selector);
+  };
+  await ctx.session.relaunch();
+  const before = await ctx.page.storageKeys(prefix);
+  try {
+    await click(`[data-exam="${form}"] .ExamCard__head button`);
+    await click('.Setup--plan .Pill--primary');
+    await click('.SectionIntro__actions .Pill--primary');
+    a.deepEqual((await waitForApp(ctx, question)).work.selected, [], 'the v2 question opens blank');
+    await click(`${question} [data-option="C"]`);
+    a.deepEqual((await waitForApp(ctx, question)).work.selected, ['C'], 'the choice renders in the v2 sitting');
+    const added = (await ctx.page.storageKeys(prefix)).filter(key => !before.includes(key));
+    a.equal(added.length, 1, 'one new v2 attempt record');
+    const values = await ctx.page.storageGet(added);
+    const record = JSON.parse(values[added[0]]);
+    a.equal(record.snapshot.examId, form, 'the v2 attempt belongs to the branching form');
+    a.equal(record.snapshot.state.items['fx-branch-r1-q01'].response, 'C', 'the v2 record contains the selected choice');
+    const keys = (await ctx.page.catalogue()).registeredKeys;
+    a.deepEqual(keys.filter(key => /\/(?:answers|route-keys)(?:\/|$)/.test(key)), [], 'no key script registered');
+  } finally {
+    await ctx.session.relaunch();
+  }
+});
+
 add('violations.quiet', 'no policy violation other than the expected zoom one', async (ctx, a) => {
   await checkpoint(ctx, 'end');
   a.deepEqual(
