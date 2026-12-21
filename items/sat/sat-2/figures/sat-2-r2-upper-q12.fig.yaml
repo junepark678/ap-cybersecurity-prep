@@ -5,10 +5,10 @@ title: Petitions using new street names
 x_label: District and period
 y_label: Share of petitions (%)
 categories:
-- A0
-- A1
-- B0
-- B1
+- A-before
+- A-after
+- B-before
+- B-after
 series:
 - id: new
   label: New name
@@ -28,5 +28,5 @@ y:
   min: 0
   max: 100
   step: 20
-scale: 18
+scale: 16
 value_labels: true

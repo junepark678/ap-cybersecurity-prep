@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-response-to-coverage-gap
   concept: community-archive-labeling
@@ -30,42 +30,49 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A neighborhood archive digitized letters and invited residents to add searchable descriptions. The
-    coordinator expected broader participation to make the catalog more complete. After six months, descriptions
-    had doubled, yet many letters from one language community still had only generic labels. Volunteers
-    had mostly described documents they could read, and the archive had not recruited translators. The
-    coordinator postponed launch and arranged paid review by speakers of the underrepresented language.
-    She kept volunteer descriptions, marking which entries had not yet been checked.
+  - A museum archive invited residents to add searchable descriptions to digitized letters. Six
+    months later, volunteers had supplied twice as many descriptions as before, but letters in one
+    language still carried broad labels because few volunteers could read them. The coordinator
+    hired speakers of that language to review those entries before opening the catalog. She kept
+    the volunteer wording alongside each review and marked which descriptions remained unchecked.
+    The archive’s launch notice also promised visitors that labels would distinguish specific topics,
+    not just document types.
 stem:
 - type: paragraph
   text: Which inference about the coordinator’s response is best supported?
 options:
-  A: She concluded that volunteer participation had made the catalog less complete overall.
-  B: She removed volunteer descriptions because they were necessarily inaccurate.
-  C: She postponed launch because the catalog contained too many descriptions to search.
-  D: She sought targeted review because broader participation had not made the catalog complete.
+  A: She viewed volunteer descriptions as harmful because their number had doubled.
+  B: She kept unchecked entries visible so visitors could treat them as verified labels.
+  C: She hired language speakers mainly to reduce the number of searchable descriptions.
+  D: She sought review to meet the promised specificity while retaining volunteer entries for checking.
 key: D
 support:
   quotes:
-  - many letters from one language community still had only generic labels
-  - She kept volunteer descriptions, marking which entries had not yet been checked.
+  - letters in one language still carried broad labels
+  - labels would distinguish specific topics, not just document types
+  - marked which descriptions remained unchecked
 rationale:
 - type: paragraph
-  text: Choice D follows from the remaining gap in descriptions for one language community. Paid review
-    addresses it, while keeping volunteer entries marked as unchecked preserves them provisionally.
+  text: Choice D is correct. Generic labels did not meet the stated aim of distinguishing topics;
+    she retained them with review status while specialists address the gap.
 - type: paragraph
-  text: Choice A is incorrect. The passage identifies an uneven gap, not an overall decline in completeness.
+  text: Choice A is incorrect. The passage reports a coverage gap in one language, not that the
+    larger number of descriptions caused harm.
 - type: paragraph
-  text: Choice B is incorrect. She kept those descriptions and marked their review status.
+  text: Choice B is incorrect. She explicitly marked unchecked entries; the passage does not present
+    them as verified.
 - type: paragraph
-  text: Choice C is incorrect. The concern is missing specific descriptions, not an excessive number.
+  text: Choice C is incorrect. The stated problem is generic labeling, and the coordinator keeps
+    the descriptions rather than reducing their number.
 distractors:
 - option: A
-  error: unsupported-overcorrection
-  note: The passage identifies an uneven gap, not an overall decline in completeness.
+  error: misreads-quantity
+  note: The passage reports a coverage gap in one language, not that the larger number of descriptions
+    caused harm.
 - option: B
-  error: invented-rejection
-  note: She kept those descriptions and marked their review status.
+  error: ignores-review-status
+  note: She explicitly marked unchecked entries; the passage does not present them as verified.
 - option: C
-  error: wrong-cause
-  note: The concern is missing specific descriptions, not an excessive number.
+  error: mistakes-purpose
+  note: The stated problem is generic labeling, and the coordinator keeps the descriptions rather
+    than reducing their number.

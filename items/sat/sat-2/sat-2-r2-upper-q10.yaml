@@ -20,51 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-bounded-effect
-  concept: paper-coating
+  concept: museum-interpretive-context
   evidence_kind: controlled-test
   direction: lamp-only
 passage:
   kind: text
   paragraphs:
-  - A materials team tested two coatings on identical paper strips. Each coating was applied at the same
-    thickness; half of each set was exposed to a bright lamp and half kept in darkness. After 30 days,
-    lamp-exposed strips with coating P retained more color than lamp-exposed uncoated strips. In darkness,
-    both kinds changed very little. A second batch showed the same pattern. Because the lamp’s spectrum
-    differed from daylight, the team did not claim the result predicts how books fade on a shelf.
+  - A museum interpreter compared visitor notes from two versions of an exhibit on a woven ceremonial
+    sash. One version placed a maker’s account beside the display; the other presented the sash
+    alone. Notes from the first version more often connected its pattern to the maker’s community,
+    while notes from the second more often described color and technique. Visitors were assigned
+    to versions on alternating days, and the interpreter cautioned that the notes show how these
+    visitors wrote, not what all museumgoers understood.
 stem:
 - type: paragraph
   text: Which conclusion is best supported?
 options:
-  A: Under the tested lamp, coating P reduced color loss; its daylight effect is still unknown.
-  B: Coating P prevents fading under every kind of light and in all conditions.
-  C: Coating P kept the strips in darkness from changing much, unlike the uncoated strips.
-  D: Coating P retains more color than any other coating tested by the materials team.
+  A: The maker’s account may have prompted more visitors to connect the pattern with its community.
+  B: The maker’s account may have ensured that every visitor understood the pattern’s cultural meaning.
+  C: The sash alone may have prompted more visitors to discuss its community than its appearance.
+  D: The notes may establish that visitors on alternating days held different beliefs about the
+    community.
 key: A
 support:
   quotes:
-  - same thickness
-  - retained more color than lamp-exposed uncoated strips
+  - more often connected its pattern to the maker’s community
+  - more often described color and technique
+  - not what all museumgoers understood
 rationale:
 - type: paragraph
-  text: Choice A is correct. The repeated comparison supports a limited conclusion under the lamp; the
-    team leaves daylight effects unresolved.
+  text: Choice A is correct. The notes more often made that connection when the account accompanied
+    the sash, though the result is limited to the visitors observed.
 - type: paragraph
-  text: Choice B is incorrect. Only one lamp was tested.
+  text: Choice B is incorrect. The interpreter reports a pattern in notes, not universal understanding.
 - type: paragraph
-  text: Choice C is incorrect. Uncoated strips in darkness changed very little too.
+  text: Choice C is incorrect. The notes from the sash-alone version more often described color
+    and technique.
 - type: paragraph
-  text: Choice D is incorrect. Only uncoated strips served as comparison.
+  text: Choice D is incorrect. The notes record written descriptions, not visitors’ beliefs, and
+    the passage does not establish why any individual wrote as they did.
 distractors:
 - option: B
-  error: universalizes-test
-  note: Only one lamp was tested.
+  error: universalizes-response
+  note: The interpreter reports a pattern in notes, not universal understanding.
 - option: C
-  error: misattributes-control
-  note: Uncoated strips in darkness changed very little too.
+  error: reverses-comparison
+  note: The notes from the sash-alone version more often described color and technique.
 - option: D
-  error: invents-comparator
-  note: Only uncoated strips served as comparison.
+  error: confuses-notes-with-beliefs
+  note: The notes record written descriptions, not visitors’ beliefs, and the passage does not establish
+    why any individual wrote as they did.

@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-source-scope
   concept: council-minutes
@@ -30,11 +30,12 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Council minutes record a proposed toll as ‘accepted without dissent.’ A historian first treated this
-    as broad agreement. Yet the volume notes two delegates left before the vote, and a later clerk’s margin
-    lists three petitions against the toll. The clerk copied the minutes years later, so the margin may
-    reflect later knowledge. No record identifies how absent delegates would have voted. The historian
-    distinguishes what the minutes establish about procedure from what they establish about public opinion.
+  - Council minutes say a proposed toll was ‘accepted without dissent.’ The historian initially
+    read this as broad agreement. A schedule in the same volume shows that two delegates had left
+    before the vote; it gives no indication how they would have voted. A clerk, copying the minutes
+    years later, added a margin note listing three petitions against the toll, but did not date
+    them. The historian now separates the recorded outcome among those present from what can be
+    known about wider opinion.
 stem:
 - type: paragraph
   text: What is the most defensible inference about the historian’s revised interpretation?
@@ -46,25 +47,29 @@ options:
 key: B
 support:
   quotes:
-  - accepted without dissent
-  - copied the minutes years later
+  - two delegates had left before the vote
+  - did not date them
+  - recorded outcome among those present
 rationale:
 - type: paragraph
-  text: Choice B is correct. The phrase concerns the recorded vote; absent delegates and the uncertain
-    timing of the marginal note limit claims about broader opinion.
+  text: Choice B is correct. The record supports the result among those present, not a claim about
+    absent delegates or the wider public.
 - type: paragraph
-  text: Choice A is incorrect. No record identifies how either would vote.
+  text: Choice A is incorrect. The petitions’ timing is unknown, and nothing records either absent
+    delegate’s position.
 - type: paragraph
-  text: Choice C is incorrect. The clerk copied the minutes years later.
+  text: Choice C is incorrect. The clerk copied the minutes later and supplied no date for the petitions.
 - type: paragraph
-  text: Choice D is incorrect. The phrase cannot establish absent delegates’ or public views.
+  text: Choice D is incorrect. “Without dissent” records no objection among those voting; two delegates
+    were absent and the petitions are undated.
 distractors:
 - option: A
-  error: assigns-unknown-votes
-  note: No record identifies how either would vote.
+  error: assigns-unknown-positions
+  note: The petitions’ timing is unknown, and nothing records either absent delegate’s position.
 - option: C
-  error: ignores-timing
-  note: The clerk copied the minutes years later.
+  error: misreads-chronology
+  note: The clerk copied the minutes later and supplied no date for the petitions.
 - option: D
-  error: expands-scope
-  note: The phrase cannot establish absent delegates’ or public views.
+  error: expands-vote-scope
+  note: “Without dissent” records no objection among those voting; two delegates were absent and
+    the petitions are undated.
