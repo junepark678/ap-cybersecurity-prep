@@ -31,7 +31,7 @@ fingerprint:
   direction: choose-the-supported-conclusion
 stem:
 - type: paragraph
-  text: The Eastgate Transit Agency surveyed a random sample of 500 riders. Each rider reported how many minutes a typical trip took. The sample mean was 32 minutes, and the margin of error for the mean was 3 minutes at a 95% confidence level. Which of the following is the most appropriate conclusion?
+  text: The Eastgate Transit Agency surveyed a random sample of 500 riders. Each rider reported how many minutes a typical trip took. The sample mean was 32 minutes, and the margin of error for the mean was 3 minutes at a 95% confidence level. Which of the following is the most appropriate conclusion about the mean trip time for all riders, using the full margin of error?
 options:
   A: The mean trip time for all riders is plausibly between 29 minutes and 35 minutes.
   B: The mean trip time for all riders is exactly 32 minutes.
@@ -42,17 +42,17 @@ rationale:
 - type: paragraph
   text: Choice A is correct. A margin of error of 3 minutes around the sample mean of 32 minutes gives the interval from \(32 - 3 = 29\) to \(32 + 3 = 35\) minutes, and it is plausible that the mean trip time for all riders lies in that interval.
 - type: paragraph
-  text: Choice B is incorrect because a sample mean estimates the mean of all riders and does not equal it exactly. Choice C is incorrect because the interval describes the mean, not the individual trips, which can be shorter or longer. Choice D is incorrect because the margin of error extends on both sides of the sample mean, so 35 minutes is also plausible.
+  text: 'Choice B is incorrect because it claims more certainty than the survey supports: 32 minutes is an estimate, and the margin of error shows that other values near it are plausible too. Choice C is incorrect because the interval describes the mean, not the individual trips, which can be shorter or longer. Choice D is incorrect because it leaves out the upper half of the margin of error: the interval extends 3 minutes above the sample mean as well as 3 minutes below it.'
 distractors:
 - option: B
-  error: sample-mean-equals-population-mean
-  note: Treats the sample mean of 32 minutes as the exact mean for all riders.
+  error: unwarranted-certainty
+  note: States the sample mean of 32 minutes as the exact mean for all riders and ignores the margin of error.
 - option: C
   error: interval-for-individuals
   note: Applies the interval for the mean to every individual rider's trip.
 - option: D
-  error: one-sided-interval
-  note: Subtracts the margin of error and stops at the sample mean, leaving out the upper side.
+  error: lower-half-only
+  note: Subtracts the margin of error to get 29 but stops at the sample mean, 32, and leaves out the upper half up to 35.
 calculator_path:
 - op: evaluate
   expr: 32-3
@@ -66,7 +66,7 @@ params:
   mean: 32
   margin: 3
   conf: 95
-task: Which of the following is the most appropriate conclusion?
+task: Which of the following is the most appropriate conclusion about the mean trip time for all riders, using the full margin of error?
 bindings:
 - in: stem
   text: <<n>> riders

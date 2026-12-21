@@ -84,9 +84,9 @@ CHANGES = [
     ("q17", "j: 4", "j: 5", "key: C", "key: B"),
     ("q18", "c: 31", "c: 32", "- '11'", "- '12'"),
     ("q19", "group: 40", "group: 41", "key: B", "key: C"),
-    ("q20", "c: 9", "c: 8", "key: B", "key: C"),
+    ("q20", "c: 15", "c: 14", "key: B", "key: C"),
     ("q21", "c2: 12", "c2: 13", "key: A", "key: B"),
-    ("q22", "py: 36", "py: 35", "key: A", "key: B"),
+    ("q22", "py: 36", "py: 35", "key: B", "key: C"),
 ]
 
 
@@ -132,10 +132,25 @@ READOUTS = [
     ("q07", "its lowest point at x = 0.5", "its lowest point at x = 1.5"),
     (
         "q07",
-        "the parabola opens upward with its lowest point at x = 0.5",
+        "the parabola opens upward, with its lowest point at x = 0.5",
         "the parabola crosses the line at -2 and 5",
     ),
     ("q16", "x = -1.5 and x = 4", "x = -1.5 and x = 5"),
+    # right numbers, wrong meaning: a downward parabola with a maximum, y-values for x-values and
+    # crossings of the other axis
+    (
+        "q07",
+        "the parabola opens upward, with its lowest point at x = 0.5",
+        "the parabola opens downward, with its highest point at x = 0.5",
+    ),
+    ("q07", "with x-coordinates -2 and 5", "with y-coordinates -2 and 5"),
+    ("q16", "crosses the x-axis at", "crosses the y-axis at"),
+    ("q16", "crosses the x-axis at x = -1.5 and x = 4", "has its vertex at x = -1.5 and x = 4"),
+    # the window has to reach the crossing (5, 16): missing, too low, or only the default top
+    ("q07", "with the window extended so y reaches 20, the line", "the line"),
+    ("q07", "so y reaches 20", "so y reaches 12"),
+    ("q07", "so y reaches 20", "so y reaches 10"),
+    ("q07", "so y reaches 20", "so y reaches 15"),
 ]
 
 
@@ -147,6 +162,11 @@ def test_a_wrong_calculator_readout_is_refused(
     edit(copy_of_items / f"{item}.yaml", old, new)
     with pytest.raises(machine.CheckFailure):
         machine.CHECKS[item]()
+
+
+def test_a_window_that_reaches_the_crossing_is_still_accepted(copy_of_items: Path) -> None:
+    edit(copy_of_items / "sat-1-m2-lower-q07.yaml", "so y reaches 20", "so y reaches 16")
+    machine.check_l07()
 
 
 def test_a_readout_of_the_intersections_before_the_line_is_plotted_is_refused(
@@ -161,8 +181,89 @@ def test_a_readout_of_the_intersections_before_the_line_is_plotted_is_refused(
         machine.check_l07()
 
 
-def test_a_task_edited_with_its_binding_still_fails(copy_of_items: Path) -> None:
+def test_a_task_or_stem_edited_with_its_binding_still_fails_the_check_itself(
+    copy_of_items: Path,
+) -> None:
+    """The stem and the binding agree after the edit, so the validator's own check passes and only
+    the check's expected bindings can refuse it."""
     path = copy_of_items / "sat-1-m2-lower-q11.yaml"
+    edit(path, "for 4 muffins and 3 scones", "for 4 large muffins and 3 scones")
     edit(path, "<<t1>> dollars for <<m1>> muffins", "<<t1>> dollars for <<m1>> large muffins")
-    with pytest.raises(machine.CheckFailure):
+    with pytest.raises(machine.CheckFailure, match="the bindings differ from the ones"):
         machine.check_l11()
+
+
+def test_a_final_question_edited_with_its_task_still_fails_the_check_itself(
+    copy_of_items: Path,
+) -> None:
+    path = copy_of_items / "sat-1-m2-lower-q11.yaml"
+    edit(path, "the price, in dollars, of one muffin?", "the price, in dollars, of one big muffin?")
+    edit(
+        path,
+        "task: What is the price, in dollars, of one muffin?",
+        "task: What is the price, in dollars, of one big muffin?",
+    )
+    with pytest.raises(machine.CheckFailure, match="the task is"):
+        machine.check_l11()
+
+
+def test_q01_names_the_line_and_the_quadratic_by_their_own_values(copy_of_items: Path) -> None:
+    """The two options are swapped, or the square becomes a cube, with their notes unchanged."""
+    path = copy_of_items / "sat-1-m2-lower-q01.yaml"
+    text = path.read_text(encoding="utf-8")
+    line, square = r"\(f(x) = 3x + 3\)", r"\(f(x) = 3x^2 + 3\)"
+    assert line in text and square in text
+    swapped = text.replace(line, "TEMP").replace(square, line).replace("TEMP", square)
+    path.write_text(swapped, encoding="utf-8")
+    with pytest.raises(machine.CheckFailure, match="linear-through-first-two-points"):
+        machine.check_l01()
+    path.write_text(text.replace(square, r"\(f(x) = 3x^3 + 3\)"), encoding="utf-8")
+    with pytest.raises(machine.CheckFailure, match="power-function-for-exponential"):
+        machine.check_l01()
+
+
+@pytest.mark.parametrize(
+    ("slot", "old", "new"),
+    [
+        ("q15", r"A: \(x < -1\)", r"A: \(k < -1\)"),
+        ("q21", r"A: \(k > 3\)", r"A: \(x > 3\)"),
+    ],
+)
+def test_an_inequality_in_the_other_variable_is_refused(
+    copy_of_items: Path, slot: str, old: str, new: str
+) -> None:
+    item = f"sat-1-m2-lower-{slot}"
+    edit(copy_of_items / f"{item}.yaml", old, new)
+    with pytest.raises(machine.CheckFailure, match="is not an inequality in"):
+        machine.CHECKS[item]()
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("By random assignment, ", "By personal preference, "),
+        ("reported lower fatigue", "reported higher fatigue"),
+        (
+            "lowered reported fatigue, on average, compared",
+            "raised reported fatigue, on average, compared",
+        ),
+        ("compared with usual insoles", "compared with the same insoles"),
+    ],
+)
+def test_a_reversed_design_result_or_conclusion_in_q19_fails(
+    copy_of_items: Path, old: str, new: str
+) -> None:
+    edit(copy_of_items / "sat-1-m2-lower-q19.yaml", old, new)
+    with pytest.raises(machine.CheckFailure):
+        machine.check_l19()
+
+
+def test_the_scale_of_q22_is_found_twice_and_the_two_must_agree(
+    copy_of_items: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A check that took its scale from one solved value for both routes would still pass when
+    that value is wrong; here the first route is forced to a = 4 while the point gives a = 3."""
+    machine.check_l22()
+    monkeypatch.setattr(machine, "scale_from_point", lambda *args: machine.Fraction(4))
+    with pytest.raises(machine.CheckFailure, match="by search but"):
+        machine.check_l22()

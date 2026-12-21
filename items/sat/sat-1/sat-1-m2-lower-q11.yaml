@@ -47,8 +47,8 @@ distractors:
   error: sum-of-both-prices
   note: Finds both prices, 2.25 and 2.5, and adds them instead of giving the price of a muffin.
 - value: '4.125'
-  error: assumes-the-first-purchase-is-all-muffins
-  note: Divides 16.5 by 4 as if all four items in the first purchase were muffins.
+  error: ignores-the-scones
+  note: Divides 16.5 by 4 and charges the whole first bill to the 4 muffins, leaving out the 3 scones.
 skeleton: Write one equation for each purchase with the two unit prices as unknowns, eliminate one unknown by scaling and subtracting, and solve for the price the question asks for.
 params:
   t1: '16.5'

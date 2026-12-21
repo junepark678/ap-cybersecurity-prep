@@ -39,17 +39,17 @@ rationale:
 - type: paragraph
   text: Choice C is correct. Corresponding angles of parallel lines are equal, so \(5x + 8 = 3x + 40\), which gives \(2x = 32\) and \(x = 16\). The angle formed with line \(m\) measures \(5(16) + 8 = 88\) degrees.
 - type: paragraph
-  text: Choice A is incorrect because 16 is the value of \(x\), not an angle measure. Choice B is incorrect because \(5(16) = 80\) leaves out the added 8. Choice D is incorrect because 92 is the supplement of 88; corresponding angles of parallel lines are equal, not supplementary.
+  text: Choice A is incorrect because 16 is the value of \(x\), not an angle measure. Choice B is incorrect because \(5(16) = 80\) leaves out the added 8. Choice D is incorrect because 92 is the measure of the angle next to the 88-degree angle on a straight line, \(180 - 88\); the angle asked about is the 88-degree angle itself.
 distractors:
 - option: A
   error: reports-x-for-angle
   note: Solves for x correctly, 16, and stops before substituting into the angle expression.
 - option: B
   error: omits-constant-term
-  note: Substitutes x = 16 into the coefficient 5x only and leaves out the +8.
+  note: Substitutes x = 16 into the variable term 5x only and leaves out the +8.
 - option: D
-  error: supplement-for-equal-angles
-  note: Treats the two angles as a supplementary pair, so the answer is 180 - 88 = 92.
+  error: reports-the-adjacent-angle
+  note: Finds the 88-degree angle correctly, then reports the angle next to it on the straight line, 180 - 88 = 92.
 skeleton: Set the expressions for two corresponding angles of parallel lines equal, solve for the variable and substitute it into the expression for the requested angle.
 params:
   a: 5

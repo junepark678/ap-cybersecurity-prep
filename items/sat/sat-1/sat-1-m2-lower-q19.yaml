@@ -33,23 +33,23 @@ stem:
 - type: paragraph
   text: Researchers recruited 80 volunteers from the Ridgeway Running Club. By random assignment, 40 of the volunteers wore a new insole design, and the other 40 wore their usual insoles during a 10-kilometer race. Afterward, the volunteers who wore the new design reported lower fatigue, on average, and the difference was greater than would be expected by chance alone. Which of the following conclusions is best supported by the study?
 options:
-  A: The new insole design lowers fatigue for all runners everywhere.
-  B: The new insole design likely lowers fatigue for runners like the volunteers from this club.
-  C: Membership in the running club caused the volunteers' lower fatigue.
-  D: The new insole design has no effect on fatigue because the volunteers were not randomly selected.
+  A: The new insole design lowers reported fatigue, on average, for all runners everywhere.
+  B: Among these volunteers, the new insole design lowered reported fatigue, on average, compared with usual insoles.
+  C: Membership in the running club, not the insole design, lowered the volunteers' reported fatigue.
+  D: The new insole design has no effect on reported fatigue, because the volunteers were not randomly selected.
 key: B
 rationale:
 - type: paragraph
-  text: Choice B is correct. The volunteers were randomly assigned to the two insole designs, so a difference larger than chance alone can reasonably be attributed to the insole design. The volunteers came from one running club, so the conclusion holds for runners like them.
+  text: Choice B is correct. The volunteers were randomly assigned to the new design or to their usual insoles, so a difference in reported fatigue larger than chance alone can reasonably be attributed to the insole design and not to differences between the two groups. The comparison is limited to these volunteers; the study does not show what the design does for other runners.
 - type: paragraph
-  text: Choice A is incorrect because the volunteers came from one club and do not represent all runners everywhere. Choice C is incorrect because every volunteer belonged to the club, so club membership cannot explain a difference between the two groups. Choice D is incorrect because random assignment, not random selection, is what supports a cause-and-effect conclusion, and it does not show that there is no effect.
+  text: Choice A is incorrect because the volunteers came from one club and do not represent all runners everywhere. Choice C is incorrect because every volunteer belonged to the club, so club membership cannot explain a difference between the two groups. Choice D is incorrect because random assignment, not random selection, is what supports a cause-and-effect conclusion about the insoles, and a lack of random selection does not show that there is no effect.
 distractors:
 - option: A
   error: generalizes-beyond-the-volunteers
-  note: Extends the result to all runners although the volunteers were recruited from one club.
+  note: Extends the reported difference to all runners although the volunteers were recruited from one club.
 - option: C
   error: credits-the-shared-trait
-  note: Attributes the difference to club membership, which both groups share, instead of to the insole design.
+  note: Attributes the lower reported fatigue to club membership, which both groups share, instead of to the insole design.
 - option: D
   error: confuses-selection-with-assignment
   note: Denies any effect because the volunteers were not randomly selected, when random assignment is what matters for cause.

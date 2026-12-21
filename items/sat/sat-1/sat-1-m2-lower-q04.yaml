@@ -31,10 +31,10 @@ fingerprint:
   direction: find-probability
 stem:
 - type: paragraph
-  text: The bar graph shows the number of members in each section of the Orchard Lane Community Orchestra. One member is chosen at random.
+  text: The bar graph shows the number of members in each section of the Orchard Lane Community Orchestra. Each member belongs to exactly one section. One member is chosen at random.
 - type: figure
 - type: paragraph
-  text: What is the probability that the member chosen plays a brass or a percussion instrument?
+  text: What is the probability that the member chosen belongs to the brass section or the percussion section?
 figure:
   spec: figures/sat-1-m2-lower-q04.fig.yaml
   svg: figures/sat-1-m2-lower-q04.svg
@@ -63,7 +63,7 @@ params:
   woodwinds: 14
   brass: 10
   percussion: 6
-task: What is the probability that the member chosen plays a brass or a percussion instrument?
+task: What is the probability that the member chosen belongs to the brass section or the percussion section?
 bindings:
 - in: figure
   at: title

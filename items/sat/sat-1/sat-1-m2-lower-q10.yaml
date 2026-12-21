@@ -39,7 +39,7 @@ rationale:
 - type: paragraph
   text: Choice D is correct. The factors need a product of \(-24\) and a sum of \(-5\). The numbers \(-8\) and \(3\) do both, so \(x^2 - 5x - 24 = (x - 8)(x + 3)\). Expanding gives \(x^2 + 3x - 8x - 24\), which is the original expression.
 - type: paragraph
-  text: Choice A is incorrect because it expands to \(x^2 + 5x - 24\), which has the opposite middle term. Choice B is incorrect because it expands to \(x^2 - 2x - 24\); 6 and 4 have the product 24 but not the right difference. Choice C is incorrect because it expands to \(x^2 - 11x + 24\), which has a positive constant.
+  text: Choice A is incorrect because it expands to \(x^2 + 5x - 24\), which has the opposite middle term. Choice B is incorrect because it expands to \(x^2 - 2x - 24\); 6 and 4 have the product 24 but not the right difference. Choice C is incorrect because it expands to \(x^2 - 11x + 24\); both signs are negative, so the middle term is \(-11x\) and the constant is \(+24\).
 distractors:
 - option: A
   error: signs-of-both-factors-reversed
@@ -49,7 +49,7 @@ distractors:
   note: Uses 6 and 4, a factor pair of 24, but (x - 6)(x + 4) has the middle term -2x, not -5x.
 - option: C
   error: both-factors-negative
-  note: Uses -8 and -3, whose sum is right in size but whose product is +24, not -24.
+  note: Uses the right magnitudes 8 and 3 but gives both factors negative signs, so the expansion has -11x and +24 instead of -5x and -24.
 skeleton: Find the two integers whose product is the constant term and whose sum is the coefficient of the linear term, and write them as binomial factors.
 params:
   power: 2

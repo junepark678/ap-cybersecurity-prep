@@ -3060,7 +3060,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q02
   response_format: choice-4
-  item_hash: 8ea56eee643b903562e699d06c99f2543c5d9349a5faecb4c94ec47d859b198e
+  item_hash: 37bd5765e78702f7988488cd529749e30f21f56435dde83d54d4bfe5d0b4fa90
   slot_hash: f91aea6bfe7f90cbf60c3ca19ece218ee42b0be20651e3c9866c391a690176fb
   author:
     model: claude-sonnet-5-5
@@ -3142,7 +3142,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q04
   response_format: spr
-  item_hash: 604b5b748ff7a55ceca5d5bc214cd2c88b8f3e0ee4ec9504d649e2a5cedd6162
+  item_hash: 6748d88c1dcaf84f9350141d43b9c68a18a279f54cb125daa28fa0f0d2873f11
   slot_hash: 57478ff8ca8d9a6ceb7edcf2523c7a3eaf9f1f91a9137c3003c5ab4999f87fec
   author:
     model: claude-sonnet-5-5
@@ -3225,7 +3225,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q06
   response_format: spr
-  item_hash: d7c0bf77630bc71d3f0ff29acd97a3b9d9dd201abfdfecbc468de1921b0d71fd
+  item_hash: dce915af488901b9865a9df541a2dc04774225103b1734c5bf0757b683c707cc
   slot_hash: f23a174edd3dfce143d4d29ea1c493bf64d32bab9831d5f810f173e57acc2f8d
   author:
     model: claude-sonnet-5-5
@@ -3267,7 +3267,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q07
   response_format: spr
-  item_hash: ad49a654377e5585a5645b8e7c87ed213f073a3d7aef7658b0e6d2c52e18d0a6
+  item_hash: 326024b74bcfb5848ba7d7e7697123281670068034ae236b588e06eb2bc6f180
   slot_hash: 20077acb4c323da644684e6fa50f31abb56b301d6289a54fb564b3636680f951
   author:
     model: claude-sonnet-5-5
@@ -3350,7 +3350,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q09
   response_format: choice-4
-  item_hash: 752267b43dfc571550f0577539a9414e09bd4f2b6daac87b922658f8af006341
+  item_hash: 165172060146fc4efc2d4a15a49609ffdfd2dceced567a99bcbc85d5502a937a
   slot_hash: 19b7373c2e59c700ecfcf91c29b07d9701f78710a5da9ba9e15b02f40478a883
   author:
     model: claude-sonnet-5-5
@@ -3391,7 +3391,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q10
   response_format: choice-4
-  item_hash: d1bf010d2b6c9912a7f2e5e6a1cadc4ba0c059d369364950961dc9abab821c93
+  item_hash: 44ab59a8d35ea1c53019ec4edffc6fcf709462b4a77c031d3cff0c0c46640c05
   slot_hash: 21184c5f7a0d750239225fc9961a1dc39c52831ad3cc7cf8a0e8d7d524360568
   author:
     model: claude-sonnet-5-5
@@ -3474,7 +3474,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q12
   response_format: choice-4
-  item_hash: 0908a23be1937d308b42c4a621c50ef9cfeb198bd1e552f8d2ed05dcacaa9c78
+  item_hash: 1ec4f215144a10cfd335947012d7445900e5e65fdc917125e9b115763fae4c50
   slot_hash: cd312eec2fbe2f347dac0a6d1b9b0678f7a3566ac09751f8e1521d24b085cc81
   author:
     model: claude-sonnet-5-5
@@ -3762,7 +3762,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q19
   response_format: choice-4
-  item_hash: a57ed0e59630850c095bf290178a0b62878b96320bc933d6a0e8d0a5f979aa3b
+  item_hash: c3c5471487b6ca1f53efff8678f0ca6884306891213f8fb57d0614c798af1db7
   slot_hash: 14f3a05c4ac32c267d7e0a657152ab37208b94896ed0bc1cc1ba81d36ff3e302
   author:
     model: claude-sonnet-5-5
@@ -3771,7 +3771,7 @@ rows:
   machine:
     kind: structural
     methods:
-    - 'rule: assignment gives cause, volunteers limit scope'
+    - conclusion derived from the stem's design and result
     - each wrong option eliminated for its own flaw
     reference: random assignment supports a cause; one club limits the scope to similar runners
     accepted_forms: []
@@ -3803,7 +3803,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q20
   response_format: choice-4
-  item_hash: 9a1e2741ac6e19cd94397c94728e45a1918ac6e49ee5b85a298024912f5083e4
+  item_hash: ea928894e04521bb1eaf28ac07d9c47da6339d08df4363eb797f0e0617122adf
   slot_hash: 4fcd1878704ad273eab958cfdd2a8d8b6782317e7111e52aabeb16b9d04ad5e9
   author:
     model: claude-sonnet-5-5
@@ -3814,7 +3814,7 @@ rows:
     methods:
     - completing the square
     - scan of whole centers and radii
-    reference: center (5, -3), radius 5, a + b + r = 7
+    reference: center (6, -2), radius 5, a + b + r = 9
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -3844,7 +3844,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q21
   response_format: choice-4
-  item_hash: 510806b1fa1a85880d923c399ebfbf333a9b9b1d5c59fe3f0d7a012d92cfd274
+  item_hash: 1942ae568691e18ebf8dcbb3b54cdcba5c90b666051fa30356f3ac12bc374dc4
   slot_hash: 799142056d944586a96fc12dc6c84164c0153d55e6824c17d1738f7cfd750949
   author:
     model: claude-sonnet-5-5
@@ -3885,7 +3885,7 @@ rows:
   status: drafted
 - item: sat-1-m2-lower-q22
   response_format: choice-4
-  item_hash: 1e2e53fd367512094585316845baf5f09e8de8a2d8a901cc46d4b6fdb8c4d452
+  item_hash: 2cb761fcfcf92e24a3b9a8638cadf90c6b2a1f7a739d5beb787c2c1b98933b3d
   slot_hash: 3675d2cc1fcee4b602e6e4c3f572b04956cb69aa44eef540012b50efd0159f2e
   author:
     model: claude-sonnet-5-5
@@ -3894,8 +3894,8 @@ rows:
   machine:
     kind: exact
     methods:
-    - scale factor from the point, value between the zeros
-    - expanded form and a scan
+    - scale from the point, value between the zeros
+    - scale by substitution, expanded form, a scan
     reference: a = 3, vertex at x = -2, minimum -48
     accepted_forms: []
     distractors: reproduced

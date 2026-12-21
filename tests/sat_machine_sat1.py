@@ -1422,10 +1422,11 @@ def fraction_text(text: str) -> Fraction:
     return -value if sign else value
 
 
-def inequality_text(text: str) -> tuple[str, Fraction]:
-    """(symbol, bound) of an option written `\\(v > n\\)`, `\\(v < n\\)` or `\\(v \\ge n\\)`."""
-    match = re.fullmatch(r"\\\([xk] (>|<|\\ge) (-?\d+)\\\)", text)
-    need(match is not None, f"the option {text!r} is not a one-variable inequality")
+def inequality_text(text: str, variable: str) -> tuple[str, Fraction]:
+    """(symbol, bound) of an option written `\\(v > n\\)`, `\\(v < n\\)` or `\\(v \\ge n\\)` in the
+    variable the question asks about; an inequality in another letter is refused."""
+    match = re.fullmatch(rf"\\\({re.escape(variable)} (>|<|\\ge) (-?\d+)\\\)", text)
+    need(match is not None, f"the option {text!r} is not an inequality in {variable}")
     symbol = {">": ">", "<": "<", "\\ge": ">="}[match.group(1)]
     return symbol, Fraction(int(match.group(2)))
 
@@ -1477,6 +1478,8 @@ L01_BINDINGS = [
     bound("figure", "y = f(x)", "curves.f.label"),
 ]
 L01_EXPONENTIAL = re.compile(r"\\\(f\(x\) = (\d+)\((\d+)\)\^x\\\)")
+L01_LINE = re.compile(r"\\\(f\(x\) = (\d+)x \+ (\d+)\\\)")
+L01_SQUARE = re.compile(r"\\\(f\(x\) = (\d+)x\^2 \+ (\d+)\\\)")
 
 
 def check_l01() -> dict[str, Any]:
@@ -1518,6 +1521,28 @@ def check_l01() -> dict[str, Any]:
         item["options"][wrong["swaps-initial-value-and-base"]]
         == rf"\(f(x) = {int(base)}({int(start)})^x\)",
         "swaps-initial-value-and-base is not the swapped form",
+    )
+    # The line and the squared option are each rebuilt from the params: both start at (0, start)
+    # and pass through (1, start * base), so each has the coefficient start * (base - 1); neither
+    # reaches the third marked value.
+    third = start * base**2
+    rise = start * (base - 1)
+    line = L01_LINE.fullmatch(item["options"][wrong["linear-through-first-two-points"]])
+    need(line is not None, "linear-through-first-two-points is not a line of the form ax + b")
+    need(
+        (Fraction(line.group(1)), Fraction(line.group(2))) == (rise, start),
+        "the line is not the one through the first two marked points",
+    )
+    need(start + 2 * rise == 9 and start + 2 * rise != third, "the line's third value is not 9")
+    square = L01_SQUARE.fullmatch(item["options"][wrong["power-function-for-exponential"]])
+    need(square is not None, "power-function-for-exponential is not of the form ax^2 + b")
+    need(
+        (Fraction(square.group(1)), Fraction(square.group(2))) == (rise, start),
+        "the squared option is not the one through the first two marked points",
+    )
+    need(
+        rise * 2**2 + start == 15 and rise * 2**2 + start != third,
+        "the squared option's third value is not 15",
     )
     for error in ("linear-through-first-two-points", "power-function-for-exponential"):
         flags = through(wrong[error])
@@ -1618,7 +1643,8 @@ def check_l03() -> dict[str, Any]:
 # -- m2-lower q04: a probability from a bar graph --------------------------------------------------
 
 L04_TASK = (
-    "What is the probability that the member chosen plays a brass or a percussion instrument?"
+    "What is the probability that the member chosen belongs to the brass section "
+    "or the percussion section?"
 )
 L04_BINDINGS = [
     bound("figure", "Orchestra members by section", "title"),
@@ -1754,6 +1780,7 @@ def check_l06() -> dict[str, Any]:
 
 # -- m2-lower q07: the sum of two intersection x-coordinates ---------------------------------------
 
+DEFAULT_WINDOW_TOP = Fraction(10)  # the calculator opens on y from -10 to 10 (plot/viewport.ts)
 L07_TASK = r"What is the sum of the \(x\)-coordinates of these two points?"
 L07_BINDINGS = [
     bound("stem", r"\(y = x^<<power>> - x - <<const>>\)"),
@@ -1790,13 +1817,37 @@ def check_l07() -> dict[str, Any]:
         "the calculator path does not plot the two expressions of the stem, parabola first",
     )
     # The first readout comes before the line is plotted, so it claims only what the parabola
-    # alone shows (its lowest point), and the intersections are read after the second plot.
-    need(reads_numbers(first) == [Fraction(1, 2)], "the first readout is not the vertex")
+    # alone shows (that it opens upward and where its lowest point is), and the intersections are
+    # read after the second plot.
     need(
-        "intersect" not in first["reads"] and "cross" not in first["reads"],
-        "the first readout claims an intersection before the line is plotted",
+        re.fullmatch(
+            r"the parabola opens upward, with its lowest point at x = (-?\d+(?:\.\d+)?)",
+            first["reads"],
+        )
+        is not None,
+        f"the first readout does not say the parabola opens upward with its lowest point at x: "
+        f"{first['reads']!r}",
     )
-    claimed = sorted(reads_numbers(second))
+    need(reads_numbers(first) == [Fraction(1, 2)], "the first readout is not the vertex")
+    # The default window stops at y = 10, below the crossing (5, 16), so the second readout first
+    # extends the window; the new top is read apart from the x-coordinates of the crossings.
+    pattern = re.fullmatch(
+        r"with the window extended so y reaches (\d+), the line meets the parabola at two points, "
+        r"with x-coordinates (-?\d+) and (-?\d+)",
+        second["reads"],
+    )
+    need(
+        pattern is not None,
+        f"the second readout does not extend the window and name the x-coordinates: "
+        f"{second['reads']!r}",
+    )
+    top, *named = (Fraction(g) for g in pattern.groups())
+    highest = max(x * x - x - const for x in meets)
+    need(
+        top >= highest > DEFAULT_WINDOW_TOP,
+        f"the window top {top} does not reach the crossing at y = {highest}",
+    )
+    claimed = sorted(named)
     need(claimed == sorted(meets), f"the second readout names {claimed}, not {sorted(meets)}")
 
     def parabola(x: Fraction) -> Fraction:
@@ -1879,7 +1930,7 @@ def check_l09() -> dict[str, Any]:
     wrong = named_wrong(item)
     need(options[wrong["reports-x-for-angle"]] == x, "reports-x-for-angle")
     need(options[wrong["omits-constant-term"]] == a * x, "omits-constant-term")
-    need(options[wrong["supplement-for-equal-angles"]] == 180 - by_solving, "supplement")
+    need(options[wrong["reports-the-adjacent-angle"]] == 180 - by_solving, "adjacent angle")
     return record(
         "exact",
         f"{int(a)}x + {int(b)} = {int(c)}x + {int(d)}, x = {x}, angle {by_solving}",
@@ -1976,8 +2027,8 @@ def check_l11() -> dict[str, Any]:
     need(lib.parse(wrong["price-of-the-other-item"]) == scone, "price-of-the-other-item")
     need(lib.parse(wrong["sum-of-both-prices"]) == muffin + scone, "sum-of-both-prices")
     need(
-        lib.parse(wrong["assumes-the-first-purchase-is-all-muffins"]) == t1 / m1,
-        "assumes-the-first-purchase-is-all-muffins",
+        lib.parse(wrong["ignores-the-scones"]) == t1 / m1,
+        "ignores-the-scones",
     )
     return record(
         "exact",
@@ -1989,7 +2040,10 @@ def check_l11() -> dict[str, Any]:
 
 # -- m2-lower q12: what a margin of error supports -------------------------------------------------
 
-L12_TASK = "Which of the following is the most appropriate conclusion?"
+L12_TASK = (
+    "Which of the following is the most appropriate conclusion about the mean trip time for all "
+    "riders, using the full margin of error?"
+)
 L12_BINDINGS = [
     bound("stem", "<<n>> riders"),
     bound("stem", "<<mean>> minutes"),
@@ -2035,11 +2089,9 @@ def check_l12() -> dict[str, Any]:
         ],
     )
     wrong = named_wrong(item)
-    need(
-        readings[wrong["sample-mean-equals-population-mean"]] == ("mean-exact", mean, mean), "exact"
-    )
+    need(readings[wrong["unwarranted-certainty"]] == ("mean-exact", mean, mean), "certainty")
     need(readings[wrong["interval-for-individuals"]] == ("individuals", low, high), "individuals")
-    need(readings[wrong["one-sided-interval"]] == ("mean-interval", low, mean), "one-sided")
+    need(readings[wrong["lower-half-only"]] == ("mean-interval", low, mean), "lower half only")
     need(0 < conf < 100 and n > 0, "the sample size and confidence level are sensible")
     readout_is_held(item, 0, low, [mean, high])
     readout_is_held(item, 1, high, [mean, low])
@@ -2158,7 +2210,7 @@ L15_BINDINGS = [bound("stem", r"\(-<<k>>(<<a>>x - <<b>>) > <<c>>\)")]
 def check_l15() -> dict[str, Any]:
     item = load("sat-1-m2-lower-q15")
     k, a, b, c = inputs(item, "k", "a", "b", "c", task=L15_TASK, bindings=L15_BINDINGS)
-    options = {letter: inequality_text(t) for letter, t in item["options"].items()}
+    options = {letter: inequality_text(t, "x") for letter, t in item["options"].items()}
     # Method 1: distribute, divide by the negative coefficient and reverse the symbol.
     bound_value = (c - k * b) / (-k * a)
     keyed(item, [letter for letter, s in options.items() if s == ("<", bound_value)])
@@ -2225,6 +2277,13 @@ def check_l16() -> dict[str, Any]:
         "the calculator path does not plot the equation moved to one side",
     )
     plotted = bc_calc_expr.compile_expr(step["expr"])
+    # The numbers are only half of the readout: they must be the x-values where the curve crosses
+    # the x-axis (a crossing of the y-axis, or a point read from the wrong axis, is another claim).
+    says = re.fullmatch(
+        r"the parabola crosses the x-axis at x = (-?\d+(?:\.\d+)?) and x = (-?\d+(?:\.\d+)?)",
+        step["reads"],
+    )
+    need(says is not None, f"the readout does not name the x-axis crossings: {step['reads']!r}")
     claimed = sorted(reads_numbers(step))
     need(claimed == sorted(roots), f"the readout names {claimed}, not {sorted(roots)}")
     need(all(abs(plotted(float(r))) < 1e-9 for r in claimed), "the plotted curve misses a root")
@@ -2327,17 +2386,8 @@ L19_BINDINGS = [
 ]
 
 
-def claim_of(text: str) -> tuple[str, str, str | None]:
-    """(claim, scope, reason given) of an option, read from the words that carry each."""
-    if "all runners everywhere" in text:
-        return "insole-effect", "all-runners", None
-    if "runners like the volunteers from this club" in text:
-        return "insole-effect", "volunteer-like", None
-    if text.startswith("Membership in the running club"):
-        return "club-effect", "volunteer-like", None
-    if "no effect" in text and "not randomly selected" in text:
-        return "no-effect", "volunteer-like", "selection"
-    raise CheckFailure(f"cannot read the claim {text!r}")
+def stem_text(item: dict[str, Any]) -> str:
+    return " ".join(b["text"] for b in item["stem"] if b["type"] == "paragraph")
 
 
 def check_l19() -> dict[str, Any]:
@@ -2345,26 +2395,48 @@ def check_l19() -> dict[str, Any]:
     volunteers, group, distance = inputs(
         item, "volunteers", "group", "distance", task=L19_TASK, bindings=L19_BINDINGS
     )
-    claims = {k: claim_of(t) for k, t in item["options"].items()}
-    # The design facts: both groups are drawn from one club, assignment is random and covers every
-    # volunteer, and selection is not random.
+    stem = stem_text(item)
+    options = item["options"]
+    # The design facts, read from the stem itself: both groups are drawn from one club, assignment
+    # is random and covers every volunteer, and the comparison is the new design against the
+    # usual insoles on reported fatigue.
     need(2 * group == volunteers and distance > 0, "two equal groups cover every volunteer")
-    # Method 1: a cause-and-effect claim about the insole is supported by random assignment, and its
-    # scope is the kind of people who volunteered.
-    keyed(
-        item,
-        [k for k, (c, s, _) in claims.items() if c == "insole-effect" and s == "volunteer-like"],
+    need(
+        "By random assignment, " in stem
+        and "wore a new insole design" in stem
+        and "wore their usual insoles" in stem,
+        "the stem does not say that the new design and the usual insoles were randomly assigned",
     )
-    # Method 2: eliminate each option for its own flaw; exactly one has none.
+    lower = "reported lower fatigue" in stem
+    higher = "reported higher fatigue" in stem
+    need(lower != higher, "the stem does not say which group reported the lower fatigue")
+    need(
+        "greater than would be expected by chance alone" in stem,
+        "the difference is not beyond chance",
+    )
+    # Method 1: derive the supported conclusion from the stem: random assignment allows a cause
+    # for the insole, the direction is the reported one, the comparison is with the usual insoles
+    # and the scope is these volunteers; the option must say exactly that.
+    verb = "lowered" if lower else "raised"
+    supported = (
+        f"Among these volunteers, the new insole design {verb} reported fatigue, on "
+        "average, compared with usual insoles."
+    )
+    keyed(item, [k for k, text in options.items() if text == supported])
+    # Method 2: eliminate each raw alternative for its own flaw; exactly one has none. A flaw is
+    # found from the words of the option against the facts of the stem and does not read the
+    # supported sentence above.
     flaws: dict[str, str] = {}
-    for k, (claim, scope, reason) in claims.items():
-        if scope == "all-runners":
+    for k, text in options.items():
+        if "all runners everywhere" in text:
             flaws[k] = "scope beyond the volunteers"
-        elif claim == "club-effect":
+        elif text.startswith("Membership in the running club"):
+            # every volunteer is a club member, so membership cannot differ between the groups
+            need("volunteers from the Ridgeway Running Club" in stem, "the club is not shared")
             flaws[k] = "a trait both groups share cannot explain a difference between them"
-        elif claim == "no-effect" and reason == "selection":
+        elif "no effect" in text and "not randomly selected" in text:
             flaws[k] = "random selection is not what supports a cause"
-    keyed(item, [k for k in item["options"] if k not in flaws])
+    keyed(item, [k for k in options if k not in flaws])
     wrong = named_wrong(item)
     need(flaws[wrong["generalizes-beyond-the-volunteers"]].startswith("scope"), "generalizes")
     need(flaws[wrong["credits-the-shared-trait"]].startswith("a trait"), "credits-the-shared-trait")
@@ -2376,7 +2448,7 @@ def check_l19() -> dict[str, Any]:
         "structural",
         "random assignment supports a cause; one club limits the scope to similar runners",
         [
-            "rule: assignment gives cause, volunteers limit scope",
+            "conclusion derived from the stem's design and result",
             "each wrong option eliminated for its own flaw",
         ],
     )
@@ -2433,7 +2505,7 @@ L21_BINDINGS = [
 def check_l21() -> dict[str, Any]:
     item = load("sat-1-m2-lower-q21")
     m, c1, d, c2 = inputs(item, "m", "c1", "d", "c2", task=L21_TASK, bindings=L21_BINDINGS)
-    options = {letter: inequality_text(t) for letter, t in item["options"].items()}
+    options = {letter: inequality_text(t, "k") for letter, t in item["options"].items()}
     # Method 1: the boundaries are parallel, so a solution exists when the upper one is higher:
     # d*k - c2 > -c1, which is k > (c2 - c1) / d.
     edge = (c2 - c1) / d
@@ -2478,31 +2550,57 @@ L22_BINDINGS = [
 ]
 
 
+def scale_from_point(r1: Fraction, r2: Fraction, px: Fraction, py: Fraction) -> Fraction:
+    """The scale a of a(x - r1)(x + r2) from the value -py it takes at px, by solving for it."""
+    return -py / ((px - r1) * (px + r2))
+
+
+def scales_by_substitution(
+    r1: Fraction, r2: Fraction, px: Fraction, py: Fraction
+) -> list[Fraction]:
+    """Every scale on a half-integer grid for which the point lies on the graph, found by putting
+    each candidate into the function at px; nothing here solves for the scale."""
+    grid = [Fraction(n, 2) for n in range(-120, 121) if n != 0]
+    return [a for a in grid if a * (px - r1) * (px + r2) == -py]
+
+
 def check_l22() -> dict[str, Any]:
     item = load("sat-1-m2-lower-q22")
     r1, r2, px, py = inputs(item, "r1", "r2", "px", "py", task=L22_TASK, bindings=L22_BINDINGS)
     # Method 1: the scale factor from the point, then the value halfway between the zeros.
-    a = -py / ((px - r1) * (px + r2))
+    a = scale_from_point(r1, r2, px, py)
     need(a > 0, "the parabola opens upward")
     vertex_x = (r1 - r2) / 2
     by_vertex = a * (vertex_x - r1) * (vertex_x + r2)
-    # Method 2: expand to a x^2 + b x + c, minimum c - b^2 / (4a), and a half-integer scan.
-    b2, c2 = a * (r2 - r1), -a * r1 * r2
-    by_expansion = c2 - b2 * b2 / (4 * a)
-    scan = min(a * (x - r1) * (x + r2) for x in (Fraction(n, 2) for n in range(-40, 41)))
+    # Method 2: the scale found on its own by substituting candidate scales into the given point,
+    # then the expansion a x^2 + b x + c with that scale (minimum c - b^2 / (4a)) and a scan.
+    found = scales_by_substitution(r1, r2, px, py)
+    need(len(found) == 1, f"the substitution search finds the scales {found}")
+    need(found == [a], f"the point gives the scale {found} by search but {a} by solving")
+    b2, c2 = found[0] * (r2 - r1), -found[0] * r1 * r2
+    by_expansion = c2 - b2 * b2 / (4 * found[0])
+    scan = min(found[0] * (x - r1) * (x + r2) for x in (Fraction(n, 2) for n in range(-40, 41)))
     need(by_vertex == by_expansion == scan, f"{by_vertex}, {by_expansion} and {scan} disagree")
     options = numeric_options(item)
     key_letter(item, options, by_vertex)
     wrong = named_wrong(item)
     need(options[wrong["reports-the-given-point"]] == -py, "reports-the-given-point")
     need(options[wrong["ignores-the-scale-factor"]] == (vertex_x - r1) * (vertex_x + r2), "a = 1")
-    need(options[wrong["sign-error-at-the-vertex"]] == a * (vertex_x + r2) ** 2, "sign error")
+    need(
+        options[wrong["uses-the-distance-between-the-zeros"]] == -a * (r1 + r2) ** 2,
+        "uses-the-distance-between-the-zeros",
+    )
+    # Two options lie below the value at the given point, so that point cannot rule out the rest.
+    need(
+        sum(1 for v in options.values() if v < -py) == 2 and by_vertex < -py,
+        "exactly two options, the key among them, are below the value at the given point",
+    )
     return record(
         "exact",
         f"a = {a}, vertex at x = {vertex_x}, minimum {by_vertex}",
         [
-            "scale factor from the point, value between the zeros",
-            "expanded form and a scan",
+            "scale from the point, value between the zeros",
+            "scale by substitution, expanded form, a scan",
         ],
     )
 

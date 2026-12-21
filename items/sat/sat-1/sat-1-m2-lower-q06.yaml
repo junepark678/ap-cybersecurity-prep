@@ -31,7 +31,7 @@ fingerprint:
   direction: solve-for-input-at-zero
 stem:
 - type: paragraph
-  text: A hiker walks at a constant speed along the Tamarack Hollow trail toward a lookout. The graph shows the distance remaining to the lookout, in kilometers, \(t\) hours after the hiker starts. The relationship between the time and the distance remaining is linear.
+  text: A hiker walks at a constant speed along the Tamarack Hollow trail toward a lookout. Let \(x\) be the number of hours since the hiker started and \(y\) the distance remaining to the lookout, in kilometers. The graph shows the relationship between \(x\) and \(y\), which is linear.
 - type: figure
 - type: paragraph
   text: How many hours after the hiker starts will the hiker reach the lookout?
@@ -44,9 +44,9 @@ key:
 - '3.75'
 rationale:
 - type: paragraph
-  text: The graph passes through \((0, 15)\) and \((2, 7)\). The distance remaining starts at 15 kilometers and falls by \(15 - 7 = 8\) kilometers in 2 hours, which is 4 kilometers per hour. So the distance remaining is \(d = 15 - 4t\).
+  text: The graph passes through \((0, 15)\) and \((2, 7)\). The distance remaining starts at 15 kilometers and falls by \(15 - 7 = 8\) kilometers in 2 hours, which is 4 kilometers per hour. So the distance remaining is \(y = 15 - 4x\).
 - type: paragraph
-  text: 'The hiker reaches the lookout when \(d = 0\): \(15 - 4t = 0\), so \(t = \frac{15}{4} = 3.75\) hours. The drawn line stops at 3 hours, but the walk continues at the same speed. Either 15/4 or 3.75 is accepted.'
+  text: 'The hiker reaches the lookout when \(y = 0\): \(15 - 4x = 0\), so \(x = \frac{15}{4} = 3.75\) hours. The drawn line stops at 3 hours, but the walk continues at the same speed. Either 15/4 or 3.75 is accepted.'
 distractors:
 - value: '3'
   error: reads-end-of-drawn-line

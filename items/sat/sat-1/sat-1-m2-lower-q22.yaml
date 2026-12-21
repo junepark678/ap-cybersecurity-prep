@@ -30,26 +30,26 @@ stem:
 - type: paragraph
   text: The function \(f\) is defined by \(f(x) = a(x - 2)(x + 6)\), where \(a\) is a constant. The graph of \(f\) in the \(xy\)-plane passes through the point \((0, -36)\). What is the minimum value of \(f\)?
 options:
-  A: \(-48\)
-  B: \(-36\)
-  C: \(-16\)
-  D: \(48\)
-key: A
+  A: \(-192\)
+  B: \(-48\)
+  C: \(-36\)
+  D: \(-16\)
+key: B
 rationale:
 - type: paragraph
-  text: Choice A is correct. Because \(f(0) = a(-2)(6) = -12a = -36\), \(a = 3\). The graph opens upward, so its lowest point is on the axis of symmetry, halfway between the zeros 2 and \(-6\), at \(x = -2\). Then \(f(-2) = 3(-4)(4) = -48\).
+  text: Choice B is correct. Because \(f(0) = a(-2)(6) = -12a = -36\), \(a = 3\). The graph opens upward, so its lowest point is on the axis of symmetry, halfway between the zeros 2 and \(-6\), at \(x = -2\). Then \(f(-2) = 3(-4)(4) = -48\).
 - type: paragraph
-  text: Choice B is incorrect because \(-36\) is the value of \(f\) at \(x = 0\), the given point, not the minimum. Choice C is incorrect because \(-16 = (-4)(4)\) takes \(a = 1\) and never uses the given point. Choice D is incorrect because it gives the factors at \(x = -2\) the same sign, \((4)(4)\), which would be \(3(16) = 48\).
+  text: Choice A is incorrect because \(-192 = -3(8)^2\) uses the whole distance between the zeros, 8, where the distance from the axis of symmetry to a zero, 4, belongs. Choice C is incorrect because \(-36\) is the value of \(f\) at \(x = 0\), the given point, not the minimum. Choice D is incorrect because \(-16 = (-4)(4)\) takes \(a = 1\) and never uses the given point.
 distractors:
-- option: B
+- option: A
+  error: uses-the-distance-between-the-zeros
+  note: Finds a = 3 but takes the full distance between the zeros, 8, as the distance from the axis of symmetry, so it reports -3(8)^2 = -192.
+- option: C
   error: reports-the-given-point
   note: Takes the y-coordinate of the point (0, -36) as the minimum value.
-- option: C
+- option: D
   error: ignores-the-scale-factor
   note: Evaluates (x - 2)(x + 6) at x = -2 with a = 1 and does not use the given point to find a.
-- option: D
-  error: sign-error-at-the-vertex
-  note: Evaluates 3(x - 2)(x + 6) at x = -2 as 3(4)(4) by dropping the negative sign of x - 2.
 skeleton: Use a point on the graph to find the leading constant of a quadratic in factored form, then evaluate the function halfway between its two zeros to find the minimum.
 params:
   r1: 2

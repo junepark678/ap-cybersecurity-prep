@@ -49,10 +49,10 @@ distractors:
 calculator_path:
 - op: plot
   expr: x^2-x-4
-  reads: the parabola opens upward with its lowest point at x = 0.5
+  reads: the parabola opens upward, with its lowest point at x = 0.5
 - op: plot
   expr: 2*x+6
-  reads: the intersection points have x-coordinates -2 and 5
+  reads: with the window extended so y reaches 20, the line meets the parabola at two points, with x-coordinates -2 and 5
 skeleton: Equate the two expressions for the dependent variable, solve the resulting quadratic for both solutions and add their first coordinates.
 params:
   power: 2
