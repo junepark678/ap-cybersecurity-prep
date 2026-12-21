@@ -20,55 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general
+    mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: find-quadratic-vertex-axis
-  concept: quadratic-vertex-and-symmetry
+  task_shape: solve-tangent-quadratic
+  concept: quadratic-equation-and-discriminant
   evidence_kind: symbolic
-  direction: identify-vertex-coordinate
+  direction: find-sole-real-root
 stem:
 - type: paragraph
-  text: What is the x-coordinate of the vertex of the graph of \(y=x^2 - 7x + 10\)?
+  text: The graph of \(y=x^2-7x+49/4\) is tangent to the x-axis. What is the sole real solution of \(x^2-7x+49/4=0\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. For (y=x^2-7x+10), the vertex x-coordinate is (-b/(2a)=7/2=3.5).
-    The graph is symmetric about x=3.5, halfway between its zeros 2 and 5.
+  text: Choice A is correct. The discriminant is \((-7)^2-4(1)(49/4)=49-49=0\), so the quadratic has one real solution.
+    Factoring as \((x-7/2)^2=0\) gives \(x=7/2=3.5\). The graph is tangent to the x-axis at this same x-coordinate.
 - type: paragraph
-  text: Choice B is incorrect. Uses the larger zero, 5, instead of the vertex x-coordinate.
+  text: Choice B is incorrect. Using \(x=-b/a\) instead of \(x=-b/(2a)\) doubles the solution to 7.
 - type: paragraph
-  text: Choice C is incorrect. Adds the linear coefficient magnitude and constant term, reporting 7 + 10 = 17.
+  text: Choice C is incorrect. It reports \(7^2/4=12.25\), the constant term, instead of solving for x.
 - type: paragraph
-  text: Choice D is incorrect. Squares the larger zero 5 and reports 25 instead of the vertex x-coordinate.
+  text: Choice D is incorrect. It divides the coefficient magnitude 7 by 4 rather than by 2, giving 1.75.
 distractors:
 - option: B
-  error: larger-zero
-  note: Uses the larger zero, 5, instead of the vertex x-coordinate.
+  error: omits-factor-two
+  note: Uses −b/a instead of −b/(2a), giving 7.
 - option: C
-  error: adds-coefficients
-  note: Adds the linear coefficient magnitude and constant term, reporting 7 + 10 = 17 as the coordinate.
+  error: reports-constant
+  note: Reports the constant term 49/4 = 12.25.
 - option: D
-  error: square-of-larger-zero
-  note: Squares the larger zero 5 and reports 25 instead of the vertex x-coordinate.
+  error: divides-by-four
+  note: Uses 7/4 instead of 7/2, giving 1.75.
 skeleton: Find the axis of symmetry of a quadratic from its equation or its roots.
 params:
-  a: 7
-  b: 10
   power: 2
-task: What is the x-coordinate of the vertex of the graph
+  a: 7
+  b: 12.25
+task: What is the sole real solution of
 bindings:
 - in: stem
-  text: What is the x-coordinate of the vertex of the graph of \(y=x^<<power>> - <<a>>x + <<b>>\)?
+  text: The graph of \(y=x^<<power>>-<<a>>x+<<b>>\) is tangent to the x-axis. What is the sole real solution of
+    \(x^<<power>>-<<a>>x+<<b>>=0\)?
 - in: path
   text: x^<<power>>-<<a>>*x+<<b>>
 options:
   A: '3.5'
-  B: '5.0'
-  C: '17.0'
-  D: '25.0'
+  B: '7'
+  C: '12.25'
+  D: '1.75'
 key: A
 calculator_path:
 - op: plot
-  expr: x^2-7*x+10
-  reads: The graph crosses the x-axis at x = 2 and x = 5 and has its vertex directly above x = 3.5.
+  expr: x^2-7*x+12.25
+  reads: The graph touches the x-axis at x = 3.5, consistent with the repeated root.

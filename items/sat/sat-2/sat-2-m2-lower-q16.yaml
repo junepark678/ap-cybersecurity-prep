@@ -20,9 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general
+    mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
   task_shape: distribute-and-combine
   concept: equivalent-expressions
@@ -30,51 +29,46 @@ fingerprint:
   direction: select-equivalent-form
 stem:
 - type: paragraph
-  text: Which expression is equivalent to \(4\left(3x-2\right)+5x-6\left(x-1\right)\)?
+  text: Which expression is equivalent to \(3(4x-2)-2(3x+1)+5x-9\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Distributing gives 12x − 8 + 5x − 6x + 6. Combining like terms gives (12
-    + 5 − 6)x + (−8 + 6) = 11x − 2. As a second method, evaluate the original expression at x = 0 to get
-    −2 and at x = 1 to get 9. The expression 11x − 2 gives the same two values; since both the original
-    expression and each choice are linear, agreement at two distinct inputs establishes equivalence. At
-    x = 0, the other choices do not give −2, so they are ruled out.
+  text: 'Choice B is correct. Distribute and combine: \(12x-6-6x-2+5x-9=11x-17\). Check independently at x=0: both
+    expressions equal −17; at x=1, both equal −6. Since both are linear, matching at two inputs verifies equivalence.'
 - type: paragraph
-  text: Choice A is incorrect. Distributes correctly but omits the −6x contribution, combining 12x + 5x
-    and the constants to get 17x − 2.
+  text: 'Choice A is incorrect. It omits the −6x term from distributing the first product: \(12x-2+5x-9=17x-11\).
+    At x=1 this gives 6, whereas the original gives −6.'
 - type: paragraph
-  text: Choice C is incorrect. Combines the variable terms correctly but reverses the sign of the combined
-    constant −8 + 6, producing 11x + 2.
+  text: 'Choice C is incorrect. It changes the sign of −6x when combining coefficients: \(12+6+5=23\), while the
+    constants remain −17.'
 - type: paragraph
-  text: Choice D is incorrect. Distributes −6(x − 1) as +6x − 6, failing to distribute the leading negative
-    to the constant, and combines 12x + 5x + 6x − 8 − 6 to get 23x − 14.
+  text: Choice D is incorrect. It reverses the signs of both terms in distributing \(-2(3x+1)\), producing \(12x-6+6x+2+5x-9=23x-13\).
 distractors:
 - option: A
-  error: fail-to-subtract-variable-term
-  note: Distributes correctly but omits the −6x contribution, combining 12x + 5x and the constants to
-    get 17x − 2.
+  error: omit-first-product-variable-term
+  note: Omitting −6x produces 17x − 11.
 - option: C
-  error: constant-sign-reversal
-  note: Combines the variable terms correctly but reverses the sign of the combined constant −8 + 6, producing
-    11x + 2.
+  error: reverse-variable-term-sign
+  note: Changing −6x to +6x produces 23x − 17.
 - option: D
-  error: add-distributed-coefficients
-  note: Distributes −6(x − 1) as +6x − 6, failing to distribute the leading negative to the constant,
-    and combines 12x + 5x + 6x − 8 − 6 to get 23x − 14.
+  error: reverse-both-distributed-signs
+  note: Changing −2(3x+1) to +6x+2 produces 23x − 13.
 skeleton: Distribute factors across grouped linear expressions, then combine like terms.
 params:
-  outside: 4
-  inner_a: 3
-  inner_b: 2
-  addx: 5
-  subtract: 6
-  last: 1
+  a: 3
+  b: 4
+  c: 2
+  d: 2
+  e: 3
+  f: 1
+  g: 5
+  h: 9
 task: Which expression is equivalent to
 bindings:
 - in: stem
-  text: Which expression is equivalent to \(<<outside>>\left(<<inner_a>>x-<<inner_b>>\right)+<<addx>>x-<<subtract>>\left(x-<<last>>\right)\)?
+  text: Which expression is equivalent to \(<<a>>(<<b>>x-<<c>>)-<<d>>(<<e>>x+<<f>>)+<<g>>x-<<h>>\)?
 options:
-  A: 17x-2
-  B: 11x-2
-  C: 11x+2
-  D: 23x-14
+  A: 17x − 11
+  B: 11x − 17
+  C: 23x − 17
+  D: 23x − 13
 key: B

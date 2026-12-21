@@ -20,50 +20,60 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general
+    mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: find-circle-radius-from-diameter
-  concept: circle-diameter-and-radius
+  task_shape: infer-radius-from-tangent-circles
+  concept: circle-radius-and-external-tangency
   evidence_kind: geometric-figure
-  direction: compute-radius
+  direction: compute-unknown-radius
 stem:
 - type: paragraph
-  text: The figure shows a circle with center \(O\) and diameter \(AB\).
+  text: The two circles are externally tangent at P. Their centers are O and Q, and the distance between the centers
+    is \(<<distance>>\) units. The diameter of the circle centered at O is \(<<diam>>\) units.
 - type: figure
 - type: paragraph
-  text: What is the radius of the circle, in units?
+  text: What is the radius of the circle centered at Q, in units?
 rationale:
 - type: paragraph
-  text: The diameter AB is 6 units. A radius is half the diameter, so the radius is 6 ÷ 2 = 3 units. This
-    numeric entry is one character, within the 10ch numeric entry field.
+  text: 'The radius of the circle centered at O is \(<<diam>>/2=3\). Because the circles are externally tangent,
+    the segment between centers is the sum of the radii: \(OQ=r_O+r_Q\). Thus \(r_Q=<<distance>>-3=7\). Independently,
+    the figure marks the radii along the line of centers, and subtracting the known radius from the center distance
+    gives the same value.'
 distractors:
-- value: '6'
-  error: reports-diameter
-  note: Reports the diameter instead of half the diameter.
-- value: '12'
-  error: doubles-diameter
-  note: Doubles the diameter instead of dividing it by 2.
-- value: '2'
-  error: subtracts-four
-  note: Subtracts 4 from the diameter rather than finding half of it.
+- value: '10'
+  error: reports-center-distance
+  note: Reports OQ as the unknown circle radius.
+- value: '13'
+  error: adds-known-radius
+  note: Adds the known radius to OQ rather than subtracting it.
+- value: '5'
+  error: halves-center-distance
+  note: Treats the center distance as the diameter of the unknown circle.
 skeleton: Use the definition of a circle’s diameter to find its radius.
 params:
   diam: 6
-task: What is the radius of the circle, in units?
+  distance: 10
+task: What is the radius of the circle centered at Q, in units?
 bindings:
+- in: stem
+  text: The two circles are externally tangent at P. Their centers are O and Q, and the distance between the centers
+    is \(<<distance>>\) units. The diameter of the circle centered at O is \(<<diam>>\) units. What is the radius
+    of the circle centered at Q, in units?
 - in: figure
   at: title
-  text: Circle with a diameter
+  text: Externally tangent circles
 - in: figure
-  at: segments.ab.label
-  text: <<diam>>
+  at: segments.o-q.label
+  text: <<distance>>
+- in: figure
+  at: segments.o-p.label
+  text: <<diam>>/2
 key:
-- '3'
+- '7'
 figure:
   spec: figures/sat-2-m2-lower-q14.fig.yaml
   svg: figures/sat-2-m2-lower-q14.svg
-  alt: 'Diagram: Circle with a diameter. It shows 2 labelled points, 1 segment and 1 circle.'
-  long_description: The labelled points are A and B. Segment AB is labelled 6. A circle has its center
-    at o.
+  alt: 'Diagram: Two externally tangent circles with centers O and Q.'
+  long_description: The labelled points are O, P and Q. Segment OQ is labelled 10. Segment OP is labelled 3. A circle
+    has its center at O. A circle has its center at Q.
