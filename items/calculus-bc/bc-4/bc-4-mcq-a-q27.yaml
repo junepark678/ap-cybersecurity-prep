@@ -1,0 +1,58 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q27
+slot:
+  number: 27
+  module: mcq-a
+  unit: 10
+  strand: u10-taylor-series
+  skill_group: 2.C-2.E
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: recognize, given: formula, concept: sum-recognized-as-known-series}
+stem:
+  - type: paragraph
+    text: >-
+      What is the sum of the series \(\sum_{n=<<start>>}^{\infty}\frac{(-1)^n(\pi/<<angle_denominator>>)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?
+options:
+  A: '\(0.1\)'
+  B: '\(0.5\)'
+  C: '\(0.866\)'
+  D: '\(1.047\)'
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      The Maclaurin series for \(\sin x\) is \(\sum_{n=0}^{\infty}\frac{(-1)^n x^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\).
+      Substituting \(x=\pi/6\) gives the displayed series, so its sum is
+      \(\sin(\pi/6)=1/2\).
+methods:
+  - name: recognize-sine-series
+    summary: Match the powers, alternating signs, and factorial denominators to the Maclaurin series for sine.
+  - name: evaluate-known-series
+    summary: Identify the displayed series as the Taylor series for sine at the stated input and evaluate.
+distractors:
+  - option: A
+    error: confuse-sine-and-cosine
+    note: Uses the cosine value at \(\pi/6\) instead of the sine value.
+  - option: C
+    error: use-first-term-only
+    note: Reports only the first term and ignores the remaining terms in the convergent series.
+  - option: D
+    error: double-series-input
+    note: Doubles the input angle when evaluating the recognized sine series.
+skeleton: Recognize the Maclaurin series for sine and evaluate it at a familiar angle.
+params: {start: 0, angle_denominator: 6, exponent_base: 2, exponent_offset: 1, denominator_offset: 1}
+bindings:
+  - {in: stem, at: '0', text: 'What is the sum of the series \(\sum_{n=<<start>>}^{\infty}\frac{(-1)^n(\pi/<<angle_denominator>>)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?'}
+task: 'What is the sum of the series \(\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?'

@@ -1,0 +1,60 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q28
+slot:
+  number: 28
+  module: mcq-a
+  unit: 3
+  strand: u3-higher-order
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: A
+  fingerprint: {task_shape: compute, given: implicit, concept: second-derivative-implicit}
+stem:
+  - type: paragraph
+    text: >-
+      The equation \(x^2+xy+y^2=7\) defines \(y\) as a function of \(x\) near
+      \((1,2)\). What is \(\frac{d^2y}{dx^2}\) at \((1,2)\)?
+options:
+  A: '\(-\frac{38}{125}\)'
+  B: '\(-\frac{6}{25}\)'
+  C: '\(\frac{38}{125}\)'
+  D: '\(-\frac{2}{5}\)'
+key: A
+solution:
+  - type: paragraph
+    text: >-
+      Differentiating implicitly gives \(2x+y+(x+2y)y'=0\), so at \((1,2)\),
+      \(y'=-4/5\). Differentiating again gives
+      \(2+y'+2(y')^2+(x+2y)y''=0\). Substitution yields
+      \(2-4/5+2(16/25)+5y''=0\), hence \(y''=-38/125\).
+methods:
+  - name: differentiate-implicitly-twice
+    summary: Differentiate the relation twice, then substitute the point and the first derivative.
+  - name: differentiate-slope-relation
+    summary: Differentiate the equation for the first derivative and solve for the second derivative.
+distractors:
+  - option: B
+    error: omit-square-of-first-derivative
+    note: Omits the \(2(y')^2\) contribution when differentiating the product term \((x+2y)y'\).
+  - option: C
+    error: reverse-second-derivative-sign
+    note: Reverses the sign when isolating the second derivative from the differentiated equation.
+  - option: D
+    error: substitute-first-derivative-as-second
+    note: Reports the first derivative \(-4/5\) after an incomplete implicit differentiation step.
+skeleton: Differentiate a quadratic implicit relation twice and evaluate the second derivative at a point.
+params: {x: 1, y: 2, level: 7}
+bindings:
+  - {in: stem, at: '0', text: 'The equation \(x^2+xy+y^2=<<level>>\) defines \(y\) as a function of \(x\) near \((<<x>>,<<y>>)\). What is \(\frac{d^2y}{dx^2}\) at \((<<x>>,<<y>>)\)?'}
+task: 'What is \(\frac{d^2y}{dx^2}\) at \((1,2)\)?'

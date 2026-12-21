@@ -1,0 +1,68 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q29
+slot:
+  number: 29
+  module: mcq-a
+  unit: 7
+  strand: u7-euler
+  skill_group: 3.E-3.G
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: D
+  fingerprint: {task_shape: justify, given: de, concept: euler-over-or-under-estimate}
+stem:
+  - type: paragraph
+    text: >-
+      The solution to \(\frac{dy}{dx}=x+y\) with \(y(0)=1\) is approximated
+      by Euler method using one step of size \(0.2\) from \(x=0\) to
+      \(x=0.2\). Is the Euler estimate above or below the actual value of
+      \(y(0.2)\)?
+options:
+  A: The estimate is above the actual value because the slope increases on the interval.
+  B: The estimate is below the actual value because the slope decreases on the interval.
+  C: The estimate is above the actual value because the solution is concave up.
+  D: The estimate is below the actual value because the solution is concave up.
+key: D
+solution:
+  - type: paragraph
+    text: >-
+      Euler's method uses the tangent line at the left endpoint. Here
+      \(y''=1+y'=1+x+y\), which is positive near the interval, so the solution is
+      concave up. It lies above its tangent line to the right of \(x=0\), making
+      the one-step Euler estimate an underestimate.
+methods:
+  - name: compare-tangent-with-concave-solution
+    summary: Determine the solution's concavity and compare the left-endpoint tangent line to the solution.
+  - name: solve-and-compare
+    summary: Solve the linear differential equation and compare the exact endpoint value with the Euler estimate.
+distractors:
+  - option: A
+    error: increasing-slope-means-overestimate
+    note: Recognizes the increasing slope but incorrectly concludes that the left tangent lies above a concave-up solution.
+  - option: B
+    error: reverse-concavity-from-slope
+    note: Treats an increasing slope as decreasing concavity and selects a below estimate with a false reason.
+  - option: C
+    error: concavity-direction-reversed
+    note: Correctly identifies concave up but reverses the position of the tangent line relative to the curve.
+skeleton: Use solution concavity on a one-step interval to determine whether Euler's left-endpoint estimate is high or low.
+params: {initial_x: 0, initial_y: 1, step: "0.2", endpoint: "0.2"}
+bindings:
+  - in: stem
+    at: '0'
+    text: >-
+      The solution to \(\\frac{dy}{dx}=x+y\) with \(y(<<initial_x>>)=<<initial_y>>\) is approximated
+      by Euler method using one step of size \(<<step>>\) from \(x=<<initial_x>>\) to
+      \(x=<<endpoint>>\). Is the Euler estimate above or below the actual value of
+      \(y(<<endpoint>>)\)?
+task: 'Is the Euler estimate above or below the actual value of \(y(0.2)\)?'
