@@ -1,0 +1,58 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q19
+slot:
+  number: 19
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage and the survey team are invented for this form and written from the author's own ideas; no report or published text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-verb-form
+  concept: past-perfect-sequence
+  evidence_kind: verb-tense
+  direction: earlier-event
+passage:
+  kind: text
+  paragraphs:
+  - A survey team flew to the edge of a polar ice shelf to measure a crack that had been growing for months. By the time the helicopter landed, a block of ice the size of a city park ______ free of the shelf and was drifting out into open water.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: breaks
+  B: had broken
+  C: will break
+  D: is breaking
+key: B
+support:
+  convention: past-perfect-sequence
+rationale:
+- type: paragraph
+  text: Choice B is correct. The block of ice broke away before the helicopter landed, and the text describes the landing in the past tense. The past perfect, had broken, shows that the break came earlier than the other past event.
+- type: paragraph
+  text: Choice A is in the present tense, but the event is over. Choice C is in the future tense, so it cannot describe a block already drifting. Choice D is in the present progressive, which describes something happening now and not an earlier event.
+distractors:
+- option: A
+  error: present-tense-for-past-event
+  note: Present tense, but the event took place before the helicopter landed, in the past.
+- option: C
+  error: future-tense-for-past-event
+  note: Future tense, which cannot describe a block that was already drifting when the team arrived.
+- option: D
+  error: present-progressive-for-past-event
+  note: Present progressive describes an event now under way, not one finished before the landing.

@@ -1,6 +1,6 @@
 # A row with an adjudication record has status adjudicated.
 base: ledger
 edits:
-  - {op: set, path: "rows[item=bc-1-mcq-a-q01].adjudication", value: {by: [fixture-adjudicator], date: '2026-12-21', id: bc-1-A001, outcome: agree, rationale: fixture, supersedes_hash: null}}
+  - {op: set, path: "rows[item=bc-1-mcq-a-q01].adjudication", value: {by: [claude-opus-5-5], date: '2026-12-21', id: bc-1-A001, outcome: agree, rationale: fixture, supersedes_hash: null}}
 expect:
   - {rule: "ledger solve", where: "bc-1 bc-1-mcq-a-q01"}

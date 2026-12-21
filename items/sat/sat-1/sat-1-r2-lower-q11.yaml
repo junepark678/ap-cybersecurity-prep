@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q11
+slot:
+  number: 11
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the beekeeper and every count in the graph are invented for this form; no field study, data set or published text was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-data-to-support-hypothesis
+  concept: sun-and-early-foraging
+  evidence_kind: line-graph
+  direction: support-claim
+passage:
+  kind: text
+  paragraphs:
+  - A beekeeper wondered whether sunlight on a hive's entrance affects how many bees leave it to forage. She set up two hives of the same size, one in full morning sun and one in shade, and counted the bees that left each hive during a 10-second period at eight times of day. She hypothesized that in the early morning the sunny hive would send out more foragers than the shaded hive, while at midday the two hives would send out equal numbers. The graph shows the sunny hive as a solid line with filled circles and the shaded hive as a dashed line with open circles.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses data from the graph to support the beekeeper's hypothesis?
+figure:
+  spec: figures/sat-1-r2-lower-q11.fig.yaml
+  svg: figures/sat-1-r2-lower-q11.svg
+  alt: 'Line graph: Bees leaving each hive. The horizontal axis shows Time of day, with the categories 6am, 8am, 10am, Noon, 2pm, 4pm, 6pm and 8pm; the vertical axis shows Bees per 10 seconds from 0 to 12. It shows Sunny hive and Shaded hive.'
+  long_description: 'Sunny hive by time of day: 6am: 4; 8am: 8; 10am: 10; Noon: 10; 2pm: 8; 4pm: 4; 6pm: 2; 8pm: 0. Shaded hive by time of day: 6am: 2; 8am: 4; 10am: 8; Noon: 10; 2pm: 8; 4pm: 6; 6pm: 2; 8pm: 0.'
+options:
+  A: At 6am and 8am, the sunny hive sent out 4 and 8 bees, compared with 2 and 4 for the shaded hive, and at noon both hives sent out 10.
+  B: At 6am and 8am, the sunny hive sent out 4 and 8 bees, compared with 2 and 4 for the shaded hive, and at noon both hives sent out 8.
+  C: At 4pm, the sunny hive sent out 4 bees and the shaded hive sent out 6, so the shaded hive was busier then.
+  D: Both hives sent out more bees at 10am than at 8am, and both sent out fewer at 4pm than at noon.
+key: A
+support:
+  quotes:
+  - the sunny hive would send out more foragers than the shaded hive
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. The hypothesis has two parts: more bees from the sunny hive in the early morning, and equal numbers at midday. The graph shows 4 and 8 bees from the sunny hive against 2 and 4 from the shaded hive at 6am and 8am, and 10 from each at noon, so this choice supports both parts.'
+- type: paragraph
+  text: Choice B describes the early morning correctly but misreads the graph at noon, where each hive sent out 10 bees, not 8. Choice C reports true values, but they are from 4pm, which the hypothesis does not concern. Choice D is true of both hives but compares times of day instead of comparing the sunny hive with the shaded one.
+distractors:
+- option: B
+  error: misread-count
+  note: Supports both parts in words, but the graph shows 10 bees from each hive at noon, not 8, which is the reading for 2pm.
+- option: C
+  error: wrong-time-of-day
+  note: Accurate readings, but from late afternoon, so they say nothing about the early morning or about midday.
+- option: D
+  error: no-comparison
+  note: True of each hive, but it compares times of day and never compares the sunny hive with the shaded one.

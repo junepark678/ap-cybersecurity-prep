@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the research station and every observation in it are invented for this form and written from the author's own ideas; no study, recording or published text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Tessin Flats
+fingerprint:
+  task_shape: complete-text-with-word
+  concept: alarm-calls-and-variation
+  evidence_kind: contrast-clue
+  direction: undifferentiated
+passage:
+  kind: text
+  paragraphs:
+  - Observers at the Tessin Flats research station at first treated the alarm call of the resident prairie dogs as ______, a view that the station's later recordings did not support. Across three hundred recorded calls, the pitch and the length of each sound changed with whether the intruder was a hawk, a coyote or a person on foot.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: indiscriminate
+  B: context-dependent
+  C: infrequent
+  D: unreliable
+key: A
+support:
+  quotes:
+  - a view that the station's later recordings did not support
+rationale:
+- type: paragraph
+  text: Choice A is correct. The recordings showed calls that changed with the kind of intruder, and the passage says they did not support the early view. The early view must therefore have been that the call made no distinction between kinds of threat, and indiscriminate means making no distinctions.
+- type: paragraph
+  text: Choice B describes what the recordings showed, calls that vary with the situation, which is the opposite of the view they did not support. Choice C concerns how often a call occurs, not whether it varies. Choice D claims that the early view was about error, but the recordings address variation and the passage never mentions mistakes.
+distractors:
+- option: B
+  error: describes-the-later-finding
+  note: Fits the recordings, in which the calls varied with the intruder, but that is the view the passage says replaced the early one.
+- option: C
+  error: wrong-sense
+  note: Infrequent describes how often a sound occurs, not whether it differs from one threat to another.
+- option: D
+  error: unsupported-claim
+  note: Nothing in the passage says the early view was that the calls were wrong or untrustworthy; the recordings show variation, not error.

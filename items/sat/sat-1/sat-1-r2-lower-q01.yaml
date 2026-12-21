@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r2-lower-q01
+slot:
+  number: 1
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The passage, the hill town and the mail coach in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Corrin Heights
+fingerprint:
+  task_shape: complete-text-with-word
+  concept: regular-arrival
+  evidence_kind: restatement-clue
+  direction: reliable
+passage:
+  kind: text
+  paragraphs:
+  - In the 1840s, the mail coach that served the hill town of Corrin Heights was so ______ that shopkeepers set their clocks by it. For thirty years it had rolled into the square at exactly noon every Thursday, in sun, rain and snow, and townspeople liked to say that they could hear its wheels before they heard the church bell.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: unpredictable
+  B: hasty
+  C: luxurious
+  D: punctual
+key: D
+support:
+  quotes:
+  - exactly noon every Thursday
+rationale:
+- type: paragraph
+  text: Choice D is correct. The text says the coach rolled into the square at exactly noon every Thursday for thirty years, so shopkeepers could set their clocks by it. Punctual means arriving at the expected time, which is the quality the sentence describes.
+- type: paragraph
+  text: Choice A has the opposite meaning, since an unpredictable coach could not be trusted to set a clock by. Choice B describes acting in a rush, not arriving at the same hour each week. Choice C names a quality, luxury, that the text never mentions and that has nothing to do with the coach's timing.
+distractors:
+- option: A
+  error: opposite-meaning
+  note: A coach that arrived at unpredictable hours could not be used to set a clock, so the word reverses what the text describes.
+- option: B
+  error: speed-not-regularity
+  note: Hasty describes acting in a rush; the text is about arriving at the same hour each week, not about speed.
+- option: C
+  error: unmentioned-quality
+  note: Names a quality of the coach, comfort, that the text never mentions and that has nothing to do with setting clocks by it.
