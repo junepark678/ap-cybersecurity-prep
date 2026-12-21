@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { annotationsFor, planScope, planSurface, type AnnotationStore } from '../../annotations';
 import { Disclosure, Tabs, tabPanel } from '../../components';
 import type { SubjectDomain } from '../../content/subject';
 import type { VersionedQuestions } from '../../content/types';
@@ -13,7 +14,8 @@ import type { ReviewItem, ReviewPart } from './plan-results';
  * The question review of a finished raw-tallies sitting (#373): each question of each module on the path, how it went
  * (correct, incorrect, omitted, or unscored for a pretest question), its domain and skill, the answer given beside the
  * key, and on request the passage, the question with its choices and the worked explanation. Only the modules the
- * sitting took are listed. Nothing here can change the attempt.
+ * sitting took are listed. Nothing here can change the attempt: the passage and the stem paint the student's saved
+ * highlights to read, and nothing reopens them (ADR 0007).
  */
 
 const PARTS = 'plan-review';
@@ -67,12 +69,13 @@ function Key({ entry, grader }: { entry: ReviewItem; grader: NumericGrader }) {
   </>;
 }
 
-function Entry({ entry, question, letters, domains, grader, exam }: {
+function Entry({ entry, question, letters, domains, grader, exam, highlights }: {
   entry: ReviewItem; question: Question | undefined; letters: readonly string[]; domains: readonly SubjectDomain[];
-  grader: NumericGrader; exam: string;
+  grader: NumericGrader; exam: string; highlights: AnnotationStore;
 }) {
   const [open, setOpen] = useState(false);
   const { id, number } = entry.item;
+  const saved = (surface: string) => ({ ...annotationsFor(highlights, planScope(id, surface)), reopen: false });
   const detail = domId('review-detail', id);
   const titleId = domId('review-title', id);
   return <li class="PlanReview__item" {...data('review', id)} {...data('outcome', entry.outcome ?? 'unscored')} aria-labelledby={titleId}>
@@ -92,11 +95,12 @@ function Entry({ entry, question, letters, domains, grader, exam }: {
       {open && question ? <>
         {question.passage ? <section class="PlanReview__block" aria-labelledby={domId('review-passage', id)}>
           <h5 id={domId('review-passage', id)}>{text.planReviewPassage}</h5>
-          <PlanBlocks blocks={question.passage} scope={domId('review-passage-blocks', id)} exam={exam} />
+          <PlanBlocks blocks={question.passage} scope={domId('review-passage-blocks', id)} exam={exam}
+            annotations={saved(planSurface.passage)} />
         </section> : null}
         <section class="PlanReview__block" aria-labelledby={domId('review-question', id)}>
           <h5 id={domId('review-question', id)}>{text.planReviewQuestionHeading}</h5>
-          <PlanBlocks blocks={question.stem} scope={domId('review-stem', id)} exam={exam} />
+          <PlanBlocks blocks={question.stem} scope={domId('review-stem', id)} exam={exam} annotations={saved(planSurface.stem)} />
           {question.options ? <ol class="PlanReview__options">{question.options.map((option, index) => {
             const letter = letters[index];
             const chosen = entry.response === letter;
@@ -119,9 +123,11 @@ function Entry({ entry, question, letters, domains, grader, exam }: {
   </li>;
 }
 
-export function QuestionReview({ parts, questions, letters, domains, grader, exam }: {
+export function QuestionReview({ parts, questions, letters, domains, grader, exam, highlights }: {
   parts: readonly ReviewPart[]; questions: ReadonlyMap<string, VersionedQuestions>; letters: readonly string[];
   domains: readonly SubjectDomain[]; grader: NumericGrader; exam: string;
+  /** The attempt's highlights and notes, painted to read (ADR 0007). */
+  highlights: AnnotationStore;
 }) {
   // The tab opens on the first module each time; which module was open is not kept once the tab closes.
   const [selected, setSelected] = useState(parts[0]?.module ?? '');
@@ -131,7 +137,7 @@ export function QuestionReview({ parts, questions, letters, domains, grader, exa
       tabs={parts.map(part => ({ id: part.module, label: t('sectionTitle', { label: part.label }) }))} />
     {parts.map(part => <div key={part.module} {...tabPanel(PARTS, part.module, selected)} {...data('section', part.label)}>
       {part.module === selected ? <ol class="PlanReview__list">{part.items.map(entry =>
-        <Entry key={entry.item.id} entry={entry} letters={letters} domains={domains} grader={grader} exam={exam}
+        <Entry key={entry.item.id} entry={entry} letters={letters} domains={domains} grader={grader} exam={exam} highlights={highlights}
           question={questions.get(part.module)?.items.find(item => item.id === entry.item.id)} />)}</ol> : null}
     </div>)}
   </div>;

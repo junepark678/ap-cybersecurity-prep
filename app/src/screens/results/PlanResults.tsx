@@ -215,6 +215,7 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
       return { model, breakdown: planBreakdown(model.input), questions: loaded.questions };
     } catch { return 'failed' as const; }
   }, [session, loaded, visited, routes, items, decisions, numericGrader, times]);
+  const highlights = useMemo(() => planAnnotationStore(items), [items]);
 
   if (results === null) return <p role="status">{text.planResultsLoading}</p>;
   if (results === 'failed') return <p role="alert">{text.planResultsError}</p>;
@@ -244,7 +245,7 @@ export function PlanResults({ session, state, onJudge }: { session: PlanSession;
     </section> : null}
     {reviewing ? <section {...tabPanel(VIEWS, REVIEW, view)} class="PlanResults__panel">
       {view === REVIEW ? <QuestionReview parts={model.review} questions={questions} letters={model.input.subject.letters}
-        domains={model.input.subject.domains} grader={model.numericGrader} exam={session.manifest.plan.form} /> : null}
+        domains={model.input.subject.domains} grader={model.numericGrader} exam={session.manifest.plan.form} highlights={highlights} /> : null}
     </section> : null}
   </section>;
 }

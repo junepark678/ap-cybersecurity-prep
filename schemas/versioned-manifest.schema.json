@@ -120,6 +120,9 @@
                         "type": "string",
                         "pattern": "^[a-z]$"
                       }
+                    },
+                    "passage": {
+                      "const": true
                     }
                   },
                   "additionalProperties": false

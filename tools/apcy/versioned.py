@@ -811,6 +811,9 @@ def package_from_plan(source: Path) -> tuple[dict, dict]:
                 # The manifest names an item's written parts by letter (#360), so a saved attempt's
                 # per-part completion can be checked before its questions load.
                 **({"parts": [part["part"] for part in item["parts"]]} if "parts" in item else {}),
+                # It marks an item with a passage (#373), so a saved attempt's passage highlights
+                # (ADR 0007) can be checked before its questions load.
+                **({"passage": True} if "passage" in item else {}),
             }
             for item in module["items"]
         ]

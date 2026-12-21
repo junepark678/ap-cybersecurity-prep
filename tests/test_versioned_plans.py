@@ -628,6 +628,25 @@ def test_sat_compiler_pins_profile_rules_and_listed_forms(tmp_path: Path) -> Non
         compile_plan(plan_file.parent, tmp_path / "rejected")
 
 
+def test_sat_manifest_marks_each_item_with_a_passage(tmp_path: Path) -> None:
+    """Restore checks passage highlights (ADR 0007) against the manifest, so it marks a passage
+    item; the passage blocks themselves stay in the question asset (#373)."""
+    output = tmp_path / "compiled"
+    compile_plan(ROOT / "exams/fixtures/fx-sat-routing", output)
+    manifest = read_script(output / "plan.js")["payload"]
+    for module in manifest["plan"]["modules"]:
+        questions = read_script(output / f"questions/{module['id']}.js")["payload"]["items"]
+        for summary, question in zip(module["items"], questions, strict=True):
+            assert summary.get("passage") is (True if "passage" in question else None)
+            if "passage" in question:
+                assert question["passage"]
+    marked = {}
+    for module in manifest["plan"]["modules"]:
+        marked[module["id"]] = sum("passage" in item for item in module["items"])
+    expected = {"r1": 27, "r2-lower": 27, "r2-upper": 27, "m1": 0, "m2-lower": 0, "m2-upper": 0}
+    assert marked == expected
+
+
 def test_compiler_rejects_numeric_keys_that_are_not_exact_values(tmp_path: Path) -> None:
     """A numeric key holds exact values (#372): no white space, and a whole part that fits."""
     source = tmp_path / "sat"
@@ -822,6 +841,7 @@ def test_sat_items_carry_domain_skill_and_passage_into_the_package(tmp_path: Pat
         "subject": "reading-writing",
         "domain": "RW-C",
         "skill": "RW-C-01",
+        "passage": True,
     }
     # One Math item names only its domain and another names neither: both stay valid.
     assert summaries["m2-lower"][19]["domain"] == "M-GT"

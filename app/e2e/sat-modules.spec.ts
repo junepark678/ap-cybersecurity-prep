@@ -12,7 +12,8 @@ import type { PlanSnapshot } from '../src/engine/plan-snapshot';
  * #373 in the browser: the synthetic routed form fx-sat-routing sat through the framed plan sitting. Each module has its
  * own clock and runs out on its own; the ten-minute break between sections can be skipped; Reading and Writing prompts
  * show their passage in the split layout with a keyboard divider and no Math tools; marks and eliminations stick;
- * earlier modules are locked; leaving and resuming changes nothing; and the results of two paths, one per route
+ * earlier modules are locked; leaving and resuming changes nothing, a passage highlight and its note (ADR 0007)
+ * included, and the question review paints them to read; and the results of two paths, one per route
  * branch in each section, match the hand-counted fixture (e2e/fixtures/sat-routing-results.json). Focus order, a
  * 320 px window and 200% zoom keep the active controls in reach. Refresh the compiled form with
  * `uv run apcy compile-plan exams/fixtures/fx-sat-routing -o app/e2e/fixtures/plans/fx-sat-routing`.
@@ -41,6 +42,31 @@ const divider = (page: Page) => page.getByRole('separator', { name: 'Resize pane
 const choice = (page: Page, letter: string) => page.locator(`[role="radio"][data-option="${letter}"]`);
 const item = (mid: string, number: number) => `${FORM}-${mid}-q${String(number).padStart(2, '0')}`;
 const figure = (page: Page, name: string) => page.locator(`[data-figure="${name}"]`);
+/** One surface of an item's highlights (ADR 0007): `stem`, `passage` or `choice:<letter>`. */
+const surface = (page: Page, id: string, name: string) => page.locator(`[data-apcy-annotations="P:${id}:${name}"]`);
+
+/** Select `words` in block `block` of one surface, as a drag over them would, then Annotate and Save with `note`. */
+async function highlightWords(page: Page, id: string, name: string, block: number, words: string, note: string) {
+  // The prompt may still be opening (startSection returns as the module begins).
+  await expect(surface(page, id, name)).toContainText(words);
+  await page.evaluate(([scope, block, words]) => {
+    const run = Array.from(document.querySelectorAll(`[data-apcy-annotations="${scope}"] [data-apcy-block="${block}"] [data-apcy-o]`),
+      element => element.firstChild).find((node): node is Text => node instanceof Text && node.data.includes(words))!;
+    const range = document.createRange();
+    range.setStart(run, run.data.indexOf(words));
+    range.setEnd(run, run.data.indexOf(words) + words.length);
+    getSelection()!.removeAllRanges();
+    getSelection()!.addRange(range);
+  }, [`P:${id}:${name}`, String(block), words]);
+  const sheet = page.locator('.AnnotationSheet');
+  await button(page, 'Annotate').click();
+  await expect(sheet).toBeVisible();
+  await expect(page.locator('.AnnotationSheet__quote')).toContainText(words);
+  await page.getByRole('textbox', { name: 'Note' }).fill(note);
+  await button(page, 'Save').click();
+  await expect(sheet).toHaveCount(0);
+  await expect.poll(async () => (await surface(page, id, name).locator('mark').allTextContents()).join('')).toContain(words);
+}
 
 async function open(page: Page, appUrl: string) {
   await routePlans(page, [await planEntry(FORM)]);
@@ -311,6 +337,53 @@ test.describe('the Reading and Writing sitting', () => {
     expect((await attempt(page, first.id)).state.items).toEqual(first.state.items);
     expect((await attempt(page, second.id)).state.items[item('r1', 1)]?.response).toBe('B');
   });
+
+  test('a passage highlight with a note and a struck choice come back unchanged after leaving, reloading and resuming (ADR 0007)', async ({ page, appUrl, shot }) => {
+    const id = item('r1', 1);
+    const marks = surface(page, id, 'passage').locator('mark');
+    const sheet = page.locator('.AnnotationSheet');
+    const notes = page.getByRole('textbox', { name: 'Note' });
+    await open(page, appUrl);
+    await beginPlan(page, TITLE);
+    await startSection(page);
+    await expect(passage(page)).toContainText('A city orchard project');
+
+    // Words of the passage's second paragraph, highlighted with a note.
+    await highlightWords(page, id, 'passage', 1, 'city orchard project', 'Where the trees did best');
+    const painted = (await marks.allTextContents()).join('');
+    expect(painted).toBe('city orchard project');
+    await expect.poll(async () => (await attempt(page)).state.items[id]?.annotations).toEqual({ v: 1, scopes: { passage: [expect.objectContaining({
+      anchor: expect.objectContaining({ startBlock: '1', endBlock: '1' }), note: 'Where the trees did best', order: 1,
+    })] } });
+
+    // Strike a choice; the highlight leaves the answer, the strike and the mark alone.
+    await button(page, 'Option Eliminator').press('Enter');
+    await button(page, 'Eliminate choice C').press('Enter');
+    await expect(choice(page, 'C')).toHaveClass(/Choice--eliminated/);
+    await expect.poll(async () => (await attempt(page)).state.items[id]).toMatchObject({ response: null, marked: false, eliminated: ['C'] });
+    await page.mouse.move(2, 2);
+    await shot('passage-highlight-eliminated', 'viewport');
+    const before = (await attempt(page)).state.items;
+
+    await leavePlan(page);
+    await page.reload();
+    await resumeButton(page, TITLE, 1).press('Enter');
+    await expect(promptPane(page)).toHaveAccessibleName('Question 1');
+    await expect(marks.first()).toContainText('city');
+    expect((await marks.allTextContents()).join('')).toBe(painted);
+    await expect(choice(page, 'C')).toHaveClass(/Choice--eliminated/);
+    await expect(choice(page, 'C')).toHaveAttribute('aria-checked', 'false');
+    expect((await attempt(page)).state.items).toEqual(before);
+    // The note is the one saved: the mark reopens it, and Escape leaves it as it was.
+    await marks.first().click();
+    await expect(sheet).toHaveAttribute('data-mode', 'edit');
+    await expect(notes).toHaveValue('Where the trees did best');
+    await page.keyboard.press('Escape');
+    await expect(sheet).toHaveCount(0);
+    expect((await attempt(page)).state.items).toEqual(before);
+    await page.mouse.move(2, 2);
+    await shot('passage-highlight-resumed', 'viewport');
+  });
 });
 
 /** The results of a path, against the hand-counted fixture: the cards, routes, domains, skills and Unclassified row. */
@@ -423,6 +496,41 @@ test('the question review shows a numeric entry exactly as typed, and why the gr
   // The key lists 0.5, .5 and 1/2: one value, named once.
   await expect(first.locator('[data-figure="review-key"]')).toHaveText('0.5, or any equal value');
   await shot('review-invalid-entry', first);
+});
+
+test('the question review paints the passage and stem highlights to read, with nothing to reopen (ADR 0007)', async ({ page, appUrl, shot }) => {
+  const id = item('r1', 1);
+  await open(page, appUrl);
+  await beginPlan(page, TITLE);
+  await startSection(page);
+  await highlightWords(page, id, 'passage', 1, 'city orchard project', 'Where the trees did best');
+  await highlightWords(page, id, 'stem', 0, 'prompt', 'The question itself');
+  await endSection(page);
+  await startSection(page);
+  await endSection(page);
+  await button(page, 'Skip Break').press('Enter');
+  for (let module = 0; module < 2; module++) {
+    await startSection(page);
+    await endSection(page);
+  }
+  await expect(heading(page, 'Practice exam complete')).toBeFocused();
+  await page.getByRole('tab', { name: 'Question review' }).press('Enter');
+  const first = page.locator(`.PlanReview [data-review="${id}"]`);
+  await first.getByRole('button', { name: 'Show question 1 and its explanation' }).press('Enter');
+  const detail = first.getByRole('region', { name: 'Question 1 and its explanation' });
+  for (const [name, words] of [['passage', 'city orchard project'], ['stem', 'prompt']]) {
+    const painted = detail.locator(`[data-apcy-annotations="P:${id}:${name}"]`);
+    await expect.poll(async () => (await painted.locator('mark').allTextContents()).join('')).toBe(words);
+    // To read only: no keyboard stop, and a click on a mark opens no note.
+    await expect(painted.locator('[tabindex="0"]')).toHaveCount(0);
+    await painted.locator('mark').first().click();
+    await expect(page.locator('.AnnotationSheet')).toHaveCount(0);
+  }
+  // The rest of the review is as it was: the outcome and the category beside the highlights.
+  await expect(first.locator('[data-figure="review-outcome"]')).toHaveText('Omitted');
+  await expect(first.locator('[data-figure="review-category"]')).toHaveText('Craft and Structure: Words in Context');
+  await page.mouse.move(2, 2);
+  await shot('review-highlights', first);
 });
 
 // Below the 960 × 540 floor the frame scrolls as a whole (ADR 0001 section 13), so each control must come into view

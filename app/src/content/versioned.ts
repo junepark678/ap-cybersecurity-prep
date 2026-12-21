@@ -335,10 +335,12 @@ export function createVersionedDataLoader(source: ExamDataSource = scriptSource(
           const module = moduleFor(mid);
           const value = await read(entry, 'questions', mid);
           if (!validateVersionedQuestionsShape(value)) throw new VersionedDataError('schema.invalid', `questions/${mid}`);
-          const summaries = value.items.map(({ id, kind, pretest, subject, domain, skill, parts }) => ({
+          const summaries = value.items.map(({ id, kind, pretest, subject, domain, skill, parts, passage }) => ({
             id, kind, ...(pretest === undefined ? {} : { pretest }), ...(subject === undefined ? {} : { subject }),
             ...(domain === undefined ? {} : { domain }), ...(skill === undefined ? {} : { skill }),
             ...(parts === undefined ? {} : { parts: partLetters({ parts }) }),
+            // The manifest marks an item with a passage, so restore can check its passage highlights (ADR 0007).
+            ...(passage === undefined ? {} : { passage: true }),
           }));
           if (canonical(summaries) !== canonical(module.items) ||
               value.items.some(item => item.kind === 'choice' && item.options?.length !== profile.option_count))

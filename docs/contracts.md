@@ -710,7 +710,9 @@ rather than above it. The compiler and loader check its formulas and diagrams as
 `domain` and a `skill`, IDs from its profile's `domains`. An unknown domain is `profile.domain`; a skill without the
 item's domain, or one its domain does not list, is `profile.skill`. Both are optional: an item without them is
 unclassified, not invalid. The manifest's item summaries carry `domain` and `skill` beside `id`, `kind`, `pretest` and
-`subject`, and the loader refuses a question file whose items disagree with them.
+`subject`, and `passage: true` on an item with a passage (its blocks stay in the question asset), so restore and import
+can check a passage highlight (ADR 0007) before any question loads. The loader refuses a question file whose items
+disagree with them.
 
 A `paper` item may be written in parts (ADR 0006, #360). Its `parts` list holds 1 to 26 records with a `part` letter
 and a `stem` of blocks. The letters run `a`, `b`, `c` and on, in order. Only `paper` items have parts. Any other use,
@@ -885,7 +887,8 @@ and skill, in the profile's order and under its descriptive names, counts the ke
 domain goes to "Unclassified: no domain given" and one with a domain but no skill to that domain's "Unclassified: no
 skill given" row, never to a failure. The table by subject follows. A Question review tab lists each question of the
 modules sat, by module, with its outcome, category, the student's answer and the key, and opens its passage, stem,
-options and worked explanation; a pretest question is marked unscored and shows no key. A numeric question is worded by
+options and worked explanation, the passage and stem painting the student's saved highlights to read (ADR 0007); a
+pretest question is marked unscored and shows no key. A numeric question is worded by
 the attempt's own grader, so the review never disagrees with its outcome: under the shared grader the key names each
 distinct accepted value once, in a spelling the field accepts (the first listed form that fits, else the value's
 shortest exact decimal or its fraction in lowest terms, so a key listed as 0.4375 is named .4375), and, for a value
