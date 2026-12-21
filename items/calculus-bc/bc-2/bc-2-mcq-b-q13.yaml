@@ -25,7 +25,9 @@ stem:
     text: >-
       On a test bench, a taut cord runs from a fixed guide at \(A\), through a sliding eye at
       \(P\), to a fixed guide at \(B\). The eye moves along a straight horizontal slot from
-      \(L\) toward \(R\) at 325 centimeters per minute. As it moves, cord can feed through the
+      \(L\) toward \(R\) at 325 centimeters per minute. Guide \(A\) is directly above \(L\),
+      and guide \(B\) is directly above \(R\), so \(AL\) and \(BR\) are perpendicular to the
+      horizontal slot. As it moves, cord can feed through the
       guides. The diagram gives the distances at a particular instant.
   - type: figure
   - type: paragraph
