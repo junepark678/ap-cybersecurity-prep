@@ -5,21 +5,21 @@ title: Lecture attendance by start time
 x_label: Start time
 y_label: Attendees
 categories:
-- Early
-- Second
-- Third
-- Latest
+- 5h30
+- 6h00
+- 6h30
+- 7h00
 series:
 - id: attendance
   label: Attendees
   values:
   - 42
-  - 48
-  - 61
-  - 57
+  - 55
+  - 50
+  - 54
 y:
   min: 0
   max: 70
   step: 10
-scale: 24
+scale: 16
 value_labels: true

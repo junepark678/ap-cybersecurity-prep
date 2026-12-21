@@ -1,47 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="310" height="1782" viewBox="0 0 310 1782" role="img" font-family="sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="1222" viewBox="0 0 310 1222" role="img" font-family="sans-serif" font-size="12">
 <title>Lecture attendance by start time</title>
-<rect width="310" height="1782" fill="#ffffff"/>
-<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="70" data-left="62" data-top="40" data-scale="24" data-count="4" data-catw="56">
+<rect width="310" height="1222" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="70" data-left="62" data-top="40" data-scale="16" data-count="4" data-catw="56">
 <text class="title" x="62" y="22" font-weight="bold" fill="#111111">Lecture attendance by start time</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
-<line x1="62" y1="1720" x2="286" y2="1720"/>
-<line x1="62" y1="1480" x2="286" y2="1480"/>
-<line x1="62" y1="1240" x2="286" y2="1240"/>
+<line x1="62" y1="1160" x2="286" y2="1160"/>
 <line x1="62" y1="1000" x2="286" y2="1000"/>
-<line x1="62" y1="760" x2="286" y2="760"/>
+<line x1="62" y1="840" x2="286" y2="840"/>
+<line x1="62" y1="680" x2="286" y2="680"/>
 <line x1="62" y1="520" x2="286" y2="520"/>
-<line x1="62" y1="280" x2="286" y2="280"/>
+<line x1="62" y1="360" x2="286" y2="360"/>
+<line x1="62" y1="200" x2="286" y2="200"/>
 <line x1="62" y1="40" x2="286" y2="40"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="62" y1="1720" x2="286" y2="1720"/>
-<line x1="62" y1="40" x2="62" y2="1720"/>
+<line x1="62" y1="1160" x2="286" y2="1160"/>
+<line x1="62" y1="40" x2="62" y2="1160"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="end">
-<text x="54" y="1724">0</text>
-<text x="54" y="1484">10</text>
-<text x="54" y="1244">20</text>
-<text x="54" y="1004">30</text>
-<text x="54" y="764">40</text>
-<text x="54" y="524">50</text>
-<text x="54" y="284">60</text>
+<text x="54" y="1164">0</text>
+<text x="54" y="1004">10</text>
+<text x="54" y="844">20</text>
+<text x="54" y="684">30</text>
+<text x="54" y="524">40</text>
+<text x="54" y="364">50</text>
+<text x="54" y="204">60</text>
 <text x="54" y="44">70</text>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="90" y="1738">Early</text>
-<text x="146" y="1738">Second</text>
-<text x="202" y="1738">Third</text>
-<text x="258" y="1738">Latest</text>
+<text x="90" y="1178">5h30</text>
+<text x="146" y="1178">6h00</text>
+<text x="202" y="1178">6h30</text>
+<text x="258" y="1178">7h00</text>
 </g>
-<rect class="bar" data-series="attendance" data-category="Early" data-value="42" x="72.64" y="712" width="34.72" height="1008" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="90" y="707" text-anchor="middle" fill="#111111">42</text>
-<rect class="bar" data-series="attendance" data-category="Second" data-value="48" x="128.64" y="568" width="34.72" height="1152" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="146" y="563" text-anchor="middle" fill="#111111">48</text>
-<rect class="bar" data-series="attendance" data-category="Third" data-value="61" x="184.64" y="256" width="34.72" height="1464" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="202" y="251" text-anchor="middle" fill="#111111">61</text>
-<rect class="bar" data-series="attendance" data-category="Latest" data-value="57" x="240.64" y="352" width="34.72" height="1368" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="258" y="347" text-anchor="middle" fill="#111111">57</text>
-<text class="x-title" x="174" y="1764" text-anchor="middle" fill="#111111">Start time</text>
+<rect class="bar" data-series="attendance" data-category="5h30" data-value="42" x="72.64" y="488" width="34.72" height="672" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="90" y="483" text-anchor="middle" fill="#111111">42</text>
+<rect class="bar" data-series="attendance" data-category="6h00" data-value="55" x="128.64" y="280" width="34.72" height="880" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="146" y="275" text-anchor="middle" fill="#111111">55</text>
+<rect class="bar" data-series="attendance" data-category="6h30" data-value="50" x="184.64" y="360" width="34.72" height="800" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="202" y="355" text-anchor="middle" fill="#111111">50</text>
+<rect class="bar" data-series="attendance" data-category="7h00" data-value="54" x="240.64" y="296" width="34.72" height="864" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="258" y="291" text-anchor="middle" fill="#111111">54</text>
+<text class="x-title" x="174" y="1204" text-anchor="middle" fill="#111111">Start time</text>
 <text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Attendees</text>
 </g>
 </svg>

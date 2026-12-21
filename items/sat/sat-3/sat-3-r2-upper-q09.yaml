@@ -20,57 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: evaluate-chronological-evidence
-  concept: archive-acquisition-vs-map-date
-  evidence_kind: catalog-and-cartographic-details
-  direction: limit-of-sequence-inference
+  task_shape: infer-dual-purpose-from-revision
+  concept: literary-ending-serves-character-and-sequel
+  evidence_kind: draft-and-publication-history
+  direction: characterize-dual-purpose
 passage:
   kind: text
   paragraphs:
-  - A city archive's catalog records the date each map was acquired, but its earliest surviving street
-    plan bears no maker's name. A later map, signed by a surveyor, labels several lanes as newly laid
-    out; yet those lanes appear on the unsigned plan too. The catalog date marks when the archive obtained
-    each sheet, not when it was drawn. Since paper and ink can be reused, archivists compare street alignments
-    and boundary changes before assigning a map to a period. The unsigned plan therefore offers evidence
-    about the city's layout, but its position in the archive's sequence alone cannot establish when that
-    layout existed.
+  - 'In a study of a nineteenth-century novelist''s working papers, literary historian Imani Cole
+    compared a draft chapter with two versions later sent to the printer. The draft ends with the
+    protagonist leaving town; both printed versions instead end with her returning to the family
+    workshop. A note in the draft says the novelist wanted the ending to show the character''s growing
+    independence, while a letter to the publisher describes the return as a way to keep the final
+    chapter open to sequel. Cole argues that the printed ending carries both purposes: the protagonist
+    chooses her own work, and the story leaves room for what she might do next.'
 stem:
 - type: paragraph
-  text: Which conclusion about the unsigned plan is best supported by the text?
+  text: Which conclusion about the printed ending is best supported by the text?
 options:
-  A: It must predate the signed map because the archive acquired it first.
-  B: It must postdate the signed map because it lacks a surveyor's signature.
-  C: The archive's order alone cannot date the street layout on the unsigned plan.
-  D: It cannot provide evidence about the city's earlier street layout.
+  A: It was selected solely to leave room for a sequel, without regard to the protagonist’s independence.
+  B: It was selected chiefly because the publisher required the protagonist to remain in the workshop.
+  C: It reflects the novelist’s interest in the protagonist’s agency as well as in a possible continuation.
+  D: It was added only after readers objected to the draft’s departure scene.
 key: C
 support:
   quotes:
-  - The catalog date marks when the archive obtained each sheet, not when it was drawn.
+  - the printed ending carries both purposes
 rationale:
 - type: paragraph
-  text: Choice C is correct. The acquisition order is not necessarily the drawing order, and reused materials
-    further complicate dating; the archivists therefore rely on alignment and boundary evidence instead.
+  text: Choice C is correct. Cole says the return lets the protagonist choose her work while leaving
+    room for a sequel, combining the two purposes described in the notes.
 - type: paragraph
-  text: Choice A is incorrect. The catalog records acquisition, which the passage explicitly distinguishes
-    from the date a map was drawn.
+  text: Choice A is incorrect. Cole says the printed ending carries both purposes, so a sequel alone
+    does not account for the choice.
 - type: paragraph
-  text: Choice B is incorrect. The absence of a name supplies no chronology, and the later map's lanes
-    also appear on the unsigned sheet.
+  text: Choice B is incorrect. The letter describes the return as a way to leave a sequel possible;
+    it does not say the publisher required that setting.
 - type: paragraph
-  text: Choice D is incorrect. The passage says it offers layout evidence; only its dating from catalog
-    order is uncertain.
+  text: Choice D is incorrect. The text mentions no reader response or objection to the draft.
 distractors:
 - option: A
   error: acquisition-as-creation-date
-  note: The catalog records acquisition, which the passage explicitly distinguishes from the date a map
-    was drawn.
+  note: Cole says the printed ending carries both purposes, so a sequel alone does not account for
+    the choice.
 - option: B
   error: signature-date-inference
-  note: The absence of a name supplies no chronology, and the later map's lanes also appear on the unsigned
-    sheet.
+  note: The letter describes the return as a way to leave a sequel possible; it does not say the
+    publisher required that setting.
 - option: D
   error: overstated-uncertainty
-  note: The passage says it offers layout evidence; only its dating from catalog order is uncertain.
+  note: The text mentions no reader response or objection to the draft.
