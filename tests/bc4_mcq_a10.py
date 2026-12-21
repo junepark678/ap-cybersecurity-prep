@@ -10,10 +10,15 @@ from bc_machine_forms import bound, inputs, load, need
 
 Q10_TASK = "What is the average value of f on [0,4]?"
 Q10_BINDINGS = [
-    bound("stem", "The graph of f is shown for <<left>>≤x≤<<right>>.", "0"),
+    bound("stem", "The graph of f is shown for 0≤x≤4. The graph is a straight line segment.", "0"),
+    bound(
+        "stem",
+        "The graph of f is shown for <<left>>≤x≤<<right>>. The graph is a straight line segment.",
+        "0",
+    ),
     bound("figure", "<<slope>>*x+<<intercept>>", "curves.f.expr"),
     bound("figure", "y = f(x)", "curves.f.label"),
-    bound("stem", "What is the average value of f on [<<left>>,<<right>>]?", "2"),
+    bound("stem", "What is the average value of f on [0,4]?", "2"),
 ]
 Q11_TASK = (
     r"For x>0, \(\cos x\leq\frac{\sin x}{x}\leq 1\). "
@@ -83,7 +88,20 @@ def q11() -> dict[str, Any]:
         [key for key, value in item["options"].items() if Fraction(value[2:-2]) == by_squeeze],
     )
     need(item["key"] == item["slot"]["planned_key"] == "D", "planned key")
+    expected_distractors = {
+        "A": "evaluate-lower-bound-at-pi-fourths",
+        "B": "evaluate-quotient-at-pi-thirds",
+        "C": "evaluate-quotient-at-pi-fourths",
+    }
     need(len(item["distractors"]) == 3, "all distractors")
+    need(
+        {d["option"]: d["error"] for d in item["distractors"]}
+        == expected_distractors,
+        "distractor calculations",
+    )
+    need(item["options"]["A"] == r"\(0.71\)", "lower-bound option")
+    need(item["options"]["B"] == r"\(0.83\)", "pi-thirds option")
+    need(item["options"]["C"] == r"\(0.9\)", "finite-value option")
     return record("exact", "1", ["squeeze-theorem", "standard-trigonometric-limit"])
 
 
