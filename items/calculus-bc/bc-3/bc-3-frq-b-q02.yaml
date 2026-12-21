@@ -202,37 +202,37 @@ parts:
     tags: {unit: 4, skill_groups: ['3.E-3.G', '4.A-4.E']}
     stem:
       - type: paragraph
-        text: Describe the ladder top's vertical motion at the instant shown. Explain how the sign of the vertical rate determines the direction and state the speed with units.
-    task: Describe the ladder top's vertical motion at the instant shown
-    skeleton: Translate the signed vertical rate into a contextual direction and attach the appropriate rate units.
+        text: The route from the foot to the wall along the floor and then up the wall to the top has length \(x+y\). At the instant shown, describe how fast and in what direction the route length is changing. Justify your answer from the two motions and include units.
+    task: describe how fast and in what direction the route length is changing
+    skeleton: Combine the rates of the two changing parts of the route and interpret the signed total rate.
     params: {}
     bindings:
-      - {in: stem, text: "Describe the ladder top's vertical motion at the instant shown. Explain how the sign of the vertical rate determines the direction and state the speed with units."}
-    answer: {text: 'At the instant shown, the ladder top is descending at 1.5 feet per second.'}
+      - {in: stem, text: 'The route from the foot to the wall along the floor and then up the wall to the top has length \(x+y\). At the instant shown, describe how fast and in what direction the route length is changing. Justify your answer from the two motions and include units.'}
+    answer: {text: 'The route length is increasing at 0.5 feet per second.'}
     solution:
       - type: paragraph
-        text: 'From \(x^2+y^2=15^2\), the height at the shown position is \(y=12\) feet. Differentiating with respect to time gives \(\frac{dy}{dt}=-\frac{x}{y}\frac{dx}{dt}\). At the shown instant, \(\frac{dy}{dt}=-\frac{9}{12}(2)=-\frac{3}{2}\) feet per second.'
+        text: The foot moves away from the wall at 2 feet per second, so the floor part of the route is increasing at 2 feet per second. From the fixed ladder constraint, the top moves down at 1.5 feet per second, so the wall part is changing at negative 1.5 feet per second.
       - type: paragraph
-        text: The negative rate means the height is decreasing. At the instant shown, the ladder top is descending at 1.5 feet per second.
-    methods: [{name: interpret-signed-rate, summary: Use the sign of the instantaneous vertical rate for direction and its magnitude for speed.}]
-    space: {pages: 1, fits: A short computation and a sentence give the direction and speed.}
+        text: 'Adding the two rates gives \(2+(-1.5)=0.5\) feet per second, so the route length is increasing at 0.5 feet per second.'
+    methods: [{name: combine-component-rates, summary: Add the signed rates of the floor and wall portions of the route and interpret the result.}]
+    space: {pages: 1, fits: The two component rates and their signed sum fit in a few lines.}
     rubric:
       - id: d1
         skill_group: '3.E-3.G'
         kind: interpretation
-        earns: 'Interprets the sign of the vertical rate from part (a) consistently: a negative rate means decreasing height and descending, while a positive carried rate means increasing height and rising.'
-        not_earned: 'Gives a direction inconsistent with the sign of the vertical rate used from part (a), or fails to connect direction to that sign.'
-        methods: [interpret-signed-rate]
+        earns: 'Interprets the sign of the route-length rate calculated from the two signed component rates consistently, including a carried signed vertical rate from part (a): a positive sum means the route length is increasing, a negative sum means it is decreasing, and a zero sum means it is stationary.'
+        not_earned: 'Gives a direction inconsistent with the sign of the route-length rate used, or fails to connect direction to that sign.'
+        methods: [combine-component-rates]
         examples:
-          earning: {response: 'My rate from part (a) is positive, so the ladder top is rising.', verdict: 'Earned: the positive carried rate is interpreted as upward motion.'}
-          not_earning: {response: 'My rate from part (a) is positive, so the ladder top is descending.', verdict: 'Not earned: the direction conflicts with the positive carried rate.'}
+          earning: {response: 'The floor portion increases at 2 feet per second and the wall portion decreases at 2 feet per second, so their sum is zero and the route length is momentarily stationary.', verdict: 'Earned: the zero sum is interpreted as no instantaneous change in route length.'}
+          not_earning: {response: 'The floor portion increases at 2 feet per second and the wall portion decreases at 1.5 feet per second, so the route length is decreasing.', verdict: 'Not earned: the positive sum indicates increasing route length.'}
       - id: d2
         skill_group: '4.A-4.E'
         kind: units
-        earns: 'Gives the magnitude of the vertical rate used from part (a) as the speed in feet per second, or gives the correctly converted equivalent speed in other length-per-time units (for example, a carried rate of \(+2\) or \(-2\) feet per second gives a speed of 2 feet per second, or approximately 0.610 meters per second).'
-        not_earned: 'Gives a speed inconsistent with the magnitude of the vertical rate used from part (a), including changing the units without converting the numerical value; omits units; or uses a unit other than length per time.'
+        earns: 'Gives the magnitude of the route-length rate calculated from the two signed component rates, or the magnitude of a consistently carried sum using a signed vertical rate from part (a), as the speed in feet per second; correctly converted equivalent length-per-time units are also accepted. A zero sum gives zero feet per second.'
+        not_earned: 'Gives a speed inconsistent with the magnitude of the route-length rate used, including changing units without converting the numerical value; omits units; or uses a unit other than length per time.'
         units: feet per second
-        methods: [interpret-signed-rate]
+        methods: [combine-component-rates]
         examples:
-          earning: {response: 'Using my rate of \(-2\) feet per second from part (a), the ladder top speed is 2 feet per second.', verdict: 'Earned: the speed follows the magnitude of the carried rate and has correct rate units.'}
-          not_earning: {response: 'Using my rate of \(-2\) feet per second from part (a), the ladder top speed is 2 meters per second.', verdict: 'Not earned: the units changed but the numerical value was not converted.'}
+          earning: {response: 'I calculate a route-length rate of +0.5 feet per second, so the route length changes at a speed of 0.5 feet per second.', verdict: 'Earned: the speed is the magnitude of the signed sum and has correct rate units.'}
+          not_earning: {response: 'I calculate a route-length rate of +0.5 feet per second, so the route length changes at a speed of 0.5 feet.', verdict: 'Not earned: feet alone is not a rate unit.'}
