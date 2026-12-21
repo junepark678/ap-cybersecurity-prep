@@ -24,18 +24,16 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: scaled-quadratic-output-from-vertex-and-point
+  task_shape: quadratic-symmetry-scale-and-output
   concept: derive-scale-factor-and-evaluate
   evidence_kind: symbolic
   direction: find-function-output
 stem:
 - type: paragraph
-  text: The function \(f\) is defined by \(f(x)=a(x-1)(x-7)\), where a is a constant. Its vertex has
-    x-coordinate 4, and its graph passes through \((2,-6)\). What is the value of f at input 5?
+  text: A quadratic function \(f\) has a zero at \(x=1\) and vertex x-coordinate 4. Its graph passes through \((2,-6)\). What is the value of f at input 5?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Using \((2,-6)\) gives \(-6=a(2-1)(2-7)=-5a\), so \(a=6/5\). The stated
-    vertex x-coordinate 4 agrees with the midpoint of the zeros 1 and 7. Then \(f(5)=(6/5)(5-1)(5-7)=-48/5\).
+  text: Choice B is correct. By symmetry about x = 4, the zero at 1 has a partner at 7. Thus \(f(x)=a(x-1)(x-7)\). Substituting \((2,-6)\) gives \(-6=-5a\), so \(a=6/5\); then \(f(5)=(6/5)(4)(-2)=-48/5\).
 - type: paragraph
   text: Choice A is incorrect. Uses the vertex x-coordinate as the requested input, producing the vertex value.
 - type: paragraph
@@ -52,10 +50,9 @@ distractors:
 - option: D
   error: reports-given-output
   note: Reports the given output at x=2 instead of evaluating at 5.
-skeleton: Use a known point to find the scale factor of a factored quadratic, then evaluate at a new input.
+skeleton: Use vertex symmetry to recover a quadratic zero, then determine its scale and evaluate at a new input.
 params:
   r: 1
-  s: 7
   vx: 4
   px: 2
   py: -6
@@ -63,9 +60,8 @@ params:
 task: What is the value of f at input 5?
 bindings:
 - in: stem
-  text: The function \(f\) is defined by \(f(x)=a(x-<<r>>)(x-<<s>>)\), where a is a constant. Its vertex
-    has x-coordinate <<vx>>, and its graph passes through \((<<px>>,<<py>>)\). What is the value of f at
-    input <<xq>>?
+  text: A quadratic function \(f\) has a zero at \(x=<<r>>\) and vertex x-coordinate <<vx>>. Its graph
+    passes through \((<<px>>,<<py>>)\). What is the value of f at input <<xq>>?
 options:
   A: '-10.8'
   B: '-9.6'

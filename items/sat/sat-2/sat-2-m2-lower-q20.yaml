@@ -30,7 +30,7 @@ fingerprint:
   direction: find-total-face-area
 stem:
 - type: paragraph
-  text: A rectangular storage container has a rectangular base with a perimeter of 30 centimeters. Its
+  text: A rectangular storage container has an interior rectangular base with a perimeter of 30 centimeters. Its interior
     length is 9 centimeters, and its interior volume is 810 cubic centimeters. What is the total area,
     in square centimeters, of its six interior rectangular faces?
 rationale:
@@ -67,8 +67,8 @@ params:
 task: What is the total area, in square centimeters, of its six interior rectangular faces?
 bindings:
 - in: stem
-  text: A rectangular storage container has a rectangular base with a perimeter of <<p>> centimeters. Its
-    length is <<l>> centimeters, and its interior volume is <<v>> cubic centimeters. What is the total area,
+  text: A rectangular storage container has an interior rectangular base with a perimeter of <<p>> centimeters. Its
+    interior length is <<l>> centimeters, and its interior volume is <<v>> cubic centimeters. What is the total area,
     in square centimeters, of its six interior rectangular faces?
 - in: path
   text: <<p>>/2-<<l>>
