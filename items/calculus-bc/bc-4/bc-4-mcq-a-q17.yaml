@@ -1,0 +1,61 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q17
+slot:
+  number: 17
+  module: mcq-a
+  unit: 10
+  strand: u10-ratio
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: interval
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: solve-parameter
+    given: series-term
+    concept: ratio-test-parameter-values
+stem:
+- type: paragraph
+  text: 'For which values of x does the series \(\sum_{n=1}^{\infty}\frac{(n!)^2 x^{n}}{(2n)!}\) converge?'
+options:
+  A: \((-4,4]\)
+  B: \([-4,4]\)
+  C: \([-4,4)\)
+  D: \((-4,4)\)
+key: D
+solution:
+- type: paragraph
+  text: 'For \(a_n=\frac{(n!)^2x^n}{(2n)!}\), the ratio of successive absolute terms is \(|x|\frac{n+1}{2(2n+1)}\), which approaches \(|x|/4\). The Ratio Test gives convergence for \(|x|<4\) and divergence for \(|x|>4\). At either boundary, the ratio of successive term magnitudes is \(2\frac{n+1}{2n+1}>1\), so the terms do not approach zero. The series also converges at \(x=0\), where every term vanishes. Therefore its interval of convergence is \((-4,4)\).'
+methods:
+- name: ratio-test-and-boundary-terms
+  summary: Compute the successive absolute-term ratio, then at x=4 and x=-4 observe that the magnitude ratio is 2(n+1)/(2n+1)>1, so terms fail to approach zero.
+- name: central-binomial-coefficient-bounds
+  summary: Write each magnitude as |x|^n/binom(2n,n) and use 4^n/(2n+1) <= binom(2n,n) <= 4^n; this proves convergence inside |x|<4 and terms bounded below by 1 at either boundary.
+distractors:
+- option: A
+  error: assume-right-boundary-converges
+  note: Includes x=4 by assuming boundary equality is enough, although its terms do not approach zero.
+- option: B
+  error: include-both-boundaries
+  note: Includes x=-4 and x=4 despite the terms failing to approach zero at both boundaries.
+- option: C
+  error: assume-left-boundary-converges
+  note: Includes x=-4 by assuming boundary equality is enough, although its terms do not approach zero.
+skeleton: Apply the ratio test to a factorial-coefficient power series and verify both boundary cases.
+params:
+  center: 2
+  index_start: 1
+bindings:
+- in: stem
+  at: '0'
+  text: 'For which values of x does the series \(\sum_{n=<<index_start>>}^{\infty}\frac{(n!)^2 x^{n}}{(<<center>>n)!}\) converge?'
+task: 'For which values of x does the series \(\sum_{n=1}^{\infty}\frac{(n!)^2 x^{n}}{(2n)!}\) converge?'

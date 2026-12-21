@@ -1,0 +1,65 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q16
+slot:
+  number: 16
+  module: mcq-a
+  unit: 5
+  strand: u5-implicit-behavior
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: classify
+    given: implicit
+    concept: critical-point-classification-implicit
+stem:
+- type: paragraph
+  text: 'The curve \(x^2+y^2=4\) has a local graph \(y=f(x)\) near \((0,2)\). Which statement correctly classifies that point?'
+options:
+  A: The point is a local minimum because \(f'(0)=0\) and \(f''(0)>0\).
+  B: The point is a local maximum because \(f'(0)=0\) and \(f''(0)<0\).
+  C: The point is neither because \(f'(0)=0\) but \(f''(0)=0\).
+  D: The point is a local minimum because \(f'(0)\) is undefined.
+key: B
+solution:
+- type: paragraph
+  text: >-
+    Differentiate implicitly: \(2x+2y f'(x)=0\), so \(f'(x)=-x/y\) near \((0,2)\), where
+    \(y\ne 0\). Thus \(f'(0)=0\). Differentiating again gives
+    \(2+2(f'(x))^{2}+2y f''(x)=0\), so \(f''(0)=-1/2<0\). The second derivative test gives a local maximum.
+methods:
+- name: second-derivative-test
+  summary: Implicitly differentiate twice, evaluate the first and second derivatives at the point, and apply the second derivative test.
+- name: local-explicit-branch
+  summary: Near the point the upper branch is \(f(x)=\sqrt{4-x^{2}}\), whose value is largest at \(x=0\); differentiating confirms \(f'(0)=0\) and \(f''(0)<0\).
+distractors:
+- option: A
+  error: wrong-second-derivative-sign
+  note: Correctly identifies a horizontal tangent but incorrectly says the second derivative is positive; at the top of the circle it is negative.
+- option: C
+  error: stop-after-first-derivative
+  note: Treats a zero first derivative as enough to decide neither classification and incorrectly assumes the second derivative is zero.
+- option: D
+  error: confuse-implicit-equation-with-undefined-slope
+  note: Assumes the implicit form makes the slope undefined, overlooking that the derivative can be solved at the point.
+skeleton: Implicitly differentiate a level curve twice at a regular horizontal tangent and use the second derivative test to classify it.
+params:
+  radius_squared: 4
+  point_x: 0
+  point_y: 2
+bindings:
+- in: stem
+  at: '0'
+  text: 'The curve \(x^2+y^2=<<radius_squared>>\) has a local graph \(y=f(x)\) near \((<<point_x>>,<<point_y>>)\). Which statement correctly classifies that point?'
+task: 'Which statement correctly classifies that point?'
