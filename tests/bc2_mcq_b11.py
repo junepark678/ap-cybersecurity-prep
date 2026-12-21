@@ -90,13 +90,12 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
             bound("figure", "<<turns>>*pi", "polar.theta.1"),
             bound("figure", "r = <<base>> + <<amplitude>> cos θ", "polar.label"),
             bound("path", "<<base>>+<<amplitude>>*cos(x)"),
-            bound("path", "<<circle_radius>>"),
             bound("path", "0.5*((<<base>>+<<amplitude>>*cos(x))^2-<<circle_radius>>^2)"),
         ],
     )
     a, b, r = float(base), float(amplitude), float(radius)
     need(
-        amplitude > 0 and base == radius and theta_start == 0 and turns == 2,
+        amplitude > 0 and base < radius < base + amplitude and theta_start == 0 and turns == 2,
         "polar setup does not give the stated intersections",
     )
     # Solve a + b cos(theta) = r. The positive crossing bounds the right-hand lobe.
@@ -115,24 +114,32 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
     )
     need(abs(quadrature - independent) < 1e-10, "polar area integrators disagree")
     need(abs(quadrature - closed) < 1e-10, "polar area integral and antiderivative disagree")
-    first = ["2+2*cos(x)", "2"]
+    first = [f"{base}+{amplitude}*cos(x)", str(radius)]
     steps = item["calculator_path"]
     need(
         steps[0]["op"] == "intersect" and steps[0]["exprs"] == first,
         "calculator intersection expressions differ",
     )
-    need(steps[0]["interval"] == ["0", "3.2"], "calculator intersection interval differs")
+    need(steps[0]["interval"] == ["0", "2"], "calculator intersection interval differs")
     need(steps[1]["op"] == "integral", "calculator path must finish with an integral")
-    need(steps[1]["expr"] == "0.5*((2+2*cos(x))^2-2^2)", "calculator path integrand differs")
-    need(steps[1]["from"] == "-pi/2" and steps[1]["to"] == "pi/2", "calculator path bounds differ")
+    expected_expr = f"0.5*(({base}+{amplitude}*cos(x))^2-{radius}^2)"
+    need(steps[1]["expr"] == expected_expr, "calculator path integrand differs")
+    need(steps[1]["from"] == "-pi/3" and steps[1]["to"] == "pi/3", "calculator path bounds differ")
+    need(
+        "9*sqrt(3)/2-π ≈ 4.652636" in steps[1]["reads"]
+        and "rounded to 4.653" in steps[1]["reads"],
+        "calculator numeric result differs",
+    )
     first_root = compile_expr(first[0])
     second_root = compile_expr(first[1])
-    positive_intersection = bisect(lambda x: first_root(x) - second_root(x), 0.0, 3.2)
+    positive_intersection = bisect(
+        lambda x: first_root(x) - second_root(x), 0.0, float(steps[0]["interval"][1])
+    )
     need(
         abs(positive_intersection - hi) < 5e-7,
         "calculator intersection is not the positive boundary",
     )
-    typed = gauss_kronrod(compile_expr(steps[1]["expr"]), -math.pi / 2, math.pi / 2)
+    typed = gauss_kronrod(compile_expr(steps[1]["expr"]), lo, hi)
     need(abs(typed - quadrature) < 1e-10, "calculator path area disagrees")
     option_values = {
         letter: float(bc_items.plain_option(text)) for letter, text in item["options"].items()
@@ -140,12 +147,14 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
     target = round(quadrature, 3)
     keyed(item, [letter for letter, value in option_values.items() if abs(value - target) < 1e-12])
     sector = crossing * r**2
-    cardioid = closed + sector
+    cardioid_sector = closed + sector
     full = math.pi * (a**2 + b**2 / 2)
+    sector_to_full = full + sector
     need(
         list(option_values.values())
-        == sorted(round(value, 3) for value in (closed, cardioid, cardioid + sector, full)),
-        "the three distractors must omit the sector, add it, or use the full cardioid",
+        == sorted(round(value, 3) for value in (closed, cardioid_sector, full, sector_to_full)),
+        "distractors must omit the circle-sector subtraction, use the full cardioid, "
+        "or add the sector to the full cardioid",
     )
     return numeric_record(
         quadrature, closed, ["polar-area-quadrature", "polar-area-antiderivative"]
