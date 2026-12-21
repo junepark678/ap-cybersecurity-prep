@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-series-minimum-and-endpoint
+  concept: mist-setting
+  evidence_kind: line-graph
+  direction: minimum-not-persistent
+passage:
+  kind: text
+  paragraphs:
+  - A horticulture class compared two misting settings in adjacent greenhouse beds planted with the same
+    leafy crop. At the start of each trial, both beds had the same leaf temperature. Students recorded
+    temperature at five-minute intervals after misting and repeated the procedure on three mornings. The
+    graph shows the mean readings across those trials. The instructor cautions that leaf temperature is
+    only one indicator of plant stress; the class did not measure growth or water use. The students want
+    to determine which setting produced the lowest mean leaf temperature and whether that advantage persisted
+    through the final observation.
+stem:
+- type: paragraph
+  text: Which choice uses the graph to answer both questions?
+options:
+  A: The coarse-mist bed reached 27°C at 10 minutes, lower than the fine-mist bed's 25°C, and ended at
+    the same temperature.
+  B: The fine-mist bed reached 25°C at 10 minutes, the lowest reading shown, but by 20 minutes both beds
+    were at 28°C.
+  C: The fine-mist bed was cooler at every observation, so its advantage persisted through 20 minutes.
+  D: Both beds began at 30°C and ended at 28°C, so neither had a lower minimum.
+key: B
+support:
+  quotes:
+  - A horticulture class compared two misting settings in adjacent greenhouse beds planted wit
+rationale:
+- type: paragraph
+  text: Choice B is correct. Fine mist produced the minimum mean temperature, while the final readings
+    show no remaining temperature difference.
+- type: paragraph
+  text: Choice A is incorrect. At 10 minutes, 25°C is lower than 27°C; the final readings are both 28°C.
+- type: paragraph
+  text: Choice C is incorrect. Both beds read 28°C at 20 minutes, so a difference did not persist through
+    the final observation.
+- type: paragraph
+  text: Choice D is incorrect. The fine-mist bed's 25°C reading at 10 minutes is below both beds' final
+    readings.
+distractors:
+- option: A
+  error: reverses-temperature-order
+  note: At 10 minutes, 25°C is lower than 27°C; the final readings are both 28°C.
+- option: C
+  error: misses-final-convergence
+  note: Both beds read 28°C at 20 minutes, so a difference did not persist through the final observation.
+- option: D
+  error: confuses-endpoint-with-minimum
+  note: The fine-mist bed's 25°C reading at 10 minutes is below both beds' final readings.
+figure:
+  spec: figures/sat-4-r2-upper-q12.fig.yaml
+  svg: figures/sat-4-r2-upper-q12.svg
+  alt: 'Line graph: Cooling in a greenhouse trial. The horizontal axis shows Minutes after misting, with
+    the categories 0, 5, 10, 15 and 20; the vertical axis shows Leaf temperature (°C) from 24 to 30. It
+    shows Fine-mist bed and Coarse-mist bed.'
+  long_description: 'Fine-mist bed by minutes after misting: 0: 30; 5: 27; 10: 25; 15: 26; 20: 28. Coarse-mist
+    bed by minutes after misting: 0: 30; 5: 28; 10: 27; 15: 27; 20: 28.'

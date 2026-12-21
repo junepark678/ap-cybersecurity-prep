@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q19
+slot:
+  number: 19
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: printmaking-workshop
+  evidence_kind: sentence-structure
+  direction: gerund-complement-after-prevent
+passage:
+  kind: text
+  paragraphs:
+  - In a printmaking workshop, an instructor demonstrates how a carved block transfers ink to paper. Students
+    inspect the shallow grooves, roll ink across the raised surface, and press a sheet onto the block.
+    The instructor asks them to clean each tool between colors; otherwise, stray pigment may blur the
+    crisp edges of a design. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Careful cleaning keeps the next color distinct and prevents residue to collect in the grooves.
+  B: Careful cleaning keeps the next color distinct and prevents residue from collecting in the grooves.
+  C: Careful cleaning keeps the next color distinct and prevents residue from collect in the grooves.
+  D: Careful cleaning keeps the next color distinct and prevents residue from being collect in the grooves.
+key: B
+support:
+  quotes:
+  - 'In a printmaking workshop, an instructor demonstrates how a '
+  convention: gerund-complement-after-prevent
+rationale:
+- type: paragraph
+  text: Choice B is correct. The correct answer applies gerund complement after prevent.
+- type: paragraph
+  text: 'Choice A is incorrect. The verb prevents takes a gerund complement: collecting.'
+- type: paragraph
+  text: Choice C is incorrect. The passive phrase requires the past participle collected after being.
+- type: paragraph
+  text: Choice D is incorrect. The passive phrase requires the past participle collected after being.
+distractors:
+- option: A
+  error: gerund-complement
+  note: 'The verb prevents takes a gerund complement: collecting.'
+- option: C
+  error: past-participle-error
+  note: The passive phrase requires the past participle collected after being.
+- option: D
+  error: participle-after-being
+  note: The passive phrase requires the past participle collected after being.

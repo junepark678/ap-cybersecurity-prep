@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q10
+slot:
+  number: 10
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-bounded-effect
+  concept: paper-coating
+  evidence_kind: controlled-test
+  direction: lamp-only
+passage:
+  kind: text
+  paragraphs:
+  - A materials team tested two coatings on identical paper strips. Each coating was applied at the same
+    thickness; half of each set was exposed to a bright lamp and half kept in darkness. After 30 days,
+    lamp-exposed strips with coating P retained more color than lamp-exposed uncoated strips. In darkness,
+    both kinds changed very little. A second batch showed the same pattern. Because the lamp’s spectrum
+    differed from daylight, the team did not claim the result predicts how books fade on a shelf.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported?
+options:
+  A: Under the tested lamp, coating P reduced color loss; its daylight effect is still unknown.
+  B: Coating P prevents fading under every kind of light and in all conditions.
+  C: Coating P kept the strips in darkness from changing much, unlike the uncoated strips.
+  D: Coating P retains more color than any other coating tested by the materials team.
+key: A
+support:
+  quotes:
+  - same thickness
+  - retained more color than lamp-exposed uncoated strips
+rationale:
+- type: paragraph
+  text: Choice A is correct. The repeated comparison supports a limited conclusion under the lamp; the
+    team leaves daylight effects unresolved.
+- type: paragraph
+  text: Choice B is incorrect. Only one lamp was tested.
+- type: paragraph
+  text: Choice C is incorrect. Uncoated strips in darkness changed very little too.
+- type: paragraph
+  text: Choice D is incorrect. Only uncoated strips served as comparison.
+distractors:
+- option: B
+  error: universalizes-test
+  note: Only one lamp was tested.
+- option: C
+  error: misattributes-control
+  note: Uncoated strips in darkness changed very little too.
+- option: D
+  error: invents-comparator
+  note: Only uncoated strips served as comparison.

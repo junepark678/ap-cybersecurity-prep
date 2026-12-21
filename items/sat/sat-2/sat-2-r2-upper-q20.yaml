@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: verb-tense-and-agreement
+  concept: past-perfect-sequence
+  evidence_kind: plural-subject-and-time-marker
+  direction: match-completed-prior-action
+passage:
+  kind: text
+  paragraphs:
+  - A botanist tracked the growth of a vine whose leaves unfurl at night. In the greenhouse, the leaves
+    opened after dusk even when the air temperature stayed nearly constant. The botanist then shaded half
+    the plants during the day, while the rest received ordinary daylight. By the end of the week, the
+    shaded plants ______ fewer new leaves than the others.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: had produced
+  B: produces
+  C: has produced
+  D: was producing
+key: A
+support:
+  quotes:
+  - By the end of the week
+  - the shaded plants
+  convention: past-perfect-sequence
+rationale:
+- type: paragraph
+  text: Choice A is correct. The phrase ‘By the end of the week’ places the measured production before
+    a later past reference point, so past perfect had produced fits.
+- type: paragraph
+  text: Choice B is incorrect. The plural subject ‘plants’ requires a plural verb, and the past-time context
+    rules out present tense.
+- type: paragraph
+  text: Choice C is incorrect. The sentence locates the comparison at a completed point in the past, so
+    past perfect is needed.
+- type: paragraph
+  text: Choice D is incorrect. ‘Plants’ is plural, and the sentence reports the completed number of leaves
+    by a past deadline.
+distractors:
+- option: B
+  error: present-tense-agreement
+  note: The plural subject ‘plants’ requires a plural verb, and the past-time context rules out present
+    tense.
+- option: C
+  error: present-perfect-for-past-sequence
+  note: The sentence locates the comparison at a completed point in the past, so past perfect is needed.
+- option: D
+  error: singular-agreement-and-aspect
+  note: ‘Plants’ is plural, and the sentence reports the completed number of leaves by a past deadline.
