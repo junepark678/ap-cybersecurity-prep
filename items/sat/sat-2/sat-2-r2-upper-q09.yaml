@@ -24,52 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-source-scope
-  concept: council-minutes
+  concept: scope-of-recorded-council-vote
   evidence_kind: historical-evidence
   direction: procedure-not-consensus
 passage:
   kind: text
   paragraphs:
-  - Council minutes say a proposed toll was ‘accepted without dissent.’ The historian initially
-    read this as broad agreement. A schedule in the same volume shows that two delegates had left
-    before the vote; it gives no indication how they would have voted. A clerk, copying the minutes
-    years later, added a margin note listing three petitions against the toll, but did not date
-    them. The historian now separates the recorded outcome among those present from what can be
-    known about wider opinion.
+  - Council minutes say a proposed toll was ‘accepted without dissent.’ The historian first treated
+    the phrase as evidence of broad agreement. A schedule in the same volume records that two delegates
+    had left before the vote. Years later, a clerk copied the minutes and added a margin note listing
+    three petitions against the toll, without dates or names. The historian now distinguishes what
+    the minutes establish about the people who voted from what the surviving record cannot establish
+    about the absent delegates or the wider public.
 stem:
 - type: paragraph
   text: What is the most defensible inference about the historian’s revised interpretation?
 options:
-  A: The absent delegates opposed the toll, as the later petitions show.
-  B: The phrase may cover those present, but not all delegates or the public.
-  C: The margin proves the petitions came before the vote.
-  D: The council unanimously approved the toll because no dissent was recorded.
+  A: The absent delegates opposed the toll, as the petitions demonstrate.
+  B: The minutes establish the voters’ result, not wider opinion.
+  C: The petitions were submitted before the vote and shaped it.
+  D: The whole council unanimously approved the toll.
 key: B
 support:
   quotes:
   - two delegates had left before the vote
-  - did not date them
-  - recorded outcome among those present
+  - without dates or names
+  - what the minutes establish about the people who voted
 rationale:
 - type: paragraph
-  text: Choice B is correct. The record supports the result among those present, not a claim about
-    absent delegates or the wider public.
+  text: Choice B is correct. Two delegates had left before the vote; the undated petitions cannot
+    establish broader opinion.
 - type: paragraph
-  text: Choice A is incorrect. The petitions’ timing is unknown, and nothing records either absent
-    delegate’s position.
+  text: Choice A is incorrect. Neither absent delegate’s view is recorded, and the petitions are
+    undated.
 - type: paragraph
-  text: Choice C is incorrect. The clerk copied the minutes later and supplied no date for the petitions.
+  text: Choice C is incorrect. The margin note gives no date for the petitions.
 - type: paragraph
-  text: Choice D is incorrect. “Without dissent” records no objection among those voting; two delegates
-    were absent and the petitions are undated.
+  text: Choice D is incorrect. The phrase covers those present; two delegates were absent.
 distractors:
 - option: A
   error: assigns-unknown-positions
-  note: The petitions’ timing is unknown, and nothing records either absent delegate’s position.
+  note: Neither absent delegate’s view is recorded, and the petitions are undated.
 - option: C
   error: misreads-chronology
-  note: The clerk copied the minutes later and supplied no date for the petitions.
+  note: The margin note gives no date for the petitions.
 - option: D
   error: expands-vote-scope
-  note: “Without dissent” records no objection among those voting; two delegates were absent and
-    the petitions are undated.
+  note: The phrase covers those present; two delegates were absent.

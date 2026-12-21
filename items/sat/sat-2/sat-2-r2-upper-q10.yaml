@@ -23,54 +23,51 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-bounded-effect
-  concept: museum-interpretive-context
-  evidence_kind: controlled-test
-  direction: lamp-only
+  task_shape: interpret-bounded-comparison
+  concept: archive-folder-stain-monitoring
+  evidence_kind: sampled-before-after-inventory
+  direction: observed-difference-with-confound
 passage:
   kind: text
   paragraphs:
-  - A museum interpreter compared visitor notes from two versions of an exhibit on a woven ceremonial
-    sash. One version placed a maker’s account beside the display; the other presented the sash
-    alone. Notes from the first version more often connected its pattern to the maker’s community,
-    while notes from the second more often described color and technique. Visitors were assigned
-    to versions on alternating days, and the interpreter cautioned that the notes show how these
-    visitors wrote, not what all museumgoers understood.
+  - A conservator compared inventory reports for two groups of archival letters. In one group, staff
+    used a new acid-free folder; the other remained in its original paper sleeve. After six months,
+    the new-folder group had fewer newly observed stains, while both groups already contained some
+    older marks. The reports describe only the sampled letters, and staff handled the folders during
+    different shifts. The conservator therefore treats the difference as a reason for further monitoring
+    rather than proof that the folder alone prevented damage.
 stem:
 - type: paragraph
   text: Which conclusion is best supported?
 options:
-  A: The maker’s account may have prompted more visitors to connect the pattern with its community.
-  B: The maker’s account may have ensured that every visitor understood the pattern’s cultural meaning.
-  C: The sash alone may have prompted more visitors to discuss its community than its appearance.
-  D: The notes may establish that visitors on alternating days held different beliefs about the
-    community.
+  A: The sample had fewer new stains with folders, though cause is uncertain.
+  B: The folders eliminated every stain from all the archive’s letters.
+  C: Original sleeves produced fewer new stains than the folders.
+  D: One shift handled letters more carefully than the other.
 key: A
 support:
   quotes:
-  - more often connected its pattern to the maker’s community
-  - more often described color and technique
-  - not what all museumgoers understood
+  - the new-folder group had fewer newly observed stains
+  - both groups already contained some older marks
+  - handled the folders during different shifts
 rationale:
 - type: paragraph
-  text: Choice A is correct. The notes more often made that connection when the account accompanied
-    the sash, though the result is limited to the visitors observed.
+  text: Choice A is correct. The reports show fewer new stains in that group; different shifts and
+    a limited sample leave cause uncertain.
 - type: paragraph
-  text: Choice B is incorrect. The interpreter reports a pattern in notes, not universal understanding.
+  text: Choice B is incorrect. Older marks remained, and the reports cover only a sample.
 - type: paragraph
-  text: Choice C is incorrect. The notes from the sash-alone version more often described color
-    and technique.
+  text: Choice C is incorrect. The reports found fewer newly observed stains in the new-folder group.
 - type: paragraph
-  text: Choice D is incorrect. The notes record written descriptions, not visitors’ beliefs, and
-    the passage does not establish why any individual wrote as they did.
+  text: Choice D is incorrect. The groups were handled on different shifts, but staff behavior was
+    not compared.
 distractors:
 - option: B
-  error: universalizes-response
-  note: The interpreter reports a pattern in notes, not universal understanding.
+  error: universalizes-and-erases
+  note: Older marks remained, and the reports cover only a sample.
 - option: C
   error: reverses-comparison
-  note: The notes from the sash-alone version more often described color and technique.
+  note: The reports found fewer newly observed stains in the new-folder group.
 - option: D
-  error: confuses-notes-with-beliefs
-  note: The notes record written descriptions, not visitors’ beliefs, and the passage does not establish
-    why any individual wrote as they did.
+  error: infers-unmeasured-cause
+  note: The groups were handled on different shifts, but staff behavior was not compared.
