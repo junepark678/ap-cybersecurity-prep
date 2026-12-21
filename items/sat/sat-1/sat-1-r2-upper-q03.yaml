@@ -31,9 +31,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'The art historian''s catalogue essay on the forgotten portraitist is ______: it neither inflates
-    his modest talent into genius nor sneers at the stiffness of his figures, but sets out what he attempted,
-    what his patrons wanted, and where the finished canvases fall short of both.'
+  - 'The art historian''s catalogue essay on the forgotten portraitist is ______: it praises the unusual
+    control of light in three canvases, then traces how the portraitist''s stiff poses failed to meet his
+    patrons'' requests for lively likenesses. The essay also notes that the painter deliberately used
+    rigid poses to signal civic formality, while distinguishing that aim from the patrons'' unmet requests.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -45,27 +46,20 @@ options:
 key: D
 support:
   quotes:
-  - neither inflates his modest talent into genius nor sneers at the stiffness of his figures
-  - where the finished canvases fall short of both
+  - praises the unusual control of light in three canvases
+  - distinguishing that aim from the patrons' unmet requests
 rationale:
 - type: paragraph
-  text: Choice D is correct. The essay neither exaggerates the painter’s talent nor mocks his figures;
-    it also compares the canvases with both the painter’s aims and his patrons’ wishes. Judicious describes
-    an assessment that weighs those standards without excusing the shortcomings.
+  text: Choice D is correct. The essay recognizes a specific artistic strength while identifying a concrete failure against the patrons' wishes. It then accounts for the stiffness as intentional civic signaling without treating that aim as satisfying the patrons. Judicious describes this reasoned assessment of evidence on both sides.
 - type: paragraph
-  text: Choice A suggests that the essay overlooks faults, although it identifies where the canvases fall
-    short. Choice B suggests contempt, although the essay avoids sneering and considers the painter’s
-    aims. Choice C suggests uncertainty, although the essay states its judgments directly.
+  text: Choice A suggests undue indulgence, but the essay explicitly says the poses failed to meet the patrons' requests. Choice B suggests contempt, but the essay praises control of light and explains the poses' civic purpose. Choice C suggests hesitation, but the essay makes definite judgments about both the technique and its reception.
 distractors:
 - option: A
   error: overlooks-shortcomings
-  note: Suggests that the essay excuses the painter, although it identifies how the canvases fall short
-    of both aims and patrons’ wishes.
+  note: The essay says the poses failed to meet the patrons' requests, direct evidence that it does not overlook shortcomings.
 - option: B
   error: mistakes-balance-for-contempt
-  note: Suggests contempt for the figures, although the essay avoids sneering while still judging the
-    work.
+  note: The essay praises the light and explains the rigid poses' civic purpose, evidence inconsistent with contemptuous dismissal.
 - option: C
   error: mistakes-restraint-for-hesitation
-  note: Suggests uncertainty, although the essay directly compares the canvases with the painter’s aims
-    and patrons’ wishes.
+  note: The essay states that the poses failed the patrons' request and served a separate civic aim, so its assessment is definite rather than hesitant.

@@ -30,7 +30,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The narrator of the novel describes her childhood street in such ______ detail, from the number of steps on each porch to the color of every shutter, that early reviewers praised the author's memory. Only in the final chapter does the narrator admit that she has not seen the street in thirty years and has rebuilt it from half-remembered scraps.
+  - The narrator describes her childhood street in such ______ detail—twelve steps on the blue house's porch, green shutters on the corner house—that early reviewers praised her memory. In the final chapter, she explains that she copied the step count from a childhood notebook but reconstructed the corner house's shutters from a vague image. She had not seen the street in thirty years.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -42,20 +42,22 @@ options:
 key: A
 support:
   quotes:
-  - from the number of steps on each porch to the color of every shutter
-  - early reviewers praised the author's memory
+  - twelve steps on the blue house's porch, green shutters on the corner house
+  - copied the step count from a childhood notebook but reconstructed the corner house's shutters from a vague image
 rationale:
 - type: paragraph
-  text: Choice A is correct. The narrator lists specifics as small as the number of steps on each porch and the color of every shutter, and reviewers praised the author's memory for them. Such a list makes the description seem painstaking, and exacting means precise and demanding in this way. The final chapter shows that the street was rebuilt from memory, but the reviewers' praise concerns the impression the detail makes.
+  text: >-
+    Choice A is correct. The porch's exact step count and the shutter color make the description seem painstaking, so exacting fits the reviewers' praise. The final chapter complicates that praise: one detail came from a notebook, while another was reconstructed vaguely. The specificity of the account therefore does not establish that the narrator remembers the street accurately or completely.
 - type: paragraph
-  text: Choice B means sad or thoughtful; the passage gives no evidence about the mood of the description. Choice C means scant, the reverse of describing every step and shutter. Choice D suggests decoration, but a list of counted steps and shutter colors reads as painstaking, and ornament alone would not explain the praise for memory.
+  text: >-
+    Choice B means sad or thoughtful; neither the praise nor the notebook and vague image concern mood. Choice C means scant, but the porch count and shutter color are precise particulars. Choice D suggests decoration, yet the passage distinguishes a documented count from a reconstructed color; the detail is not presented as embellishment.
 distractors:
 - option: B
   error: unsupported-mood
-  note: Introduces a mood that the passage never describes.
+  note: The notebook and reconstructed image explain sources and reliability, not a sad or thoughtful mood.
 - option: C
   error: opposite-meaning
-  note: Means economical or scant, the reverse of describing every porch step and every shutter.
+  note: The passage gives a precise count and color; sparse description would not explain those particulars.
 - option: D
   error: decorative-for-painstaking
-  note: Suggests decoration, but counted steps and listed shutter colors read as painstaking, and ornament alone would not earn praise for memory.
+  note: The count is copied from a notebook and the color is an attempted recollection, so the passage frames the details as evidence of apparent memory rather than decorative additions.
