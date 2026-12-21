@@ -1,13 +1,13 @@
 schema_version: 1
 id: sat-2-r1-q11
 kind: bar-graph
-title: Minutes to map shoreline sections
+title: Mapping time by survey site
 x_label: Survey site
 y_label: Minutes
 categories:
-- North_Cove
-- Reed_Point
-- South_Inlet
+- Cove
+- Point
+- Inlet
 series:
 - id: fixed
   label: Fixed baseline

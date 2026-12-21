@@ -18,7 +18,7 @@ series:
   - 82
   - 68
   - 55
-  - 44
+  - 46
 - id: twice
   label: Two larger doses
   values:
@@ -26,10 +26,10 @@ series:
   - 75
   - 61
   - 51
-  - 43
+  - 39
 y:
   min: 0
-  max: 100
+  max: 120
   step: 20
 scale: 3
 value_labels: true
