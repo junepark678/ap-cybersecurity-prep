@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: compare-with-confound
   concept: seedling-watering
@@ -30,9 +30,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A botanist compared seedling survival under two watering schedules. Each group began with 40 seedlings
-    and received the same total water over 12 days; only timing differed. The table reports the number
-    alive at the end. One unusually warm afternoon occurred, but temperature was not separately controlled.
+  - A botanist compared seedling survival under two watering schedules. Each group began with 40
+    seedlings and received the same total water over 12 days; only timing differed. The table reports
+    the number alive at the end. One unusually warm afternoon occurred, but temperature was not
+    separately controlled.
   table:
     columns:
     - Schedule
@@ -47,32 +48,37 @@ stem:
 - type: paragraph
   text: Which conclusion is best supported?
 options:
-  A: Survival was higher with less frequent watering; the warm afternoon was uncontrolled.
-  B: Less frequent watering increased survival under every condition, though only one trial is reported.
-  C: More frequent watering led to higher survival in these groups, though only one trial is reported.
-  D: Equal total water produced equal survival across schedules, though only one trial is reported.
+  A: Survival was higher with every-third-day watering in this trial, though the warm afternoon
+    was uncontrolled.
+  B: Every-third-day watering increased survival under other conditions as well as in this trial.
+  C: Daily watering produced higher survival in these groups despite the equal total water.
+  D: Equal total water resulted in the same survival under both schedules in this trial.
 key: A
 support:
   quotes:
+  - Each group began with 40 seedlings
   - received the same total water over 12 days
+  - One unusually warm afternoon occurred, but temperature was not separately controlled
 rationale:
 - type: paragraph
-  text: Choice A is correct. Equal-sized groups make survival comparable, and more seedlings survived
-    under less frequent watering. The warm afternoon was uncontrolled.
+  text: Choice A is correct. With 40 seedlings in each group, 31 survived under every-third-day
+    watering and 25 under daily watering; the single warm afternoon was uncontrolled.
 - type: paragraph
-  text: Choice B is incorrect. One trial with an uncontrolled warm afternoon cannot establish a universal
-    effect.
+  text: Choice B is incorrect. The table reports one trial and does not show survival under other
+    conditions.
 - type: paragraph
-  text: Choice C is incorrect. Fewer seedlings survived in that group.
+  text: Choice C is incorrect. The table shows 25 alive with daily watering and 31 with every-third-day
+    watering.
 - type: paragraph
-  text: Choice D is incorrect. Equal input does not mean equal survival.
+  text: 'Choice D is incorrect. The two counts differ: 25 with daily watering and 31 with every-third-day
+    watering.'
 distractors:
 - option: B
-  error: overstates-causality
-  note: One trial with an uncontrolled warm afternoon cannot establish a universal effect.
+  error: overgeneralizes-trial
+  note: The table reports one trial and does not show survival under other conditions.
 - option: C
-  error: reverses-data
-  note: Fewer seedlings survived in that group.
+  error: reverses-counts
+  note: The table shows 25 alive with daily watering and 31 with every-third-day watering.
 - option: D
-  error: confuses-input-outcome
-  note: Equal input does not mean equal survival.
+  error: ignores-count-difference
+  note: 'The two counts differ: 25 with daily watering and 31 with every-third-day watering.'

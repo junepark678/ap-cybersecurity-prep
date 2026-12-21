@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-calibrated-uncertainty
   concept: glassblower-notebook
@@ -30,15 +30,17 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'The glassblower kept a notebook of furnace adjustments, but entries were terse: ‘blue batch—cooler’;
-    ‘rim cloudy—hold longer.’ Years later, an apprentice tried to reproduce a blue bowl from a surviving
-    sketch. She followed the listed temperature and timing, yet her first bowl emerged clear. She noticed
-    that ‘cooler’ followed a page about a different glass mixture. The retired glassblower recalled that
-    blue batches needed a brief pause before shaping, a step absent from the notes. The apprentice added
-    a question mark beside the entry, not a replacement instruction.'
+  - 'The glassblower’s notebook lists terse adjustments beside sketches of several batches: ‘blue
+    batch—cooler’; ‘rim cloudy—hold longer.’ Years later, an apprentice tried to reproduce a blue
+    bowl from one sketch. Her first bowl emerged clear. The word ‘cooler’ sat beneath a page describing
+    a different glass mixture, and the entry did not identify which sketch it accompanied. The retired
+    glassblower recalled that blue batches needed a brief pause before shaping, a step absent from
+    the notes. The apprentice placed a question mark beside ‘cooler’ but left the instruction in
+    place.'
 stem:
 - type: paragraph
-  text: What is the most reasonable inference about the apprentice’s decision to add a question mark?
+  text: What is the most reasonable inference about the apprentice’s decision to add a question
+    mark?
 options:
   A: She decided the sketch must depict a clear bowl rather than a blue one.
   B: She confirmed that the written temperature was correct and only the sketch was wrong.
@@ -47,27 +49,31 @@ options:
 key: D
 support:
   quotes:
-  - a different glass mixture
-  - a brief pause before shaping
+  - did not identify which sketch it accompanied
+  - Her first bowl emerged clear
+  - left the instruction in place
 rationale:
 - type: paragraph
-  text: Choice D fits the uncertain page context and the failed attempt. The recalled pause is absent
-    from the notes, so she marks doubt rather than claiming a definitive correction.
+  text: Choice D is correct. Because the note’s placement does not identify its sketch and the first
+    attempt yielded clear glass, she cannot tell whether “cooler” was meant for the blue batch.
 - type: paragraph
-  text: Choice A is incorrect. The sketch remains her model; the clear result prompts her to question
-    the notes.
+  text: Choice A is incorrect. She still uses the blue-bowl sketch as her model; the unclear note,
+    not the sketch, is marked.
 - type: paragraph
-  text: Choice B is incorrect. Neither the experiment nor the recollection resolves the ambiguity that
-    way.
+  text: Choice B is incorrect. The first result and the retired glassblower’s recollection leave
+    the note’s intended application uncertain.
 - type: paragraph
-  text: Choice C is incorrect. Her question mark targets one entry; she does not discard the notebook.
+  text: Choice C is incorrect. She leaves the entry in place and questions only its application,
+    rather than discarding every instruction.
 distractors:
 - option: A
-  error: reverses-evidence
-  note: The sketch remains her model; the clear result prompts her to question the notes.
+  error: misidentifies-doubt
+  note: She still uses the blue-bowl sketch as her model; the unclear note, not the sketch, is marked.
 - option: B
-  error: claims-resolution
-  note: Neither the experiment nor the recollection resolves the ambiguity that way.
+  error: claims-certainty
+  note: The first result and the retired glassblower’s recollection leave the note’s intended application
+    uncertain.
 - option: C
-  error: overgeneralizes-doubt
-  note: Her question mark targets one entry; she does not discard the notebook.
+  error: overgeneralizes-question
+  note: She leaves the entry in place and questions only its application, rather than discarding
+    every instruction.

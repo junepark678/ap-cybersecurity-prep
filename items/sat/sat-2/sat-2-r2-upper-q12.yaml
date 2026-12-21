@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: interpret-before-after-concurrent-change
   concept: petition-name-usage
@@ -30,11 +30,12 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A municipal historian examined whether a street-renaming program affected how often residents used
-    old and new names in council petitions. The graph compares two districts before and after the program;
-    A0 and B0 are before, A1 and B1 after. The districts had similar starting shares, but the program
-    was introduced alongside a new petition form that printed the official street names. The historian
-    cautions that the graph tracks wording in petitions, not residents’ speech outside the council process.
+  - A municipal historian examined whether a street-renaming program affected the names residents
+    used in council petitions. The graph compares each district before and after the program; A
+    Before and B Before are the starting shares, and A After and B After are the later shares. Both
+    districts began near one another. The program coincided with a redesigned petition form that
+    printed official street names, so the historian cautions that the graph tracks petition wording,
+    not residents’ speech beyond the council process.
 stem:
 - type: paragraph
   text: Which inference is best supported by the graph and passage?
@@ -46,33 +47,38 @@ options:
 key: C
 support:
   quotes:
-  - tracks wording in petitions, not residents’ speech outside the council process
+  - Both districts began near one another.
+  - a redesigned petition form that printed official street names
+  - the graph tracks petition wording, not residents’ speech beyond the council process
 rationale:
 - type: paragraph
-  text: Choice C is supported by the rise in both districts. The new form changed at the same time, so
-    the graph cannot isolate the program’s effect; petition wording also does not establish everyday speech.
+  text: Choice C is correct. Both districts show increases in new-name use (32 to 68 and 35 to 71),
+    but the simultaneous form change prevents attributing those increases to the program alone.
 - type: paragraph
-  text: Choice A is incorrect. The concurrent form change and petition-only measure block that broad causal
-    conclusion.
+  text: Choice A is incorrect. Both the form change and the program coincide with the rise, and
+    the data cover petitions rather than speech across the city.
 - type: paragraph
-  text: Choice B is incorrect. The graph shows the new-name share increasing, so the old-name share falls.
+  text: Choice B is incorrect. In both districts the new-name share rises, from 32 to 68 and from
+    35 to 71; the old-name share falls.
 - type: paragraph
-  text: Choice D is incorrect. The passage states that starting shares were similar.
+  text: 'Choice D is incorrect. The starting shares are close: 32 and 35 percent.'
 distractors:
 - option: A
-  error: causal-population-overreach
-  note: The concurrent form change and petition-only measure block that broad causal conclusion.
+  error: causal-and-population-overreach
+  note: Both the form change and the program coincide with the rise, and the data cover petitions
+    rather than speech across the city.
 - option: B
-  error: trend-reversal
-  note: The graph shows the new-name share increasing, so the old-name share falls.
+  error: reverses-trend
+  note: In both districts the new-name share rises, from 32 to 68 and from 35 to 71; the old-name
+    share falls.
 - option: D
   error: misreads-baseline
-  note: The passage states that starting shares were similar.
+  note: 'The starting shares are close: 32 and 35 percent.'
 figure:
   spec: figures/sat-2-r2-upper-q12.fig.yaml
   svg: figures/sat-2-r2-upper-q12.svg
-  alt: 'Bar graph: Petitions using new street names. The horizontal axis shows District and period, with
-    the categories A0, A1, B0 and B1; the vertical axis shows Share of petitions (%) from 0 to 100. It
-    shows New name and Old name.'
-  long_description: 'New name by district and period: A0: 32; A1: 68; B0: 35; B1: 71. Old name by district
-    and period: A0: 68; A1: 32; B0: 65; B1: 29.'
+  alt: 'Bar graph: Petitions using new street names. The horizontal axis shows District and period,
+    with the categories A-before, A-after, B-before and B-after; the vertical axis shows Share of
+    petitions (%) from 0 to 100. It shows New name and Old name.'
+  long_description: 'New name by district and period: A-before: 32; A-after: 68; B-before: 35; B-after:
+    71. Old name by district and period: A-before: 68; A-after: 32; B-before: 65; B-after: 29.'

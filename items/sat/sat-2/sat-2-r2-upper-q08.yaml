@@ -20,54 +20,59 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-frames
-  concept: chart-local-knowledge
+  concept: charted-local-knowledge
   evidence_kind: paired-text
   direction: qualified-interpretation
 passage:
   kind: text
   paragraphs:
-  - 'A travel diary praises a coastal chart’s straight channels as orderly. A later novel calls the same
-    chart an instrument of control: its boundary crosses fishing grounds used by several families. The
-    novelist concedes that ships navigate with the chart, but follows a boat that repeatedly leaves its
-    marked route for places the chart leaves unnamed.'
-  - A scholar argues these departures are not geographic errors. They make local knowledge visible beyond
-    the chart’s labels. The scholar cautions that the novel does not show every resident sharing the boat’s
-    route or opposing harbor rules.
+  - In a coastal novel, a harbor chart marks straight channels and a boundary that cuts across fishing
+    grounds used by several families. The narrator notes that cargo ships follow the channels safely,
+    then describes a small boat leaving its marked route for coves absent from the chart. Those
+    detours reveal how residents navigate by seasonal currents and inherited landmarks. The narrator
+    never says the chart is useless or that all residents share this knowledge; the boat belongs
+    to one family.
 stem:
 - type: paragraph
-  text: Which claim would both passages most strongly support about the novelist’s use of the chart?
+  text: Which inference about the novelist’s use of the chart is best supported?
 options:
-  A: The novelist calls the chart useless because its marked channels cannot guide any ship safely.
-  B: The boat’s departure shows every resident rejects the harbor rules and their limits.
-  C: The novelist accepts the chart as complete but objects to its straight channels and borders.
-  D: The chart helps ships navigate but leaves local knowledge unnamed, which the boat’s route makes
-    visible.
+  A: The chart’s practical accuracy makes the family’s route less relevant to understanding the
+    coast.
+  B: The boundary suggests harbor officials barred families from some fishing grounds.
+  C: The family’s route suggests residents generally prefer older navigation methods.
+  D: The family’s detour suggests local knowledge can exceed what the chart records.
 key: D
 support:
   quotes:
-  - repeatedly leaves its marked route
-  - does not show every resident sharing the boat’s route
+  - cargo ships follow the channels safely
+  - Those detours reveal how residents navigate by seasonal currents and inherited landmarks
 rationale:
 - type: paragraph
-  text: Choice D is correct. The diary grants navigational value; the scholar explains what the departures
-    reveal and cautions against generalizing one route.
+  text: Choice D is correct. The channels guide ships, while the detour reveals currents and landmarks
+    omitted from the chart.
 - type: paragraph
-  text: Choice A is incorrect. Both allow that the chart helps ships navigate.
+  text: Choice A is incorrect. The narrator describes safe cargo navigation and also gives the detour
+    interpretive importance; usefulness does not erase that detail.
 - type: paragraph
-  text: Choice B is incorrect. The scholar says the novel does not establish every resident’s view.
+  text: Choice B is incorrect. The boundary crosses fishing grounds, but the passage does not establish
+    officials’ intent or a ban.
 - type: paragraph
-  text: Choice C is incorrect. The route reaches places the chart leaves unnamed.
+  text: Choice C is incorrect. The family uses local knowledge, but the narrator does not compare
+    its reliability or claim a general preference.
 distractors:
 - option: A
-  error: overturns-concession
-  note: Both allow that the chart helps ships navigate.
+  error: overlooks-counterevidence
+  note: The narrator describes safe cargo navigation and also gives the detour interpretive importance;
+    usefulness does not erase that detail.
 - option: B
-  error: overgeneralizes-route
-  note: The scholar says the novel does not establish every resident’s view.
+  error: infers-intent
+  note: The boundary crosses fishing grounds, but the passage does not establish officials’ intent
+    or a ban.
 - option: C
-  error: misstates-critique
-  note: The route reaches places the chart leaves unnamed.
+  error: adds-comparison
+  note: The family uses local knowledge, but the narrator does not compare its reliability or claim
+    a general preference.
