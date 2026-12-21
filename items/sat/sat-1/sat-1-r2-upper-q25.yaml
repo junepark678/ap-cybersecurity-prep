@@ -41,12 +41,12 @@ passage:
   - On a hot day that summer, the roof under the garden was about 8 degrees Celsius cooler than the bare roof next door.
 stem:
 - type: paragraph
-  text: The student wants to identify the garden and its planting date, and describe the garden's runoff as a share of the whole roof's runoff across both phases of the storm. Which choice best meets the goal?
+  text: The student wants to identify the garden and its planting year, and describe its runoff as a share of the whole roof's runoff across both phases of this 2022 storm. Which choice best meets the goal without generalizing beyond this storm?
 options:
-  A: Pinecrest Academy's rooftop garden, planted in 2019 and occupying about 400 of the roof's 1,000 square meters, accounted for 33.75 percent of the whole roof's runoff across both phases of the 2022 storm.
-  B: Pinecrest Academy's rooftop garden, planted in 2019 and occupying about 400 of the roof's 1,000 square meters, accounted for about 40 percent of the whole roof's runoff across both phases of the 2022 storm.
-  C: Pinecrest Academy's rooftop garden, planted in 2019 and occupying about 400 of the roof's 1,000 square meters, accounted for about 45 percent of the whole roof's runoff across both phases of the 2022 storm.
-  D: Pinecrest Academy's rooftop garden, planted in 2019 and occupying about 400 of the roof's 1,000 square meters, accounted for 30 percent of the whole roof's runoff across both phases of the 2022 storm.
+  A: In the 2022 storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 33.75 percent of the school's total runoff across both phases.
+  B: Pinecrest Academy's rooftop garden, planted in 2019, accounted for 30 percent of the school's total runoff across both phases of a typical storm.
+  C: For a typical storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 33.75 percent of the school's total runoff across both phases.
+  D: Across both phases of the 2022 storm, Pinecrest Academy's rooftop garden, planted in 2019, accounted for 30 percent of the school's total runoff.
 key: D
 support:
   notes:
@@ -55,16 +55,16 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice D is correct. Across both phases, the garden produced 1,800 + 1,800 = 3,600 liters and the rest of the roof produced 2,200 + 6,200 = 8,400 liters. Thus the garden's share was 3,600 / 12,000 = 30 percent. The student must combine both phases; the garden's about 40 percent area share is an independent comparison, not the runoff share. The choice also gives the 2019 planting date and the 2022 storm.
+  text: Choice D is correct. Across both phases of the 2022 storm, the garden produced 1,800 + 1,800 = 3,600 liters and the rest of the roof produced 2,200 + 6,200 = 8,400 liters. Thus the garden's share was 3,600 / 12,000 = 30 percent. D identifies Pinecrest Academy's garden and its 2019 planting year, and limits the runoff claim to this storm.
 - type: paragraph
-  text: Choice A averages the two phase percentages, 45 percent and 22.5 percent, without weighting them by each phase's total runoff; the phase totals differ. Choice B substitutes the garden's about 40 percent share of roof area for its measured runoff share. Choice C uses only the first phase, calculating 1,800 / 4,000 = 45 percent, rather than combining both phases. Only D uses both phases and the whole-storm denominator.
+  text: Choice A averages the two phase percentages, 45 percent and 22.5 percent, without weighting them by each phase's total runoff; the phase totals differ. Choice B gives the measured 30 percent figure but overgeneralizes it to a typical storm. Choice C substitutes the unweighted mean of the two measured phase percentages, 33.75 percent, and also overgeneralizes to a typical storm. Only Choice D gives the measured 30 percent share for this 2022 storm and identifies the garden's planting year.
 distractors:
   - option: A
     error: unweighted-average
     note: The phase percentages are 45 percent and 22.5 percent, but their runoff totals differ; the whole-storm share is (1,800 + 1,800) / (1,800 + 2,200 + 1,800 + 6,200) = 30 percent.
   - option: B
-    error: area-runoff-confusion
-    note: About 40 percent is the garden's approximate area share; adding the phase runoff volumes gives a 30 percent runoff share.
+    error: scope-overgeneralization
+    note: The measured 30 percent share is supported for this 2022 storm only, not for a typical storm.
   - option: C
-    error: incomplete-period
-    note: The 1,800 / 4,000 calculation uses only the first phase; combining both phases gives 3,600 / 12,000 = 30 percent.
+    error: unweighted-average-overgeneralized
+    note: 33.75 percent is the unweighted mean of the two measured phase percentages; the whole-storm share is 30 percent, and the notes do not establish a typical-storm result.
