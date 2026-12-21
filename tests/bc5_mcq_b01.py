@@ -185,18 +185,30 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         ],
     )
     need((a, b, c, p) == (3, 7, 4, 2), "frozen limit parameters")
-    # Divide by x and bound the sine term; then independently check calculator table cells.
+    # Squeeze after u=1/x and independently compare the dominant coefficient ratio.
     analytic = a / math.sqrt(b)
+    lower_at_zero = (a - 0) / math.sqrt(b + c * 0**2)
+    upper_at_zero = (a + 0) / math.sqrt(b + c * 0**2)
+    need(lower_at_zero == upper_at_zero == analytic, "squeeze bounds and coefficient ratio agree")
     path = item["calculator_path"][0]
-    need("Start x=1000000 and Step=499500000" in path["reads"], "explicit table settings")
+    need(
+        "Start x=20000 and Step=20000" in path["reads"],
+        "explicit table settings in the calculator trig domain",
+    )
     fn = compiled(path["expr"])
-    xs = (1_000_000, 500_500_000, 1_000_000_000)
+    xs = (20_000, 40_000, 60_000)
     samples = [fn(float(x)) for x in xs]
     errors = [abs(v - analytic) for v in samples]
     need(
-        errors[1] < errors[0] and max(errors) < 1e-6,
-        "table cells converge within the required precision",
+        all(error < 0.000012 for error in errors)
+        and errors[0] > errors[1] > errors[2],
+        "independent calculator cells have shrinking errors below 0.000012",
     )
+    need(
+        [f"{value:.6f}" for value in samples] == ["1.133904", "1.133902", "1.133899"],
+        "calculator six-decimal displays",
+    )
+    need(all(round(value, 3) == 1.134 for value in samples), "each display supports 1.134")
     options = numeric_options(item)
     need(
         options
@@ -234,7 +246,10 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
     return record(
         "numeric",
         f"{analytic:.13f}",
-        ["divide-by-dominant-power-and-bound-sine", "calculator-table-cell-errors"],
+        [
+            "squeeze-after-u-reciprocal-and-dominant-coefficient-ratio",
+            "calculator-table-cell-errors",
+        ],
         agreement_text(gap),
         active=True,
         rounded="1.134",

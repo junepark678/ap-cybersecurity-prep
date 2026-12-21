@@ -26,7 +26,7 @@ options:
   A: '0/0; cannot apply because the denominator derivative is zero at the limit.'
   B: '0/0; cannot apply because the numerator derivative is zero at the limit.'
   C: 'After one application the form is still 0/0; cannot apply again.'
-  D: '0/0; can apply once nearby because the denominator derivative is nonzero.'
+  D: '0/0; can apply because the denominator derivative is nonzero near but off 0.'
 key: D
 solution:
 - {type: paragraph, text: 'Direct substitution gives numerator ln(1) − 0 = 0 and denominator 0. The numerator and denominator are differentiable near 0, and the derivative of the denominator is 2x, which is nonzero for x ≠ 0 sufficiently close to 0. After one application the quotient is (2/(1+2x) − 2)/(2x), still 0/0, so the rule applies a second time; the resulting derivative quotient tends to −2.'}
