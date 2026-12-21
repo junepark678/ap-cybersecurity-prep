@@ -43,8 +43,7 @@ rationale:
   text: Choice C is incorrect. Misreads the quadratic formula as \(\sqrt{64}+6/2=11\), leaving the
     numerator ungrouped instead of dividing both terms by 2.
 - type: paragraph
-  text: Choice D is incorrect. Reports the right side of the equation rather than its positive square
-    root.
+  text: Choice D is incorrect. Squares the correct positive root, reporting \(7^2=49\) instead of the root itself.
 distractors:
 - option: A
   error: chooses-negative-root
@@ -53,8 +52,8 @@ distractors:
   error: inflates-root
   note: Misreads the quadratic formula as \(\sqrt{64}+6/2=11\), leaving the numerator ungrouped.
 - option: D
-  error: reports-square
-  note: Reports the right side of the equation rather than its positive square root.
+  error: squares-positive-root
+  note: Squares the correct positive root, reporting 7² = 49 instead of the root itself.
 skeleton: Graph the difference between the two sides of the equation and identify its positive zero.
 params:
   b: 6
