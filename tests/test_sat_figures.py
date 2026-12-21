@@ -118,9 +118,6 @@ def test_a_two_series_graph_keeps_its_title_legend_and_axis_title_apart(
             assert apart, (first, second)
 
 
-@pytest.mark.parametrize("path", [BAR, FUNCTION])
-
-
 @pytest.mark.parametrize("path", [BAR, FUNCTION, POLYGON, TRIANGLE])
 def test_the_committed_figures_are_fresh_and_read_back(path: Path) -> None:
     assert (
