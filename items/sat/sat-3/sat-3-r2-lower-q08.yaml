@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q08
+slot:
+  number: 8
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: unstated-motive
+  concept: story-event
+  evidence_kind: temporal-clue
+  direction: signal-safety
+passage:
+  kind: text
+  paragraphs:
+  - In a village tale, a bell keeper refuses to ring the tower bell during a week of dense rain, although
+    the market master repeatedly asks for it. On the final morning, the keeper rings once, and people
+    emerge carrying dry bundles. The story never explains the delay. A reader may infer that the keeper
+    waited until the bell could signal that the goods had been protected from the storm.
+stem:
+- type: paragraph
+  text: Which choice best states an inference supported by the text?
+options:
+  A: The keeper likely rang when the market goods were safe from the rain.
+  B: The keeper wanted to prevent the villagers from shopping.
+  C: The market master had ordered the keeper to ring every morning.
+  D: The villagers had left the village before the rain began.
+key: A
+support:
+  quotes:
+  - people emerge carrying dry bundles
+rationale:
+- type: paragraph
+  text: Choice A is correct. The villagers emerge with dry bundles just after the keeper rings, supporting
+    the inference that the bell marked a safe moment.
+- type: paragraph
+  text: Choice B is incorrect. The passage gives no sign that the keeper opposed the market.
+- type: paragraph
+  text: Choice C is incorrect. The master asks repeatedly, but no daily order is mentioned.
+- type: paragraph
+  text: Choice D is incorrect. They emerge on the final morning, and the passage says nothing about an
+    earlier departure.
+distractors:
+- option: B
+  error: target-error-1
+  note: The passage gives no sign that the keeper opposed the market.
+- option: C
+  error: target-error-2
+  note: The master asks repeatedly, but no daily order is mentioned.
+- option: D
+  error: target-error-3
+  note: They emerge on the final morning, and the passage says nothing about an earlier departure.

@@ -1,0 +1,38 @@
+schema_version: 1
+id: sat-3-r2-lower-q12
+kind: line-graph
+title: Seedling height under two light schedules
+x_label: Day after planting
+y_label: Mean height (cm)
+categories:
+- '2'
+- '4'
+- '6'
+- '8'
+- '10'
+- '12'
+series:
+- id: long
+  label: Long light period
+  values:
+  - 2.0
+  - 3.1
+  - 4.0
+  - 5.2
+  - 6.1
+  - 7.0
+- id: short
+  label: Short light period
+  values:
+  - 2.0
+  - 2.8
+  - 3.5
+  - 4.1
+  - 4.8
+  - 5.4
+y:
+  min: 0
+  max: 8
+  step: 1
+scale: 24
+value_labels: true

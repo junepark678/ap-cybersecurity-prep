@@ -1,0 +1,35 @@
+schema_version: 1
+id: sat-2-r1-q12
+kind: line-graph
+title: Color retention under bright light
+x_label: Hours of exposure
+y_label: Color retention
+categories:
+- '0'
+- '3'
+- '6'
+- '9'
+- '12'
+series:
+- id: coated
+  label: Coated fabric
+  values:
+  - 95
+  - 90
+  - 84
+  - 78
+  - 72
+- id: control
+  label: Control fabric
+  values:
+  - 95
+  - 82
+  - 69
+  - 57
+  - 46
+y:
+  min: 40
+  max: 100
+  step: 10
+scale: 20
+value_labels: true
