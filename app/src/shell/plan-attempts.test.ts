@@ -12,6 +12,7 @@ import { maxTypedResponseLength } from '../engine/validation';
 import { createPlanAttempts, maxPlanFileBytes, parsePlanFile, readPlanFile, serializePlanAttempt } from '../storage/plan-attempts';
 import { local } from '../testing/local-storage';
 import { response } from '../testing/session-fixtures';
+import { planFixture } from '../testing/plan-fixture';
 import { text } from '../text/catalogue';
 import { PlanSittingScreen } from './plan-sitting';
 
@@ -19,6 +20,14 @@ const snapshotValidation = { inspect: inspectPlanSnapshot, fits: fitsPlanSnapsho
 
 const options: PlanOptions = { timing: 'standard', allowEarlyEnd: true, clockOnExit: 'freezes' };
 const clock = { now: () => 1000 };
+
+it('keeps AB and BC synthetic forms in separate save and import identities', () => {
+  const ab = planFixture('fx-ab-score').exam;
+  const bc = planFixture('fx-bc-score').exam;
+  expect(planIdentity(ab)).toBe('calculus-ab/may-2027/fx-ab-score');
+  expect(planIdentity(bc)).toBe('calculus-bc/may-2027/fx-bc-score');
+  expect(planIdentity(ab)).not.toBe(planIdentity(bc));
+});
 
 function deferred<T = void>() {
   let resolve!: (value: T) => void;
@@ -154,6 +163,25 @@ it('isolates two q01 items and rejects an exact-hash snapshot offered to a diffe
   await reopened.ready;
   expect(reopened.getState().items.q01.response).toBe('A');
 });
+
+it.each([['fx-ab-score', 'fx-bc-score'], ['fx-bc-score', 'fx-ab-score']])(
+  'rejects importing %s into %s with a matching local item id and hash', async (sourceForm, targetForm) => {
+    const source = fixture(sourceForm);
+    // Deliberately collide on the edition, form, all item IDs and the package hash.
+    const target = fixture(sourceForm);
+    target.manifest.plan.program = fixture(targetForm).manifest.plan.program;
+    const id = source.manifest.plan.modules[0].items[0].id;
+    const store = createPlanAttempts(snapshotValidation, null);
+    const from = start(source, store);
+    await from.ready;
+    await from.dispatch({ type: 'begin' });
+    await from.dispatch({ type: 'respond', id, value: 'A' });
+    const file = parsePlanFile(store.export(source, 'first'));
+    expect(file.state.items[id].response).toBe('A');
+    await expect(store.import(target, { ...file, id: 'new' })).rejects.toThrow('Invalid attempt file');
+    await store.import(source, { ...file, id: 'new' });
+  }
+);
 
 it('a second owner supersedes the first without replaying its edits', async () => {
   const source = local();

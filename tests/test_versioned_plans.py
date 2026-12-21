@@ -386,6 +386,63 @@ def test_fx_bc_score_has_six_rubrics_and_a_current_compiled_copy(tmp_path: Path)
     assert files(out) == files(ROOT / "app/e2e/fixtures/plans/fx-bc-score")
 
 
+def test_fx_ab_score_is_synthetic_ab_scoped_and_compiles(tmp_path: Path) -> None:
+    form = ROOT / "exams/fixtures/fx-ab-score"
+    plan = json.loads((form / "plan.json").read_text())
+    assert plan["program"] == "calculus-ab" and plan["profile"] == "calculus-ab/1"
+    assert [s.get("minutes") for s in plan["slots"] if s["type"] == "break"] == [10]
+    assert [len(m["items"]) for m in plan["modules"]] == [29, 13, 2, 4]
+    assert all(item["strand"] for m in plan["modules"] for item in m["items"])
+    errors = validate_plan(plan)
+    assert not errors
+    out = tmp_path / "compiled"
+    compile_plan(form, out)
+    assert files(out) == files(ROOT / "app/e2e/fixtures/plans/fx-ab-score")
+    from apcy.yamlio import load_yaml
+
+    registry = load_yaml(ROOT / "blueprints/calculus-bc/strands.yaml")
+    ab_units = {row["unit"] for row in registry["strands"] if row["scope"] == "ab"}
+    represented_units = {
+        int(item["strand"].split("-", 1)[0][1:])
+        for module in plan["modules"] for item in module["items"]
+    }
+    assert represented_units == ab_units
+
+    mutations = [
+        (lambda item: item.pop("strand"), "profile.strand"),
+        (lambda item: item.__setitem__("strand", "not-a-strand"), "profile.strand"),
+        (lambda item: item.__setitem__("strand", ["u1-squeeze"]), "profile.strand"),
+        (lambda item: item.__setitem__("strand", "u9-parametric-derivative"), "profile.strand"),
+    ]
+    for mutate, expected in mutations:
+        broken = json.loads(json.dumps(plan))
+        mutate(broken["modules"][0]["items"][0])
+        assert expected in {error[0] for error in validate_plan(broken)}
+    for field, value in (
+        ("program", "calculus-bc"), ("profile", "calculus-bc/1"), ("profile", "fixture-paper/1"),
+    ):
+        broken = json.loads(json.dumps(plan))
+        broken[field] = value
+        assert "profile.program" in {error[0] for error in validate_plan(broken)}
+
+
+@pytest.mark.parametrize("scope", [None, "ab-and-bc", ["ab"]])
+def test_calculus_profile_rejects_unsupported_strand_scope(tmp_path, monkeypatch, scope) -> None:
+    import apcy.versioned as versioned
+
+    profile_root = tmp_path / "profiles"
+    (profile_root / "calculus-ab").mkdir(parents=True)
+    profile = json.loads((ROOT / "profiles/calculus-ab/1.json").read_text())
+    if scope is None:
+        del profile["calculus_strand_scope"]
+    else:
+        profile["calculus_strand_scope"] = scope
+    write_json(profile_root / "calculus-ab/1.json", profile)
+    monkeypatch.setattr(versioned, "ROOT", tmp_path)
+    plan = json.loads((ROOT / "exams/fixtures/fx-ab-score/plan.json").read_text())
+    assert "profile.invalid" in {error[0] for error in validate_plan(plan)}
+
+
 def test_fx_bc_frq_written_parts_compile_without_keys(tmp_path: Path) -> None:
     """#360: six handwritten prompts in lettered parts. The manifest names each item's part
     letters, the question assets carry each part's stem, and no worked answer or rubric line
@@ -457,6 +514,25 @@ def test_compile_and_validate_refuse_invalid_written_feedback(
     assert not output.exists()
     assert validate_main([str(source)]) == 1
     assert re.search(message, capsys.readouterr().err)
+
+
+def test_ab_written_feedback_units_must_be_in_scope(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    shutil.copytree(ROOT / "exams/fixtures/fx-bc-frq", source)
+    plan = json.loads((source / "plan.json").read_text())
+    plan.update(program="calculus-ab", profile="calculus-ab/1")
+    for module in plan["modules"]:
+        for item in module["items"]:
+            item["strand"] = "u1-squeeze"
+    write_json(source / "plan.json", plan)
+    compile_plan(source, tmp_path / "valid")
+    key = source / "keys/frq-a.json"
+    answers = json.loads(key.read_text())
+    answers["fx-bc-frq-frq-a-q01"]["scoring"]["feedback"]["parts"][0]["unit"] = 10
+    write_json(key, answers)
+    with pytest.raises(ValueError, match="profile.unit"):
+        compile_plan(source, tmp_path / "invalid")
+    assert validate_main([str(source)]) == 1
 
 
 def test_validate_accepts_a_plan_directory_and_plan_json(
