@@ -21,7 +21,7 @@ provenance:
     family: claude
   original: true
   statement: >-
-    The passage is invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) added a short bridge and revised the transition choices and rationale to test an example relation.
+    The passage is invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the transition choices and rationale to test an example relation.
 fingerprint:
   task_shape: choose-transition
   concept: statement-followed-by-example
@@ -30,7 +30,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - During drought, visible growth may stop even when a moss remains alive. Researchers distinguish visible growth from survival during dormancy. ______ some mosses of the high desert survive months of drought by drying out almost completely and then turning green again within hours of the next rain.
+  - Drought can halt moss growth without killing it. Greening marks resumed growth; survival means the moss stayed alive while dormant. ______ High-desert moss can survive months dried out, then green after rain.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -42,10 +42,10 @@ options:
 key: A
 support:
   quotes:
-  - Researchers distinguish visible growth from survival during dormancy.
+  - survival means the moss stayed alive
 rationale:
 - type: paragraph
-  text: Choice A is correct. The added sentence distinguishes visible growth from survival during dormancy, and the final sentence illustrates the latter with a specific case. For instance introduces that example.
+  text: Choice A is correct. The prior claims distinguish the observable return of activity from the continued life that makes a return possible. The example's dried interval establishes survival; turning green marks resumed activity, not growth throughout the drought. For instance introduces the case that makes both claims concrete.
 - type: paragraph
   text: Choice B would shift to something occurring at the same time, but the final sentence gives a specific example of survival during dormancy. Choice C would present drought survival as a result of the distinction. Choice D would suggest a likeness rather than introduce a specific example.
 distractors:

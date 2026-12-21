@@ -33,7 +33,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a teaching case about the invented town of Tarrow, many accounts credit the mayor's speech of 1891 for the town's clean-water law. The speech was widely admired, and the council passed the law three months later. ______ the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made.
+  - In a teaching case about the invented town of Tarrow, popular accounts credit the mayor's speech of 1891 for the town's clean-water law. The speech was widely admired, and the council passed the law three months later. ______ the council's minutes show that a committee had drafted the law two years earlier and that the speech merely announced a decision already made.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -45,10 +45,10 @@ options:
 key: A
 support:
   quotes:
-  - many accounts credit the mayor's speech of 1891 for the town's clean-water law
+  - popular accounts credit the mayor's speech of 1891 for the town's clean-water law
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The first two sentences present the case for crediting the speech: it was admired, and the law followed it. The final sentence turns to the minutes, whose earlier draft and already-made decision undermine that apparent link. Even so marks this reversal in the argument.'
+  text: Choice A is correct. The popular chronology and the speech's admiration can make it seem that the speech caused the law, but neither establishes that link. The minutes provide documentary evidence that drafting and the decision came earlier. Even so concedes the apparent force of the chronology before undercutting the credit assigned to the speech.
 - type: paragraph
   text: Choice B would signal that the minutes support a parallel account, but their timeline challenges the speech's credited role. Choice C would frame the minutes as an instance of the speech's influence, though they show the decision preceded it. Choice D would make the minutes a consequence of the speech, though they document earlier work and a decision already made.
 distractors:

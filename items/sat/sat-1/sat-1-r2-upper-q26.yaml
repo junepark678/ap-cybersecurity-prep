@@ -38,17 +38,17 @@ passage:
   notes:
   - The Daleford Women's Savings Bank opened in 1887 and took deposits only from women.
   - Between 1890 and 1910 the bank made 412 loans to women.
-  - Of those 412 loans, 268 paid for equipment or stock for a shop, dairy or sewing business.
+  - Of those 412 loans, 180 paid for equipment or stock for a shop or dairy, and 88 paid for equipment or stock for a sewing business; the uses do not overlap.
   - In 31 cases the borrower fell behind on payments, though every loan was eventually settled.
   - A local newspaper in 1905 called the bank “a worthy charity.”
 stem:
 - type: paragraph
   text: The student wants one sentence suggesting that the bank's loans mainly supported women's small businesses. It must give the total loans and number used for businesses during the stated period. Which choice most effectively uses relevant information from the notes to accomplish this goal?
 options:
-  A: Between 1890 and 1910, 268 of the Daleford Women's Savings Bank's 412 loans to women supported shop, dairy, or sewing businesses; thus, most women borrowers used their loans for business.
-  B: Between 1890 and 1910, 268 of the Daleford Women's Savings Bank's 412 loans to women supported shop, dairy, or sewing businesses, so business loans were a majority of the bank's loans in 1890–1905.
-  C: Between 1890 and 1910, 268 of the 412 Daleford Women's Savings Bank loans to women supported shop, dairy, or sewing businesses, meaning most of the money the bank lent went to businesses.
-  D: Of the 412 loans that the Daleford Women's Savings Bank made to women between 1890 and 1910, 268 paid for equipment or stock for a shop, dairy or sewing business.
+  A: Between 1890 and 1910, 180 of the Daleford Women's Savings Bank's 412 loans to women supported shops or dairies and 88 supported sewing businesses, so most women borrowers used loans for business.
+  B: Between 1890 and 1910, 180 of the Daleford Women's Savings Bank's 412 loans to women supported shops or dairies and 88 supported sewing businesses, so these uses made up most loans in 1890–1905.
+  C: Between 1890 and 1910, 180 of the Daleford Women's Savings Bank's 412 loans to women supported shops or dairies and 88 supported sewing businesses, so most of the money lent went to those businesses.
+  D: Between 1890 and 1910, 180 of the Daleford Women's Savings Bank's 412 loans to women supported shops or dairies and 88 supported sewing businesses, so most loans supported these business uses during that period.
 key: D
 support:
   notes:
@@ -56,16 +56,16 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice D is correct. It gives the period, the total of 412 loans, and the 268 loans used for shop, dairy, or sewing business equipment or stock. Since 268 is more than half of 412, the comparison supports the claim that the loans mainly helped women run small businesses.
+  text: Choice D combines the two nonoverlapping business counts, 180 and 88, to establish 268 business loans out of 412 total loans during 1890–1910. Because 268 exceeds half of 412, it supports a majority claim about loans in that period. A switches the denominator to women borrowers, B narrows the period without evidence, and C makes a claim about money despite having only loan counts.
 - type: paragraph
-  text: Choice A gives the business count and total but switches the denominator from all loans to women borrowers; the notes do not say how many individual women borrowed. Choice B combines the 268 business loans with the 412 total loans but applies the result to 1890–1905, even though the counts cover 1890–1910 as a whole. Choice C correctly compares loan counts but then claims most of the money went to businesses; the notes give no loan amounts, so the total number of business loans cannot establish that monetary claim.
+  text: Choice A wrongly infers a majority of borrowers; Choice B applies the counts to a shorter period; and Choice C makes an unsupported claim about money lent. Choice D alone draws the majority inference from the combined loan count against the total for the same full period. The two business categories do not overlap, so their counts can be added.
 distractors:
 - option: A
   error: denominator-switched
-  note: The counts establish a majority of loans, not a majority of individual women borrowers; the notes do not give a borrower total.
+  note: The combined business count is a majority of loans, but the notes give no total number of women borrowers.
 - option: B
   error: period-overreach
-  note: The counts cover 1890–1910 as a whole and do not establish the proportion during 1890–1905.
+  note: The stated counts cover 1890–1910 and do not establish the proportion in 1890–1905.
 - option: C
   error: count-to-value-inference
-  note: The count establishes that most loans were for businesses, but the notes give no loan values from which to conclude most money went there.
+  note: Loan counts establish a majority of loans, but no loan amounts support a claim about most money lent.
