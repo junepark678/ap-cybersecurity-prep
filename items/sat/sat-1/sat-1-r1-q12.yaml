@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-r1-q12
+slot:
+  number: 12
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus: {kind: text, graphic: table}
+  seconds: 90
+  subject_area: science
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The passage and every number in the table are invented for this form; no field study, data set or published text was consulted, and no real research team is described.
+fingerprint:
+  task_shape: choose-data-to-illustrate
+  concept: variable-effect-across-groups
+  evidence_kind: table
+  direction: contrast
+passage:
+  kind: text
+  paragraphs:
+    - "Researchers studying an alpine meadow suspected that warmer soil shortens the time wildflower seeds need to sprout, but that the effect differs from one species to another. They planted seeds of four species in trays kept at two soil temperatures and recorded the average number of days each species took to sprout. They concluded that the benefit of warmer soil is far from uniform."
+  table:
+    columns: [Species, Cool soil (days), Warm soil (days)]
+    rows:
+      - [Lupine, "21", "12"]
+      - [Yarrow, "14", "9"]
+      - [Sedge, "30", "28"]
+      - [Campion, "18", "17"]
+    alt: 'Table with the columns Species and then Cool soil (days), Warm soil (days). Lupine: 21, 12; Yarrow: 14, 9; Sedge: 30, 28; Campion: 18, 17.'
+stem:
+  - type: paragraph
+    text: "Which choice most effectively uses data from the table to illustrate the researchers' conclusion?"
+options:
+  A: Lupine seeds sprouted 9 days sooner in warm soil than in cool soil, whereas sedge seeds sprouted only 2 days sooner.
+  B: Sedge seeds were the slowest to sprout in both soils, needing 30 days in cool soil and 28 days in warm soil.
+  C: Lupine seeds took 12 days in cool soil and 21 days in warm soil, while sedge seeds took 28 days in cool soil and 30 in warm soil.
+  D: Every species sprouted sooner in warm soil than in cool soil, which fits the first part of the researchers' suspicion.
+key: A
+support:
+  quotes:
+    - the benefit of warmer soil is far from uniform
+    - Lupine 21 12
+    - Sedge 30 28
+rationale:
+  - type: paragraph
+    text: "Choice A is correct. The conclusion is that the benefit of warmer soil is far from uniform. Lupine sprouted in 21 days in cool soil and 12 in warm soil, 9 days sooner, while sedge needed 30 days and 28 days, only 2 days sooner, so the two species show very different benefits."
+  - type: paragraph
+    text: "Choice B reports true numbers but only compares sedge with itself, so it shows no difference in the benefit. Choice C swaps the two columns, so its numbers are not in the table. Choice D is true of every row, but it describes the direction of the effect, not how much it differs between species."
+distractors:
+  - option: B
+    error: no-contrast
+    note: Accurate values for one species that say nothing about how the benefit varies across species.
+  - option: C
+    error: swapped-conditions
+    note: Reads the cool-soil column as warm soil and the reverse, so the quoted days are not the table's.
+  - option: D
+    error: wrong-claim-addressed
+    note: A true statement about direction that supports the first part of the suspicion, not the conclusion about uneven benefit.

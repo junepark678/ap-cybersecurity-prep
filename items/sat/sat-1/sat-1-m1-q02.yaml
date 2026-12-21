@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q02
+slot:
+  number: 2
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: coordinate-graph}
+  seconds: 55
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The function, its graph and the four equations are composed for this form from general knowledge of quadratic functions; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-equation-from-graph
+  concept: vertex-form-quadratic
+  evidence_kind: coordinate-graph
+  direction: read-then-write
+stem:
+  - type: paragraph
+    text: 'The graph of the function \(f\) is shown in the \(xy\)-plane.'
+  - type: figure
+  - type: paragraph
+    text: 'Which of the following is an equation of \(f\)?'
+figure:
+  spec: figures/sat-1-m1-q02.fig.yaml
+  svg: figures/sat-1-m1-q02.svg
+  alt: "Graph of the curve y = f(x) on the interval from x = −2 to 4, with 5 marked points."
+  long_description: "Reading from left to right, the curve y = f(x) starts at (−2, 5), falls to a low point at (1, −4) and rises to (4, 5). The curve y = f(x) crosses the x-axis from above to below at x = −1 and crosses the x-axis from below to above at x = 3. The curve y = f(x) has the marked points (−1, 0), (0, −3), (1, −4), (2, −3) and (3, 0)."
+options:
+  A: '\(f(x) = (x + 1)^2 - 4\)'
+  B: '\(f(x) = (x - 1)^2 - 4\)'
+  C: '\(f(x) = (x - 1)^2 + 4\)'
+  D: '\(f(x) = -(x - 1)^2 - 4\)'
+key: B
+rationale:
+  - type: paragraph
+    text: 'Choice B is correct. The graph is a parabola that opens upward with its lowest point, the vertex, at \((1, -4)\), so \(f(x) = (x - 1)^2 - 4\). The marked point \((3, 0)\) checks it: \((3 - 1)^2 - 4 = 0\).'
+  - type: paragraph
+    text: 'Choice A is incorrect because it moves the vertex to \(x = -1\). Choice C is incorrect because it moves the vertex up to \(y = 4\). Choice D is incorrect because it opens the parabola downward. None of them passes through \((0, -3)\), \((1, -4)\) and \((3, 0)\).'
+distractors:
+  - option: A
+    error: horizontal-shift-sign
+    note: Reads a vertex at x = 1 but writes the shift as x + 1, which moves the parabola left instead of right.
+  - option: C
+    error: vertical-shift-sign
+    note: Reads the vertex height 4 without its negative sign, so the vertex would be above the x-axis.
+  - option: D
+    error: opening-direction
+    note: Gives the correct vertex but puts a negative sign in front of the square, so the parabola opens downward.
+skeleton: Read the vertex and the opening direction of a parabola from its graph and choose the vertex-form equation whose signs match.
+params:
+  h: 1
+  power: 2
+  k: 4
+task: 'Which of the following is an equation of \(f\)?'
+bindings:
+  - {in: figure, at: curves.f.expr, text: '(x-<<h>>)^<<power>>-<<k>>'}
+  - {in: figure, at: curves.f.label, text: 'y = f(x)'}

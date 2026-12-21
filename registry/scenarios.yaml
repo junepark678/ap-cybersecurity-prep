@@ -91,3 +91,23 @@ namespaces:
     settings: []
     objects: []
     people: []
+  sat-1:
+    settings: [Harlow Valley, Larkspur Museum of Textiles, Marlowe Street Reading Room, tile mosaic workshop, camera shop, school reading challenge]
+    objects: [Harlow Valley songbook, mosaic panel, mirrorless camera]
+    people: [Ines Calloway, Marit Voss, Dev Aldous, Ada Pruitt]
+  sat-2:
+    settings: []
+    objects: []
+    people: []
+  sat-3:
+    settings: []
+    objects: []
+    people: []
+  sat-4:
+    settings: []
+    objects: []
+    people: []
+  sat-5:
+    settings: []
+    objects: []
+    people: []

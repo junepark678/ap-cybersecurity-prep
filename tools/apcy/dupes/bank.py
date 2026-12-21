@@ -114,6 +114,34 @@ def _figure_lines(data: dict[str, Any]) -> list[str]:
     return [text for key in ("alt", "long_description") if isinstance(text := figure.get(key), str)]
 
 
+def _passage_lines(data: dict[str, Any]) -> list[str]:
+    """The text a student reads before the stem in an SAT record (`passage`): the paragraphs of a
+    text, the labelled texts of a pair, the lead and notes of a notes passage, and a table's cells
+    and alt text. The exam and Calculus BC records have no such field."""
+    passage = data.get("passage")
+    if not isinstance(passage, dict):
+        return []
+    lines: list[str] = []
+    for key in ("paragraphs", "notes"):
+        value = passage.get(key)
+        if isinstance(value, list):
+            lines += [text for text in value if isinstance(text, str)]
+    if isinstance(passage.get("lead"), str):
+        lines.append(passage["lead"])
+    for text in passage.get("texts") or []:
+        if isinstance(text, dict):
+            lines += [p for p in text.get("paragraphs") or [] if isinstance(p, str)]
+    table = passage.get("table")
+    if isinstance(table, dict):
+        columns = table.get("columns")
+        rows = table.get("rows")
+        lines += [" ".join(map(str, columns))] if isinstance(columns, list) else []
+        lines += [" ".join(map(str, row)) for row in rows or [] if isinstance(row, list)]
+        if isinstance(table.get("alt"), str):
+            lines.append(table["alt"])
+    return lines
+
+
 def _norm_lines(
     lines: list[str], masks: RegistryMasks | None, literal_numbers: bool = False
 ) -> list[str]:
@@ -144,6 +172,8 @@ def _classify(data: Any) -> str | None:
         return None
     if "stem" in data and "options" in data:
         return "item"
+    if "stem" in data and isinstance(data.get("key"), list) and isinstance(data.get("slot"), dict):
+        return "item"  # an SAT student-produced response record: a stem and a key, no options
     if _is_bc_frq(data):
         return "bc-frq"
     if "parts" in data and "sources" in data:
@@ -238,7 +268,11 @@ def _item_unit(
 ) -> Unit | None:
     item_id = data.get("id")
     options = data.get("options")
-    if not isinstance(item_id, str) or not isinstance(options, dict) or not options:
+    if isinstance(options, dict) and not options:
+        options = None
+    if options is None and isinstance(data.get("key"), list) and isinstance(data.get("slot"), dict):
+        options = {}  # an SAT student-produced response record has a key list and no options
+    if not isinstance(item_id, str) or not isinstance(options, dict):
         errors.append(f"{path}: not a usable item record (needs `id`, `stem` and `options`)")
         return None
     # The exam records name their pack `exam` and their worked answer `explanation`; the Calculus
@@ -255,11 +289,16 @@ def _item_unit(
             return None
         group = f"{exam}:{ref}"
         stimulus_id = ref
-    context_raw = [*_stimulus_lines(resolve_stimulus(data, known)), *_figure_lines(data)]
+    context_raw = [
+        *_stimulus_lines(resolve_stimulus(data, known)),
+        *_passage_lines(data),
+        *_figure_lines(data),
+    ]
     letters = [letter for letter in OPTION_LETTERS if letter in options] or sorted(options)
     raw_options = {letter: " ".join(_option_lines(options[letter])) for letter in letters}
     stem_lines = block_lines(data.get("stem"))
-    explanation_lines = block_lines(data.get("explanation", data.get("solution")))
+    worked = data.get("explanation", data.get("solution", data.get("rationale")))
+    explanation_lines = block_lines(worked)
     context = _norm_lines(context_raw, masks)
     body = _norm_lines(stem_lines, masks)
     normalized = {letter: normalize(text, masks) for letter, text in raw_options.items()}
