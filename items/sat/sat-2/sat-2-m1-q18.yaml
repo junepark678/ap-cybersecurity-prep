@@ -24,36 +24,36 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: evaluate-linear-equation
+  task_shape: solve-linear-constraint-system
   concept: substitution-and-isolation
-  evidence_kind: numeric-coordinate-relation
-  direction: find-coordinate
+  evidence_kind: two-linear-relations
+  direction: find-coordinate-from-relation
 stem:
 - type: paragraph
-  text: A pair of values \((x,y)\) satisfies \(4x+3y=31\). If \(x=4\), what is the value of \(y\)?
+  text: A pair of values \((x,y)\) satisfies \(5x+3y=39\) and \(y=x-3\). What is the value of \(y\)?
 rationale:
 - type: paragraph
-  text: 'Substitute x=4: 4(4)+3y=31, so 3y=15 and y=5. Alternatively, y=(31−4x)/3, which gives y=(31−16)/3=5.'
+  text: Substitute y=x−3 into 5x+3y=39 to get 5x+3(x−3)=39, so 8x=48 and x=6. Then y=6−3=3. Alternatively, substitute x=y+3 to get 5(y+3)+3y=39, so 8y=24 and y=3.
 distractors:
-- value: '9'
-  error: does-not-scale-x-coefficient
-  note: Subtracts 4 once instead of subtracting 4 times x=4, then divides 27 by 3.
-- value: '15'
-  error: omits-final-division
-  note: Correctly gets 3y=15 but reports the right side as y without dividing by 3.
-- value: '31'
+- value: '6'
+  error: reports-x-coordinate
+  note: Solves for x=6 correctly but reports that coordinate instead of y=x−3.
+- value: '39'
   error: reports-right-side
-  note: Reports the equation’s right side instead of isolating y.
-skeleton: Determine one variable in a linear equation in two variables when the other variable is specified.
+  note: Reports the right side of the first equation instead of solving the two constraints.
+- value: '4.875'
+  error: drops-relation-offset
+  note: Omits the −3 in y=x−3, gets 5x+3x=39, and reports x=39/8=4.875 as y.
+skeleton: Substitute a linear relation between two variables into another equation, then recover the requested coordinate.
 params:
-  a: 4
+  a: 5
   b: 3
-  c: 31
-  x: 4
+  c: 39
+  x: 3
 task: A pair of values
 bindings:
 - in: stem
-  text: A pair of values \((x,y)\) satisfies \(<<a>>x+<<b>>y=<<c>>\). If \(x=<<x>>\), what is the value
-    of \(y\)?
+  text: A pair of values \((x,y)\) satisfies \(<<a>>x+<<b>>y=<<c>>\) and \(y=x-<<x>>\). What is the
+    value of \(y\)?
 key:
-- '5'
+- '3'

@@ -30,12 +30,11 @@ fingerprint:
   direction: find-lower-endpoint
 stem:
 - type: paragraph
-  text: A survey estimates that a proportion \(58 percent\) of residents support a proposal, with a margin
-    of error of \(4\) percentage points. Which value is the lower endpoint of the estimate's margin-of-error
-    interval?
+  text: A survey estimates that 58 percent of residents support a proposal, with a margin of error of 4 percentage
+    points. Which value is the lower endpoint, in percent, of the estimate's margin-of-error interval?
 rationale:
 - type: paragraph
-  text: Choice C is correct. The lower endpoint is \(58-4=54 percent\). An interval with the stated margin
+  text: Choice C is correct. The lower endpoint is 54%. An interval with the stated margin
     extends 4 percentage points on either side of 58%, so its lower end is 54%.
 - type: paragraph
   text: Choice A is incorrect. Subtracts half the estimate instead of the stated margin.
@@ -58,12 +57,12 @@ skeleton: Subtract the margin of error in percentage points from the sample esti
 params:
   p: 58
   m: 4
-task: Which value is the lower endpoint of the estimate's margin-of-error interval?
+task: Which value is the lower endpoint, in percent, of the estimate's margin-of-error interval?
 bindings:
 - in: stem
-  text: A survey estimates that a proportion \(<<p>> percent\) of residents support a proposal, with a
-    margin of error of \(<<m>>\) percentage points. Which value is the lower endpoint of the estimate's
-    margin-of-error interval?
+  text: A survey estimates that <<p>> percent of residents support a proposal, with a margin of error of <<m>>
+    percentage points. Which value is the lower endpoint, in percent, of the estimate's margin-of-error
+    interval?
 - in: path
   text: <<p>>-<<m>>
 options:

@@ -30,47 +30,43 @@ fingerprint:
   direction: evaluate-at-input
 stem:
 - type: paragraph
-  text: A linear function \(f\) satisfies \(f(2)=7\) and \(f(8)=19\). What is the value of \(f(13)\)?
+  text: A linear function \(f\) satisfies \(f(2)=7\) and \(f(8)=19\). A second function is defined by \(g(x)=f(2x-1)+5\). What is \(g(7)\)?
 rationale:
 - type: paragraph
-  text: Choice D is correct. The rate of change is (19 − 7)/(8 − 2) = 2. From input 8 to input 13, the
-    input increases by 5, so the function value increases by 2 × 5 = 10. Thus f(13) = 19 + 10 = 29. Equivalently,
-    f(x) = 2x + 3 from either supplied point, and f(13) = 29.
+  text: Choice D is correct. The slope is (19 − 7)/(8 − 2) = 2, so f(x)=2x+3. The input to f in g(7) is 2(7)−1=13; hence g(7)=f(13)+5=29+5=34.
 - type: paragraph
-  text: Choice A is incorrect. Starts from f(2) and adds the rate of change once, despite the input increasing by 11.
+  text: Choice A is incorrect. Evaluates f(7)=17 and adds the inner shift 1 instead of the outside addition 5, giving 18.
 - type: paragraph
-  text: Choice B is incorrect. Adds the input increase of 5 to f(8)=19 without multiplying by the rate
-    of change.
+  text: Choice B is incorrect. Finds f(13)=29 but omits the outside addition of 5.
 - type: paragraph
-  text: Choice C is incorrect. Adds the rate of change times the gap from input 2 to input 13 onto f(8),
-    mixing the two reference points.
+  text: Choice C is incorrect. Uses the correct f(13)=29 but adds 3 rather than the stated 5, giving 32.
 distractors:
 - option: A
-  error: uses-one-unit-rate
-  note: Starts from f(2) and adds the rate of change once, despite the input increasing by 11.
+  error: skips-input-and-offset
+  note: Evaluates f(7)=17 and adds the inner shift 1 instead of the outside addition 5, giving 18.
 - option: B
-  error: applies-rate-once-at-second-point
-  note: Adds the rate of change once to f(8), despite the input increasing by 5.
+  error: omits-outside-offset
+  note: Uses 2(7)−1=13 and f(13)=29 but omits the final addition of 5.
 - option: C
-  error: uses-target-as-input-change
-  note: Adds the rate of change times the gap from input 2 to input 13 onto f(8), mixing the two reference
-    points.
-skeleton: Use two function values to determine a linear rate of change and evaluate the function at a
-  third input.
+  error: wrong-outside-offset
+  note: Uses the correct f(13)=29 but adds 3 rather than 5, giving 32.
+skeleton: Determine a linear rule from two function values, transform an input, then evaluate an output rule.
 params:
   x1: 2
   y1: 7
   x2: 8
   y2: 19
-  target: 13
-task: value of
+  target: 7
+  scale: 2
+  shift: 1
+  offset: 5
+task: What is
 bindings:
 - in: stem
-  text: A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). What is the value
-    of \(f(<<target>>)\)?
+  text: A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). A second function is defined by \(g(x)=f(<<scale>>x-<<shift>>)+<<offset>>\). What is \(g(<<target>>)\)?
 options:
-  A: '9'
-  B: '21'
-  C: '24'
-  D: '29'
+  A: '18'
+  B: '29'
+  C: '32'
+  D: '34'
 key: D

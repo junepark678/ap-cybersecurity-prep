@@ -30,34 +30,34 @@ fingerprint:
   direction: find-constant-term
 stem:
 - type: paragraph
-  text: For all values of \(x\), \(3(2x+5)-4(x-1)=2x+k\). What is the value of \(k\)?
+  text: For all values of \(x\), \(3(2x+5)-4(x-1)=kx+19\). What is the value of \(k\)?
 rationale:
 - type: paragraph
-  text: Distributing gives 6x + 15 − 4x + 4 = 2x + 19, so k = 19. As a second check, setting x=0 in the
-    given identity gives k = 3(5) − 4(−1) = 19.
+  text: 'Distribute both factors to get 6x+15−4x+4=2x+19. Combining like terms gives 2x+19=kx+19,
+    so matching the coefficients of x gives k=2. As a check, substitute x=1: the left side is 21, so
+    k+19=21 and k=2.'
 distractors:
-- value: '11'
-  error: subtracts-second-constant
-  note: Distributes the second factor as −4x−4, giving a constant of 15−4=11.
-- value: '15'
-  error: drops-negative-product
-  note: Keeps the constant 15 from the first product and omits the contribution from −4(x−1).
-- value: '21'
-  error: adds-coefficients-to-constant
-  note: Correctly obtains a constant contribution of 19, then incorrectly adds the x-coefficient 2 to
-    it.
-skeleton: Expand and combine terms in an expression, then identify its constant term in an equivalent
-  form.
+- value: '6'
+  error: omits-negative-x-term
+  note: Drops the −4x contribution and uses the first product's x coefficient, 3·2=6, as k.
+- value: '-2'
+  error: reverses-coefficient-subtraction
+  note: Subtracts the first x coefficient from the second, 4−(3·2)=−2, reversing the required order.
+- value: '19'
+  error: reports-constant
+  note: Reports the shared constant term 19 instead of matching the coefficients of x.
+skeleton: Expand products, combine like terms and match variable coefficients in an identity.
 params:
   a: 3
   b: 2
   c: 5
   d: 4
   e: 1
+  f: 19
 task: For all values of
 bindings:
 - in: stem
-  text: For all values of \(x\), \(<<a>>(<<b>>x+<<c>>)-<<d>>(x-<<e>>)=<<b>>x+k\). What is the value of
+  text: For all values of \(x\), \(<<a>>(<<b>>x+<<c>>)-<<d>>(x-<<e>>)=kx+<<f>>\). What is the value of
     \(k\)?
 key:
-- '19'
+- '2'
