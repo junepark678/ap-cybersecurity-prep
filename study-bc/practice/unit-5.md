@@ -45,3 +45,25 @@ A rectangle has perimeter 24. Find the dimensions giving maximum area.
 **Scope** Shared AB and BC.
 
 For \(x^2+2y^2=14\), find the tangent slope at \((2,\sqrt{5})\).
+
+**Calculator lab — Extrema from a derivative graph**
+
+Let \(f(x)=x^3/3-4x\). Predict its critical numbers and classify each local
+extremum using a hand sign chart. The derivative is simple enough to graph
+directly. Start with an empty graphing calculator, select **Radians**, press
+**Reset view**, type the row below and press **Enter**. Under **Points**, set
+**Show** to **Roots** and read the roots from the accessible **Points found**
+list.
+
+```text
+y=x^2-4
+```
+
+Use the displayed roots and the derivative’s signs between them to identify
+where \(f\) increases and decreases, then classify the extrema. Give each
+critical number’s \(x\)-units and the corresponding \(f(x)\)-value and units.
+Explain how the graph’s crossings support your hand prediction and what the
+root readout alone does not tell you.
+
+**Paper route.** Factor \(f'(x)\), make a sign chart at its zeros, and evaluate
+\(f\) at both critical numbers to check the classification and extremum values.
