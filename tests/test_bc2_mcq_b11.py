@@ -39,3 +39,11 @@ def test_q12_rejects_removing_the_dashed_circle_from_the_stem_binding() -> None:
     item["bindings"][1]["text"] = "The other boundary is a circle."
     with pytest.raises(CheckFailure, match="binding"):
         machine.check_q12(item)
+
+
+def test_q12_rejects_inconsistent_partial_area_despite_correct_total() -> None:
+    item = copy.deepcopy(load("bc-2-mcq-b-q12"))
+    step = item["calculator_path"][1]
+    step["reads"] = step["reads"].replace("2π-9√3/4", "7π/2-9√3/4")
+    with pytest.raises(CheckFailure, match="cardioid contribution"):
+        machine.check_q12(item)

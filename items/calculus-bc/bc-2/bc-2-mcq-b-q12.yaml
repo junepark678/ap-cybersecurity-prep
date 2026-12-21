@@ -68,7 +68,7 @@ calculator_path:
     expr: "0.5*(3^2+(2+2*cos(x))^2-abs(3^2-(2+2*cos(x))^2))"
     from: "0"
     to: "pi"
-    reads: θ=π/3≈1.0471976; smaller-radius split gives circle 3π/2≈4.712389 and cardioid 7π/2-9√3/4≈2.386; doubled total 7π-9√3/2≈14.196920, rounds to 14.197.
+    reads: θ=π/3≈1.0471976; smaller-radius split gives circle 3π/2≈4.712389 and cardioid 2π-9√3/4≈2.386071; doubled total 7π-9√3/2≈14.196920, rounds to 14.197.
 skeleton: Find the two polar intersections, use symmetry, and integrate one half the square of the smaller radius on each interval split at the positive intersection.
 params: {base: 2, amplitude: 2, circle_radius: 3, theta_start: 0, turns: 2}
 bindings:

@@ -153,6 +153,10 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
         "θ=π/3≈1.0471976" in steps[1]["reads"] and "3π/2≈4.712389" in steps[1]["reads"],
         "circle contribution reading differs",
     )
+    need(
+        f"2π-9√3/4≈{cardioid_area:.6f}" in steps[1]["reads"],
+        "cardioid contribution reading differs",
+    )
     total_read = f"7π-9√3/2≈{quadrature:.6f}"
     need(
         total_read in steps[1]["reads"] and "rounds to 14.197" in steps[1]["reads"],
@@ -182,9 +186,7 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
         == [round(closed, 3), round(full, 3), round(full_disk, 3), round(larger_radius_union, 3)],
         "options must be the common area, full cardioid, full disk, and larger-radius union",
     )
-    return numeric_record(
-        quadrature, closed, ["smaller-radius-split", "polar-area-antiderivative"]
-    )
+    return numeric_record(quadrature, closed, ["smaller-radius-split", "polar-area-antiderivative"])
 
 
 def records() -> dict[str, dict[str, Any]]:
