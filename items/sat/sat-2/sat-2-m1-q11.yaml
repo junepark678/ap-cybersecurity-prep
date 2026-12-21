@@ -39,20 +39,21 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. It is the line’s y-value at x = 3.5, not at x = 3.
 - type: paragraph
-  text: Choice C is incorrect. It adds the x-coordinate to twice the y-intercept, rather than multiplying
-    x by the line’s slope.
+  text: Choice C is incorrect. It multiplies the x-coordinate by 3 instead of the graphed slope 2 and
+    omits the y-intercept, giving 3(3) = 9.
 - type: paragraph
-  text: Choice D is incorrect. It doubles the x-coordinate and then adds the y-intercept twice.
+  text: Choice D is incorrect. It adds 3 to the y-intercept before evaluating 2x + b, giving
+    2(3) + (1 + 3) = 10.
 distractors:
 - option: B
   error: adds-one-too-many
   note: It is the line’s y-value at x = 3.5, not at x = 3.
 - option: C
-  error: uses-x-plus-twice-intercept
-  note: Adds the x-coordinate to twice the y-intercept, rather than multiplying x by the line’s slope.
+  error: triples-x-and-omits-intercept
+  note: Multiplies the x-coordinate by 3 instead of the graphed slope 2 and omits the y-intercept, giving 3(3) = 9.
 - option: D
-  error: doubles-x-and-intercept
-  note: Doubles the x-coordinate and then adds the y-intercept twice.
+  error: adds-three-to-intercept
+  note: Adds 3 to the y-intercept before evaluating 2x + b, giving 2(3) + (1 + 3) = 10.
 skeleton: Read the y-coordinate on the graphed line at the specified x-coordinate.
 params:
   xval: 3
