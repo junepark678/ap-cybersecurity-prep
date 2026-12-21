@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: text-organization
-  concept: inherited-object-changing-function
+  concept: inherited-key-protects-records
   evidence_kind: paragraph-progression
-  direction: technology-limitation
+  direction: object-links-crisis-and-continuity
 passage:
   kind: text
   paragraphs:
@@ -38,35 +38,35 @@ stem:
 - type: paragraph
   text: Which choice best describes the organization of the text?
 options:
-  A: It traces an inherited object through changing circumstances, showing how it helps preserve
-    the family’s work.
-  B: It compares two generations’ observing methods and concludes that the older method was more
-    reliable.
-  C: It introduces a flood, then shifts to an unrelated account of how star charts were first made.
-  D: It explains why the youngest sibling rejects the family observatory and its inherited traditions.
+  A: It compares the siblings’ observing practices and judges their accuracy.
+  B: It shifts from the flood to an unrelated account of chartmaking.
+  C: It links an inherited key to the flood-damaged observatory and its original charts.
+  D: It explains why the youngest sibling rejects the observatory’s traditions.
 key: C
 support:
   quotes:
+  - a brass key passed from one generation to the next
   - the sibling uses it to unlock a cabinet containing the original star charts
 rationale:
 - type: paragraph
-  text: Choice C is correct. The key connects the flood episode to the family’s charts; their origins
-    are not described.
+  text: Choice C is correct. The text first introduces the key as an inherited object, then shows
+    it opening the chart cabinet after the flood.
 - type: paragraph
-  text: Choice A is incorrect. The key passes between generations and later opens the cabinet that
-    protects the charts.
+  text: Choice A is incorrect. No observing practices or differences in accuracy are discussed.
 - type: paragraph
-  text: Choice B is incorrect. The passage does not compare observing methods or judge their reliability.
+  text: Choice B is incorrect. The key links the flood episode to the chart cabinet; the text gives
+    no account of chart production.
 - type: paragraph
-  text: Choice D is incorrect. The sibling returns to the observatory and uses an inherited object
-    to preserve its work.
+  text: Choice D is incorrect. The sibling returns and uses an inherited key to access the family’s
+    charts.
 distractors:
 - option: A
-  error: unsupported
-  note: The key passes between generations and later opens the cabinet that protects the charts.
+  error: invented-comparison
+  note: No observing practices or differences in accuracy are discussed.
 - option: B
-  error: wrong-structure
-  note: The passage does not compare observing methods or judge their reliability.
+  error: false-shift
+  note: The key links the flood episode to the chart cabinet; the text gives no account of chart
+    production.
 - option: D
   error: reversal
-  note: The sibling returns to the observatory and uses an inherited object to preserve its work.
+  note: The sibling returns and uses an inherited key to access the family’s charts.

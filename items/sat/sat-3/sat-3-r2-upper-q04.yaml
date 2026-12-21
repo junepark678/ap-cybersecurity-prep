@@ -24,49 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: second-navigation-view
-  evidence_kind: before-after-visitor-use
-  direction: support-existing-system
+  concept: archive-adds-date-navigation
+  evidence_kind: navigation-design
+  direction: infer-combined-use
 passage:
   kind: text
   paragraphs:
-  - A conservatory’s new online calendar grouped performances by composer, which helped visitors
-    trace a composer’s work but made it harder to find events by date. The staff added a weekly
-    view that displayed the same performances in chronological order and linked each listing to
-    its composer page. Visitors could now browse either way, and the composer-based archive remained
-    intact. The weekly view ______ the archive by giving visitors another way to navigate it.
+  - 'An online archive of a ceramics festival originally listed each demonstration under the participating
+    artist, so visitors could follow one artist’s work across the weekend. Staff later added a day-by-day
+    schedule; every entry linked back to the artist’s profile, and the original profile pages remained
+    available. With both views available, the archive ______: someone planning Saturday could scan
+    that day’s events, then open an artist page for more work.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: replaced
-  B: supplemented
-  C: complicated
-  D: translated
+  A: made the day-by-day schedule the archive’s only index
+  B: added date-based browsing while preserving artist pages
+  C: translated the archive into a different language
+  D: removed the artist-centered route through the archive
 key: B
 support:
   quotes:
-  - Visitors could now browse either way
+  - every entry linked back to the artist’s profile
+  - the original profile pages remained available
 rationale:
 - type: paragraph
-  text: Choice B is correct. The weekly display added a second navigation method without removing
-    the composer-based archive.
+  text: Choice B is correct. The schedule gives visitors a date-based route, and its links retain
+    the route through artist profiles.
 - type: paragraph
-  text: Choice A is incorrect. Visitors retained the composer-based archive and gained another view.
+  text: Choice A is incorrect. The new schedule links to artist profiles, which remain available.
 - type: paragraph
-  text: Choice C is incorrect. The added view made browsing possible by date while preserving the
-    original arrangement.
+  text: Choice C is incorrect. The passage describes a new way to browse entries, not a language
+    change.
 - type: paragraph
-  text: Choice D is incorrect. The calendar did not convert the archive into another language or
-    represent its content in different terms.
+  text: Choice D is incorrect. The entries link back to profiles, so artist-centered browsing remains
+    possible.
 distractors:
 - option: A
-  error: opposite
-  note: Visitors retained the composer-based archive and gained another view.
+  error: replacement
+  note: The new schedule links to artist profiles, which remain available.
 - option: C
-  error: contradiction
-  note: The added view made browsing possible by date while preserving the original arrangement.
+  error: literal-misread
+  note: The passage describes a new way to browse entries, not a language change.
 - option: D
-  error: wrong-effect
-  note: The calendar did not convert the archive into another language or represent its content
-    in different terms.
+  error: overgeneralization
+  note: The entries link back to profiles, so artist-centered browsing remains possible.

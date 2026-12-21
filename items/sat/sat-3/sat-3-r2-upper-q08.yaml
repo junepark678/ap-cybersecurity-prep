@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-based-inference
-  concept: inference-from-repeated-care
+  concept: positioning-carving-to-control-shadow
   evidence_kind: observed-surface-differences
   direction: possible-explanation
 passage:
@@ -39,35 +39,35 @@ stem:
 - type: paragraph
   text: Which choice is best supported by the text?
 options:
-  A: He values the unfinished carving more than the completed birds.
-  B: He is arranging the workshop so each object can be seen.
+  A: He considers the unfinished carving more valuable than the completed birds.
+  B: He turns it so its shadow does not cover the smallest carving.
   C: He has forgotten how he intended to finish the wooden bird.
   D: He plans to give the smallest carving to the child.
 key: B
 support:
   quotes:
   - turns the unfinished bird each evening to keep its shadow from covering the smallest carving
+  - the smallest bird should remain visible
 rationale:
 - type: paragraph
-  text: Choice B is correct. His repeated adjustments prevent one carving’s shadow from hiding another,
-    indicating that he considers how objects interact visually.
+  text: Choice B is correct. He repeatedly changes the bird’s position to keep its shadow off the
+    smallest completed carving.
 - type: paragraph
-  text: Choice A is incorrect. His attention centers on the shadow’s effect on the smallest completed
-    bird, not on the unfinished carving itself.
+  text: Choice A is incorrect. The passage describes managing a shadow, not comparing the value
+    of the carvings.
 - type: paragraph
-  text: Choice C is incorrect. His evening adjustments show that he has not forgotten the unfinished
-    piece’s placement.
+  text: Choice C is incorrect. Nothing indicates that he forgot how to finish it; the reason for
+    leaving it unfinished is not given.
 - type: paragraph
-  text: Choice D is incorrect. The story does not indicate that he intends to give any carving to
-    the child.
+  text: Choice D is incorrect. The child asks about the unfinished bird, but no gift is mentioned.
 distractors:
 - option: A
-  error: unsupported
-  note: His attention centers on the shadow’s effect on the smallest completed bird, not on the
-    unfinished carving itself.
+  error: unsupported-ranking
+  note: The passage describes managing a shadow, not comparing the value of the carvings.
 - option: C
-  error: reversal
-  note: His evening adjustments show that he has not forgotten the unfinished piece’s placement.
+  error: unsupported-memory-claim
+  note: Nothing indicates that he forgot how to finish it; the reason for leaving it unfinished
+    is not given.
 - option: D
-  error: unsupported-sequence
-  note: The story does not indicate that he intends to give any carving to the child.
+  error: unsupported-plan
+  note: The child asks about the unfinished bird, but no gift is mentioned.

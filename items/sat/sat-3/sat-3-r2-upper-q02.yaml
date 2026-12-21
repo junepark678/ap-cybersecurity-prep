@@ -24,49 +24,47 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-function
-  concept: quiet-setup-later-payoff
-  evidence_kind: final-sentence
-  direction: limitation-and-use
+  concept: backstage-ledger-anticipates-failure
+  evidence_kind: later-use-of-earlier-detail
+  direction: early-detail-prepares-for-later-event
 passage:
   kind: text
   paragraphs:
-  - 'In her novel, Elian Roe gives the lighthouse keeper a chapter of spare, practical observations:
-    a cracked lens, a missing rung, a gull nesting in the lantern room. The keeper never explains
-    why she has begun recording these small defects. Much later, a storm disables the lamp. The
-    keeper consults the old notebook, repairs the mechanism, and restores the light before the supply
-    boat arrives. Read in retrospect, the early entries seem ______.'
+  - 'In a novel about a theater company preparing for its first tour, the stage manager keeps a
+    pocket ledger of small adjustments: a tightened hinge, a marked cable, a lamp moved two inches.
+    The actors tease her for tracking details that seem unrelated to rehearsal. On opening night,
+    a loose hinge threatens to jam a scenery wagon during a quick change; the crew follows the ledger’s
+    mark and fixes it before the next scene. In retrospect, those early entries seem ______.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: ornamental
-  B: misleading
-  C: foreshadowing
-  D: incidental
+  A: to decorate the account of an otherwise uneventful rehearsal
+  B: to contradict the manager’s claim that she tracks equipment
+  C: to foreshadow the backstage trouble that later arises
+  D: to distract the crew from the urgent backstage problem
 key: C
 support:
   quotes:
-  - repairs the mechanism
+  - fixes it before the next scene
 rationale:
 - type: paragraph
-  text: Choice C is correct. The early record of defects prepares for the later repair that becomes
-    crucial during the storm.
+  text: Choice C is correct. The entries seem minor at first, but one later proves useful when the
+    crew resolves a specific backstage problem before it disrupts the performance.
 - type: paragraph
-  text: Choice A is incorrect. The details later guide a repair, so they do more than decorate the
-    narrative.
+  text: Choice A is incorrect. The later hinge problem gives the ledger a practical role in the
+    plot.
 - type: paragraph
-  text: Choice B is incorrect. The notebook’s observations prove accurate, and the story does not
-    show that they misdirect the reader.
+  text: Choice B is incorrect. The crew uses the earlier recorded mark to locate the needed repair.
 - type: paragraph
-  text: Choice D is incorrect. The observations become practically important when the lamp fails.
+  text: Choice D is incorrect. The ledger helps the crew fix the hinge before the quick change.
 distractors:
 - option: A
-  error: opposite
-  note: The details later guide a repair, so they do more than decorate the narrative.
+  error: surface-detail
+  note: The later hinge problem gives the ledger a practical role in the plot.
 - option: B
-  error: completeness-claim
-  note: The notebook’s observations prove accurate, and the story does not show that they misdirect
-    the reader.
+  error: contradiction
+  note: The crew uses the earlier recorded mark to locate the needed repair.
 - option: D
-  error: certainty-claim
-  note: The observations become practically important when the lamp fails.
+  error: reversal
+  note: The ledger helps the crew fix the hinge before the quick change.
