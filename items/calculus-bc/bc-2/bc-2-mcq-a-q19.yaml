@@ -1,0 +1,68 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q19
+slot:
+  number: 19
+  module: mcq-a
+  unit: 9
+  strand: u9-parametric-second
+  skill_group: 1.E-1.F
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: expression
+  check: structural
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: B
+  fingerprint:
+    task_shape: compute
+    given: parametric
+    concept: parametric-second-derivative
+stem:
+- type: paragraph
+  text: For the parametric equations below, what is the second derivative with respect to x as a function of t?
+- type: paragraph
+  text: \(x=t^2+1,\qquad y=t^3\)
+options:
+  A: \(\frac{3}{2t}\)
+  B: \(\frac{3}{4t}\)
+  C: \(\frac{3}{4t^2}\)
+  D: \(\frac{3}{2t^2}\)
+key: B
+solution:
+- type: paragraph
+  text: First, \(\frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{3t^2}{2t}=\frac32t\). Differentiate with respect to \(t\) to get \(\frac32\), then divide
+    by \(dx/dt=2t\). Hence \(\frac{d^2y}{dx^2}=\frac{3}{4t}\).
+methods:
+- name: differentiate-parametric-slope
+  summary: Compute \(dy/dx\), differentiate with respect to the parameter, then divide by \(dx/dt\).
+- name: quotient-rule
+  summary: Apply the quotient rule to \((dy/dt)/(dx/dt)\), then divide by \(dx/dt\).
+distractors:
+- option: A
+  error: omit-second-x-derivative
+  note: Differentiate \(dy/dx\) with respect to \(t\) but do not divide by \(dx/dt\).
+- option: C
+  error: divide-twice
+  note: Divide by \(dx/dt\) twice.
+- option: D
+  error: differentiate-y-twice
+  note: Use \(d^2y/dt^2\) and divide by \(dx/dt\) only once.
+skeleton: Differentiate the parametric first derivative with respect to the parameter and divide by the first derivative of x.
+params:
+  x_power: 2
+  x_offset: 1
+  y_power: 3
+bindings:
+- in: stem
+  text: For the parametric equations below, what is the second derivative with respect to x as a function of t?
+- in: stem
+  text: \(x=t^{<<x_power>>}+<<x_offset>>,\qquad y=t^{<<y_power>>}\)
+task: what is the second derivative with respect to x as a function of t, for t not equal to zero?
