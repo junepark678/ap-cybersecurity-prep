@@ -445,9 +445,11 @@ def _scores(source: SolveForm, rows: dict, tables: list[tuple[dict, dict]]) -> d
         if identity is None or identity[0] != path.stem:
             raise SolveError(f"{path}: scorer model does not match its line")
         for entry in table["scores"]:
-            if not isinstance(entry, dict) or not isinstance(entry.get("solver"), str):
-                raise SolveError(f"{path}: malformed score entry")
-            key = label(entry) if "item" in entry else ""
+            if not isinstance(entry, dict) or not all(
+                isinstance(entry.get(field), str) for field in ("solver", "item", "part")
+            ):
+                raise SolveError(f"{path}: a score needs a solver line, item id and part")
+            key = label(entry)
             pair = (entry["solver"], key)
             template = expected.get(pair)
             if template is None or pair in scores or set(entry) != set(template):
