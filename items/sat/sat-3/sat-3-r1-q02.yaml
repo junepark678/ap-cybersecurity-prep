@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q02
+slot:
+  number: 2
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: artifact-continuity
+  evidence_kind: character-record
+  direction: make-meaning-visible
+passage:
+  kind: text
+  paragraphs:
+  - In a novel, a conservator sorting a theater company's costume archive finds that the same silver
+    jacket appears in programs for productions staged decades apart. A production log shows that
+    the jacket was repeatedly altered to suit new roles, though its distinctive stitched cuff was
+    preserved. The jacket's changing use alongside that surviving detail makes it a ______ record
+    of the company's artistic history.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: detached
+  B: repetitive
+  C: meaningful
+  D: vague
+key: C
+support:
+  quotes:
+  - repeatedly altered to suit new roles
+  - distinctive stitched cuff was preserved
+rationale:
+- type: paragraph
+  text: Choice C is correct. The jacket’s history of changing roles and preserving a feature makes
+    it a meaningful record of the company’s artistic history.
+- type: paragraph
+  text: Choice A is incorrect. The jacket’s continued use across productions connects it to the
+    company’s history rather than distancing it from it.
+- type: paragraph
+  text: Choice B is incorrect. The passage describes adaptations over time, not repeated entries
+    or redundant information.
+- type: paragraph
+  text: Choice D is incorrect. The production log clearly records what happened to the jacket, so
+    the account is not vague.
+distractors:
+- option: A
+  error: opposite-meaning
+  note: The jacket’s continued use across productions connects it to the company’s history rather
+    than distancing it from it.
+- option: B
+  error: wrong-effect
+  note: The passage describes adaptations over time, not repeated entries or redundant information.
+- option: D
+  error: unsupported-implication
+  note: The production log clearly records what happened to the jacket, so the account is not vague.

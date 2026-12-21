@@ -1,0 +1,86 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q26
+slot:
+  number: 26
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: whistle-hole-pattern-and-experimental-tone
+  evidence_kind: notes-1-5
+  direction: describe-without-intent-inference
+passage:
+  kind: notes
+  lead: 'A student is preparing a short museum label about an invented ceramicist named Mara and
+    has gathered these notes:'
+  notes:
+  - Mara made small clay whistles in a coastal settlement.
+  - The whistles were fired in shallow pits rather than large kilns.
+  - Most surviving whistles have one finger hole; a few have two.
+  - A reconstruction experiment found that two-hole whistles could produce a lower second tone.
+  - The experiment did not establish whether Mara intended the lower tone.
+  - Mara’s workshop also produced roof tiles.
+stem:
+- type: paragraph
+  text: Which choice summarizes the artifacts and the reconstruction study accurately?
+options:
+  A: Most whistles had two holes, and every reconstruction produced a lower second tone.
+  B: Most had one hole, a few two; reconstructions of two-hole whistles could yield a lower second
+    tone, but Mara’s intent was unknown.
+  C: Most whistles had one hole and a few two; Mara deliberately designed the two-hole whistles
+    to produce a lower second tone.
+  D: Most whistles had one hole and a few two; shallow-pit firing caused the two-hole whistles to
+    produce a lower second tone.
+key: B
+support:
+  notes:
+  - 3
+  - 4
+  - 5
+  quotes:
+  - Most surviving whistles have one finger hole; a few have two.
+  - two-hole whistles could produce a lower second tone
+  - The experiment did not establish whether Mara intended the lower tone.
+rationale:
+- type: paragraph
+  text: Choice B is correct. It reports the observed hole pattern and qualified experimental result
+    without attributing an intention the study could not establish.
+- type: paragraph
+  text: Choice A is incorrect. The notes say most had one hole, and two-hole whistles could produce
+    a lower second tone, not that every trial did.
+- type: paragraph
+  text: Choice C is incorrect. The experiment did not establish whether Mara intended the lower
+    tone.
+- type: paragraph
+  text: Choice D is incorrect. The notes give no link between firing method and tone; the tone result
+    came from a reconstruction experiment.
+distractors:
+- option: A
+  error: reversed-count-and-certainty
+  note: The notes say most had one hole, and two-hole whistles could produce a lower second tone,
+    not that every trial did.
+- option: C
+  error: unsupported-intention
+  note: The experiment did not establish whether Mara intended the lower tone.
+- option: D
+  error: unsupported-firing-cause
+  note: The notes give no link between firing method and tone; the tone result came from a reconstruction
+    experiment.

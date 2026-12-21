@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="337" height="1564" viewBox="0 0 337 1564" role="img" font-family="sans-serif" font-size="12">
+<title>Residents attending council sessions</title>
+<rect width="337" height="1564" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="60" data-left="62" data-top="62" data-scale="24" data-count="2" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Residents attending council sessions</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="1502" x2="174" y2="1502"/>
+<line x1="62" y1="1262" x2="174" y2="1262"/>
+<line x1="62" y1="1022" x2="174" y2="1022"/>
+<line x1="62" y1="782" x2="174" y2="782"/>
+<line x1="62" y1="542" x2="174" y2="542"/>
+<line x1="62" y1="302" x2="174" y2="302"/>
+<line x1="62" y1="62" x2="174" y2="62"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="1502" x2="174" y2="1502"/>
+<line x1="62" y1="62" x2="62" y2="1502"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="1506">0</text>
+<text x="54" y="1266">10</text>
+<text x="54" y="1026">20</text>
+<text x="54" y="786">30</text>
+<text x="54" y="546">40</text>
+<text x="54" y="306">50</text>
+<text x="54" y="66">60</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="1520">Y1</text>
+<text x="146" y="1520">Y2</text>
+</g>
+<rect class="bar" data-series="day" data-category="Y1" data-value="48" x="72.64" y="350" width="17.36" height="1152" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="81.32" y="345" text-anchor="middle" fill="#111111">48</text>
+<rect class="bar" data-series="day" data-category="Y2" data-value="54" x="128.64" y="206" width="17.36" height="1296" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="137.32" y="201" text-anchor="middle" fill="#111111">54</text>
+<rect class="bar" data-series="evening" data-category="Y1" data-value="32" x="90" y="734" width="17.36" height="768" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="98.68" y="729" text-anchor="middle" fill="#111111">32</text>
+<rect class="bar" data-series="evening" data-category="Y2" data-value="50" x="146" y="302" width="17.36" height="1200" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="154.68" y="297" text-anchor="middle" fill="#111111">50</text>
+<text class="x-title" x="118" y="1546" text-anchor="middle" fill="#111111">Year</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Residents</text>
+<rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="80" y="40" fill="#111111">Day session</text>
+<rect class="swatch" x="173" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="191" y="40" fill="#111111">Evening session</text>
+</g>
+</svg>

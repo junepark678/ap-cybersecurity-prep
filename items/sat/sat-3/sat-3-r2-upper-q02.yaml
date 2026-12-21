@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q02
+slot:
+  number: 2
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-function
+  concept: backstage-ledger-anticipates-failure
+  evidence_kind: later-use-of-earlier-detail
+  direction: early-detail-prepares-for-later-event
+passage:
+  kind: text
+  paragraphs:
+  - 'In a novel about a theater company preparing for its first tour, the stage manager keeps a
+    pocket ledger of small adjustments: a tightened hinge, a marked cable, a lamp moved two inches.
+    The actors tease her for tracking details that seem unrelated to rehearsal. On opening night,
+    a loose hinge threatens to jam a scenery wagon during a quick change; the crew follows the ledger’s
+    mark and fixes it before the next scene. In retrospect, those early entries seem ______.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: to decorate the account of an otherwise uneventful rehearsal
+  B: to contradict the manager’s claim that she tracks equipment
+  C: to foreshadow the backstage trouble that later arises
+  D: to distract the crew from the urgent backstage problem
+key: C
+support:
+  quotes:
+  - fixes it before the next scene
+rationale:
+- type: paragraph
+  text: Choice C is correct. The entries seem minor at first, but one later proves useful when the
+    crew resolves a specific backstage problem before it disrupts the performance.
+- type: paragraph
+  text: Choice A is incorrect. The later hinge problem gives the ledger a practical role in the
+    plot.
+- type: paragraph
+  text: Choice B is incorrect. The crew uses the earlier recorded mark to locate the needed repair.
+- type: paragraph
+  text: Choice D is incorrect. The ledger helps the crew fix the hinge before the quick change.
+distractors:
+- option: A
+  error: surface-detail
+  note: The later hinge problem gives the ledger a practical role in the plot.
+- option: B
+  error: contradiction
+  note: The crew uses the earlier recorded mark to locate the needed repair.
+- option: D
+  error: reversal
+  note: The ledger helps the crew fix the hinge before the quick change.

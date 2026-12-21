@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-consequence-from-narrative-details
+  concept: audience-connects-promise-across-performances
+  evidence_kind: performance-change-and-later-response
+  direction: attention-carries-to-earlier-setup
+passage:
+  kind: text
+  paragraphs:
+  - In a novel about a traveling theater company, a storm damages the scenery before a performance,
+    so the actors skip the final scene and end with a brief exchange normally heard earlier. The
+    stage manager’s ledger records the change, while the printed program still lists the full play.
+    Afterward, a performer recalls that the sudden ending left the audience discussing a character’s
+    unfinished promise; at the next performance, listeners fell silent during the earlier exchange
+    that introduced that promise. The narrator does not say whether the storm was forecast or whether
+    the company planned to repeat the shortened version.
+stem:
+- type: paragraph
+  text: What is the best-supported inference about the audience’s response to the shortened performance?
+options:
+  A: The printed program was deliberately left unchanged to conceal the storm damage.
+  B: The storm was forecast, so the company had prepared to omit the final scene.
+  C: The audience preferred shortened performances throughout the company’s tour.
+  D: The abrupt ending may have made the earlier promise more salient at the next performance.
+key: D
+support:
+  quotes:
+  - the actors skip the final scene
+  - left the audience discussing a character’s unfinished promise
+  - listeners fell silent during the earlier exchange that introduced that promise
+rationale:
+- type: paragraph
+  text: Choice D is correct. The performer connects discussion of the unfinished promise after the
+    shortened show with the audience’s silence when that promise was introduced at the next show.
+    That sequence supports increased attention to the earlier exchange, though it does not establish
+    a season-long preference.
+- type: paragraph
+  text: Choice A is incorrect. The program lists the full play, but the passage gives no reason
+    for that listing or evidence that anyone intended to conceal the damage.
+- type: paragraph
+  text: Choice B is incorrect. The narrator explicitly leaves open whether the storm was forecast;
+    the ledger only records the change after the scenery was damaged.
+- type: paragraph
+  text: Choice C is incorrect. The performer recalls audience reactions after one shortened show
+    and at the next performance, not a tour-wide preference.
+distractors:
+- option: A
+  error: infers-intent
+  note: The program lists the full play, but the passage gives no reason for that listing or evidence
+    that anyone intended to conceal the damage.
+- option: B
+  error: infers-planning
+  note: The narrator explicitly leaves open whether the storm was forecast; the ledger only records
+    the change after the scenery was damaged.
+- option: C
+  error: generalizes-response
+  note: The performer recalls audience reactions after one shortened show and at the next performance,
+    not a tour-wide preference.

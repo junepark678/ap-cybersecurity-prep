@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q01
+slot:
+  number: 1
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-equation
+  concept: two-root-quadratic
+  evidence_kind: symbolic
+  direction: find-real-solution
+stem:
+- type: paragraph
+  text: Solve \((x+3)^{2}=16\). What is the smaller real solution for \(x\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. A real number has square zero only when the number itself is zero. Thus x+3=0
+    and x=−3; this is the only real solution.
+- type: paragraph
+  text: Choice B is incorrect. Uses −√16=−4 as x without subtracting 3.
+- type: paragraph
+  text: Choice C is incorrect. Finds the other real solution, x=1, instead of the smaller solution.
+- type: paragraph
+  text: Choice D is incorrect. Reports the right-hand side 16 as the value of x.
+distractors:
+- option: B
+  error: doubles-offset
+  note: Uses −√16=−4 as x without subtracting 3.
+- option: C
+  error: drops-negative-sign
+  note: Finds the other real solution, x=1, instead of the smaller solution.
+- option: D
+  error: reports-square-value
+  note: Reports the right-hand side 16 as the value of x.
+skeleton: Use the square-root method to solve a nonlinear equation with two real roots.
+params:
+  a: 3
+  p: 2
+  z: 16
+task: What is the smaller real solution for
+bindings:
+- in: stem
+  text: Solve \((x+<<a>>)^{<<p>>}=<<z>>\). What is the smaller real solution for \(x\)?
+options:
+  A: −7
+  B: −4
+  C: '1'
+  D: '16'
+key: A
