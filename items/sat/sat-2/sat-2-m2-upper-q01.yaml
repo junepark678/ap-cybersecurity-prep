@@ -33,8 +33,8 @@ stem:
   text: Solve \((x+3)^{2}=16\). What is the smaller real solution for \(x\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. A real number has square zero only when the number itself is zero. Thus x+3=0
-    and x=−3; this is the only real solution.
+  text: Choice A is correct. Taking square roots gives x+3=±4, so the solutions are x=1 and x=−7.
+    The smaller real solution is −7.
 - type: paragraph
   text: Choice B is incorrect. Uses −√16=−4 as x without subtracting 3.
 - type: paragraph

@@ -38,18 +38,18 @@ rationale:
   text: Choice D is correct. The angles in a triangle sum to 180°. After the 44° vertex angle, 136° remains.
     The equal base angles each measure 136°/2=68°.
 - type: paragraph
-  text: Choice A is incorrect. Subtracts the given vertex angle from 90° and reports the difference.
+  text: Choice A is incorrect. Copies the marked vertex angle as a base angle.
 - type: paragraph
-  text: Choice B is incorrect. Copies the marked vertex angle as a base angle.
+  text: Choice B is incorrect. Subtracts the given vertex angle from 90° and reports the difference.
 - type: paragraph
   text: Choice C is incorrect. Assumes the base angles are 60° without using the marked vertex angle.
 distractors:
 - option: A
-  error: subtracts-vertex-only
-  note: Subtracts the given vertex angle from 90° and reports the difference.
-- option: B
   error: reports-complement
   note: Copies the marked vertex angle as a base angle.
+- option: B
+  error: subtracts-vertex-only
+  note: Subtracts the given vertex angle from 90° and reports the difference.
 - option: C
   error: omits-equal-split
   note: Assumes the base angles are 60° without using the marked vertex angle.

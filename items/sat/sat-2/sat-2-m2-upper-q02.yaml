@@ -50,7 +50,7 @@ distractors:
   error: reads-wrong-point
   note: Reads the output at x=6 instead of x=3.
 - option: C
-  error: reverses-output-sign
+  error: reads-x-four
   note: Reads the output at x=4 instead of x=3.
 skeleton: Read the output of a linear function at a specified input from its graph.
 params:
