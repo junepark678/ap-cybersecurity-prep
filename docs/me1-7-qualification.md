@@ -2,6 +2,29 @@
 
 **Overall result: Pass.** Both file browsers pass the pinned corpora, the crossing probes and the interaction matrix. The calculator is within the amended ADR 0004 budget. The offline development AppImage passes Fedora smoke. [Issue #351](https://github.com/junepark678/ap-cybersecurity-prep/issues/351)
 
+## PR #479 review retest
+
+The review retest uses calculator revision `13b5d12f1583a9868a7e7cf780f57d75824da8bb` and evidence under `/home/june/.cache/apcy-fix-tmp/me1-7/round3/`. The later merge from main at `840ce0901035ee38d7d944684484761bbcc15629` changed Calculus BC authoring and validation. The rebuilt browser tree is byte-identical except for its revision manifest (`post-merge-assets.log`).
+
+| Finding | Result and evidence |
+| --- | --- |
+| Odd-root breaks under vertical scale and translation | The finest-leaf test checks how the visible change is distributed among three subintervals using fractions of the endpoint difference. Cube, fifth and seventh roots are continuous at 175, 321, 601 and 800 columns in the translated, scaled and narrow-y views. With a translation of one, the odd root is at x = 1 and the vertical tangent is at x = 2. `visible-sweep.log` |
+| Expanded-power duplicate roots | Point discovery checks that a sign between nearby candidates survives the rounding bound. Indistinguishable candidates are withheld and marked unresolved. The file probes check uniqueness and the reported coordinate interval across both engines. `browser-final/probes/results.json` |
+| Missing graph notes | The browser compares note kinds and row IDs, printed and numeric interval and gap coordinates, and malformed or unsupported row diagnostics. A disposable result with the `floor(x)` zero stretch deleted fails the same corpus assertion. `browser-final/paths/results.json`, `browser-final/negative-notes/results.json` |
+| Release budget | The shared release web builder runs the budget checker before staging release output. The delta is 194,059 B JS plus 17,349 B CSS, or 211,408 B of the 262,144 B cap. A disposable release build seeded to 473,557 B exits 1 at the budget prerequisite. `release-negative.log`, `browser-final/budget.json`, `browser-final/budget-negative.exit` |
+| Default-view steep corners | The touch search considers a steep local minimum when the two neighbouring slopes can reach the axis. At 321 and 800 columns, `1000*abs(x^2-2)` lists the roots at ±√2. `visible-sweep.log` |
+| `cos(1/x)` aliasing | Accepted documented limitation at 471 and 473 columns. The function oscillates indefinitely in the unobserved part of the grid. |
+
+Repeat the commands in Reproduce with `q="$TMPDIR/me1-7/round3"`. The qualification runner now includes a separate negative stage for the missing note. The regular release build runs the same budget checker before it reaches exam-1 council clearance.
+
+Compared with PR head `06e3fe3d`, nine of the 69 point views changed generator step counts. The zero-stretch plot gained 6 steps, the tilted-step plots gained 528 steps at each size, and the two `floor(max(1,x))` plots gained 96 steps each. The close-root point jobs gained 8 steps in one view and 11 in three views. The 16 relation views and all overlap counts were unchanged. See `steps-before.jsonl`, `steps-after.jsonl` and `steps.diff`.
+
+The fresh AppImage SHA-256 is `8442bf451a1fedf53c97d6f53324fd01badad615f6eea059bd249007a4a73d79`. Fedora smoke passed 48 checks, including a 1,419 ms scientific workflow (`native-final/native-dev/smoke/run.Cte7bFUq/report.json`). The browser run passed 20 positive file cases and 204 HTTP cases. Both deliberate negative controls failed at their intended assertion.
+
+The negative note mutation also failed with `APCY_ME17_SEED=notes` in the required stage, which stopped the runner before its control stages (`seed-notes.log`).
+
+## Original qualification measurements
+
 Base `dad55fa513f9e1947e0f70727e0c186cc8a6010e`. Tested app revision `9c120179eac8cb32fb1e32eab72285cccc4b0c5d`. The qualification build’s `app.js` SHA-256 is `71b7dea2871cbcb1102b4b846a283f29fd724cd9d4cf8856660a4e993041613b`. Its development-only corpus bundle SHA-256 is `8fc2b6755c5ad95e6c74b04dc3c8d55a27755abe8c1671d92feaa8b935f04e17`.
 
 The standalone input is `gallery-calculator.html?policy=graphing`, using lab attempt A. The timed input is `cyber/1/fx-calc` at Standard timing, ten minutes per part. The plan SHA-256 is `a4e2b48295ab0af5cb97b47865c1c6ede9724e65a4cc238ac12c77847cb8e43e` and its manifest SHA-256 is `6359424a84b64d4ecee8d0a07ff1c3338c8bb8c52c82f8fca4ca605810a11`. The compiled fixture matches a fresh compile. The part sequence is `m1` scientific/keep, `m2` switchable/keep, `m3` off/clear, `m4` graphing/keep, and `m5` graphing/clear. The graphing corpus and interaction run switches `m2` to graphing after evaluating a scientific expression in `m1`.
