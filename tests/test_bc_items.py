@@ -788,6 +788,52 @@ def test_the_plan_source_compiles_with_the_v2_tooling(
     assert len(digest) == 64 and (tmp_path / "package").is_dir()
 
 
+def test_the_plan_source_carries_each_figure_as_a_figure_block(
+    form: bp.Form, items: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    """#448 (ADR 0008 section 6): the figure marker becomes a v2 figure block in place, with the
+    record's own file name, the digest `figure_bytes_sha256` gives, and the generated alt text and
+    long description; the SVG is copied byte for byte and the package lists it."""
+    source = bc_items.plan_source(form, items, BASE, tmp_path / "plan")
+    plan = json.loads((source / "plan.json").read_text(encoding="utf-8"))
+    entries = {entry["id"]: entry for module in plan["modules"] for entry in module["items"]}
+    with_figures = sorted(name for name, item in items.items() if "figure" in item)
+    assert with_figures == [
+        "bc-1-mcq-a-q05", "bc-1-mcq-a-q07", "bc-1-mcq-a-q27", "bc-1-mcq-b-q09", "bc-1-mcq-b-q11",
+    ]
+    inventory = {}
+    for name, item in items.items():
+        stem = entries[name]["stem"]
+        assert not any(
+            block["type"] == "paragraph" and block["text"].startswith("Figure. ") for block in stem
+        )
+        figures = [block for block in stem if block["type"] == "figure"]
+        if "figure" not in item:
+            assert figures == []
+            continue
+        # In place: the block sits where the record's marker sits.
+        assert [block["type"] for block in item["stem"]] == [block["type"] for block in stem]
+        (block,) = figures
+        record = item["figure"]
+        assert block == {
+            "type": "figure",
+            "src": record["svg"],
+            "sha256": bc_items.figure_bytes_sha256(item, BASE),
+            "alt": record["alt"],
+            "long_description": record["long_description"],
+        }
+        assert (source / block["src"]).read_bytes() == (BASE / record["svg"]).read_bytes()
+        inventory[block["src"]] = block["sha256"]
+    compile_plan(source, tmp_path / "package")
+    script = (tmp_path / "package/plan.js").read_text(encoding="utf-8")
+    tail = ");})(self.APCY_DATA=self.APCY_DATA||{});\n"
+    raw = script.split("]=JSON.parse(", 1)[1].removesuffix(tail)
+    manifest = json.loads(json.loads(raw))["payload"]
+    assert manifest["figures"] == dict(sorted(inventory.items()))
+    for src in inventory:
+        assert (tmp_path / "package" / src).read_bytes() == (source / src).read_bytes()
+
+
 def test_no_calculus_constant_is_edited_by_the_item_tooling() -> None:
     assert K.REVISION == "bc-2027-r1"
 

@@ -96,6 +96,9 @@ class PlanDocument(Document):
         self.withheld: list[str] = []
         # The authored text the document prints, as written, for the check before typesetting.
         self.sources: list[str] = []
+        # ADR 0008: each figure's drawing size in SVG user units, by `src`, and the figures printed.
+        self.figure_sizes: dict[str, tuple[float, float]] = {}
+        self.figures: set[str] = set()
 
     def check_references(self, content: str) -> None:
         remaining = _flat(content)
@@ -159,8 +162,25 @@ class PlanDocument(Document):
                         r"}\par{}", runs(node["label"], owner=self.owner), r"\par{}",
                         text(next_steps), r"\par\end{unit}",
                     )
+            elif kind == "figure":
+                self.figure(block)
             else:
                 raise ValueError(f"unsupported v2 print block {kind!r}")
+
+    def figure(self, block: Record) -> None:
+        """ADR 0008 section 5: the checked SVG, converted, at 0.75 pt per user unit, no wider than
+        .94 of the line and no taller than 135 mm, its aspect kept, with its caption kept under it.
+        Its alt text and long description are for the screen and are not printed."""
+        src = block["src"]
+        if src not in self.figure_sizes:
+            raise ValueError(f"figure {src} has no checked drawing size")
+        width, height = (f"{side * 0.75:.3f}" for side in self.figure_sizes[src])
+        self.figures.add(src)
+        caption: list = []
+        if "caption" in block:
+            self.sources.append(block["caption"])
+            caption = [r"\planfigurecaption{", text(block["caption"]), "}"]
+        self.line(rf"\planfigure{{{src}.pdf}}{{{width}}}{{{height}}}{{", *caption, "}")
 
 
 def _label(doc: PlanDocument, item: Record) -> None:
@@ -341,7 +361,11 @@ def _worksheet(doc: PlanDocument, slots: list[Record], denominators: dict) -> No
     doc.paragraph("Local practice tally: ______ earned / ______ available on this path")
 
 
-def documents(manifest: Record, assets: Record) -> dict[str, PlanDocument]:
+def documents(
+    manifest: Record, assets: Record, figure_sizes: dict[str, tuple[float, float]] | None = None
+) -> dict[str, PlanDocument]:
+    """The print documents of a compiled plan. `figure_sizes` gives each figure's checked
+    drawing size by `src` (ADR 0008); figures print in the question booklets only."""
     plan = manifest["plan"]
     questions = assets["questions"]
     output = {}
@@ -357,6 +381,7 @@ def documents(manifest: Record, assets: Record) -> dict[str, PlanDocument]:
         answers = assets["answers"][mid]["items"]
         section = f"{plan['form']} / {mid}"
         booklet = PlanDocument(plan["title"], section, "Question booklet")
+        booklet.figure_sizes = dict(figure_sizes or {})
         output[f"booklet-{mid}"] = booklet
         _booklet(booklet, module, questions, items)
         sheet = output[f"sheet-{mid}"] = PlanDocument(plan["title"], section, "Answer sheet")

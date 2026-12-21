@@ -251,6 +251,10 @@ where "no setting, object or person is shared between forms" can be checked.
 * **Hash.** The item hash (Decision 6) covers the SVG's own SHA-256, the alt text and the long
   description, so a changed pixel, a changed caption or an edited description is a new item version and
   repeats every check. The spec is not hashed: it is the means, the SVG is what a student sees.
+* **In the v2 package** (ADR 0008, #448), `bc items plan` writes the figure as a `figure` block naming
+  the SVG by its file name and its SHA-256, with the alt text and long description. `apcy compile-plan`
+  then checks the file against the closed SVG subset of `tools/apcy/svg_safe.py`, which every generated
+  figure meets unchanged; the item hash and the ledger are untouched.
 * The fifth kind, `function-graph`, is exercised by a fixture
   (`tests/fixtures/bc_figures/function-graph.fig.yaml`) that the generator test renders and checks; no
   pilot item carries it.
@@ -565,13 +569,13 @@ through and the shape of each segment (level, rising or falling) and nothing abo
 an extreme. The default is unchanged (every multiple-choice figure keeps its text and its hash), the
 option is allowed only on a graph whose curves are all `data`, and `frq figure disclosure` fails a
 question whose alt text or long description states a part's key (an equation in the reference answer, such
-as `x = 3`, or the answer interval). Until a figure block exists (#448), `bc items plan` puts the alt text
-*and* the long description in the figure paragraph, so the compiled question can be solved from its text.
+as `x = 3`, or the answer interval). `bc items plan` writes the shared stem's figure marker as the v2 `figure` block of ADR 0008, the same
+block a multiple-choice figure gets, so its `long_description` is the vertex-only text and the compiled
+question can be solved from the block alone.
 
 **Reason.** A piecewise linear f' is the usual way to give an accumulation question exact answers, and
-the same generator and the same checks then apply. **Rejected.** A new figure block for the package
-(#448 owns it): `bc items plan` keeps its behaviour, a figure paragraph and the SVG copied beside
-`plan.json`. The plan source also carries the break of the profile (`break_after: mcq-b`): a ten-minute
+the same generator and the same checks then apply. **Rejected.** A figure type of our own for the package: the free-response figure is the block
+`bc items plan` already writes for every figure. The plan source also carries the break of the profile (`break_after: mcq-b`): a ten-minute
 `break` slot with `skippable: true` after the `mcq-b` module (#336: practice breaks stay skippable).
 
 ### F7: what `bc items check` compares with the plan
@@ -666,10 +670,10 @@ text for it cannot change here (every multiple-choice figure hash stays) so it i
 
 ## Unsettled
 
-* **No figure block in schema v2.** `apcy compile-plan` accepts paragraphs, math, tables and flow
-  diagrams only. `bc items plan` carries a figure as a paragraph holding its alt text and copies the SVG
-  to `figures/` beside `plan.json`. A figure block is a schema and runtime decision (v2 and the exam
-  app) that this issue does not make.
+* **Figure blocks (settled by ADR 0008, #448).** `bc items plan` now writes each figure as a schema-v2
+  `figure` block in place: the SVG's file name under `figures/`, the record's own digest, and its
+  generated alt text and long description. `apcy compile-plan` checks the file and the app and print
+  draw it.
 * **`--complete` also rejects `planned` slots.** D1 names the drafted row and inventory entry; the
   gate here asks for `checked` or `accepted` on every slot, because a planned slot is not complete
   either. Say so if the gate should be narrower.

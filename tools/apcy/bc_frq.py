@@ -909,21 +909,12 @@ def rationale_text(item: dict[str, Any]) -> str:
     return "\n\n".join(parts)
 
 
-def plan_item(item: dict[str, Any]) -> dict[str, Any]:
+def plan_item(item: dict[str, Any], base: Path) -> dict[str, Any]:
+    """The v2 paper item of a question: the shared stem with its figure marker turned into the v2
+    figure block (ADR 0008; the same block a multiple-choice figure gets), then the parts."""
     stem = []
     for block in item["stem"]:
-        if block["type"] == "figure":
-            # No figure block exists yet (#448): until it does, the paragraph carries the alt text
-            # and the long description, so the question can be solved from the text alone.
-            figure = item["figure"]
-            stem.append(
-                {
-                    "type": "paragraph",
-                    "text": f"Figure. {figure['alt']} {figure['long_description']}",
-                }
-            )
-        else:
-            stem.append(dict(block))
+        stem.append(bi.plan_figure(item, base) if block["type"] == "figure" else dict(block))
     return {
         "id": item["id"],
         "kind": "paper",
@@ -957,7 +948,7 @@ def plan_module(
     keys: dict[str, Any] = {}
     entries = []
     for item in chosen:
-        entries.append(plan_item(item))
+        entries.append(plan_item(item, base))
         keys[item["id"]] = plan_key(item)
         if "figure" in item:
             target = out / item["figure"]["svg"]

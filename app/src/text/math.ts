@@ -104,4 +104,10 @@ export const mathText = {
   flowLeadsTo: 'Leads to {targets}',
   flowTarget: 'step {n}',
   flowEnd: 'End of diagram',
+  /** A figure wider than its pane takes focus so the keyboard can scroll it (ADR 0008). */
+  figureScroll: 'Figure, scroll sideways to see all of it',
+  /** The disclosure that holds a figure's long description. */
+  figureDescription: 'Description of figure',
+  /** What stands in a figure's place when its image cannot be shown. */
+  figureMissing: 'Figure could not be shown: {alt}',
 } as const;

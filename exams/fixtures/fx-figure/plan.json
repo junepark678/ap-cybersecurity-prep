@@ -1,0 +1,197 @@
+{
+  "schema_version": 2,
+  "program": "calculus-bc",
+  "edition": "may-2027",
+  "form": "fx-figure",
+  "profile": "calculus-bc/1",
+  "title": "Synthetic Figures",
+  "slots": [
+    {
+      "type": "module",
+      "module": "m1"
+    },
+    {
+      "type": "module",
+      "module": "m2"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "minutes": 20,
+      "directions": [
+        "Select the one best answer to each question. Each figure has a description below it."
+      ],
+      "review": "module",
+      "includes": [],
+      "tools": {
+        "calculator": {
+          "mode": "off",
+          "onEnter": "clear"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-figure-m1-q01",
+          "kind": "choice",
+          "number": 1,
+          "subject": "synthetic",
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "The graph of the function \\(f\\) is shown."
+            },
+            {
+              "type": "figure",
+              "src": "figures/graph-single.svg",
+              "sha256": "9e2ec2757dc59970ad8692717b337cdd35772ecde29836724a2f7c7e114a1395",
+              "alt": "Graph of y = f(x): five marked points joined by straight segments, for x from 0 to 6.",
+              "long_description": "Axes with x from 0 to 6 and y from −2 to 4, with grid lines at every unit and the axes labelled x and y.\nThe graph of y = f(x) is made of straight segments joining the marked points (0, 1), (2, 3), (3, 3), (5, −1) and (6, 0), in that order from left to right.",
+              "caption": "Figure 1. The graph of f"
+            },
+            {
+              "type": "paragraph",
+              "text": "What is the value of \\(f(4)\\)?"
+            }
+          ],
+          "options": [
+            "\\(-1\\)",
+            "\\(0\\)",
+            "\\(1\\)",
+            "\\(3\\)"
+          ]
+        },
+        {
+          "id": "fx-figure-m1-q02",
+          "kind": "choice",
+          "number": 2,
+          "subject": "synthetic",
+          "stem": [
+            {
+              "type": "figure",
+              "src": "figures/graph-panels.svg",
+              "sha256": "7662e808a4db928169c8d14c6f7d9a6b4c751703e81919e7bfa564f572ed29d9",
+              "alt": "Four graphs lettered A to D in a two-by-two grid, each showing one curve.",
+              "long_description": "Four graphs in a two-by-two grid, each on axes labelled x and y with grid lines and no scale numbers. Each curve runs across the whole width of its graph.\nGraph A, top left: the curve starts at the bottom left corner, rises slowly at first and then more and more steeply, and ends at the top right corner.\nGraph B, top right: the curve starts at the bottom left corner, rises steeply at first and then less and less steeply, and ends level at the top right corner.\nGraph C, bottom left: the curve starts level at the top left corner, falls slowly at first and then more and more steeply, and ends at the bottom right corner.\nGraph D, bottom right: the curve starts at the top left corner, falls steeply at first and then less and less steeply, and ends level at the bottom right corner."
+            },
+            {
+              "type": "paragraph",
+              "text": "Which graph shows a function that is increasing and concave down on the whole interval shown?"
+            }
+          ],
+          "options": [
+            "Graph A",
+            "Graph B",
+            "Graph C",
+            "Graph D"
+          ]
+        },
+        {
+          "id": "fx-figure-m1-q03",
+          "kind": "choice",
+          "number": 3,
+          "subject": "synthetic",
+          "passage": [
+            {
+              "type": "paragraph",
+              "text": "A small museum counted its visitors for four weeks and recorded how long a visit lasted on average."
+            },
+            {
+              "type": "figure",
+              "src": "figures/data-two-panel.svg",
+              "sha256": "889753c9b8cf7b77319c5ab3cfb7e61ef04d785713e6cf40ed669a41dbd267d9",
+              "alt": "Two panels: a bar graph of weekly visitors and a line graph of average visit length, for weeks 1 to 4.",
+              "long_description": "Panel 1, Visitors: a bar graph with one hatched bar for each of weeks 1 to 4. The vertical axis is labelled Visitors and runs from 0 to 250 with grid lines every 50. The bars are 120 for week 1, 180 for week 2, 150 for week 3 and 210 for week 4.\nPanel 2, Average visit length: a dashed line graph with a square marker for each of weeks 1 to 4. The vertical axis is labelled Minutes and runs from 0 to 50 with grid lines every 10. The markers are at 40 minutes for week 1, 35 for week 2, 45 for week 3 and 30 for week 4.",
+              "caption": "Visitors to a small museum and their average visit length (synthetic data)"
+            }
+          ],
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "In which week did the museum have the most visitors and the shortest average visit?"
+            }
+          ],
+          "options": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "minutes": 30,
+      "directions": [
+        "Answer each part by hand in the response booklet. The earlier questions are included to read."
+      ],
+      "review": "module",
+      "includes": [
+        "m1"
+      ],
+      "tools": {
+        "calculator": {
+          "mode": "graphing",
+          "onEnter": "clear"
+        },
+        "reference": false
+      },
+      "items": [
+        {
+          "id": "fx-figure-m2-q01",
+          "kind": "paper",
+          "number": 4,
+          "subject": "synthetic",
+          "passage": [
+            {
+              "type": "paragraph",
+              "text": "A sign chart records where the velocity of the particle is positive and where it is negative."
+            },
+            {
+              "type": "figure",
+              "src": "figures/sign-chart.svg",
+              "sha256": "a33207865e44f316c48f55529c0d1fa2176d435f29250bd177cdcd83d98eca9a",
+              "alt": "Sign chart of v(t) on a number line from 0 to 8: plus from 0 to 7 and minus from 7 to 8.",
+              "long_description": "A number line for t from 0 to 8 seconds, marked at 0, 7 and 8.\nA plus sign stands above the interval from 0 to 7, where the velocity is positive, and a minus sign above the interval from 7 to 8, where it is negative."
+            }
+          ],
+          "stem": [
+            {
+              "type": "paragraph",
+              "text": "A particle moves along a line for \\(0 \\le t \\le 8\\) seconds."
+            }
+          ],
+          "parts": [
+            {
+              "part": "a",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "The graph of its velocity \\(v(t)\\), in meters per second, is shown. Find the displacement of the particle over the eight seconds."
+                },
+                {
+                  "type": "figure",
+                  "src": "figures/part-velocity.svg",
+                  "sha256": "a6ca39c232c1f65d9904633ff4ad71305a1d0e3fc0954384302fa782f3aeea5f",
+                  "alt": "Graph of the velocity v(t) for t from 0 to 8 seconds: four marked points joined by straight segments.",
+                  "long_description": "Axes with time t in seconds from 0 to 8 and velocity v(t) in meters per second from −2 to 4, with grid lines at every unit.\nThe graph is made of straight segments joining the marked points (0, 0), (2, 4), (5, 4) and (8, −2), in that order from left to right."
+                }
+              ]
+            },
+            {
+              "part": "b",
+              "stem": [
+                {
+                  "type": "paragraph",
+                  "text": "Find the acceleration of the particle at \\(t = 6\\) seconds. Give units."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

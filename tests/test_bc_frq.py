@@ -5,6 +5,7 @@ package source (`bc items plan`) that `compile-plan` accepts."""
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import shutil
 from collections.abc import Callable
@@ -682,7 +683,7 @@ def test_a_premature_value_is_never_accepted() -> None:
         (r"\(\frac{dy}{dx} = 5.210\)", True),
         (r"\(\frac{dy}{dx} = 5.2103\)", True),  # a longer decimal that agrees to three places
         (r"\(\frac{dy}{dx} = -5.210\)", False),  # the wrong sign is another number
-        (r"\(\frac{dy}{dx} = \u22125.210\)", False),  # U+2212 is a minus too
+        (r"\(\frac{dy}{dx} = −5.210\)", False),  # U+2212 is a minus too
         (r"\(\frac{dy}{dx} = 15.210\)", False),  # a preceding digit belongs to the number
         (r"\(\frac{dy}{dx} = 5.29\)", False),
         (r"\(\frac{dy}{dx} = 3 - 5.210\)", True),  # a spaced minus is subtraction
@@ -981,21 +982,38 @@ def test_the_plan_has_the_skippable_break_after_mcq_b(
     assert [s["type"] for s in plan["slots"]] == ["module", "module"]
 
 
-def test_the_plan_text_carries_the_vertices_until_a_figure_block_exists(
+def test_the_free_response_figure_is_a_v2_block_with_the_vertex_only_description(
     form: bp.Form, items: dict[str, dict[str, Any]], tmp_path: Path
 ) -> None:
-    """The figure paragraph holds the alt text and the vertex-only long description, so the
-    compiled question can be solved from its text (#448 adds the figure block), and neither says
-    where the graph meets the axis."""
+    """ADR 0008: the figure marker of the shared stem is a `figure` block (the block a
+    multiple-choice figure gets) whose digest is the file's, whose long description is the
+    vertex-only text and says nowhere where the graph meets the axis; no paragraph stands in for
+    it. The compiled question carries the same block and the packaged file has the same digest."""
     source = bc_items.plan_source(form, items, BASE, tmp_path / "plan")
     plan = json.loads((source / "plan.json").read_text(encoding="utf-8"))
     module = next(m for m in plan["modules"] if m["id"] == "frq-b")
-    paragraph = next(b for b in module["items"][0]["stem"] if b["text"].startswith("Figure."))
+    stem = module["items"][0]["stem"]
+    (block,) = [b for b in stem if b["type"] == "figure"]
+    assert not any(b["type"] == "paragraph" and b["text"].startswith("Figure.") for b in stem)
+    svg = (source / block["src"]).read_bytes()
+    assert block["src"] == f"figures/{Q01}.svg" and svg == (BASE / block["src"]).read_bytes()
+    assert block["sha256"] == hashlib.sha256(svg).hexdigest()
+    assert block["alt"] == items[Q01]["figure"]["alt"]
+    assert block["long_description"] == items[Q01]["figure"]["long_description"]
     for vertex in ("(−4, 2)", "(−2, 2)", "(0, −2)", "(2, −2)", "(4, 2)", "(6, 2)"):
-        assert vertex in paragraph["text"]
-    assert "falls from (−2, 2) to (0, −2)" in paragraph["text"]
-    for word in ("cross", "x-axis", "x = 3", "x = −1"):
-        assert word not in paragraph["text"]
+        assert vertex in block["long_description"]
+    assert "falls from (−2, 2) to (0, −2)" in block["long_description"]
+    for word in ("cross", "x-axis", "x = 3", "x = −1", "sign", "zero"):
+        assert word not in block["long_description"] + block["alt"]
+    compile_plan(source, tmp_path / "package")
+    compiled = [
+        path
+        for path in (tmp_path / "package").rglob("*")
+        if path.is_file() and path.name == f"{Q01}.svg"
+    ]
+    assert compiled and all(
+        hashlib.sha256(p.read_bytes()).hexdigest() == block["sha256"] for p in compiled
+    )
 
 
 def test_the_student_plan_holds_no_key_or_rubric_text(

@@ -76,7 +76,7 @@ describe('compiled classic-script versioned packages', () => {
 
   beforeAll(() => {
     work = mkdtempSync(join(tmpdir(), 'apcy-versioned-'));
-    for (const form of ['fx-branch', 'fx-paper4', 'fx-sat-routing', 'fx-bc-frq']) {
+    for (const form of ['fx-branch', 'fx-paper4', 'fx-sat-routing', 'fx-bc-frq', 'fx-figure']) {
       execFileSync('uv', ['run', '--offline', '--locked', 'apcy', 'compile-plan', `exams/fixtures/${form}`, '-o', join(work, form)], {
         cwd: repoRoot, stdio: 'pipe'
       });
@@ -89,7 +89,8 @@ describe('compiled classic-script versioned packages', () => {
 
   function fixture(form = 'fx-branch', change?: (file: string, envelope: Envelope) => void,
     reseal?: (manifest: Envelope['payload']) => void) {
-    const id = form === 'fx-bc-frq' ? `calculus-bc/may-2027/${form}` : `${form === 'fx-sat-routing' ? 'sat' : 'cyber'}/1/${form}`;
+    const id = form === 'fx-bc-frq' || form === 'fx-figure' ? `calculus-bc/may-2027/${form}`
+      : `${form === 'fx-sat-routing' ? 'sat' : 'cyber'}/1/${form}`;
     const directory = join(work, form);
     const metadata: Record<string, Envelope> = {};
     runInNewContext(readFileSync(join(directory, 'plan.js'), 'utf8'), { self: { APCY_DATA: metadata } });
@@ -308,6 +309,63 @@ describe('compiled classic-script versioned packages', () => {
     });
     await expect((await loader.open(entry)).questions('m1'))
       .rejects.toMatchObject({ code: 'diagram.unknown-node' });
+  });
+
+  it('opens figure blocks that the manifest inventory lists by digest (ADR 0008)', async () => {
+    const { loader, entry } = fixture('fx-figure');
+    const loaded = await loader.open(entry);
+    const inventory = loaded.manifest.figures!;
+    expect(Object.keys(inventory)).toEqual(
+      ['figures/data-two-panel.svg', 'figures/graph-panels.svg', 'figures/graph-single.svg', 'figures/part-velocity.svg',
+        'figures/sign-chart.svg']);
+    const [first] = (await loaded.questions('m1')).items;
+    expect(first.stem[1]).toMatchObject({ type: 'figure', src: 'figures/graph-single.svg', sha256: inventory['figures/graph-single.svg'] });
+    const [paper] = (await loaded.questions('m2')).items;
+    expect(paper.parts![0].stem.map(block => block.type)).toEqual(['paragraph', 'figure']);
+    // A written question's passage (#373) carries a figure too.
+    expect(paper.passage![1]).toMatchObject({ type: 'figure', src: 'figures/sign-chart.svg', sha256: inventory['figures/sign-chart.svg'] });
+  });
+
+  it.each([
+    ['a digest the inventory does not hold', (block: Record<string, string>) => { block.sha256 = 'f'.repeat(64); }],
+    ['a file the inventory does not list', (block: Record<string, string>) => { block.src = 'figures/absent.svg'; }],
+  ])('rejects a figure block naming %s', async (_name, edit) => {
+    const { loader, entry } = fixture('fx-figure', (file, envelope) => {
+      if (file === 'questions/m1.js') edit(envelope.payload.items[0].stem[1]);
+    });
+    await expect((await loader.open(entry)).questions('m1'))
+      .rejects.toMatchObject({ code: 'figure.inventory', path: 'modules.m1.items.fx-figure-m1-q01.stem[1].src' });
+  });
+
+  it('rejects a figure in a written part that a resealed manifest no longer lists', async () => {
+    const { loader, entry } = fixture('fx-figure', undefined, manifest => { delete manifest.figures['figures/part-velocity.svg']; });
+    const loaded = await loader.open(entry);
+    await expect(loaded.questions('m1')).resolves.toBeDefined();
+    await expect(loaded.questions('m2'))
+      .rejects.toMatchObject({ code: 'figure.inventory', path: 'modules.m2.items.fx-figure-m2-q01.parts.a.stem[1].src' });
+  });
+
+  it.each([
+    ['figure.inventory', 'src', 'figures/absent.svg'],
+    ['figure.text', 'alt', 'Graph of \\(f\\)'],
+  ])('checks a figure in a passage (#373) as in a stem: %s', async (code, field, value) => {
+    const { loader, entry } = fixture('fx-figure', (file, envelope) => {
+      if (file !== 'questions/m1.js') return;
+      const [item] = envelope.payload.items;
+      item.passage = [{ ...item.stem.splice(1, 1)[0], [field]: value }];
+    }, manifest => { manifest.plan.modules[0].items[0].passage = true; });
+    await expect((await loader.open(entry)).questions('m1'))
+      .rejects.toMatchObject({ code, path: `modules.m1.items.fx-figure-m1-q01.passage[0].${field}` });
+  });
+
+  it.each([
+    ['alt', 'Graph of \\(f\\)'], ['caption', 'Figure 1.\nThe graph'], ['long_description', 'One.\n\nTwo.'],
+  ])('rejects figure %s that is not plain text in a question asset', async (field, value) => {
+    const { loader, entry } = fixture('fx-figure', (file, envelope) => {
+      if (file === 'questions/m1.js') envelope.payload.items[0].stem[1][field] = value;
+    });
+    await expect((await loader.open(entry)).questions('m1'))
+      .rejects.toMatchObject({ code: 'figure.text', path: `modules.m1.items.fx-figure-m1-q01.stem[1].${field}` });
   });
 
   it('rejects a route-key asset with a different build hash', async () => {
