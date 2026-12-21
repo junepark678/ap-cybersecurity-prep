@@ -32,10 +32,17 @@ is `sin(0.005)/0.007`, so the test distinguishes the finite samples from the
 limiting value. BC-3 B09 must locate a maximum within the revenue search
 interval. Both suites read the vertical bounds from the instructions for BC-3
 B09 (0 to 12,000) and B10 (−8 to 65). The inventory covers 78 steps across four forms.
-Form 2 has 17, Form 3 has 19, Form 4 has 23 and Form 5 has 19. BC-5 B03 checks table values at
-x=1,000,000, 500,500,000 and 1,000,000,000 against the original expression at full precision.
-BC-5 B08 checks the first speed root and distance integral using the authored bounds. The written
-paths check the modeled kiln rate/integral steps and polar coordinate calculations from their formulas.
+Form 2 has 17, Form 3 has 19, Form 4 has 23 and Form 5 has 19.
+
+For BC-5 B03, the table starts at 1 and advances by 1. It gives the
+absolute vertical distances to the positive-end horizontal asymptote for
+the first five positive integers. The engine checks those samples against
+a second expression obtained by dividing through by the positive input.
+The browser reads the five displayed cells and checks that their mean
+rounds to 0.061. B08 checks the first speed root and distance integral
+using the authored bounds. B13 evaluates both one-sided error bounds.
+The written paths cover the kiln's two rate zeros, signed changes in
+temperature and rate values, and the polar position and motion.
 
 On BC-4 B02 the plot must show both local minima. The subsequent searches
 check both locations and heights, including the deeper minimum to the right
