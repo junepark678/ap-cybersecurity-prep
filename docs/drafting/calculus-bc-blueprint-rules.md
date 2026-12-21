@@ -38,7 +38,7 @@ The spec also says that exact per-unit counts, item-level skills, rubrics and ca
 | BC-A2 | Nine points per free-response question in three or four parts, one to four points per part, each point worth one. |
 | BC-A3 | One raw point per multiple-choice question; no penalty. |
 | BC-A4 | Numeric answers to calculator work are given to three decimal places, rounded half up in the key and accepted rounded or truncated in free response. |
-| BC-A5 | Free-response answers need not be simplified; every equivalent form earns the point. For the numerical evaluation points A01 a2, b2 and c2 and A02 b2, c3 and d2, an equivalent exact evaluated value earns the point without the requested decimal, subject to that point's same setup, justification and units requirements. An unevaluated setup alone does not earn an evaluation point. |
+| BC-A5 | Free-response answers need not be simplified; every equivalent form earns the point. For Form 4 numerical evaluation points A01 a2, b2 and c2 and A02 b2, c3 and d2, an equivalent exact evaluated value earns the point without the requested decimal, subject to that point's same setup, justification and units requirements. An unevaluated setup alone does not earn an evaluation point. |
 | BC-A6 | Free-response questions 1, 3 and 4 are the AB-common ones; 2, 5 and 6 are BC. Questions 1 and 2 are in `frq-a`, 3 to 6 in `frq-b`. |
 | BC-A7 | Display numbers run 1 to 42 and 1 to 6. |
 | BC-A8 | The strand index, its labels and unit placements, and the coverage groups in the table below. |
