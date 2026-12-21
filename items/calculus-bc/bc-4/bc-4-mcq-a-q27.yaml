@@ -1,0 +1,71 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-a-q27
+slot:
+  number: 27
+  module: mcq-a
+  unit: 10
+  strand: u10-taylor-series
+  skill_group: 2.C-2.E
+  representation: analytic
+  figure: none
+  family: trigonometric
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: recognize
+    given: formula
+    concept: sum-recognized-as-known-series
+stem:
+- type: paragraph
+  text: What is \(3+4\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?
+options:
+  A: \(1\)
+  B: \(5\)
+  C: \(7\)
+  D: \(11\)
+key: B
+solution:
+- type: paragraph
+  text: The Maclaurin series for \(\sin x\) is \(\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}\).
+    Substituting \(x=\pi/6\) gives the displayed series, whose sum is \(\sin(\pi/6)=1/2\).
+    Therefore, \(3+4(1/2)=5\).
+methods:
+- name: recognize-sine-series
+  summary: Match the odd powers, alternating signs, and factorial denominators to the Maclaurin series
+    for sine, then evaluate at \(\pi/6\) and apply the affine expression.
+- name: verify-sine-initial-value-problem
+  summary: The convergent series satisfies \(y''=-y\), \(y(0)=0\), and \(y'(0)=1\), so it is
+    \(\sin x\); evaluate at \(\pi/6\), then compute \(3+4y\).
+distractors:
+- option: A
+  error: reverse-alternating-signs
+  note: Starting the alternating signs with a negative term gives \(-\sin(\pi/6)=-1/2\), so \(3+4(-1/2)=1\).
+- option: C
+  error: substitute-sine-maximum
+  note: Substitutes the maximum sine value \(1\) for \(\sin(\pi/6)\), giving \(3+4(1)=7\).
+- option: D
+  error: confuse-sine-and-cosecant
+  note: Uses \(\csc(\pi/6)=2\) instead of \(\sin(\pi/6)=1/2\), giving \(3+4(2)=11\).
+skeleton: Recognize the Maclaurin series for sine and evaluate it at a familiar angle.
+params:
+  start: 0
+  angle_denominator: 6
+  exponent_base: 2
+  exponent_offset: 1
+  constant: 3
+  multiplier: 4
+bindings:
+- in: stem
+  at: '0'
+  text: What is \(<<constant>>+<<multiplier>>\sum_{n=<<start>>}^{\infty}\frac{(-1)^n(\pi/<<angle_denominator>>)^{<<exponent_base>>n+<<exponent_offset>>}}{(<<exponent_base>>n+<<exponent_offset>>)!}\)?
+task: What is \(3+4\sum_{n=0}^{\infty}\frac{(-1)^n(\pi/6)^{2n+1}}{(2n+1)!}\)?

@@ -1,0 +1,19 @@
+schema_version: 1
+id: bc-4-mcq-b-q01
+kind: function-graph
+title: Two branches of the graph of f
+window:
+  x: [-4, 6]
+  y: [-4, 6]
+grid:
+  step: 1
+scale: 42
+curves:
+- id: f-left
+  expr: '1+(1-2)/(x-2)'
+  domain: [-4, 1.8]
+  label: {text: Left branch of f, x: '-3', y: '2.1'}
+- id: f-right
+  expr: '1+(1-2)/(x-2)'
+  domain: [2.2, 6]
+  label: {text: Right branch of f, x: '3', y: '-1.25'}
