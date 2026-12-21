@@ -24,8 +24,8 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: notes-synthesis
-  concept: compare-total-and-composition-with-limit
-  evidence_kind: notes-1-7
+  concept: moth-survey-comparison-and-causal-limits
+  evidence_kind: notes-1-6
   direction: report-pattern-without-causal-claim
 passage:
   kind: notes
@@ -42,22 +42,17 @@ passage:
   - The project did not test whether weather or seasonal timing caused the changes.
 stem:
 - type: paragraph
-  text: Which choice best synthesizes the notes to compare the survey results while avoiding a causal
-    claim?
+  text: Which choice best synthesizes the notes to compare the survey results while accurately representing
+    what the project did and did not establish?
 options:
-  A: Because rain fell during four early-summer surveys but only one late-summer survey, the wetter
-    early period caused the late-summer count to fall by 18% and explains why the species mix changed
-    across the two sets of nights, despite identical survey length and equipment.
-  B: Using the same lamp model for two hours after sunset on 12 nights in each period, volunteers
-    recorded 18% fewer moths overall in late summer; three species were more frequent and two less
-    frequent, though the total count stayed the same.
-  C: Using the same lamp model for two hours after sunset on 12 nights in each period, volunteers
-    at the reserve recorded 18% fewer moths overall in late summer, though three species were more
-    frequent and two less frequent; the surveys did not establish whether seasonal timing or weather
-    caused these differences.
-  D: With 12 two-hour surveys in each period, volunteers found different moths late in summer, proving
-    that the lamp model altered the species mix even though it stayed the same in both periods and
-    each survey began after sunset, as the protocol specified.
+  A: The same lamp and schedule were used in both periods, and seasonal timing rather than weather
+    caused the decline.
+  B: Late summer brought 18% fewer moths; three species rose and two fell in frequency, so the species
+    mix stayed unchanged.
+  C: Late summer brought 18% fewer moths; three species were more frequent and two less frequent.
+    The project did not determine the cause.
+  D: Volunteers surveyed on 12 nights in each period; rain fell on four late-summer nights and one
+    early-summer night.
 key: C
 support:
   notes:
@@ -71,27 +66,23 @@ support:
   - three species were more frequent late in summer, while two were less frequent
 rationale:
 - type: paragraph
-  text: Choice C is correct. The sentence reports the comparable sampling effort, the overall decline,
-    the contrasting species-level changes, and the limits on causal interpretation.
+  text: Choice C is correct. It reports both observed changes and preserves uncertainty about their
+    cause.
 - type: paragraph
-  text: Choice A is incorrect. The project did not test whether weather caused the differences,
-    and the unequal rain counts cannot establish that explanation.
+  text: Choice A is incorrect. The project did not determine whether seasonal timing or weather
+    caused the changes.
 - type: paragraph
-  text: Choice B is incorrect. This choice preserves the protocol and species shifts but says the
-    total count stayed the same, contradicting the reported 18% decline.
+  text: Choice B is incorrect. The frequency changes among five species mean the mix shifted.
 - type: paragraph
-  text: Choice D is incorrect. The observations show a shift but do not prove the lamp caused it;
-    the same lamp model and schedule were used in both periods.
+  text: Choice D is incorrect. The notes report four rainy early-summer surveys and one rainy late-summer
+    survey.
 distractors:
 - option: A
-  error: unsupported-causal-claim
-  note: The project did not test whether weather caused the differences, and the unequal rain counts
-    cannot establish that explanation.
+  error: unsupported-cause
+  note: The project did not determine whether seasonal timing or weather caused the changes.
 - option: B
-  error: contradicts-overall-count
-  note: This choice preserves the protocol and species shifts but says the total count stayed the
-    same, contradicting the reported 18% decline.
+  error: contradicted-summary
+  note: The frequency changes among five species mean the mix shifted.
 - option: D
-  error: unsupported-method-causation
-  note: The observations show a shift but do not prove the lamp caused it; the same lamp model and
-    schedule were used in both periods.
+  error: reversed-rain-counts
+  note: The notes report four rainy early-summer surveys and one rainy late-summer survey.
