@@ -5,167 +5,206 @@ id: bc-4-frq-a-q02
 slot: {number: 2, module: frq-a, scope: bc, theme: parametric, archetype: parametric-curve, setting: none, representations: [analytic], figure: none, practice_points: [5, 1, 2, 1]}
 stem:
   - type: paragraph
-    text: 'A curve is defined parametrically by \(x(t)=t\) and \(y(t)=t^3-<<y_linear>>t\) for \(0\leq t\leq 2\).'
-params: {t_start: 0, t_end: 2, y_linear: 3, d_time: 1}
+    text: >-
+      A curve has coordinates \(x(t)=t+t^2\) and \(y(t)=t^3-2\sin t\) for \(0\le t\le 2\).
+      Both coordinates are measured in meters. Use radians.
+params: {t_start: 0, t_end: 2, x_power: 2, y_power: 3, amplitude: 2}
 bindings:
-  - {in: stem, text: 'A curve is defined parametrically by \(x(t)=t\) and \(y(t)=t^3-<<y_linear>>t\) for \(<<t_start>>\leq t\leq <<t_end>>\).'}
+  - in: stem
+    text: >-
+      A curve has coordinates \(x(t)=t+t^<<x_power>>\) and
+      \(y(t)=t^<<y_power>>-<<amplitude>>\sin t\) for \(<<t_start>>\le t\le <<t_end>>\).
+      Both coordinates are measured in meters. Use radians.
 parts:
   - part: a
     slot: {strand: u9-parametric-derivative, calculator: {class: neutral, ops: []}, answer_form: equation, check: structural, method_named: false, seconds: 180}
     tags: {unit: 9, skill_groups: ['1.E-1.F']}
-    stem: [{type: paragraph, text: 'Find \\(\frac{dy}{dx}\\) as a function of (t).'}]
-    task: 'Find \\(\frac{dy}{dx}\\) as a function of (t)'
-    skeleton: Differentiate both parametric coordinates and divide the vertical rate by the horizontal rate.
-    bindings: []
-    answer: {text: '\(\frac{dy}{dx}=3t^2-3\)'}
+    stem: [{type: paragraph, text: 'Find \(\frac{dy}{dx}\) as a function of \(t\). Show your work.'}]
+    task: 'Find \(\frac{dy}{dx}\) as a function of \(t\)'
+    skeleton: Differentiate each coordinate with respect to the parameter and take the ratio of the two derivatives.
+    bindings: [{in: stem, text: 'Find \(\frac{dy}{dx}\) as a function of \(t\). Show your work.'}]
+    answer: {text: '\(\frac{dy}{dx}=\frac{3t^2-2\cos t}{1+2t}\)'}
     solution:
-      - {type: math-display, tex: '\frac{dx}{dt}=1,\qquad \frac{dy}{dt}=3t^2-3,\qquad \frac{dy}{dx}=\frac{dy/dt}{dx/dt}=3t^2-3'}
+      - {type: math-display, tex: '\frac{dx}{dt}=1+2t,\qquad \frac{dy}{dt}=3t^2-2\cos t'}
+      - {type: math-display, tex: '\frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{3t^2-2\cos t}{1+2t}'}
     methods:
       - {name: parametric-derivative-quotient, summary: Divide the derivative of the vertical coordinate by the derivative of the horizontal coordinate.}
-      - {name: eliminate-parameter, summary: Use (x=t) to rewrite the curve as a Cartesian function and differentiate with respect to (x).}
-    space: {pages: 1, fits: The two component derivatives and their quotient fit in one line.}
+    space: {pages: 1, fits: The two coordinate derivatives and their quotient fit in two lines.}
     rubric:
       - id: a1
         skill_group: 1.E-1.F
         kind: procedure
-        earns: 'Finds \(dx/dt=1\) and \(dy/dt=3t^2-3\), or equivalent derivatives.'
-        not_earned: 'Differentiates a coordinate incorrectly or uses a position coordinate as a derivative.'
-        methods: [parametric-derivative-quotient, eliminate-parameter]
+        earns: 'Shows both coordinate derivatives, \(dx/dt=1+2t\) and \(dy/dt=3t^2-2\cos t\), or equivalent differentiation work.'
+        not_earned: 'Omits a coordinate derivative or makes a differentiation error.'
+        methods: [parametric-derivative-quotient]
         examples:
-          earning: {response: '\(dx/dt=1\), \(dy/dt=3t^2-3\)', verdict: 'Earned: both component derivatives are correct.'}
-          not_earning: {response: '\(dy/dt=t^2-3\)', verdict: 'Not earned: the cubic derivative is missing its factor of three.'}
+          earning: {response: '\(dx/dt=1+2t\) and \(dy/dt=3t^2-2\cos t\).', verdict: 'Earned: both coordinate derivatives are correct.'}
+          not_earning: {response: '\(dx/dt=1+2t\) and \(dy/dt=3t^2+2\cos t\).', verdict: 'Not earned: the cosine term has the wrong sign.'}
       - id: a2
         skill_group: 1.E-1.F
         kind: answer
-        earns: 'Gives \(dy/dx=3t^2-3\) or an equivalent expression.'
-        not_earned: 'Does not divide the vertical rate by the horizontal rate or gives an incorrect quotient.'
-        methods: [parametric-derivative-quotient, eliminate-parameter]
-        depends: {rule: requires, point: a1}
+        earns: >-
+          Gives \(dy/dx=(3t^2-2\cos t)/(1+2t)\) or an equivalent expression.
+          If a coordinate derivative is incorrect, earns the point by explicitly taking the vertical
+          derivative over the horizontal derivative and consistently substituting the carried expressions.
+        not_earned: 'Reverses the quotient, uses a position coordinate in place of a derivative, or substitutes carried derivatives inconsistently.'
+        methods: [parametric-derivative-quotient]
+        depends: {rule: follows, point: a1}
         examples:
-          earning: {response: '\(\frac{dy}{dx}=\frac{3t^2-3}{1}=3t^2-3\)', verdict: 'Earned: the quotient is correct.'}
-          not_earning: {response: '\(\frac{dy}{dx}=\frac{1}{3t^2-3}\)', verdict: 'Not earned: the component rates are divided in the wrong order.'}
+          earning:
+            response: 'My derivatives are \(dx/dt=1+2t\) and \(dy/dt=3t^2+2\cos t\), so \(dy/dx=(dy/dt)/(dx/dt)=(3t^2+2\cos t)/(1+2t)\).'
+            verdict: 'Earned: the response consistently uses the two derivatives from its work.'
+          not_earning: {response: '\(dy/dx=(1+2t)/(3t^2-2\cos t)\).', verdict: 'Not earned: the order of the coordinate derivatives is reversed.'}
   - part: b
     slot: {strand: u9-parametric-arc-length, calculator: {class: active, ops: [integral]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 9, skill_groups: ['1.C-1.D', '1.E-1.F']}
-    stem: [{type: paragraph, text: 'Find the length of the curve on the stated interval. Give your answer to three decimal places.'}]
+    stem:
+      - {type: paragraph, text: 'Find the length of the curve on the stated interval. Show your setup and give your answer to three decimal places.'}
     task: 'Find the length of the curve on the stated interval'
     skeleton: Integrate the magnitude of the parametric velocity over the specified parameter interval.
     bindings:
-      - {in: stem, text: 'on the stated interval'}
-      - {in: path, text: 'sqrt(1+(3*x^2-3)^2)'}
-    calculator_path: [{op: integral, expr: 'sqrt(1+(3*x^2-3)^2)', from: '0', to: '2', reads: 'The curve length is 8.268 to three decimal places.'}]
-    answer: {text: 'The curve length is (8.268).', value: '8.268'}
+      - {in: stem, text: 'Find the length of the curve on the stated interval. Show your setup and give your answer to three decimal places.'}
+      - {in: path, text: 'sqrt((1+<<x_power>>*x)^2+(<<y_power>>*x^2-<<amplitude>>*cos(x))^2)'}
+    calculator_path:
+      - {op: integral, expr: 'sqrt((1+2*x)^2+(3*x^2-2*cos(x))^2)', from: '0', to: '2', reads: 'Arc length: 10.497 meters to three decimal places.'}
+    answer: {text: 'The length is \(10.497\) meters.', value: '10.497'}
     solution:
-      - {type: math-display, tex: 'L=\int_0^2\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt=\int_0^2\sqrt{1+(3t^2-3)^2}\,dt\approx 8.268'}
+      - {type: math-display, tex: 'L=\int_0^2\sqrt{(dx/dt)^2+(dy/dt)^2}\,dt=\int_0^2\sqrt{(1+2t)^2+(3t^2-2\cos t)^2}\,dt'}
+      - {type: paragraph, text: 'Evaluating the integral gives \(L\approx 10.497\) meters.'}
     methods:
-      - {name: parametric-speed-integral, summary: Integrate the magnitude of the velocity vector over the parameter interval.}
-      - {name: cartesian-arc-length, summary: Use the Cartesian arc length formula after recognizing (x=t).}
-    space: {pages: 1, fits: The speed integral and calculator value fit in a short display.}
+      - {name: parametric-speed-integral, summary: Integrate the magnitude of the vector of coordinate derivatives over the parameter interval.}
+    space: {pages: 1, fits: The length integral and its calculator value fit in two lines.}
     rubric:
       - id: b1
         skill_group: 1.C-1.D
         kind: setup
-        earns: 'Sets up the speed integral over \(0\leq t\leq 2\).'
-        not_earned: 'Uses displacement, one component rate, or incorrect limits.'
-        methods: [parametric-speed-integral, cartesian-arc-length]
-        setup: 'A definite integral of the magnitude of velocity over the full parameter interval.'
+        earns: 'Sets up the definite integral of the correct speed over \([0,2]\), with both coordinate derivatives supplied or substituted.'
+        not_earned: 'Uses an incorrect integrand or limits, or computes only the distance between the endpoints.'
+        methods: [parametric-speed-integral]
+        setup: '\(\int_0^2\sqrt{(1+2t)^2+(3t^2-2\cos t)^2}\,dt\) or an equivalent integral.'
         examples:
-          earning: {response: '\(\int_0^2\sqrt{(dx/dt)^2+(dy/dt)^2}\,dt\)', verdict: 'Earned: integrates speed over the full interval.'}
-          not_earning: {response: '\(\sqrt{(x(2)-x(0))^2+(y(2)-y(0))^2}\)', verdict: 'Not earned: this is endpoint displacement.'}
+          earning: {response: '\(\int_0^2\sqrt{(1+2t)^2+(3t^2-2\cos t)^2}\,dt\)', verdict: 'Earned: integrates speed over the entire parameter interval.'}
+          not_earning: {response: '\(\sqrt{(x(2)-x(0))^2+(y(2)-y(0))^2}\)', verdict: 'Not earned: this gives the distance between the endpoints.'}
       - id: b2
         skill_group: 1.E-1.F
         kind: answer
-        earns: 'Evaluates the speed integral and reports the curve length to three decimal places.'
-        not_earned: 'Gives an unsupported or incorrect length.'
-        methods: [parametric-speed-integral, cartesian-arc-length]
+        earns: 'Evaluates the length integral and gives \(10.497\).'
+        not_earned: 'Gives an incorrect value, rounds to fewer than three decimal places, or omits the correct length integral.'
+        methods: [parametric-speed-integral]
         depends: {rule: requires, point: b1}
-        rounding: {accepted: ['8.268'], premature: null}
+        rounding: {accepted: ['10.497'], premature: null}
         examples:
-          earning: {response: '\(\int_0^2\sqrt{(dx/dt)^2+(dy/dt)^2}\,dt=\int_0^2\sqrt{1+(3t^2-3)^2}\,dt\approx 8.268\)', verdict: 'Earned: correct setup and rounded value.'}
-          not_earning: {response: '\(\sqrt{4^2+2^2}=4.472\)', verdict: 'Not earned: this is not the curve length.'}
+          earning: {response: '\(\int_0^2\sqrt{(1+2t)^2+(3t^2-2\cos t)^2}\,dt\approx 10.497\) meters.', verdict: 'Earned: the integral and three-place result are correct.'}
+          not_earning: {response: '\(\int_0^2\sqrt{(1+2t)^2+(3t^2-2\cos t)^2}\,dt\approx 10.50\) meters.', verdict: 'Not earned: the answer shows only two decimal places.'}
   - part: c
     slot: {strand: u9-parametric-derivative, calculator: {class: active, ops: [root]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 270}
     tags: {unit: 9, skill_groups: ['1.C-1.D', '3.B-3.D', '3.E-3.G']}
-    stem: [{type: paragraph, text: 'Find the time in the interior of the interval when the tangent is horizontal. Justify that this is the only such time. Give the time to three decimal places.'}]
-    task: 'Find the time in the interior of the interval when the tangent is horizontal'
-    skeleton: Find zeros of the vertical parametric derivative and verify the horizontal derivative is nonzero.
-    bindings: [{in: path, text: '3*x^2-3'}]
-    calculator_path: [{op: root, expr: '3*x^2-3', interval: ['0', '2'], reads: 'The zero in the interior is t = 1.000.'}]
-    answer: {text: 'The tangent is horizontal at (t=1.000).', value: '1.000'}
+    stem:
+      - type: paragraph
+        text: >-
+          Find the value of \(t\) in the interior of the stated interval where the tangent to the
+          curve is horizontal. Give the value to three decimal places and justify that it is unique.
+    task: 'Find the value of \(t\) in the interior of the stated interval where the tangent to the curve is horizontal'
+    skeleton: Set the vertical rate equal to zero, justify uniqueness on the open interval, and verify the horizontal rate.
+    bindings:
+      - in: stem
+        text: >-
+          Find the value of \(t\) in the interior of the stated interval where the tangent to the
+          curve is horizontal. Give the value to three decimal places and justify that it is unique.
+      - {in: path, text: '<<y_power>>*x^2-<<amplitude>>*cos(x)'}
+    calculator_path:
+      - {op: root, expr: '3*x^2-2*cos(x)', interval: ['0', '2'], reads: 'The zero is at t = 0.711 to three decimal places.'}
+    answer: {text: 'The only interior horizontal tangent occurs at \(t=0.711\).', value: '0.711'}
     solution:
-      - {type: paragraph, text: 'A horizontal tangent requires \(dy/dt=0\) and \(dx/dt\ne 0\). Here \\(3t^2-3=0\\), whose only solution in \\(0<t<2\\) is \\(t=1\\); also \\(dx/dt=1\\) throughout. Thus the only interior horizontal tangent occurs at \\(t=1.000\\).'}
+      - {type: paragraph, text: 'Solve \(dy/dt=3t^2-2\cos t=0\). The vertical rate is continuous and changes from \(-2\) at \(t=0\) to \(12-2\cos 2>0\) at \(t=2\), so a zero exists in the interior.'}
+      - {type: paragraph, text: 'For \(0<t<2\), both \(t\) and \(\sin t\) are positive, so the derivative of the vertical rate, \(6t+2\sin t\), is positive. The vertical rate is strictly increasing and has at most one zero.'}
+      - {type: paragraph, text: 'The equation gives \(t\approx 0.711\). Since \(dx/dt=1+2t>0\) throughout the interval, this zero gives a horizontal tangent.'}
     methods:
-      - {name: solve-parametric-tangent-condition, summary: Set the vertical derivative to zero and check that the horizontal derivative is nonzero.}
-      - {name: cartesian-derivative-zero, summary: Find where the Cartesian derivative (dy/dx) is zero.}
-    space: {pages: 1, fits: 'The derivative equation, root and uniqueness justification fit in three lines.'}
+      - {name: solve-parametric-tangent-condition, summary: 'Find the zero of the vertical rate, check the horizontal rate, and use strict increase to justify uniqueness.'}
+    space: {pages: 1, fits: 'The rate equation, monotonicity argument, and tangent check fit in a few lines.'}
     rubric:
       - id: c1
         skill_group: 1.C-1.D
         kind: setup
-        earns: 'Sets \(dy/dt=3t^2-3=0\) or equivalently \(dy/dx=0\) on the interval.'
-        not_earned: 'Sets \(dx/dt=0\), or uses position coordinates as tangent components.'
-        methods: [solve-parametric-tangent-condition, cartesian-derivative-zero]
-        setup: 'The horizontal tangent condition is \(dy/dt=0\) with \(dx/dt\ne0\).'
+        earns: 'Sets \(3t^2-2\cos t=0\), or gives the equivalent zero-slope equation, on the stated interval.'
+        not_earned: 'Sets a position coordinate or the horizontal rate equal to zero, or gives an incorrect equation for the vertical rate.'
+        methods: [solve-parametric-tangent-condition]
+        setup: '\(dy/dt=3t^2-2\cos t=0\)'
         examples:
-          earning: {response: '\(3t^2-3=0\)', verdict: 'Earned: this is the horizontal tangent condition.'}
-          not_earning: {response: '\(t^3-3t=0\)', verdict: 'Not earned: a zero vertical position does not imply a horizontal tangent.'}
+          earning: {response: '\(dy/dt=3t^2-2\cos t=0\).', verdict: 'Earned: sets the correct vertical derivative equal to zero.'}
+          not_earning: {response: '\(t^3-2\sin t=0\).', verdict: 'Not earned: zeros of the vertical coordinate do not give the tangent condition.'}
       - id: c2
         skill_group: 3.B-3.D
         kind: justification
-        earns: 'Finds the unique interior root \(t=1\) of \(3t^2-3=0\) on \(0<t<2\).'
-        not_earned: 'Gives an incorrect root or does not establish uniqueness in the open interval.'
-        methods: [solve-parametric-tangent-condition, cartesian-derivative-zero]
-        depends: {rule: requires, point: c1}
+        earns: >-
+          Justifies that the vertical rate has at most one zero on \((0,2)\).
+          Accept a valid argument on that interval for the rate expression from the student's
+          differentiation work, even if it contains a differentiation error.
+        not_earned: 'Reports a calculator zero without ruling out others, or argues from the behavior of a position coordinate rather than a rate.'
+        methods: [solve-parametric-tangent-condition]
+        depends: {rule: follows, point: c1}
         examples:
-          earning: {response: '\(3(t-1)(t+1)=0\), so only \(t=1\) lies in \(0<t<2\).', verdict: 'Earned: identifies the unique interior root.'}
-          not_earning: {response: '\(t=1\) because the calculator gives that root.', verdict: 'Not earned: does not rule out another interior root.'}
+          earning:
+            response: 'I found the vertical rate \(3t^2-\cos t\). Its derivative \(6t+\sin t\) is positive on \((0,2)\), so my rate is strictly increasing and can have at most one zero.'
+            verdict: 'Earned: strict increase is established for the carried rate on the full open interval.'
+          not_earning: {response: 'The calculator found one zero, so no other zeros exist.', verdict: 'Not earned: finding one zero does not establish uniqueness.'}
       - id: c3
         skill_group: 3.E-3.G
         kind: justification
-        earns: 'Confirms \(dx/dt=1\ne0\), so the root gives a horizontal tangent, and reports \(t=1.000\).'
-        not_earned: 'Does not verify the horizontal component is nonzero or reports a time outside the interval.'
-        methods: [solve-parametric-tangent-condition, cartesian-derivative-zero]
-        depends: {rule: follows, point: c2}
-        rounding: {accepted: ['1.000'], premature: null}
+        earns: 'Reports \(t=0.711\) or \(t=0.710\) from the correct equation and verifies that \(dx/dt\ne 0\) at the zero.'
+        not_earned: 'Gives an incorrect parameter value or fails to establish a nonzero horizontal rate.'
+        methods: [solve-parametric-tangent-condition]
+        depends: {rule: requires, point: c1}
+        rounding: {accepted: ['0.711', '0.710'], premature: null}
         examples:
-          earning: {response: '\(dx/dt=1\), so the tangent is horizontal at \(t=1.000\).', verdict: 'Earned: confirms the tangent condition and reports the time.'}
-          not_earning: {response: '\(dx/dt=0\) at \(t=1\), so it is horizontal.', verdict: 'Not earned: the horizontal derivative is not zero.'}
+          earning: {response: '\(dy/dt=3t^2-2\cos t=0\) gives \(t\approx 0.711\). Since \(dx/dt=1+2t>0\) on the interval, the tangent is horizontal there.', verdict: 'Earned: gives the numerical zero and verifies the horizontal rate.'}
+          not_earning: {response: 'At the zero of \(dy/dt\), I do not need to check \(dx/dt\).', verdict: 'Not earned: a zero vertical derivative alone need not establish a horizontal tangent.'}
   - part: d
     slot: {strand: u9-parametric-second, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 9, skill_groups: ['2.C-2.E', '4.A-4.E']}
-    stem: [{type: paragraph, text: 'Find the value of the second derivative with respect to x at t=<<d_time>>. Give your answer to three decimal places.'}]
-    task: 'Find the value of the second derivative with respect to x at t=<<d_time>>'
-    skeleton: Differentiate the parametric slope with respect to the parameter and divide by the horizontal rate.
+    stem:
+      - type: paragraph
+        text: >-
+          Find \(\frac{d^2y}{dx^2}\) at \(t=0.75\). Show your setup and give your answer
+          to three decimal places with units.
+    task: 'Find \(\frac{d^2y}{dx^2}\) at \(t=0.75\)'
+    skeleton: Differentiate the slope with respect to the parameter and divide by the horizontal rate at the specified parameter value.
+    params: {order: 2, d_time: '0.75'}
     bindings:
-      - {in: stem, text: 'at t=<<d_time>>'}
-      - {in: path, text: '6*x'}
-    calculator_path: [{op: derivative, expr: '6*x', at: '1', reads: 'The second derivative with respect to x at t = 1 is 6.000.'}]
-    answer: {text: '\(\frac{d^2y}{dx^2}=6.000\)', value: '6.000'}
+      - {in: stem, text: 'Find \(\frac{d^<<order>>y}{dx^<<order>>}\) at \(t=<<d_time>>\). Show your setup and give your answer to three decimal places with units.'}
+      - {in: path, text: '(<<y_power>>*x^2-<<amplitude>>*cos(x))/(1+<<x_power>>*x)'}
+    calculator_path:
+      - {op: derivative, expr: '(3*x^2-2*cos(x))/(1+2*x)', at: '0.75', reads: 'The slope derivative with respect to t is approximately 2.273591884. Divide the unrounded result by 2.5 to obtain 0.909 inverse meters to three decimal places.'}
+    answer: {text: 'The second derivative is \(0.909\) inverse meters.', value: '0.909'}
     solution:
-      - {type: math-display, tex: '\frac{d^2y}{dx^2}=\frac{d}{dt}(3t^2-3)/\frac{dx}{dt}=6t,\qquad \left.\frac{d^2y}{dx^2}\right|_{t=1}=6.000'}
+      - {type: math-display, tex: '\frac{d^2y}{dx^2}=\frac{1}{1+2t}\frac{d}{dt}\left(\frac{3t^2-2\cos t}{1+2t}\right)'}
+      - {type: paragraph, text: 'At \(t=0.75\), the derivative with respect to \(t\) is approximately \(2.273591884\) and \(dx/dt=2.5\). Using the unrounded numerator gives \(d^2y/dx^2\approx 0.909\) inverse meters. The first derivative is a ratio of lengths, so its derivative with respect to \(x\) is measured per meter.'}
     methods:
-      - {name: parametric-second-derivative, summary: Differentiate (dy/dx) with respect to (t) and divide by (dx/dt).}
-      - {name: cartesian-second-derivative, summary: Rewrite the curve as a Cartesian function and differentiate twice.}
-    space: {pages: 1, fits: The parametric second derivative and its evaluation fit in one display.}
+      - {name: parametric-second-derivative, summary: 'Differentiate the slope with respect to the parameter, then divide by the horizontal derivative at the requested value. The numerator can be evaluated directly on a calculator or by the quotient rule.'}
+    space: {pages: 1, fits: The chain-rule setup and the numerical evaluation with units fit in three lines.}
     rubric:
       - id: d1
         skill_group: 2.C-2.E
         kind: procedure
-        earns: 'Obtains \(d^2y/dx^2=6t\) using the parametric second derivative formula.'
-        not_earned: 'Reports \(d^2y/dt^2\) without dividing by \(dx/dt\), or differentiates incorrectly.'
-        methods: [parametric-second-derivative, cartesian-second-derivative]
+        earns: 'Sets up the derivative of the correct slope with respect to \(t\), divides by \(dx/dt=1+2t\), and uses \(t=0.75\), or gives equivalent work.'
+        not_earned: 'Differentiates only the vertical rate, omits the division by the horizontal rate, or uses the wrong parameter value.'
+        methods: [parametric-second-derivative]
         examples:
-          earning: {response: '\(\frac{d}{dt}(3t^2-3)/\frac{dx}{dt}=6t\)', verdict: 'Earned: applies the parametric second derivative formula.'}
-          not_earning: {response: '\(d^2y/dx^2=6\)', verdict: 'Not earned: gives the evaluated result without the general procedure.'}
+          earning: {response: '\(\left.\frac{1}{1+2t}\frac{d}{dt}\left(\frac{3t^2-2\cos t}{1+2t}\right)\right|_{t=0.75}\).', verdict: 'Earned: converts the derivative with respect to the parameter to a derivative with respect to the horizontal coordinate.'}
+          not_earning: {response: '\(\left.\frac{d}{dt}\left(\frac{3t^2-2\cos t}{1+2t}\right)\right|_{t=0.75}\).', verdict: 'Not earned: the missing division leaves the derivative with respect to the parameter.'}
       - id: d2
         skill_group: 4.A-4.E
         kind: units
-        earns: 'Reports \(6.000\) at \(t=1\), to three decimal places.'
-        not_earned: 'Reports an incorrect value or does not evaluate at the specified time.'
-        methods: [parametric-second-derivative, cartesian-second-derivative]
+        earns: 'Evaluates the correct setup and reports \(0.909\) inverse meters or an equivalent unit.'
+        not_earned: 'Reports an incorrect value, omits the units, or uses incorrect units.'
+        methods: [parametric-second-derivative]
         depends: {rule: requires, point: d1}
-        units: second derivative units
-        rounding: {accepted: ['6.000'], premature: null}
+        units: inverse meters
+        rounding: {accepted: ['0.909'], premature: '0.910'}
         examples:
-          earning: {response: '\(6t|_{t=1}=6.000\)', verdict: 'Earned: evaluates at the specified time.'}
-          not_earning: {response: '\(6t|_{t=2}=12.000\)', verdict: 'Not earned: evaluates at the wrong parameter value.'}
+          earning:
+            response: '\(\left.\frac{1}{1+2t}\frac{d}{dt}\left(\frac{3t^2-2\cos t}{1+2t}\right)\right|_{t=0.75}\approx 0.909\) inverse meters.'
+            verdict: 'Earned: evaluates the setup with the correct precision and units.'
+          not_earning:
+            response: 'The calculator derivative rounds to \(2.274\), so \(2.274/2.5\approx 0.910\) inverse meters.'
+            verdict: 'Not earned: rounding the slope derivative before dividing changes the reported value.'
