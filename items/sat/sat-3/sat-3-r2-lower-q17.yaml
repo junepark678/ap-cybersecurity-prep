@@ -24,50 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: cause-subordination
+  concept: reason-clause
   evidence_kind: independent-and-dependent-clauses
   direction: join-reason
 passage:
   kind: text
   paragraphs:
-  - Researchers compared garden plots covered with grass, gravel, or bare soil. After a dry week,
-    the grass-covered plots retained more moisture ______ shade from their leaves had slowed evaporation.
+  - In a restoration lab, technicians compared varnished and unvarnished wood samples. The varnished
+    samples lost less moisture during the trial ______ the coating had slowed evaporation.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', therefore'
+  A: because of
   B: because
-  C: ; because
-  D: ', due to'
+  C: despite
+  D: owing to
 key: B
 support:
   quotes:
-  - After a dry week, the grass-covered plots retained more moisture ______ shade from their leaves
-    had slowed evaporation.
+  - The varnished samples lost less moisture during the trial ______ the coating had slowed evaporation.
   convention: subordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice B is correct. “Because” introduces a dependent clause that gives the reason the plots
-    retained more moisture.
+  text: Choice B is correct. Because introduces the finite clause “the coating had slowed evaporation”
+    as the reason the varnished samples lost less moisture.
 - type: paragraph
-  text: Choice A is incorrect. “Therefore” connects the result to the reason, but the comma alone
-    cannot join these two independent clauses.
+  text: Choice A is incorrect. Because of is a preposition and must be followed by a noun phrase;
+    it is followed here by the finite clause “the coating had slowed evaporation.”
 - type: paragraph
-  text: Choice C is incorrect. The clause beginning with “because” is dependent and cannot stand
-    after a semicolon.
+  text: Choice C is incorrect. Despite must be followed by a noun phrase or an -ing form, not the
+    finite clause “the coating had slowed evaporation.”
 - type: paragraph
-  text: Choice D is incorrect. “Due to” must be followed by a noun phrase, but the insertion is
-    followed by the clause “shade from their leaves slowed evaporation.”
+  text: Choice D is incorrect. Owing to must be followed by a noun phrase, not the finite clause
+    “the coating had slowed evaporation.”
 distractors:
 - option: A
-  error: comma-splice
-  note: “Therefore” connects the result to the reason, but the comma alone cannot join these two
-    independent clauses.
+  error: because-of-before-clause
+  note: Because of is a preposition and must be followed by a noun phrase; it is followed here by
+    the finite clause “the coating had slowed evaporation.”
 - option: C
-  error: dependent-clause-after-semicolon
-  note: The clause beginning with “because” is dependent and cannot stand after a semicolon.
+  error: despite-before-clause
+  note: Despite must be followed by a noun phrase or an -ing form, not the finite clause “the coating
+    had slowed evaporation.”
 - option: D
-  error: noun-phrase-required
-  note: “Due to” must be followed by a noun phrase, but the insertion is followed by the clause
-    “shade from their leaves slowed evaporation.”
+  error: owing-to-before-clause
+  note: Owing to must be followed by a noun phrase, not the finite clause “the coating had slowed
+    evaporation.”
