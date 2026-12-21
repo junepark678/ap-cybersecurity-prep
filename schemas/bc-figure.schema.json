@@ -4,12 +4,39 @@
   "title": "Calculus BC figure spec",
   "description": "A figure of a Calculus BC item, written as data: the function or data, the domain, the window, the grid step and the marked points. tools/apcy/bc_figures.py draws the SVG from it and checks the drawing. Closed at every depth. The repository's YAML loader has no decimals, so a number that is not an integer is written as a quoted decimal such as \"0.6\".",
   "type": "object",
-  "required": ["schema_version", "id", "kind", "title", "window", "grid"],
+  "required": ["schema_version", "id", "kind", "title", "window"],
   "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "diagram" } } },
+      "then": {
+        "required": ["vertices", "segments"],
+        "propertyNames": {
+          "enum": ["schema_version", "id", "kind", "title", "window", "scale", "vertices", "segments"]
+        }
+      },
+      "else": {
+        "required": ["grid"],
+        "not": { "anyOf": [{ "required": ["vertices"] }, { "required": ["segments"] }] }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "option-graphs" } } },
+      "then": {
+        "required": ["graphs"],
+        "propertyNames": {
+          "enum": ["schema_version", "id", "kind", "title", "window", "grid", "label_every", "scale", "graphs"]
+        }
+      },
+      "else": { "not": { "required": ["graphs"] } }
+    }
+  ],
   "properties": {
     "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
     "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])", "maxLength": 60 },
-    "kind": { "enum": ["function-graph", "derivative-graph", "slope-field", "region", "polar-curve"] },
+    "kind": {
+      "enum": ["function-graph", "derivative-graph", "slope-field", "region", "polar-curve", "option-graphs", "diagram"]
+    },
     "title": { "type": "string", "minLength": 1, "maxLength": 80 },
     "window": {
       "type": "object",
@@ -26,6 +53,32 @@
     "label_every": { "type": "integer", "minimum": 1, "maximum": 10 },
     "scale": { "$ref": "#/$defs/num" },
     "describe": { "enum": ["vertices", "shape"] },
+    "graphs": {
+      "description": "One ADR 0004 expression per letter, using the full common x window as the domain.",
+      "type": "object",
+      "required": ["A", "B", "C", "D"],
+      "additionalProperties": false,
+      "properties": {
+        "A": { "$ref": "#/$defs/expression" },
+        "B": { "$ref": "#/$defs/expression" },
+        "C": { "$ref": "#/$defs/expression" },
+        "D": { "$ref": "#/$defs/expression" }
+      }
+    },
+    "vertices": {
+      "type": "object",
+      "minProperties": 2,
+      "maxProperties": 26,
+      "propertyNames": { "$ref": "#/$defs/vertex_name" },
+      "additionalProperties": { "$ref": "#/$defs/vertex" }
+    },
+    "segments": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 26,
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "$ref": "#/$defs/segment" }
+    },
     "curves": { "type": "array", "items": { "$ref": "#/$defs/curve" } },
     "points": { "type": "array", "items": { "$ref": "#/$defs/point" } },
     "field": {
@@ -96,6 +149,29 @@
       "items": { "$ref": "#/$defs/num" }
     },
     "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])", "maxLength": 30 },
+    "expression": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "vertex_name": { "type": "string", "pattern": "^[A-Z](?![\\s\\S])" },
+    "vertex": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "$ref": "#/$defs/num" },
+        "y": { "$ref": "#/$defs/num" },
+        "label_side": { "enum": ["above", "below"] }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "#/$defs/vertex_name" },
+        "to": { "$ref": "#/$defs/vertex_name" },
+        "style": { "enum": ["solid", "dashed"] },
+        "label": { "$ref": "#/$defs/text_label" }
+      }
+    },
     "text_label": {
       "type": "object",
       "required": ["text", "x", "y"],

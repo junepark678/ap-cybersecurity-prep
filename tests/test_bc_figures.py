@@ -19,6 +19,7 @@ from apcy import bc_figures as figures
 
 ITEMS = Path("items/calculus-bc/bc-1/figures")
 FIXTURES = Path("tests/fixtures/bc_figures")
+BC2 = Path("items/calculus-bc/bc-2/figures")
 PILOT = {
     "bc-1-mcq-a-q05": "derivative-graph",
     "bc-1-mcq-a-q07": "slope-field",
@@ -26,7 +27,9 @@ PILOT = {
     "bc-1-mcq-b-q11": "polar-curve",
 }
 FIGURE_SPECS = [ITEMS / f"{name}.fig.yaml" for name in PILOT] + [
-    FIXTURES / "function-graph.fig.yaml"
+    FIXTURES / "function-graph.fig.yaml",
+    BC2 / "bc-2-mcq-b-q10.fig.yaml",
+    BC2 / "bc-2-mcq-b-q13.fig.yaml",
 ]
 SVG = "{http://www.w3.org/2000/svg}"
 
@@ -57,7 +60,7 @@ def test_every_spec_renders_to_a_checked_figure(path: Path) -> None:
     assert svg.startswith("<svg ") and "<script" not in svg and "href" not in svg
 
 
-def test_the_five_kinds_are_all_exercised() -> None:
+def test_all_figure_kinds_are_exercised() -> None:
     kinds = {figures.load_spec(path)["kind"] for path in FIGURE_SPECS}
     assert kinds == set(figures.KINDS)
 

@@ -1,0 +1,96 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-b-q10
+slot:
+  number: 39
+  module: mcq-b
+  unit: 5
+  strand: u5-graph-connections
+  skill_group: 2.C-2.E
+  representation: graphical
+  figure: option-graphs
+  family: exponential
+  context: none
+  calculator: {class: active, ops: [plot]}
+  answer_form: graph-choice
+  check: editorial
+  difficulty: medium
+  seconds: 160
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: match, given: derivative-formula, concept: function-graph-from-derivative-formula}
+stem:
+  - type: paragraph
+    text: >-
+      A differentiable function \(f\) satisfies \(f(0)=2\) and has derivative
+      \(f'(x)=e^{-x}-2e^{-2x}\). Which graph could be the graph of \(f\)?
+  - type: figure
+figure:
+  spec: figures/bc-2-mcq-b-q10.fig.yaml
+  svg: figures/bc-2-mcq-b-q10.svg
+  alt: >-
+    Four coordinate graphs labeled A through D, all on the same scale.
+  long_description: >-
+    A: Reading from left to right, the curve starts at (−0.24, about −1.96), rises to a high point
+    at (about 1.39, about 0.12) and falls to (3.75, about 0.02). The curve crosses the x-axis from
+    below to above at x = about 0.69. The y-intercept is (0, −1). B: Reading from left to right,
+    the curve starts at (−0.24, about 1.66), rises to a high point at (about 0.69, 2.25) and falls
+    to (3.75, about 2.02). The y-intercept is (0, 2). C: Reading from left to right, the curve
+    starts at (−0.24, about 2.34), falls to a low point at (about 0.69, 1.75) and rises to (3.75,
+    about 1.98). The y-intercept is (0, 2). D: Reading from left to right, the curve starts at
+    (−0.24, about 1.34), falls to a low point at (about 0.69, 0.75) and rises to (3.75, about
+    0.98). The y-intercept is (0, 1).
+options:
+  A: Graph A
+  B: Graph B
+  C: Graph C
+  D: Graph D
+key: C
+solution:
+  - type: paragraph
+    text: >-
+      Plot \(y=e^{-x}-2e^{-2x}\). The graph of \(f'\) is below the horizontal axis
+      until about \(x=0.69\) and above it after that point. In fact,
+      \(f'(x)=e^{-2x}(e^x-2)\), so the sign changes from negative to positive at
+      \(x=\ln 2\).
+  - type: paragraph
+    text: >-
+      Thus \(f\) decreases up to \(x=\ln 2\) and then increases. Graphs C and D
+      have that pattern, but only Graph C passes through \((0,2)\).
+methods:
+  - name: plot-the-derivative-and-read-its-sign
+    summary: Plot the derivative, translate its signs into the behavior of f, and use the required intercept.
+  - name: factor-the-derivative
+    summary: Factor out a positive exponential to read the sign change, then use the required intercept.
+distractors:
+  - option: A
+    error: copy-the-derivative-graph
+    note: Selects the plot of the given derivative as the graph of the function.
+  - option: B
+    error: reverse-the-derivative-sign
+    note: Uses the required intercept but treats a negative derivative as increasing and a positive derivative as decreasing.
+  - option: D
+    error: disregard-the-initial-value
+    note: Uses the derivative's sign pattern but chooses the graph whose value at zero is one.
+calculator_path:
+  - op: plot
+    expr: "exp(-x)-2*exp(-2*x)"
+    reads: The curve crosses the horizontal axis from below to above near x = 0.69.
+skeleton: >-
+  Plot the given derivative to determine where the function decreases and increases, then use the
+  initial value to distinguish graphs with the same pattern.
+params:
+  at: 0
+  initial: 2
+  decay: 2
+  wrong_initial: 1
+bindings:
+  - {in: stem, at: '0', text: 'A differentiable function \(f\) satisfies \(f(<<at>>)=<<initial>>\) and has derivative \(f''(x)=e^{-x}-<<decay>>e^{-<<decay>>x}\).'}
+  - {in: stem, at: '0', text: 'Which graph could be the graph of \(f\)?'}
+  - {in: figure, at: graphs.a, text: 'exp(-x)-<<decay>>*exp(-<<decay>>*x)'}
+  - {in: figure, at: graphs.b, text: '<<initial>>+exp(-x)-exp(-<<decay>>*x)'}
+  - {in: figure, at: graphs.c, text: '<<initial>>+exp(-<<decay>>*x)-exp(-x)'}
+  - {in: figure, at: graphs.d, text: '<<wrong_initial>>+exp(-<<decay>>*x)-exp(-x)'}
+  - {in: path, text: 'exp(-x)-<<decay>>*exp(-<<decay>>*x)'}
+task: 'Which graph could be the graph of \(f\)?'

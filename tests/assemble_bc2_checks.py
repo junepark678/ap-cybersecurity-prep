@@ -50,8 +50,10 @@ def assemble(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
         raise ValueError("unexpected BC-2 ledger identity or protocol")
     if not old.get("events") or any(event.get("phase") != "plan" for event in old["events"]):
         raise ValueError("refusing to replace non-plan events without their actual evidence")
-    items, _ = bc_items.load_form_items(ROOT / "items/calculus-bc", FORM)
-    expected = bc_items.hashes(items, ROOT / "items/calculus-bc")
+    items, problems = bc_items.load_form_items(ROOT / "items/calculus-bc", FORM)
+    if problems:
+        raise ValueError(f"invalid source files for {FORM} {problems}")
+    expected = bc_items.hashes(items, ITEMS)
     if set(records) != set(expected):
         missing = sorted(set(expected) - set(records))
         unknown = sorted(set(records) - set(expected))
