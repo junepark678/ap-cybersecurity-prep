@@ -24,52 +24,55 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-audience-response-from-narrative-details
-  concept: audience-curiosity-about-unresolved-promise
-  evidence_kind: discussion-of-unresolved-promise
-  direction: interest-in-unresolved-outcome
+  concept: audience-weighs-character-options
+  evidence_kind: audience-debates-character-actions
+  direction: interest-in-unresolved-character-choice
 passage:
   kind: text
   paragraphs:
   - In a novel about a traveling theater company, a storm damages the scenery before a performance,
-    so the actors skip the final scene and end with a brief exchange normally heard earlier. The
-    stage manager’s ledger records the change, while the printed program still lists the full play.
-    Afterward, a performer recalls that audience members discussed a character’s unfinished promise,
-    wondering how the character would keep it. The narrator gives no account of whether the company
-    later restored the final scene.
+    and the actors skip the final scene, ending with an earlier exchange. Afterward, audience members
+    debate whether the heroine would keep her promise by returning to the village or by sending
+    help from the city. One listener favors the return; another points out that the heroine had
+    promised to stay away. The stage manager’s ledger records the shortened ending, while the printed
+    program lists the full play.
 stem:
 - type: paragraph
   text: What is the best-supported inference about the audience’s response to the shortened performance?
 options:
-  A: The audience believed the storm damage was part of the company’s planned staging.
-  B: The audience concluded that the character had already fulfilled the promise.
-  C: The audience wanted the company to remove the promise from later performances.
-  D: The audience may have been curious about the promise left unfinished.
+  A: The audience likely understood the shortened ending as proof that the heroine had broken her
+    promise.
+  B: The audience likely preferred the city setting to the village setting.
+  C: The audience likely regarded the missing final scene as a deliberate change by the company.
+  D: The ending likely left some audience members weighing how the heroine could honor her promise.
 key: D
 support:
   quotes:
-  - audience members discussed a character’s unfinished promise
-  - wondering how the character would keep it
+  - audience members debate whether the heroine would keep her promise
+  - One listener favors the return; another points out
 rationale:
 - type: paragraph
-  text: Choice D is correct. The performer recalls that audience members discussed how the character
-    would keep the unfinished promise, supporting the inference that they were curious about its
-    outcome.
+  text: Choice D is correct. The listeners compare two possible actions and disagree about the promise,
+    showing that the shortened ending left its outcome open for them to consider.
 - type: paragraph
-  text: Choice A is incorrect. The passage records discussion of the promise but gives no audience
-    claim that the damaged scenery was planned.
+  text: Choice A is incorrect. The listeners debate what she might do; their discussion does not
+    establish that she broke the promise.
 - type: paragraph
-  text: Choice B is incorrect. The performer describes the promise as unfinished, not fulfilled.
+  text: Choice B is incorrect. The listeners compare actions related to the two places, but express
+    no preference for either setting.
 - type: paragraph
-  text: Choice C is incorrect. Discussion of the promise gives no evidence that audience members
-    wanted it removed.
+  text: Choice C is incorrect. The ledger records a shortened ending after storm damage; the audience
+    discussion concerns the heroine’s unresolved choice.
 distractors:
 - option: A
-  error: infers-intent
-  note: The passage records discussion of the promise but gives no audience claim that the damaged
-    scenery was planned.
+  error: overstates-conclusion
+  note: The listeners debate what she might do; their discussion does not establish that she broke
+    the promise.
 - option: B
-  error: contradicts-detail
-  note: The performer describes the promise as unfinished, not fulfilled.
+  error: mistakes-setting-preference
+  note: The listeners compare actions related to the two places, but express no preference for either
+    setting.
 - option: C
-  error: invented-preference
-  note: Discussion of the promise gives no evidence that audience members wanted it removed.
+  error: misattributes-stage-choice
+  note: The ledger records a shortened ending after storm damage; the audience discussion concerns
+    the heroine’s unresolved choice.

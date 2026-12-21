@@ -23,57 +23,57 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-source-scope
-  concept: vote-scope-and-limited-petition-record
-  evidence_kind: historical-evidence
-  direction: procedure-not-consensus
+  task_shape: qualify-claims-by-record-scope
+  concept: scope-and-attribution-of-civic-records
+  evidence_kind: vote-attendance-and-clerk-note
+  direction: limit-vote-scope-and-attribute-petitions
 passage:
   kind: text
   paragraphs:
-  - 'A harbor council’s minutes record that a dredging fee passed “without dissent.” The attendance
-    sheet shows that two delegates had departed before the vote. In a later copy, a clerk added
-    a margin note referring to three petitions opposing the fee; the note gives neither dates nor
-    signers, so the surviving record does not establish when the petitions were submitted or who
-    signed them. The historian had initially described the decision as reflecting broad support.
-    In a draft revision, she replaces “broad support” with: “no dissent recorded at vote; three
-    petitions noted.”'
+  - A harbor council’s minutes say a dredging fee passed “without dissent.” An attendance sheet
+    shows that two delegates left before the vote. A clerk’s later margin note mentions three petitions
+    opposing the fee but gives no dates or signers. The historian’s draft says the vote showed broad
+    support for the fee and describes the petitions as evidence that residents opposed it before
+    the vote. She reviews the surviving records before revising the account.
 stem:
 - type: paragraph
-  text: Which conclusion about the historian’s revised account is best supported?
+  text: Which revision would best respect what each surviving record can establish?
 options:
-  A: The absent delegates signed the petitions opposing the fee.
-  B: The vote reflects those present; three petitions record opposition.
-  C: The petitions were submitted before the vote and prompted the delegates to leave.
-  D: The recorded vote proves that residents broadly accepted the fee.
+  A: The minutes establish councilwide agreement, while the clerk’s note confirms that the absent
+    delegates opposed the fee.
+  B: The minutes record no dissent among those voting; the clerk’s note reports three petitions
+    opposing the fee.
+  C: The minutes show the petitions were filed before the vote, and the clerk’s note explains why
+    two delegates left.
+  D: The minutes record opposition among those voting, while the clerk’s note reports three petitions
+    supporting the fee.
 key: B
 support:
   quotes:
-  - two delegates had departed before the vote
-  - three petitions opposing the fee
-  - the note gives neither dates nor signers
+  - A harbor council’s minutes say a dredging fee passed
+  - two delegates left before the vote
+  - A clerk’s later margin note mentions three petitions opposing the fee but gives no dates or
+    signers
 rationale:
 - type: paragraph
-  text: Choice B is correct. Two delegates had left before the vote, and the margin note records
-    three opposing petitions. It does not identify signers or dates, so it cannot establish who
-    opposed the fee or when.
+  text: Choice B is correct. The minutes describe the vote by those present, and the clerk’s note
+    reports petitions without establishing who signed them or when they were submitted.
 - type: paragraph
-  text: Choice A is incorrect. The margin note gives no signers, so it cannot connect the petitions
-    to the delegates who had left.
+  text: Choice A is incorrect. The minutes only record the vote among those present, and the clerk’s
+    note names no petition signers.
 - type: paragraph
-  text: Choice C is incorrect. The note gives no dates, and the passage does not connect the petitions
-    to the delegates’ departures.
+  text: Choice C is incorrect. The note gives no dates and does not connect the petitions to the
+    delegates’ departure.
 - type: paragraph
-  text: Choice D is incorrect. “Without dissent” describes the vote by those present; the petitions
-    also record opposition.
+  text: Choice D is incorrect. The vote passed without dissent, and the petitions opposed the fee.
 distractors:
 - option: A
-  error: assigns-unknown-signers
-  note: The margin note gives no signers, so it cannot connect the petitions to the delegates who
-    had left.
+  error: expands-vote-and-signers
+  note: The minutes only record the vote among those present, and the clerk’s note names no petition
+    signers.
 - option: C
   error: invents-chronology-and-cause
-  note: The note gives no dates, and the passage does not connect the petitions to the delegates’
-    departures.
+  note: The note gives no dates and does not connect the petitions to the delegates’ departure.
 - option: D
-  error: expands-vote-scope
-  note: “Without dissent” describes the vote by those present; the petitions also record opposition.
+  error: reverses-record-contents
+  note: The vote passed without dissent, and the petitions opposed the fee.
