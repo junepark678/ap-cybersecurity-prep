@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q02
+slot:
+  number: 2
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-function
+  concept: qualified-method
+  evidence_kind: final-sentence
+  direction: limitation-and-use
+passage:
+  kind: text
+  paragraphs:
+  - A field team studying sound in a busy train station first placed microphones beside the platforms.
+    Those recordings captured announcements clearly, but passing trains overwhelmed quieter sounds. The
+    researchers then moved the microphones to a tiled corridor behind the ticket hall, where they could
+    distinguish footsteps, a rolling suitcase, and a door closing. Because that corridor remained connected
+    to the station, the team could compare its recordings with platform recordings. The quieter location
+    did not make the corridor a complete picture of the building; it made some details easier to hear.
+    The team described its recordings as ______ for studying sounds masked on the platforms.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: irrelevant
+  B: comprehensive
+  C: useful
+  D: conclusive
+key: C
+support:
+  quotes:
+  - made some details easier to hear
+rationale:
+- type: paragraph
+  text: Choice C is correct. The corridor recordings reveal details masked by platform noise, so they
+    are useful for this focused purpose, though not a complete picture of the building.
+- type: paragraph
+  text: Choice A is incorrect. The recordings help the team hear sounds that platform noise masks, so
+    they are relevant to the study.
+- type: paragraph
+  text: Choice B is incorrect. The text explicitly says the corridor is not a complete picture of the
+    building.
+- type: paragraph
+  text: Choice D is incorrect. The recordings clarify some sounds but do not settle every question about
+    the station’s sound environment.
+distractors:
+- option: A
+  error: opposite
+  note: The recordings help the team hear sounds that platform noise masks, so they are relevant to the
+    study.
+- option: B
+  error: completeness-claim
+  note: The text explicitly says the corridor is not a complete picture of the building.
+- option: D
+  error: certainty-claim
+  note: The recordings clarify some sounds but do not settle every question about the station’s sound
+    environment.

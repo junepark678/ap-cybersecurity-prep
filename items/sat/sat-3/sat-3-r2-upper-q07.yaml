@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q07
+slot:
+  number: 7
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-claims
+  concept: volunteer-reliability
+  evidence_kind: contrasting-design-rationales
+  direction: cultivation-versus-flexible-access
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - A city plans to replace a vacant lot with a small public garden. One design proposal puts most of
+      the budget into raised beds and a tool shed, arguing that a productive garden will attract regular
+      volunteers. In the proposal's view, visible harvests would give nearby residents a reason to care
+      for the site and keep it active through the growing season.
+  - label: Text 2
+    paragraphs:
+    - A second proposal favors an open paved area with movable planters and benches. Its authors argue
+      that the lot sits between a bus stop and a clinic, so people need a place to pause even when they
+      do not garden. They also note that volunteer availability varies, making a space useful without
+      scheduled upkeep more reliable. Both proposals seek regular public use, but they disagree about
+      whether cultivation or flexible access should shape the design.
+stem:
+- type: paragraph
+  text: Which choice best describes a point of disagreement between the authors of the two proposals?
+options:
+  A: Whether the vacant lot should be accessible to people who do not live nearby
+  B: Whether benches and movable planters can be included in a garden
+  C: Whether a public garden can produce harvests during the growing season
+  D: Whether regular volunteer work can be relied on to keep the site active
+key: D
+support:
+  quotes:
+  - Both proposals seek regular public use, but they disagree about whether cultivation or flexible access
+    should shape the design.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The first proposal expects visible harvests to attract regular volunteers,
+    whereas the second questions reliance on volunteer availability and favors use without scheduled upkeep.
+- type: paragraph
+  text: Choice A is incorrect. Neither proposal restricts the site to nearby residents; both envision
+    public use.
+- type: paragraph
+  text: Choice C is incorrect. The proposals do not debate whether harvests are possible; cultivation
+    is a premise of the first design.
+- type: paragraph
+  text: Choice B is incorrect. The second proposal explicitly includes benches and movable planters, and
+    the first does not argue against them.
+distractors:
+- option: A
+  error: unsupported
+  note: Neither proposal restricts the site to nearby residents; both envision public use.
+- option: C
+  error: not-disputed
+  note: The proposals do not debate whether harvests are possible; cultivation is a premise of the first
+    design.
+- option: B
+  error: design-option
+  note: The second proposal explicitly includes benches and movable planters, and the first does not argue
+    against them.
