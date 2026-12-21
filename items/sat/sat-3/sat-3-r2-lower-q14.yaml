@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q14
+slot:
+  number: 14
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: inference-from-test
+  concept: controlled-variable
+  evidence_kind: scope-limit
+  direction: tentative-cause
+passage:
+  kind: text
+  paragraphs:
+  - A lab tested a biodegradable film in jars containing damp soil. The film softened faster in jars kept
+    warm than in jars kept cool, but all jars contained the same kind of soil and received the same amount
+    of moisture. A technician proposes that temperature may affect how quickly the film breaks down, while
+    noting that field soil varies in both warmth and composition.
+stem:
+- type: paragraph
+  text: Which choice best states what can be inferred from the test?
+options:
+  A: Soil composition has no effect on the film's breakdown.
+  B: The film will soften at the same rate in every outdoor setting.
+  C: Moisture caused the warm jars to soften faster than cool jars.
+  D: Warmer conditions may speed the film's softening, but the test does not establish its field performance.
+key: D
+support:
+  quotes:
+  - all jars contained the same kind of soil and received the same amount of moisture
+rationale:
+- type: paragraph
+  text: Choice D is correct. The warm jars softened faster under controlled soil and moisture conditions;
+    the technician cautions that variable field conditions remain untested.
+- type: paragraph
+  text: Choice A is incorrect. The experiment held soil type constant and therefore did not test its effect.
+- type: paragraph
+  text: Choice B is incorrect. The technician notes that field conditions vary, so this conclusion goes
+    beyond the test.
+- type: paragraph
+  text: Choice C is incorrect. Moisture was kept the same in both groups; temperature differed.
+distractors:
+- option: A
+  error: target-error-1
+  note: The experiment held soil type constant and therefore did not test its effect.
+- option: B
+  error: target-error-2
+  note: The technician notes that field conditions vary, so this conclusion goes beyond the test.
+- option: C
+  error: target-error-3
+  note: Moisture was kept the same in both groups; temperature differed.
