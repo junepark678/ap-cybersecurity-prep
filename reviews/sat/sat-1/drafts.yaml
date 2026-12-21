@@ -1056,6 +1056,47 @@ rows:
       detail: 'sealed blind solves belong to #370'
   solves: []
   status: drafted
+- item: sat-1-m1-q01
+  response_format: choice-4
+  item_hash: 12f7c2c8785efac4bbb87817ab0461fd41ed750fae74e693e8d74f75d2d7bd5f
+  slot_hash: 8663444ce288354f5883711b15480f9e6e6c0853a2a472cb1115e751d08e2eb6
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - collect terms and divide
+    - scan of whole numbers, both sides tested
+    reference: 5(x - 2) = 3x + 12, x = 11
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
 - item: sat-1-m1-q02
   response_format: choice-4
   item_hash: ff3a8f98d2e7472c844d3bd806d00b8e7341eca21df15ec42d9f724e105ab1d5
@@ -1083,6 +1124,130 @@ rows:
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
+    figure:
+      result: clear
+      detail: drawn to its spec, allowlisted, grayscale
+    accessibility:
+      result: clear
+      detail: alt and long description generated from the spec or cells
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q03
+  response_format: choice-4
+  item_hash: 9ea2d5df9d1abe43c28530d4761bfd9e8a481dffb8f9bb90e39f16c67b357ad3
+  slot_hash: 30e55fe21ef87908a5bf44055712619ed143f95f1ceb5708d6de2ea515b1de27
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - unit rate times the minutes
+    - whole intervals times the amount per interval
+    reference: 40 L per 5 min for 2 h = 960 L
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q04
+  response_format: choice-4
+  item_hash: f65c5ad9a6e0c308c11e71d8312fed805153e2fab459f1723807427c769478cb
+  slot_hash: 44fed213ba8540d8effd37aec38bf5c0b60e4e25329de7bc0ba2089545e053bd
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - two rectangles
+    - shoelace formula on the drawn corners
+    reference: 10 x 7 less the 4 x 3 corner = 58
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: clear
+      detail: drawn to its spec, allowlisted, grayscale
+    accessibility:
+      result: clear
+      detail: alt and long description generated from the spec or cells
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q05
+  response_format: spr
+  item_hash: 9274e87f5ef75e7fe63a305789995c9b8e7c3b8befb55230d6ac8dfac50f7c48
+  slot_hash: 0949805b4d318c4120aa077b1195edbc4d38780e0ca74447155cb0d5a9d64293
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - slope and intercept from the two marked points
+    - the figure's expression evaluated
+    reference: y = 2x + 4 from (0, 4) and (4, 12), y(11) = 26
+    accepted_forms:
+    - '26'
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: n/a
+      detail: no options
     figure:
       result: clear
       detail: drawn to its spec, allowlisted, grayscale
@@ -1139,6 +1304,88 @@ rows:
       detail: 'sealed blind solves belong to #370'
   solves: []
   status: drafted
+- item: sat-1-m1-q07
+  response_format: choice-4
+  item_hash: 7d4a65a73c6997ddd7060ca96991161ee0a8685b3feee6162431d86e45a3579e
+  slot_hash: d98e98adbf72e27cb674674c72bcaa5ec2df876cebe046ff379e93d81a690d54
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - intercept from the point, point-slope form
+    - each option through the point and a second point
+    reference: y = -2x + 11 through (3, 5)
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q08
+  response_format: choice-4
+  item_hash: 321689bb14428d72678bdc0d1ff1c329d374b50f71b67ac3022d39d00f40c22d
+  slot_hash: 76eedaac00740ebbc52070eea8173d07912878ec157d53474a820e22190c8d5f
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - quadratic formula, exact root
+    - scan of whole x for the intersections
+    reference: x^2 - 5 = 4x at x = 5, y = 20
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
 - item: sat-1-m1-q09
   response_format: spr
   item_hash: 092ad6f59d26ace6059d4754e99e5718d7605dd45404f2b93a411d9d1f5f312d
@@ -1167,6 +1414,171 @@ rows:
     clues:
       result: n/a
       detail: no options
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q10
+  response_format: choice-4
+  item_hash: 8229fd2642668982495730f4136185de2071f0565085854b2f5019a2e29dc89a
+  slot_hash: 71c5b73048348ec134d4bef2cd16b659073eead0553c155eb2104ecd26b11c78
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - elimination of the adult count
+    - every split of the tickets tried
+    reference: a + s = 70, 9a + 5s = 470, s = 40
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q11
+  response_format: choice-4
+  item_hash: 172a61f8d121654c2ea667bf2e27edeb292a76a90fe532a24ca725b93d8dab2a
+  slot_hash: 814346e133e434265dfc3a0eb11dfdf4276e551ed2ed0a36f831f08ec91dd2e9
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - coefficients of the product and the difference
+    - values at seven whole numbers
+    reference: x^2 + 5x - 7
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q12
+  response_format: spr
+  item_hash: d93ae7989712b6fc89a4a4bc2327fff3c9bf2b0b57c3b96c25ef0dc964732cfc
+  slot_hash: 180ffbd60254155c1b736d30d17f4e85fe4c4dc800ddd4b317d6cf28868cf4c9
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - angle sum solved for x
+    - every whole x tried against the angle sum
+    reference: x = 16, angle A = 42, angles B and C = 69
+    accepted_forms:
+    - '42'
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: n/a
+      detail: no options
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q13
+  response_format: choice-4
+  item_hash: 5c6eb09f15888acfdb20d6a6c8a62cbb5e955ce52aff77a1b15b14ec79644fdb
+  slot_hash: d54cb2d34d4d90db583812ee64ad21935a033b0826056207dc7808b0e7848a65
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - each pair substituted in both inequalities
+    - whole x up to the bounds solved for x at each whole y
+    reference: (2, 3) meets y > 2x - 3 and y <= -x + 6
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
     figure:
       result: n/a
       detail: no figure
@@ -1222,6 +1634,47 @@ rows:
       detail: 'sealed blind solves belong to #370'
   solves: []
   status: drafted
+- item: sat-1-m1-q15
+  response_format: choice-4
+  item_hash: 0cc793f320989b2eae9342c09597bad0507fed51e97ac896545b9f09b51d0d48
+  slot_hash: 89485dbffeb1bad6337a0d05056f2719f7741ee6a81a6dc579316c67ff0f0f07
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - vertex formula and evaluation
+    - completed square and a scan of whole numbers
+    reference: vertex x = 3, f(3) = -11
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
 - item: sat-1-m1-q16
   response_format: choice-4
   item_hash: c4e84639def34d26cd839dbb868eca64e5d856bbbe4fbaab67785884a48e5427
@@ -1236,6 +1689,254 @@ rows:
     - invert f then evaluate the composite
     - write g(u) = au + b and evaluate
     reference: f(x) = 4 at x = 3, g(4) = 19
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q17
+  response_format: spr
+  item_hash: 6239deed285d5d90f1035e306942ab680eed51381416e119f5dc16f10c1cbb7b
+  slot_hash: 58cdd14bb0f42a72b0d0b7a512f0a084468f1ec93fb43699dca5f1481af11c55
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - square, solve, test each root
+    - x = 5 + k^2 scan for k = x - 7
+    reference: x - 5 = (x - 7)^2 gives 6 and 9; only 9 works
+    accepted_forms:
+    - '9'
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: n/a
+      detail: no options
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q18
+  response_format: spr
+  item_hash: 7ddb9e27467edb39c5eeb5db6951caeae46a064aef2f7ae6de2c1a2a6b6e03d0
+  slot_hash: bc0b939c5781796c63f05981b660143e4ddf586f151b2dd68cae892408dc7796
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - perpendicular slope and point-slope form
+    - parametric line along the normal vector
+    reference: slope of q 5/3, y = 0 at x = 27/5
+    accepted_forms:
+    - '5.4'
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: n/a
+      detail: no options
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q19
+  response_format: choice-4
+  item_hash: 2a56c5537871b95ca38192d610da6b10a5e98f5457477c73e5a9e033bb9ac02a
+  slot_hash: 961a78bea6a6086eaaf217b09e5f97bdfb6578438ad2e953219ddc191e00d21e
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - altitude to the hypotenuse and opposite over hypotenuse
+    - cross product at B from the drawn points
+    reference: AB = 15, BD = 12, sine of angle ABD = 3/5
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: clear
+      detail: drawn to its spec, allowlisted, grayscale
+    accessibility:
+      result: clear
+      detail: alt and long description generated from the spec or cells
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q20
+  response_format: choice-4
+  item_hash: 52cd25dfc5e59ef7212fa9cb8187a3183ca4b5638987977f66e591d69d67b3ec
+  slot_hash: 0bec3364ccf3b6eb0803db38aca0b95a61ad917f3693e911b5ec9e2f62f45225
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - Sxy over Sxx about the means
+    - normal equations by Cramer's rule
+    reference: y = 3x + 12 through the means (9/2, 51/2)
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: clear
+      detail: drawn to its spec, allowlisted, grayscale
+    accessibility:
+      result: clear
+      detail: alt and long description generated from the spec or cells
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q21
+  response_format: choice-4
+  item_hash: 81d2b0e6617d3815d0c7e9c3f7516483209eb814285888c856399403d7d3089a
+  slot_hash: e5b67262ffae686bd5d10d25dccf81ba2d2ee76cff0a2bbf69602df55f0ba75c
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - numerator coefficients over the common denominator
+    - exact values at nine points
+    reference: numerator x + 7 over (x - 2)(x + 1)
+    accepted_forms: []
+    distractors: reproduced
+    result: pass
+  screens:
+    structure:
+      result: clear
+      detail: every `items check` rule holds
+    duplicate:
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
+    clues:
+      result: clear
+      detail: option length, wording, article and stem-echo screens
+    figure:
+      result: n/a
+      detail: no figure
+    accessibility:
+      result: n/a
+      detail: no graphic
+    scope:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+    time:
+      result: n/a
+      detail: 'sealed blind solves belong to #370'
+  solves: []
+  status: drafted
+- item: sat-1-m1-q22
+  response_format: choice-4
+  item_hash: 3de3e15ca0214cd2fda45bfb4767ac5bb805451729fee1d2b9f5ebaf07ad08d4
+  slot_hash: 4140544ccbe1133a2293666c9bf4108766f4a80930e0ee68db5919cd0a3b4dad
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+    line: claude-sonnet
+  machine:
+    kind: exact
+    methods:
+    - first equation scaled to the y-coefficient
+    - determinant zero and two points of the line
+    reference: k = -12, c = -30, k + c = -42
     accepted_forms: []
     distractors: reproduced
     result: pass

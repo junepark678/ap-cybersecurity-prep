@@ -1,0 +1,54 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q18
+slot:
+  number: 18
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: hard
+  pretest: true
+  format: spr
+  stimulus: {kind: none, graphic: none}
+  seconds: 110
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The two lines and the point are composed for this form from general knowledge of perpendicular lines and intercepts; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: x-intercept-of-perpendicular-line
+  concept: perpendicular-slopes-and-intercepts
+  evidence_kind: symbolic
+  direction: write-line-then-intercept
+stem:
+  - type: paragraph
+    text: 'In the \(xy\)-plane, line \(p\) is defined by \(3x + 5y = 30\). Line \(q\) is perpendicular to line \(p\) and passes through the point \((6, 1)\). What is the \(x\)-coordinate of the point where line \(q\) crosses the \(x\)-axis?'
+key: ["5.4"]
+rationale:
+  - type: paragraph
+    text: 'Writing line \(p\) as \(y = -\frac{3}{5}x + 6\) shows its slope is \(-\frac{3}{5}\). A line perpendicular to it has slope \(\frac{5}{3}\), so line \(q\) is \(y - 1 = \frac{5}{3}(x - 6)\).'
+  - type: paragraph
+    text: 'Line \(q\) crosses the \(x\)-axis where \(y = 0\): \(-1 = \frac{5}{3}(x - 6)\), so \(x - 6 = -\frac{3}{5}\) and \(x = 6 - \frac{3}{5} = \frac{27}{5} = 5.4\). Either 27/5 or 5.4 is accepted.'
+distractors:
+  - value: "6.6"
+    error: sign-slip-at-the-axis
+    note: Finds the slope of line q correctly but solves -1 = (5/3)(x - 6) as x - 6 = 3/5, so x = 6.6.
+  - value: "-9"
+    error: reports-y-intercept
+    note: Finds the equation of line q correctly but gives its y-intercept, 1 - 10 = -9, instead of its x-intercept.
+  - value: "23/3"
+    error: parallel-slope
+    note: Uses the slope -3/5 of line p for line q, a parallel line, so the x-intercept is 6 + 5/3.
+skeleton: Find the slope of a given line from its equation, use the negative reciprocal for a perpendicular line through a point and solve for where that line meets an axis.
+params:
+  p_x: 3
+  p_y: 5
+  p_c: 30
+  qx: 6
+  qy: 1
+task: 'What is the \(x\)-coordinate of the point where line \(q\) crosses the \(x\)-axis?'
+bindings:
+  - {in: stem, text: '\(<<p_x>>x + <<p_y>>y = <<p_c>>\)'}
+  - {in: stem, text: '\((<<qx>>, <<qy>>)\)'}

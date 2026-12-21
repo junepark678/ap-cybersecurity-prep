@@ -1,0 +1,94 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q20
+slot:
+  number: 20
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-04
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus: {kind: context, graphic: data-display}
+  seconds: 105
+  calculator_use: fit
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The greenhouse trial and every height in the scatterplot are invented for this form; no study, data set or published question was consulted, quoted or adapted.
+  registered:
+    settings: [greenhouse sunflower trial]
+    objects: [sunflower seedling]
+fingerprint:
+  task_shape: choose-least-squares-line
+  concept: regression-line-through-mean-point
+  evidence_kind: scatterplot
+  direction: identify-model-from-data
+stem:
+  - type: paragraph
+    text: 'In a greenhouse sunflower trial, a botanist measured the height of one sunflower seedling at the end of each of 8 weeks. The scatterplot shows the height of the seedling, in centimeters, for each week.'
+  - type: figure
+  - type: paragraph
+    text: 'Which of the following is the equation of the least squares line for the data, where \(x\) is the week and \(y\) is the height, in centimeters?'
+figure:
+  spec: figures/sat-1-m1-q20.fig.yaml
+  svg: figures/sat-1-m1-q20.svg
+  alt: "Scatterplot: Height of a sunflower seedling by week. The horizontal axis shows Week from 0 to 9; the vertical axis shows Height (cm) from 10 to 40; 8 points are plotted."
+  long_description: "The points are (1, 14), (2, 18), (3, 20), (4, 26), (5, 28), (6, 31), (7, 32) and (8, 35)."
+options:
+  A: '\(y = 2x + 18\)'
+  B: '\(y = 3x + 11\)'
+  C: '\(y = 4x + 10\)'
+  D: '\(y = 3x + 12\)'
+key: D
+rationale:
+  - type: paragraph
+    text: 'Choice D is correct. The least squares line passes through the point of the two means. The mean week is \(\frac{1 + 2 + \cdots + 8}{8} = 4.5\) and the mean height is \(\frac{14 + 18 + 20 + 26 + 28 + 31 + 32 + 35}{8} = 25.5\) centimeters. Of the four lines, only \(y = 3x + 12\) gives \(3(4.5) + 12 = 25.5\) at \(x = 4.5\). A full calculation gives slope 3 and intercept 12.'
+  - type: paragraph
+    text: 'Choice A is incorrect because it is the line through the two middle points, \((4, 26)\) and \((5, 28)\), and \(2(4.5) + 18 = 27\). Choice B is incorrect because it is the line through the first and last points, \((1, 14)\) and \((8, 35)\), and \(3(4.5) + 11 = 24.5\). Choice C is incorrect because it is the line through the first two points, \((1, 14)\) and \((2, 18)\), and \(4(4.5) + 10 = 28\).'
+distractors:
+  - option: A
+    error: line-through-middle-points
+    note: Draws the line through the two points in the middle of the data, (4, 26) and (5, 28), which has a smaller slope than the data as a whole.
+  - option: B
+    error: line-through-first-and-last-points
+    note: Draws the line through the first and last points, (1, 14) and (8, 35), which has the right slope but sits 1 centimeter too low.
+  - option: C
+    error: line-through-first-two-points
+    note: Draws the line through the first two points, (1, 14) and (2, 18), which is steeper than the trend of the data.
+calculator_path:
+  - op: evaluate
+    expr: (14+18+20+26+28+31+32+35)/8
+    reads: "25.5"
+  - op: evaluate
+    expr: 3*4.5+12
+    reads: "25.5"
+skeleton: Find the means of the two variables and keep the candidate line that passes through the point of means, which the least squares line always does.
+params:
+  weeks: 8
+  x1: 1
+  x2: 2
+  x3: 3
+  x4: 4
+  x5: 5
+  x6: 6
+  x7: 7
+  x8: 8
+  y1: 14
+  y2: 18
+  y3: 20
+  y4: 26
+  y5: 28
+  y6: 31
+  y7: 32
+  y8: 35
+task: 'Which of the following is the equation of the least squares line for the data'
+bindings:
+  - {in: stem, text: 'each of <<weeks>> weeks'}
+  - {in: figure, at: title, text: 'Height of a sunflower seedling by week'}
+  - {in: figure, at: x_label, text: 'Week'}
+  - {in: figure, at: y_label, text: 'Height (cm)'}
+  - {in: figure, at: points.x, text: '<<x1>>, <<x2>>, <<x3>>, <<x4>>, <<x5>>, <<x6>>, <<x7>>, <<x8>>'}
+  - {in: figure, at: points.y, text: '<<y1>>, <<y2>>, <<y3>>, <<y4>>, <<y5>>, <<y6>>, <<y7>>, <<y8>>'}
+  - {in: path, text: '(<<y1>>+<<y2>>+<<y3>>+<<y4>>+<<y5>>+<<y6>>+<<y7>>+<<y8>>)/<<weeks>>'}

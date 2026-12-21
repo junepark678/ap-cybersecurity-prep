@@ -1,0 +1,53 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q12
+slot:
+  number: 12
+  module: m1
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus: {kind: none, graphic: none}
+  seconds: 95
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The triangle and its angle expressions are composed for this form from general knowledge of isosceles triangles and angle sums; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: find-angle-of-isosceles-triangle
+  concept: angle-sum-with-equal-base-angles
+  evidence_kind: symbolic
+  direction: solve-then-substitute
+stem:
+  - type: paragraph
+    text: 'In triangle \(ABC\), \(AB = AC\). The measure of angle \(B\) is \(4x + 5\) degrees, and the measure of angle \(A\) is \(2x + 10\) degrees, where \(x\) is a constant. What is the measure, in degrees, of angle \(A\)?'
+key: ["42"]
+rationale:
+  - type: paragraph
+    text: 'Because \(AB = AC\), angles \(B\) and \(C\) are equal, so each measures \(4x + 5\) degrees. The three angles add to 180 degrees, so \((4x + 5) + (4x + 5) + (2x + 10) = 180\), which is \(10x + 20 = 180\). Then \(x = 16\).'
+  - type: paragraph
+    text: 'Angle \(A\) measures \(2(16) + 10 = 42\) degrees. Check: angles \(B\) and \(C\) measure \(4(16) + 5 = 69\) degrees each, and \(69 + 69 + 42 = 180\).'
+distractors:
+  - value: "69"
+    error: reports-base-angle
+    note: Finds x = 16 correctly but evaluates the expression for angle B, 4x + 5, instead of angle A.
+  - value: "16"
+    error: reports-x
+    note: Solves for the constant x and gives it as the angle measure.
+  - value: "138"
+    error: reports-sum-of-base-angles
+    note: Finds the two equal base angles, 69 each, and gives their sum instead of the measure of angle A.
+skeleton: Use the equal base angles of an isosceles triangle and the angle sum to write an equation in the constant, solve it and evaluate the requested angle.
+params:
+  b_coef: 4
+  b_const: 5
+  a_coef: 2
+  a_const: 10
+task: 'What is the measure, in degrees, of angle \(A\)?'
+bindings:
+  - {in: stem, text: '\(<<b_coef>>x + <<b_const>>\)'}
+  - {in: stem, text: '\(<<a_coef>>x + <<a_const>>\)'}

@@ -1,0 +1,20 @@
+schema_version: 1
+id: sat-1-m1-q20
+kind: scatterplot
+title: Height of a sunflower seedling by week
+x_label: Week
+y_label: Height (cm)
+x: {min: 0, max: 9, step: 1}
+y: {min: 10, max: 40, step: 1}
+scale: 16
+x_scale: 36
+label_every: 5
+points:
+  - {x: 1, y: 14}
+  - {x: 2, y: 18}
+  - {x: 3, y: 20}
+  - {x: 4, y: 26}
+  - {x: 5, y: 28}
+  - {x: 6, y: 31}
+  - {x: 7, y: 32}
+  - {x: 8, y: 35}

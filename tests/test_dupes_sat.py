@@ -22,14 +22,25 @@ def bank(root: Path = ITEMS):
     return load_bank([root], [], registry_masks(entries), skip_fixtures=False)
 
 
-def test_every_pilot_record_is_a_unit_including_the_student_produced_responses() -> None:
+def drafted_records() -> dict[str, dict]:
+    """Every drafted record under items/sat, read straight from its file."""
+    found = {}
+    for path in sorted(ITEMS.glob("*/*.yaml")):
+        record = yaml.safe_load(path.read_text(encoding="utf-8"))
+        found[record["id"]] = record
+    return found
+
+
+def test_every_drafted_record_is_a_unit_including_the_student_produced_responses() -> None:
     loaded = bank()
     assert loaded.errors == []
-    # every record of every form under items/sat, and no figure spec nested below a form
-    files = sorted(path.stem for path in ITEMS.glob("sat-*/sat-*.yaml"))
-    assert sorted(u.id for u in loaded.units) == files
-    spr = {u.id: u for u in loaded.units if u.id in ("sat-1-m1-q06", "sat-1-m1-q09")}
-    assert len(spr) == 2 and all(u.options == [] for u in spr.values())
+    drafted = drafted_records()
+    assert len(drafted) >= 26  # the nine pilot records and the 17 of module m1 of sat-1
+    # The same ids, each once: a loader that drops a record or doubles one fails here.
+    assert sorted(u.id for u in loaded.units) == sorted(drafted)
+    spr = {name for name, record in drafted.items() if record["slot"]["format"] == "spr"}
+    assert {"sat-1-m1-q06", "sat-1-m1-q09", "sat-1-m1-q05", "sat-1-m1-q18"} <= spr
+    assert {u.id for u in loaded.units if not u.options} == spr
 
 
 def test_the_passage_the_table_and_the_figure_text_are_context() -> None:

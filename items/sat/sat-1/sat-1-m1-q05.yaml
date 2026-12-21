@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q05
+slot:
+  number: 5
+  module: m1
+  domain: M-A
+  skill: M-A-02
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus: {kind: context, graphic: coordinate-graph}
+  seconds: 60
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The rain barrel and its fill rate are invented for this form; the graph and the question are composed from general knowledge of linear functions and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    objects: [rain barrel]
+fingerprint:
+  task_shape: extend-linear-model-from-graph
+  concept: initial-value-and-rate
+  evidence_kind: coordinate-graph
+  direction: extrapolate-beyond-graph
+stem:
+  - type: paragraph
+    text: 'A rain barrel holds some water when a storm begins. The graph shows the number of gallons of water in the rain barrel, \(y\), \(x\) hours after the storm begins. The relationship between \(x\) and \(y\) is linear.'
+  - type: figure
+  - type: paragraph
+    text: How many gallons of water are in the rain barrel 11 hours after the storm begins?
+figure:
+  spec: figures/sat-1-m1-q05.fig.yaml
+  svg: figures/sat-1-m1-q05.svg
+  alt: "Graph of the curve Water in barrel on the interval from x = 0 to 8, with 2 marked points."
+  long_description: "Reading from left to right, the curve Water in barrel starts at (0, 4), rises to (8, 20). The curve Water in barrel has the marked points (0, 4) and (4, 12)."
+key: ["26"]
+rationale:
+  - type: paragraph
+    text: 'The graph passes through \((0, 4)\) and \((4, 12)\). The barrel holds 4 gallons at the start, and the amount rises by \(12 - 4 = 8\) gallons in 4 hours, which is 2 gallons per hour. So \(y = 2x + 4\).'
+  - type: paragraph
+    text: 'At \(x = 11\), \(y = 2(11) + 4 = 26\). The barrel holds 26 gallons 11 hours after the storm begins. The line on the graph stops at 8 hours, but the relationship is linear, so the same rate continues.'
+distractors:
+  - value: "22"
+    error: omits-starting-amount
+    note: Multiplies the rate of 2 gallons per hour by 11 hours and leaves out the 4 gallons already in the barrel.
+  - value: "15"
+    error: adds-hours-and-starting-amount
+    note: Adds the 11 hours to the 4 gallons at the start instead of building a rate model.
+  - value: "44"
+    error: starting-amount-as-rate
+    note: Uses the 4 gallons at the start as the rate per hour and multiplies it by 11 hours.
+skeleton: Read the starting value and the constant rate of change from two marked points of a line, write the linear model and evaluate it beyond the drawn part of the graph.
+params:
+  rate: 2
+  start: 4
+  hours: 11
+task: How many gallons of water are in the rain barrel 11 hours after the storm begins?
+bindings:
+  - {in: figure, at: curves.f.expr, text: '<<rate>>*x+<<start>>'}
+  - {in: figure, at: curves.f.label, text: 'Water in barrel'}
+  - {in: stem, text: '<<hours>> hours after the storm begins'}

@@ -197,10 +197,27 @@ truncated and rounded forms in the record (the specification says authors do not
 `function-graph` spec drawn by `bc_figures` (the BC generator), reached through `sat_figures`, so it
 is the same drawing and the same read-back as BC. A data display (`data-display`, or a bar or line
 graph in a Reading and Writing item) is a `bar-graph`, `line-graph` or `scatterplot` spec drawn by
-`sat_figures`. A geometry figure (`graphic: figure`: triangles, circles, labelled points) is drawn
-from a spec by a `geometry` kind of `sat_figures` that is declared and not built: six questions of
-`sat-1` need it and no pilot slot does. Every figure is grayscale (ink `#111111`, grid `#d0d0d0`, two
-grays for fills), carries a title and axis texts, and passes `safety_problems`: a fixed allowlist of
+`sat_figures`. A geometry figure (`graphic: figure`: polygons, triangles, circles, labelled points)
+is a `geometry` spec drawn by `sat_figures` too: named `points` (coordinates are positions, never
+read by a student), `segments` with an optional label and `side`, `angles` (a right-angle square, or
+an arc with an optional label such as `40°`) and `circles` (a center and a radius, optionally
+labelled). It has no axes: the frame is the bounding box of the points and circles, and the drawing
+is to scale unless the spec says `to_scale: false`, when the figure prints "Not drawn to scale." A
+to-scale spec is refused if a numeric segment, angle (with or without the degree sign) or radius
+label is not the drawn measure, a right angle is not perpendicular or carries a label, an angle
+has an arm no segment draws, two labels share a binding address, two labels overprint or a point or radius label stands on a
+line or a vertex dot (a point name moves to the nearest clear direction first), so the
+labels and the coordinates cannot disagree. A labelled circle draws its radius (at `radius_angle`,
+default 0 degrees) and the label stands beside it; `check_svg` reads the drawing back (vertices,
+segment ends, circles, radii, arcs with their radius and sweep, right-angle squares, every label's
+text, names and position, and the scale note). The long description lists the labelled points, the
+outline and its inward corners when the segments form one closed polygon, the labelled lengths,
+angles and radii and the marked right angles by their point names, and nothing else: an unlabelled
+length, a coordinate and any value a solver works out stay out of it (the disclosure rule reads
+the numbers the figure prints, `visible_numbers`). Its binding inputs are the title and each
+label, at lower-case addresses (`segments.ad.label`, `angles.abc.label`, `circles.o.label`).
+Every figure is grayscale (ink `#111111`, grid `#d0d0d0`, two grays for fills), carries a title
+(a data display also its axis texts), and passes `safety_problems`: a fixed allowlist of
 elements and attributes, no script, `href`, `style`, external `url()` or non-gray colour, and a
 256 KiB cap of ADR 0008; `safety_problems` also runs `svg_safe.check_svg`, the compile-time check,
 so a figure drawn here always compiles. A value a student must read lies on a gridline
@@ -214,7 +231,10 @@ checkable and sits inside the ADR 0008 rules.
 
 **Rejected.** A third-party plotting library (online assets, nondeterministic SVG); copying the BC
 generator into `sat_figures` (two sets of drift); hand-drawn SVG (nothing to read back); a
-screenshot or raster (no alt text, no scaling, offline fails nothing but accessibility does).
+screenshot or raster (no alt text, no scaling, offline fails nothing but accessibility does); for
+geometry, a free-form SVG fragment or path data in the spec (nothing to read back), tick marks,
+shading, three dimensions, arrowheads and curves other than circles (no slot needs them; a later
+slot that does extends the kind).
 
 ### 7. The ledger and review
 
@@ -312,19 +332,36 @@ item, not of a module); drafting by skill across modules (the module mix is what
 6. Hand the batch to a reviewer of another model line for the editorial check; leave the sealed
    solves to #370.
 
-## The pilot
+## The pilot and module m1 of sat-1
 
-| Item | Key | Stimulus / figure | Check kind | Result |
-|---|---|---|---|---|
-| `sat-1-r1-q08` | C | paired text: an editor's reason for modernised spelling and a critic's ranking of duties; the key relates the two | mechanical | rules pass; both quotes verbatim; rationale names A to D |
-| `sat-1-r1-q12` | A | text and a 4-row table of seed germination days (alt generated) | mechanical | rules pass; quote and cells verbatim; table alt equals generated |
-| `sat-1-r1-q16` | B | conventions: a semicolon and a comma around *however* between two sentences, one blank; each distractor has one clear error | mechanical | rules pass; convention named; article screen not applicable |
-| `sat-1-r1-q25` | B | five notes on a reading room; key draws on notes 1 and 3 | mechanical | rules pass; two distinct notes in range |
-| `sat-1-m1-q02` | B | `function-graph` of a parabola, five marked lattice points | structural | exact fit and evaluation agree; three sign distractors reproduced; SVG read back |
-| `sat-1-m1-q06` | 8 | context only (a mosaic panel's area) | exact | scan and quadratic formula (discriminant 529) agree; accepted forms `8`; 15, -15, 113 refused |
-| `sat-1-m1-q09` | 312.5 | context only (two percent changes); calculator path `281.25/0.75/1.2` | exact | division and half-dollar grid agree; accepted forms `312.5`; 375, 300, 468.75 refused |
-| `sat-1-m1-q14` | A | `bar-graph` of 20 students' books read; mean 2.65, median 2.5 | exact | sorted list and cumulative counts agree; calculator path reads 2.65; SVG read back |
-| `sat-1-m1-q16` | C | none (compose two linear functions) | exact | inverse-then-evaluate and `g(u) = 2u + 11` agree; three distractors reproduced |
+This guide is read first by every drafter and reviewer, and a reviewer's blind solve must stay
+blind (#370). It therefore holds **no item key, no answer value and no worked solution** of a
+`sat-1` item, and `tests/test_sat_authoring_guide.py` fails if it grows one. (The guard catches a
+key column, an item named with its key as a table cell or beside a key word, an explicit sentence
+that gives an item's answer, a `key` followed by a colon and a value, and six or more answer
+letters in a row; it cannot read a disclosure phrased some other way, so whoever edits this guide
+still reads it.) Keys live only in the
+item records and the ledger (`reviews/sat/<form>/drafts.yaml`); a method summary that names a value
+belongs in a rationale, not here.
+
+The nine pilot items (four Reading and Writing, five Math) and the 17 further Math items of module
+`m1` (all 22 slots of `m1` are drafted) were checked the same way:
+
+| Items | Stimulus / figure | Check kind | What the check holds |
+|---|---|---|---|
+| Reading and Writing pilot (`r1-q08`, `q12`, `q16`, `q25`) | a paired text, a text with a table, a conventions sentence, a notes set | mechanical | the rules pass; quotes and cells are verbatim; the rationale names every option |
+| `m1-q02`, `m1-q05` | `function-graph` | structural for `q02`, exact for `q05` | the figure is read back; the marked points lie on the curve |
+| `m1-q14`, `m1-q20` | `bar-graph`, `scatterplot` | exact | the plotted values equal the params; the SVG is read back |
+| `m1-q04`, `m1-q19` | `geometry` | exact | the drawn coordinates agree with the labels; the SVG is read back |
+| the other `m1` items | none, or context only | exact | two independent routes agree; every named distractor is reproduced from the params |
+| the student-produced responses of `m1` | none, or a figure | exact | the key is an exact rational; the accepted spellings are derived twice, compared with the TypeScript grader and every named wrong value is refused |
+
+Module `m1` has a key sequence like every module: each letter of the choice slots appears two to
+seven times, with no long run and no periodic pattern (rule `item key`, applied by `sat items
+check`). Two things changed outside the items: `apcy dupes` compares a numeric option set as
+written, with the sign of each number kept (a set `-<n>, -<n>, <n>, <n>` is compared like four
+`<n>`, and the same magnitudes with other signs are another set), and the registry `sat-1`
+namespace gained three settings and three objects.
 
 ## Unsettled
 
@@ -334,18 +371,19 @@ item, not of a module); drafting by skill across modules (the module mix is what
 * **Figure block (settled).** Figures are v2 figure blocks (ADR 0008) and no longer paragraphs; the
   SVGs `sat_figures` draws pass `svg_safe` at compile time (a test compiles the complete form).
 * **Notes as bullets.** There is no list block, so notes compile to `• ` paragraphs (decision 2).
-* **Geometry figures.** The `geometry` kind is declared, not built; six `sat-1` slots need it.
+* **Geometry figures (settled).** The `geometry` kind is built (decision 6) in its smallest form;
+  `sat-1-m1-q04` and `q19` use it. Four slots of the later modules still need it. A figure that
+  needs more (a tangent mark, an equal-length tick, shading) extends the kind with its own test.
 * **Mixed namespaces.** `sat-N` uses the BC namespace shape (settings, objects, people).
 * **Sealed solves, editorial report, scope and time screens.** Left to #370 and to a reviewer of
   another family; the pilot ledger has `solves: []` and no editorial event.
 
-## Work left for the other 138 questions of `sat-1`
+## Work left for the other 121 questions of `sat-1`
 
-Reading and Writing: 77 questions (62 text, 8 notes, 2 paired, 2 line graphs, 1 bar graph, 2 tables)
+The 26 drafted questions (the nine of the pilot and the 17 further ones of `m1`) leave 121 slots. Reading and Writing: 77 (62 text, 8 notes, 2 paired, 2 line graphs, 1 bar graph, 2 tables)
 across four modules; at the pilot's pace of four questions a batch, with the length and the quote
-check taking most of the time, about 20 batches. Math: 61 questions, 14 student-produced (5 of them
-with a graph or a data display), 7 that need a calculator path, 6 geometry figures that need the
-`geometry` kind first, and a `tests/sat_machine_sat1.py` entry for each; about 15 batches plus one
-change to build the geometry generator (a day of work comparable to `sat_figures`). The editorial
-check is one reviewer pass per module. Forms 2 to 5 are 4 x 147 further questions drafted the same
-way, and each needs its registry namespace filled.
+check taking most of the time, about 20 batches. Math: 44 slots in `m2`, 10 of them
+student-produced, 8 that need a calculator path (4 graph and 4 arithmetic), 4 geometry figures (the `geometry` kind is built) and a
+`tests/sat_machine_sat1.py` entry for each; about 11 batches. The editorial check is one reviewer
+pass per module. Forms 2 to 5 are 4 x 147 further questions drafted the same way, and each needs
+its registry namespace filled.

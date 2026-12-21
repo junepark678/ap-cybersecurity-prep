@@ -1,0 +1,57 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m1-q15
+slot:
+  number: 15
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: none}
+  seconds: 90
+  calculator_use: none
+provenance:
+  author: {model: claude-sonnet-5-5, family: claude}
+  original: true
+  statement: The quadratic function and its four answer choices are composed for this form from general knowledge of quadratic functions and their extreme values; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: minimum-value-of-quadratic
+  concept: vertex-of-upward-parabola
+  evidence_kind: symbolic
+  direction: find-extreme-value
+stem:
+  - type: paragraph
+    text: 'The function \(f\) is defined by \(f(x) = 2x^2 - 12x + 7\). What is the minimum value of \(f\)?'
+options:
+  A: '\(-25\)'
+  B: '\(-11\)'
+  C: '\(3\)'
+  D: '\(7\)'
+key: B
+rationale:
+  - type: paragraph
+    text: 'Choice B is correct. The graph of \(f\) is a parabola that opens upward, so its minimum value is at the vertex. The vertex has \(x = -\frac{-12}{2(2)} = 3\), and \(f(3) = 2(9) - 36 + 7 = -11\). Completing the square gives the same value: \(f(x) = 2(x - 3)^2 - 11\).'
+  - type: paragraph
+    text: 'Choice A is incorrect because it subtracts the constant, computing \(18 - 36 - 7\). Choice C is incorrect because 3 is the x-value at which the minimum occurs, not the minimum value. Choice D is incorrect because 7 is \(f(0)\), the y-intercept, not the lowest value.'
+distractors:
+  - option: A
+    error: subtracts-the-constant
+    note: Evaluates f(3) as 18 - 36 - 7 instead of 18 - 36 + 7.
+  - option: C
+    error: vertex-x-for-minimum
+    note: Finds the vertex at x = 3 and gives that x-coordinate as the minimum value.
+  - option: D
+    error: y-intercept-for-minimum
+    note: Gives f(0) = 7, the y-intercept, as the minimum value.
+skeleton: Locate the vertex of an upward parabola from its coefficients and evaluate the function there to find the minimum value.
+params:
+  lead: 2
+  power: 2
+  linear: 12
+  const: 7
+task: 'What is the minimum value of \(f\)?'
+bindings:
+  - {in: stem, text: '\(f(x) = <<lead>>x^<<power>> - <<linear>>x + <<const>>\)'}
