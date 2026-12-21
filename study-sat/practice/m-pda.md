@@ -32,7 +32,7 @@ Temperature: ______ °C  Slope meaning: ________________________________
 
 ## M-PDA-05 — Colored tokens
 
-A pouch contains 4 green and 6 white tokens. One green token is drawn and kept out. What is the probability that the next token is green, given the first was green?
+A bag contains 3 red and 2 blue marbles. Draw one marble at random, record its color, return it to the bag, and mix the bag before drawing again at random. What is the probability the second marble is blue, given the first was red?
 
 Answer: __________  Work: _____________________________________________
 

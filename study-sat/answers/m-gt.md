@@ -17,10 +17,7 @@ same-side interior angles together make a straight angle.
 
 ## M-GT-03 Right triangles and trigonometry
 
-The missing leg is \(\sqrt{17^2-8^2}=\sqrt{225}=15\). Relative to the stated
-angle, opposite is 8, adjacent is 15, and hypotenuse is 17. Therefore
-\(\sin\theta=8/17\) and \(\tan\theta=8/15\). Both ratios are positive and
-sine is less than 1, as expected for an acute angle.
+For the angle with opposite leg 6, adjacent leg 8, and hypotenuse \(\sqrt{6^2+8^2}=10\), the ratios are \(\sin\theta=6/10=3/5\), \(\cos\theta=8/10=4/5\), and \(\tan\theta=6/8=3/4\). Switching to the other acute angle swaps opposite and adjacent: sine becomes \(4/5\), cosine becomes \(3/5\), and tangent becomes \(4/3\), its reciprocal.
 
 ## M-GT-04 Circles
 
