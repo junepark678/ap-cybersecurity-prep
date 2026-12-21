@@ -20,50 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-completion
-  concept: recipe-as-archive
-  evidence_kind: contrastive-description
-  direction: individual-history
+  concept: revisable-survey-map
+  evidence_kind: later-observation-challenges-map
+  direction: working-not-final
 passage:
   kind: text
   paragraphs:
-  - In her novel, the narrator describes a family recipe as a kind of archive. Its measurements are imprecise,
-    but every smudge and penciled alteration records who cooked the dish and when. The recipe's value,
-    then, is less as a reliable set of instructions than as a ______ record of family life.
+  - 'The first map of a newly surveyed ridge showed one unbroken line. Later radar readings revealed
+    several gaps, so the geologists kept the original drawing in their field notebook as a ______
+    outline: useful for planning, but still subject to revision.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: technical
-  B: detached
-  C: prospective
-  D: personal
+  B: permanent
+  C: comprehensive
+  D: provisional
 key: D
 support:
   quotes:
-  - records who cooked the dish and when
-  - less as a reliable set of instructions
+  - Later radar readings revealed several gaps
+  - useful for planning, but still subject to revision
 rationale:
 - type: paragraph
-  text: Choice D is correct. The annotations preserve traces of particular cooks and occasions, making
-    the recipe a personal record rather than a dependable manual.
+  text: Choice D is correct. The geologists retain the outline for planning while recognizing that
+    later readings may change it; provisional describes that temporary status.
 - type: paragraph
-  text: Choice A is incorrect. Technical would emphasize exact procedures, which the text says are imprecise.
+  text: Choice A is incorrect. The map is a working outline, but the text does not emphasize specialized
+    methods or terminology.
 - type: paragraph
-  text: Choice B is incorrect. The smudges and alterations are valuable precisely because they preserve
-    who cooked.
+  text: Choice B is incorrect. The new readings have already challenged the uninterrupted ridge,
+    so the outline is not fixed beyond revision.
 - type: paragraph
-  text: Choice C is incorrect. The marks document past cooking occasions, not events yet to happen.
+  text: Choice C is incorrect. The drawing represents the ridge as continuous even though later
+    readings reveal gaps, so it does not include all known features.
 distractors:
 - option: A
-  error: genre-mismatch
-  note: Technical would emphasize exact procedures, which the text says are imprecise.
+  error: wrong-emphasis
+  note: The map is a working outline, but the text does not emphasize specialized methods or terminology.
 - option: B
-  error: identity-erasure
-  note: The smudges and alterations are valuable precisely because they preserve who cooked.
+  error: contradicted-by-revision
+  note: The new readings have already challenged the uninterrupted ridge, so the outline is not
+    fixed beyond revision.
 - option: C
-  error: time-direction
-  note: The marks document past cooking occasions, not events yet to happen.
+  error: incomplete-coverage
+  note: The drawing represents the ridge as continuous even though later readings reveal gaps, so
+    it does not include all known features.

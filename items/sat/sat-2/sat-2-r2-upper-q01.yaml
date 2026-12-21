@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-completion
   concept: treatment-intensity
@@ -30,9 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'The conservators tested a new solvent on scrap cloth before applying it to the mural''s painted border.
-    Because the pigment softened slightly, they chose a ______ treatment: one that would remove grime
-    without disturbing the original color.'
+  - 'The conservators tested a new solvent on scrap cloth before applying it to the mural''s painted
+    border. Because the pigment softened slightly, they chose a ______ treatment: one that would
+    remove grime without disturbing the original color.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -48,18 +48,21 @@ support:
   - remove grime without disturbing the original color
 rationale:
 - type: paragraph
-  text: Choice B is correct. The pigment softened, so the conservators need a treatment that acts without
-    damaging the color; gentle conveys that restraint.
+  text: Choice B is correct. The pigment softened, so the conservators need a treatment that acts
+    without damaging the color; gentle conveys that restraint.
 - type: paragraph
-  text: Choice A is incorrect. Abrasive suggests a harsh action that could worsen the pigment's sensitivity.
+  text: Choice A is incorrect. The pigment softened, so a harsh treatment could damage the border;
+    the text calls for one that removes grime without disturbing the color.
 - type: paragraph
-  text: Choice C is incorrect. Speed does not describe whether the solvent preserves the softened pigment.
+  text: Choice C is incorrect. Speed does not describe whether the solvent preserves the softened
+    pigment.
 - type: paragraph
   text: Choice D is incorrect. The treatment is meant to remove grime, not add ornament.
 distractors:
 - option: A
   error: damage-risk
-  note: Abrasive suggests a harsh action that could worsen the pigment's sensitivity.
+  note: The pigment softened, so a harsh treatment could damage the border; the text calls for one
+    that removes grime without disturbing the color.
 - option: C
   error: speed-not-effect
   note: Speed does not describe whether the solvent preserves the softened pigment.
