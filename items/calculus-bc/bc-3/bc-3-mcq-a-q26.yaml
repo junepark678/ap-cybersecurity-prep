@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q26
+slot:
+  number: 26
+  module: mcq-a
+  unit: 10
+  strand: u10-comparison
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: hard
+  seconds: 170
+  option_order: free
+  planned_key: D
+  fingerprint: {task_shape: determine-convergence, given: series-term, concept: limit-comparison-rational-terms}
+stem:
+- type: paragraph
+  text: 'For which series is the limit comparison test with \(\sum_{n=1}^{\infty}1/n^2\) sufficient to determine convergence?'
+options:
+  A: '\(\sum_{n=1}^{\infty}\frac{n^2+1}{n^3+1}\)'
+  B: '\(\sum_{n=1}^{\infty}\frac{2n+1}{n^2+3}\)'
+  C: '\(\sum_{n=1}^{\infty}\frac{n^2+1}{n^3+1}\)'
+  D: '\(\sum_{n=1}^{\infty}\frac{3n+1}{n^3+2}\)'
+key: D
+solution:
+- type: paragraph
+  text: 'For choice D, the ratio of its term to \(1/n^2\) is \(n^2(3n+1)/(n^3+2)\), which approaches 3. Since this limit is positive and finite, the limit comparison test applies, and the series converges with \(\sum 1/n^2\). The other choices have terms asymptotic to a constant multiple of \(1/n\), \(1/n\), and \(1/n^2\) respectively.'
+methods:
+- name: limit-comparison
+  summary: 'Divide each candidate term by 1/n² and check for a positive finite limit.'
+- name: leading-powers
+  summary: 'Compare numerator and denominator degrees to identify asymptotic behavior.'
+distractors:
+- option: A
+  error: compare-leading-powers
+  note: 'Mistake the term’s n⁻¹ behavior for n⁻².'
+- option: B
+  error: compare-leading-powers
+  note: 'Mistake the term’s n⁻¹ behavior for n⁻².'
+- option: C
+  error: denominator-degree
+  note: 'This term behaves like 1/n², so the comparison also succeeds.'
+skeleton: Compare a rational term with the reference p-series by taking a ratio and evaluating its limit.
+params: {reference_exponent: 2}
+bindings:
+- {in: stem, at: '0', text: 'For which series is the limit comparison test with \(\sum_{n=1}^{\infty}1/n^{<<reference_exponent>>}\) sufficient to determine convergence?'}
+task: Which series can be tested for convergence by limit comparison with the p-series \(\sum 1/n^2\)?

@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-3
+id: bc-3-mcq-a-q27
+slot:
+  number: 27
+  module: mcq-a
+  unit: 6
+  strand: u6-algebraic-prep
+  skill_group: 1.C-1.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator: {class: none, ops: []}
+  answer_form: expression
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: A
+  fingerprint: {task_shape: compute, given: formula, concept: integral-after-long-division}
+stem:
+- type: paragraph
+  text: 'The rational function has numerator degree 2 and denominator zero at x=1. Which expression is an antiderivative of \(\frac{x^2+1}{x-1}\) on an interval not containing 1?'
+options:
+  A: '\(\frac{x^2}{2}+x+2\ln|x-1|+C\)'
+  B: '\(\frac{x^2}{2}+x+2\ln|x-1|\)'
+  C: '\(\frac{x^2}{2}+x+\ln|x-1|+C\)'
+  D: '\(\frac{x^2}{2}-x+2\ln|x-1|+C\)'
+key: A
+solution:
+- type: paragraph
+  text: 'Polynomial division gives \((x^2+1)/(x-1)=x+1+2/(x-1)\). Integrating term by term gives \(x^2/2+x+2\ln|x-1|+C\).'
+methods:
+- name: polynomial-division
+  summary: Divide first, then integrate each term.
+- name: differentiate-choice
+  summary: Differentiate the proposed antiderivative and simplify.
+distractors:
+- option: B
+  error: omit-constant
+  note: Omits the arbitrary constant of integration.
+- option: C
+  error: lose-remainder-factor
+  note: Integrates the remainder term with coefficient 1 instead of 2.
+- option: D
+  error: sign-in-quotient
+  note: Uses x−1 instead of x+1 as the polynomial quotient.
+skeleton: Use polynomial division before integrating a rational function with a linear denominator.
+params: {dividend_degree: 2, divisor_root: 1}
+bindings:
+- {in: stem, at: '0', text: 'The rational function has numerator degree 2 and denominator zero at x=1. Which expression is an antiderivative of \(\frac{x^2+1}{x-1}\) on an interval not containing 1?'}
+task: Which expression is an antiderivative of \(\frac{x^2+1}{x-1}\) on an interval not containing 1?
