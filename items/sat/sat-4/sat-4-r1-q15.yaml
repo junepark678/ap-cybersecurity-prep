@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-pattern-from-aggregate-records
-  concept: temporary-shift-in-aggregate-relief-counts
+  concept: aggregate-timing-suggests-shift-not-household-trajectories
   evidence_kind: monthly-district-totals
   direction: temporary-eastward-pattern-without-household-tracking
 passage:
@@ -39,41 +39,41 @@ stem:
 - type: paragraph
   text: Which inference is best supported by the passage?
 options:
-  A: The eastern increase proves that most families made permanent homes there after the western-bank
-    warnings.
-  B: The eastern increase may reflect temporary relief-seeking during western-bank warnings, but
-    totals cannot track families over time.
-  C: The later decline proves that the same families who sought eastern relief returned to their
-    original homes.
-  D: The western warnings caused the eastern increase, since the registers show that families crossed
-    the river.
+  A: The rise during the warnings may reflect temporary relief-seeking, and the later decline likely
+    counts many of those same households leaving.
+  B: The rise during warnings may reflect temporary relief-seeking, but totals cannot track the
+    same households later.
+  C: The rise likely began after the warnings ended, since the records compare only monthly totals.
+  D: The rise may reflect households moving east permanently, because the later total remains above
+    its earlier level.
 key: B
 support:
   quotes:
+  - During the weeks when officials warned of flooding along the western bank, the eastern office
+    counted more households than it had earlier.
+  - The registers give totals by district, not names.
   - In later months, the eastern totals moved back toward their earlier level.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The increase coincides with western-bank warnings and later recedes,
-    suggesting a temporary shift in requests; unnamed monthly totals cannot track particular families.
+  text: Choice B is correct. The eastern total rises during the warnings and later approaches its
+    earlier level; unnamed totals suggest a temporary shift but cannot track particular families.
 - type: paragraph
-  text: Choice A is incorrect. Monthly counts cannot identify households or show whether most made
-    permanent homes in the east.
+  text: Choice A is incorrect. Unnamed district totals cannot establish that the later decline consists
+    of the same households.
 - type: paragraph
-  text: Choice C is incorrect. A later decline in the total does not establish that the same households
-    left or where they went.
+  text: Choice C is incorrect. The passage places the increase during the weeks when officials issued
+    the warnings.
 - type: paragraph
-  text: Choice D is incorrect. The timing is consistent with a connection, but the registers do
-    not record crossings or establish that warnings caused the increase.
+  text: Choice D is incorrect. The passage says later totals moved back toward their earlier level,
+    not that they stayed substantially higher.
 distractors:
 - option: A
-  error: claims-more-than-records
-  note: Monthly counts cannot identify households or show whether most made permanent homes in the
-    east.
+  error: identity-from-aggregate
+  note: Unnamed district totals cannot establish that the later decline consists of the same households.
 - option: C
-  error: invented-measurement
-  note: A later decline in the total does not establish that the same households left or where they
-    went.
+  error: misreads-timing
+  note: The passage places the increase during the weeks when officials issued the warnings.
 - option: D
-  error: contradicts-counts
-  note: The timing is consistent with a connection, but the registers do not record crossings or
-    establish that warnings caused the increase.
+  error: misreads-endpoint
+  note: The passage says later totals moved back toward their earlier level, not that they stayed
+    substantially higher.

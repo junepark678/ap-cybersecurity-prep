@@ -1,29 +1,26 @@
 schema_version: 1
 id: sat-4-r1-q13
 kind: bar-graph
-title: Average weekday boardings
-x_label: Transit stop
-y_label: Boardings
+title: Water lost from trays
+x_label: Plot condition
+y_label: Water lost (mL)
 categories:
-- A
-- B
-- C
+- Dry plots
+- Moist plots
 series:
-- id: before
-  label: Before lane
+- id: covered
+  label: Covered
   values:
-  - 40
-  - 30
-  - 35
-- id: after
-  label: After lane
+  - 18
+  - 12
+- id: uncovered
+  label: Uncovered
   values:
-  - 70
-  - 60
-  - 40
+  - 42
+  - 20
 y:
   min: 0
-  max: 80
+  max: 50
   step: 10
 scale: 4
 value_labels: true

@@ -1,56 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="285" height="444" viewBox="0 0 285 444" role="img" font-family="sans-serif" font-size="12">
-<title>Average weekday boardings</title>
-<rect width="285" height="444" fill="#ffffff"/>
-<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="80" data-left="62" data-top="62" data-scale="4" data-count="3" data-catw="56">
-<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Average weekday boardings</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="324" viewBox="0 0 250 324" role="img" font-family="sans-serif" font-size="12">
+<title>Water lost from trays</title>
+<rect width="250" height="324" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="50" data-left="62" data-top="62" data-scale="4" data-count="2" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Water lost from trays</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
-<line x1="62" y1="382" x2="230" y2="382"/>
-<line x1="62" y1="342" x2="230" y2="342"/>
-<line x1="62" y1="302" x2="230" y2="302"/>
-<line x1="62" y1="262" x2="230" y2="262"/>
-<line x1="62" y1="222" x2="230" y2="222"/>
-<line x1="62" y1="182" x2="230" y2="182"/>
-<line x1="62" y1="142" x2="230" y2="142"/>
-<line x1="62" y1="102" x2="230" y2="102"/>
-<line x1="62" y1="62" x2="230" y2="62"/>
+<line x1="62" y1="262" x2="174" y2="262"/>
+<line x1="62" y1="222" x2="174" y2="222"/>
+<line x1="62" y1="182" x2="174" y2="182"/>
+<line x1="62" y1="142" x2="174" y2="142"/>
+<line x1="62" y1="102" x2="174" y2="102"/>
+<line x1="62" y1="62" x2="174" y2="62"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="62" y1="382" x2="230" y2="382"/>
-<line x1="62" y1="62" x2="62" y2="382"/>
+<line x1="62" y1="262" x2="174" y2="262"/>
+<line x1="62" y1="62" x2="62" y2="262"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="end">
-<text x="54" y="386">0</text>
-<text x="54" y="346">10</text>
-<text x="54" y="306">20</text>
-<text x="54" y="266">30</text>
-<text x="54" y="226">40</text>
-<text x="54" y="186">50</text>
-<text x="54" y="146">60</text>
-<text x="54" y="106">70</text>
-<text x="54" y="66">80</text>
+<text x="54" y="266">0</text>
+<text x="54" y="226">10</text>
+<text x="54" y="186">20</text>
+<text x="54" y="146">30</text>
+<text x="54" y="106">40</text>
+<text x="54" y="66">50</text>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="90" y="400">A</text>
-<text x="146" y="400">B</text>
-<text x="202" y="400">C</text>
+<text x="90" y="280">Dry plots</text>
+<text x="146" y="280">Moist plots</text>
 </g>
-<rect class="bar" data-series="before" data-category="A" data-value="40" x="72.64" y="222" width="17.36" height="160" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="81.32" y="217" text-anchor="middle" fill="#111111">40</text>
-<rect class="bar" data-series="before" data-category="B" data-value="30" x="128.64" y="262" width="17.36" height="120" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="137.32" y="257" text-anchor="middle" fill="#111111">30</text>
-<rect class="bar" data-series="before" data-category="C" data-value="35" x="184.64" y="242" width="17.36" height="140" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="193.32" y="237" text-anchor="middle" fill="#111111">35</text>
-<rect class="bar" data-series="after" data-category="A" data-value="70" x="90" y="102" width="17.36" height="280" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="98.68" y="97" text-anchor="middle" fill="#111111">70</text>
-<rect class="bar" data-series="after" data-category="B" data-value="60" x="146" y="142" width="17.36" height="240" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="154.68" y="137" text-anchor="middle" fill="#111111">60</text>
-<rect class="bar" data-series="after" data-category="C" data-value="40" x="202" y="222" width="17.36" height="160" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="value-label" x="210.68" y="217" text-anchor="middle" fill="#111111">40</text>
-<text class="x-title" x="146" y="426" text-anchor="middle" fill="#111111">Transit stop</text>
-<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Boardings</text>
+<rect class="bar" data-series="covered" data-category="Dry plots" data-value="18" x="72.64" y="190" width="17.36" height="72" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="81.32" y="185" text-anchor="middle" fill="#111111">18</text>
+<rect class="bar" data-series="covered" data-category="Moist plots" data-value="12" x="128.64" y="214" width="17.36" height="48" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="137.32" y="209" text-anchor="middle" fill="#111111">12</text>
+<rect class="bar" data-series="uncovered" data-category="Dry plots" data-value="42" x="90" y="94" width="17.36" height="168" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="98.68" y="89" text-anchor="middle" fill="#111111">42</text>
+<rect class="bar" data-series="uncovered" data-category="Moist plots" data-value="20" x="146" y="182" width="17.36" height="80" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="value-label" x="154.68" y="177" text-anchor="middle" fill="#111111">20</text>
+<text class="x-title" x="118" y="306" text-anchor="middle" fill="#111111">Plot condition</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Water lost (mL)</text>
 <rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="legend" x="80" y="40" fill="#111111">Before lane</text>
-<rect class="swatch" x="173" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="legend" x="191" y="40" fill="#111111">After lane</text>
+<text class="legend" x="80" y="40" fill="#111111">Covered</text>
+<rect class="swatch" x="145" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="163" y="40" fill="#111111">Uncovered</text>
 </g>
 </svg>

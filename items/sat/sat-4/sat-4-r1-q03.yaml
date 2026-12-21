@@ -24,49 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-sentence
-  concept: precision-from-gauge-record
-  evidence_kind: measurement-record
-  direction: greater-precision
+  concept: limit-claim-to-observed-conditions
+  evidence_kind: sample-conditions
+  direction: narrow-application
 passage:
   kind: text
   paragraphs:
-  - During a spring flood, the city clerk first summarized water levels from residents’ estimates.
-    Later, crews recovered a gauge that had recorded the river’s height every hour. The clerk used
-    those measurements to correct several figures in the report. With the gauge readings, the city
-    could ______ its account of how quickly the river rose.
+  - The council reviewed a report on winter road salt. Its measurements came from three storms,
+    all followed by unusually mild afternoons. The report found that shaded sidewalks stayed icy
+    longer than sunny ones. Because the sample omitted colder spells, the council kept the conclusion
+    tied to the conditions actually observed, choosing to ______ the finding before using it in
+    a citywide maintenance plan.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: delay
-  B: discard
-  C: conceal
-  D: refine
+  A: extend
+  B: verify
+  C: retract
+  D: qualify
 key: D
 support:
   quotes:
-  - used those measurements to correct several figures
+  - all followed by unusually mild afternoons
+  - kept the conclusion tied to the conditions actually observed
 rationale:
 - type: paragraph
-  text: Choice D is correct. The hourly gauge readings let the clerk correct estimates and describe
-    the river’s rise more precisely.
+  text: 'Choice D is correct. The archive now reports the new limitation: its finding applies to
+    the sampled dates, not automatically to every season.'
 - type: paragraph
-  text: Choice A is incorrect. The clerk used the gauge to correct figures; the passage says nothing
-    about postponing the report.
+  text: Choice A is incorrect. The report narrows a claim to sampled dates; it does not widen the
+    claim to additional seasons.
 - type: paragraph
-  text: Choice B is incorrect. The clerk corrected several figures but still produced an account
-    of the flood.
+  text: Choice B is incorrect. The council has already checked the measurements; the sentence describes
+    how it frames the conclusion.
 - type: paragraph
-  text: Choice C is incorrect. The measurements made the account more precise; no information was
-    hidden.
+  text: Choice C is incorrect. The council keeps a finding for the observed dates instead of withdrawing
+    it altogether.
 distractors:
 - option: A
-  error: wrong-effect
-  note: The clerk used the gauge to correct figures; the passage says nothing about postponing the
-    report.
+  error: direction-error
+  note: The report narrows a claim to sampled dates; it does not widen the claim to additional seasons.
 - option: B
-  error: overstates-change
-  note: The clerk corrected several figures but still produced an account of the flood.
+  error: wrong-action
+  note: The council has already checked the measurements; the sentence describes how it frames the
+    conclusion.
 - option: C
-  error: unsupported-intent
-  note: The measurements made the account more precise; no information was hidden.
+  error: overstates-revision
+  note: The council keeps a finding for the observed dates instead of withdrawing it altogether.

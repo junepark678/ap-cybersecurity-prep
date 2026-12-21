@@ -24,53 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: identify-central-result-in-hypothetical
-  concept: repeat-violet-advantage-across-sites
+  concept: replicate-within-habitat-color-effect-under-reach-control
   evidence_kind: experimental-results
   direction: violet-advantage-at-both-sites
 passage:
   kind: text
   paragraphs:
-  - In a study of nighttime moths, biologists placed identical light traps at forest edges and in
-    nearby clearings. At each site, one trap used a narrow-band violet lamp and another used a broad-spectrum
-    white lamp; trap positions were switched on alternating nights. The violet traps caught more
-    moths at both kinds of sites. The researchers noted that the difference could reflect moth attraction
-    to violet wavelengths, though they did not measure how far each lamp's light traveled.
+  - Biologists placed paired light traps at forest edges and nearby clearings. Each pair used a
+    narrow-band violet lamp and a broad-spectrum white lamp, with positions switched on alternating
+    nights. Violet traps caught more moths at each habitat. Because the lamps' reach was not measured,
+    the researchers could not tell whether wavelength or illuminated area explained the pattern.
 stem:
 - type: paragraph
-  text: Which hypothetical finding would best reproduce the study’s central result?
+  text: Which hypothetical finding would best reproduce the study’s result while addressing its
+    main unresolved alternative explanation?
 options:
-  A: With lamp reach matched and trap positions rotated, violet traps still catch more moths at
-    both site types.
-  B: With both traps at forest edges, the trap nearer the clearing catches more moths on every night.
-  C: After the study, biologists find that violet lamps illuminate a wider area than white lamps.
-  D: At forest edges violet traps catch more moths, while in clearings white traps catch more.
+  A: The violet advantage appears in both habitat types even when reach and trap position are controlled.
+  B: When pooled, catches are higher at forest edges than clearings, regardless of lamp color.
+  C: Violet catches exceed white catches at forest edges, but are equal in clearings.
+  D: White catches exceed violet catches at both sites after reach is matched.
 key: A
 support:
   quotes:
-  - The violet traps caught more moths at both kinds of sites.
-  - trap positions were switched on alternating nights
+  - Violet traps caught more moths at each habitat
+  - the lamps' reach was not measured
 rationale:
 - type: paragraph
-  text: Choice A is correct. This hypothetical result repeats the reported violet advantage at both
-    forest edges and clearings while matching reach and rotating positions, the study’s two relevant
-    comparisons.
+  text: Choice A is correct. The study’s pattern is a within-site comparison favoring violet at
+    both forest edges and clearings. Matching lamp reach addresses the unmeasured range difference;
+    rotating positions preserves the original positional control.
 - type: paragraph
-  text: Choice B is incorrect. This result compares trap location at one site type and does not
-    reproduce the violet advantage at both site types.
+  text: Choice B is incorrect. A habitat difference alone does not reproduce the violet-versus-white
+    result within both habitats.
 - type: paragraph
-  text: Choice C is incorrect. A wider reach could explain catch counts, but this finding does not
-    reproduce the reported comparison.
+  text: Choice C is incorrect. The reported advantage also occurred in clearings, so equality there
+    fails to reproduce the full pattern.
 - type: paragraph
-  text: Choice D is incorrect. This result reverses the reported violet advantage in clearings.
+  text: Choice D is incorrect. This reverses the direction of the observed color comparison at both
+    site types.
 distractors:
 - option: B
-  error: location-pattern
-  note: This result compares trap location at one site type and does not reproduce the violet advantage
-    at both site types.
+  error: pooled-site-effect
+  note: A habitat difference alone does not reproduce the violet-versus-white result within both
+    habitats.
 - option: C
-  error: alternative-explanation
-  note: A wider reach could explain catch counts, but this finding does not reproduce the reported
-    comparison.
+  error: one-site-only
+  note: The reported advantage also occurred in clearings, so equality there fails to reproduce
+    the full pattern.
 - option: D
-  error: reversed-at-one-site
-  note: This result reverses the reported violet advantage in clearings.
+  error: reversed-color-effect
+  note: This reverses the direction of the observed color comparison at both site types.

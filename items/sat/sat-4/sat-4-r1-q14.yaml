@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-distinct-causes
-  concept: dramatic-syntax-signals-hesitant-farewell
+  concept: repeated-questioning-signals-uncertainty
   evidence_kind: dramatic-dialogue-and-stage-direction
   direction: hesitation-at-departure
 passage:
@@ -36,35 +36,40 @@ passage:
     He steps aboard only after the bell sounds, still holding the letter.
 stem:
 - type: paragraph
-  text: What does the scene’s use of brief statements and repeated questions chiefly suggest about
-    Ivo’s farewell?
+  text: What does Ivo’s language suggest about his farewell?
 options:
-  A: Ivo’s orderly future plans make the farewell sound confident as the final scene ends.
-  B: The long landscape descriptions make the farewell feel leisurely while the letter remains unopened.
-  C: The clipped lines and repeated questions make Ivo’s farewell feel unsettled.
-  D: Ivo’s cheerful jokes make the farewell seem comic at the empty station.
+  A: His brief statements make the farewell sound decisive, as if he has already settled the letter’s
+    meaning.
+  B: His repeated questions make the farewell sound playful, as if he is teasing someone who is
+    present.
+  C: His short statements and repeated questions make the farewell sound hesitant, as if he cannot
+    settle what the letter means.
+  D: His clipped statements make the farewell sound routine, as if the letter has no bearing on
+    his departure.
 key: C
 support:
   quotes:
   - “You said tomorrow. Which tomorrow?”
 rationale:
 - type: paragraph
-  text: Choice C is correct. The clipped lines and repeated questions convey uncertainty as Ivo
-    boards after the bell.
+  text: Choice C is correct. The clipped questions “Is it?” and “Which tomorrow?” reveal uncertainty;
+    his repeated handling of the letter reinforces that hesitation.
 - type: paragraph
-  text: Choice A is incorrect. Ivo asks uncertain questions rather than laying out a confident plan.
+  text: Choice A is incorrect. The questions and reopening of the letter show unresolved uncertainty
+    rather than a settled decision.
 - type: paragraph
-  text: Choice B is incorrect. The excerpt gives no extended description of a landscape.
+  text: Choice B is incorrect. The empty platform gives no reply, and no teasing exchange occurs.
 - type: paragraph
-  text: Choice D is incorrect. The scene contains no jokes, and the unanswered questions keep the
-    farewell unsettled.
+  text: Choice D is incorrect. He continues holding the letter and asks about its wording just before
+    boarding.
 distractors:
 - option: A
-  error: opposite-tone
-  note: Ivo asks uncertain questions rather than laying out a confident plan.
+  error: opposite-inference
+  note: The questions and reopening of the letter show unresolved uncertainty rather than a settled
+    decision.
 - option: B
-  error: unsupported-technique
-  note: The excerpt gives no extended description of a landscape.
+  error: unsupported-tone
+  note: The empty platform gives no reply, and no teasing exchange occurs.
 - option: D
-  error: unsupported-purpose
-  note: The scene contains no jokes, and the unanswered questions keep the farewell unsettled.
+  error: ignores-letter
+  note: He continues holding the letter and asks about its wording just before boarding.
