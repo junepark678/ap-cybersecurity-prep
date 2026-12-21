@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: join-independent-clauses
-  concept: subordinate-contrast-leaf-count-area
+  concept: leaf-count-area-contrast
   evidence_kind: sentence-boundary
   direction: mark-contrast
 passage:
@@ -37,37 +37,36 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: however
+  A: ; however,
   B: although
   C: therefore
-  D: and
+  D: and,
 key: B
 support:
   convention: subordinating-conjunction
   quotes:
-  - After ten days, the blue-light seedlings had produced more leaves ______ the average leaf area
-    in the two groups remained nearly equal.
+  - the blue-light seedlings had produced more leaves ______ the average leaf area in the two groups
+    remained nearly equal.
 rationale:
 - type: paragraph
-  text: Choice B is correct. “Although” properly subordinates the second clause and marks its contrast
-    with the greater leaf count.
+  text: Choice B is correct. The subordinate clause contrasts the seedlings’ greater leaf count
+    with their nearly equal average leaf area.
 - type: paragraph
-  text: Choice A is incorrect. “However” cannot join these two independent clauses without a preceding
-    semicolon or period.
+  text: Choice A is incorrect. A semicolon is required before this conjunctive adverb; the blank
+    follows no punctuation.
 - type: paragraph
-  text: Choice C is incorrect. “Therefore” has the same clause-joining problem and would also claim
-    an unsupported result.
+  text: Choice C is incorrect. Equal leaf area does not follow as a result of producing more leaves.
 - type: paragraph
-  text: Choice D is incorrect. “And” can join the clauses grammatically but fails to mark the contrast
-    between leaf count and leaf area.
+  text: Choice D is incorrect. The sentence needs a subordinating conjunction before the second
+    clause; a bare coordinator here would require a comma.
 distractors:
 - option: A
-  error: conjunctive-adverb-boundary
-  note: “However” cannot join these two independent clauses without a preceding semicolon or period.
+  error: boundary-error
+  note: A semicolon is required before this conjunctive adverb; the blank follows no punctuation.
 - option: C
-  error: inappropriate-result-marker
-  note: “Therefore” has the same clause-joining problem and would also claim an unsupported result.
+  error: unsupported-result
+  note: Equal leaf area does not follow as a result of producing more leaves.
 - option: D
-  error: coordination-misses-contrast
-  note: “And” can join the clauses grammatically but fails to mark the contrast between leaf count
-    and leaf area.
+  error: coordination
+  note: The sentence needs a subordinating conjunction before the second clause; a bare coordinator
+    here would require a comma.
