@@ -39,8 +39,7 @@ stem:
 - type: paragraph
   text: Which conclusion is best supported by the historian’s comparison?
 options:
-  A: The shared issue and election timing help isolate differences in how the two systems framed
-    local debate.
+  A: The matching topic and timing let the historian compare newspaper coverage under each rule.
   B: Ward elections produced more debate about street repairs than districtwide elections did.
   C: The election systems caused residents to disagree about how street repairs should be funded.
   D: The matching election seasons show that both districts adopted the same council structure.
@@ -52,9 +51,9 @@ support:
   - Turnout figures survive for only two election years in either district
 rationale:
 - type: paragraph
-  text: Choice A is correct. The districts used different election systems, yet coverage treats
-    the same issue during matching election seasons; together these clues support a comparison of
-    debate framing, while the sparse turnout figures do not support a turnout conclusion.
+  text: Choice A is correct. The same issue appears in coverage during matching election seasons,
+    giving the historian a common basis for comparing newspaper coverage under the two rules. The
+    passage gives no basis for comparing turnout.
 - type: paragraph
   text: Choice B is incorrect. The passage gives no counts showing that one system produced more
     coverage.
