@@ -64,21 +64,23 @@ rationale:
   text: 'Choice C is correct. This pairs each documented repair with its observed outcome: resetting
     the marker with its upright position, and clearing the channel with post-storm water flow.'
 - type: paragraph
-  text: Choice A is incorrect. This pairs the marker reset with no upright outcome and omits the
-    channel-clearing repair.
+  text: Choice A is incorrect. This pairs the marker reset with the channel’s water-flow outcome
+    and omits clearing the channel.
 - type: paragraph
-  text: Choice B is incorrect. This gives both observed outcomes but does not state either repair
-    action.
+  text: Choice B is incorrect. This states the channel-clearing repair and the marker’s upright
+    outcome, but omits the marker-reset repair and the channel’s restored water-flow outcome.
 - type: paragraph
   text: Choice D is incorrect. This assigns water flow to the gravel bed and uprightness to the
     channel, reversing the noted associations.
 distractors:
 - option: A
   error: mismatched-repair-outcome
-  note: This pairs the marker reset with no upright outcome and omits the channel-clearing repair.
+  note: This pairs the marker reset with the channel’s water-flow outcome and omits clearing the
+    channel.
 - option: B
-  error: omitted-repairs
-  note: This gives both observed outcomes but does not state either repair action.
+  error: omits-one-repair-and-one-outcome
+  note: This states the channel-clearing repair and the marker’s upright outcome, but omits the
+    marker-reset repair and the channel’s restored water-flow outcome.
 - option: D
   error: swapped-actions-and-outcomes
   note: This assigns water flow to the gravel bed and uprightness to the channel, reversing the

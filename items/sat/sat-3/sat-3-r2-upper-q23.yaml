@@ -24,17 +24,17 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: acoustic-result-with-causal-limit
+  concept: follow-up-measurements-from-causal-limit
   evidence_kind: measured-difference-with-confounds
-  direction: states-result-with-causal-limit
+  direction: recommends-follow-up-measurement
 passage:
   kind: text
   paragraphs:
   - A wildlife team placed acoustic sensors at a forest edge and in a nearby clearing. During one
     week, edge sensors recorded more calls from one frog species. The clearing had warmer nights,
     and the team measured neither insect abundance nor the frogs’ movement between sites. The observation
-    establishes a difference in recorded calls, but the study cannot isolate its cause. ______ the
-    edge sensors registered more calls, while the reason for that difference remains undetermined.
+    establishes a difference in recorded calls, but the study cannot isolate its cause. ______ a
+    follow-up study should measure insect abundance and track frog movement at both sites.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -47,29 +47,33 @@ key: C
 support:
   convention: transition-logic
   quotes:
-  - The observation establishes a difference in recorded calls, but the study cannot isolate its
-    cause.
+  - The clearing had warmer nights, and the team measured neither insect abundance nor the frogs’
+    movement between sites.
+  - the study cannot isolate its cause.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because the study establishes a difference in recorded calls but cannot
-    isolate its cause, this conclusion reports the measured result and preserves that limitation.
+  text: Choice C is correct. Because warmer nights and unmeasured insect abundance and movement
+    prevent the team from isolating a cause, the evidence supports those specific measurements in
+    a follow-up study.
 - type: paragraph
-  text: Choice A is incorrect. The final sentence states the study’s conclusion rather than supplying
-    an example of a preceding general claim.
+  text: Choice A is incorrect. The follow-up recommendation is an implication of the study’s limits,
+    not an example of an earlier general claim.
 - type: paragraph
-  text: Choice B is incorrect. No second study or finding is introduced for comparison.
+  text: Choice B is incorrect. The sentence recommends additional measurements; it does not contrast
+    this recommendation with another finding.
 - type: paragraph
-  text: Choice D is incorrect. The final sentence summarizes the study’s conclusion; it does not
-    introduce a concurrent event.
+  text: Choice D is incorrect. The follow-up measurements are proposed in response to the current
+    study and are not a concurrent event.
 distractors:
 - option: A
   error: example-mismatch
-  note: The final sentence states the study’s conclusion rather than supplying an example of a preceding
-    general claim.
+  note: The follow-up recommendation is an implication of the study’s limits, not an example of
+    an earlier general claim.
 - option: B
   error: unsupported-comparison
-  note: No second study or finding is introduced for comparison.
+  note: The sentence recommends additional measurements; it does not contrast this recommendation
+    with another finding.
 - option: D
   error: simultaneity-mismatch
-  note: The final sentence summarizes the study’s conclusion; it does not introduce a concurrent
+  note: The follow-up measurements are proposed in response to the current study and are not a concurrent
     event.

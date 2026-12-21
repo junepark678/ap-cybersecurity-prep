@@ -26,7 +26,7 @@ fingerprint:
   task_shape: sentence-conventions
   concept: colon-introduces-direct-question
   evidence_kind: sentence-structure
-  direction: semicolon-independent-clauses
+  direction: introduces-direct-question
 passage:
   kind: text
   paragraphs:
@@ -43,37 +43,36 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: ','
-  B: ;
+  B: ; whether
   C: whether
   D: ':'
 key: D
 support:
   quotes:
-  - 'they still need an estimate of the work. At their next meeting, they will decide: can the original
-    stones be reused safely?'
+  - At their next meeting, they will decide ______ can the original stones be reused safely?
   convention: colon-introducing-question
 rationale:
 - type: paragraph
-  text: Choice D is correct. The words before the blank form a complete clause, and the direct question
-    after it states the specific question members will decide.
+  text: Choice D is correct. The clause before the blank is complete, and the following words are
+    an independently phrased direct question that specifies what the council will decide.
 - type: paragraph
-  text: Choice A is incorrect. A comma cannot introduce this direct question after the complete
-    clause Members will decide.
+  text: Choice A is incorrect. A comma cannot join the complete statement clause to this directly
+    worded question.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon joins independent clauses; it does not introduce the
-    direct question that follows decide.
+  text: Choice B is incorrect. Whether introduces an indirect question clause, which cannot stand
+    after a semicolon as an independent sentence.
 - type: paragraph
-  text: 'Choice C is incorrect. Whether would make the words an indirect question, which requires
-    statement order: whether the original stones can be reused.'
+  text: Choice C is incorrect. Whether requires statement word order (“whether the original stones
+    can be reused”), not the direct-question inversion “can the original stones be reused.”
 distractors:
 - option: A
   error: comma-before-direct-question
-  note: A comma cannot introduce this direct question after the complete clause Members will decide.
+  note: A comma cannot join the complete statement clause to this directly worded question.
 - option: B
-  error: semicolon-before-direct-question
-  note: A semicolon joins independent clauses; it does not introduce the direct question that follows
-    decide.
+  error: semicolon-before-dependent-clause
+  note: Whether introduces an indirect question clause, which cannot stand after a semicolon as
+    an independent sentence.
 - option: C
   error: inverted-indirect-question
-  note: 'Whether would make the words an indirect question, which requires statement order: whether
-    the original stones can be reused.'
+  note: Whether requires statement word order (“whether the original stones can be reused”), not
+    the direct-question inversion “can the original stones be reused.”
