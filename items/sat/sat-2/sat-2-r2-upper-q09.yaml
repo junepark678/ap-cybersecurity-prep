@@ -24,50 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-source-scope
-  concept: scope-of-recorded-council-vote
+  concept: vote-scope-and-undated-petitions
   evidence_kind: historical-evidence
   direction: procedure-not-consensus
 passage:
   kind: text
   paragraphs:
-  - Council minutes say a proposed toll was ‘accepted without dissent.’ The historian first treated
-    the phrase as evidence of broad agreement. A schedule in the same volume records that two delegates
-    had left before the vote. Years later, a clerk copied the minutes and added a margin note listing
-    three petitions against the toll, without dates or names. The historian now distinguishes what
-    the minutes establish about the people who voted from what the surviving record cannot establish
-    about the absent delegates or the wider public.
+  - 'A harbor council’s minutes record that a dredging fee passed “without dissent.” The attendance
+    sheet shows that two delegates had departed before the vote. In a later copy, a clerk added
+    a margin note referring to three petitions opposing the fee, but gave neither dates nor signers.
+    The historian had initially described the decision as reflecting broad support. In a draft revision,
+    she replaces “broad support” with a shorter note: “no dissent recorded at vote; three petitions
+    noted.”'
 stem:
 - type: paragraph
-  text: What is the most defensible inference about the historian’s revised interpretation?
+  text: Which conclusion about the historian’s revised account is best supported?
 options:
-  A: The absent delegates opposed the toll, as the petitions demonstrate.
-  B: The minutes establish the voters’ result, not wider opinion.
-  C: The petitions were submitted before the vote and shaped it.
-  D: The whole council unanimously approved the toll.
+  A: The petitions show that the absent delegates opposed the fee.
+  B: The vote reflects those present; petitions weaken claims of broad support.
+  C: The petitions preceded the vote and caused the delegates to leave.
+  D: “Without dissent” proves community-wide acceptance of the fee.
 key: B
 support:
   quotes:
-  - two delegates had left before the vote
-  - without dates or names
-  - what the minutes establish about the people who voted
+  - two delegates had departed before the vote
+  - gave neither dates nor signers
+  - three petitions opposing the fee
 rationale:
 - type: paragraph
-  text: Choice B is correct. Two delegates had left before the vote; the undated petitions cannot
-    establish broader opinion.
+  text: Choice B is correct. The attendance sheet shows that the vote excluded two delegates, while
+    the undated, unsigned petitions establish some opposition without revealing its timing or reach.
 - type: paragraph
-  text: Choice A is incorrect. Neither absent delegate’s view is recorded, and the petitions are
-    undated.
+  text: Choice A is incorrect. The petitions have no signers, so they cannot establish the absent
+    delegates’ positions.
 - type: paragraph
-  text: Choice C is incorrect. The margin note gives no date for the petitions.
+  text: Choice C is incorrect. The petitions are undated, and nothing connects them to the delegates’
+    departures.
 - type: paragraph
-  text: Choice D is incorrect. The phrase covers those present; two delegates were absent.
+  text: Choice D is incorrect. The minutes describe the recorded vote, while the petitions make
+    a community-wide conclusion unwarranted.
 distractors:
 - option: A
   error: assigns-unknown-positions
-  note: Neither absent delegate’s view is recorded, and the petitions are undated.
+  note: The petitions have no signers, so they cannot establish the absent delegates’ positions.
 - option: C
   error: misreads-chronology
-  note: The margin note gives no date for the petitions.
+  note: The petitions are undated, and nothing connects them to the delegates’ departures.
 - option: D
   error: expands-vote-scope
-  note: The phrase covers those present; two delegates were absent.
+  note: The minutes describe the recorded vote, while the petitions make a community-wide conclusion
+    unwarranted.

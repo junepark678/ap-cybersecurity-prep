@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: interpret-before-after-concurrent-change
-  concept: petition-name-usage-with-form-confound
+  task_shape: compare-parallel-trends-with-concurrent-change
+  concept: equal-petition-shifts-with-form-confound
   evidence_kind: two-district-bar-graph
-  direction: trend-with-attribution-limit
+  direction: shared-increase-with-attribution-limit
 passage:
   kind: text
   paragraphs:
@@ -38,42 +38,43 @@ passage:
     speech beyond the council process.
 stem:
 - type: paragraph
-  text: Which inference is best supported by the graph and passage?
+  text: Which inference best accounts for both the graph’s pattern and the historian’s caution?
 options:
-  A: The program alone changed naming across the city.
-  B: Old-name use increased in both districts.
-  C: New-name use rose; the form change clouds attribution.
-  D: Different starting shares prevent comparing later values.
+  A: The program caused the equal increase in both districts.
+  B: Old-name shares rose by 36 points in each district.
+  C: Both new-name shares rose 36 points; form change clouds attribution.
+  D: District B ended 3 points above A, preventing comparison.
 key: C
 support:
   quotes:
-  - The bar graph reports each district’s share of petitions using new names
+  - share of petitions using new names
   - A redesigned petition form introduced at the same time printed official street names
-  - the graph tracks petition wording, not residents’ speech beyond the council process
+  - the graph tracks petition wording
 rationale:
 - type: paragraph
-  text: Choice C is correct. The bars rise from 32% to 68% in District A and 35% to 71% in District
-    B; the redesigned form is a simultaneous alternative explanation.
+  text: Choice C is correct. The graph shows 32% to 68% in A and 35% to 71% in B; the simultaneous
+    form change prevents isolating the program’s effect.
 - type: paragraph
-  text: Choice A is incorrect. The form changed at the same time, and the graph measures petitions
-    rather than citywide speech.
+  text: Choice A is incorrect. The increases coincide with the program, but the redesigned form
+    also printed official names, so the graph cannot isolate the cause.
 - type: paragraph
-  text: Choice B is incorrect. The new-name shares rise, so the old-name shares fall.
+  text: Choice B is incorrect. Old-name shares are complements of the plotted values, so they fell
+    by 36 points in each district.
 - type: paragraph
-  text: Choice D is incorrect. The graph shows both starting and later shares; the small baseline
-    difference does not prevent comparison.
+  text: 'Choice D is incorrect. The after values remain comparable: the graph shows 68% in A and
+    71% in B.'
 distractors:
 - option: A
   error: causal-and-population-overreach
-  note: The form changed at the same time, and the graph measures petitions rather than citywide
-    speech.
+  note: The increases coincide with the program, but the redesigned form also printed official names,
+    so the graph cannot isolate the cause.
 - option: B
   error: reverses-trend
-  note: The new-name shares rise, so the old-name shares fall.
+  note: Old-name shares are complements of the plotted values, so they fell by 36 points in each
+    district.
 - option: D
   error: misreads-baseline
-  note: The graph shows both starting and later shares; the small baseline difference does not prevent
-    comparison.
+  note: 'The after values remain comparable: the graph shows 68% in A and 71% in B.'
 figure:
   spec: figures/sat-2-r2-upper-q12.fig.yaml
   svg: figures/sat-2-r2-upper-q12.svg
