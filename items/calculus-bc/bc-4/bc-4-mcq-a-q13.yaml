@@ -51,5 +51,4 @@ skeleton: Determine the signed tail of an alternating series from its first omit
 params: {partial_index: 6, remainder_bound: "0.04"}
 bindings:
 - {in: stem, at: '0', text: 'An alternating series has partial sum \(S_<<partial_index>>\), and its nonzero term magnitudes strictly decrease to zero. The first omitted term is positive and has magnitude \(<<remainder_bound>>\).'}
-- {in: stem, at: '0', text: 'The first omitted term is positive and has magnitude \(<<remainder_bound>>\).'}
 task: Which statement must be true about the sum \(S\) of the series?
