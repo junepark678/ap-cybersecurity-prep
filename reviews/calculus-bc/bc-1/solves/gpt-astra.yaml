@@ -1,0 +1,528 @@
+form: bc-1
+solver: gpt-astra
+answers:
+- item: bc-1-mcq-a-q01
+  item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
+  answer: D
+  value: null
+  method: "Apply the product rule with derivatives 3x² − 2 and −sin x."
+  seconds: 40
+- item: bc-1-mcq-a-q02
+  item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
+  answer: A
+  value: 0.8
+  method: "Multiply by the conjugate and cancel 3x to get 8/(√(25 + 24x) + 5), which tends to 8/10."
+  seconds: 50
+- item: bc-1-mcq-a-q03
+  item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
+  answer: B
+  value: 126
+  method: "Evaluate 2e^(3x) at the bounds to obtain 2(4³ − 1)."
+  seconds: 45
+- item: bc-1-mcq-a-q04
+  item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
+  answer: B
+  value: 18
+  method: "The first term is 140(0.3)² = 12.6. Divide by 1 − 0.3 for the geometric sum."
+  seconds: 45
+- item: bc-1-mcq-a-q05
+  item_hash: 8bfa4d9a98cc62686b709f6c0f1b12294bcff354d3d6b02a8ac1a71c2888ec3d
+  answer: C
+  value: 3
+  method: "Only at x = 3 does f′ change from positive to negative. It stays negative on both sides of 5."
+  seconds: 40
+- item: bc-1-mcq-a-q06
+  item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
+  answer: C
+  value: 77
+  method: "By the chain rule, g′(3) = f′(8)f′(3) = 11 · 7."
+  seconds: 40
+- item: bc-1-mcq-a-q07
+  item_hash: 9de86f72b4257e843404aa6e302cff8e8f736cdab7c92574279c5907c26d1ed9
+  answer: B
+  value: null
+  method: "The slopes vanish along both x = 0 and y = 1 and are positive for x > 0 and y > 1."
+  seconds: 45
+- item: bc-1-mcq-a-q08
+  item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
+  answer: D
+  value: 4
+  method: "At t = 0, divide dy/dt = 7 + 13 by dx/dt = 2 + 3."
+  seconds: 45
+- item: bc-1-mcq-a-q09
+  item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
+  answer: B
+  value: null
+  method: "Substitute u = 1 − 3x². Then x dx = −du/6, giving −ln|u|/6 plus a constant."
+  seconds: 45
+- item: bc-1-mcq-a-q10
+  item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
+  answer: D
+  value: null
+  method: "The magnitudes decrease for n > 2 and tend to zero, so the alternating series converges. Their ratio to 1/n tends to 1, ruling out absolute convergence."
+  seconds: 85
+- item: bc-1-mcq-a-q11
+  item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
+  answer: C
+  value: 10
+  method: "The first surviving term of the exponential expansion is (10x)²/2, so the limit is 50/5."
+  seconds: 60
+- item: bc-1-mcq-a-q12
+  item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
+  answer: D
+  value: null
+  method: "The graph gives a left limit of 3 and a right limit of 1. The two-sided limit does not exist."
+  seconds: 45
+- item: bc-1-mcq-a-q13
+  item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
+  answer: D
+  value: 27
+  method: "Both squared trigonometric functions average 1/2 over three complete periods. Thus the average is 9 + 7 + 11."
+  seconds: 80
+- item: bc-1-mcq-a-q14
+  item_hash: bd090970f22df20cda3c3178247d970339d517950441616c58ffb11ef607e8e8
+  answer: B
+  value: null
+  method: "Differentiate twice to get f″(x) = (x − 5)e^x, which is positive exactly when x > 5."
+  seconds: 55
+- item: bc-1-mcq-a-q15
+  item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
+  answer: C
+  value: null
+  method: "Integrate the components to obtain (3/2)e^(2t) and 2t² plus constants. The initial position makes those constants −1/2 and 5."
+  seconds: 75
+- item: bc-1-mcq-a-q16
+  item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
+  answer: C
+  value: 0.3
+  method: "Factor out 12/5 from the difference quotient to get (12/5) times the derivative of ln x at 8."
+  seconds: 45
+- item: bc-1-mcq-a-q17
+  item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
+  answer: A
+  value: null
+  method: "Integrate by parts with u = x and v = −cos(3x)/3. The remaining integral of cos(3x)/3 gives sin(3x)/9."
+  seconds: 80
+- item: bc-1-mcq-a-q18
+  item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
+  answer: B
+  value: null
+  method: "The ratio test gives |2x + 1| < 3, or −2 < x < 1. At −2 the series is alternating harmonic up to sign, and at 1 it is harmonic."
+  seconds: 115
+- item: bc-1-mcq-a-q19
+  item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
+  answer: A
+  value: -0.65
+  method: "Implicit differentiation gives 2x + 10y y′ + 7 = 0, so y′ = −13/20 at (3, 2)."
+  seconds: 60
+- item: bc-1-mcq-a-q20
+  item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
+  answer: B
+  value: 1.5
+  method: "The mean value theorem on [2, 6] guarantees a derivative equal to the secant slope (16 − 10)/(6 − 2)."
+  seconds: 65
+- item: bc-1-mcq-a-q21
+  item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
+  answer: D
+  value: 4
+  method: "The antiderivative −500/(x + 5)³ tends to 0 at infinity and equals −4 at x = 0."
+  seconds: 65
+- item: bc-1-mcq-a-q22
+  item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
+  answer: A
+  value: null
+  method: "Separate variables and integrate from 0 to t to get ln(P/3) = sin(2t)/2. Exponentiate."
+  seconds: 80
+- item: bc-1-mcq-a-q23
+  item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
+  answer: A
+  value: 2.2
+  method: "For height h and cable length c, c² = 16² + h² gives hh′ = cc′ = 20(−1.5) = −30. The dolly distance grows at (9 · 7 − 30)/15 ft/s by the same rule."
+  seconds: 155
+- item: bc-1-mcq-a-q24
+  item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
+  answer: C
+  value: null
+  method: "Expand e^(−3t²) as the sum of (−3)^n t^(2n)/n! and integrate each term from 0 to x."
+  seconds: 75
+- item: bc-1-mcq-a-q25
+  item_hash: 9ea0b2854db3eddc78417ff70696734510fad36163cc42ed5c55e5de47d9685d
+  answer: A
+  value: null
+  method: "For 0 ≤ y ≤ 3, a horizontal slice extends from x = y² to x = 3y. Integrate its width with respect to y."
+  seconds: 65
+- item: bc-1-mcq-a-q26
+  item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
+  answer: C
+  value: 1
+  method: "The ratio to 1/n² is n³/(n³ − 2), tending to 1. Limit comparison with the convergent p-series for p = 2 applies."
+  seconds: 80
+- item: bc-1-mcq-a-q27
+  item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
+  answer: A
+  value: -26
+  method: "The signed triangles give 5 · 4/2 − 6 · 2/2 = 4. Add 2 · 11 and reverse the sign for the reversed bounds."
+  seconds: 85
+- item: bc-1-mcq-a-q28
+  item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
+  answer: D
+  value: null
+  method: "Divide each given derivative by n! to obtain (−1)^n(n + 1)/3^n as the coefficient of (x − 2)^n."
+  seconds: 50
+- item: bc-1-mcq-a-q29
+  item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
+  answer: A
+  value: -1.6
+  method: "Differentiate x = r cos θ and y = r sin θ. At π/4, r = 13/√2 and r′ = 3/√2, giving (dy/dθ)/(dx/dθ) = 8/(−5)."
+  seconds: 115
+- item: bc-1-mcq-b-q01
+  item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
+  answer: A
+  value: 3.705
+  method: "Use the product rule and evaluate (1 + x/4)e^(x/4) at 3."
+  seconds: 50
+- item: bc-1-mcq-b-q02
+  item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
+  answer: D
+  value: 111.5
+  method: "Multiply each width by the average of its endpoint rates. The sum is [4(18 + 13) + 2(13 + 11) + 3(11 + 6)]/2 liters."
+  seconds: 80
+- item: bc-1-mcq-b-q03
+  item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
+  answer: D
+  value: 9
+  method: "Count negative-to-positive crossings of x/6 − 4 sin(3x) inside (0, 19) numerically. They run from about 1.033 to 17.529."
+  seconds: 125
+- item: bc-1-mcq-b-q04
+  item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
+  answer: A
+  value: 3
+  method: "Continuity guarantees a zero in each of (0, 2), (4, 6) and (6, 8) by the intermediate value theorem. Linear interpolation attains this lower bound."
+  seconds: 65
+- item: bc-1-mcq-b-q05
+  item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
+  answer: B
+  value: 14.052
+  method: "Numerically integrate the speed √(4t² + 25 cos² t) from 0 to 3."
+  seconds: 95
+- item: bc-1-mcq-b-q06
+  item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
+  answer: D
+  value: -2.4
+  method: "The negative derivative means the drain rate is falling. The units of R′ are thousands of gallons per hour per hour."
+  seconds: 45
+- item: bc-1-mcq-b-q07
+  item_hash: 2bbabd3dedf7b9023df612743adc21dfe0f22a7e21d097fdf92042e912601fb1
+  answer: C
+  value: 6.452
+  method: "Compare 3 + 4 sin x − x²/4 at 0, 10 and the zeros of 4 cos x − x/2 near 1.395, 5.464 and 6.831. The first zero gives the maximum."
+  seconds: 160
+- item: bc-1-mcq-b-q08
+  item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
+  answer: A
+  value: 18
+  method: "The growth rate is a downward-opening quadratic in A with vertex at A = 130/2. Subtract 47 from 65 for the increase."
+  seconds: 70
+- item: bc-1-mcq-b-q09
+  item_hash: aa43ff06f64f44faeb1e1471c5de3ae719726d3bb1dccc7c58fb85939916858e
+  answer: C
+  value: 232.802
+  method: "Solve 6 − b = e^(b/2) numerically, since the figure description rounds b to 2.5. Integrate π[(8 − x)² − (e^(x/2) + 2)²] from 0 to b using washers."
+  seconds: 165
+- item: bc-1-mcq-b-q10
+  item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
+  answer: B
+  value: 6.733
+  method: "Solve 2x − 4 ln x − 4 = 0 on [3, 8]. The value at the sole root near 5.357 is less than both endpoint values, 9.817 and 11.458."
+  seconds: 125
+- item: bc-1-mcq-b-q11
+  item_hash: 4b32452af26a605c7b13a7b72080bc726f81827fa1cd7d8178721d5b04628c8f
+  answer: C
+  value: 26.263
+  method: "Set α = arccos(−2/3) using the exact pole equation since the description rounds the angles. Integrate (2 + 3 cos θ)²/2 from −α to α to trace the outer loop once."
+  seconds: 145
+- item: bc-1-mcq-b-q12
+  item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
+  answer: C
+  value: 0.235
+  method: "Solve 3u + e^(u/2) = 8 for u ≈ 1.833, then evaluate 1/f′(u) = 1/(3 + e^(u/2)/2)."
+  seconds: 105
+- item: bc-1-mcq-b-q13
+  item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
+  answer: B
+  value: 0.383
+  method: "Use P(x) = 2x − (2x)³/6 and evaluate |sin(2.2) − (2.2 − 2.2³/6)| in radians."
+  seconds: 80
+- item: bc-1-frq-a-q01
+  part: a
+  item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
+  answer: "106.472 tons"
+  solution: |
+    Let \(G(t)\) be the amount of grain in tons. Loading adds grain and shipping removes it, so
+    \(G'(t)=L(t)-S(t)=14+18\sin(t/3)-3t\).
+    By the fundamental theorem of calculus,
+    \[
+    G(6)-G(0)=\int_0^6 [14+18\sin(t/3)-3t]\,dt
+    =\left[14t-54\cos(t/3)-\tfrac32 t^2\right]_0^6
+    \approx 106.472\text{ tons}.
+    \]
+  seconds: 120
+- item: bc-1-frq-a-q01
+  part: b
+  item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
+  answer: "Increasing"
+  solution: |
+    At \(t=7.7\), the net rate is
+    \(G'(7.7)=14+18\sin(7.7/3)-3(7.7)\approx 0.688\) tons per hour.
+    This is positive, so the amount of grain is increasing.
+  seconds: 65
+- item: bc-1-frq-a-q01
+  part: c
+  item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
+  answer: "268.213 tons"
+  solution: |
+    Write \(R(t)=G'(t)=14+18\sin(t/3)-3t\). Then \(R'(t)=6\cos(t/3)-3\).
+    On \([0,10]\), \(R\) increases up to \(t=\pi\) and decreases thereafter, since \(R'\) changes from positive to negative there and has no other zero.
+    Since \(R(0)=14>0\) and \(R(10)<0\), the equation \(R(t)=0\) has exactly one solution on the interval. Numerically it is \(t_*\approx 7.785\) hours.
+    The amount increases before \(t_*\) and decreases after it, so its absolute maximum occurs at \(t_*\).
+    Using the unrounded root, I get
+    \[
+    G(t_*)=150+\int_0^{t_*}[14+18\sin(t/3)-3t]\,dt
+    \approx 268.213\text{ tons}.
+    \]
+  seconds: 235
+- item: bc-1-frq-a-q01
+  part: d
+  item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
+  answer: "2.728 tons per hour per hour"
+  solution: |
+    The average rate of change of \(L\) is the slope of the secant line,
+    \[
+    \frac{L(6)-L(0)}{6-0}=\frac{18\sin 2}{6}\approx 2.728\text{ tons per hour per hour}.
+    \]
+    Over the first six hours, the loading rate increased by an average of 2.728 tons per hour for each hour that passed.
+  seconds: 95
+- item: bc-1-frq-a-q02
+  part: a
+  item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
+  answer: "5.210"
+  solution: |
+    Since \(x'(4)=2+3\cos 2\ne 0\), the slope is
+    \[
+    \left.\frac{dy}{dx}\right|_{t=4}=\frac{y'(4)}{x'(4)}
+    =\frac{1+3\sin(4/3)}{2+3\cos 2}\approx 5.210.
+    \]
+    This is the change in height in meters per meter of horizontal motion at that instant.
+  seconds: 85
+- item: bc-1-frq-a-q02
+  part: b
+  item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
+  answer: "Decreasing"
+  solution: |
+    The speed is \(v(t)=\sqrt{x'(t)^2+y'(t)^2}\). Differentiating gives
+    \[
+    v'(t)=\frac{x'(t)x''(t)+y'(t)y''(t)}{v(t)},\qquad
+    x''(t)=-\tfrac32\sin(t/2),\quad y''(t)=\cos(t/3).
+    \]
+    At \(t=2\), the numerator is
+    \((2+3\cos 1)(-\tfrac32\sin 1)+(1+3\sin(2/3))\cos(2/3)\approx -2.327\).
+    Since \(v(2)\approx 4.611\) meters per minute, \(v'(2)\approx -0.505\) meters per minute squared. Thus the speed is decreasing.
+  seconds: 160
+- item: bc-1-frq-a-q02
+  part: c
+  item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
+  answer: "22.367 meters"
+  solution: |
+    Distance traveled is the integral of the magnitude of velocity. Evaluating numerically gives
+    \[
+    \int_0^5 \sqrt{(2+3\cos(t/2))^2+(1+3\sin(t/3))^2}\,dt
+    \approx 22.367\text{ meters}.
+    \]
+  seconds: 105
+- item: bc-1-frq-a-q02
+  part: d
+  item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
+  answer: "28.745 meters, above the guard rail"
+  solution: |
+    Add the vertical displacement to the initial height of 10 meters to obtain
+    \[
+    y(6)=10+\int_0^6(1+3\sin(t/3))\,dt
+    =10+[t-9\cos(t/3)]_0^6\approx 28.745\text{ meters}.
+    \]
+    Since \(28.745>25\), the robot is above the guard rail at six minutes.
+  seconds: 100
+- item: bc-1-frq-b-q01
+  part: a
+  item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
+  answer: "g(−3) = −2 and g(4) = −4"
+  solution: |
+    On \([-2,0]\) and \([2,4]\), each sloping segment forms two triangles of equal area on opposite sides of the axis. Each of those intervals contributes zero signed area.
+    The horizontal segment from \(-3\) to \(-2\) contributes \(2(1)\), so reversing the bounds gives
+    \[
+    g(-3)=-\int_{-3}^{0}f'(t)\,dt=-(2+0)=-2.
+    \]
+    On \([0,2]\) the height is \(-2\), giving \(g(4)=(-2)(2)+0=-4\).
+  seconds: 125
+- item: bc-1-frq-b-q01
+  part: b
+  item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
+  answer: "x = 3"
+  solution: |
+    The rising line segment of \(f'\) crosses the axis at \(x=3\). There \(f'\) changes from negative to positive, so \(f\) has a relative minimum by the first derivative test. The other zero, \(x=-1\), gives a change from positive to negative.
+  seconds: 60
+- item: bc-1-frq-b-q01
+  part: c
+  item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
+  answer: "(−2, 0)"
+  solution: |
+    The graph of \(f'\) slopes downward only on \((-2,0)\). Thus \(f'\) is decreasing there, so \(f\) is concave down on \((-2,0)\).
+  seconds: 50
+- item: bc-1-frq-b-q01
+  part: d
+  item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
+  answer: "−2 at x = 3"
+  solution: |
+    The sign of \(f'\) shows that \(f\) increases on \([-4,-1]\), decreases on \([-1,3]\), and increases on \([3,6]\). Thus only \(-4\) and \(3\) can give the absolute minimum.
+    Using \(f(0)=3\) and signed areas,
+    \[
+    f(-4)=3-\int_{-4}^{0}f'(t)\,dt=3-(4+0)=-1,
+    \]
+    \[
+    f(3)=3+\int_0^3 f'(t)\,dt=3-4-\tfrac12(1)(2)=-2.
+    \]
+    The smaller value is \(-2\), attained at \(x=3\).
+  seconds: 175
+- item: bc-1-frq-b-q02
+  part: a
+  item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
+  answer: "dy/dx = (x − y)/(x − 3y) where x ≠ 3y"
+  solution: |
+    Differentiate \(x^2-2xy+3y^2=72\) implicitly with respect to \(x\), using the product rule on \(xy\). This gives
+    \[
+    2x-2(y+xy')+6yy'=0.
+    \]
+    Collecting terms gives \((x-3y)y'=x-y\), hence \(\displaystyle y'=\frac{x-y}{x-3y}\) when \(x-3y\ne0\).
+  seconds: 95
+- item: bc-1-frq-b-q02
+  part: b
+  item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
+  answer: "y − 2 = 2(x − 10), with y(9.9) ≈ 1.800"
+  solution: |
+    At \((10,2)\) the slope is \((10-2)/(10-6)=2\), so the tangent line is \(y-2=2(x-10)\).
+    For the branch through this point, the tangent line approximation gives
+    \(y(9.9)\approx 2+2(9.9-10)=1.800\).
+  seconds: 100
+- item: bc-1-frq-b-q02
+  part: c
+  item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
+  answer: "x = 6"
+  solution: |
+    A horizontal tangent requires \(x-y=0\) with \(x-3y\ne0\). Setting \(y=x\) in the curve equation gives
+    \(x^2-2x^2+3x^2=72\), so \(x^2=36\).
+    The first quadrant requires \(x=6\), and then \(y=6\). The denominator \(6-18=-12\) is nonzero, confirming a horizontal tangent.
+  seconds: 120
+- item: bc-1-frq-b-q02
+  part: d
+  item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
+  answer: "Concave up"
+  solution: |
+    Differentiate \((x-3y)y'=x-y\) once more to get
+    \[
+    (1-3y')y'+(x-3y)y''=1-y',\qquad
+    y''=\frac{1-2y'+3(y')^2}{x-3y}.
+    \]
+    At \((10,2)\), \(y'=2\), so \(y''=(1-4+12)/4=9/4>0\). Therefore the curve is concave up there.
+  seconds: 150
+- item: bc-1-frq-b-q03
+  part: a
+  item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
+  answer: "f(1) ≈ 255/64"
+  solution: |
+    The step size is \(h=(1-0)/2=1/2\). Starting at \(y_0=3\), Euler's method gives \(y_{k+1}=y_k+\tfrac14 y_k(4-y_k)\).
+    The two steps give
+    \[
+    y_1=3+\tfrac14(3)(1)=\tfrac{15}{4},\qquad
+    y_2=\tfrac{15}{4}+\tfrac14\cdot\tfrac{15}{4}\cdot\tfrac14
+    =\tfrac{255}{64}.
+    \]
+    Thus \(f(1)\approx 255/64\).
+  seconds: 125
+- item: bc-1-frq-b-q03
+  part: b
+  item_hash: 63aea99d8d6580fedcc2c1693c02099a54bcfae8b31760ffd21e6c6690b8b574
+  answer: "Greater than f(1)"
+  solution: |
+    Starting at \(3\), the solution increases while \(3\le f<4\) and stays below the equilibrium \(4\) by uniqueness, since the right side is a polynomial in \(y\).
+    Thus \(f''=(2-f)f'<0\) on \([0,1]\), so a tangent step from the exact solution overestimates the next value.
+    In particular \(y_1>f(1/2)\). The Euler update \(E(u)=u+u(4-u)/4\) is increasing for \(3\le u<4\) since \(E'(u)=2-u/2>0\).
+    As \(y_1=15/4<4\), it follows that
+    \(y_2=E(y_1)>E(f(1/2))>f(1)\).
+  seconds: 180
+- item: bc-1-frq-b-q03
+  part: c
+  item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
+  answer: "f(x) = 12/(3 + e^(−2x))"
+  solution: |
+    Separate variables and use partial fractions to write
+    \[
+    \frac{dy}{y(4-y)}=\frac{dx}{2},\qquad
+    \frac14\left(\frac1y+\frac1{4-y}\right)dy=\frac{dx}{2}.
+    \]
+    Integrating and multiplying by 4 gives \(\ln|y/(4-y)|=2x+C\).
+    At \(x=0\), \(y=3\), so \(C=\ln 3\). The ratio is positive for the solution through \(y=3\), giving
+    \[
+    \frac{y}{4-y}=3e^{2x},\qquad
+    y(1+3e^{2x})=12e^{2x}.
+    \]
+    Therefore \(f(x)=\dfrac{12}{3+e^{-2x}}\).
+  seconds: 230
+- item: bc-1-frq-b-q03
+  part: d
+  item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
+  answer: "4"
+  solution: |
+    Since \(e^{-2x}\to 0\) as \(x\to\infty\), the formula in part (c) gives
+    \(\displaystyle \lim_{x\to\infty}f(x)=\frac{12}{3+0}=4\).
+  seconds: 45
+- item: bc-1-frq-b-q04
+  part: a
+  item_hash: 75eb14945cc6fe7258bef7c8a50ff14c958dcc02d5c6b779cecacdda126f03c3
+  answer: "x − 3x³ + 81x⁵/5 − 729x⁷/7 + ⋯, with term (−9)^n x^(2n+1)/(2n+1) for n ≥ 0"
+  solution: |
+    The geometric series with ratio \(-9x^2\) gives
+    \(f'(x)=\sum_{n=0}^{\infty}(-9)^n x^{2n}\) for \(|x|<1/3\).
+    Since \(f(0)=0\), integrating term by term yields
+    \[
+    f(x)=\int_0^x f'(t)\,dt
+    =\sum_{n=0}^{\infty}\frac{(-9)^n x^{2n+1}}{2n+1}
+    =x-3x^3+\frac{81x^5}{5}-\frac{729x^7}{7}+\cdots.
+    \]
+  seconds: 155
+- item: bc-1-frq-b-q04
+  part: b
+  item_hash: 83080286fd0b60387a93db261f68cea6c5aeaaf6099188bf6fd3d1387357b71f
+  answer: "[−1/3, 1/3]"
+  solution: |
+    For \(x\ne0\), the ratio of consecutive term magnitudes has limit
+    \[
+    \lim_{n\to\infty}9x^2\frac{2n+1}{2n+3}=9x^2.
+    \]
+    The series converges absolutely for \(|x|<1/3\), including the trivial case \(x=0\), and diverges for \(|x|>1/3\).
+    At \(x=1/3\) its terms are \((-1)^n/[3(2n+1)]\). At \(x=-1/3\) each term has the opposite sign.
+    Both endpoint series alternate with magnitudes decreasing to zero, so both converge by the alternating series test. The interval is \([-1/3,1/3]\).
+  seconds: 175
+- item: bc-1-frq-b-q04
+  part: c
+  item_hash: 53afa1ff0d6fae716b9a5bb5e65e0e3db3c3f3e4cb4a26f4e3be3b4b7faca8d1
+  answer: "Absolute error ≤ 1/2688"
+  solution: |
+    At \(x=1/6\), the terms are \((-1)^n b_n\), where
+    \[
+    b_n=\frac{1}{6\cdot4^n(2n+1)}>0.
+    \]
+    They alternate in sign, and \(b_{n+1}/b_n=(2n+1)/[4(2n+3)]<1\). Also \(b_n\to0\) since \(0<b_n\le 1/(6\cdot4^n)\).
+    The alternating series error bound therefore applies. The three terms used have indices \(0,1,2\), so the absolute error is at most the first omitted magnitude
+    \[
+    b_3=\frac{1}{6\cdot 4^3\cdot7}=\frac{1}{2688}.
+    \]
+  seconds: 155
