@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and its weaver are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and its weaver are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the stem to avoid asserting an unshown refusal.
   registered:
     people:
     - Teodor
@@ -35,7 +36,7 @@ passage:
   - 'The offer from the cooperative was generous: a newer loom with a faster shuttle and a frame that would not need adjusting every spring. Teodor thanked the visitors and said he would think about it, though everyone knew he had already decided. His loom had belonged to his mother, and the left treadle still held the groove her foot had worn into it. A faster shuttle would weave more cloth, he thought, but not anything a stranger could recognize as his mother''s pattern, and that pattern was what the village still came to him to buy.'
 stem:
 - type: paragraph
-  text: According to the text, why does Teodor decline the cooperative's offer?
+  text: According to the text, why might Teodor be reluctant to accept the cooperative's offer?
 options:
   A: He doubts that the newer loom would really weave cloth faster than his own loom does, whatever the cooperative claims.
   B: He cannot bear to part with the treadle his mother's foot wore down, and his reason is purely sentimental.

@@ -20,7 +20,8 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the Vantry Road trial, the test sections and every number in the table are invented for this form; no engineering study, data set or published text was consulted, and no real road trial is described.
+  statement: >-
+    The passage, the Vantry Road trial, the test sections and every number in the table are invented for this form; no engineering study, data set or published text was consulted, and no real road trial is described. Copy edit: gpt-6-luna (openai) clarified the comparison of moderate- and high-share results.
   registered:
     objects:
     - Vantry Road trial
@@ -32,7 +33,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Engineers running the invented Vantry Road trial suspected that adding crushed recycled glass to asphalt reduces cracking only up to a moderate share, and that a high share erases most of the benefit. They laid test sections with five shares of glass in the mix and counted the cracks per kilometer in each after two years of traffic.
+  - Engineers running the invented Vantry Road trial suspected that adding crushed recycled glass to asphalt reduces cracking most at a moderate share, and that a high share leaves a smaller, but still measurable, benefit. They laid test sections with five shares of glass in the mix and counted the cracks per kilometer in each after two years of traffic.
   table:
     columns:
     - Glass in the mix (percent)
@@ -60,12 +61,12 @@ options:
 key: A
 support:
   quotes:
-  - a high share erases most of the benefit
+  - a high share leaves a smaller, but still measurable, benefit
 rationale:
 - type: paragraph
-  text: Choice A is correct. Sections with no glass had 14 cracks per kilometer. At 10 percent glass the figure was 6, which is 8 fewer cracks, and at 30 percent it was 12, only 2 fewer than with none, so most of the benefit had disappeared. This shows both the benefit at a moderate share and most of it erased at a high share.
+  text: Choice A is correct. Sections with no glass had 14 cracks per kilometer. At 10 percent glass the figure was 6, which is 8 fewer cracks, and at 30 percent it was 12, only 2 fewer than with none, so the benefit was smaller at a high share than at a moderate share. This shows both the benefit at a moderate share and a smaller, but still measurable, benefit at a high share.
 - type: paragraph
-  text: Choice B makes both comparisons but misreads the 30 percent figure, so its count is not the one in the table. Choice C shows the benefit at 10 percent but leaves out the high share, so it never shows most of the benefit erased. Choice D shows the benefit beginning to shrink at 20 percent, but a rise of 1 crack does not show most of it erased.
+  text: Choice B makes both comparisons but misreads the 30 percent figure, so its count is not the one in the table. Choice C shows the benefit at 10 percent but leaves out the high share, so it never compares the high share with the baseline. Choice D shows the benefit beginning to shrink at 20 percent, but a rise of 1 crack does not show the smaller remaining benefit at a high share.
 distractors:
 - option: B
   error: wrong-cell
@@ -75,4 +76,4 @@ distractors:
   note: An accurate comparison that shows the benefit at a moderate share, but it leaves out the high share, so it never shows the benefit being erased.
 - option: D
   error: partial-reversal
-  note: Accurate readings that show the benefit starting to shrink, but a rise of 1 crack does not show a high share erasing most of the benefit.
+  note: Accurate readings that show the benefit starting to shrink, but a rise of 1 crack does not show the smaller remaining benefit at a high share.

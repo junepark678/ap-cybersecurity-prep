@@ -420,16 +420,21 @@ def _lines(add: Any, frame: _Frame, spec: dict[str, Any]) -> None:
         )
         for index, value in enumerate(series["values"]):
             number = float(_number(value))
+            tied_to_earlier_series = s > 0 and any(
+                _number(values[index]) == _number(value)
+                for values in [previous["values"] for previous in spec["series"][:s]]
+            )
+            # Draw an open marker larger than the filled marker at shared values. The later
+            # series is emitted after earlier ones, keeping the open marker visible on top.
+            radius = 6.5 if tied_to_earlier_series else 4
+            stroke_width = 2.2 if tied_to_earlier_series else 1.6
             add(
                 f'<circle class="mark" data-series="{series["id"]}" '
                 f'data-category="{_escape(str(spec["categories"][index]))}" '
                 f'data-value="{_text(number)}" cx="{_text(frame.cx(index))}" '
-                f'cy="{_text(frame.py(number))}" r="4" '
-                f'fill="{INK if s == 0 else "none"}" stroke="{INK}" stroke-width="1.6"/>'
-            )
-            tied_to_earlier_series = s > 0 and any(
-                _number(values[index]) == _number(value)
-                for values in [previous["values"] for previous in spec["series"][:s]]
+                f'cy="{_text(frame.py(number))}" r="{radius}" '
+                f'fill="{INK if s == 0 else "none"}" stroke="{INK}" '
+                f'stroke-width="{stroke_width}"/>'
             )
             if spec.get("value_labels") and not tied_to_earlier_series:
                 add(

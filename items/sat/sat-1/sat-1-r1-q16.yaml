@@ -16,7 +16,8 @@ slot:
 provenance:
   author: {model: claude-sonnet-5-5, family: claude}
   original: true
-  statement: The passage and the museum are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: >-
+    The passage and the museum are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the punctuation distractor and rationale.
   registered:
     settings: [Larkspur Museum of Textiles]
 fingerprint:
@@ -32,7 +33,7 @@ stem:
   - type: paragraph
     text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: "cloth: however,"
+  A: "cloth; however"
   B: cloth; however,
   C: cloth however,
   D: cloth, however
@@ -43,11 +44,11 @@ rationale:
   - type: paragraph
     text: "Choice B is correct. The words before however and the words after it are each a complete sentence, and however is a conjunctive adverb, not a conjunction. A semicolon joins the two sentences, and a comma sets however off from the clause it introduces."
   - type: paragraph
-    text: "Choice A puts a colon after the first sentence, but a colon introduces an explanation or an example of what came before, and the second sentence contrasts with the first instead. Choice C puts no punctuation before however, so the two sentences run together and the adverb is not set off. Choice D joins the two sentences with a comma, a comma splice: however is not a conjunction, so a comma cannot join the sentences."
+    text: "Choice A puts a semicolon before however but leaves the conjunctive adverb without its required following comma. Choice C puts no punctuation before however, so the two sentences run together and the adverb is not set off. Choice D joins the two sentences with a comma, a comma splice: however is not a conjunction, so a comma cannot join the sentences."
 distractors:
   - option: A
-    error: colon-for-contrast
-    note: A colon after an independent clause must introduce an explanation or an example, and the second sentence contrasts with the first.
+    error: missing-comma-after-conjunctive-adverb
+    note: A semicolon can join the clauses, but however must be followed by a comma.
   - option: C
     error: no-punctuation-before-adverb
     note: No punctuation before the conjunctive adverb, so the two independent clauses run together.
