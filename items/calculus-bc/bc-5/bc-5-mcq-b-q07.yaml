@@ -1,0 +1,46 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q07
+slot:
+  number: 36
+  module: mcq-b
+  unit: 8
+  strand: u8-net-change
+  skill_group: 2.A-2.B
+  representation: tabular
+  figure: none
+  family: general
+  context: applied
+  calculator: {class: neutral, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: C
+  fingerprint: {task_shape: estimate, given: table, concept: accumulated-amount-from-rate-table}
+stem:
+  - {type: paragraph, text: 'A sensor records the rate at which water enters a basin. The rate R(t), in liters per minute, is listed below. Use the trapezoidal rule to estimate the amount entering from t=0 to t=6 minutes.'}
+  - {type: paragraph, text: 'Table values: at times 0, 2, 4, 6 minutes, rates are 3, 5, 4, 2 liters per minute.'}
+options:
+  A: '\(15\)'
+  B: '\(17\)'
+  C: '\(23\)'
+  D: '\(24\)'
+key: C
+solution:
+  - {type: paragraph, text: 'The spacing is 2 minutes. The trapezoidal estimate is 2/2[3+2(5)+2(4)+2]=23 liters.'}
+methods:
+  - {name: trapezoidal-rule-from-table, summary: 'Multiply the average of each pair of consecutive rates by its interval width and add the three estimates.'}
+distractors:
+  - {option: A, error: omit-first-interval, note: 'Omits the first interval and applies trapezoids only from 2 to 6: 2[(5+4)/2+(4+2)/2]=15.'}
+  - {option: B, error: omit-final-interval, note: 'Omits the final interval and applies trapezoids only from 0 to 4: 2[(3+5)/2+(5+4)/2]=17.'}
+  - {option: D, error: right-endpoint-sum, note: 'Uses a left-endpoint sum on all intervals and includes the last endpoint as a fourth rectangle: 2(3+5+4)=24.'}
+skeleton: 'Estimate accumulated amount from equally spaced rate-table values using trapezoids.'
+params: {start: 0, mid1: 2, mid2: 4, end: 6, r0: 3, r1: 5, r2: 4, r3: 2}
+scenario: {setting: 'basin inflow monitoring', objects: [basin, inflow sensor, water]}
+bindings:
+  - {in: stem, at: '0', text: 'A sensor records the rate at which water enters a basin. The rate R(t), in liters per minute, is listed below. Use the trapezoidal rule to estimate the amount entering from t=<<start>> to t=<<end>> minutes.'}
+  - {in: stem, at: '1', text: 'Table values: at times <<start>>, <<mid1>>, <<mid2>>, <<end>> minutes, rates are <<r0>>, <<r1>>, <<r2>>, <<r3>> liters per minute.'}
+task: 'Use the trapezoidal rule to estimate the amount entering from t=0 to t=6 minutes.'

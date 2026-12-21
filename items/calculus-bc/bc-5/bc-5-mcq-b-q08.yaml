@@ -1,0 +1,49 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q08
+slot:
+  number: 37
+  module: mcq-b
+  unit: 9
+  strand: u9-planar-motion
+  skill_group: 1.E-1.F
+  representation: verbal
+  figure: none
+  family: trigonometric
+  context: applied
+  calculator: {class: active, ops: [root, integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: hard
+  seconds: 220
+  option_order: natural-numeric
+  planned_key: D
+  fingerprint: {task_shape: compute, given: words, concept: distance-until-time-of-given-speed}
+stem:
+  - {type: paragraph, text: 'A cart moves forward with velocity v(t)=2+sin t meters per second. Time is in seconds and sine uses radians. From t=0, how far does it travel before its speed first reaches 2.8 meters per second? Give the distance to the nearest thousandth.'}
+options:
+  A: '\(0.927\)'
+  B: '\(1.927\)'
+  C: '\(2.054\)'
+  D: '\(2.255\)'
+key: D
+solution:
+  - {type: paragraph, text: 'The first time is the root of 2+sin t=2.8 on [0, pi/2], namely t=arcsin(0.8), approximately 0.927295. Velocity stays positive, so integrate it from zero to that time: 2t+1-cos t is approximately 2.254590, which rounds to 2.255 meters.'}
+methods:
+  - {name: root-then-integrate-velocity, summary: 'Find the first time the velocity reaches the target speed, then integrate the positive velocity from the starting time.'}
+distractors:
+  - {option: A, error: report-root-as-distance, note: 'Reports the root time 0.927 as the distance.'}
+  - {option: B, error: omit-constant-velocity, note: 'Integrates only sin(t) from zero to the root, omitting the constant velocity contribution.'}
+  - {option: C, error: use-left-riemann-rectangle, note: 'Uses the initial velocity 2 over the interval, giving 2 times the root time.'}
+calculator_path:
+  - {op: root, expr: '2+sin(x)-2.8', interval: ['0', 'pi/2'], reads: 'The first root is approximately 0.9272952180 seconds.'}
+  - {op: integral, expr: '2+sin(x)', from: '0', to: '0.9272952180', reads: 'The distance is approximately 2.2545904360 meters, rounding to 2.255.'}
+skeleton: 'Find the first time a positive velocity reaches a specified speed, then integrate velocity to obtain distance.'
+params: {constant_velocity: 2, target_speed: '2.8', start: 0}
+scenario: {setting: 'cart track speed trial', objects: [cart, straight track]}
+bindings:
+  - {in: stem, at: '0', text: 'A cart moves forward with velocity v(t)=<<constant_velocity>>+sin t meters per second. Time is in seconds and sine uses radians. From t=<<start>>, how far does it travel before its speed first reaches <<target_speed>> meters per second? Give the distance to the nearest thousandth.'}
+  - {in: path, text: '<<constant_velocity>>+sin(x)-<<target_speed>>'}
+  - {in: path, text: '<<constant_velocity>>+sin(x)'}
+task: 'how far does it travel before its speed first reaches 2.8 meters per second? Give the distance to the nearest thousandth.'
