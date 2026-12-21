@@ -4,8 +4,7 @@ One row for each drafted item records what the author's side can know before any
 item: its hash and slot hash, the machine record of a Math key (two methods, the independently
 derived accepted forms of an spr key), and the seven screens. The screens are *derived* here from
 the records, never typed: `ledger_rows` recomputes them, and `check_drafts` requires the committed
-file to equal them. Solves stay empty (the sealed blind solves of the draft stage are #370's, which
-then moves a row into `reviews/sat/<form>/checks.yaml`).
+file to equal them. Solves stay empty until the corresponding form’s blind review.
 
 Editorial checks are events of their own: a reviewer of another model line reads a batch and writes
 a report; the event names the reviewer, the author lines it covers and the hash of what was read.
@@ -36,7 +35,7 @@ from apcy.rulelib import Violation
 from apcy.sat_evidence import blueprint_hash, slot_hash
 from apcy.versioned import numeric_entry_matches
 
-NO_SOLVES = "sealed blind solves belong to #370"
+SOLVE_ISSUES = {"sat-1": 370, "sat-2": 384, "sat-3": 390, "sat-4": 396, "sat-5": 402}
 MODEL_LINE_PROTOCOL = "sat-review-drafts/2"
 FUTURE_FORMS = ("sat-2", "sat-3", "sat-4", "sat-5")
 
@@ -53,6 +52,7 @@ def item_screens(
     duplicates: list[str],
 ) -> dict[str, dict[str, str]]:
     """The seven screens of one item, recomputed from its record."""
+    no_solves = f"sealed blind solves belong to #{SOLVE_ISSUES[item['form']]}"
     structure_problems = I.check_item(item, module, slot, base)
     structure = [v for v in structure_problems if v.rule not in {"item clue"}]
     clues = I.clue_rules([item])
@@ -89,8 +89,8 @@ def item_screens(
             if accessible
             else "no graphic",
         ),
-        "scope": screen("n/a", NO_SOLVES),
-        "time": screen("n/a", NO_SOLVES),
+        "scope": screen("n/a", no_solves),
+        "time": screen("n/a", no_solves),
     }
 
 

@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q06
+slot:
+  number: 6
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: text-organization
+  concept: architectural-purpose
+  evidence_kind: records-and-plans
+  direction: dual-function-conclusion
+passage:
+  kind: text
+  paragraphs:
+  - A museum educator is preparing a short talk about why a city's old market hall was built with unusually
+    wide doors. She first notes that the hall's original plans call it a place for both selling goods
+    and holding public meetings. She then cites a council record describing carts lined up outside on
+    market days and benches set inside for evening debates. The talk concludes that the wide doors served
+    a practical purpose for deliveries while also helping the building accommodate civic gatherings.
+stem:
+- type: paragraph
+  text: Which choice best describes how the text is organized?
+options:
+  A: It describes proposed renovations and suggests that the final change was unnecessary.
+  B: It compares two historians' explanations and rejects one explanation as unsupported.
+  C: It lists features of the hall but leaves the doors' purpose unresolved.
+  D: It states a claim, presents records about the hall's uses, then connects those uses to the doors.
+key: D
+support:
+  quotes:
+  - original plans call it a place for both selling goods and holding public meetings
+rationale:
+- type: paragraph
+  text: Choice D is correct. The passage moves from the question of the doors' purpose to plans and records,
+    then concludes that the feature supported both commerce and meetings.
+- type: paragraph
+  text: Choice A is incorrect. No renovations or judgment that a change was unnecessary appear in the
+    passage.
+- type: paragraph
+  text: Choice B is incorrect. The text cites plans and a council record, not competing historians.
+- type: paragraph
+  text: Choice C is incorrect. The final sentence explicitly explains the doors' two practical functions.
+distractors:
+- option: A
+  error: sequence-invention
+  note: No renovations or judgment that a change was unnecessary appear in the passage.
+- option: B
+  error: source-invention
+  note: The text cites plans and a council record, not competing historians.
+- option: C
+  error: conclusion-omission
+  note: The final sentence explicitly explains the doors' two practical functions.

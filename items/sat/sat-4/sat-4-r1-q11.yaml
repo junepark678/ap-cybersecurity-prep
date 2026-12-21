@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q11
+slot:
+  number: 11
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-choice-from-constraints
+  concept: conservation-tradeoff
+  evidence_kind: method-comparison
+  direction: appearance-over-speed
+passage:
+  kind: text
+  paragraphs:
+  - A museum conservator compared two methods for removing a brittle adhesive from paper labels. Solvent
+    A removed most adhesive quickly but caused faint discoloration on several test scraps. Solvent B required
+    repeated, shorter applications and left the paper's color unchanged. Because the labels will be displayed
+    beside similarly aged documents, the conservator chose the slower method for the collection, reserving
+    Solvent A for sturdy paper hidden from view.
+stem:
+- type: paragraph
+  text: Which statement best explains the conservator's decision?
+options:
+  A: Solvent A was chosen because it removed less adhesive than Solvent B.
+  B: The conservator selected Solvent A for labels that would be displayed.
+  C: Solvent B was faster but caused faint discoloration on test scraps.
+  D: Solvent B avoided discoloration on the visible labels, despite taking longer.
+key: D
+support:
+  quotes:
+  - Solvent B required repeated, shorter applications and left the paper's color unchanged
+  - the labels will be displayed beside similarly aged documents
+rationale:
+- type: paragraph
+  text: Choice D is correct. The labels are brittle and will be displayed beside old documents, so avoiding
+    discoloration mattered more than finishing quickly.
+- type: paragraph
+  text: Choice A is incorrect. The passage says Solvent A removed most adhesive quickly and does not say
+    Solvent B removed more.
+- type: paragraph
+  text: Choice B is incorrect. The labels will be displayed; Solvent A was reserved for sturdy paper hidden
+    from view.
+- type: paragraph
+  text: Choice C is incorrect. The passage specifically says Solvent B left the paper's color unchanged.
+distractors:
+- option: A
+  error: reverses-method-result
+  note: The passage says Solvent A removed most adhesive quickly and does not say Solvent B removed more.
+- option: B
+  error: reverses-display-context
+  note: The labels will be displayed; Solvent A was reserved for sturdy paper hidden from view.
+- option: C
+  error: reverses-color-result
+  note: The passage specifically says Solvent B left the paper's color unchanged.

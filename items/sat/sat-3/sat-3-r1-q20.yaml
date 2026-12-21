@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: cause-effect
+  evidence_kind: catalog-method
+  direction: consequence
+passage:
+  kind: text
+  paragraphs:
+  - A textile group cataloged quilts made from fabric scraps saved by several households. Some pieces
+    retain faded printed labels, while others show only the stitching patterns used to join their panels.
+    The catalog gives each quilt a number and records its dimensions, materials, and visible repairs.
+    ______ volunteers can compare examples without relying on uncertain family recollections.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: By contrast,
+  B: As a result,
+  C: For example,
+  D: Meanwhile,
+key: B
+support:
+  convention: transition-logic
+rationale:
+- type: paragraph
+  text: Choice B is correct. The transition identifies the relationship between the preceding evidence
+    and the next sentence.
+- type: paragraph
+  text: Choice A is incorrect. This marks an opposing relationship, but the catalog enables comparison
+    rather than contradicting the earlier details.
+- type: paragraph
+  text: Choice C is incorrect. No specific example follows; the sentence states a consequence of the cataloging
+    system.
+- type: paragraph
+  text: Choice D is incorrect. This signals simultaneous events, but the second sentence explains the
+    benefit of the preceding catalog details.
+distractors:
+- option: A
+  error: punctuation
+  note: This marks an opposing relationship, but the catalog enables comparison rather than contradicting
+    the earlier details.
+- option: C
+  error: grammar
+  note: No specific example follows; the sentence states a consequence of the cataloging system.
+- option: D
+  error: meaning
+  note: This signals simultaneous events, but the second sentence explains the benefit of the preceding
+    catalog details.
