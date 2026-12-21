@@ -2,7 +2,7 @@
 
 Run ``PYTHONPATH=tools:tests uv run --offline python tests/bc_number_screen.py bc-2``
 to print tab-separated ``source, related item, shared values`` rows. A match is only a
-prompt for human review; it does not assess correctness, originality, or quality.
+prompt for review. The screen covers the target form and all earlier forms.
 """
 
 from __future__ import annotations
@@ -114,10 +114,11 @@ def item_rows(form_numbers: Iterable[int] = range(1, 6)) -> dict[str, dict[str, 
 
 def matches(target_form: int) -> list[tuple[str, str, str]]:
     """Return ordered answer-to-prompt number overlaps involving the target form."""
-    rows = item_rows()
+    rows = item_rows(range(1, target_form + 1))
+    prompts = {key: {abs(value) for value in numbers(row["text"])} for key, row in rows.items()}
     result = []
     for source_id, source in rows.items():
-        answer_numbers = numbers(source["answer"])
+        answer_numbers = {abs(value) for value in numbers(source["answer"])}
         if not answer_numbers:
             continue
         for other_id, other in rows.items():
@@ -125,10 +126,7 @@ def matches(target_form: int) -> list[tuple[str, str, str]]:
                 continue
             if source["form"] != target_form and other["form"] != target_form:
                 continue
-            shared = sorted(
-                {abs(value) for value in answer_numbers}
-                & {abs(value) for value in numbers(other["text"])}
-            )
+            shared = sorted(answer_numbers & prompts[other_id])
             if shared:
                 result.append((source_id, other_id, " ".join(map(str, shared))))
     return result

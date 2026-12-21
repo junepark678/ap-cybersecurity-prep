@@ -1,0 +1,68 @@
+"""Verify the machine evidence and the boundary between authorship and independent review."""
+
+from __future__ import annotations
+
+from copy import deepcopy
+
+import assemble_bc2_checks as checks
+import pytest
+import yaml
+from apcy.yamlio import load_yaml
+
+
+def test_all_draft_machine_records_and_original_authors_match() -> None:
+    ledger = load_yaml(checks.LEDGER)
+    assert len(ledger["inventory"]) == 48
+    assert len(ledger["rows"]) == 64
+    assert sum(len(row.get("points", [])) for row in ledger["rows"]) == 54
+    assert sum(row["author"]["model"] == "gpt-6.2-sol" for row in ledger["rows"]) == 13
+    assert checks.assemble(checks._records()) == ledger
+
+
+def test_draft_machine_coverage_cannot_drop_a_part_or_accept_an_alias() -> None:
+    records = checks._records()
+    records["bc-2-frq-b-q01"] = records.pop("bc-2-frq-b-q01/a")
+    with pytest.raises(ValueError, match="cover exactly"):
+        checks.assemble(records)
+
+
+def test_any_changed_hash_invalidates_cross_question_review() -> None:
+    ledger = load_yaml(checks.LEDGER)
+    hashes = {
+        row["item"] + ("/" + row["part"] if "part" in row else ""): row["item_hash"]
+        for row in ledger["rows"]
+    }
+    assert set(checks.draft_screens(ledger, hashes)) == set(hashes)
+    hashes["bc-2-mcq-a-q06"] = "0" * 64
+    assert checks.draft_screens(ledger, hashes) == {}
+
+
+def test_draft_assembly_cannot_rewrite_credits_or_solutions() -> None:
+    ledger = load_yaml(checks.LEDGER)
+    for key, value, reason in (
+        ("author", {"model": "other"}, "original author"),
+        ("solves", [{"answer": "sample"}], "solve evidence"),
+        ("adjudication", {"decision": "sample"}, "solve evidence"),
+        ("points", [{"solvers": [True]}], "solve evidence"),
+    ):
+        row = deepcopy(ledger["rows"][0])
+        row[key] = value
+        with pytest.raises(ValueError, match=reason):
+            checks.draft_screens({"rows": [row]}, {})
+
+
+def test_draft_review_is_bound_to_the_full_inventory(tmp_path, monkeypatch) -> None:
+    ledger = load_yaml(checks.LEDGER)
+    reports = (checks.LEDGER.parent / "editorial").glob("*.md")
+    evidence = "\n".join(report.read_text(encoding="utf-8") for report in reports)
+    assert all(row["item_hash"] in evidence for row in ledger["rows"])
+    events = [event for event in ledger["events"] if event["phase"] == "draft"]
+    assert {event["author"]["model"] for event in events} == {
+        row["author"]["model"] for row in ledger["rows"]
+    }
+    events[0]["source_sha256"] = "0" * 64
+    path = tmp_path / "stale.yaml"
+    path.write_text(yaml.safe_dump(ledger), encoding="utf-8")
+    monkeypatch.setattr(checks, "LEDGER", path)
+    with pytest.raises(ValueError, match="stale review"):
+        checks.assemble(checks._records())

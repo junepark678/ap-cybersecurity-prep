@@ -24,7 +24,12 @@ def test_matches_include_both_directions_and_exclude_self(monkeypatch) -> None:
         "bc-2-mcq-a-q01": {"form": 2, "answer": "4", "text": "Target prompt"},
         "bc-2-mcq-a-q02": {"form": 2, "answer": "9", "text": "Contains 4"},
     }
-    monkeypatch.setattr(screen, "item_rows", lambda: rows)
+
+    def selected_rows(forms):
+        assert list(forms) == [1, 2]
+        return rows
+
+    monkeypatch.setattr(screen, "item_rows", selected_rows)
 
     assert screen.matches(2) == [
         ("bc-1-mcq-a-q01", "bc-2-mcq-a-q02", "4"),
@@ -35,18 +40,16 @@ def test_matches_include_both_directions_and_exclude_self(monkeypatch) -> None:
 
 def test_student_description_includes_stem_alt_long_description_and_svg_labels() -> None:
     item = screen.load_yaml(Path("items/calculus-bc/bc-2/bc-2-mcq-a-q06.yaml"))
-    figure = item.get("figure") or {}
-    assert "graphs" in screen.block_text(item["stem"])
-    if figure.get("svg"):
-        labels = screen.visible_svg_text(Path("items/calculus-bc/bc-2") / figure["svg"])
-        assert labels
-        row = screen.item_rows([2])[item["id"]]
-        assert labels in row["text"]
-    assert figure.get("alt") is None or figure["alt"] in screen.item_rows([2])[item["id"]]["text"]
-    assert (
-        figure.get("long_description") is None
-        or figure["long_description"] in screen.item_rows([2])[item["id"]]["text"]
-    )
+    figure = item["figure"]
+    labels = screen.visible_svg_text(Path("items/calculus-bc/bc-2") / figure["svg"])
+    row = screen.item_rows([2])[item["id"]]
+    for value in [
+        screen.block_text(item["stem"]),
+        labels,
+        figure["alt"],
+        figure["long_description"],
+    ]:
+        assert value and value in row["text"]
 
 
 def test_screen_is_descriptive_and_does_not_write_files(tmp_path, monkeypatch, capsys) -> None:
@@ -55,4 +58,3 @@ def test_screen_is_descriptive_and_does_not_write_files(tmp_path, monkeypatch, c
     assert screen.main(["bc-2"]) == 0
     assert capsys.readouterr().out == "source\tprompt\t2\n"
     assert list(tmp_path.iterdir()) == []
-    assert "prompt for human review" in screen.__doc__
