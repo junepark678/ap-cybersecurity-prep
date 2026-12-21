@@ -34,32 +34,38 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The village's current orders specified the pattern woven on his mother's loom. The cooperative offered Teodor a loom with a faster shuttle and a frame that would not need yearly adjustment; a trial sample from it blurred a small border. That border marked the pattern woven on his mother's loom, whose left treadle still carried the groove of her foot. Teodor conceded that the faster shuttle could make more cloth per day.
+  - The village's current orders specified the pattern woven on his mother's loom. The cooperative offered Teodor a loom with a faster shuttle and a frame that would not need yearly adjustment; its trial sample blurred a small border. The border marked the commissioned pattern, although a sample from his mother's loom also showed a faint edge where dye had pooled. Her loom's left treadle still carried the groove of her foot. Teodor conceded that the new shuttle could make more cloth per day.
 stem:
 - type: paragraph
-  text: What specific risk does the sample from the new loom pose to Teodor's ability to fulfill the village's current orders?
+  text: Which concern about the new loom is best supported by the sample, given the order and the comparison cloth?
 options:
-  A: The orders specify his mother's pattern, and her loom’s treadle bears the groove of her foot.
-  B: It may fail to produce enough cloth for the orders, because the sample does not show how much cloth its faster shuttle can make.
-  C: The orders specify his mother's pattern, and the trial sample blurs the border that identifies it.
-  D: The frame needs yearly adjustment, and the orders specify his mother's pattern.
+  A: Its faster shuttle may produce too little cloth for the order, although it makes more cloth per day.
+  B: Its frame may require yearly adjustment, although the offered frame would avoid that work.
+  C: Its blurred border may obscure the specified pattern, though dye pooling can also soften an edge.
+  D: Its treadle may not match the weaver's foot, although the groove is evidence about his mother's loom.
 key: C
 support:
   quotes:
-  - a trial sample from it blurred a small border
-  - That border marked the pattern woven on his mother's loom
+  - its trial sample blurred a small border
+  - The border marked the commissioned pattern, although a sample from his mother's loom also showed a faint edge where dye had pooled
 rationale:
 - type: paragraph
-  text: Choice C is correct. The orders explicitly require the pattern woven on his mother's loom, and the trial sample blurs its identifying border. Together, those details show why this loom may prevent Teodor from meeting the current order.
+  text: Choice C is correct. The order requires the pattern marked by the border, and the new loom's sample blurs that border. The comparison cloth cautions that a soft edge can result from dye pooling too, but the passage specifically links this sample's blurred border to the new loom. That makes pattern legibility a supported concern, while the faster shuttle and maintenance-free frame offer production advantages.
 - type: paragraph
-  text: 'Choice A pairs the required pattern with the worn treadle, which does not establish a production risk. Choice B raises a possible lack of capacity, but the sample gives no throughput measurement and therefore provides no evidence that the loom cannot make enough cloth. Choice D reverses the offer: the new frame would not need yearly adjustment.'
+  text: >-
+    Choice A raises a capacity concern, but the passage says the new shuttle can
+    make more cloth per day, so the sample offers no evidence of too little output.
+    Choice B raises a maintenance concern, but it reverses the detail that the
+    offered frame would not need yearly adjustment. Choice D treats the mother's
+    treadle groove as a risk from the new loom; the passage says the groove is on
+    her loom and does not connect it to fulfilling the order.
 distractors:
 - option: A
-  error: irrelevant-attachment
-  note: The ordered pattern and her loom’s worn treadle do not establish a risk to producing what the village requires.
-- option: B
   error: unsupported-capacity-concern
-  note: The sample shows a pattern risk, but gives no throughput measurement or evidence that the loom lacks capacity.
+  note: The passage says the faster shuttle can make more cloth per day; the sample does not suggest insufficient output.
+- option: B
+  error: reverses-maintenance-detail
+  note: The order names the border-marked pattern, the sample blurs that border, and the comparison cloth complicates how confidently the blur can be attributed to the loom.
 - option: D
-  error: reverses-frame-offer
-  note: 'This reverses the offer: the new frame would not need yearly adjustment.'
+  error: misattributes-detail
+  note: The groove belongs to the mother's loom; the passage provides no evidence that the new loom's treadle poses a risk.
