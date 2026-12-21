@@ -143,6 +143,7 @@ test.describe('timed modules', () => {
     });
     for (const [index, minutes] of [32, 32, 35, 35].entries())
       await expect(figure(page, `time-${index + 1}`)).toHaveText(`${minutes}:00 of ${minutes}:00time ran out`);
+    await figure(page, 'time-4').scrollIntoViewIfNeeded();
     await shot('timed-results', 'viewport');
   });
 
@@ -389,9 +390,16 @@ for (const name of ['upper-lower', 'lower-upper']) {
   });
 }
 
-for (const scale of [1, 2]) {
-  test.describe(`a 320 px window at ${scale * 100}% zoom`, () => {
-    test.use({ viewport: { width: 320, height: 420 }, deviceScaleFactor: scale });
+// Below the 960 × 540 floor the frame scrolls as a whole (ADR 0001 section 13), so each control must come into view
+// when it takes focus. The last case is 200% webview zoom of a 1280 × 768 window, as ADR 0002 models it: half the CSS
+// pixels at twice the device scale.
+for (const { width, height, scale, label, name } of [
+  { width: 320, height: 420, scale: 1, label: 'a 320 px window at 100% zoom', name: '100' },
+  { width: 320, height: 420, scale: 2, label: 'a 320 px window at 200% zoom', name: '200' },
+  { width: 640, height: 384, scale: 2, label: 'a 1280 × 768 window at 200% zoom', name: 'zoom-200' },
+]) {
+  test.describe(label, () => {
+    test.use({ viewport: { width, height }, deviceScaleFactor: scale });
 
     test('keeps the passage, divider and prompt controls in reach by keyboard', async ({ page, appUrl, shot }) => {
       await open(page, appUrl);
@@ -418,8 +426,8 @@ for (const scale of [1, 2]) {
       await expect(choice(page, 'A')).toBeChecked();
       await button(page, 'Next').focus();
       await expect(button(page, 'Next')).toBeInViewport();
-      expect(await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth, devicePixelRatio])).toEqual([320, 320, scale]);
-      await shot(`narrow-split-${scale * 100}`, 'viewport');
+      expect(await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth, devicePixelRatio])).toEqual([width, width, scale]);
+      await shot(`narrow-split-${name}`, 'viewport');
       await page.keyboard.press('Enter');
       await expect(promptPane(page)).toHaveAccessibleName('Question 2');
     });
@@ -445,8 +453,8 @@ for (const scale of [1, 2]) {
       await expect(show).toBeInViewport();
       await page.keyboard.press('Enter');
       await expect(page.getByRole('region', { name: 'Question 1 and its explanation' })).toContainText('Synthetic passage r1, item 1.');
-      expect(await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth, devicePixelRatio])).toEqual([320, 320, scale]);
-      await shot(`narrow-review-${scale * 100}`, 'viewport');
+      expect(await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth, devicePixelRatio])).toEqual([width, width, scale]);
+      await shot(`narrow-review-${name}`, 'viewport');
     });
   });
 }
