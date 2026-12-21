@@ -25,7 +25,7 @@ def bank(root: Path = ITEMS):
 def test_every_pilot_record_is_a_unit_including_the_student_produced_responses() -> None:
     loaded = bank()
     assert loaded.errors == []
-    assert len(loaded.units) == 9
+    assert len(loaded.units) >= 9
     spr = {u.id: u for u in loaded.units if u.id in ("sat-1-m1-q06", "sat-1-m1-q09")}
     assert len(spr) == 2 and all(u.options == [] for u in spr.values())
 

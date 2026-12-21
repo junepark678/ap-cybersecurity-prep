@@ -71,8 +71,12 @@ def mutate(items: dict[str, dict[str, Any]], name: str, edit: Any) -> dict[str, 
 # -- the committed pilot ------------------------------------------------------------------------
 
 
-def test_the_pilot_is_exactly_the_nine_planned_slots(items: dict[str, dict[str, Any]]) -> None:
-    assert sorted(items) == sorted(PILOT)
+def test_the_pilot_slots_stay_drafted_among_the_planned_slots(
+    record: dict[str, Any], items: dict[str, dict[str, Any]]
+) -> None:
+    """The nine pilot records remain; every other drafted record is a reserved slot of the form."""
+    assert set(PILOT) <= set(items)
+    assert set(items) <= set(I.reservations(record))
 
 
 def test_the_committed_pilot_passes_every_rule(
@@ -121,7 +125,7 @@ def test_every_rw_stimulus_is_in_the_length_band(items: dict[str, dict[str, Any]
 
 def test_the_hashes_are_stable_and_cover_the_figure_bytes(items: dict[str, dict[str, Any]]) -> None:
     first = I.hashes(items, BASE)
-    assert first == I.hashes(items, BASE) and len(set(first.values())) == len(PILOT)
+    assert first == I.hashes(items, BASE) and len(set(first.values())) == len(items)
     changed = copy.deepcopy(items)
     changed["sat-1-m1-q14"]["figure"]["alt"] += " "
     assert I.hashes(changed, BASE)["sat-1-m1-q14"] != first["sat-1-m1-q14"]
@@ -132,7 +136,7 @@ def test_the_authored_projection_conforms_to_the_blueprint(
 ) -> None:
     found, notices = conform(record, I.authored(record, items), complete=False, label="sat-1")
     assert found == []
-    assert any("9 of 147" in n for n in notices)
+    assert any(f"{len(items)} of 147" in n for n in notices)
 
 
 # -- each rule fires ----------------------------------------------------------------------------
