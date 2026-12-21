@@ -23,51 +23,50 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-caution-from-recommendation
-  concept: rehearsal-gesture-alone
-  evidence_kind: rehearsal-test
-  direction: isolated-gesture
+  task_shape: infer-character-contrast
+  concept: juxtaposed-character-reactions
+  evidence_kind: staging-choice
+  direction: infer-purpose-of-juxtaposition
 passage:
   kind: text
   paragraphs:
-  - During a rehearsal, a playwright watched an actor pause whenever a distant bell sounded. The
-    actor later said the pauses were meant to suggest that the character was waiting for news from
-    a ship at sea. In an early draft, however, the character’s sister also paused at each bell,
-    although she had already learned the ship was safe. The playwright removed those pauses from
-    the sister’s part and asked the actor to keep them. She said the next rehearsal should test
-    whether the pauses still read as anxious waiting once the sister no longer echoed them.
+  - During rehearsal, an actor pauses whenever a distant bell sounds; he says the pause shows his
+    character waiting for news from a ship. In an early draft, the character’s sister paused at
+    the same bell, though she had already learned the ship was safe. The playwright removes the
+    sister’s pause but keeps the actor’s. For the next rehearsal, she asks that the two scenes be
+    performed back to back, with no blackout between them.
 stem:
 - type: paragraph
   text: What does the playwright’s recommendation most strongly suggest?
 options:
-  A: She wants both characters to drop the pauses because the ship is safe.
-  B: She thinks the actor’s pauses already work clearly in every context.
-  C: She wants extra bell sounds to show the audience that the ship is safe.
-  D: She wants to see whether the pause still signals anxious waiting on its own.
+  A: She wants the siblings to react alike to the bell.
+  B: She wants the actor to drop his pause because the ship is safe.
+  C: She wants the bell to announce the ship’s safe arrival.
+  D: She wants to see if the siblings’ contrast is clear onstage.
 key: D
 support:
   quotes:
-  - She said the next rehearsal should test whether the pauses still read as anxious waiting once
-    the sister no longer echoed them.
+  - his character waiting for news from a ship
+  - she had already learned the ship was safe
+  - removes the sister’s pause but keeps the actor’s
 rationale:
 - type: paragraph
-  text: Choice D is correct. The revised rehearsal tests the actor’s pause without the sister repeating
-    it.
+  text: Choice D is correct. The sister knows the ship is safe while the actor’s character waits
+    for news; placing the scenes together tests whether the contrast is clear.
 - type: paragraph
-  text: Choice A is incorrect. She removed the sister’s pauses but asked the actor to keep the pause.
+  text: Choice A is incorrect. The playwright removes the sister’s pause but retains the actor’s.
 - type: paragraph
-  text: Choice B is incorrect. The playwright requested another rehearsal to test whether the pause
-    reads as intended.
+  text: Choice B is incorrect. The sister knows the ship is safe; the actor’s character is waiting
+    for news.
 - type: paragraph
-  text: Choice C is incorrect. The recommendation concerns the pauses and sister’s actions, not
-    adding bell sounds.
+  text: Choice C is incorrect. The distant bell does not establish the ship’s status.
 distractors:
 - option: A
-  error: contradicts-rehearsal-plan
-  note: She removed the sister’s pauses but asked the actor to keep them.
+  error: contrasts-evidence
+  note: The playwright removes the sister’s pause but retains the actor’s.
 - option: B
-  error: claims-test-settled
-  note: She requested another rehearsal to test whether the pauses read as intended.
+  error: misassigns-knowledge
+  note: The sister knows the ship is safe; the actor’s character is waiting for news.
 - option: C
-  error: adds-unsupported-device
-  note: The recommendation concerns the pauses and sister’s actions, not adding bell sounds.
+  error: invented-event
+  note: The distant bell does not establish the ship’s status.

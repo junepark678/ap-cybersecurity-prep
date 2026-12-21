@@ -42,40 +42,36 @@ stem:
 - type: paragraph
   text: What can most reasonably be inferred about Mina's restoration process?
 options:
-  A: She copied the darkest earlier repair to make the whole border uniform.
-  B: She replaced the blue strip because the storage photograph showed that it had faded.
-  C: She used a protected pigment trace to test and adjust the border color before repainting.
-  D: She painted the full border before testing the color on a small patch.
+  A: She copied the darkest old repair for a uniform border.
+  B: She replaced the strip after seeing it faded in a photo.
+  C: She tested color against protected pigment, then adjusted the mixture.
+  D: She painted the full border before testing a small patch.
 key: C
 support:
   quotes:
   - compared it with the color protected beneath the frame
   - The patch dried darker
   - she mixed in a little white
-  - When the canvas was unfurled
+  - she first tested a small patch
 rationale:
 - type: paragraph
-  text: Choice C is correct. Mina compared a small patch with pigment protected beneath the frame,
-    then lightened the patch after it dried darker. The continuous border appeared only after this
-    test and adjustment.
+  text: Choice C is correct. Mina used the sheltered pigment as a reference and mixed white into
+    the paint after the patch dried darker.
 - type: paragraph
-  text: Choice A is incorrect. The earlier repairs varied in shade; the stated comparison was with
-    pigment protected beneath the frame.
+  text: Choice A is incorrect. Her comparison was with protected pigment, and old repairs varied
+    in shade.
 - type: paragraph
-  text: Choice B is incorrect. The fold concealed the strip in the photograph, which does not show
-    that the paint had faded.
+  text: Choice B is incorrect. The fold concealed the strip; the photograph does not show fading.
 - type: paragraph
-  text: Choice D is incorrect. She tested a small patch and adjusted its color before unfurling
-    the canvas to reveal the border.
+  text: Choice D is incorrect. She first tested a small patch rather than repainting the entire
+    canvas.
 distractors:
 - option: A
   error: mistakes-reference
-  note: The earlier repairs varied in shade; the stated comparison was with pigment protected beneath
-    the frame.
+  note: Her comparison was with protected pigment, and old repairs varied in shade.
 - option: B
   error: invented-fading
-  note: The fold concealed the strip in the photograph, which does not show that the paint had faded.
+  note: The fold concealed the strip; the photograph does not show fading.
 - option: D
   error: reverses-sequence
-  note: She tested a small patch and adjusted its color before unfurling the canvas to reveal the
-    border.
+  note: She first tested a small patch rather than repainting the entire canvas.
