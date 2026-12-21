@@ -24,48 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: independent-clause-boundary
+  concept: comma-after-introductory-dependent-clause
   evidence_kind: two-clause-syntax
   direction: complete-sentence
 passage:
   kind: text
   paragraphs:
-  - A spectrometer separates incoming light into wavelengths so astronomers can compare mineral
-    signatures in distant stars. During a survey, the team checked a faint spectral line against
-    three nights of observations. Before each session, technicians calibrated the instrument______
+  - Although technicians calibrated the spectrometer before every session, astronomers checked the
+    faint spectral line against three nights of observations. Before comparing the star’s mineral
+    signature with distant measurements______ they confirmed that the instrument settings had remained
+    stable.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to Standard English?
 options:
-  A: ', the team then compared measurements from the same star across all three nights.'
-  B: ; the team then compared measurements from the same star across all three nights.
-  C: ' the team then compared measurements from the same star across all three nights.'
-  D: ; because the team then compared measurements from the same star across all three nights.
+  A: ':'
+  B: ','
+  C: ;
+  D: .
 key: B
 support:
   quotes:
-  - Before each session, technicians calibrated the instrument
-  convention: independent-clause-boundary
+  - Before comparing the star’s mineral signature with distant measurements
+  - they confirmed that the instrument settings had remained stable
+  convention: introductory-dependent-clause-comma
 rationale:
 - type: paragraph
-  text: Choice B is correct. The calibration clause and the clause describing the team’s later comparison
-    are both independent; the semicolon joins them.
+  text: Choice B is correct. The opening dependent clause ends before the independent clause begins,
+    so a comma closes the introductory clause.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice A is incorrect. A colon does not conventionally separate this introductory dependent
+    clause from its main clause.
 - type: paragraph
-  text: Choice C is incorrect. The two independent clauses run together without punctuation or a
-    conjunction.
+  text: Choice C is incorrect. A semicolon cannot separate an introductory dependent clause from
+    its main clause.
 - type: paragraph
-  text: Choice D is incorrect. Because makes the second clause dependent, so the semicolon leaves
-    it without an independent clause.
+  text: Choice D is incorrect. A period would leave the following lowercase “they” as an incomplete
+    sentence start.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
-- option: C
-  error: fused-sentence
-  note: The two independent clauses run together without punctuation or a conjunction.
-- option: D
-  error: semicolon-before-dependent-clause
-  note: Because makes the second clause dependent, so the semicolon leaves it without an independent
+  error: colon-after-dependent-clause
+  note: A colon does not conventionally separate this introductory dependent clause from its main
     clause.
+- option: C
+  error: semicolon-after-dependent-clause
+  note: A semicolon cannot separate an introductory dependent clause from its main clause.
+- option: D
+  error: period-before-main-clause
+  note: A period would leave the following lowercase “they” as an incomplete sentence start.

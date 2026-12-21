@@ -24,54 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: incomplete-records-and-surviving-comparison
-  evidence_kind: incomplete-municipal-records
-  direction: concession
+  concept: pilot-result-supports-expansion
+  evidence_kind: controlled-branch-comparison
+  direction: evidence-to-decision
 passage:
   kind: text
   paragraphs:
-  - 'A municipal archive has two registers from the same decade: one lists the dates when a ferry
-    crossed the inlet, while the other records tolls collected at the landing. Neither register
-    names passengers, and several pages are missing. Researchers therefore cannot reconstruct individual
-    journeys from the ledgers alone. ______, they can compare the surviving dates and receipts to
-    identify when the service was busiest.'
+  - A city library tested two ways to remind patrons about returning borrowed tools. Branches that
+    sent a text reminder three days before the due date recorded more on-time returns than branches
+    that posted a notice at checkout. The pilot used the same return period and reminder wording
+    at every branch. ______, the library plans to expand the text reminder to its other branches
+    next season.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Despite those gaps
-  B: For that reason
-  C: In date order
-  D: By naming passengers
+  A: On that evidence
+  B: Even so
+  C: For example
+  D: In the meantime
 key: A
 support:
   quotes:
-  - Neither register names passengers, and several pages are missing.
-  - they can compare the surviving dates and receipts to identify when the service was busiest.
+  - Branches that sent a text reminder three days before the due date recorded more on-time returns
+  - the library plans to expand the text reminder to its other branches next season
   convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice A is correct. The transition acknowledges the registers’ limits while introducing
-    a useful inference the surviving records still permit.
+  text: Choice A is correct. The higher on-time return rate in the text-reminder branches supports
+    the planned expansion.
 - type: paragraph
-  text: Choice B is incorrect. The missing pages and absent passenger names limit reconstruction;
-    they do not cause researchers to compare the surviving records.
+  text: Choice B is incorrect. The plan follows the reported improvement rather than proceeding
+    despite a contrary result.
 - type: paragraph
-  text: Choice C is incorrect. The final clause gives a conclusion about service activity, not an
-    ordered sequence of dates or steps.
+  text: Choice C is incorrect. The final sentence draws a decision from the comparison; it does
+    not give an example of the preceding setup.
 - type: paragraph
-  text: Choice D is incorrect. The passage says the registers do not name passengers; naming them
-    is not the method described for identifying the busiest period.
+  text: Choice D is incorrect. The pilot result motivates the expansion, and the passage gives no
+    intervening event or timing shift.
 distractors:
 - option: B
-  error: wrong-cause
-  note: The missing pages and absent passenger names limit reconstruction; they do not cause researchers
-    to compare the surviving records.
+  error: concession
+  note: The plan follows the reported improvement rather than proceeding despite a contrary result.
 - option: C
-  error: wrong-example
-  note: The final clause gives a conclusion about service activity, not an ordered sequence of dates
-    or steps.
+  error: illustration
+  note: The final sentence draws a decision from the comparison; it does not give an example of
+    the preceding setup.
 - option: D
-  error: wrong-sequence
-  note: The passage says the registers do not name passengers; naming them is not the method described
-    for identifying the busiest period.
+  error: time-shift
+  note: The pilot result motivates the expansion, and the passage gives no intervening event or
+    timing shift.

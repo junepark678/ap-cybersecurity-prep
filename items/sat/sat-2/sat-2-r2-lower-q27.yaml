@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesis
-  concept: volunteer-activity-and-participant-stated-purpose
+  concept: summer-schedule-and-survey-attributed-motivation
   evidence_kind: schedule-and-survey-4-5
   direction: explain
 passage:
@@ -45,40 +45,44 @@ stem:
     motivation. Which choice most effectively uses relevant information from the notes to accomplish
     this goal?
 options:
-  A: Teams collect readings monthly in summer, while a neighborhood association coordinates dates
-    with local clinics and helps organize volunteers.
-  B: A 2025 survey found that 81 percent of residents joined to identify blocks where older neighbors
-    might need cooling support.
-  C: Eighteen teams now monitor streets in three districts, taking readings on one Saturday each
-    month during summer.
-  D: Teams take monthly summer readings; 81 percent of surveyed participants joined to identify
-    blocks where older neighbors might need cooling support.
+  A: Teams take readings one Saturday each month from June through August, with a neighborhood association
+    coordinating the schedule alongside local clinics.
+  B: Teams take monthly summer readings; 81 percent of residents joined to identify blocks where
+    older neighbors might need cooling support.
+  C: Eighteen teams now monitor streets in three districts, taking readings one Saturday each month
+    during summer.
+  D: Teams take monthly summer readings; 81 percent of participating residents said they joined
+    to identify blocks where older neighbors might need cooling support.
 key: D
 support:
   notes:
   - 4
   - 5
+  quotes:
+  - Teams take readings one Saturday each month from June through August
+  - 81 percent of participating residents said they joined
 rationale:
 - type: paragraph
-  text: Choice D is correct. This combines the volunteers’ schedule with surveyed participants’
-    stated reason for joining, covering both parts of the goal and identifying the group represented
-    by the percentage.
+  text: Choice D is correct. This states the monthly summer schedule and attributes the motivation
+    to what participating residents said in the survey.
 - type: paragraph
-  text: Choice A is incorrect. This describes the schedule and coordination but omits what residents
-    say the project helps them identify.
+  text: Choice A is incorrect. This gives the schedule and coordination but omits the survey respondents’
+    stated motivation.
 - type: paragraph
-  text: Choice B is incorrect. This gives the residents’ stated purpose but does not explain what
-    the volunteers do.
+  text: Choice B is incorrect. This gives the schedule and motive but expands the survey finding
+    from participating respondents to residents generally.
 - type: paragraph
-  text: Choice C is incorrect. This describes the teams and timing but omits residents’ stated purpose.
+  text: Choice C is incorrect. This gives the team count, districts, and schedule but omits what
+    survey respondents said about why they joined.
 distractors:
 - option: A
   error: schedule-only
-  note: This describes the schedule and coordination but omits what residents say the project helps
-    them identify.
+  note: This gives the schedule and coordination but omits the survey respondents’ stated motivation.
 - option: B
-  error: purpose-only
-  note: This gives the residents’ stated purpose but does not explain what the volunteers do.
+  error: overgeneralized-survey-population
+  note: This gives the schedule and motive but expands the survey finding from participating respondents
+    to residents generally.
 - option: C
-  error: invented-outcome
-  note: This describes the teams and timing but omits residents’ stated purpose.
+  error: motivation-omission
+  note: This gives the team count, districts, and schedule but omits what survey respondents said
+    about why they joined.
