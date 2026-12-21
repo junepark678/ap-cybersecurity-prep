@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q14
+slot:
+  number: 14
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-evidence-standard
+  concept: archive-repair-logs
+  evidence_kind: provenance-and-analogy
+  direction: limit-claims-to-source
+passage:
+  kind: text
+  paragraphs:
+  - A neighborhood archive received a box of handwritten repair logs from a former theater. The archivist
+    arranged the pages by date, but noticed that several months were missing. One volunteer proposed filling
+    the gaps by copying entries from a nearby theater's logs, whose building had the same heating system.
+    The archivist instead cataloged the surviving pages as fragments and added a note that the other theater's
+    records might help researchers frame questions, not supply missing entries. She then recorded the
+    box's original order in a separate index.
+stem:
+- type: paragraph
+  text: Which inference about the archivist's approach is best supported?
+options:
+  A: She considers the other theater's logs useless for any purpose; she explicitly says they may help
+    researchers frame questions.
+  B: She believes matching heating systems make the theaters' repair histories interchangeable; her refusal
+    to fill gaps rejects that inference.
+  C: She distinguishes evidence that can guide interpretation from evidence that can establish what happened
+    at the theater.
+  D: She values a complete chronological account above the reliability of entries; she keeps gaps visible
+    and documents original order.
+key: C
+support:
+  quotes:
+  - might help researchers frame questions, not supply missing entries
+  - recorded the box's original order in a separate index
+rationale:
+- type: paragraph
+  text: Choice C is correct. She allows the other logs to suggest questions but refuses to treat them
+    as this theater's events; recording the box's original order also preserves provenance for later interpretation.
+- type: paragraph
+  text: Choice A is incorrect. She considers the other theater's logs useless for any purpose; she explicitly
+    says they may help researchers frame questions.
+- type: paragraph
+  text: Choice B is incorrect. She believes matching heating systems make the theaters' repair histories
+    interchangeable; her refusal to fill gaps rejects that inference.
+- type: paragraph
+  text: Choice D is incorrect. She values a complete chronological account above the reliability of entries;
+    she keeps gaps visible and documents original order.
+distractors:
+- option: A
+  error: rejects-comparison-entirely
+  note: She considers the other theater's logs useless for any purpose; she explicitly says they may help
+    researchers frame questions.
+- option: B
+  error: assumes-identical-buildings
+  note: She believes matching heating systems make the theaters' repair histories interchangeable; her
+    refusal to fill gaps rejects that inference.
+- option: D
+  error: prioritizes-clean-timeline
+  note: She values a complete chronological account above the reliability of entries; she keeps gaps visible
+    and documents original order.

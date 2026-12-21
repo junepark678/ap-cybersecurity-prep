@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q15
+slot:
+  number: 15
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: semicolon-plus-conjunctive-adverb
+  concept: conjunctive-adverb-contrast
+  evidence_kind: punctuation-structure
+  direction: signal-contrast
+passage:
+  kind: text
+  paragraphs:
+  - At a tidal marsh, a technician compared crab counts from three sampling stations. The inlet
+    station held the most juveniles, while the sheltered pools held fewer despite similar water
+    temperatures. Earlier surveys had predicted the opposite pattern; ______ inlet-side samples
+    did contain the most young crabs. Another season of sampling will show whether the pattern persists.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: because,
+  B: however,
+  C: therefore
+  D: although,
+key: B
+support:
+  quotes:
+  - Earlier surveys had predicted the opposite pattern
+  - inlet-side samples did contain the most young crabs
+  convention: conjunctive-adverb-after-semicolon
+rationale:
+- type: paragraph
+  text: Choice B is correct. The second independent clause contrasts directly with the earlier prediction;
+    the comma properly follows the conjunctive adverb after a semicolon.
+- type: paragraph
+  text: Choice A is incorrect. A subordinating conjunction cannot follow the semicolon in this construction.
+- type: paragraph
+  text: Choice C is incorrect. A conjunctive adverb needs a comma after it.
+- type: paragraph
+  text: Choice D is incorrect. Although introduces a dependent clause, but the following clause
+    is independent and no main clause completes it.
+distractors:
+- option: A
+  error: misused-subordinator
+  note: A subordinating conjunction cannot follow the semicolon in this construction.
+- option: C
+  error: missing-transition-comma
+  note: A conjunctive adverb needs a comma after it.
+- option: D
+  error: dependent-clause-fragment
+  note: Although introduces a dependent clause, but the following clause is independent and no main
+    clause completes it.

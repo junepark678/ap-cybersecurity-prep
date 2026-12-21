@@ -1,0 +1,22 @@
+schema_version: 1
+id: sat-5-r2-lower-q12
+kind: bar-graph
+title: Registrations attributed to each notice
+x_label: Notice method
+y_label: Registrations
+categories:
+- Flyer
+- Email
+- Poster
+series:
+- id: campaign
+  label: Registrations
+  values:
+  - 24
+  - 31
+  - 18
+y:
+  min: 0
+  max: 35
+  step: 5
+value_labels: true

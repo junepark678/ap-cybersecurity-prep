@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q17
+slot:
+  number: 17
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-boundary
+  concept: cause-subordination
+  evidence_kind: independent-and-dependent-clauses
+  direction: join-reason
+passage:
+  kind: text
+  paragraphs:
+  - Researchers compared garden plots covered with grass, gravel, or bare soil. After a dry week,
+    the grass-covered plots retained more moisture ______ shade from their leaves had slowed evaporation.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', therefore'
+  B: because
+  C: ; because
+  D: ', due to'
+key: B
+support:
+  quotes:
+  - After a dry week, the grass-covered plots retained more moisture ______ shade from their leaves
+    had slowed evaporation.
+  convention: subordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice B is correct. “Because” introduces a dependent clause that gives the reason the plots
+    retained more moisture.
+- type: paragraph
+  text: Choice A is incorrect. “Therefore” connects the result to the reason, but the comma alone
+    cannot join these two independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. The clause beginning with “because” is dependent and cannot stand
+    after a semicolon.
+- type: paragraph
+  text: Choice D is incorrect. “Due to” must be followed by a noun phrase, but the insertion is
+    followed by the clause “shade from their leaves slowed evaporation.”
+distractors:
+- option: A
+  error: comma-splice
+  note: “Therefore” connects the result to the reason, but the comma alone cannot join these two
+    independent clauses.
+- option: C
+  error: dependent-clause-after-semicolon
+  note: The clause beginning with “because” is dependent and cannot stand after a semicolon.
+- option: D
+  error: noun-phrase-required
+  note: “Due to” must be followed by a noun phrase, but the insertion is followed by the clause
+    “shade from their leaves slowed evaporation.”

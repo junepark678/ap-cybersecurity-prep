@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q03
+slot:
+  number: 3
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: sampling-interval-bias-in-field-observation
+  evidence_kind: stated-purpose
+  direction: reduce-transfer
+passage:
+  kind: text
+  paragraphs:
+  - A botanist estimates the average flowering date of a rare orchid from weekly field visits. Several
+    plants may bloom and fade between visits, so the survey records only flowers visible on inspection
+    days. The team plans to report the earliest observed bloom, while acknowledging that its schedule
+    may ______ how early flowering actually begins in the population.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: confirm
+  B: calculate
+  C: preserve
+  D: misrepresent
+key: D
+support:
+  quotes:
+  - may bloom and fade between visits
+  - records only flowers visible on inspection days
+rationale:
+- type: paragraph
+  text: Choice D is correct. Because brief blooms can fall between weekly visits, the first flower
+    observed may give an inaccurate picture of when flowering begins.
+- type: paragraph
+  text: Choice A is incorrect. The unobserved intervals prevent the survey from confirming the population’s
+    true earliest date.
+- type: paragraph
+  text: Choice B is incorrect. The survey records an observed date; it does not compute a date from
+    other quantities.
+- type: paragraph
+  text: Choice C is incorrect. The concern is accuracy of the estimate, not keeping a date unchanged.
+distractors:
+- option: A
+  error: evidence-reversal
+  note: The unobserved intervals prevent the survey from confirming the population’s true earliest
+    date.
+- option: B
+  error: task-mismatch
+  note: The survey records an observed date; it does not compute a date from other quantities.
+- option: C
+  error: meaning-mismatch
+  note: The concern is accuracy of the estimate, not keeping a date unchanged.

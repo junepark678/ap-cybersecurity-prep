@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q23
+slot:
+  number: 23
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: lighting-observation-causal-limit
+  evidence_kind: observed-pattern-and-causal-limit
+  direction: temper-inference
+passage:
+  kind: text
+  paragraphs:
+  - A field biologist compared the feeding times of bats at two forest edges. At a site with brighter
+    evening lights, bats began feeding later; at a darker site, they began earlier. A separate experiment
+    found that some insects remain active longer under artificial light. ______, the field observations
+    alone do not show that lighting caused the bats’ schedule to change.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Still
+  B: Therefore
+  C: For instance
+  D: Likewise
+key: A
+support:
+  quotes:
+  - At a site with brighter evening lights, bats began feeding later; at a darker site, they began
+    earlier.
+  - the field observations alone do not show that lighting caused the bats’ schedule to change
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. The separate experiment and field pattern may suggest a connection,
+    but the limitation remains: the observations alone do not establish cause.'
+- type: paragraph
+  text: Choice B is incorrect. The evidence does not establish that lighting caused the change,
+    so it cannot support a conclusive inference.
+- type: paragraph
+  text: Choice C is incorrect. The limitation is not an example of the experiment’s finding about
+    insect activity.
+- type: paragraph
+  text: Choice D is incorrect. A caution about what the observations prove is not a parallel observation
+    about bats or insects.
+distractors:
+- option: B
+  error: unsupported-conclusion
+  note: The evidence does not establish that lighting caused the change, so it cannot support a
+    conclusive inference.
+- option: C
+  error: wrong-example
+  note: The limitation is not an example of the experiment’s finding about insect activity.
+- option: D
+  error: false-parallel
+  note: A caution about what the observations prove is not a parallel observation about bats or
+    insects.

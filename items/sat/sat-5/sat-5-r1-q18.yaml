@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: join-independent-clauses
+  concept: conjunctive-adverb
+  evidence_kind: contrast-in-passage
+  direction: concession
+passage:
+  kind: text
+  paragraphs:
+  - 'A community photography lab once required members to reserve a darkroom for every print. After the
+    lab added a shared scanner, members could digitize negatives during open hours and reserve the darkroom
+    only for chemical printing. The change shortened the waiting list, but it did not make darkroom work
+    obsolete: some members still chose it for the tonal effects that a scanner could not reproduce.
+
+    The shared scanner reduced pressure on the darkroom______, some members continued to reserve it for
+    work that depended on chemical printing.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', however'
+  B: however,
+  C: ; however
+  D: ', therefore'
+key: B
+support:
+  quotes:
+  - The shared scanner reduced pressure on the darkroom______, some members continued to reserve it for
+    work that depended on chemical printing.
+  convention: clause-boundary
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. The two clauses contrast: scanner access reduced demand, yet chemical printing
+    remained necessary for some work. A semicolon before however and comma after it correctly connect
+    the clauses.'
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join two independent clauses around the conjunctive
+    adverb however.
+- type: paragraph
+  text: Choice C is incorrect. A conjunctive adverb introducing the second clause needs a comma after
+    however.
+- type: paragraph
+  text: Choice D is incorrect. Therefore implies the reduced pressure caused continued reservations, whereas
+    the passage presents continued reservations as an exception based on printing needs.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join two independent clauses around the conjunctive adverb however.
+- option: C
+  error: missing-adverb-comma
+  note: A conjunctive adverb introducing the second clause needs a comma after however.
+- option: D
+  error: cause-effect-conflict
+  note: Therefore implies the reduced pressure caused continued reservations, whereas the passage presents
+    continued reservations as an exception based on printing needs.

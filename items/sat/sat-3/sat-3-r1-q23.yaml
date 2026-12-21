@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q23
+slot:
+  number: 23
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: documentation-outcome
+  evidence_kind: archival-documentation-and-use
+  direction: show-result
+passage:
+  kind: text
+  paragraphs:
+  - A conservator tested two methods for cleaning a painted theater backdrop. A soft brush lifted
+    loose dust without touching the pigment, while a damp swab removed more grime but also picked
+    up traces of color. The team chose the brush for the full treatment. The conservators then photographed
+    several stubborn marks and added notes to the archive. ______, future staff can tell those old
+    marks from damage that appears later.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example
+  B: By contrast
+  C: As a result
+  D: Meanwhile
+key: C
+support:
+  quotes:
+  - The conservators then photographed several stubborn marks and added notes to the archive.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The photographs and notes help future staff make the distinction described
+    in the goal; they are an outcome of documenting the remaining marks.
+- type: paragraph
+  text: Choice A is incorrect. The photographs are records of the treatment, not an example of a
+    cleaning method.
+- type: paragraph
+  text: Choice B is incorrect. The archival record does not oppose the brush treatment; it follows
+    from the team’s decision.
+- type: paragraph
+  text: Choice D is incorrect. The sentence describes the value of the completed records, not a
+    simultaneous event.
+distractors:
+- option: A
+  error: wrong-example
+  note: The photographs are records of the treatment, not an example of a cleaning method.
+- option: B
+  error: false-contrast
+  note: The archival record does not oppose the brush treatment; it follows from the team’s decision.
+- option: D
+  error: false-simultaneity
+  note: The sentence describes the value of the completed records, not a simultaneous event.
