@@ -76,8 +76,8 @@ namespaces:
     objects: [camera dolly, spotlight, vertical mast, steel cable, horizontal track, pulp screen, rinse nozzle, fungal colony, culture plate, monitoring buoy, algae population, spillway gate, hillside reservoir, cleaning robot, glass tower face, guard rail, grain silo, loading conveyor, shipping truck]
     people: []
   bc-2:
-    settings: []
-    objects: []
+    settings: [medication vial decay observation]
+    objects: [medication vial, medication amount, elapsed time]
     people: []
   bc-3:
     settings: []
