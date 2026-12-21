@@ -23,7 +23,7 @@ from apcy.pdf.math import cmap, resolved_math_font
 from apcy.pdf.report import ERRORS, Report
 from apcy.pdf.student import PrivateMaterial
 from apcy.versioned import package_from_plan
-from apcy.yamlio import load_json
+from apcy.yamlio import LoadError, load_json
 
 TEMPLATE = Path(__file__).with_name("booklet.latex").resolve()
 DOCUMENTS = (
@@ -292,7 +292,8 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
     proof = output if check else output / "failed"
     print(f"{'Checking' if check else 'Rendering'} {root} ({paper}) in {output}", flush=True)
     try:
-        sources = study.inventory(root) if is_study(root) else {}
+        discovery_errors: list[LoadError | OSError] = []
+        sources = study.inventory(root, errors=discovery_errors) if is_study(root) else {}
         is_plan = (root / "plan.json").is_file() and not sources
         evidence = "print-plan.json" if is_plan else "sources.json" if sources else "key.csv"
         outputs = [evidence]
@@ -302,15 +303,18 @@ def render(root: Path, output: Path, paper: str, check: bool) -> int:
             _reset(output, proof, outputs)
         versioned = None
         pages = []
-        try:
-            if is_plan:
-                manifest, assets = package_from_plan(root)
-                books = plan.documents(manifest, assets)
-                outputs.extend(name + ext for name in books for ext in (".log", ".pdf"))
-                versioned = manifest, books
-            pages = _run(root, proof, paper, check, report, sources, versioned)
-        except ERRORS as error:
+        for error in discovery_errors:
             report.record("input", str(root), error)
+        if not report.failures:
+            try:
+                if is_plan:
+                    manifest, assets = package_from_plan(root)
+                    books = plan.documents(manifest, assets)
+                    outputs.extend(name + ext for name in books for ext in (".log", ".pdf"))
+                    versioned = manifest, books
+                pages = _run(root, proof, paper, check, report, sources, versioned)
+            except ERRORS as error:
+                report.record("input", str(root), error)
         if not check:
             (output / "render-check.json").write_text(report.json(), encoding="utf-8")
             if not report.failures:

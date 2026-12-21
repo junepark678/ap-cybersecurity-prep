@@ -7,6 +7,7 @@ from apcy.study import (
     FrameworkError,
     coverage,
     framework_ids,
+    guide_artifacts,
     main,
     normalize_output,
     run_examples,
@@ -561,6 +562,84 @@ def test_malformed_framework_yaml_fails_cli_with_filename(
     assert "bad.yaml" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("action", ["coverage", "lint"])
+def test_constructor_failure_in_framework_yaml_has_line_and_cli_exit(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, action: str
+) -> None:
+    root = _framework_root(
+        tmp_path, {"bad.yaml": "los:\n  - id: LO-1\n  - id: !!float \"\"\n"}
+    )
+    monkeypatch.chdir(root)
+    args = [action, str(root / "study/guides")]
+    if action == "coverage":
+        args.extend(["--root", str(root)])
+    assert main(args) == 1
+    diagnostic = capsys.readouterr().err
+    assert f"{root / 'specs/framework/bad.yaml'}:3:" in diagnostic
+    assert "Traceback" not in diagnostic
+
+
+@pytest.mark.parametrize("action", ["coverage", "lint", "run-examples"])
+def test_bad_front_matter_constructor_has_line_and_cli_exit(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], action: str
+) -> None:
+    root = _framework_root(tmp_path, {"unit-1.yaml": "los:\n  - id: LO-1\n"})
+    guide = root / "study/guides/g.md"
+    guide.write_text(
+        "---\nunit: 1\ntitle: okay\nvalue: !!timestamp abc\n---\n# T [coverage: LO-1]\n",
+        encoding="utf-8",
+    )
+    path = root / "study/guides"
+    if action == "coverage":
+        result = main([action, str(path), "--root", str(root)])
+    else:
+        result = main([action, str(path)])
+    assert result == 1
+    diagnostic = capsys.readouterr().err
+    assert f"{guide}:4:" in diagnostic
+    assert "Traceback" not in diagnostic
+
+
+@pytest.mark.parametrize("action", ["coverage", "lint", "run-examples"])
+def test_bad_utf8_front_matter_has_byte_line_and_cli_exit(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], action: str
+) -> None:
+    root = _framework_root(tmp_path, {"unit-1.yaml": "los:\n  - id: LO-1\n"})
+    guide = root / "study/guides/g.md"
+    guide.write_bytes(b"---\nunit: 1\nprobe: \xff\n---\n# T [coverage: LO-1]\n")
+    path = root / "study/guides"
+    if action == "coverage":
+        result = main([action, str(path), "--root", str(root)])
+    else:
+        result = main([action, str(path)])
+    assert result == 1
+    diagnostic = capsys.readouterr().err
+    byte_offset = len(b"---\nunit: 1\nprobe: ")
+    assert f"{guide}:3: cannot decode UTF-8 at byte offset {byte_offset}" in diagnostic
+    assert "Traceback" not in diagnostic
+
+
+def test_guide_artifacts_constructor_failure_keeps_source_line(tmp_path: Path) -> None:
+    from apcy.yamlio import LoadError
+
+    guide = tmp_path / "g.md"
+    guide.write_text("---\ntitle: okay\nvalue: !!timestamp bad\n---\n# Heading\n", encoding="utf-8")
+    with pytest.raises(LoadError, match=rf"{guide}:3: YAML error:"):
+        list(guide_artifacts(guide))
+
+
+def test_guide_artifacts_decode_failure_keeps_byte_offset_and_line(tmp_path: Path) -> None:
+    from apcy.yamlio import LoadError
+
+    guide = tmp_path / "g.md"
+    guide.write_bytes(b"---\ntitle: okay\nprobe: \xff\n---\n# Heading\n")
+    byte_offset = len(b"---\ntitle: okay\nprobe: ")
+    with pytest.raises(
+        LoadError, match=rf"{guide}:3: cannot decode UTF-8 at byte offset {byte_offset}"
+    ):
+        list(guide_artifacts(guide))
+
+
 def test_require_full_fails_on_empty_framework_index(tmp_path: Path) -> None:
     root = _framework_root(tmp_path, {})
     _, problems = coverage(root / "study/guides", root, True)
@@ -709,5 +788,7 @@ def test_reference_checks_do_not_replace_guide_coverage(tmp_path, monkeypatch):
     )
     assert main(["lint"]) == 1
     assert main(["run-examples"]) == 1
+    # An explicit study root must exist. An empty guide bank still ignores references.
+    (tmp_path / "study/guides").mkdir()
     assert main(["lint", "study/guides"]) == 0
     assert main(["run-examples", "study/guides"]) == 0
