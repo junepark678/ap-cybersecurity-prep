@@ -105,9 +105,9 @@ def check_q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
             bound(
                 "stem",
                 (
-                    "A cart moves forward with velocity v(t)=<<constant_velocity>>+sin t "
-                    "meters per second. "
-                    "Time is in seconds and sine uses radians. From t=<<start>>, how far does it "
+                    "A camera drone flies straight along its flight path at "
+                    "v(t)=<<constant_velocity>>+sin t meters per second. "
+                    "Time is in seconds; sine uses radians. From t=<<start>>, how far does it "
                     "travel before its speed first reaches <<target_speed>> "
                     "meters per second? Give "
                     "the distance to the nearest thousandth."

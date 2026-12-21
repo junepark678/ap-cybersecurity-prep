@@ -21,7 +21,7 @@ slot:
   planned_key: D
   fingerprint: {task_shape: compute, given: words, concept: distance-until-time-of-given-speed}
 stem:
-  - {type: paragraph, text: 'A cart moves forward with velocity v(t)=2+sin t meters per second. Time is in seconds and sine uses radians. From t=0, how far does it travel before its speed first reaches 2.8 meters per second? Give the distance to the nearest thousandth.'}
+  - {type: paragraph, text: 'A camera drone flies straight along its flight path at v(t)=2+sin t meters per second. Time is in seconds; sine uses radians. From t=0, how far does it travel before its speed first reaches 2.8 meters per second? Give the distance to the nearest thousandth.'}
 options:
   A: '\(0.400\)'
   B: '\(0.927\)'
@@ -29,7 +29,7 @@ options:
   D: '\(2.255\)'
 key: D
 solution:
-  - {type: paragraph, text: 'The first time is the root of 2+sin t=2.8 on [0, pi/2], namely t=arcsin(0.8), approximately 0.927295. Velocity stays positive, so integrate it from zero to that time: 2t+1-cos t is approximately 2.254590, which rounds to 2.255 meters.'}
+  - {type: paragraph, text: 'The first time is the root of 2+sin t=2.8 on [0, pi/2], namely t=arcsin(0.8), approximately 0.927295. The drone keeps moving forward, so integrate its velocity from zero to that time: 2t+1-cos t is approximately 2.254590, which rounds to 2.255 meters.'}
 methods:
   - {name: root-then-integrate-velocity, summary: 'Find the first time the velocity reaches the target speed, then integrate the positive velocity from the starting time.'}
 distractors:
@@ -39,11 +39,11 @@ distractors:
 calculator_path:
   - {op: root, expr: '2+sin(x)-2.8', interval: ['0', 'pi/2'], reads: 'The first root is approximately 0.9272952180 seconds.'}
   - {op: integral, expr: '2+sin(x)', from: '0', to: '0.9272952180', reads: 'The distance is approximately 2.2545904360 meters, rounding to 2.255.'}
-skeleton: 'Find the first time a positive velocity reaches a specified speed, then integrate velocity to obtain distance.'
+skeleton: 'Find the first time the camera drone reaches a specified speed, then integrate its positive velocity to obtain distance along the flight path.'
 params: {constant_velocity: 2, target_speed: '2.8', start: 0}
-scenario: {setting: 'cart track speed trial', objects: [cart, straight track]}
+scenario: {setting: 'camera drone aerial filming run', objects: [camera drone, straight flight path]}
 bindings:
-  - {in: stem, at: '0', text: 'A cart moves forward with velocity v(t)=<<constant_velocity>>+sin t meters per second. Time is in seconds and sine uses radians. From t=<<start>>, how far does it travel before its speed first reaches <<target_speed>> meters per second? Give the distance to the nearest thousandth.'}
+  - {in: stem, at: '0', text: 'A camera drone flies straight along its flight path at v(t)=<<constant_velocity>>+sin t meters per second. Time is in seconds; sine uses radians. From t=<<start>>, how far does it travel before its speed first reaches <<target_speed>> meters per second? Give the distance to the nearest thousandth.'}
   - {in: path, text: '<<constant_velocity>>+sin(x)-<<target_speed>>'}
   - {in: path, text: '<<constant_velocity>>+sin(x)'}
 task: 'how far does it travel before its speed first reaches 2.8 meters per second? Give the distance to the nearest thousandth.'

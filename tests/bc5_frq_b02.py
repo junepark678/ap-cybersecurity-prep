@@ -1,4 +1,4 @@
-"""Independent author check for BC-5 FRQ B02's exponential medication model."""
+"""Independent author check for BC-5 FRQ B02's fading-pigment model."""
 
 from __future__ import annotations
 
@@ -21,10 +21,11 @@ SHARED = [
         "stem",
         "",
         (
-            "In a sealed medication vial, the amount \\(A(t)\\), in milligrams, changes at a rate "
-            "proportional to the amount present. Time \\(t\\) is measured in hours. Initially "
-            "the vial contains \\(<<initial_amount>>\\) milligrams; after \\(<<observed_time>>\\) "
-            "hours it contains \\(<<observed_amount>>\\) milligrams."
+            "Under constant illumination, fading pigment mass \\(A(t)\\) in dyed fabric changes "
+            "at a rate proportional to the pigment mass present. Time \\(t\\) is in hours. "
+            "Initially "
+            "\\(<<initial_amount>>\\) milligrams remain; after \\(<<observed_time>>\\) hours, "
+            "\\(<<observed_amount>>\\) milligrams remain."
         ),
     )
 ]
@@ -33,10 +34,10 @@ TASKS = {
         "Write a differential equation for \\(A\\), solve the initial-value problem using the "
         "observations, and verify that your solution satisfies both observations."
     ),
-    "b": "State the instantaneous rate of change of the medication amount as a function of time.",
+    "b": "State the instantaneous rate of change of the pigment mass as a function of time.",
     "c": (
-        "Using the exponential model determined by the observations, find when the medication "
-        "amount reaches \\(<<target_amount>>\\) milligrams."
+        "Using the exponential model determined by the observations, find when the pigment mass "
+        "reaches \\(<<target_amount>>\\) milligrams."
     ),
     "d": "State the units of the constant \\(k\\) in the rate equation \\(\\frac{dA}{dt}=-kA\\).",
 }
@@ -53,7 +54,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "b": (TASKS["b"], []),
         "c": (
             bc_items.render_binding(TASKS["c"], {"target_amount": Fraction(1536, 25)})
-            + " Give an exact answer and explain why it cannot reach this amount at any other "
+            + " Give an exact answer and explain why it cannot reach this pigment mass "
+            + "at any other "
             "nonnegative time.",
             [("stem", "", TASKS["c"])],
         ),
@@ -120,7 +122,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     need(
         c["answer"]
         == {
-            "text": r"The amount reaches \(61.44\) milligrams at \(t=9\) hours.",
+            "text": r"The pigment mass reaches \(61.44\) milligrams at \(t=9\) hours.",
             "value": "9",
         },
         "c: target time key changed",

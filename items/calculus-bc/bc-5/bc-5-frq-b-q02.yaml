@@ -15,20 +15,19 @@ slot:
 stem:
 - type: paragraph
   text: >-
-    In a sealed medication vial, the amount \(A(t)\), in milligrams, changes at a rate
-    proportional to the amount present. Time \(t\) is measured in hours. Initially the vial
-    contains \(120\) milligrams; after \(3\) hours it contains \(96\) milligrams.
+    Under constant illumination, fading pigment mass \(A(t)\) in dyed fabric changes at a rate
+    proportional to the pigment mass present. Time \(t\) is in hours. Initially \(120\) milligrams
+    remain; after \(3\) hours, \(96\) milligrams remain.
 params: {initial_amount: 120, observed_time: 3, observed_amount: 96}
 bindings:
 - in: stem
   text: >-
-    In a sealed medication vial, the amount \(A(t)\), in milligrams, changes at a rate
-    proportional to the amount present. Time \(t\) is measured in hours. Initially the vial
-    contains \(<<initial_amount>>\) milligrams; after \(<<observed_time>>\) hours it contains
-    \(<<observed_amount>>\) milligrams.
+    Under constant illumination, fading pigment mass \(A(t)\) in dyed fabric changes at a rate
+    proportional to the pigment mass present. Time \(t\) is in hours. Initially \(<<initial_amount>>\)
+    milligrams remain; after \(<<observed_time>>\) hours, \(<<observed_amount>>\) milligrams remain.
 scenario:
-  setting: medication vial decay observation
-  objects: [sealed medication vial, medication amount, elapsed time]
+  setting: fading pigment under constant illumination
+  objects: [dyed fabric, fading pigment, pigment mass, exposure time, constant illumination]
 parts:
 - part: a
   slot: {strand: u7-model-verify, calculator: {class: none, ops: []}, answer_form: equation, check: structural, method_named: false, seconds: 270}
@@ -51,7 +50,7 @@ parts:
   solution:
   - type: paragraph
     text: >-
-      Since the amount decreases at a rate proportional to itself, write
+      Since the pigment mass decreases at a rate proportional to itself, write
       \(\frac{dA}{dt}=-kA\) for a positive constant \(k\). Separating variables and using
       \(A(0)=120\) gives \(A(t)=120e^{-kt}\).
   - type: paragraph
@@ -71,8 +70,8 @@ parts:
     not_earned: Uses a rate independent of \(A\), gives a positive growth rate, or does not state a differential equation.
     methods: [exponential-decay-ivp]
     examples:
-      earning: {response: 'Because the amount decreases proportionally, \(\frac{dA}{dt}=-kA\) with \(k>0\).', verdict: 'Earned: this is the proportional decay differential equation.'}
-      not_earning: {response: '\(\frac{dA}{dt}=-k\), so the amount decreases by a constant amount per hour.', verdict: 'Not earned: this rate is not proportional to the amount present.'}
+      earning: {response: 'Because the pigment mass decreases proportionally, \(\frac{dA}{dt}=-kA\) with \(k>0\).', verdict: 'Earned: this is the proportional decay differential equation.'}
+      not_earning: {response: '\(\frac{dA}{dt}=-k\), so the pigment mass decreases by a constant amount per hour.', verdict: 'Not earned: this rate is not proportional to the pigment mass present.'}
   - id: a2
     skill_group: 1.E-1.F
     kind: procedure
@@ -102,9 +101,9 @@ parts:
   tags: {unit: 7, skill_groups: [1.C-1.D, 1.E-1.F]}
   stem:
   - type: paragraph
-    text: State the instantaneous rate of change of the medication amount as a function of time.
-  task: State the instantaneous rate of change of the medication amount as a function of time.
-  skeleton: Differentiate the exponential amount function with respect to time.
+    text: State the instantaneous rate of change of the pigment mass as a function of time.
+  task: State the instantaneous rate of change of the pigment mass as a function of time.
+  skeleton: Differentiate the exponential pigment-mass function with respect to time.
   params: {}
   bindings: []
   answer: {text: '\(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}\).'}
@@ -113,7 +112,7 @@ parts:
     text: >-
       Differentiating \(A(t)=120e^{-t\ln(5/4)/3}\) gives
       \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) milligrams per hour.
-  methods: [{name: differentiate-exponential-model, summary: Apply the chain rule to the exponential amount function.}]
+  methods: [{name: differentiate-exponential-model, summary: Apply the chain rule to the exponential pigment-mass function.}]
   space: {pages: 1, fits: One chain-rule derivative fits in a line.}
   rubric:
   - id: b1
@@ -122,7 +121,7 @@ parts:
     earns: Shows the chain-rule derivative of an exponential model, including the factor \(-\frac{\ln(5/4)}{3}\) from the exponent.
     not_earned: Omits the derivative of the exponent or gives no derivative setup.
     methods: [differentiate-exponential-model]
-    setup: Differentiate the stated exponential amount function and include the derivative of its exponent.
+    setup: Differentiate the stated exponential pigment-mass function and include the derivative of its exponent.
     examples:
       earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\left(-\frac{\ln(5/4)}{3}\right)\).', verdict: 'Earned: the chain-rule factor is included.'}
       not_earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the derivative of the exponent is missing.'}
@@ -142,29 +141,29 @@ parts:
   stem:
   - type: paragraph
     text: >-
-      Using the exponential model determined by the observations, find when the medication
-      amount reaches \(61.44\) milligrams. Give an exact answer and explain why it cannot reach
-      this amount at any other nonnegative time.
+      Using the exponential model determined by the observations, find when the pigment mass
+      reaches \(61.44\) milligrams. Give an exact answer and explain why it cannot reach
+      this pigment mass at any other nonnegative time.
   task: >-
-    Using the exponential model determined by the observations, find when the medication amount
-    reaches \(61.44\) milligrams. Give an exact answer and explain why it cannot reach this amount
+    Using the exponential model determined by the observations, find when the pigment mass
+    reaches \(61.44\) milligrams. Give an exact answer and explain why it cannot reach this pigment mass
     at any other nonnegative time.
-  skeleton: Solve the exponential equation for time, then use strict decrease of the amount for nonnegative time to establish uniqueness.
+  skeleton: Solve the exponential equation for time, then use strict decrease of pigment mass for nonnegative time to establish uniqueness.
   params: {target_amount: 61.44}
   bindings:
   - in: stem
-    text: 'Using the exponential model determined by the observations, find when the medication amount reaches \(<<target_amount>>\) milligrams.'
-  answer: {text: 'The amount reaches \(61.44\) milligrams at \(t=9\) hours.', value: '9'}
+    text: 'Using the exponential model determined by the observations, find when the pigment mass reaches \(<<target_amount>>\) milligrams.'
+  answer: {text: 'The pigment mass reaches \(61.44\) milligrams at \(t=9\) hours.', value: '9'}
   solution:
   - type: paragraph
     text: >-
       Set \(61.44=120e^{-t\ln(5/4)/3}\). Since \(61.44/120=(4/5)^3\),
       \(e^{-t\ln(5/4)/3}=e^{-3\ln(5/4)}\), so \(t=9\) hours. Because
-      \(\frac{dA}{dt}<0\) for \(t\geq0\), the amount is strictly decreasing and can equal
+      \(\frac{dA}{dt}<0\) for \(t\geq0\), the pigment mass is strictly decreasing and can equal
       \(61.44\) milligrams only once.
   - type: paragraph
     text: >-
-      Since \(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}A(t)<0\) for \(t\geq0\), the amount is strictly
+      Since \(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}A(t)<0\) for \(t\geq0\), the pigment mass is strictly
       decreasing. It therefore can equal \(61.44\) milligrams at most once, and the displayed
       time shows that it does reach this value.
   methods: [{name: solve-target-and-monotonicity, summary: "Solve the target equation directly or compare successive decay ratios, then use monotonicity to establish uniqueness."}]
@@ -178,7 +177,7 @@ parts:
     methods: [solve-target-and-monotonicity]
     examples:
       earning: {response: '\(61.44/120=(4/5)^3\), so the target is three observation intervals after time zero.', verdict: 'Earned: the target is correctly related to the decay ratio.'}
-      not_earning: {response: '\(120=96e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the target and initial amount are interchanged.'}
+      not_earning: {response: '\(120=96e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the target and initial pigment mass are interchanged.'}
   - id: c2
     skill_group: 3.E-3.G
     kind: interpretation
@@ -197,7 +196,7 @@ parts:
     methods: [solve-target-and-monotonicity]
     examples:
       earning: {response: '\(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}A(t)<0\), so \(A\) is strictly decreasing and reaches the target at most once.', verdict: 'Earned: strict decrease establishes uniqueness.'}
-      not_earning: {response: 'The exponential model reaches every amount only once.', verdict: 'Not earned: the response does not justify uniqueness on the stated domain.'}
+      not_earning: {response: 'The exponential model reaches every pigment mass only once.', verdict: 'Not earned: the response does not justify uniqueness on the stated domain.'}
 - part: d
   slot: {strand: u4-rate-meaning, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 90}
   tags: {unit: 4, skill_groups: [4.A-4.E]}
