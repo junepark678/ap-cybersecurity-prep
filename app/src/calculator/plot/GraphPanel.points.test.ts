@@ -17,10 +17,10 @@ describe('the graph panel lists the points it finds and lets the student choose 
   const queue: (() => void)[] = [];
   afterEach(() => { if (host) render(null, host); host?.remove(); host = null; queue.length = 0; });
 
-  function mount(functions: PlotFunction[]): void {
+  function mount(functions: PlotFunction[], state = defaultPlotState()): void {
     host = document.createElement('div');
     document.body.append(host);
-    act(() => { render(h(GraphPanel, { functions, state: defaultPlotState(), onStateChange: () => {}, schedule: task => queue.push(task), now: () => 0 }), host!); });
+    act(() => { render(h(GraphPanel, { functions, state, onStateChange: () => {}, schedule: task => queue.push(task), now: () => 0 }), host!); });
   }
   /** Runs every scheduled turn, and the turns of the jobs that start once those have rendered (the points after the drawing). */
   const runTurns = (): void => {
@@ -107,8 +107,19 @@ describe('the graph panel lists the points it finds and lets the student choose 
     expect(status()).toBe(graphText.pointsEmptyKind);
   });
 
-  it('steps between the roots the list and the legend show, and between no others: (x-1)(x-1.001) has two a thousandth apart', () => {
-    mount([{ id: 'p', text: '(x-1)(x-1.001)' }]);
+  it('lists and announces cancellation uncertainty as an interval', () => {
+    const state = defaultPlotState();
+    mount([{ id: 'p', text: 'x^5-5*x^4+10*x^3-10*x^2+5*x-1' }],
+      { ...state, viewport: { ...state.viewport, xMin: 0.99, xMax: 1.01 } });
+    runTurns();
+    const notes = host!.querySelector('.Graph__notes');
+    expect(notes?.textContent).toMatch(/possible root between [\d.]+ and [\d.]+/);
+    expect(status()).toContain(notes!.textContent!);
+    expect(options().some(option => option.startsWith('Root'))).toBe(false);
+  });
+
+  it('steps between the roots the list and the legend show, and between no others: (x-1)(x-1.001953125) has two roots less than two thousandths apart', () => {
+    mount([{ id: 'p', text: '(x-1)(x-1.001953125)' }]);
     const button = (name: string): HTMLButtonElement => [...host!.querySelectorAll<HTMLButtonElement>('button')].find(candidate => candidate.textContent === name)!;
     const press = (name: string): void => { act(() => { button(name).click(); }); };
     const facts = (): string => host!.querySelector('.Graph__facts')!.textContent ?? '';
@@ -119,14 +130,14 @@ describe('the graph panel lists the points it finds and lets the student choose 
     press(graphText.traceNext);
     expect(readout()).toBe(graphText.traceRootsPending);
     runTurns();
-    expect(options().filter(option => option.startsWith('Root'))).toEqual(['Root of y1(1, 0)', 'Root of y1(1.001, 0)']);
-    expect(facts()).toContain('Roots at x = 1, 1.001.');
+    expect(options().filter(option => option.startsWith('Root'))).toEqual(['Root of y1(1, 0)', 'Root of y1(1.001953125, 0)']);
+    expect(facts()).toContain('Roots at x = 1, 1.00195.');
     press(graphText.traceNext);
     expect(readout()).toBe('Root of y1: x = 1, y = 0.');
     expect(selected()).toBe('Root of y1(1, 0)');
     press(graphText.traceNext);
-    expect(readout()).toBe('Root of y1: x = 1.001, y = 0.');
-    // Back from 1.001 is 1, a thousandth away (found by review: the drawing alone had only 1.001, so there was no root behind it).
+    expect(readout()).toBe('Root of y1: x = 1.001953125, y = 0.');
+    // Back from 1.001953125 is 1, a thousandth away (found by review: the drawing alone had only 1.001953125, so there was no root behind it).
     press(graphText.tracePrevious);
     expect(readout()).toBe('Root of y1: x = 1, y = 0.');
     press(graphText.tracePrevious);

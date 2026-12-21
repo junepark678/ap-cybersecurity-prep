@@ -58,13 +58,18 @@ if (!positivePassed(positive, 18)) {
   console.error('FAIL: required calculator file cases');
   process.exitCode = 1;
 } else {
-  const negative = run('negative', [spec, ...config, '--project=chromium-file', '--grep=standalone scalar', '--workers=1'], 'standalone');
-  const notesNegative = run('negative-notes', [spec, ...config, '--project=chromium-file', '--grep=standalone points', '--workers=1'], 'notes');
-  const numericFailed = negativeFailed(negative, 'ME1.7 standalone scalar corpus', message =>
-    message.startsWith('Error: ME1.7 seeded numeric assertion\n') && /Received:\s+1(?:\s|$)/.test(message));
-  const notesFailed = negativeFailed(notesNegative, 'ME1.7 standalone points corpus', message =>
-    message.startsWith('Error: a step function: zero on a stretch, not at a point: notes\n') && message.includes('Array []') && message.includes('"kind": "zero"'));
-  if (!numericFailed || !notesFailed) {
+  const controlsPassed = ['chromium-file', 'webkit-file'].map(project => {
+    const suffix = project === 'chromium-file' ? '' : '-webkit';
+    const settings = [spec, ...config, `--project=${project}`, '--workers=1'];
+    const negative = run(`negative${suffix}`, [...settings, '--grep=standalone scalar'], 'standalone');
+    const notesNegative = run(`negative-notes${suffix}`, [...settings, '--grep=standalone points'], 'notes');
+    const numericFailed = negativeFailed(negative, 'ME1.7 standalone scalar corpus', message =>
+      message.startsWith('Error: ME1.7 seeded numeric assertion\n') && /Received:\s+1(?:\s|$)/.test(message));
+    const notesFailed = negativeFailed(notesNegative, 'ME1.7 standalone points corpus', message =>
+      message.startsWith('Error: a step function: zero on a stretch, not at a point: notes\n') && message.includes('Array []') && message.includes('"kind": "zero"'));
+    return numericFailed && notesFailed;
+  });
+  if (!controlsPassed.every(Boolean)) {
     console.error('FAIL: negative control did not fail on the expected assertion');
     process.exitCode = 1;
   } else {

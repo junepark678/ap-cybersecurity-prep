@@ -13,6 +13,7 @@ export interface CheckedRoots {
   readonly roots: readonly number[];
   readonly zeroSpans: readonly (readonly [string, string])[];
   readonly complete: boolean;
+  readonly hasRootBands?: boolean;
 }
 
 /**
@@ -43,6 +44,7 @@ export function factsOf(curve: Curve, view: Viewport, columns: number, checked?:
     return parts.join(' ');
   }
   const spans = checked ? checked.zeroSpans : curve.zeroSpans.map(([from, to]) => [formatAt(from, resolution), formatAt(to, resolution)] as const);
+  if (checked?.hasRootBands) parts.push(graphText.pointsBandsFound);
   if (spans.length) {
     const list = spans.slice(0, 4).map(([from, to]) => graphLine('spanFromTo', { from, to })).join(', ') + (spans.length > 4 ? ', ...' : '');
     parts.push(graphLine(checked ? 'zeroFrom' : 'zeroOn', { list }));
@@ -52,6 +54,6 @@ export function factsOf(curve: Curve, view: Viewport, columns: number, checked?:
   if (roots.length) {
     const id = partial ? (curve.rootsLimited ? 'rootsFoundMore' : 'rootsFound') : curve.rootsLimited ? 'rootsMore' : 'rootsAt';
     parts.push(graphLine(id, { list: formatDistinct(roots, resolution).join(', ') }));
-  } else if (visible > 0 && spans.length === 0) parts.push(partial ? graphText.noRootsFound : graphText.noRoots);
+  } else if (visible > 0 && spans.length === 0 && !checked?.hasRootBands) parts.push(partial ? graphText.noRootsFound : graphText.noRoots);
   return parts.join(' ');
 }

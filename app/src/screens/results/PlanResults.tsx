@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { annotationsFor, planAnnotationStore, planScope, planSurface, type AnnotationStore } from '../../annotations';
 import { Disclosure, Segmented, Tabs, tabIds, tabPanel } from '../../components';
 import type { VersionedAnswers, VersionedQuestions } from '../../content/types';
@@ -58,6 +58,17 @@ function progressOf(frqs: readonly FrqView[]) {
   return { decided, total, done: total > 0 && decided === total && frqs.every(frq => frq.criteria !== null) };
 }
 
+function CriterionExamples({ feedback, scope }: { feedback: NonNullable<FrqCriterion['feedback']>; scope: string }) {
+  const entries = [
+    ['earning', text.planMarkEarningExample, feedback.examples.earning],
+    ['not-earning', text.planMarkNonEarningExample, feedback.examples.not_earning],
+  ] as const;
+  return <dl class="PlanMark__examples">{entries.map(([id, label, { response, verdict }]) => <div key={id} data-example={id}>
+    <dt>{label}</dt>
+    <dd><PlanBlocks blocks={paragraphs([response, verdict])} scope={domId(scope, id)} /></dd>
+  </div>)}</dl>;
+}
+
 function Question({ frq, prompt, figures, onJudge, shown, saving, highlights }: {
   frq: FrqView; prompt: VersionedQuestions['items'][number] | undefined; figures?: FigureSource; onJudge: Judge; shown: Shown; saving: boolean;
   highlights: AnnotationStore;
@@ -67,7 +78,8 @@ function Question({ frq, prompt, figures, onJudge, shown, saving, highlights }: 
   const key = frq.item.id;
   const total = frq.criteria?.length ?? 0;
   return <div class="PlanMark" {...data('question', key)}>
-    <p class="PlanMark__subject">{frq.item.subject === null ? text.planMarkNoSubject : t('planMarkSubject', { subject: frq.item.subject })}</p>
+    {frq.item.subject !== null ? <p class="PlanMark__subject">{t('planMarkSubject', { subject: frq.item.subject })}</p>
+      : !frq.criteria?.[0]?.feedback ? <p class="PlanMark__subject">{text.planMarkNoSubject}</p> : null}
     <section class="PlanMark__block" aria-labelledby={domId('mark-prompt', key)}>
       <h4 id={domId('mark-prompt', key)}>{text.planMarkPrompt}</h4>
       {/* The prompt's saved highlights, painted to read: nothing reopens them here (ADR 0007). A passage (#373) comes
@@ -97,11 +109,19 @@ function Question({ frq, prompt, figures, onJudge, shown, saving, highlights }: 
           <div class="PlanMark__rule">
             <span class="PlanMark__number">{t('planMarkCriterion', { number: index + 1 })}</span>
             <span class="PlanMark__points">{criterion.points === 1 ? text.planMarkCriterionPointOne : t('planMarkCriterionPoints', { points: criterion.points })}</span>
+            {criterion.feedback ? <p class="PlanMark__tags">
+              <span>{t('paperPart', { part: criterion.feedback.part })}</span>
+              <span>{t('rubricUnit', { unit: criterion.feedback.unit })}</span>
+              <span>{t('planMarkSkillGroup', { group: criterion.feedback.skill_group })}</span>
+            </p> : null}
             {/* The criterion is answer content: its formulas are drawn as MathML, as the prompt's are (ADR 0005). */}
             <PlanBlocks blocks={paragraphs([criterion.text])} scope={domId('mark-criterion', key, criterion.id)} class="PlanMark__text" />
+            {criterion.feedback ? <CriterionExamples feedback={criterion.feedback} scope={domId('mark-examples', key, criterion.id)} /> : null}
           </div>
           <Segmented name={domId('judge', key, criterion.id)} size={COMPACT} hideLegend
-            legend={t('planMarkCriterionName', { number: index + 1, part, question: frq.item.number })}
+            legend={criterion.feedback
+              ? t('planMarkPartCriterionName', { number: index + 1, part, question: frq.item.number, writtenPart: criterion.feedback.part })
+              : t('planMarkCriterionName', { number: index + 1, part, question: frq.item.number })}
             options={CHOICES} value={toJudgment(shown(key, criterion.id, criterion.decision))}
             onChange={judgment => { void onJudge(key, criterion.id, toDecision(judgment)); }} />
         </li>)}</ol>
@@ -133,13 +153,21 @@ function Marking({ frqs, questions, figures, state, selected, onSelect, onJudge,
   const done = !saving && progress.done;
   const promptOf = (frq: FrqView) => questions.get(frq.module)?.items.find(item => item.id === frq.item.id);
   const highlights = useMemo(() => planAnnotationStore(state.items), [state.items]);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const summaryLink = useCallback((link: HTMLAnchorElement | null) => {
+    if (!link) return;
+    // A judgment can remove the link while it has focus. The ref cleanup runs before the link leaves the DOM.
+    return () => {
+      if (link.ownerDocument.activeElement === link) heading.current?.focus();
+    };
+  }, []);
   return <div class="PlanMarking" data-judged={String(Object.keys(state.decisions).length)}>
     <div class="PlanMarking__progress">
-      <h3>{text.planMarkQuestions}</h3>
+      <h3 ref={heading} tabIndex={-1}>{text.planMarkQuestions}</h3>
       <p {...data('figure', 'mark-progress')}>
         {saving ? text.planMarkSavingFigure : t('planMarkProgress', { decided, total: criteria })}{done ? <span> {text.planMarkDone}</span> : null}
       </p>
-      {done ? <a href={`#${tabIds(VIEWS, SUMMARY).tab}`} onClick={event => { event.preventDefault(); onSummary(); }}>{text.planMarkSummary}</a> : null}
+      {done ? <a ref={summaryLink} href={`#${tabIds(VIEWS, SUMMARY).tab}`} onClick={event => { event.preventDefault(); onSummary(); }}>{text.planMarkSummary}</a> : null}
     </div>
     <Tabs label={text.planMarkQuestions} prefix={MARKS} size={COMPACT} selected={selected} onSelect={onSelect}
       tabs={frqs.map(frq => ({
@@ -237,7 +265,12 @@ export function PlanResults({ session, state, onJudge, figures }: { session: Pla
   return <section class="PlanResults" aria-labelledby="plan-results-title" {...data('results', 'plan')}>
     <h2 id="plan-results-title">{text.planResultsTitle}</h2>
     {/* One live region for both views, always present so a change in it is announced wherever the student is. */}
-    <p class="PlanResults__saving" role="status" {...data('figure', 'saving')}>{pending ? text.planResultsPending : settled && !state.saveFailed ? announcement : ''}</p>
+    {/* The shell can repeat the save alert on Linux, where Orca misses the page's alert.
+        In the browser only the existing alert speaks the error and offers Retry. */}
+    <p class="PlanResults__saving" role="status" {...data('figure', 'saving')}
+      data-save-error={state.saveFailed && !pending ? text.planSaveError : undefined}>
+      {pending ? text.planResultsPending : settled && !state.saveFailed ? announcement : ''}
+    </p>
     <Tabs label={text.resultsViews} prefix={VIEWS} selected={view} onSelect={setView}
       tabs={[{ id: SUMMARY, label: text.resultsTabSummary }, ...(model.frqs.length ? [{ id: MARK, label: text.planResultsTabMark }] : []),
         ...(reviewing ? [{ id: REVIEW, label: text.resultsTabReview }] : [])]} />

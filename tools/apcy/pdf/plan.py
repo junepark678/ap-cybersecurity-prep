@@ -95,7 +95,7 @@ class PlanDocument(Document):
         super().__init__(title, section, heading)
         self.references: list[str] = []
         self.owner = section
-        # Key and rubric text a student document must not print: keys, worked answers and criteria.
+        # Key and rubric text a student document must not print.
         self.withheld: list[str] = []
         # The authored text the document prints, as written, for the check before typesetting.
         self.sources: list[str] = []
@@ -292,8 +292,12 @@ def _withheld(answers: dict[str, Record]) -> list[str]:
         key = answer.get("key", [])
         values.extend(key if isinstance(key, list) else [key])
         values.append(answer.get("rationale", ""))
-        criteria = answer.get("scoring", {}).get("criteria", [])
-        values.extend(criterion["text"] for criterion in criteria)
+        scoring = answer.get("scoring", {})
+        values.extend(criterion["text"] for criterion in scoring.get("criteria", []))
+        for part in scoring.get("feedback", {}).get("parts", []):
+            for criterion in part["criteria"]:
+                for example in criterion["examples"].values():
+                    values.extend((example["response"], example["verdict"]))
     return sorted({value for value in values if len(_content(value)) >= WITHHELD_MINIMUM})
 
 
