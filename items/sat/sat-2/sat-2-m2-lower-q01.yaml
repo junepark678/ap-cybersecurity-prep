@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q01
+slot:
+  number: 1
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: equate-linear-expressions
+  concept: linear-equation
+  evidence_kind: symbolic
+  direction: find-intersection
+stem:
+- type: paragraph
+  text: For what value of (x) do the expressions (3x+7) and (5x-1) have the same value?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Set (3x+7=5x−1). Adding 1 and subtracting 3x gives 8=2x, so x=4. Both expressions
+    then equal 19.
+- type: paragraph
+  text: Choice A is incorrect. Reverses the signs when moving both variable and constant terms.
+- type: paragraph
+  text: Choice B is incorrect. Combines the variable terms with the wrong sign, then divides.
+- type: paragraph
+  text: Choice C is incorrect. Treats the right side 8 as x after reaching 2x=8, with an additional mistaken
+    halving.
+distractors:
+- option: A
+  error: reverses-equation
+  note: Reverses the signs when moving both variable and constant terms.
+- option: B
+  error: moves-variable-wrong-way
+  note: Combines the variable terms with the wrong sign, then divides.
+- option: C
+  error: forgets-variable-coefficient
+  note: Treats the right side 8 as x after reaching 2x=8, with an additional mistaken halving.
+skeleton: Set two linear expressions equal and isolate the variable.
+params:
+  a: 3
+  b: 7
+  c: 5
+  d: 1
+task: For what value of (x) do the expressions (3x+7) and (5x−1) have the same value?
+bindings:
+- in: stem
+  text: For what value of (x) do the expressions (<<a>>x+<<b>>) and (<<c>>x-<<d>>) have the same value?
+options:
+  A: −12
+  B: −7
+  C: −1
+  D: '4'
+key: D
