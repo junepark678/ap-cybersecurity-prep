@@ -1,0 +1,61 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q06
+slot:
+  number: 35
+  module: mcq-b
+  unit: 2
+  strand: u2-average-vs-instant
+  skill_group: 1.E-1.F
+  representation: tabular
+  figure: none
+  family: general
+  context: applied
+  calculator: {class: neutral, ops: []}
+  answer_form: exact-number
+  check: exact
+  difficulty: easy
+  seconds: 110
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: estimate, given: table, concept: average-rate-versus-estimate-from-table}
+stem:
+- type: paragraph
+  text: At a restoration nursery, the number of young trees in a monitored plot was recorded at two times.
+- type: table
+  columns: [Time (hours), '2', '5']
+  rows:
+  - [Number of young trees, '140', '230']
+  alt: 'Table of values. Time (hours) = 2, 5; Number of young trees = 140, 230.'
+- type: paragraph
+  text: What was the average rate of change in the number of young trees over the recorded interval, in trees per hour?
+options:
+  A: '\(25\)'
+  B: '\(30\)'
+  C: '\(43\)' 
+  D: '\(61\)'
+key: B
+solution:
+- type: paragraph
+  text: 'Average rate of change is (230 minus 140) divided by (5 minus 2), which is 30 trees per hour.'
+methods:
+- name: average-rate-quotient
+  summary: Divide the change in the measured quantity by the elapsed time.
+- name: secant-slope-from-table
+  summary: Treat the two table entries as points and find the slope of the secant line.
+distractors:
+- {option: A, error: divide-by-total-time, note: Divides the increase of 90 trees by the ending time 5 rather than the elapsed time 3.}
+- {option: C, error: use-endpoint-average, note: 'Averages the two population counts rather than finding their rate of change.'}
+- {option: D, error: use-elapsed-time-multiplier, note: Multiplies the population increase by elapsed time instead of dividing by it.}
+skeleton: Find the average rate of change from two rows of an applied measurement table.
+params: {time_start: 2, time_end: 5, count_start: 140, count_end: 230}
+bindings:
+- {in: stem, at: '1.columns.0', text: 'Time (hours)'}
+- {in: stem, at: '1.columns.1', text: '<<time_start>>'}
+- {in: stem, at: '1.rows.0.0', text: 'Number of young trees'}
+- {in: stem, at: '1.rows.0.1', text: '<<count_start>>'}
+- {in: stem, at: '1.columns.2', text: '<<time_end>>'}
+- {in: stem, at: '1.rows.0.2', text: '<<count_end>>'}
+task: What was the average rate of change in the number of young trees over the recorded interval, in trees per hour?
+scenario: {setting: restoration nursery, objects: [young trees, monitored plot]}
