@@ -1,0 +1,58 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-4
+id: bc-4-mcq-b-q09
+slot:
+  number: 38
+  module: mcq-b
+  unit: 6
+  strand: u6-ftc-evaluate
+  skill_group: 1.C-1.D
+  representation: verbal
+  figure: none
+  family: general
+  context: applied
+  calculator: {class: active, ops: [integral]}
+  answer_form: decimal-3
+  check: numeric
+  difficulty: medium
+  seconds: 160
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint: {task_shape: compute, given: words, concept: net-change-from-rate-description}
+stem:
+  - type: paragraph
+    text: >-
+      At time \(t\) days after a promotion begins, a service expects to gain \(120+18t\) and lose \(35+6.01t^2\) subscriber accounts per day. Find the expected net change in the first 5 days, to the nearest thousandth.
+options:
+  A: '\(175.000\)'
+  B: '\(399.583\)'
+  C: '\(825.000\)'
+  D: '\(1250.417\)'
+key: B
+solution:
+  - type: paragraph
+    text: >-
+      Expected net change is the integral of the expected net rate, expected gains minus expected losses:
+      \(\int_0^5[(120+18t)-(35+6.01t^2)]\,dt\).
+      This equals \([85t+9t^2-(6.01/3)t^3]_0^5=399.5833333333\ldots\), which rounds to \(399.583\) expected subscriber accounts.
+methods:
+  - {name: integrate-net-rate, summary: Subtract the expected loss rate from the expected gain rate and integrate over the five-day interval.}
+  - {name: net-gains-minus-losses, summary: Integrate each expected rate over the interval and subtract expected losses from expected gains.}
+distractors:
+  - {option: A, error: use-constant-loss-only, note: Integrates only the constant 35-account daily loss over five days.}
+  - {option: C, error: use-gains-only, note: Integrates the subscriber gain rate but omits subscriber losses.}
+  - {option: D, error: add-rates, note: Adds gains and losses rather than subtracting losses from gains.}
+calculator_path:
+  - {op: integral, expr: (120+18*x)-(35+6.01*x^2), from: '0', to: '5', reads: net change 399.583 subscribers}
+skeleton: Integrate a described gain-minus-loss rate over a time interval to find net change.
+params: {gain_base: 120, gain_rate: 18, loss_base: 35, loss_quadratic: 6.01, days: 5, power: 2}
+bindings:
+  - in: stem
+    text: 'At time \(t\) days after a promotion begins, a service expects to gain \(<<gain_base>>+<<gain_rate>>t\) and lose \(<<loss_base>>+<<loss_quadratic>>t^<<power>>\) subscriber accounts per day. Find the expected net change in the first <<days>> days, to the nearest thousandth.'
+  - in: path
+    text: '(<<gain_base>>+<<gain_rate>>*x)-(<<loss_base>>+<<loss_quadratic>>*x^2)'
+task: Find the expected net change in the first 5 days, to the nearest thousandth.
+scenario:
+  setting: subscription renewal desk
+  objects: [subscription accounts, promotion]
