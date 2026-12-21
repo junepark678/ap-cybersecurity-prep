@@ -41,7 +41,8 @@ PARTS: PartConstants = {
         ],
     ),
     "c": (
-        "Find the sum of the original series at the left endpoint of its interval of convergence",
+        "Determine whether the original series converges at its left endpoint. "
+        "Justify your conclusion. If it converges, find its exact sum.",
         [],
     ),
 }

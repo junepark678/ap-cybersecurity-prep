@@ -112,8 +112,8 @@ parts:
   - part: c
     slot: {strand: u10-geometric, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
     tags: {unit: 10, skill_groups: ['1.E-1.F', '3.B-3.D', '3.E-3.G']}
-    stem: [{type: paragraph, text: 'Find the sum of the original series at the left endpoint of its interval of convergence. Explain why the endpoint series converges and evaluate its sum.'}]
-    task: 'Find the sum of the original series at the left endpoint of its interval of convergence'
+    stem: [{type: paragraph, text: 'Determine whether the original series converges at its left endpoint. Justify your conclusion. If it converges, find its exact sum.'}]
+    task: 'Determine whether the original series converges at its left endpoint. Justify your conclusion. If it converges, find its exact sum.'
     skeleton: Substitute a convergent endpoint into a logarithmic power series and evaluate its exact sum.
     answer: {text: 'The sum at the left endpoint is \(-\ln 2\).', value: '-0.6931471805599453'}
     solution:
