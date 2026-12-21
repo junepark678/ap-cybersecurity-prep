@@ -26,7 +26,16 @@ ITEMS = Path("items/calculus-bc")
 BASE = ITEMS / "bc-1"
 Q01 = "bc-1-frq-b-q01"
 Q02 = "bc-1-frq-a-q02"
-QUESTIONS = [Q02, Q01]
+QUESTIONS = [Q02, Q01]  # the two pilot questions, which the pilot-specific tests below read
+# Every free-response question of form 1 (#356), by id, with the letters of its parts.
+ALL_QUESTIONS = {
+    "bc-1-frq-a-q01": "abcd",
+    Q02: "abcd",
+    Q01: "abcd",
+    "bc-1-frq-b-q02": "abcd",
+    "bc-1-frq-b-q03": "abcd",
+    "bc-1-frq-b-q04": "abc",
+}
 
 
 @pytest.fixture(scope="module")
@@ -783,11 +792,11 @@ def test_the_check_command_prints_the_warning_and_still_passes(
 def test_each_part_has_its_own_hash(items: dict[str, dict[str, Any]]) -> None:
     current = bc_items.hashes(items, BASE)
     parts = {k: v for k, v in current.items() if "/" in k}
-    assert sorted(parts) == [f"{q}/{p}" for q in QUESTIONS for p in "abcd"]
-    assert len(set(parts.values())) == 8
+    assert sorted(parts) == [f"{q}/{p}" for q, letters in ALL_QUESTIONS.items() for p in letters]
+    assert len(set(parts.values())) == 23
     assert all(len(v) == 64 for v in parts.values())
     mcq = {k: v for k, v in current.items() if "/" not in k}
-    assert len(mcq) == len(items) - len(QUESTIONS)
+    assert len(mcq) == len(items) - len(ALL_QUESTIONS)
 
 
 def test_what_the_scorer_reads_enters_the_part_hash(items: dict[str, dict[str, Any]]) -> None:
@@ -857,7 +866,7 @@ def test_the_projection_of_a_question_is_read_from_the_record(
     projected = bc_items.projection(form, items)
     assert schema_violations(Path("projection.yaml"), "bc-projection", projected) == []
     rows = {row["id"]: row for row in projected["items"] if "parts" in row}
-    assert sorted(rows) == sorted(QUESTIONS)
+    assert sorted(rows) == sorted(ALL_QUESTIONS)
     row = rows[Q01]
     assert row["figure"] == "derivative-graph" and row["practice_points"] == [1, 4, 4, 0]
     assert [p["seconds"] for p in row["parts"]] == [180, 180, 180, 270]
@@ -869,10 +878,16 @@ def test_the_projection_of_a_question_is_read_from_the_record(
         "procedure",
         "justification",
     ]
-    found, warnings = bc_conform.conform(projected, form, False)
-    assert found == [] and warnings
-    found, warnings = bc_conform.keys_check(projected, form, False)
-    assert found == [] and any("2 of 6 free-response" in w for w in warnings)
+    # Every slot is drafted, so neither check has a warning left ...
+    assert bc_conform.conform(projected, form, False) == ([], [])
+    assert bc_conform.keys_check(projected, form, False) == ([], [])
+    # ... and with the last question left out each one still names the missing work.
+    fewer = {k: v for k, v in items.items() if k != "bc-1-frq-b-q04"}
+    partial = bc_items.projection(form, fewer)
+    found, warnings = bc_conform.conform(partial, form, False)
+    assert found == [] and any("1 of 48 slots have no item" in w for w in warnings)
+    found, warnings = bc_conform.keys_check(partial, form, False)
+    assert found == [] and any("5 of 6 free-response" in w for w in warnings)
 
 
 def test_an_edit_of_a_record_is_a_conform_difference(
@@ -944,17 +959,23 @@ def test_the_plan_source_is_a_v2_paper_item_with_parts_and_a_scoring_record(
     plan = json.loads((source / "plan.json").read_text(encoding="utf-8"))
     modules = {m["id"]: m for m in plan["modules"]}
     assert list(modules) == ["mcq-a", "mcq-b", "frq-a", "frq-b"]
-    for module, name in (("frq-a", Q02), ("frq-b", Q01)):
-        (entry,) = modules[module]["items"]
+    held = {
+        "frq-a": ["bc-1-frq-a-q01", Q02],
+        "frq-b": [Q01, "bc-1-frq-b-q02", "bc-1-frq-b-q03", "bc-1-frq-b-q04"],
+    }
+    for module, name in ((module, name) for module, names in held.items() for name in names):
+        (entry,) = [e for e in modules[module]["items"] if e["id"] == name]
         assert entry["id"] == name and entry["kind"] == "paper" and entry["options"] == []
         assert entry["response"] == "paper"
-        assert [p["part"] for p in entry["parts"]] == ["a", "b", "c", "d"]
+        assert [p["part"] for p in entry["parts"]] == list(ALL_QUESTIONS[name])
         keys = json.loads((source / f"keys/{module}.json").read_text(encoding="utf-8"))
         scoring = keys[name]["scoring"]
         plan_points = [pt["id"] for p in plan_of(form, name)["parts"] for pt in p["points"]]
         assert [c["id"] for c in scoring["criteria"]] == plan_points
         assert sum(c["points"] for c in scoring["criteria"]) == scoring["points"] == 9
         assert keys[name]["rationale"].startswith("(a)\n")
+    for module, names in held.items():
+        assert [e["id"] for e in modules[module]["items"]] == names
     assert modules["frq-a"]["tools"]["calculator"]["mode"] == "graphing"
     assert modules["frq-b"]["tools"]["calculator"]["mode"] == "off"
     assert (source / f"figures/{Q01}.svg").is_file()

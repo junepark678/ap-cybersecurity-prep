@@ -80,6 +80,18 @@
   .Graph__table thead th { position: sticky; top: 0; background: var(--colour-bar); font-family: var(--font-ui); font-weight: var(--weight-bold); }
   .Graph__table tbody th { font-weight: var(--weight-regular); }
 
+  /* Where the shaded regions of a system overlap (#376): a status line under the legend, marked by a double rule, not colour. */
+  .Graph__overlap { margin: 0; padding: 6px 10px; border-left: 4px double var(--colour-ink); font-size: 14px; overflow-wrap: anywhere; }
+
+  /* Forced colours (#376): the canvas draws in the system's text colour on its background, read from these two properties,
+     and the legend's swatches follow; curves and regions stay apart by dash, hatch direction and name. */
+  @media (forced-colors: active) {
+    .Graph__canvas { forced-color-adjust: none; color: CanvasText; background: Canvas; }
+    .Graph__swatch svg { forced-color-adjust: none; }
+    .Graph__swatch line { stroke: CanvasText; }
+    .Graph__swatchTint { fill: transparent; }
+  }
+
   @media (max-width: 480px) {
     .Graph__function { grid-template-columns: 44px minmax(0, 1fr); }
     .Graph__expression { grid-column: 1 / -1; }

@@ -274,7 +274,8 @@ def test_each_committed_ledger_follows_its_form(name: str, batch: bp.Batch) -> N
     assert len(ledger["inventory"]) == 48
     states = {e["id"]: e["state"] for e in ledger["inventory"]}
     assert {i for i, state in states.items() if state == "drafted"} == drafted
-    assert {state for i, state in states.items() if i not in drafted} == {"planned"}
+    # a slot with no record is still `planned`; once the last question is drafted none is left
+    assert {state for i, state in states.items() if i not in drafted} <= {"planned"}
     assert {e["id"] for e in ledger["inventory"]} == set(bp.item_records(form, batch.strands))
 
 

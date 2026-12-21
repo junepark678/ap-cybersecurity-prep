@@ -1,0 +1,495 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-1
+id: bc-1-frq-b-q03
+slot:
+  number: 5
+  module: frq-b
+  scope: bc
+  theme: differential-equation
+  archetype: de-euler-partial-fractions
+  setting: none
+  representations: [analytic]
+  figure: none
+  practice_points: [6, 0, 2, 1]
+stem:
+  - type: paragraph
+    text: >-
+      Let \(y = f(x)\) be the particular solution to the differential equation
+      \(\frac{dy}{dx} = \frac{y(4 - y)}{2}\) with initial condition \(f(0) = 3\).
+params:
+  cap: 4
+  de_den: 2
+  x_init: 0
+  y_init: 3
+bindings:
+  - in: stem
+    text: >-
+      Let \(y = f(x)\) be the particular solution to the differential equation
+      \(\frac{dy}{dx} = \frac{y(<<cap>> - y)}{<<de_den>>}\) with initial condition
+      \(f(<<x_init>>) = <<y_init>>\)
+parts:
+  - part: a
+    slot:
+      strand: u7-euler
+      calculator: {class: none, ops: []}
+      answer_form: exact-number
+      check: exact
+      method_named: true
+      seconds: 180
+    tags:
+      unit: 7
+      skill_groups: ["1.E-1.F"]
+    stem:
+      - type: paragraph
+        text: >-
+          Use Euler's method, starting at \(x = 0\) with two steps of equal size, to approximate
+          \(f(1)\).
+    task: "Use Euler's method, starting at \\(x = 0\\) with two steps of equal size, to approximate \\(f(1)\\)"
+    skeleton: >-
+      Approximate a value of the solution of a differential equation with Euler's method, taking
+      two equal steps from the initial point and recomputing the slope after the first step.
+    params:
+      a_end: 1
+    bindings:
+      - {in: stem, text: '\(x = <<x_init>>\)'}
+      - {in: stem, text: '\(f(<<a_end>>)\)'}
+    answer:
+      text: '\(f(1) \approx \frac{255}{64}\) (3.984375)'
+      value: '255/64'
+    solution:
+      - type: paragraph
+        text: >-
+          Two steps from \(x = 0\) to \(x = 1\) have size \(\frac{1}{2}\). At \((0, 3)\) the slope is
+          \(\frac{3(4 - 3)}{2} = \frac{3}{2}\), so the first step gives
+          \(y = 3 + \frac{1}{2}\cdot\frac{3}{2} = \frac{15}{4}\) at \(x = \frac{1}{2}\).
+      - type: paragraph
+        text: >-
+          At \(\left(\frac{1}{2}, \frac{15}{4}\right)\) the slope is
+          \(\frac{\frac{15}{4}\left(4 - \frac{15}{4}\right)}{2} = \frac{15}{32}\), so the second step
+          gives the approximation.
+      - type: math-display
+        tex: 'f(1) \approx \frac{15}{4} + \frac{1}{2}\cdot\frac{15}{32} = \frac{240}{64} + \frac{15}{64} = \frac{255}{64}'
+    methods:
+      - name: euler-two-steps
+        summary: >-
+          Step size 1/2: add (1/2) times the slope y(4 − y)/2 at each point, from (0, 3) to
+          (1/2, 15/4) to (1, 255/64); a table of x, y, slope and the new y shows the steps.
+    space:
+      pages: 1
+      fits: 'A short table or two lines: the slope and the new value at each of the two steps.'
+    rubric:
+      - id: a1
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Carries out the first step of size \(\frac{1}{2}\) correctly: the slope \(\frac{3}{2}\) at
+          \((0, 3)\) and the value \(\frac{15}{4}\) (or 3.75) at \(x = \frac{1}{2}\).
+        not_earned: >-
+          A step size other than \(\frac{1}{2}\) (a single step of size 1, or steps of size 2), a
+          slope found with \(y = 0\) or with \(x\) in place of \(y\), or the slope used without
+          multiplying by the step size.
+        methods: [euler-two-steps]
+        examples:
+          earning:
+            response: >-
+              \(\frac{dy}{dx} = \frac{3(4 - 3)}{2} = \frac{3}{2}\), so \(y_1 = 3 + \frac{1}{2}\cdot\frac{3}{2} = \frac{15}{4}\)
+            verdict: >-
+              Earned: the slope at the starting point is found and the first step has size
+              \(\frac{1}{2}\).
+          not_earning:
+            response: >-
+              \(\frac{dy}{dx} = \frac{3(4 - 3)}{2} = \frac{3}{2}\), so \(y_1 = 3 + \frac{3}{2} = \frac{9}{2}\)
+            verdict: >-
+              Not earned: the slope is added without multiplying by the step size \(\frac{1}{2}\).
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: answer
+        earns: >-
+          States \(f(1) \approx \frac{255}{64}\) (equivalently the exact decimal 3.984375), from the
+          second step with the slope recomputed at the new point. A value that follows from the
+          student's own first step earns the point.
+        not_earned: >-
+          The second step taken with the slope of the first point (\(\frac{15}{4} + \frac{1}{2}\cdot\frac{3}{2}\)),
+          a second step of the wrong size, or the value at \(x = \frac{1}{2}\) given as the
+          approximation of \(f(1)\).
+        methods: [euler-two-steps]
+        depends: {rule: follows, point: a1}
+        examples:
+          earning:
+            response: >-
+              \(\frac{dy}{dx} = \frac{\frac{15}{4}\cdot\frac{1}{4}}{2} = \frac{15}{32}\), so \(f(1) \approx \frac{15}{4} + \frac{1}{2}\cdot\frac{15}{32} = \frac{255}{64}\)
+            verdict: >-
+              Earned: the slope is recomputed at the new point and the second step gives the value.
+          not_earning:
+            response: >-
+              \(f(1) \approx \frac{15}{4} + \frac{1}{2}\cdot\frac{3}{2} = \frac{9}{2}\)
+            verdict: >-
+              Not earned: the second step uses the slope of the first point, not the slope at
+              \(\left(\frac{1}{2}, \frac{15}{4}\right)\).
+  - part: b
+    slot:
+      strand: u7-euler
+      calculator: {class: none, ops: []}
+      answer_form: statement
+      check: editorial
+      method_named: false
+      seconds: 180
+    tags:
+      unit: 7
+      skill_groups: ["1.E-1.F", "3.E-3.G"]
+    stem:
+      - type: paragraph
+        text: >-
+          Euler's method, starting at \(x = 0\) with two steps of equal size, is used to approximate
+          \(f(1)\). Is the approximation less than \(f(1)\) or greater than \(f(1)\)? Give a reason
+          for your answer.
+    task: "Is the approximation less than \\(f(1)\\) or greater than \\(f(1)\\)"
+    skeleton: >-
+      Decide whether a two-step Euler approximation is an underestimate or an overestimate from the
+      sign of the second derivative of the solution, and account for the second step, which starts
+      at the first Euler point and not on the graph.
+    params:
+      b_end: 1
+    bindings:
+      - in: stem
+        text: >-
+          Euler's method, starting at \(x = <<x_init>>\) with two steps of equal size, is used to
+          approximate \(f(<<b_end>>)\)
+      - in: stem
+        text: >-
+          Is the approximation less than \(f(<<b_end>>)\) or greater than \(f(<<b_end>>)\)
+    answer:
+      text: 'Greater than f(1): f is concave down (d²y/dx² = (2 − y)·dy/dx < 0), so each step ends above the graph, and the second step, which starts higher than the graph, still ends above it because 2y − y²/4 is strictly increasing on [3, 4] (its derivative 2 − y/2 is positive on [3, 4))'
+    solution:
+      - type: paragraph
+        text: >-
+          Differentiate \(\frac{dy}{dx} = \frac{y(4 - y)}{2} = 2y - \frac{y^2}{2}\) with respect to
+          \(x\).
+      - type: math-display
+        tex: '\frac{d^2y}{dx^2} = \left(2 - y\right)\frac{dy}{dx}'
+      - type: paragraph
+        text: >-
+          On the solution, \(f(0) = 3\) and \(\frac{dy}{dx} > 0\) when \(0 < y < 4\), so \(f\)
+          increases and \(3 \le f(x) < 4\) for \(x \ge 0\). Then \(2 - y < 0\) and
+          \(\frac{dy}{dx} > 0\), so \(\frac{d^2y}{dx^2} < 0\) on \([0, 1]\): the graph of \(f\) is
+          concave down, and a tangent segment lies above the graph.
+      - type: paragraph
+        text: >-
+          The first step follows the tangent line at \((0, 3)\), so \(\frac{15}{4} > f\left(\frac{1}{2}\right)\).
+          The second step starts at \(\left(\frac{1}{2}, \frac{15}{4}\right)\), which is above the
+          graph, so concavity alone does not compare it with \(f(1)\). One step of size
+          \(\frac{1}{2}\) takes the value \(y\) to \(T(y) = y + \frac{1}{2}\cdot\frac{y(4 - y)}{2} = 2y - \frac{y^2}{4}\),
+          and \(T'(y) = 2 - \frac{y}{2} > 0\) on \([3, 4)\) (it is 0 only at 4), so \(T\) is strictly increasing on \([3, 4]\) and a higher start gives a higher end.
+      - type: math-display
+        tex: 'f(1) < T\left(f\left(\tfrac{1}{2}\right)\right) < T\left(\tfrac{15}{4}\right) = \frac{255}{64}'
+      - type: paragraph
+        text: >-
+          The first inequality is the tangent line at \(\left(\frac{1}{2}, f\left(\frac{1}{2}\right)\right)\)
+          lying above the concave down graph, and the second uses \(f\left(\frac{1}{2}\right) < \frac{15}{4}\)
+          and \(T\) increasing. The approximation is greater than \(f(1)\). (With the solution of
+          part (c), the same conclusion is \(\frac{12e^2}{1 + 3e^2} < \frac{255}{64}\), that is
+          \(e^2 < 85\).)
+    methods:
+      - name: sign-of-the-second-derivative
+        summary: >-
+          Differentiate the differential equation to get d²y/dx² = (2 − y) dy/dx, note y stays
+          above 2 and dy/dx stays positive, so f is concave down; then follow the two steps: the
+          first ends above the graph, and the step map T(y) = 2y − y²/4 is strictly increasing on [3, 4] (T′ = 2 − y/2 > 0 on [3, 4)), so
+          the second ends above the graph too.
+      - name: explicit-solution-comparison
+        summary: >-
+          Use the solution of part (c): f(1) = 12e²/(1 + 3e²) is less than 255/64 because
+          e² < 85.
+    space:
+      pages: 1
+      fits: 'Five lines: the second derivative, its sign, the first step, the second step and the conclusion.'
+    rubric:
+      - id: b1
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Finds the second derivative from the differential equation:
+          \(\frac{d^2y}{dx^2} = \left(2 - y\right)\frac{dy}{dx}\) (or
+          \(\frac{(4 - 2y)}{2}\cdot\frac{dy}{dx}\)), with the chain rule. Alternatively, finds the
+          value of the solution at \(x = 1\) from the explicit solution,
+          \(f(1) = \frac{12e^2}{1 + 3e^2} \approx 3.827\).
+        not_earned: >-
+          A derivative of the right side with respect to \(y\) only, with no factor of
+          \(\frac{dy}{dx}\), a second derivative found from the Euler steps instead of the
+          differential equation, or a value of \(f(1)\) that is not from a solution of the equation.
+        methods: [sign-of-the-second-derivative, explicit-solution-comparison]
+        examples:
+          earning:
+            response: >-
+              \(\frac{d^2y}{dx^2} = \frac{4 - 2y}{2}\cdot\frac{dy}{dx} = (2 - y)\frac{dy}{dx}\)
+            verdict: >-
+              Earned: the right side is differentiated with the chain rule, with the factor
+              \(\frac{dy}{dx}\).
+          not_earning:
+            response: >-
+              \(\frac{d^2y}{dx^2} = 2 - y\)
+            verdict: >-
+              Not earned: the factor \(\frac{dy}{dx}\) from the chain rule is missing.
+      - id: b2
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Concludes that the approximation is greater than \(f(1)\), with a reason for both steps:
+          \(f\) is concave down (\(y > 2\), \(\frac{dy}{dx} > 0\)), and the second step, which starts
+          above the graph, still ends above it because the new value is strictly increasing in the
+          start on \([3, 4]\) (derivative positive on \([3, 4)\)). The explicit comparison with
+          \(f(1)\) (\(e^2 < 85\)) is equally valid. A conclusion that follows from the student's own
+          b1 earns the point.
+        not_earned: >-
+          A conclusion with no reason, concavity of \(f\) alone with no account of the second step
+          (which starts off the graph), a reason that says only that the solution is increasing, a
+          sign of the second derivative at \((0, 3)\) only, or a conclusion that disagrees with the
+          student's own point b1.
+        methods: [sign-of-the-second-derivative, explicit-solution-comparison]
+        depends: {rule: follows, point: b1}
+        examples:
+          earning:
+            response: >-
+              \(y > 2\), \(\frac{dy}{dx} > 0\), so \(\frac{d^2y}{dx^2} < 0\) and \(\frac{15}{4} > f\left(\frac{1}{2}\right)\).
+              \(2y - \frac{y^2}{4}\) is strictly increasing on \([3, 4]\), so the second value is above
+              the tangent value at the graph point, which is above \(f(1)\).
+            verdict: >-
+              Earned: the sign of the second derivative on the interval and the effect of the second
+              step's higher start are both given.
+          not_earning:
+            response: >-
+              \(\frac{d^2y}{dx^2} < 0\), so \(f\) is concave down and the Euler approximation is
+              greater than \(f(1)\).
+            verdict: >-
+              Not earned: concavity alone is not enough for two steps; the second step starts at the
+              first Euler point, off the graph, and this is not addressed.
+  - part: c
+    slot:
+      strand: u6-partial-fractions
+      calculator: {class: none, ops: []}
+      answer_form: expression
+      check: structural
+      method_named: false
+      seconds: 360
+    tags:
+      unit: 6
+      skill_groups: ["1.C-1.D", "1.E-1.F", "4.A-4.E"]
+    stem:
+      - type: paragraph
+        text: Find \(y = f(x)\), the particular solution to the differential equation.
+    task: 'Find \(y = f(x)\), the particular solution to the differential equation'
+    skeleton: >-
+      Solve a logistic differential equation with an initial condition by separating the variables,
+      decomposing the left side into partial fractions, integrating, using the condition and
+      solving for y.
+    answer:
+      text: '\(y = \frac{12e^{2x}}{1 + 3e^{2x}}\)'
+    solution:
+      - type: paragraph
+        text: Separate the variables.
+      - type: math-display
+        tex: '\frac{dy}{y(4 - y)} = \frac{1}{2}\,dx'
+      - type: paragraph
+        text: Decompose the left side into partial fractions and integrate both sides.
+      - type: math-display
+        tex: '\frac{1}{4}\int\left(\frac{1}{y} + \frac{1}{4 - y}\right)dy = \int\frac{1}{2}\,dx \quad\text{so}\quad \frac{1}{4}\left(\ln|y| - \ln|4 - y|\right) = \frac{1}{2}x + C'
+      - type: paragraph
+        text: >-
+          Multiply by 4 and use \(f(0) = 3\): \(\ln\left|\frac{y}{4 - y}\right| = 2x + 4C\) and
+          \(\ln 3 = 4C\). Since \(\frac{y}{4 - y} = 3\) at \(x = 0\) is positive, the absolute values
+          can be dropped.
+      - type: math-display
+        tex: '\frac{y}{4 - y} = 3e^{2x} \quad\text{so}\quad y = \frac{12e^{2x}}{1 + 3e^{2x}}'
+    methods:
+      - name: separation-with-partial-fractions
+        summary: >-
+          Separate to dy/(y(4 − y)) = dx/2, write 1/(y(4 − y)) = (1/4)(1/y + 1/(4 − y)), integrate,
+          use f(0) = 3 to get y/(4 − y) = 3e^(2x) and solve for y; definite integrals from (0, 3)
+          to (x, y) put the condition in without a constant.
+      - name: logistic-family-and-verify
+        summary: >-
+          Recognize the logistic equation with cap 4 and rate 2, so y = 4/(1 + Ce^(−2x)); verify it
+          in the differential equation and use f(0) = 3 to get C = 1/3.
+    space:
+      pages: 1
+      fits: 'Five short lines: the separated equation, the decomposition, the integrals, the constant and y.'
+    rubric:
+      - id: c1
+        skill_group: 1.C-1.D
+        kind: setup
+        earns: >-
+          Separates the variables with \(y\) on one side and \(x\) on the other,
+          \(\frac{dy}{y(4 - y)} = \frac{1}{2}\,dx\) (or an equivalent separated equation), or, on the
+          logistic route, states the family \(y = \frac{4}{1 + Ce^{-2x}}\) as the solutions of the
+          equation.
+        not_earned: >-
+          An equation that still has \(y\) and \(x\) mixed on a side, a separation that multiplies by
+          \(y(4 - y)\) instead of dividing, the integral signs written on an equation that has not
+          been separated, or a family with the wrong cap or rate.
+        setup: >-
+          \(\frac{dy}{y(4 - y)} = \frac{1}{2}\,dx\), or an equivalent equation with \(y\) and
+          \(dy\) on the left and \(x\) and \(dx\) on the right, or the logistic family with cap 4 and
+          rate 2.
+        methods: [separation-with-partial-fractions, logistic-family-and-verify]
+        examples:
+          earning:
+            response: >-
+              \(\frac{dy}{y(4 - y)} = \frac{1}{2}\,dx\)
+            verdict: >-
+              Earned: the variables are separated.
+          not_earning:
+            response: >-
+              \(y(4 - y)\,dy = \frac{1}{2}\,dx\)
+            verdict: >-
+              Not earned: the left side is multiplied by \(y(4 - y)\) instead of divided, so it is not
+              the separated equation.
+      - id: c2
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Writes the partial fraction decomposition
+          \(\frac{1}{y(4 - y)} = \frac{1}{4}\left(\frac{1}{y} + \frac{1}{4 - y}\right)\) and
+          antidifferentiates the left side, \(\frac{1}{4}\left(\ln|y| - \ln|4 - y|\right)\), for the
+          student's own separated equation; or, on the logistic route, verifies by substitution that
+          the family satisfies the differential equation.
+        not_earned: >-
+          A decomposition with the wrong constants (for example \(\frac{1}{y} + \frac{1}{4 - y}\)
+          without the factor \(\frac{1}{4}\)), an antiderivative of \(\frac{1}{4 - y}\) with the wrong
+          sign (\(+\ln|4 - y|\)), a left side integrated without a decomposition, or a family stated
+          with no check.
+        methods: [separation-with-partial-fractions, logistic-family-and-verify]
+        depends: {rule: follows, point: c1}
+        examples:
+          earning:
+            response: >-
+              \(\frac{1}{y(4 - y)} = \frac{1}{4}\left(\frac{1}{y} + \frac{1}{4 - y}\right)\), so the left side integrates to \(\frac{1}{4}\left(\ln|y| - \ln|4 - y|\right)\)
+            verdict: >-
+              Earned: the decomposition has the right constants and the antiderivative has the
+              right signs.
+          not_earning:
+            response: >-
+              \(\frac{1}{y(4 - y)} = \frac{1}{y} + \frac{1}{4 - y}\), so the left side integrates to \(\ln|y| - \ln|4 - y|\)
+            verdict: >-
+              Not earned: the decomposition is missing the factor \(\frac{1}{4}\).
+      - id: c3
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Antidifferentiates the right side and uses \(f(0) = 3\) to find the constant,
+          \(\ln\left|\frac{y}{4 - y}\right| = 2x + \ln 3\) (or \(\frac{y}{4 - y} = 3e^{2x}\)); or
+          takes definite integrals from \((0, 3)\) to \((x, y)\), which need no \(+C\); or, on the
+          logistic route, finds \(C = \frac{1}{3}\) from the condition. Consistent with the student's
+          own left side.
+        not_earned: >-
+          No constant of integration and no limits, a constant found without the initial condition,
+          the initial condition used with \(x\) and \(y\) exchanged, or an exponential with the wrong
+          exponent (\(e^{x}\) in place of \(e^{2x}\) for the student's own coefficients).
+        methods: [separation-with-partial-fractions, logistic-family-and-verify]
+        depends: {rule: follows, point: c2}
+        examples:
+          earning:
+            response: >-
+              \(\frac{1}{4}\left(\ln|y| - \ln|4 - y|\right) = \frac{1}{2}x + C\) and \(f(0) = 3\) gives \(4C = \ln 3\), so \(\frac{y}{4 - y} = 3e^{2x}\)
+            verdict: >-
+              Earned: the constant of integration is found from the initial condition.
+          not_earning:
+            response: >-
+              \(\frac{1}{4}\left(\ln|y| - \ln|4 - y|\right) = \frac{1}{2}x\), so \(\frac{y}{4 - y} = e^{2x}\)
+            verdict: >-
+              Not earned: there is no constant of integration, so the initial condition is not used.
+      - id: c4
+        skill_group: 4.A-4.E
+        kind: notation
+        earns: >-
+          States the particular solution as an equation \(y = \) (an expression in \(x\) alone), equal
+          to \(\frac{12e^{2x}}{1 + 3e^{2x}}\) (for example \(\frac{12}{3 + e^{-2x}}\)). Absolute
+          values in the work are removed with a reason from the initial condition: the ratio
+          \(\frac{y}{4 - y}\) is \(3 > 0\) at \(x = 0\). A solution consistent with the student's own
+          earlier work earns the point.
+        not_earned: >-
+          An equation that is not solved for \(y\), an expression with a constant of integration
+          left in it, absolute values left in the final answer or dropped with no reason, or an
+          expression in \(x\) and \(y\).
+        methods: [separation-with-partial-fractions, logistic-family-and-verify]
+        depends: {rule: follows, point: c3}
+        examples:
+          earning:
+            response: >-
+              \(\frac{y}{4 - y} = 3e^{2x}\) (the ratio is \(3 > 0\) at \(x = 0\), so the absolute
+              values are dropped), so \(y = \frac{12e^{2x}}{1 + 3e^{2x}}\)
+            verdict: >-
+              Earned: the absolute values are removed with a reason from the initial condition and
+              the equation is solved for \(y\) as an expression in \(x\).
+          not_earning:
+            response: >-
+              \(\ln\left|\frac{y}{4 - y}\right| = 2x + \ln 3\)
+            verdict: >-
+              Not earned: the equation is not solved for \(y\).
+  - part: d
+    slot:
+      strand: u1-asymptotes
+      calculator: {class: none, ops: []}
+      answer_form: statement
+      check: editorial
+      method_named: false
+      seconds: 90
+    tags:
+      unit: 1
+      skill_groups: ["3.E-3.G"]
+    stem:
+      - type: paragraph
+        text: Find \(\lim_{x \to \infty} f(x)\). Give a reason for your answer.
+    task: 'Find \(\lim_{x \to \infty} f(x)\)'
+    skeleton: >-
+      Find the limit at infinity of a solution of a logistic differential equation from its
+      equilibrium value and the behavior of the solution, or from its explicit formula.
+    answer:
+      text: 'The limit is 4: f increases from 3 and stays below the equilibrium 4, so it approaches 4 (also 12e^(2x)/(1 + 3e^(2x)) tends to 4)'
+    solution:
+      - type: paragraph
+        text: >-
+          \(y = 4\) is a constant solution of the differential equation. Since \(f(0) = 3\) and
+          \(\frac{dy}{dx} = \frac{y(4 - y)}{2} > 0\) for \(0 < y < 4\), the function \(f\) is
+          increasing and stays below 4 (solutions do not cross \(y = 4\)). An increasing function
+          that is bounded above has a limit, and the limit must be a value where \(\frac{dy}{dx} = 0\)
+          and \(y > 3\), that is, 4.
+      - type: math-display
+        tex: '\lim_{x \to \infty} f(x) = 4'
+    methods:
+      - name: equilibrium-and-monotonicity
+        summary: >-
+          f is increasing and bounded above by the equilibrium solution y = 4, so it has a limit,
+          and the only equilibrium above 3 is 4.
+      - name: explicit-solution
+        summary: >-
+          Take the limit of the explicit solution 12e^(2x)/(1 + 3e^(2x)) by dividing by e^(2x),
+          giving 12/3 = 4.
+    space:
+      pages: 1
+      fits: 'Two lines: the limit and the reason.'
+    rubric:
+      - id: d1
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          States that the limit is 4 with a reason: \(f\) is increasing and bounded above by the
+          equilibrium solution \(y = 4\), so it approaches 4; or the limit of the explicit solution
+          \(\frac{12e^{2x}}{1 + 3e^{2x}}\), found by dividing by \(e^{2x}\), is 4.
+        not_earned: >-
+          The limit 4 with no reason (it is not enough to say that 4 appears in the differential
+          equation), a limit of 3 or infinity, or a reason that says only that \(\frac{dy}{dx} = 0\)
+          at \(y = 4\) with no use of the initial condition or of the direction of \(f\).
+        methods: [equilibrium-and-monotonicity, explicit-solution]
+        examples:
+          earning:
+            response: >-
+              \(f\) is increasing from 3 and cannot cross the equilibrium solution \(y = 4\), so \(\lim_{x \to \infty} f(x) = 4\).
+            verdict: >-
+              Earned: the limit is 4 and the reason uses the direction of \(f\) and the equilibrium.
+          not_earning:
+            response: >-
+              \(\lim_{x \to \infty} f(x) = 4\) because \(y(4 - y)\) is zero when \(y = 4\).
+            verdict: >-
+              Not earned: it does not say why \(f\) approaches that equilibrium and not another
+              value.

@@ -113,7 +113,10 @@ describe('names that do not resolve', () => {
 
   it('cannot redefine a constant or a built-in function', () => {
     expectFailure(evaluateRows(rows('e=2'))[0]!.result, 'syntax', { start: 0, end: 1 });
-    expectFailure(evaluateRows(rows('sqrt(x)=x'))[0]!.result, 'syntax', { start: 0, end: 4 });
+    // A built-in call on the left is a comparison (#376), which has no value: it fails at its operator and says so.
+    const builtin = evaluateRows(rows('sqrt(x)=x'))[0]!.result;
+    expectFailure(builtin, 'syntax', { start: 7, end: 8 });
+    expect(builtin).toMatchObject({ message: expect.stringContaining('A comparison has no single value') });
   });
 });
 
