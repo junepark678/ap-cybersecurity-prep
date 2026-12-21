@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q09
+slot:
+  number: 9
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: pythagorean-hypotenuse
+  concept: right-triangle-theorem
+  evidence_kind: side-lengths
+  direction: find-length
+stem:
+- type: paragraph
+  text: A right triangle has legs of lengths 9 and 12. What is the length of its hypotenuse?
+rationale:
+- type: paragraph
+  text: Choice B is correct. By the Pythagorean theorem, c² = 9² + 12² = 81 + 144 = 225, so the positive
+    length is c = 15. The sides are also a 3-4-5 triple scaled by 3, which gives 15.
+- type: paragraph
+  text: Choice A is incorrect. Averages the two leg lengths rather than using the Pythagorean theorem.
+- type: paragraph
+  text: Choice C is incorrect. Adds the leg lengths, which is not the hypotenuse length.
+- type: paragraph
+  text: Choice D is incorrect. Calculates the sum of the squared legs but does not take its square root.
+distractors:
+- option: A
+  error: averages-legs
+  note: Averages the two leg lengths rather than using the Pythagorean theorem.
+- option: C
+  error: adds-legs
+  note: Adds the leg lengths, which is not the hypotenuse length.
+- option: D
+  error: reports-squared-length
+  note: Calculates the sum of the squared legs but does not take its square root.
+skeleton: Use the Pythagorean theorem to find a right triangle’s hypotenuse.
+params:
+  leg1: 9
+  leg2: 12
+task: What is the length of its hypotenuse?
+bindings:
+- in: stem
+  text: A right triangle has legs of lengths <<leg1>> and <<leg2>>. What is the length of its hypotenuse?
+options:
+  A: '10'
+  B: '15'
+  C: '21'
+  D: '225'
+key: B

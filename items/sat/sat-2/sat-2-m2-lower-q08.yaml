@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q08
+slot:
+  number: 8
+  module: m2-lower
+  domain: M-A
+  skill: M-A-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: line-intersection-equating-expressions
+  concept: systems-linear-equations
+  evidence_kind: symbolic-values
+  direction: find-coordinate
+stem:
+- type: paragraph
+  text: The system \(y=2x+1\) and \(y=-1x+10\) has solution \((x,y)\). What is the value of \(x\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Set 2x + 1 = −x + 10. Then 3x = 9, so x = 3. Substitution gives y = 7 in
+    both equations, confirming their intersection.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts the constants in reverse order while combining the x-terms, producing
+    3x = −9.
+- type: paragraph
+  text: Choice B is incorrect. Reaches 3x = 9 but changes the sign when dividing to isolate x.
+- type: paragraph
+  text: Choice D is incorrect. Obtains 3x = 9 and reports 9 without dividing by 3.
+distractors:
+- option: A
+  error: reverses-subtraction
+  note: Subtracts the constants in reverse order while combining the x-terms, producing 3x = −9.
+- option: B
+  error: sign-error-isolation
+  note: Reaches 3x = 9 but changes the sign when dividing to isolate x.
+- option: D
+  error: fails-divide-coefficient
+  note: Obtains 3x = 9 and reports 9 without dividing by 3.
+skeleton: Find the intersection of two lines by equating their expressions for the dependent variable.
+params:
+  m: 2
+  b: 1
+  n: -1
+  c: 10
+task: What is the value of
+bindings:
+- in: stem
+  text: The system \(y=<<m>>x+<<b>>\) and \(y=<<n>>x+<<c>>\) has solution \((x,y)\). What is the value
+    of \(x\)?
+options:
+  A: −9
+  B: −3
+  C: '3'
+  D: '9'
+key: C

@@ -1,0 +1,27 @@
+schema_version: 1
+id: sat-2-m2-lower-q10
+kind: function-graph
+title: Quadratic function and its zeros
+window:
+  x: [0, 20]
+  y: [-16, 128]
+grid:
+  step: 1
+label_every: 4
+scale: 24
+curves:
+  - id: f
+    expr: x^2-23*x+120
+    domain: [0, 20]
+    label: {text: f, x: 1, y: 20}
+points:
+  - curve: f
+    x: 8
+    y: 0
+    mark: filled
+    label: {text: "(8, 0)"}
+  - curve: f
+    x: 15
+    y: 0
+    mark: filled
+    label: {text: "(15, 0)"}
