@@ -124,38 +124,56 @@ def q19():
 
 def q20():
     item = load("sat-2-m2-lower-q20")
-    length, w, h = inputs(
+    length, perimeter, volume = inputs(
         item,
         "l",
-        "w",
-        "h",
+        "p",
+        "v",
         task="What is the total area, in square centimeters, of its six interior rectangular faces?",  # noqa: E501
         bindings=[
             bound(
                 "stem",
-                "A rectangular storage container has interior dimensions of <<l>> centimeters by <<w>> centimeters by <<h>> centimeters. What is the total area, in square centimeters, of its six interior rectangular faces?",  # noqa: E501
+                "A rectangular storage container has a rectangular base with a perimeter of <<p>> centimeters. Its length is <<l>> centimeters, and its interior volume is <<v>> cubic centimeters. What is the total area, in square centimeters, of its six interior rectangular faces?",  # noqa: E501
             ),
-            bound("path", "2*(<<l>>*<<w>>+<<l>>*<<h>>+<<w>>*<<h>>)"),
+            bound("path", "<<p>>/2-<<l>>"),
+            bound("path", "<<v>>/(<<l>>*6)"),
+            bound("path", "2*(<<l>>*6+<<l>>*15+6*15)"),
         ],
     )
+    w = perimeter / 2 - length
+    h = volume / (length * w)
+    need(w > 0 and h > 0, "inferred dimensions must be positive")
+    need(length + w == perimeter / 2, "base perimeter does not reproduce inferred width")
+    need(length * w * h == volume, "inferred height does not reproduce volume")
     faces = (length * w, length * h, w * h)
     answer = 2 * sum(faces)
     pair_sum = length * w + length * h + w * h
     need(answer == 2 * pair_sum, "paired faces and surface-area formula disagree")
-    need(item["calculator_path"][0]["reads"] == str(answer), "calculator path is inaccurate")
+    need(
+        [step["reads"] for step in item["calculator_path"]] == [str(w), str(h), str(answer)],
+        "calculator path is inaccurate",
+    )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
+    perimeter_width_height = volume / (length * perimeter)
     wrong = {
-        "omits-one-face-pair": 2 * (length * w + w * h),
-        "miscomputes-face-product": 2 * (length * w + length * h + 69),
-        "miscomputes-other-face-product": 2 * (length * w + 48 + w * h),
+        "treats-perimeter-as-width": 2
+        * (
+            length * perimeter
+            + length * perimeter_width_height
+            + perimeter * perimeter_width_height
+        ),
+        "divides-volume-by-length-only": 2
+        * (length * w + length * (volume / length) + w * (volume / length)),
+        "omits-one-face-pair": 2 * (length * w + length * h),
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"q20 distractor {d['error']} not reproduced")
     return record(
         "exact",
+        f"w={perimeter}/2-{length}={w}; h={volume}/({length}×{w})={h}; "
         f"2({length * w}+{length * h}+{w * h})={answer}",
-        ["sum three face pairs", "add each opposite pair separately"],
+        ["infer width from base perimeter", "infer height from volume", "sum three face pairs"],
         [answer],
     )
 
