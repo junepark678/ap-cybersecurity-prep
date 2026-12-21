@@ -24,47 +24,48 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-selection
-  concept: summarize-two-operational-effects
+  concept: synthesize-two-thermal-measures
   evidence_kind: reported-effects
   direction: conclude-from-evidence
 passage:
   kind: text
   paragraphs:
-  - At a night market, one food stall replaced its paper menu with a board listing each dish’s ingredients
-    and heat level. The owner made the change after customers repeatedly asked whether sauces contained
-    peanuts. Since the board went up, those questions have become less frequent and the line has
-    moved more quickly. ______
+  - A materials lab wrapped identical metal cups in either a new thin film or the standard sleeve,
+    then poured equal amounts of warm water into them. After twenty minutes, water in the film-wrapped
+    cups had cooled less, and those cups remained warmer to the touch. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: For example, the clearer menu has improved communication and service speed.
-  B: In practical terms, the clearer menu has improved communication and service speed.
-  C: Nevertheless, the clearer menu has improved communication and service speed.
-  D: Meanwhile, the clearer menu has improved communication and service speed.
+  A: For example, the measurements indicate that the new coating slowed heat loss.
+  B: Taken together, the measurements indicate that the new coating slowed heat loss.
+  C: Instead, the measurements indicate that the new coating slowed heat loss.
+  D: Meanwhile, the measurements indicate that the new coating slowed heat loss.
 key: B
 support:
   quotes:
-  - those questions have become less frequent and the line has moved more quickly
+  - water in the film-wrapped cups had cooled less
+  - those cups remained warmer to the touch
 rationale:
 - type: paragraph
-  text: Choice B is correct. This concise restatement draws together the two observed effects and
-    the owner’s assessment.
+  text: Choice B is correct. The two reported measurements show that the coated vessel cooled more
+    slowly and stayed warmer at the end of the trial; the sentence draws that combined conclusion.
 - type: paragraph
-  text: Choice A is incorrect. The sentence summarizes the overall effects rather than giving a
-    particular example.
+  text: Choice A is incorrect. The sentence gives an overall conclusion, not a specific example.
 - type: paragraph
-  text: Choice C is incorrect. Nothing in the account presents an obstacle or contrary result.
+  text: Choice C is incorrect. No alternative coating or measurement replaces an earlier one in
+    the passage.
 - type: paragraph
-  text: Choice D is incorrect. This is a summary of the menu’s effects, not a separate event happening
-    at the same time.
+  text: Choice D is incorrect. The final sentence summarizes the trial results rather than reporting
+    another event occurring at the same time.
 distractors:
 - option: A
   error: example-without-instance
-  note: The sentence summarizes the overall effects rather than giving a particular example.
+  note: The sentence gives an overall conclusion, not a specific example.
 - option: C
-  error: unsupported-concession
-  note: Nothing in the account presents an obstacle or contrary result.
+  error: unsupported-substitution
+  note: No alternative coating or measurement replaces an earlier one in the passage.
 - option: D
   error: false-simultaneity
-  note: This is a summary of the menu’s effects, not a separate event happening at the same time.
+  note: The final sentence summarizes the trial results rather than reporting another event occurring
+    at the same time.

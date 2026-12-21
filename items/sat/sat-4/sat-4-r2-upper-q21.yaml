@@ -24,52 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: punctuation-within-clause
-  concept: future-perfect-passive-sequence
+  concept: future-perfect-passive-completion
   evidence_kind: inserted-adverb
   direction: limit-causal-claim
 passage:
   kind: text
   paragraphs:
-  - A history class is transcribing a set of letters written during a regional rail strike. The
-    letters describe delayed deliveries, canceled meetings, and improvised routes between towns.
-    The students compare those accounts with dated station notices before writing a summary. By
-    the time the class presents its findings, each letter ______ checked against at least one notice
-    from the same week.
+  - A small theater is preparing its costume archive for a visiting curator. Staff first photograph
+    each garment and note repairs in a shared register. The curator’s appointment is set for June
+    12; by that morning, every costume ______ and assigned a storage location.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: was
-  B: will have been
-  C: are
-  D: will be
+  A: was cataloged
+  B: will have been cataloged
+  C: will be cataloged
+  D: has been cataloged
 key: B
 support:
   quotes:
-  - By the time the class presents its findings, each letter
+  - The curator’s appointment is set for June 12
+  - by that morning, every costume
   convention: tense-sequence
 rationale:
 - type: paragraph
-  text: Choice B is correct. “By the time the class presents” sets a future reference point; the
-    future perfect passive shows that each singular letter will already have undergone checking
-    by then.
+  text: Choice B is correct. The blank describes work completed before a scheduled future review;
+    the future perfect passive expresses that completion by the stated point.
 - type: paragraph
-  text: Choice A is incorrect. The past form places the checking before the future presentation
-    context.
+  text: Choice A is incorrect. This places the cataloging in the past, before the scheduled review
+    is established as a future event.
 - type: paragraph
-  text: Choice C is incorrect. “Are” is plural and does not agree with the singular subject “each
-    letter.”
+  text: Choice C is incorrect. This says the work will occur, but does not mark that it is already
+    complete when the review begins.
 - type: paragraph
-  text: Choice D is incorrect. “Will be checked” gives a future passive but does not express that
-    the checking will be completed by the presentation.
+  text: Choice D is incorrect. This locates completion before the present rather than before the
+    future review.
 distractors:
 - option: A
-  error: past-tense
-  note: The past form places the checking before the future presentation context.
+  error: past-completion
+  note: This places the cataloging in the past, before the scheduled review is established as a
+    future event.
 - option: C
-  error: plural-agreement
-  note: “Are” is plural and does not agree with the singular subject “each letter.”
+  error: future-passive
+  note: This says the work will occur, but does not mark that it is already complete when the review
+    begins.
 - option: D
-  error: future-without-completion
-  note: “Will be checked” gives a future passive but does not express that the checking will be
-    completed by the presentation.
+  error: present-perfect
+  note: This locates completion before the present rather than before the future review.

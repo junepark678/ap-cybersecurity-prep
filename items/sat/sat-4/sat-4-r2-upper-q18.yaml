@@ -24,17 +24,15 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: semicolon-between-related-clauses
+  concept: semicolon-between-independent-clauses
   evidence_kind: two-independent-clauses
   direction: related-details
 passage:
   kind: text
   paragraphs:
-  - A conservator is documenting a set of painted theater flats before they are moved into storage.
-    The inventory records the paint layers, frame dimensions, and any repairs visible under ordinary
-    light. A second inspection uses a portable lamp to reveal faint marks along the edges. The two
-    records serve different purposes ______ together they give future staff a fuller account of
-    each flat.
+  - A conservator records the pigments used on a painted theater backdrop. Another record maps patches
+    where the fabric has been repaired. The two documents answer separate questions______read together,
+    they help staff plan safe storage.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -42,32 +40,35 @@ options:
   A: '; '
   B: ','
   C: 'that '
-  D: 'because of '
+  D: 'because '
 key: A
 support:
   quotes:
-  - The two records serve different purposes
-  - together they give future staff a fuller account
+  - The two documents answer separate questions
+  - read together, they help staff plan safe storage
   convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice A is correct. The words on both sides are independent clauses, and a semicolon correctly
-    joins these closely related complete thoughts.
+  text: Choice A is correct. “The two documents answer separate questions” and “read together, they
+    help staff plan safe storage” each have a subject and a finite verb, so a semicolon joins the
+    independent clauses.
 - type: paragraph
   text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. 'Purposes that together they give' does not form a grammatical relative
-    clause; 'that' cannot be followed by the subject 'they' in this construction.
+  text: Choice C is incorrect. “That” would introduce a clause, but “questions” has no role in “that
+    read together, they help staff plan safe storage.”
 - type: paragraph
-  text: Choice D is incorrect. 'Because of' must be followed by a noun phrase, not the clause 'together
-    they give future staff a fuller account.'
+  text: Choice D is incorrect. “Because” makes the second clause a reason the documents answer separate
+    questions, which the passage does not establish.
 distractors:
 - option: B
   error: comma-splice
   note: A comma alone cannot join the two independent clauses.
 - option: C
-  error: invalid-relative-clause
-  note: '''That'' cannot introduce this relative clause before the separate subject ''they.'''
+  error: missing-clause-role
+  note: “That” would introduce a clause, but “questions” has no role in “that read together, they
+    help staff plan safe storage.”
 - option: D
-  error: preposition-before-clause
-  note: '''Because of'' must be followed by a noun phrase, not a finite clause.'
+  error: illogical-subordinator
+  note: “Because” makes the second clause a reason the documents answer separate questions, which
+    the passage does not establish.

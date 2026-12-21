@@ -24,16 +24,15 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: singular-pronoun-reference
+  concept: singular-possessive-determiner
   evidence_kind: independent-clauses
   direction: conclusion-after-evidence
 passage:
   kind: text
   paragraphs:
-  - A city archive is digitizing handwritten notices posted at old ferry terminals. Curators scan
-    each sheet beside a scale, then record the paper, ink, and dimensions in a shared catalog. Because
-    some notices survive only as fragments, a scan must show the whole sheet whenever possible.
-    In the catalog, each image is linked to the terminal and date named on ______ label.
+  - During a review of town tax records, clerks compare handwritten ledgers with annual totals copied
+    into a bound register. Several ledgers contain notes in the margins, but every ledger must retain
+    ______ original cover when it is returned to storage.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -41,32 +40,32 @@ options:
   A: their
   B: its
   C: it’s
-  D: it
+  D: they’re
 key: B
 support:
   quotes:
-  - each image is linked to the terminal and date named on
+  - every ledger must retain
+  - original cover
   convention: pronoun-antecedent-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. The singular pronoun 'its' refers to the singular noun 'each image'
-    and correctly shows that the label belongs to that image.
+  text: Choice B is correct. “Every ledger” is singular, so the possessive determiner for the cover
+    belonging to each ledger is “its.”
 - type: paragraph
-  text: Choice A is incorrect. 'Their' is plural, while its antecedent 'each image' is singular.
+  text: Choice A is incorrect. “Their” assigns plural possession, while “every ledger” refers to
+    each ledger individually.
 - type: paragraph
-  text: Choice C is incorrect. 'It’s' means 'it is' or 'it has'; the sentence needs a possessive
-    pronoun before 'label.'
+  text: Choice C is incorrect. “It’s” means “it is” or “it has” and cannot mark possession before
+    “cover.”
 - type: paragraph
-  text: Choice D is incorrect. 'It' is a subject or object pronoun, not the possessive form required
-    before 'label.'
+  text: Choice D is incorrect. “They’re” means “they are,” so it cannot modify the noun “cover.”
 distractors:
 - option: A
-  error: number-disagreement
-  note: '''Their'' is plural, while its antecedent ''each image'' is singular.'
+  error: plural-possessor
+  note: “Their” assigns plural possession, while “every ledger” refers to each ledger individually.
 - option: C
-  error: apostrophe-error
-  note: '''It’s'' means ''it is'' or ''it has''; the sentence needs a possessive pronoun before
-    ''label.'''
+  error: contraction
+  note: “It’s” means “it is” or “it has” and cannot mark possession before “cover.”
 - option: D
-  error: case-error
-  note: '''It'' is a subject or object pronoun, not the possessive form required before ''label.'''
+  error: wrong-contraction
+  note: “They’re” means “they are,” so it cannot modify the noun “cover.”

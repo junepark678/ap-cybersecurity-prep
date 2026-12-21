@@ -23,50 +23,52 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-boundary
-  concept: singular-subject-intervening-prepositional-phrase
-  evidence_kind: modifier-attachment
-  direction: format-function
+  task_shape: subject-clause-agreement
+  concept: agreement-with-subject-clause
+  evidence_kind: clausal-subject
+  direction: match-finite-verb-to-subject-clause
 passage:
   kind: text
   paragraphs:
-  - A field station compares two methods for recording bird calls. The first method stores short
-    audio clips, while the second records only the time and frequency of each call. After reviewing
-    a week of samples, the researchers decide that one record from each microphone ______ enough
-    detail to identify the common calls without keeping large audio files.
+  - A local history project compares interview transcripts with a timeline assembled from dated
+    council minutes. Some speakers recall events out of order, so the project marks uncertain dates
+    rather than silently correcting them. What an oral-history transcript preserves ______ on both
+    the speaker’s memory and the questions asked by the interviewer.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: provides
-  B: provide
-  C: are providing
-  D: have provided
+  A: depends
+  B: depend
+  C: depended
+  D: are depending
 key: A
 support:
   quotes:
-  - one record from each microphone
+  - What an oral-history transcript preserves
+  - on both the speaker’s memory and the questions asked
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The subject is 'one record,' which is singular; the intervening phrase
-    'from each microphone' does not affect agreement.
+  text: Choice A is correct. “What an oral-history transcript preserves” is a singular clause acting
+    as the subject, so it takes the singular verb “depends.”
 - type: paragraph
-  text: Choice B is incorrect. 'Provide' is plural, but the subject 'one record' is singular.
+  text: Choice B is incorrect. “Depend” is plural, but the subject clause “what an oral-history
+    transcript preserves” is singular.
 - type: paragraph
-  text: Choice C is incorrect. 'Are providing' has a plural auxiliary that does not agree with the
-    singular subject 'one record.'
+  text: Choice C is incorrect. “Depended” changes the general present claim to past tense.
 - type: paragraph
-  text: Choice D is incorrect. 'Have provided' likewise uses a plural auxiliary with the singular
-    subject 'one record.'
+  text: Choice D is incorrect. “Are depending” is plural and progressive; the singular subject clause
+    calls for a singular present verb.
 distractors:
 - option: B
-  error: plural-present-verb
-  note: '''Provide'' is plural, but the subject ''one record'' is singular.'
+  error: plural-agreement
+  note: “Depend” is plural, but the subject clause “what an oral-history transcript preserves” is
+    singular.
 - option: C
-  error: plural-progressive-auxiliary
-  note: '''Are providing'' has a plural auxiliary that does not agree with the singular subject
-    ''one record.'''
+  error: past-tense
+  note: “Depended” changes the general present claim to past tense.
 - option: D
-  error: plural-perfect-auxiliary
-  note: '''Have provided'' likewise uses a plural auxiliary with the singular subject ''one record.'''
+  error: agreement-and-aspect
+  note: “Are depending” is plural and progressive; the singular subject clause calls for a singular
+    present verb.
