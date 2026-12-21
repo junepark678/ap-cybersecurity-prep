@@ -1,0 +1,68 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q17
+slot:
+  number: 17
+  module: mcq-a
+  unit: 2
+  strand: u2-differentiability
+  skill_group: 3.B-3.D
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: B
+  fingerprint:
+    task_shape: solve-parameter
+    given: piecewise-formula
+    concept: differentiability-parameters-piecewise
+stem:
+- type: paragraph
+  text: For what values of a and b is f differentiable at the breakpoint? Find the value of a.
+- type: paragraph
+  text: \(f(x)=ax^2+bx\text{ for }x\le1,\qquad f(x)=5x-1\text{ for }x>1\)
+options:
+  A: \(-2\)
+  B: \(1\)
+  C: \(4\)
+  D: \(7\)
+key: B
+solution:
+- type: paragraph
+  text: Continuity gives \(a+b=4\). Matching derivatives gives \(2a+b=5\). Subtracting yields \(a=1\), and then \(b=3\).
+methods:
+- name: continuity-and-derivative-match
+  summary: Set the branch values equal at the breakpoint and then set their derivatives equal.
+- name: one-sided-limits
+  summary: Use one-sided limits for continuity and one-sided difference quotients for the derivative.
+distractors:
+- option: A
+  error: continuity-only
+  note: Use only the continuity equation and take an unrelated negative value for a.
+- option: C
+  error: drop-power-rule-factor
+  note: Use a+b for the left derivative, dropping the factor from differentiating x squared.
+- option: D
+  error: match-value-to-derivative
+  note: Use the branch value at the breakpoint as its derivative.
+skeleton: Match one-sided values and derivatives of a piecewise function at its breakpoint to solve a linear system.
+params:
+  breakpoint: 1
+  right_slope: 5
+  right_intercept: 1
+  power: 2
+bindings:
+- in: stem
+  text: For what values of a and b is f differentiable at the breakpoint? Find the value of a.
+- in: stem
+  text: \(f(x)=ax^{<<power>>}+bx\text{ for }x\le<<breakpoint>>,\ f(x)=<<right_slope>>x-<<right_intercept>>\text{ for }x><<breakpoint>>\)
+task: Find the value of a.

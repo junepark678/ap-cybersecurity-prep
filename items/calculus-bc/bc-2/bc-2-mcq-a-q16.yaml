@@ -1,0 +1,82 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q16
+slot:
+  number: 16
+  module: mcq-a
+  unit: 8
+  strand: u8-motion-integral
+  skill_group: 2.A-2.B
+  representation: graphical
+  figure: function-graph
+  family: general
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: exact-number
+  check: exact
+  difficulty: medium
+  seconds: 120
+  option_order: natural-numeric
+  planned_key: A
+  fingerprint:
+    task_shape: compute
+    given: graph-f
+    concept: distance-from-velocity-graph
+stem:
+- type: paragraph
+  text: The graph of velocity \(v(t)\) of a particle on \(0\le t\le 4\) is shown. What total distance does the particle travel?
+- type: figure
+options:
+  A: \(4\)
+  B: \(6\)
+  C: \(9\)
+  D: \(11\)
+key: A
+solution:
+- type: paragraph
+  text: The velocity is \(v(t)=(t-1)(t-3)\), with zeros at \(t=1\) and \(t=3\). An antiderivative is \(F(t)=\frac{t^3}{3}-2t^2+3t\).
+    The signed integrals on \([0,1]\), \([1,3]\), and \([3,4]\) are \(\frac43\), \(-\frac43\), and \(\frac43\). Total distance
+    adds their absolute values, giving \(4\).
+methods:
+- name: absolute-integral-by-sign-intervals
+  summary: Split at each zero of velocity and add the absolute values of the signed integrals.
+- name: geometric-area
+  summary: Read the areas between the velocity curve and axis, counting each as positive distance.
+distractors:
+- option: B
+  error: net-displacement
+  note: Use the signed integral over the whole interval, which is zero.
+- option: C
+  error: omit-negative-interval
+  note: Ignore distance traveled while velocity is negative.
+- option: D
+  error: incorrect-area-sum
+  note: Add the lobe areas with an incorrect magnitude.
+skeleton: Split a velocity graph at its zeros and add absolute changes in position over the intervals.
+params:
+  lo: 0
+  hi: 4
+  root_a: 1
+  root_b: 3
+bindings:
+- in: stem
+  text: The graph of velocity \(v(t)\) of a particle on \(<<lo>>\le t\le <<hi>>\) is shown.
+- in: stem
+  text: What total distance does the particle travel?
+- in: figure
+  at: curves.velocity.expr
+  text: (x-<<root_a>>)*(x-<<root_b>>)
+- in: figure
+  at: curves.velocity.label
+  text: v(t)
+task: What total distance does the particle travel?
+figure:
+  spec: figures/bc-2-mcq-a-q16.fig.yaml
+  svg: figures/bc-2-mcq-a-q16.svg
+  alt: Graph of the curve v(t) on the interval from x = 0 to 4, with no marked points.
+  long_description: Reading from left to right, the curve v(t) starts at (0, 3), falls to a low point at (2, −1) and rises
+    to (4, 3). The curve v(t) crosses the x-axis from above to below at x = 1 and crosses the x-axis from below to above at
+    x = 3.

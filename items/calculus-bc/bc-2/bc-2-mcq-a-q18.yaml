@@ -1,0 +1,69 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-2
+id: bc-2-mcq-a-q18
+slot:
+  number: 18
+  module: mcq-a
+  unit: 6
+  strand: u6-sum-limit
+  skill_group: 2.C-2.E
+  representation: analytic
+  figure: none
+  family: algebraic
+  context: none
+  calculator:
+    class: none
+    ops: []
+  answer_form: setup
+  check: structural
+  difficulty: medium
+  seconds: 120
+  option_order: free
+  planned_key: D
+  fingerprint:
+    task_shape: translate
+    given: limit-expression
+    concept: riemann-limit-to-integral
+stem:
+- type: paragraph
+  text: Which definite integral is represented by the following limit?
+- type: paragraph
+  text: \(\sum_{i=1}^{n}(1+i/n)^2(1/n)\)
+options:
+  A: \(\int_0^1 x^2\,dx\)
+  B: \(\int_1^2 (x-1)^2\,dx\)
+  C: \(\int_1^2 x\,dx\)
+  D: \(\int_1^2 x^2\,dx\)
+key: D
+solution:
+- type: paragraph
+  text: The width is \(\Delta x=1/n\), and the sample points \(x_i=1+i/n\) are right endpoints partitioning \([1,2]\). The summand evaluates \(f(x_i)=x_i^2\).
+    Thus the limit is \(\int_1^2 x^2\,dx\).
+methods:
+- name: identify-riemann-sum-parts
+  summary: Read the interval from the sample points and width, then identify the function value.
+- name: right-endpoint-partition
+  summary: Recognize \(1+i/n\) as the right endpoint in an equal partition of \([1,2]\).
+distractors:
+- option: A
+  error: wrong-interval-origin
+  note: Ignore the shift by \(1\) and use \([0,1]\).
+- option: B
+  error: shift-function-instead
+  note: Keep the interval but subtract \(1\) inside the integrand.
+- option: C
+  error: drop-square
+  note: Omit the square on the sample point.
+skeleton: Identify the interval, sample points, and function values in a right-endpoint Riemann sum.
+params:
+  start: 1
+  power: 2
+  index_start: 1
+  width_numerator: 1
+bindings:
+- in: stem
+  text: Which definite integral is represented by the following limit?
+- in: stem
+  text: \(\sum_{i=<<index_start>>}^{n}(<<start>>+i/n)^{<<power>>}(<<width_numerator>>/n)\)
+task: Which definite integral is represented by the following limit?

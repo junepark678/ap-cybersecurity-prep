@@ -1,0 +1,18 @@
+schema_version: 1
+id: bc-2-mcq-a-q16
+kind: function-graph
+title: Graph of velocity v(t)
+window:
+  x: [-1, 5]
+  y: [-2, 4]
+grid:
+  step: 1
+scale: 50
+curves:
+  - id: velocity
+    expr: (x-1)*(x-3)
+    domain: [0, 4]
+    label:
+      text: v(t)
+      x: "3.2"
+      y: "2.5"
