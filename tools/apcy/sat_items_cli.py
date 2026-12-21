@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from apcy import sat_blueprint as B
 from apcy import sat_drafts as D
 from apcy import sat_figures
@@ -19,7 +21,10 @@ from apcy.rulelib import Violation
 from apcy.sat_conform import conform
 from apcy.yamlio import LoadError, load_yaml
 
-USAGE = "usage: apcy blueprint sat items {check|figures|hashes|authored|plan|ledger} FORM [options]"
+USAGE = (
+    "usage: apcy blueprint sat items "
+    "{check|figures|hashes|authored|plan|ledger|ledger-init} FORM [options]"
+)
 REVIEWS_DIR = Path("reviews/sat")
 
 
@@ -213,16 +218,28 @@ def ledger_command(argv: list[str]) -> int:
         print(f"apcy blueprint sat items ledger: {error}", file=sys.stderr)
         return 2
     duplicates = D.duplicate_pairs(Path(arguments.items), Path(arguments.registry))
-    author = (
-        (ledger.get("rows") or [{}])[0].get("author")
-        if isinstance(ledger, dict) and ledger.get("rows")
-        else {}
-    )
-    expected = D.ledger_rows(record, items, base, {}, author or {}, duplicates)
+    expected = D.ledger_rows(record, items, base, {}, {}, duplicates)
     found = list(problems) + D.check_drafts(record, ledger, items, base, expected)
-    return _report(
-        "apcy blueprint sat items ledger", found, f" ({len(ledger.get('rows', []))} row(s))"
-    )
+    return _report("apcy blueprint sat items ledger", found, f" ({len(expected)} row(s))")
+
+
+def ledger_init_command(argv: list[str]) -> int:
+    parser = _parser("ledger-init")
+    parser.add_argument("--protocol", required=True, choices=(D.MODEL_LINE_PROTOCOL,))
+    arguments = parser.parse_args(argv)
+    if arguments.form not in D.FUTURE_FORMS:
+        parser.error(f"{arguments.protocol} is for sat-2 through sat-5")
+    loaded = _load(arguments)
+    if isinstance(loaded, int):
+        return loaded
+    record, items, _, problems = loaded
+    if problems:
+        return _report("apcy blueprint sat items ledger-init", problems, "")
+    if items:
+        parser.error("use the form's draft ledger builder once items exist")
+    ledger = D.new_ledger(record, [], protocol=arguments.protocol)
+    sys.stdout.write(yaml.safe_dump(ledger, sort_keys=False))
+    return 0
 
 
 COMMANDS = {
@@ -232,6 +249,7 @@ COMMANDS = {
     "authored": authored_command,
     "plan": plan_command,
     "ledger": ledger_command,
+    "ledger-init": ledger_init_command,
 }
 
 

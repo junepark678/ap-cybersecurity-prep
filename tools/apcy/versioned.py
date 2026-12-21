@@ -34,7 +34,8 @@ SCRIPT_SUFFIX = ");})(self.APCY_DATA=self.APCY_DATA||{});\n"
 # grader reads the same grammar (`app/src/contracts/numeric-entry.ts`); its whole part must fit
 # the five-character entry limit.
 NUMERIC_KEY = re.compile(r"-?(?:[0-9]+/[0-9]+|[0-9]*\.[0-9]+|[0-9]+)")
-NUMERIC_KEY_BOUND = 100_000
+NUMERIC_ENTRY_LIMIT = 5
+NUMERIC_KEY_BOUND = 10**NUMERIC_ENTRY_LIMIT
 SUMMARY_FIELDS = ("id", "kind", "pretest", "subject", "domain", "skill")
 # Block lists an item shows: the stem, and an optional passage beside it (#373).
 BLOCK_FIELDS = ("stem", "passage")
@@ -60,6 +61,52 @@ def enterable_numeric_key(text: str) -> bool:
     """A key value some entry can earn: an exact numeral whose whole part fits in five digits."""
     value = numeric_key_value(text)
     return value is not None and abs(value) < NUMERIC_KEY_BOUND
+
+
+def _matches_numeric_value(entry: Fraction, leading_zero: bool | None, key: Fraction) -> bool:
+    if entry == key:
+        return True
+    whole = abs(key.numerator) // key.denominator
+    if whole >= NUMERIC_KEY_BOUND:
+        return False
+    whole_digits = len(str(whole)) if whole else 0
+    max_places = max(0, NUMERIC_ENTRY_LIMIT - whole_digits - 1)
+    # A reduced fraction fits exactly as a decimal if it terminates within the available places.
+    if 10**max_places % key.denominator == 0:
+        return False
+
+    # Below one, a decimal with a leading zero has one less place than a bare decimal.
+    # Integer and fraction entries can match either approximation.
+    if whole or leading_zero is False:
+        places = (max_places,)
+    elif leading_zero is True:
+        places = (max_places - 1,)
+    else:
+        places = (max_places, max_places - 1)
+    for digits in places:
+        scale = 10**digits
+        cut, remainder = divmod(abs(key.numerator) * scale, key.denominator)
+        rounded = cut + (2 * remainder >= key.denominator)
+        scaled_entry = entry * (-scale if key < 0 else scale)
+        if scaled_entry in (cut, rounded):
+            return True
+    return False
+
+
+def numeric_entry_matches(text: str, keys: list[str]) -> bool:
+    """Match a strict SAT entry as graded by app/src/contracts/numeric-entry.ts."""
+    if len(text) > NUMERIC_ENTRY_LIMIT + text.startswith("-"):
+        return False
+    entry = numeric_key_value(text)
+    if entry is None:
+        return False
+    whole, point, _ = text.removeprefix("-").partition(".")
+    leading_zero = bool(whole) if point and not whole.strip("0") else None
+    return any(
+        (key := numeric_key_value(text_key)) is not None
+        and _matches_numeric_value(entry, leading_zero, key)
+        for text_key in keys
+    )
 
 
 def _shape(name: str, value: Any) -> list[Diagnostic]:
