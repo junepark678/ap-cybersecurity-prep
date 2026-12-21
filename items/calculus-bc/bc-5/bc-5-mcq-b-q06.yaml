@@ -1,0 +1,54 @@
+schema_version: 1
+revision: bc-2027-r1
+form: bc-5
+id: bc-5-mcq-b-q06
+slot:
+  number: 35
+  module: mcq-b
+  unit: 5
+  strand: u5-first-derivative
+  skill_group: '3.E-3.G'
+  representation: graphical
+  figure: derivative-graph
+  family: general
+  context: none
+  calculator: {class: neutral, ops: []}
+  answer_form: statement
+  check: editorial
+  difficulty: medium
+  seconds: 160
+  option_order: free
+  planned_key: C
+  fingerprint: {task_shape: justify, given: graph-fprime, concept: first-derivative-test-justification}
+stem:
+  - type: paragraph
+    text: 'The graph of (f′) is shown. At which value of (x) does (f) have a relative maximum?'
+  - type: figure
+figure:
+  spec: figures/bc-5-mcq-b-q06.fig.yaml
+  svg: figures/bc-5-mcq-b-q06.svg
+  alt: 'Graph of the curve y = f′(x) on the interval from x = −2.5 to 4.5, with 3 marked points.'
+  long_description: 'Reading from left to right, the curve y = f′(x) starts at (−2.5, about −0.38), rises to a high point at (about −0.73, about 0.35), falls to a low point at (about 2.73, about −0.35) and rises to (4.5, about 0.38). The curve y = f′(x) has the marked points (−2, 0), (1, 0) and (4, 0).'
+options:
+  A: 'At (x=−2), because (f′) changes from negative to positive.'
+  B: 'At (x=4), because (f′) changes from negative to positive.'
+  C: 'At (x=1), because (f′) changes from positive to negative.'
+  D: 'At the local maximum of (f′), because that is where (f) is greatest.'
+key: C
+solution:
+  - type: paragraph
+    text: 'A relative maximum of (f) occurs where (f′) changes from positive to negative. The graph makes that change at (x=1), so the correct choice is C.'
+methods:
+  - {name: first-derivative-test-from-graph, summary: 'Find where the derivative graph crosses from above the x-axis to below it.'}
+  - {name: classify-critical-values-by-sign, summary: 'Compare the derivative sign on both sides of each zero.'}
+distractors:
+  - {option: A, error: select-minimum-at-sign-change, note: 'A negative-to-positive derivative change identifies a relative minimum.'}
+  - {option: B, error: select-minimum-at-sign-change, note: 'A negative-to-positive derivative change at x = 4 identifies a relative minimum.'}
+  - {option: D, error: confuse-function-maximum-with-derivative-maximum, note: 'A peak of f′ describes a high rate of increase, not a maximum value of f.'}
+skeleton: Locate the positive-to-negative sign change in the graph of the derivative.
+params: {left_zero: -2, left_zero_abs: 2, maximum_x: 1, right_zero: 4, scale: 30}
+bindings:
+  - {in: stem, text: 'At which value of (x) does (f) have a relative maximum?'}
+  - {in: figure, at: curves.fprime.label, text: 'y = f′(x)'}
+  - {in: figure, at: curves.fprime.expr, text: '(x+<<left_zero_abs>>)*(x-<<maximum_x>>)*(x-<<right_zero>>)/<<scale>>'}
+task: 'At which value of (x) does (f) have a relative maximum?'
