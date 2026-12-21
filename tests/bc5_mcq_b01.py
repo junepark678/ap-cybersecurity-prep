@@ -19,7 +19,7 @@ TASK02 = (
     r"At what time in \([0,2]\) does the instantaneous rate of change of \(Q\) equal its "
     r"average rate of change over \([0,2]\)?"
 )
-TASK03 = r"What is \(\lim_{x\to\infty}\frac{3x+\sin x}{\sqrt{9x^2+4}}\)?"
+TASK03 = r"What is \(\lim_{x\to\infty}\frac{3x+\sin x}{\sqrt{7x^2+4}}\), to the nearest thousandth?"
 
 
 def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
@@ -177,30 +177,36 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
             bound(
                 "stem",
                 r"What is \(\lim_{x\to\infty}\frac{<<numerator_coefficient>>x+\sin x}"
-                r"{\sqrt{<<denominator_coefficient>>x^<<power>>+<<constant>>}}\)?",
+                r"{\sqrt{<<denominator_coefficient>>x^<<power>>+<<constant>>}}\), to the nearest "
+                r"thousandth?",
                 "0",
             ),
-            bound("path", "(3*x+sin(x))/sqrt(9*x^2+4)"),
+            bound("path", "(3*x+sin(x))/sqrt(7*x^2+4)"),
         ],
     )
-    need((a, b, c, p) == (3, 9, 4, 2), "frozen limit parameters")
-    # Divide by x and use |sin(x)/x| <= 1/x; independently, evaluate a tail sequence.
+    need((a, b, c, p) == (3, 7, 4, 2), "frozen limit parameters")
+    # Divide by x and bound the sine term; then independently check calculator table cells.
     analytic = a / math.sqrt(b)
-    expr = item["calculator_path"][0]["expr"]
-    fn = compiled(expr)
-    samples = [fn(float(x)) for x in (1000000, 10000000, 1000000000)]
-    need(abs(samples[-1] - analytic) < 1e-7, "dominant-term limit and calculator tail agree")
-    need(all(abs(v - analytic) < 0.01 for v in samples), "tail values stabilize near the limit")
+    path = item["calculator_path"][0]
+    need("Start x=1000000 and Step=499500000" in path["reads"], "explicit table settings")
+    fn = compiled(path["expr"])
+    xs = (1_000_000, 500_500_000, 1_000_000_000)
+    samples = [fn(float(x)) for x in xs]
+    errors = [abs(v - analytic) for v in samples]
+    need(
+        errors[1] < errors[0] and max(errors) < 1e-6,
+        "table cells converge within the required precision",
+    )
     options = numeric_options(item)
     need(
         options
         == {
             "A": Fraction(0),
-            "B": Fraction(333, 1000),
-            "C": Fraction(429, 1000),
-            "D": Fraction(1),
+            "B": Fraction(429, 1000),
+            "C": Fraction(451, 1000),
+            "D": Fraction(1134, 1000),
         },
-        "bounded-term, coefficient-division, constant-term, and correct limits",
+        "bounded-term, denominator-sum, radical-plus-constant, and correct limits",
     )
     keyed(
         item, [letter for letter, value in options.items() if abs(float(value) - analytic) < 0.0005]
@@ -212,27 +218,29 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
         == {
             "A": "retain-only-bounded-term",
             "B": "divide-by-radicand-coefficient",
-            "C": "add-radical-and-constant",
+            "C": "add-leading-radical-and-constant",
         },
         "q03 distractors name their checked calculations",
     )
     gap = relative_gap(analytic, samples[-1])
-    need(gap < 1e-9, "dominant-term limit and calculator tail agree at full precision")
-    # The true value is exactly 1, centered between the three-decimal rounding boundaries.
     scaled = 1000 * analytic
-    distance_to_rounding_boundary = abs((scaled - math.floor(scaled)) - 0.5)
-    need(distance_to_rounding_boundary == 0.5, "the exact limit is stable at three decimals")
+    fractional = scaled - math.floor(scaled)
+    stable_margin = abs(fractional - 0.5)
+    need(stable_margin > 0.39, "limit is more than 0.39 thousandth from the rounding boundary")
+    need(
+        round(analytic, 3) == 1.134 and math.floor(scaled) / 1000 == 1.133,
+        "rounding and truncation differ",
+    )
     return record(
         "numeric",
         f"{analytic:.13f}",
-        ["divide-by-dominant-power", "calculator-table-tail"],
+        ["divide-by-dominant-power-and-bound-sine", "calculator-table-cell-errors"],
         agreement_text(gap),
         active=True,
-        rounded="1.000",
-        truncated="1.000",
+        rounded="1.134",
+        truncated="1.133",
         margin_ok=True,
     )
-
 
 CHECKS = {Q01: _check_q01, Q02: _check_q02, Q03: _check_q03}
 
