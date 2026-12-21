@@ -23,7 +23,7 @@
   .PlanMark__number { font-weight: 700; }
   .PlanMark__points { font-size: .875rem; }
   .PlanMark__tags { display: flex; flex-wrap: wrap; gap: .25rem .875rem; margin: .25rem 0; font-weight: 600; }
-  .PlanMark__examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  .PlanMark__examples { min-inline-size: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: .5rem 1rem; margin: .5rem 0 0; }
   .PlanMark__examples > div { min-inline-size: 0; border-inline-start: 2px solid var(--colour-rule); padding-inline-start: .625rem; }
   .PlanMark__examples dt { font-weight: 600; }

@@ -698,10 +698,9 @@ text for it cannot change here (every multiple-choice figure hash stays) so it i
 * **`calc_path`.** Stays `pending` for the two pilot items with a calculator path (b-q09, b-q11) until
   the practice calculator can run the keystrokes. The script checks the strings through the ADR 0004
   parser and an integrator, which proves the expressions and not the keystrokes.
-* **Free response: the package fields.** The `tags`, the examples and the response space are kept in the
-  source record and are not in the compiled package: #362 owns the package and runtime fields, and the
-  answers record carries the criteria text and the per-part solutions only. The examples are therefore
-  not shown to a scorer in the app yet.
+* **Free response: the package fields.** The `tags` and response space are kept in the source record and are not in the compiled package. Rubric
+  examples are compiled with each point and shown in the app alongside its scoring criterion; they do not
+  change the point total or the machine scoring record.
 * **Free response: `structural` and `editorial` parts (settled for bc-1).** The four questions
   drafted after the pilot (#356) exercise both: `expression` (structural) parts are checked by the
   substitution helper in `bc_machine_lib`, and an editorial part has `kind: none` in its machine

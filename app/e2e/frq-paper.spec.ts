@@ -351,6 +351,12 @@ test('results load written-part feedback, rubric examples and the worked answer 
   await expect(mark.getByRole('region', { name: 'Worked answer' })).toHaveText(worked);
   await mark.getByRole('button', { name: 'Hide worked answer' }).click();
 
+  // Keep a synthetic long formula in the example: real pilot examples expose this intrinsic-width case.
+  await earning.locator('math').first().evaluate((math) => {
+    math.replaceChildren(Object.assign(document.createElementNS('http://www.w3.org/1998/Math/MathML', 'mtext'), {
+      textContent: 'x₁ + x₂ + x₃ + x₄ + x₅ + x₆ + x₇ + x₈ + x₉ + x₁₀ + x₁₁ + x₁₂ + x₁₃ + x₁₄ + x₁₅ + x₁₆ + x₁₇ + x₁₈ + x₁₉ + x₂₀',
+    }));
+  });
   await page.setViewportSize({ width: 320, height: 640 });
   await expect(earning.locator('math').first()).toBeVisible();
   await first.getByRole('radio', { name: 'Earned', exact: true }).press('Space');
