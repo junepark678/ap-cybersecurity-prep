@@ -30,46 +30,38 @@ fingerprint:
   direction: find-input
 stem:
 - type: paragraph
-  text: A repair shop charges a fixed inspection fee of 28 dollars plus 16 dollars for each hour of labor.
-    If a customer paid 108 dollars before tax, how many hours of labor were charged?
+  text: A repair shop charges a fixed inspection fee of 28 dollars plus 16 dollars for each hour of labor. If a customer has a budget of 108 dollars before tax, which inequality gives the possible number h of labor hours?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Let h be the number of labor hours. The total is 28 + 16h = 108, so 16h =
-    80 and h = 5. Checking, five hours at 16 dollars per hour costs 80 dollars; adding the 28-dollar inspection
-    fee gives 108 dollars.
+  text: Choice B is correct. The cost must not exceed the 108-dollar budget, so 28 + 16h ≤ 108, equivalently h ≤ 5. The fixed fee uses 28 dollars, leaving 80 dollars for labor; 80 ÷ 16 = 5 hours.
 - type: paragraph
-  text: Choice A is incorrect. Subtracting the 28-dollar fee and then two hourly charges leaves 48 dollars;
-    dividing by 16 gives 3 hours, but only one hourly charge should be removed before division.
+  text: Choice A is incorrect. It subtracts the fixed fee but uses equality, 28 + 16h = 108, and then reports the resulting 5 hours as the only possible amount instead of a bound.
 - type: paragraph
-  text: Choice C is incorrect. Divides the full 108-dollar total by 16 dollars per hour and rounds to
-    the nearest whole hour.
+  text: Choice C is incorrect. Dividing the full budget by the hourly rate gives 108 ÷ 16 = 6.75, but this ignores the fixed fee, so 6 hours is not within budget.
 - type: paragraph
-  text: Choice D is incorrect. Adds the 28-dollar fee to the 108-dollar total before dividing by 16 dollars
-    per hour.
+  text: Choice D is incorrect. It adds the fixed fee to the budget, giving (108 + 28) ÷ 16 = 8.5, which treats the fee as extra available money.
 distractors:
 - option: A
-  error: subtracts-rate-twice
-  note: Subtracts 28 dollars for the fixed fee and then subtracts the 16-dollar hourly charge twice, giving
-    (108 − 28 − 16 − 16) ÷ 16 = 3.
+  error: equality-instead-of-bound
+  note: Solves 28 + 16h = 108 to get h = 5, but the budget allows every h ≤ 5.
 - option: C
-  error: forgets-fixed-fee
-  note: Divides the full 108-dollar total by 16 dollars per hour and rounds to the nearest whole hour.
+  error: omits-fixed-fee
+  note: Divides 108 by 16 and rounds down to 6, ignoring the 28-dollar fixed fee.
 - option: D
-  error: adds-fixed-fee
-  note: Adds the 28-dollar fee to the 108-dollar total before dividing by 16 dollars per hour.
-skeleton: Subtract the fixed fee from the total and divide the remainder by the hourly rate.
+  error: adds-fixed-fee-to-budget
+  note: Adds the 28-dollar fee to the budget before dividing: (108 + 28) ÷ 16 = 8.5.
+skeleton: Model the total cost as no greater than the budget, then isolate the hours.
 params:
   fee: 28
   rate: 16
   total: 108
-task: how many hours of labor were charged?
+task: which inequality gives the possible number h of labor hours?
 bindings:
 - in: stem
-  text: A repair shop charges a fixed inspection fee of <<fee>> dollars plus <<rate>> dollars for each
-    hour of labor. If a customer paid <<total>> dollars before tax, how many hours of labor were charged?
+  text: A repair shop charges a fixed inspection fee of <<fee>> dollars plus <<rate>> dollars for each hour of labor. If a customer has a budget of <<total>> dollars before tax, which inequality gives the possible number h of labor hours?
 options:
-  A: '3'
-  B: '5'
-  C: '7'
-  D: '9'
+  A: 28 + 16h = 108
+  B: 28 + 16h ≤ 108
+  C: 28 + 16h ≥ 108
+  D: 16h ≤ 108
 key: B

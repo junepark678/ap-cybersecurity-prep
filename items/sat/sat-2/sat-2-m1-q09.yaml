@@ -30,13 +30,11 @@ fingerprint:
   direction: calculate-average
 stem:
 - type: paragraph
-  text: The graph shows trays sold in weeks 1, 2, 3, and 4. Find the mean number of trays sold per week.
+  text: A tray is selected at random from all trays sold in the four weeks shown. What is the probability that it was sold in week 2 or week 4? Give your answer as a fraction.
 - type: figure
 rationale:
 - type: paragraph
-  text: The total is 18 + 25 + 21 + 32 = 96 trays. Dividing by the four weeks gives 96 ÷ 4 = 24 trays
-    per week. As a check, relative to 24 the deviations are −6, 1, −3, and 8, which sum to 0, so 24 is
-    the mean.
+  text: The favorable counts are 25 + 32 = 57, and the total number of trays is 18 + 25 + 21 + 32 = 96. Thus the probability is 57/96 = 19/32. Equivalently, 57 of every 96 equally likely trays came from weeks 2 or 4, giving 57/96 before simplifying.
 distractors:
 - value: '96'
   error: reports-total
@@ -47,7 +45,7 @@ distractors:
 - value: '26'
   error: omits-smallest-week
   note: 'Leaves out the 18-tray week and averages 25, 21, and 32: their mean is 26.'
-skeleton: Add four weekly counts and divide their total by four to find the mean.
+skeleton: Divide the counts from the specified weeks by the total count and simplify.
 params:
   w1: 18
   w2: 25
@@ -57,11 +55,10 @@ params:
   w2no: 2
   w3no: 3
   w4no: 4
-task: Find the mean number of trays sold per week.
+task: What is the probability that it was sold in week 2 or week 4? Give your answer as a fraction.
 bindings:
 - in: stem
-  text: The graph shows trays sold in weeks <<w1no>>, <<w2no>>, <<w3no>>, and <<w4no>>. Find the mean
-    number of trays sold per week.
+  text: A tray is selected at random from all trays sold in the four weeks shown. What is the probability that it was sold in week 2 or week 4? Give your answer as a fraction.
 - in: figure
   at: title
   text: Seedling trays sold by week
@@ -81,7 +78,7 @@ bindings:
   at: series.trays.values
   text: <<w1>>, <<w2>>, <<w3>>, <<w4>>
 key:
-- '24'
+- '19/32'
 figure:
   spec: figures/sat-2-m1-q09.fig.yaml
   svg: figures/sat-2-m1-q09.svg
