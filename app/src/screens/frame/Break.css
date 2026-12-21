@@ -29,7 +29,7 @@
   .BreakScreen__tips { margin: 0; padding-left: 24px; }
   .BreakScreen__tips > li + li { margin-top: 6px; }
   /* DEC-26: the control sits below the guidance; Resume Testing Now replaces Skip Break in the same place. */
-  .BreakScreen__actions { display: flex; margin-top: 32px; }
+  .BreakScreen__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 32px; }
   .BreakScreen .Pill--break, .BreakScreen .Pill--resume { padding: 0 24px; }
   @media (max-height: 640px) {
     .BreakScreen__stage { padding-block: 16px 24px; }

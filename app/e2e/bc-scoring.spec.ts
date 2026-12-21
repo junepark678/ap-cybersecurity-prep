@@ -5,6 +5,7 @@ import type { Command, OptionId } from '../src/engine/index';
 import { text } from '../src/text/catalogue';
 import { attemptRow, finishedRecord, seedRecords, storedRecord } from './support/sitting';
 import { finishedAttempt, FORM, judgedAll, keysOf, routePlan, savedAttempts, TITLE, WRITTEN } from './support/bc-score';
+import { backHome, beginPlan, endSection, resumeButton, startSection } from './support/plan-flow';
 
 // #361: six independently scored written questions and the 50/50 practice composite of a Calculus BC sitting.
 // Every figure below is worked out by hand from the fixture: 42 keyed questions, and 16 criteria worth 19 points.
@@ -21,38 +22,38 @@ const firstTwentyOne = (item: string) => item.includes('mcq-a') && Number(item.s
 async function open(page: Page, appUrl: string) {
   await routePlan(page);
   await page.goto(appUrl);
-  await page.getByLabel('Timing').selectOption('untimed');
 }
 
 async function importAttempt(page: Page, json: string) {
-  await page.getByLabel('Import an attempt file').setInputFiles({ name: 'attempt.json', mimeType: 'application/json', buffer: Buffer.from(json) });
+  await page.locator('.Home__file').setInputFiles({ name: 'attempt.json', mimeType: 'application/json', buffer: Buffer.from(json) });
   await expect(page.getByRole('status').filter({ hasText: IMPORTED })).toBeVisible();
 }
 
 async function resume(page: Page, number = 1) {
-  await page.getByRole('button', { name: `Resume ${TITLE} (${number})`, exact: true }).click();
+  await resumeButton(page, TITLE, number).click();
   await expect(page.getByRole('heading', { name: 'Practice exam complete' })).toBeFocused();
 }
 
 /** Sit all four parts through the screens. `answer` gives the letter to pick for a keyed question, or null to skip it. */
 async function sitThroughScreens(page: Page, answer: (item: string) => string | null) {
-  await page.getByRole('button', { name: `Start ${TITLE}`, exact: true }).click();
+  await beginPlan(page, TITLE);
   const parts = [
     { module: 'mcq-a', count: 29 }, { module: 'mcq-b', count: 13 }, { module: 'frq-a', count: 2 }, { module: 'frq-b', count: 4 },
   ];
   for (const [index, { module, count }] of parts.entries()) {
-    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await startSection(page);
     for (let number = 1; number <= count; number++) {
       const item = `${FORM}-${module}-q${String(number).padStart(2, '0')}`;
       if (module.startsWith('mcq')) {
         const letter = answer(item);
-        if (letter) await page.getByRole('radio', { name: `Placeholder ${letter}`, exact: true }).check();
-      } else await page.getByRole('checkbox', { name: 'I completed this question on paper' }).check();
-      if (number < count) await page.getByRole('button', { name: 'Next', exact: true }).click();
+        if (letter) await page.getByRole('radio', { name: `${letter} Placeholder ${letter}`, exact: true }).check();
+      } else await page.getByRole('checkbox', { name: 'I have finished this question on paper' }).check();
+      if (number < count) {
+        await page.getByRole('button', { name: 'Next', exact: true }).click();
+        await expect(page.locator(`.QuestionPane[data-item="${FORM}-${module}-q${String(number + 1).padStart(2, '0')}"]`)).toBeVisible();
+      }
     }
-    await page.getByRole('button', { name: 'Review', exact: true }).click();
-    await page.getByRole('button', { name: 'End Part', exact: true }).click();
-    await page.getByRole('button', { name: 'Confirm End Part' }).click();
+    await endSection(page);
     if (index === 1) await page.getByRole('button', { name: 'Skip Break' }).click();
   }
   await expect(page.getByRole('heading', { name: 'Practice exam complete' })).toBeFocused();
@@ -60,7 +61,7 @@ async function sitThroughScreens(page: Page, answer: (item: string) => string | 
 
 const markTab = (page: Page) => page.getByRole('tab', { name: 'Mark written questions' });
 const questionTab = (page: Page, part: number, question: number) =>
-  page.getByRole('tab', { name: new RegExp(`^Part ${part}, question ${question}, `) });
+  page.getByRole('tab', { name: new RegExp(`^Section ${part}, question ${question}, `) });
 const criterion = (page: Page, id: string) => page.locator(`[data-criterion="${id}"]`);
 const decision = (page: Page, id: string, choice: 'Earned' | 'Not earned' | 'Unjudged') => criterion(page, id).getByRole('radio', { name: choice, exact: true });
 
@@ -209,7 +210,7 @@ test.describe('judgments are part of the attempt', () => {
     expect(Object.keys(decisionsOf(before, 'one'))).toHaveLength(6);
     expect(decisionsOf(before, 'two')).toEqual({});
 
-    await page.getByRole('button', { name: 'Leave Attempt' }).click();
+    await backHome(page);
     await resume(page, 1);
     await expect(figure(page, 'composite-withheld')).toBeVisible();
     await expect(figure(page, 'rubric-scored')).toHaveText('15/16 criteria scored');
@@ -223,7 +224,7 @@ test.describe('judgments are part of the attempt', () => {
     expect(JSON.stringify(after.find(attempt => attempt.snapshot.id === 'two'))).toBe(JSON.stringify(before.find(attempt => attempt.snapshot.id === 'two')));
 
     // The other attempt starts with nothing judged, and judging there leaves the first as it was.
-    await page.getByRole('button', { name: 'Leave Attempt' }).click();
+    await backHome(page);
     await resume(page, 2);
     await markTab(page).click();
     await expect(figure(page, 'mark-progress')).toHaveText('0/16 criteria judged overall');
@@ -298,7 +299,7 @@ test.describe('totals while a judgment is still being saved', () => {
           await expect(results).not.toContainText(text.planMarkSummary);
           await expect(results).not.toContainText(/\d+\/\d+ criteria judged/);
           await expect(results).not.toContainText(/Question points: \d/);
-          await expect(page.getByRole('tab', { name: /^Part \d, question \d$/ })).toHaveCount(6);
+          await expect(page.getByRole('tab', { name: /^Section \d, question \d$/ })).toHaveCount(6);
           await expect(saving).toBeVisible();
           expect(await results.ariaSnapshot()).toContain(text.planResultsPending);
         };
@@ -378,6 +379,11 @@ test.describe('keyboard and layout', () => {
     });
     // The results load after the heading takes focus; wait for them, as a person reading the heading would.
     await expect(page.getByRole('tab', { name: 'Summary' })).toBeVisible();
+    // The page's actions come first, in its header, as on the legacy results page.
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Back to Home', exact: true })).toBeFocused();
     await page.keyboard.press('Tab');
     expect(await focused()).toBe('Summary');
     await page.keyboard.press('ArrowRight');
@@ -385,9 +391,9 @@ test.describe('keyboard and layout', () => {
     await expect(markTab(page)).toHaveAttribute('aria-selected', 'true');
     // The tabs of the questions are one Tab stop, and arrow keys move among them.
     await page.keyboard.press('Tab');
-    expect(await focused()).toMatch(/^Part 3, question 1, 0 of 3 criteria judged$/);
+    expect(await focused()).toMatch(/^Section 3, question 1, 0 of 3 criteria judged$/);
     await page.keyboard.press('ArrowRight');
-    expect(await focused()).toMatch(/^Part 3, question 2/);
+    expect(await focused()).toMatch(/^Section 3, question 2/);
     await page.keyboard.press('ArrowLeft');
     // Next: the prompt's disclosure of nothing, then each criterion group is one stop and arrows choose within it.
     await page.keyboard.press('Tab');
@@ -406,10 +412,11 @@ test.describe('keyboard and layout', () => {
     await expect(page.getByRole('button', { name: 'Show worked answer' })).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.getByText('Synthetic worked answer for frq-a-q01')).toBeVisible();
+    // Nothing traps focus: Tab moves on from the worked answer's control.
+    const worked = page.getByRole('button', { name: /worked answer$/ });
+    await expect(worked).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeFocused();
-    await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', { name: 'Leave Attempt' })).toBeFocused();
+    await expect(worked).not.toBeFocused();
     // The judgment made by keyboard was saved.
     expect((await savedAttempts(page))[0].snapshot.state.decisions).toEqual({ [WRITTEN[0].id]: { 'point-a': 1 } });
   });
@@ -466,8 +473,8 @@ test.describe('keyboard and layout', () => {
 
 test('an unfinished written question has no marking view: results open only when the sitting is over', async ({ page, appUrl }) => {
   await open(page, appUrl);
-  await page.getByRole('button', { name: `Start ${TITLE}`, exact: true }).click();
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await beginPlan(page, TITLE);
+  await startSection(page);
   await expect(page.getByRole('tab', { name: 'Mark written questions' })).toHaveCount(0);
   expect((await savedAttempts(page))[0].snapshot.state.decisions).toEqual({});
 });

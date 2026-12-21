@@ -6,14 +6,16 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { distDir } from './support/paths.ts';
+import { beginPlan, endSection, exportFromMore, leavePlan, planEntry, resumeButton, routePlans, savedPlans, startSection } from './support/plan-flow.ts';
 import { t, text } from '../src/text/catalogue.ts';
 
 /**
  * Student-produced numeric responses (#372) on the plan lab (dist/gallery-plan.html, development builds). The lab draws
- * the numeric entry component the plan sitting will use (#435) over the committed SAT routing fixture, whose first Math
- * module opens on a numeric item ("Write one half."; key 0.5, .5 and 1/2). Every test starts with empty storage and
- * types its own entries, so each run is the same. The field checks format only; it never shows whether an answer is
- * right. Grading happens in results, through the same grader routing uses.
+ * the numeric entry component the plan sitting uses (#435) over the committed SAT routing fixture, whose first Math
+ * module opens on a numeric item ("Write one half."; key 0.5, .5 and 1/2). The last test sits that form from Home
+ * through the plan frame. Every test starts with empty storage and types its own entries, so each run is the same. The
+ * field checks format only; it never shows whether an answer is right. Grading happens in results, through the same
+ * grader routing uses.
  */
 test.use({ deviceScaleFactor: 1, viewport: { width: 1280, height: 800 }, timezoneId: 'UTC', locale: 'en-US' });
 
@@ -347,63 +349,46 @@ for (const [name, viewport, scale] of [
 }
 
 test('in a live SAT sitting, leaving and resuming keeps the typed entry, export carries it, and other attempts are untouched', async ({ page, appUrl }) => {
-  const fixture = join(import.meta.dirname, 'fixtures', 'plans', FORM);
-  const registry: Record<string, { exam_hash: string; payload: { manifest_hash: string } }> = {};
-  vm.runInNewContext(await readFile(join(fixture, 'plan.js'), 'utf8'), { self: { APCY_DATA: registry } });
-  const id = `sat/1/${FORM}`;
   const title = 'Synthetic SAT Routing';
-  const { exam_hash: hash, payload } = registry[`${id}/plan`];
-  await page.route('**/exams/catalog.js', route => route.fulfill({
-    contentType: 'application/javascript',
-    body: `self.APCY_DATA={planCatalogue:${JSON.stringify([{ id, directory: `exams/${FORM}`, hash, title, manifestHash: payload.manifest_hash }])}};`
-  }));
-  await page.route(/\/exams\/fx-sat-routing\/.+\.js$/, route =>
-    route.fulfill({ contentType: 'application/javascript', path: join(fixture, new URL(route.request().url()).pathname.split(`/exams/${FORM}/`)[1]) }));
+  await routePlans(page, [await planEntry(FORM)]);
   await page.goto(appUrl);
-  await page.getByLabel('Timing').selectOption('untimed');
-  const button = (name: string) => page.getByRole('button', { name, exact: true });
-  const attempts = () => page.evaluate(() => Object.entries(localStorage).filter(([key]) => key.startsWith('apcy:v2:attempt:'))
-    .map(([, raw]) => JSON.parse(raw) as { snapshot: { id: string; state: { left: boolean; items: Record<string, { response?: unknown }> } } }));
-  const finish = async () => {
-    await button('Review').press('Enter');
-    await button('End Part').press('Enter');
-    await button('Confirm End Part').press('Enter');
-  };
+  type Saved = { snapshot: { id: string; state: { left: boolean; items: Record<string, { response?: unknown }> } } };
+  const attempts = async () => (await savedPlans(page)) as Saved[];
 
   // A first attempt, left in Reading and Writing, to prove it is never touched.
-  await button(`Start ${title}`).press('Enter');
-  await button('Start').press('Enter');
-  await page.getByRole('radio', { name: 'B', exact: true }).check();
-  await expect.poll(async () => (await attempts()).length).toBe(1);
-  await button('Leave Attempt').press('Enter');
+  await beginPlan(page, title);
+  await startSection(page);
+  await page.locator('[role="radio"][data-option="B"]').check();
+  await expect.poll(async () => (await attempts())[0]?.snapshot.state.items[`${FORM}-r1-q01`]?.response).toBe('B');
+  await leavePlan(page);
   await expect.poll(async () => (await attempts())[0]?.snapshot.state.left).toBe(true);
   const first = (await attempts())[0];
 
   // A second attempt reaches the first Math module and types an entry with spaces, which is kept as typed.
-  await button(`Start ${title}`).press('Enter');
-  await button('Start').press('Enter');
-  await finish();
-  await button('Start').press('Enter');
-  await finish();
-  await button('Skip Break').press('Enter');
-  await button('Start').press('Enter');
+  await beginPlan(page, title);
+  await startSection(page);
+  await endSection(page);
+  await startSection(page);
+  await endSection(page);
+  await page.getByRole('button', { name: 'Skip Break', exact: true }).press('Enter');
+  await startSection(page);
   const field = page.getByRole('textbox');
   await field.fill(' 2/4');
   const secondId = async () => (await attempts()).find(row => row.snapshot.id !== first.snapshot.id)!;
   await expect.poll(async () => (await secondId())?.snapshot.state.items[ITEM]?.response).toBe(' 2/4');
   const before = (await secondId()).snapshot.state;
 
-  await button('Leave Attempt').press('Enter');
+  await leavePlan(page);
   await expect.poll(async () => (await secondId()).snapshot.state.left).toBe(true);
   await page.reload();
-  await button(`Resume ${title} (2)`).press('Enter');
+  await resumeButton(page, title, 2).press('Enter');
   await expect(page.getByRole('textbox')).toHaveValue(' 2/4');
   const after = (await secondId()).snapshot.state;
   expect(after.items).toEqual(before.items);
   expect((await attempts()).find(row => row.snapshot.id === first.snapshot.id)).toEqual(first);
 
   const download = page.waitForEvent('download');
-  await button('Export').press('Enter');
+  await exportFromMore(page);
   const exported = JSON.parse(await readFile((await (await download).path())!, 'utf8'));
   expect(exported.snapshot.state.items[ITEM].response).toBe(' 2/4');
 });

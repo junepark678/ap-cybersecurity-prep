@@ -1,47 +1,31 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { runInNewContext } from 'node:vm';
 import { build } from 'esbuild';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { appRoot } from './support/paths';
+import {
+  backHome, beginPlan, chooseProgram, choosePlan, confirmEnd, endSection, exportFromMore, leavePlan, openReview, planCard,
+  planEntry, promptPane, questionButton, resumeButton, routePlans, savedPlans, startSection, type PlanEntry,
+} from './support/plan-flow';
 
-// Refresh each directory with apcy compile-plan exams/fixtures/<form> -o app/e2e/fixtures/plans/<form>.
-const fixtures = join(appRoot, 'e2e', 'fixtures', 'plans');
+// The framed plan sitting (#435) opened from Home: Choose on a versioned form's card, its setup, Begin, and the
+// sections in the exam frame. Refresh each fixture with apcy compile-plan exams/fixtures/<form> -o app/e2e/fixtures/plans/<form>.
 const forms = ['fx-branch', 'fx-paper4', 'fx-bc-timed'] as const;
-const entries: { id: string; directory: string; hash: string; manifestHash: string; title: string }[] = [];
+const entries: PlanEntry[] = [];
+const PAPER = 'Synthetic Paper Four';
+const BRANCH = 'Synthetic Branching Plan';
+const BC = 'Synthetic Four Part Timing Plan';
+const BC_PROGRAM = 'Calculus BC';
 
 test.beforeAll(async () => {
-  for (const form of forms) {
-    const directory = join(fixtures, form);
-    const registry: Record<string, { exam_hash: string; payload: { manifest_hash: string; plan: { title: string } } }> = {};
-    runInNewContext(await readFile(join(directory, 'plan.js'), 'utf8'), { self: { APCY_DATA: registry } });
-    const id = `${form === 'fx-bc-timed' ? 'calculus-bc/may-2027' : 'cyber/1'}/${form}`;
-    const { exam_hash, payload } = registry[id + '/plan'];
-    entries.push({ id, directory: `exams/${form}`, hash: exam_hash, manifestHash: payload.manifest_hash, title: payload.plan.title });
-  }
+  for (const form of forms) entries.push(await planEntry(form));
 });
 
-async function routePlans(page: Page) {
-  const requests: string[] = [];
-  await page.route('**/exams/catalog.js', route => route.fulfill({
-    contentType: 'application/javascript',
-    body: `self.APCY_DATA={planCatalogue:${JSON.stringify(entries)}};`
-  }));
-  await page.route(/\/exams\/fx-(?:branch|paper4|bc-timed)\/.+\.js$/, route => {
-    // The suffix after the last /exams/, so the path holds under file:// too, where the app sits deeper than the root.
-    const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
-    const path = pathname.slice(pathname.lastIndexOf('/exams/') + '/exams/'.length);
-    requests.push(path);
-    return route.fulfill({ contentType: 'application/javascript', path: join(fixtures, path) });
-  });
-  return requests;
-}
-
 async function open(page: Page, appUrl: string) {
-  const requests = await routePlans(page);
+  const requests = await routePlans(page, entries);
   await page.goto(appUrl);
-  await page.getByLabel('Timing').selectOption('untimed');
+  await expect(planCard(page, PAPER)).toBeVisible();
   return requests;
 }
 
@@ -50,14 +34,14 @@ async function openBcToolPolicy(page: Page, appUrl: string, mode = '') {
     entryPoints: [join(appRoot, 'e2e', 'support', 'bc-tool-policy.tsx')],
     bundle: true, write: false, loader: { '.css': 'empty' }
   });
-  await routePlans(page);
+  await routePlans(page, entries);
   await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: script.text }));
   await page.goto(mode ? new URL(`?${mode}`, appUrl).href : appUrl);
 }
 
 test('a persistent first part publishes only the empty calculator reset', async ({ page, appUrl }) => {
   await openBcToolPolicy(page, appUrl, 'persistent');
-  await expect(page.getByRole('heading', { name: 'Part 1', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeVisible();
   expect(await page.evaluate(() => window.bcBoundary!.updates.map(update => update.rows))).toEqual([[]]);
   expect(await savedPlans(page)).toHaveLength(1);
 });
@@ -69,7 +53,7 @@ for (const persistence of ['delayed transaction', 'held Web Lock', 'quota failur
     }
     await openBcToolPolicy(page, appUrl, 'persistent');
     const calculatorPolicy = page.getByLabel('Calculator policy');
-    await expect(page.getByRole('heading', { name: 'Part 1', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeVisible();
     await page.evaluate(async () => {
       const { session } = window.bcBoundary!;
       await session.dispatch({ type: 'begin' });
@@ -141,7 +125,7 @@ for (const persistence of ['delayed transaction', 'held Web Lock', 'quota failur
 test('a failed early finish leaves graphing available after Retry and Back', async ({ page, appUrl }) => {
   await openBcToolPolicy(page, appUrl, 'persistent');
   const calculatorPolicy = page.getByLabel('Calculator policy');
-  await expect(page.getByRole('heading', { name: 'Part 1', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeVisible();
   await page.evaluate(async () => {
     const { session } = window.bcBoundary!;
     await session.dispatch({ type: 'begin' });
@@ -150,8 +134,7 @@ test('a failed early finish leaves graphing available after Retry and Back', asy
     await session.dispatch({ type: 'begin' });
   });
   await expect(calculatorPolicy).toHaveText('graphing / clear');
-  await page.getByRole('button', { name: 'Review', exact: true }).press('Enter');
-  await expect(page.getByRole('heading', { name: 'Review', exact: true })).toBeFocused();
+  await openReview(page);
   await expect.poll(async () => (await savedPlans(page))[0]?.snapshot.state.phase.kind).toBe('review');
   const before = await savedPlans(page);
 
@@ -163,8 +146,7 @@ test('a failed early finish leaves graphing available after Retry and Back', asy
       setItem.call(this, key, value);
     };
   });
-  await page.getByRole('button', { name: 'End Part', exact: true }).press('Enter');
-  await page.getByRole('button', { name: 'Confirm End Part' }).press('Enter');
+  await confirmEnd(page);
   await expect(page.getByRole('alert')).toContainText('Could not save this attempt');
   expect(await savedPlans(page)).toEqual(before);
 
@@ -172,7 +154,7 @@ test('a failed early finish leaves graphing available after Retry and Back', asy
   await page.getByRole('button', { name: 'Retry' }).press('Enter');
   await expect(page.getByRole('alert')).toHaveCount(0);
   await page.getByRole('button', { name: 'Back', exact: true }).press('Enter');
-  await expect(page.getByRole('heading', { name: 'Question 13' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Question 13', exact: true })).toBeVisible();
   await expect(page.getByRole('timer', { name: 'Time remaining' })).toContainText('38:00');
   await expect(calculatorPolicy).toHaveText('graphing / clear');
   expect(await page.evaluate(async () => window.bcBoundary!.session.dispatch({
@@ -186,18 +168,19 @@ test('a failed early finish leaves graphing available after Retry and Back', asy
 
 test('BC fixture preserves independent attempts', async ({ page, appUrl }) => {
   await open(page, appUrl);
-  const launch = page.getByRole('button', { name: 'Start Synthetic Four Part Timing Plan' });
-  await launch.press('Enter');
-  await startPart(page);
-  await expect(page.getByRole('heading', { name: 'Question 1' })).toBeFocused();
-  const response = page.getByRole('radio', { name: 'Placeholder A', exact: true });
+  await chooseProgram(page, BC_PROGRAM);
+  await beginPlan(page, BC);
+  await startSection(page);
+  await expect(promptPane(page)).toHaveAccessibleName('Question 1');
+  const response = page.getByRole('radio', { name: 'A Placeholder A', exact: true });
   await response.press('Space');
-  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
-  await launch.press('Enter');
-  await startPart(page);
+  await expect(response).toBeChecked();
+  await leavePlan(page);
+  await beginPlan(page, BC);
+  await startSection(page);
   await expect(response).not.toBeChecked();
-  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
-  await page.getByRole('button', { name: 'Resume Synthetic Four Part Timing Plan (1)', exact: true }).press('Enter');
+  await leavePlan(page);
+  await resumeButton(page, BC, 1).press('Enter');
   await expect(response).toBeChecked();
 });
 
@@ -212,7 +195,7 @@ for (const scale of [1, 2]) {
       const calculator = page.getByLabel('Calculator policy');
       const reference = page.getByLabel('Reference policy');
       const timer = page.getByRole('timer', { name: 'Time remaining' });
-      const paper = page.getByRole('checkbox', { name: 'I completed this question on paper' });
+      const paper = page.getByRole('checkbox', { name: 'I have finished this question on paper' });
       async function assertTools(graphing: boolean) {
         if (graphing) await expect(calculator).toHaveText('graphing / clear');
         else await expect(calculator).toHaveCount(0);
@@ -226,30 +209,34 @@ for (const scale of [1, 2]) {
         { minutes: 60, count: 4, graphing: false }
       ];
       for (const [index, { minutes, count, graphing }] of parts.entries()) {
-        await expect(page.getByRole('heading', { name: `Part ${index + 1}`, exact: true })).toBeFocused();
+        await expect(page.getByRole('heading', { name: `Section ${index + 1}`, exact: true })).toBeFocused();
         await assertTools(false);
-        await startPart(page);
+        await startSection(page);
         await expect(timer).toContainText(`${minutes}:00`);
         await assertTools(graphing);
         if (index === 2) await paper.check();
         if (index === 3) {
           const next = page.getByRole('button', { name: 'Next', exact: true });
-          for (let question = 0; question < count; question++) await next.press('Enter');
-          await expect(page.getByText('Earlier prompt · read only')).toBeVisible();
+          for (let question = 1; question < count; question++) await next.press('Enter');
+          await expect(questionButton(page)).toHaveText(`Question ${count} of ${count}`);
+          await next.press('Enter');
+          // The included prompt is named with its own section, in the pane and on the question button (#341).
+          await expect(promptPane(page)).toHaveAccessibleName('Earlier prompt 1 from Section 3');
+          await expect(questionButton(page)).toHaveText('Earlier prompt 1 from Section 3');
+          await expect(page.getByText('From Section 3, to read only')).toBeVisible();
           await expect(paper).toBeChecked();
           await expect(paper).toBeDisabled();
           await assertTools(false);
         }
-        await page.getByRole('button', { name: 'Review', exact: true }).press('Enter');
-        await expect(page.getByRole('listitem')).toHaveCount(count);
-        await expect(page.getByRole('button', { name: new RegExp(`^Part ${index + 1}, Question `) })).toHaveCount(count);
+        await openReview(page);
+        await expect(page.locator('.ReviewCard').getByRole('button', { name: /^Question \d+, / })).toHaveCount(count);
         await assertTools(graphing);
         expect(await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth, devicePixelRatio]))
           .toEqual([320, 320, scale]);
         await page.clock.fastForward(minutes * 60_000);
         if (index === 1) {
           await expect(page.getByRole('heading', { name: 'Take a short break.' })).toBeFocused();
-          await expect(timer).toContainText('10:00');
+          await expect(page.getByRole('timer')).toContainText('10:00');
           await assertTools(false);
           await page.getByRole('button', { name: 'Skip Break' }).press('Enter');
         }
@@ -260,70 +247,55 @@ for (const scale of [1, 2]) {
   });
 }
 
-async function finish(page: Page) {
-  await page.getByRole('button', { name: 'Review', exact: true }).press('Enter');
-  await page.getByRole('button', { name: 'End Part', exact: true }).press('Enter');
-  await page.getByRole('button', { name: 'Confirm End Part' }).press('Enter');
-}
-
-async function startPart(page: Page) {
-  await page.getByRole('button', { name: 'Start', exact: true }).press('Enter');
-}
-
-async function savedPlans(page: Page) {
-  return page.evaluate(() => Object.entries(localStorage)
-    .filter(([key]) => key.startsWith('apcy:v2:attempt:')).map(([, raw]) => JSON.parse(raw)));
-}
-
 test.describe('plan at 200% effective zoom in a narrow window', () => {
   // Same effective CSS viewport and device density representation as the reader zoom tests.
   test.use({ viewport: { width: 320, height: 420 }, deviceScaleFactor: 2 });
 
   test('keyboard review, focus and route commit stay inside the selected branch', async ({ page, appUrl, shot }) => {
     const requests = await open(page, appUrl);
-    await page.getByRole('button', { name: 'Start Synthetic Branching Plan' }).press('Enter');
-    await startPart(page);
-    await expect(page.getByRole('heading', { name: 'Question 1' })).toBeFocused();
-    await page.keyboard.press('Tab');
-    await expect(page.locator('summary')).toBeFocused();
-    await page.keyboard.press('Tab');
-    const first = page.getByRole('radio', { name: 'A', exact: true });
-    await expect(first).toBeFocused();
+    await beginPlan(page, BRANCH);
+    await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeFocused();
+    await startSection(page);
+    const first = page.getByRole('radio', { name: /^A /, exact: false });
+    await expect(promptPane(page)).toHaveAccessibleName('Question 1');
+    await first.focus();
     await page.keyboard.press('Space');
     await expect(first).toBeChecked();
-    await page.getByRole('checkbox', { name: 'Mark for review' }).check();
+    await page.getByRole('button', { name: 'Mark for Review' }).press('Enter');
     await page.getByRole('button', { name: 'Next', exact: true }).press('Enter');
-    await expect(page.getByRole('heading', { name: 'Question 2' })).toBeFocused();
-    await page.getByRole('radio', { name: 'B', exact: true }).press('Space');
-    await page.getByRole('button', { name: 'Review', exact: true }).press('Enter');
-    await expect(page.getByRole('heading', { name: 'Review' })).toBeFocused();
+    await expect(promptPane(page)).toHaveAccessibleName('Question 2');
+    await page.getByRole('radio', { name: /^B / }).press('Space');
+    await openReview(page);
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', { name: 'Part 1, Question 1, Answered, Marked for review', exact: true })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Question 1, answered, marked for review', exact: true })).toBeFocused();
     await page.keyboard.press('Enter');
+    await expect(promptPane(page)).toHaveAccessibleName('Question 1');
     await expect(first).toBeChecked();
+    // Back from the review card, the question button holds focus (#341's return target).
+    await expect(questionButton(page)).toBeFocused();
 
     const metrics = await page.evaluate(() => ({
       viewport: innerWidth, width: document.documentElement.scrollWidth, scale: devicePixelRatio
     }));
     expect(metrics).toEqual({ viewport: 320, width: 320, scale: 2 });
-    await page.getByRole('button', { name: 'Review', exact: true }).scrollIntoViewIfNeeded();
-    await expect(page.getByRole('button', { name: 'Review', exact: true })).toBeInViewport();
     const sourceRequests = ['fx-branch/plan.js', 'fx-branch/questions/r1.js'];
     expect(requests).toEqual(sourceRequests);
     const before = (await savedPlans(page))[0].snapshot;
-    await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+    await leavePlan(page);
     await page.reload();
-    await page.getByRole('button', { name: 'Resume Synthetic Branching Plan (1)', exact: true }).press('Enter');
-    await expect(page.getByRole('heading', { name: 'Question 1' })).toBeFocused();
+    await resumeButton(page, BRANCH, 1).press('Enter');
+    await expect(promptPane(page)).toHaveAccessibleName('Question 1');
     await expect(first).toBeChecked();
-    await expect(page.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
+    await expect(page.getByRole('button', { name: 'Mark for Review' })).toHaveAttribute('aria-pressed', 'true');
     const after = (await savedPlans(page))[0].snapshot;
     expect(after.state).toEqual({ ...before.state, now: after.state.now });
     expect(requests).toEqual([...sourceRequests, ...sourceRequests]);
     requests.length = 0;
     await shot('keyboard-at-200-percent', 'viewport');
-    await finish(page);
-    await expect(page.getByRole('heading', { name: 'Part 2' })).toBeFocused();
+    await endSection(page);
+    // The routing and loading pages carry the section's heading too: the intro's Start marks the module loaded.
+    await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Section 2', exact: true })).toBeFocused();
     expect(requests).toEqual([
       'fx-branch/route-keys/r1.js', 'fx-branch/questions/r2-upper.js'
     ]);
@@ -334,72 +306,83 @@ test.describe('plan at 200% effective zoom in a narrow window', () => {
 
 test('reopening preserves work between independent attempts and includes are readable without editing', async ({ page, appUrl }) => {
   await open(page, appUrl);
-  const begin = page.getByRole('button', { name: 'Start Synthetic Paper Four' });
-  const done = page.getByRole('checkbox', { name: 'I completed this question on paper' });
-  const mark = page.getByRole('checkbox', { name: 'Mark for review' });
-  const leave = page.getByRole('button', { name: 'Leave Attempt' });
-  await begin.press('Enter');
-  await startPart(page);
+  const done = page.getByRole('checkbox', { name: 'I have finished this question on paper' });
+  const mark = page.getByRole('button', { name: 'Mark for Review' });
+  await beginPlan(page, PAPER);
+  await startSection(page);
   await done.check();
-  await mark.check();
-  await leave.press('Enter');
+  await mark.press('Enter');
+  await expect(mark).toHaveAttribute('aria-pressed', 'true');
+  await leavePlan(page);
 
-  await begin.press('Enter');
-  await startPart(page);
+  await beginPlan(page, PAPER);
+  await startSection(page);
   await expect(done).not.toBeChecked();
-  await expect(mark).not.toBeChecked();
-  await leave.press('Enter');
+  await expect(mark).toHaveAttribute('aria-pressed', 'false');
+  await leavePlan(page);
 
-  await expect(begin).toBeVisible();
   const otherBefore = (await savedPlans(page)).find(row => Object.values(row.snapshot.state.items)
     .every(item => !(item as { marked: boolean }).marked));
-  await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)', exact: true }).press('Enter');
+  await resumeButton(page, PAPER, 1).press('Enter');
   await expect(done).toBeChecked();
-  await expect(mark).toBeChecked();
-  await finish(page);
-  await startPart(page);
-  await finish(page);
+  await expect(mark).toHaveAttribute('aria-pressed', 'true');
+  await endSection(page);
+  await startSection(page);
+  await endSection(page);
   await page.getByRole('button', { name: 'Skip Break' }).press('Enter');
-  await startPart(page);
-  await finish(page);
-  await startPart(page);
+  await startSection(page);
+  await endSection(page);
+  await startSection(page);
 
   await page.getByRole('button', { name: 'Next', exact: true }).press('Enter');
-  await expect(page.getByText('Earlier prompt · read only')).toBeVisible();
+  await expect(promptPane(page)).toHaveAccessibleName('Earlier prompt 1 from Section 1');
+  await expect(page.getByText('From Section 1, to read only')).toBeVisible();
   await expect(done).toBeChecked();
   await expect(done).toBeDisabled();
-  await leave.press('Enter');
+  // A read-only include has no Mark for Review of its own.
+  await expect(mark).toHaveCount(0);
+  await leavePlan(page);
   expect((await savedPlans(page)).find(row => row.snapshot.id === otherBefore.snapshot.id)).toEqual(otherBefore);
-  await page.getByRole('button', { name: 'Resume Synthetic Paper Four (2)', exact: true }).press('Enter');
+  await resumeButton(page, PAPER, 2).press('Enter');
   await expect(done).toBeEnabled();
   await expect(done).not.toBeChecked();
-  await expect(mark).not.toBeChecked();
+  await expect(mark).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('timing controls, timer announcements and Resume stay consistent while opening another attempt', async ({ page, appUrl }) => {
+test('setup timing controls, timer announcements and Resume stay consistent while opening another attempt', async ({ page, appUrl }) => {
   await open(page, appUrl);
-  const timing = page.getByLabel('Timing');
-  const early = page.getByRole('checkbox', { name: 'Allow early finish' });
+  await choosePlan(page, PAPER);
+  const timing = (name: string) => page.getByRole('radio', { name, exact: true });
+  const early = page.getByRole('switch', { name: 'Allow ending a section early' });
+  await expect(timing('Standard')).toBeChecked();
+  await expect(early).toBeChecked();
+  await expect(early).toBeEnabled();
+  await timing('Untimed').check();
   await expect(early).toBeChecked();
   await expect(early).toBeDisabled();
-  await timing.selectOption('standard');
+  await timing('Standard').check();
   await early.uncheck();
-  await timing.selectOption('untimed');
+  await timing('Untimed').check();
   await expect(early).toBeChecked();
   await expect(early).toBeDisabled();
-  await timing.selectOption('standard');
+  await timing('Standard').check();
   await expect(early).not.toBeChecked();
+  // Back returns to Home with focus on the card's Choose.
+  await page.getByRole('button', { name: 'Back', exact: true }).press('Enter');
+  await expect(planCard(page, PAPER).getByRole('button', { name: /^Choose / })).toBeFocused();
 
-  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
-  await expect(page.getByRole('status')).toHaveText('Part 1');
-  await startPart(page);
+  await beginPlan(page, PAPER, 'Standard');
+  await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeFocused();
+  await expect(page.getByText('Time for this section: 62:00')).toBeVisible();
+  await startSection(page);
   const timer = page.getByRole('timer', { name: 'Time remaining' });
   await expect(timer).toBeVisible();
-  await expect(page.getByRole('status')).toBeEmpty();
-  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+  await leavePlan(page);
 
-  const resume = page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)', exact: true });
+  const resume = resumeButton(page, PAPER, 1);
   await expect(resume).toBeEnabled();
+  // Back from the sitting, focus is on its Resume.
+  await expect(resume).toBeFocused();
   let release!: () => void;
   const pending = new Promise<void>(resolve => { release = resolve; });
   await page.route('**/exams/fx-branch/plan.js', async route => {
@@ -407,12 +390,12 @@ test('timing controls, timer announcements and Resume stay consistent while open
     await route.fallback();
   });
   try {
-    await page.getByRole('button', { name: 'Start Synthetic Branching Plan' }).press('Enter');
+    await planCard(page, BRANCH).getByRole('button', { name: /^Choose / }).press('Enter');
     await expect(resume).toBeDisabled();
   } finally {
     release();
   }
-  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: BRANCH })).toBeFocused();
 });
 
 for (const locking of ['Web Locks', 'IndexedDB'] as const) {
@@ -423,47 +406,48 @@ for (const locking of ['Web Locks', 'IndexedDB'] as const) {
       });
     }
     await open(page, appUrl);
-    await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
-    await startPart(page);
-    const workingControl = page.getByRole('checkbox', { name: 'Mark for review' });
-    await workingControl.check();
-    await workingControl.focus();
+    await beginPlan(page, PAPER);
+    await startSection(page);
+    const mark = page.getByRole('button', { name: 'Mark for Review' });
+    await mark.press('Enter');
+    await expect(mark).toHaveAttribute('aria-pressed', 'true');
 
     const other = await page.context().newPage();
     try {
       await open(other, appUrl);
-      await other.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+      await resumeButton(other, PAPER, 1).press('Enter');
       const takeover = page.getByRole('alert');
       await expect(takeover).toContainText('This attempt was resumed in another window.');
-      await expect(takeover).toBeFocused();
+      await expect(page.getByRole('heading', { name: PAPER })).toBeFocused();
       await page.keyboard.press('Tab');
       await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeFocused();
       await page.keyboard.press('Tab');
-      await expect(page.getByRole('button', { name: 'Leave Attempt' })).toBeFocused();
+      await expect(page.getByRole('button', { name: 'Back to Home' })).toBeFocused();
       await page.keyboard.press('Enter');
-      await expect(page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' })).toBeVisible();
-      await expect(other.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
+      await expect(resumeButton(page, PAPER, 1)).toBeVisible();
+      await expect(other.getByRole('button', { name: 'Mark for Review' })).toHaveAttribute('aria-pressed', 'true');
       const download = other.waitForEvent('download');
-      await other.getByRole('button', { name: 'Export', exact: true }).click();
+      await exportFromMore(other);
       const path = await (await download).path();
       const exported = JSON.parse(await readFile(path!, 'utf8'));
       expect(exported).toMatchObject({ version: 2, examId: entries[1].id, examHash: entries[1].hash });
-      await other.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
+      await leavePlan(other);
 
-      await expect(other.getByLabel('Import an attempt file')).toBeVisible();
+      await expect(other.getByRole('button', { name: 'Import an attempt file' })).toBeVisible();
       const before = await savedPlans(other);
-      const input = other.getByLabel('Import an attempt file');
+      const input = other.locator('.Home__file');
       const upload = (body: string) => input.setInputFiles({
         name: 'practice-attempt.json', mimeType: 'application/json', buffer: Buffer.from(body)
       });
       await upload(JSON.stringify({ ...exported, version: 99 }));
-      await expect(other.getByRole('alert')).toBeVisible();
+      await expect(other.locator('#home-outcome .Notice--warning')).toBeVisible();
       expect(await savedPlans(other)).toEqual(before);
       await upload(JSON.stringify({ ...exported, snapshot: { ...exported.snapshot, id: 'imported' } }));
       await expect(other.getByText('The attempt file was imported.')).toBeVisible();
       expect((await savedPlans(other)).find(row => row.snapshot.id === before[0].snapshot.id)).toEqual(before[0]);
-      await other.getByRole('button', { name: 'Resume Synthetic Paper Four (2)' }).press('Enter');
-      await expect(other.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
+      await expect(resumeButton(other, PAPER, 2)).toBeFocused();
+      await resumeButton(other, PAPER, 2).press('Enter');
+      await expect(other.getByRole('button', { name: 'Mark for Review' })).toHaveAttribute('aria-pressed', 'true');
     } finally {
       await other.close();
     }
@@ -481,36 +465,37 @@ test('a damaged form leaves the other form available with storage blocked', asyn
     contentType: 'application/javascript', body: 'self.APCY_DATA["cyber/1/fx-branch/plan"] = {};'
   }));
   await expect(page.getByText(/Saving is unavailable in this window/)).toBeVisible();
-  await page.getByRole('button', { name: 'Start Synthetic Branching Plan' }).press('Enter');
-  await expect(page.getByRole('alert')).toHaveText('Could not open this exam.');
-  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
-  await startPart(page);
-  await page.getByRole('checkbox', { name: 'Mark for review' }).check();
-  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
-  await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
-  await expect(page.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
+  await planCard(page, BRANCH).getByRole('button', { name: /^Choose / }).press('Enter');
+  await expect(planCard(page, BRANCH).getByRole('alert')).toHaveText('Could not open this exam.');
+  await beginPlan(page, PAPER);
+  await startSection(page);
+  const mark = page.getByRole('button', { name: 'Mark for Review' });
+  await mark.press('Enter');
+  await expect(mark).toHaveAttribute('aria-pressed', 'true');
+  await leavePlan(page);
+  await resumeButton(page, PAPER, 1).press('Enter');
+  await expect(mark).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('a restored intro keeps Start unavailable until its prompts recover', async ({ page, appUrl }) => {
   await open(page, appUrl);
-  await page.getByLabel('Timing').selectOption('standard');
-  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
+  await beginPlan(page, PAPER, 'Standard');
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
 
   await page.reload();
   await page.route('**/exams/fx-paper4/questions/*.js', route => route.abort(), { times: 1 });
-  await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
-  await expect(page.getByRole('alert')).toContainText('Could not prepare this part');
+  await resumeButton(page, PAPER, 1).press('Enter');
+  await expect(page.getByRole('alert')).toContainText('Could not prepare this section');
+  await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeFocused();
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeEnabled();
   await expect(page.getByRole('button', { name: 'Leave Attempt' })).toBeEnabled();
   expect((await savedPlans(page))[0].snapshot.state.deadline).toBeNull();
 
   await page.getByRole('button', { name: 'Retry' }).press('Enter');
-  await startPart(page);
+  await startSection(page);
   await expect(page.getByRole('timer')).toBeVisible();
-  await expect(page.getByRole('checkbox', { name: 'I completed this question on paper' })).toBeEnabled();
+  await expect(page.getByRole('checkbox', { name: 'I have finished this question on paper' })).toBeEnabled();
 });
 
 for (const lifecycle of ['visibilitychange', 'pagehide'] as const) {
@@ -518,9 +503,8 @@ for (const lifecycle of ['visibilitychange', 'pagehide'] as const) {
     const beginning = 1_800_000_000_000;
     await page.clock.setFixedTime(new Date(beginning));
     await open(page, appUrl);
-    await page.getByLabel('Timing').selectOption('standard');
-    await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
-    await startPart(page);
+    await beginPlan(page, PAPER, 'Standard');
+    await startSection(page);
     const timer = page.getByRole('timer');
     const initial = await timer.innerText();
     const observed = beginning + 5000;
@@ -534,7 +518,7 @@ for (const lifecycle of ['visibilitychange', 'pagehide'] as const) {
 
     await page.clock.setFixedTime(new Date(beginning + 1000));
     await page.reload();
-    await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+    await resumeButton(page, PAPER, 1).press('Enter');
     await expect(timer).toHaveText(beforeReload);
   });
 }
@@ -553,54 +537,66 @@ test('Retry reopens IndexedDB after a transient open failure', async ({ page, ap
     };
   });
   await open(page, appUrl);
-  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
-  await expect(page.getByRole('alert')).toContainText('Could not prepare this part');
+  await beginPlan(page, PAPER);
+  await expect(page.getByRole('alert')).toContainText('Could not prepare this section');
   await page.getByRole('button', { name: 'Retry' }).press('Enter');
-  await startPart(page);
-  await page.getByRole('checkbox', { name: 'Mark for review' }).check();
-  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
-  await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
-  await expect(page.getByRole('checkbox', { name: 'Mark for review' })).toBeChecked();
+  await startSection(page);
+  const mark = page.getByRole('button', { name: 'Mark for Review' });
+  await mark.press('Enter');
+  await expect(mark).toHaveAttribute('aria-pressed', 'true');
+  await leavePlan(page);
+  await resumeButton(page, PAPER, 1).press('Enter');
+  await expect(mark).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('Export includes a mark queued behind a held Web Lock', async ({ page, appUrl }) => {
-  await open(page, appUrl);
-  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
-  await startPart(page);
+/** Hold the attempts' Web Lock until the page fires `release-plan-lock`. */
+async function holdLock(page: Page) {
   await page.evaluate(() => new Promise<void>(held => {
     void navigator.locks.request('apcy:v2:attempts', () => new Promise<void>(release => {
       window.addEventListener('release-plan-lock', () => release(), { once: true });
       held();
     }));
   }));
+}
+const releaseLock = (page: Page) => page.evaluate(() => window.dispatchEvent(new Event('release-plan-lock')));
+
+test('Export includes a mark queued behind a held Web Lock', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  await beginPlan(page, PAPER);
+  await startSection(page);
+  await holdLock(page);
 
   const download = page.waitForEvent('download');
   try {
-    await page.getByRole('checkbox', { name: 'Mark for review' }).check();
-    await page.getByRole('button', { name: 'Export', exact: true }).click();
+    await page.getByRole('button', { name: 'Mark for Review' }).press('Enter');
+    await exportFromMore(page);
     expect(Object.values((await savedPlans(page))[0].snapshot.state.items)).not.toContainEqual(
       expect.objectContaining({ marked: true })
     );
   } finally {
-    await page.evaluate(() => window.dispatchEvent(new Event('release-plan-lock')));
+    await releaseLock(page);
   }
   const path = await (await download).path();
   const exported = JSON.parse(await readFile(path!, 'utf8'));
   expect(Object.values(exported.snapshot.state.items)).toContainEqual(expect.objectContaining({ marked: true }));
 });
 
+/** Through the first three sections of Synthetic Paper Four to its numeric prompt. */
+async function toNumeric(page: Page) {
+  await beginPlan(page, PAPER);
+  await startSection(page);
+  await endSection(page);
+  await startSection(page);
+  await endSection(page);
+  await page.getByRole('button', { name: 'Skip Break' }).press('Enter');
+  await startSection(page);
+}
+
 test('an oversized numeric paste preserves the previous value on resume', async ({ page, appUrl }) => {
   await open(page, appUrl);
-  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
-  await startPart(page);
-  await finish(page);
-  await startPart(page);
-  await finish(page);
-  await page.getByRole('button', { name: 'Skip Break' }).press('Enter');
-  await startPart(page);
+  await toNumeric(page);
 
   const response = page.getByRole('textbox');
-  await expect(response).toHaveAccessibleDescription('Up to 64,000 characters.');
   await response.fill('0.125');
   await response.evaluate(input => {
     const field = input as HTMLInputElement;
@@ -614,47 +610,49 @@ test('an oversized numeric paste preserves the previous value on resume', async 
   });
   await expect(response).toHaveValue('0.125');
   await expect(page.getByRole('alert')).toContainText('Check the response length');
-  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
-  await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+  await leavePlan(page);
+  await resumeButton(page, PAPER, 1).press('Enter');
   await expect(response).toHaveValue('0.125');
 });
 
 test('Export offers a retry when the edit lock stays held without stacking timer requests', async ({ page, appUrl }) => {
   await open(page, appUrl);
-  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
-  await startPart(page);
-  await page.evaluate(() => new Promise<void>(held => {
-    void navigator.locks.request('apcy:v2:attempts', () => new Promise<void>(release => {
-      window.addEventListener('release-plan-lock', () => release(), { once: true });
-      held();
-    }));
-  }));
+  await beginPlan(page, PAPER);
+  await startSection(page);
+  await holdLock(page);
 
   try {
-    await page.getByRole('checkbox', { name: 'Mark for review' }).check();
-    await page.getByRole('button', { name: 'Export', exact: true }).click();
+    await page.getByRole('button', { name: 'Mark for Review' }).press('Enter');
+    await exportFromMore(page);
     await expect(page.getByRole('alert')).toHaveText('Some edits are still waiting to be applied. Retry export to include them.');
     const pending = await page.evaluate(async () => (await navigator.locks.query()).pending
       ?.filter(lock => lock.name === 'apcy:v2:attempts').length);
     expect(pending).toBeGreaterThan(0);
     expect(pending).toBeLessThanOrEqual(3);
   } finally {
-    await page.evaluate(() => window.dispatchEvent(new Event('release-plan-lock')));
+    await releaseLock(page);
   }
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Retry Export' }).click();
+  await page.getByRole('button', { name: 'More', exact: true }).press('Enter');
+  await page.getByRole('menuitem', { name: 'Retry Export' }).click();
   const exported = JSON.parse(await readFile((await (await download).path())!, 'utf8'));
   expect(Object.values(exported.snapshot.state.items)).toContainEqual(expect.objectContaining({ marked: true }));
 });
 
+/** Through the first section of Synthetic Paper Four to its typed prompt. */
+async function toTyped(page: Page) {
+  await beginPlan(page, PAPER);
+  await startSection(page);
+  await endSection(page);
+  await startSection(page);
+}
+
 test('a quota failure does not hide a later typed response rejected by the value budget', async ({ page, appUrl }) => {
   await open(page, appUrl);
-  await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
-  await startPart(page);
-  await finish(page);
-  await startPart(page);
+  await toTyped(page);
   const response = page.getByRole('textbox');
   await expect(response).toBeVisible();
+  await expect(response).toHaveAccessibleDescription('Up to 20,000 characters.');
   await page.evaluate(() => {
     const setItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
@@ -672,7 +670,7 @@ test('a quota failure does not hide a later typed response rejected by the value
   await expect(page.getByText('Could not apply this edit.', { exact: false })).toBeVisible();
   await expect(response).toHaveValue('Held response');
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export', exact: true }).click();
+  await exportFromMore(page);
   const exported = await readFile((await (await download).path())!, 'utf8');
   expect(exported).toContain('Held response');
 });
@@ -680,25 +678,18 @@ test('a quota failure does not hide a later typed response rejected by the value
 for (const trigger of ['Export', 'an oversized paste']) {
   test(`preserves typing across ${trigger} while the Web Lock is held`, async ({ page, appUrl }) => {
     await open(page, appUrl);
-    await page.getByRole('button', { name: 'Start Synthetic Paper Four' }).press('Enter');
-    await startPart(page);
-    await finish(page);
-    await startPart(page);
+    await toTyped(page);
     const response = page.getByRole('textbox');
     await expect(response).toBeVisible();
-    await page.evaluate(() => new Promise<void>(held => {
-      void navigator.locks.request('apcy:v2:attempts', () => new Promise<void>(release => {
-        window.addEventListener('release-plan-lock', () => release(), { once: true });
-        held();
-      }));
-    }));
+    await holdLock(page);
 
     try {
       await response.fill('First sentence.');
       if (trigger === 'Export') {
-        const exportButton = page.getByRole('button', { name: 'Export', exact: true });
-        await exportButton.click();
-        await expect(exportButton).toBeDisabled();
+        await exportFromMore(page);
+        await page.getByRole('button', { name: 'More', exact: true }).press('Enter');
+        await expect(page.getByRole('menuitem', { name: 'Export Attempt' })).toBeDisabled();
+        await page.keyboard.press('Escape');
       } else {
         const prevented = await response.evaluate(field => {
           const clipboardData = new DataTransfer();
@@ -711,17 +702,17 @@ for (const trigger of ['Export', 'an oversized paste']) {
       await response.press('End');
       await page.keyboard.insertText(' Second sentence.');
     } finally {
-      await page.evaluate(() => window.dispatchEvent(new Event('release-plan-lock')));
+      await releaseLock(page);
     }
-    await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
-    await page.getByRole('button', { name: 'Resume Synthetic Paper Four (1)' }).press('Enter');
+    await leavePlan(page);
+    await resumeButton(page, PAPER, 1).press('Enter');
     await expect(response).toHaveValue('First sentence. Second sentence.');
   });
 }
 
 test('paired data and predictions survive leaving and resuming a timed graphing part', async ({ page, appUrl }) => {
   await openBcToolPolicy(page, appUrl, 'fit');
-  await expect(page.getByRole('heading', { name: 'Part 1', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Section 1', exact: true })).toBeVisible();
   await page.evaluate(async () => {
     const { session } = window.bcBoundary!;
     await session.dispatch({ type: 'begin' });
@@ -737,8 +728,8 @@ test('paired data and predictions survive leaving and resuming a timed graphing 
     await page.getByRole('textbox', { name: label }).pressSequentially(value);
   }
   await expect(page.getByText('Predicted y = 8', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Leave Attempt' }).press('Enter');
-  const resume = page.getByRole('button', { name: 'Resume Synthetic Four Part Timing Plan' });
+  await leavePlan(page, { stay: true });
+  const resume = page.getByRole('button', { name: `Resume ${BC}`, exact: true });
   await expect(resume).toBeVisible();
   await page.reload();
   await resume.press('Enter');
@@ -751,4 +742,18 @@ test('paired data and predictions survive leaving and resuming a timed graphing 
   await expect(page.getByRole('textbox', { name: 'Predict at x' })).toHaveValue('3');
   await expect(page.getByText('Predicted y = 8', { exact: true })).toBeVisible();
   await expect(page.getByRole('img', { name: /Fitted curve.*2 data points/ })).toBeVisible();
+});
+
+test('the left page resumes in place and Back to Home lists the attempt', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  await beginPlan(page, PAPER);
+  await startSection(page);
+  await page.getByRole('checkbox', { name: 'I have finished this question on paper' }).check();
+  await leavePlan(page, { stay: true });
+  await page.getByRole('button', { name: `Resume ${PAPER}`, exact: true }).press('Enter');
+  await expect(promptPane(page)).toHaveAccessibleName('Question 1');
+  await expect(page.getByRole('checkbox', { name: 'I have finished this question on paper' })).toBeChecked();
+  await leavePlan(page, { stay: true });
+  await backHome(page);
+  await expect(resumeButton(page, PAPER, 1)).toBeFocused();
 });
