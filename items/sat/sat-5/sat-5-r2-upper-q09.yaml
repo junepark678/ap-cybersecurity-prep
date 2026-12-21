@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-causal-record
+  concept: market-posting-policy
+  evidence_kind: comparison-and-coverage
+  direction: reject-unisolated-cause
+passage:
+  kind: text
+  paragraphs:
+  - In a port town, a council considered requiring merchants to post prices before the annual market opened.
+    A surviving ledger from one earlier season lists each stall's posted price and the number of units
+    sold, but it records no prices from the weeks before posting began. In a later season, the council
+    postponed the requirement; the ledger for that season records fewer stalls and a wider range of posted
+    prices. A clerk argued that the first season proved advance posting increased sales. Another cautioned
+    that the two ledgers differed in what they recorded and that neither tracked shoppers' reasons for
+    choosing a stall.
+stem:
+- type: paragraph
+  text: Which conclusion about the clerk's claim is best supported by the passage?
+options:
+  A: The ledgers cannot establish that advance posting increased sales, because the first lacks a before-posting
+    comparison and the second differs in stall coverage.
+  B: The first ledger cannot say anything about sales because it contains no unit counts; it explicitly
+    lists units sold.
+  C: The later ledger shows that postponing the requirement reduced sales, because fewer stalls and wider
+    prices are recorded; neither is a sales count.
+  D: The missing shopper explanations alone prove posting had no effect; their absence limits causal interpretation
+    but does not establish zero effect.
+key: A
+support:
+  quotes:
+  - it records no prices from the weeks before posting began
+  - the two ledgers differed in what they recorded
+rationale:
+- type: paragraph
+  text: Choice A is correct. The first ledger has no earlier prices against which to compare sales, and
+    the later ledger covers fewer stalls; the records therefore do not isolate the effect of posting.
+- type: paragraph
+  text: Choice B is incorrect. The first ledger cannot say anything about sales because it contains no
+    unit counts; it explicitly lists units sold.
+- type: paragraph
+  text: Choice C is incorrect. The later ledger shows that postponing the requirement reduced sales, because
+    fewer stalls and wider prices are recorded; neither is a sales count.
+- type: paragraph
+  text: Choice D is incorrect. The missing shopper explanations alone prove posting had no effect; their
+    absence limits causal interpretation but does not establish zero effect.
+distractors:
+- option: B
+  error: claims-no-sales-data
+  note: The first ledger cannot say anything about sales because it contains no unit counts; it explicitly
+    lists units sold.
+- option: C
+  error: later-season-proves-effect
+  note: The later ledger shows that postponing the requirement reduced sales, because fewer stalls and
+    wider prices are recorded; neither is a sales count.
+- option: D
+  error: shopper-reasons-sufficient
+  note: The missing shopper explanations alone prove posting had no effect; their absence limits causal
+    interpretation but does not establish zero effect.

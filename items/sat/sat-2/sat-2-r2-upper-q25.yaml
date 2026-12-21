@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q25
+slot:
+  number: 25
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: historical-evidence-to-practical-conclusion
+  evidence_kind: interaction-of-variables
+  direction: apply-qualified-finding
+passage:
+  kind: text
+  paragraphs:
+  - A historian compared account books from two workshops in an eighteenth-century bellmakers’ guild.
+    The books show that workshops making bells of the same width used different alloys and wall
+    thicknesses, and their records of low-note sustain varied. The guild’s standard width alone
+    therefore did not predict how long a low note would carry. ______ a maker following the guild
+    record would need to consider alloy and thickness as well as width when seeking longer sustain.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: By contrast,
+  B: Consequently,
+  C: Earlier,
+  D: Likewise,
+key: B
+support:
+  quotes:
+  - The guild’s standard width alone therefore did not predict how long a low note would carry.
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. Consequently correctly introduces the practical conclusion supported
+    by the records: width alone did not predict sustain, so a maker would need to consider the other
+    recorded features.'
+- type: paragraph
+  text: Choice A is incorrect. By contrast signals an opposition, but the final sentence draws a
+    practical conclusion from the historical records rather than contradicting them.
+- type: paragraph
+  text: Choice C is incorrect. Earlier places the recommendation at an earlier time, but the sentence
+    presents what follows from the preceding evidence.
+- type: paragraph
+  text: Choice D is incorrect. Likewise signals a parallel example, but no second case is introduced;
+    the final sentence states an implication of the guild records.
+distractors:
+- option: A
+  error: contrast-without-opposition
+  note: By contrast signals an opposition, but the final sentence draws a practical conclusion from
+    the historical records rather than contradicting them.
+- option: C
+  error: unsupported-time-sequence
+  note: Earlier places the recommendation at an earlier time, but the sentence presents what follows
+    from the preceding evidence.
+- option: D
+  error: parallel-without-second-case
+  note: Likewise signals a parallel example, but no second case is introduced; the final sentence
+    states an implication of the guild records.

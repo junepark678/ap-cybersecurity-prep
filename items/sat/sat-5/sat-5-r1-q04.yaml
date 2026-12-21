@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q04
+slot:
+  number: 4
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: archival-evidence
+  evidence_kind: access-effect
+  direction: verb-precision
+passage:
+  kind: text
+  paragraphs:
+  - 'When a museum digitized its handwritten shipping ledgers, staff expected the searchable database
+    to settle disagreements about where objects had traveled. Instead, scans exposed gaps: a crate might
+    appear in one port''s records and vanish from the next port''s books. Researchers could now identify
+    these missing links, but the images could not supply them. The archive''s new access thus ______ the
+    limits of the surviving evidence.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word?
+options:
+  A: repaired
+  B: worsened
+  C: revealed
+  D: predicted
+key: C
+support:
+  quotes:
+  - exposed gaps
+rationale:
+- type: paragraph
+  text: Choice C is correct. The scans made gaps in the record visible, so “revealed” describes their
+    effect precisely.
+- type: paragraph
+  text: Choice A is incorrect. The database exposed missing links but did not fill them.
+- type: paragraph
+  text: Choice B is incorrect. Nothing suggests the digitization damaged the evidence or its quality.
+- type: paragraph
+  text: Choice D is incorrect. The scans showed existing limitations rather than forecasting them.
+distractors:
+- option: A
+  error: reversal
+  note: The database exposed missing links but did not fill them.
+- option: B
+  error: unsupported
+  note: Nothing suggests the digitization damaged the evidence or its quality.
+- option: D
+  error: wrong-time
+  note: The scans showed existing limitations rather than forecasting them.

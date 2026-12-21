@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
+    practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: coordinating-independent-clauses
+  evidence_kind: clause-boundary-and-tense
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - A theater archive preserves annotated scripts from productions staged over many decades. In one director's copy,
+    pencil marks alter pauses and entrances but leave the dialogue intact. The notes show how the director shaped
+    each scene without rewriting the playwright's words. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The marginal cues refined the performance, and they left the text intact.
+  B: The marginal cues refined the performance; preserving the text.
+  C: The marginal cues refine the performance, and they preserved the text.
+  D: The marginal cues refined the performance, and the playwright revised them.
+key: A
+support:
+  quotes:
+  - pencil marks alter pauses and entrances but leave the dialogue intact
+  convention: coordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice A is correct. The conjunction joins two past-tense clauses, and they clearly refers to the marginal
+    cues.
+- type: paragraph
+  text: Choice B is incorrect. A semicolon must be followed by an independent clause, not the participial phrase
+    preserving the text.
+- type: paragraph
+  text: Choice C is incorrect. The present-tense refine conflicts with the past-tense account.
+- type: paragraph
+  text: Choice D is incorrect. The passage says the director left the playwright’s dialogue intact, not that the
+    playwright revised the cues.
+distractors:
+- option: B
+  error: fragment-after-semicolon
+  note: The phrase after the semicolon is not an independent clause.
+- option: C
+  error: tense-shift
+  note: The passage consistently describes the past production.
+- option: D
+  error: unsupported-agent
+  note: The passage attributes the marginal cues to the director, not the playwright.

@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q23
+slot:
+  number: 23
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-choice
+  concept: marsh-elevation-observation-limited-inference
+  evidence_kind: evidence-to-conclusion
+  direction: result
+passage:
+  kind: text
+  paragraphs:
+  - At a coastal marsh, ecologist Ana Ruiz tracked young cordgrass through a month of unusually
+    high tides. Shoots in shallow channels were bent by the current, while those on slightly raised
+    hummocks stayed upright. By the final survey, the upright shoots had produced more new leaves.
+    The team had not measured root strength, so it could not tell whether elevation alone explained
+    the difference. ______, the field notes support a link between the raised ground and steadier
+    early growth, while leaving the cause unresolved.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Even so
+  B: For instance
+  C: At the same time
+  D: Taken together
+key: D
+support:
+  quotes:
+  - By the final survey, the upright shoots had produced more new leaves.
+  - The team had not measured root strength, so it could not tell whether elevation alone explained
+    the difference.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The observations establish an association between raised ground and
+    early growth, while the unmeasured root strength prevents a causal conclusion.
+- type: paragraph
+  text: Choice A is incorrect. No preceding claim is contradicted; the final sentence draws a limited
+    conclusion from the observations.
+- type: paragraph
+  text: Choice B is incorrect. The final sentence synthesizes the observations rather than giving
+    an example of an earlier claim.
+- type: paragraph
+  text: Choice C is incorrect. The sentence states an inference from the survey, not an event occurring
+    simultaneously with another.
+distractors:
+- option: A
+  error: unsupported-concession
+  note: No preceding claim is contradicted; the final sentence draws a limited conclusion from the
+    observations.
+- option: B
+  error: unsupported-example
+  note: The final sentence synthesizes the observations rather than giving an example of an earlier
+    claim.
+- option: C
+  error: unsupported-simultaneity
+  note: The sentence states an inference from the survey, not an event occurring simultaneously
+    with another.

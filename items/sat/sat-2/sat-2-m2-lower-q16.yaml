@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q16
+slot:
+  number: 16
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general
+    mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: distribute-and-combine
+  concept: equivalent-expressions
+  evidence_kind: symbolic
+  direction: select-equivalent-form
+stem:
+- type: paragraph
+  text: Which expression is equivalent to \(2(5x-3)-3(2x+4)+4x-7\)?
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. Distribute and combine: \(10x-6-6x-12+4x-7=8x-25\). Check independently by writing each as a coefficient of x plus a constant: the original has coefficient 10−6+4=8 and constant −6−12−7=−25. Thus it equals 8x−25 for every x. At x=1, both expressions equal −17, an independent check.'
+- type: paragraph
+  text: 'Choice A is incorrect. It omits the final +4x term: \(10x-6-6x-12-7=4x-25\).'
+- type: paragraph
+  text: 'Choice C is incorrect. It distributes −3 across 2x+4 but changes the sign of only the variable term, giving \(10x-6-6x+12+4x-7=8x-1\).'
+- type: paragraph
+  text: Choice D is incorrect. It combines the coefficients as 10−6−4=0 instead of 10−6+4=8, while keeping the constant −25, producing −25.
+distractors:
+- option: A
+  error: omit-first-product-variable-term
+  note: Omitting −6x produces 4x − 25.
+- option: C
+  error: reverse-variable-term-sign
+  note: Changing −6x to +6x produces 8x − 1.
+- option: D
+  error: reverse-both-distributed-signs
+  note: Changing −2(3x+1) to +6x+2 produces −25.
+skeleton: Distribute factors across grouped linear expressions, then combine like terms.
+params:
+  a: 2
+  b: 5
+  c: 3
+  d: 3
+  e: 2
+  f: 4
+  g: 4
+  h: 7
+task: Which expression is equivalent to
+bindings:
+- in: stem
+  text: Which expression is equivalent to \(<<a>>(<<b>>x-<<c>>)-<<d>>(<<e>>x+<<f>>)+<<g>>x-<<h>>\)?
+options:
+  A: 4x − 25
+  B: 8x − 25
+  C: 8x − 1
+  D: −25
+key: B

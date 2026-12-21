@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q15
+slot:
+  number: 15
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: spatial-inference
+  concept: conditional-strategy
+  evidence_kind: training-evidence
+  direction: adaptive-knowledge
+passage:
+  kind: text
+  paragraphs:
+  - A linguist studying a community’s ferry workers found that their directions used two kinds of reference.
+    When visibility was clear, workers often named fixed landmarks, such as the red water tower. In fog,
+    they relied more on instructions tied to the boat’s current position and direction of travel. New
+    trainees initially found the second style confusing, but after practicing in poor visibility, they
+    used it accurately. The linguist argues that the difference reflects a practical adjustment to conditions,
+    not a lack of spatial knowledge.
+stem:
+- type: paragraph
+  text: Which choice is the most logical inference from the passage?
+options:
+  A: The workers can navigate only when they can see a fixed landmark.
+  B: The trainees learned to avoid giving directions when visibility was poor.
+  C: The community uses boat-relative directions because its workers lack place names.
+  D: Workers use flexible spatial knowledge as visibility changes.
+key: D
+support:
+  quotes:
+  - relied more on instructions tied to the boat’s current position
+  - not a lack of spatial knowledge
+rationale:
+- type: paragraph
+  text: Choice D is correct. Workers switch from fixed landmarks to boat-relative cues in fog, and trainees
+    learn that system through practice; this supports flexible knowledge.
+- type: paragraph
+  text: Choice A is incorrect. The passage says workers rely more on boat-relative instructions in fog.
+- type: paragraph
+  text: Choice B is incorrect. Trainees practiced in poor visibility and then used the system accurately.
+- type: paragraph
+  text: Choice C is incorrect. The passage attributes the shift to conditions and provides no evidence
+    that place names are lacking.
+distractors:
+- option: A
+  error: adaptive-reference
+  note: The passage says workers rely more on boat-relative instructions in fog.
+- option: B
+  error: contradicts-fog-practice
+  note: Trainees practiced in poor visibility and then used the system accurately.
+- option: C
+  error: contradicts-training-result
+  note: The passage attributes the shift to conditions and provides no evidence that place names are lacking.

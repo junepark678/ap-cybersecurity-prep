@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q02
+slot:
+  number: 2
+  module: m2-lower
+  domain: M-A
+  skill: M-A-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-linear-graph-intercept
+  concept: slope-intercept-form
+  evidence_kind: coordinate-graph
+  direction: identify-y-intercept
+stem:
+- type: paragraph
+  text: The graph shows the line \(y=4x+11\). What is the y-coordinate of the point where the line crosses
+    the y-axis?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice C is correct. At the y-axis, x = 0. Substituting into y = 4x + 11 gives y = 11; the graph
+    also crosses the vertical axis at (0, 11).
+- type: paragraph
+  text: Choice A is incorrect. Reports the slope, 4, instead of the y-intercept.
+- type: paragraph
+  text: Choice B is incorrect. Reads the line at x = −0.5, where y = 9, instead of at the y-axis.
+- type: paragraph
+  text: Choice D is incorrect. Reads the graph at an x-coordinate other than zero; the y-axis crossing
+    is the intercept alone.
+distractors:
+- option: A
+  error: reports-slope
+  note: Reports the slope, 4, instead of the y-intercept.
+- option: B
+  error: reads-nearby-point
+  note: Reads the line at x = −0.5, where y = 9, instead of at the y-axis.
+- option: D
+  error: reads-point-at-x-two
+  note: Reads the line at x = 2, where y = 19, instead of at the y-axis.
+skeleton: Read the y-intercept from a graphed linear function, where the line meets the vertical axis.
+params:
+  slope: 4
+  intercept: 11
+task: What is the y-coordinate of the point where the line crosses the y-axis?
+bindings:
+- in: stem
+  text: The graph shows the line \(y=<<slope>>x+<<intercept>>\). What is the y-coordinate of the point
+    where the line crosses the y-axis?
+- in: figure
+  at: curves.line.expr
+  text: 4*x+11
+- in: figure
+  at: curves.line.label
+  text: y = 4x + 11
+options:
+  A: '4'
+  B: '9'
+  C: '11'
+  D: '19'
+key: C
+figure:
+  spec: figures/sat-2-m2-lower-q02.fig.yaml
+  svg: figures/sat-2-m2-lower-q02.svg
+  alt: Graph of the curve y = 4x + 11 on the interval from x = −2 to 4, with no marked points.
+  long_description: Reading from left to right, the curve y = 4x + 11 starts at (−2, 3), rises to (4,
+    27).

@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q09
+slot:
+  number: 9
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-experiment
+  concept: coating-warming-cooling
+  evidence_kind: comparative-result
+  direction: warming-versus-cooling
+passage:
+  kind: text
+  paragraphs:
+  - A materials lab tests a thin coating meant to limit heat entering small greenhouses. Researchers
+    apply the coating to half of a set of identical panels and leave the other half untreated. They
+    place all panels under the same lamp for twenty minutes. The coated panels warm more slowly
+    than the untreated panels. After the lamp is switched off, both groups cool at similar rates.
+    The team concludes that the coating may limit daytime heating but has not shown that it keeps
+    a greenhouse warm after sunset.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the experiment?
+options:
+  A: The coating prevented any temperature change in the panels.
+  B: Coated panels warmed more slowly; both groups cooled at similar rates.
+  C: Untreated panels cooled more slowly after the lamp was switched off.
+  D: The coating kept greenhouse crops warm on every night.
+key: B
+support:
+  quotes:
+  - Researchers apply the coating to half of a set of identical panels and leave the other half
+    untreated
+  - The coated panels warm more slowly than the untreated panels
+  - both groups cool at similar rates
+rationale:
+- type: paragraph
+  text: Choice B is correct. Identical panels were split into coated and untreated groups under
+    the same lamp. The coated group warmed more slowly, while both groups later cooled at similar
+    rates.
+- type: paragraph
+  text: Choice A is incorrect. The coated panels warmed under the lamp and cooled after it was switched
+    off.
+- type: paragraph
+  text: Choice C is incorrect. The passage reports similar cooling rates for the two groups.
+- type: paragraph
+  text: Choice D is incorrect. The experiment compared panels under a lamp, not nighttime temperatures
+    for crops.
+distractors:
+- option: A
+  error: overstates-effect
+  note: The coated panels warmed under the lamp and cooled after it was switched off.
+- option: C
+  error: reverses-comparison
+  note: The passage reports similar cooling rates for the two groups.
+- option: D
+  error: unsupported-generalization
+  note: The experiment compared panels under a lamp, not nighttime temperatures for crops.

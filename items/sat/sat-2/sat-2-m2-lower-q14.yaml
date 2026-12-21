@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q14
+slot:
+  number: 14
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general
+    mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-radius-from-tangent-circles
+  concept: circle-radius-and-external-tangency
+  evidence_kind: geometric-figure
+  direction: compute-unknown-radius
+stem:
+- type: paragraph
+  text: The two circles are externally tangent at P. Their centers are O and Q, and the distance between the centers
+    is \(<<distance>>\) units. The diameter of the circle centered at O is \(<<diam>>\) units.
+- type: figure
+- type: paragraph
+  text: What is the radius of the circle centered at Q, in units?
+rationale:
+- type: paragraph
+  text: 'The radius of the circle centered at O is \(<<diam>>/2=3\). Because the circles are externally tangent,
+    the segment between centers is the sum of the radii: \(OQ=r_O+r_Q\). Thus \(r_Q=<<distance>>-3=7\). Independently,
+    the figure marks the radii along the line of centers, and subtracting the known radius from the center distance
+    gives the same value.'
+distractors:
+- value: '10'
+  error: reports-center-distance
+  note: Reports OQ as the unknown circle radius.
+- value: '13'
+  error: adds-known-radius
+  note: Adds the known radius to OQ rather than subtracting it.
+- value: '5'
+  error: halves-center-distance
+  note: Treats the center distance as the diameter of the unknown circle.
+skeleton: Use the definition of a circle’s diameter to find its radius.
+params:
+  diam: 6
+  distance: 10
+  radius: 3
+task: What is the radius of the circle centered at Q, in units?
+bindings:
+- in: stem
+  text: The two circles are externally tangent at P. Their centers are O and Q, and the distance between the centers is \(<<distance>>\) units. The diameter of the circle centered at O is \(<<diam>>\) units.
+- in: stem
+  text: What is the radius of the circle centered at Q, in units?
+- in: figure
+  at: title
+  text: Externally tangent circles
+- in: figure
+  at: segments.oq.label
+  text: <<distance>>
+- in: figure
+  at: segments.op.label
+  text: <<radius>>
+key:
+- '7'
+figure:
+  spec: figures/sat-2-m2-lower-q14.fig.yaml
+  svg: figures/sat-2-m2-lower-q14.svg
+  alt: 'Diagram: Two externally tangent circles with centers O and Q.'
+  long_description: The labelled points are O, P and Q. Segment OQ is labelled 10. Segment OP is labelled 3. A circle
+    has its center at O. A circle has its center at Q.
