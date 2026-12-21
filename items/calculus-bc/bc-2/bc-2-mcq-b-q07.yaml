@@ -44,12 +44,12 @@ stem:
 options:
   A: \(0.75\)
   B: \(1.25\)
-  C: \(3\)
-  D: \(4.5\)
+  C: \(1.75\)
+  D: \(2.75\)
 key: B
 solution:
 - type: paragraph
-  text: 'Apply the quotient rule: \(\frac{d}{dx}(f/g)=(f''g-fg'')/g^2\). At \(x=2\), this is \((4\cdot2-3\cdot1)/2^2=5/4=1.25\).'
+  text: 'The quotient rule gives \(\left(\frac{f}{g}\right)''=\frac{f''g-fg''}{g^2}\). Substituting the values at \(x=2\) gives \(\frac{4\cdot 2-3\cdot 1}{2^2}=\frac{5}{4}=1.25\).'
 methods:
 - name: quotient-rule-substitution
   summary: Apply the quotient rule and substitute the four tabulated values.
@@ -58,13 +58,13 @@ methods:
 distractors:
 - option: A
   error: subtracted-derivatives-only
-  note: Used \((f\prime-g\prime)/g\), omitting the factor values and the squared denominator.
+  note: Subtracted the derivatives in the numerator without multiplying by the corresponding function values, giving \((4-1)/2^2=0.75\).
 - option: C
-  error: forgot-denominator-square
-  note: Computed \((f\prime g-fg\prime)/g\) with only one factor of g in the denominator.
+  error: omitted-f-factor
+  note: Differentiated the product \(f(1/g)\) but omitted the factor \(f\) from the term containing the derivative of the reciprocal, giving \(4/2-1/2^2=1.75\).
 - option: D
-  error: used-product-rule
-  note: Used \((f/g)\prime=f\prime/g+fg\prime\), treating the quotient as a product.
+  error: added-numerator-terms
+  note: Added the two terms in the numerator of the quotient rule, giving \((4\cdot 2+3\cdot 1)/2^2=2.75\).
 skeleton: Apply the quotient rule to values and derivative values supplied in a table.
 params:
   x_value: 2
@@ -80,10 +80,10 @@ bindings:
   text: function
 - in: stem
   at: 1.columns.1
-  text: value at 2
+  text: value at <<x_value>>
 - in: stem
   at: 1.columns.2
-  text: derivative at 2
+  text: derivative at <<x_value>>
 - in: stem
   at: 1.rows.0.0
   text: f
