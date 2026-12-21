@@ -24,53 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: economy-of-portrait-detail
-  evidence_kind: visual-detail-and-contrast
-  direction: name-aesthetic-quality-from-described-technique
+  concept: design-adapted-to-commission-purpose
+  evidence_kind: commission-aim-and-design-response
+  direction: characterize-choices-by-purpose
 passage:
   kind: text
   paragraphs:
-  - An art historian compares two portraits made by the same workshop for different civic halls.
-    In the older portrait, the painter used a bright patterned backdrop that competes with the sitter’s
-    face; in the later one, the backdrop is nearly bare, and small changes in light define the sitter’s
-    features. The later work contains fewer decorative details, but its careful contrasts draw attention
-    to expression and posture. The artist’s approach is best described as ______.
+  - A design workshop received two commissions for civic halls. The first hall was intended for
+    ceremonies honoring local builders, so the workshop placed carved tools around a broad central
+    mural. The second was a reading hall meant to feel quiet and open; the workshop instead used
+    low shelves, pale wood, and narrow bands of light. The workshop’s choices were ______, responding
+    to what each hall was meant to do.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: ornate
-  B: spare
-  C: uniform
-  D: improvised
+  A: repetitive
+  B: purposeful
+  C: coincidental
+  D: technical
 key: B
 support:
   quotes:
-  - the backdrop is nearly bare
-  - contains fewer decorative details
-  - small changes in light define the sitter’s features
+  - intended for ceremonies honoring local builders
+  - a reading hall meant to feel quiet and open
 rationale:
 - type: paragraph
-  text: Choice B is correct. The nearly bare backdrop and reduced ornament leave a few carefully
-    chosen contrasts to carry the portrait’s effect.
+  text: 'Choice B is correct. The workshop chose different features to suit each hall’s stated use:
+    ceremonial imagery for honoring builders and open, quiet finishes for reading.'
 - type: paragraph
-  text: Choice A is incorrect. The later portrait deliberately omits the abundant decoration associated
-    with an ornate style.
+  text: Choice A is incorrect. The two halls received different features suited to different uses,
+    rather than the same design repeated.
 - type: paragraph
-  text: Choice C is incorrect. Changes in light distinguish the sitter’s features rather than making
-    the image visually even.
+  text: Choice C is incorrect. The described choices correspond directly to each hall’s intended
+    use, not to chance.
 - type: paragraph
-  text: Choice D is incorrect. The passage describes deliberate choices in backdrop and lighting,
-    not an unplanned method.
+  text: Choice D is incorrect. The passage emphasizes why features were selected for each hall,
+    rather than a change in construction technique.
 distractors:
 - option: A
-  error: opposite-style
-  note: The later portrait deliberately omits the abundant decoration associated with an ornate
-    style.
+  error: ignores-distinct-commission-aims
+  note: The two halls received different features suited to different uses, rather than the same
+    design repeated.
 - option: C
-  error: ignores-contrast
-  note: Changes in light distinguish the sitter’s features rather than making the image visually
-    even.
+  error: ignores-design-response
+  note: The described choices correspond directly to each hall’s intended use, not to chance.
 - option: D
-  error: unsupported-process
-  note: The passage describes deliberate choices in backdrop and lighting, not an unplanned method.
+  error: overfocuses-on-method
+  note: The passage emphasizes why features were selected for each hall, rather than a change in
+    construction technique.

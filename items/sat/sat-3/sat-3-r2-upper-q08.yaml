@@ -51,25 +51,27 @@ support:
   - a penciled mark on a plan that matched the odd phrase
 rationale:
 - type: paragraph
-  text: Choice B is correct. The repeated “blue room” reference, repair invoice, and matching mark
-    on a plan connect the letters to a possible place in the archive.
+  text: Choice B is correct. The repeated phrase and the matching penciled mark on a plan connect
+    the letters to the building shown there, which could help locate the blue room.
 - type: paragraph
-  text: Choice A is incorrect. The invoice is addressed to the caretaker, but the passage does not
-    identify the letter writer.
+  text: Choice A is incorrect. The text never identifies the writer; references to the caretaker
+    and the unsigned letters do not establish authorship.
 - type: paragraph
-  text: Choice C is incorrect. The letters mention a leak and a matching plan mark, but no confirmed
-    room or damage is established.
+  text: Choice C is incorrect. A letter mentions a ceiling leak, but the passage does not say the
+    blue room itself was damaged.
 - type: paragraph
-  text: Choice D is incorrect. She groups the letters with plans; no letter is discarded or excluded.
+  text: Choice D is incorrect. Nera places the letters beside the plans; the routine delivery requests
+    remain part of the box she is cataloging.
 distractors:
 - option: A
   error: unsupported-authorship
-  note: The invoice is addressed to the caretaker, but the passage does not identify the letter
-    writer.
+  note: The text never identifies the writer; references to the caretaker and the unsigned letters
+    do not establish authorship.
 - option: C
   error: overstated-confirmation
-  note: The letters mention a leak and a matching plan mark, but no confirmed room or damage is
-    established.
+  note: A letter mentions a ceiling leak, but the passage does not say the blue room itself was
+    damaged.
 - option: D
   error: unsupported-disposal
-  note: She groups the letters with plans; no letter is discarded or excluded.
+  note: Nera places the letters beside the plans; the routine delivery requests remain part of the
+    box she is cataloging.

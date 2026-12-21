@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: compare-adjacent-graph-intervals
-  concept: largest-adjacent-turbidity-decrease
+  task_shape: compare-interval-to-total-change
+  concept: largest-interval-share-of-total-turbidity-decline
   evidence_kind: line-graph
-  direction: identify-largest-decrease
+  direction: identify-interval-and-quantify-share
 passage:
   kind: text
   paragraphs:
@@ -36,12 +36,13 @@ passage:
     decline.
 stem:
 - type: paragraph
-  text: According to the graph, between which two consecutive days was the largest decrease in turbidity?
+  text: According to the graph, which interval accounts for the largest fraction of the total Monday-to-Friday
+    decrease in turbidity, and what fraction is it?
 options:
-  A: Monday and Tuesday
-  B: Wednesday and Thursday
-  C: Thursday and Friday
-  D: Tuesday and Wednesday
+  A: Monday–Tuesday; 2/11
+  B: Wednesday–Thursday; 1/11
+  C: Tuesday–Wednesday; 5/16
+  D: Tuesday–Wednesday; 5/11
 key: D
 support:
   quotes:
@@ -49,24 +50,30 @@ support:
   - compared each pair of neighboring measurements
 rationale:
 - type: paragraph
-  text: Choice D is correct. The graph falls from 16 NTU on Tuesday to 11 NTU on Wednesday, a 5-NTU
-    drop; the other adjacent declines are smaller.
+  text: Choice D is correct. From Tuesday to Wednesday turbidity falls 5 NTU, and the total Monday-to-Friday
+    decrease is 18−7=11 NTU, so this interval contributes 5/11.
 - type: paragraph
-  text: Choice A is incorrect. The graph falls from 18 to 16 NTU, a 2-NTU decrease.
+  text: Choice A is incorrect. The 2-NTU drop is 2/11 of the total 11-NTU decrease, but it is smaller
+    than the Tuesday-to-Wednesday drop.
 - type: paragraph
-  text: Choice B is incorrect. The graph falls from 11 to 10 NTU, a 1-NTU decrease.
+  text: Choice B is incorrect. The 1-NTU drop is 1/11 of the total decrease and is smaller than
+    the Tuesday-to-Wednesday drop.
 - type: paragraph
-  text: Choice C is incorrect. The graph falls from 10 to 7 NTU, a 3-NTU decrease.
+  text: Choice C is incorrect. Tuesday to Wednesday is the largest interval drop, 5 NTU, but 16
+    is its starting reading; the full Monday-to-Friday decrease is 11 NTU.
 distractors:
 - option: A
   error: adjacent-drop-two
-  note: The graph falls from 18 to 16 NTU, a 2-NTU decrease.
+  note: The 2-NTU drop is 2/11 of the total 11-NTU decrease, but it is smaller than the Tuesday-to-Wednesday
+    drop.
 - option: B
   error: adjacent-drop-one
-  note: The graph falls from 11 to 10 NTU, a 1-NTU decrease.
+  note: The 1-NTU drop is 1/11 of the total decrease and is smaller than the Tuesday-to-Wednesday
+    drop.
 - option: C
   error: adjacent-drop-three
-  note: The graph falls from 10 to 7 NTU, a 3-NTU decrease.
+  note: Tuesday to Wednesday is the largest interval drop, 5 NTU, but 16 is its starting reading;
+    the full Monday-to-Friday decrease is 11 NTU.
 figure:
   spec: figures/sat-3-r2-upper-q12.fig.yaml
   svg: figures/sat-3-r2-upper-q12.svg

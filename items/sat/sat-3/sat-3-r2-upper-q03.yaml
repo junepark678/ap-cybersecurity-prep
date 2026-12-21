@@ -24,53 +24,55 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: limits-of-surviving-public-health-records
+  concept: geographically-uneven-account-of-participation
   evidence_kind: uneven-source-coverage
   direction: characterize-account-scope
 passage:
   kind: text
   paragraphs:
-  - A historian examining a city’s public-health campaign finds that its annual reports count clinic
-    visits, while neighborhood newsletters describe residents’ reasons for seeking care. The reports
-    use the same categories each year, but the newsletters were produced by different groups and
-    survive unevenly. Read together, the sources show how officials measured participation and how
-    some residents understood the clinics; neither source alone captures the campaign’s full reach.
-    The resulting account is necessarily ______, reflecting the evidence that has survived rather
-    than every experience in the city.
+  - 'A public-health historian compares two records of a city vaccination campaign. Annual clinic
+    ledgers list attendance by district, but only three neighborhood associations kept accounts
+    of residents’ reasons for attending. The ledgers show that clinics operated across the city;
+    the association accounts describe why some residents came. Together, the records support an
+    account that is ______: attendance can be compared by district, but explanations of attendance
+    come from only a few neighborhoods.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: comprehensive
-  B: uniform
-  C: partial
-  D: speculative
+  A: contradictory
+  B: redundant
+  C: geographically uneven
+  D: equally detailed
 key: C
 support:
   quotes:
-  - neither source alone captures the campaign’s full reach
-  - reflecting the evidence that has survived rather than every experience in the city
+  - Annual clinic ledgers list attendance by district
+  - only three neighborhood associations kept accounts of residents’ reasons for attending
 rationale:
 - type: paragraph
-  text: Choice C is correct. The surviving official counts and unevenly preserved newsletters illuminate
-    aspects of the campaign but cannot represent every resident’s experience.
+  text: Choice C is correct. The clinic ledgers cover districts citywide, while explanations come
+    from only three neighborhoods, so the account can describe motives in some places but not across
+    the whole city.
 - type: paragraph
-  text: Choice A is incorrect. The passage explicitly says the sources cannot capture the campaign’s
-    full reach or every experience.
+  text: Choice A is incorrect. The two record types cover different aspects of participation; no
+    conflicting attendance totals or explanations are reported.
 - type: paragraph
-  text: Choice B is incorrect. Only the reports use consistent categories; newsletters vary in authorship
-    and survival.
+  text: Choice B is incorrect. The ledgers document attendance, whereas neighborhood accounts describe
+    reasons; their different information is not duplication.
 - type: paragraph
-  text: Choice D is incorrect. Both source types provide concrete evidence, even though that evidence
-    is incomplete.
+  text: Choice D is incorrect. Attendance is listed by district, but resident explanations survive
+    only from three neighborhood associations.
 distractors:
 - option: A
-  error: scope-inflation
-  note: The passage explicitly says the sources cannot capture the campaign’s full reach or every
-    experience.
+  error: invented-conflict
+  note: The two record types cover different aspects of participation; no conflicting attendance
+    totals or explanations are reported.
 - option: B
-  error: misapplied-consistency
-  note: Only the reports use consistent categories; newsletters vary in authorship and survival.
+  error: mistakes-complementary-records
+  note: The ledgers document attendance, whereas neighborhood accounts describe reasons; their different
+    information is not duplication.
 - option: D
-  error: evidence-dismissal
-  note: Both source types provide concrete evidence, even though that evidence is incomplete.
+  error: coverage-overgeneralization
+  note: Attendance is listed by district, but resident explanations survive only from three neighborhood
+    associations.
