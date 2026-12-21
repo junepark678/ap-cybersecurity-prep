@@ -6679,6 +6679,23 @@ editorial:
   - sat-1-F088
   - sat-1-F089
   - sat-1-F090
+- id: sat-1-E014
+  date: '2026-12-22'
+  author_lines:
+  - claude-sonnet
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-1-r2-upper-q17
+  - sat-1-r2-upper-q25
+  source_sha256: 0c319ab14b52fd7b26ba5638ae14918dfea63b0b4bb6d4b6c37db27701051030
+  verdict: revise
+  report: reviews/sat/sat-1/editorial/reading-round-nine.md
+  findings:
+  - sat-1-F091
+  - sat-1-F092
 findings:
 - id: sat-1-F001
   item: sat-1-r1-q24
@@ -7176,7 +7193,7 @@ findings:
 - id: sat-1-F075
   item: sat-1-r2-upper-q25
   kind: rationale
-  status: open
+  status: fixed
   summary: "The B alternative note says that B \u201Cgives both dates,\u201D although B repeats 2019 and\
     \ omits 2022. The storm date is the specific error."
 - id: sat-1-F076
@@ -7251,7 +7268,7 @@ findings:
 - id: sat-1-F086
   item: sat-1-r2-upper-q25
   kind: scope
-  status: open
+  status: fixed
   summary: The notes give 'about 400 square meters' while every option and the key rationale give a bare
     400. Preserve the qualifier or omit the unnecessary area claim.
 - id: sat-1-F087
@@ -7276,6 +7293,19 @@ findings:
 - id: sat-1-F090
   item: sat-1-r2-upper-q25
   kind: clue
-  status: open
+  status: fixed
   summary: The only 40 percent option also gives the wrong storm year. Checking year and scope eliminates
     every distractor without distinguishing the 30 percent runoff share from the 40 percent area share.
+- id: sat-1-F091
+  item: sat-1-r2-upper-q17
+  kind: clue
+  status: open
+  summary: "Both comma choices have only one comma and the semicolon splits a subject from its verb. Students\
+    \ can select C without reading the fact that Ilse has three sisters, bypassing the hard slot\u2019\
+    s intended distinction between identifying and supplementary names."
+- id: sat-1-F092
+  item: sat-1-r2-upper-q17
+  kind: rationale
+  status: open
+  summary: The explanation for D says a semicolon must join independent clauses. That wording also rules
+    out semicolons in complex lists, a valid use tested by B18. Qualify the rule for this sentence boundary.

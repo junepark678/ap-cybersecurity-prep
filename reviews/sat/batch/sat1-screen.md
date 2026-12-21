@@ -125,3 +125,13 @@ nine other candidates. The new theater item resolves the objection to the
 two question 18s. Upper Reading 17 still repeats the placement of a closing
 mark before the main verb with first Reading 18, lower Reading 17 and
 upper Reading 16. All three objections remain open at this revision.
+
+## Revised pilot at 11f77410
+
+Inventory `dc592778dabfa8bd67d6ed8f1a2cd0cf53879c50b27e2818af2137b670b62f3c`
+covers 147 items and 10,731 pairs. Of 462 hits, 439 retained their
+decisions. GPT-6.2 Sol cleared 19 of 20 fresh stem pairs and all three
+other hits. The new journal sentence removes two repetitions involving
+the comet and the initial module. Both second modules still invite the
+same way to eliminate a lone comma and a semicolon before the verb in
+question 17. That objection stays open.
