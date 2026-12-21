@@ -13,7 +13,7 @@ from apcy.dupes.normalize import RegistryMasks, block_lines, formula_tokens
 from apcy.sat_items import passage_blocks, stem_blocks
 
 _FORMULA = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
-_TEX_TEXT = re.compile(r"\\(?:text|mathrm)\{([^{}]+)\}")
+_TEX_TEXT = re.compile(r"\\(?:text|mathrm)\s*\{([^{}]+)\}")
 _GROUPED_NUMBER = re.compile(r"(?<![\d.])\d{1,3}(?:(?:,|\{,\})\d{3})+(?!\d)")
 NUMBER = r"(?:\d+(?:\.\d+)?|\.\d+)"
 _NUMBER_TOKEN = re.compile(NUMBER)
