@@ -23,53 +23,50 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-boundary
-  concept: conservation-consequence
-  evidence_kind: independent-clauses
-  direction: coordination
+  task_shape: choose-transition
+  concept: documentation-outcome
+  evidence_kind: archival-documentation-and-use
+  direction: show-result
 passage:
   kind: text
   paragraphs:
-  - A conservator tested two cleaning solutions on small samples of a painted theater backdrop.
-    The milder solution removed less surface grime, but it also preserved more of the original pigment.
-    The team chose that solution for the full backdrop because retaining the historic colors mattered
-    more than removing every mark. ______, the conservators documented the remaining grime so future
-    staff could distinguish it from later damage.
+  - A conservator tested two methods for cleaning a painted theater backdrop. A soft brush lifted
+    loose dust without touching the pigment, while a damp swab removed more grime but also picked
+    up traces of color. The team chose the brush for the full treatment. The conservators then photographed
+    several stubborn marks and added notes to the archive. ______, future staff can tell those old
+    marks from damage that appears later.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For example,
-  B: By contrast,
-  C: As a result,
-  D: Meanwhile,
+  A: For example
+  B: By contrast
+  C: As a result
+  D: Meanwhile
 key: C
 support:
-  convention: comma-splice-coordination
   quotes:
-  - The team chose that solution for the full backdrop because retaining the historic colors mattered
-    more than removing every mark.
+  - The conservators then photographed several stubborn marks and added notes to the archive.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The final action adds to the conservation process rather than contrasting
-    with it.
+  text: Choice C is correct. The photographs and notes help future staff make the distinction described
+    in the goal; they are an outcome of documenting the remaining marks.
 - type: paragraph
-  text: Choice A is incorrect. The final documentation is not an example of the cleaning method.
+  text: Choice A is incorrect. The photographs are records of the treatment, not an example of a
+    cleaning method.
 - type: paragraph
-  text: Choice B is incorrect. The documentation follows from choosing to preserve pigment and leave
-    some grime; it is a consequence of that decision.
+  text: Choice B is incorrect. The archival record does not oppose the brush treatment; it follows
+    from the team’s decision.
 - type: paragraph
-  text: Choice D is incorrect. The transition suggests parallel timing, but the passage presents
-    documentation as a follow-up to the cleaning decision.
+  text: Choice D is incorrect. The sentence describes the value of the completed records, not a
+    simultaneous event.
 distractors:
 - option: A
   error: wrong-example
-  note: The final documentation is not an example of the cleaning method.
+  note: The photographs are records of the treatment, not an example of a cleaning method.
 - option: B
-  error: grammar
-  note: The documentation follows from choosing to preserve pigment and leave some grime; it is
-    a consequence of that decision.
+  error: false-contrast
+  note: The archival record does not oppose the brush treatment; it follows from the team’s decision.
 - option: D
-  error: wrong-sequence
-  note: The transition suggests parallel timing, but the passage presents documentation as a follow-up
-    to the cleaning decision.
+  error: false-simultaneity
+  note: The sentence describes the value of the completed records, not a simultaneous event.

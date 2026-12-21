@@ -24,61 +24,58 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesis
-  concept: glacier-net-change-monitoring
+  concept: equal-advance-retreat
   evidence_kind: notes-1-3
-  direction: temporary-change-and-monitoring
+  direction: report-change
 passage:
   kind: notes
   lead: 'A science newsletter will report the glacier’s measured advance and retreat, then identify
     quantities researchers will monitor in coming years:'
   notes:
   - After two snowy winters, the glacier’s front advanced 18 meters.
-  - In the following summer, the front retreated 11 meters.
+  - In the following summer, the front retreated 18 meters.
   - Researchers will measure snow accumulation and ice thickness each year.
   - The monitoring team placed numbered stakes along the glacier’s lower edge.
 stem:
 - type: paragraph
   text: Which choice best meets the newsletter’s goal?
 options:
-  A: After two snowy winters, the glacier advanced 18 meters, and numbered stakes now mark its lower
-    edge.
-  B: The glacier retreated 11 meters the summer after advancing 18 meters, leaving it 7 meters farther
-    forward; researchers will track snow accumulation and ice thickness each year.
-  C: After advancing 18 meters, the glacier retreated 11 meters the next summer, fully returning
-    to its earlier position.
-  D: Researchers will measure yearly snow accumulation and ice thickness to understand future changes
-    in the glacier.
+  A: The front advanced 18 meters, and numbered stakes now mark its lower edge for future measurements.
+  B: After advancing 18 meters, the front retreated 18 meters, leaving it 18 meters farther forward;
+    researchers will track snow and ice.
+  C: The front advanced 18 meters, then retreated 18 meters the next summer, returning to its earlier
+    position.
+  D: Researchers will measure yearly snow accumulation and ice thickness to track changes in the
+    glacier over time.
 key: C
 support:
   notes:
   - 1
   - 2
-  - 3
   quotes:
   - After two snowy winters, the glacier’s front advanced 18 meters.
-  - In the following summer, the front retreated 11 meters.
-  - Researchers will measure snow accumulation and ice thickness each year.
+  - In the following summer, the front retreated 18 meters.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The retreat did not fully cancel the 18-meter advance; the figures
-    leave a 7-meter net advance.
+  text: Choice C is correct. The equal measured movements mean the front returned to its earlier
+    position, accurately reporting both changes.
 - type: paragraph
-  text: Choice A is incorrect. It gives the advance and a monitoring detail but omits the measured
-    retreat and future quantities.
+  text: Choice A is incorrect. This gives the advance and a monitoring method but leaves out the
+    following summer’s retreat and the quantities tracked.
 - type: paragraph
-  text: Choice B is incorrect. It reports both directions and their net change, then names the quantities
-    researchers will monitor.
+  text: Choice B is incorrect. Equal advances and retreats leave the front at its earlier position,
+    and the note specifies the two monitored quantities.
 - type: paragraph
-  text: Choice D is incorrect. It identifies monitoring quantities but omits the measured advance
-    and retreat.
+  text: Choice D is incorrect. This identifies the future quantities but omits both measured movements.
 distractors:
 - option: A
-  error: missing-retreat-monitoring
-  note: It gives the advance and a monitoring detail but omits the measured retreat and future quantities.
+  error: omitted-retreat
+  note: This gives the advance and a monitoring method but leaves out the following summer’s retreat
+    and the quantities tracked.
 - option: B
-  error: grammar
-  note: It reports both directions and their net change, then names the quantities researchers will
-    monitor.
+  error: arithmetic-error
+  note: Equal advances and retreats leave the front at its earlier position, and the note specifies
+    the two monitored quantities.
 - option: D
-  error: missing-measured-change
-  note: It identifies monitoring quantities but omits the measured advance and retreat.
+  error: omitted-measurements
+  note: This identifies the future quantities but omits both measured movements.

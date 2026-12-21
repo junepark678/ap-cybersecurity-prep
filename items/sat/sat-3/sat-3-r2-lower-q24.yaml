@@ -24,49 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: evidence-to-policy-inference
-  evidence_kind: reduced-handling-risk
-  direction: draw-conclusion
+  concept: folder-space-cost-travel-protection
+  evidence_kind: space-cost-and-transport-risk
+  direction: concede-cost
 passage:
   kind: text
   paragraphs:
-  - A city records office compared two ways to preserve fragile paper maps. Flat storage required
-    less equipment, but the trial showed that rolled maps in fitted sleeves suffered fewer edge
-    tears during handling. ______, the office plans to use sleeves for maps that staff must consult
-    often.
+  - A city records office compared two ways to protect fragile theater posters. Flat storage made
+    the posters easy to inspect, but staff found that fitted folders reduced creasing during transport
+    to exhibits. The folders take up more shelf space than flat storage. ______, the office plans
+    to use them for posters scheduled to travel between venues.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Nevertheless
-  B: Accordingly
-  C: Meanwhile
-  D: For example
+  A: Accordingly
+  B: Even so
+  C: For example
+  D: Meanwhile
 key: B
 support:
   quotes:
-  - the trial showed that rolled maps in fitted sleeves suffered fewer edge tears during handling.
-    ______, the office plans to use sleeves for maps that staff must consult often.
+  - The folders take up more shelf space than flat storage.
+  - the office plans to use them for posters scheduled to travel between venues
 rationale:
 - type: paragraph
-  text: Choice B is correct. “Accordingly” links the observed reduction in tears to the office’s
-    plan for frequently consulted maps.
+  text: Choice B is correct. Despite the extra shelf space the folders require, the office plans
+    to use them when their protection during transport matters.
 - type: paragraph
-  text: Choice A is incorrect. The office recommendation follows the trial evidence, rather than
-    opposing it.
+  text: Choice A is incorrect. The plan is not a straightforward result of the preceding space cost;
+    it proceeds despite that drawback.
 - type: paragraph
-  text: Choice C is incorrect. The recommendation is not an example of the reduced tearing; it applies
-    that result.
+  text: Choice C is incorrect. The plan is not an example of the shelf-space drawback; it is a response
+    to the transport risk.
 - type: paragraph
-  text: Choice D is incorrect. The recommendation applies the trial finding; it is not an example
-    of fewer edge tears.
+  text: Choice D is incorrect. The office’s plan responds to the tradeoff rather than describing
+    a concurrent event.
 distractors:
 - option: A
-  error: reversal-of-logic
-  note: The office recommendation follows the trial evidence, rather than opposing it.
+  error: unsupported-result
+  note: The plan is not a straightforward result of the preceding space cost; it proceeds despite
+    that drawback.
 - option: C
-  error: unrelated-simultaneity
-  note: The recommendation is not an example of the reduced tearing; it applies that result.
+  error: wrong-example
+  note: The plan is not an example of the shelf-space drawback; it is a response to the transport
+    risk.
 - option: D
-  error: not-an-example
-  note: The recommendation applies the trial finding; it is not an example of fewer edge tears.
+  error: false-simultaneity
+  note: The office’s plan responds to the tradeoff rather than describing a concurrent event.
