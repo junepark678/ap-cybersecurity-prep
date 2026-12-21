@@ -23,52 +23,58 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: dependent-introductory-clause
-  concept: introductory-dependent-clause-comma
+  task_shape: embedded-relative-clause
+  concept: nonessential-relative-clause-placement
   evidence_kind: clause-boundary
-  direction: separate-introduction-from-main-clause
+  direction: enclose-interruption-and-resume-main-clause
 passage:
   kind: text
   paragraphs:
-  - A city archivist compared three editions of a neighborhood theater program. The earliest places
-    the stage near the river, while a later edition locates a permanent hall on the same street.
-    Although the editions identify different venues ______ the archive catalogued both locations
-    under the theater’s current address, so researchers could overlook the earlier site.
+  - In the municipal archive, the conservator, ______, compared the pigment layers on two panels
+    before recommending that they be displayed together. The first panel had been moved from a demolished
+    assembly hall, while the second came from a nearby school. Matching the panels’ unusual green
+    underlayer helped the conservator establish that both had been painted during the same renovation
+    campaign.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: '; '
-  B: ':'
-  C: ','
-  D: .
+  A: whom, after examining the panels under magnification, had traced their shared underlayer to
+    one campaign
+  B: who, after examining the panels under magnification had traced their shared underlayer to one
+    campaign
+  C: who, after examining the panels under magnification, had traced their shared underlayer to
+    one campaign
+  D: who, after examining the panels under magnification, the shared underlayer traced to one campaign
 key: C
 support:
   quotes:
-  - Although the editions identify different venues
-  - the archive catalogued both locations
-  convention: comma-after-introductory-clause
+  - the conservator, ______, compared the pigment layers on two panels
+  convention: nonessential-relative-clause-punctuation
 rationale:
 - type: paragraph
-  text: Choice C is correct. The opening dependent clause ends after “venues,” so a comma separates
-    it from the main clause.
+  text: Choice C is correct. The nonessential relative clause begins with “who” and is enclosed
+    by commas; the main clause resumes with “compared.” The clause’s subject and verb agree, and
+    the phrase placement preserves the sentence’s main structure.
 - type: paragraph
-  text: Choice A is incorrect. A dependent introductory clause cannot be separated from its main
-    clause with a semicolon.
+  text: Choice A is incorrect. “Whom” is an object form, but it is the subject of “had traced” in
+    this relative clause.
 - type: paragraph
-  text: Choice B is incorrect. The introductory dependent clause does not stand alone to introduce
-    the main clause with a colon.
+  text: Choice B is incorrect. The opening comma before the nonessential relative clause has no
+    closing comma before the main verb “compared.”
 - type: paragraph
-  text: Choice D is incorrect. A period would leave “Although the editions identify different venues”
-    as a sentence fragment.
+  text: Choice D is incorrect. The phrase makes “the shared underlayer” the subject of “traced,”
+    leaving the relative clause without a sensible agent and breaking the intended relation to the
+    conservator.
 distractors:
 - option: A
-  error: semicolon-after-dependent-clause
-  note: A dependent introductory clause cannot be separated from its main clause with a semicolon.
+  error: relative-pronoun-case
+  note: “Whom” is an object form, but it is the subject of “had traced” in this relative clause.
 - option: B
-  error: colon-after-dependent-clause
-  note: The introductory dependent clause does not stand alone to introduce the main clause with
-    a colon.
+  error: unclosed-interruption
+  note: The opening comma before the nonessential relative clause has no closing comma before the
+    main verb “compared.”
 - option: D
-  error: period-after-dependent-clause
-  note: A period would leave “Although the editions identify different venues” as a sentence fragment.
+  error: misplaced-relative-subject
+  note: The phrase makes “the shared underlayer” the subject of “traced,” leaving the relative clause
+    without a sensible agent and breaking the intended relation to the conservator.
