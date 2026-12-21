@@ -35,15 +35,15 @@ rationale:
   text: Choice A is correct. The discriminant is \((-7)^2-4(1)(49/4)=49-49=0\), so the quadratic has one real solution.
     Factoring as \((x-7/2)^2=0\) gives \(x=7/2=3.5\). The graph is tangent to the x-axis at this same x-coordinate.
 - type: paragraph
-  text: Choice B is incorrect. Subtracting half the magnitude of the linear coefficient from the constant term gives \(49/4-7/2=35/4=8.75\), which is not the root.
+  text: Choice B is incorrect. Subtracting the whole magnitude of the linear coefficient from the constant term gives \(49/4-7=21/4=5.25\), which is not the root.
 - type: paragraph
   text: Choice C is incorrect. It reports \(7^2/4=12.25\), the constant term, instead of solving for x.
 - type: paragraph
   text: Choice D is incorrect. It reports the numerator 49 of the constant term \(49/4\) as the solution.
 distractors:
 - option: B
-  error: omits-factor-two
-  note: 'Subtracts half the linear coefficient magnitude from the constant term: \(49/4-7/2=35/4=8.75\).'
+  error: subtracts-linear-coefficient
+  note: 'Subtracts the whole linear coefficient magnitude from the constant term: \(49/4-7=21/4=5.25\).'
 - option: C
   error: reports-constant
   note: Reports the constant term 49/4 = 12.25.
@@ -66,7 +66,7 @@ bindings:
   text: x^2-7*x+49/4
 options:
   A: '3.50'
-  B: '8.75'
+  B: '5.25'
   C: '12.25'
   D: '49.00'
 key: A

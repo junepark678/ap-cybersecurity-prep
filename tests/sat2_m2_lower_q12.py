@@ -59,12 +59,12 @@ def check_q13(item=None):
     opts = numeric_options(item)
     need(
         opts
-        == {"A": Fraction(7, 2), "B": Fraction(35, 4), "C": Fraction(49, 4), "D": Fraction(49)},
+        == {"A": Fraction(7, 2), "B": Fraction(21, 4), "C": Fraction(49, 4), "D": Fraction(49)},
         "q13 numeric choices/order mismatch",
     )
     keyed(item, [k for k, v in opts.items() if v == root])
     need(
-        opts["B"] == b / c - a / 2 and opts["C"] == b / c and opts["D"] == b,
+        opts["B"] == b / c - a and opts["C"] == b / c and opts["D"] == b,
         "q13 distractors do not follow the named calculation errors",
     )
     return record(
