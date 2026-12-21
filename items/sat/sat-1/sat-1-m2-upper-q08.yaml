@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q08
+slot:
+  number: 8
+  module: m2-upper
+  domain: M-A
+  skill: M-A-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The two intercepts and the four equations are composed for this form from general knowledge of lines in the plane; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: write-line-from-two-intercepts
+  concept: intercepts-to-standard-form
+  evidence_kind: symbolic
+  direction: write-equation
+stem:
+- type: paragraph
+  text: In the \(xy\)-plane, a line crosses the \(x\)-axis at \(x = 8\) and the \(y\)-axis at \(y = -6\). Which of the following is an equation of the line?
+options:
+  A: \(3x - 4y = 24\)
+  B: \(4x - 3y = 24\)
+  C: \(3x + 4y = 24\)
+  D: \(3x + 4y = -24\)
+key: A
+rationale:
+- type: paragraph
+  text: Choice A is correct. The line passes through \((8, 0)\) and \((0, -6)\), so its slope is \(\frac{0 - (-6)}{8 - 0} = \frac{3}{4}\) and its equation is \(y = \frac{3}{4}x - 6\). Multiplying both sides by 4 gives \(4y = 3x - 24\), which is \(3x - 4y = 24\).
+- type: paragraph
+  text: Choice B is incorrect because the intercepts of \(4x - 3y = 24\) are 6 and \(-8\), the two intercepts interchanged. Choice C is incorrect because \(3x + 4y = 24\) crosses the \(y\)-axis at 6, not \(-6\). Choice D is incorrect because \(3x + 4y = -24\) crosses the \(x\)-axis at \(-8\), not 8.
+distractors:
+- option: B
+  error: intercepts-interchanged
+  note: Writes 4x - 3y = 24, whose intercepts are 24/4 = 6 and 24/(-3) = -8, the two intercepts of the line interchanged.
+- option: C
+  error: y-intercept-sign-lost
+  note: Writes 3x + 4y = 24, whose y-intercept is 24/4 = 6 and not -6, so the sign of the y-intercept is lost.
+- option: D
+  error: x-intercept-sign-lost
+  note: Writes 3x + 4y = -24, whose x-intercept is -24/3 = -8 and not 8, so the sign of the x-intercept is lost.
+skeleton: Turn the two axis crossings of a line into points, find the slope between them and write the equation in standard form with whole-number coefficients.
+params:
+  xi: 8
+  yi: 6
+task: Which of the following is an equation of the line?
+bindings:
+- in: stem
+  text: \(x = <<xi>>\)
+- in: stem
+  text: \(y = -<<yi>>\)

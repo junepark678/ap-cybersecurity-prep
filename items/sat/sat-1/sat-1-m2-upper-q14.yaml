@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q14
+slot:
+  number: 14
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The right triangle, the point on its leg and the four ratios are composed for this form from general knowledge of right triangles, area and trigonometric ratios; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sine-of-angle-between-a-segment-and-the-hypotenuse
+  concept: area-two-ways-in-a-triangle
+  evidence_kind: geometry-figure
+  direction: find-trigonometric-ratio
+stem:
+- type: paragraph
+  text: In the figure, triangle \(ABC\) has a right angle at \(B\), and point \(D\) lies on side \(BC\). The lengths of \(AB\), \(BD\) and \(DC\) are given, in the same unit.
+- type: figure
+- type: paragraph
+  text: What is the sine of angle \(DAC\)?
+figure:
+  spec: figures/sat-1-m2-upper-q14.fig.yaml
+  svg: figures/sat-1-m2-upper-q14.svg
+  alt: 'Diagram: Right triangle ABC with point D on side BC. It shows 4 labelled points, 5 segments and 1 marked angle.'
+  long_description: The labelled points are A, B, C and D. Segment AB is labelled 15. Segment BD is labelled 8. Segment DC is labelled 12. Segment AC has no label. Segment AD has no label. Angle ABC is marked as a right angle.
+options:
+  A: \(\frac{36}{85}\)
+  B: \(\frac{28}{85}\)
+  C: \(\frac{12}{25}\)
+  D: \(\frac{4}{5}\)
+key: A
+rationale:
+- type: paragraph
+  text: Choice A is correct. Triangle \(ADC\) has base \(DC = 12\) and its height from \(A\) is \(AB = 15\), so its area is \(\frac{1}{2}(12)(15) = 90\). Also \(BC = 8 + 12 = 20\), so \(AC = \sqrt{15^2 + 20^2} = 25\), and \(AD = \sqrt{15^2 + 8^2} = 17\). The area is also one half the product of \(AD\) and \(AC\) and the sine of the angle between them, so \(90 = \frac{1}{2}(17)(25)\sin\theta\), where \(\theta\) is angle \(DAC\), and \(\sin\theta = \frac{180}{425} = \frac{36}{85}\).
+- type: paragraph
+  text: Choice B is incorrect because \(\frac{28}{85} = \frac{4}{5} - \frac{8}{17}\) subtracts the sine of angle \(BAD\) from the sine of angle \(BAC\), and a sine of a difference of angles is not a difference of sines. Choice C is incorrect because \(\frac{12}{25}\) is \(\frac{DC}{AC}\), which would be the sine of angle \(DAC\) only if angle \(ADC\) were a right angle. Choice D is incorrect because \(\frac{4}{5}\) is \(\frac{BC}{AC}\), the sine of the larger angle \(BAC\).
+distractors:
+- option: B
+  error: difference-of-the-sines
+  note: Subtracts the sines of the two angles at A, sin(BAC) - sin(BAD) = 4/5 - 8/17 = 68/85 - 40/85 = 28/85, but the sine of a difference of angles is not the difference of the sines.
+- option: C
+  error: right-angle-assumed-at-d
+  note: Writes DC / AC = 12/25, which treats triangle ADC as if its right angle were at D.
+- option: D
+  error: sine-of-the-whole-angle
+  note: Gives sin(BAC) = BC / AC = 20/25 = 4/5, the sine of the whole angle at A, instead of the sine of angle DAC.
+skeleton: Find a triangle's area from a base and its perpendicular height, find the two sides at the angle by the Pythagorean theorem and equate the area to one half the product of those sides and the sine of the angle between them.
+params:
+  ab: 15
+  bd: 8
+  dc: 12
+task: What is the sine of angle \(DAC\)?
+bindings:
+- in: figure
+  at: segments.ab.label
+  text: <<ab>>
+- in: figure
+  at: segments.bd.label
+  text: <<bd>>
+- in: figure
+  at: segments.dc.label
+  text: <<dc>>
+- in: figure
+  at: title
+  text: Right triangle ABC with point D on side BC

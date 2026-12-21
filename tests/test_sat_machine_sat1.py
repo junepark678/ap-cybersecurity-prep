@@ -57,8 +57,10 @@ def test_the_records_name_two_methods_and_reproduce_the_distractors(
             and found["distractors"] == "reproduced"
             and found["result"] == "pass"
         ), name
-        assert found["kind"] == ("structural" if name.endswith("q02") else "exact")
+        assert found["kind"] == ("structural" if name in STRUCTURAL else "exact"), name
 
+
+STRUCTURAL = {"sat-1-m1-q02", "sat-1-m2-upper-q01", "sat-1-m2-upper-q06", "sat-1-m2-upper-q19"}
 
 SPR = {
     "sat-1-m1-q05": ["26"],
@@ -68,14 +70,22 @@ SPR = {
     "sat-1-m1-q17": ["9"],
     "sat-1-m1-q18": ["5.4"],
 }
+M2_UPPER_SPR = {
+    "sat-1-m2-upper-q04": [".45"],
+    "sat-1-m2-upper-q06": ["13.5"],
+    "sat-1-m2-upper-q07": ["14.66", "14.67", "44/3"],
+    "sat-1-m2-upper-q11": ["7.2"],
+    "sat-1-m2-upper-q18": [".1666", ".1667", "0.166", "0.167", "1/6"],
+}
+SPR_ALL = {**SPR, **M2_UPPER_SPR}
 
 
 def test_only_the_student_produced_responses_list_accepted_forms(
     recomputed: dict[str, dict],
 ) -> None:
-    for name, forms in SPR.items():
+    for name, forms in SPR_ALL.items():
         assert recomputed[name]["accepted_forms"] == forms, name
-    assert all(recomputed[n]["accepted_forms"] == [] for n in MATH if n not in SPR)
+    assert all(recomputed[n]["accepted_forms"] == [] for n in MATH if n not in SPR_ALL)
 
 
 def test_a_fraction_key_is_accepted_as_the_same_value_and_its_neighbours_are_refused() -> None:
@@ -92,7 +102,7 @@ def test_the_slots_that_ask_for_a_response_are_the_six_student_produced_ones() -
     blueprint = read(machine.BLUEPRINT)
     module = next(m for m in blueprint["modules"] if m["id"] == "m1")
     asked = sorted(s["id"] for s in module["slots"] if s["format"] == "spr")
-    assert asked == sorted(SPR)
+    assert asked == sorted(n for n in SPR_ALL if "-m1-" in n)
 
 
 # -- a changed input fails the check ------------------------------------------------------------
@@ -321,10 +331,9 @@ def test_the_derivation_agrees_with_the_typescript_grader(tmp_path: Path) -> Non
     """Skipped only when node is absent; with node on PATH a failure to read the grader fails."""
     if shutil.which("node") is None:
         pytest.skip("node is not installed")
-    drafted = [
-        machine.load(name)["key"][0] for name in machine.CHECKS if name in SPR
-    ]  # every drafted student-produced key, read from its record
-    assert sorted(drafted) == sorted(v[0] for v in SPR.values())
+    names = [name for name in machine.CHECKS if name in SPR_ALL]
+    assert sorted(names) == sorted(SPR_ALL)  # every drafted student-produced slot has a check
+    drafted = [machine.load(name)["key"][0] for name in names]  # keys, read from their records
     keys = list(CARRY) + ["9.996", "1/3", "7/8", "0.0004", "99999.5", "-1/3", "8", "27/5", *drafted]
     spells = lib.spellings()
     (tmp_path / "in.json").write_text(

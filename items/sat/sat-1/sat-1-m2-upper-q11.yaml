@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q11
+slot:
+  number: 11
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The clinic pharmacy, the two solutions and the amounts are invented for this form; the question is composed from general knowledge of mixture problems and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    settings:
+    - clinic pharmacy
+    objects:
+    - saline solution
+fingerprint:
+  task_shape: volume-of-stronger-solution-in-a-mixture
+  concept: mixture-as-a-system-of-two-equations
+  evidence_kind: verbal-context
+  direction: find-volume
+stem:
+- type: paragraph
+  text: At a clinic pharmacy, a pharmacist mixes a 20% saline solution with a 50% saline solution to make 12 liters of a 38% saline solution. How many liters of the 50% solution does the pharmacist use?
+key:
+- '7.2'
+rationale:
+- type: paragraph
+  text: Let \(s\) be the liters of the 50% solution and \(w\) the liters of the 20% solution. The volumes satisfy \(s + w = 12\), and the saline in the mixture satisfies \(0.50s + 0.20w = 0.38(12) = 4.56\). Substituting \(w = 12 - s\) gives \(0.50s + 2.4 - 0.20s = 4.56\), so \(0.30s = 2.16\) and \(s = 7.2\) liters. Either 7.2 or 36/5 is accepted.
+- type: paragraph
+  text: The value 4.8 is the volume of the 20% solution, \(12 - 7.2\). The value 9.12 divides the 4.56 liters of saline by 0.50, as if all of the saline came from the 50% solution. The value 6 splits the 12 liters equally, which would make a 35% solution.
+distractors:
+- value: '4.8'
+  error: volume-of-the-other-solution
+  note: Solves the system correctly but reports the 4.8 liters of the 20% solution instead of the 7.2 liters of the 50% solution.
+- value: '9.12'
+  error: all-saline-from-the-stronger
+  note: Divides the 4.56 liters of saline in the mixture by 0.50, as if all of it came from the 50% solution.
+- value: '6'
+  error: equal-volumes
+  note: Assumes the pharmacist uses equal volumes of the two solutions, 6 liters of each.
+skeleton: Write one equation for the total volume and one for the amount of the dissolved substance, eliminate the other volume and solve for the quantity asked.
+params:
+  low: 20
+  high: 50
+  total: 12
+  target: 38
+task: How many liters of the 50% solution does the pharmacist use?
+bindings:
+- in: stem
+  text: mixes a <<low>>% saline solution with a <<high>>% saline solution to make <<total>> liters of a <<target>>% saline solution
+- in: stem
+  text: How many liters of the <<high>>% solution does the pharmacist use?

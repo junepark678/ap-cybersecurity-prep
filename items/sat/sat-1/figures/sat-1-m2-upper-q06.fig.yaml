@@ -1,0 +1,22 @@
+schema_version: 1
+id: sat-1-m2-upper-q06
+kind: function-graph
+title: Water left in a storage tank by minutes
+window:
+  x: [0, 16]
+  y: [0, 30]
+grid:
+  step: 2
+label_every: 2
+scale: 22
+curves:
+  - id: f
+    expr: "30-2*x"
+    domain: [0, 10]
+    label:
+      text: Water in tank
+      x: "6.4"
+      y: "21"
+points:
+  - {curve: f, x: 2, y: 26, mark: filled}
+  - {curve: f, x: 6, y: 18, mark: filled}

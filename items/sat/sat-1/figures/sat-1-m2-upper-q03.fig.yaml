@@ -1,0 +1,18 @@
+schema_version: 1
+id: sat-1-m2-upper-q03
+kind: geometry
+title: Trapezoid ABCD with four labelled sides
+scale: 16
+points:
+  - {id: A, x: 0, y: 0, label: A}
+  - {id: B, x: 20, y: 0, label: B}
+  - {id: C, x: 11, y: 12, label: C}
+  - {id: D, x: 0, y: 12, label: D}
+segments:
+  - {from: A, to: B, label: "20"}
+  - {from: B, to: C, label: "15"}
+  - {from: C, to: D, label: "11"}
+  - {from: D, to: A, label: "12"}
+angles:
+  - {at: A, from: B, to: D, right: true}
+  - {at: D, from: A, to: C, right: true}

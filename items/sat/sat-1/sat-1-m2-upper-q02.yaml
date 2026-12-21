@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q02
+slot:
+  number: 2
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The equation and the four values are composed for this form from general knowledge of solving linear equations with a fractional coefficient; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: solve-equation-with-fractional-coefficient
+  concept: undo-multiplication-then-subtraction
+  evidence_kind: symbolic
+  direction: find-unknown
+stem:
+- type: paragraph
+  text: If \(\frac{3}{4}(x - 8) = 15\), what is the value of \(x\)?
+options:
+  A: \(12\)
+  B: \(20\)
+  C: \(23\)
+  D: \(28\)
+key: D
+rationale:
+- type: paragraph
+  text: Choice D is correct. Multiplying both sides of \(\frac{3}{4}(x - 8) = 15\) by \(\frac{4}{3}\) gives \(x - 8 = 20\), so \(x = 28\).
+- type: paragraph
+  text: Choice A is incorrect because it finds \(x - 8 = 20\) and then subtracts 8 instead of adding it. Choice B is incorrect because 20 is the value of \(x - 8\), not of \(x\). Choice C is incorrect because it adds 15 and 8 and ignores the factor \(\frac{3}{4}\).
+distractors:
+- option: A
+  error: subtracts-the-shift
+  note: 'Multiplies both sides by 4/3 to get x - 8 = 20, then subtracts 8 instead of adding it: 20 - 8 = 12.'
+- option: B
+  error: stops-at-the-bracket
+  note: Multiplies both sides by 4/3 to get x - 8 = 20 and reports 20, the value of the bracket, as the value of x.
+- option: C
+  error: ignores-the-coefficient
+  note: Adds 8 to 15 to get 23 and never multiplies by 4/3 to undo the 3/4.
+skeleton: Undo a fractional coefficient on a binomial by multiplying by its reciprocal, then undo the subtraction inside the bracket to isolate the variable.
+params:
+  num: 3
+  den: 4
+  shift: 8
+  rhs: 15
+task: what is the value of \(x\)?
+bindings:
+- in: stem
+  text: \(\frac{<<num>>}{<<den>>}(x - <<shift>>) = <<rhs>>\)

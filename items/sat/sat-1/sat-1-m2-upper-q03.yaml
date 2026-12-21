@@ -1,0 +1,92 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q03
+slot:
+  number: 3
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The glass pane and its measurements are invented for this form; the trapezoid and the question are composed from general knowledge of area and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    objects:
+    - glass pane
+fingerprint:
+  task_shape: area-of-right-trapezoid-in-context
+  concept: trapezoid-area-with-height-side
+  evidence_kind: geometry-figure
+  direction: find-area
+stem:
+- type: paragraph
+  text: A stained-glass artist cuts a glass pane in the shape of trapezoid \(ABCD\), shown in the figure. Sides \(AB\) and \(DC\) are parallel, angles \(A\) and \(D\) are right angles, and the side lengths are given in inches.
+- type: figure
+- type: paragraph
+  text: What is the area, in square inches, of the pane?
+figure:
+  spec: figures/sat-1-m2-upper-q03.fig.yaml
+  svg: figures/sat-1-m2-upper-q03.svg
+  alt: 'Diagram: Trapezoid ABCD with four labelled sides. It shows 4 labelled points, 4 segments and 2 marked angles.'
+  long_description: The labelled points are A, B, C and D. The segments form the closed outline ABCD. Segment AB is labelled 20. Segment BC is labelled 15. Segment CD is labelled 11. Segment DA is labelled 12. Angle BAD is marked as a right angle. Angle ADC is marked as a right angle.
+options:
+  A: \(58\)
+  B: \(132\)
+  C: \(186\)
+  D: \(240\)
+key: C
+rationale:
+- type: paragraph
+  text: Choice C is correct. The parallel sides are 20 and 11 inches, and the distance between them is the length of \(AD\), 12 inches. The area is \(\frac{20 + 11}{2} \times 12 = 186\) square inches.
+- type: paragraph
+  text: Choice A is incorrect because 58 is the perimeter, \(20 + 15 + 11 + 12\). Choice B is incorrect because 132 is \(11 \times 12\), the area of a rectangle as wide as the shorter parallel side. Choice D is incorrect because 240 is \(20 \times 12\), the area of a rectangle as wide as the longer parallel side.
+distractors:
+- option: A
+  error: perimeter-for-area
+  note: Adds all four side lengths, 20 + 15 + 11 + 12 = 58, which is the perimeter and not the area.
+- option: B
+  error: shorter-base-times-height
+  note: Multiplies the shorter parallel side by the height, 11 x 12 = 132, as if the pane were a rectangle.
+- option: D
+  error: longer-base-times-height
+  note: Multiplies the longer parallel side by the height, 20 x 12 = 240, as if the pane were a rectangle.
+calculator_path:
+- op: evaluate
+  expr: (20+11)/2*12
+  reads: '186'
+skeleton: Use the side that is perpendicular to both parallel sides as the height of a trapezoid and multiply that height by the mean of the two parallel sides.
+params:
+  bottom: 20
+  slant: 15
+  top: 11
+  height: 12
+task: What is the area, in square inches, of the pane?
+bindings:
+- in: figure
+  at: segments.ab.label
+  text: <<bottom>>
+- in: figure
+  at: segments.bc.label
+  text: <<slant>>
+- in: figure
+  at: segments.cd.label
+  text: <<top>>
+- in: figure
+  at: segments.da.label
+  text: <<height>>
+- in: figure
+  at: title
+  text: Trapezoid ABCD with four labelled sides
+- in: path
+  text: (<<bottom>>+<<top>>)/2*<<height>>

@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q06
+slot:
+  number: 6
+  module: m2-upper
+  domain: M-A
+  skill: M-A-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: coordinate-graph
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The storage tank and its draining rate are invented for this form; the graph and the question are composed from general knowledge of linear functions and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    objects:
+    - storage tank
+fingerprint:
+  task_shape: time-to-reach-a-value-from-a-graph
+  concept: decreasing-linear-model-beyond-the-graph
+  evidence_kind: coordinate-graph
+  direction: find-time
+stem:
+- type: paragraph
+  text: Water drains from a storage tank at a constant rate. The graph shows the number of liters of water in the tank, \(y\), \(x\) minutes after the drain is opened.
+- type: figure
+- type: paragraph
+  text: How many minutes after the drain is opened will the tank hold 3 liters of water?
+figure:
+  spec: figures/sat-1-m2-upper-q06.fig.yaml
+  svg: figures/sat-1-m2-upper-q06.svg
+  alt: Graph of the curve Water in tank on the interval from x = 0 to 10, with 2 marked points.
+  long_description: Reading from left to right, the curve Water in tank starts at (0, 30), falls to (10, 10). The curve Water in tank has the marked points (2, 26) and (6, 18).
+key:
+- '13.5'
+rationale:
+- type: paragraph
+  text: The graph passes through \((2, 26)\) and \((6, 18)\). The amount of water falls \(26 - 18 = 8\) liters in 4 minutes, a rate of 2 liters per minute, and the graph starts at 30 liters, so \(y = 30 - 2x\).
+- type: paragraph
+  text: The tank holds 3 liters when \(30 - 2x = 3\), so \(2x = 27\) and \(x = 13.5\) minutes. The line on the graph stops at 10 minutes, but the tank keeps draining at the same rate. Either 13.5 or 27/2 is accepted.
+distractors:
+- value: '15'
+  error: time-to-empty
+  note: Solves 30 - 2x = 0, so x = 15, the time at which the tank is empty, instead of the time at which it holds 3 liters.
+- value: '1.5'
+  error: time-to-drain-the-amount
+  note: Divides the 3 liters by the rate of 2 liters per minute, 3 / 2 = 1.5, which is the time to drain 3 liters, not the time at which 3 liters remain.
+- value: '16.5'
+  error: sign-slip-on-the-target
+  note: Solves 30 - 2x = -3, which adds the 3 liters instead of subtracting, so 2x = 33 and x = 16.5.
+skeleton: Read the starting value and the constant rate of a falling line from two marked points, write the linear model and solve it for the input that gives a stated output beyond the drawn part.
+params:
+  start: 30
+  rate: 2
+  left: 3
+task: How many minutes after the drain is opened will the tank hold 3 liters of water?
+bindings:
+- in: figure
+  at: curves.f.expr
+  text: <<start>>-<<rate>>*x
+- in: figure
+  at: curves.f.label
+  text: Water in tank
+- in: stem
+  text: hold <<left>> liters of water

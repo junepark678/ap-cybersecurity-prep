@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q15
+slot:
+  number: 15
+  module: m2-upper
+  domain: M-A
+  skill: M-A-05
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The inequality with a constant and the four values are composed for this form from general knowledge of linear inequalities in one variable; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: constant-that-puts-two-test-values-on-opposite-sides
+  concept: strict-boundary-of-a-solution-set
+  evidence_kind: symbolic
+  direction: find-constant
+stem:
+- type: paragraph
+  text: For the inequality \(3x - k > 2(x + 4)\), \(k\) is a constant. If \(x = 5\) is a solution to the inequality and \(x = 3\) is not a solution, which of the following could be the value of \(k\)?
+options:
+  A: \(-9\)
+  B: \(-5\)
+  C: \(-3\)
+  D: \(0\)
+key: B
+rationale:
+- type: paragraph
+  text: Choice B is correct. Subtracting \(2x\) from both sides of \(3x - k > 2x + 8\) gives \(x > k + 8\). The value \(x = 5\) is a solution, so \(5 > k + 8\) and \(k < -3\). The value \(x = 3\) is not a solution, so \(3 \le k + 8\) and \(k \ge -5\). So \(-5 \le k < -3\), and \(k = -5\) is the only choice in that range.
+- type: paragraph
+  text: Choice A is incorrect because with \(k = -9\) the solutions are \(x > -1\), and 3 is a solution. Choice C is incorrect because with \(k = -3\) the solutions are \(x > 5\), and 5 is not a solution because the inequality is strict. Choice D is incorrect because with \(k = 0\) the solutions are \(x > 8\), and neither 5 nor 3 is a solution.
+distractors:
+- option: A
+  error: makes-both-values-solutions
+  note: With k = -9, subtracting 2x gives x > k + 8 = -1, so x = 3 is also a solution, though the stem says it is not.
+- option: C
+  error: includes-the-strict-boundary
+  note: With k = -3, subtracting 2x gives x > k + 8 = 5, and 5 > 5 is false, so x = 5 is not a solution; the strict boundary is treated as included.
+- option: D
+  error: makes-neither-value-a-solution
+  note: With k = 0, subtracting 2x gives x > 8, so neither x = 5 nor x = 3 is a solution.
+skeleton: Isolate the variable to write the solution set in terms of the constant, then use each test value to bound the constant, paying attention to which bound is strict.
+params:
+  coef: 3
+  mult: 2
+  add: 4
+  in: 5
+  out: 3
+task: which of the following could be the value of \(k\)?
+bindings:
+- in: stem
+  text: \(<<coef>>x - k > <<mult>>(x + <<add>>)\)
+- in: stem
+  text: \(x = <<in>>\)
+- in: stem
+  text: \(x = <<out>>\)

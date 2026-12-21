@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q05
+slot:
+  number: 5
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The signal flare, the lookout and the height model are invented for this form; the question is composed from general knowledge of quadratic models and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    settings:
+    - coastal lookout
+    objects:
+    - signal flare
+fingerprint:
+  task_shape: time-when-quadratic-model-reaches-zero
+  concept: factor-and-reject-the-negative-root
+  evidence_kind: verbal-context
+  direction: find-time
+stem:
+- type: paragraph
+  text: A signal flare is fired upward from a coastal lookout. The height of the flare above the water, in meters, is modeled by \(h(t) = -5t^2 + 30t + 80\), where \(t\) is the number of seconds after the flare is fired. According to the model, how many seconds after it is fired does the flare reach the water?
+options:
+  A: \(2\)
+  B: \(3\)
+  C: \(8\)
+  D: \(80\)
+key: C
+rationale:
+- type: paragraph
+  text: Choice C is correct. The flare reaches the water when \(h(t) = 0\). Dividing \(-5t^2 + 30t + 80 = 0\) by \(-5\) gives \(t^2 - 6t - 16 = 0\), so \((t - 8)(t + 2) = 0\) and \(t = 8\) or \(t = -2\). A time after the flare is fired cannot be negative, so \(t = 8\).
+- type: paragraph
+  text: Choice A is incorrect because 2 is the positive root of \(t^2 + 6t - 16 = 0\), the equation that results from dividing by \(-5\) without changing the sign of the middle term. Choice B is incorrect because 3 is the time of the greatest height, \(t = \frac{30}{2(5)}\), not the time the height is 0. Choice D is incorrect because 80 is the height, in meters, at \(t = 0\), not a time.
+distractors:
+- option: A
+  error: sign-slip-dividing-by-negative
+  note: Divides -5t^2 + 30t + 80 = 0 by -5 but writes t^2 + 6t - 16 = 0, which factors as (t + 8)(t - 2), and takes the positive root t = 2.
+- option: B
+  error: time-of-maximum-height
+  note: Gives the time of the greatest height, 30 / (2 x 5) = 3, instead of the time at which the height is 0.
+- option: D
+  error: launch-height-as-time
+  note: Gives h(0) = 80, the launch height in meters, as if it were a time.
+skeleton: Set a quadratic model equal to zero, divide out the leading coefficient, factor, and keep the root that is a possible value of the variable.
+params:
+  a: 5
+  power: 2
+  b: 30
+  c: 80
+task: how many seconds after it is fired does the flare reach the water?
+bindings:
+- in: stem
+  text: \(h(t) = -<<a>>t^<<power>> + <<b>>t + <<c>>\)

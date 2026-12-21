@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="280" viewBox="0 0 408 280" role="img" font-family="sans-serif" font-size="14">
+<title>Trapezoid ABCD with four labelled sides</title>
+<rect width="408" height="280" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="16" data-xmin="0" data-ymax="12">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Trapezoid ABCD with four labelled sides</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="240" x2="364" y2="240"/>
+<line class="segment" data-from="B" data-to="C" x1="364" y1="240" x2="220" y2="48"/>
+<line class="segment" data-from="C" data-to="D" x1="220" y1="48" x2="44" y2="48"/>
+<line class="segment" data-from="D" data-to="A" x1="44" y1="48" x2="44" y2="240"/>
+<polyline class="right-angle" data-at="A" data-from="B" data-to="D" points="55,240 55,229 44,229"/>
+<polyline class="right-angle" data-at="D" data-from="A" data-to="C" points="44,59 55,59 55,48"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="240" r="3"/>
+<circle class="vertex" data-id="B" cx="364" cy="240" r="3"/>
+<circle class="vertex" data-id="C" cx="220" cy="48" r="3"/>
+<circle class="vertex" data-id="D" cx="44" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="32.93" y="253.57">A</text>
+<text class="point-label" data-id="B" x="376.57" y="251.16">B</text>
+<text class="point-label" data-id="C" x="230.87" y="44.18">C</text>
+<text class="point-label" data-id="D" x="32.93" y="44.43">D</text>
+<text class="segment-label" data-from="A" data-to="B" x="204" y="258">20</text>
+<text class="segment-label" data-from="B" data-to="C" x="303.2" y="139.6">15</text>
+<text class="segment-label" data-from="C" data-to="D" x="132" y="38">11</text>
+<text class="segment-label" data-from="D" data-to="A" x="30" y="148">12</text>
+</g>
+</g>
+</svg>

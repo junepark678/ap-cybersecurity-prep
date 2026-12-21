@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q01
+slot:
+  number: 1
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The parabola and the four values are composed for this form from general knowledge of reading a function value from a graph; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: read-function-value-from-graph
+  concept: function-notation-on-a-parabola
+  evidence_kind: coordinate-graph
+  direction: find-output
+stem:
+- type: paragraph
+  text: In the \(xy\)-plane, the graph of \(y = g(x)\) is shown.
+- type: figure
+- type: paragraph
+  text: What is the value of \(g(4)\)?
+figure:
+  spec: figures/sat-1-m2-upper-q01.fig.yaml
+  svg: figures/sat-1-m2-upper-q01.svg
+  alt: Graph of the curve y = g(x) on the interval from x = −2 to 6, with no marked points.
+  long_description: Reading from left to right, the curve y = g(x) starts at (−2, 7), falls to a low point at (2, −9) and rises to (6, 7). The curve y = g(x) crosses the x-axis from above to below at x = −1 and crosses the x-axis from below to above at x = 5.
+options:
+  A: \(-9\)
+  B: \(-8\)
+  C: \(-5\)
+  D: \(5\)
+key: C
+rationale:
+- type: paragraph
+  text: Choice C is correct. The value \(g(4)\) is the \(y\)-coordinate of the point of the graph whose \(x\)-coordinate is 4. The graph passes through the point \((4, -5)\), so \(g(4) = -5\).
+- type: paragraph
+  text: 'Choice A is incorrect because \(-9\) is the \(y\)-coordinate of the lowest point of the graph, \((2, -9)\), which is at \(x = 2\), not \(x = 4\). Choice B is incorrect because \(-8\) is the \(y\)-coordinate of the point at \(x = 3\), one grid line to the left of \(x = 4\). Choice D is incorrect because 5 has the wrong sign: the point at \(x = 4\) lies 5 units below the \(x\)-axis, not above it.'
+distractors:
+- option: A
+  error: reads-the-minimum
+  note: Gives -9, the y-coordinate of the lowest point (2, -9) of the curve, instead of the value g(4) = (4 - 2)^2 - 9 = -5.
+- option: B
+  error: reads-adjacent-gridline
+  note: Reads the curve at x = 3, one grid line to the left of x = 4, where g(3) = (3 - 2)^2 - 9 = -8.
+- option: D
+  error: sign-dropped
+  note: Reads the point at x = 4 as 5 units from the x-axis, but g(4) = (4 - 2)^2 - 9 = -5 lies below the axis, so the sign is dropped.
+skeleton: Find the horizontal position named in function notation on the graph and read the height of the curve there.
+params:
+  h: 2
+  power: 2
+  k: 9
+  at: 4
+task: What is the value of \(g(4)\)?
+bindings:
+- in: figure
+  at: curves.g.expr
+  text: (x-<<h>>)^<<power>>-<<k>>
+- in: figure
+  at: curves.g.label
+  text: y = g(x)
+- in: stem
+  text: \(g(<<at>>)\)

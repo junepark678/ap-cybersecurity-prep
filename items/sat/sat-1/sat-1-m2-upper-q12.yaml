@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q12
+slot:
+  number: 12
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-06
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The candle workshop, the sample and the measurements are invented for this form; the question is composed from general knowledge of margin of error and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    settings:
+    - candle workshop
+fingerprint:
+  task_shape: interval-from-sample-mean-and-margin
+  concept: margin-of-error-applies-to-the-mean
+  evidence_kind: verbal-context
+  direction: choose-the-conclusion
+stem:
+- type: paragraph
+  text: An inspector at a candle workshop burned a random sample of 60 candles, taken from one day's production, and recorded the burn time of each. The sample mean was 41.8 hours, and the margin of error was 1.6 hours at a 95% confidence level. Which of the following is the most appropriate conclusion?
+options:
+  A: The mean burn time of all candles produced that day is likely between 38.6 hours and 45.0 hours.
+  B: The mean burn time of all candles produced that day is likely between 41.8 hours and 43.4 hours.
+  C: Nearly all candles produced that day likely burned for between 40.2 hours and 43.4 hours.
+  D: The mean burn time of all candles produced that day is likely between 40.2 hours and 43.4 hours.
+key: D
+rationale:
+- type: paragraph
+  text: Choice D is correct. The sample mean is 41.8 hours and the margin of error is 1.6 hours, so plausible values for the mean burn time of all candles produced that day run from \(41.8 - 1.6 = 40.2\) to \(41.8 + 1.6 = 43.4\) hours.
+- type: paragraph
+  text: Choice A is incorrect because it doubles the margin of error, 3.2 hours, instead of using 1.6 hours. Choice B is incorrect because it adds the margin of error to the sample mean but does not subtract it. Choice C is incorrect because it applies the interval for the mean to individual candles, which differ from one another much more than their mean differs from the sample mean.
+distractors:
+- option: A
+  error: margin-doubled
+  note: Doubles the margin of error to 3.2 hours, so the interval is 41.8 - 3.2 = 38.6 to 41.8 + 3.2 = 45.0 hours.
+- option: B
+  error: margin-on-one-side
+  note: Adds the margin of error to the sample mean, 41.8 + 1.6 = 43.4, but never subtracts it, so the interval starts at 41.8.
+- option: C
+  error: interval-for-individuals
+  note: Computes 41.8 - 1.6 = 40.2 and 41.8 + 1.6 = 43.4 correctly, but applies the interval to individual candles, which vary much more than their mean.
+calculator_path:
+- op: evaluate
+  expr: 41.8-1.6
+  reads: '40.2'
+- op: evaluate
+  expr: 41.8+1.6
+  reads: '43.4'
+skeleton: Subtract the margin of error from the sample mean and add it to the sample mean to give plausible values for the population mean, and keep that interval apart from the spread of individual values.
+params:
+  size: 60
+  mean: '41.8'
+  margin: '1.6'
+  level: 95
+task: Which of the following is the most appropriate conclusion?
+bindings:
+- in: stem
+  text: random sample of <<size>> candles
+- in: stem
+  text: The sample mean was <<mean>> hours
+- in: stem
+  text: the margin of error was <<margin>> hours at a <<level>>% confidence level
+- in: path
+  text: <<mean>>-<<margin>>
+- in: path
+  text: <<mean>>+<<margin>>

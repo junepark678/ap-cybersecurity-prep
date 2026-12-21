@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q19
+slot:
+  number: 19
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The school district, the scheduling app and the study results are invented for this form; the question is composed from general knowledge of experiments and generalization and no published, practice or public-domain question was consulted or adapted.
+  registered:
+    objects:
+    - scheduling app
+fingerprint:
+  task_shape: causal-and-general-conclusions-from-a-study-design
+  concept: random-assignment-without-random-sampling
+  evidence_kind: verbal-context
+  direction: choose-the-conclusion
+stem:
+- type: paragraph
+  text: A school district asked 40 teachers to volunteer for a study of a scheduling app. The researchers randomly assigned 20 of the volunteers to the app group, and the other 20 volunteers to the paper-planner group. After one term, the app group had a lower mean weekly planning time than the paper-planner group, and the difference was larger than would be expected from random assignment alone. Which of the following conclusions is best supported by the study?
+options:
+  A: The app probably reduces weekly planning time for all teachers in the district, because the volunteers were assigned to the two groups at random.
+  B: The app probably reduces weekly planning time for volunteer teachers like those in the study, but the study does not show that it would do so for all teachers in the district.
+  C: The app is probably associated with lower weekly planning time for all teachers in the district, but the study does not show that the app caused the difference.
+  D: The study does not provide evidence that the app reduces weekly planning time, even for the volunteers who took part, because the volunteers were not a random sample of teachers.
+key: B
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. Random assignment of the volunteers to the two groups supports a conclusion about cause for teachers like these volunteers: the app probably reduces their planning time. The volunteers were not selected at random from all teachers in the district, so the study does not show that the same would hold for the district as a whole.'
+- type: paragraph
+  text: Choice A is incorrect because random assignment supports a conclusion about cause, not about the whole district; generalizing needs a random sample of the district's teachers. Choice C is incorrect because it generalizes to the whole district, which volunteers do not allow, and it denies a causal link, which random assignment does allow. Choice D is incorrect because the lack of a random sample limits whom the results describe, not whether the app affected the volunteers.
+distractors:
+- option: A
+  error: assignment-implies-generalization
+  note: Treats random assignment of the volunteers as if it made the volunteers representative of every teacher in the district, so the cause carries over to all teachers.
+- option: C
+  error: sample-and-assignment-reversed
+  note: Generalizes to the whole district, which volunteers do not allow, and denies a causal link, which random assignment does allow.
+- option: D
+  error: sampling-blocks-causation
+  note: Says the lack of a random sample rules out a causal conclusion for the volunteers, but random assignment is what supports cause.
+skeleton: Separate what random assignment supports, a conclusion about cause within the participants, from what random sampling supports, a conclusion about a wider population, and choose the statement that claims only the first.
+params:
+  n: 40
+  half: 20
+task: Which of the following conclusions is best supported by the study?
+bindings:
+- in: stem
+  text: asked <<n>> teachers to volunteer for a study of a scheduling app
+- in: stem
+  text: randomly assigned <<half>> of the volunteers to the app group
+- in: stem
+  text: the other <<half>> volunteers to the paper-planner group

@@ -1,0 +1,57 @@
+schema_version: 1
+revision: 1
+form: sat-1
+id: sat-1-m2-upper-q18
+slot:
+  number: 18
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: claude-sonnet-5-5
+    family: claude
+  original: true
+  statement: The radical expression and its exponent are composed for this form from general knowledge of radicals and rational exponents; no published, practice or public-domain question was consulted, quoted or adapted.
+fingerprint:
+  task_shape: exponent-of-an-equivalent-radical-quotient
+  concept: radicals-as-rational-exponents
+  evidence_kind: symbolic
+  direction: find-exponent
+stem:
+- type: paragraph
+  text: For all positive values of \(x\), \(\frac{\sqrt[3]{x^5}\,\sqrt{x}}{x^2}\) is equivalent to \(x^k\). What is the value of \(k\)?
+key:
+- 1/6
+rationale:
+- type: paragraph
+  text: 'Rewrite each radical as a power: \(\sqrt[3]{x^5} = x^{5/3}\) and \(\sqrt{x} = x^{1/2}\). The numerator is \(x^{5/3 + 1/2} = x^{13/6}\), and dividing by \(x^2\) subtracts 2 from the exponent, so \(k = \frac{13}{6} - 2 = \frac{1}{6}\). Either 1/6 or .1666 or .1667 is accepted.'
+- type: paragraph
+  text: The value \(\frac{13}{6}\) is the exponent of the numerator, with the division by \(x^2\) left out. The value \(-\frac{1}{6}\) subtracts in the wrong order, \(2 - \frac{13}{6}\). The value \(-\frac{9}{10}\) writes the cube root of \(x^5\) as \(x^{3/5}\) instead of \(x^{5/3}\), so \(\frac{3}{5} + \frac{1}{2} - 2 = -\frac{9}{10}\).
+distractors:
+- value: 13/6
+  error: leaves-out-the-quotient
+  note: Adds the exponents 5/3 and 1/2 of the numerator and never divides by x^2.
+- value: -1/6
+  error: subtracts-in-the-wrong-order
+  note: Computes 2 - 13/6 instead of 13/6 - 2, so the sign of the exponent is reversed.
+- value: -9/10
+  error: root-index-inverted
+  note: Writes the cube root of x^5 as x^(3/5) instead of x^(5/3), then computes 3/5 + 1/2 - 2.
+skeleton: Rewrite each radical as a rational power of the variable, add the exponents of a product, subtract the exponent of the denominator and compare with the exponent asked for.
+params:
+  index: 3
+  power: 5
+  denominator: 2
+task: What is the value of \(k\)?
+bindings:
+- in: stem
+  text: \(\frac{\sqrt[<<index>>]{x^<<power>>}\,\sqrt{x}}{x^<<denominator>>}\)

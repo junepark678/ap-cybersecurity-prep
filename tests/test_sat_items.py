@@ -316,7 +316,7 @@ def test_the_partial_plan_names_only_drafted_modules_and_carries_the_figures(
 ) -> None:
     out = I.plan_source(record, items, BASE, tmp_path, complete=False)
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
-    assert [m["id"] for m in plan["modules"]] == ["r1", "m1"]
+    assert [m["id"] for m in plan["modules"]] == ["r1", "m1", "m2-upper"]
     for module in plan["modules"]:
         assert [i["id"] for i in module["items"]] == sorted(
             n for n in items if items[n]["slot"]["module"] == module["id"]
