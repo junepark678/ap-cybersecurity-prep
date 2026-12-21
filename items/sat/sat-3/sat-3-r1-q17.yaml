@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: possessive
   concept: plural-possessive
@@ -30,40 +30,46 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A community kitchen tested three ways to keep lentil stew warm during a long serving period. In one
-    trial, cooks moved the pot from a burner to an insulated cabinet; in another, they left it on low
-    heat and stirred every ten minutes. The first method used less energy, but the stew cooled more near
-    the pot's edge. The team recorded temperatures at four points before deciding whether the cabinet
-    could work for larger events. ______
+  - A community kitchen tested ways to keep lentil stew warm during a long serving period. A kitchen
+    team of five cooks moved a pot from a burner to an insulated cabinet, while another team kept
+    its pot on low heat and stirred it regularly. The first method used less energy, but the stew
+    cooled more near the pot's edge. Each team recorded the energy used and temperatures at four
+    points before deciding whether the cabinet could work for larger events. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The cooks temperature readings showed that the insulated cabinet reduced energy use.
-  B: The cook's temperature readings showed that the insulated cabinet reduced energy use.
-  C: The cooks, temperature readings showed that the insulated cabinet reduced energy use.
-  D: The cooks' temperature readings showed that the insulated cabinet reduced energy use.
+  A: The cooks records showed that the insulated cabinet reduced energy use.
+  B: The cook's records showed that the insulated cabinet reduced energy use.
+  C: The cooks, records showed that the insulated cabinet reduced energy use.
+  D: The cooks' records showed that the insulated cabinet reduced energy use.
 key: D
 support:
   convention: plural-possessive-apostrophe
+  quotes:
+  - A kitchen team of five cooks
+  - Each team recorded the energy used and temperatures at four points
 rationale:
 - type: paragraph
-  text: Choice D is correct. The sentence is complete and its punctuation follows standard written English.
+  text: Choice D is correct. The apostrophe after the plural noun marks records collected by the
+    five cooks together.
 - type: paragraph
-  text: Choice A is incorrect. The plural possessive noun needs an apostrophe before the s.
+  text: Choice A is incorrect. The plural noun cooks needs an apostrophe after the s to show that
+    the records belong to the group.
 - type: paragraph
-  text: Choice B is incorrect. The singular possessive incorrectly refers to one cook rather than the
-    group.
+  text: Choice B is incorrect. This singular possessive assigns the jointly collected records to
+    one cook, contrary to the passage.
 - type: paragraph
-  text: Choice C is incorrect. A comma cannot mark possession and incorrectly separates the noun from
-    its modifier.
+  text: Choice C is incorrect. A comma cannot show ownership and incorrectly breaks the noun phrase.
 distractors:
 - option: A
-  error: punctuation
-  note: The plural possessive noun needs an apostrophe before the s.
+  error: missing-apostrophe
+  note: The plural noun cooks needs an apostrophe after the s to show that the records belong to
+    the group.
 - option: B
-  error: grammar
-  note: The singular possessive incorrectly refers to one cook rather than the group.
+  error: wrong-number
+  note: This singular possessive assigns the jointly collected records to one cook, contrary to
+    the passage.
 - option: C
-  error: meaning
-  note: A comma cannot mark possession and incorrectly separates the noun from its modifier.
+  error: comma-error
+  note: A comma cannot show ownership and incorrectly breaks the noun phrase.

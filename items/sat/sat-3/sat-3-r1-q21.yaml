@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
   concept: purpose-response
@@ -30,10 +30,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A food lab compared two methods for cooling a pan of rice. The shallow-tray method brought the center
-    temperature down faster than leaving the rice in the pan. However, the lab's first trial used a tray
-    with twice the surface area of the second trial's tray. ______ the researchers repeated the comparison
-    with trays of equal size before drawing a conclusion about the cooling methods.
+  - A food lab compared cooling rice in a shallow tray with cooling it in its cooking pan. The tray
+    had twice the surface area of the pan, so the first trial changed both the cooling method and
+    the exposed area. ______ the researchers repeated the comparison using a tray and pan with equal
+    surface areas.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -46,27 +46,30 @@ key: D
 support:
   convention: transition-logic
   quotes:
-  - The lab's first trial used a tray with twice the surface area of the second trial's tray.
+  - The tray had twice the surface area of the pan, so the first trial changed both the cooling
+    method and the exposed area.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The transition identifies the relationship between the preceding evidence
-    and the next sentence.
+  text: Choice D is correct. This introduces a response to the unequal areas, allowing the researchers
+    to compare cooling methods with that factor controlled.
 - type: paragraph
-  text: Choice A is incorrect. This adds a parallel detail but does not explain why the researchers repeated
-    the test.
+  text: Choice A is incorrect. This would add a parallel point, but the equal-area repeat is specifically
+    a response to the first trial’s confound.
 - type: paragraph
-  text: Choice B is incorrect. The sentence reports the next methodological step, not an example of the
-    tray difference.
+  text: Choice B is incorrect. This introduces an example of a prior claim; the repeated comparison
+    instead corrects the design.
 - type: paragraph
-  text: Choice C is incorrect. The repeated comparison responds to a confounding difference rather than
-    opposing the prior claim.
+  text: Choice C is incorrect. This signals opposition, but equalizing the surface area addresses
+    the earlier difference.
 distractors:
 - option: A
-  error: punctuation
-  note: This adds a parallel detail but does not explain why the researchers repeated the test.
+  error: addition-mismatch
+  note: This would add a parallel point, but the equal-area repeat is specifically a response to
+    the first trial’s confound.
 - option: B
-  error: grammar
-  note: The sentence reports the next methodological step, not an example of the tray difference.
+  error: example-mismatch
+  note: This introduces an example of a prior claim; the repeated comparison instead corrects the
+    design.
 - option: C
-  error: meaning
-  note: The repeated comparison responds to a confounding difference rather than opposing the prior claim.
+  error: contrast-mismatch
+  note: This signals opposition, but equalizing the surface area addresses the earlier difference.
