@@ -23,10 +23,13 @@ Answer: __________ degrees  Work: _________________________________
 
 ## M-GT-03 Right triangles and trigonometry
 
-A right triangle has hypotenuse 17 units and one leg 8 units. For the acute
-angle opposite the 8-unit leg, find \(\sin\theta\) and \(\tan\theta\).
+A right triangle has legs 6 and 8 units. For one acute angle, the opposite
+and adjacent legs are 6 and 8 units. Find \(\sin\theta\), \(\cos\theta\), and
+\(\tan\theta\). Then switch to the other acute angle and state how each
+ratio changes. Explain using the side labels.
 
-Sine: __________  Tangent: __________  Work: ______________________
+Ratios: ____________________  After switching: ____________________
+Work: _____________________________________________________________
 
 ## M-GT-04 Circles
 

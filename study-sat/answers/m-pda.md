@@ -20,7 +20,7 @@
 
 ## M-PDA-05 — Colored tokens
 
-**3/9 = 1/3.** Given the first token was green and kept out, 3 green remain among 9 total tokens. The condition changes the sample space. Using the original 4/10 ignores the removal.
+**2/5.** The first marble is returned, so the second draw is still from 3 red and 2 blue marbles. Given the first was red, the bag composition remains the same; 2 of the 5 marbles are blue. The condition describes the first draw but does not change the second-draw probabilities because the marble was replaced.
 
 ## M-PDA-06 — Neighborhood survey
 

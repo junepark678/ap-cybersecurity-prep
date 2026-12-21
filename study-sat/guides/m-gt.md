@@ -44,7 +44,7 @@ relationship applies before solving.
 ### Worked model
 
 Two parallel horizontal lines are crossed by a slanted line. If one acute
-angle at the upper intersection is \(68^\circ\), the alternate interior
+interior angle at the upper intersection is \(68^\circ\), the alternate interior
 angle at the lower intersection is also \(68^\circ\). The adjacent angle
 along the lower line is \(180^\circ-68^\circ=112^\circ\).
 
@@ -52,7 +52,9 @@ along the lower line is \(180^\circ-68^\circ=112^\circ\).
 
 Adding the two corresponding acute angles to get \(136^\circ\) is incorrect:
 they are equal angles at separate intersections, not a linear pair. A linear
-pair shares a vertex and a side; only that pair must sum to \(180^\circ\).
+pair shares a vertex and a side, so its angles are supplementary and sum to
+\(180^\circ\). Other angle pairs can also be supplementary when their
+measures total \(180^\circ\); corresponding angles, by contrast, are equal.
 
 [Practice](../practice/m-gt.md)
 
@@ -67,13 +69,14 @@ then label the sides relative to it.
 
 ### Worked model
 
-A right triangle has legs 5 and 12, so its hypotenuse is
-\(\sqrt{5^2+12^2}=13\). For the acute angle opposite the side of length 5,
-\(\sin\theta=5/13\) and \(\tan\theta=5/12\).
+A right triangle has legs 9 and 12, so its hypotenuse is
+\(\sqrt{9^2+12^2}=15\). For the acute angle opposite the side of length 9,
+\(\sin\theta=9/15=3/5\), \(\cos\theta=12/15=4/5\), and
+\(\tan\theta=9/12=3/4\).
 
 ### Error correction
 
-Using \(13/5\) for sine reverses opposite and hypotenuse. Sine of an acute
+Using \(15/9\) for sine reverses opposite and hypotenuse. Sine of an acute
 angle must be between 0 and 1, so the ratio greater than 1 signals the
 reversal. Sketch or label the triangle from the chosen angle before selecting
 a ratio.

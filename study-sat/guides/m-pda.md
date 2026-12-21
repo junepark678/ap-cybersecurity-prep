@@ -10,11 +10,11 @@ A ratio compares quantities; a rate compares quantities with different units. Ke
 
 ### Worked example
 
-A printer produces 84 labels in 6 minutes. Its rate is 84 labels / 6 minutes = 14 labels per minute. In 9 minutes at that constant rate it produces 14 × 9 = 126 labels. The units cancel in (14 labels/minute)(9 minutes), leaving labels.
+A packing line fills 96 cartons in 8 minutes. Its rate is 96 cartons / 8 minutes = 12 cartons per minute. In 7 minutes at that constant rate it fills 12 × 7 = 84 cartons. The units cancel in (12 cartons/minute)(7 minutes), leaving cartons.
 
 ### Error check
 
-Using 6/84 gives minutes per label, not labels per minute. If a question asks for the production rate, write the requested unit first and choose the division that yields it. The constant-rate assumption is what permits scaling to 9 minutes.
+Using 8/96 gives minutes per carton, not cartons per minute. If a question asks for the production rate, write the requested unit first and choose the division that yields it. The constant-rate assumption is what permits scaling to 7 minutes.
 
 [Practice](../practice/m-pda.md)
 
@@ -24,11 +24,11 @@ A percent is a part per 100. For a percent change, divide the change by the orig
 
 ### Worked example
 
-A club's membership rises from 40 to 50. The change is 10 members, and 10/40 = 0.25, so membership rose 25%. For a share rising from 30% to 42%, the difference is 12 percentage points; relative to the original share, 12/30 = 40% increase.
+A library's weekly visitors rise from 120 to 150. The change is 30 visitors, and 30/120 = 0.25, so visits rose 25%. For a share rising from 20% to 32%, the difference is 12 percentage points; relative to the original share, 12/20 = 60% increase.
 
 ### Error check
 
-Calling 42% − 30% a 12% increase confuses percentage points with relative change. Name the base before dividing: a relative increase is change/original. Check 30% × 1.4 = 42%.
+Calling 32% − 20% a 12% increase confuses percentage points with relative change. Name the base before dividing: a relative increase is change/original. Check 20% × 1.6 = 32%.
 
 [Practice](../practice/m-pda.md)
 
@@ -38,7 +38,7 @@ The mean is total divided by count; the median is the middle after sorting. The 
 
 ### Worked example
 
-For daily deliveries 3, 4, 4, 5, 14, the mean is 30/5 = 6 deliveries, the median is 4, and the range is 14 − 3 = 11 deliveries. The unusually high 14 pulls the mean above the median.
+For daily deliveries 2, 5, 6, 8, 14, the mean is 35/5 = 7 deliveries, the median is 6, and the range is 14 − 2 = 12 deliveries. The unusually high 14 pulls the mean above the median.
 
 ### Error check
 
@@ -66,11 +66,11 @@ For equally likely outcomes, probability is favorable outcomes divided by total 
 
 ### Worked example
 
-A box has 5 blue and 3 amber tiles. The probability of blue on one draw is 5/8. If one tile is drawn and kept, then a second is drawn, the probability the second is blue given the first was blue is 4/7: four blue remain among seven tiles.
+A bag has 6 blue and 4 yellow counters. A counter is drawn at random and kept out, then a second is drawn at random. Given that the first was blue, the probability the second is blue is 5/9: five blue remain among nine counters.
 
 ### Error check
 
-After the first blue tile is kept, the original 5/8 no longer applies. Update both the favorable count and total count to 4 and 7. If the first tile is returned, the counts would instead stay 5 and 8; state which process occurs.
+After the first blue counter is kept, the original 6/10 no longer applies. Update both the favorable count and total count to 5 and 9. If the first counter is returned, the counts would instead stay 6 and 10; state which process occurs.
 
 [Practice](../practice/m-pda.md)
 
