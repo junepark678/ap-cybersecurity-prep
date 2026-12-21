@@ -65,7 +65,7 @@ distractors:
 - option: D
   error: read-far-endpoint
   note: Read the height at the far left endpoint instead of finding the requested difference.
-skeleton: Follow the selected side of a jump and read the ordinate approached by that branch.
+skeleton: Read the limiting height on each side of a jump and subtract the right-hand height from the left-hand height.
 params:
   approach: 1
   left_x: -2
