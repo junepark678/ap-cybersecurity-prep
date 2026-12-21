@@ -1,3 +1,4 @@
+import { withFitTable, type FitTableState } from '../fit/state';
 import type { Angle } from '../types';
 import {
   blankExpression, canAddExpression, nextExpressionId, readCalculatorState,
@@ -45,7 +46,7 @@ export const HISTORY_LIMIT = 30;
  * One calculator's working state: the stored ADR shape, its undo and redo steps, and the history of committed
  * results. The host keeps a store for as long as the attempt is open, so closing and reopening the workspace keeps
  * everything; only `state` is handed to `onChange` for storage. Undo and redo cover every change to the
- * expressions and the angle unit; switching mode is a view change and is not undone.
+ * expressions, paired data and the angle unit; mode and graph navigation are view changes.
  */
 export class CalculatorStore {
   private current: CalculatorState;
@@ -149,6 +150,17 @@ export class CalculatorStore {
     this.commit({ ...this.current, angle }, null);
   }
 
+  setFitTable(table: FitTableState): void {
+    this.commit({ ...this.current, tables: withFitTable(this.current.tables, table) }, null);
+  }
+
+  /** Persists a graph view change independently of expression and paired-data undo steps. */
+  setPlotState(viewport: CalculatorState['viewport'], tables: readonly unknown[]): void {
+    this.current = { ...this.current, viewport, tables: [tables[0], ...this.current.tables.slice(1)] };
+    this.burst = null;
+    this.changed();
+  }
+
   /** Switches between the modes the module allows. The expressions are kept; it is not an undo step. */
   setMode(mode: CalculatorMode): void {
     if (this.current.mode === mode || !this.modes.includes(mode)) return;
@@ -187,8 +199,10 @@ export class CalculatorStore {
     if (!step) return null;
     const before = this.current;
     to.push({ state: before, about: step.about });
-    // Mode is a view choice, not an undo step: travelling keeps the mode that is open now.
-    this.current = { ...step.state, mode: before.mode };
+    // Travelling keeps the mode and graph view that are open now.
+    const pairedTables = step.state.tables.slice(1);
+    const tables = before.tables.length || pairedTables.length ? [before.tables[0] ?? null, ...pairedTables] : [];
+    this.current = { ...step.state, mode: before.mode, viewport: before.viewport, tables };
     this.burst = null;
     this.changed();
     return { id: step.about, caret: step.about === null ? null : caretAfter(before, step.state, step.about) };
