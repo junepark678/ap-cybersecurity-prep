@@ -976,7 +976,7 @@ the earned and available points without conversion to a scaled score.
 
 The print renderer uses ADR 0005's math subset, the existing LuaLaTeX pipeline
 and TeX Live's Latin Modern Math. It handles text, math, tables and flow diagrams
-from v2. Plots and multi-panel artwork use the existing local SVG rendering for
+from v2. An item's `passage` (#373) prints above its stem, under a PASSAGE caption. Plots and multi-panel artwork use the existing local SVG rendering for
 legacy exam and study records. Versioned figure blocks come with #448.
 
 Versioned `print-plan.json` also records the renderer inputs and expected proof
