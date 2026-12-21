@@ -101,15 +101,15 @@ def check_q22() -> dict[str, Any]:
         "base",
         "index_start",
         task=(
-            r"For what value of the radius of convergence does the power series "
-            r"\(\sum_{n=1}^{\infty}\frac{(x-2)^n}{5^n n}\) converge?"
+            r"What is the radius of convergence of the power series "
+            r"\(\sum_{n=1}^{\infty}\frac{(x-2)^n}{5^n n}\)?"
         ),
         bindings=[
             bound(
                 "stem",
-                r"For what value of the radius of convergence does the power series "
+                r"What is the radius of convergence of the power series "
                 r"\(\sum_{n=<<index_start>>}^{\infty}"
-                r"\frac{(x-<<center>>)^n}{<<base>>^n n}\) converge?",
+                r"\frac{(x-<<center>>)^n}{<<base>>^n n}\)?",
             )
         ],
     )
@@ -126,8 +126,21 @@ def check_q22() -> dict[str, Any]:
     need(ratio_limit == answer, "root and ratio methods disagree")
     options = numeric_options(item)
     need(
-        options == {"A": Fraction(4), "B": Fraction(5), "C": Fraction(7), "D": Fraction(13)},
+        options == {"A": Fraction(3), "B": Fraction(5), "C": Fraction(7), "D": Fraction(25)},
         "radius options",
+    )
+    # Each distractor is computed from its stated endpoint or ratio error.
+    left_endpoint = center - answer
+    right_endpoint = center + answer
+    ratio_limit = Fraction(base)
+    distractor_values = {
+        "A": abs(left_endpoint),
+        "C": right_endpoint,
+        "D": ratio_limit**2,
+    }
+    need(
+        all(options[letter] == value for letter, value in distractor_values.items()),
+        "radius distractors must match endpoint and squared-ratio errors",
     )
     need(options[item["key"]] == answer, "radius key")
     return record("exact", str(answer), ["root-test-coefficient", "ratio-test-coefficient"], "0")
@@ -220,8 +233,19 @@ def check_q24() -> dict[str, Any]:
     need(answer == second, "calculus and inequality maxima disagree")
     options = numeric_options(item)
     need(
-        options == {"A": Fraction(115), "B": Fraction(170), "C": Fraction(200), "D": Fraction(240)},
+        options == {"A": Fraction(54), "B": Fraction(144), "C": Fraction(162), "D": Fraction(243)},
         "area options",
+    )
+    # Reproduce all three named errors from the optimal dimensions and constraint.
+    optimum_length = fence - 2 * optimum_x
+    distractor_values = {
+        "A": 2 * (optimum_x + optimum_length),
+        "B": (fence / 3) ** 2,
+        "D": optimum_x * (fence - optimum_x),
+    }
+    need(
+        all(options[letter] == value for letter, value in distractor_values.items()),
+        "area distractors must match perimeter, equal-sides, and one-width errors",
     )
     need(options[item["key"]] == answer, "maximum area key")
     return record("exact", str(answer), ["substitute-constraint-and-differentiate", "am-gm"], "0")

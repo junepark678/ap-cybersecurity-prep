@@ -23,13 +23,13 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      For what value of the radius of convergence does the power series
-      \(\sum_{n=1}^{\infty}\frac{(x-2)^n}{5^n n}\) converge?
+      What is the radius of convergence of the power series
+      \(\sum_{n=1}^{\infty}\frac{(x-2)^n}{5^n n}\)?
 options:
-  A: '\(4\)'
+  A: '\(3\)'
   B: '\(5\)'
   C: '\(7\)'
-  D: '\(13\)'
+  D: '\(25\)'
 key: B
 solution:
   - type: paragraph
@@ -39,22 +39,23 @@ solution:
       The center 2 shifts the interval but does not change the radius.
   - type: paragraph
     text: >-
-      The radius is the distance from the center to either endpoint; it is not an endpoint coordinate.
-      Thus neither shifting the center into the radius nor doubling or reducing the scale gives the radius.
+      The interval of convergence has endpoints -3 and 7, each 5 units from the center 2.
+      The radius is therefore 5; 3 is the left endpoint's distance from zero, and 7 is the
+      right endpoint. Squaring the reciprocal ratio limit gives 25, not the radius.
 methods:
   - name: root-test-coefficient
     summary: Take the nth root of the absolute value of the coefficient and reciprocate its limit.
   - name: ratio-test-coefficient
     summary: Apply the ratio test to consecutive coefficient magnitudes; its reciprocal limit is the radius.
 distractors:
-  - {option: A, error: subtract-one-from-scale, note: Decreases the coefficient base by one without applying the root or ratio test.}
+  - {option: A, error: left-endpoint-distance-from-zero, note: Finds the left endpoint -3 and reports its distance 3 from zero instead of its distance 5 from the center.}
   - {option: C, error: add-center-to-scale, note: Adds the series center to the radius even though translation does not affect radius.}
-  - {option: D, error: double-scale, note: Doubles the radius as if the two-sided interval width were the radius.}
+  - {option: D, error: square-ratio-limit, note: Squares the ratio-test reciprocal limit 5 and reports 25 instead of taking the reciprocal limit itself.}
 skeleton: Find a power series radius from the exponential growth rate of its coefficients and separate it from the center.
 params: {center: 2, base: 5, index_start: 1}
 bindings:
   - in: stem
     text: >-
-      For what value of the radius of convergence does the power series
-      \(\sum_{n=<<index_start>>}^{\infty}\frac{(x-<<center>>)^n}{<<base>>^n n}\) converge?
-task: For what value of the radius of convergence does the power series \(\sum_{n=1}^{\infty}\frac{(x-2)^n}{5^n n}\) converge?
+      What is the radius of convergence of the power series
+      \(\sum_{n=<<index_start>>}^{\infty}\frac{(x-<<center>>)^n}{<<base>>^n n}\)?
+task: What is the radius of convergence of the power series \(\sum_{n=1}^{\infty}\frac{(x-2)^n}{5^n n}\)?
