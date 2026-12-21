@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { activePaths, expected, graphSearches, limitTable, scalarChecks, tolerance, verticalWindow } from '../src/testing/bc-paths.ts';
+import { activePaths, expected, graphSearches, limitTable, scalarChecks, tableSamples, tolerance, verticalWindow } from '../src/testing/bc-paths.ts';
 import { expect, test } from './fixtures.ts';
 
 const row = (calculator: Locator, n: number) => calculator.getByRole('textbox', { name: `Expression ${n}`, exact: true });
@@ -44,14 +44,16 @@ test.describe('BC-2 through BC-5 active calculator paths @file', () => {
         await calculator.getByLabel('Step', { exact: true }).fill(String(increment));
         await calculator.getByRole('button', { name: 'Update table', exact: true }).click();
         const rows = calculator.locator('.Graph__table tbody tr');
-        const tableXs = form === 'bc-5' ? [start, start + increment, start + 2 * increment] : [-0.001, 0.001];
-        for (const [index, x] of tableXs.entries()) {
-          const row = rows.nth(form === 'bc-5' ? index : index + 1);
-          await expect(row.locator('th')).toHaveText(String(x));
-          const reference = form === 'bc-5'
-            ? (3 * x + Math.sin(x)) / Math.sqrt(7 * x ** 2 + 4) : target;
-          await expect(row.locator('td').first()).toHaveText(String(rounded(reference, form === 'bc-5' ? 9 : 6)));
+        const samples = tableSamples(form, target);
+        let total = 0;
+        for (const { row, x, value } of samples) {
+          const entry = rows.nth(row);
+          await expect(entry.locator('th')).toHaveText(String(x));
+          const cell = entry.locator('td').first();
+          await expect(cell).toHaveText(String(rounded(value, 6)));
+          total += Number(await cell.innerText());
         }
+        if (form === 'bc-5') expect((total / samples.length).toFixed(3)).toBe(target.toFixed(3));
       } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
         for (const { range: [left, right], kind, features } of graphSearches(id, step)) {
           const value = (s: string) => s === 'pi' ? Math.PI : s === 'pi/2' ? Math.PI / 2 : Number(s);

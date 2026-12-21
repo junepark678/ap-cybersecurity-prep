@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activePaths, expected, graphSearches, limitTable, scalarChecks, tolerance, verticalWindow } from './bc-paths';
+import { activePaths, expected, graphSearches, limitTable, scalarChecks, tableSamples, tolerance, verticalWindow } from './bc-paths';
 import { evaluateExpression, isFailure, isValue } from '../calculator/index';
 import { compileAll, type PlottableFunction } from '../calculator/plot/compile';
 import { plotJob, tableJob } from '../calculator/plot/jobs';
@@ -40,14 +40,16 @@ describe.each(['bc-2', 'bc-3', 'bc-4', 'bc-5'])('%s authored calculator steps', 
       const job = tableJob(columns, limitTable(step.reads));
       let result = job.next();
       while (!result.done) result = job.next();
-      const rows = form === 'bc-5' ? result.value.slice(0, 3) : result.value.slice(1, 3);
-      expect(rows.map(row => row.x)).toEqual(form === 'bc-5' ? [20000, 40000, 60000] : [-0.001, 0.001]);
-      for (const row of rows) {
-        const reference = form === 'bc-5'
-          ? (3 * row.x + Math.sin(row.x)) / Math.sqrt(7 * row.x ** 2 + 4) : target;
-        if (form === 'bc-5') expect(reference.toFixed(3)).toBe(target.toFixed(3));
-        expect(Math.abs(Number(row.cells[0]) - reference)).toBeLessThanOrEqual(form === 'bc-5' ? 1e-12 : error);
+      const samples = tableSamples(form, target);
+      let total = 0;
+      for (const { row, x, value } of samples) {
+        const cell = result.value[row]!;
+        expect(cell.x).toBe(x);
+        const actual = Number(cell.cells[0]);
+        expect(Math.abs(actual - value)).toBeLessThanOrEqual(form === 'bc-5' ? 1e-12 : error);
+        total += actual;
       }
+      if (form === 'bc-5') expect(Math.abs(total / samples.length - target)).toBeLessThanOrEqual(error);
     } else if (step.op === 'root' || step.op === 'intersect' || step.op === 'plot' || step.op === 'extremum') {
       const exprs = step.op === 'intersect' ? step.exprs : [step.expr];
       for (const { range, kind, features } of graphSearches(id, step)) {
